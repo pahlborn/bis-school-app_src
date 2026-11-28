@@ -2,7 +2,7 @@
 
 28.11.2026 · **Zusammenhängender Vorschlag für 0.160-Beta. Noch nicht beschlossen, keine App-Änderung.**
 
-Auftrag: Baumwachstum und bestehende Belohnungen über das Schuljahr gemeinsam tragfähig machen, obwohl Zahl und Umfang künftiger Quests in allen Fächern unbekannt sind. Maßgeblicher Ausgangsstand: `main` **f6d43731c7eabfd1f76836e75500c8384cfe2bca**. Atlas ist Autor; tatsächliche Codex-Vertretung Nova lieferte einen eigenständigen Konzeptbeitrag. Prüfung und Grenzen stehen am Ende.
+Auftrag: Baumwachstum und bestehende Belohnungen über das Schuljahr gemeinsam tragfähig machen, obwohl Zahl und Umfang künftiger Quests in allen Fächern unbekannt sind. Maßgeblicher Ausgangsstand: `main` **f6d43731c7eabfd1f76836e75500c8384cfe2bca**. Nachlauf **d7403e9502cde3fabac399f7a47a1609f73014ba** geprüft: nur Backlog 3.8a zu „Quests freigeben“ geändert, App und hier maßgebliche Regeln unverändert. Atlas ist Autor; tatsächliche Codex-Vertretung Nova lieferte einen eigenständigen Konzeptbeitrag. Prüfung und Grenzen stehen am Ende.
 
 Diese Vorlage ersetzt die erste Richtung und die drei früheren Rechenbeispiele als **aktuellen Konzeptvorschlag**. Die früheren Dokumente bleiben als nachvollziehbare Arbeitsschritte erhalten. Deren angenommene 40 Quests sind kein Bedarf, kein beschlossener Katalog und keine Voraussetzung dieses Konzepts. Peters Diskussionsbeiträge waren keine automatisch beschlossenen Regeln.
 
@@ -12,12 +12,12 @@ Diese Vorlage ersetzt die erste Richtung und die drei früheren Rechenbeispiele 
 
 Der wesentliche Änderungsvorschlag ist die Abkehr von der einen globalen Titelleiter. „Professor im Runden“ beschreibt ein erreichtes Können. Ein neues Thema kann später erneut einen Weg zu einem der vorhandenen Titel eröffnen. Dafür brauchen wir weder einen noch höheren Spitzentitel noch eine bekannte Gesamtzahl von Quests.
 
-Damit werden Baum und Titel aus demselben vorhandenen Lernstand gespeist; Sterne und Abzeichen würdigen ergänzend den Lernweg. Es gibt keine neue Belohnungsart und keine zweite Bewertungsnote.
+Damit werden Baum und Titel aus denselben belegten Anerkennungserfolgen gespeist, die aus bestätigten Schulquellen oder den vorhandenen Übungsständen stammen; Sterne und Abzeichen würdigen ergänzend den Lernweg. Es gibt keine neue Belohnungsart und keine zweite Bewertungsnote. Ein verdienter Erfolg und der aktuelle Übungsbedarf bleiben unterscheidbar.
 
 ## 2. Bestehendes übernehmen
 
 - Schulevaluationen werden bereits übernommen und Lernbereichen zugeordnet. Die jeweilige schulische Einstufung ist ein einmaliger Ausgangspunkt; eine spätere Neubewertung desselben Themas wird nicht vorausgesetzt.
-- Schulisches M/E zählt als vorhandenes Können. Ein Kind muss M nicht in Big Quest nochmals erkämpfen. Bei C/RS beginnt es beim tatsächlichen Übungsbedarf.
+- Schulisches M/E wird bereits als Startwert genutzt. Der heutige `standOf` verwendet ab sechs eigenen Antworten allerdings den eigenen Übungsstand. Die unten beschriebene dauerhafte Anerkennung auch bei abweichendem aktuellem App-Stand ist deshalb eine ausdrücklich vorgeschlagene Präzisierung, keine Behauptung vollständig vorhandenen Verhaltens. Bei C/RS beginnt das Kind beim tatsächlichen Übungsbedarf.
 - Ohne Schulevaluation verwendet Big Quest seine bestehenden Aufgaben und Übungsbeobachtungen. Die Herkunft der Einschätzung bleibt sichtbar.
 - Gemeinsamer Übungsstand, Aufgabenwahl, Hilfen, Wiederholung und vorhandener Verlauf bis „sicher erreicht/gehalten“ bleiben Grundlage. Eine Schulnote wird durch eine App-Beobachtung nicht überschrieben.
 - Bereits erworbene Sterne, Titel, Abzeichen und Baumteile bleiben erhalten. Kein Jahresreset, keine Abzüge, keine Anwesenheitspflicht oder Kalendersperre.
@@ -40,6 +40,8 @@ Für neue Inhalte gilt:
 
 Die Prüfung dieser Zuordnung ist eine konkrete Voraussetzung vor dem Bauen. Das Konzept benötigt keinen vollständigen Jahreskatalog; es benötigt korrekte Zuordnungen für die jeweils tatsächlich angebotenen Inhalte.
 
+Historische Bereichskennungen und ihre erworbenen Erfolge bleiben erhalten, auch wenn ein Übungsangebot später entfällt. Aktuelle Nutzbarkeit ist eine eigene Eigenschaft des Angebots; sie löscht keinen Wissensnachweis.
+
 ## 4. Titel: derselbe Weg in weiteren Lernbereichen
 
 **Konkreter Vorschlag zur Diskussion:** Die vorhandenen fünf Titel werden an den vorhandenen Stand des jeweiligen Lernbereichs gebunden:
@@ -55,6 +57,8 @@ Die Prüfung dieser Zuordnung ist eine konkrete Voraussetzung vor dem Bauen. Das
 Diese Zuordnung ist ein Vorschlag, keine bereits erteilte Freigabe. Sie verwendet die vorhandenen Namen und Stufen, erfindet aber keine höhere Stufe. Eine andere spätere Namenswahl ändert den Mechanismus nicht.
 
 **Beispiel:** Eine Evaluation bewertet Runden mit M. Das Kind erhält dort unmittelbar Professor. Brüche steht auf C; dort sieht es Scientist und den Weg zu sicherem Können. Wird Brüche später M, entsteht ein weiterer bereichsbezogener Erfolg. Ein neues Thema im letzten Schulmonat eröffnet einen neuen Weg, auch wenn das Kind in Runden längst Professor ist.
+
+**Anerkennungsregel im Vorschlag:** Ein gültiges bestätigtes Schul-M/E setzt einmalig den bleibenden M-/E-Erfolg für den fachlich zugeordneten Bereich, auch wenn schon mindestens sechs eigene Antworten vorliegen und die aktuelle App-Beobachtung schwächer ist. Beispiel: sechs erfolglose eigene Antworten, danach erstmals bestätigtes Schul-M → Professor und entsprechender Baumanteil werden anerkannt; die App darf weiterhin konkreten Übungsbedarf anzeigen. Der vorhandene `standOf`, seine Grenzen und die Aufgabenwahl werden dafür nicht umgeschrieben. Vorschau, unbestätigte oder bereits zurückgenommene Quellen lösen keinen neuen Anerkennungserfolg aus. Die Herkunft bleibt sichtbar. **M allein bedeutet nicht „gehalten“.**
 
 Die Oberfläche zeigt zuerst das gewählte Thema und seinen erreichten Titel: „Runden · Professor“. Danach den nächsten fachlichen Schritt. Eine Wand aus vielen parallelen Titelleitern ist nicht vorgesehen; die Sammlung ist auf Wunsch in der Übersicht zugänglich.
 
@@ -85,6 +89,8 @@ Neue Aufgaben zu einem bereits sicheren Bereich erzeugen nicht automatisch neue 
 
 Die bestehenden Sternregeln bleiben zunächst erhalten: passende richtige Lösungen in noch unsicheren Bereichen, Neuland, aktive Lernziele, fällige Wiederholungen und Herausforderungen können Sterne bringen; Hilfe bleibt willkommen. Gewöhnliche leichte/normale Aufgaben in bereits sicheren Bereichen bringen weiterhin keine Sterne. Das wird vor Beginn verständlich angezeigt.
 
+Die Anerkennungsgeschichte muss dabei auch bestätigtes Schul-M/E berücksichtigen. Das Grundprinzip „ein bereits sicherer Bereich wird durch einen Rückfall nicht wieder zur direkt bezahlten leichten Quest“ bleibt erhalten. Die technische Anbindung dieser Quellen ist Teil der Anerkennungsänderung; die bestehenden Ausnahmen in Practise Today und bei Herausforderungen bleiben bestehen.
+
 Ein Professor kann durch sinnvolle Herausforderungen weiterhin Sterne verdienen. Dieselbe bloße Wiederholung erzeugt keinen neuen M-/E-Erfolg. Die bestehende akzeptierte Wirkung regulärer Fehlerwiederholungen wird hier nicht zu einem neuen absoluten Betrugsschutz umdefiniert. Sternenregen bleibt an tatsächlich verdiente Sterne gebunden; eine neue Schwellenformel ist nicht nötig, um den unbekannten Jahresumfang zu lösen.
 
 ### Abzeichen
@@ -113,9 +119,11 @@ Eltern und Kind sehen gemeinsam:
 3. **Das kommt als Nächstes:** Ein passendes Ziel aus bereits verfügbaren Inhalten.
 4. **Darauf arbeiten wir dieses Schuljahr hin:** Eine feste persönliche Auswahl verständlicher Lernbereiche mit Ziel M oder, wo sinnvoll, E; dazu wählbare Ziele bei bestehenden Abzeichen.
 
-Beispiel, keine Mindestmenge: „Runden halten, Brüche sicher erreichen, Daten darstellen sicher erreichen.“ Der Fortschritt dazu kann als drei benannte Ziele gezeigt werden. Ist Runden bereits M, wird das sofort anerkannt; es wird nicht als unerledigter Pflichtweg ausgegeben. Wo nur ein Ziel passt, wird kein Viererpaket erfunden.
+Beispiel, keine Mindestmenge: „Runden: M bereits anerkannt; freiwillig festigen. Brüche sicher erreichen. Daten darstellen sicher erreichen.“ Der Fortschritt dazu kann als benannte Ziele gezeigt werden. Das M bei Runden ist kein unerledigter Pflichtweg und kein automatisches Haltesiegel. Ein ausdrücklich gewähltes Ziel „gehalten“ ist erst mit dem tatsächlich vorhandenen Nachweis erfüllt. Wo nur ein Ziel passt, wird kein Viererpaket erfunden.
 
 Die Auswahl kommt aus den schulischen Lernzielen, aktuellem Bedarf, verfügbaren Inhalten und den Interessen des Kindes. Ein Jahresziel wird nur angeboten, wenn ein geeigneter Bearbeitungsweg vorhanden ist. Die Zahl der noch unbekannten künftigen Quests wird nicht als Pflichtmenge benutzt.
+
+„Verfügbar“ heißt hier: Für dieses Kind freigegeben und tatsächlich nutzbar. Eine noch nötige Elternfreigabe bleibt sichtbar offen; gesperrte Angebote sind bis dahin Ausblick und kein zugesicherter Bearbeitungsweg. Eine Evaluation oder ein Bereichstitel schaltet keine Quest automatisch frei. Die fachliche Anerkennung eines belegten M/E und die Erlaubnis, ein Übungsangebot zu öffnen, sind unterschiedliche Dinge. Die vorgesehene Freigabestelle aus Fahrplan/Backlog bleibt erhalten.
 
 **Ziel bleibt stabil:** Neue Inhalte verlängern eine begonnene Auswahl nicht automatisch. Neue passende Themen können als zusätzliche Entdeckungen angeboten oder gemeinsam als nächster Abschnitt gewählt werden. Eine notwendige Änderung wird erklärt und gemeinsam vorgenommen; Erreichtes bleibt. Geplante, noch nicht vorhandene Inhalte sind als Ausblick gekennzeichnet und werden nicht in einen zugesicherten Fortschrittsnenner eingerechnet.
 
@@ -169,6 +177,8 @@ Jeder neue M-Bereich bedeutet zugleich einen weiteren passenden Bereichstitel un
 | Alles bereits E | Ehrlicher Abschluss und konkreter Nachschubbedarf. Kein kosmetisches Wachstum. |
 | C/RS mit vielen Hilfen | Lernhandlungen dürfen zählen; M/E entsteht nach der bestehenden Könnenslogik. |
 | Keine Schulevaluation | Derselbe Weg aus vorhandenen App-Beobachtungen, mit erkennbarer Herkunft. |
+| Mindestens sechs schwache App-Antworten, danach erstmals bestätigtes Schul-M/E | Bleibender Anerkennungserfolg aus der Schulquelle; aktueller App-Stand und Aufgabenwahl bleiben unverändert. M ist kein Haltenachweis. |
+| Passendes Angebot vorhanden, aber für das Kind gesperrt | Freigabe bleibt Elternentscheidung; bis dahin Ausblick und kein zugesichertes Jahresziel. |
 | Papier plus spätere Eingabe | Ein fachlicher Versuch/eine Einheit, keine doppelte Belohnung. |
 | Neu laden, erneut öffnen, Importrevision | Kein zweiter identischer Erfolg. |
 | Pause, Rückfall, Evaluation zurückgenommen | Keine Aberkennung verdienter Erfolge; aktueller Übungsbedarf und Quellenstatus bleiben ehrlich sichtbar. Zurückgenommene Quellen lösen keine neuen Anerkennungen aus. |
@@ -180,6 +190,7 @@ Vor App-Umsetzung erforderlich: fachliche Prüfung der ersten Bereichszuordnunge
 
 | Bisher | Vorschlag | Einordnung |
 | --- | --- | --- |
+| Schulstartwert in `standOf` nur bei weniger als sechs eigenen Antworten | Bestätigtes Schul-M/E trägt immer einmalig zur bleibenden Anerkennung bei; aktuelle Einschätzung bleibt getrennt | **Präzisierung/Änderung der Anerkennung, keine neue Schulbewertung und kein Umbau von `standOf`** |
 | Ein globaler Titel aus Questanzahl/Fächerbreite/E-Anzahl | Vorhandene Titel am jeweiligen Lernbereich und dessen bestehendem Stand | **Wesentliche Änderung von EP03, vor Umsetzung Peters Ja nötig** |
 | Baum zählt registrierte Questkennungen | Stabile fachliche Zuordnung; keine letzte Darstellungsstufe, keine Mehrfachzählung beim Aufteilen | **Änderung/Präzisierung EP05 und Darstellung, vor Umsetzung freigeben** |
 | Abzeichen teils je Aufgabe, teils je Tag; 5/15-Stufen | Vergleichbare Lernhandlungen, höchstens eine Auslösung derselben Art je sinnvoller Serie; Startvorschlag 8/24 | **Auslöser-/Schwellenänderung, vor Umsetzung freigeben** |
@@ -222,8 +233,8 @@ const unitProfiles={A:[9,9,9,9],B:[18,18,18,18],C:[8,3,9,12]};
 // Bewusst gesetzte mögliche Folgestände, keine Lernprognose aus Einheitenzahlen.
 const assumed={A:{M:[.85,.95,1,1],E:[.4,.5,.65,.8]},
  B:{M:[.35,.5,.65,.8],E:[0,.1,.15,.25]},C:{M:[.1,.2,.3,.5],E:[0,0,0,.1]}};
-const retain=(before,after)=>Object.fromEntries(Object.entries(after).map(([id,s])=>
- [id,order[Math.max(order.indexOf(before[id]||'NA'),order.indexOf(s))]]));
+const retain=(before,after)=>Object.fromEntries([...new Set([...Object.keys(before),...Object.keys(after)])].map(id=>
+ [id,order[Math.max(order.indexOf(before[id]||'NA'),order.indexOf(after[id]||'NA'))]]));
 const report=[];
 for(const size of [4,12,30])for(const kind of ['A','B','C']){
  const goals=catalog(size),states=initial(goals,kind),before=milestones(states);
@@ -268,6 +279,13 @@ const old=milestones(states),again=new Set([...old,...milestones(states)]);
 assert.equal(again.size,old.size);
 assert(all.every(g=>states[g.id]==='E')); // Nachschubbedarf statt Pflichtwiederholung.
 assert.equal(title(retain({'goal':'M'},{'goal':'C'}).goal),'Professor');
+const currentApp={'goal':'RS'}; // Repräsentiert den geprüften ≥6-Antworten-Grenzfall.
+const confirmedSchool={'goal':'M'};
+const recognized=retain(currentApp,confirmedSchool);
+assert.equal(title(recognized.goal),'Professor');
+assert.equal(currentApp.goal,'RS'); // Keine Änderung der aktuellen Einschätzung.
+assert.equal(retain(recognized,{}).goal,'M'); // Angebot/Quelle entfällt später: Erfolg bleibt.
+assert.equal(title(retain(currentApp,{}).goal),'Investigator'); // Keine Bestätigung, kein neues M.
 assert.deepEqual(report.filter(r=>r.size===4).map(r=>r.practice.at(-1).count),[36,72,32]);
 console.log(JSON.stringify(report,null,2));
 ```
