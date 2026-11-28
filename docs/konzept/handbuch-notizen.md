@@ -44,4 +44,19 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 ## Form (Peter 28.11.)
 - Hilfe in der App: kurz, knapp, Tipps; übersichtlich strukturierter Text; höchstens bei kniffligen Stellen ein kleiner Dialog/Bild.
 - Bildfolgen von Bildschirmen gehören ins Anwenderhandbuch (zusätzlicher Download), nicht in die App. Erste Bildfolge: Klickdummy-Brett „Handbuch · Gerät verbinden und anmelden“.
-- Belohnungen: Grafik „Belohnungen in Big Quest“ (Analyse 28.11.) erst nach den Entscheidungen in Paket 4 übernehmen.
+- Belohnungen: Grafik „Belohnungen in Big Quest“ ist nach den Entscheidungen vom 28.11. als Entwurf für das Handbuch überarbeitet; Inhalt siehe unten.
+
+## Belohnungen (Peter 28.11.)
+Leitbild – muss so ins Handbuch:
+- ⭐ **Sterne:** „Diese Runde hat sich gelohnt.“ Für richtige Antworten dort, wo Üben etwas bringt.
+- 🏅 **Abzeichen:** „So lerne ich.“ Für Mut, Neugier und Ausdauer, auch wenn etwas nicht klappt.
+- 🌳 **Wissensbaum:** „Ich wachse.“ Ein Blatt für jede Quest, die das Kind sicher kann, im Schulstoff und bei Gewohnheiten (Me as a Learner, Events); Blüten für Entdeckungen.
+- 🧭 **Titel:** „Das kann ich.“ Leistung im Schulstoff, über mehrere Fächer; folgt dem Schuljahr.
+
+Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Umsetzung so beschreiben):
+- Hilfe ist willkommen: Für Sterne und Abzeichen zählt auch eine richtige Antwort im zweiten Versuch oder nach einem Tipp; für den Übungsstand nur die erste Antwort.
+- Sterne: 1 Stern je richtige Antwort bei Herausforderung, aktivem Learning goal, Neuland oder fälliger Wiederholung in Practise Today, und in Quests, die noch nie sicher waren; 0 bei normalen Aufgaben sicherer Quests und bei direkt gewählter Quest nach Rückfall; +1 Bonusstern einmalig für die erste richtige Lösung in einer Neuland-Quest. Mit mindestens 1 Stern: „Choose your treat“.
+- Sternenregen: ab 6 Sternen in einer Runde, der Bonusstern zählt mit; einmal beim ersten Anzeigen. Derselbe Konfetti-Effekt bei neuem Titel, Geburtstag und vollständiger Checkliste, jeweils mit eigenem Text.
+- Abzeichen (neue Namen geplant), Stufen schlicht 1 · Silber 5 · Gold 15: Brave Spark (Herausforderung angenommen, auch falsch, max. 1 pro Runde) · Problem Solver (Herausforderung richtig gelöst, max. 1 pro Runde – geplant) · Creative Cookie (Herausforderung in Number Combinations richtig, zählt nur hier – geplant) · Amazing Attitude (Glow nach Practise Today gewählt) · Unplugged Hero (Idee ohne Bildschirm, einmal am Tag nach der ersten Runde – geplant) · Curiosity Champion (erste Runde in neuer Quest beendet – geplant) · Mission Finisher (Übungsblatt vollständig) · Practice Pro (je 10 Übungstage; Silber 50, Gold 150 Tage).
+- Wissensbaum: Ast = erste sichere Quest in einem Bereich (Maths, Science, English, Deutsch, Library & Reading; Me as a Learner und Events geplant); Blatt = weitere sichere Quest; Frucht = Quest auf E; Blüte = erste richtige Lösung in neuer Quest; Überraschung bei jedem Blatt, jeder Frucht, Blüte. „Sicher“ = M oder E, auch aus einer übernommenen Evaluation. Gewachsenes bleibt.
+- Titel (geplant): Explorer · Investigator 10 % · Scientist 25 % mit 2 Fächern · Professor 50 % mit 4 Fächern, 2 auf E · Legend 80 % mit 5 Fächern, 5 auf E – jeweils Anteil aller Quests der Jahrgangsstufe in den Fächern, auch der noch nicht freigegebenen. Me as a Learner und Events zählen nicht für den Titel. Erreichte Titel bleiben; beim Antippen sieht das Kind, was zum nächsten Titel fehlt.
