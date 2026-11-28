@@ -6,6 +6,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | --- | --- | --- | --- | --- |
 | F-001 | Peter, 28.11.2026 | 0.152.9-beta | Daumen 👍/👎 bei Witz, Pisolala, Word of the Day: keine sichtbare Rückmeldung, lässt sich mehrfach drücken | offen, nicht freigegeben |
 | F-002 | Peter, 28.11.2026 | 0.152.9-beta | „Kind anlegen“ zeigt nur einen QR-Code, keinen Link – auf demselben Gerät wie dem der Eltern nicht nutzbar | Lösung B entschieden, nicht freigegeben |
+| F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Englische Elterntexte mit Pronomen für Kind und Lehrkraft („her“, „she“) statt neutraler Formulierung | offen, nicht freigegeben |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -24,3 +25,13 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 - **Entscheidung (Peter, 28.11.): Lösung B**, der QR-Code bleibt daneben für ein eigenes Gerät des Kindes; Lösung A entfällt. Grund: Ein kopierter Link öffnet sich auf dem iPad meist in Safari statt in Big Quest vom Home-Bildschirm (getrennter Speicher), im Playgrounds-Projekt ähnlich.
 - **Vor der Umsetzung prüfen und berichten:** ob der Knopf das Elternteil abmeldet oder nur den Elternbereich schließt; Ablauf auf einem Gerät, auf dem schon ein Geschwisterkind übt („Who's here?“).
 - **Grenzen:** Start-Codes nur persönlich zeigen (heutiger Hinweis bleibt); keine Codes in Protokollen; Tests für beide Wege, ein Gerät mit Eltern- und Kindkonto.
+
+## F-003 · Pronomen in englischen Elterntexten
+
+- **Fund (Abgleich Code ↔ Klickdummy, 28.11.):** Allgemeine Texte für Eltern verwenden Pronomen, obwohl sie für jedes Kind gelten (Backlog 3.14 „Texte kindneutral“):
+  - `index.html` (Hilfe je Quest, Word Problems, englisch): „Don’t calculate for her.“
+  - `index.html` (Hilfe je Quest, Anleitung schreiben, englisch): „let her say the steps …“
+  - `index.html` (Persönliche Einstellungen, englisch): „A teacher sees the name and date of birth only with your grant – so she can tell children with the same first name apart.“
+- **Nicht betroffen:** Aufgaben und Geschichten mit erfundenen Figuren (z. B. Nofretete, Ana, Mia in Aufgabentexten); deutsche Elterntexte (geprüft: „Ihr Kind“, keine Pronomen für das Kind gefunden).
+- **Vorschlag:** neutral umformulieren, z. B. „Don’t calculate for your child.“, „let your child say the steps …“, „… so the teacher can tell children with the same first name apart.“
+- **Grenzen:** nur Texte; keine Logik. Suche nach she/her im Quelltext von `index.html` und `src/module`; weitere Stellen in später geladenen Inhalten sind möglich.
