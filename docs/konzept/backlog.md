@@ -35,6 +35,39 @@ Bereits festgehalten in `docs/konzept/leitbild.md` (Textdurchsicht) und im Backl
 | 3.16 | **Dialoge zum Bearbeiten** noch zu entwerfen, in zeitlicher Reihenfolge: Gerät verbinden · Familie · Profil und Schule · Evaluation übernehmen · Quests manuell auswählen · Kalender-Erinnerung · Freigabe erteilen · Sicherung und Zurückspielen. | offen |
 | 3.17 | **Start auf Englisch** und englische Textdurchsicht (Backlog); Klickdummy auf Englisch, wenn fertig (Paket 5). | Backlog |
 
+### Funktionsliste Elternbereich: heute → Klickdummy (Abgleich 28.11., zu 3.15)
+
+Stand Code: `main` (0.152.9-beta). „bleibt“ = gibt es heute und im Klickdummy · „ändern“ = gibt es, kommt an andere Stelle oder in neue Form · „neu“ = fehlt im Code · „nicht im Klickdummy“ = gibt es heute, Klickdummy zeigt es nicht – entfällt nur mit Peters Entscheidung (3.15).
+
+| Bereich | heute im Code | Klickdummy | Stand |
+| --- | --- | --- | --- |
+| Kopfzeile | Elternbereich · Benutzer, Kind-Auswahl (ab 2 Kindern, Testkinder als eigene Gruppe), Flaggen, ❓ Hilfe, ⚙️, Abmelden/Sperren (`parentHeaderHTML`) | Kind, Flaggen, Hilfe, Verwalten, ⚙️, Abmelden | bleibt; „Verwalten“ neu als eigener Knopf |
+| Kopfzeile | Zeile „Hier stehen Testdaten“ mit „▶ Als Testkind spielen“; Abgleich-Zeile (Konten) | – | nicht im Klickdummy |
+| Übersicht | Hinweiszeilen: Datenumzug, Sicherung („Jetzt sichern“), offenes Übungsblatt, Schuljahr-Frage, „Neu hier?“ (zum Konzept) | Tipps Übungsblätter und Sicherung, „👋 Neu hier?“ → Erste Schritte | ändern (3.5); Datenumzug und Schuljahr-Frage nicht im Klickdummy |
+| Übersicht | Learning-goal-Übersicht („n Learning goals: … gehalten · … in Arbeit“, `gapOverviewHTML`) | – | nicht im Klickdummy |
+| Übersicht | „Auf einen Blick“ mit Knopf „Mehr dazu → Fach“ (`glanceHTML`) | „Auf einen Blick“, Quests als Links, „Ihr letzter Besuch“ | ändern (3.1) |
+| Übersicht | Fach-Kacheln mit Punkten, Zusammenfassung, Farblegende | „Wo steht [Name]?“ mit Fächern und Legende | ändern |
+| Übersicht | „Was [Name] gefällt“ (Daumen), „Explain it“ | gleich | bleibt (3.2, 3.3) |
+| Übersicht, Kapitel | „Das Big Quest Konzept“ (`aboutSectionsHTML`) | – (Hilfe „Mehr erfahren“ → Handbuch) | nicht im Klickdummy; laut Entscheidung 24.11. bleibt der Konzepttext, bis das Handbuch abgeglichen ist |
+| Übersicht, Kapitel | „🤝 So unterstützen Sie Ihr Kind“ (`supportGuideHTML`) | Hilfe-Frage „Wie kann ich mein Kind unterstützen?“ und je Quest „So können Sie [Name] helfen“ | ändern |
+| Übersicht, Kapitel | „🛠 Administration“ (nur Admin) | – | nicht im Klickdummy; muss bleiben |
+| Übersicht, Kapitel | „🏫 Evaluations“ (`schoolHTML`) | Verwalten › Evaluations, Unterseite Evaluations | ändern (3.8) |
+| Übersicht, Kapitel | „Übungsblätter“ (`sheetsPageHTML`, Verwerfen) | Verwalten › Übungsblätter | ändern (3.8) |
+| Fachansicht | Quest-Karten: Stand Big Quest, Evaluation-Kärtchen, Gründe (Schule, Learning goal, Übungsbedarf), Anzahl Aufgaben, „So helfen“, Grundlage, Knopf „📄 Übungsblatt“ | Entwurf 2d: Assessment-Zeile, Schrittleiste, Balken C 50 %/M 80 %, Details, „So können Sie [Name] helfen“, „📄 Übungsblatt“ | ändern (3.10, 3.11) |
+| Fachansicht | Umschalter Fokus „Automatisch/Manuell“ auf jeder Fachseite, obwohl er für alle Fächer gilt; Fokus-Schalter je Quest | Verwalten › Practise Today „Automatisch/Manuell“ einmal; „Quests manuell auswählen“ | ändern (3.8) |
+| Fachansicht | „Ausblick: Themen für später“ mit Freigabe-Schaltern je Fach | Verwalten › „Quests freigeben“ | ändern (3.8a) |
+| Fachansicht | Learning goals im Schulblock mit Knöpfen (aktiv setzen, schließen, offen halten) | Verwalten › Aufgabensteuerung, Knöpfe nach 3.12 | ändern (3.12) |
+| Verwalten | – | „Learning-goal-Übungen beimischen · eins zur Zeit“, Gründe-Legende, Meldung „Hatten wir schon“ | neu (3.8, 3.8a) |
+| ❓ Hilfe | alter Leitfaden für Erwachsene (`guideAdultFor`) | Erste Schritte (7), Kurz beantwortet (12), Mehr erfahren, Leitgedanken | ändern (3.6) |
+| ⚙️ Für [Kind] | Pisolala-Spannung (`storyCapHTML`), Kalender-Erinnerung, Name und Geburtstag, Schule und Klasse/Schuljahr | Persönliche Einstellungen · Extras · Kalender-Erinnerung | ändern; Extras-Schalter für Jokes, Word of the Day, Mystery Question, Explain it neu (3.9) |
+| ⚙️ Sicherung & Daten | Jetzt sichern, Zurückspielen aus Datei, Rückgängig nach Zurückspielen | gleich, „noch nie gesichert“ im Titel | bleibt; Titelzusatz neu |
+| ⚙️ Zugriff & Freigaben | Freigaben für Lehrkraft/Admin (1–90 Tage, Lernstand, optional Schuldaten) | gleich | bleibt |
+| ⚙️ Familie, Meine Geräte | Elternteil einladen, Kind anlegen (nur QR, F-002), Passwort; Geräte mit Entfernen | gleich, „Weiteres Gerät verbinden“ | bleibt; F-002 offen |
+| ⚙️ Über Big Quest | Version, Daten exportieren und löschen, Datenschutz | Text „spielerisches Übungsangebot …“, „Aufgaben für: Grade 3“, „Nach neuer Version suchen“, Datenschutz, Impressum, Hinweis | ändern (Paket 2) |
+| ⚙️ Ende | Abmelden/Sperren | – | nicht im Klickdummy (Abmelden steht in der Kopfzeile) |
+
+Offene Entscheidungen aus dieser Liste (Peter): Testdaten-Zeile, Abgleich-Zeile, Datenumzug- und Schuljahr-Hinweis, Learning-goal-Übersicht, Konzept-Kapitel bis zum Handbuch, zweiter „Abmelden“-Knopf in ⚙️. Administration bleibt auf jeden Fall.
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
