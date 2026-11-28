@@ -2,6 +2,8 @@
 
 Stand 28.11.2026 · **Entscheidungsvorlage, keine freigegebene Regeländerung.**
 
+**Überholt als Richtungsvorschlag durch das [zusammenhängende Jahreskonzept für Baum und Belohnungen](jahreskonzept-wachstum-belohnungen-2026-11-28.md).** Diese erste Vorlage dokumentiert den Ausgang der Diskussion, keine gültigen neuen Regeln.
+
 Fortschreibung nach der Diskussion: [Drei beispielhafte Jahresverläufe mit pädagogischen Quellen und nachvollziehbarer Rechnung](jahresverlaeufe-belohnungen-2026-11-28.md). Die Titelfolge einschließlich der Rolle von Professor und möglicher Folgestufen bleibt offen. Peters Diskussionsbeiträge sind keine automatisch beschlossenen Regeln.
 
 Grundlage: `main` **062ab8776c4d1d8f1e9ca57650dc30110d5a2c2f**. Erarbeitet von Atlas mit einem eigenständigen Konzeptbeitrag der **Codex-Vertretung in der Rolle Nova**. Nova hat ausschließlich gelesen; Atlas hat diese Vorlage verfasst. Keine App-Dateien, Schwellen oder freigegebenen Entscheidungen geändert.

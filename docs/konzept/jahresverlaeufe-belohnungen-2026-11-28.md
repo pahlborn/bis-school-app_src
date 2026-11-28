@@ -2,6 +2,8 @@
 
 28.11.2026 · **Diskussionsvorlage für 0.160-Beta, keine Regeländerung.**
 
+**Die hier gerechneten heutigen Regeln sind ein Ausgangsvergleich. Der aktuelle Lösungsvorschlag steht im [zusammenhängenden Jahreskonzept für Baum und Belohnungen](jahreskonzept-wachstum-belohnungen-2026-11-28.md).** Die 40 Quests dieses Beispiels sind keine Voraussetzung des neuen Vorschlags.
+
 Auftrag: drei Jahresbeispiele mit pädagogischen Quellen, anhand der vorhandenen Sterne, Titel, Abzeichen und des Wissensbaums. Ausgangsstand: `main` **238f372c788a45aa7add00c2365d23a8d9ff4741**. Atlas erstellt Beispiele und Rechnung; eine tatsächliche Codex-Vertretung als **Scout** recherchierte die Quellen. Keine echten Kinder- oder Kontodaten.
 
 **Professor als Endstufe ist nicht beschlossen.** Ebenso wenig sind weitere Titel oder neue Schwellen beschlossen. Peters Einwände waren Diskussionsbeiträge. Die laufende 0.152-Beta bleibt unverändert; diese Vorlage bereitet Entscheidungen für Fahrplan-Paket 4 vor.
