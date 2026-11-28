@@ -66,7 +66,7 @@ Stand Code: `main` (0.152.9-beta). „bleibt“ = gibt es heute und im Klickdumm
 | ⚙️ Über Big Quest | Version, Daten exportieren und löschen, Datenschutz | Text „spielerisches Übungsangebot …“, „Aufgaben für: Grade 3“, „Nach neuer Version suchen“, Datenschutz, Impressum, Hinweis | ändern (Paket 2) |
 | ⚙️ Ende | Abmelden/Sperren | – | nicht im Klickdummy (Abmelden steht in der Kopfzeile) |
 
-Offene Entscheidungen aus dieser Liste (Peter): Testdaten-Zeile, Abgleich-Zeile, Datenumzug- und Schuljahr-Hinweis, Learning-goal-Übersicht, Konzept-Kapitel bis zum Handbuch, zweiter „Abmelden“-Knopf in ⚙️. Administration bleibt auf jeden Fall.
+Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-Kapitel (bis das Handbuch abgeglichen ist), Testdaten-Zeile mit „▶ Als Testkind spielen“, Abgleich-Zeile, Hinweise Datenumzug und Schuljahr-Frage, Administration (nur Admin). **Entfallen** – Learning-goal-Übersicht auf der Übersicht (steht unter Verwalten) und zweiter „Abmelden“-Knopf unten in ⚙️ (steht in der Kopfzeile).
 
 ## Paket 4 · Karriereleiter
 
