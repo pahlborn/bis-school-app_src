@@ -37,8 +37,26 @@ Bereits festgehalten in `docs/konzept/leitbild.md` (Textdurchsicht) und im Backl
 
 ## Paket 4 · Karriereleiter
 
-- Analyse vom 28.11. (Grafik „Belohnungen in Big Quest“, Befunde 2–10): Glow-Abzeichen für einen Tipp; Abzeichen ohne Bildschirm per Zufall und Tipp; ungleiches Tempo, Combos doppelt; Neugier-Abzeichen beim Öffnen; Sternenregen feste Schwelle 6; ein Konfetti für drei Anlässe; Titel und Baum aus der Evaluation ohne Übung; Me as a Learner und Events zählen für Titel, nicht im Baum; zweiter Versuch zählt für Sterne und Abzeichen.
-- Offen: Regel „Name ohne Steigerung“; Stufennamen (schlicht/Silber/Gold oder z. B. Seed → Sprout → Bloom); „Sind vier Belohnungen zu viel?“.
+- **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
+- **Entscheidungen zu den Befunden der Analyse vom 28.11.** (Grafik „Belohnungen in Big Quest“, Entwurf für das Handbuch):
+
+| Nr. | Befund | Entscheidung |
+|---|---|---|
+| 1 | Motto der Schule auf Startbildschirm und Geburtstag | Paket 2 (Ersatz durch eigenes Motto) |
+| 2 | Amazing Attitude (Glow) für einen Tipp, ohne Tagesgrenze | bleibt vorerst so |
+| 3 | Unplugged Hero: Idee nur nach Runden außerhalb von Practise Today, Zufall 1 von 4 | ändern: Idee einmal am Tag nach der ersten Runde, egal welche; nach Practise Today unter der Glow-Frage; „I did it!“ bleibt sofort antippbar |
+| 4 | Ungleiches Tempo, Combos doppelt | ändern: Problem Solver höchstens 1 pro Runde; Herausforderung in Number Combinations zählt nur für Creative Cookie; Practice Pro bleibt (50/150 Tage) |
+| 5 | Curiosity Champion schon beim Start einer neuen Quest | ändern: zählt erst, wenn die erste Runde in der neuen Quest beendet ist (Ergebnis egal) |
+| 6 | Sternenregen feste Schwelle 6, Bonusstern zählt mit | Code bleibt; Konzepttext anpassen: „ab 6 Sternen in einer Runde; der Bonusstern zählt mit“ |
+| 7 | Ein Konfetti für mehrere Anlässe (Sternenregen, Titel, Geburtstag, Checkliste) | bleibt; jeder Anlass hat schon einen eigenen Text |
+| 8 | Titel und Baum zählen den Stand aus der Evaluation als sicher | bleibt so |
+| 9 | Me as a Learner und Events zählen für Titel, nicht im Baum | ändern: eigene Äste am Wissensbaum; zählen nicht mehr für den Titel |
+| 10 | Zweiter Versuch zählt für Sterne und Abzeichen | bleibt; im Handbuch erklären (für den Übungsstand zählt nur die erste Antwort) |
+
+- **Titel folgen dem Schuljahr (Peter 28.11.):** Schwellen als Anteil aller Quests der Jahrgangsstufe in den Fächern, auch der noch nicht freigegebenen; Startwerte Investigator 10 %, Scientist 25 %, Professor 50 %, Legend 80 %; Breite (Fächer) und E wie heute; erreichte Titel bleiben. Prozentwerte im Test mit Kindern prüfen. Grund: feste Zahlen werden mit jeder neuen Quest leichter; die höchsten Titel waren nach wenigen Wochen erreichbar.
+- **Vorschlag, offen:** eigene Titelleiter je Schuljahr (im neuen Jahr wieder Explorer, Titel des Vorjahres bleiben sichtbar, z. B. „Grade 3 · Legend“).
+- **Vorschlag, offen:** Zeile auf der Quest-Karte des Kindes mit dem höchsten je erreichten Stand: 🌱 „Growing – keep going!“ (gespielt, noch nicht sicher) · 🍃 „Secure since …“ (mindestens einmal M) · 🍎 „Extending since …“ (mindestens einmal E); nie gespielt: wie heute „New!“.
+- Offen: Regel „Name ohne Steigerung“; Stufennamen der Abzeichen (schlicht/Silber/Gold oder z. B. Seed → Sprout → Bloom).
 
 ## Grundsätze (schon gültig)
 
