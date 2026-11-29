@@ -91,14 +91,12 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 - **Titel folgen dem Schuljahr (Peter 28.11.):** Schwellen als Anteil aller Quests der Jahrgangsstufe in den Fächern, auch der noch nicht freigegebenen; Startwerte Investigator 10 %, Scientist 25 %, Professor 50 %, Legend 80 %; Breite (Fächer) und E wie heute; erreichte Titel bleiben. Prozentwerte im Test mit Kindern prüfen. Grund: feste Zahlen werden mit jeder neuen Quest leichter; die höchsten Titel waren nach wenigen Wochen erreichbar.
 - **Vorschlag, offen:** eigene Titelleiter je Schuljahr (im neuen Jahr wieder Explorer, Titel des Vorjahres bleiben sichtbar, z. B. „Grade 3 · Legend“).
 - **Vorschlag, offen:** Zeile auf der Quest-Karte des Kindes mit dem höchsten je erreichten Stand: 🌱 „Growing – keep going!“ (gespielt, noch nicht sicher) · 🍃 „Secure since …“ (mindestens einmal M) · 🍎 „Extending since …“ (mindestens einmal E); nie gespielt: wie heute „New!“.
-## v2 · später
-
-- BQ-1001 Datenaktualisierung: bei einem Fehlschlag automatisch bis zu dreimal bei den nächsten Starts erneut versuchen, erst danach die Leiste zeigen (Peter 29.11.: „kommt in den Backlog für v2“).
-
-## Paket 4 · offen
-
 - Offen: Regel „Name ohne Steigerung“; Stufennamen der Abzeichen (schlicht/Silber/Gold oder z. B. Seed → Sprout → Bloom).
 
 ## Grundsätze (schon gültig)
 
 Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel – siehe die jeweiligen Dokumente.
+
+## v2 · später
+
+- BQ-1001 Datenaktualisierung: bei einem Fehlschlag automatisch bis zu dreimal bei den nächsten Starts erneut versuchen, erst danach die Leiste zeigen (Peter 29.11.: „kommt in den Backlog für v2“).
