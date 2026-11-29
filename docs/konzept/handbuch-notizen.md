@@ -1,0 +1,62 @@
+# Notizen für das Anwenderhandbuch
+
+Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grundsatz 12). Das Handbuch ersetzt den Elternteil des Konzepttexts erst nach gemeinsamem Abgleich (Peter, 24.11.).
+
+
+Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
+
+## Fokus (Seite 2 / Verwalten)
+- Practise Today nimmt die meisten Aufgaben aus den Quests im Fokus.
+- Automatisch kommt eine Quest in den Fokus, wenn
+  - die Lehrkraft sie in den Areas of Development nennt, oder
+  - sie zu einem Learning goal aus einer Evaluation gehört (C oder RS), oder
+  - der Übungsstand in Big Quest Consolidating (C) oder Requires support (RS) ist.
+- Learning goals übt Big Quest nacheinander. Ein weiteres Thema mit C oder RS aus einer Evaluation kann deshalb warten (Beispiel: Time & Numbers, umrandet C, nicht im Fokus).
+- Ein umrandeter Ausgangspunkt aus der Evaluation ist selbst kein Fokusgrund.
+- Manuell: Eltern wählen selbst, für alle Fächer; Big Quest passt nichts mehr an.
+
+## Einstufung (Seite 1 Balken / Seite 2 Etikett)
+- Gefüllt = Übungsstand in Big Quest; umrandet = Ausgangspunkt aus der schulischen Evaluation, bis das Kind in dieser Quest mindestens sechs Fragen beantwortet hat.
+- Ab 6 eigenen Antworten stuft Big Quest selbst ein; es zählt die erste Antwort auf höchstens die letzten 20 Aufgaben.
+- C ab 50 %, M ab 80 % (mindestens 6 Aufgaben), E = M plus Challenge (mind. 4, davon 70 %).
+- Zweiter Versuch zählt nicht; Tipp vor der ersten Antwort = Grundlage-Aufgabe.
+
+## Learning goal
+- Verlauf: Evaluation → übt (vorher → jetzt) → sicher erreicht → gehalten (5 von 6 selbst richtig).
+
+## Entscheidung Peter 24.11.
+- Handbuch kann den Teil Elternbereich im Konzept „So funktioniert Big Quest“ ersetzen – erst nach gemeinsamem Abgleich beider Bereiche zum Schluss. Bis dahin bleibt der bestehende Konzepttext erhalten.
+
+## Practise Today (Verwalten) – Learning goals steuern
+- Learning goals entstehen nur aus Evaluations: letzte Einstufung eines Standards RS oder C, und eine Quest übt ihn. Automatisch, ohne Zutun der Eltern.
+- Immer nur eins wird extra geübt (bis zu 2 von 8 Aufgaben in Practise Today); Reihenfolge RS vor C, ältere zuerst.
+- „Dieses zuerst üben“: dieses wird ab sofort extra geübt, das bisherige kommt danach dran.
+- „Nicht mehr extra üben“: keine Zusatzaufgaben mehr; die Quest wird normal weiter geübt; kann über den Übungsstand (RS/C) trotzdem im Fokus sein.
+- „Wieder extra üben“: macht das rückgängig (heute in der App nur nach Abschluss durch Big Quest möglich – Änderung vorgeschlagen).
+- Bei manuellem Fokus übt Big Quest Learning goals nicht extra; Zustände bleiben gespeichert.
+- Schrittleiste auf der Karte: Evaluation → Übt → M erreicht → Gehalten (5 von 6 beim ersten Versuch richtig).
+
+## Grundsatz (Peter 28.11.)
+- Handbuch = Einblick für Eltern in Steuerung (Fokus, Learning goals, Einstufung), Belohnungskultur (Sterne, Titel, Abzeichen, Baum), Daten/Sicherheit und weitere Themen.
+- App bleibt kurz; jede Frage hat in der App eine kurze Antwort und im Handbuch die ausführliche.
+- Jede umgesetzte Funktion muss im Handbuch nachvollziehbar beschrieben sein.
+
+## Form (Peter 28.11.)
+- Hilfe in der App: kurz, knapp, Tipps; übersichtlich strukturierter Text; höchstens bei kniffligen Stellen ein kleiner Dialog/Bild.
+- Bildfolgen von Bildschirmen gehören ins Anwenderhandbuch (zusätzlicher Download), nicht in die App. Erste Bildfolge: Klickdummy-Brett „Handbuch · Gerät verbinden und anmelden“.
+- Belohnungen: Grafik „Belohnungen in Big Quest“ ist nach den Entscheidungen vom 28.11. als Entwurf für das Handbuch überarbeitet; Inhalt siehe unten.
+
+## Belohnungen (Peter 28.11.)
+Leitbild – muss so ins Handbuch:
+- ⭐ **Sterne:** „Diese Runde hat sich gelohnt.“ Für richtige Antworten dort, wo Üben etwas bringt.
+- 🏅 **Abzeichen:** „So lerne ich.“ Für Mut, Neugier und Ausdauer, auch wenn etwas nicht klappt.
+- 🌳 **Wissensbaum:** „Ich wachse.“ Ein Blatt für jede Quest, die das Kind sicher kann, im Schulstoff und bei Gewohnheiten (Me as a Learner, Events); Blüten für Entdeckungen.
+- 🧭 **Titel:** „Das kann ich.“ Leistung im Schulstoff, über mehrere Fächer; folgt dem Schuljahr.
+
+Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Umsetzung so beschreiben):
+- Hilfe ist willkommen: Für Sterne und Abzeichen zählt auch eine richtige Antwort im zweiten Versuch oder nach einem Tipp; für den Übungsstand nur die erste Antwort.
+- Sterne: 1 Stern je richtige Antwort bei Herausforderung, aktivem Learning goal, Neuland oder fälliger Wiederholung in Practise Today, und in Quests, die noch nie sicher waren; 0 bei normalen Aufgaben sicherer Quests und bei direkt gewählter Quest nach Rückfall; +1 Bonusstern einmalig für die erste richtige Lösung in einer Neuland-Quest. Mit mindestens 1 Stern: „Choose your treat“.
+- Sternenregen: ab 6 Sternen in einer Runde, der Bonusstern zählt mit; einmal beim ersten Anzeigen. Derselbe Konfetti-Effekt bei neuem Titel, Geburtstag und vollständiger Checkliste, jeweils mit eigenem Text.
+- Abzeichen (neue Namen geplant), Stufen schlicht 1 · Silber 5 · Gold 15: Brave Spark (Herausforderung angenommen, auch falsch, max. 1 pro Runde) · Problem Solver (Herausforderung richtig gelöst, max. 1 pro Runde – geplant) · Creative Cookie (Herausforderung in Number Combinations richtig, zählt nur hier – geplant) · Amazing Attitude (Glow nach Practise Today gewählt) · Unplugged Hero (Idee ohne Bildschirm, einmal am Tag nach der ersten Runde – geplant) · Curiosity Champion (erste Runde in neuer Quest beendet – geplant) · Mission Finisher (Übungsblatt vollständig) · Practice Pro (je 10 Übungstage; Silber 50, Gold 150 Tage).
+- Wissensbaum: Ast = erste sichere Quest in einem Bereich (Maths, Science, English, Deutsch, Library & Reading; Me as a Learner und Events geplant); Blatt = weitere sichere Quest; Frucht = Quest auf E; Blüte = erste richtige Lösung in neuer Quest; Überraschung bei jedem Blatt, jeder Frucht, Blüte. „Sicher“ = M oder E, auch aus einer übernommenen Evaluation. Gewachsenes bleibt.
+- Titel (geplant): Explorer · Investigator 10 % · Scientist 25 % mit 2 Fächern · Professor 50 % mit 4 Fächern, 2 auf E · Legend 80 % mit 5 Fächern, 5 auf E – jeweils Anteil aller Quests der Jahrgangsstufe in den Fächern, auch der noch nicht freigegebenen. Me as a Learner und Events zählen nicht für den Titel. Erreichte Titel bleiben; beim Antippen sieht das Kind, was zum nächsten Titel fehlt.
