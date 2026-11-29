@@ -8,6 +8,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | F-002 | Peter, 28.11.2026 | 0.152.9-beta | „Kind anlegen“ zeigt nur einen QR-Code, keinen Link – auf demselben Gerät wie dem der Eltern nicht nutzbar | Lösung B entschieden, nicht freigegeben |
 | F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | offen, nicht freigegeben |
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | offen, nicht freigegeben |
+| F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | entschieden: beheben, nicht freigegeben |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -44,3 +45,10 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 - **Folge:** Nach dem Löschen fehlt die Jahrgangsstufe; die Eltern wissen nicht, warum.
 - **Vorschlag:** Rückfrage und Hinweis nennen auch Schule und Klasse: „Name, Nachname, Geburtstag, Emoji sowie Schule und Klasse werden auf diesem Gerät gelöscht. Der Lernstand bleibt.“ (Klickdummy „Dialog Profil und Schule“). Alternative: Schule und Klasse nicht mitlöschen – Entscheidung Peter.
 - **Grenzen:** nur Text der Rückfrage bzw. Umfang des Löschens; Test, der den gelöschten Umfang prüft.
+
+## F-005 · Kalender-Erinnerung verlinkt die alte Adresse
+
+- **Fund (29.11.):** `calendarText` in `index.html` schreibt fest `https://pahlborn.github.io/bis-school-app/` in `DESCRIPTION` und `URL` der Kalenderdatei. Diese Adresse läuft mit dem Altstand v148; Tester der Testinstanz landen beim Tippen auf den Link in der alten App.
+- **Entscheidung (Peter, 29.11.):** beheben; die Kalender-Erinnerung bleibt sonst wie sie ist, Neuentwurf in v2 (Backlog).
+- **Vorschlag:** die Adresse verwenden, von der Big Quest gerade läuft (z. B. `location.origin` + Pfad), ohne Kennungen oder Codes im Link.
+- **Grenzen:** nur der Link; Test, der die Adresse in der erzeugten Datei prüft.
