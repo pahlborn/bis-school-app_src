@@ -9,7 +9,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | freigegeben (Peter 29.11.) |
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | erledigt durch Entscheidung: Knopf entfällt (Peter 29.11.), Umsetzung in Paket 3 |
 | F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | freigegeben (Peter 29.11.) |
-| F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | offen, Entscheidung Peter |
+| F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | Weg B entschieden (Peter 29.11.): mit 0.16x, auf 0.152 nichts ändern |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -64,3 +64,4 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
   - B: Zurückspielen als Ereignisse („task 6“) vorziehen, damit es auch im Testbau funktioniert.
   - C: so lassen.
 - **Grenzen:** keine Änderung an Sicherungsdateien; bestehende Tests bleiben grün.
+- **Entscheidung (Peter, 29.11.):** Weg B. „Wenn wir es in der Beta nicht umsetzen und testen, kommt es nie in die Prod-Version.“ Zurückspielen wird für den Testbau (Ereignisse) nachgerüstet, auf `main` mit 0.16x, zusammen mit Paket 3 Schritt 3 (⚙️ Einstellungen, Dialog „Sicherung und Zurückspielen“). Auf dem Pflegezweig 0.152 ändert sich nichts. Dabei prüfen: Sicherungsdateien, die Tester heute anlegen, lassen sich später zurückspielen.
