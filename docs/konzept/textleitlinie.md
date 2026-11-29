@@ -1,6 +1,6 @@
 # Leitlinie für alle Texte in Big Quest (Kinder und Eltern)
 
-Auftraggeber: Peter · Stand 23.11.2026 · **Arbeitsfassung:** wird während der Überarbeitung des Elternbereichs fortgeschrieben. Ergänzungen beschließt Peter.
+Auftraggeber: Peter · Stand 29.11.2026 · **Arbeitsfassung:** wird während der Überarbeitung des Elternbereichs fortgeschrieben. Ergänzungen beschließt Peter.
 
 ## Grundsatz
 
@@ -18,6 +18,8 @@ Big Quest hilft Kindern zu wachsen, zu gedeihen und erfolgreich zu werden. Jeder
 6. **Ausprobieren ist Lernen:** Nach einer falschen Antwort ermutigt der Text zum nächsten Versuch und gibt einen Hinweis („Fast! Schau noch einmal auf die Zehner.“), statt den Fehler zu betonen.
 7. **Kurz und klar:** ein Gedanke pro Satz; Erklärungen dort, wo sie gebraucht werden, nicht als Fließtext.
 8. **Unterstützen und anbieten (Peter, 28.11.):** Texte machen Angebote – „Sie können …“, „Hilfreich ist oft …“, „Probier doch …“. Was für die Sicherheit nötig ist (z. B. Passwort aufbewahren), sagen wir klar und freundlich.
+9. **Kindneutral (Peter, 28.11.):** Allgemeine Texte gelten für jedes Kind: „Ihr Kind“ (EN „your child“). Der Name des Kindes steht nur dort, wo die Daten eines bestimmten Kindes gezeigt werden. Keine Pronomen für das Kind (sie/er/ihr/sein, she/he/her/his) und keine Namen echter oder Test-Kinder. Dasselbe gilt für Lehrkräfte: „die Lehrkraft“ (EN „the teacher“), ohne Pronomen. Aufgaben und Geschichten mit erfundenen Figuren sind nicht betroffen.
+   „Don’t calculate for her.“ → „Don’t calculate for your child.“
 
 ## Geltungsbereich
 
