@@ -6,7 +6,8 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | --- | --- | --- | --- | --- |
 | F-001 | Peter, 28.11.2026 | 0.152.9-beta | Daumen 👍/👎 bei Witz, Pisolala, Word of the Day: keine sichtbare Rückmeldung, lässt sich mehrfach drücken | offen, nicht freigegeben |
 | F-002 | Peter, 28.11.2026 | 0.152.9-beta | „Kind anlegen“ zeigt nur einen QR-Code, keinen Link – auf demselben Gerät wie dem der Eltern nicht nutzbar | Lösung B entschieden, nicht freigegeben |
-| F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Englische Elterntexte mit Pronomen für Kind und Lehrkraft („her“, „she“) statt neutraler Formulierung | offen, nicht freigegeben |
+| F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | offen, nicht freigegeben |
+| F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | offen, nicht freigegeben |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -32,6 +33,14 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
   - `index.html` (Hilfe je Quest, Word Problems, englisch): „Don’t calculate for her.“
   - `index.html` (Hilfe je Quest, Anleitung schreiben, englisch): „let her say the steps …“
   - `index.html` (Persönliche Einstellungen, englisch): „A teacher sees the name and date of birth only with your grant – so she can tell children with the same first name apart.“
+  - `index.html` (Familie › Zweiten Elternteil einladen, deutsch): „Er sieht danach dieselben Kinder wie Sie.“ und „Dann wählt er ein eigenes Passwort.“ – setzt einen Mann voraus; neutral: „Die eingeladene Person sieht danach dieselben Kinder wie Sie.“, „Danach wählt die Person ein eigenes Passwort.“ (Klickdummy „Dialog Familie“).
 - **Nicht betroffen:** Aufgaben und Geschichten mit erfundenen Figuren (z. B. Nofretete, Ana, Mia in Aufgabentexten); deutsche Elterntexte (geprüft: „Ihr Kind“, keine Pronomen für das Kind gefunden).
 - **Vorschlag:** neutral umformulieren, z. B. „Don’t calculate for your child.“, „let your child say the steps …“, „… so the teacher can tell children with the same first name apart.“
 - **Grenzen:** nur Texte; keine Logik. Suche nach she/her im Quelltext von `index.html` und `src/module`; weitere Stellen in später geladenen Inhalten sind möglich.
+
+## F-004 · „Angaben löschen“ löscht mehr, als die Rückfrage sagt
+
+- **Fund (Abgleich, 29.11.):** ⚙️ › Für [Kind] › Profilangaben › „Angaben löschen“ fragt „Name, Nachname, Geburtstag und Emoji auf diesem Gerät löschen? Lerndaten bleiben.“, löscht aber zusätzlich `mySchool` (Jahrgangsstufe, Klasse, Schule) (`index.html`, `bindProfileAdmin`).
+- **Folge:** Nach dem Löschen fehlt die Jahrgangsstufe; die Eltern wissen nicht, warum.
+- **Vorschlag:** Rückfrage und Hinweis nennen auch Schule und Klasse: „Name, Nachname, Geburtstag, Emoji sowie Schule und Klasse werden auf diesem Gerät gelöscht. Der Lernstand bleibt.“ (Klickdummy „Dialog Profil und Schule“). Alternative: Schule und Klasse nicht mitlöschen – Entscheidung Peter.
+- **Grenzen:** nur Text der Rückfrage bzw. Umfang des Löschens; Test, der den gelöschten Umfang prüft.
