@@ -9,6 +9,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | offen, nicht freigegeben |
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | offen, nicht freigegeben |
 | F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | entschieden: beheben, nicht freigegeben |
+| F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | offen, Entscheidung Peter |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -52,3 +53,13 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 - **Entscheidung (Peter, 29.11.):** beheben; die Kalender-Erinnerung bleibt sonst wie sie ist, Neuentwurf in v2 (Backlog).
 - **Vorschlag:** die Adresse verwenden, von der Big Quest gerade läuft (z. B. `location.origin` + Pfad), ohne Kennungen oder Codes im Link.
 - **Grenzen:** nur der Link; Test, der die Adresse in der erzeugten Datei prüft.
+
+## F-006 · Testinstanz: Sicherung lässt sich nicht zurückspielen
+
+- **Fund (29.11.):** Der Testbau enthält das Modul `lesen` (`src/module/module.json`, `"bau": "test"`), damit ist `EV_LESEN` wahr. `readRestoreFile` bricht dann mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab (Kommentar im Code: ein Zurückspielen muss erst zu Ereignissen werden, „task 6“). Sichern funktioniert, Zurückspielen nicht.
+- **Folge:** Knopf „📂 Sicherung zurückspielen“ und Schritt 7 der Ersten Schritte („Eine Sicherung als Datei schützt den Lernstand …“) versprechen in der Beta mehr, als sie hält. Der Abgleich über die Konten mildert das Risiko eines Datenverlusts, ersetzt das Zurückspielen aber nicht.
+- **Mögliche Wege (Entscheidung Peter):**
+  - A: In der Beta „Sicherung zurückspielen“ ausblenden und unter Sicherung & Daten ehrlich sagen, dass Zurückspielen in dieser Fassung noch nicht geht.
+  - B: Zurückspielen als Ereignisse („task 6“) vorziehen, damit es auch im Testbau funktioniert.
+  - C: so lassen.
+- **Grenzen:** keine Änderung an Sicherungsdateien; bestehende Tests bleiben grün.
