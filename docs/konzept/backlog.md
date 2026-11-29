@@ -73,6 +73,36 @@ Stand Code: `main` (0.152.9-beta). „bleibt“ = gibt es heute und im Klickdumm
 
 Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-Kapitel (bis das Handbuch abgeglichen ist), Testdaten-Zeile mit „▶ Als Testkind spielen“, Abgleich-Zeile, Hinweise Datenumzug und Schuljahr-Frage, Administration (nur Admin). **Entfallen** – Learning-goal-Übersicht auf der Übersicht (steht unter Verwalten) und zweiter „Abmelden“-Knopf unten in ⚙️ (steht in der Kopfzeile).
 
+### Prüfung des Klickdummys (29.11., Version 162, gegen Backlog und Code `main` = `beta/0.152`)
+
+**A · Korrekturen nach bestehenden Entscheidungen (im Klickdummy zu beheben)**
+1. Übersicht zeigt drei Hinweisleisten gleichzeitig (Übungsblätter, Sicherung, Neu hier) – Widerspruch zu 3.18 (höchstens zwei, Rangfolge Neu hier › Sicherung › Übungsblätter).
+2. Hilfe, Erste Schritte 6: „geben Sie ihr Einblick“ – Pronomen für die Lehrkraft, Widerspruch zu Textleitlinie Regel 9.
+3. Evaluations, „Forces Investigation“ › Details: interner Satz („gleich aufgebaut wie bei Opinion Writing“) statt Inhalt.
+4. Verwalten, Learning goals: Schalter „ein/aus“ statt der entschiedenen Knöpfe und Zustände (3.12).
+5. ⚙️ Über Big Quest: „Daten exportieren und löschen“ fehlt, obwohl der Dialog Profil darauf verweist (im Code vorhanden, `aboutAppHTML`).
+6. Zuordnung Quest → Fach weicht vom Code ab (`SUBJECTS`): Bar Graphs & Worksheets gehört zu Science, nicht Maths; erfundene Quests (Living Things, Wortarten, Reading Detective) statt der echten (Lese-Studio, Roald Dahl Poetry). Folge: Verwalten zeigt Maths „6 von 11“, Übersicht und Fachansicht „5 Quests“; richtig wäre Maths 5 von 10.
+7. Übungsblätter heißen im deutschen Elternbereich „Sheet 3“; im Code `sheetName` „Blatt 3“.
+8. Übersicht, Titelzeile „noch 3 sichere Quests aus mindestens 2 Fächern“ folgt der alten Titelregel; neu gilt der Anteil der Quests der Jahrgangsstufe (Paket 4).
+9. Fachansicht unten: „Diese Einschätzung sehen nur Sie“ – mit Freigabe sieht auch eine Lehrkraft die Evaluations.
+10. Kleinigkeiten: Profilangaben in ⚙️ und im Dialog Profil unterschiedlich; Version 0.152.8 statt 0.152.9; „Weiteres Gerät verbinden“ ohne Ziel.
+
+**B · Uneinheitliche Begriffe (Entscheidung Peter)**
+11. „Benutzername“ (Hilfe, Bildfolge Anmeldung) und „Anmeldename“ (Familie, Freigabe) – auch im Code beides (11 bzw. 13 Stellen).
+12. „Neue Evaluation“ (Verwalten, Hilfe) und „Evaluation übernehmen“ (Evaluations, Dialog).
+13. Hilfe „Passwort vergessen?“ nennt nur Startcode und Admin; Code und Bildfolge haben den Wiederherstellungscode, Kinder bekommen ein neues Passwort über Familie › 🔑.
+
+**C · Fehlende Zustände und offene Themen (Entscheidung Peter)**
+14. Zustand ohne Evaluation (Hinweis 3.8b-2) nicht gezeigt.
+15. Rückfragen beim Umschalten des Fokus (3.8c) nicht gezeigt.
+16. Fokus auf Manuell (Learning goals „pausiert“) nicht gezeigt.
+17. Me as a Learner und Events fehlen in „Quests freigeben“ und „Quests manuell auswählen“ (Übersicht nennt sie unter „Weitere“).
+18. Ansicht der Lehrkraft mit Freigabe (nur lesend) nicht gezeigt.
+19. Kinderbereich nur mit Abzeichen und Kachel; Ausblick mit „Hatten wir schon“, Zeile auf der Quest-Karte, Titel je Schuljahr, neue Äste am Baum ohne Entwurf.
+20. Filter der Evaluations ohne „Library & Reading“; Hilfe ohne Frage zu „Quests freigeben“ und „Hatten wir schon“.
+
+**D · Repos:** `beta/0.152` und `main` haben im Code denselben Stand (81b5a96); die alte Produktivadresse (`pahlborn/bis-school-app`) läuft mit v148 (siehe F-005).
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
