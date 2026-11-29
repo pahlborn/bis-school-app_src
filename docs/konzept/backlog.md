@@ -34,6 +34,8 @@ Bereits festgehalten in `docs/konzept/leitbild.md` (Textdurchsicht) und im Backl
 | 3.15 | **Funktionen erhalten:** Vor dem Umbau eine Funktionsliste aller Knöpfe und Dialoge des Elternbereichs (heute → neu); nichts verschwindet ohne Peters Entscheidung; alle bestehenden Tests bleiben grün, keiner wird abgeschwächt. Vorschlag: Paket 3 in drei Schritten (Übersicht und Hilfe · Verwalten und Evaluations · ⚙️ Einstellungen), je Schritt kurze Prüfliste für Peters Test. Übergabe: was der Klickdummy festlegt · was bleibt wie in der App · Platzhalter (Daten, [Name], Emoji-Flaggen) nicht übernehmen. Funktionsliste siehe unten. | drei Schritte entschieden (Peter 29.11.); Auftrag erst nach „Auftrag schreiben“ |
 | 3.16 | **Dialoge zum Bearbeiten** noch zu entwerfen, in zeitlicher Reihenfolge: Gerät verbinden · Familie · Profil und Schule · Evaluation übernehmen · Quests manuell auswählen · Kalender-Erinnerung · Freigabe erteilen · Sicherung und Zurückspielen. | offen |
 | 3.17 | **Start auf Englisch** und englische Textdurchsicht (Backlog); Klickdummy auf Englisch, wenn fertig (Paket 5). | Backlog |
+| 3.18 | **Hinweisleisten auf der Übersicht (Peter 29.11.):** Datenumzug und Schuljahr-Frage erscheinen immer und zählen nicht mit; von „👋 Neu hier?“, Sicherungs-Tipp und Übungsblatt-Tipp höchstens zwei gleichzeitig, Rangfolge Neu hier › Sicherung › Übungsblätter; die dritte wartet. Schuljahr: fester Beginn 1. August (`schoolYearOf`), keine eigene Einstellung; stimmt die Stufe nicht, ändern Eltern oder Kind sie unter Schule und Klasse. | entschieden |
+| 3.19 | **Kapitel „🛠️ Meldungen und Lösungen“ in der Hilfe (Peter 29.11., Klickdummy Version 149):** jede Fehlermeldung bekommt eine feste Nummer „BQ-“ + 4 Ziffern, erste Ziffer = Bereich (1 Daten auf dem Gerät · 2 Anmelden, Konto, Gerät verbinden · 3 Abgleich · 4 Evaluation übernehmen · 5 Sicherung und Zurückspielen); Nummern werden nie neu vergeben. Meldeleiste mit Nummer, Knopf zur Lösung und „Mehr dazu ›“ zum Eintrag. Eintrag: Was ist passiert · Was bedeutet das für Ihr Kind · Was Sie tun können · „✉️ Per E-Mail melden“ (öffnet das Mailprogramm mit Nummer, Version, Gerät, Browser, Datum, freiem Feld; keine Daten des Kindes; Eltern sehen den Text vor dem Absenden). Eigene E-Mail-Adresse für Big Quest legt Peter später an (ggf. eigene Domain); keine private Adresse in der öffentlichen App. Erster Eintrag **BQ-1001** Datenaktualisierung (`migrNote`/`migrLine`): Leiste „⚠️ Datenaktualisierung konnte nicht vollständig durchgeführt werden. (BQ-1001) [Erneut versuchen] · Mehr dazu ›“ statt „Datenumzug nicht abgeschlossen“. **Für Atlas nach Paket 3:** alle Fehlermeldungen im Code sammeln, nummerieren und als Einträge beschreiben. | entschieden, Katalog nach Paket 3 |
 
 ### Funktionsliste Elternbereich: heute → Klickdummy (Abgleich 28.11., zu 3.15)
 
@@ -94,3 +96,7 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 ## Grundsätze (schon gültig)
 
 Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel – siehe die jeweiligen Dokumente.
+
+## v2 · später
+
+- BQ-1001 Datenaktualisierung: bei einem Fehlschlag automatisch bis zu dreimal bei den nächsten Starts erneut versuchen, erst danach die Leiste zeigen (Peter 29.11.: „kommt in den Backlog für v2“).
