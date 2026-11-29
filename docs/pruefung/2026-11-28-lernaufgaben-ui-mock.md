@@ -12,7 +12,7 @@ Die bestehende Auswahl, Mischung und Bewertung in Practise Today und auf Übungs
 
 Datei: [lernaufgaben-ui-agnostisch.html](../prototypen/lernaufgaben-ui-agnostisch.html).
 
-Die HTML-Datei ist als einzelne Datei zum Öffnen in einem Browser ausgelegt. Sie enthält ihre Darstellung und Bedienung selbst; es werden keine BQ-Dateien oder externen Ressourcen benötigt. Die Auswahl der Beispiele ist eine manuelle Navigation im Bedienlabor, keine neue Steuerung einer Übungsrunde. Eine DE/EN-Umschaltung ist vorhanden.
+Aktuell ergänzt V5 die vollständigen Bestandsbeispiele um quellenbezogene alternative Arbeitskarten (siehe unten). Die HTML-Datei ist als einzelne Datei zum Öffnen in einem Browser ausgelegt. Sie enthält ihre Darstellung und Bedienung selbst; es werden keine BQ-Dateien oder externen Ressourcen benötigt. Die Auswahl der Beispiele ist eine manuelle Navigation im Bedienlabor, keine neue Steuerung einer Übungsrunde. Eine DE/EN-Umschaltung ist vorhanden.
 
 Der Bereich „Bedienformen & Ideen“ enthält zehn Beispiele: Bruchbild auswählen, Zahl eingeben, Bruch auf dem Zahlenstrahl platzieren, Zahlen zuordnen, eine Bruchfläche aufbauen, Balken aus Tabellendaten erzeugen, eine eigene Skizze zeichnen, eine reale Messung erklären, eine Textantwort auswählen und eine Reihenfolge bilden. Bei Skizze und realer Messung wird ausdrücklich keine automatische Richtigbewertung vorgetäuscht. Der erste Stand mit acht Beispielen und seine Prüfungen bleiben unten als V1 dokumentiert; die aktuelle Fortschreibung mit Familien als V2.
 
@@ -206,6 +206,66 @@ Geprüft wurden dieselben finalen HTML-Bytes mit SHA-256 `a294794bc3494f5579b4d0
 Ein Prüfaufbau mit erneutem `page.setContent` im selben Dokument verursachte zunächst eine globale JavaScript-Neudeklaration; das ist kein Browser-Neuladen. Die Prüfung des erneuten Öffnens wurde deshalb mit einem tatsächlich neuen Dokument wiederholt. Frühere fehlgeschlagene Prüfharnisch-Annahmen werden nicht als bestandene Läufe gezählt. Es wurde dafür kein Produktcode oder Prüfwerkzeug im Repo geändert.
 
 **Grenzen:** Keine echte iPad-/Safari- oder Screenreader-Abnahme, kein physischer Ausdruck und kein Lernwirksamkeitsnachweis. Keine vollständige BQ-Testsuite, weil die Produkt-App unverändert bleibt. Keine neue Bibliothek, kein Hosting, kein produktiver Lernstand, kein neues Belohnungsmodell, kein Merge und keine Veröffentlichung.
+
+## Quellenbezogene Alternativen (V5, 29.11.2026)
+
+Peter beauftragt anschließend sinnvolle Alternativen aus Literatur und pädagogischen Quellen für das Bedienlabor. V5 ergänzt **56 kuratierte Profile aus 14 externen Quellen**, ausdrücklich zugeordnet zu **allen 177 Bestandsgruppen / 708 eingefrorenen Varianten und den zehn ursprünglichen Bedienideen**. Der eigenständige Prototyp verändert weiterhin weder Big Quest noch seine Aufgabensteuerung, Bewertungen, Version oder Veröffentlichungswege. Das Bestands-JSON ist gegenüber der integrierten V4-Basis `68bbc492d27fa0e7918fc0c9308931cc263595ed` inhaltlich identisch. Die Quelleninventur bleibt deshalb auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` bezogen; der aktuelle Main-Stand `f802b26` ist im Arbeitszweig integriert.
+
+### Didaktische Aussage und bewusste Grenzen
+
+Die Literatur begründet eine **Lernhandlung oder ein methodisches Prinzip**, nicht die Wirksamkeit dieser HTML-Oberfläche. Alle Arbeitskarten sind eigene, aus den Quellen abgeleitete Diskussionsentwürfe; keine kopierten Buchaufgaben, kein Oxford-Original und kein nachgewiesener Lernerfolg. Lehrpläne und normative Rahmen sind ausdrücklich keine Wirksamkeitsstudien. EEF-Poster werden als einseitige Zusammenfassungen bezeichnet; daraus wird keine Lektüre des jeweiligen vollständigen Berichts behauptet. Die Recherche und die tatsächliche Quellenöffnung erfolgten durch Atlas und den Rechercheworker Scout; die freigegebene Codex-Vertretung setzte die Karten um.
+
+Die Karten unterscheiden sichtbar **„Gleicher Lerngegenstand · anderer Weg“**, **„Ergänzt Anwendung oder Produktion“** und **„Bestehenden Wissenscheck beibehalten“**. Die 718 Zuordnungen verteilen sich auf 197 / 492 / 29 Fälle dieser drei Beziehungen. Eine selbst formulierte Meinung prüft mehr als das Erkennen eines Textbausteins; ein eigener Versuchsplan ersetzt nicht wortgleich den kurzen Begriffscheck. Bei Autoren-, Figuren-, Lied- oder Ereigniswissen bleiben eng passende Faktenchecks erhalten. Wo eine vorbereitete Quelle fehlt, wird sie nicht erfunden. Archivierte Reise- und Veranstaltungsvorgaben werden weder als heutige Regel noch als neue Sicherheitsanweisung ausgegeben.
+
+### Kuratierung und Nachvollziehbarkeit
+
+Die kleine [Redaktionsdatei](../prototypen/bedienlabor-alternativen.mjs) enthält Quellenregister, Profile und **explizite vollständige ID-Zuordnungen ohne Fach-/Quest-Auffangprofil**. Heterogene Banken werden zeilenweise unterschieden. Beispielsweise erhält `graphs:bank:COMPLETE_MC` einen Arbeitsvollständigkeitsweg statt eines Diagrammprofils; Reibungswärme, Luftwiderstand, Wiederholmessungen und faire Vergleiche bekommen verschiedene Handlungen. Bibliotheksordnung, Quellenauswahl, Quellenbeleg und das Finden einer Buchsprache sind getrennt. Pluralbildung ist keine Vorsilbenübung. Runde-, Nachbarhunderter- und Mittelpunktfragen verzweigen nach dem tatsächlich gefragten Fall; eine angegebene Mitte wird nicht erneut als unbekannt behandelt.
+
+Jede Karte zeigt die ausgewählte Originalfrage bzw. das ursprüngliche Ideenbeispiel, eine konkrete neue Handlung, sichtbares Denken, geeigneten Einsatz, Medienwahl samt Grund und Grenze sowie den weiterhin sinnvollen Teil des Originalformats. Der Quellenansatz ist kurz paraphrasiert; **direkter Link und genaue Abschnitts-/Seitenangabe** stehen sichtbar an der Karte. Antwortangebote sind am Bildschirm zunächst eingeklappt, unmarkiert und ausdrücklich als ursprüngliche Angebote ausgewiesen. Sie werden nicht als Begründungen ausgegeben. Ein Variantenwechsel ändert Ausgangspunkt und gegebenenfalls Profil oder Auftrag.
+
+Die zehn Ideen bleiben genau an ihre ursprünglichen Beispiele gebunden: insbesondere Zahlenliste und Formenhäufigkeiten sind im Ausgangspunkt vollständig genannt; das Faltlinien-Beispiel wird nicht als naturwissenschaftlicher Ablauf ausgegeben. Die reale Blattmessung setzt kein nicht vorhandenes Linealbild voraus.
+
+### Quellenbasis
+
+Abruf/Quellenprüfung jeweils 29.11.2026. Jede Quelle steht zusätzlich direkt in der Karte und im Export.
+
+| Quelle | Für die Ableitung verwendete Stelle / Grenze |
+|---|---|
+| [NCETM · Five Big Ideas](https://www.ncetm.org.uk/teaching-for-mastery/mastery-explained/five-big-ideas-in-teaching-for-mastery/) | Representation and Structure, Mathematical Thinking, Variation, Fluency; didaktischer Rahmen. |
+| [EEF · Improving Mathematics KS2/3](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/maths-ks-2-3/EEF-Improving-Mathematics-in-Key-Stages-2-and-3-2022-Update.pdf) | Gedruckte S. 10–15 für zielbezogene Darstellungen; Strategie-/Beispielvergleich S. 14–15, nicht S. 20–22. |
+| [DfE · Mathematics programme](https://www.gov.uk/government/publications/national-curriculum-in-england-mathematics-programmes-of-study/national-curriculum-in-england-mathematics-programmes-of-study) | Year 3/4 · Number, Measurement, Geometry, Statistics; Lehrplan, keine Interface-Evaluation. |
+| [NRICH · Always, Sometimes or Never?](https://nrich.maths.org/problems/always-sometimes-or-never) | Teacher resources / Key questions: passende Beispiele und Gegenbeispiele. |
+| [EEF · Primary Science](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/primary-science-ks1-ks2/Improving-primary-science-ks1-ks2-recommendations-summary_2023-11-28-111114_bvtw.pdf) | Einseitige Empfehlungsübersicht, Empfehlungen 2–4: Begründen, angeleitet untersuchen, passende Kontexte. |
+| [DfE · Science programme](https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study) | Lower KS2 · Working scientifically; Year 3 · Forces and magnets; Lehrplan. |
+| [IES/WWC · Effective Writers](https://ies.ed.gov/ncee/wwc/Docs/practiceguide/writing_pg_062612.pdf) | Recommendation 2, gedruckte S. 12–26/Table 3 S. 16; Recommendation 3, S. 27–32/Table 6 S. 29/Table 7 S. 31. Keine Validierung eines OREO-Interfaces. |
+| [EEF · Literacy KS2](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/literacy-ks2/EEF-KS2-lit-2nd-Recommendations-poster.pdf) | Einseitenposter 2021, Empfehlungen 1–5: Sprache, Lesen, Verstehen, Schreiben. Vollbericht hierfür nicht gelesen. |
+| [KMK · Deutsch Primarbereich](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-Primarbereich-Deutsch.pdf) | S. 15–16 Anleitungen/Adressaten/Überarbeiten; S. 21 Wortbausteine, Komposition, finites Verb. Gilt nicht als Regelquelle englischer Großschreibung. |
+| [AASL · Framework for Learners](https://standards.aasl.org/wp-content/uploads/2026/07/250918-AASL-framework-for-learners.pdf) | Zweite Auflage 2026, INQUIRE A.1/B.1, CURATE A.1–3/B.1–4, ENGAGE B.2–3; normativer Rahmen. |
+| [EEF · Metacognition](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/metacognition/metacognition-and-self-regulated-learning_guidance-report.v.2.4.0.pdf) | Zweite Auflage 2025, Empfehlung 2/PDF S. 6 und fachliche Einbettung PDF S. 38. Selbsteinschätzung beweist keine Beherrschung. |
+| [EEF · Collaborative learning](https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/collaborative-learning-approaches/) | Key findings / Applications / How secure: gemeinsame Ergebnisse und echte Beiträge; Evidenzsicherheit niedrig. |
+| [EEF/EIF · Social and Emotional Learning](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/primary-sel/EEF_SEL_Summary_of_recommendations_poster.pdf) | Einseitenposter 2019, Empfehlungen 1, 2 und 4: Kommunikation/Zuhören praktisch erproben. |
+| [DfE · Music programme](https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2) | KS2: spielen, singen, gestalten, aufmerksam zuhören, gemeinsam aufführen; keine schulischen Liedvorgaben. |
+
+### Bedienung, Medien und Sicherung
+
+„Arbeitskarte öffnen“ führt in einen getrennten Bereich. Originalfrage, eingegebene Antwort und bisherige Gruppenreview bleiben erhalten. Für die Alternative können eigene Texte, eine Bearbeitung auf Papier/mit Material, eine Einschätzung und eine Notiz festgehalten werden. Diese Daten gehören **zur konkreten Variante und ihrem Alternativprofil**; sie sind weder Kinderbewertung noch produktiver Lernstand. „Zur Besprechung bereitstellen“ bestätigt ausschließlich die Bereitschaft zur menschlichen Besprechung, niemals automatisch Richtigkeit von Zeichnung, Text, Musik oder realer Handlung.
+
+Text formulieren, vergleichen und überarbeiten ist direkt als digitale Notiz möglich. Wo eine der zehn vorhandenen Bedienideen passt, wird sie ausdrücklich als **anderes Beispiel eines Bedienprinzips** verlinkt. Die aktuelle Quellaufgabe wird nicht in diesen Editor übertragen. Papier dient insbesondere freier Einteilung, Konstruktion, sichtbaren Rechenwegen und Materialhandhabung. Reales Messen, Musik und Zusammenarbeit werden nicht durch einen Klick ersetzt. Kein komplexer neuer Editor wurde gebaut.
+
+Das leere Alternativenblatt enthält Kontext, Auftrag, Material/Grenze und Quellen, aber keine vorherigen Eingaben oder Reviewnotizen. Der Rückweg erhält die Daten. Ein eigener TXT-Export enthält alle 708 Varianten und zehn Ideen mit Beziehungen, Quellen, Medienangaben und Alternativnotizen. Er bleibt vom bestehenden Gruppen-/Bedienformenexport unterscheidbar. Erneutes Öffnen verliert die ausschließlich im Arbeitsspeicher gehaltenen Einträge. Die HTML-Datei bleibt autark und offline; nur ausdrücklich angeklickte Quellenlinks führen nach außen.
+
+### Lokale Prüfung und Befunde
+
+**Schlussstand HTML:** 1.473.850 Byte; SHA-256 **`cd8ae972cb9810b4332cc7b472216c9310f33444827e08639c49313ff6d3f17e`**.
+
+- `node docs/prototypen/bedienlabor-bestand-erzeugen.mjs`: 177 Bestands-IDs und alle 708 Varianten explizit gebunden, zehn Ideen, 56 tatsächlich verwendete Profile, 14 Quellen; keine unbekannten Profile/fehlenden DE-/EN-Felder/fehlenden Quellenstellen. Zweimalige Erzeugung identischer Bytes. Aktive Wörterliste ohne Treffer im HTML; `git diff --check` ohne Befund.
+- Eigene Chromium-Probe gegen den früheren V5-Funktionsstand `c5e0a053…`: **708 neue Kartenwechsel** mit passendem Profil, Auftrag und sichtbarer Quelle; **177 Papier-Hin-/Rückwege**, eigene Texte/Notizen/Einschätzungen erhalten, Originalantworten und Gruppenreviews unverändert. Alle 55 Bestandsprofile DE/EN; zehn ursprüngliche Ideen mit vollständigem Kontext geöffnet. **0 JavaScriptfehler und 0 automatische Netzwerkanfragen.**
+- Nach Schlusskorrekturen gezielt auf den genannten Schlussbytes: Prinziplink zum anderen Bedienbeispiel und zurück bis zur ursprünglichen Bestandsaufgabe samt Originaleingaben; getrennte Notizen zweier Varianten; Papier ohne frühere Texte/Notizen; Druck-CSS zeigt nur das Alternativenblatt; alle zehn Ideen auf EN; neues Dokument ohne gespeicherte Alternativdaten. Tatsächlicher TXT-Download: **1.238.404 Byte**, Sonderzeichen und Quellen enthalten. Wieder **0 JavaScriptfehler / 0 automatische Netzwerkanfragen**.
+- Uhrkontext bei 375 px nach Korrektur ohne Überlauf; helles Uhrblatt und dunkle Zeiger tatsächlich geprüft. Die lokale Darstellung definiert die von den Quellgrafiken benötigten Farb-/Schriftvariablen; kein Produktstylesheet wird geladen.
+
+Die unabhängige Atlas-Prüfung fand zwei echte Darstellungsprobleme: ein nicht umbrechender Commit und ein durch fehlende lokale Farbvariablen schwarzes Uhrblatt. Beide wurden im Prototyp korrigiert. Ein Timingproblem beim Prinziplink wurde ebenfalls behoben: nach dem Wechsel der ursprünglichen Ansicht wird deren Zusatzkarte nun synchron erzeugt, bevor die Rückkehraktion ergänzt wird. Die davor an dieser Stelle beendeten Funktionsproben waren **fehlgeschlagen bzw. abgebrochen**, kein bestandener Schlusslauf. Der gezielte Schlusslauf oben bestätigt den korrigierten Rückweg. Atlas dokumentiert seinen abschließenden unabhängigen Gesamtbefund zusätzlich.
+
+Die Grenzen aus V4 bleiben bestehen: identische HTML-Bytes über `page.setContent`, keine echte iPad-/Safari-/Screenreader-Abnahme, kein physischer Ausdruck, keine Lernwirksamkeitsprüfung. Die unveränderte BQ-Vollsuite wurde nicht erneut ausgeführt. Keine App-/Versions-/CI-/Hostingänderung, kein Merge und keine Veröffentlichung.
 
 ## Verantwortliche und nächster Schritt
 
