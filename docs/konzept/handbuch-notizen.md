@@ -13,7 +13,7 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
   - der Übungsstand in Big Quest Consolidating (C) oder Requires support (RS) ist.
 - Learning goals übt Big Quest nacheinander. Ein weiteres Thema mit C oder RS aus einer Evaluation kann deshalb warten (Beispiel: Time & Numbers, umrandet C, nicht im Fokus).
 - Ein umrandeter Ausgangspunkt aus der Evaluation ist selbst kein Fokusgrund.
-- Manuell: Eltern wählen selbst, für alle Fächer; Big Quest passt nichts mehr an.
+- Manuell: Eltern wählen die Fokusthemen selbst, für alle Fächer; ausführlich siehe „Fokus: Automatisch oder Manuell“.
 
 ## Einstufung (Seite 1 Balken / Seite 2 Etikett)
 - Gefüllt = Übungsstand in Big Quest; umrandet = Ausgangspunkt aus der schulischen Evaluation, bis das Kind in dieser Quest mindestens sechs Fragen beantwortet hat.
@@ -60,3 +60,11 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 - Abzeichen (neue Namen geplant), Stufen schlicht 1 · Silber 5 · Gold 15: Brave Spark (Herausforderung angenommen, auch falsch, max. 1 pro Runde) · Problem Solver (Herausforderung richtig gelöst, max. 1 pro Runde – geplant) · Creative Cookie (Herausforderung in Number Combinations richtig, zählt nur hier – geplant) · Amazing Attitude (Glow nach Practise Today gewählt) · Unplugged Hero (Idee ohne Bildschirm, einmal am Tag nach der ersten Runde – geplant) · Curiosity Champion (erste Runde in neuer Quest beendet – geplant) · Mission Finisher (Übungsblatt vollständig) · Practice Pro (je 10 Übungstage; Silber 50, Gold 150 Tage).
 - Wissensbaum: Ast = erste sichere Quest in einem Bereich (Maths, Science, English, Deutsch, Library & Reading; Me as a Learner und Events geplant); Blatt = weitere sichere Quest; Frucht = Quest auf E; Blüte = erste richtige Lösung in neuer Quest; Überraschung bei jedem Blatt, jeder Frucht, Blüte. „Sicher“ = M oder E, auch aus einer übernommenen Evaluation. Gewachsenes bleibt.
 - Titel (geplant): Explorer · Investigator 10 % · Scientist 25 % mit 2 Fächern · Professor 50 % mit 4 Fächern, 2 auf E · Legend 80 % mit 5 Fächern, 5 auf E – jeweils Anteil aller Quests der Jahrgangsstufe in den Fächern, auch der noch nicht freigegebenen. Me as a Learner und Events zählen nicht für den Titel. Erreichte Titel bleiben; beim Antippen sieht das Kind, was zum nächsten Titel fehlt.
+
+## Fokus: Automatisch oder Manuell (Peter 29.11.) – Langfassung für das Handbuch
+- **Automatisch** (Voreinstellung): Big Quest wählt die Fokusthemen selbst – aus den Areas of Development der Lehrkraft, dem aktiven Learning goal und den Quests mit Übungsstand Consolidating (C) oder Requires support (RS) – und passt sie nach jeder neuen Evaluation und mit dem Übungsstand an.
+- **Manuell:** Sie wählen die Fokusthemen selbst; die Einstellung gilt für alle Fächer. Big Quest passt die Auswahl nicht mehr an, auch nicht nach neuen Evaluations, und übt Learning goals nicht extra. Der Stand der Learning goals bleibt gespeichert und läuft weiter, wenn Sie zurück auf Automatisch stellen.
+- **In beiden Fällen** stellt Big Quest jede Runde Practise Today selbst zusammen: Aufwärmen, fällige Wiederholungen, ein Platz für eine neue Quest (Neuland), die Herausforderung und die passende Schwierigkeit. Es entfällt also nur die Auswahl der Fokusthemen und das Extra-Üben der Learning goals.
+- **Wechsel auf Manuell:** Big Quest übernimmt die bisherigen Fokusthemen als Startauswahl; Sie ändern sie unter Verwalten › „Quests manuell auswählen“.
+- **Wechsel zurück auf Automatisch:** Ihre eigene Auswahl wird verworfen; Big Quest wählt wieder selbst.
+- Beide Wechsel fragen vorher nach (Texte siehe Backlog 3.8c).
