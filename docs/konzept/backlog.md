@@ -90,8 +90,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 | 10 | Zweiter Versuch zählt für Sterne und Abzeichen | bleibt; im Handbuch erklären (für den Übungsstand zählt nur die erste Antwort) |
 
 - **Titel folgen dem Schuljahr (Peter 28.11.):** Schwellen als Anteil aller Quests der Jahrgangsstufe in den Fächern, auch der noch nicht freigegebenen; Startwerte Investigator 10 %, Scientist 25 %, Professor 50 %, Legend 80 %; Breite (Fächer) und E wie heute; erreichte Titel bleiben. Prozentwerte im Test mit Kindern prüfen. Grund: feste Zahlen werden mit jeder neuen Quest leichter; die höchsten Titel waren nach wenigen Wochen erreichbar.
-- **Vorschlag, offen:** eigene Titelleiter je Schuljahr (im neuen Jahr wieder Explorer, Titel des Vorjahres bleiben sichtbar, z. B. „Grade 3 · Legend“).
-- **Vorschlag, offen:** Zeile auf der Quest-Karte des Kindes mit dem höchsten je erreichten Stand: 🌱 „Growing – keep going!“ (gespielt, noch nicht sicher) · 🍃 „Secure since …“ (mindestens einmal M) · 🍎 „Extending since …“ (mindestens einmal E); nie gespielt: wie heute „New!“.
+- **Eigene Titelleiter je Schuljahr (Peter 29.11.):** mit der neuen Jahrgangsstufe beginnt das Kind wieder bei 🧭 Explorer; erreichte Titel früherer Jahre bleiben sichtbar (z. B. „🌟 Grade 3 · Legend“); der Wissensbaum wächst über alle Jahre weiter.
+- **Zeile auf der Quest-Karte des Kindes (Peter 29.11.):** höchster je erreichter Stand, Bilder wie am Wissensbaum, bleibt auch nach Rückfall: 🌱 „Growing – keep going!“ (gespielt, noch nicht sicher) · 🍃 „Secure since …“ (mindestens einmal M) · 🍎 „Extending since …“ (mindestens einmal E); nie gespielt: wie heute „New!“.
 - Offen: Regel „Name ohne Steigerung“; Stufennamen der Abzeichen (schlicht/Silber/Gold oder z. B. Seed → Sprout → Bloom).
 
 ## Grundsätze (schon gültig)
