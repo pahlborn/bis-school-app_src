@@ -9,7 +9,7 @@ Bereits festgehalten in `docs/konzept/leitbild.md` (Textdurchsicht) und im Backl
 - „Über Big Quest“: „Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter …“; Zeile „Aufgaben für: Grade 3“ (später freigegebene Stufen; Lizenzfrage zurückgestellt). Jahrgangsstufe des Kindes in den Persönlichen Einstellungen, Hinweis bei Stufe ohne Aufgaben dort.
 - Wichtiger Hinweis: alle sechs Sätze laut Leitbild.
 - Abzeichen umbenennen: Brave Spark, Problem Solver, Creative Cookie, Amazing Attitude, Unplugged Hero, Curiosity Champion, Mission Finisher, Practice Pro (vor der Umsetzung mit Kindern testen; Regel „Name ohne Steigerung“ offen).
-- Offen: Überschrift „Learner Profile Attributes“ in den Evaluations behalten oder umbenennen.
+- Überschrift „Learner Profile Attributes“ (Peter 29.11.): Toddle-Bezeichnungen bleiben (Textleitlinie Regel 4). Big Quest schreibt den Begriff nicht mehr fest in den Code (heute `index.html` `atl:`), sondern zeigt die Überschrift aus der übernommenen Evaluation als Zitat; fehlt sie, heißt der Block „Weitere Einschätzungen“. Eigene Texte von Big Quest nennen IB, PYP und Learner Profile nicht (siehe oben). Ob die Nennung als Zitat rechtlich unbedenklich ist, gehört in die rechtliche Prüfung.
 
 ## Paket 3 · Elternbereich neu (ersetzt A, D und E)
 
