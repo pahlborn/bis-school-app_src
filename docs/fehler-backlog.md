@@ -4,11 +4,11 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 
 | Nr. | gefunden | Version | Fehler | Stand |
 | --- | --- | --- | --- | --- |
-| F-001 | Peter, 28.11.2026 | 0.152.9-beta | Daumen 👍/👎 bei Witz, Pisolala, Word of the Day: keine sichtbare Rückmeldung, lässt sich mehrfach drücken | offen, nicht freigegeben |
-| F-002 | Peter, 28.11.2026 | 0.152.9-beta | „Kind anlegen“ zeigt nur einen QR-Code, keinen Link – auf demselben Gerät wie dem der Eltern nicht nutzbar | Lösung B entschieden, nicht freigegeben |
-| F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | offen, nicht freigegeben |
+| F-001 | Peter, 28.11.2026 | 0.152.9-beta | Daumen 👍/👎 bei Witz, Pisolala, Word of the Day: keine sichtbare Rückmeldung, lässt sich mehrfach drücken | freigegeben (Peter 29.11.) |
+| F-002 | Peter, 28.11.2026 | 0.152.9-beta | „Kind anlegen“ zeigt nur einen QR-Code, keinen Link – auf demselben Gerät wie dem der Eltern nicht nutzbar | Lösung B, freigegeben (Peter 29.11.) |
+| F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | freigegeben (Peter 29.11.) |
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | offen, nicht freigegeben |
-| F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | entschieden: beheben, nicht freigegeben |
+| F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | freigegeben (Peter 29.11.) |
 | F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | offen, Entscheidung Peter |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
