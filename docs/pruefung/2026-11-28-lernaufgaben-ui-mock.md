@@ -190,7 +190,20 @@ Umsetzung und eigene lokale Prüfung: freigegebene Codex-Vertretung `dev_bedienl
 - Gezielte Zahleneingabeansicht bei 320/390/768/1440 px ohne horizontalen Überlauf. Dies ist keine Behauptung, alle 708 Varianten auf jeder Bildschirmgröße visuell geprüft zu haben.
 - `git diff --check` ohne Befund. Nur eigenständige Prototypdateien und dieser Bericht geändert; keine App-, Versions-, Test- oder CI-Dateien.
 
-Die breite Antwortprüfung lief vor den abschließenden Änderungen an Studio-Bezeichnungen, Sprachsynchronisation, Papierwortlaut und Exportangaben; diese Änderungen wurden mit dem zweiten gezielten Lauf nachgeprüft. Antwortdaten und Vergleichslogik blieben dabei unverändert. Atlas prüft den gelieferten Stand zusätzlich unabhängig; dessen Ergebnis ist getrennt zu dokumentieren.
+Die breite Antwortprüfung lief vor den abschließenden Änderungen an Studio-Bezeichnungen, Sprachsynchronisation, Papierwortlaut und Exportangaben; diese Änderungen wurden mit dem zweiten gezielten Lauf nachgeprüft. Antwortdaten und Vergleichslogik blieben dabei unverändert.
+
+### Unabhängige Übernahmeprüfung durch Atlas
+
+Geprüft wurden dieselben finalen HTML-Bytes mit SHA-256 `a294794bc3494f5579b4d00096932df32da440dc2d8b56ef439f46a4cbbfbc0d`. Atlas hat die Lieferung `0322166e51398689aa316f314947f095cefd6b9e` als `363f6ad` in den bestehenden PR-Zweig übernommen; das ist kein Merge nach main.
+
+- Eigenständiger Quellenabgleich: 79 erwartete Generator-/Questkontexte, 30 endliche Bank-/Questkontexte samt Zeilenzahlen, 22 mathematische Grundlage-Indizes, 40 weitere Grundlage-Indizes und zehn Neuland-Gruppen mit je drei Zeilen vollständig im Datenbestand gefunden. Dabei wurde eine zunächst fehlende Versuchsplanungsfamilie erkannt und vor der Übergabe mit allen sechs Varianten ergänzt. Die Zahl 177 bezeichnet weiterhin die oben erklärte technische Gruppierung.
+- 177 eindeutige IDs, 708 unterstützte Aufgaben, gültige Antwortindizes/Reihenfolge-Permutationen und Quellzeilen, sieben Fächer, 25 Quests sowie drei Studios unabhängig kontrolliert. Aktive Wörterliste im eingebetteten Bestand ohne wörtlichen Treffer; 15 redaktionell angepasste Beispiele explizit markiert. Der Erzeuger lieferte auch nach Integration identische HTML-Bytes.
+- Alle 35 Fach-, Quest- und Statusfilter mit den tatsächlichen Bestandszahlen verglichen; Suche ohne Treffer und anschließende Rückkehr zu allen 177 Einträgen geprüft.
+- 531 Bildschirmansichten: erste Variante jeder der 177 Familien bei 375, 768 und 1440 px ohne horizontalen Seitenüberlauf. Eine vollständige Science-Ansicht wurde zusätzlich visuell gelesen. Dies ist keine visuelle Prüfung aller 708 Varianten.
+- Auswahl, Zahleneingabe und Reihenfolge unabhängig bedient: leere Antwort, vierstellige Zahl, ungültige Zahl und Zurücknehmen eines Ordnungsschritts geprüft. Für die drei Antwortarten blieben Antwort, Gruppenmarkierung und Sonderzeichen-Notiz bei DE/EN-Wechsel sowie Papier-Hin-/Rückweg exakt erhalten. Druck-CSS zeigt das leere Blatt ohne Antwortsteuerung oder Rückmeldung.
+- TXT-Download mit allen 177 IDs, Quellstand und eigener Sonderzeichen-Notiz geprüft; alle zehn ursprünglichen Medien-Hin-/Rückwege und Sprachsynchronisation zwischen beiden Ansichten bestanden. Ein neues Dokument startet ohne die vorherigen Markierungen/Notizen. Abschließender Offline-Lauf: **0 JavaScriptfehler, 0 automatische Netzwerkanfragen**.
+
+Ein Prüfaufbau mit erneutem `page.setContent` im selben Dokument verursachte zunächst eine globale JavaScript-Neudeklaration; das ist kein Browser-Neuladen. Die Prüfung des erneuten Öffnens wurde deshalb mit einem tatsächlich neuen Dokument wiederholt. Frühere fehlgeschlagene Prüfharnisch-Annahmen werden nicht als bestandene Läufe gezählt. Es wurde dafür kein Produktcode oder Prüfwerkzeug im Repo geändert.
 
 **Grenzen:** Keine echte iPad-/Safari- oder Screenreader-Abnahme, kein physischer Ausdruck und kein Lernwirksamkeitsnachweis. Keine vollständige BQ-Testsuite, weil die Produkt-App unverändert bleibt. Keine neue Bibliothek, kein Hosting, kein produktiver Lernstand, kein neues Belohnungsmodell, kein Merge und keine Veröffentlichung.
 
@@ -199,5 +212,7 @@ Die breite Antwortprüfung lief vor den abschließenden Änderungen an Studio-Be
 Umsetzung: tatsächliche freigegebene Codex-Entwicklungsvertretung `dev_agnostic_ui_mock_20261128`, zuerst eigener Produktzweig `mock/lernaufgaben-ui-dev-20261128`; für die Familienfortschreibung neuer Worktree/Zweig `bq-ui-familien-dev-20261128` / `mock/lernaufgaben-familien-dev-20261128` ab PR-Kopf `c076551eb60787d0d19dc6a1a33d5147736d4bee`, HTML-Lieferung `49fa7cf5235d860175d4b4210adcffe2356b2725`. Atlas führt im unveränderten PR-Zweig `mock/lernaufgaben-ui-20261128` zusammen und prüft Quellen und Bedienung selbst. Es wurde kein Claude-/Forge-Lauf behauptet.
 
 Medienwege V3: dieselbe tatsächliche Codex-Vertretung im neuen Worktree/Zweig `bq-ui-analog-dev-20261128` / `mock/lernaufgaben-analog-dev-20261128` ab `f3b3589236dc019b0a614dd0a26edc3304b2b778`, HTML-Lieferung `1fd66e22f76ce5744fbb8b9826ac89cf746cd796`. Atlas hat sie in denselben PR übernommen und wie oben beschrieben selbst geprüft.
+
+Bestandsmodus V4: tatsächliche Codex-Vertretung `dev_bedienlabor_familien_v4_20261129`, Produkt-Arbeitskopie `bq-ui-familien-dev-20261129` / Zweig `mock/bedienlabor-familien-v4-20261129` ab `75ad55d`, Lieferung `0322166e51398689aa316f314947f095cefd6b9e`. Atlas hat unabhängig geprüft und in denselben PR übernommen. Die saubere zusätzliche Arbeitskopie wurde nach Übernahme entfernt; keine weitere Quelle oder Archivkopie wurde angelegt. Der bestehende PR-Arbeitszweig bleibt für die Besprechung erhalten.
 
 Peter bespricht anschließend den Entwurf. Umfang und Freigabe einer späteren BQ-Integration werden getrennt festgelegt. Kein Main-Merge und keine App-Veröffentlichung aus diesem Auftrag.
