@@ -93,9 +93,9 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 13. Hilfe „Passwort vergessen?“ nennt nur Startcode und Admin; Code und Bildfolge haben den Wiederherstellungscode, Kinder bekommen ein neues Passwort über Familie › 🔑. **Entscheidung Peter 29.11.:** Kinder fragen die Eltern („Ask your grown-up for a new start code.“), Eltern nutzen den Wiederherstellungscode und wenden sich sonst an den Admin, künftig per E-Mail-Adresse für Big Quest. Hilfe-Antwort neu: „Tippen Sie auf der Anmeldeseite auf ‚Forgot your password?‘ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe BQ-2001 unter ‚Meldungen und Lösungen‘. Für Ihr Kind: ⚙️ › Familie › ‚🔑 Neues Passwort‘. Der Lernstand bleibt erhalten.“ Neuer Eintrag **BQ-2001 · Zugang verloren** (Code suchen, sonst Admin; „✉️ Per E-Mail melden“); dieselbe Zeile auf der Anmeldeseite unter „❓ Help“ (dort landet, wer nicht mehr hineinkommt). Bis zur eigenen Adresse: „Wenden Sie sich an den Admin“. **Für v1.0 offen:** fester Ablauf, wie der Admin prüft, dass eine Anfrage echt ist (Big Quest speichert keine E-Mail-Adressen der Eltern; z. B. Rückruf oder Bestätigung durch den zweiten Elternteil), und wie er einen neuen Zugang gibt; Atlas prüft, ob ein zweiter Elternteil ersatzweise helfen kann. Klickdummy Version 166.
 
 **C · Fehlende Zustände und offene Themen (Entscheidung Peter)**
-14. Zustand ohne Evaluation (Hinweis 3.8b-2) nicht gezeigt.
-15. Rückfragen beim Umschalten des Fokus (3.8c) nicht gezeigt.
-16. Fokus auf Manuell (Learning goals „pausiert“) nicht gezeigt.
+14. Zustand ohne Evaluation (Hinweis 3.8b-2) nicht gezeigt. – erledigt: Klickdummy Brett 14 „Aufgabensteuerung: weitere Zustände“ (Version 167, Peter 29.11.).
+15. Rückfragen beim Umschalten des Fokus (3.8c) nicht gezeigt. – erledigt: Klickdummy Brett 14 „Aufgabensteuerung: weitere Zustände“ (Version 167, Peter 29.11.).
+16. Fokus auf Manuell (Learning goals „pausiert“) nicht gezeigt. – erledigt: Klickdummy Brett 14 „Aufgabensteuerung: weitere Zustände“ (Version 167, Peter 29.11.).
 17. Me as a Learner und Events fehlen in „Quests freigeben“ und „Quests manuell auswählen“ (Übersicht nennt sie unter „Weitere“).
 18. Ansicht der Lehrkraft mit Freigabe (nur lesend) nicht gezeigt.
 19. Kinderbereich nur mit Abzeichen und Kachel; Ausblick mit „Hatten wir schon“, Zeile auf der Quest-Karte, Titel je Schuljahr, neue Äste am Baum ohne Entwurf.
