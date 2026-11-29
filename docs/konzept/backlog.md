@@ -96,7 +96,7 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 14. Zustand ohne Evaluation (Hinweis 3.8b-2) nicht gezeigt. – erledigt: Klickdummy Brett 14 „Aufgabensteuerung: weitere Zustände“ (Version 167, Peter 29.11.).
 15. Rückfragen beim Umschalten des Fokus (3.8c) nicht gezeigt. – erledigt: Klickdummy Brett 14 „Aufgabensteuerung: weitere Zustände“ (Version 167, Peter 29.11.).
 16. Fokus auf Manuell (Learning goals „pausiert“) nicht gezeigt. – erledigt: Klickdummy Brett 14 „Aufgabensteuerung: weitere Zustände“ (Version 167, Peter 29.11.).
-17. Me as a Learner und Events fehlen in „Quests freigeben“ und „Quests manuell auswählen“ (Übersicht nennt sie unter „Weitere“).
+17. Me as a Learner und Events fehlen in „Quests freigeben“ und „Quests manuell auswählen“ (Übersicht nennt sie unter „Weitere“). **Entscheidung Peter 29.11.:** In „Quests freigeben“ nicht aufgeführt, sie sind immer frei (Satz unter dem Block: „Me as a Learner und Events sind immer frei.“). In „Quests manuell auswählen“ als eigene Zeilen (Finish Every Task, Teamwork, Glows, Grows & School Life; Music & Stage Show). Klickdummy Version 168.
 18. Ansicht der Lehrkraft mit Freigabe (nur lesend) nicht gezeigt.
 19. Kinderbereich nur mit Abzeichen und Kachel; Ausblick mit „Hatten wir schon“, Zeile auf der Quest-Karte, Titel je Schuljahr, neue Äste am Baum ohne Entwurf.
 20. Filter der Evaluations ohne „Library & Reading“; Hilfe ohne Frage zu „Quests freigeben“ und „Hatten wir schon“.
