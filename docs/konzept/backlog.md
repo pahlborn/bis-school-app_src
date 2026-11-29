@@ -34,6 +34,8 @@ Bereits festgehalten in `docs/konzept/leitbild.md` (Textdurchsicht) und im Backl
 | 3.15 | **Funktionen erhalten:** Vor dem Umbau eine Funktionsliste aller Knöpfe und Dialoge des Elternbereichs (heute → neu); nichts verschwindet ohne Peters Entscheidung; alle bestehenden Tests bleiben grün, keiner wird abgeschwächt. Vorschlag: Paket 3 in drei Schritten (Übersicht und Hilfe · Verwalten und Evaluations · ⚙️ Einstellungen), je Schritt kurze Prüfliste für Peters Test. Übergabe: was der Klickdummy festlegt · was bleibt wie in der App · Platzhalter (Daten, [Name], Emoji-Flaggen) nicht übernehmen. Funktionsliste siehe unten. | drei Schritte entschieden (Peter 29.11.); Auftrag erst nach „Auftrag schreiben“ |
 | 3.16 | **Dialoge zum Bearbeiten** noch zu entwerfen, in zeitlicher Reihenfolge: Gerät verbinden · Familie · Profil und Schule · Evaluation übernehmen · Quests manuell auswählen · Kalender-Erinnerung · Freigabe erteilen · Sicherung und Zurückspielen. | offen |
 | 3.17 | **Start auf Englisch** und englische Textdurchsicht (Backlog); Klickdummy auf Englisch, wenn fertig (Paket 5). | Backlog |
+| 3.18 | **Hinweisleisten auf der Übersicht (Peter 29.11.):** Datenumzug und Schuljahr-Frage erscheinen immer und zählen nicht mit; von „👋 Neu hier?“, Sicherungs-Tipp und Übungsblatt-Tipp höchstens zwei gleichzeitig, Rangfolge Neu hier › Sicherung › Übungsblätter; die dritte wartet. Schuljahr: fester Beginn 1. August (`schoolYearOf`), keine eigene Einstellung; stimmt die Stufe nicht, ändern Eltern oder Kind sie unter Schule und Klasse. | entschieden |
+| 3.19 | **Kapitel „🛠️ Meldungen und Lösungen“ in der Hilfe (Peter 29.11., Klickdummy Version 149):** jede Fehlermeldung bekommt eine feste Nummer „BQ-“ + 4 Ziffern, erste Ziffer = Bereich (1 Daten auf dem Gerät · 2 Anmelden, Konto, Gerät verbinden · 3 Abgleich · 4 Evaluation übernehmen · 5 Sicherung und Zurückspielen); Nummern werden nie neu vergeben. Meldeleiste mit Nummer, Knopf zur Lösung und „Mehr dazu ›“ zum Eintrag. Eintrag: Was ist passiert · Was bedeutet das für Ihr Kind · Was Sie tun können · „✉️ Per E-Mail melden“ (öffnet das Mailprogramm mit Nummer, Version, Gerät, Browser, Datum, freiem Feld; keine Daten des Kindes; Eltern sehen den Text vor dem Absenden). Eigene E-Mail-Adresse für Big Quest legt Peter später an (ggf. eigene Domain); keine private Adresse in der öffentlichen App. Erster Eintrag **BQ-1001** Datenaktualisierung (`migrNote`/`migrLine`): Leiste „⚠️ Datenaktualisierung konnte nicht vollständig durchgeführt werden. (BQ-1001) [Erneut versuchen] · Mehr dazu ›“ statt „Datenumzug nicht abgeschlossen“. **Für Atlas nach Paket 3:** alle Fehlermeldungen im Code sammeln, nummerieren und als Einträge beschreiben. | entschieden, Katalog nach Paket 3 |
 
 ### Funktionsliste Elternbereich: heute → Klickdummy (Abgleich 28.11., zu 3.15)
 
@@ -89,6 +91,12 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 - **Titel folgen dem Schuljahr (Peter 28.11.):** Schwellen als Anteil aller Quests der Jahrgangsstufe in den Fächern, auch der noch nicht freigegebenen; Startwerte Investigator 10 %, Scientist 25 %, Professor 50 %, Legend 80 %; Breite (Fächer) und E wie heute; erreichte Titel bleiben. Prozentwerte im Test mit Kindern prüfen. Grund: feste Zahlen werden mit jeder neuen Quest leichter; die höchsten Titel waren nach wenigen Wochen erreichbar.
 - **Vorschlag, offen:** eigene Titelleiter je Schuljahr (im neuen Jahr wieder Explorer, Titel des Vorjahres bleiben sichtbar, z. B. „Grade 3 · Legend“).
 - **Vorschlag, offen:** Zeile auf der Quest-Karte des Kindes mit dem höchsten je erreichten Stand: 🌱 „Growing – keep going!“ (gespielt, noch nicht sicher) · 🍃 „Secure since …“ (mindestens einmal M) · 🍎 „Extending since …“ (mindestens einmal E); nie gespielt: wie heute „New!“.
+## v2 · später
+
+- BQ-1001 Datenaktualisierung: bei einem Fehlschlag automatisch bis zu dreimal bei den nächsten Starts erneut versuchen, erst danach die Leiste zeigen (Peter 29.11.: „kommt in den Backlog für v2“).
+
+## Paket 4 · offen
+
 - Offen: Regel „Name ohne Steigerung“; Stufennamen der Abzeichen (schlicht/Silber/Gold oder z. B. Seed → Sprout → Bloom).
 
 ## Grundsätze (schon gültig)
