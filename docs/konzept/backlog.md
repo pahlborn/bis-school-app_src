@@ -75,7 +75,7 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 ### Prüfung des Klickdummys (29.11., Version 162, gegen Backlog und Code `main` = `beta/0.152`)
 
-**A · Korrekturen nach bestehenden Entscheidungen (im Klickdummy zu beheben)**
+**A · Korrekturen nach bestehenden Entscheidungen** – alle zehn im Klickdummy behoben (Version 163, 29.11.). Dabei: die Spaltenüberschrift „Learning-goal-Übungen beimischen · eins zur Zeit“ unter Verwalten entfällt, weil die Knöpfe aus 3.12 die Schalter je Learning goal ersetzen; Fächerzuordnung wie im Code (Maths 5 von 10; Science mit Bar Graphs & Worksheets; Deutsch mit Lese-Studio; Library & Reading mit Roald Dahl Poetry).
 1. Übersicht zeigt drei Hinweisleisten gleichzeitig (Übungsblätter, Sicherung, Neu hier) – Widerspruch zu 3.18 (höchstens zwei, Rangfolge Neu hier › Sicherung › Übungsblätter).
 2. Hilfe, Erste Schritte 6: „geben Sie ihr Einblick“ – Pronomen für die Lehrkraft, Widerspruch zu Textleitlinie Regel 9.
 3. Evaluations, „Forces Investigation“ › Details: interner Satz („gleich aufgebaut wie bei Opinion Writing“) statt Inhalt.
