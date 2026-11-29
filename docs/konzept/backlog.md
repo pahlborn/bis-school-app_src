@@ -88,7 +88,7 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 10. Kleinigkeiten: Profilangaben in ⚙️ und im Dialog Profil unterschiedlich; Version 0.152.8 statt 0.152.9; „Weiteres Gerät verbinden“ ohne Ziel.
 
 **B · Uneinheitliche Begriffe (Entscheidung Peter)**
-11. „Benutzername“ (Hilfe, Bildfolge Anmeldung) und „Anmeldename“ (Familie, Freigabe) – auch im Code beides (11 bzw. 13 Stellen).
+11. „Benutzername“ (Hilfe, Bildfolge Anmeldung) und „Anmeldename“ (Familie, Freigabe) – auch im Code beides (11 bzw. 13 Stellen). **Entscheidung Peter 29.11.: überall „Benutzername“** (passt zu „User name“ auf der englischen Anmeldeseite); im Code alle Stellen mit „Anmeldename“ angleichen, Tests mit wörtlichen Texten mit. Klickdummy Version 164.
 12. „Neue Evaluation“ (Verwalten, Hilfe) und „Evaluation übernehmen“ (Evaluations, Dialog).
 13. Hilfe „Passwort vergessen?“ nennt nur Startcode und Admin; Code und Bildfolge haben den Wiederherstellungscode, Kinder bekommen ein neues Passwort über Familie › 🔑.
 
