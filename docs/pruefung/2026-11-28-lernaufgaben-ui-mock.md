@@ -6,7 +6,7 @@ Peter beauftragt am 28.11.2026 einen agnostischen UI-Mock in HTML. Anhand bedien
 
 Basis: Produkt-`main` [`81b5a96e0075f12890cda3638ce96ac542e9ebda`](https://github.com/pahlborn/bis-school-app_src/commit/81b5a96e0075f12890cda3638ce96ac542e9ebda). Die fünf vorgegebenen Auftrags-/Konzeptquellen wurden vor der Arbeit in ihrer Reihenfolge gelesen. Ergebnisse bleiben im Produkt-Repo; der Mock liegt als neue, unabhängige Entwurfsdatei unter `docs/prototypen/` und wird nicht in die App eingebunden.
 
-Die bestehende Auswahl, Mischung und Bewertung in Practise Today und auf Übungsblättern ist außerhalb dieses Entwurfs. Es gibt keine Schulzuordnung, keine echten Kinderbewertungen, Kontoanbindung oder Datenmigration. Die Beispiele sind erfunden. Aus einer Entscheidung für ein Bedienelement folgt noch keine Freigabe seiner Integration in Big Quest.
+Die bestehende Auswahl, Mischung und Bewertung in Practise Today und auf Übungsblättern ist außerhalb dieses Entwurfs. Es gibt keine Schulzuordnung, keine echten Kinderbewertungen, Kontoanbindung oder Datenmigration. Die zehn Beispiele im Bereich „Bedienformen & Ideen“ sind erfunden; V4 ergänzt davon getrennte, quellenbelegte Bestandsaufgaben. Aus einer Entscheidung für ein Bedienelement folgt noch keine Freigabe seiner Integration in Big Quest.
 
 ## Öffnen und besprechen
 
@@ -14,7 +14,7 @@ Datei: [lernaufgaben-ui-agnostisch.html](../prototypen/lernaufgaben-ui-agnostisc
 
 Die HTML-Datei ist als einzelne Datei zum Öffnen in einem Browser ausgelegt. Sie enthält ihre Darstellung und Bedienung selbst; es werden keine BQ-Dateien oder externen Ressourcen benötigt. Die Auswahl der Beispiele ist eine manuelle Navigation im Bedienlabor, keine neue Steuerung einer Übungsrunde. Eine DE/EN-Umschaltung ist vorhanden.
 
-Der aktuelle Stand enthält zehn Beispiele: Bruchbild auswählen, Zahl eingeben, Bruch auf dem Zahlenstrahl platzieren, Zahlen zuordnen, eine Bruchfläche aufbauen, Balken aus Tabellendaten erzeugen, eine eigene Skizze zeichnen, eine reale Messung erklären, eine Textantwort auswählen und eine Reihenfolge bilden. Bei Skizze und realer Messung wird ausdrücklich keine automatische Richtigbewertung vorgetäuscht. Der erste Stand mit acht Beispielen und seine Prüfungen bleiben unten als V1 dokumentiert; die aktuelle Fortschreibung mit Familien als V2.
+Der Bereich „Bedienformen & Ideen“ enthält zehn Beispiele: Bruchbild auswählen, Zahl eingeben, Bruch auf dem Zahlenstrahl platzieren, Zahlen zuordnen, eine Bruchfläche aufbauen, Balken aus Tabellendaten erzeugen, eine eigene Skizze zeichnen, eine reale Messung erklären, eine Textantwort auswählen und eine Reihenfolge bilden. Bei Skizze und realer Messung wird ausdrücklich keine automatische Richtigbewertung vorgetäuscht. Der erste Stand mit acht Beispielen und seine Prüfungen bleiben unten als V1 dokumentiert; die aktuelle Fortschreibung mit Familien als V2.
 
 Für die Besprechung ist pro Beispiel zu entscheiden:
 
@@ -25,7 +25,7 @@ Für die Besprechung ist pro Beispiel zu entscheiden:
 
 In der getrennten Prüfansicht stehen je Typ Einsatzbedingungen, Bedienwege, Bewertungsgrenzen, die Entsprechung auf Papier und eine offene Entwurfsentscheidung. Unter „Passende Aufgabenfamilien (Beispiele)“ sind je drei bis vier Familien mit Status und gegebenenfalls Codebelegen aufgeführt. Pro Beispiel kann Peter „Geeignet“, „Weiter prüfen“ oder „Nicht nutzen“ markieren und eine Notiz ergänzen. „Entscheidungen herunterladen“ erzeugt eine Textdatei mit allen zehn Typen, Familien, Statusangaben und den eigenen Markierungen/Notizen.
 
-Die aktuelle V3 ergänzt „Welcher Lernweg passt?“ mit einer begründeten Empfehlung sowie Bedingungen für digitale Bearbeitung, Papier oder reale Handlung. Direkt bei jeder Aufgabe führt „Zum Übungsblatt“ zur passenden Vorlage. „Zur Bildschirmaufgabe“ führt mit erhaltenen Eingaben zurück. Medienempfehlung und Gründe stehen ebenfalls im TXT-Export.
+V3 ergänzt „Welcher Lernweg passt?“ mit einer begründeten Empfehlung sowie Bedingungen für digitale Bearbeitung, Papier oder reale Handlung. Direkt bei jeder Aufgabe führt „Zum Übungsblatt“ zur passenden Vorlage. „Zur Bildschirmaufgabe“ führt mit erhaltenen Eingaben zurück. Medienempfehlung und Gründe stehen ebenfalls im TXT-Export.
 
 Markierungen und Notizen sind Vorschläge für die gemeinsame Entscheidung, keine Schulbewertungen. Sie bleiben ausschließlich im Arbeitsspeicher des geöffneten Dokuments. Sprachwechsel und „Aufgabe neu starten“ erhalten die Einschätzung und Notiz; „Alles zurücksetzen“ oder erneutes Öffnen verlieren sie. Für die Aufbewahrung dient der ausdrückliche Download. „Papieransicht“ und „Drucken“ zeigen das ausgewählte Beispiel mit leerer Arbeitsfläche, ohne vorherige Antworten oder Prüfansicht.
 
@@ -130,6 +130,69 @@ Atlas hat die zehn Medienempfehlungen und Begründungen vollständig gelesen und
 - 100 Bildschirmansichten aus zehn Typen × DE/EN × 320/375/768/1024/1440 px geprüft. **0 JavaScriptfehler und 0 automatische Netzwerkanfragen** bei deaktiviertem Netzwerk. Die Wörterliste hat im HTML keinen wörtlichen Treffer.
 
 Die Prüfgrenzen bleiben dieselben: identische HTML-Bytes über `page.setContent` wegen administrativ gesperrter Datei-Navigation; keine echte iPad-/Safari-/Screenreader-Abnahme, keine physischen Ausdrucke und kein Lernwirksamkeitsnachweis. BQ-Code, BQ-Testsuite, Version, Speicherung und Veröffentlichungswege wurden nicht geändert. Frühere V1-/V2-Prüfungen bleiben getrennt dokumentiert.
+
+## Vollständiger Bestandsmodus (V4, 29.11.2026)
+
+Peters Auftrag „vervollständigen und die bestehenden Familien kennzeichnen“ ergänzt eine zweite, getrennte Ansicht **„Alle Bestandsfamilien“**. Die bisherigen zehn Bedienformen, 36 beispielhaften Zuordnungen und ihre Medienbegründungen bleiben erhalten. Vorschläge und produktive Aufgaben werden nicht zu einer neuen Questliste vermischt. Big Quest selbst bleibt unverändert.
+
+### Definition und Quelle der Inventur
+
+**177 technische Familieneinträge, 708 gezielt wählbare Beispiele, alle 25 fachlichen Quests in sieben Fächern; drei Studios separat.** Diese Zahl ist kein offizieller pädagogischer Familienkatalog: Ein Eintrag bezeichnet einen vorhandenen Generator, eine endliche Bankgruppe oder einen ausdrücklich nummerierten Grundlage-Index. Mehrere Lernhandlungen können innerhalb einer Bankgruppe liegen; deshalb ist jede eingefrorene Bankzeile einzeln auswählbar. Zufallszahlen, abweichende Antwortanordnungen und einzelne Übungsrunden zählen nicht als neue Familien. Die Einschätzung und Notiz gelten ausdrücklich für die ganze Familiengruppe, nicht für eine einzelne Variante.
+
+Maßgeblicher Produktstand: [`main@b738edb93371f70ea4d9bda86b20c0a4a1b50f48`](https://github.com/pahlborn/bis-school-app_src/commit/b738edb93371f70ea4d9bda86b20c0a4a1b50f48). Die relevanten Produktdateien sind gegenüber `81b5a96` unverändert. Die prototypische V4 baut auf V3 samt diesem Main-Stand auf. Eine Aussage über die Freischaltung bei einem konkreten Kind folgt daraus nicht.
+
+Der neue [Offline-Erzeuger](../prototypen/bedienlabor-bestand-erzeugen.mjs) enthält das vollständige, explizite Quellenmanifest. Er gleicht vor der Extraktion `index.html` sowie Zahlen-, Rundungs-, Sprachfragen-, Aufgabenbanken-, Textfragen-, Grundlage- und Neuland-Grundlage-Modul bytegenau mit dem genannten Commit ab. Jeder Eintrag trägt eine stabile ID und Quellpfad, Zeile, Symbol und gegebenenfalls Grundlage-Index; die Oberfläche verlinkt diese Quelle am gewählten Beispiel. Das eingebettete JSON (`#stock-data`) macht Umfang, Methode, Varianten und Zuordnung prüfbar.
+
+Die Vollständigkeit wurde **statisch** gegen `WORLDS`, `SUBJECTS`, die direkten Quest-Builder, ihre Funktions-/Bankaufrufe und die Grundlage-Pfade abgeglichen. Sie beruht nicht darauf, oft genug eine zufällige Runde zu erzeugen. `numbersBaseQ` (6), `combosBaseQ` (5), `wordprobBaseQ` (4), `unitsBaseQ` (4), `graphsBaseQ` (3) sind ausdrücklich indexiert. `GRUNDLAGE` enthält fünf Bereiche mit je acht Indizes. `NEULAND_GRUNDLAGE` enthält zehn Bereiche mit je drei Zeilen; diese Einstiege werden auch dann erfasst, wenn sie nur im Heute-Pfad auftauchen. Variablen/Kontrollen sind mit allen sechs `VARCTRL`-Zeilen enthalten. Die gemeinsame Vollständigkeitsbank wird in Graphs und Finish als jeweils eigener Questkontext ausgewiesen.
+
+Hilfsdatenfunktionen (z. B. Tabellenwerte), Mischungen und Heute sind keine zusätzlichen fachlichen Familien. Hilfebrücken verwenden verwandte Aufgabenhandlungen und werden nicht wegen ihrer Hilferolle doppelt gezählt; ausgearbeitete Beispiele sind Hilfen. Offene Studios (Lese-Studio, Arbeitscheckliste, Bühnenprobe) stehen mit Quellbeleg separat und werden nicht als automatisch bewertete Fragen ausgegeben. Tägliche Inhalte außerhalb dieses fachlichen Quest-Fragenkatalogs werden dadurch nicht in neue Fragefamilien umgedeutet.
+
+| Fach laut Quelle | Familieneinträge | Beispiele |
+|---|---:|---:|
+| Maths | 79 | 279 |
+| Science | 31 | 120 |
+| English | 31 | 159 |
+| Deutsch | 12 | 35 |
+| Library & Reading | 12 | 40 |
+| Me as a Learner | 8 | 40 |
+| Events | 4 | 35 |
+| **Gesamt** | **177** | **708** |
+
+154 Einträge sind regulärer Bestand, 21 gehören zu den fünf Vorschauquests, zwei zum Archiv `trip`. Die Kennzeichnung lautet „In Big Quest vorhanden“, „Vorhanden · Vorschau/Freigabe nötig“ bzw. „Vorhanden · Archiv“. Neue Bedienideen stehen weiterhin im getrennten ursprünglichen Entwurfsbereich.
+
+| Extraktionsmethode | Einträge | Beispiele |
+|---|---:|---:|
+| Zufallsgenerator, repräsentative Beispiele mit festem Startwert | 66 | 259 |
+| Funktionsaufruf mit gezielt ausgewählten endlichen Quellzeilen | 15 | 140 |
+| Endliche Auswahlbanken | 20 | 179 |
+| Endliche Reihenfolgensätze | 4 | 16 |
+| Ausdrückliche mathematische Grundlage-Indizes | 22 | 44 |
+| Weitere Grundlage-Indizes | 40 | 40 |
+| Neuland-Grundlagegruppen | 10 | 30 |
+
+Die endlichen Banken und Reihenfolgensätze werden zeilenweise übernommen. Generatoren liefern repräsentative Beispiele, nicht jede mögliche Zahl oder zufällige Antwortanordnung. Bei Funktionen mit gefilterten Eingabepools werden die tatsächlich zulässigen Quellzeilen verwendet; identische resultierende Aufgaben erscheinen einmal. Die Extraktion nutzt die bestehende isolierte App-Sandbox nur zur Entwicklungszeit. Im fertigen HTML befinden sich eingefrorene Daten und kleine eigenständige Renderer, keine laufende BQ-App, Kontoanbindung oder Speicheranbindung.
+
+### Texte, Bedienung und Papier
+
+Die Laborbedienung ist DE/EN, vorhandene Aufgaben behalten ihre Quellsprache. **15 Beispiele sind ausdrücklich als redaktionell angepasst markiert.** Geschützte Aufgaben-/Produktionstitel wurden durch neutrale Bezeichnungen ersetzt; eine institutionsbezogene Akronymfrage wurde im selben Themenbereich als neutrale Lernfähigkeiten-Frage formuliert. Antwortposition und Antwortstruktur bleiben erhalten; diese Beispiele sind keine Behauptung wortgetreuer Quellwiedergabe. Die ursprüngliche Quelle bleibt verlinkt. Keine Familie wurde wegen eines geschützten Begriffs ausgelassen. Der Erzeuger prüft alle Daten und das fertige HTML gegen die aktive Wörterliste; institutionsbezogene Kürzel werden zusätzlich geprüft. Es wurde kein neuer Produktfilter eingebaut.
+
+Filter nach Fach, Quest, Bestandsstatus und Suche sowie eine Familien- und Variantenauswahl wechseln tatsächlich die Aufgabe. Auswahl, Zahleneingabe bis vier Ziffern und Reihenfolge lassen sich prüfen, korrigieren und neu beginnen. Diagramme, Tabellen, Uhren und weitere Quellbilder werden angezeigt. Die freie Skizze und reale Messung der ursprünglichen Ansicht behalten ihre menschliche Besprechung ohne automatische Richtigbehauptung.
+
+Jeder Bestandseintrag hat einen begründeten Papierweg: Das vorgegebene Antwortformat kann digital verglichen werden; eigener Rechenweg, Skizze, Begründung und reales Handeln bekommen auf Papier Raum. Diese allgemeine Grenze ersetzt keine zusätzliche individuelle Medienempfehlung für jede Bankzeile. Das Übungsblatt zeigt die konkrete Aufgabe, ihre Grafik und leere Antwortmöglichkeiten; Bildschirm-„Tap“-Anweisungen werden für Papier angepasst. Zurück bleiben Antwort, Markierung und Notiz erhalten. Der Export enthält alle Familiengruppen, Quellen, Medienbegründungen, Status, redaktionell angepasste Variantennummern und eigene Einschätzungen. Alles bleibt bis zum ausdrücklichen Download nur im offenen Fenster; erneutes Öffnen startet ohne Eingaben.
+
+### Tatsächlich ausgeführte lokale Prüfungen
+
+Umsetzung und eigene lokale Prüfung: freigegebene Codex-Vertretung `dev_bedienlabor_familien_v4_20261129`. Keine Claude-/Forge-Ausführung behauptet. Geprüfte HTML-Bytes nach gezielten Schlusskorrekturen: **1.021.904 Byte**, SHA-256 **`a294794bc3494f5579b4d00096932df32da440dc2d8b56ef439f46a4cbbfbc0d`**.
+
+- `node docs/prototypen/bedienlabor-bestand-erzeugen.mjs` zweimal: 177/708, identischer SHA-256; Quelle, Questabdeckung, eindeutige IDs, unterstützte Antwortarten und geschützte Wörter werden dabei geprüft.
+- Eigener Chromium-Lauf mit vorhandenem Playwright, offline und identischen HTML-Bytes über `page.setContent`: **alle 708 Varianten jeweils leer, falsch und richtig** durchlaufen; keine unberechtigte Richtigmeldung, Korrektur zur richtigen Antwort möglich. **177 Papier-Hin-/Rückwege** mit erhaltener Antwort und Reviewnotiz bestanden. **0 JavaScriptfehler, 0 automatische Netzwerkanfragen**.
+- Nach kleinen Schlusskorrekturen gezielt erneut geprüft: Synchronisation DE/EN zwischen beiden Bereichen; analoge Reihenfolgeanweisung; Druck-CSS zeigt nur das leere Blatt; Export mit Sonderzeichen und Gruppenbezug; Notiz beim Sprachwechsel; vierstellige Zahl akzeptiert, ungültige Zahl abgewiesen; neues Dokument ohne gespeicherte Reviews. Wieder **0 JavaScriptfehler und 0 automatische Netzwerkanfragen**.
+- Gezielte Zahleneingabeansicht bei 320/390/768/1440 px ohne horizontalen Überlauf. Dies ist keine Behauptung, alle 708 Varianten auf jeder Bildschirmgröße visuell geprüft zu haben.
+- `git diff --check` ohne Befund. Nur eigenständige Prototypdateien und dieser Bericht geändert; keine App-, Versions-, Test- oder CI-Dateien.
+
+Die breite Antwortprüfung lief vor den abschließenden Änderungen an Studio-Bezeichnungen, Sprachsynchronisation, Papierwortlaut und Exportangaben; diese Änderungen wurden mit dem zweiten gezielten Lauf nachgeprüft. Antwortdaten und Vergleichslogik blieben dabei unverändert. Atlas prüft den gelieferten Stand zusätzlich unabhängig; dessen Ergebnis ist getrennt zu dokumentieren.
+
+**Grenzen:** Keine echte iPad-/Safari- oder Screenreader-Abnahme, kein physischer Ausdruck und kein Lernwirksamkeitsnachweis. Keine vollständige BQ-Testsuite, weil die Produkt-App unverändert bleibt. Keine neue Bibliothek, kein Hosting, kein produktiver Lernstand, kein neues Belohnungsmodell, kein Merge und keine Veröffentlichung.
 
 ## Verantwortliche und nächster Schritt
 
