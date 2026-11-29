@@ -68,3 +68,6 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 - **Wechsel auf Manuell:** Big Quest übernimmt die bisherigen Fokusthemen als Startauswahl; Sie ändern sie unter Verwalten › „Quests manuell auswählen“.
 - **Wechsel zurück auf Automatisch:** Ihre eigene Auswahl wird verworfen; Big Quest wählt wieder selbst.
 - Beide Wechsel fragen vorher nach (Texte siehe Backlog 3.8c).
+
+## Namensänderung (Peter 29.11.)
+- „Practise Today“ heißt künftig „Practice your skills“ (Kachel: „Practice your skills – jump in, [Name]!“ · „8 questions picked just for you“). In allen Handbuchtexten den neuen Namen verwenden; ältere Notizen oben nennen noch den alten.
