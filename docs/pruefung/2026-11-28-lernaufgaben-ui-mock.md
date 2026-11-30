@@ -1,6 +1,25 @@
 # Lernlabor · aktueller Stand und Prüfnachweise
 
-## Aktuell: V9 · Auswahl erklären und Grade-3-Abdeckung abgrenzen
+## Aktuell: V10 · Einschätzungen eindeutig Bedienweg A oder B zuordnen
+
+**Zweckfrage:** Peters Rückfrage „welche Variante ist gemeint (Bedienwege)?“ zeigt die fehlende Zuordnung der gemeinsamen Einschätzung. V10 behebt genau diese Unklarheit im unabhängigen Lernlabor; die frühere Antwort hatte die Änderung nur beschrieben, nicht ausgeführt.
+
+Bei allen sieben Vergleichen stehen **direkt bei A und bei B jeweils eine eigene Einschätzung und eine eigene Notiz**. Getrennte Radiogruppen erlauben beispielsweise „A geeignet, B anderen Weg bevorzugen“. Die bisherige gemeinsame Einschätzung unter beiden Wegen entfällt. Gemeinsame Beobachtungen und Notizen bleiben ausdrücklich als solche beschriftet. Der Export nennt für beide Wege die konkrete Bedienbezeichnung, Einschätzung und Notiz einzeln. Bedienmodell-Reset löscht keine persönliche Einschätzung.
+
+| Nachweis V10 | Ergebnis / Grenze |
+|---|---|
+| Ausgangsstand / Ausführender | `02ffe72b3d9ae7f260fae9440a0c61f8ab76cfec`, bestehender Draft PR #252. Tatsächlicher Bearbeiter und Prüfer Atlas/Codex `/root`, keine neue Delegation oder unabhängige Prüfung behauptet. |
+| Auslieferungs-HTML | SHA256 `8516ca0be85ca58f2490c35b8d3bc48a7c32b9854024cb9f606cba5025c0b502`, **3.560.635 Byte**. |
+| Normale Bedienung und Gegenfall | Alle sieben Vergleiche mit A=geeignet und B=anderen Weg bevorzugen bedient; unterschiedliche Notizen samt Sonderzeichen eingegeben. Beide Werte bleiben gleichzeitig erhalten. Keine gemeinsame Radiogruppe in den Vergleichsbeispielen; weiterhin zwei getrennte Felder direkt in den jeweiligen A/B-Panels. |
+| Zustand / Export / Papier | Beide Einschätzungen und Notizen nach A-Reset, B-Reset, Sprachwechsel, Auswahlwechsel und Papier-Rückweg erhalten. DE/EN-Export mit sieben einzelnen A- und sieben B-Beurteilungen sowie allen zugehörigen Notizen geprüft. Gemeinsame Notizen bleiben separat. Papier enthält keine früheren Beurteilungen/Notizen. Neues Dokument beginnt unbewertet und ohne Notizen. |
+| Bisherige andere Bereiche | Bestands- und Werkzeugbeispiele behalten ihre bisherigen eigenen Beurteilungen; dort erscheinen keine A/B-Felder. Bestands-, Alternativ- und Hilfsdaten sind jeweils **roh bytegleich zur V9**. |
+| Darstellung / Laufzeit | **70 Ansichten:** sieben Vergleiche × DE/EN × 320/375/768/1024/1440 px, ohne horizontalen Überlauf. Tatsächliche Desktop-Darstellung von Atlas angesehen. **0 JavaScriptfehler / 0 automatische Requests** offline mit vorhandenem Chromium/Playwright und lokalen HTML-Bytes; kein Server aufgebaut. Ein Prüfskript-Locator traf zunächst beide vorgesehenen Hilfeknöpfe; nach präziser Auswahl bestand der Lauf. Das war kein Produktfehler und kein bestandener Erstlauf. |
+| main / Umfang | Frisch geprüft `main@72632924f81d441ef5e608a6a34448ad18631eea`. Dort sind inzwischen Produkttexte geändert; der bewusst eingefrorene Laborbestand bleibt auf `b738edb…`, keine automatische Neu-Inventur oder Produktänderung. Die fünf vorgegebenen Konzept-/Auftragsdateien sind gegenüber dem vorherigen Abgleich unverändert. |
+| Monitor / Autorität | Tatsächlicher neuer Anstoß [7288767213](https://github.com/pahlborn/agentarium/issues/2#issuecomment-7288767213). Ergebnis wird im selben Lauf zurückgegeben; keine rückwirkend erfundenen Agentenmeldungen. Kein Merge, keine App-Veröffentlichung und kein echter iPad-/Safari-Test. |
+
+Syntax-, Wörterlisten- und Diffprüfung lokal; kein CI-Lauf oder pädagogischer Wirksamkeitsnachweis behauptet. Die bisherigen V8-/V9-Nachweise unten bleiben auf ihre exakten Artefakte begrenzt.
+
+## Vorherige Prüfung: V9 · Auswahl erklären und Grade-3-Abdeckung abgrenzen
 
 **Zweckfrage:** Peter kann die drei Auswahlbereiche und ihre Zahlen nicht sinnvoll einordnen und fragt nach der Abdeckung des bereitgestellten Grade-3-Buchs. Diese ausdrücklich beauftragte Orientierung wird im bestehenden Lernlabor ergänzt; keine Änderung an Big Quest.
 

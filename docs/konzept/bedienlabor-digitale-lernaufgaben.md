@@ -1,6 +1,6 @@
 # Lernlabor: Aufgaben, Erklärhilfen und Programmvertrag
 
-Stand: 30.11.2026 · Dokumentrevision V9 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
+Stand: 30.11.2026 · Dokumentrevision V10 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
 
 ## 1. Status und Geltung
 
@@ -11,9 +11,9 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 | Gegenstand | Geltung |
 |---|---|
 | Sieben Vergleichsbeispiele D1–D7 | Je eine gemeinsame erfundene Aufgabe mit unterschiedlichen Bedienvarianten; keine laufenden Kinderkonten. |
-| 177 Bestandsgruppen / 708 Beispiele | Vollständiger technischer Quellenbestand im selben Auswahlbereich. Er wird nicht als durch sieben Vergleichswerkzeuge abgedeckt ausgegeben. |
+| 177 Bestandsgruppen / 708 Beispiele | Eingefrorener technischer Quellenbestand im selben Auswahlbereich. Er wird nicht als durch sieben Vergleichswerkzeuge abgedeckt ausgegeben. |
 | Zehn weitere Bedienbeispiele | Vorhandene eigenständige Beispiele bleiben erreichbar. Ein Wechsel wird ausdrücklich als anderer ausgewählter Inhalt erkennbar. |
-| Big-Quest-Produktstand | Gegen `main@5333740f90729459437d146018b3c1abb2cebbcc` geprüft. Die relevanten Produktdateien sind gegenüber dem Inventurstand `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` unverändert. |
+| Big-Quest-Quellenstand | Der Bestand bleibt auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` eingefroren. Bei der V8-Abgabe war er gegen `main@5333740f90729459437d146018b3c1abb2cebbcc` geprüft. V10 prüft `main@72632924f81d441ef5e608a6a34448ad18631eea`: Dort wurden inzwischen Produkttexte geändert; diese kleine Laborkorrektur übernimmt sie nicht automatisch in den eingefrorenen Bestand. |
 | Arbeitslieferung | [PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252), Zweig `mock/lernaufgaben-ui-20261128`. Exakte geprüfte HTML-Bytes und Laufgrenzen stehen im [Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md). |
 | Produktintegration | Offen. Dieses Dokument ändert weder Aufgabensteuerung noch Evaluationen, Fokus, Einstufungen, Belohnungen, Konten oder Speicherung. |
 
@@ -24,6 +24,7 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 1. **Links auswählen:** „Bedienwege“, „BQ-Bestand“ oder „Werkzeuge“. Der Auswahlbereich erklärt den gewählten Zweck direkt unter der Auswahl; „Wie hängen die Bereiche zusammen?“ erläutert alle drei. Auf kleinen Bildschirmen ist die Auswahl zuklappbar.
 2. **Eine Aufgabe lesen:** Lernziel und gemeinsame Aufgabenwerte stehen über der Bearbeitung. Beim Vergleichen wechseln weder Zahlen noch Ausgangstext unbemerkt.
 3. **Bedienungen ausprobieren:** Bei den sieben Vergleichsbeispielen stehen A und B nebeneinander; auf schmalen Bildschirmen untereinander. Beide sind unmittelbar bedienbar, ohne erst eine weitere Seite öffnen zu müssen.
+   Direkt bei **jedem** Bedienweg stehen eine eigene Einschätzung und eine eigene Notiz: „Einschätzung zu Bedienweg A/B“ und „Notiz zu Bedienweg A/B“. Eine gemeinsame Bewertung unter beiden Wegen entfällt. Zusätzliche Beobachtungen zum gesamten Vergleich sind ausdrücklich so beschriftet.
 4. **Empfehlung verstehen:** Eine kurze Begründung steht direkt beim Aufgabenrahmen. Sie nennt die bevorzugte Variante für dieses Ziel und den sinnvollen Zweck der anderen.
 5. **Erklärung öffnen:** „Show me how“ bleibt bei der ausgewählten Aufgabe. Die Hilfe zeigt in selbst gesteuerten Schritten eine Handlung, ihre Darstellung und eine kurze Begründung. Die eigene Antwort wird dadurch nicht ausgefüllt oder bewertet.
 6. **Bei Bedarf vertiefen:** Begründung, Quellen und Programmvertrag aufklappen, eine Notiz festhalten oder den Papierauftrag öffnen. Export bleibt eine feste Aktion.
@@ -175,13 +176,13 @@ Die Erprobung unterscheidet daher: **technisch vollständig zugeordnet**, **fach
 
 ### Zustandsdaten und Export
 
-Die sieben Laufzeit-IDs sind stabil. A und B halten ihren Zustand getrennt: Ergebniseingabe beziehungsweise Stellenzahlen, Uhrminuten und Hilfe, Zahlenstrahlsprünge, Wortbausteine und Bedeutung, Textmarkierungen und Aussage, Skalenvergleiche sowie Modellbedingungen und Läufe. Eigene Notizen und Einschätzungen gehören zum ausgewählten Inhalt. Bestandsantworten und Notizen sind zusätzlich nach Familien-ID und Beispielvariante getrennt.
+Die sieben Laufzeit-IDs sind stabil. A und B halten ihren Zustand getrennt: Ergebniseingabe beziehungsweise Stellenzahlen, Uhrminuten und Hilfe, Zahlenstrahlsprünge, Wortbausteine und Bedeutung, Textmarkierungen und Aussage, Skalenvergleiche sowie Modellbedingungen und Läufe. Bei Vergleichsbeispielen gehören eigene Notizen und Einschätzungen zusätzlich zum jeweiligen **Bedienweg**: `wayReviews = {a: {decision, note}, b: {decision, note}}`. Radios haben getrennte Gruppennamen, Notizfelder eindeutige Labels und IDs. Modellreset, Sprach-/Auswahlwechsel und Papier-Rückweg erhalten beide Beurteilungen; ein neues Dokument beginnt leer. Gemeinsame Beobachtungen bleiben getrennt von A/B. Bestandsantworten und Notizen sind zusätzlich nach Familien-ID und Beispielvariante getrennt.
 
 Der lesbare Inspektionszugang `window.BQ_LAB_COMPARISON` dient der Prüfung des Prototyps; er ist **keine beschlossene Produktionsschnittstelle**. Die vorherigen getrennten Oberflächen werden nicht als zusätzliche Navigation beibehalten. Änderungen für die Bedienprüfung erfolgen über sichtbare Eingaben. Die konkrete Form von `getState()` sowie Selektoren und Modellfunktionen steht in der [Runtime-Quelle](../prototypen/bedienlabor-digital.mjs).
 
 Je Kontext wird zusätzlich `help = {open, step, used, review, note}` geführt. Diese Felder gehören nur zur Erprobung der Erklärung. Sprach-, Auswahl- und Papierwechsel erhalten sie. Ein Aufgabenreset erhält persönliche Hilfe-/Alternativnotizen und Einschätzungen. Es gibt keine produktiven Lernstandsereignisse.
 
-Ein Export muss Demo-ID, Beispiel, Empfehlung, Grenzen, Quellen und eigene Einschätzungen sowie verwendete Hilfsstrategie, erreichten Schritt und die persönliche Beurteilung der Erklärung nachvollziehbar enthalten. Exportierte Nutzereingaben sind keine Literaturbelege und werden nicht ins Repo übernommen. Antworten und Markierungen früherer Bearbeitung dürfen nicht auf dem leeren Übungsblatt erscheinen.
+Ein Export muss Demo-ID, Beispiel, Empfehlung, Grenzen, Quellen und eigene Einschätzungen sowie verwendete Hilfsstrategie, erreichten Schritt und die persönliche Beurteilung der Erklärung nachvollziehbar enthalten. Bei Vergleichsbeispielen nennt er **A und B mit der jeweiligen Bedienbezeichnung, Einschätzung und Notiz einzeln**; es gibt keine unzugeordnete gemeinsame Bewertung. Gemeinsame Vergleichsnotizen sind als solche gekennzeichnet. Exportierte Nutzereingaben sind keine Literaturbelege und werden nicht ins Repo übernommen. Antworten und Markierungen früherer Bearbeitung dürfen nicht auf dem leeren Übungsblatt erscheinen.
 
 ## 6. Quellen, Belege und Grenzen
 
