@@ -107,6 +107,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Reihenfolge der Fächer (Peter 30.11., Schlussdurchsicht Seite 1):** überall wie in der App (`SUBJECTS`): Maths, Science, English, Deutsch, Library & Reading, dann Me as a Learner und Events – auf Übersicht, Verwalten (Quests freigeben, Quests manuell auswählen) und im Filter der Evaluations (Klickdummy Version 181). Gleicher Grundsatz wie bei den Quests: Eltern und Kind sehen dieselbe Reihenfolge.
 
+**Anzahl der Quests (Peter 30.11., Schlussdurchsicht Seite 1):** überall „5 von 10 Quests frei“ (Übersicht, Fachansicht, Verwalten, auch bei Gruppen); auf der Übersicht steht die Zahl klein unter dem Fachnamen. Me as a Learner und Events (immer frei) ohne „frei“ (Klickdummy Version 182).
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
