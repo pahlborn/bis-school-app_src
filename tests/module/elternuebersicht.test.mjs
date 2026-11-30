@@ -4,7 +4,7 @@ import {parentQuestCounts,parentNoticeOrder,parentQuestBadge,parentWeakestFamily
 import {treeProjection,mergeTreeLedger} from '../../src/module/wissensbaum.mjs';
 import {titleApp,titlePlain as plain,TITLE_PRE} from './titel-fixtures.mjs';
 import {derive} from '../../src/module/ableitung.mjs';
-import {stellbareUhr} from '../app-sandbox.mjs';
+import {appSandbox,stellbareUhr} from '../app-sandbox.mjs';
 test('available quests use actual subject membership, not duplicate or unknown unlock entries',()=>{
  const S=titleApp(),maths=S.holen('SUBJECTS').find(s=>s.key==='maths'),keys=maths.items.filter(k=>S.holen('WORLDS')[k]);
  for(const unlocked of [[],['times','times','unknown'],keys]){const n=unlocked.length===0?5:unlocked.includes('unknown')?6:10;assert.deepEqual(parentQuestCounts(keys,k=>!S.holen('WORLDS')[k].preview||unlocked.includes(k)),{free:n,total:10});}
@@ -40,4 +40,9 @@ test('weakest task type requires three first tries and less than 50 percent, not
 test('optional support mail is hidden by default and includes metadata only',()=>{
  const metadata={code:'BQ-1001',version:'0.161.0-beta',device:'test tablet',browser:'test browser',date:'2026-11-30',child:'DO NOT SEND',answers:'PRIVATE'};assert.equal(parentSupportMail(metadata),null);
  const mail=decodeURIComponent(parentSupportMail(metadata,'support@example.invalid'));for(const s of ['BQ-1001','0.161.0-beta','test tablet','test browser','2026-11-30'])assert.ok(mail.includes(s));assert.ok(!/PRIVATE|DO NOT SEND/.test(mail));
+});
+
+test('one renamed parent practice-name constant reaches help, concept and evaluation practice labels',()=>{
+ const S=appSandbox({anpassen:h=>h.replace("const PARENT_PRACTICE_NAME = 'Practise Today';","const PARENT_PRACTICE_NAME = 'SYNTHETIC PRACTICE NAME';")});
+ for(const text of[S.holen('HELP_EN').focus.text,S.holen('HELP_EN').focusmode.text,S.holen('parentHelpBody')(),S.holen('aboutSectionsHTML')('en',null,true),...Object.values(S.holen('SCHOOL_EVALUATION_EXERCISES')).flatMap(v=>[v.de,v.en])]){assert.ok(text.includes('SYNTHETIC PRACTICE NAME'));assert.ok(!text.includes('Practise Today'),'parent copy has no independent old name');}
 });

@@ -165,9 +165,9 @@ test('parent guidance and new research sources are included; unconfirmed methods
   // Peter 01.11.: how school shows a topic sits at the matching quest (practical help), the why in the concept
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
-  const wp=page.locator('.pquest',{has:page.locator('[data-pfocus="wordprob"]')});
+  const wp=page.locator('[data-parent-quest="wordprob"]');
   assert.ok((await wp.textContent()).includes('keine bestätigte schulweite Methode'));
-  for(const k of ['round','wordprob','combos']) assert.ok((await page.locator('.pquest',{has:page.locator(`[data-pfocus="${k}"]`)}).textContent()).includes('So zeigt es die Schule'),k);
+  for(const k of ['round','wordprob','combos']) assert.ok((await page.locator(`[data-parent-quest="${k}"]`).textContent()).includes('So zeigt es die Schule'),k);
   await page.locator('#pBack').click();
   await elternSeite(page,'concept');
   assert.ok((await page.textContent('#aboutBody')).includes('Helfen wie die Schule'));

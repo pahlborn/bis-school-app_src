@@ -17,7 +17,7 @@
 .pglance-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.pglance-head small{color:var(--muted);font-size:.76rem}
 .pwhere .psubject{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}.pwhere .pname{display:flex;flex-direction:column;gap:3px}.pwhere .pname small{font-size:.75rem;color:var(--muted);font-weight:400}.psubject-status{display:flex;justify-content:flex-end;align-items:center;gap:5px;flex-wrap:wrap}.psubject-status .pst{font-size:12px}
 .pwhere .psubjects{display:flex;flex-direction:column;gap:5px}.pwhere h3{margin:14px 0 6px}.plegend{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.pdots i.school-base{background:transparent;outline:2px solid currentColor;outline-offset:-2px}.poverview-details{margin-top:12px}.pquest-link{border:0;background:transparent;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px}.pquest-link:hover{color:var(--world)}
-.pquest{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:12px 0}.pquest .phead{padding-bottom:12px;border-bottom:1px solid var(--line)}.pquest .phead>div:first-child{flex:1;min-width:0}.pquest .phead>.pqchips{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;max-width:42%}.pqmilestone{font-size:12px;font-weight:600;white-space:nowrap;color:#52636c}.pqmilestone.secure{color:#33654b}.pqmilestone.extending{color:#795121}.ptag.focus{background:#edf1f4;color:#40505b;font-size:12px}.passessment,.pstatus-row{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:8px;align-items:start;padding:12px 0;font-size:.86rem;border-bottom:1px solid var(--line)}.passessment p,.pstatus-row p{margin:0 0 7px}.passessment .pst,.pstatus-row .pst{font-size:12px}.pstatus-row b{font-weight:600}.pstatus-row.pq2{font-weight:400}.pjourney-mini{display:flex;gap:3px;flex-wrap:wrap;margin:9px 0}.pjourney-mini span{padding:3px 6px;border-radius:4px;background:#edf0f3;color:#697784;font-size:.72rem}.pjourney-mini span.done{background:#e2eee5;color:#2b6542}
+.pquest{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:12px 0}.pquest .phead{padding-bottom:12px;border-bottom:1px solid var(--line)}.pquest .phead>div:first-child{flex:1;min-width:0}.pquest .phead>.pqchips{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;max-width:42%}.pqmilestone{font-size:12px;font-weight:600;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:right;color:#52636c}.pqmilestone.secure{color:#33654b}.pqmilestone.extending{color:#795121}.ptag.focus{background:#edf1f4;color:#40505b;font-size:12px}.passessment,.pstatus-row{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:8px;align-items:start;padding:12px 0;font-size:.86rem;border-bottom:1px solid var(--line)}.passessment p,.pstatus-row p{margin:0 0 7px}.passessment .pst,.pstatus-row .pst{font-size:12px}.pstatus-row b{font-weight:600}.pstatus-row.pq2{font-weight:400}.pjourney-mini{display:flex;gap:3px;flex-wrap:wrap;margin:9px 0}.pjourney-mini span{padding:3px 6px;border-radius:4px;background:#edf0f3;color:#697784;font-size:.72rem}.pjourney-mini span.done{background:#e2eee5;color:#2b6542}
 .paccuracy{height:30px;position:relative;background:#edf0f3;border-radius:4px;margin:12px 0 15px}.paccuracy i{display:block;height:9px;background:#568466;border-radius:4px}.paccuracy span{position:absolute;top:11px;font-size:.65rem;transform:translateX(-50%)}.paccuracy .c{left:50%}.paccuracy .m{left:80%}.pbasis{font-size:.84rem;margin:10px 0}.pbasis>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.pquest .phelpq{background:#f5f7f8}.pquest .phelpq.need{border-left:3px solid #c5b88d;background:#faf8f1}.pquest .pq3{padding-top:8px}.pquest .pqchips{max-width:100%;flex-wrap:wrap}.ppreview>summary{cursor:pointer;font-weight:600;padding:8px 0}.pfmode{margin-top:18px}.pfchoices{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}.pfaq,.pissue{padding:10px 0;border-bottom:1px solid var(--line)}.pfaq>summary,.pissue>summary,.pissues>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.phelp-view section,.pissues{margin:20px 0}.pfirststeps>li{padding-bottom:14px}.pfirststeps p{margin:5px 0}.pissue h4{font-size:.9rem;margin:13px 0 4px}.phelp-view .linkbtn{font-size:.86rem}.phelp-view p{line-height:1.55}.parent-preview-note{padding:10px 12px;border:1px solid #bac5ce;border-radius:10px;background:#f2f5f7;font-size:.9rem}
 @media(max-width:420px){.passessment,.pstatus-row{grid-template-columns:80px minmax(0,1fr)}.passessment>.pst,.pstatus-row>.pqchips{grid-column:2}.pquest{padding:12px}.pwhere .psubject-status .focus{display:none}}
 </style>
@@ -2516,6 +2516,7 @@ const play=$('#play'), home=$('#home'), results=$('#results'), studioScreen=$('#
 let timerId=null, timerStart=0, timerElapsed=0;
 
 function show(name){
+  if(parentPreview && name!=='play')parentPreview=null;
   if(name!=='about' && !parentPreview) parentLock();
   // With accounts, every screen needs a login: children their own, grown-ups only the grown-ups area.
   if(accountsOn() && name!=='login' && !(parentPreview && parentAccess) && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
@@ -4548,6 +4549,30 @@ function parentChapter(id,inner){
   if(inner){const target=[...d.querySelectorAll('details.about-sec')].find(x=>x.querySelector('summary')?.textContent===inner);if(target){target.open=true;target.scrollIntoView({block:'start'});return;}}
   d.scrollIntoView({block:'start'});
 }
+function lostAccessParts(de,modern=KONTO_UI){
+  if(!modern)return de?[
+    'Sie können sich weder mit Ihrem Passwort noch mit Ihrem Startcode anmelden.',
+    'Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.',
+    'Versuchen Sie Ihren Startcode. Ist er nicht mehr vorhanden oder funktioniert er nicht, wenden Sie sich für einen neuen Startcode an den Admin. Der Lernstand Ihres Kindes bleibt erhalten.'
+  ]:[
+    'You cannot log in with your password or start code.',
+    'Your child can keep practicing. The learning record stays.',
+    'Try your start code. If it is no longer available or does not work, contact the admin for a new one. Your child’s learning record stays.'
+  ];
+  return de?[
+    'Sie kommen nicht mehr in den Elternbereich: Das Passwort ist vergessen, und der Wiederherstellungscode ist nicht mehr da.',
+    'Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.',
+    'Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien. Big Quest hat ihn beim ersten Passwort als Datei angeboten. Ist er nicht mehr da, wenden Sie sich an den Admin. Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.'
+  ]:[
+    'You cannot enter the grown-ups area because you have forgotten your password and lost your recovery code.',
+    'Your child can keep practicing. The learning record stays.',
+    'Look for the recovery code in your password manager or files. Big Quest offered it as a file when you set your first password. If you no longer have it, contact the admin. The admin checks your request and helps you regain access.'
+  ];
+}
+function lostAccessLoginHTML(modern){
+  const labels=['What happened?','What does this mean for your child?','What you can do'];
+  return `<div class="login-lost-access" data-login-issue="BQ-2001"><p><b>BQ-2001 · Lost access</b></p>${lostAccessParts(false,modern).map((text,i)=>`<p><b>${labels[i]}</b><br>${esc(text)}</p>`).join('')}</div>`;
+}
 function parentHelpBody(){
   const de=PL()==='de',native=!!window.bigQuestNativeImport,name=esc(playerName()||viewedKid()||PT[PL()].child),practice=esc(PARENT_PRACTICE_NAME);
   const goto=(target,text)=>`<button type="button" class="linkbtn" data-help-go="${target}">${text} ›</button>`;
@@ -4555,7 +4580,7 @@ function parentHelpBody(){
     ['Kind anlegen','Legen Sie Ihr Kind an. Erstellen Sie den Start-QR-Code und scannen Sie ihn mit dem Gerät Ihres Kindes – oder geben Sie dort Benutzername und Startcode ein. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.','family','Familie'],
     ['Profil und Schule (freiwillig)','Das trägt Ihr Kind meist selbst ein (My profile, My school). Der Name erscheint in der Begrüßung, zum Geburtstag gibt es einen Gruß, und nach der Jahrgangsstufe richten sich die Aufgaben. Klasse und Schule sind freiwillig; eine Lehrkraft sieht diese Angaben nur mit Ihrer Freigabe.','profile','Persönliche Einstellungen'],
     ['Evaluation übernehmen (freiwillig)','Ihr Kind kann sofort loslegen. Wenn Sie eine Evaluation aus Toddle übernehmen, richtet Big Quest Schwierigkeit und Fokus nach der Bewertung der Lehrkraft aus.','school','Evaluations'],
-    ['Fokus ansehen (freiwillig)',`Hier sehen Sie, woraus „${practice}“ die meisten Aufgaben nimmt. Sie können weitere Quests freigeben und den Fokus auch selbst wählen.`,'focus','Aufgabensteuerung'],
+    ['Fokus ansehen (freiwillig)',`Hier sehen Sie, woraus „${practice}“ die meisten Aufgaben nimmt. Sie können weitere Quests freigeben und den Fokus auch selbst wählen.`,'practice','Aufgabensteuerung'],
     ['Kalender-Erinnerung (freiwillig)','Sie wählen Wochentage und Uhrzeit, Big Quest erstellt daraus eine Kalenderdatei. Die Erinnerung kommt dann aus Ihrem eigenen Kalender.','calendar','Kalender-Erinnerung'],
     ['Lehrkraft freigeben (freiwillig)','Wenn eine Lehrkraft mitschauen soll, geben Sie der Lehrkraft Einblick: befristet, nur lesend und jederzeit beendbar. Das geht mit einem Konto.','grants','Zugriff & Freigaben'],
     ['Regelmäßig sichern','Eine Sicherung als Datei schützt den Lernstand, zum Beispiel bei einem Gerätewechsel. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt.','backup','Sicherung & Daten']
@@ -4563,14 +4588,14 @@ function parentHelpBody(){
     ['Add your child','Add your child. Create the start QR code and scan it with your child’s device – or enter the user name and start code there. Add other children in the same way; invite a second parent if needed.','family','Family'],
     ['Profile and school (optional)','Your child usually enters these details in My profile and My school. Your child’s name appears in the greeting, the birthday brings a greeting, and the grade determines the tasks. Class and school are optional; a teacher sees these details only with your permission.','profile','Personal settings'],
     ['Import an evaluation (optional)','Your child can start right away. If you import an evaluation from Toddle, Big Quest uses the teacher’s assessment to choose difficulty and focus.','school','Evaluations'],
-    ['Check the focus (optional)',`See where “${practice}” gets most of its tasks. You can make more quests available and choose the focus yourself.`,'focus','Practice settings'],
+    ['Check the focus (optional)',`See where “${practice}” gets most of its tasks. You can make more quests available and choose the focus yourself.`,'practice','Practice settings'],
     ['Calendar reminder (optional)','Choose weekdays and a time. Big Quest creates a calendar file; the reminder then comes from your own calendar.','calendar','Calendar reminder'],
     ['Give a teacher access (optional)','If a teacher should follow along, grant access for a limited time, with read-only permission that you can end at any time. This requires an account.','grants','Access & grants'],
     ['Back up regularly','A backup file protects the learning record, for example when changing devices. It is best to make the backup on the device your child uses.','backup','Backup & data']
   ];
   const faq=de?[
     ['colors','Was bedeuten die Farben?','Sie zeigen den Übungsstand in Big Quest, in denselben Stufen wie die Evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · grau noch nicht geübt. Umrandet ist der Ausgangspunkt aus der Evaluation, bis Ihr Kind in der Quest sechs Fragen beantwortet hat. Die Bewertung macht die Schule.'],
-    ['selection','Wie wählt Big Quest die Aufgaben aus?',`„${practice}“ nimmt die meisten Aufgaben aus dem Fokus: aus den Areas of Development der Lehrkraft, dem aktuellen Learning goal und den Quests, in denen Üben hilft. In der Fachansicht können Sie die Fokusthemen auch selbst wählen (Manuell). Dann passt Big Quest die Fokusthemen nicht mehr an; Wiederholungen, Neuland und die Herausforderung stellt Big Quest weiter zusammen. ${goto('focus','Evaluations & Aufgabensteuerung')}`],
+    ['selection','Wie wählt Big Quest die Aufgaben aus?',`„${practice}“ nimmt die meisten Aufgaben aus dem Fokus: aus den Areas of Development der Lehrkraft, dem aktuellen Learning goal und den Quests, in denen Üben hilft. In der Fachansicht können Sie die Fokusthemen auch selbst wählen (Manuell). Dann passt Big Quest die Fokusthemen nicht mehr an; Wiederholungen, Neuland und die Herausforderung stellt Big Quest weiter zusammen. ${goto('practice','Evaluations & Aufgabensteuerung')}`],
     ['locked','Warum kann mein Kind manche Quests noch nicht üben?',`Zum Start sind die ersten Quests jedes Fachs freigegeben. Weitere geben Sie frei, wenn sie in der Schule drankommen. ${goto('unlocks','Evaluations & Aufgabensteuerung › Quests freigeben')}`],
     ['goal','Was ist ein Learning goal?','Ein Standard, den die Lehrkraft mit Consolidating (C) oder Requires support (RS) bewertet hat. Big Quest übt immer eines davon gezielt mit, bis Ihr Kind es sicher kann und hält (5 von 6 Aufgaben selbst richtig).'],
     ['rewards','Wofür gibt es Sterne, Titel und Abzeichen?','Sterne gibt es für Aufgaben, bei denen Üben lohnt. Titel zeigen, wie viele Quests Ihr Kind sicher kann. Abzeichen würdigen Mut, Ausdauer und Neugier, auch wenn etwas nicht klappt. Der Wissensbaum wächst mit jeder sicheren Quest: Every quest makes you grow. Gewürdigt werden Ausdauer, Mut und Wachstum. Erreichtes bleibt.'],
@@ -4581,10 +4606,10 @@ function parentHelpBody(){
     ['ipad','Big Quest auf dem iPad mit Swift Playgrounds','Nach einem Update verbinden Sie das iPad einmal neu; danach bleibt die Verbindung erhalten. Nur in dieser iPad-Fassung kann Big Quest eine Evaluation direkt aus Toddle übernehmen.'],
     ['backup','Wie sichere ich den Lernstand meines Kindes?',`${goto('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“. Die Datei können Sie zum Beispiel in „Dateien“ aufbewahren.`],
     ['privacy','Wer sieht den Lernstand meines Kindes?',`Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ${goto('grants','⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben')}.`],
-    ['password','Passwort vergessen?',`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe BQ-2001 unter „Meldungen und Lösungen“. Für Ihr Kind: ${goto('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`]
+    ['password','Passwort vergessen?',KONTO_UI?`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe BQ-2001 unter „Meldungen und Lösungen“. Für Ihr Kind: ${goto('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`:'Melden Sie sich mit Ihrem Startcode an. Ist er nicht mehr vorhanden oder funktioniert er nicht, hilft der Admin mit einem neuen Startcode. Siehe BQ-2001 unter „Meldungen und Lösungen“. Der Lernstand Ihres Kindes bleibt erhalten.']
   ]:[
     ['colors','What do the colors mean?','They show practice status in Big Quest using the same levels as the evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · gray for not practiced yet. An outline marks the starting point from the evaluation until your child has answered six questions in that quest. The school makes the assessment.'],
-    ['selection','How does Big Quest choose tasks?',`“${practice}” takes most tasks from the focus: the teacher’s Areas of Development, the current Learning goal, and quests where practice helps. In the subject view, you can choose focus topics yourself (Manual). Big Quest then stops adjusting those focus topics; it still selects reviews, discovery tasks, and the challenge. ${goto('focus','Evaluations & Practice Settings')}`],
+    ['selection','How does Big Quest choose tasks?',`“${practice}” takes most tasks from the focus: the teacher’s Areas of Development, the current Learning goal, and quests where practice helps. In the subject view, you can choose focus topics yourself (Manual). Big Quest then stops adjusting those focus topics; it still selects reviews, discovery tasks, and the challenge. ${goto('practice','Evaluations & Practice Settings')}`],
     ['locked','Why are some quests not available yet?',`The first quests in each subject are available at the start. Make more available when they come up at school. ${goto('unlocks','Evaluations & Practice Settings › Make quests available')}`],
     ['goal','What is a Learning goal?','A standard that the teacher assessed as Consolidating (C) or Requires support (RS). Big Quest practices one at a time until your child reaches and retains it (5 of 6 tasks correct independently).'],
     ['rewards','What are stars, titles, and badges for?','Stars reward tasks where practice helps. Titles show how many quests your child can do securely. Badges recognize courage, perseverance, and curiosity, even when something does not work out. The knowledge tree grows with each secure quest: Every quest makes you grow. Perseverance, courage, and growth are recognized. Achievements stay.'],
@@ -4595,7 +4620,7 @@ function parentHelpBody(){
     ['ipad','Big Quest on the iPad with Swift Playgrounds','After an update, reconnect the iPad once; the connection then stays. Only this iPad edition can import an evaluation directly from Toddle.'],
     ['backup','How do I back up my child’s learning record?',`${goto('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.” You can keep the file in Files, for example.`],
     ['privacy','Who can see my child’s learning record?',`Your family. A teacher or the admin can see your child only with your permission: for a limited time, read-only, and revocable at any time. ${goto('grants','⚙️ Settings › Settings for your child › Access & grants')}`],
-    ['password','Forgot your password?',`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See BQ-2001 under “Messages and solutions.” For your child: ${goto('family','⚙️ Settings › Family settings › Family')} › “🔑 New password.” The learning record stays.`]
+    ['password','Forgot your password?',KONTO_UI?`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See BQ-2001 under “Messages and solutions.” For your child: ${goto('family','⚙️ Settings › Family settings › Family')} › “🔑 New password.” The learning record stays.`:'Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See BQ-2001 under “Messages and solutions.” Your child’s learning record stays.']
   ];
   const issue=(code,title,parts)=>`<details class="pissue" data-issue="${code}"><summary>${code} · ${title}</summary>${parts.map((p,i)=>`<h4>${(de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'])[i]}</h4><p>${p}</p>`).join('')}${code==='BQ-1001'?`<button type="button" class="btn small" data-migrretry>${de?'Erneut versuchen':'Try again'}</button>`:''}${BQ_SUPPORT_EMAIL?`<button type="button" class="btn small" data-support-mail="${code}">${de?'✉️ Per E-Mail melden':'✉️ Report by email'}</button><p class="small">${de?'Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie können den Text vor dem Absenden ändern.':'The email includes the code, version, device, browser, and date, with no child data. You can edit it before sending.'}</p>`:''}${code==='BQ-2001'?`<p class="small">${de?'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.':'This information is also on the login page under “❓ Help.”'}</p>`:''}</details>`;
   const issues=de?[
@@ -4603,19 +4628,13 @@ function parentHelpBody(){
       'Big Quest ordnet die gespeicherten Daten auf jedem Gerät einmal neu. Dabei wird alles kopiert und Wert für Wert geprüft. Hat das nicht geklappt, macht Big Quest die Änderung vollständig rückgängig und arbeitet mit der bisherigen Ablage weiter.',
       'Es geht nichts verloren. Ihr Kind kann normal weiter üben; Übungsstand, Sterne, Abzeichen und Titel sind aktuell. Bis die Aktualisierung geklappt hat, ist auf diesem Gerät einiges eingeschränkt: Im Elternbereich sehen Sie nur das Kind, das gerade angemeldet ist. Freigaben für eine Lehrkraft lassen sich nicht nutzen. Bei der Anmeldung fehlt die Auswahl „Who’s here?“.',
       `Big Quest nur in einem Fenster öffnen und nicht im privaten Modus des Browsers. Auf dem Gerät Speicherplatz freigeben, zum Beispiel nicht mehr benötigte Fotos oder Apps löschen. Den Lernstand sichern: ${goto('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“. „Erneut versuchen“ tippen. Big Quest lädt dann neu und startet die Aktualisierung noch einmal.`]),
-    issue('BQ-2001','Zugang verloren',[
-      'Sie kommen nicht mehr in den Elternbereich: Das Passwort ist vergessen, und der Wiederherstellungscode ist nicht mehr da.',
-      'Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.',
-      'Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien. Big Quest hat ihn beim ersten Passwort als Datei angeboten. Ist er nicht mehr da, wenden Sie sich an den Admin. Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.'])
+    issue('BQ-2001','Zugang verloren',lostAccessParts(true))
   ]:[
     issue('BQ-1001','Data update could not be completed',[
       'Big Quest reorganizes the saved data once on each device. It copies everything and checks each value. If that fails, Big Quest undoes the entire change and keeps using the previous storage.',
       'Nothing is lost. Your child can keep practicing; practice status, stars, badges, and titles are up to date. Until the update succeeds, some features on this device are limited: the grown-ups area shows only the child currently logged in, teacher grants cannot be used, and “Who’s here?” is unavailable at login.',
       `Open Big Quest in only one window and avoid private browsing. Free up storage on the device, for example, by removing photos or apps you no longer need. Back up the learning record: ${goto('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.” Choose “Try again.” Big Quest reloads and retries the update.`]),
-    issue('BQ-2001','Lost access',[
-      'You cannot enter the grown-ups area because you have forgotten your password and lost your recovery code.',
-      'Your child can keep practicing. The learning record stays.',
-      'Look for the recovery code in your password manager or files. Big Quest offered it as a file when you set your first password. If you no longer have it, contact the admin. The admin checks your request and helps you regain access.'])
+    issue('BQ-2001','Lost access',lostAccessParts(false))
   ];
   const topics=de?[['control','Steuerung','Fokus, Learning goals, Übungsstand'],['rewardTopic','Belohnungen','Sterne, Titel, Abzeichen, Wissensbaum'],['evaluationTopic','Evaluations','Übernehmen und was Big Quest daraus macht'],['data','Daten und Sicherheit','Abgleich, Sicherung, Freigaben']]:[['control','Practice settings','Focus, Learning goals, practice status'],['rewardTopic','Rewards','Stars, titles, badges, knowledge tree'],['evaluationTopic','Evaluations','Importing and how Big Quest uses them'],['data','Data and security','Sync, backup, grants']];
   return `<section id="pFirstSteps"><h3>👋 ${de?'Erste Schritte':'First steps'}</h3><ol class="steps pfirststeps">${steps.map(([title,text,target,label])=>`<li><b>${title}</b><p>${text}</p>${goto(target,label)}</li>`).join('')}</ol></section><section id="pQuickAnswers"><h3>${de?'Kurz beantwortet':'Quick answers'}</h3>${faq.filter(([key])=>key!=='ipad'||native).map(([key,title,text])=>`<details class="pfaq" data-faq="${key}"><summary>${title}</summary><p>${text}</p>${parentLearnMore(key)}</details>`).join('')}</section><details class="pissues"><summary>🛠️ ${de?'Meldungen und Lösungen':'Messages and solutions'}</summary><p>${de?'Zeigt Big Quest eine Meldung mit Nummer (BQ-…), finden Sie hier, was sie bedeutet und was Sie tun können.':'If Big Quest shows a message with a code (BQ-…), find its meaning and what you can do here.'}</p>${issues.join('')}</details><section id="pLearnMore"><h3>${de?'Mehr erfahren':'Learn more'}</h3>${topics.map(([key,title,text])=>`<p>${parentLearnMore(key,`<b>${title}</b>`)}<br><span class="small">${text}</span></p>`).join('')}</section><section><h3>📖 ${de?'Leitgedanken von Big Quest':'Big Quest principles'}</h3><p><b>Be curious. Be brave. Keep growing.</b></p><p>${de?'Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.':'Big Quest helps families practice. Decisions stay with the school, parents, and children.'}</p></section>`;
@@ -4661,7 +4680,7 @@ function renderSheets(){
   body.querySelectorAll('[data-phelp-concept]').forEach(b=>b.addEventListener('click',()=>{if(parentAccess)parentChapter('concept',PARENT_HELP_TARGETS[b.dataset.phelpConcept]?.[de?0:1]);}));
   body.querySelectorAll('[data-help-go]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const target=b.dataset.helpGo;
     if(target==='school'||target==='catalog'){parentChapter('school');const d=target==='catalog'?$('#pStandardCatalog'):$('#pSchoolEvaluation');if(d){if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView({block:'start'});}return;}
-    if(target==='focus'||target==='unlocks'){state.pview=null;state.psubj=SUBJECTS[0].key;history.replaceState(null,'',location.pathname+location.search+'#eltern');renderSheets();const d=$('#aboutBody '+(target==='focus'?'.pfmode':'#pAllUnlocks'));if(d){d.open=true;d.scrollIntoView({block:'start'});}return;}
+    if(target==='practice'||target==='unlocks'){state.pview=null;state.psubj=SUBJECTS[0].key;history.replaceState(null,'',location.pathname+location.search+'#eltern');renderSheets();const d=$('#aboutBody '+(target==='practice'?'.pfmode':'#pAllUnlocks'));if(d){d.open=true;d.scrollIntoView({block:'start'});}return;}
     const sec={family:'familie',profile:'kind',calendar:'kind',grants:'freigaben',backup:'sicherung',devices:'geraete'}[target];
     if(sec){pviewPushed=true;location.hash=VIEW_HASH.settings+'/'+sec;}
   }));
@@ -4703,6 +4722,7 @@ function renderSheets(){
    an accidental-access guard, not protection against someone editing code/storage. */
 var parentAccess=false, parentFailures=0, parentBlockedUntil=0, parentEpoch=0;
 function parentLock(){
+  parentPreview=null;
   parentEpoch++;
   parentAccess=false; viewUser=null; state.pview=null; pviewPushed=false; leaveParentRoute();
   if(accountsOn()) adultUser=null;
@@ -4976,14 +4996,14 @@ const LOGIN_HELP=`<details class="login-help"><summary>❓ Help</summary>
 <p><b>Students:</b> Tap <b>I'm a student</b>. Tap your name under “Who's here?” or type it, then enter your password. The first time, use the start code (or the link or QR code) from your grown-up. Then choose a strong password: three words and a number work well. Let the iPad remember it. If you need to check it for a moment, tap the eye in the password field.</p>
 <p><b>Parents and teachers:</b> Tap <b>I'm a parent or teacher</b>. The first time, enter your user name and start code (or open the start link or QR code). Then choose your own password: at least 12 characters, or take Big Quest’s suggestion of three words and a number. Save it in your password manager. If you need to check it for a moment, tap the eye in the password field. For now, the password only works on this device. Parents see only their own children. Teachers see a child only with the parents' permission.</p>
 <p><b>Forgot your password?</b> Students: ask your parents. Grown-ups: your start code still works; if not, the admin can give you a new one. After 5 wrong tries, wait 30 seconds.</p>
-<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p></details>`;
+<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p>${lostAccessLoginHTML(false)}</details>`;
 /* the same help with accounts in the storage (test build, KONTO_UI): one password for all devices, recovery code */
 const LOGIN_HELP_KONTO=`<details class="login-help"><summary>❓ Help</summary>
 <p><b>The first time:</b> open the link of your invitation or scan its QR code. The device connects by itself (“✅ Device connected”), your user name is already there, and you choose your own password – your device can suggest a strong one and remember it. If you need to check it for a moment, tap the eye in the password field. On a device without the link, tap “📷 Scan QR code” or paste the link. The access code connects a device – once per device, for everyone who logs in there. It is not anyone’s password.</p>
 <p><b>Students:</b> Tap <b>I'm a student</b>. Tap your name under “Who's here?” or type it, then enter your password. Let the iPad remember it. On another iPad, use the same user name and password.</p>
 <p><b>Parents and teachers:</b> Tap <b>I'm a parent or teacher</b>, then your user name and password. After your first password you get a recovery code: save it – in your password manager and as a file. On another device, use the same user name and password.</p>
 <p><b>Forgot your password?</b> Students: ask your parents for a new start code. Grown-ups: tap “Forgot your password?”, enter your recovery code and choose a new password. You are logged in right away; save the new code in the area that opens. An invitation works once and for 7 days; the same link connects another device later. After 5 wrong tries, wait 30 seconds.</p>
-<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p></details>`;
+<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p>${lostAccessLoginHTML(true)}</details>`;
 /* "Who's here?" (S11 Stufe 1, P3): on a device where children have logged in before, they pick themselves
    instead of typing the name; the password is still asked (the password manager fills it in). */
 function whosHereHTML(){
@@ -6372,8 +6392,8 @@ function schoolEvaluationPilot(){
     && /^http:\/\/127\.0\.0\.1:\d+\/*$/.test(KONTO_SPEICHER.basis||'');
 }
 const SCHOOL_EVALUATION_EXERCISES={
-  'two-step':{build:twoStepQ, de:'Zweischrittige Subtraktion in Practise Today üben', en:'Practise two-step subtraction in Practise Today'},
-  'round-distance':{build:()=>Object.assign(distanceExplainQ(),RND), de:'Runden mit Abstandsbegründung in Practise Today üben', en:'Practise rounding by comparing distances in Practise Today'},
+  'two-step':{build:twoStepQ, de:`Zweischrittige Subtraktion in ${PARENT_PRACTICE_NAME} üben`, en:`Practise two-step subtraction in ${PARENT_PRACTICE_NAME}`},
+  'round-distance':{build:()=>Object.assign(distanceExplainQ(),RND), de:`Runden mit Abstandsbegründung in ${PARENT_PRACTICE_NAME} üben`, en:`Practise rounding by comparing distances in ${PARENT_PRACTICE_NAME}`},
 };
 function schoolEvaluationQuestions(used){
   if(!schoolEvaluationPilot() || focusManualMode()) return [];

@@ -86,3 +86,5 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 - Vorläufiger erster Schritt nach Peters ausdrücklicher Entscheidung: Start-QR-Code erstellen und mit dem Gerät des Kindes scannen oder dort Benutzername und Startcode eingeben. „Auf diesem Gerät anmelden“ kommt mit Schritt 3, dann passt sich der Hilfetext an.
 - Supportadresse zentral leer: kein E-Mail-Knopf. Nach Eintragen einer Adresse: Rückfrage vor Mailprogramm, nur Meldungsnummer und technische Angaben, keine Daten des Kindes.
 - Der Elternname der täglichen Runde kommt aus einer zentralen Textstelle. „Explain it to me“ bleibt eine Gesprächsfrage im Elternbereich.
+
+- BQ-2001 ist ohne Anmeldung unter ❓ Help erreichbar. Moderne Konten verwenden Wiederherstellungscode/Admin; die weiter unterstützte ältere Fassung erklärt ihren Startcode-/Admin-Weg, ohne einen nicht vorhandenen Recovery-Knopf zu versprechen. Die Loginlogik bleibt unverändert.

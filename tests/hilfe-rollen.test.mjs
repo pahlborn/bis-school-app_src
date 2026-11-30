@@ -42,7 +42,7 @@ test('Eltern, Lehrkraft und Admin sehen je ihre eigene Anleitung (DE und EN)', a
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, PW.mia);
   await page.waitForSelector('#home:not([hidden])');
   const eltern = await anleitung(page, 'papa');
-  for (const s of ['Erste Schritte', 'Kind anlegen', 'Zugriff & Freigaben', 'Sicherung', 'Wiederherstellungscode', 'Startlink', 'Passwort-Manager']) assert.ok(eltern.includes(s), 'parents: ' + s);
+  for (const s of ['Erste Schritte', 'Kind anlegen', 'Zugriff & Freigaben', 'Sicherung', 'Startcode', 'Startlink', 'Admin']) assert.ok(eltern.includes(s), 'parents: ' + s);
   for (const s of ['Hilfe für Lehrkräfte', 'Für den Admin']) assert.ok(!eltern.includes(s), 'parents not: ' + s);
   await page.locator('.phdr [data-plang="en"]').click();
   await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));

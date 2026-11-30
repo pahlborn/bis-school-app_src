@@ -3,7 +3,7 @@ import {test,before,after} from 'node:test';import assert from 'node:assert/stri
 import {konto,kontenServer,oeffnen,anmelden,passwortSetzen} from './konten-hilfen.mjs';
 import {browserStarten,zustand,frageBeantworten,klick,appServer,appOeffnen,elternOeffnen} from './app-hilfen.mjs';
 const code={mia:'MIAA-2345',lia:'LIAA-2345',papa:'PAPA-2345'},pw={mia:'Tiger-Lamp-River-4271',papa:'Moon-Glass-Paper-8812'};
-const hook=h=>h.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__parentRead={data:()=>Object.fromEntries(['ev','attempts','due','bridgeNext','tried','badges','total','gaps','treeLedger','starLedger'].map(k=>[k,JSON.parse(JSON.stringify(store.get(k,null)))])),errors:()=>eventErrors};})();</script>`);
+const hook=h=>h.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__parentRead={data:()=>Object.fromEntries(['ev','attempts','due','bridgeNext','tried','badges','total','gaps','treeLedger','starLedger','focusMode','focusManual'].map(k=>[k,JSON.parse(JSON.stringify(store.get(k,null)))])),errors:()=>eventErrors};})();</script>`);
 let browser,accounts;const servers=[];
 before(async()=>{browser=await browserStarten();accounts={users:[await konto('mia','student',code.mia),await konto('lia','student',code.lia),await konto('papa','parent',code.papa,{kinder:['mia','lia']})]};});
 after(async()=>{await browser?.close();servers.forEach(s=>s.close());});
@@ -22,6 +22,11 @@ for(const bauart of ['live','test'])test(`${bauart}: preview never writes either
   await page.locator('[data-ppreview="round"]').click();await klick(page,'#quitBtn');await unchanged('abort');
   await page.locator('[data-ppreview="round"]').click();await page.reload();await page.waitForSelector('#parentClose');await page.selectOption('#pKidSel','lia');await page.locator('[data-psubj="maths"]').first().click();await unchanged('reload');
   await page.locator('.phdr [data-plang="en"]').click();await page.locator('[data-ppreview="round"]').click();assert.equal(await page.locator('#parentPreviewNote').innerText(),'This is how Lia sees these tasks. Your answers are not saved.');await klick(page,'#quitBtn');await unchanged('English abort');
+  await page.locator('[data-ppreview="round"]').click();
+  await page.evaluate(()=>location.hash='#eltern/hilfe');await page.waitForSelector('#pFirstSteps');await unchanged('route exit');
+  await page.locator('#pHelpBack').click();await page.locator('[data-psubj="maths"]').click();
+  await page.locator('[data-fmode="manual"]').click();assert.equal(await page.locator('[data-fmode="manual"]').getAttribute('aria-pressed'),'true','normal parent write works after route exit');
+  await page.reload();await page.waitForSelector('#parentClose');await page.selectOption('#pKidSel','lia');await page.locator('[data-psubj="maths"]').click();assert.equal(await page.locator('[data-fmode="manual"]').getAttribute('aria-pressed'),'true','normal parent change persists through reload');
   await page.locator('#parentClose').click();await page.waitForSelector('#home:not([hidden])');if(await page.locator('#greetDlg[open]').count())await page.locator('#greetSkip').click();const ordinaryBefore=await raw(page,ids);await page.locator('#subjects .subject').first().click();await page.locator('[data-item="round"]').click();s=await zustand(page);await frageBeantworten(page,s.round[s.idx]);const ordinaryAfter=await raw(page,ids);assert.notDeepEqual(ordinaryAfter,ordinaryBefore,'same raw comparator detects a real child round');assert.ok(Object.keys(ordinaryAfter).some(k=>k.startsWith('bq2_'+ids[0]+'__')&&/attempts|events/.test(k)),'normal answers persist again');assert.deepEqual(fehler,[]);assert.deepEqual(await page.evaluate(()=>window.__parentRead.errors()),[]);
  }finally{await ctx.close();}
 });
@@ -42,4 +47,17 @@ test('native-only help question and Toddle clause appear only with the actual wr
   await page.locator('[data-faq="ipad"] > summary').click();assert.match(await page.locator('[data-faq="ipad"]').innerText(),/After an update, reconnect the iPad once/);
   await page.locator('[data-faq="evaluation"] > summary').click();assert.match(await page.locator('[data-faq="evaluation"]').innerText(),/From Toddle/);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
+});
+
+test('retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN',async()=>{
+ const server=await appServer();servers.push(server);
+ for(const width of[320,768]){const{ctx,page,fehler}=await appOeffnen(browser,server.url,{viewport:{width,height:900}});try{
+  await page.evaluate(()=>localStorage.setItem('bq2_treeLedger',JSON.stringify({version:1,secure:['round'],extending:['round'],secureSince:{round:'2026-11-29'},extendingSince:{round:'2026-11-30'}})));await elternOeffnen(page);
+  for(const lang of['de','en']){await page.locator('.phdr [data-plang="'+lang+'"]').click();await page.locator('[data-psubj="maths"]').click();assert.match(await page.locator('[data-parent-quest="round"] .pqmilestone').innerText(),/Extending/);const geometry=await page.evaluate(()=>({document:document.documentElement.scrollWidth,inner:innerWidth}));assert.ok(geometry.document<=width,lang+' retained date within requested '+width+': '+JSON.stringify(geometry));await page.locator('#pBack').click();}assert.deepEqual(fehler,[]);
+ }finally{await ctx.close();}}
+});
+test('BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route',async()=>{
+ for(const modern of[false,true]){const server=modern?await appServer({bauart:'test',anpassen:h=>h.replace('/*BQ_SPEICHER*/null',()=>JSON.stringify({art:'github',repo:'synthetic/bq-local-test',basis:'http://127.0.0.1:1'}))}):await kontenServer(accounts);servers.push(server);const{ctx,page,fehler}=await oeffnen(browser,server);try{
+  assert.equal(await page.locator('#parentClose').count(),0,'no parent login needed');await page.locator('.login-help > summary').click();const text=await page.locator('[data-login-issue="BQ-2001"]').innerText();assert.match(text,/BQ-2001 · Lost access/);assert.match(text,/Your child can keep practicing/);assert.match(text,/admin/);assert.match(text,modern?/recovery code in your password manager or files/:/Try your start code/);assert.deepEqual(fehler,[]);
+ }finally{await ctx.close();}}
 });

@@ -466,7 +466,7 @@ test('integration F2: stored long criteria, rubric and parent links fit 320 px a
     await settledSchoolLayout(P.page);
     await checkSchoolFilterLayout(P.page);
     const width = await P.page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth,
-      overflowing: [...document.querySelectorAll('.psrub, .psrub th, .psrub td, a.pgo')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth).map(e => ({ tag: e.tagName, class: e.className, right: e.getBoundingClientRect().right })) }));
+      overflowing: [...document.querySelectorAll('.psrub, .psrub th, .psrub td, a.pgo, [data-help-go]')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > innerWidth).map(e => ({ tag: e.tagName, class: e.className, right: e.getBoundingClientRect().right })) }));
     assert.ok(width.document <= width.viewport, `320 px without overflow: ${JSON.stringify(await parentLayout(P.page))}`);
     assert.deepEqual(width.overflowing, [], 'rubric and links stay inside the viewport');
     assert.deepEqual(await details.locator('.psrub tbody tr td:first-child').allTextContents(), INTEGRATION_CRITERIA.map(c => c.criterion), 'long stored text remains complete');
@@ -475,7 +475,7 @@ test('integration F2: stored long criteria, rubric and parent links fit 320 px a
     await P.page.locator('#pHelp').click();
     await settledSchoolLayout(P.page);
     assert.ok(await P.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'parent help links also fit 320 px');
-    const link = P.page.locator('a.pgo:visible').first();
+    const link = P.page.locator('#pFirstSteps [data-help-go="backup"]:visible').first();
     await link.focus();
     await P.page.keyboard.press('Enter');
     await P.page.locator('#pSetBack').waitFor();

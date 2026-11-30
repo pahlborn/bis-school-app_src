@@ -182,7 +182,8 @@ test('3b-1b-2 Listen: Advent-Tuerchen (Kind), Freischalten und Fokus je Quest, F
   r = await vergleich(page);
   assert.equal('focusMode' in r.app, false); assert.equal('focusManual' in r.app, false);
   await page.locator('[data-fmode="manual"]').click();
-  await page.locator('.ppreview [data-punlock="fractions"]').click();              // lock again
+  await page.locator('[data-all-unlocks]').click();
+  await page.locator('#pAllUnlocks [data-punlock="fractions"]').click();              // lock again
   r = await vergleich(page);
   assert.equal(r.app.unlocked.includes('fractions'), false);
   assert.equal(r.app.focusMode, 'manual');

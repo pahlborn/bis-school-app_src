@@ -203,4 +203,36 @@ Big Quest helps families practice. Decisions stay with the school, parents, and 
 
 ## Alter Leitfaden: im neuen Kurzteil nicht mehr als eigene Schritte enthalten
 
-Setup in Safari / Add to Home Screen; password-manager suggestion and device-only password statement; siblings’ “Who’s here?”; choosing a child at the top and logging out afterward; monthly backup interval; the exact shared profile-field list and hidden emoji/settings; five failed logins / 30-second delay; keeping codes/links private. Existing concept “Guide for grown-ups” text remains in source pending the handbook reconciliation; teacher/admin role guides remain available. Contradictory old recovery instructions (“start code keeps working”) are replaced by the approved recovery-code/BQ-2001 guidance. No storage/login logic changes.
+Setup in Safari / Add to Home Screen; password-manager suggestion and device-only password statement; siblings’ “Who’s here?”; choosing a child at the top and logging out afterward; monthly backup interval; the exact shared profile-field list and hidden emoji/settings; five failed logins / 30-second delay; keeping codes/links private. Existing concept “Guide for grown-ups” text remains in source pending the handbook reconciliation; teacher/admin role guides remain available. In modern account builds, the old start-code-only recovery instructions are replaced by the recovery-code/BQ-2001 guidance. The legacy build retains its actual start-code route. No storage/login logic changes.
+
+
+## Ergänzung aus dem Korrekturfreeze: BQ-2001 ohne Anmeldung
+
+Die folgenden Texte sind jetzt auch auf der tatsächlichen Anmeldeseite unter ❓ Help erreichbar. Die moderne Kontenfassung verwendet dieselben englischen BQ-2001-Sätze wie der Elternbereich; der weiterhin unterstützte ältere Anmeldeweg besitzt keinen Recovery-Knopf und beschreibt deshalb korrekt seinen Startcode-/Admin-Weg. Keine Anmeldung oder Elternrechte nötig, keine geänderte Loginlogik.
+
+Shared headings:
+
+- BQ-2001 · Lost access
+- What happened?
+- What does this mean for your child?
+- What you can do
+
+Modern account help (same copy as the parent issue):
+
+- You cannot enter the grown-ups area because you have forgotten your password and lost your recovery code.
+- Your child can keep practicing. The learning record stays.
+- Look for the recovery code in your password manager or files. Big Quest offered it as a file when you set your first password. If you no longer have it, contact the admin. The admin checks your request and helps you regain access.
+
+Supported legacy login and parent-help variant:
+
+- You cannot log in with your password or start code.
+- Your child can keep practicing. The learning record stays.
+- Try your start code. If it is no longer available or does not work, contact the admin for a new one. Your child’s learning record stays.
+- Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See BQ-2001 under “Messages and solutions.” Your child’s learning record stays.
+
+Two pre-existing evaluation exercise labels now take the daily-round name from the same constant; their wording and builders stay unchanged:
+
+- Practise two-step subtraction in [parent practice name]
+- Practise rounding by comparing distances in [parent practice name]
+
+“Learn more ›” targets remain centralized. Date badges now wrap at narrow widths; this changes no wording.
