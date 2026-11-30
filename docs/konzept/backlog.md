@@ -127,6 +127,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Seite 10 Dialog Freigabe (Schlussdurchsicht 30.11.):** passt (befristet, nur lesend, beendbar, Protokoll, nur Lehrkraft und Admin). „Geburtsdatum“ heißt jetzt „Geburtstag (Tag und Monat)“, passend zu Seite 8 (Version 194). „👀 Aufgaben ansehen“ zeigt keine Daten des Kindes und ist durch „Lernstand“ abgedeckt; für „Antworten des Kindes ansehen“ (Befund 18, B) kommt später ein eigener Haken dazu.
 
+**Zurückspielen: Erreichtes bleibt (Peter 30.11., Schlussdurchsicht Seite 11):** Beim Zurückspielen einer Sicherung bleiben Titel, Sterne, Abzeichen und Wissensbaum mindestens auf dem jetzigen Stand; aus der Sicherung kommen nur Antworten (Übungsstand), Übungsblätter, Einstellungen und Aufnahmen. **Für Atlas (Paket 3):** `applyRestore` behält heute Titel, Sterne (`mergeStarLedger`), Wissensbaum und Gesamtzahl, aber **nicht die Abzeichen** – sie kommen aus der Sicherung, nach der Sicherung verdiente Abzeichen gehen verloren (Widerspruch zu Leitbild Grundsatz 1). Abzeichen wie Sterne zusammenführen, je Abzeichen der höhere Stand; Test dazu. Klickdummy Seite 11 (Version 195).
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
