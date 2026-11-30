@@ -1,6 +1,6 @@
 # Leitlinie für alle Texte in Big Quest (Kinder und Eltern)
 
-Auftraggeber: Peter · Stand 29.11.2026 · **Arbeitsfassung:** wird während der Überarbeitung des Elternbereichs fortgeschrieben. Ergänzungen beschließt Peter.
+Auftraggeber: Peter · Stand 30.11.2026 · **Arbeitsfassung:** wird während der Überarbeitung des Elternbereichs fortgeschrieben. Ergänzungen beschließt Peter.
 
 ## Grundsatz
 
@@ -20,10 +20,11 @@ Big Quest hilft Kindern zu wachsen, zu gedeihen und erfolgreich zu werden. Jeder
 8. **Unterstützen und anbieten (Peter, 28.11.):** Texte machen Angebote – „Sie können …“, „Hilfreich ist oft …“, „Probier doch …“. Was für die Sicherheit nötig ist (z. B. Passwort aufbewahren), sagen wir klar und freundlich.
 9. **Kindneutral (Peter, 28.11.):** Allgemeine Texte gelten für jedes Kind: „Ihr Kind“ (EN „your child“). Der Name des Kindes steht nur dort, wo die Daten eines bestimmten Kindes gezeigt werden. Keine Pronomen für das Kind (sie/er/ihr/sein, she/he/her/his) und keine Namen echter oder Test-Kinder. Dasselbe gilt für Lehrkräfte: „die Lehrkraft“ (EN „the teacher“), ohne Pronomen. Aufgaben und Geschichten mit erfundenen Figuren sind nicht betroffen.
    „Don’t calculate for her.“ → „Don’t calculate for your child.“
+10. **Leitsprache amerikanisches Englisch (Peter, 30.11.):** Big Quest ist eine englischsprachige App; die Kinder lernen in der Schule auf Englisch. Jeder Text entsteht zuerst auf amerikanischem Englisch; Deutsch ist die Übersetzung für Eltern, die lieber Deutsch lesen. In der App gibt es einen einzigen Sprachschalter: English / Deutsch. Ausnahme: Begriffe der Schule und aus Toddle bleiben so, wie die Schule sie schreibt (Regel 4), zum Beispiel „Maths“. Der Klickdummy darf zur Abstimmung auf Deutsch entstehen; maßgeblich ist die englische Fassung. Britisches Englisch kommt später (v2) als kurze Liste der Abweichungen, automatisch nach der Region des Geräts, ohne zweiten Schalter.
 
 ## Geltungsbereich
 
-Alle sichtbaren Texte für Kinder und Eltern in Deutsch und Englisch: Oberfläche, Rückmeldungen und Erklärungen bei Aufgaben, Hinweise, „So helfen Sie“, Hilfe, Einstellungen, Konzepttext, Release-Hinweise. Interne Namen im Code dürfen bleiben (z. B. „gap“).
+Alle sichtbaren Texte für Kinder und Eltern in Englisch (Leitsprache, Regel 10) und Deutsch: Oberfläche, Rückmeldungen und Erklärungen bei Aufgaben, Hinweise, „So helfen Sie“, Hilfe, Einstellungen, Konzepttext, Release-Hinweise. Interne Namen im Code dürfen bleiben (z. B. „gap“).
 
 ## Umsetzung
 
