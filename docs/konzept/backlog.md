@@ -121,6 +121,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Seite 7 Dialog Familie (Schlussdurchsicht 30.11.):** passt (Benutzername, „Mein Konto löschen“ für A10, Startcode, Einladung 7 Tage). **Stellen, die Big Quest verlassen und den Hinweis „Sie verlassen Big Quest.“ bekommen (A5, Punkt 3), gesammelt:** „✉️ Per E-Mail melden“ (Hilfe, Meldungen), „✉️ Als E-Mail-Entwurf sichern“ (Einladung zweiter Elternteil), Kalenderdatei (Kalender-Erinnerung), „Toddle öffnen“ (Ausweichweg A6), Links in Quellen und „Website der Schule“. Der Klickdummy zeigt den Hinweis einmal beispielhaft auf Seite 3.
 
+**Geburtstag nur Tag und Monat (Peter 30.11., Schlussdurchsicht Seite 8):** Apple 5.1.4(a) erlaubt Apps für Kinder, das Geburtsdatum nur zur Erfüllung von Datenschutzgesetzen abzufragen. Big Quest fragt deshalb nur Tag und Monat ab (für Geburtstagsgruß und „Your birthday is coming …“), kein Jahr; die Aufgaben richten sich nach der Jahrgangsstufe. Bestehende gespeicherte Jahre werden nicht mehr angezeigt und bei der Umsetzung gelöscht. Im Beta App Review (Stufe 2b) prüfen, ob Apple das so akzeptiert. Klickdummy Seite 6 und 8 (Version 192). Gehört auch in die Prüfliste Apple-Vorgaben (A1).
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
