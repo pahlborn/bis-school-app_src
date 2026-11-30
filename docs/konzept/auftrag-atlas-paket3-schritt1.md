@@ -1,6 +1,6 @@
 # Auftrag an Atlas: Paket 3, Schritt 1 · Übersicht, Fachansicht, Hilfe
 
-**Status: Entwurf vom 30.11.2026, wartet auf Peters Freigabe.** Erst nach Freigabe umsetzen (`docs/konzept/fahrplan.md`, Regel 1).
+**Status: von Peter am 30.11.2026 zur Umsetzung freigegeben.**
 
 Grundlagen: Klickdummy „Elternbereich Entwurf“ **Version 197** (Seiten 1, 2, 3; Peter stellt ihn bereit), Backlog `docs/konzept/backlog.md` (Paket 3: 3.1–3.21, Prüfung des Klickdummys, Einträge vom 30.11.), `docs/konzept/textleitlinie.md` (vor allem Regel 4, 8, 9 und **Regel 10: Leitsprache amerikanisches Englisch**), `docs/konzept/leitbild.md`. Ausgangsstand: `main` mit 0.160.0-beta (Paket 2).
 
