@@ -115,6 +115,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Name der Seite 4 (Peter 30.11., Schlussdurchsicht Seite 4):** Die Seite heißt überall „Evaluations & Aufgabensteuerung“; **englisch (Leitsprache) „Evaluations & Practice Settings“**, der Abschnitt „🎯 Aufgabensteuerung“ heißt „🎯 Practice settings“ (Peter 30.11.). Der bisherige Name „Verwalten“ entfällt: Knopf in der Kopfzeile der Übersicht, Verweise in Hilfe und Fachansicht, Zurück-Knöpfe, Dialog „Evaluation übernehmen“. Weil der Knopf länger ist, steht die Navigation in der Kopfzeile in einer eigenen Zeile (Klickdummy Version 189). Wo in Backlog und Aufträgen noch „Verwalten“ steht, ist diese Seite gemeint.
 
+**Seite 5 Evaluations (Schlussdurchsicht 30.11.):** Die Kurzanleitung oben zeigt dieselben vier Schritte wie der Dialog „Evaluation übernehmen“: 1 Text holen (auf dem iPad auch „Aus Toddle“) · 2 Vor dem Senden prüfen (Namen ersetzt Big Quest, Erlaubnis für Claude) · 3 Vorschau prüfen · 4 Bestätigen. Der alte Satz „Namen vorher durch ‚Kind‘ ersetzen“ entfällt (A14). Klickdummy Version 190.
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
