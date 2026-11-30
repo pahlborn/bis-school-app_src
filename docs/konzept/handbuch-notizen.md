@@ -71,3 +71,7 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 
 ## Namensänderung (Peter 29.11.)
 - „Practise Today“ heißt künftig „Practice your skills“ (Kachel: „Practice your skills – jump in, [Name]!“ · „8 questions picked just for you“). In allen Handbuchtexten den neuen Namen verwenden; ältere Notizen oben nennen noch den alten.
+
+## Paket 2 (30.11.2026)
+- Paket 2: Motto, Über Big Quest, Wichtiger Hinweis, Leitgedanken neu.
+- Abzeichen zeigen eigene englische Namen; vorhandene Abzeichen und Zähler bleiben erhalten. Evaluations zeigen die übernommene Überschrift für weitere Einschätzungen; fehlt sie in älteren Daten, steht dort „Further assessments“ / „Weitere Einschätzungen“.

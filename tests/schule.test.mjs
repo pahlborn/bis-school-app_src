@@ -89,7 +89,7 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   // Me as a Learner: learning skills and learner profile
   await page.locator('#pBack').click();
   await page.locator('[data-psubj="learner"]').click();
-  assert.match(await page.locator('#pSchool').innerText(), /Learner Profile Attributes[\s\S]*ES = mit Unterstützung/);
+  assert.match(await page.locator('#pSchool').innerText(), /Weitere Einschätzungen[\s\S]*ES = mit Unterstützung/);
   // English
   await page.locator('#pBack').click(); await page.locator('[data-psubj="maths"]').click();
   await page.locator('.phdr [data-plang="en"]').click();

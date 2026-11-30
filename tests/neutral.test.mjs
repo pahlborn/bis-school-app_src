@@ -63,18 +63,18 @@ test('generated questions of every quest (50 builds each, incl. archived) contai
   await ctx.close();
 });
 
-test('title, eyebrow and home screen are neutral; eyebrow fully visible on a 320 px phone', async () => {
+test('title and home screen are neutral; own motto fully visible on a 320 px phone', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
   assert.equal(await page.title(), 'Grade 3 – Big Quest');
   assert.equal(await page.textContent('#home h1'), 'Grade 3 – Big Quest');
-  // On small phones the eyebrow uses the short form "IB" (S8 fallback for lack of space)
-  const sichtbarerText = (p) => p.$eval('#home .hero .eyebrow', (e) => [...e.childNodes].filter((n) => n.nodeType === 3 || getComputedStyle(n).display !== 'none').map((n) => n.textContent).join(''));
-  assert.equal(await sichtbarerText(page), 'Grade 3 · IB Primary Years Programme');
+  assert.equal(await page.locator('#home .hero .eyebrow').count(), 0);
+  const sichtbarerText = (p) => p.$eval('#home .hero .motto', e => [...e.childNodes].filter(n => n.id !== 'themeIcon').map(n => n.textContent).join(''));
+  assert.equal((await sichtbarerText(page)).trim(), 'Be curious. Be brave. Keep growing.');
   await page.setViewportSize({ width: 1366, height: 768 });
-  assert.equal(await sichtbarerText(page), 'Grade 3 · International Baccalaureate Primary Years Programme');
+  assert.equal((await sichtbarerText(page)).trim(), 'Be curious. Be brave. Keep growing.');
   await page.setViewportSize({ width: 320, height: 568 });
   assert.equal(await page.getAttribute('meta[name="apple-mobile-web-app-title"]', 'content'), 'Big Quest');
-  const eb = await page.$eval('#home .hero .eyebrow', (e) => ({ sw: e.scrollWidth, cw: e.clientWidth, to: getComputedStyle(e).textOverflow }));
+  const eb = await page.$eval('#home .hero .motto', (e) => ({ sw: e.scrollWidth, cw: e.clientWidth, to: getComputedStyle(e).textOverflow }));
   assert.ok(eb.sw <= eb.cw && eb.to !== 'ellipsis', JSON.stringify(eb));
   assert.deepEqual(treffer(await page.evaluate(() => document.body.innerText)), []);
   assert.deepEqual(fehler, []);

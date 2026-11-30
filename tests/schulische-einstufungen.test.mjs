@@ -215,7 +215,10 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   // T3: details - the same outline for EVERY assignment; verbatim teacher text; rubric side by side
   const gliederung = await k.locator('tr.psdet').evaluateAll((r) => r.map((x) => [...x.querySelectorAll('h4')].map((h) => h.textContent)));
   assert.equal(gliederung.length, 60);
-  for (const g of gliederung) assert.deepEqual(g, GLIEDERUNG.de);
+  for (const [i,g] of gliederung.entries()) {
+    const row=await k.locator('tr.psdet').nth(i).getAttribute('data-psdetrow');
+    assert.deepEqual(g, AUFGABEN[Number(row)].atl ? ['Standards','Weitere Einschätzungen',...GLIEDERUNG.de.slice(1)] : GLIEDERUNG.de);
+  }
   assert.equal(await k.locator('tr.psdet:not([hidden])').count(), 0, 'details closed at first');
   const b = k.locator('tr.psrow[data-psrow="0"] [data-psdet]');
   assert.equal((await b.innerText()).trim(), 'Details');
@@ -238,7 +241,7 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   assert.equal(std0.length, Object.keys(AUFGABEN[0].std).length);
   // learner: learning skills in words
   await k.locator('tr.psrow[data-psrow="3"] [data-psdet]').click();
-  assert.deepEqual(await k.locator('tr.psdet[data-psdetrow="3"] h4:has-text("Standards") + ul > li').allInnerTexts(), ['Thinkers: mit Unterstützung']);
+  assert.deepEqual(await k.locator('tr.psdet[data-psdetrow="3"] h4:has-text("Weitere Einschätzungen") + ul > li').allInnerTexts(), ['Thinkers: mit Unterstützung']);
   // details stay open while filtering
   await filtern(page, { area: 'math' });
   assert.ok(await k.locator('tr.psdet[data-psdetrow="0"]').isVisible(), 'still open after filtering');
@@ -260,8 +263,8 @@ test('T4 English: the same view, no German', async () => {
   const k = kapitel(page);
   assert.deepEqual(await k.locator('table.pstab > thead th').allInnerTexts().then((x) => x.slice(0, 4)), ['Date', 'Subject', 'Assignment', 'Rating']);
   assert.equal((await k.locator('.pscount').innerText()).trim(), '60 of 60 assignments');
-  for (const g of await k.locator('tr.psdet').evaluateAll((r) => r.map((x) => [...x.querySelectorAll('h4')].map((h) => h.textContent))))
-    assert.deepEqual(g, GLIEDERUNG.en);
+  for (const {i,g} of await k.locator('tr.psdet').evaluateAll(r=>r.map(x=>({i:Number(x.dataset.psdetrow),g:[...x.querySelectorAll('h4')].map(h=>h.textContent)}))))
+    assert.deepEqual(g, AUFGABEN[i].atl ? ['Standards','Further assessments',...GLIEDERUNG.en.slice(1)] : GLIEDERUNG.en);
   await k.locator('tr.psrow[data-psrow="0"] [data-psdet]').click();
   assert.deepEqual(await k.locator('tr.psdet[data-psdetrow="0"] table.psrub tbody tr').first().locator('td').allInnerTexts(), ['Accuracy', 'Consolidating (C)', 'Extending (E)']);
   assert.deepEqual(await k.locator('tr.psdet[data-psdetrow="0"] h4:has-text("Strengths") + ul > li').allInnerTexts(), [AUFGABEN[0].good.en]);

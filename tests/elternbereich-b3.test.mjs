@@ -70,9 +70,9 @@ test('T11 ⚙ → Über die App: intro, important note with responsibility, priv
   // ⚙ → Über die App
   const d = await ueberDieApp(page);
   const t = await d.innerText();
-  assert.match(t, /privat entwickeltes, spielerisches Übungsangebot/);
+  assert.match(t, /Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter/);
   assert.match(t, /Wichtiger Hinweis\./);
-  assert.ok(t.includes(VERANTWORTUNG_DE) && t.includes('die Verantwortung für das Lernen und für Entscheidungen liegt bei den Eltern'), 'responsibility (R11)');
+  assert.ok(t.includes(VERANTWORTUNG_DE) && t.includes('die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen'), 'responsibility (R11)');
   assert.deepEqual(await d.locator('details.about-sec > summary').allInnerTexts(), ['Datenschutz', 'Impressum']);
   assert.match(t, /Konten und Rechte:[\s\S]*Leseaufnahmen:/);
   assert.match(await d.locator('details[data-about="imprint"]').innerText(), /Wird ergänzt\./);

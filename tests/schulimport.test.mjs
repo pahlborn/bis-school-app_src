@@ -424,3 +424,47 @@ jedeWelt('Upgrade stellt einen zuvor selbst gesendeten Schuleintrag auch im App-
   assert.equal(after[area].merker.schuleLesestand, 2);
   assert.deepEqual(after['kind:lern:' + child].merker, learning);
 });
+
+jedeWelt('Paket 2: supplied per-evaluation headings survive CLI import, fresh-device sync, replay and display; legacy fallback and escaping', async W => {
+  const {P,K}=await familien(W);
+  const input=structuredClone(BEISPIEL), data=input.kinder.kathie;
+  const task=data.tasks.find(t=>t.atl);
+  task.atlHeading='Teacher <img src=x onerror=alert(1)> & reflection';
+  task.atl={'Source term':'Obs.'};
+  const second={...structuredClone(task),title:'A different source evaluation',atlHeading:'Another original heading',atl:{'Other source term':'Ind.'}};
+  const legacy={...structuredClone(task),title:'Old evaluation',atl:{'Legacy source term':'ES'}};
+  delete legacy.atlHeading;
+  data.tasks=[task,second,legacy];
+  assert.deepEqual(schuldatenPruefen(input),[]);
+  const invalid=structuredClone(input);invalid.kinder.kathie.tasks[0].atlHeading={text:'not text'};
+  assert.match(schuldatenPruefen(invalid).join(),/atlHeading ist kein Text/);
+  const result=await uebernehmen(W,{schule:input});
+  assert.deepEqual(result.kinder[0].vorher,result.kinder[0].nachher,'CLI checksum includes actual headings');
+  const fresh=geraet(W,'d_headingfresh',P.konto);await fresh.sync();
+  const log=fresh.log(K.konto.kennung), replay=deriveSchool(log,{now:W.uhr.t});
+  assert.deepEqual(replay,data,'fresh device retains all supplied fields and no invented legacy title');
+  const konten={version:2,users:[{id:K.konto.kennung,user:'kathie.beispiel',kind:'child',start:(await altKonto('kathie.beispiel','student','KATH-2345')).start},{id:P.konto.kennung,user:'peter.beispiel',kind:'adult',start:(await altKonto('peter.beispiel','parent','PAPA-2345')).start}],guardians:[{adult:P.konto.kennung,child:K.konto.kennung}]};
+  const initial=Object.fromEntries(fresh.a.m);initial.bq2_adultSession=JSON.stringify({user:'peter.beispiel',id:P.konto.kennung});
+  const open=speicher=>appSandbox({bauart:'test',seite:true,speicher,anpassen:h=>einsetzen(h,konten,AUS_PROTOKOLL)});
+  let saved=initial;
+  for(let reload=0;reload<2;reload++){
+   const S=open(saved);elternbereich(S);
+   for(const lang of ['en','de']){
+    S.holen('setLang')(lang);
+    const T=S.holen('schoolTexts')(lang==='de'), U=S.holen('SCHOOL_UI')[lang];
+    const subject=S.holen('schoolSubjectHTML')('learner');
+    const fallback=lang==='en'?'Further assessments':'Weitere Einschätzungen';
+    const headings=[...subject.matchAll(/<h4 class="psub">(.*?)<\/h4>/g)].map(m=>m[1]);
+    assert.deepEqual(headings,['Teacher &lt;img src=x onerror=alert(1)&gt; &amp; reflection','Another original heading',fallback]);
+    for(const [i,t] of replay.tasks.entries()){
+      const detail=S.holen('schoolDetailHTML')(t,U,T,lang==='de');
+      assert.ok(detail.includes('<h4>'+headings[i]+'</h4>'));
+      assert.ok(!detail.includes('<img'),'source heading cannot create markup');
+      assert.ok(detail.includes(Object.keys(t.atl)[0]),'teacher term remains intact');
+    }
+    assert.ok(subject.indexOf('Source term')<subject.indexOf('Another original heading'));
+    assert.ok(subject.indexOf('Other source term')<subject.indexOf(fallback));
+   }
+   saved=Object.fromEntries(S.ablage);
+  }
+});

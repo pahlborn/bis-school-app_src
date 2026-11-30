@@ -37,7 +37,7 @@ test('practice sheet: dialog with PDF first; PDF has tasks, writing task and the
   const buf = await fs.readFile(await download.path());
   const pdf = pruefePdf(buf);
   assert.ok(pdf.seiten >= 2, 'task page(s) and answer page: ' + pdf.seiten);
-  for (const t of ['My Practice Sheet', 'Answers', 'Show your work', 'proud of']) assert.ok(pdf.text.includes(t), t);
+  for (const t of ['My Practice Sheet', 'Answers', 'Show your work', 'proud of', 'Be curious. Be brave. Keep growing.']) assert.ok(pdf.text.includes(t), t);
   const blatt = await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_sheets')).slice(-1)[0]);
   const ersteFrage = blatt.items[0].q.prompt.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 12).replace(/[^\x20-\x7e]/g, '');
   assert.ok(pdf.text.replace(/\\\(|\\\)/g, '').includes(ersteFrage.replace(/[()\\]/g, '')) || ersteFrage.length < 4, 'first task in PDF: ' + ersteFrage);

@@ -11,12 +11,21 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [{
-      de: 'Quest-Karten zeigen ein Kennzeichen: 🧩 Learning goal, 🎯 Focus oder 🌱 New. So sieht das Kind direkt, wo Üben gerade lohnt.',
-      en: 'Quest cards show one marker: 🧩 Learning goal, 🎯 Focus or 🌱 New, so children can see where practice helps now.'
+      en: 'Big Quest uses its own motto, guiding principles and badge names. Imported evaluation headings stay as supplied; older evaluations use a neutral heading.',
+      de: 'Big Quest verwendet ein eigenes Motto, eigene Leitgedanken und Abzeichennamen. Übernommene Evaluationsüberschriften bleiben erhalten; ältere Evaluations zeigen eine neutrale Überschrift.'
     }],
     bugfixes: []
   },
   history: [{
+    version: 'V 0.152.9 (Betaversion)',
+    epics: [],
+    stories: [{
+      de: 'Quest-Karten zeigen ein Kennzeichen: 🧩 Learning goal, 🎯 Focus oder 🌱 New. So sieht das Kind direkt, wo Üben gerade lohnt.',
+      en: 'Quest cards show one marker: 🧩 Learning goal, 🎯 Focus or 🌱 New, so children can see where practice helps now.'
+    }],
+    bugfixes: []
+  }, {
+
     version: 'V 0.152.8 (Betaversion)',
     epics: [],
     stories: [{

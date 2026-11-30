@@ -137,7 +137,12 @@ test('new active/preview entries use the real Today slot and three variants surv
  }
 });
 test('all existing quest questions, IDs and help stay unchanged; W1 keeps numeric thresholds',()=>{
- const html=committedApp(BASE),before=appSandbox({seed:49,anpassen:()=>html}),after=appSandbox({seed:49});
+ // Paket 2, Nr. 11: apply only the single approved tuple to the historical expected app.
+ // Compare every generated question, ID and help field as before; no quest/question is excluded.
+ const oldQuiz='["ATL stands for…","Approaches to Learning",["Activities for Learning","Assessment of Learning","Approaches to Listening"],"ATLs are learning skills. Finding out, thinking, talking, working together."]';
+ const approvedQuiz='["Which of these is a <b>learning skill</b>?","Asking questions to find out more",["Waiting for someone to tell you","Guessing without reading","Copying the first answer you see"],"Learning skills help you learn: finding out, thinking, talking and working together."]';
+ const original=committedApp(BASE);assert.equal(original.split(oldQuiz).length,2,'exactly one approved quiz replacement in historical expectation');
+ const html=original.replace(oldQuiz,approvedQuiz),before=appSandbox({seed:49,anpassen:()=>html}),after=appSandbox({seed:49});
  for(const k of Object.keys(before.holen('WORLDS')).filter(k=>k!=='today'&&!k.startsWith('mix_')))for(let round=0;round<6;round++){
   const a=before.holen('WORLDS')[k].build(),b=after.holen('WORLDS')[k].build();assert.deepEqual(plain(b),plain(a));assert.deepEqual(Array.from(b,after.holen('qId')),Array.from(a,before.holen('qId')));
  }

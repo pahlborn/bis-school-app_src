@@ -8,7 +8,12 @@ test('CI repairs preserve tree/star/knowledge modules and exact focus/generator 
    ["today:'⭐ for discoveries, gaps, due reviews and challenges; normal tasks in secure quests earn no stars.'","today:'⭐ for discoveries, learning goals, due reviews and challenges; normal tasks in secure quests earn no stars.'"],
    ["today:'⭐ für Neuland, Lücken, fällige Wiederholungen und Herausforderungen; normale Aufgaben sicherer Quests bringen keine Sterne.'","today:'⭐ für Neuland, Learning goals, fällige Wiederholungen und Herausforderungen; normale Aufgaben sicherer Quests bringen keine Sterne.'"]
   ]){assert.ok(expected.includes(before),'exact authorized STAR_TEXT baseline literal');expected=expected.replace(before,after);}
-  assert.equal(fs.readFileSync(`src/module/${name}.mjs`,'utf8'),expected,name+' exact module text outside the two authorized C wording literals');
+  // Paket 2, Nr. 5: exact approved rule text; all remaining module bytes stay protected.
+  if(name==='wissensbaum')for(const [before,after]of[
+   ["rule:'Grows through knowledge. Everything you have grown stays.'","rule:'Every quest makes you grow. Everything you have grown stays.'"],
+   ["rule:'Wächst durch Wissen. Alles Gewachsene bleibt.'","rule:'Jede Quest lässt dich wachsen. Alles Gewachsene bleibt.'"]
+  ]){assert.equal(expected.split(before).length,2,'one exact authorized tree-rule baseline literal');expected=expected.replace(before,after);}
+  assert.equal(fs.readFileSync(`src/module/${name}.mjs`,'utf8'),expected,name+' exact module text outside the authorized C wording and Paket 2 rule literals');
  }
  const html=committedApp(BASE).replace(/\/\*BQ_JSON:(DAILY_WORD_DATA|DAILY_EXPLAIN_DATA)\*\/null/g,(_,name)=>JSON.stringify(JSON.parse(execFileSync('git',['show',`${BASE}:${MODUL_JSON[name]}`],{encoding:'utf8'}))).replace(/</g,'\\u003c'));
  const old=appSandbox({seed:71,anpassen:()=>html}),current=appSandbox({seed:71});
