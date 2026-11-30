@@ -126,6 +126,26 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 - **Zeile auf der Quest-Karte des Kindes (Peter 29.11.):** höchster je erreichter Stand, Bilder wie am Wissensbaum, bleibt auch nach Rückfall: 🌱 „Growing – keep going!“ (gespielt, noch nicht sicher) · 🍃 „Secure since …“ (mindestens einmal M) · 🍎 „Extending since …“ (mindestens einmal E); nie gespielt: wie heute „New!“.
 - **Abzeichen-Namen und Stufen (Peter 29.11., Klickdummy Brett 12):** die acht neuen Namen bleiben, auch mit Steigerung (Amazing Attitude, Unplugged Hero, Curiosity Champion, Practice Pro); Regel 5 der Textleitlinie gilt für Lob in Sätzen, nicht für Namen von Auszeichnungen; Test mit Kindern vor der Umsetzung bleibt. Stufen ohne Worte, nur als Rahmen: **Bronze ab 1 · Silber ab 5 · Gold ab 15** (heute „einfach“ ohne Farbe statt Bronze). Keine Rangwörter wie „Rookie“ (abwertende Bezeichnung für die Person), keine Sterne als Stufen (Sterne sind die Belohnung einer Runde). Antippen zeigt Stufe, wofür es das Abzeichen gibt (als Tun des Kindes), Anzahl und Balken bis zur nächsten Stufe („8 more for Gold“); nach der Runde „New badge – Bronze!“ bzw. „Silver!“/„Gold!“ mit einem Satz zum Tun. Nicht erreichte Abzeichen erscheinen nicht als leere Plätze. Quellen: Metaanalysen zu Badges/Gamification (Fortschrittsrückmeldung wirkt, Badges allein kaum), Mueller & Dweck (Bezeichnungen für die Person riskanter als Beschreibung des Tuns).
 
+## Prüfliste Apple-Vorgaben (TestFlight und App Store, angelegt 30.11.)
+
+Grundlage: App Review Guidelines von Apple, Recherche 29./30.11. Reihenfolge = Reihenfolge der Bearbeitung. Status: offen · entschieden · erfüllt.
+
+| Nr. | Punkt | Richtlinie | Stand heute | Status |
+|---|---|---|---|---|
+| A1 | Kategorie „Kinder“ ja oder nein (davon hängen A4–A6 ab) | 1.3 | nicht entschieden | offen |
+| A2 | Mindestfunktion: Die iPad-Hülle zeigt heute nur die Webseite der Testinstanz | 4.2 | `BigQuestApp.swift` lädt big-quest-test.github.io | offen |
+| A3 | Nachgeladener Code ändert Funktionen nach der Prüfung | 2.5.2 | jede neue Version der Testinstanz wirkt sofort in der Hülle | offen |
+| A4 | Speicher für Abgleich und Sicherung | 1.3, 5.1 | GitHub, verschlüsselt. **Peter 30.11.:** GitHub ist nur eine Übergangslösung für Entwicklung und erste Betatests; die echte App nutzt eine Speichermöglichkeit, die Apple unterstützt (z. B. iCloud). Welche genau, wird mit der App-Architektur geklärt. | entschieden (Richtung) |
+| A5 | Elternsperre vor Links nach außen und vor Käufen oder Berechtigungen | 1.3 | Links nach außen gibt es nur bei Quellen und Hinweisen (Website der Schule, Studien, Lizenzen); ob Kinder diese Seiten erreichen, ist zu prüfen. Die Library-Quest nennt Britannica, Kiddle und BrainPop nur als Antwortmöglichkeiten, ohne Link (`src/module/sprachfragen.mjs`, `aufgabenbanken.mjs`). Ob das Elternpasswort als Elternsperre reicht, ist offen. | offen |
+| A6 | Toddle in der App: Die Hülle öffnet die Webseite von Toddle und liest die geöffnete Evaluation aus (`ToddleField.swift`) | 5.2.2, Nutzungsbedingungen von Toddle | Die Nutzungsbedingungen von Toddle verbieten automatisierte Programme, die Inhalte auslesen (Recherche 30.11., Wortlaut noch selbst prüfen). Für eine feste Funktion in der App braucht es eine schriftliche Erlaubnis von Toddle oder einen anderen Weg (Text einfügen). Apple kann den Nachweis verlangen. | offen |
+| A7 | Namen fremder Marken in Quests (Britannica, Kiddle, BrainPop) | 5.2.1 | nur als Begriff im Lernstoff, nicht im App-Namen, Symbol oder in der Beschreibung im App Store | offen (fachkundig prüfen lassen) |
+| A8 | Datenschutzerklärung endgültig, Angaben zum Datenschutz in App Store Connect | 5.1.1, 5.1.2 | vorläufige Fassung | offen |
+| A9 | Privacy Manifest (`PrivacyInfo.xcprivacy`) für die App | Apple-Vorgabe für Apps | fehlt | offen |
+| A10 | Konto in der App löschen | 5.1.1(v) | „Mein Konto löschen“ vorhanden | erfüllt |
+| A11 | Schriften: Lizenz und Nennung | 5.2.1 | Fredoka, Nunito eingebettet, SIL OFL 1.1, Lizenztext und Nennung unter Quellen | erfüllt |
+| A12 | Keine Werbung, keine fremden Analyse-Dienste | 1.3 | im Code nichts gefunden | erfüllt (bei jeder Version prüfen) |
+| A13 | TestFlight: Prüfung durch Apple („Beta App Review“) vor externen Testern; Konto im Apple Developer Program | TestFlight | interne Tests ohne Prüfung möglich | offen |
+
 ## Grundsätze (schon gültig)
 
 Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel – siehe die jeweiligen Dokumente.
