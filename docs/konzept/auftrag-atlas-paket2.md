@@ -1,6 +1,6 @@
 # Auftrag an Atlas: Paket 2 · Rechtliche Bereinigung
 
-**Status: Entwurf vom 30.11.2026, wartet auf Peters Freigabe.** Erst nach Freigabe umsetzen (`docs/konzept/fahrplan.md`, Regel 1).
+**Status: von Peter am 30.11.2026 zur Umsetzung freigegeben.**
 
 Grundlage: `docs/konzept/leitbild.md` (Abschnitt „Regeln für Texte und Code“ und „Textdurchsicht“), `docs/konzept/textleitlinie.md` (Regel 4 Originalbegriffe, Regel 9 kindneutral, **Regel 10 Leitsprache amerikanisches Englisch**), Backlog `docs/konzept/backlog.md`, Abschnitt „Paket 2“. Ausgangsstand: `main` (Code wie 0.152.9-beta).
 
