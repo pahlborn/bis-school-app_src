@@ -130,6 +130,10 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 Grundlage: App Review Guidelines von Apple, Recherche 29./30.11. Reihenfolge = Reihenfolge der Bearbeitung. Status: offen · entschieden · erfüllt.
 
+**Stufen (Peter 30.11.):** 1 GitHub (heute) · 2a TestFlight intern (bis 100 Personen im eigenen App-Store-Connect-Team, ohne Prüfung durch Apple) · 2b TestFlight extern (bis 10.000 Personen; der erste Build jeder Version geht durch den Beta App Review nach den App Review Guidelines) · 3 App Store. Jede Stufe hat Bedingungen, die vorher erfüllt sein müssen. Themen späterer Stufen werden früh mitgeprüft, damit kein großer Umbau nötig wird.
+
+**Spätestens vor:** 2a: A9, A13 · 2b: A1, A2, A3, A5, A6, A8, A14 · 3: A4, A7, A15 (Trinkgeld-Knopf in 2a/2b zum Ausprobieren möglich; Käufe in TestFlight sind kostenlos), A16 · erfüllt: A10, A11, A12.
+
 | Nr. | Punkt | Richtlinie | Stand heute | Status |
 |---|---|---|---|---|
 | A1 | Kategorie „Kinder“ ja oder nein (davon hängen A4–A6 ab) | 1.3, 2.3.8, 5.1.4 | **Entscheidung Peter 30.11.:** ja, Kategorie „Kinder“, Altersgruppe 6–8. Folgen: Regeln gelten dauerhaft, auch nach einem späteren Wechsel; persönliche Daten an Dritte nur mit ausdrücklicher Zustimmung der Eltern, auch im Elternbereich; Links nach außen und Käufe nur hinter einer Elternsperre (A5). | entschieden |
