@@ -163,6 +163,8 @@ Grundlage: App Review Guidelines von Apple, Recherche 29./30.11. Reihenfolge = R
 | A15 | Trinkgeld | 3.1.1, 1.3 | **Entscheidung Peter 30.11.:** Big Quest verlangt kein Geld; freiwilliges Trinkgeld als In-App-Kauf im Elternbereich (hinter der Elternsperre), schaltet nichts frei; in der Beschreibung im App Store erwähnen („freiwilliges Trinkgeld, schaltet nichts frei“). Steuerliche Behandlung vor dem Start klären. | entschieden |
 | A16 | Fernunterrichtsschutzgesetz (FernUSG) | § 1 FernUSG | **Entscheidung Peter 30.11.:** Big Quest bleibt kostenlos; damit greift das FernUSG nicht (es setzt ein Entgelt voraus). Ein Preis, auch 1 €, könnte eine Zulassung bei der ZFU erfordern, weil automatisch ausgewertete Übungsfragen als Lernerfolgskontrolle gelten könnten. Reform beobachten (Referentenentwurf August 2026 will das FernUSG samt Zulassungspflicht abschaffen). Der Hinweis „privates Produkt, kein Lernersatz“ bleibt, ändert die rechtliche Einordnung aber nicht. | entschieden |
 
+- **Test der Abzeichen-Namen mit einem Kind (30.11.):** Problem Solver, Creative Cookie, Mission Finisher und Practice Pro kamen gut an; „Attitude“ und „Curiosity“ waren unbekannte Wörter; bei Brave Spark, Unplugged Hero und Curiosity Champion wählte das Kind andere Namen. **Entscheidung Peter 30.11.:** Die acht Namen bleiben wie beschlossen (umgesetzt mit Paket 2, 0.160.0-beta); Kinder lernen neue Wörter und Bedeutungen.
+
 ## Grundsätze (schon gültig)
 
 Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel – siehe die jeweiligen Dokumente.
