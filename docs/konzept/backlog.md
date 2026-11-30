@@ -132,7 +132,7 @@ Grundlage: App Review Guidelines von Apple, Recherche 29./30.11. Reihenfolge = R
 
 | Nr. | Punkt | Richtlinie | Stand heute | Status |
 |---|---|---|---|---|
-| A1 | Kategorie „Kinder“ ja oder nein (davon hängen A4–A6 ab) | 1.3 | nicht entschieden | offen |
+| A1 | Kategorie „Kinder“ ja oder nein (davon hängen A4–A6 ab) | 1.3, 2.3.8, 5.1.4 | **Entscheidung Peter 30.11.:** ja, Kategorie „Kinder“, Altersgruppe 6–8. Folgen: Regeln gelten dauerhaft, auch nach einem späteren Wechsel; persönliche Daten an Dritte nur mit ausdrücklicher Zustimmung der Eltern, auch im Elternbereich; Links nach außen und Käufe nur hinter einer Elternsperre (A5). | entschieden |
 | A2 | Mindestfunktion: Die iPad-Hülle zeigt heute nur die Webseite der Testinstanz | 4.2 | `BigQuestApp.swift` lädt big-quest-test.github.io | offen |
 | A3 | Nachgeladener Code ändert Funktionen nach der Prüfung | 2.5.2 | jede neue Version der Testinstanz wirkt sofort in der Hülle | offen |
 | A4 | Speicher für Abgleich und Sicherung | 1.3, 5.1 | GitHub, verschlüsselt. **Peter 30.11.:** GitHub ist nur eine Übergangslösung für Entwicklung und erste Betatests; die echte App nutzt eine Speichermöglichkeit, die Apple unterstützt (z. B. iCloud). Welche genau, wird mit der App-Architektur geklärt. | entschieden (Richtung) |
