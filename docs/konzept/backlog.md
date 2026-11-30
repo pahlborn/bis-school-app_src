@@ -119,6 +119,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Seite 6 ⚙️ Einstellungen (Schlussdurchsicht 30.11.):** passt zu den Entscheidungen (3.21 ohne „Angaben löschen“, Extras 3.9, Kalender nur F-005, Sicherung mit Zurückspielen F-006 B, „Über Big Quest“ wie Paket 2, „Mein Konto löschen“ im Dialog Familie). Version im Klickdummy auf 0.160.0 nachgezogen (Version 191). **Für Paket 3 vorgemerkt (Prüfung PR #315):** Hilfetext „Wie entsteht die Einschätzung?“ sagt noch „Die Einschätzung ist ein Hinweis; die Verantwortung liegt bei den Eltern.“ (EN „responsibility lies with the parents“) – an den neuen Wichtigen Hinweis angleichen („… kann Big Quest nicht übernehmen“).
 
+**Seite 7 Dialog Familie (Schlussdurchsicht 30.11.):** passt (Benutzername, „Mein Konto löschen“ für A10, Startcode, Einladung 7 Tage). **Stellen, die Big Quest verlassen und den Hinweis „Sie verlassen Big Quest.“ bekommen (A5, Punkt 3), gesammelt:** „✉️ Per E-Mail melden“ (Hilfe, Meldungen), „✉️ Als E-Mail-Entwurf sichern“ (Einladung zweiter Elternteil), Kalenderdatei (Kalender-Erinnerung), „Toddle öffnen“ (Ausweichweg A6), Links in Quellen und „Website der Schule“. Der Klickdummy zeigt den Hinweis einmal beispielhaft auf Seite 3.
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
