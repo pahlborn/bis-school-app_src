@@ -103,6 +103,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **D · Repos:** `beta/0.152` und `main` haben im Code denselben Stand (81b5a96); die alte Produktivadresse (`pahlborn/bis-school-app`) läuft mit v148 (siehe F-005).
 
+**Coming up für Eltern (Peter 30.11., zu Seite 15):** Freigegeben wird weiter nur von Eltern, nie im Ausblick des Kindes. (1) Seite 2 Fachansicht: Abschnitt „🔭 Coming up“ mit den gesperrten Quests des Fachs und Knopf „Freigeben“; Meldung des Kindes sichtbar („[Name]: „We did this at school!“ · Datum“); nach dem Freigeben steht die Quest bei den offenen Quests, mit „Rückgängig“ (Klickdummy Version 174). **Reihenfolge und Anordnung sind bei Eltern und Kind gleich**, damit Gespräche wie „die zweite von oben“ passen. (2) Seite 1 Übersicht: Hinweis, wenn das Kind ein Thema gemeldet hat (offen: Rang in den Hinweisleisten, 3.18). (3) Seite 4 Verwalten: Meldung heißt wie beim Kind „We did this at school!“ statt „Hatten wir schon“.
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
