@@ -8,12 +8,17 @@ const answer=q=>q.kind==='mc'?plain(q.options[q.answer]):String(q.answer??'');
 const step=(title,text,why,visual,reveal=false)=>({title,text,why,visual,reveal});
 const plan=(strategy,demand,steps,refs=[])=>({strategy,demand,steps,refs});
 
-function arithmetic(a,b,op){
+function arithmetic(a,b,op,forcedParts){
  if(![a,b].every(Number.isInteger)||a<0||b<0||(op==='−'&&b>a))throw Error('Unsupported arithmetic inputs');
  const result=op==='+'?a+b:a-b,sign=op==='+'?1:-1;
  let hops=[],strategy=pair('Eine Zahl in handliche Teile zerlegen','Split one number into manageable parts');
  const next=Math.ceil(b/10)*10;
- if(op==='+'&&b<10&&a%10>0&&a%10+b>=10){hops=[10-a%10,b-(10-a%10)].filter(Boolean);strategy=pair('Über den nächsten Zehner ergänzen','Bridge through the next ten');}
+ if(forcedParts){
+  if(!forcedParts.every(n=>Number.isInteger(n)&&n>=0)||forcedParts.reduce((x,y)=>x+y,0)!==b)throw Error('Invalid explicit decomposition');
+  hops=forcedParts.filter(Boolean).map(n=>sign*n);
+  strategy=pair('Tausenderanteil und Rest nacheinander verarbeiten','Process the thousands part and the remainder in order');
+ }
+ else if(op==='+'&&b<10&&a%10>0&&a%10+b>=10){hops=[10-a%10,b-(10-a%10)].filter(Boolean);strategy=pair('Über den nächsten Zehner ergänzen','Bridge through the next ten');}
  else if(b>10&&next-b>0&&next-b<=1&&(op==='+'||a>=next)&&!(op==='−'&&a-b<=20&&b>20)){
   hops=[sign*next,-sign*(next-b)];
   strategy=pair('Mit einer nahen runden Zahl rechnen und ausgleichen','Use a nearby round number and compensate');
@@ -138,15 +143,21 @@ function sumChoicePlan(q){
  ],[{kind:'tokens',items:[String(target)]},{kind:'sums',rows,target},{kind:'sums',rows,target,distinct:needDifferent}]);
 }
 
-function groupsPlan(q,family){
+function groupsPlan(q,family,models=[]){
  const p=plain(q.prompt),ex=plain(q.explain),isSkip=/skipQ/.test(family)||/^Count in /i.test(p);
  if(isSkip){const ns=numbers(p),gap=ns[0],seq=ns.slice(1),start=seq[0],target=seq.at(-1)+gap;if(!seq.length)throw Error('Skip counting without sequence');return concept(q,pair('Die gleich große Veränderung finden','Find the equal change'),pair('Eine Zahlenfolge fortsetzen','Continue a number sequence'),[
   {text:pair(`Die Folge beginnt mit ${seq.join(', ')}. Wir vergleichen benachbarte Zahlen.`,`The sequence begins ${seq.join(', ')}. Compare neighboring numbers.`),why:pair('Die Regel steckt im Abstand zwischen den Zahlen.','The rule lies in the distance between numbers.')},
   {text:pair(`Jeder Schritt ist ${gap} groß. Wiederhole denselben Schritt nach ${seq.at(-1)}.`,`Every step is ${gap}. Repeat that same step after ${seq.at(-1)}.`),why:pair('Der nächste Abstand bleibt genauso groß.','The next gap stays the same size.')}
  ],[{kind:'line',start,target,hops:Array(seq.length-1).fill(gap)},{kind:'line',start,target,hops:Array(seq.length).fill(gap)}]);}
- let match=ex.match(/(\d+)\s+(?:groups|rows)\s+(?:of|with)\s+(\d+)/i)||p.match(/(\d+)\s*[×x]\s*(\d+)/i),r=match?Number(match[1]):2,c=match?Number(match[2]):2;
- if(!match&&/groupsQ/.test(family)){[r,c]=numbers(p);}
+ const captured=models.find(m=>m.kind==='arraySVG');
+ const match=ex.match(/(\d+)\s+(?:groups|rows)\s+(?:of|with)\s+(\d+)/i)||p.match(/(\d+)\s*[×x]\s*(\d+)/i);
+ let r,c;
+ if(captured){[r,c]=captured.args;}
+ else if(match){r=Number(match[1]);c=Number(match[2]);}
+ else if(/groupsQ/.test(family)){[r,c]=numbers(p);}
+ else throw Error('Equal-group task has no explicit quantities or captured array model');
  if(![r,c].every(n=>Number.isInteger(n)&&n>0&&n<=12))throw Error('Invalid equal groups');
+ if(/^\d+$/.test(answer(q))&&Number(answer(q))!==r*c)throw Error('Equal-group quantities do not match the source answer');
  return concept(q,pair('Gleiche Gruppen gemeinsam zählen','Count equal groups together'),pair(/arrayQ/.test(family)?'Ein Punktefeld in eine Malaufgabe übersetzen':'Eine Gesamtmenge aus gleichen Gruppen bestimmen',/arrayQ/.test(family)?'Translate an array into multiplication':'Find a total from equal groups'),[
   {text:pair(`Wir haben ${r} gleich große Gruppen. Betrachte zuerst nur eine Gruppe.`,`There are ${r} equal groups. Look at just one group first.`),why:pair('Gleiche Gruppen haben alle dieselbe Anzahl.','Equal groups all contain the same number.')},
   {text:pair(`Eine Gruppe enthält ${c}. Diese Menge kommt ${r}-mal vor.`,`One group contains ${c}. That amount occurs ${r} times.`),why:pair('Die Gruppenzahl und die Menge je Gruppe haben verschiedene Aufgaben.','The number of groups and the amount in each group play different roles.')},
@@ -155,7 +166,7 @@ function groupsPlan(q,family){
 }
 
 function fractionPlan(q,family){
- const p=plain(q.prompt),ex=plain(q.explain),unit=/unitCompareQ/.test(family),set=/ofSetQ/.test(family);
+ const p=plain(q.prompt),ex=plain(q.explain),unit=/unitCompareQ/.test(family),set=/ofSetQ/.test(family),targetPicture=q.helpMode==='choose'||q.helpMode==='build';
  if(unit){const ns=numbers(ex),a=ns[0],b=ns[1];if(!a||!b)throw Error('Unit fractions missing denominators');return concept(q,pair('Gleich große Ganze verschieden aufteilen','Divide equal wholes differently'),pair('Die Größe einzelner Bruchteile vergleichen','Compare the sizes of individual fraction parts'),[
   {text:pair('Beide Streifen sind gleich groß. Wir verändern nur die Anzahl ihrer gleich großen Teile.','Both strips are the same size. Only the number of equal parts changes.'),why:pair('Bruchteile lassen sich hier vergleichen, weil das Ganze gleich bleibt.','These fraction parts can be compared because the whole stays the same.')},
   {text:pair(`Teile einen Streifen in ${a}, den anderen in ${b} gleiche Teile. Betrachte jeweils ein Stück.`,`Divide one strip into ${a} equal parts and the other into ${b}. Look at one piece of each.`),why:pair('Mehr gleich große Teile im selben Ganzen machen jedes einzelne Stück kleiner.','More equal parts in the same whole make each individual piece smaller.')}
@@ -166,8 +177,8 @@ function fractionPlan(q,family){
  ],[{kind:'groups',r:1,c:total,focus:null},{kind:'groups',r,c,focus:0}]);}
  const m=answer(q).match(/(\d+)\/(\d+)/);if(!m)throw Error('No fraction in shaded task');const k=+m[1],n=+m[2];return concept(q,pair('Das Ganze und die gefärbten Teile zählen','Count the whole and the colored parts'),pair('Eine Bruchschreibweise mit einem Bild verbinden','Connect fraction notation with a picture'),[
   {text:pair('Betrachte zuerst den ganzen Streifen. Alle Teile müssen gleich groß sein.','First look at the whole strip. Every part must be the same size.'),why:pair('Die Teilung legt fest, was ein einzelnes Stück bedeutet.','The division determines what one piece represents.')},
-  {text:pair(`Der Streifen hat ${n} gleiche Teile. Jetzt zählen wir nur die gefärbten Stücke.`,`The strip has ${n} equal parts. Now count only the colored pieces.`),why:pair('Unten steht die Zahl aller gleichen Teile, oben die Zahl der ausgewählten Teile.','The bottom number counts all equal parts; the top number counts selected parts.')}
- ],[{kind:'fractions',rows:[{n,k}]},{kind:'fractions',rows:[{n,k}],counts:true}]);
+  {text:pair(targetPicture?`Der Streifen hat ${n} gleiche Teile. Wir wählen ${k} davon aus.`:`Der Streifen hat ${n} gleiche Teile. Jetzt zählen wir nur die gefärbten Stücke.`,targetPicture?`The strip has ${n} equal parts. Select ${k} of them.`:`The strip has ${n} equal parts. Now count only the colored pieces.`),why:pair('Unten steht die Zahl aller gleichen Teile, oben die Zahl der ausgewählten Teile.','The bottom number counts all equal parts; the top number counts selected parts.'),reveal:targetPicture}
+ ],[{kind:'fractions',rows:[{n,k:targetPicture?0:k}]},{kind:'fractions',rows:[{n,k}],counts:true}]);
 }
 
 function geometryPlan(q,profile,family){
@@ -185,15 +196,15 @@ function geometryPlan(q,profile,family){
 }
 
 function clockPlan(q){
- const ex=plain(q.explain),p=plain(q.prompt);
+ const ex=plain(q.explain),p=plain(q.prompt),targetPicture=/Which clock/i.test(p)||q.helpMode==='build';
  let m=ex.match(/(\d{1,2}):(\d{2})/),h,minute;
  if(m){h=+m[1];minute=+m[2];}else{m=ex.match(/hour:\s*(\d+).*o.clock/i)||ex.match(/hour:\s*half past\s*(\d+)/i);h=m?+m[1]:Number((ex.match(/short hand.*?(\d+)/i)||[])[1]);minute=/half past|points to the 6/.test(ex)?30:0;}
  if(!Number.isInteger(h)||!Number.isInteger(minute))throw Error('Clock without explicit time in source explanation');
- return concept(q,pair('Die beiden Uhrzeiger verbinden','Connect the two clock hands'),pair(/Which clock/i.test(p)?'Eine Zeit in ein Uhrbild übersetzen':'Eine Uhrzeit ablesen',/Which clock/i.test(p)?'Translate a time into a clock picture':'Read a clock'),[
-  {text:pair('Suche zuerst den langen Minutenzeiger. Ein ganzer Umlauf sind 60 Minuten.','Find the long minute hand first. A full turn represents 60 minutes.'),why:pair('Jeder Abstand zwischen zwei großen Zahlen zählt fünf Minuten.','Each gap between neighboring clock numbers represents five minutes.')},
+ return concept(q,pair('Die beiden Uhrzeiger verbinden','Connect the two clock hands'),pair(targetPicture?'Eine Zeit in ein Uhrbild übersetzen':'Eine Uhrzeit ablesen',targetPicture?'Translate a time into a clock picture':'Read a clock'),[
+  {text:pair(targetPicture?'Lies zuerst die gesuchte Zeit. Wir bauen das Uhrbild schrittweise auf: erst die Minuten, danach die Stunde.':'Suche zuerst den langen Minutenzeiger. Ein ganzer Umlauf sind 60 Minuten.',targetPicture?'Read the requested time first. Build its clock picture in steps: minutes first, then the hour.':'Find the long minute hand first. A full turn represents 60 minutes.'),why:pair('Jeder Abstand zwischen zwei großen Zahlen zählt fünf Minuten. Der lange Zeiger zeigt die Minuten.','Each gap between neighboring clock numbers represents five minutes. The long hand represents minutes.')},
   {text:pair(`Der Minutenzeiger zeigt hier ${minute} Minuten nach der vollen Stunde.`,`Here the minute hand represents ${minute} minutes after the hour.`),why:pair('Zähle die Minuten vom oberen Startpunkt aus.','Count minutes from the starting point at the top.')},
   {text:pair(`Der kurze Zeiger gehört zur Stunde ${h}. Er wandert während der Minuten mit.`,`The short hand belongs to hour ${h}. It moves as the minutes pass.`),why:pair('Zwischen vollen Stunden steht der kurze Zeiger zwischen den Stundenzahlen.','Between whole hours, the short hand sits between hour numbers.'),reveal:true}
- ],[{kind:'clock',h,m:minute,focus:'minute'},{kind:'clock',h,m:minute,focus:'minute'},{kind:'clock',h,m:minute,focus:'hour'}]);
+ ],[{kind:'clock',h,m:minute,focus:'minute',showHour:!targetPicture,showMinute:!targetPicture},{kind:'clock',h,m:minute,focus:'minute',showHour:!targetPicture,showMinute:true},{kind:'clock',h,m:minute,focus:'hour',showHour:true,showMinute:true}]);
 }
 
 const time=n=>`${Math.floor(n/60)%12||12}:${String(n%60).padStart(2,'0')}`;
@@ -229,7 +240,7 @@ function parityPlan(q){
  return concept(q,pair('Mit Paaren prüfen','Check by making pairs'),pair('Gerade und ungerade Mengen unterscheiden','Distinguish even and odd quantities'),[
   {text:pair(`Wir untersuchen zuerst ${n}. Betrachte die ${n%10} Einer und ordne sie in Paare.`,`First examine ${n}. Look at its ${n%10} ones and arrange them into pairs.`),why:pair('Bei einer geraden Menge hat jedes Ding einen Partner.','In an even quantity, every object has a partner.')},
   {text:pair('Bleibt genau ein Ding ohne Partner übrig, ist die Menge ungerade. Bei großen Zahlen genügt die Einerstelle.','If one object has no partner, the quantity is odd. For large numbers, look at the ones digit.'),why:pair('Zehner bestehen immer aus vollständigen Paaren; den Rest entscheiden die Einer.','Tens always consist of complete pairs; the ones determine any remainder.')}
- ],[{kind:'pairs',n:Number.isFinite(n)?n%10:7},{kind:'tokens',items:opts.length?opts.map(plain):[String(n)]}]);
+ ],[{kind:'pairs',n:Number.isFinite(n)?n%10:7,tens:Number.isFinite(n)?Math.floor(n/10):0},{kind:'tokens',items:opts.length?opts.map(plain):[String(n)]}]);
 }
 
 function jumpPlan(q,models){
@@ -267,7 +278,7 @@ function checkPlan(q){
  ],[{kind:'tokens',items:[pair(`Start: ${start}`,`Start: ${start}`),pair(`weg: ${taken}`,`removed: ${taken}`),pair(`notiert: ${wrote}`,`written: ${wrote}`)]},{kind:'sums',rows:[[wrote,taken]],target:start},{kind:'tokens',items:[String(check),String(start)]}]);
 }
 
-function storyPlan(q,family){
+function storyPlan(q,family,models=[]){
  const p=plain(q.prompt),text=p+' '+plain(q.visual),goalTotal=/findTotalQ|wordprobBaseQ:2/.test(family)||/total number|number is.*all/i.test(p),operation=/operationQ|wordprobBaseQ:3/.test(family)||/Which calculation/i.test(p);
  const first=step(pair('Die Geschichte in Mengen übersetzen','Translate the story into quantities'),pair(goalTotal?'Gesucht ist alles zusammen, nicht nur eine Sorte oder ein Teil.':operation?'Gesucht ist eine passende Rechnung. Prüfe, welche Menge zuerst da war und was sich verändert.':'Prüfe, welche Menge ganz am Anfang vorhanden ist und welcher Teil gesucht wird.',goalTotal?'The question asks for everything together, not one type or part.':operation?'The task asks for a matching calculation. Find the starting amount and what changes.':'Find the starting whole and the part requested.'),pair('Die Bedeutung der Mengen bestimmt den Rechenweg.','The meaning of the quantities determines the calculation.'),vSource(q));
  if(goalTotal||operation)return plan(pair(goalTotal?'Ganzes und Teil unterscheiden':'Veränderungen der Reihe nach darstellen',goalTotal?'Distinguish the whole from a part':'Represent changes in order'),pair(goalTotal?'Die Gesamtmenge in einer Geschichte finden':'Die Rechenart aus der Geschichte begründen',goalTotal?'Find the whole in a story':'Explain the operation from the story'),[
@@ -275,8 +286,42 @@ function storyPlan(q,family){
   step(pair('Die Rollen benennen','Name the roles'),pair(goalTotal?'Ordne jede Zahl zu: alles zusammen oder nur ein Teil davon?':'Beschreibe: Was kommt dazu? Was wird weggegeben? Bei welcher Menge beginnen wir?',goalTotal?'Classify each number: everything together, or just a part?':'Describe what is added, what is given away, and the starting amount.'),pair('Ein einzelnes Schlüsselwort genügt nicht; die Zahl muss zur beschriebenen Handlung passen.','One keyword is not enough; the number must fit the described action.'),{kind:'tokens',items:goalTotal?[pair('das Ganze','the whole'),pair('ein Teil','one part')]:[pair('Startmenge','starting amount'),pair('kommt dazu','is added'),pair('geht weg','is removed')]}),
   conclusion(q)
  ]);
- const eq=plain(q.explain).match(/([\d,]+)\s*([+−-])\s*([\d,]+)\s*=/);
- if(eq){const a=Number(eq[1].replaceAll(',','')),b=Number(eq[3].replaceAll(',','')),sub=arithmetic(a,b,eq[2]==='+'?'+':'−');return{...sub,demand:pair('Eine Rechengeschichte schrittweise lösen','Solve a mathematical story step by step'),steps:[first,...sub.steps,conclusion(q)]};}
+ // The task and its visible story determine the roles. A source explanation may
+ // start with an intermediate equation or a reverse check, so it is not a parser input.
+ const promptNumbers=numbers(p),storyNumbers=numbers(q.visual);
+ let a,b,op,parts;
+ if(/subtract4Q/.test(family)){
+  if(storyNumbers.length!==2)throw Error('Subtraction story requires explicit whole and removed amount');
+  [a,b]=storyNumbers;op='−';parts=[Math.floor(b/1000)*1000,b%1000];
+ }
+ else if(/wordprobBaseQ:1/.test(family)){
+  if(promptNumbers.length!==2)throw Error('Missing-part story requires visible whole and known part');
+  const [total,known]=promptNumbers;
+  const captured=models.find(m=>m.kind==='partWholeSVG');
+  if(captured&&(captured.args[0]!==total||captured.args[3][0]!==known||captured.args[3][1]!=='?'))throw Error('Missing-part story/model roles disagree');
+  if(Number(answer(q))!==total-known)throw Error('Missing-part story answer disagrees with its quantities');
+  return missing({...q,coach:{family:'missing-part',total,parts:[known]}});
+ }
+ else if(/wordprobBaseQ:0/.test(family)){
+  if(promptNumbers.length!==2)throw Error('Joining story requires two visible amounts');
+  [a,b]=promptNumbers;op='+';
+ }
+ else if(/stickerMissingQ|funnyFaceQ/.test(family)){
+  if(promptNumbers.length!==2)throw Error('Remaining-part story requires whole and known part');
+  [a,b]=promptNumbers;op='−';
+ }
+ else if(/:partQ$/.test(family)){
+  if(storyNumbers.length!==3)throw Error('Part-total story requires the whole and two visible selected parts');
+  a=storyNumbers[1];b=storyNumbers[2];op='+';
+ }
+ else if(/How can you check|Which calculation checks/i.test(p)&&promptNumbers.length>=3)return checkPlan(q);
+ if(op){
+  const result=op==='+'?a+b:a-b;
+  if(Number(answer(q))!==result)throw Error('Story quantities do not match the source answer');
+  const sub=arithmetic(a,b,op,parts);
+  return{...sub,demand:pair('Eine Rechengeschichte schrittweise lösen','Solve a mathematical story step by step'),steps:[first,...sub.steps,conclusion(q)]};
+ }
+ if(q.kind==='type'&&/^\d+$/.test(answer(q)))throw Error('Unrecognized numerical story demand: '+family);
  return concept(q,pair('Gesuchte Menge und bekannte Angaben ordnen','Organize the requested quantity and given facts'),pair('Eine Sachaufgabe verstehen','Understand a word problem'),[
   {text:pair('Sage mit eigenen Worten, welche Menge die Frage sucht. Trenne bekannte Angaben von der gesuchten Menge.','Say in your own words which quantity is requested. Separate given facts from what is unknown.'),why:pair('Erst wenn die Frage klar ist, kann eine passende Rechnung gewählt werden.','Choose a calculation after clarifying what the question asks.')},
   {text:pair('Stelle die Angaben als Ganzes und Teile dar. Prüfe, ob eine Menge dazukommt, weggeht oder verglichen wird.','Represent the facts as a whole and parts. Check whether amounts are added, removed, or compared.'),why:pair('Verschiedene Geschichten können dieselbe mathematische Struktur haben.','Different stories can share the same mathematical structure.')}
@@ -348,19 +393,20 @@ function mathGoalPlan(context){
  {text:pair('Suche in der Ausgangsanzeige zuerst den Zahlenwert und dann das Einheitenzeichen.','Find the value in the source display first,then its unit symbol.'),why:pair('Eine Zahl allein sagt noch nicht,welche Größe gemessen wurde.','A number alone does not identify the measured quantity.')},
  {text:pair(`Der Wert ${ns[0]} gehört zur Einheit ${unit}. Schreibe beides zusammen auf.`,`The value ${ns[0]} belongs to the unit ${unit}. Record both together.`),why:pair('Wert und Einheit bilden gemeinsam die Messangabe.','The value and unit together form the measurement.'),reveal:true}
  ],[vSource(q),{kind:'tokens',items:[String(ns[0]),unit]}]);}
+ if(profile==='place'&&/largest|smallest|Which number is.*(?:bigger|smaller)/i.test(p))return comparePlan(q);
  if(profile==='place')return placePlan(q);
  if(profile==='compare')return comparePlan(q);
  if(profile==='round')return roundPlan(q);
  if(profile==='parity')return parityPlan(q);
  if(profile==='clock')return clockPlan(q);
- if(profile==='groups')return groupsPlan(q,family);
+ if(profile==='groups')return groupsPlan(q,family,models);
  if(profile==='fraction')return fractionPlan(q,family);
  if(['area','perimeter'].includes(profile))return geometryPlan(q,profile,family);
  if(profile==='elapsed')return elapsedPlan(q);
  if(['scale','measure'].includes(profile))return scalePlan(q,profile);
  if(profile==='jumps')return jumpPlan(q,models);
  if(profile==='estimate')return estimatePlan(q,models,family);
- if(profile==='story')return storyPlan(q,family);
+ if(profile==='story')return storyPlan(q,family,models);
  if(profile==='calculate')return checkPlan(q);
  if(profile==='data')return dataPlan(q,models);
  if(['units','convert'].includes(profile))return unitPlan(q,profile);
@@ -400,7 +446,7 @@ function curatedPlans(){
   step(pair('Den Zehner hinzufügen','Add the ten'),pair('Aus den 10 Einern wird 1 Zehner. Zu den 3 Zehnern kommt er dazu.','The 10 ones become 1 ten. Add it to the 3 tens.'),pair('Die Menge bleibt gleich, weil 10 Einer und 1 Zehner denselben Wert haben.','The amount stays the same because 10 ones and 1 ten have the same value.'),{kind:'place',digits:[2,4,3],values:[100,10,1],focus:1},true),
   step(pair('Die Zahl prüfen','Check the number'),pair('Jetzt sind es 2 Hunderter,4 Zehner und 3 Einer:243. Prüfe, ob beide Darstellungen denselben Wert haben.','Now there are 2 hundreds,4 tens,and 3 ones:243. Check that both representations have the same value.'),pair('Jede Stelle hat nun weniger als zehn Einheiten.','Each place now has fewer than ten units.'),{kind:'place',digits:[2,4,3],values:[100,10,1],focus:null},true)
  ]);
- out.clock=clockPlan({kind:'type',prompt:'Set the time 3:35.',answer:'3:35',explain:'The time is 3:35.'});
+ out.clock=clockPlan({kind:'type',prompt:'Set the time 3:35.',answer:'3:35',explain:'The time is 3:35.',helpMode:'build'});
  out['word-builder']=plan(pair('Wortbau und Bedeutung gemeinsam verfolgen','Follow word structure and meaning together'),pair('Den Zustand des Nicht-glücklich-Seins benennen','Name the state of not being happy'),[
   step(pair('Beim Grundwort beginnen','Begin with the base'),pair('Das Grundwort ist happy. Es beschreibt: glücklich.','The base word is happy. It describes being happy.'),pair('Die hinzugefügten Teile verändern dieses Grundwort.','The added parts change this base word.'),{kind:'tokens',items:['happy']}),
   step(pair('Die Verneinung ausdrücken','Express the negation'),pair('un- steht vorne und bedeutet hier nicht.','un- comes first and means not here.'),pair('Der Stamm bleibt erkennbar.','The base remains recognizable.'),{kind:'tokens',items:['un-','happy'],focus:0}),
@@ -429,7 +475,7 @@ function curatedPlans(){
 function legacyPlan(i,digital){
  const task=digital.legacy.tasks[i],q={kind:'type',prompt:task.title[1]+' '+task.prompt[1],answer:''},base={task:task.title};
  let p;
- if(i===0)p=fractionPlan({...q,answer:'3/4'},'legacy:shadedQ');
+ if(i===0)p=fractionPlan({...q,answer:'3/4',helpMode:'choose'},'legacy:shadedQ');
  if(i===1)p=arithmetic(24,18,'+');
  if(i===2)p=plan(pair('Ein Ganzes auf dem Zahlenstrahl teilen','Divide one whole on a number line'),pair('Einen Bruch als Position verstehen','Understand a fraction as a position'),[
   step(pair('Das Ganze festhalten','Keep the whole fixed'),pair('Der Abschnitt von 0 bis 1 ist ein Ganzes.','The section from 0 to 1 is one whole.'),pair('Alle Teilstrecken müssen zusammen genau dieses Ganze ergeben.','All the intervals together must make this whole.'),{kind:'fraction-line',n:4,k:null}),
@@ -437,7 +483,7 @@ function legacyPlan(i,digital){
   step(pair('Den eigenen Punkt setzen','Place your own point'),pair('Setze deinen Punkt an dieser Stelle. Im Regler sind auch Achtel markiert:sechs Achtel liegen an derselben Stelle.','Place your point here. The slider also marks eighths:six eighths are at the same position.'),pair('Eine feinere Teilung verändert die Lage derselben Zahl nicht.','A finer partition does not change the position of the same number.'),{kind:'fraction-line',n:8,k:6},true)
  ]);
  if(i===3)p=parityPlan({...q,options:['12','7','18','9','4','15'],answer:'gerade:12,18,4;ungerade:7,9,15'});
- if(i===4)p=fractionPlan({...q,answer:'3/8'},'legacy:shadedQ');
+ if(i===4)p=fractionPlan({...q,answer:'3/8',helpMode:'build'},'legacy:shadedQ');
  if(i===5)p=concept({...q,answer:'3 / 5 / 2'},pair('Jede Kategorie mit ihrer Balkenhöhe verbinden','Connect each category to its bar height'),pair('Vorgegebene Daten in ein Diagramm übertragen','Transfer given data to a chart'),[
   {text:pair('Die Tabelle gibt 3 Kreise,5 Dreiecke und 2 Quadrate vor. Bearbeite zunächst eine Kategorie.','The table gives 3 circles,5 triangles,and 2 squares. Work on one category first.'),why:pair('Jeder Balken gehört zu genau einer beschrifteten Kategorie.','Each bar belongs to one labeled category.')},
   {text:pair('Beginne bei null und baue jeden Balken bis zu seinem Tabellenwert.','Start at zero and build each bar up to its table value.'),why:pair('Gleich große Skalenabstände bedeuten gleich große Mengen.','Equal scale intervals represent equal amounts.')}
@@ -464,6 +510,10 @@ export function buildHelpCatalog(stock,alternatives,helpModels={},digital){
  if(pending.length)throw Error('Missing specific Lernlabor help: '+pending.join(', '));
  const expected=stock.families.reduce((n,f)=>n+f.samples.length,0)+7+(digital?digital.legacy.tasks.length:0);
  if(Object.keys(plans).length!==expected)throw Error('Help catalogue coverage mismatch');
+ for(const [key,p] of Object.entries(plans))for(const s of p.steps)for(const language of ['de','en']){
+  const markup=renderHelpVisual(s.visual,language);
+  for(const match of markup.matchAll(/\b(?:fill|stroke)\s*=\s*["'](#[^"']*)["']/g))if(!/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(match[1]))throw Error('Invalid helper SVG color '+key+': '+match[1]);
+ }
  return{version:8,plans,pending,inputs:helpModels,coverage:{stock:stock.families.reduce((n,f)=>n+f.samples.length,0),compare:7,legacy:digital?digital.legacy.tasks.length:0}};
 }
 
@@ -489,36 +539,37 @@ export function renderHelpVisual(v,language){
  if(v.kind==='sums')return `<div class="help-sum-list">${v.rows.map((row,i)=>`<div class="help-choice"><span>${language==='de'?'Zeile':'Row'} ${i+1}</span><div class="help-tokens">${row.map(n=>`<span class="help-token">${n}</span>`).join('<span>+</span>')}</div><p>${language==='de'?'Zusammen':'Total'}: <strong>${row.reduce((a,b)=>a+b,0)}</strong>${v.distinct&&v.rows.slice(0,i).some(r=>r.slice().sort((a,b)=>a-b).join()===row.slice().sort((a,b)=>a-b).join())?` · ${language==='de'?'diese Zerlegung wurde wiederholt':'this decomposition repeats'}`:''}</p></div>`).join('')}</div>`;
  if(v.kind==='groups'){
   const cell=Math.min(30,530/Math.max(1,v.c)),height=v.r*cell+25;
-  return `<svg viewBox="0 0 600 ${height}" role="img" aria-label="${E(v.r+' × '+v.c)}">${Array.from({length:v.r},(_,r)=>`<rect x="25" y="${10+r*cell}" width="${v.c*cell+10}" height="${cell}" rx="4" fill="${v.focus===r?'#f 8 e 9 bb':'#eef 3 e 8'}" stroke="#829 d 89"/>${Array.from({length:v.c},(_,c)=>`<circle cx="${30+(c+.5)*cell}" cy="${10+(r+.5)*cell}" r="${Math.min(8,cell*.25)}" fill="#276953"/>`).join('')}`).join('')}</svg>`;
+  return `<svg viewBox="0 0 600 ${height}" role="img" aria-label="${E(v.r+' × '+v.c)}">${Array.from({length:v.r},(_,r)=>`<rect x="25" y="${10+r*cell}" width="${v.c*cell+10}" height="${cell}" rx="4" fill="${v.focus===r?'#f8e9bb':'#eef3e8'}" stroke="#829d89"/>${Array.from({length:v.c},(_,c)=>`<circle cx="${30+(c+.5)*cell}" cy="${10+(r+.5)*cell}" r="${Math.min(8,cell*.25)}" fill="#276953"/>`).join('')}`).join('')}</svg>`;
  }
- if(v.kind==='fractions')return `<svg viewBox="0 0 600 ${v.rows.length*75+15}" role="img" aria-label="${E(language==='de'?'Gleich große Ganze mit gleich großen Teilen':'Equal wholes divided into equal parts')}">${v.rows.map((r,j)=>`${Array.from({length:r.n},(_,i)=>`<rect x="${20+560*i/r.n}" y="${10+j*75}" width="${560/r.n}" height="48" fill="${i<r.k?'#84 ad 78':'#fffefa'}" stroke="#276953"/>`).join('')}${v.counts?`<text x="300" y="${76+j*75}" text-anchor="middle" font-size="20">${r.k} ${language==='de'?'gefärbt von':'colored out of'} ${r.n}</text>`:''}`).join('')}</svg>`;
+ if(v.kind==='fractions')return `<svg viewBox="0 0 600 ${v.rows.length*75+15}" role="img" aria-label="${E(language==='de'?'Gleich große Ganze mit gleich großen Teilen':'Equal wholes divided into equal parts')}">${v.rows.map((r,j)=>`${Array.from({length:r.n},(_,i)=>`<rect x="${20+560*i/r.n}" y="${10+j*75}" width="${560/r.n}" height="48" fill="${i<r.k?'#84ad78':'#fffefa'}" stroke="#276953"/>`).join('')}${v.counts?`<text x="300" y="${76+j*75}" text-anchor="middle" font-size="20">${r.k} ${language==='de'?'gefärbt von':'colored out of'} ${r.n}</text>`:''}`).join('')}</svg>`;
  if(v.kind==='rectangle'){
   const cell=Math.min(420/v.w,130/v.h),x=70,y=25,w=v.w*cell,h=v.h*cell,fill=v.focus==='inside'||v.focus==='row';
-  return `${v.schematic?`<p class="muted">${language==='de'?'Schema zum Unterscheiden, keine Maße der Ausgangsaufgabe':'Schematic distinction, not the original task’s measurements'}</p>`:''}<svg viewBox="0 0 600 220" role="img" aria-label="${E(language==='de'?'Inneres und Rand des Rechtecks':'Inside and edge of a rectangle')}">${fill?Array.from({length:v.h},(_,r)=>Array.from({length:v.w},(_,c)=>`<rect x="${x+c*cell}" y="${y+r*cell}" width="${cell}" height="${cell}" fill="${v.focus==='row'&&r===0?'#f 0 cd 76':'#dcebd 4'}" stroke="#829 d 89"/>`).join('')).join(''):''}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#276953" stroke-width="${v.focus==='edge'?6:2}"/>${v.focus==='first-edge'?`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#a 25 b 21" stroke-width="6"/>`:''}${!v.schematic?`<text x="${x+w/2}" y="${y+h+30}" text-anchor="middle" font-size="22">${v.w}${fill?'':' cm'}</text><text x="${x+w+35}" y="${y+h/2}" text-anchor="middle" font-size="22">${v.h}${fill?'':' cm'}</text>`:''}</svg>`;
+  return `${v.schematic?`<p class="muted">${language==='de'?'Schema zum Unterscheiden, keine Maße der Ausgangsaufgabe':'Schematic distinction, not the original task’s measurements'}</p>`:''}<svg viewBox="0 0 600 220" role="img" aria-label="${E(language==='de'?'Inneres und Rand des Rechtecks':'Inside and edge of a rectangle')}">${fill?Array.from({length:v.h},(_,r)=>Array.from({length:v.w},(_,c)=>`<rect x="${x+c*cell}" y="${y+r*cell}" width="${cell}" height="${cell}" fill="${v.focus==='row'&&r===0?'#f0cd76':'#dcebd4'}" stroke="#829d89"/>`).join('')).join(''):''}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#276953" stroke-width="${v.focus==='edge'?6:2}"/>${v.focus==='first-edge'?`<line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#a25b21" stroke-width="6"/>`:''}${!v.schematic?`<text x="${x+w/2}" y="${y+h+30}" text-anchor="middle" font-size="22">${v.w}${fill?'':' cm'}</text><text x="${x+w+35}" y="${y+h/2}" text-anchor="middle" font-size="22">${v.h}${fill?'':' cm'}</text>`:''}</svg>`;
  }
  if(v.kind==='clock'){
   const angle=(degree,length)=>({x:150+length*Math.sin(degree*Math.PI/180),y:115-length*Math.cos(degree*Math.PI/180)}),minute=angle(v.m*6,72),hour=angle((v.h%12)*30+v.m*.5,47);
-  return `<svg viewBox="0 0 300 235" role="img" aria-label="${E(language==='de'?'Minutenzeiger und Stundenzeiger':'Minute and hour hands')}"><circle cx="150" cy="115" r="96" fill="#fffefa" stroke="#829 d 89"/>${Array.from({length:12},(_,i)=>{const p=angle((i+1)*30,81);return`<text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="18">${i+1}</text>`}).join('')}<line x1="150" y1="115" x2="${minute.x}" y2="${minute.y}" stroke="${v.focus==='minute'?'#a 25 b 21':'#829 d 89'}" stroke-width="5"/><line x1="150" y1="115" x2="${hour.x}" y2="${hour.y}" stroke="${v.focus==='hour'?'#a 25 b 21':'#829 d 89'}" stroke-width="7"/><circle cx="150" cy="115" r="5" fill="#276953"/></svg>`;
+  return `<svg viewBox="0 0 300 235" role="img" aria-label="${E(language==='de'?'Minutenzeiger und Stundenzeiger':'Minute and hour hands')}"><circle cx="150" cy="115" r="96" fill="#fffefa" stroke="#829d89"/>${Array.from({length:12},(_,i)=>{const p=angle((i+1)*30,81);return`<text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="18">${i+1}</text>`}).join('')}${v.showMinute===false?'':`<line x1="150" y1="115" x2="${minute.x}" y2="${minute.y}" stroke="${v.focus==='minute'?'#a25b21':'#829d89'}" stroke-width="5"/>`}${v.showHour===false?'':`<line x1="150" y1="115" x2="${hour.x}" y2="${hour.y}" stroke="${v.focus==='hour'?'#a25b21':'#829d89'}" stroke-width="7"/>`}<circle cx="150" cy="115" r="5" fill="#276953"/></svg>`;
  }
  if(v.kind==='round'){
   const x=n=>45+510*(n-v.lo)/(v.hi-v.lo);
-  return `<svg viewBox="0 0 600 140" role="img" aria-label="${E(language==='de'?'Nachbarn und Mitte':'Neighbors and midpoint')}"><line x1="45" y1="85" x2="555" y2="85" stroke="#829 d 89" stroke-width="3"/>${[v.lo,v.hi,...(v.mid===null?[]:[v.mid])].map(n=>`<line x1="${x(n)}" y1="76" x2="${x(n)}" y2="95" stroke="#276953"/><text x="${x(n)}" y="124" text-anchor="middle" font-size="20">${n}</text>`).join('')}${v.hideN?'':`<circle cx="${x(v.n)}" cy="85" r="6" fill="#a 25 b 21"/><text x="${x(v.n)}" y="52" text-anchor="middle" font-size="22">${v.n}</text>`}</svg>`;
+  return `<svg viewBox="0 0 600 140" role="img" aria-label="${E(language==='de'?'Nachbarn und Mitte':'Neighbors and midpoint')}"><line x1="45" y1="85" x2="555" y2="85" stroke="#829d89" stroke-width="3"/>${[v.lo,v.hi,...(v.mid===null?[]:[v.mid])].map(n=>`<line x1="${x(n)}" y1="76" x2="${x(n)}" y2="95" stroke="#276953"/><text x="${x(n)}" y="124" text-anchor="middle" font-size="20">${n}</text>`).join('')}${v.hideN?'':`<circle cx="${x(v.n)}" cy="85" r="6" fill="#a25b21"/><text x="${x(v.n)}" y="52" text-anchor="middle" font-size="22">${v.n}</text>`}</svg>`;
  }
  if(v.kind==='scale'){
   const span=v.hi-v.lo,x=n=>50+500*(n-v.lo)/span;
-  return `<svg viewBox="0 0 600 140" role="img" aria-label="${E(language==='de'?'Ausschnitt einer gleichmäßigen Skala':'A section of an evenly spaced scale')}"><line x1="50" y1="70" x2="550" y2="70" stroke="#276953" stroke-width="3"/>${Array.from({length:Math.round(span/v.gap)+1},(_,i)=>{const n=v.lo+i*v.gap;return`<line x1="${x(n)}" y1="60" x2="${x(n)}" y2="80" stroke="#276953"/><text x="${x(n)}" y="115" text-anchor="middle" font-size="22">${n}</text>`}).join('')}${v.at!==null?`<path d="M${x(v.at)-8},35 L${x(v.at)},53 L${x(v.at)+8},35" fill="#a 25 b 21"/>`:''}</svg>`;
+  return `<svg viewBox="0 0 600 140" role="img" aria-label="${E(language==='de'?'Ausschnitt einer gleichmäßigen Skala':'A section of an evenly spaced scale')}"><line x1="50" y1="70" x2="550" y2="70" stroke="#276953" stroke-width="3"/>${Array.from({length:Math.round(span/v.gap)+1},(_,i)=>{const n=v.lo+i*v.gap;return`<line x1="${x(n)}" y1="60" x2="${x(n)}" y2="80" stroke="#276953"/><text x="${x(n)}" y="115" text-anchor="middle" font-size="22">${n}</text>`}).join('')}${v.at!==null?`<path d="M${x(v.at)-8},35 L${x(v.at)},53 L${x(v.at)+8},35" fill="#a25b21"/>`:''}</svg>`;
  }
+ if(v.kind==='pairs'&&v.n===0)return `<div class="help-tokens"><span class="help-token">${v.tens??0} ${language==='de'?'Zehner':'tens'}</span><span class="help-token focused">0 ${language==='de'?'Einer':'ones'}</span></div><p>${language==='de'?'Jeder volle Zehner besteht aus fünf vollständigen Paaren. Es gibt keine zusätzlichen Einer und damit keinen ungepaarten Rest.':'Each full ten makes five complete pairs. There are no extra ones and no unpaired remainder.'}</p>`;
  if(v.kind==='pairs')return `<p class="muted">${v.n} ${language==='de'?'Einer, paarweise geordnet':'ones, arranged in pairs'}</p><div class="help-tokens">${Array.from({length:Math.floor(v.n/2)},()=>'<span class="help-token">● ●</span>').join('')}${v.n%2?'<span class="help-token focused">●</span>':''}</div>`;
  if(v.kind==='time-line'){
   const points=[v.start];v.hops.forEach(h=>points.push(points.at(-1)+h));const span=Math.max(1,v.end-v.start),x=n=>40+520*(n-v.start)/span,fmt=n=>`${Math.floor(n/60)%12||12}:${String(n%60).padStart(2,'0')}`;
-  return `<svg viewBox="0 0 600 160" role="img" aria-label="${E(language==='de'?'Zeitstrahl in Minuten':'Timeline in minutes')}"><line x1="40" y1="110" x2="560" y2="110" stroke="#829 d 89" stroke-width="2"/>${points.map((n,i)=>`<circle cx="${x(n)}" cy="110" r="5" fill="#276953"/><text x="${x(n)}" y="145" text-anchor="middle" font-size="22">${fmt(n)}</text>${i?`<path d="M${x(points[i-1])},103 Q${(x(points[i-1])+x(n))/2},${20-i*5} ${x(n)},103" fill="none" stroke="#276953" stroke-width="3"/><text x="${(x(points[i-1])+x(n))/2}" y="${35-i*5}" text-anchor="middle" font-size="20">+${v.hops[i-1]} min</text>`:''}`).join('')}</svg>`;
+  return `<svg viewBox="0 0 600 160" role="img" aria-label="${E(language==='de'?'Zeitstrahl in Minuten':'Timeline in minutes')}"><line x1="40" y1="110" x2="560" y2="110" stroke="#829d89" stroke-width="2"/>${points.map((n,i)=>`<circle cx="${x(n)}" cy="110" r="5" fill="#276953"/><text x="${x(n)}" y="145" text-anchor="middle" font-size="22">${fmt(n)}</text>${i?`<path d="M${x(points[i-1])},103 Q${(x(points[i-1])+x(n))/2},${20-i*5} ${x(n)},103" fill="none" stroke="#276953" stroke-width="3"/><text x="${(x(points[i-1])+x(n))/2}" y="${35-i*5}" text-anchor="middle" font-size="20">+${v.hops[i-1]} min</text>`:''}`).join('')}</svg>`;
  }
  if(v.kind==='tokens')return `<div class="help-tokens">${v.items.map((x,i)=>`<span class="help-token ${v.focus===i?'focused':''}">${E(tr(x))}</span>`).join('<span aria-hidden="true"> · </span>')}</div>`;
  if(v.kind==='parts')return `<div class="help-tokens"><span class="help-token">${E(v.whole)}</span><span>${language==='de'?'vorbereitet als':'prepared as'}</span>${v.parts.map((x,i)=>`<span class="help-token">${i&&v.compensation?'− ':''}${E(x)}</span>`).join('')}</div>`;
- if(v.kind==='bar'){const total=v.whole,parts=v.known.concat([typeof v.unknown==='number'?v.unknown:total-v.known.reduce((a,b)=>a+b,0)]);let x=20;return `<svg viewBox="0 0 600 150" role="img" aria-label="${E(language==='de'?'Ganzes und Teile':'Whole and parts')}"><rect x="20" y="10" width="560" height="40" rx="5" fill="#e 4 eedb" stroke="#276953"/><text x="300" y="38" text-anchor="middle" font-size="24">${total}</text>${parts.map((n,i)=>{const w=560*n/total,s=`<rect x="${x}" y="70" width="${w}" height="50" fill="${i===parts.length-1?'#f 8 e 9 bb':'#e 4 eedb'}" stroke="#276953"/><text x="${x+w/2}" y="103" text-anchor="middle" font-size="22">${i===parts.length-1?E(v.unknown):n}</text>`;x+=w;return s}).join('')}</svg>`;}
+ if(v.kind==='bar'){const total=v.whole,parts=v.known.concat([typeof v.unknown==='number'?v.unknown:total-v.known.reduce((a,b)=>a+b,0)]);let x=20;return `<svg viewBox="0 0 600 150" role="img" aria-label="${E(language==='de'?'Ganzes und Teile':'Whole and parts')}"><rect x="20" y="10" width="560" height="40" rx="5" fill="#e4eedb" stroke="#276953"/><text x="300" y="38" text-anchor="middle" font-size="24">${total}</text>${parts.map((n,i)=>{const w=560*n/total,s=`<rect x="${x}" y="70" width="${w}" height="50" fill="${i===parts.length-1?'#f8e9bb':'#e4eedb'}" stroke="#276953"/><text x="${x+w/2}" y="103" text-anchor="middle" font-size="22">${i===parts.length-1?E(v.unknown):n}</text>`;x+=w;return s}).join('')}</svg>`;}
  if(v.kind==='line'){
   const points=[v.start];v.hops.forEach(h=>points.push(points.at(-1)+h));const all=points.concat(v.target),lo=v.range?v.range[0]:Math.min(...all),hi=v.range?v.range[1]:Math.max(...all),span=Math.max(1,hi-lo),x=n=>35+530*(n-lo)/span;
-  return `<svg viewBox="0 0 600 165" role="img" aria-label="${E(language==='de'?'Zahlenstrahl mit einzelnen Schritten':'Number line with individual steps')}"><line x1="25" y1="110" x2="575" y2="110" stroke="#829 d 89" stroke-width="2"/>${points.map((n,i)=>`<circle cx="${x(n)}" cy="110" r="5" fill="#276953"/><text x="${x(n)}" y="143" text-anchor="middle" font-size="22">${n}</text>${i?`<path d="M${x(points[i-1])},103 Q${(x(points[i-1])+x(n))/2},${20-i*5} ${x(n)},103" fill="none" stroke="#276953" stroke-width="3"/><text x="${(x(points[i-1])+x(n))/2}" y="${35-i*5}" text-anchor="middle" font-size="20">${v.hops[i-1]>=0?'+':''}${v.hops[i-1]}</text>`:''}`).join('')}</svg>`;
+  return `<svg viewBox="0 0 600 165" role="img" aria-label="${E(language==='de'?'Zahlenstrahl mit einzelnen Schritten':'Number line with individual steps')}"><line x1="25" y1="110" x2="575" y2="110" stroke="#829d89" stroke-width="2"/>${points.map((n,i)=>`<circle cx="${x(n)}" cy="110" r="5" fill="#276953"/><text x="${x(n)}" y="143" text-anchor="middle" font-size="22">${n}</text>${i?`<path d="M${x(points[i-1])},103 Q${(x(points[i-1])+x(n))/2},${20-i*5} ${x(n)},103" fill="none" stroke="#276953" stroke-width="3"/><text x="${(x(points[i-1])+x(n))/2}" y="${35-i*5}" text-anchor="middle" font-size="20">${v.hops[i-1]>=0?'+':''}${v.hops[i-1]}</text>`:''}`).join('')}</svg>`;
  }
  throw Error('Unknown help visual '+v.kind);
 }
