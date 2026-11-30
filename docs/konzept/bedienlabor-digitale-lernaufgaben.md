@@ -1,10 +1,10 @@
-# Lernaufgaben vergleichen: Bedienung, Empfehlung und Programmvertrag
+# Lernlabor: Aufgaben, Erklärhilfen und Programmvertrag
 
-Stand: 30.11.2026 · Dokumentrevision V7 · Eigenständiges Bedienlabor und Grundlage für spätere Programmdokumentation.
+Stand: 30.11.2026 · Dokumentrevision V8 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
 
 ## 1. Status und Geltung
 
-**Ein Lernziel, eine gemeinsame Aufgabe, verschiedene Bedienungen.** Das [Bedienlabor](../prototypen/lernaufgaben-ui-agnostisch.html) macht diesen Vergleich auf einer zusammenhängenden Arbeitsfläche möglich. Die Empfehlung gilt jeweils für das gewählte Lernziel. Quellen und technische Einzelheiten stehen hinter aufklappbaren Details.
+**Ein Lernziel, eine gemeinsame Aufgabe, verschiedene Bedienungen.** Das [Lernlabor](../prototypen/lernaufgaben-ui-agnostisch.html) macht diesen Vergleich auf einer zusammenhängenden Arbeitsfläche möglich. Die Empfehlung gilt jeweils für das gewählte Lernziel. Quellen und technische Einzelheiten stehen hinter aufklappbaren Details.
 
 Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empfehlungen sind **Entwurfsentscheidungen zur Erprobung**, keine von Peter beschlossene Integration in Big Quest. Die früheren Funktionsprüfungen der V6 sind keine Nutzerabnahme ihrer Übersichtlichkeit; Peters Kritik führte zur vorliegenden Neuordnung.
 
@@ -13,7 +13,7 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 | Sieben Vergleichsbeispiele D1–D7 | Je eine gemeinsame erfundene Aufgabe mit unterschiedlichen Bedienvarianten; keine laufenden Kinderkonten. |
 | 177 Bestandsgruppen / 708 Beispiele | Vollständiger technischer Quellenbestand im selben Auswahlbereich. Er wird nicht als durch sieben Vergleichswerkzeuge abgedeckt ausgegeben. |
 | Zehn weitere Bedienbeispiele | Vorhandene eigenständige Beispiele bleiben erreichbar. Ein Wechsel wird ausdrücklich als anderer ausgewählter Inhalt erkennbar. |
-| Big-Quest-Produktstand | Gegen `main@b2918285f3c9b0c98671997573c1247534014e20` geprüft. Die relevanten Produktdateien sind gegenüber dem Inventurstand `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` unverändert. |
+| Big-Quest-Produktstand | Gegen `main@5333740f90729459437d146018b3c1abb2cebbcc` geprüft. Die relevanten Produktdateien sind gegenüber dem Inventurstand `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` unverändert. |
 | Arbeitslieferung | [PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252), Zweig `mock/lernaufgaben-ui-20261128`. Exakte geprüfte HTML-Bytes und Laufgrenzen stehen im [Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md). |
 | Produktintegration | Offen. Dieses Dokument ändert weder Aufgabensteuerung noch Evaluationen, Fokus, Einstufungen, Belohnungen, Konten oder Speicherung. |
 
@@ -25,7 +25,8 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 2. **Eine Aufgabe lesen:** Lernziel und gemeinsame Aufgabenwerte stehen über der Bearbeitung. Beim Vergleichen wechseln weder Zahlen noch Ausgangstext unbemerkt.
 3. **Bedienungen ausprobieren:** Bei den sieben Vergleichsbeispielen stehen A und B nebeneinander; auf schmalen Bildschirmen untereinander. Beide sind unmittelbar bedienbar, ohne erst eine weitere Seite öffnen zu müssen.
 4. **Empfehlung verstehen:** Eine kurze Begründung steht direkt beim Aufgabenrahmen. Sie nennt die bevorzugte Variante für dieses Ziel und den sinnvollen Zweck der anderen.
-5. **Bei Bedarf vertiefen:** Begründung, Quellen und Programmvertrag aufklappen, eine Notiz festhalten oder den Papierauftrag öffnen. Export bleibt eine feste Aktion.
+5. **Erklärung öffnen:** „Show me how“ bleibt bei der ausgewählten Aufgabe. Die Hilfe zeigt in selbst gesteuerten Schritten eine Handlung, ihre Darstellung und eine kurze Begründung. Die eigene Antwort wird dadurch nicht ausgefüllt oder bewertet.
+6. **Bei Bedarf vertiefen:** Begründung, Quellen und Programmvertrag aufklappen, eine Notiz festhalten oder den Papierauftrag öffnen. Export bleibt eine feste Aktion.
 
 Der Einstieg zeigt **24 + 18**. Links wird das Ergebnis eingegeben; rechts werden eigene positive Sprünge auf einem Zahlenstrahl aufgebaut. Die unterschiedlichen Bedienungen beantworten dieselbe Beispielrechnung. Bei vorhandenen Familien bleibt die bestehende Bedienung erhalten; ein Vorschlag aus der Literatur steht ausdrücklich als Vorschlag in den aufklappbaren Details. Sie machen unterschiedliche Leistungsanteile sichtbar: das richtige Ergebnis beziehungsweise zusätzlich die gewählte Zerlegung.
 
@@ -49,9 +50,35 @@ Die Leitfrage des EEF lautet **„Define a learning need first“** [Q-DIGITAL, 
 
 Diese Varianten sind **keine automatisch gleichwertigen Kompetenzmessungen**. Reales Messen, Musik und Zusammenarbeit bleiben reale Tätigkeiten. Hilfen können nach Verständnis reduziert werden. Die V6-Empfehlung REC-01, D1 zuerst zu vertiefen, bleibt ein historischer Erprobungsvorschlag; sie erscheint nicht mehr als allgemeine Empfehlung vor jeder anderen Aufgabe.
 
-Die sieben Vergleiche sind kuratierte Eigenbeispiele. Sie ersetzen nicht die 177 vorhandenen Aufgabenfamilien. Bei einer Bestandsfamilie bleiben deren Originalfrage, Antwortart und Bestandsstatus maßgeblich. Eine andere Beispielaufgabe darf nicht als bloßer Variantenwechsel untergeschoben werden.
+Die sieben Vergleiche sind kuratierte Eigenbeispiele. Ihre Antwortwerkzeuge ersetzen nicht die 177 vorhandenen Aufgabenfamilien. Die zusätzlichen Erklärhilfen werden dagegen für jeden der 725 Aufgabenkontexte erzeugt. Bei einer Bestandsfamilie bleiben deren Originalfrage, Antwortart und Bestandsstatus maßgeblich. Eine andere Beispielaufgabe darf nicht als bloßer Variantenwechsel untergeschoben werden.
 
 Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantierte Wirkung. Die Programmlogik darf aus einer passenden Bedienung keinen Schulstand oder allgemeinen Kompetenznachweis ableiten.
+
+### „Show me how“ für alle Aufgaben
+
+Peter beauftragt die Erklärhilfen ausdrücklich für das **Lernlabor**, nicht für die laufende App. Der Name bleibt Lernlabor. Der Umfang umfasst sieben gemeinsame Vergleichsaufgaben, 708 eingefrorene Bestandsvarianten und zehn weitere Bedienbeispiele: **725 Aufgabenkontexte**. Eine gemeinsame Hilfe bei einer A/B-Aufgabe erklärt deren Lerngegenstand; beide Antwortwege bleiben erhalten.
+
+**HYP-01 · Zu prüfende Annahme:** Familienbezogene Erklärmuster können kindgerechte Hilfe erzeugen, wenn die konkrete Lernanforderung und die Zahlen-/Textstruktur berücksichtigt werden. Eine lückenlose technische Zuordnung ist kein Nachweis, dass ein achtjähriges Kind die Erklärung versteht.
+
+| Ebene | Vertrag |
+|---|---|
+| Familie | Bezeichnet den mathematischen oder fachlichen Lerngegenstand; ein Questtitel allein ist zu grob. |
+| Lernanforderung | Unterscheidet etwa Ergebnis bestimmen, fehlenden Teil finden, einen Weg begründen oder einen Fehler prüfen. |
+| Einsatzbedingung | Zahlen, Größen, Ausgangstext und nötiges Vorwissen bestimmen die passende Strategie. Subtraktion mit kleinem Abstand kann anders erklärt werden als das Abziehen einer fast runden Zahl. |
+| Erklärmuster | Verbindet eine sichtbare Handlung mit einem kurzen Satz und deren Grund. Schritte sind vor/zurück/wiederholbar; eine lange Symbolkette allein genügt nicht. |
+| Eigener Schritt | Die Hilfe regt eine überschaubare eigene Handlung an. Sie behauptet aus bloßem Weiterklicken keinen Lernerfolg. |
+
+Ein vorhandenes Literaturprofil liefert nur mögliche Ansätze. Die eigentliche Frage hat Vorrang vor beiläufigen Kontextwörtern: „Was ist ein Rhythmus?“ darf wegen des Wortes „komponiert“ im Vorsatz keine Kompositionsanleitung erhalten. Neue Frageformen und Lernanforderungen brauchen einen geprüften Adapter; eine bekannte Familienkennung allein ist kein pädagogischer Vollständigkeitsnachweis.
+
+Mental Maths liefert für Rechenanteile beispielsweise Zerlegen, Ergänzen, bekannte Aufgaben ableiten, günstiges Umordnen, Ausgleichen und Gegenproben. Passende Zahlengeraden, Stellenwertmaterial oder Gruppenbilder zeigen die Beziehung zwischen Handlung und Rechnung. Schriftliche Notizen und reale Materialien bleiben zulässig. Für Sprache, Wissenschaft, Recherche, Musik und Zusammenarbeit werden fachlich passende Erklärmuster eingesetzt; ihre bloße Aufnahme in das Labor macht sie nicht zu Kopfrechenaufgaben.
+
+**Darstellungsregeln:** Die Aufgabenrichtung bestimmt den Anfang: Ein bereits gegebenes Uhr- oder Bruchbild darf bei einer Lesefrage als Stimulus erscheinen. Bei Bildauswahl oder Aufbau soll die Hilfe zunächst eine passende Teil-/Leerdarstellung zeigen; das vollständige Zielbild folgt auf Anforderung. Anfang und Ziel bleiben verständlich, Zahl/Bild/Text beziehen sich auf dieselbe Handlung, ein Wechsel des Beispiels wird ausdrücklich gekennzeichnet. Reale Messdaten werden nicht erfunden; qualitative Modelle bleiben als solche markiert. Erste Hilfeschritte liefern nicht automatisch die endgültige Antwort. Eine spätere Lösungsdarstellung wird ausdrücklich angefordert und nicht in die Antwort übernommen. Unterschiedliche Rechenwege werden nicht voraussetzungslos gleichzeitig eingeführt.
+
+**Inhaltliche Grenzen:** Ein schöner Zahlenstrahl behebt keine unpassende Strategie. Ein mathematisch zulässiger Weg ist nicht automatisch ein geeigneter Einstieg für jedes Kind. Zeitrechnungen beachten die 60er-Struktur, Bruchvergleiche dasselbe Ganze, Maße ihre Einheiten und Diagramme die Abstände der Skala. Bei fremden Texten darf die Erklärung nur aus dem tatsächlich vorliegenden Text folgern. Die Begründung einer gegebenen Antwort ist von einer automatisch ermittelten Fehlerursache zu unterscheiden.
+
+Bei reinen Wissensfragen wird die Hilfe als **Begriffserklärung** ausgewiesen: Ein Begriff wird über ein passendes Unterscheidungsmerkmal verständlich gemacht und anschließend mit dem vorliegenden Lösungsbeleg verbunden. Es wird kein logisch herleitbarer Rechenweg vorgetäuscht.
+
+Die Erprobung unterscheidet daher: **technisch vollständig zugeordnet**, **fachlich am konkreten Fall geprüft** und **mit einem Kind verständlich genutzt**. Der letzte Nachweis benötigt Peters Rückmeldung; Softwaretests ersetzen ihn nicht.
 
 ## 4. Programmvertrag der Demonstratoren
 
@@ -123,6 +150,7 @@ Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantiert
 | DIG-07 · Speicherung | Nur Arbeitsspeicher dieses Dokuments. Keine automatische Netzwerkanfrage oder dauerhafte Speicherung; ausdrücklicher Download zum Aufbewahren. |
 | DIG-08 · Papier | Papierweg erklärt Material, Handlung und Grenze; druckbare Vorlage ohne vorherige Antworten oder Einschätzungen. Bei D7 ein Versuchs-/Modellplan, keine vorgetäuschte Animation oder Messreihe. |
 | DIG-09 · Rückmeldung | Leer/noch unvollständig, passende Teilhandlung, überprüfbarer Zielzustand und menschliche Besprechung werden unterschieden. Keine automatische allgemeine Könnensbehauptung. |
+| DIG-11 · Erklärhilfe | Jeder der 725 Kontexte besitzt einen fachlich passenden, schrittweise bedienbaren Hilfsweg im selben Arbeitsbereich. Antworten und eigene Bewertungen bleiben davon getrennt. |
 | DIG-10 · Begründung | Empfehlung, sinnvoller Anlass, Alternativen und genaue Quellenstelle an der Demo; empirischer Befund und eigener Entwurf getrennt. |
 
 ### Zustandsdaten und Export
@@ -131,7 +159,9 @@ Die sieben Laufzeit-IDs sind stabil. A und B halten ihren Zustand getrennt: Erge
 
 Der lesbare Inspektionszugang `window.BQ_LAB_COMPARISON` dient der Prüfung des Prototyps; er ist **keine beschlossene Produktionsschnittstelle**. Die vorherigen getrennten Oberflächen werden nicht als zusätzliche Navigation beibehalten. Änderungen für die Bedienprüfung erfolgen über sichtbare Eingaben. Die konkrete Form von `getState()` sowie Selektoren und Modellfunktionen steht in der [Runtime-Quelle](../prototypen/bedienlabor-digital.mjs).
 
-Ein Export muss Demo-ID, Beispiel, Empfehlung, Grenzen, Quellen und eigene Einschätzungen nachvollziehbar enthalten. Exportierte Nutzereingaben sind keine Literaturbelege und werden nicht ins Repo übernommen. Antworten und Markierungen früherer Bearbeitung dürfen nicht auf dem leeren Übungsblatt erscheinen.
+Je Kontext wird zusätzlich `help = {open, step, used, review, note}` geführt. Diese Felder gehören nur zur Erprobung der Erklärung. Sprach-, Auswahl- und Papierwechsel erhalten sie. Ein Aufgabenreset erhält persönliche Hilfe-/Alternativnotizen und Einschätzungen. Es gibt keine produktiven Lernstandsereignisse.
+
+Ein Export muss Demo-ID, Beispiel, Empfehlung, Grenzen, Quellen und eigene Einschätzungen sowie verwendete Hilfsstrategie, erreichten Schritt und die persönliche Beurteilung der Erklärung nachvollziehbar enthalten. Exportierte Nutzereingaben sind keine Literaturbelege und werden nicht ins Repo übernommen. Antworten und Markierungen früherer Bearbeitung dürfen nicht auf dem leeren Übungsblatt erscheinen.
 
 ## 6. Quellen, Belege und Grenzen
 
@@ -156,6 +186,14 @@ Für Sprache, Textbelege und Untersuchungen gelten die bereits gelesenen IES/WWC
 | Q-CLOCK / `mlcClock` | [MLC, Math Clock](https://www.mathlearningcenter.org/apps/math-clock), App Features. | Gekoppelte/freie Zeiger, digitale Zeit, Minutenschritte als dokumentierte Werkzeugoptionen. Kein Nachweis, dass unsere Uhr besser lehrt. |
 | Q-INQUIRY / `phetInquiry` | [PhET Professional Development Team, Guided Inquiry](https://phet.colorado.edu/files/guides/PhetGuideActivityDoc_v8-final_en.pdf), 20.11.2014, eine Seite, Punkte 1–4 und 7. | Lernziel, Vorwissen, begründetes Erkunden und Vorhersage/Prüfen. Kein Import einer PhET-Simulation und kein physikalischer Nachweis unseres qualitativen Modells. |
 
+### Grundlage der Erklärhilfen
+
+| ID | Gelesene Quelle / Stelle | Verwendung und Grenze |
+|---|---|---|
+| Q-MENTAL | [DfE/National Strategies, Teaching children to calculate mentally](https://dera.ioe.ac.uk/id/eprint/778/1/735bbb0036bed2dcdb32de11c7435b55.pdf), 2010, gedruckte S. 12–18, Strategieübersicht S. 26, Ausgleichen S. 40–42. | Erklären, Vormachen, Zahlenbeziehungen und kurze Notizen; historischer didaktischer Leitfaden, keine BQ-UI-Studie. |
+| Q-MENTAL-Y3 | [NCETM, Securing mental strategies: calculation up to 999](https://www.ncetm.org.uk/classroom-resources/primm-119-securing-mental-strategies-calculation-up-to-999/), Year 3, Teaching points 1–4; gelesen 30.11.2026. | Zerlegen erweitern, äquivalente Rechnungen nutzen, Differenz als Ergänzen verstehen; konkrete Implementierung ist eigener Entwurf. |
+| Q-HELP | [IES/WWC, Assisting Students Struggling with Mathematics: Intervention in the Elementary Grades](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/WWC2021006-Math-PG.pdf), März 2021, gedruckte S. 6–7, 14–15, 21–29, 40–50. | Systematische Anleitung, präzise Sprache, passende Darstellungen, Zahlenstrahl und Struktur von Sachaufgaben. Förderunterricht K–6; kein Nachweis unserer digitalen Umsetzung. |
+
 ### Tatsächlich gelesene Studien
 
 | ID / Registerbezug | Studie und Setting | Befund und Übertragungsgrenze |
@@ -170,6 +208,11 @@ Für Sprache, Textbelege und Untersuchungen gelten die bereits gelesenen IES/WWC
 
 | ID | Prüfkriterium |
 |---|---|
+| HELP-01 | Alle 725 Kontexte besitzen eine definierte Hilfe; unbekannte Zuordnungen werden nicht durch eine universelle Leerformel verdeckt. |
+| HELP-02 | Fälle derselben Familie mit unterschiedlichen Anforderungen nutzen passende Strategien und unveränderte Ausgangswerte. |
+| HELP-03 | Schrittwechsel, Zurückgehen, erneutes Öffnen, Sprach-/Auswahl-/Papierwechsel erhalten den passenden Hilfsstand; Antworten und Reviews bleiben unverändert. |
+| HELP-04 | Zahl/Bild/Text passen zusammen; Einheiten, Zeitgrenzen, gleiches Ganzes und Textbelege bleiben fachlich gültig. |
+| HELP-05 | Der Hilfsweg ist im Einstieg auffindbar, auf kleinen Bildschirmen bedienbar und taucht nicht mit früheren Lösungen auf dem leeren Papier auf. |
 | ORIENT-01 | Lernziel, gemeinsame Aufgabe, A, B und Empfehlung sind ohne Unterseitenwechsel erkennbar. Der D3-Einstieg zeigt Ergebnisfeld und tatsächlich veränderbaren Zahlenstrahl, keine zwei gleichen Rechenwegformulare. |
 | ORIENT-02 | Bei D3 bleiben 24, 18 und Zielwert 42 in beiden Varianten gleich. Auch die übrigen Vergleichsbeispiele wechseln beim Bedienen nicht unbemerkt ihren Ausgangspunkt. Zusätzliche Leistungsanteile werden erklärt. |
 | ORIENT-03 | Default D3: gemeinsame Aufgabe, kurze Empfehlung sowie Kernkontrollen beider Varianten sind bei 1280×800 und 768×1024 sichtbar. Quellen-/Technikdetails sind zunächst zugeklappt. Auf kleinen Bildschirmen bleibt die Auswahl nachvollziehbar erreichbar. |
@@ -192,9 +235,11 @@ Tatsächliche Ergebnisse, genaue Prüfrevisionen und verbleibende Grenzen stehen
 | Datei | Verantwortung |
 |---|---|
 | [Dieses Dokument](bedienlabor-digitale-lernaufgaben.md) | Fachlicher Vertrag, Empfehlung, Quelleninterpretation, Status und Abnahmekriterien. |
-| [bedienlabor-digital.mjs](../prototypen/bedienlabor-digital.mjs) | Wartbare Daten/Modelle, erhaltene Bedienbeispiele und die gemeinsame Vergleichsoberfläche. |
+| [bedienlabor-digital.mjs](../prototypen/bedienlabor-digital.mjs) | Erhaltene Antwortmodelle und gemeinsame Oberfläche, Hilfsbedienung/-zustand, Notizen, Export und Papierweg. |
+| [lernlabor-hilfen.mjs](../prototypen/lernlabor-hilfen.mjs) | Parameterisierte Lernanforderungen/Erklärpläne, mathematische Modelle und der Renderer ihrer sichtbaren Schritte; vollständiger Hilfskatalog. |
+| [lernlabor-fachhilfen.mjs](../prototypen/lernlabor-fachhilfen.mjs) | Fachbezogene Sprach-, Sach-, Recherche-, Musik- und Handlungshilfen; Begriffserklärungen und Schutz vor bekannten Fehlern alter Quellbegründungen. |
 | [bedienlabor-alternativen.mjs](../prototypen/bedienlabor-alternativen.mjs) | V5-Quellen-/Profilinventar und Zuordnungen zum vorhandenen Bestand. |
-| [bedienlabor-bestand-erzeugen.mjs](../prototypen/bedienlabor-bestand-erzeugen.mjs) | Quellenprüfung und reproduzierbare Einbettung in das Einzel-HTML. |
+| [bedienlabor-bestand-erzeugen.mjs](../prototypen/bedienlabor-bestand-erzeugen.mjs) | Quellenprüfung, separate Erfassung der tatsächlichen Argumente bekannter Abbildungshelfer und reproduzierbare Einbettung in das Einzel-HTML. Diese Zusatzmetadaten ändern die eingefrorenen Fragen nicht. |
 | [lernaufgaben-ui-agnostisch.html](../prototypen/lernaufgaben-ui-agnostisch.html) | Auslieferbares, autarkes Artefakt; eingefrorene Daten plus eigene Bedienung. |
 | [Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md) | Tatsächlich ausgeführte Prüfungen und Grenzen, getrennt je Revision. |
 
@@ -213,6 +258,7 @@ Vor einer späteren BQ-Integration sind getrennt zu entscheiden und umzusetzen:
 | V4 · 29.11.2026 | Bestandsinventar und bedienbare repräsentative Aufgaben ergänzt. |
 | V5 · 29.11.2026 | Quellenbegründete Arbeitskarten; digitale Gegenentwürfe überwiegend noch nicht bedienbar. |
 | V6 · 30.11.2026 | Sieben zusätzliche digitale Beispiele und erste Programmdokumentation. Technische Funktionen geprüft; Peter kritisierte die unübersichtlichen Einstiege und den fehlenden klaren Vergleich. Keine Nutzerabnahme daraus ableiten. |
-| **V7 · 30.11.2026** | Eine gemeinsame Arbeitsfläche, echte nebeneinander bedienbare Varianten derselben Aufgabe, Empfehlung pro Lernziel und eine Auswahl für alle Inhalte. Dieses Dokument wird entsprechend neu geordnet; **REC-02 bleibt eine Empfehlung, keine Produktentscheidung.** |
+| V7 · 30.11.2026 | Eine gemeinsame Arbeitsfläche, echte nebeneinander bedienbare Varianten derselben Aufgabe, Empfehlung pro Lernziel und eine Auswahl für alle Inhalte. Dieses Dokument wird entsprechend neu geordnet; **REC-02 bleibt eine Empfehlung, keine Produktentscheidung.** |
+| **V8 · 30.11.2026** | Peters Auftrag: Name Lernlabor beibehalten und alle Aufgaben mit „Show me how“ ausstatten; generische Erklärmuster mit fallbezogener Strategie und Visualisierung erproben. Keine Änderung an Big Quest, keine vorweggenommene Nutzerabnahme. |
 
 Bei Änderungen werden betroffenes Lernziel, Programmvertrag, Quelleninterpretation und Prüfnachweise gemeinsam nachgeführt. Neue Diskussionsideen bleiben Vorschläge, bis eine Entscheidung ausdrücklich dokumentiert ist.

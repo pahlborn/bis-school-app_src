@@ -1,6 +1,106 @@
-# Lernaufgaben vergleichen · aktueller Stand und Prüfnachweise
+# Lernlabor · aktueller Stand und Prüfnachweise
 
-## Aktuell: V7 vom 30.11.2026
+## Aktuell: V8 · „Show me how“ vom 30.11.2026
+
+**Zweckfrage:** Taugen familienbezogene Erklärmuster und ihre Visualisierung als verständliche Hilfe zur jeweils konkreten Aufgabe? Peter beauftragt alle Aufgaben des unabhängigen **Lernlabors**; Big Quest selbst wird nicht geändert. Eine vollständige technische Zuordnung ist ausdrücklich kein Nachweis des Verstehens bei einem Kind.
+
+[HTML herunterladen/öffnen](../prototypen/lernaufgaben-ui-agnostisch.html) · [Erklärvertrag und Quellen](../konzept/bedienlabor-digitale-lernaufgaben.md) · [bestehender Draft PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252)
+
+### Ergebnis und Umfang
+
+Alle **725 Aufgabenkontexte** besitzen „Show me how“: kurze, selbst gesteuerte Schritte mit Begründung und passender Darstellung; Zurück, Wiederholen, ausdrücklich angeforderte Lösungsschritte und eine eigene Beurteilung der Hilfe. Die Parameterisierung unterscheidet die konkrete Lernanforderung innerhalb einer Familie. Sprachwechsel, Antworten, persönliche Notizen, Export und Papierweg bleiben getrennt erhalten. Die technische Vollständigkeit ersetzt keine Erprobung mit einem Kind.
+
+Der Umfang umfasst sieben gemeinsame Vergleichsaufgaben, 708 eingefrorene Bestandsvarianten und zehn weitere Bedienbeispiele, zusammen **725 Aufgabenkontexte**. Das ist der im Lernlabor aufgenommene Bestand; keine Behauptung, alle künftig möglichen Aufgabenformulierungen automatisch erklären zu können. Der Name bleibt Lernlabor. Eine Hilfe bleibt in derselben Ansicht bei der ausgewählten Aufgabe, ohne weitere Startseite oder App-Anbindung.
+
+Mathematische Hilfen berücksichtigen Lernanforderung, Zahlenstruktur und Einheiten. Unterschiedliche Aufgaben desselben alten Literaturprofils können unterschiedliche Strategien brauchen: etwa Subtraktion gegenüber Gegenprobe, Mengenanteil gegenüber Bruchvergleich oder Punktefeld gegenüber Zahlenfolge. Andere Fächer erhalten fachbezogene Hilfen. Reine Wissensfragen werden als Begriffserklärung ausgewiesen, ohne eine logisch herleitbare Lösung vorzutäuschen.
+
+### Exakte Revision und Beteiligte
+
+| Gegenstand | Nachweis |
+|---|---|
+| Auslieferung | `8a6a60914e107022c33427cfc73708136c717f4043f4b5dc9cce2e04e2dbd565` |
+| Dateigröße | 3.553.987 Byte |
+| Code-Revision | [`eaa54c5ac8b69d5487a330fd6324457e008d1bad`](https://github.com/pahlborn/bis-school-app_src/commit/eaa54c5ac8b69d5487a330fd6324457e008d1bad), entspricht dem geprüften Entwicklerdelta `da79f59ba7aa6d74d101347762efb58e97fed439` |
+| Ausgangsartefakt | V7 `83ead470473ef844e6692f9a8289aed0fb201660`, HTML-SHA `30cf30645865e1d1bfcc7a2faea5b5e6162c7254220a28398d026f6ba33cbf94` |
+| Produkt-main | Beginn `a60a8e3dd47cbe90adc64ca7e5b337acccabfe66`, Schlussabgleich `5333740f90729459437d146018b3c1abb2cebbcc`; `index.html`, `src/module` und die fünf vorgegebenen Auftrags-/Konzeptdateien blieben unverändert. Die zwischenzeitlichen main-Änderungen betreffen andere Planungsdokumente. |
+| Tatsächliche Umsetzung | Codex `dev_lernlabor_showme_20261130`: Mathengine, Darstellung, Erzeuger, HTML. Codex `dev_lernlabor_fachhilfen_20261130`: ausschließlich neues Fachhilfenmodul. Keine Claude-Ausführung behauptet. |
+| Gegencheck | Atlas: Integration, eigene Browser-/Inhaltsprüfungen und kohärente Dokumentation. Tatsächlicher unabhängiger Codex-Argus `argus_lernlabor_help_20261130`: Fachmodul, Mathematik/Renderer/Erzeuger und exakt begrenzte Delta-Nachprüfungen. |
+
+### Erste Probe vor dem Vollausbau
+
+Atlas sah die tatsächlichen D3-Bildschirmbilder bei **1280×800 und 768×1024**: ein kurzer Handlungssatz, ein einzelner +10-Sprung von24 nach34, passende Erklärung und selbst gesteuerte weitere Schritte. Eigene Browserklicks bestätigten außerdem600/420/? als Ganzes-Teile-Hilfe und `unhappy` als Wortbausteinaufgabe. Diese Zwischenprobe war keine Freigabe für einen Merge und keine Nutzerabnahme.
+
+Zusätzliche eigene Zahlenfälle mit der reinen Erzeugungsfunktion:24+18 ergibt Zerlegung10/8;52−19 Ausgleich−20/+1;503−498 Ergänzen+2/+3. Die Gegenfälle19−19 und29−29 führen nach Korrektur der Einsatzbedingung zu keinen negativen Zwischenwerten. Der Zahlenstrahl behält über die Schritte denselben Bereich. Eine erste mobile Probe des Prüfskripts wartete erfolglos auf die zugeklappte Auswahl; nach Korrektur des Bedienwegs bestand die Gegenprobe. Daraus wird kein Produktfehler und kein bestandener Erstlauf erfunden.
+
+### Abschließende Prüfung
+
+Die erste unabhängige Prüfung fiel ausdrücklich **durch**. Ihre Ergebnisse werden nicht durch technische Abdeckungszahlen ersetzt:
+
+| Prüfrevision | Ergebnis und Folge |
+|---|---|
+| Argus Fachmodul `ca9938856f665bad2728234d48f6c56dd082b0b3` | **FAIL:** Kontextwörter wählten teils die falsche Lernanforderung; direkte DE/EN-Tokenpaare wurden zerlegt; allgemeine Metasprache bot keinen konkreten nächsten Schritt. |
+| Argus Fachdelta `9440b3c483baeded3d3938e0e994288c7d061f94` | **PASS_WITH_NOTES:** sieben benannte Fehlzuordnungen korrigiert; eigene Erzeugung/Strukturprüfung aller 371 Kontexte/1484 Schritte, gezielte semantische Gegenfälle, 116 auf alte Metasprache geprüfte Knowledge-Kontexte und vier tatsächliche Chromium-Sprachansichten. Bekannte Quellfehler nicht neu gelehrt. Kindertest weiterhin offen. |
+| Argus Math/Shell/Erzeuger `7e353bf79d75895a891ad3fa0aeb61d9c1884df1` | **FAIL:** unvollständiger Sachaufgabenweg, falsche Neuland-Gruppen durch 2×2-Standard, Zahlenvergleich als Zerlegung der richtigen Antwort, ungültige SVG-Farben sowie vollständiges Zielbild bereits im ersten Hinweis bei Bildauswahl. |
+| Atlas Browser-Gegencheck des kombinierten HTML `88ae446ff9d7b5ba939035f363ad5da9704127af41bee766a62dac6a862159d4` | Sprach-, Papier- und Exportzustand bestanden. Durchlauf aller Kontexte meldete ein leeres Erstmodell bei `numbers:generator:oddEven/0` mit 0 Einern. Die ungültigen Farb-Literale wurden zusätzlich im Quelltext bestätigt. Dieser Stand ist **nicht** die freigegebene Auslieferung. |
+
+Die mathematischen Gegenfälle des ersten Reviews: `wordprob:generator:subtract4Q/0` überspringt −680; `wordprob:foundation:wordprobBaseQ:1/0` behandelt eine bereits gelöste Gegenprobe als Weg zum fehlenden Teil; `times:foundation:neuland/1` und `/2` zeigen vier statt sechs/acht; `numbers:generator:placeValue/3` zeigt nur die richtige kleinste Zahl statt des Vergleichs; `clockPick/0` und `legacy/0` zeigen das vollständige gesuchte Bild vor den erklärenden Schritten. Argus sah schwarze Ganzes-Teile-Flächen mit schwarzer Zahl sowie nicht gezeichnete Uhrzeiger tatsächlich in Chromium. Ursache der ungültigen Farbwerte war eine zu breit angewandte Lesbarkeitsnormalisierung in der Umsetzung, kein Geräteproblem.
+
+Der gebündelte Mathdelta `fabfadb42b07649d2cc78fba9d81dfedc05b23de` schloss M1, M2, M4 und M5 sowie die Null-Einer-Darstellung. Persönliche Alternativnotizen bleiben nun wie vorhandene Hilfe-/Aufgabennotizen bei Legacy-Reset erhalten; neue Exportlabels sind lokalisiert. Argus bestätigte dies mit eigenen Gegenfällen und echten Komponentenansichten. **M3 blieb zunächst offen:** Zwei nach Hundertern verbleibende Kandidaten wurden noch nicht an den Zehnern weiterverglichen. Die vorhandene Hilfe war damit verbessert, aber noch nicht vollständig.
+
+Die gezielte dritte Umsetzung desselben M3-Falls `da79f59ba7aa6d74d101347762efb58e97fed439` schließt den Gleichstand auf: **4415/4088/4105/4095 → Hunderter lassen 4088/4095 übrig → Zehner 8 < 9 → 4088**. Argus prüfte dies anhand Code, Plandaten und Chromium; die vorherige Fassung scheitert an derselben Gegenprobe. Neun Nachbarn einschließlich größter/kleinster Zahl, unterschiedlicher Gleichstände und vollständiger Gleichheit bestehen. Genau sieben Vergleichspläne änderten sich, 718 andere blieben identisch. Der konkrete Fall bestand innerhalb der Drei-Versuche-Grenze; kein vierter Versuch wurde begonnen.
+
+**Unabhängiges Gesamtverdikt im geprüften Umfang: PASS_WITH_NOTES / RA_AGREED.** Keine Merge-, Veröffentlichungs-, Geräte- oder Kinderabnahme daraus ableiten.
+
+### Atlas: Endlauf auf den Auslieferungsbytes
+
+Alle folgenden abschließenden Zahlen gelten exakt dem oben genannten HTML-SHA `8a6a6091…`, nicht nur einem Zwischenstand. Vorhandenes Playwright und systemisches Chromium 156.0.8078.79; Laden der lokalen Bytes mit `page.setContent`, kein neuer Server. Netzwerk deaktiviert. Native Klick-/Eingabeproben werden durch programmgesteuerte DOM-Ereignisschleifen ergänzt; diese sind keine manuelle Geräteprüfung tausender Aufgaben.
+
+| Prüfung | Tatsächlich ausgeführt / Ergebnis |
+|---|---|
+| Vollständige Hilfe | **725/725 Kontexte**, keine offenen Pläne; **2866 sichtbare Erklärschritte** im Browser durchlaufen. Strategie/Kontext, Schrittwechsel, vorhandenes Modell, endliche Werte und gültige HEX-Farbwerte geprüft; keine ungewollte Änderung an Antworten/Modellen/Reviews. |
+| Bilinguale Modelle | Alle **5732 DE/EN-Renderer-Ausgaben** zusätzlich direkt mit `renderHelpVisual` erzeugt: nicht leer, keine NaN-/undefined-/Infinity-Ausgabe, gültige SVG-HEX-Werte. Titel, Text und Warum je Schritt zweisprachig vorhanden; kein erster Schritt als vollständige Lösungsanzeige markiert. |
+| Orientierung und Responsive | Der geschlossene D3-Einstieg zeigt gemeinsame Aufgabe, Empfehlung und Kernkontrollen bei **1280×800 und 768×1024**. **110 Hilfeansichten** aus elf repräsentativen Kontexten × DE/EN × 320/375/768/1024/1440 px ohne horizontalen Überlauf. Weitere **70** Ansichten der sieben unveränderten A/B-Aufgaben ebenfalls bestanden. |
+| Bestehende Aufgaben | Sieben A/B-Paare weiterhin richtig bedienbar; alle **708 Bestandsvarianten** mit leerer und richtiger Antwort geprüft: 603 Auswahl-, 89 Zahlen- und 16 Reihenfolgeaufgaben. Alle 177 Gruppen mit Status 154 vorhanden / 21 Vorschau / 2 Archiv erreichbar. |
+| Weitere Bedienbeispiele | Alle zehn erfolgreich bedient, einschließlich Tastaturskizze und realer Messung. Freie Skizze/Messung werden nur zur Besprechung bereit gemeldet, nicht als mathematisch richtig benotet. |
+| Persönlicher Zustand | Hilfe-Schritt, Öffnung, Nutzung, Einschätzung und Notiz über Sprach-/Auswahl-/Papierwechsel erhalten; Antworten getrennt. Legacy-Reset erhält Aufgaben-, Hilfe- und Alternativnotizen/Urteile. Suche ohne Treffer zeigt keine alte Hilfe mehr; Rückkehr erhält den Stand. Neues Dokument beginnt leer. |
+| Export und Papier | Ausdrücklichen TXT-Download ausgelöst und Inhalt geprüft, einschließlich getrennter Hilfe-/Alternativnotizen. **15 PDF-Proben**: sieben Vergleichsaufgaben in DE/EN und direkter Druck bei geöffneter Hilfe. Alle mit Textinhalt; keine persönlichen Notizen oder früheren Hilfsantworten auf dem leeren Blatt. |
+| Touch / tatsächliche Bilder | D3-Hilfe mit emuliertem Touch geöffnet und weitergeschaltet. Atlas sah tatsächliche Desktop-/768er-Einstiege sowie Ganzes-Teile-Balken, leere erste Auswahl-Uhr, Null-Einer-Modell und den entscheidenden Zehnervergleich. Kein echter iPad-/Safari-Test. |
+| Laufzeit | In den abschließenden Browserläufen **0 JavaScriptfehler, 0 automatische Netzwerkanfragen** offline. Kein CI-Lauf oder reales Gerätetestergebnis erfunden. |
+| Erzeugung und Quelldaten | Zweimalige Erzeugung mit `node docs/prototypen/bedienlabor-bestand-erzeugen.mjs` reproduziert exakt den Auslieferungs-SHA. `stock-data` und `alternative-data` roh bytegleich zu `83ead470…`. Aktive Wörterliste ohne Treffer; `git diff --check` ohne Befund. |
+
+Der frühere vollständig funktionale Browserlauf auf `c04c8aa…` konnte den fachlich unvollständigen Gleichstandsvergleich nicht ersetzen. Deshalb wurde nach dem gezielten M3-Delta der vollständige Endlauf auf den neuen Bytes wiederholt. Die unabhängigen semantischen Prüfungen und die technische Vollständigkeit bleiben getrennte Nachweise.
+
+Reproduktionszugänge sind der deterministische Erzeuger, die reine Plan-/Modellfunktion sowie `window.BQ_LAB_COMPARISON.data.help` und `getState()`. Die Browserprüfung öffnet pro Schlüssel `group/family/variant` die Hilfe, durchläuft alle Schritte und vergleicht den Antwortzustand davor/danach; gesonderte Eingabeproben prüfen Sprache, Notizen, Reset, Download und Papier. Die gezielten Gegenfälle und ihre Revisionsbezüge sind oben festgehalten. Temporäre Prüfskripte/-bilder sind keine zweite gepflegte Programmquelle.
+
+### Fachliche Grenzen und unveränderte Originale
+
+Beim Erarbeiten der Hilfen wurden vorhandene Quellgrenzen sichtbar. Originaldaten bleiben unverändert; die neue Erklärung übernimmt die problematischen Begründungen nicht:
+
+- `forces:bank:SCI/15`, `CHAMP_MC/7`, `SCI_READ/1` und `team:bank:TEAM_MC/1`: Wiederholungen und vergleichbare Messbedingungen helfen beim Prüfen. Werte dürfen nicht so lange geändert werden, bis Einigkeit entsteht; gleiche Ergebnisse beweisen nicht den Ausschluss von Zufall.
+- `anleitung:generator:zusammenQ:ZUSAMMEN/1–7`: Die alte Begründung wiederholt unabhängig vom tatsächlichen Wort die Kurbel. Die neue Hilfe bezieht Wortbau und Artikel auf die tatsächlichen Originalteile.
+- `examples:bank:HYPO/9`: Der Ausgangssatz enthält „gravity pulls harder“. Die neue Hilfe stellt klar, dass eine steilere Rampe die Schwerkraft selbst nicht stärker macht.
+
+Dies sind dokumentierte Befunde im unveränderten Ausgangsmaterial, keine ausgeführten Big-Quest-Fehlerbehebungen.
+
+Die Hilfen sind eigene Entwürfe auf Grundlage der im Programmdokument genannten Quellen. Keine Lernwirksamkeitsstudie und kein echter Kindertest, kein neuer iPad-/Safari- oder Screenreader-Nachweis. Die Prüfung unterscheidet Struktur-/Bedienabdeckung von tatsächlich betrachteten fachlichen Fällen. Ungeprüfte Varianten oder Inhalte werden nicht pauschal als pädagogisch abgenommen bezeichnet.
+
+### Umfang und Ablage
+
+Nur das unabhängige Lernlabor, seine Erzeugungs-/Darstellungsquellen und zugehörige Dokumentation. Kein Produktcode, keine App-Version, keine Evaluation oder Lernstandssteuerung, keine Kontodaten, CI-, Hosting- oder Relayänderung. Kein Merge und keine App-Veröffentlichung. Beide auf Basis `83ead470…` angelegten Arbeitskopien sind nach Integration und abgeschlossener Prüfung gelöscht: `/workspace/work/bq-lernlabor-showme-dev-20261130` und `/workspace/work/bq-lernlabor-fachhilfen-dev-20261130`. Die integrierten Quellen und dieser Bericht bleiben ausschließlich im Produkt-Repo; keine Agentarium-/Archivkopie.
+
+---
+
+## Frühere Prüfstände (historisch)
+
+<details>
+<summary>Nachweise V1 bis V7 öffnen</summary>
+
+
+Die folgenden V7- und älteren Nachweise gelten ihren ausdrücklich bezeichneten Revisionen. Aktuelle Bedienung und Grenzen stehen oben und im kanonischen Programmdokument.
+
+### Lernaufgaben vergleichen · aktueller Stand und Prüfnachweise
+
+#### Aktuell: V7 vom 30.11.2026
 
 **Zweckfrage:** Kann man an derselben Aufgabe unmittelbar erkennen und ausprobieren, was zwei unterschiedliche Bedienungen sichtbar machen, und die Empfehlung verstehen, ohne zwischen Unterseiten zu springen?
 
@@ -8,7 +108,7 @@ Peter kritisierte an V6 die unübersichtliche Erweiterung und zwei gleiche Reche
 
 [Bedienlabor herunterladen/öffnen](../prototypen/lernaufgaben-ui-agnostisch.html) · [Fachliche Regeln, Empfehlungen und Quellen](../konzept/bedienlabor-digitale-lernaufgaben.md) · [PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252)
 
-### Aufbau und erhaltene Inhalte
+##### Aufbau und erhaltene Inhalte
 
 - Ein fester Auswahlbereich enthält sieben Vergleichsbeispiele, alle **177 vorhandenen Bestandsgruppen mit 708 Varianten** und die zehn weiteren Bedienbeispiele. Auf kleinen Bildschirmen lässt sich die Auswahl ein-/ausklappen.
 - Der Einstieg ist **24 + 18**: A nimmt das Ergebnis auf; B baut eigene Sprünge auf einem sichtbaren Zahlenstrahl auf. Es sind verschiedene Bedienungen derselben Rechnung. B verlangt zusätzlich eine Zerlegung in mindestens zwei positive Sprünge; die Leistungsanteile sind deshalb nicht automatisch gleichwertig.
@@ -17,7 +117,7 @@ Peter kritisierte an V6 die unübersichtliche Erweiterung und zwei gleiche Reche
 - Vorhandene Bestandsfragen behalten ihre Antwortarten `mc`, `type`, `order` und ihren Status. Die sieben kuratierten Werkzeuge werden nicht als Abdeckung aller Familien ausgegeben. Literaturvorschläge zu Bestands-/Bedienbeispielen bleiben als Vorschläge mit eigenen Notizen und Quellen erreichbar; alle 56 vorhandenen Profile sind zugänglich.
 - DE/EN, Korrigieren, eigene Einschätzungen und Notizen, ausdrücklicher TXT-Download und leere Papieraufträge bleiben erhalten. Notizen liegen nur im Arbeitsspeicher dieses geöffneten Dokuments. Erneutes Öffnen beginnt leer.
 
-### Exakt geprüfter Stand
+##### Exakt geprüfter Stand
 
 | Gegenstand | Stand |
 |---|---|
@@ -31,7 +131,7 @@ Peter kritisierte an V6 die unübersichtliche Erweiterung und zwei gleiche Reche
 
 Der vollständige Funktionslauf unten gilt dem ausdrücklich genannten SHA `89e8a2d…`. Danach wurden ausschließlich die deutschen/englischen D1-Aufgaben- und Grenztexte präzisiert: A prüft den Wert, B zusätzlich die übliche Bündelung. Ein struktureller Byte-/Datenvergleich bestätigt: außerhalb dieser vier Textfelder sind HTML, Laufzeit und sämtliche weiteren Daten unverändert. Die ausgelieferte Fassung `30cf3064…` wurde anschließend gezielt in DE/EN geöffnet: neue Erklärung sichtbar, ungebündelte Vorlage abgewiesen, gebündelte Darstellung akzeptiert, keine JavaScriptfehler. Der volle Lauf wird deshalb nicht fälschlich als für andere Bytes wiederholt ausgegeben. Dokumentations-Commits ändern das ausgelieferte HTML nicht.
 
-### Prüfung der Orientierung zuerst
+##### Prüfung der Orientierung zuerst
 
 Atlas hat die tatsächlich gerenderten Bildschirmbilder des vollständig funktionsgeprüften HTML bei **1280×800 und 768×1024** angesehen. Gemeinsame Rechnung, Empfehlung und Kernkontrollen beider Bedienungen stehen innerhalb des jeweiligen Einstiegsbildschirms. Quellen-/Technikdetails sind zunächst geschlossen. Bei der ersten Zwischenprobe lag die Empfehlung zu weit unten; dies wurde vor der weiteren Integration korrigiert.
 
@@ -39,7 +139,7 @@ Der Einstieg enthält ein Ergebnisfeld und einen tatsächlich veränderbaren Zah
 
 **Grenze:** Diese Beobachtung bestätigt die sichtbare Anordnung und Bedienbarkeit. Ob Peter sie verständlich findet, kann nur seine Rückmeldung beantworten.
 
-### Unabhängige lokale Softwareprüfung durch Atlas
+##### Unabhängige lokale Softwareprüfung durch Atlas
 
 Vorhandenes Playwright und systemisches Chromium wurden verwendet; die exakten HTML-Bytes wurden ohne Server mit `page.setContent` geladen. Netzwerk war deaktiviert. Prüfhandlungen liefen über sichtbare Eingaben und DOM-Ereignisse, nicht über veränderte Modellzustände. Die vollständige Katalogschleife löste dieselben Auswahl-/Antwort-/Prüfereignisse programmgesteuert aus; sie ist keine manuelle Geräteprüfung von 708 Aufgaben.
 
@@ -58,23 +158,23 @@ Vorhandenes Playwright und systemisches Chromium wurden verwendet; die exakten H
 
 Die Entwicklungsvertretung führte zusätzlich eigene gezielte Bedienproben der sieben Vergleiche, drei Bestandsantwortarten und zehn weiteren Beispiele aus. Der Hauptnachweis oben ist Atlas' eigener Gegencheck des finalen HTML. Ein erster Prüfskriptselektor öffnete irrtümlich die Studio- statt der Literaturdetails und lief beim Notizfeld in einen Timeout; der Selektor wurde korrigiert. Das war ein Prüfskriptfehler, kein verschwiegenes bestandenes Ergebnis.
 
-### Erzeugung, Begriffe und Umfang
+##### Erzeugung, Begriffe und Umfang
 
 `node docs/prototypen/bedienlabor-bestand-erzeugen.mjs` muss die festgehaltenen Bytes reproduzieren; Erzeuger und aktive Wörterliste prüfen den Inventarumfang und geschützte Begriffe. Zweimalige Erzeugung der Auslieferungsfassung: identischer SHA `30cf3064…`, 177/708, 25 Quests, sieben Fächer, drei Studios, 15 redaktionell neutralisierte Beispiele. Aktive Wörterliste im erzeugten HTML ohne Treffer. `git diff --check` ohne Befund.
 
 Es wurden nur die unabhängige Entwurfsdatei, ihre Generator-/Darstellungsquellen und zugehörige Dokumentation geändert. Kein Produktcode, keine App-Version, keine Aufgabensteuerung, Evaluation oder Kontodaten; keine CI-/Hosting-/Relayänderung. Kein Merge und keine App-Veröffentlichung.
 
-### Verbleibende Grenzen
+##### Verbleibende Grenzen
 
 Kein echter iPad-/Safari-Test, keine Screenreader-Abnahme, kein physischer Ausdruck und keine Lernwirksamkeitsstudie. Die Touchprobe ist Browseremulation. Keine Produktionsintegration und keine fachübergreifende Kompetenzmessung beschlossen. Die vorhandenen Quellen stützen Gestaltungsentscheidungen; sie belegen keine pauschale digitale Überlegenheit.
 
 ---
 
-## Historische Stände V1–V6
+#### Historische Stände V1–V6
 
 Die folgenden Abschnitte dokumentieren frühere, jeweils bezeichnete Dateien und Prüfungen. Darin genannte Navigationen, Knöpfe und Empfehlungen beschreiben die damalige Revision, nicht die aktuelle Oberfläche. Die maßgebliche aktuelle Anleitung und Grenzen stehen oben; fachlicher Vertrag und Quellen sind im verlinkten Programmdokument gebündelt.
 
-## Prüfung des ersten Stands (V1, acht Beispiele)
+#### Prüfung des ersten Stands (V1, acht Beispiele)
 
 **Historischer, fest geprüfter HTML-Stand:** `469dae2ce3ca1fedcb7854e6bc993dba3a3cd957`, Datei-SHA-256 `168308169310053423faa22f089e25f9e16c45ba6a427dea06e9e2c3a657dfbb`, 54.012 Byte. Berichtskopf dieses ersten Stands: `c076551eb60787d0d19dc6a1a33d5147736d4bee`. Die folgenden Zahlen gelten dieser V1; die spätere Erweiterung erhält eigene Ergebnisse.
 
@@ -95,17 +195,17 @@ Zwei konkrete Darstellungsbefunde wurden vor Abschluss korrigiert: SVG-Koordinat
 
 Es wurde keine volle BQ-Testsuite als Ersatz für die Prüfung des unabhängigen Mockups ausgeführt. Keine neuen Abhängigkeiten, Workflows, Server oder Hostingkonfiguration wurden eingerichtet. Die Wörterliste hat im HTML keinen wörtlichen Treffer; Diff/Dateiumfang werden vor der PR geprüft.
 
-## Erweiterung: Familien und vorhandene Bedienformen (V2)
+#### Erweiterung: Familien und vorhandene Bedienformen (V2)
 
 Peter bittet anschließend, passende Aufgabenfamilien je Bedienform zu zeigen und vorhandene BQ-Bedienformen einzubeziehen. Atlas hat dafür erneut den Produktstand `main@81b5a96e0075f12890cda3638ce96ac542e9ebda` und den genauen PR-252-Kopf geprüft. Es geht weiterhin nur um den unabhängigen Entwurf.
 
-### Was im BQ-Aufgabenablauf bereits implementiert ist
+##### Was im BQ-Aufgabenablauf bereits implementiert ist
 
 Der normale Renderer unterstützt drei Antwortarten: **Auswahl** mit Text- oder Bild/HTML-Antworten, **Zahleneingabe** und **Reihenfolge durch aufeinanderfolgendes Antippen**. Belege: `index.html:1239–1258`, `:2662–2694`, `:3024–3038`. Die Zifferntastatur nimmt dort bis zu vier Ziffern auf. Die Papierdarstellung bildet diese Arten als Auswahl, Antwortzeile oder Nummerierung ab (`index.html:3648–3651`). Das ist ein statischer Codeabgleich des Aufgabenablaufs, kein Audit sämtlicher Konten-, Einstellungs- oder Erwachsenenformulare und kein Nachweis einer installierten Fassung.
 
 V1 zeigte Bildauswahl und Zahleneingabe. Ein eigenes Textauswahl- und Reihenfolgenbeispiel fehlten; diese sind in V2 ergänzt. Damit sind die drei vorhandenen Antwortarten des normalen BQ-Aufgabenablaufs als repräsentative Beispiele einbezogen. Es ist kein identischer Nachbau aller Eingabegrenzen, Hilfen und Bewertungsabläufe von BQ. Gruppen-Zuordnung ist eine andere Bedienung als Reihenfolge. Eine vorhandene Grafik ist ebenfalls kein Beleg für ein interaktiv veränderbares Diagramm oder einen beweglichen Zahlenstrahlpunkt.
 
-### Familien und Bedienformen getrennt beurteilen
+##### Familien und Bedienformen getrennt beurteilen
 
 Die angezeigten Familien sind fachliche **Beispiele**, kein vollständiger Katalog aller BQ-Aufgaben oder ein neuer Lehrplan. Die Kennzeichnung hat zwei Ebenen: Ist die **Bedienform** in BQ vorhanden? Und ist die **fachliche Familie** vorhanden, nur freischaltbare Vorschau, verwandt mit anderer Bedienung oder ein neuer Vorschlag? „Verwandt“ behauptet ausdrücklich keine Gleichwertigkeit der geforderten Handlung.
 
@@ -126,7 +226,7 @@ Die folgenden Primärquellen beziehen sich auf denselben Main-Commit. `I` bezeic
 
 Die fünf Vorschauquests sind `times`, `fractions`, `area`, `elapsed`, `mass` (`I:2139–2143`); tatsächliche Freischaltungen einzelner Kinder bleiben unbekannt. Aus diesem Abgleich werden keine Standardcodes, Schulbewertungen oder produktiven Questzuordnungen erzeugt.
 
-### Prüfung der Erweiterung
+##### Prüfung der Erweiterung
 
 **Fest geprüfter V2-HTML-Stand:** `e9be7a781664b53fea1d5a75a133103f18585163`; Datei-SHA-256 `5019e5b4cdb5e0c00e91a95213978f7c0794d333bb674d0a644a7d792a583419`, 72.672 Byte. Dieser Bericht ändert die geprüften HTML-Bytes nicht.
 
@@ -142,7 +242,7 @@ Die eigene abschließende Browserprüfung mit Chromium 156.0.8078.79 ergab **89 
 
 Die oben beschriebenen Grenzen bleiben bestehen: `page.setContent` derselben HTML-Bytes wegen administrativ gesperrter Datei-Navigation; kein echter iPad-/Safari-/Screenreader-Test, kein Auslieferungsnachweis und keine volle BQ-Testsuite. Die V1-Zahlen werden nicht als neue Ausführung ausgegeben.
 
-## Erweiterung: begründeter Wechsel zwischen digital und analog (V3)
+#### Erweiterung: begründeter Wechsel zwischen digital und analog (V3)
 
 Peter legt für die nächste Fortschreibung fest: Digital arbeiten, wenn es für das Lernziel sinnvoll und erfolgversprechend ist; andernfalls Übungsblätter und reale Handlungen nutzen. Der Mock soll diese Wahl und den Ausweichweg begründen. Ausgangspunkt ist der geprüfte PR-Kopf `f3b3589236dc019b0a614dd0a26edc3304b2b778`; das Produkt-Main bleibt unverändert.
 
@@ -162,7 +262,7 @@ Pro Beispiel sind Empfehlung, Nutzen der digitalen Variante, Gründe für Papier
 
 Diese Empfehlungen gelten für die konkrete Beispielaufgabe und ihr Lernziel, nicht pauschal für jede Familie unter einer Bedienform. Beide Wege sind im Entwurf zugänglich. Bei Skizze und Messung ist der analoge Weg hervorgehoben; die digitale Gesprächsaktion bleibt zum Vergleich verfügbar.
 
-### Prüfung der Medienwege
+##### Prüfung der Medienwege
 
 **Fest geprüfter V3-HTML-Stand:** `c5c4d68b7fb8bb0ed96815b6ee2b1209a4b7c7ab`; Datei-SHA-256 `ec44ba77cf37878250b8f79287ce5daec2a1ba1f5fb0c584cb923e626d6a39fd`, 89.153 Byte. Dieser Bericht ändert die geprüften HTML-Bytes nicht. Die 36 Familienzuordnungen samt Quellenblock sind gegenüber V2 bytegleich.
 
@@ -176,11 +276,11 @@ Atlas hat die zehn Medienempfehlungen und Begründungen vollständig gelesen und
 
 Die Prüfgrenzen bleiben dieselben: identische HTML-Bytes über `page.setContent` wegen administrativ gesperrter Datei-Navigation; keine echte iPad-/Safari-/Screenreader-Abnahme, keine physischen Ausdrucke und kein Lernwirksamkeitsnachweis. BQ-Code, BQ-Testsuite, Version, Speicherung und Veröffentlichungswege wurden nicht geändert. Frühere V1-/V2-Prüfungen bleiben getrennt dokumentiert.
 
-## Vollständiger Bestandsmodus (V4, 29.11.2026)
+#### Vollständiger Bestandsmodus (V4, 29.11.2026)
 
 Peters Auftrag „vervollständigen und die bestehenden Familien kennzeichnen“ ergänzt eine zweite, getrennte Ansicht **„Alle Bestandsfamilien“**. Die bisherigen zehn Bedienformen, 36 beispielhaften Zuordnungen und ihre Medienbegründungen bleiben erhalten. Vorschläge und produktive Aufgaben werden nicht zu einer neuen Questliste vermischt. Big Quest selbst bleibt unverändert.
 
-### Definition und Quelle der Inventur
+##### Definition und Quelle der Inventur
 
 **177 technische Familieneinträge, 708 gezielt wählbare Beispiele, alle 25 fachlichen Quests in sieben Fächern; drei Studios separat.** Diese Zahl ist kein offizieller pädagogischer Familienkatalog: Ein Eintrag bezeichnet einen vorhandenen Generator, eine endliche Bankgruppe oder einen ausdrücklich nummerierten Grundlage-Index. Mehrere Lernhandlungen können innerhalb einer Bankgruppe liegen; deshalb ist jede eingefrorene Bankzeile einzeln auswählbar. Zufallszahlen, abweichende Antwortanordnungen und einzelne Übungsrunden zählen nicht als neue Familien. Die Einschätzung und Notiz gelten ausdrücklich für die ganze Familiengruppe, nicht für eine einzelne Variante.
 
@@ -217,7 +317,7 @@ Hilfsdatenfunktionen (z. B. Tabellenwerte), Mischungen und Heute sind keine zus�
 
 Die endlichen Banken und Reihenfolgensätze werden zeilenweise übernommen. Generatoren liefern repräsentative Beispiele, nicht jede mögliche Zahl oder zufällige Antwortanordnung. Bei Funktionen mit gefilterten Eingabepools werden die tatsächlich zulässigen Quellzeilen verwendet; identische resultierende Aufgaben erscheinen einmal. Die Extraktion nutzt die bestehende isolierte App-Sandbox nur zur Entwicklungszeit. Im fertigen HTML befinden sich eingefrorene Daten und kleine eigenständige Renderer, keine laufende BQ-App, Kontoanbindung oder Speicheranbindung.
 
-### Texte, Bedienung und Papier
+##### Texte, Bedienung und Papier
 
 Die Laborbedienung ist DE/EN, vorhandene Aufgaben behalten ihre Quellsprache. **15 Beispiele sind ausdrücklich als redaktionell angepasst markiert.** Geschützte Aufgaben-/Produktionstitel wurden durch neutrale Bezeichnungen ersetzt; eine institutionsbezogene Akronymfrage wurde im selben Themenbereich als neutrale Lernfähigkeiten-Frage formuliert. Antwortposition und Antwortstruktur bleiben erhalten; diese Beispiele sind keine Behauptung wortgetreuer Quellwiedergabe. Die ursprüngliche Quelle bleibt verlinkt. Keine Familie wurde wegen eines geschützten Begriffs ausgelassen. Der Erzeuger prüft alle Daten und das fertige HTML gegen die aktive Wörterliste; institutionsbezogene Kürzel werden zusätzlich geprüft. Es wurde kein neuer Produktfilter eingebaut.
 
@@ -225,7 +325,7 @@ Filter nach Fach, Quest, Bestandsstatus und Suche sowie eine Familien- und Varia
 
 Jeder Bestandseintrag hat einen begründeten Papierweg: Das vorgegebene Antwortformat kann digital verglichen werden; eigener Rechenweg, Skizze, Begründung und reales Handeln bekommen auf Papier Raum. Diese allgemeine Grenze ersetzt keine zusätzliche individuelle Medienempfehlung für jede Bankzeile. Das Übungsblatt zeigt die konkrete Aufgabe, ihre Grafik und leere Antwortmöglichkeiten; Bildschirm-„Tap“-Anweisungen werden für Papier angepasst. Zurück bleiben Antwort, Markierung und Notiz erhalten. Der Export enthält alle Familiengruppen, Quellen, Medienbegründungen, Status, redaktionell angepasste Variantennummern und eigene Einschätzungen. Alles bleibt bis zum ausdrücklichen Download nur im offenen Fenster; erneutes Öffnen startet ohne Eingaben.
 
-### Tatsächlich ausgeführte lokale Prüfungen
+##### Tatsächlich ausgeführte lokale Prüfungen
 
 Umsetzung und eigene lokale Prüfung: freigegebene Codex-Vertretung `dev_bedienlabor_familien_v4_20261129`. Keine Claude-/Forge-Ausführung behauptet. Geprüfte HTML-Bytes nach gezielten Schlusskorrekturen: **1.021.904 Byte**, SHA-256 **`a294794bc3494f5579b4d00096932df32da440dc2d8b56ef439f46a4cbbfbc0d`**.
 
@@ -237,7 +337,7 @@ Umsetzung und eigene lokale Prüfung: freigegebene Codex-Vertretung `dev_bedienl
 
 Die breite Antwortprüfung lief vor den abschließenden Änderungen an Studio-Bezeichnungen, Sprachsynchronisation, Papierwortlaut und Exportangaben; diese Änderungen wurden mit dem zweiten gezielten Lauf nachgeprüft. Antwortdaten und Vergleichslogik blieben dabei unverändert.
 
-### Unabhängige Übernahmeprüfung durch Atlas
+##### Unabhängige Übernahmeprüfung durch Atlas
 
 Geprüft wurden dieselben finalen HTML-Bytes mit SHA-256 `a294794bc3494f5579b4d00096932df32da440dc2d8b56ef439f46a4cbbfbc0d`. Atlas hat die Lieferung `0322166e51398689aa316f314947f095cefd6b9e` als `363f6ad` in den bestehenden PR-Zweig übernommen; das ist kein Merge nach main.
 
@@ -252,17 +352,17 @@ Ein Prüfaufbau mit erneutem `page.setContent` im selben Dokument verursachte zu
 
 **Grenzen:** Keine echte iPad-/Safari- oder Screenreader-Abnahme, kein physischer Ausdruck und kein Lernwirksamkeitsnachweis. Keine vollständige BQ-Testsuite, weil die Produkt-App unverändert bleibt. Keine neue Bibliothek, kein Hosting, kein produktiver Lernstand, kein neues Belohnungsmodell, kein Merge und keine Veröffentlichung.
 
-## Quellenbezogene Alternativen (V5, 29.11.2026)
+#### Quellenbezogene Alternativen (V5, 29.11.2026)
 
 Peter beauftragt anschließend sinnvolle Alternativen aus Literatur und pädagogischen Quellen für das Bedienlabor. V5 ergänzt **56 kuratierte Profile aus 14 externen Quellen**, ausdrücklich zugeordnet zu **allen 177 Bestandsgruppen / 708 eingefrorenen Varianten und den zehn ursprünglichen Bedienideen**. Der eigenständige Prototyp verändert weiterhin weder Big Quest noch seine Aufgabensteuerung, Bewertungen, Version oder Veröffentlichungswege. Das Bestands-JSON ist gegenüber der integrierten V4-Basis `68bbc492d27fa0e7918fc0c9308931cc263595ed` inhaltlich identisch. Die Quelleninventur bleibt deshalb auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` bezogen; der aktuelle Main-Stand `f802b26` ist im Arbeitszweig integriert.
 
-### Didaktische Aussage und bewusste Grenzen
+##### Didaktische Aussage und bewusste Grenzen
 
 Die Literatur begründet eine **Lernhandlung oder ein methodisches Prinzip**, nicht die Wirksamkeit dieser HTML-Oberfläche. Alle Arbeitskarten sind eigene, aus den Quellen abgeleitete Diskussionsentwürfe; keine kopierten Buchaufgaben, kein Oxford-Original und kein nachgewiesener Lernerfolg. Lehrpläne und normative Rahmen sind ausdrücklich keine Wirksamkeitsstudien. EEF-Poster werden als einseitige Zusammenfassungen bezeichnet; daraus wird keine Lektüre des jeweiligen vollständigen Berichts behauptet. Die Recherche und die tatsächliche Quellenöffnung erfolgten durch Atlas und den Rechercheworker Scout; die freigegebene Codex-Vertretung setzte die Karten um.
 
 Die Karten unterscheiden sichtbar **„Gleicher Lerngegenstand · anderer Weg“**, **„Ergänzt Anwendung oder Produktion“** und **„Bestehenden Wissenscheck beibehalten“**. Die 718 Zuordnungen verteilen sich auf 197 / 492 / 29 Fälle dieser drei Beziehungen. Eine selbst formulierte Meinung prüft mehr als das Erkennen eines Textbausteins; ein eigener Versuchsplan ersetzt nicht wortgleich den kurzen Begriffscheck. Bei Autoren-, Figuren-, Lied- oder Ereigniswissen bleiben eng passende Faktenchecks erhalten. Wo eine vorbereitete Quelle fehlt, wird sie nicht erfunden. Archivierte Reise- und Veranstaltungsvorgaben werden weder als heutige Regel noch als neue Sicherheitsanweisung ausgegeben.
 
-### Kuratierung und Nachvollziehbarkeit
+##### Kuratierung und Nachvollziehbarkeit
 
 Die kleine [Redaktionsdatei](../prototypen/bedienlabor-alternativen.mjs) enthält Quellenregister, Profile und **explizite vollständige ID-Zuordnungen ohne Fach-/Quest-Auffangprofil**. Heterogene Banken werden zeilenweise unterschieden. Beispielsweise erhält `graphs:bank:COMPLETE_MC` einen Arbeitsvollständigkeitsweg statt eines Diagrammprofils; Reibungswärme, Luftwiderstand, Wiederholmessungen und faire Vergleiche bekommen verschiedene Handlungen. Bibliotheksordnung, Quellenauswahl, Quellenbeleg und das Finden einer Buchsprache sind getrennt. Pluralbildung ist keine Vorsilbenübung. Runde-, Nachbarhunderter- und Mittelpunktfragen verzweigen nach dem tatsächlich gefragten Fall; eine angegebene Mitte wird nicht erneut als unbekannt behandelt.
 
@@ -270,7 +370,7 @@ Jede Karte zeigt die ausgewählte Originalfrage bzw. das ursprüngliche Ideenbei
 
 Die zehn Ideen bleiben genau an ihre ursprünglichen Beispiele gebunden: insbesondere Zahlenliste und Formenhäufigkeiten sind im Ausgangspunkt vollständig genannt; das Faltlinien-Beispiel wird nicht als naturwissenschaftlicher Ablauf ausgegeben. Die reale Blattmessung setzt kein nicht vorhandenes Linealbild voraus.
 
-### Quellenbasis
+##### Quellenbasis
 
 Abruf/Quellenprüfung jeweils 29.11.2026. Jede Quelle steht zusätzlich direkt in der Karte und im Export.
 
@@ -291,7 +391,7 @@ Abruf/Quellenprüfung jeweils 29.11.2026. Jede Quelle steht zusätzlich direkt i
 | [EEF/EIF · Social and Emotional Learning](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/primary-sel/EEF_SEL_Summary_of_recommendations_poster.pdf) | Einseitenposter 2019, Empfehlungen 1, 2 und 4: Kommunikation/Zuhören praktisch erproben. |
 | [DfE · Music programme](https://www.gov.uk/government/publications/national-curriculum-in-england-music-programmes-of-study/national-curriculum-in-england-music-programmes-of-study#key-stage-2) | KS2: spielen, singen, gestalten, aufmerksam zuhören, gemeinsam aufführen; keine schulischen Liedvorgaben. |
 
-### Bedienung, Medien und Sicherung
+##### Bedienung, Medien und Sicherung
 
 „Arbeitskarte öffnen“ führt in einen getrennten Bereich. Originalfrage, eingegebene Antwort und bisherige Gruppenreview bleiben erhalten. Für die Alternative können eigene Texte, eine Bearbeitung auf Papier/mit Material, eine Einschätzung und eine Notiz festgehalten werden. Diese Daten gehören **zur konkreten Variante und ihrem Alternativprofil**; sie sind weder Kinderbewertung noch produktiver Lernstand. „Zur Besprechung bereitstellen“ bestätigt ausschließlich die Bereitschaft zur menschlichen Besprechung, niemals automatisch Richtigkeit von Zeichnung, Text, Musik oder realer Handlung.
 
@@ -299,7 +399,7 @@ Text formulieren, vergleichen und überarbeiten ist direkt als digitale Notiz m�
 
 Das leere Alternativenblatt enthält Kontext, Auftrag, Material/Grenze und Quellen, aber keine vorherigen Eingaben oder Reviewnotizen. Der Rückweg erhält die Daten. Ein eigener TXT-Export enthält alle 708 Varianten und zehn Ideen mit Beziehungen, Quellen, Medienangaben und Alternativnotizen. Er bleibt vom bestehenden Gruppen-/Bedienformenexport unterscheidbar. Erneutes Öffnen verliert die ausschließlich im Arbeitsspeicher gehaltenen Einträge. Die HTML-Datei bleibt autark und offline; nur ausdrücklich angeklickte Quellenlinks führen nach außen.
 
-### Lokale Prüfung und Befunde
+##### Lokale Prüfung und Befunde
 
 **Schlussstand HTML:** 1.473.850 Byte; SHA-256 **`cd8ae972cb9810b4332cc7b472216c9310f33444827e08639c49313ff6d3f17e`**.
 
@@ -310,7 +410,7 @@ Das leere Alternativenblatt enthält Kontext, Auftrag, Material/Grenze und Quell
 
 Die unabhängige Atlas-Prüfung fand zwei echte Darstellungsprobleme: ein nicht umbrechender Commit und ein durch fehlende lokale Farbvariablen schwarzes Uhrblatt. Beide wurden im Prototyp korrigiert. Ein Timingproblem beim Prinziplink wurde ebenfalls behoben: nach dem Wechsel der ursprünglichen Ansicht wird deren Zusatzkarte nun synchron erzeugt, bevor die Rückkehraktion ergänzt wird. Die davor an dieser Stelle beendeten Funktionsproben waren **fehlgeschlagen bzw. abgebrochen**, kein bestandener Schlusslauf. Der gezielte Schlusslauf oben bestätigt den korrigierten Rückweg.
 
-### Unabhängige Schlussprüfung durch Atlas
+##### Unabhängige Schlussprüfung durch Atlas
 
 Atlas hat die Literaturansätze und alle Profile selbst gelesen sowie die expliziten Zuordnungen und besonders die unterschiedlichen Bankzeilen gegengeprüft. Die tatsächliche Codex-Recherche `scout_bedienlabor_alternativen_20261129` öffnete die nichtmathematischen Primär-/Institutionenquellen; Atlas öffnete die mathematischen/naturwissenschaftlichen Quellen und prüfte zusätzlich zentrale Sprach-, Bibliotheks-, Musik- und Metakognitionsquellen. Die Quellen erlauben methodische Ableitungen; die konkreten Arbeitskarten bleiben unsere Entwürfe. Kein einzelner Quellenrahmen wird zum neuen Big-Quest-Lehrplan oder zum Nachweis einer identischen Messleistung erklärt.
 
@@ -323,11 +423,11 @@ Die endgültige Lieferung `cf40bc9e448b5c632ab048a6ddbd4847186d0f3e` wurde als `
 
 Die Grenzen aus V4 bleiben bestehen: identische HTML-Bytes über `page.setContent`, keine echte iPad-/Safari-/Screenreader-Abnahme, kein physischer Ausdruck, keine Lernwirksamkeitsprüfung. Die unveränderte BQ-Vollsuite wurde nicht erneut ausgeführt. Keine App-/Versions-/CI-/Hostingänderung, kein Merge und keine Veröffentlichung.
 
-## Bedienbare digitale Varianten (V6, 30.11.2026)
+#### Bedienbare digitale Varianten (V6, 30.11.2026)
 
 Peters Folgeauftrag ergänzt die bisher vor allem textlich beschriebenen Alternativen um **sieben tatsächlich bedienbare digitale Demonstratoren** und eine quellenbegründete Empfehlung. Die [kanonische Programmdokumentation](../konzept/bedienlabor-digitale-lernaufgaben.md) verbindet Lernziele, Entscheidung, Quellen, Zustandsregeln, Abnahmekriterien und offene Integrationsfragen. Sie ist ein Entwurf für spätere Weiterarbeit, keine freigegebene Produktintegration.
 
-### Ergebnis und Empfehlung
+##### Ergebnis und Empfehlung
 
 Die neue globale Auswahl **„Digitale Varianten · Digital alternatives“** eröffnet D1–D7: Stellenwerttafel mit echtem Bündeln/Entbündeln, gekoppelte Uhrzeiger, zwei selbst aufgebaute Additionswege, englische Wortbausteine, direkt markierte Textbelege, Diagrammskalenvergleich und ein qualitativer kontrollierter Modellvergleich. Passende eng gefasste Profileinstiege stehen zusätzlich an V5-Karten. Ein Einstieg überträgt ausdrücklich nicht ungeprüft die Bestandsfrage, Antwort oder Bewertung.
 
@@ -335,7 +435,7 @@ Die neue globale Auswahl **„Digitale Varianten · Digital alternatives“** er
 
 D2 bewegt den Stundenzeiger kontinuierlich mit den Minuten; die 12-Stunden-Grenze ist sichtbar. D3 prüft zwei verschiedene vollständige **Schrittfolgen**, nicht automatisch zwei grundsätzlich unterschiedliche Strategien. D4 bildet ausschließlich `happy/unhappy/happiness/unhappiness` und die zugehörige begrenzte Bedeutungsauswahl ab. D5 trennt Textbeleg und Ursache; eigene Begründungen bleiben menschlich zu beurteilen. D6 erhält die Daten 3/5/2 und den Nullpunkt bei Skalenwechsel. D7 ist ausdrücklich ein **synthetisches qualitatives Modell** mit der deklarierten Annahme glatt→weit/rau→kurz, ohne reale Messwerte, SI-Einheiten oder Vorhersage für ein echtes Spielzeugauto. Eine vom Modell abweichende Vorhersage bleibt ein gültiger Anlass zum Besprechen, kein unzulässiger Versuch.
 
-### Quellen und wartbare Quelle
+##### Quellen und wartbare Quelle
 
 Die vorhandenen 14 Quellen bleiben erhalten. V6 ergänzt Funktionsbeschreibungen von MLC Number Pieces/Math Clock, den EEF-Digitalleitfaden, gezielt gelesene Oxford-Buchstellen, drei tatsächliche Studien und den PhET-Guided-Inquiry-Leitfaden. Im zentralen Empfehlungsbereich steht das kurze EEF-Zitat „Define a learning need first“ mit direktem Link und gedruckter Seite 6. App-Funktionen werden als Funktionsbelege bezeichnet; das Buch begründet Denkhandlungen und ist keine digitale UI-Vorlage. Keine Buchgrafik, Aufgabe oder App-Implementierung wurde kopiert.
 
@@ -343,7 +443,7 @@ Der Studienbereich nennt die Settings und Grenzen: Bruchunterricht in Klassen 3/
 
 [bedienlabor-digital.mjs](../prototypen/bedienlabor-digital.mjs) ist die einzige wartbare V6-Quellbasis: Quellen/Demodaten, reine serialisierbare Modellfunktionen `digitalModels()` sowie isolierte Darstellung/Bedienung. Der bestehende Erzeuger bettet daraus CSS, JSON und Runtime in das eine Offline-HTML ein; im Browser gibt es keinen Import dieser Module und keine Produktanbindung. Die stabilen Laufzeit-IDs und der lesende Prüfzugang `window.BQ_LAB_DIGITAL.data/getState()/exportText()` sind dokumentiert. V4-Bestands-JSON und V5-Alternativen-JSON sind gegenüber `b92cf80c303de45dec8fc5b2dbde4980fe455345` **bytegleich**.
 
-### Tatsächliche Entwicklerprüfung
+##### Tatsächliche Entwicklerprüfung
 
 Ausführung: freigegebene tatsächliche Codex-Vertretung `dev_digital_labor_v6_20261130` im eigenen Produkt-Worktree/Zweig `bq-ui-digital-dev-20261130` / `mock/bedienlabor-digital-v6-20261130` ab `b92cf80c303de45dec8fc5b2dbde4980fe455345`. Atlas recherchiert, dokumentiert, integriert und prüft unabhängig; der tatsächliche Rechercheworker liefert zusätzliche Quellen. Kein behaupteter Claude-/Forge-Lauf.
 
@@ -356,7 +456,7 @@ Ausführung: freigegebene tatsächliche Codex-Vertretung `dev_digital_labor_v6_2
 
 Eigene Texte und Einschätzungen bleiben getrennt von Modellantworten; Undo/Reset betrifft die Aufgabe, nicht die Reviewnotiz. Sprachwechsel erhält den Stand. Papier enthält einen leeren eigenen Arbeitsauftrag, bei D7 einen Versuchsplan; keine früheren Eingaben werden mitgedruckt. Alle Daten bleiben im RAM, bis ein ausdrücklicher Export erfolgt. Keine externe Laufzeit, Speicherung, neue Infrastruktur oder App-Integration.
 
-### Unabhängige Schlussprüfung und Programmdokumentation durch Atlas
+##### Unabhängige Schlussprüfung und Programmdokumentation durch Atlas
 
 Atlas erstellte die kanonische [Programmdokumentation V6](../konzept/bedienlabor-digitale-lernaufgaben.md): Status/Version, Empfehlung REC-01, Vergleich sinnvoller Varianten, Lernzielmatrix D1–D7, konkrete Programmverträge und Formeln, Zustands-/Rückmeldungsgrenzen, Quellenregister samt Studienpopulationen, Abnahmematrix und ausdrücklich offene Produktionsintegration. Die Entwicklungsvertretung las den Vertrag zusätzlich gegen ihre Umsetzung. Empfehlung und Erprobungsauftrag werden darin nicht als beschlossene BQ-Integration dargestellt.
 
@@ -374,7 +474,7 @@ Die Lieferung `e512aa73dc96c921e17cffddf5774eb86f523136` wurde als `b703b91` in 
 
 Die bisherigen Grenzen gelten weiter: identische HTML-Bytes mit `page.setContent` statt administrativ gesperrter direkter Datei-Navigation; kein echtes iPad/Safari, kein Screenreader-Abnahmelauf, kein physischer Ausdruck oder Lernwirksamkeitstest. Die unveränderte BQ-Vollsuite wurde nicht erneut ausgeführt.
 
-## Verantwortliche und nächster Schritt
+#### Verantwortliche und nächster Schritt
 
 Umsetzung: tatsächliche freigegebene Codex-Entwicklungsvertretung `dev_agnostic_ui_mock_20261128`, zuerst eigener Produktzweig `mock/lernaufgaben-ui-dev-20261128`; für die Familienfortschreibung neuer Worktree/Zweig `bq-ui-familien-dev-20261128` / `mock/lernaufgaben-familien-dev-20261128` ab PR-Kopf `c076551eb60787d0d19dc6a1a33d5147736d4bee`, HTML-Lieferung `49fa7cf5235d860175d4b4210adcffe2356b2725`. Atlas führt im unveränderten PR-Zweig `mock/lernaufgaben-ui-20261128` zusammen und prüft Quellen und Bedienung selbst. Es wurde kein Claude-/Forge-Lauf behauptet.
 
@@ -387,3 +487,5 @@ Alternativen V5: dieselbe tatsächliche Codex-Vertretung mit eigenem Folgeauftra
 Digitale Varianten V6: tatsächliche Codex-Vertretung `dev_digital_labor_v6_20261130`, Produkt-Worktree/Zweig `bq-ui-digital-dev-20261130` / `mock/bedienlabor-digital-v6-20261130` ab `b92cf80c303de45dec8fc5b2dbde4980fe455345`. Rechercheworker `scout_digital_labor_sources_20261130` arbeitete nur lesend ohne weitere Arbeitskopie. Atlas schrieb das kanonische Programmdokument, integrierte und prüfte unabhängig. Die saubere Entwickler-Arbeitskopie und temporäre Browser-PDFs/Bilder wurden nach Übernahme entfernt. Der bestehende PR-Arbeitszweig bleibt zur Besprechung erhalten; keine Agentarium-/Archivkopie wurde angelegt.
 
 Peter bespricht anschließend den Entwurf. Umfang und Freigabe einer späteren BQ-Integration werden getrennt festgelegt. Kein Main-Merge und keine App-Veröffentlichung aus diesem Auftrag.
+
+</details>
