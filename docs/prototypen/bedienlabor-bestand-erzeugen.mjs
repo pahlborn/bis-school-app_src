@@ -11,7 +11,22 @@ const OUTPUT='docs/prototypen/lernaufgaben-ui-agnostisch.html';
 const sourcePaths=['index.html','src/module/zahlenfragen.mjs','src/module/rundungsfragen.mjs','src/module/sprachfragen.mjs','src/module/aufgabenbanken.mjs','src/module/textfragen.mjs','src/module/grundlage.mjs','src/module/neuland-grundlage.mjs'];
 for(const p of sourcePaths)assert.equal(fs.readFileSync(p,'utf8'),execFileSync('git',['show',`${SOURCE}:${p}`],{encoding:'utf8'}),`Source differs: ${p}`);
 const sources=Object.fromEntries(sourcePaths.map(p=>[p,fs.readFileSync(p,'utf8')]));
-const S=appSandbox({seed:29112026,anpassen:h=>h.replace('const pick = a => a[rnd(a.length)];','const pick = a => globalThis.__labForcedPick && a.includes(globalThis.__labForcedPick) ? globalThis.__labForcedPick : a[rnd(a.length)];')});
+const visualHelpers=['clockSVG','numberLineSVG','rulerSVG','barChartSVG','tableHTML','scaleSVG','lineSVG','partWholeSVG','arraySVG','fracSVG','rectSVG'];
+const S=appSandbox({seed:29112026,anpassen:h=>{
+ h=h.replace('const pick = a => a[rnd(a.length)];','const pick = a => globalThis.__labForcedPick && a.includes(globalThis.__labForcedPick) ? globalThis.__labForcedPick : a[rnd(a.length)];');
+ for(const name of visualHelpers){
+  const declaration=`function ${name}(`;
+  assert(h.includes(declaration),`Missing visual helper ${name}`);
+  h=h.replace(declaration,`function ${name}(...args){const html=__labOriginal_${name}(...args);(globalThis.__labVisuals||(globalThis.__labVisuals={}))[html]={kind:'${name}',args:JSON.parse(JSON.stringify(args))};return html;}function __labOriginal_${name}(`);
+ }
+ return h;
+}});
+const helpModels={};
+const modelsFor=q=>{
+ const input=q.visual||(q.htmlOptions&&q.options?.[q.answer])||'';
+ const parts=[input,...Array.from(input.matchAll(/<svg[\s\S]*?<\/svg>/g),m=>m[0])];
+ const seen=new Set();return parts.map(html=>S.ctx.__labVisuals?.[html]).filter(m=>m&&!seen.has(JSON.stringify(m))&&seen.add(JSON.stringify(m))).map(editStrings);
+};
 const get=n=>S.holen(n),W=get('WORLDS'),subjects=get('SUBJECTS');
 const families=[];
 const sourceFor=(symbol,preferred)=>{
@@ -43,10 +58,11 @@ const clean=q=>{
  return {...out,edited:JSON.stringify(out)!==original};
 };
 const add=(world,key,label,examples,refs,method)=>{
- const samples=[]; const seen=new Set();
- for(const q of examples){if(!q)throw new Error(`Empty sample ${world}:${key}`);const frozen=clean({...q,world,label:W[world].name});const id=JSON.stringify([frozen.prompt,frozen.visual,frozen.options,frozen.answer,frozen.items,frozen.correct]);if(!seen.has(id)){seen.add(id);samples.push(frozen);}}
+ const samples=[],models=[]; const seen=new Set();
+ for(const q of examples){if(!q)throw new Error(`Empty sample ${world}:${key}`);const frozen=clean({...q,world,label:W[world].name});const id=JSON.stringify([frozen.prompt,frozen.visual,frozen.options,frozen.answer,frozen.items,frozen.correct]);if(!seen.has(id)){seen.add(id);samples.push(frozen);models.push(modelsFor(q));}}
  assert(samples.length,`No sample ${world}:${key}`);
  const subject=subjects.find(s=>s.items.includes(world));assert(subject);
+ helpModels[`${world}:${key}`]=models;
  families.push({id:`${world}:${key}`,world,quest:W[world].name,subject:subject.key,subjectName:subject.name,status:W[world].archived?'archive':W[world].preview?'preview':'present',name:label,samples,source:refs,method});
 };
 const fn=(world,name,args=[],bank)=>{
@@ -91,7 +107,7 @@ const inventory={source:SOURCE,date:'2026-11-29',definition:{de:'Technisches Inv
 assert.equal([...new Set(families.map(f=>f.world))].sort().join('|'),inventory.quests.map(q=>q.key).sort().join('|'),'Every source quest must have playable inventory entries');
 assert.equal(inventory.quests.length,25);assert.equal(inventory.subjects.length,7);assert.equal(inventory.studios.length,3);
 const alternatives=buildAlternatives(inventory);
-const html=comparisonMarkup(inventory,alternatives);
+const html=comparisonMarkup(inventory,alternatives,helpModels);
 for(const word of protectedTerms)assert(!html.toLocaleLowerCase().includes(word.toLocaleLowerCase()),'Protected wording remains in standalone HTML');
 fs.writeFileSync(OUTPUT,html);
 console.log(JSON.stringify({families:families.length,samples:families.reduce((n,f)=>n+f.samples.length,0),quests:25,subjects:7,studios:3,status:Object.fromEntries(['present','preview','archive'].map(k=>[k,families.filter(f=>f.status===k).length])),edited:families.flatMap(f=>f.samples).filter(q=>q.edited).length,htmlBytes:Buffer.byteLength(html)}));
