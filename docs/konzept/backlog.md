@@ -131,6 +131,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Seiten 12 und 13 (Schlussdurchsicht 30.11.):** Seite 12 Abzeichen passt (Namen, Stufen Bronze/Silber/Gold, Erklärung beim Antippen). Seite 13 zeigt nur noch die beschlossene Variante B („Practice your skills – jump in, [Name]!“) und die Fassung ohne Namen. **Zeichen (Peter 30.11.):** 🧭 nur für den Titel Explorer. Die Kachel „Practice your skills“ bekommt 🎯 (Klickdummy Version 197). **Für Atlas:** Über Neuland-Fragen steht heute „🧭 Neu entdeckt · …“ (`index.html` ~2654) – deutsch im englischen Kinderbereich und mit dem Explorer-Zeichen; neu: „🆕 New! · …“ (passt zu „New!“ in der Quest-Liste und „🆕 Neuland“ bei den Eltern).
 
+**Schlussdurchsicht des Klickdummys abgeschlossen (30.11., Version 197):** Seiten 1–15 gegen Backlog, Apple-Prüfliste, Textleitlinie und Code geprüft. Seite 14 (Zustände der Aufgabensteuerung: ohne Evaluation, Rückfragen beim Umschalten, Manuell mit pausierten Learning goals) und Seite 15 (Ausblick mit „Coming up“ und „We did this at school!“) passen ohne Änderung. Damit ist der Klickdummy die Vorlage für den Auftrag Paket 3.
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
