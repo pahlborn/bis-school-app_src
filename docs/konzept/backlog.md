@@ -125,6 +125,8 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Seite 9 Dialog Evaluation übernehmen (Schlussdurchsicht 30.11.):** passt zu A14 (vier Schritte, Hinweis und Erlaubnis, Namen ersetzt) und zu „Coming up“ (nicht freigegebene Quest mit „Freigeben“). Die Karte „📥 Aus Toddle“ erscheint nur in der iPad-Hülle; ihr Text sagt deshalb nicht mehr „Nur in Big Quest auf dem iPad“, sondern „Big Quest übernimmt die in Toddle geöffnete Evaluation direkt.“ (Version 193).
 
+**Seite 10 Dialog Freigabe (Schlussdurchsicht 30.11.):** passt (befristet, nur lesend, beendbar, Protokoll, nur Lehrkraft und Admin). „Geburtsdatum“ heißt jetzt „Geburtstag (Tag und Monat)“, passend zu Seite 8 (Version 194). „👀 Aufgaben ansehen“ zeigt keine Daten des Kindes und ist durch „Lernstand“ abgedeckt; für „Antworten des Kindes ansehen“ (Befund 18, B) kommt später ein eigener Haken dazu.
+
 ## Paket 4 · Karriereleiter
 
 - **Leitbild der Belohnungen (Peter 28.11.):** ⭐ Sterne „Diese Runde hat sich gelohnt.“ · 🏅 Abzeichen „So lerne ich.“ (Mut, Neugier, Ausdauer, unabhängig vom Ergebnis) · 🌳 Wissensbaum „Ich wachse.“ (sichere Quests im Schulstoff und bei Gewohnheiten, Blüten für Entdeckungen) · 🧭 Titel „Das kann ich.“ (Leistung im Schulstoff). Muss ins Handbuch (siehe `handbuch-notizen.md`).
