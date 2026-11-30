@@ -15,7 +15,7 @@ Stand 30.11.2026 · Peters Vorgabe: Änderungen in sinnvoller Reihenfolge und si
 
 ## Sicherungspunkte
 
-Angelegt am 28.11.2026 nach der Bestandsaufnahme vom 27.11. (Git-Tags lassen sich aus dieser Umgebung nicht hochladen, deshalb Zweige; nicht löschen, nicht verschieben):
+Seit dem 28.11.2026 nach der Bestandsaufnahme vom 27.11. angelegt (Git-Tags lassen sich aus dieser Umgebung nicht hochladen, deshalb Zweige; nicht löschen, nicht verschieben):
 
 | Zweig | Stand | bedeutet |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Angelegt am 28.11.2026 nach der Bestandsaufnahme vom 27.11. (Git-Tags lassen sic
 | `sicherung/stand-alt-test-v148` | `b24890c` | Quellstand der alten Testadresse, Legacy v148, Build 06.11.2026 07:14 |
 | `sicherung/vor-umbau-2026-11-28` | `81b5a96` (Merge #250) | main vor dem Umbau, Quellstand 0.152.9-beta |
 | `sicherung/stand-test-0.152.9` | `81b5a96` (Merge #250) | Quellstand des Testsystems, 0.152.9-beta mit den Quest-Kennzeichen (J), veröffentlicht am 28.11.2026 (Veröffentlichungs-Commit `07830de`, `--live-pruefen` gleich, 1.279/1.279 Tests) |
+| `sicherung/stand-test-0.160.0` | `865202f` (Code wie Merge #315, `e5f4c2a`; danach nur `docs/`) | Quellstand des Testsystems, 0.160.0-beta mit Paket 2, veröffentlicht am 30.11.2026 (Veröffentlichungs-Commit `85746ec`, `--live-pruefen` gleich, 1.288/1.288 Tests; Motto, Abzeichen und „Über Big Quest“ geprüft) |
 
 Der Quellstand des bisherigen Produktivsystems (Legacy v148, Veröffentlichung `7a988ef` vom 06.11.2026 06:40) ist nicht eindeutig belegt und hat deshalb keinen Sicherungspunkt.
 
@@ -39,7 +40,7 @@ Der Quellstand des bisherigen Produktivsystems (Legacy v148, Veröffentlichung `
 
 ## Pflegezweig der laufenden Beta
 
-`beta/0.152` – angelegt am 28.11.2026 auf `81b5a96`, dem Stand, der als 0.152.9-beta auf der Testinstanz läuft. Hier landen nur Fehlerbehebungen, die Tester brauchen, mit Nummern 0.152.10, 0.152.11 … – jede mit Peters Freigabe, eigenem PR gegen `beta/0.152` und Veröffentlichung über Peters lokalen Chat. Was dort behoben wird, kommt zusätzlich nach main.
+`beta/0.152` – angelegt am 28.11.2026 auf `81b5a96`, dem damals als 0.152.9-beta veröffentlichten Stand der Testinstanz. Hier landen nur Fehlerbehebungen, die Tester brauchen, mit Nummern 0.152.10, 0.152.11 … – jede mit Peters Freigabe, eigenem PR gegen `beta/0.152` und Veröffentlichung über Peters lokalen Chat. Was dort behoben wird, kommt zusätzlich nach main.
 
 Gefundene Fehler stehen in `docs/fehler-backlog.md`.
 
@@ -65,7 +66,7 @@ Jede Stufe hat Bedingungen, die vorher erfüllt sein müssen (Prüfliste „Appl
 | Nr. | Paket | Inhalt | Voraussetzung | Stand |
 | --- | --- | --- | --- | --- |
 | 1 | **Grundlagen** (nur Dokumente) | Leitbild, dieser Fahrplan, Anhalten von A und D; Wichtiger Hinweis; Textleitlinie Regel 8 | – | erledigt (PR #253) |
-| 2 | **Rechtliche Bereinigung** (App, klein; dringend, weil das Testsystem unverschlüsselt öffentlich ist) | Textdurchsicht aus dem Leitbild: IB/PYP und Motto der Schule entfernen, neues Motto, Leitsatz im Wissensbaum, Über Big Quest und Wichtiger Hinweis neu, Zitate der Schule im Konzept ersetzen, Rückmeldungen, Code-Kommentare, Quizfrage „ATL“, Pisolala „Risk-taker“, Quellengruppe; **Abzeichen-Namen** | Paket 1 gemergt; Abzeichen-Namen endgültig (Regel „Name ohne Steigerung“) | Auftrag freigegeben 30.11. (`docs/konzept/auftrag-atlas-paket2.md`, mit Abzeichen-Namen) |
+| 2 | **Rechtliche Bereinigung** (App, klein; dringend, weil das Testsystem unverschlüsselt öffentlich ist) | Textdurchsicht aus dem Leitbild: IB/PYP und Motto der Schule entfernen, neues Motto, Leitsatz im Wissensbaum, Über Big Quest und Wichtiger Hinweis neu, Zitate der Schule im Konzept ersetzen, Rückmeldungen, Code-Kommentare, Quizfrage „ATL“, Pisolala „Risk-taker“, Quellengruppe; **Abzeichen-Namen** | Paket 1 gemergt; Abzeichen-Namen endgültig (Regel „Name ohne Steigerung“) | umgesetzt (PR #315), veröffentlicht am 30.11.2026 als 0.160.0-beta auf dem Testsystem; Quelle `865202f`, Veröffentlichung `85746ec`, Sicherung siehe oben |
 | 3 | **Elternbereich neu** (ersetzt A, D und E) | Klickdummy-Seiten 1–6 als Abschnitt I: Übersicht, Fachansicht, Hilfe, Verwalten mit Aufgabensteuerung, Evaluations, ⚙️ Einstellungen; Extras-Schalter, Start auf Englisch, Learning-goal-Punkte aus dem Backlog, Vormerkungen; Apple-Entscheidungen A5 (Links nur im Elternbereich, Hinweis „Sie verlassen Big Quest.“) und A14 (Hinweis, Erlaubnis und Vorschau mit ersetzten Namen bei „Evaluation übernehmen“). Anmeldung, Konto und Sicherung nur so weit, wie Stufe 1 sie braucht, weil sie vom künftigen Speicher abhängen (A4) | Klickdummy entschieden; Paket 2 umgesetzt | Klickdummy in Durchsicht; gesammelt im Backlog `docs/konzept/backlog.md` |
 | 4 | **Karriereleiter** (Belohnungen) | Sterne, Sternenregen, Titel, Abzeichen-Auslöser und Stufen nach der Analyse vom 28.11. (Befunde 2–10), Frage „vier Belohnungen zu viel?“, Grafik fürs Handbuch | Entscheidungen zur Analyse; Paket 2 umgesetzt (Namen) | Analyse fertig, Entscheidungen offen |
 | 5 | **Englisch und Handbuch** | Klickdummy und Elterntexte auf Englisch durchsehen; Handbuch ersetzt nach gemeinsamem Abgleich den Elternteil des Konzepttexts | Pakete 3 und 4 umgesetzt | später |
