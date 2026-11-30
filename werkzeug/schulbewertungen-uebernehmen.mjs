@@ -81,6 +81,8 @@ export function kindDatenPruefen(d) {
     if (t.pending !== undefined && typeof t.pending !== 'boolean') p.push(`${n}: pending ist nicht ja/nein`);
     for (const k of ['quests', 'focusNext']) if (t[k] !== undefined && !textListe(t[k])) p.push(`${n}: ${k} ist keine Liste von Namen`);
     if (t.rubric !== undefined && !(Array.isArray(t.rubric) && t.rubric.every((x) => obj(x) && typeof x.crit === 'string' && SCHULIMPORT_STUFEN.includes(x.teacher) && SCHULIMPORT_STUFEN.includes(x.self)))) p.push(`${n}: rubric ungueltig`);
+    // Optional original heading for this task's further assessments; old records remain valid.
+    if (t.atlHeading !== undefined && typeof t.atlHeading !== 'string') p.push(`${n}: atlHeading ist kein Text`);
     if (t.atl !== undefined && !(obj(t.atl) && Object.values(t.atl).every((v) => typeof v === 'string'))) p.push(`${n}: atl ungueltig`);
     for (const k of ['good', 'next']) if (!sprachTexte(t[k])) p.push(`${n}: ${k} braucht de und en`);
   });

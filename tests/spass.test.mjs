@@ -142,7 +142,7 @@ test('Wissensbaum: sechs gleiche-Tags-Erfolge ergeben einen Ast; sechs Fehlertag
   await other.ctx.close();
 });
 
-test('Challenge: freiwillig; annehmen gibt Risk-taker (auch bei Fehler), danach Glow-Frage -> Reflective', async () => {
+test('Challenge: freiwillig; annehmen gibt Brave Spark (auch bei Fehler), danach Glow-Frage -> Amazing Attitude', async () => {
   const { ctx, page, fehler } = await app();
   await page.evaluate((ev) => localStorage.setItem('bq2_ev', JSON.stringify(ev)), { round: Array.from({ length: 10 }, (_, i) => [tag(i % 3), 2, 1]) });
   await zurStart(page);
@@ -162,7 +162,7 @@ test('Challenge: freiwillig; annehmen gibt Risk-taker (auch bei Fehler), danach 
   assert.equal(b.reflective, 1);
   await zurStart(page);
   const chips = await page.textContent('#badges');
-  assert.ok(chips.includes('Risk-taker') && chips.includes('Reflective'));
+  assert.ok(chips.includes('Brave Spark') && chips.includes('Amazing Attitude'));
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
@@ -240,7 +240,7 @@ test('Geburtstag: das Kind traegt ihn selbst ein; zwei Tage vorher Vorfreude, am
   a = await app({ zeit: '2026-11-02T10:00:00' });
   await a.page.evaluate(() => { localStorage.setItem('bq2_birthday', '"11-02"'); localStorage.setItem('bq2_name', '"Alex"'); });
   await a.page.reload(); await a.page.waitForSelector('#home h1');
-  assert.ok((await a.page.textContent('#homeNote')).includes('Happy birthday, Alex'));
+  assert.equal(await a.page.textContent('#homeNote'), '🎂 Happy birthday, Alex! Keep growing.');
   await a.ctx.close();
 });
 

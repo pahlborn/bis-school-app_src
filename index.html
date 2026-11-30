@@ -545,9 +545,8 @@ ol.steps{padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
   <!-- HOME -->
   <section id="home" class="screen">
     <div class="hero">
-      <div class="eyebrow">Grade 3 · <span class="long">International Baccalaureate</span><span class="short">IB</span> Primary Years Programme</div>
       <h1>Grade 3 – Big Quest</h1>
-      <div class="motto">Believe. Inspire. Succeed. <span id="themeIcon" aria-hidden="true"></span></div>
+      <div class="motto">Be curious. Be brave. Keep growing. <span id="themeIcon" aria-hidden="true"></span></div>
     </div>
     <div class="me">
       <button class="btn small profile-btn" id="profileBtn" type="button" aria-haspopup="dialog"><span id="profileEmoji" aria-hidden="true">👤</span><span id="profileName">My profile</span></button>
@@ -3084,10 +3083,10 @@ function showResults(){
   if(firstPresentation&&earnedRound()>=6){ beep('win'); confetti(); }
 }
 
-/* ---------- fun: school mottos, tree, badges, challenge, treats, themes, birthday ---------- */
-/* Rewards growth, courage and persistence (school mission: "grow and flourish", "take risks in a supportive culture"), never results or levels.
+/* ---------- fun: motto, tree, badges, challenge, treats, themes, birthday ---------- */
+/* Leitbild, Grundsätze 1–3: Rewards growth, courage and persistence, never results or levels.
    No streaks, nothing expires, no leaderboards. Messages appear now and then, at most one per round. */
-const BADGES={riskTaker:'Risk-taker', thinker:'Thinker', openMinded:'Open-minded', reflective:'Reflective', principled:'Principled', balanced:'Balanced', inquirer:'Inquirer', knowledgeable:'Knowledgeable'};
+const BADGES={riskTaker:'Brave Spark', thinker:'Problem Solver', openMinded:'Creative Cookie', reflective:'Amazing Attitude', principled:'Mission Finisher', balanced:'Unplugged Hero', inquirer:'Curiosity Champion', knowledgeable:'Practice Pro'};
 function addBadge(k, skill){ const b=store.get('badges',{}); b[k]=(b[k]||0)+1; store.set('badges',b); eventHook('badge', skill?{day:dayKey(), badge:k, skill}:{day:dayKey(), badge:k}); }
 function maybeNote(kind, chance){ if(state.noteShown || Math.random()>=chance) return null; state.noteShown=true; return pick(PRAISE_TEXT[contentLanguage()][kind==='brave'&&!state.attempts?'chosen':kind]); }
 
@@ -3204,7 +3203,7 @@ function renderFun(){
   const bd=birthdayIn();
   if(bd!==null && bd<=2){
     note.hidden=false;
-    note.textContent=bd===0?`🎂 Happy birthday${store.get('name','')?', '+store.get('name',''):''}! Believe. Inspire. Succeed.`:`🎂 Your birthday is coming in ${bd} day${bd>1?'s':''}!`;
+    note.textContent=bd===0?`🎂 Happy birthday${store.get('name','')?', '+store.get('name',''):''}! Keep growing.`:`🎂 Your birthday is coming in ${bd} day${bd>1?'s':''}!`;
     if(bd===0 && store.get('bdayParty','')!==dayKey()){ store.set('bdayParty',dayKey()); eventHook('day_flag',{flag:'bdayParty', day:dayKey()}); setTimeout(confetti,300); }
   }
   knowledgeTree.observe(); renderKnowledgeTree();
@@ -3558,11 +3557,11 @@ function renderAfterRound(k){
     const names=[...new Set(state.round.map(q=>WORLDS[q.world]&&WORLDS[q.world].name).filter(Boolean))].slice(0,3);
     r.hidden=false;
     r.innerHTML=`<p><b>What was your Glow today?</b></p><div class="row">${names.map(n=>`<button type="button" class="btn small" data-glow="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
-    r.querySelectorAll('[data-glow]').forEach(b=>b.addEventListener('click',()=>{ addBadge('reflective'); r.innerHTML='<p>🌟 Glow noted. Reflective!</p>'; }));
+    r.querySelectorAll('[data-glow]').forEach(b=>b.addEventListener('click',()=>{ addBadge('reflective'); r.innerHTML='<p>🌟 Glow noted!</p>'; }));
   } else if(Math.random()<.25){
     r.hidden=false;
     r.innerHTML=`<p><b>${PRAISE_TEXT[contentLanguage()].offlineHeading}</b> ${esc(pick(PRAISE_TEXT[contentLanguage()].offline))}</p><div class="row"><button type="button" class="btn small" id="didIt">I did it!</button></div>`;
-    $('#didIt').addEventListener('click',()=>{ addBadge('balanced'); r.innerHTML='<p>Balanced! 🌿</p>'; });
+    $('#didIt').addEventListener('click',()=>{ addBadge('balanced'); r.innerHTML='<p>Unplugged! 🌿</p>'; });
   }
   const t=$('#treat');
   if(!earnedRound()){
@@ -3665,7 +3664,7 @@ function renderSheet(sheet){
   const writing=sheet.writing==='de'
     ? `<div class="task"><span class="nr">${sheet.items.length+1}.</span><b>Schreibe eine Anleitung für deine Traummaschine</b> in 4 Schritten. Benutze die Man-Form und die Satzanfänge <i>Als Erstes, Als Nächstes, Danach, Zum Schluss</i>.<div class="lines"><div></div><div></div><div></div><div></div></div></div>`
     : `<div class="task"><span class="nr">${sheet.items.length+1}.</span><b>Write an OREO paragraph:</b> Should our class have a reading corner? <i>I think… One reason is… For example… That is why…</i> Capital letters and full stops!<div class="lines"><div></div><div></div><div></div><div></div></div></div>`;
-  const page1=`<section class="sheet"><h1>My Practice Sheet</h1><div class="meta"><span>Name: ${name}</span><span>${sheet.no?'Sheet '+sheet.no+' · ':''}Date: ${sheet.day}</span><span>Believe. Inspire. Succeed.</span></div>
+  const page1=`<section class="sheet"><h1>My Practice Sheet</h1><div class="meta"><span>Name: ${name}</span><span>${sheet.no?'Sheet '+sheet.no+' · ':''}Date: ${sheet.day}</span><span>Be curious. Be brave. Keep growing.</span></div>
     ${sheet.items.map((it,i)=>paperTask(it.q, i+1, i===mathsIdx)).join('')}${writing}
     <div class="task ticks">☐ I answered every question &nbsp; ☐ I checked my units &nbsp; ☐ I explained one task to a grown-up &nbsp; ☐ I worked with someone<br>
     Today I am proud of: ______________________________ &nbsp; Next I will practise: ______________________________</div></section>`;
@@ -3783,7 +3782,7 @@ async function pdfVisual(doc, html){
 async function sheetPdf(sheet){
   const doc=new PdfDoc(), name=store.get('name','')||'________________';
   doc.text('My Practice Sheet',{size:20,bold:true,gap:6});
-  doc.text(`Name: ${name}     ${sheet.no?'Sheet '+sheet.no+'  -  ':''}Date: ${sheet.day}     Believe. Inspire. Succeed.`,{size:10,gap:10});
+  doc.text(`Name: ${name}     ${sheet.no?'Sheet '+sheet.no+'  -  ':''}Date: ${sheet.day}     Be curious. Be brave. Keep growing.`,{size:10,gap:10});
   let mathsIdx=sheet.items.findIndex(it=>MATHS.indexOf(it.q.world)>=0 && !it.q.visual); if(mathsIdx<0) mathsIdx=sheet.items.findIndex(it=>MATHS.indexOf(it.q.world)>=0);
   for(let i=0;i<sheet.items.length;i++){
     const q=sheet.items[i].q;
@@ -3827,7 +3826,7 @@ function sheetResult(sheetId, idx, res){
   it.rec={ev:list[list.length-1]||null, key, due:res==='no'?(q.dueId||qId(q)):null};
   logAttempt({day:dayKey(), skill:q.world, level:levelOf(q), attempt:1, ok:res!=='no', help:res==='help', sheet:key});
   it.res=res;
-  /* Principled (01.11.): a practice sheet finished to the end – every task has a result. Counts once per sheet. */
+  /* Leitbild, Grundsatz 2 (01.11.): a practice sheet finished to the end – every task has a result. Counts once per sheet. */
   eventHook('sheet_result', {sheet:sheetId, index:idx, res, day:dayKey(), qid:q.dueId||qId(q)});
   if(!sh.principled && sh.items.every(i=>i.res)){ sh.principled=true; store.set('sheets',all); addBadge('principled'); } else store.set('sheets',all);
 }
@@ -4930,7 +4929,7 @@ function renderSetPassword(u, renew){
 function renderWelcome(u){
   const kid=u.role==='student', de=store.get('parentLang','de')!=='en';
   $('#loginBody').innerHTML=kid
-    ? `<h2>Welcome to Big Quest! 🎉</h2><ul class="welcome"><li>🎯 <b>Practise Today</b> gives you 8 questions. Or pick a subject.</li><li>💡 <b>A mistake?</b> You get a tip and try again. “Show me how” gives you a tip any time.</li><li>⭐ Look at the task to see whether you can earn a star. Your <b>knowledge tree</b> grows through knowledge; a flower marks a solved discovery.</li><li>❓ <b>Help</b> is at the bottom of the start page. ⓘ explains things.</li><li>🔒 You stay logged in on this iPad. Tap <b>Log out</b> if someone else wants to use it.</li></ul><button class="btn primary" id="welcomeGo" type="button">Let’s go!</button>`
+    ? `<h2>Welcome to Big Quest! 🎉</h2><ul class="welcome"><li>🎯 <b>Practise Today</b> gives you 8 questions. Or pick a subject.</li><li>💡 <b>A mistake?</b> You get a tip and try again. “Show me how” gives you a tip any time.</li><li>⭐ Look at the task to see whether you can earn a star. Your <b>knowledge tree</b>: Every quest makes you grow. A flower marks a solved discovery.</li><li>❓ <b>Help</b> is at the bottom of the start page. ⓘ explains things.</li><li>🔒 You stay logged in on this iPad. Tap <b>Log out</b> if someone else wants to use it.</li></ul><button class="btn primary" id="welcomeGo" type="button">Let’s go!</button>`
     : de
     ? `<h2>Willkommen, ${esc(u.user)}!</h2><ul class="welcome"><li>📱 ${KONTO_UI?'<b>Auf allen Ihren Geräten:</b> Der Lernstand Ihrer Kinder kommt nach dem Abgleich auf jedes Gerät, auf dem Sie angemeldet sind.'+(u.role==='parent' && !u.admin?' Kinder legen Sie unter <b>⚙️ → „👪 Familie“</b> an.':''):'<b>Daten nur auf diesem Gerät:</b> Den Lernstand des Kindes sehen Sie auf dem Gerät, auf dem es übt.'}</li><li>🔑 ${KONTO_UI?'Ihr Passwort gilt auf allen Ihren Geräten: dort mit Benutzername und Passwort anmelden. Passwort vergessen? Dann hilft Ihr Wiederherstellungscode.':'Ihr Passwort gilt nur auf diesem Gerät. Auf einem weiteren Gerät einmal mit dem Startcode anmelden.'}</li><li>🚪 Sie bleiben angemeldet, bis Sie <b>Abmelden</b> tippen. Auf dem Gerät des Kindes nach dem Nachsehen bitte abmelden.</li><li>📖 Die Hilfe finden Sie oben unter <b>?</b>, Sicherung und Freigaben unter <b>⚙️</b>. ⓘ erklärt einzelne Abschnitte.</li></ul><button class="btn primary" id="welcomeGo" type="button">Los geht’s</button>`
     : `<h2>Welcome, ${esc(u.user)}!</h2><ul class="welcome"><li>📱 ${KONTO_UI?'<b>On all your devices:</b> after the sync your children’s progress is on every device where you are logged in.'+(u.role==='parent' && !u.admin?' Add children under <b>⚙️ → “👪 Family”</b>.':''):'<b>Data only on this device:</b> you see your child’s progress on the device where they practice.'}</li><li>🔑 ${KONTO_UI?'Your password works on all your devices: log in there with your user name and password. Forgot it? Your recovery code helps.':'Your password works only on this device. On another device, log in once with the start code.'}</li><li>🚪 You stay logged in until you tap <b>Log out</b>. On your child’s device, please log out when you are done.</li><li>📖 Help is at the top under <b>?</b>, backup and grants under <b>⚙️</b>. ⓘ explains each section.</li></ul><button class="btn primary" id="welcomeGo" type="button">Let’s go</button>`;
@@ -6207,7 +6206,8 @@ const PARENT_STAND={NA:'Noch zu wenige Belege',RS:'Requires support (RS)',C:'Con
    awaiting evaluation. Since S11 P2 (02.11.) the data live in werkzeug/schuldaten.json; the build puts
    them into the encrypted app keyed by the account ID - assigned by ID only, never by name. The child
    never sees them.
-   Letters: C = Consolidating, M = Meeting expectations (school legend). ATL/Learner profile:
+   Leitbild, Grundsatz 9: keep imported assessments verbatim.
+   Letters: C = Consolidating, M = Meeting expectations (school legend). Further assessments:
    ES = emerging with support, Obs. = observed, Ind. = independent. */
 const SCHOOL_DATA=/*BQ_SCHULE*/null||{};
 const schoolKid = () => { const n=viewedKid(), a=n && APP_ACCOUNTS.users.find(u=>u.user===n && u.role==='student'); return a ? a.id : null; };
@@ -6285,8 +6285,8 @@ function schoolStandFor(k){
 const fmtDay = d => PL()==='de' ? d.split('-').reverse().join('.') : new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 /* School data (concept 5.3/5.4, C1): texts shared by the block in the subject view and the history chapter. */
 function schoolTexts(de){
-  return de?{h:'Evaluations',std:'Standards – zuletzt',area:'Bereich',now:'Einstufung',before:'vorher',quests:'Übt in Big Quest',atl:'Learner Profile Attributes',atlKey:'ES = mit Unterstützung, Obs. = beobachtet, Ind. = selbstständig',tasks:'Bewertete Aufgaben',good:'Strengths',next:'Areas of Development',pend:'Awaiting evaluation',none:'Hier erscheinen die übernommenen Evaluations Ihres Kindes.',areas:{math:'Mathe',maths:'Mathe',reading:'Bibliothek & Lesen',events:'Veranstaltungen',english:'Englisch',deutsch:'Deutsch',science:'Science',learner:'Lernen'}}
-                :{h:'Evaluations',std:'Standards – latest',area:'Area',now:'Rating',before:'before',quests:'Practiced in Big Quest',atl:'Learner Profile Attributes',atlKey:'ES = emerging with support, Obs. = observed, Ind. = independent',tasks:'Evaluated assignments',good:'Strengths',next:'Areas of Development',pend:'Awaiting evaluation',none:'Your child’s imported evaluations appear here.',areas:{math:'Math',maths:'Math',reading:'Library & Reading',events:'Events',english:'English',deutsch:'Deutsch',science:'Science',learner:'Learning'}};
+  return de?{h:'Evaluations',std:'Standards – zuletzt',area:'Bereich',now:'Einstufung',before:'vorher',quests:'Übt in Big Quest',atl:'Weitere Einschätzungen',atlKey:'ES = mit Unterstützung, Obs. = beobachtet, Ind. = selbstständig',tasks:'Bewertete Aufgaben',good:'Strengths',next:'Areas of Development',pend:'Awaiting evaluation',none:'Hier erscheinen die übernommenen Evaluations Ihres Kindes.',areas:{math:'Mathe',maths:'Mathe',reading:'Bibliothek & Lesen',events:'Veranstaltungen',english:'Englisch',deutsch:'Deutsch',science:'Science',learner:'Lernen'}}
+                :{h:'Evaluations',std:'Standards – latest',area:'Area',now:'Rating',before:'before',quests:'Practiced in Big Quest',atl:'Further assessments',atlKey:'ES = emerging with support, Obs. = observed, Ind. = independent',tasks:'Evaluated assignments',good:'Strengths',next:'Areas of Development',pend:'Awaiting evaluation',none:'Your child’s imported evaluations appear here.',areas:{math:'Math',maths:'Math',reading:'Library & Reading',events:'Events',english:'English',deutsch:'Deutsch',science:'Science',learner:'Learning'}};
 }
 /* Bekannte Standards tragen ihr bisheriges Fach im Katalog; unbekannte Altdaten behalten den Code-Fallback. */
 function stdSubject(std){
@@ -6299,6 +6299,8 @@ function recentEvaluations(d){
   return (recent.length?recent:done).slice().sort((a,b)=>a.day<b.day?1:-1);
 }
 /* 🏫 From school (concept 5.4, C1): at the top of a subject - its standards, the teacher's next steps, learning skills */
+// Optional source heading on imported task data; old records need no migration.
+const schoolAssessmentHeading = (t,T) => typeof t.atlHeading==='string' && t.atlHeading.trim() ? t.atlHeading : T.atl;
 function schoolSubjectHTML(key){
   const d=schoolData(); if(!d) return '';
   const de=PL()==='de', L=de?'de':'en', T=schoolTexts(de), per=schoolRatings(d), sub=SUBJECTS.find(x=>x.key===key), mine=questsIn(sub);
@@ -6308,13 +6310,14 @@ function schoolSubjectHTML(key){
   const steps=recentEvaluations(d).filter(t=>t.next && t.next[L] && (AREA_SUBJECT[t.area]===key || (t.focusNext||[]).some(q=>mine.includes(q)))).map(t=>{
     const f=(t.focusNext||[]).filter(q=>WORLDS[q] && mine.includes(q));
     return `<li><b>${fmtDay(t.day)} · ${esc(t.title)}:</b> <span class="pssource-text">${esc(t.next[L])}</span>${f.length?`<br><span class="small">${de?'Daraus im automatischen Fokus':'In the automatic focus because of this'}: ${f.map(q=>esc(WORLDS[q].name)).join(', ')}</span>`:''}</li>`; }).join('');
-  const atl=key==='learner' ? d.tasks.filter(t=>t.atl).map(t=>Object.entries(t.atl).map(([a,v])=>`<li>${esc(a)}: <b>${esc(v)}</b> <span class="small">(${esc(t.title)}, ${fmtDay(t.day)})</span></li>`).join('')).join('') : '';
+  // A heading belongs to its source evaluation, never to all imported ratings.
+  const atl=key==='learner' ? d.tasks.filter(t=>t.atl && Object.keys(t.atl).length).map(t=>`<h4 class="psub">${esc(schoolAssessmentHeading(t,T))}</h4><p class="small">${T.atlKey}</p><ul>${Object.entries(t.atl).map(([a,v])=>`<li>${esc(a)}: <b>${esc(v)}</b> <span class="small">(${esc(t.title)}, ${fmtDay(t.day)})</span></li>`).join('')}</ul>`).join('') : '';
   if(!rows && !steps && !atl && !gapsSubjectHTML(key)) return '';
   return `<div class="pcard pschool" id="pSchool"><h3>🏫 ${de?'Aus der Schule':'From school'}</h3><p class="small">${de?'Von der Lernplattform übernommen, Stand':'From the learning platform, as of'} ${fmtDay(d.asOf)}. ${de?'Learning goals mit Consolidating (C) oder Requires support (RS) übt Big Quest, bis sie geschlossen sind.':'Big Quest practices learning goals rated Consolidating (C) or Requires support (RS) until they are closed.'}</p>`
     +(rows?`<div class="tablewrap"><table class="dt"><thead><tr><th>Standard</th><th>${T.now}</th><th>${T.quests}</th></tr></thead><tbody>${rows}</tbody></table></div>`:'')
     +(steps?`<h4 class="psub">${T.next}</h4><ul class="psteps">${steps}</ul>`:'')
     +gapsSubjectHTML(key)
-    +(atl?`<h4 class="psub">${T.atl}</h4><p class="small">${T.atlKey}</p><ul>${atl}</ul>`:'')+`</div>`;
+    +atl+`</div>`;
 }
 /* the weakest current school rating among the standards of a subject (for the dot on the subject tile) */
 function schoolSubjectLevel(key){
@@ -6355,14 +6358,15 @@ const schoolArea = (a, T) => T.areas[a] || SUBJECTS.find(s=>s.key===a)?.name || 
 const schoolWord = k => `<span class="pst ${k}">${PSTAND[PL()][k]}</span>`;
 function schoolDetailHTML(t, U, T, de){
   const L=de?'de':'en', none=`<p class="small">${U.none}</p>`, names=qs=>(qs||[]).filter(q=>WORLDS[q]).map(q=>esc(WORLDS[q].name)).join(', ');
-  const std=Object.entries(t.std||{}).map(([s,r])=>`<li>${esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s)} ${SL[r]?schoolWord(SL[r]):esc(r)}</li>`)
-    .concat(Object.entries(t.atl||{}).map(([a,v])=>`<li>${esc(a)}: <b>${esc(U.atl[v]||v)}</b></li>`)).join('');
+  const std=Object.entries(t.std||{}).map(([s,r])=>`<li>${esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s)} ${SL[r]?schoolWord(SL[r]):esc(r)}</li>`).join('');
+  const atl=Object.entries(t.atl||{}).map(([a,v])=>`<li>${esc(a)}: <b>${esc(U.atl[v]||v)}</b></li>`).join('');
   const rub=(t.rubric||[]).map(x=>`<tr><td>${esc(x.crit)}</td><td>${SL[x.teacher]?schoolWord(SL[x.teacher]):'–'}</td><td>${SL[x.self]?schoolWord(SL[x.self]):'–'}</td></tr>`).join('');
   const list=s=>String(s||'').trim()?`<ul><li class="pssource-text">${esc(s)}</li></ul>`:none;
   const fq=names(t.focusNext), pq=names(t.quests);
   const documentText=t.assessment?`<h4>Learning goals</h4><p>${esc(t.assessment.goal)}</p><h4>${de?'Arbeitsanweisung':'Instructions'}</h4><p>${esc(t.assessment.instructions)}</p><h4>${de?'Lehrkraft-Rückmeldung':'Teacher feedback'}</h4><p>${esc(t.assessment.feedback)}</p>`:'';
   const evidence=t.assessment?.criteria.filter(c=>c.evidence).map(c=>`<li>${esc(c.criterion)}<p>${esc(c.evidence)}</p></li>`).join('');
   return documentText+(evidence?`<details class="pseval-evidence"><summary>${de?'Quellenbelege':'Source evidence'}</summary><ul>${evidence}</ul></details>`:'')+`<h4>${U.standards}</h4>${std?`<ul>${std}</ul>`:none}`
+    +(atl?`<h4>${esc(schoolAssessmentHeading(t,T))}</h4><ul>${atl}</ul>`:'')
     +`<h4>${U.rubric}</h4>${rub?`<table class="dt psrub"><thead><tr><th>${U.crit}</th><th>${U.teacher}</th><th>${U.self}</th></tr></thead><tbody>${rub}</tbody></table>`:none}`
     +`<h4>${U.strengths}</h4>${list(t.good&&t.good[L])}`
     +`<h4>${T.next}</h4>${list(t.next&&t.next[L])}`
@@ -7007,8 +7011,8 @@ const ABOUT_SOURCES=[
 const sourceLabel = (t,de) => typeof t==='object' ? t[de?'de':'en'] : de ? t : t.replace('; bibliografisch, nicht inhaltlich geprüft','; bibliographic details checked, content not reviewed').replace('; bibliografisch geprüft','; bibliographic details checked');
 /* F4 (concept 7.4): the sources in six folded groups, none dropped; the school website joins group 2 only in the
    grown-ups area (aboutSectionsHTML fills <!--school-->; the child-reachable page never links the school) */
-const SOURCE_GROUPS={de:['Forschung zu Lernen, Feedback und Hilfe','IB und Schule','Lehrpläne zum Vergleich','Lernprogramme und Materialien','Technik und Datenschutz','Nicht öffentliche Quellen'],
-  en:['Research on learning, feedback and help','IB and school','Curricula for comparison','Learning programs and materials','Technology and privacy','Non-public sources']};
+const SOURCE_GROUPS={de:['Forschung zu Lernen, Feedback und Hilfe','Schule und Lehrplan','Lehrpläne zum Vergleich','Lernprogramme und Materialien','Technik und Datenschutz','Nicht öffentliche Quellen'],
+  en:['Research on learning, feedback and help','School and curriculum','Curricula for comparison','Learning programs and materials','Technology and privacy','Non-public sources']};
 const sourcesHTML=(lang='en')=>{ const de=lang==='de', G=SOURCE_GROUPS[de?'de':'en'];
   const li=s=>`<li>${esc(sourceLabel(s[0],de))}<br><a href="${s[1]}" target="_blank" rel="noopener">${s[1]}</a></li>`;
   const grp=(i,body)=>`<details class="about-sub psrc" data-src="${i}"><summary>${G[i-1]}</summary>${body}</details>`;
@@ -7114,8 +7118,9 @@ const guideAdultFor = de => {
 };
 const ABOUT_DE=()=>`
 <h2>Über Big Quest</h2>
-<p><b>Grade 3 – Big Quest</b> ist ein privat entwickeltes, spielerisches Übungsangebot für ein Kind der 3. Klasse an einer IB-Schule (Primary Years Programme). Big Quest begleitet die Inhalte des laufenden Schuljahres und lädt dazu ein, zwischendurch und an jedem Ort freiwillig zu üben – ergänzend zum Unterricht und zu den eigentlichen Hausaufgaben, niemals an ihrer Stelle.</p>
-<div class="note"><b>Wichtiger Hinweis.</b> Es handelt sich um eine Spaß- und Lernanwendung ohne pädagogische Herkunft und ohne fachliche Beratung. Sie wurde weder von der Schule noch vom International Baccalaureate beauftragt, geprüft oder unterstützt. Aufgaben und Programmierung sind mit Unterstützung eines KI-Assistenten entstanden und von den Eltern durchgesehen; Fehler sind dennoch möglich. Ein in Big Quest ermittelter Übungsstand ist keine Bewertung und lässt keine Rückschlüsse auf schulische Beurteilungen zu. Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Anzeige ist ein Hinweis; die Verantwortung für das Lernen und für Entscheidungen liegt bei den Eltern.</div>
+<p>Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle.</p>
+<p>Aufgaben für: Grade 3</p>
+<div class="note"><b>Wichtiger Hinweis.</b> Es handelt sich um eine Spaß- und Lernanwendung ohne pädagogische Herkunft und ohne fachliche Beratung. Big Quest ist ein unabhängiges, privat entwickeltes Angebot. Aufgaben und Programmierung sind mit Unterstützung von KI entstanden, Fehler sind möglich. Ein in Big Quest ermittelter Übungsstand ist keine Bewertung und lässt keine Rückschlüsse auf schulische Beurteilungen zu. Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Anzeigen in Big Quest sind lediglich Hinweise; die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen.</div>
 <h3>Anleitung für Erwachsene</h3>${GUIDE_ADULT_DE.replace(/<h3 class="pguide-h">[^<]*<\/h3>/,'')}
 <h3>How to use Big Quest (für Kinder)</h3>${GUIDE_KID}
 <h3>Grundidee</h3>
@@ -7126,12 +7131,12 @@ const ABOUT_DE=()=>`
 <li>Ihre Areas of Development und die Learning goals mit Consolidating (C) oder Requires support (RS) bestimmen den Fokus.</li>
 </ul>
 <p>Das Kind sieht davon nichts – nur passende Aufgaben.</p>
-<p>Leitgedanken der Schule und des IB Primary Years Programme:</p>
+<p>Leitgedanken von Big Quest</p>
 <ul>
-<li><i>„A place for everyone to grow and flourish“</i> – Fortschritt wird gefeiert, ohne zu vergleichen.</li>
-<li><i>„Voice, choice and ownership“</i> – das Kind wählt Fach, Thema und Herausforderung selbst.</li>
-<li><i>„We take risks in a supportive culture“</i> – Fehler gehören zum Lernen; eine angenommene Herausforderung zählt, gleich wie sie ausgeht.</li>
-<li><i>IB Learner Profile</i> und <i>Approaches to Learning</i> – denken, begründen, reflektieren („Glows and Grows“).</li>
+<li>Fortschritt wird gefeiert, ohne zu vergleichen.</li>
+<li>Ihr Kind wählt Fach, Thema und Herausforderung selbst.</li>
+<li>Fehler gehören zum Lernen; eine angenommene Herausforderung zählt, gleich wie sie ausgeht.</li>
+<li>Denken, begründen, zurückschauen: Was ist gut gelungen (Glow), was will ich üben (Grow)?</li>
 </ul>
 <h3>Aufbau</h3>
 <ul>
@@ -7190,7 +7195,7 @@ const ABOUT_DE=()=>`
 <ul>
 <li>${TITLE_ABOUT.de}</li>
 <li><b>Wissensbaum:</b> Ein Ast je Fach entsteht durch die erste sichere Quest, jede weitere gibt ein Blatt. E gibt eine Frucht; gelöstes Neuland eine Blüte (kein Könnensnachweis). Gewachsenes bleibt, auch nach Rückfall oder Pause. Der frühere Tagesbaum bleibt als historischer Bestand erhalten, bis der Wissensbaum größer ist. Jedes neue Blatt, jede Blüte und Frucht bringt die nächste Wachstumsüberraschung.</li>
-<li><b>Abzeichen:</b> zählen Verhalten, nicht Ergebnisse – Risk-taker (eine Challenge angenommen), Thinker (eine Herausforderungsaufgabe gelöst), Open-minded (eine Kombinationsaufgabe auf Herausforderungsniveau gelöst), Reflective (ein „Glow“ gewählt), Balanced (eine Idee ohne Bildschirm umgesetzt), Inquirer (ein Thema zum ersten Mal ausprobiert), Principled (ein Übungsblatt bis zum Ende bearbeitet), Knowledgeable (eins für je 10 Übungstage). Silber ab 5-mal, Gold ab 15-mal.</li>
+<li><b>Abzeichen:</b> zählen Verhalten, nicht Ergebnisse – Brave Spark (eine Challenge angenommen), Problem Solver (eine Herausforderungsaufgabe gelöst), Creative Cookie (eine Kombinationsaufgabe auf Herausforderungsniveau gelöst), Amazing Attitude (ein „Glow“ gewählt), Unplugged Hero (eine Idee ohne Bildschirm umgesetzt), Curiosity Champion (ein Thema zum ersten Mal ausprobiert), Mission Finisher (ein Übungsblatt bis zum Ende bearbeitet), Practice Pro (eins für je 10 Übungstage). Silber ab 5-mal, Gold ab 15-mal.</li>
 <li><b>Interner Stand je Quest</b> (nur zur Aufgabenwahl, das Kind sieht ihn nie): Grundlage sind die letzten 60 ersten Versuche dieser Quest, je mit Tag, Stufe (1 Grundlage, 2 Klassenniveau, 3 Herausforderung) und richtig/falsch. Mit Tipp, Beispiel oder Brücke gelöste Aufgaben zählen auf Stufe 1. Noch nicht einschätzbar: weniger als 6 eigene Antworten (dann gilt eine vorhandene Schulbeurteilung). Meeting expectations (M): unter den letzten 20 Antworten auf Klassenniveau mindestens 6, davon mindestens 80 % richtig. Extending (E): zusätzlich unter den letzten 12 Herausforderungs-Antworten mindestens 4, davon mindestens 70 % richtig. Consolidating (C): Klassenniveau mindestens 50 % richtig (ohne Klassenniveau: Grundlage mindestens 80 %). Sonst: Requires support (RS). Danach richtet sich die nächste Runde: bei „Requires support (RS)“ keine Herausforderungen und mindestens zwei Grundlage-Aufgaben, bei „Consolidating (C)“ höchstens eine Herausforderung, bei „Meeting expectations (M)“ zwei bis drei, bei „Extending (E)“ drei bis vier.</li>
 <li><b>Startwert aus der Schule:</b> Bei weniger als 6 eigenen Antworten für eine Quest nutzt der gemeinsame Quest-Stand die letzte vorhandene Schuleinstufung zum Hauptstandard. Das gilt auch im Elternbereich.</li>
 <li><b>Einschätzung im Elternbereich:</b> derselbe Quest-Stand, ohne zusätzliche Mengen- oder Tageshürde. Unter 8 protokollierten Erstversuchen stehen „wenig Belege“, ab 8 „erste Belege“, ab 20 „breitere Belege“; diese Beschreibung ändert den Wissensstand nicht. Eine Tendenz steht erst ab 16 ersten Versuchen, wenn beide Hälften an mindestens 3 Tagen geübt wurden: steigend oder fallend, wenn sich der Anteil „selbst gelöst“ um mehr als 15 Prozentpunkte ändert. Liegt die letzte Übung mehr als 21 Tage zurück, steht „ältere Belege“ – Ferien ändern den Wissensstand nicht.</li>
@@ -7207,8 +7212,9 @@ const ABOUT_DE=()=>`
 <h3>Quellen</h3>${sourcesHTML('de')}`;
 const ABOUT_EN=()=>`
 <h2>About Big Quest</h2>
-<p><b>Grade 3 – Big Quest</b> is a privately developed, playful practice companion for a child in Grade 3 at an IB school (Primary Years Programme). It follows the topics of the current school year and invites voluntary practice anywhere and at any time – as a supplement to lessons and homework, never as a replacement.</p>
-<div class="note"><b>Please note.</b> This is a fun learning app without any pedagogical origin or professional advice. It has not been commissioned, reviewed or endorsed by the school or by the International Baccalaureate. Tasks and code were created with the help of an AI assistant and reviewed by the parents; errors remain possible. Any practice status kept by Big Quest is not an assessment and permits no conclusions about school grades. Big Quest does not know who solved a task or with what help. What it shows is a hint; responsibility for learning and for decisions lies with the parents.</div>
+<p>Big Quest is a playful practice app for elementary school children. It follows the topics of the school year and invites children to practice voluntarily, anytime and anywhere – alongside lessons and homework, never instead of them.</p>
+<p>Tasks for: Grade 3</p>
+<div class="note"><b>Please note.</b> This is a fun learning app without any pedagogical origin or professional advice. Big Quest is an independent, privately developed app. Tasks and code were created with the help of AI; errors are possible. Any practice status kept by Big Quest is not an assessment and permits no conclusions about school grades. Big Quest does not know who solved a task or with what help. The information shown in Big Quest is for guidance only; Big Quest cannot take responsibility for learning success or for decisions.</div>
 <h3>Guide for grown-ups</h3>${GUIDE_ADULT_EN.replace(/<h3 class="pguide-h">[^<]*<\/h3>/,'')}
 <h3>How to use Big Quest</h3>${GUIDE_KID}
 <h3>Core idea</h3>
@@ -7219,12 +7225,12 @@ const ABOUT_EN=()=>`
 <li>The teacher’s Areas of Development and the learning goals rated Consolidating (C) or Requires support (RS) decide the focus.</li>
 </ul>
 <p>Your child sees none of this – only fitting tasks.</p>
-<p>Guiding principles of the school and the IB Primary Years Programme:</p>
+<p>Big Quest’s guiding principles</p>
 <ul>
-<li><i>“A place for everyone to grow and flourish”</i> – progress is celebrated without comparing.</li>
-<li><i>“Voice, choice and ownership”</i> – your child chooses subject, topic and challenge.</li>
-<li><i>“We take risks in a supportive culture”</i> – mistakes are part of learning; taking on a challenge counts, however it turns out.</li>
-<li>The IB <i>Learner Profile</i> and <i>Approaches to Learning</i> – thinking, justifying, reflecting (“Glows and Grows”).</li>
+<li>Progress is celebrated without comparing.</li>
+<li>Your child chooses subject, topic and challenge.</li>
+<li>Mistakes are part of learning; taking on a challenge counts, however it turns out.</li>
+<li>Think, explain, look back: what went well (Glow), what do I want to practice (Grow)?</li>
 </ul>
 <h3>Structure</h3>
 <ul>
@@ -7283,7 +7289,7 @@ const ABOUT_EN=()=>`
 <ul>
 <li>${TITLE_ABOUT.en}</li>
 <li><b>Knowledge tree:</b> The first secure quest in a subject grows a branch; further secure quests add leaves. E adds fruit; a solved discovery adds a flower (not proof of secure knowledge). Nothing is lost after a setback or break. The earlier practice-day tree stays as historical growth until the knowledge tree is larger. Every new leaf, flower and fruit brings the next growth surprise.</li>
-<li><b>Badges:</b> count behavior, not results – Risk-taker (took a challenge), Thinker (solved a challenge-level task), Open-minded (solved a challenge-level combination task), Reflective (chose a “Glow”), Balanced (did an idea without a screen), Inquirer (tried a topic for the first time), Principled (finished a practice sheet to the end), Knowledgeable (one for every 10 practice days). Silver from 5 times, gold from 15 times.</li>
+<li><b>Badges:</b> count behavior, not results – Brave Spark (took a challenge), Problem Solver (solved a challenge-level task), Creative Cookie (solved a challenge-level combination task), Amazing Attitude (chose a “Glow”), Unplugged Hero (did an idea without a screen), Curiosity Champion (tried a topic for the first time), Mission Finisher (finished a practice sheet to the end), Practice Pro (one for every 10 practice days). Silver from 5 times, gold from 15 times.</li>
 <li><b>Internal level per quest</b> (only for choosing tasks, never shown to the child): based on the last 60 first tries of this quest, each with day, level (1 support, 2 grade level, 3 challenge) and right/wrong. Tasks solved with a tip, an example or a bridge count at level 1. Not yet possible to judge: fewer than 6 own answers (then an available school rating applies). Meeting expectations (M): among the last 20 grade-level answers at least 6, at least 80 % right. Extending (E): in addition, among the last 12 challenge answers at least 4, at least 70 % right. Consolidating (C): grade level at least 50 % right (without grade-level answers: support level at least 80 %). Otherwise: Requires support (RS). The next round follows from this: with “Requires support (RS)” no challenges and at least two support tasks, with “Consolidating (C)” at most one challenge, with “Meeting expectations (M)” two to three, with “Extending (E)” three to four.</li>
 <li><b>Starting point from school:</b> with fewer than 6 own answers for a quest, the common quest status uses the latest school rating of its main standard, including in the grown-ups area.</li>
 <li><b>Summary in the grown-ups area:</b> the same quest status with no extra quantity or day hurdle. Fewer than 8 recorded first tries give “little evidence”, from 8 “initial evidence”, and from 20 “broader evidence”; this description does not change knowledge. A trend is shown only from 16 first tries, when both halves were practiced on at least 3 days: rising or falling when the share solved on their own changes by more than 15 percentage points. If the last practice was more than 21 days ago, it says “older evidence” – vacations do not change knowledge.</li>

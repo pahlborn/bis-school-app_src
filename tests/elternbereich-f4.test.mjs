@@ -12,8 +12,8 @@ before(async () => { server = await appServer(); browser = await browserStarten(
 after(async () => { await browser?.close(); server?.close(); });
 
 const GRUPPEN = {
-  de: ['Forschung zu Lernen, Feedback und Hilfe', 'IB und Schule', 'Lehrpläne zum Vergleich', 'Lernprogramme und Materialien', 'Technik und Datenschutz', 'Nicht öffentliche Quellen'],
-  en: ['Research on learning, feedback and help', 'IB and school', 'Curricula for comparison', 'Learning programs and materials', 'Technology and privacy', 'Non-public sources']
+  de: ['Forschung zu Lernen, Feedback und Hilfe', 'Schule und Lehrplan', 'Lehrpläne zum Vergleich', 'Lernprogramme und Materialien', 'Technik und Datenschutz', 'Nicht öffentliche Quellen'],
+  en: ['Research on learning, feedback and help', 'School and curriculum', 'Curricula for comparison', 'Learning programs and materials', 'Technology and privacy', 'Non-public sources']
 };
 const QUELLEN = 56, SCHULE = 4, SCHULLINKS = 3;     // One school reference is neutral text to omit its identifying URL.
 // spot checks: a source sits in its group

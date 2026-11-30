@@ -19,7 +19,7 @@ const SCHULE = { version: 1, kinder: { mia: { asOf: tag(-2), tasks: [
   { day: tag(-40), area: 'math', title: 'Rounding check A', std: { 'M-N3': 'C' }, quests: ['round'], focusNext: [], good: txt('Rundet sicher auf Zehner.', 'Rounds to tens.'), next: txt('', '') },
   { day: tag(-10), area: 'math', title: 'Rounding check B', std: { 'M-N3': 'M', 'M-N4': 'RS' }, quests: ['round', 'wordprob'], focusNext: ['wordprob'], good: txt('Runden gelingt.', 'Rounding works.'), next: txt("Sachaufgaben in zwei Schritten üben.\nHinweis: <b>Original & Text</b>.", "Practise two-step word problems.\nNote: <b>Original & text</b>.") },
   { day: tag(-8), area: 'science', title: 'Forces lab', std: { 'S-F1': 'C', 'M-M1': 'M' }, quests: ['forces', 'units'], focusNext: ['forces'], good: txt('Misst genau.', 'Measures carefully.'), next: txt('Begründen, warum etwas rutscht.', 'Explain why things slide.') },
-  { day: tag(-6), area: 'learner', title: 'Learner check', std: {}, atl: { 'Thinker': 'Obs.' }, quests: [], focusNext: [], good: txt('Fragt nach.', 'Asks questions.'), next: txt('', '') },
+  { day: tag(-6), area: 'learner', title: 'Learner check', std: {}, atl: { 'Thinker': 'Obs.' }, atlHeading:'Teacher <b>learning & reflection</b>', quests: [], focusNext: [], good: txt('Fragt nach.', 'Asks questions.'), next: txt('', '') },
   { day: tag(-1), area: 'english', title: 'Persuasive letter', std: {}, quests: ['opinion'], focusNext: [], pending: true, good: txt('', ''), next: txt('', '') }
 ] } } };
 
@@ -70,7 +70,12 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   assert.match(await page.locator('.pquest', { has: page.locator('[data-pfocus="round"]') }).innerText(), /🏫 Evaluation \d\d\.\d\d\.\d{4}\s+Meeting expectations \(M\)/);
   // learner: learning skills
   await fach(page, 'learner');
-  assert.match(await page.locator('#pSchool').innerText(), /Learner Profile Attributes[\s\S]*Thinker: Obs\./);
+  assert.match(await page.locator('#pSchool').innerText(), /Teacher <b>learning & reflection<\/b>[\s\S]*Thinker: Obs\./);
+  assert.deepEqual(await page.locator('#pSchool h4.psub').allTextContents(), ['Teacher <b>learning & reflection</b>']);
+  assert.equal(await page.locator('#pSchool h4 b, #pSchool h4 script').count(), 0, 'source heading is escaped');
+  await page.locator('.phdr [data-plang="en"]').click();
+  assert.deepEqual(await page.locator('#pSchool h4.psub').allTextContents(), ['Teacher <b>learning & reflection</b>'], 'source heading stays verbatim in English');
+  await page.locator('.phdr [data-plang="de"]').click();
   // history: only the assignments, the waiting one included; no standards table
   await page.locator('#pBack').click();
   await page.locator('details.psec[data-psec="school"] > summary').click();
