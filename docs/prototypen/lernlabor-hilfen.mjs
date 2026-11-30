@@ -94,15 +94,35 @@ function placePlan(q){
 }
 
 function comparePlan(q){
- let ns=numbers(q.prompt);if(ns.length<2&&q.options)ns=q.options.map(plain).map(s=>Number(s.replaceAll(',',''))).filter(Number.isFinite);
- if(ns.length<2)throw Error('Comparison without explicit numbers');
+ const p=plain(q.prompt),smallest=/smallest|smaller/i.test(p),largest=/largest|bigger|greater/i.test(p),choose=smallest||largest;
+ let ns=numbers(p);if(ns.length<2&&q.options)ns=q.options.map(plain).map(s=>Number(s.replaceAll(',',''))).filter(Number.isFinite);
+ if(ns.length<2||!ns.every(n=>Number.isInteger(n)&&n>=0)||(!choose&&ns.length!==2))throw Error('Comparison without explicit whole-number candidates or direction');
  const width=Math.max(...ns.map(n=>String(n).length)),rows=ns.map(n=>String(n).padStart(width,'0').split('').map(Number));
- let first=0;while(first<width-1&&rows.every(r=>r[first]===rows[0][first]))first++;
- return concept(q,pair('An der ersten verschiedenen Stelle vergleichen','Compare the first different place'),pair('Zahlen nach ihrem Wert ordnen','Order numbers by value'),[
-  {text:pair('Schreibe die Zahlen so untereinander, dass Einer unter Einern und Zehner unter Zehnern stehen.','Line up the numbers so ones sit under ones and tens under tens.'),why:pair('Nur gleiche Stellenwerte lassen sich direkt vergleichen.','Compare equal place values directly.')},
-  {text:pair('Beginne links. Überspringe gleiche Ziffern und halte an der ersten verschiedenen Stelle an.','Start on the left. Pass equal digits and stop at the first place that differs.'),why:pair('Eine höhere Stelle wiegt mehr als alle kleineren Stellen zusammen.','A higher place outweighs all the smaller places together.')},
-  {text:pair(`Vergleiche in dieser Spalte: ${rows.map(r=>r[first]).join(', ')}. Welche Zahl passt zur Frage nach größer oder kleiner?`,`Compare this column: ${rows.map(r=>r[first]).join(', ')}. Which number fits the question about greater or smaller?`),why:pair('Lies noch einmal, ob die größte, kleinste oder ein Vergleichszeichen gesucht ist.','Check whether the task asks for the largest, the smallest, or a comparison sign.')}
- ],[{kind:'place-compare',rows,focus:null},{kind:'place-compare',rows,focus:first},{kind:'place-compare',rows,focus:first}]);
+ let active=ns.map((_,i)=>i);
+ const model=focus=>({kind:'place-compare',rows,focus,...(choose?{active:[...active]}:{})}),steps=[
+  step(pair('Die Zahlen ausrichten','Line up the numbers'),pair('Schreibe die Zahlen so untereinander, dass Einer unter Einern und Zehner unter Zehnern stehen. Beginne bei der höchsten Stelle.','Line up the numbers so ones sit under ones and tens under tens. Start at the highest place.'),pair('Nur gleiche Stellenwerte lassen sich direkt vergleichen.','Compare equal place values directly.'),model(null))
+ ];
+ for(let col=0;col<width;col++){
+  const place=10**(width-col-1),before=[...active],digits=before.map(i=>rows[i][col]),same=digits.every(d=>d===digits[0]);
+  if(choose){
+   const best=smallest?Math.min(...digits):Math.max(...digits);active=before.filter(i=>rows[i][col]===best);
+   const remaining=active.map(i=>ns[i]).join(', '),decided=active.length===1;
+   steps.push(step(pair(`Die ${place}-Stelle vergleichen`,`Compare the ${place} place`),pair(
+    `Vergleiche ${before.map(i=>`${ns[i]}: ${rows[i][col]}`).join('; ')}. ${same?'Die Ziffern sind gleich.':`Für die ${smallest?'kleinste':'größte'} Zahl behalten wir hier die ${smallest?'kleinste':'größte'} Ziffer ${best}.`} Noch möglich: ${remaining}.${decided?' Damit ist die Zahl eindeutig.':col<width-1?' Vergleiche bei diesen Zahlen die nächste Stelle.':' Alle Stellen dieser Zahlen sind gleich.'}`,
+    `Compare ${before.map(i=>`${ns[i]}: ${rows[i][col]}`).join('; ')}. ${same?'These digits are equal.':`For the ${smallest?'smallest':'largest'} number, keep the ${smallest?'smallest':'largest'} digit here: ${best}.`} Still possible: ${remaining}.${decided?' This leaves one number.':col<width-1?' Compare the next place of these numbers.':' All their places are equal.'}`),
+    pair('Eine höhere Stelle entscheidet zuerst. Sind mehrere Zahlen dort gleich, entscheidet erst ihre nächste verschiedene Stelle.','A higher place decides first. When numbers tie there, their next different place decides.'),model(col),decided||col===width-1));
+   if(decided)break;
+  }else{
+   const relation=rows[0][col]<rows[1][col]?'<':'>',decided=!same;
+   steps.push(step(pair(`Die ${place}-Stelle vergleichen`,`Compare the ${place} place`),pair(
+    `Bei ${ns[0]} steht hier ${rows[0][col]}, bei ${ns[1]} steht ${rows[1][col]}. ${same?col<width-1?'Die Ziffern sind gleich. Gehe zur nächsten Stelle.':'Alle Stellen sind gleich. Die Zahlen sind gleich.':`${rows[0][col]} ist ${relation==='<'?'kleiner':'größer'} als ${rows[1][col]}. Deshalb gilt ${ns[0]} ${relation} ${ns[1]}.`}`,
+    `${ns[0]} has ${rows[0][col]} here; ${ns[1]} has ${rows[1][col]}. ${same?col<width-1?'These digits are equal. Move to the next place.':'All places are equal. The numbers are equal.':`${rows[0][col]} is ${relation==='<'?'smaller':'greater'} than ${rows[1][col]}. So ${ns[0]} ${relation} ${ns[1]}.`}`),
+    pair('Erst die höchste verschiedene Stelle entscheidet. Sind alle Stellen gleich, gilt das Gleichheitszeichen.','The highest different place decides. If every place is equal, use the equals sign.'),model(col),decided||col===width-1));
+   if(decided)break;
+  }
+ }
+ steps.push(conclusion(q));
+ return plan(pair('An der ersten verschiedenen Stelle vergleichen','Compare the first different place'),pair('Zahlen nach ihrem Wert ordnen','Order numbers by value'),steps);
 }
 
 function roundPlan(q){
@@ -534,7 +554,7 @@ export function renderHelpVisual(v,language){
  if(v.kind==='tally')return `<div class="help-tokens">${Array.from({length:Math.floor(v.n/5)},()=>'<span class="help-token">||||<span class="tally-cross">╱</span></span>').join('')}${v.n%5?`<span class="help-token">${'|'.repeat(v.n%5)}</span>`:''}</div>`;
  if(v.kind==='place'||v.kind==='place-compare'){
   const rows=v.rows||[v.digits],cols=v.values||rows[0].map((_,i)=>10**(rows[0].length-i-1));
-  return `<table class="help-place"><thead><tr>${cols.map((n,i)=>`<th class="${v.focus===i?'focused':''}">${n}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((d,i)=>`<td class="${v.focus===i?'focused':''}">${d}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  return `<table class="help-place"><thead><tr>${cols.map((n,i)=>`<th class="${v.focus===i?'focused':''}">${n}</th>`).join('')}${v.active?`<th>${language==='de'?'Auswahl':'Candidates'}</th>`:''}</tr></thead><tbody>${rows.map((row,index)=>`<tr>${row.map((d,i)=>`<td class="${v.focus===i?'focused':''}">${d}</td>`).join('')}${v.active?`<td>${v.active.includes(index)?language==='de'?'noch möglich':'still possible':language==='de'?'ausgeschieden':'ruled out'}</td>`:''}</tr>`).join('')}</tbody></table>`;
  }
  if(v.kind==='sums')return `<div class="help-sum-list">${v.rows.map((row,i)=>`<div class="help-choice"><span>${language==='de'?'Zeile':'Row'} ${i+1}</span><div class="help-tokens">${row.map(n=>`<span class="help-token">${n}</span>`).join('<span>+</span>')}</div><p>${language==='de'?'Zusammen':'Total'}: <strong>${row.reduce((a,b)=>a+b,0)}</strong>${v.distinct&&v.rows.slice(0,i).some(r=>r.slice().sort((a,b)=>a-b).join()===row.slice().sort((a,b)=>a-b).join())?` · ${language==='de'?'diese Zerlegung wurde wiederholt':'this decomposition repeats'}`:''}</p></div>`).join('')}</div>`;
  if(v.kind==='groups'){
