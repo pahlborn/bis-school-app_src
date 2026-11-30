@@ -75,3 +75,14 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 ## Paket 2 (30.11.2026)
 - Paket 2: Motto, Über Big Quest, Wichtiger Hinweis, Leitgedanken neu.
 - Abzeichen zeigen eigene englische Namen; vorhandene Abzeichen und Zähler bleiben erhalten. Evaluations zeigen die übernommene Überschrift für weitere Einschätzungen; fehlt sie in älteren Daten, steht dort „Further assessments“ / „Weitere Einschätzungen“.
+
+
+## Paket 3, Schritt 1 · 0.161.0-beta (30.11.2026, PR-Abnahme offen)
+- Auf einen Blick: einzelne Quests führen direkt zur Fachkarte; letzter Besuch mit Datum. Wo steht das Kind: feste Fachreihenfolge, freigegebene Quests und alle Quests der Jahrgangsstufe; Me as a Learner und Events unter Weitere.
+- Fachkarten: Assessment aus der Evaluation, vier Schritte des Learning goals, bisheriger Übungsstand und aufklappbare Details. Der höchste erreichte sichere/Extending-Stand bleibt; neue erste Erreichensdaten werden gespeichert, historische ohne Datum bleiben undatiert.
+- Aufgaben ansehen: echte englische Kinderrunde mit Antwortprüfung und Hilfen, ohne gespeicherte Antworten oder Belohnungen. Übungsblatt bleibt daneben.
+- Coming up zeigt gesperrte Quests, Freigeben und Rückgängig; alle bisherigen Freigabeschalter bleiben unter „Quests freigeben · alle Fächer“. Fokus-Automatik und manuelle Questwahl bleiben am Fachseitenende, Learning-goal-Knöpfe im Schulblock. „Wieder extra üben“ funktioniert jetzt auch nach Schließen durch Eltern. Umzug folgt in Schritt 2.
+- Hilfe: sieben Erste Schritte, 13 Fragen (Swift Playgrounds nur in der iPad-Hülle), BQ-1001/BQ-2001, vier Vertiefungsthemen und Leitgedanken. „Mehr dazu ›“ / „Learn more ›“ führen bis Paket 5 zu vorhandenen Konzeptabschnitten; ohne passenden Abschnitt kein Link, insbesondere Daten und Sicherheit. Datenschutz bleibt unter ⚙ Über Big Quest.
+- Vorläufiger erster Schritt nach Peters ausdrücklicher Entscheidung: Start-QR-Code erstellen und mit dem Gerät des Kindes scannen oder dort Benutzername und Startcode eingeben. „Auf diesem Gerät anmelden“ kommt mit Schritt 3, dann passt sich der Hilfetext an.
+- Supportadresse zentral leer: kein E-Mail-Knopf. Nach Eintragen einer Adresse: Rückfrage vor Mailprogramm, nur Meldungsnummer und technische Angaben, keine Daten des Kindes.
+- Der Elternname der täglichen Runde kommt aus einer zentralen Textstelle. „Explain it to me“ bleibt eine Gesprächsfrage im Elternbereich.

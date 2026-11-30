@@ -66,7 +66,7 @@ test('T15 at a glance: counted since the last visit of each grown-up; sentence w
   await page.locator('.phdr [data-plang="de"]').click();
   assert.equal(idee(await blick(page)), idee2);
   // "More" opens the subject of what we work on
-  await page.locator('#pGlance [data-pmore]').click(); await page.waitForSelector('#pSchool');
+  await page.locator('#pGlance [data-pquest="numbers"]').click(); await page.waitForSelector('#pSchool');
   await raus(page);
   // nothing practised: the calm sentence
   t = await besuch(page, 'papa');

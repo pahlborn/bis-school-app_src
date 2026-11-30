@@ -21,6 +21,7 @@ async function anleitung(page, wer) {
   await page.waitForSelector('#parentClose');
   // the guide is the ? help view (B2)
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
+  await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
   return page.locator('.phelp-view').innerText();
 }
 
@@ -41,17 +42,18 @@ test('Eltern, Lehrkraft und Admin sehen je ihre eigene Anleitung (DE und EN)', a
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, PW.mia);
   await page.waitForSelector('#home:not([hidden])');
   const eltern = await anleitung(page, 'papa');
-  for (const s of ['Hilfe für Eltern', 'Kind anmelden', 'Zugriff & Freigaben', 'Sicherung', 'Who\'s here?', 'Startlink', 'Passwortspeicher']) assert.ok(eltern.includes(s), 'parents: ' + s);
+  for (const s of ['Erste Schritte', 'Kind anlegen', 'Zugriff & Freigaben', 'Sicherung', 'Wiederherstellungscode', 'Startlink', 'Passwort-Manager']) assert.ok(eltern.includes(s), 'parents: ' + s);
   for (const s of ['Hilfe für Lehrkräfte', 'Für den Admin']) assert.ok(!eltern.includes(s), 'parents not: ' + s);
   await page.locator('.phdr [data-plang="en"]').click();
+  await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
   const parentsEn = await page.locator('.phelp-view').innerText();
-  assert.ok(parentsEn.includes('Help for parents') && parentsEn.includes('Access & grants'));
+  assert.ok(parentsEn.includes('First steps') && parentsEn.includes('Access & grants'));
   await page.locator('.phdr [data-plang="de"]').click();
   const lehrkraft = await anleitung(page, 'frau');
   for (const s of ['Hilfe für Lehrkräfte', 'Einblick nur mit Freigabe', 'nicht für den dienstlichen Einsatz', 'Protokoll']) assert.ok(lehrkraft.includes(s), 'teacher: ' + s);
-  for (const s of ['Hilfe für Eltern', 'Kind anmelden', 'Für den Admin']) assert.ok(!lehrkraft.includes(s), 'teacher not: ' + s);
+  for (const s of ['Erste Schritte', 'Kind anmelden', 'Für den Admin']) assert.ok(!lehrkraft.includes(s), 'teacher not: ' + s);
   const admin = await anleitung(page, 'chef');
-  for (const s of ['Hilfe für Eltern', 'Für den Admin', 'Administration', 'Kontenübersicht', 'Versions- und Releaseinformationen', 'Releasedokumentation', 'Epic, User Story und Bugfix', '🧪 Testkinder']) assert.ok(admin.includes(s), 'admin: ' + s);
+  for (const s of ['Erste Schritte', 'Für den Admin', 'Administration', 'Kontenübersicht', 'Versions- und Releaseinformationen', 'Releasedokumentation', 'Epic, User Story und Bugfix', '🧪 Testkinder']) assert.ok(admin.includes(s), 'admin: ' + s);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

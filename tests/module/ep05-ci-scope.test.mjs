@@ -13,7 +13,13 @@ test('CI repairs preserve tree/star/knowledge modules and exact focus/generator 
    ["rule:'Grows through knowledge. Everything you have grown stays.'","rule:'Every quest makes you grow. Everything you have grown stays.'"],
    ["rule:'Wächst durch Wissen. Alles Gewachsene bleibt.'","rule:'Jede Quest lässt dich wachsen. Alles Gewachsene bleibt.'"]
   ]){assert.equal(expected.split(before).length,2,'one exact authorized tree-rule baseline literal');expected=expected.replace(before,after);}
-  assert.equal(fs.readFileSync(`src/module/${name}.mjs`,'utf8'),expected,name+' exact module text outside the authorized C wording and Paket 2 rule literals');
+  if(name==='wissensbaum'){
+   // Paket 3 B4 explicitly adds first-achievement dates through these four functions.
+   // Keep the entire graphic, growth/token rules and surprise code byte-protected;
+   // real date/replay invariants are exercised in elternuebersicht.test.mjs.
+   const unchanged=text=>text.replace(/^const treeDates = .*\n/m,'').replace(/^export function (treeLedger|mergeTreeLedger|treeProjection)\([^\n]*\n/gm,'').replace(/^export function createKnowledgeTree\([\s\S]*?^}\n/m,'');
+   assert.equal(unchanged(fs.readFileSync(`src/module/${name}.mjs`,'utf8')),unchanged(expected),'tree visuals, growth thresholds, token and surprise behavior stay exact');
+  }else assert.equal(fs.readFileSync(`src/module/${name}.mjs`,'utf8'),expected,name+' exact module text outside the authorized C wording and Paket 2 rule literals');
  }
  const html=committedApp(BASE).replace(/\/\*BQ_JSON:(DAILY_WORD_DATA|DAILY_EXPLAIN_DATA)\*\/null/g,(_,name)=>JSON.stringify(JSON.parse(execFileSync('git',['show',`${BASE}:${MODUL_JSON[name]}`],{encoding:'utf8'}))).replace(/</g,'\\u003c'));
  const old=appSandbox({seed:71,anpassen:()=>html}),current=appSandbox({seed:71});

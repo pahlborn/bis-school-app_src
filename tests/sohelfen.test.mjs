@@ -45,18 +45,18 @@ test('help sits at the quest: open and highlighted where support helps, closed e
   });
   await elternOeffnen(page);
   await page.locator('[data-psubj="science"]').click();
-  const karte = (k) => page.locator('.pquest', { has: page.locator(`[data-pfocus="${k}"]`) });
+  const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
   assert.ok(await karte('units').locator('details.phelpq.need').evaluate((d) => d.open), 'needs support → open');
   assert.equal(await karte('forces').locator('details.phelpq').evaluate((d) => d.open), false, 'secure → closed');
   const text = await karte('units').locator('.phelpq-body').innerText();
   // E1: fixed parts in a fixed order (concept 5.11)
-  for (const w of ['🎯 Ziel', '⚠️ Stolperstein', '💡 Ideen für zu Hause', 'Besser nicht', 'Grundlage']) assert.ok(text.includes(w), w);
-  assert.ok(text.indexOf('Ziel') < text.indexOf('Stolperstein') && text.indexOf('Stolperstein') < text.indexOf('Ideen für zu Hause'), 'order of the parts');
+  for (const w of ['🎯 Ziel', '👀 Hilfreich ist oft', '💡 Ideen für zu Hause', 'Besser nicht', 'Grundlage']) assert.ok(text.includes(w), w);
+  assert.ok(text.indexOf('Ziel') < text.indexOf('Hilfreich ist oft') && text.indexOf('Hilfreich ist oft') < text.indexOf('Ideen für zu Hause'), 'order of the parts');
   assert.ok(await karte('units').locator('.phelpq-body').isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'fits a phone');
   await page.locator('.phdr [data-plang="en"]').click();
   const en = await karte('units').locator('.phelpq-body').innerText();
-  for (const w of ['🎯 Goal', '⚠️ Stumbling block', '💡 Ideas for home', 'Better not', 'Based on']) assert.ok(en.includes(w), w);
+  for (const w of ['🎯 Goal', '👀 What often helps', '💡 Ideas for home', 'Better not', 'Based on']) assert.ok(en.includes(w), w);
   assert.ok(!/[äöüß]/.test(en.replace(/Als Erstes|Als Nächstes|Danach|Zum Schluss/g, '')), 'English text');
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -77,7 +77,7 @@ test('"where it got stuck" shows an open review with the right answer and the ch
   await page.locator('#quitBtn').click(); await zurStart(page);
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
-  const stuck = page.locator('.pquest', { has: page.locator('[data-pfocus="round"]') }).locator('.pstuck li');
+  const stuck = page.locator('[data-parent-quest="round"]').locator('.pstuck li');
   assert.equal(await stuck.count(), 1);
   const t = await stuck.innerText();
   assert.match(t, /richtig: /);
@@ -111,9 +111,9 @@ test('basis line shows how much help was used: with help, of them with an exampl
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
   // E1: level 2 is one line, the details are in "ⓘ Worauf beruht das?"
-  const k = page.locator('.pquest', { has: page.locator('[data-pfocus="round"]') });
-  assert.match(await k.locator('.pq2').innerText(), /^\d+ Aufgaben · 2 selbst gelöst/);
-  await k.locator('details.pbasis > summary').click();
+  const k = page.locator('[data-parent-quest="round"]');
+  assert.match(await k.locator('.pq2').innerText(), /Übungsstand in Big Quest[\s\S]*\d+ Aufgaben · 2 selbst gelöst/);
+  assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),true);
   const tab = await k.locator('details.pbasis table').innerText();
   assert.match(tab, /selbst gelöst\s+2/); assert.match(tab, /mit Hilfe\s+3 \(davon 1 mit Beispiel\)/);
   await ctx.close();

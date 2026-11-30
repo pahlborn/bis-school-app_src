@@ -55,14 +55,14 @@ test('T1–T3 new titles in the grown-ups area, German and English, with the ⓘ
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await elternbereich(page);
   assert.deepEqual(await kapitel(page), NEU.de);
-  assert.equal((await page.textContent('[data-pconcept]')).trim(), NEU.de[0], '"Neu hier?" names the concept');
+  assert.equal((await page.textContent('[data-pfirststeps]')).trim(), 'Erste Schritte', '"Neu hier?" names first steps');
   assert.equal((await page.textContent('#aboutChip')).trim(), NEU.de[0]);
   assert.equal((await page.textContent('#tabInfo')).trim(), NEU.de[0]);
   assert.equal(await info(page, 'support'), 'So unterstützen Sie Ihr Kind');
   assert.equal(await info(page, 'school'), 'Evaluations');
   await page.locator('.phdr [data-plang="en"]').click();
   assert.deepEqual(await kapitel(page), NEU.en);
-  assert.equal((await page.textContent('[data-pconcept]')).trim(), NEU.en[0]);
+  assert.equal((await page.textContent('[data-pfirststeps]')).trim(), 'First steps');
   assert.equal(await info(page, 'support'), 'How to support your child');
   assert.equal(await info(page, 'school'), 'Evaluations');
   const body = await page.locator('#aboutBody').innerText();

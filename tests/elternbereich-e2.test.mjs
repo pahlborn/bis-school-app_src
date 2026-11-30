@@ -20,7 +20,7 @@ async function teile(page, fach) {
   return page.$$eval('.pquest', (qs) => qs.filter((q) => q.querySelector('details.phelpq')).map((q) => {
     const p = (c) => q.querySelector(`.phpart.${c}`);
     return {
-      k: q.querySelector('[data-pfocus]')?.dataset.pfocus,
+      k: q.dataset.parentQuest,
       ziel: p('goal')?.querySelector('p:not(.ph)')?.innerText || '',
       stolper: [...(p('trip')?.querySelectorAll('li') || [])].map((x) => x.innerText),
       ideen: [...(p('home')?.querySelectorAll('li') || [])].map((x) => x.innerText),
@@ -47,7 +47,7 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   const W = de.find((q) => q.k === 'wordprob');
   assert.equal(W.ideen.length, 1, 'word problems: the doubled idea is gone');
   assert.ok(!W.ideen.join(' ').includes('278'), 'no repeat of the school example in the ideas');
-  assert.equal(de.find((q) => q.k === 'round').ziel, 'Auf Zehner und Hunderter runden und erklären, woher man es weiß.');
+  assert.equal(de.find((q) => q.k === 'round').ziel, 'Auf Zehner, Hunderter und Tausender runden und erklären, woher man es weiß.');
   const alt = ['Erst mit Begründung erfüllt', 'eine Regel wird aufgesagt', 'Zahlen im Text ungenau gelesen', '400 + 90 + 13', 'A hat 278', '+22 → 300', 'Markieren Sie 100 und 200'];
   for (const s of alt) assert.ok(!de.some((q) => q.alles.includes(s)), 'old long text gone: ' + s);
   await page.locator('.phdr [data-plang="en"]').click();

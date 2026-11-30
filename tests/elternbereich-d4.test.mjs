@@ -36,7 +36,7 @@ async function mathe(page) {
   await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();   // render again
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
 }
-const karte = (page, k) => page.locator('.pquest', { has: page.locator(`[data-pfocus="${k}"]`) });
+const karte = (page, k) => page.locator(`[data-parent-quest="${k}"]`);
 
 test('T19/T17 parents: work on it now, mark as closed, keep practising - with notes; progress in tasks; no time words', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
@@ -63,6 +63,14 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   t = await liste(page);
   assert.match(t, /Learning goal geschlossen ✓[^\n]*Zahlen vergleichen[^\n]*von Ihnen geschlossen/);
   assert.equal((await lies(page)).closed['M-N2'].by, 'parents');
+  // Paket 3 B8: parents can reopen their own closure with the existing hold action.
+  assert.equal(await page.locator('[data-gapact="hold"][data-gapstd="M-N2"]').innerText(),'Wieder extra üben');
+  await page.locator('[data-gapact="hold"][data-gapstd="M-N2"]').click();
+  assert.ok(!(await lies(page)).closed['M-N2'] && (await lies(page)).hold['M-N2']);
+  assert.equal((await lies(page)).active,'M-N2');
+  await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
+  assert.equal((await lies(page)).closed['M-N2'].by,'parents');
+
   assert.equal(await karte(page, 'numbers').locator('.ptag.gap').count(), 1);
   // the app closes Time & Numbers after six following answers at the common secure stand → "keep practising"
   await setze(page, uebung('numbers', 24, [1, 3, 5, 8, 12, 16]));

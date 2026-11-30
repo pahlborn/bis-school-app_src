@@ -11,12 +11,20 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [{
-      en: 'Big Quest uses its own motto, guiding principles and badge names. Imported evaluation headings stay as supplied; older evaluations use a neutral heading.',
-      de: 'Big Quest verwendet ein eigenes Motto, eigene Leitgedanken und Abzeichennamen. Übernommene Evaluationsüberschriften bleiben erhalten; ältere Evaluations zeigen eine neutrale Überschrift.'
+      en: 'The grown-ups overview now links directly to individual quests. Subject pages show assessments, learning journeys and retained achievements, with task previews that do not save answers. Help has first steps, quick answers and messages with solutions; existing practice controls remain available during the transition.',
+      de: 'Die Elternübersicht führt direkt zu einzelnen Quests. Fachseiten zeigen Assessment, Lernverlauf und festgehaltene Erfolge; Aufgaben lassen sich ohne gespeicherte Antworten ansehen. Die Hilfe bietet erste Schritte, kurze Antworten und Meldungen mit Lösungen; die bisherigen Übungssteuerungen bleiben im Übergang erreichbar.'
     }],
     bugfixes: []
   },
   history: [{
+    version: 'V 0.160.0 (Betaversion)',
+    epics: [],
+    stories: [{
+      en: 'Big Quest uses its own motto, guiding principles and badge names. Imported evaluation headings stay as supplied; older evaluations use a neutral heading.',
+      de: 'Big Quest verwendet ein eigenes Motto, eigene Leitgedanken und Abzeichennamen. Übernommene Evaluationsüberschriften bleiben erhalten; ältere Evaluations zeigen eine neutrale Überschrift.'
+    }],
+    bugfixes: []
+  }, {
     version: 'V 0.152.9 (Betaversion)',
     epics: [],
     stories: [{

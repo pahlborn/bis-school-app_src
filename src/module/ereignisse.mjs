@@ -80,7 +80,7 @@ const evField = {
    the storage places in werkzeug/speicherstellen.json (concept 7.2) and kept short. */
 const EV_SPEC = {
   answer: ['day:day skill:str level:lvl attempt:int ok:bool qid:str', 'family:nstr response:any help:bool example:bool hintShown:bool exampleShown:bool solutionShown:bool beforeTry:bool sheet:str'],
-  tree_record: ['secure:quests extending:quests discovered:quests baseline:bool legacy:int tokens:treeTokens', ''],
+  tree_record: ['secure:quests extending:quests discovered:quests baseline:bool legacy:int tokens:treeTokens', 'day:day'],
   tree_open: ['ordinal:pos', ''],
   reward_seen: ['secure:quests solved:quests', ''],
   discovery_bonus: ['quest:str round:roundId', ''],
