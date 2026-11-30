@@ -1,33 +1,78 @@
-# Unabhängiger HTML-Entwurf für Lernaufgaben
+# Lernaufgaben vergleichen · aktueller Stand und Prüfnachweise
 
-## Auftrag und Grenze
+## Aktuell: V7 vom 30.11.2026
 
-Peter beauftragt am 28.11.2026 einen agnostischen UI-Mock in HTML. Anhand bedienbarer Beispiele sollen geeignete Elemente, Bedienwege und Einsatzbedingungen entschieden werden. Das ist kein Auftrag, Big Quest umzubauen.
+**Zweckfrage:** Kann man an derselben Aufgabe unmittelbar erkennen und ausprobieren, was zwei unterschiedliche Bedienungen sichtbar machen, und die Empfehlung verstehen, ohne zwischen Unterseiten zu springen?
 
-Basis: Produkt-`main` [`81b5a96e0075f12890cda3638ce96ac542e9ebda`](https://github.com/pahlborn/bis-school-app_src/commit/81b5a96e0075f12890cda3638ce96ac542e9ebda). Die fünf vorgegebenen Auftrags-/Konzeptquellen wurden vor der Arbeit in ihrer Reihenfolge gelesen. Ergebnisse bleiben im Produkt-Repo; der Mock liegt als neue, unabhängige Entwurfsdatei unter `docs/prototypen/` und wird nicht in die App eingebunden.
+Peter kritisierte an V6 die unübersichtliche Erweiterung und zwei gleiche Rechenwegformulare. V7 ersetzt die vier konkurrierenden Oberflächen durch **eine gemeinsame Arbeitsfläche**. Die früheren Softwareprüfungen belegen Funktionen; sie sind keine Nutzerabnahme des Aufbaus. Peter hat V7 noch nicht beurteilt.
 
-Die bestehende Auswahl, Mischung und Bewertung in Practise Today und auf Übungsblättern ist außerhalb dieses Entwurfs. Es gibt keine Schulzuordnung, keine echten Kinderbewertungen, Kontoanbindung oder Datenmigration. Die zehn Beispiele im Bereich „Bedienformen & Ideen“ sind erfunden; V4 ergänzt davon getrennte, quellenbelegte Bestandsaufgaben. Aus einer Entscheidung für ein Bedienelement folgt noch keine Freigabe seiner Integration in Big Quest.
+[Bedienlabor herunterladen/öffnen](../prototypen/lernaufgaben-ui-agnostisch.html) · [Fachliche Regeln, Empfehlungen und Quellen](../konzept/bedienlabor-digitale-lernaufgaben.md) · [PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252)
 
-## Öffnen und besprechen
+### Aufbau und erhaltene Inhalte
 
-Datei: [lernaufgaben-ui-agnostisch.html](../prototypen/lernaufgaben-ui-agnostisch.html).
+- Ein fester Auswahlbereich enthält sieben Vergleichsbeispiele, alle **177 vorhandenen Bestandsgruppen mit 708 Varianten** und die zehn weiteren Bedienbeispiele. Auf kleinen Bildschirmen lässt sich die Auswahl ein-/ausklappen.
+- Der Einstieg ist **24 + 18**: A nimmt das Ergebnis auf; B baut eigene Sprünge auf einem sichtbaren Zahlenstrahl auf. Es sind verschiedene Bedienungen derselben Rechnung. B verlangt zusätzlich eine Zerlegung in mindestens zwei positive Sprünge; die Leistungsanteile sind deshalb nicht automatisch gleichwertig.
+- Die kurze Empfehlung steht direkt bei der Aufgabe. Quellen, ausführliche Begründung und Programmvertrag sind in derselben Ansicht aufklappbar. Es gibt keine zusätzliche Startseite, Arbeitskartenunterseite oder versteckte alte Laufzeit.
+- Die übrigen Vergleiche betreffen Stellenwerttausch, gekoppelte Uhrzeiger, Wortbausteine mit Bedeutung, Textmarkierungen, Diagrammskalen und einen ausdrücklich synthetischen Modellvergleich.
+- Vorhandene Bestandsfragen behalten ihre Antwortarten `mc`, `type`, `order` und ihren Status. Die sieben kuratierten Werkzeuge werden nicht als Abdeckung aller Familien ausgegeben. Literaturvorschläge zu Bestands-/Bedienbeispielen bleiben als Vorschläge mit eigenen Notizen und Quellen erreichbar; alle 56 vorhandenen Profile sind zugänglich.
+- DE/EN, Korrigieren, eigene Einschätzungen und Notizen, ausdrücklicher TXT-Download und leere Papieraufträge bleiben erhalten. Notizen liegen nur im Arbeitsspeicher dieses geöffneten Dokuments. Erneutes Öffnen beginnt leer.
 
-Aktuell ergänzt V5 die vollständigen Bestandsbeispiele um quellenbezogene alternative Arbeitskarten (siehe unten). Die HTML-Datei ist als einzelne Datei zum Öffnen in einem Browser ausgelegt. Sie enthält ihre Darstellung und Bedienung selbst; es werden keine BQ-Dateien oder externen Ressourcen benötigt. Die Auswahl der Beispiele ist eine manuelle Navigation im Bedienlabor, keine neue Steuerung einer Übungsrunde. Eine DE/EN-Umschaltung ist vorhanden.
+### Exakt geprüfter Stand
 
-Der Bereich „Bedienformen & Ideen“ enthält zehn Beispiele: Bruchbild auswählen, Zahl eingeben, Bruch auf dem Zahlenstrahl platzieren, Zahlen zuordnen, eine Bruchfläche aufbauen, Balken aus Tabellendaten erzeugen, eine eigene Skizze zeichnen, eine reale Messung erklären, eine Textantwort auswählen und eine Reihenfolge bilden. Bei Skizze und realer Messung wird ausdrücklich keine automatische Richtigbewertung vorgetäuscht. Der erste Stand mit acht Beispielen und seine Prüfungen bleiben unten als V1 dokumentiert; die aktuelle Fortschreibung mit Familien als V2.
+| Gegenstand | Stand |
+|---|---|
+| Ausgelieferter HTML-SHA-256 | `30cf30645865e1d1bfcc7a2faea5b5e6162c7254220a28398d026f6ba33cbf94` |
+| Ausgelieferte HTML-Größe | 1.463.465 Byte |
+| Code-Revision | [`61ffed545539875f16f3dab83540c06f541070c3`](https://github.com/pahlborn/bis-school-app_src/commit/61ffed545539875f16f3dab83540c06f541070c3) |
+| Vollständiger Funktionslauf | `89e8a2d345c41fe09be18455f776581854696056f7c8bb2304c5b9ed2d7231fc`, 1.463.243 Byte, übernommener Entwickler-Commit `5d560f0` / Original `acc355d60d85c043da6ac4dcd94b964cd6fec386` |
+| Vergleichsbasis | PR #252, bisheriger V6-Kopf `612822c884f52882cceea7bf54cd84312a019f2f` |
+| Produkt-main | `b2918285f3c9b0c98671997573c1247534014e20`; relevante Produktdateien gegenüber Inventurquelle `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` unverändert |
+| Beteiligte | Tatsächliche Codex-Entwicklungsvertretung `dev_digital_labor_v6_20261130`; Nova `nova_bedienlabor_orientation_20261130` las V6 und gerenderten DOM zur Orientierung; Atlas prüfte den fertigen Stand unabhängig von der Umsetzung. Keine Claude-Ausführung behauptet. |
 
-Für die Besprechung ist pro Beispiel zu entscheiden:
+Der vollständige Funktionslauf unten gilt dem ausdrücklich genannten SHA `89e8a2d…`. Danach wurden ausschließlich die deutschen/englischen D1-Aufgaben- und Grenztexte präzisiert: A prüft den Wert, B zusätzlich die übliche Bündelung. Ein struktureller Byte-/Datenvergleich bestätigt: außerhalb dieser vier Textfelder sind HTML, Laufzeit und sämtliche weiteren Daten unverändert. Die ausgelieferte Fassung `30cf3064…` wurde anschließend gezielt in DE/EN geöffnet: neue Erklärung sichtbar, ungebündelte Vorlage abgewiesen, gebündelte Darstellung akzeptiert, keine JavaScriptfehler. Der volle Lauf wird deshalb nicht fälschlich als für andere Bytes wiederholt ausgegeben. Dokumentations-Commits ändern das ausgelieferte HTML nicht.
 
-1. Passt die Bedienung zur geforderten mathematischen Handlung?
-2. Ist sie mit Touch und Tastatur nachvollziehbar und korrigierbar?
-3. Welche Antwort lässt sich automatisch prüfen, welche Leistung braucht menschliche Besprechung?
-4. Wie wird dieselbe Aufgabe sinnvoll auf Papier gestellt?
+### Prüfung der Orientierung zuerst
 
-In der getrennten Prüfansicht stehen je Typ Einsatzbedingungen, Bedienwege, Bewertungsgrenzen, die Entsprechung auf Papier und eine offene Entwurfsentscheidung. Unter „Passende Aufgabenfamilien (Beispiele)“ sind je drei bis vier Familien mit Status und gegebenenfalls Codebelegen aufgeführt. Pro Beispiel kann Peter „Geeignet“, „Weiter prüfen“ oder „Nicht nutzen“ markieren und eine Notiz ergänzen. „Entscheidungen herunterladen“ erzeugt eine Textdatei mit allen zehn Typen, Familien, Statusangaben und den eigenen Markierungen/Notizen.
+Atlas hat die tatsächlich gerenderten Bildschirmbilder des vollständig funktionsgeprüften HTML bei **1280×800 und 768×1024** angesehen. Gemeinsame Rechnung, Empfehlung und Kernkontrollen beider Bedienungen stehen innerhalb des jeweiligen Einstiegsbildschirms. Quellen-/Technikdetails sind zunächst geschlossen. Bei der ersten Zwischenprobe lag die Empfehlung zu weit unten; dies wurde vor der weiteren Integration korrigiert.
 
-V3 ergänzt „Welcher Lernweg passt?“ mit einer begründeten Empfehlung sowie Bedingungen für digitale Bearbeitung, Papier oder reale Handlung. Direkt bei jeder Aufgabe führt „Zum Übungsblatt“ zur passenden Vorlage. „Zur Bildschirmaufgabe“ führt mit erhaltenen Eingaben zurück. Medienempfehlung und Gründe stehen ebenfalls im TXT-Export.
+Der Einstieg enthält ein Ergebnisfeld und einen tatsächlich veränderbaren Zahlenstrahl. Die doppelte Rechenwegmaske und die vier früheren Oberflächen sind aus dem generierten HTML entfernt. Die Programmquelle erzeugt das Dokument vollständig aus Daten und einer Laufzeit; sie hängt keine weitere Oberfläche an ein altes Dokument an.
 
-Markierungen und Notizen sind Vorschläge für die gemeinsame Entscheidung, keine Schulbewertungen. Sie bleiben ausschließlich im Arbeitsspeicher des geöffneten Dokuments. Sprachwechsel und „Aufgabe neu starten“ erhalten die Einschätzung und Notiz; „Alles zurücksetzen“ oder erneutes Öffnen verlieren sie. Für die Aufbewahrung dient der ausdrückliche Download. „Papieransicht“ und „Drucken“ zeigen das ausgewählte Beispiel mit leerer Arbeitsfläche, ohne vorherige Antworten oder Prüfansicht.
+**Grenze:** Diese Beobachtung bestätigt die sichtbare Anordnung und Bedienbarkeit. Ob Peter sie verständlich findet, kann nur seine Rückmeldung beantworten.
+
+### Unabhängige lokale Softwareprüfung durch Atlas
+
+Vorhandenes Playwright und systemisches Chromium wurden verwendet; die exakten HTML-Bytes wurden ohne Server mit `page.setContent` geladen. Netzwerk war deaktiviert. Prüfhandlungen liefen über sichtbare Eingaben und DOM-Ereignisse, nicht über veränderte Modellzustände. Die vollständige Katalogschleife löste dieselben Auswahl-/Antwort-/Prüfereignisse programmgesteuert aus; sie ist keine manuelle Geräteprüfung von 708 Aufgaben.
+
+| Prüfung | Tatsächlich beobachtet |
+|---|---|
+| Sieben A/B-Paare | Alle sieben mit passenden Antworten bedient. D3 zusätzlich leer, falsch, negative/gebrochene/zu große Sprünge; ein Sprung um 18 abgewiesen, 10+8 akzeptiert, Rücknahme möglich. D1 tauscht `[2,3,13]` zu `[2,4,3]`; D2 erreicht 3:35; D4 bildet `unhappiness` mit Bedeutung; D5 weist zusätzlichen unbelegten Satz ab; D6 verlangt verschiedene Skalen; D7 akzeptiert den durchgeführten Vergleich auch bei unzutreffenden Vorhersagen. |
+| Vollständiger Bestand | **708/708** Varianten mit leerer und richtiger Prüfung bedient: 603 Auswahl-, 89 Zahlen- und 16 Reihenfolgeaufgaben. Alle 177 Gruppen erreichbar: 154 vorhanden, 21 Vorschau, 2 Archiv. Kein leerer Fall wurde als richtig gewertet. |
+| Daten erhalten | `stock-data` und `alternative-data` sind gegenüber V6 **byte-identisch**. Bestehende Fragen, Profilzuordnungen und Quellen wurden nicht durch neue Beispielwerte ersetzt. |
+| Auswahl, Notizen, Reviews | Statusfilter einschließlich zweier Archivgruppen; erfolglose Suche mit leerer Trefferliste; Rückkehr zu allen 177. Antworten, eigene Notizen und alternative Einschätzungen getrennt je Familie/Variante. Gruppen-, Sprach- und Papierwechsel erhalten den Stand. |
+| Zehn weitere Bedienbeispiele | Alle zehn erfolgreich bedient: Bildwahl, Zahl, Bruchpunkt, Gerade/Ungerade-Zuordnung, Bruchfläche, Balken, freie Skizze, reale Messung, Textwahl, Reihenfolge. Skizze und reale Messung melden nur Besprechungsbereitschaft, keine mathematische Richtigwertung. Skizze zusätzlich per Tastatur ausgeführt. |
+| Responsive Darstellung | **70 Ansichten**: sieben Vergleiche × DE/EN × 320/375/768/1024/1440 px, kein horizontaler Überlauf. Default D3 bei 1280×800 und 768×1024 mit sichtbarer Empfehlung und Kernkontrollen beider Varianten. |
+| Papier | **14 PDF-Proben** für sieben Vergleiche in DE/EN erzeugt und Textinhalt geprüft. Keine eigenen Notizen oder vorherigen Antworten auf den leeren Blättern. Papier-Rückweg erhält digitale Bearbeitung. |
+| Export | Ausdrücklichen Download ausgelöst; lesbare Aufgabe, Kontext, Bearbeitung, Empfehlung/Quellen und eigene Notizen enthalten. Getrennte Notizen zu zwei Bestandsvarianten und einer Literaturalternative erhalten; auch V5-Anregungsnotiz eines weiteren Bedienbeispiels enthalten. |
+| Neustart und Touchprobe | Neu geladenes Dokument ohne vorherige Antworten. D3-Sprung in emulierter Touchumgebung tatsächlich über `tap` ergänzt. |
+| Laufzeit | **0 JavaScriptfehler, 0 automatische Netzwerkanfragen** in beiden abschließenden Prüfläufen. |
+
+Die Entwicklungsvertretung führte zusätzlich eigene gezielte Bedienproben der sieben Vergleiche, drei Bestandsantwortarten und zehn weiteren Beispiele aus. Der Hauptnachweis oben ist Atlas' eigener Gegencheck des finalen HTML. Ein erster Prüfskriptselektor öffnete irrtümlich die Studio- statt der Literaturdetails und lief beim Notizfeld in einen Timeout; der Selektor wurde korrigiert. Das war ein Prüfskriptfehler, kein verschwiegenes bestandenes Ergebnis.
+
+### Erzeugung, Begriffe und Umfang
+
+`node docs/prototypen/bedienlabor-bestand-erzeugen.mjs` muss die festgehaltenen Bytes reproduzieren; Erzeuger und aktive Wörterliste prüfen den Inventarumfang und geschützte Begriffe. Zweimalige Erzeugung der Auslieferungsfassung: identischer SHA `30cf3064…`, 177/708, 25 Quests, sieben Fächer, drei Studios, 15 redaktionell neutralisierte Beispiele. Aktive Wörterliste im erzeugten HTML ohne Treffer. `git diff --check` ohne Befund.
+
+Es wurden nur die unabhängige Entwurfsdatei, ihre Generator-/Darstellungsquellen und zugehörige Dokumentation geändert. Kein Produktcode, keine App-Version, keine Aufgabensteuerung, Evaluation oder Kontodaten; keine CI-/Hosting-/Relayänderung. Kein Merge und keine App-Veröffentlichung.
+
+### Verbleibende Grenzen
+
+Kein echter iPad-/Safari-Test, keine Screenreader-Abnahme, kein physischer Ausdruck und keine Lernwirksamkeitsstudie. Die Touchprobe ist Browseremulation. Keine Produktionsintegration und keine fachübergreifende Kompetenzmessung beschlossen. Die vorhandenen Quellen stützen Gestaltungsentscheidungen; sie belegen keine pauschale digitale Überlegenheit.
+
+---
+
+## Historische Stände V1–V6
+
+Die folgenden Abschnitte dokumentieren frühere, jeweils bezeichnete Dateien und Prüfungen. Darin genannte Navigationen, Knöpfe und Empfehlungen beschreiben die damalige Revision, nicht die aktuelle Oberfläche. Die maßgebliche aktuelle Anleitung und Grenzen stehen oben; fachlicher Vertrag und Quellen sind im verlinkten Programmdokument gebündelt.
 
 ## Prüfung des ersten Stands (V1, acht Beispiele)
 

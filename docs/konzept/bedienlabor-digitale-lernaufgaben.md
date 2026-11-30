@@ -1,75 +1,69 @@
-# Digitale Lernaufgaben: Empfehlung, Bedienung und Programmvertrag
+# Lernaufgaben vergleichen: Bedienung, Empfehlung und Programmvertrag
 
-Stand: 30.11.2026 · Dokumentrevision V6 · Auftrag: eigenständiges Bedienlabor erweitern und als spätere Programmdokumentation vorbereiten.
+Stand: 30.11.2026 · Dokumentrevision V7 · Eigenständiges Bedienlabor und Grundlage für spätere Programmdokumentation.
 
 ## 1. Status und Geltung
 
-Dieses Dokument beschreibt die sieben digitalen Demonstratoren im [Bedienlabor](../prototypen/lernaufgaben-ui-agnostisch.html). Es verbindet Lernziel, Empfehlung, Quellen, Bedienverhalten und prüfbare Regeln. Die Empfehlungen sind **Entwurfsentscheidungen zur Erprobung**, keine von Peter beschlossene Integration in Big Quest.
+**Ein Lernziel, eine gemeinsame Aufgabe, verschiedene Bedienungen.** Das [Bedienlabor](../prototypen/lernaufgaben-ui-agnostisch.html) macht diesen Vergleich auf einer zusammenhängenden Arbeitsfläche möglich. Die Empfehlung gilt jeweils für das gewählte Lernziel. Quellen und technische Einzelheiten stehen hinter aufklappbaren Details.
+
+Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empfehlungen sind **Entwurfsentscheidungen zur Erprobung**, keine von Peter beschlossene Integration in Big Quest. Die früheren Funktionsprüfungen der V6 sind keine Nutzerabnahme ihrer Übersichtlichkeit; Peters Kritik führte zur vorliegenden Neuordnung.
 
 | Gegenstand | Geltung |
 |---|---|
-| Sieben digitale Beispiele D1–D7 | Eigenständiger Offline-Prototyp mit erfundenen Aufgaben; keine laufenden Kinderkonten. |
-| 177 Bestandsgruppen / 708 Beispiele | Quelleninventar aus V4; kein neuer pädagogischer Familienkatalog. Die ursprünglichen zehn Bedienideen und V5-Arbeitskarten bleiben erhalten. |
+| Sieben Vergleichsbeispiele D1–D7 | Je eine gemeinsame erfundene Aufgabe mit unterschiedlichen Bedienvarianten; keine laufenden Kinderkonten. |
+| 177 Bestandsgruppen / 708 Beispiele | Vollständiger technischer Quellenbestand im selben Auswahlbereich. Er wird nicht als durch sieben Vergleichswerkzeuge abgedeckt ausgegeben. |
+| Zehn weitere Bedienbeispiele | Vorhandene eigenständige Beispiele bleiben erreichbar. Ein Wechsel wird ausdrücklich als anderer ausgewählter Inhalt erkennbar. |
 | Big-Quest-Produktstand | Gegen `main@b2918285f3c9b0c98671997573c1247534014e20` geprüft. Die relevanten Produktdateien sind gegenüber dem Inventurstand `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` unverändert. |
 | Arbeitslieferung | [PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252), Zweig `mock/lernaufgaben-ui-20261128`. Exakte geprüfte HTML-Bytes und Laufgrenzen stehen im [Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md). |
 | Produktintegration | Offen. Dieses Dokument ändert weder Aufgabensteuerung noch Evaluationen, Fokus, Einstufungen, Belohnungen, Konten oder Speicherung. |
 
 **Verwendung als Programmdokumentation:** Bei einer späteren Integration werden die stabilen IDs, fachlichen Invarianten und Abnahmekriterien übernommen. Geänderte Regeln erhalten eine dokumentierte neue Revision. Die hier ausdrücklich offenen Integrationsentscheidungen dürfen dabei nicht als bereits implementiert gelten.
 
-## 2. Empfehlung
+## 2. So ist das Labor aufgebaut
 
-### REC-01 · D1 als erstes vertieft erproben
+1. **Links auswählen:** Vergleichsbeispiel, vorhandene Familie oder weiteres Bedienbeispiel. Der Auswahlbereich bleibt an derselben Stelle; auf kleinen Bildschirmen ist er zuklappbar.
+2. **Eine Aufgabe lesen:** Lernziel und gemeinsame Aufgabenwerte stehen über der Bearbeitung. Beim Vergleichen wechseln weder Zahlen noch Ausgangstext unbemerkt.
+3. **Bedienungen ausprobieren:** Bei den sieben Vergleichsbeispielen stehen A und B nebeneinander; auf schmalen Bildschirmen untereinander. Beide sind unmittelbar bedienbar, ohne erst eine weitere Seite öffnen zu müssen.
+4. **Empfehlung verstehen:** Eine kurze Begründung steht direkt beim Aufgabenrahmen. Sie nennt die bevorzugte Variante für dieses Ziel und den sinnvollen Zweck der anderen.
+5. **Bei Bedarf vertiefen:** Begründung, Quellen und Programmvertrag aufklappen, eine Notiz festhalten oder den Papierauftrag öffnen. Export bleibt eine feste Aktion.
 
-**Empfohlen wird die geführte Stellenwerttafel mit sichtbarer Zahl und echtem Bündeln/Entbündeln.** Ausgangspunkt ist beispielsweise `2 Hunderter + 3 Zehner + 13 Einer = 243`. Ein Tausch von zehn Einern ergibt `2 Hunderter + 4 Zehner + 3 Einer = 243`. Die Darstellung verändert sich, der Wert bleibt erhalten.
+Der Einstieg zeigt **24 + 18**. Links wird das Ergebnis eingegeben; rechts werden eigene positive Sprünge auf einem Zahlenstrahl aufgebaut. Die unterschiedlichen Bedienungen beantworten dieselbe Beispielrechnung. Bei vorhandenen Familien bleibt die bestehende Bedienung erhalten; ein Vorschlag aus der Literatur steht ausdrücklich als Vorschlag in den aufklappbaren Details. Sie machen unterschiedliche Leistungsanteile sichtbar: das richtige Ergebnis beziehungsweise zusätzlich die gewählte Zerlegung.
 
-Warum diese Variante:
+Die frühere doppelte Rechenwegmaske ist kein Vergleich unterschiedlicher Bedienformen und wird dafür nicht weiterverwendet. Die früher getrennten Einstiege für Bedienideen, Bestand, Arbeitskarte und digitale Demo werden durch die gemeinsame Arbeitsfläche ersetzt.
 
-1. Sie macht eine mathematische Beziehung unmittelbar beobachtbar. Ein zusätzlicher Antwortknopf würde das nicht leisten.
-2. Handlung, Darstellung und Zahl stehen nebeneinander. Das entspricht den methodischen Hinweisen zu Darstellungen und deren symbolischem Bezug [Q-NCETM, Q-MATH, Q-PLACE].
-3. Der digitale Nutzen ist konkret: Tauschen ist rückgängig zu machen, der Wert wird zuverlässig neu berechnet, und unzulässige Tauschaktionen verändern nichts.
-4. Ein passendes Erklärmodell ist bereits als Werkzeugfunktion dokumentiert: Number Pieces bietet Zerlegen und Zusammenfügen [Q-PIECES]. Das belegt die Funktion, nicht einen Lernerfolg unseres Entwurfs.
-5. Der begrenzte Zahlenvertrag ist gut prüfbar. Die eigene Erklärung bleibt zusätzlich nötig, wenn Verständnis beurteilt werden soll.
+## 3. Welche Variante wird empfohlen?
 
-Die zentrale Leitfrage stammt aus dem EEF-Leitfaden: **„Define a learning need first“** [Q-DIGITAL, gedruckte S. 6]. Unsere Empfehlung folgt daraus und aus dem konkreten Stellenwertziel; sie ist kein Studienergebnis über Big Quest.
+**REC-02 · Empfehlung am Lernziel festmachen.** Für das Verstehen einer Zerlegung empfehlen wir beim Beispiel 24 + 18 die selbst aufgebauten Zahlenstrahlsprünge. Ein kurzer Ergebnischeck bleibt für das Abrufen oder Kontrollieren eines Ergebnisses sinnvoll. Das ist eine begründete Entwurfsentscheidung, kein allgemeiner Vorrang einer aufwendigeren Bedienung.
 
-### Vergleich der Varianten für dieses Lernziel
+Die Leitfrage des EEF lautet **„Define a learning need first“** [Q-DIGITAL, gedruckte S. 6]. Die Empfehlung folgt dem konkreten Lernbedarf und den methodischen Quellen. Sie ist kein Studienergebnis über Big Quest.
 
-| Variante | Hilfreich für | Grenze / Empfehlung |
-|---|---|---|
-| Vorhandene Auswahl oder Zahleneingabe | Kurzen Abruf und Prüfung eines konkreten Ergebnisses. | Beibehalten, wenn genau dies geübt werden soll. |
-| **Geführte digitale Tafel D1** | Bündelung, Entbündelung und Werterhaltung sichtbar verbinden. | **Bevorzugte Variante zur weiteren Erprobung dieses Verständnisses.** Keine Klickpflicht bei jeder späteren Aufgabe. |
-| Offene digitale Werkzeugfläche | Eigene Darstellungen und ausführlichere Erkundung. | Mehr Freiheit, aber auch mehr Bedienaufwand. Keine offene Fläche nur um ihrer selbst willen bauen. |
-| Reales Material / Papier | Gegenstände tatsächlich gruppieren, selbst zeichnen und erklären. | Gleichwertiger verfügbarer Lernweg im Entwurf; Werkzeughandhabung wird durch Bildschirmklicks nicht geprüft. |
-
-**Kein allgemeiner Sieger für alle Fächer:** Uhrzeiger, Wortbausteine oder Textbelege brauchen andere Handlungen. Reales Messen, Musik und Zusammenarbeit bleiben reale Tätigkeiten. Bereits sichere Fakten dürfen weiterhin kurz abgerufen werden. Hilfen können nach Verständnis reduziert werden; eine Darstellung soll nicht dauerhaft unnötige Arbeit erzeugen.
-
-## 3. Sieben digitale Varianten und ihre Empfehlung
-
-Jeder Demonstrator ist ein **eigenes Beispiel**. Ein Einstieg aus einer Bestandsfamilie überträgt nicht automatisch deren Frage, Antwort oder Bewertung in das neue Werkzeug. Die globale Auswahl macht alle sieben Beispiele erreichbar; Profilverknüpfungen werden nur bei fachlicher Passung angeboten.
-
-| ID / Laufzeit-ID | Lernziel und bevorzugte digitale Variante | Andere sinnvolle Variante / Grenze | Quellenbezug |
+| Lernziel | Bevorzugte Variante für das Verstehen | Wofür die knappere Variante sinnvoll bleibt | Quellen in Abschnitt 6 |
 |---|---|---|---|
-| D1 `place-value` | Geführte H/Z/E-Tafel: Stücke ergänzen, entfernen, bündeln, entbündeln; Wert gleichzeitig zeigen. | Papierkarten oder reales Material. Ein richtig dargestellter Wert beweist noch keinen erklärten Übertrag. | Q-NCETM, Q-MATH, Q-PIECES, Q-PLACE, Q-OXFORD S. 2–5. |
-| D2 `clock` | **Gekoppelte Zeiger** mit Minuten-/Stundenschritten; digitale Zeit als zuschaltbare Hilfe. | Frei bewegliche Zeiger eignen sich für die Untersuchung unpassender Zeigerlagen, nicht als Standard dieser Zielaufgabe. Echte Uhr/Papier ergänzen Werkzeughandhabung. | Q-CLOCK, Q-OXFORD S. 82–85; DfE Measurement aus V5. |
-| D3 `calculation` | Zwei eigene Additionswege mit positiven Zwischenschritten aufbauen und nebeneinander vergleichen. | Zahlenstrahl oder Papierweg. Zwei unterschiedliche Schrittfolgen sind nicht automatisch zwei grundsätzlich andere Strategien. | Q-MATH S. 14–15, Q-DIGITAL S. 12/16, Q-OXFORD S. 10–13. |
-| D4 `word-builder` | Englische Bausteine verbinden und Bedeutung sowie Schreibänderung gemeinsam sehen. | Wortkarten und eigene Sätze. Ein kleines bekanntes Wortset ist keine allgemeine Sprachprüfung. | IES/WWC Recommendation 3/Table 6 und EEF Literacy aus V5. |
-| D5 `evidence` | Vorgegebene Textstellen direkt markieren und einer Aussage zuordnen. | Unterstreichen auf Papier, danach eine eigene Begründung. Textbeleg und Ursache sind zu unterscheiden. | EEF Literacy Recommendation 3, AASL INQUIRE/CURATE aus V5. |
-| D6 `chart-scale` | Dieselben Daten in zwei gültigen, gleichmäßigen Skalen vergleichen. Daten und Nullpunkt bleiben erhalten. | Eigene Diagramme auf Papier. Kein neuer freier Diagrammeditor und keine Beurteilung freier Skalenauswahl. | DfE Statistics aus V5; Q-OXFORD S. 114–117. |
-| D7 `fair-test` | Vorhersage, eine veränderbare Größe und zwei qualitative Modellläufe gegenüberstellen. | Reales begleitetes Experiment für tatsächliche Beobachtungen. Das digitale Modell stellt weder Messwerte noch Streuung echter Wiederholmessungen bereit. | EEF Primary Science und DfE Working scientifically aus V5; Q-INQUIRY. |
+| D1 · Stellenwert und Bündelung | Die Tauschhandlung in der H/Z/E-Tafel macht Werterhaltung sichtbar. | Einen dargestellten Zahlenwert nennen oder kontrollieren. | Q-NCETM, Q-MATH, Q-PIECES, Q-PLACE; Q-OXFORD S. 2–5. |
+| D2 · Zusammenhang der Uhrzeiger | Gekoppelte Zeiger selbst einstellen und ihre Beziehung beobachten. | Eine passende Uhrdarstellung erkennen. | Q-CLOCK; Q-OXFORD S. 82–85. |
+| D3 · Addieren und Zerlegen | Eigene Sprünge ab 24 für den Summanden 18 bauen und beschriften. | Das Ergebnis 42 eingeben und prüfen. | Q-MATH S. 14–15; Q-DIGITAL S. 12/16; Q-OXFORD S. 10–13. |
+| D4 · Wortbau und Bedeutung | Bausteine verbinden und Schreib-/Bedeutungsänderung beobachten. | Ein bekanntes Zielwort auswählen. | IES/WWC Recommendation 3/Table 6; EEF Literacy aus V5. |
+| D5 · Aussagen mit Text belegen | Die tragenden Textstellen für die vorgegebene Vergleichsaussage markieren. | Eine durch denselben Text gestützte Aussage erkennen. | EEF Literacy Recommendation 3; AASL INQUIRE/CURATE aus V5. |
+| D6 · Skalen verstehen | Unveränderte Daten in unterschiedlich skalierten Diagrammen vergleichen. | Werte und Gesamthäufigkeit eines vorgegebenen Datensatzes ablesen. | DfE Statistics aus V5; Q-OXFORD S. 114–117. |
+| D7 · Kontrollierten Vergleich planen | Vorhersage, feste Bedingungen und qualitative Modellläufe selbst zusammenführen. | Einen bereits vorliegenden Modellvergleich lesen. | EEF Primary Science, DfE Working scientifically aus V5; Q-INQUIRY. |
+
+Diese Varianten sind **keine automatisch gleichwertigen Kompetenzmessungen**. Reales Messen, Musik und Zusammenarbeit bleiben reale Tätigkeiten. Hilfen können nach Verständnis reduziert werden. Die V6-Empfehlung REC-01, D1 zuerst zu vertiefen, bleibt ein historischer Erprobungsvorschlag; sie erscheint nicht mehr als allgemeine Empfehlung vor jeder anderen Aufgabe.
+
+Die sieben Vergleiche sind kuratierte Eigenbeispiele. Sie ersetzen nicht die 177 vorhandenen Aufgabenfamilien. Bei einer Bestandsfamilie bleiben deren Originalfrage, Antwortart und Bestandsstatus maßgeblich. Eine andere Beispielaufgabe darf nicht als bloßer Variantenwechsel untergeschoben werden.
 
 Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantierte Wirkung. Die Programmlogik darf aus einer passenden Bedienung keinen Schulstand oder allgemeinen Kompetenznachweis ableiten.
 
 ## 4. Programmvertrag der Demonstratoren
 
-### D1 · Stellenwerte
+### D1 `place-value` · Stellenwerte
 
-- Beispielziel: 243. Eine Tauschvorlage enthält `[2,3,13]` in der Reihenfolge H/Z/E.
+- Beispielziel: 243 in üblicher H/Z/E-Schreibweise. Eine Tauschvorlage enthält `[2,3,13]` in der Reihenfolge H/Z/E.
 - Wertfunktion: `100 × H + 10 × Z + E`. Zählwerte sind ganze Zahlen und niemals negativ.
 - Bündeln tauscht zehn Einheiten gegen eine der nächsthöheren Stelle; Entbündeln ist die Umkehrung. **Jeder Tausch erhält den Wert.** Hinzufügen/Entfernen ändert ihn entsprechend der Stelle.
-- Nicht ausführbare Aktionen dürfen die Zahlen nicht still verändern. Der Wertebereich ist **0–999**; Hinzufügen oberhalb dieser Grenze ist nicht ausführbar. Jede Stelle zeigt höchstens 30 einzelne Bausteine und danach die zusätzliche Anzahl. Die beschrifteten Symbole behaupten keine maßstäblichen Materialgrößen.
-- Automatische Rückmeldung: Stimmt der dargestellte Wert mit 243 überein? Sie behauptet weder eine begründete Erklärung noch Beherrschung neuer Zahlen. Eine mögliche Erklärung wird menschlich besprochen.
+- Nicht ausführbare Aktionen dürfen die Zahlen nicht still verändern. Der Wertebereich ist **0–999**; Hinzufügen oberhalb dieser Grenze ist nicht ausführbar. Jede Stelle zeigt höchstens 13 einzelne Bausteine und danach die zusätzliche Anzahl. Die beschrifteten Symbole behaupten keine maßstäblichen Materialgrößen.
+- Automatische Rückmeldung für B: Ist 243 in die übliche H/Z/E-Schreibweise mit weniger als zehn Einheiten pro Stelle gebündelt? Sie behauptet weder eine begründete Erklärung noch Beherrschung neuer Zahlen. Eine mögliche Erklärung wird menschlich besprochen.
 
-### D2 · Uhr
+### D2 `clock` · Uhr
 
 - Beispielziel: 3:35 auf einer **12-Stunden-Uhr**, ohne AM/PM-Bewertung.
 - Kanonischer Zustand: ganze Minuten `m` im Intervall 0 bis 719. Schritte werden zyklisch normalisiert.
@@ -77,29 +71,29 @@ Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantiert
 - Bei 3:35 entsprechen die Winkel 210° und 107,5° ab zwölf Uhr im Uhrzeigersinn. Das ist ein prüfbarer Fachvertrag, unabhängig vom gewählten SVG-Drehpunkt.
 - Digitale Schreibweise ist eine optionale Hilfe. AM/PM, Tagesablauf und eigenständige Zeitspannenberechnung werden durch diese Zielaufgabe nicht geprüft.
 
-### D3 · Rechenwege
+### D3 `calculation` · Ergebnis und Zahlenstrahl
 
-- Beispiel: `24 + 18`. Zwei unabhängige Schrittlisten beginnen bei 24.
+- Gemeinsames Beispiel: `24 + 18`. Variante A nimmt das Zahlenergebnis auf; Variante B baut eine eigene Folge von Sprüngen ab 24 auf.
 - Jeder neue Schritt ist eine positive ganze Zahl. Die Summe einer Liste darf 18 nicht überschreiten. Ungültige, leere oder zu große Eingaben erzeugen keinen Rechenschritt.
 - Sichtbar bleiben der aktuelle Zwischenwert und der noch fehlende Anteil. Schritte lassen sich zurücknehmen.
-- Zwei vollständige unterschiedliche Schrittfolgen, etwa `[6,12]` und `[10,8]`, enden bei 42. Identische Folgen erfüllen die Vergleichsaufgabe nicht.
+- A prüft das Ergebnis 42. B verlangt mindestens zwei positive Sprünge mit Summe 18, beispielsweise `[6,12]` oder `[10,8]`, und zeigt dadurch den Endpunkt 42. Ein einziger Sprung um 18 erfüllt diesen Darstellungsauftrag nicht.
 - Die Software prüft diese geschlossenen Eigenschaften. Ob ein Weg verständlich oder günstig ist und ob wirklich unterschiedliche Strategien vorliegen, braucht Erklärung.
 
-### D4 · Wortbausteine
+### D4 `word-builder` · Wortbausteine
 
 - Begrenztes englisches Beispielset: `happy`, `unhappy`, `happiness`, `unhappiness`. Präfix und Suffix werden tatsächlich zu-/abgewählt.
 - Vor `-ness` wird `happy` zu `happi-`. Das Zusammenfügen darf keine Schreibweise `happyness` als korrekt ausgeben.
-- Beispielziel: Wort und Bedeutung für den Zustand, nicht glücklich zu sein. Wortauswahl und Bedeutungszuordnung gehören gemeinsam zur geschlossenen Prüfung.
+- Beispielziel: Wort und Bedeutung für den Zustand, nicht glücklich zu sein. A erkennt das Zielwort; B baut es auf und ordnet die Bedeutung zu. Nur B verlangt beide Schritte gemeinsam.
 - Eine freie neue Wortbildung, Satzqualität oder deutsche Wortbildung ist hier nicht automatisch prüfbar. Das gilt auch bei einem Einstieg aus einer thematisch verwandten Familie.
 
-### D5 · Textbelege
+### D5 `evidence` · Textbelege
 
 - Ein vollständig erfundener kurzer Vergleichstext enthält zwei ausdrücklich angegebene Strecken und weitere Informationen.
-- Eine Aussage wird gewählt; Sätze werden einzeln ausgewählt und wieder abgewählt. Die Markierungen gehören sichtbar zum Text.
-- Geprüft werden nur die definierte Vergleichsaussage und genau die beiden dafür nötigen Textstellen. Ein zufälliges Markieren aller Sätze ist keine vollständige Lösung.
+- A wählt eine vom Text gestützte Aussage. B bezieht sich ausdrücklich auf die vorgegebene erste Vergleichsaussage; ihre Textbelege werden einzeln ausgewählt und wieder abgewählt. Die Markierungen gehören sichtbar zum Text.
+- A prüft nur die definierte Vergleichsaussage, B genau die beiden dafür nötigen Textstellen. Ein zufälliges Markieren aller Sätze ist keine vollständige Lösung.
 - Aus dem Vergleich folgt hier **keine Ursache**. Eigene Begründungen können festgehalten werden, erhalten aber keine automatische Qualitätsnote.
 
-### D6 · Diagrammskala
+### D6 `chart-scale` · Diagrammskala
 
 - Daten: drei Kreise, fünf Dreiecke, zwei Quadrate; Summe 10. Diese Werte ändern sich durch die Skala nicht.
 - Jede angebotene Skala ist gleichmäßig, beginnt bei null und reicht mindestens bis zum größten Wert. Beide Vergleichsbilder tragen dieselben Kategorien und Einheiten.
@@ -107,7 +101,7 @@ Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantiert
 - Zwei verschiedene Skalen werden festgehalten und nebeneinander verglichen. Größte Kategorie und Gesamthäufigkeit bleiben gleich.
 - Kein abgeschnittener Nullpunkt und keine nichtlineare Achse werden unbemerkt als neutrale Darstellung eingeführt.
 
-### D7 · Qualitativer Modellvergleich
+### D7 `fair-test` · Qualitativer Modellvergleich
 
 - **Eigenes synthetisches Modell, keine gemessenen Daten, keine physikalische Simulation mit SI-Einheiten.** Feste Bedingungen: derselbe dargestellte Wagen und derselbe dargestellte Start.
 - Veränderbar ist nur die Oberfläche. Modellannahme: glatt ergibt „weit“, rau ergibt „kurz“. Die grafische Endposition stellt nur diese qualitative Regel dar.
@@ -125,7 +119,7 @@ Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantiert
 | DIG-03 · Korrigierbarkeit | Auswahlen, Schritte und Eingaben sind korrigierbar. Neu beginnen setzt Modell und Rückmeldung zurück; eigene Erklärung, Notiz und Einschätzung bleiben erhalten. Rückgängig betrifft Modellhandlungen, nicht die persönliche Einschätzung. |
 | DIG-04 · Sprache | DE/EN für neue Bedienung und Aufgaben. Sprachwechsel erhält Bearbeitung und Einschätzung. Englische Wortbausteine bleiben als englischer Lerngegenstand erkennbar. |
 | DIG-05 · Eingabe | Touch und Tastatur, kein Drag- oder Hover-Zwang. Sichtbare Fokusführung, beschriftete Regler/Knöpfe, ausreichend große Ziele. |
-| DIG-06 · Rückwege | Original → digitale Demo → Papier/anderes Beispiel → zurück erhält Originalantworten und Reviews. Ein neuer Demozustand überschreibt keinen V5-Variantenreview. |
+| DIG-06 · Zusammenhang | A und B werden im selben Aufgabenrahmen bearbeitet. Auswahlwechsel und Papier-Rückweg erhalten Antworten und Notizen getrennt je Beispiel/Familie/Variante. Kein Wechsel in eine verdeckt andere Aufgabe. |
 | DIG-07 · Speicherung | Nur Arbeitsspeicher dieses Dokuments. Keine automatische Netzwerkanfrage oder dauerhafte Speicherung; ausdrücklicher Download zum Aufbewahren. |
 | DIG-08 · Papier | Papierweg erklärt Material, Handlung und Grenze; druckbare Vorlage ohne vorherige Antworten oder Einschätzungen. Bei D7 ein Versuchs-/Modellplan, keine vorgetäuschte Animation oder Messreihe. |
 | DIG-09 · Rückmeldung | Leer/noch unvollständig, passende Teilhandlung, überprüfbarer Zielzustand und menschliche Besprechung werden unterschieden. Keine automatische allgemeine Könnensbehauptung. |
@@ -133,9 +127,9 @@ Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantiert
 
 ### Zustandsdaten und Export
 
-Die sieben Laufzeit-IDs sind stabil. Jeder Demonstrator hält seinen Bearbeitungszustand unabhängig: Stellenzahlen; Uhrminuten und Hilfe; zwei Rechenpfade; Wortbausteine und Bedeutung; Textmarkierungen und Aussage; Skalenvergleiche und Antworten; Modellbedingungen, Vorhersage und Läufe. Einschätzung und eigene Notiz werden zusätzlich dem jeweiligen Demonstrator zugeordnet.
+Die sieben Laufzeit-IDs sind stabil. A und B halten ihren Zustand getrennt: Ergebniseingabe beziehungsweise Stellenzahlen, Uhrminuten und Hilfe, Zahlenstrahlsprünge, Wortbausteine und Bedeutung, Textmarkierungen und Aussage, Skalenvergleiche sowie Modellbedingungen und Läufe. Eigene Notizen und Einschätzungen gehören zum ausgewählten Inhalt. Bestandsantworten und Notizen sind zusätzlich nach Familien-ID und Beispielvariante getrennt.
 
-Der lesbare Inspektionszugang `window.BQ_LAB_DIGITAL` dient der Prüfung des Prototyps; er ist **keine beschlossene Produktionsschnittstelle**. Daten/Status können dort gelesen werden. Änderungen für die Bedienprüfung erfolgen über die sichtbaren Eingaben. Die konkrete Form von `getState()` sowie Selektoren und Modellfunktionen steht in der [Runtime-Quelle](../prototypen/bedienlabor-digital.mjs).
+Der lesbare Inspektionszugang `window.BQ_LAB_COMPARISON` dient der Prüfung des Prototyps; er ist **keine beschlossene Produktionsschnittstelle**. Die vorherigen getrennten Oberflächen werden nicht als zusätzliche Navigation beibehalten. Änderungen für die Bedienprüfung erfolgen über sichtbare Eingaben. Die konkrete Form von `getState()` sowie Selektoren und Modellfunktionen steht in der [Runtime-Quelle](../prototypen/bedienlabor-digital.mjs).
 
 Ein Export muss Demo-ID, Beispiel, Empfehlung, Grenzen, Quellen und eigene Einschätzungen nachvollziehbar enthalten. Exportierte Nutzereingaben sind keine Literaturbelege und werden nicht ins Repo übernommen. Antworten und Markierungen früherer Bearbeitung dürfen nicht auf dem leeren Übungsblatt erscheinen.
 
@@ -157,7 +151,7 @@ Für Sprache, Textbelege und Untersuchungen gelten die bereits gelesenen IES/WWC
 
 | ID / Registerbezug | Gelesene Quelle / Stelle | Zulässige Verwendung |
 |---|---|---|
-| Q-DIGITAL / `eefDigital` | [EEF, Using Digital Technology to Improve Learning](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/digital/EEF_Digital_Technology_Guidance_Report.pdf), 2019, S. 6, 12, 16, 20. | Lernbedarf, Modellierung, gezielte Übung und handlungsleitende Rückmeldung. Das kurze Zitat in REC-01 stammt von S. 6. |
+| Q-DIGITAL / `eefDigital` | [EEF, Using Digital Technology to Improve Learning](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/digital/EEF_Digital_Technology_Guidance_Report.pdf), 2019, S. 6, 12, 16, 20. | Lernbedarf, Modellierung, gezielte Übung und handlungsleitende Rückmeldung. Das kurze Zitat in REC-02 stammt von S. 6. |
 | Q-PIECES / `mlcPieces` | [MLC, Number Pieces – How To](https://apps.mathlearningcenter.org/number-pieces/info/info-how-to.html), Toolbar & Annotation Palette, Break Pieces / Join Pieces. | Funktionsbeleg für Zerlegen/Bündeln; keine Wirksamkeitsstudie. Kein Code oder Bildmaterial übernommen. |
 | Q-CLOCK / `mlcClock` | [MLC, Math Clock](https://www.mathlearningcenter.org/apps/math-clock), App Features. | Gekoppelte/freie Zeiger, digitale Zeit, Minutenschritte als dokumentierte Werkzeugoptionen. Kein Nachweis, dass unsere Uhr besser lehrt. |
 | Q-INQUIRY / `phetInquiry` | [PhET Professional Development Team, Guided Inquiry](https://phet.colorado.edu/files/guides/PhetGuideActivityDoc_v8-final_en.pdf), 20.11.2014, eine Seite, Punkte 1–4 und 7. | Lernziel, Vorwissen, begründetes Erkunden und Vorhersage/Prüfen. Kein Import einer PhET-Simulation und kein physikalischer Nachweis unseres qualitativen Modells. |
@@ -176,11 +170,15 @@ Für Sprache, Textbelege und Untersuchungen gelten die bereits gelesenen IES/WWC
 
 | ID | Prüfkriterium |
 |---|---|
+| ORIENT-01 | Lernziel, gemeinsame Aufgabe, A, B und Empfehlung sind ohne Unterseitenwechsel erkennbar. Der D3-Einstieg zeigt Ergebnisfeld und tatsächlich veränderbaren Zahlenstrahl, keine zwei gleichen Rechenwegformulare. |
+| ORIENT-02 | Bei D3 bleiben 24, 18 und Zielwert 42 in beiden Varianten gleich. Auch die übrigen Vergleichsbeispiele wechseln beim Bedienen nicht unbemerkt ihren Ausgangspunkt. Zusätzliche Leistungsanteile werden erklärt. |
+| ORIENT-03 | Default D3: gemeinsame Aufgabe, kurze Empfehlung sowie Kernkontrollen beider Varianten sind bei 1280×800 und 768×1024 sichtbar. Quellen-/Technikdetails sind zunächst zugeklappt. Auf kleinen Bildschirmen bleibt die Auswahl nachvollziehbar erreichbar. |
+| ORIENT-04 | Alle 177 Bestandsgruppen/708 Varianten samt Status und die zehn weiteren Bedienbeispiele bleiben über denselben Auswahlbereich erreichbar. Keine Behauptung, die sieben Vergleiche seien Varianten jeder Bestandsfrage. |
 | D1-A | Tausch `[2,3,13] → [2,4,3]` und Rücktausch erhalten 243. Entfernen aus leerer Stelle und nicht ausführbares Bündeln verändern nichts; Bereichsgrenzen sind wirksam. |
 | D2-A | Ziel 215 Minuten = 3:35; Zeigerwinkel 210°/107,5°. Schritte über 11:59/12:00 und zurück bleiben konsistent. Hilfe und Sprache ändern die Zielzeit nicht. |
-| D3-A | Leer, ungültige Eingabe, zu großer Schritt, identische Wege und zwei verschiedene vollständige Wege werden unterschieden; Zurücknehmen ist möglich. |
+| D3-A | A prüft 42. B unterscheidet leer, ungültigen/zu großen Sprung, einen einzigen Sprung und mindestens zwei passende positive Sprünge bis 42. Zurücknehmen und Korrektur sind möglich. |
 | D4-A | Alle vier Wortformen einschließlich `happi-` vor `-ness` korrekt; nur Zielwort plus passende Bedeutung erfüllt die geschlossene Aufgabe. |
-| D5-A | Leere Auswahl, zusätzliche unpassende Markierungen, falsche Aussage und passende Aussage mit genau zwei Textbelegen unterscheiden sich. Keine Kausalitätsbehauptung. |
+| D5-A | A unterscheidet leere/falsche/passende Aussagewahl; B unterscheidet leere, zusätzliche unpassende und genau zwei passende Textbelege für die vorgegebene Aussage. Keine Kausalitätsbehauptung. |
 | D6-A | Daten 3/5/2 und Summe 10 bleiben bei jeder angebotenen Skala gleich; Nullpunkt und Abstände korrekt; zwei gleiche Aufnahmen erfüllen den Vergleich nicht. |
 | D7-A | Lauf ohne Vorhersage erzeugt kein Ergebnis. Oberflächenwechsel verwirft die ungenutzte Vorhersage; zwei unterschiedliche Oberflächen erforderlich. Ergebnisse bleiben als Modellannahmen gekennzeichnet. |
 | ALL-A | Alle sieben sind mit Tastatur und Touch bedienbar; neue Texte DE/EN, Sprache und Rückwege erhalten den Stand. Originaldaten bleiben erhalten. |
@@ -194,7 +192,7 @@ Tatsächliche Ergebnisse, genaue Prüfrevisionen und verbleibende Grenzen stehen
 | Datei | Verantwortung |
 |---|---|
 | [Dieses Dokument](bedienlabor-digitale-lernaufgaben.md) | Fachlicher Vertrag, Empfehlung, Quelleninterpretation, Status und Abnahmekriterien. |
-| [bedienlabor-digital.mjs](../prototypen/bedienlabor-digital.mjs) | Wartbare Demo-Daten, geschlossene Modelle und eigenständige Oberfläche. |
+| [bedienlabor-digital.mjs](../prototypen/bedienlabor-digital.mjs) | Wartbare Daten/Modelle, erhaltene Bedienbeispiele und die gemeinsame Vergleichsoberfläche. |
 | [bedienlabor-alternativen.mjs](../prototypen/bedienlabor-alternativen.mjs) | V5-Quellen-/Profilinventar und Zuordnungen zum vorhandenen Bestand. |
 | [bedienlabor-bestand-erzeugen.mjs](../prototypen/bedienlabor-bestand-erzeugen.mjs) | Quellenprüfung und reproduzierbare Einbettung in das Einzel-HTML. |
 | [lernaufgaben-ui-agnostisch.html](../prototypen/lernaufgaben-ui-agnostisch.html) | Auslieferbares, autarkes Artefakt; eingefrorene Daten plus eigene Bedienung. |
@@ -202,7 +200,7 @@ Tatsächliche Ergebnisse, genaue Prüfrevisionen und verbleibende Grenzen stehen
 
 Vor einer späteren BQ-Integration sind getrennt zu entscheiden und umzusetzen:
 
-1. Welche konkrete Aufgabenfamilie und welches Lernziel die erste digitale Variante erhält; REC-01 empfiehlt hierfür zunächst D1 zur weiteren Erprobung.
+1. Welche konkrete Aufgabenfamilie und welches Lernziel eine digitale Variante erhält. REC-02 empfiehlt die Auswahl am jeweiligen Lernziel; eine Entscheidung über den Produktumfang ist damit nicht getroffen.
 2. Produktionsschema für Aufgaben, Antworten und Teilschritte sowie die Einbindung in die vorhandene Darbietung. Der Prototyp legt dafür keine neuen BQ-Ereignisse fest.
 3. Welche geschlossene Antwort als einzelner Nachweis gelten darf und welche Erklärung/Handlung menschliche Rückmeldung braucht. Bestehende Evaluationslogik bleibt führend.
 4. Umgang mit Hilfen, Übungsblättern und Rückmeldungen innerhalb der bereits vorhandenen Steuerung; keine unbemerkte zweite Lernstandsberechnung.
@@ -214,6 +212,7 @@ Vor einer späteren BQ-Integration sind getrennt zu entscheiden und umzusetzen:
 |---|---|
 | V4 · 29.11.2026 | Bestandsinventar und bedienbare repräsentative Aufgaben ergänzt. |
 | V5 · 29.11.2026 | Quellenbegründete Arbeitskarten; digitale Gegenentwürfe überwiegend noch nicht bedienbar. |
-| **V6 · 30.11.2026** | Auftrag für sieben zusätzliche digitale Beispiele, begründete Empfehlung und dieses wiederverwendbare Dokument. **REC-01 ist eine Empfehlung, keine Produktentscheidung.** |
+| V6 · 30.11.2026 | Sieben zusätzliche digitale Beispiele und erste Programmdokumentation. Technische Funktionen geprüft; Peter kritisierte die unübersichtlichen Einstiege und den fehlenden klaren Vergleich. Keine Nutzerabnahme daraus ableiten. |
+| **V7 · 30.11.2026** | Eine gemeinsame Arbeitsfläche, echte nebeneinander bedienbare Varianten derselben Aufgabe, Empfehlung pro Lernziel und eine Auswahl für alle Inhalte. Dieses Dokument wird entsprechend neu geordnet; **REC-02 bleibt eine Empfehlung, keine Produktentscheidung.** |
 
 Bei Änderungen werden betroffenes Lernziel, Programmvertrag, Quelleninterpretation und Prüfnachweise gemeinsam nachgeführt. Neue Diskussionsideen bleiben Vorschläge, bis eine Entscheidung ausdrücklich dokumentiert ist.
