@@ -1,6 +1,6 @@
 # Fahrplan der Änderungen
 
-Stand 28.11.2026 · Peters Vorgabe: Änderungen in sinnvoller Reihenfolge und sinnvollen Paketen, damit das Projekt nicht aus den Fugen gerät.
+Stand 30.11.2026 · Peters Vorgabe: Änderungen in sinnvoller Reihenfolge und sinnvollen Paketen, damit das Projekt nicht aus den Fugen gerät.
 
 ## Regeln
 
@@ -45,15 +45,31 @@ Gefundene Fehler stehen in `docs/fehler-backlog.md`.
 
 Der Umbau läuft auf main ab **0.160.0-beta** (Peter, 28.11.; 0.153.x ist durch ältere Proben belegt). Der Rückweg bei Problemen: den Stand aus `beta/0.152` mit der nächsthöheren Nummer erneut veröffentlichen.
 
+## Stufen bis zum App Store (Peter 30.11.)
+
+1 **GitHub** (heute, Testinstanz) · 2a **TestFlight intern** (bis 100 Personen im eigenen App-Store-Connect-Team, ohne Prüfung durch Apple) · 2b **TestFlight extern** (andere Familien; der erste Build jeder Version geht durch den Beta App Review) · 3 **App Store**.
+
+Jede Stufe hat Bedingungen, die vorher erfüllt sein müssen (Prüfliste „Apple-Vorgaben“ im Backlog, Abschnitt „Spätestens vor“). Themen späterer Stufen werden früh mitgeprüft, damit nichts Überflüssiges gebaut wird und kein großer Umbau nötig ist. Jede Stufe beginnt erst, wenn die vorige erfolgreich war.
+
+| Stufe | Was davor passiert |
+| --- | --- |
+| 1 · GitHub | Pakete 2, 3, 4 in dieser Reihenfolge |
+| vor 2a | Paket 6 „Echte App“ (A2, A3, A9, A13) |
+| vor 2b | endgültige Datenschutzerklärung (A8), Paket 5 Englisch und Handbuch |
+| vor 3 | Apple-Speicher umsetzen (A4), Marken prüfen (A7), Trinkgeld (A15) |
+
+**Pensum (Peter 30.11.):** pro Nachricht eine Entscheidung, pro Sitzung höchstens ein Brett im Klickdummy; neue Themen in den Eingang, nicht ins laufende Paket.
+
 ## Pakete in dieser Reihenfolge
 
 | Nr. | Paket | Inhalt | Voraussetzung | Stand |
 | --- | --- | --- | --- | --- |
 | 1 | **Grundlagen** (nur Dokumente) | Leitbild, dieser Fahrplan, Anhalten von A und D; Wichtiger Hinweis; Textleitlinie Regel 8 | – | in Arbeit (PR #253) |
 | 2 | **Rechtliche Bereinigung** (App, klein; dringend, weil das Testsystem unverschlüsselt öffentlich ist) | Textdurchsicht aus dem Leitbild: IB/PYP und Motto der Schule entfernen, neues Motto, Leitsatz im Wissensbaum, Über Big Quest und Wichtiger Hinweis neu, Zitate der Schule im Konzept ersetzen, Rückmeldungen, Code-Kommentare, Quizfrage „ATL“, Pisolala „Risk-taker“, Quellengruppe; **Abzeichen-Namen** | Paket 1 gemergt; Abzeichen-Namen endgültig (Regel „Name ohne Steigerung“) | Entscheidungen fast fertig |
-| 3 | **Elternbereich neu** (ersetzt A, D und E) | Klickdummy-Seiten 1–6 als Abschnitt I: Übersicht, Fachansicht, Hilfe, Verwalten mit Aufgabensteuerung, Evaluations, ⚙️ Einstellungen; Extras-Schalter, Start auf Englisch, Learning-goal-Punkte aus dem Backlog, Vormerkungen | Klickdummy entschieden; Paket 2 umgesetzt | Klickdummy in Durchsicht; gesammelt im Backlog `docs/konzept/backlog.md` |
+| 3 | **Elternbereich neu** (ersetzt A, D und E) | Klickdummy-Seiten 1–6 als Abschnitt I: Übersicht, Fachansicht, Hilfe, Verwalten mit Aufgabensteuerung, Evaluations, ⚙️ Einstellungen; Extras-Schalter, Start auf Englisch, Learning-goal-Punkte aus dem Backlog, Vormerkungen; Apple-Entscheidungen A5 (Links nur im Elternbereich, Hinweis „Sie verlassen Big Quest.“) und A14 (Hinweis, Erlaubnis und Vorschau mit ersetzten Namen bei „Evaluation übernehmen“). Anmeldung, Konto und Sicherung nur so weit, wie Stufe 1 sie braucht, weil sie vom künftigen Speicher abhängen (A4) | Klickdummy entschieden; Paket 2 umgesetzt | Klickdummy in Durchsicht; gesammelt im Backlog `docs/konzept/backlog.md` |
 | 4 | **Karriereleiter** (Belohnungen) | Sterne, Sternenregen, Titel, Abzeichen-Auslöser und Stufen nach der Analyse vom 28.11. (Befunde 2–10), Frage „vier Belohnungen zu viel?“, Grafik fürs Handbuch | Entscheidungen zur Analyse; Paket 2 umgesetzt (Namen) | Analyse fertig, Entscheidungen offen |
 | 5 | **Englisch und Handbuch** | Klickdummy und Elterntexte auf Englisch durchsehen; Handbuch ersetzt nach gemeinsamem Abgleich den Elternteil des Konzepttexts | Pakete 3 und 4 umgesetzt | später |
+| 6 | **Echte App** (vor Stufe 2a) | Web-App ins App-Paket, ohne Netz lauffähig, Updates über neue App-Versionen (A2, A3); Privacy Manifest (A9); Apple Developer Program (A13); Richtung für den Apple-Speicher entscheiden (A4); dient als Vorlage für spätere Apps | Paket 3 umgesetzt | später |
 
 **Begleitend vor der Beta:** fachkundige Prüfung von Wichtigem Hinweis, Impressum, Datenschutz, Motto, Abzeichen-Namen und Begriffen aus Toddle (nach Paket 2, vor der Beta mit fremden Familien).
 
@@ -62,5 +78,4 @@ Der Umbau läuft auf main ab **0.160.0-beta** (Peter, 28.11.; 0.153.x ist durch 
 Ausführlich gesammelt wird im Backlog `docs/konzept/backlog.md` (Sammlung, kein Auftrag); Fehler der laufenden Beta in `docs/fehler-backlog.md`.
 
 - Überschrift „Learner Profile Attributes“ in den Evaluations: behalten oder umbenennen (wird nach Paket 1 entschieden, dann Paket 2 oder 3).
-- iPad-Hülle für die Familienfassung oder echte App (Toddle-Übernahme außerhalb des Testsystems).
 - Alte, weiter erreichbare Instanzen prüfen: alte Testadresse (Legacy v148) und die Proben unter big-quest-test.github.io (Formular, lokaler KI-Pilot, Kamera, Passwort, Zugang). Sie zeigen ältere Texte, ggf. mit IB-Bezug und Motto der Schule; abschalten oder schützen (Entscheidung Peter, gehört zu Paket 2).
