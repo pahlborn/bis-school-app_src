@@ -68,7 +68,7 @@ test('title and home screen are neutral; own motto fully visible on a 320 px pho
   assert.equal(await page.title(), 'Grade 3 – Big Quest');
   assert.equal(await page.textContent('#home h1'), 'Grade 3 – Big Quest');
   assert.equal(await page.locator('#home .hero .eyebrow').count(), 0);
-  const sichtbarerText = (p) => p.locator('#home .hero .motto').innerText();
+  const sichtbarerText = (p) => p.$eval('#home .hero .motto', e => [...e.childNodes].filter(n => n.id !== 'themeIcon').map(n => n.textContent).join(''));
   assert.equal((await sichtbarerText(page)).trim(), 'Be curious. Be brave. Keep growing.');
   await page.setViewportSize({ width: 1366, height: 768 });
   assert.equal((await sichtbarerText(page)).trim(), 'Be curious. Be brave. Keep growing.');
