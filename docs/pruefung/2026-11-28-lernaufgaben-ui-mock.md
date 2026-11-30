@@ -1,6 +1,28 @@
 # Lernlabor · aktueller Stand und Prüfnachweise
 
-## Aktuell: V8 · „Show me how“ vom 30.11.2026
+## Aktuell: V9 · Auswahl erklären und Grade-3-Abdeckung abgrenzen
+
+**Zweckfrage:** Peter kann die drei Auswahlbereiche und ihre Zahlen nicht sinnvoll einordnen und fragt nach der Abdeckung des bereitgestellten Grade-3-Buchs. Diese ausdrücklich beauftragte Orientierung wird im bestehenden Lernlabor ergänzt; keine Änderung an Big Quest.
+
+- Kurze Auswahltexte **„Bedienwege · 7“**, **„BQ-Bestand · 177“**, **„Werkzeuge · 10“**; direkte Erklärung des ausgewählten Zwecks und aufklappbare gemeinsame Einordnung. Die Zahlen stehen nicht für „177 vorhanden plus 17 neu“. Die technische Bestandsauswahl heißt Aufgabengruppe, nicht pädagogische Familie.
+- Direkt auf derselben Arbeitsfläche: **„Grade 3: Oxford bisher teilweise berücksichtigt“**. Das Mathematikbuch ist weder ein vollständiger Katalog aller Fächer noch bereits vollständig in Familien und Lernanforderungen des Labors übersetzt. Kein neuer Inhaltsbereich und keine neuen Buchaufgaben gebaut.
+- Inhaltsverzeichnis der bereitgestellten PDF (PDF-Seite 4) nachgelesen: 32 Themen in zehn Units; dies ist keine Zahl von BQ-Quests oder pädagogischen Familien. Bisher gezielt herangezogene Buchstellen und Grenzen stehen im bestehenden Programmdokument. Die Inhaltsverzeichnisprüfung ist keine Vertiefungsprüfung aller Kapitel.
+
+| Nachweis V9 | Ergebnis / Grenze |
+|---|---|
+| Ausgangsstand | Draft PR #252, `36947162019ba020ac0fd9a103f87133830be953`; Produkt-main frisch geprüft: `6efafa2be8d71c5dd7a07b2869c9e718cc046331`. Relevante Produkt- und fünf vorgegebene Konzept-/Auftragsdateien unverändert gegenüber dem letzten Abgleich. |
+| Auslieferungs-HTML | SHA256 `9e8c688dfbe659155377a7da5d37f020a893b2ee64a66701a84ee0abdb786b2e`, **3.558.691 Byte**. |
+| Tatsächlicher Ausführender | Atlas/Codex `/root`, ohne neue Delegation. Die unabhängige Argus-Prüfung weiter unten gilt V8; keine neue unabhängige V9-Prüfung behauptet. |
+| Gezielte Browserprüfung | Vorhandenes Chromium/Playwright, lokale HTML-Bytes mit `page.setContent`, offline. **30 Ansichten:** drei Auswahlbereiche × DE/EN × 320/375/768/1024/1440 px, jeweils mit geöffneten Erläuterungen. Passender Beschreibungstext, drei Einordnungen, Buchgrenze, beschriftete Verknüpfung und kein horizontaler Überlauf. Kurze Auswahltexte zusätzlich auf Platz für Text und Pfeil geprüft. |
+| Erhaltene Inhalte | `stock-data`, `alternative-data` und `help-data` **roh bytegleich zur V8**; weiterhin 177 Gruppen, 708 Bestandsbeispiele, **725 Hilfen**, keine offenen Hilfspläne. Keine erneute fachliche Vollprüfung unveränderter Erklärschritte behauptet. |
+| Zustand und Rückwege | D3-Ergebnis eingegeben/geprüft, Hilfe weitergeschaltet und Notiz erfasst; Auswahl durch alle drei Bereiche erhält den Zustand. Papier-Rückweg und TXT-Inhalt geprüft. Die neue Orientierung erscheint nicht auf dem leeren Papierblatt. |
+| Sichtkontrolle / Korrektur | Zu lange Auswahltexte wurden in der Sichtkontrolle erkannt und gekürzt; DE-Desktop und EN bei 1024 px tatsächlich angesehen. Keine echte iPad-/Safari-Abnahme. |
+| Laufgrenzen | **0 JavaScriptfehler / 0 automatische Netzwerkanfragen** im abschließenden Lauf. Erzeuger, Syntax-, Wörterlisten- und Diffprüfung lokal; kein CI-Erfolg behauptet, keine volle App-Testsuite für diese reine Labor-Textänderung. |
+| Monitor | Tatsächlicher Anstoß [7280262277](https://github.com/pahlborn/agentarium/issues/2#issuecomment-7280262277), Zwischenstand [7280360311](https://github.com/pahlborn/agentarium/issues/2#issuecomment-7280360311). Anstoß aus dem Originalkommentar zurückgelesen. Veröffentlichung ist keine Beobachtung der Monitoranzeige; fehlende historische Meldungen nicht nachgebaut. Vollabruf aller Issue-2-Kommentare scheiterte mit `Transport closed`; gezielter aktueller Abruf via bestehendem GitHub-CLI gelang. Globaler semantischer Cursor bleibt unbekannt. |
+
+Der aktuelle Auftrag ist die verständliche Orientierung und ehrliche Abgrenzung. **Ein vollständiger Buch-zu-Familien-Abgleich und seine Umsetzung sind noch offen.** Keine App-Änderung, kein Merge und keine Veröffentlichung. Kinderverständnis und Jahresabdeckung werden nicht aus UI-Prüfungen abgeleitet.
+
+## Vorherige Prüfung: V8 · „Show me how“ vom 30.11.2026
 
 **Zweckfrage:** Taugen familienbezogene Erklärmuster und ihre Visualisierung als verständliche Hilfe zur jeweils konkreten Aufgabe? Peter beauftragt alle Aufgaben des unabhängigen **Lernlabors**; Big Quest selbst wird nicht geändert. Eine vollständige technische Zuordnung ist ausdrücklich kein Nachweis des Verstehens bei einem Kind.
 

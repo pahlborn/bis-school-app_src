@@ -1,6 +1,6 @@
 # Lernlabor: Aufgaben, Erklärhilfen und Programmvertrag
 
-Stand: 30.11.2026 · Dokumentrevision V8 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
+Stand: 30.11.2026 · Dokumentrevision V9 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
 
 ## 1. Status und Geltung
 
@@ -21,7 +21,7 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 
 ## 2. So ist das Labor aufgebaut
 
-1. **Links auswählen:** Vergleichsbeispiel, vorhandene Familie oder weiteres Bedienbeispiel. Der Auswahlbereich bleibt an derselben Stelle; auf kleinen Bildschirmen ist er zuklappbar.
+1. **Links auswählen:** „Bedienwege“, „BQ-Bestand“ oder „Werkzeuge“. Der Auswahlbereich erklärt den gewählten Zweck direkt unter der Auswahl; „Wie hängen die Bereiche zusammen?“ erläutert alle drei. Auf kleinen Bildschirmen ist die Auswahl zuklappbar.
 2. **Eine Aufgabe lesen:** Lernziel und gemeinsame Aufgabenwerte stehen über der Bearbeitung. Beim Vergleichen wechseln weder Zahlen noch Ausgangstext unbemerkt.
 3. **Bedienungen ausprobieren:** Bei den sieben Vergleichsbeispielen stehen A und B nebeneinander; auf schmalen Bildschirmen untereinander. Beide sind unmittelbar bedienbar, ohne erst eine weitere Seite öffnen zu müssen.
 4. **Empfehlung verstehen:** Eine kurze Begründung steht direkt beim Aufgabenrahmen. Sie nennt die bevorzugte Variante für dieses Ziel und den sinnvollen Zweck der anderen.
@@ -31,6 +31,26 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 Der Einstieg zeigt **24 + 18**. Links wird das Ergebnis eingegeben; rechts werden eigene positive Sprünge auf einem Zahlenstrahl aufgebaut. Die unterschiedlichen Bedienungen beantworten dieselbe Beispielrechnung. Bei vorhandenen Familien bleibt die bestehende Bedienung erhalten; ein Vorschlag aus der Literatur steht ausdrücklich als Vorschlag in den aufklappbaren Details. Sie machen unterschiedliche Leistungsanteile sichtbar: das richtige Ergebnis beziehungsweise zusätzlich die gewählte Zerlegung.
 
 Die frühere doppelte Rechenwegmaske ist kein Vergleich unterschiedlicher Bedienformen und wird dafür nicht weiterverwendet. Die früher getrennten Einstiege für Bedienideen, Bestand, Arbeitskarte und digitale Demo werden durch die gemeinsame Arbeitsfläche ersetzt.
+
+### Die drei Bereiche zählen unterschiedliche Dinge
+
+| Auswahl im Lernlabor | Was ist darin? | Wozu dient es? |
+|---|---|---|
+| **Bedienwege · 7** | Sieben ausgewählte gemeinsame Aufgaben mit je zwei Bedienvarianten. | Dieselbe Aufgabe etwa durch Ergebniseingabe und durch eigene Zahlenstrahlsprünge bearbeiten; beurteilen, was dabei sichtbar wird. Keine Liste von sieben neuen Familien. |
+| **BQ-Bestand · 177** | 708 eingefrorene Beispiele aus 177 technischen Gruppen des BQ-Quellbestands über sieben Fächer. 154 Gruppen regulär eingeordnet, 21 Vorschau, zwei Archiv. | Bestehende Antwortformen und ihre zusätzlichen Erklärhilfen ansehen. Ein Generator oder eine Bankgruppe ist keine eigene Quest und nicht automatisch eine pädagogische Familie; Vorschau/Archiv sind keine Aussage über die Freischaltung im Kinderkonto. |
+| **Werkzeuge · 10** | Zehn eigenständige Beispiele für Eingaben und Handlungen, etwa Bildwahl, Punktsetzen und Zeichnen. | Eine Bedienung einzeln ausprobieren. Weder zehn neue BQ-Familien noch ein vollständiger Jahresumfang. |
+
+Die Zahlen **dürfen nicht als „177 vorhanden plus 17 neu“ addiert werden**. Inhalte und Lernhandlungen können sich überschneiden. „Familie“ bleibt ein fachlicher Begriff; im Bestandsauswahlfeld heißt die technische Einheit deshalb ausdrücklich **Aufgabengruppe**.
+
+### Grade 3 und Oxford: Was ist abgedeckt?
+
+**Teilweise berücksichtigt, nicht vollständig umgesetzt oder zugeordnet.** Das bereitgestellte *Oxford Mathematics Primary Years Programme 3* (2019, ISBN 9780190312220) behandelt **Mathematik**. Es ist kein Katalog sämtlicher Aufgaben aller Fächer für Grade 3. Das Inhaltsverzeichnis (PDF-Seite 4) enthält 32 Themen in zehn Units; ein Buchthema ist weder automatisch eine Quest noch eine einzelne Aufgabenfamilie. Aus dem Buch allein folgt auch kein erschöpfender Katalog aller denkbaren mathematischen Aufgabenstellungen.
+
+Gezielt als fachliche Anregung herangezogen wurden bisher Stellenwert (gedruckte S. 2–5), mentale Addition (10–13), Zeit (82–85) und Diagramme (114–117); siehe Q-OXFORD. Passende Bestandsgruppen und eigene Laborbeispiele sind erreichbar. Das belegt **keine vollständige Abdeckung dieser Buchkapitel**, ihrer Schwierigkeitsstufen oder aller dort verlangten Lernhandlungen.
+
+Ein vollständiger Abgleich aller Buchthemen mit BQ-Familien, konkreten Aufgabenanforderungen, digitalen Werkzeugen und analogen Wegen liegt noch nicht vor. Beispiele für noch nicht vollständig zugeordnete Bereiche sind Geld (S. 56–59), 2D-/3D-Formen (86–93), Winkel (94–97), Symmetrie/Karten (98–109) sowie Zufall (126–133). Diese Einordnung sagt nicht, dass jeder Teilaspekt im BQ-Quellbestand fehlt. Das Vorhandensein eines Zeichenwerkzeugs oder Zahlenstrahls allein beweist keine fachliche Themenabdeckung.
+
+Der aktuelle Auftrag verbessert die Orientierung und kennzeichnet diese Grenze. Er baut weder neue Buchfamilien noch weitere Aufgaben in Big Quest ein und nimmt keinen vollständigen Jahreslehrplan vorweg. Die Inhaltsverzeichnisprüfung ersetzt keine vertiefte Analyse der hier noch offenen Kapitel. Im Lernlabor steht die Antwort unter „Grade 3: Oxford bisher teilweise berücksichtigt“ direkt auf derselben Arbeitsfläche.
 
 ## 3. Welche Variante wird empfohlen?
 
