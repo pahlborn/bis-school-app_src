@@ -104,7 +104,7 @@ test('HTML practice sheet uses the approved own motto', () => {
 });
 
 
-test('exact tree rule, one learning-skills quiz and the three approved German story variants', () => {
+test('exact tree rule, one learning-skills quiz and the three approved story variants in EN/DE', () => {
   assert.equal(TREE_TEXT.en.rule,'Every quest makes you grow. Everything you have grown stays.');
   assert.equal(TREE_TEXT.de.rule,'Jede Quest lässt dich wachsen. Alles Gewachsene bleibt.');
   const quiz=NOW_MC.filter(q=>q[0]==='Which of these is a <b>learning skill</b>?');
@@ -113,6 +113,9 @@ test('exact tree rule, one learning-skills quiz and the three approved German st
   assert.ok(story.de[1].includes('Das nennt man mutig sein: Man probiert etwas Neues, auch wenn es ein bisschen schwer ist.'));
   assert.ok(story.de[2].includes('Das nennt man mutig sein: Man probiert etwas, auch wenn es ein bisschen schwer ist.'));
   assert.ok(story.de[3].includes('Das war richtig mutig.'));
+  assert.ok(story.en[1].includes("That's called being brave: you try something new, even when it's a little hard."));
+  assert.ok(story.en[2].includes("That's called being brave: you try something, even when it's a little hard."));
+  assert.ok(story.en[3].includes('That was really brave.'));
 });
 test('optional original evaluation heading never borrows the assignment title; empty/absent headings use exact localized fallback', () => {
   const S=appSandbox(), h=S.holen('schoolAssessmentHeading');
