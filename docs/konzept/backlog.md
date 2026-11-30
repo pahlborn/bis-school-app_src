@@ -109,7 +109,7 @@ Entscheidung Peter 28.11. zu „nicht im Klickdummy“: **bleiben** – Konzept-
 
 **Anzahl der Quests (Peter 30.11., Schlussdurchsicht Seite 1):** überall „5 von 10 Quests frei“ (Übersicht, Fachansicht, Verwalten, auch bei Gruppen); auf der Übersicht steht die Zahl klein unter dem Fachnamen. Me as a Learner und Events (immer frei) ohne „frei“ (Klickdummy Version 182).
 
-**Schilder in der Fachansicht (Peter 30.11., Schlussdurchsicht Seite 2):** Eltern sehen dieselben Schilder wie das Kind auf der Quest-Karte (Paket 4), auf Deutsch: 🌱 „wächst“ (gespielt, noch nicht sicher) · 🍃 „sicher seit …“ · 🍎 „Extending seit …“ (höchster je erreichter Stand). Das undefinierte Schild „neu sicher“ entfällt. Neuland heißt bei den Eltern „🧭 Neuland“, damit 🌱 nur „wächst“ bedeutet (Klickdummy Version 183).
+**Schilder in der Fachansicht (Peter 30.11., Schlussdurchsicht Seite 2):** Eltern sehen dieselben Schilder wie das Kind auf der Quest-Karte (Paket 4), auf Deutsch: 🌱 „wächst“ (gespielt, noch nicht sicher) · 🍃 „sicher seit …“ · 🍎 „Extending seit …“ (höchster je erreichter Stand). Das undefinierte Schild „neu sicher“ entfällt. Neuland heißt bei den Eltern „🧭 Neuland“, damit 🌱 nur „wächst“ bedeutet (Klickdummy Version 183). **Fokus-Schild (Peter 30.11.):** nur „🎯 Im Fokus“; das Schild „Nicht im Fokus“ entfällt (Klickdummy Version 184).
 
 ## Paket 4 · Karriereleiter
 
