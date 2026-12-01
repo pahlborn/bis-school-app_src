@@ -23,8 +23,8 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
     await page.locator(`[data-psubj="${f}"]`).first().click(); await page.waitForSelector('#pBack');
     const t = await page.textContent('#aboutBody');
     assert.ok(!t.includes('Was kann ich hier tun?'), 'no self-explanation in ' + f);
-    assert.match(await page.textContent('.pfmode'), /Automatisch: Big Quest wählt\. Manuell: Sie wählen\./);
-    assert.equal(await page.locator('.pfmode .info-btn[data-help="focusmode"]').count(), 1);
+    assert.match(await page.textContent('.pfmode'), /Fokus · Automatisch · gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);
+    assert.equal(await page.locator('.pfmode [data-practice-go]').count(), 1);
     const r = await page.$$eval('.pquest', (qs) => qs.map((q) => ({
       name: q.querySelector('.pqn')?.textContent || '',
       stand: !!q.querySelector('.pq2 .pqchips .pst'),
@@ -34,7 +34,7 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
       fuss: !!q.querySelector('details.phelpq .pfoot') || !q.querySelector('details.phelpq'),
       basis: !!q.querySelector('details.pbasis > summary'),
       blatt: !!q.querySelector('.pq3 [data-psheetq]'),
-      fokus: !q.querySelector('.pq3 [data-pfocus]') && !!document.querySelector('[data-pfocus="'+q.dataset.parentQuest+'"]'),
+      fokus: !q.querySelector('.pq3 [data-pfocus]') && !!document.querySelector('[data-practice-go]'),
       preview: !!q.querySelector('[data-ppreview]')
     })));
     for (const q of r) {

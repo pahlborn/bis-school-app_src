@@ -94,6 +94,8 @@ export const EINSTELLUNGEN = ['settings', 'backup', 'grants', 'accounts', 'about
 
 /** Which view of the grown-ups area is open: 'settings' (⚙), 'help' (?) or null (overview / subject). */
 export async function elternAnsicht(page) {
+  if (await page.$('#pEvaluations')) return 'evaluations';
+  if (await page.$('#pPracticeBack')) return 'practice';
   if (await page.$('#pSetBack')) return 'settings';
   if (await page.$('#pHelpBack')) return 'help';
   return null;
@@ -102,6 +104,8 @@ export async function elternAnsicht(page) {
 export async function elternAnsichtOeffnen(page, ziel) {
   const jetzt=await elternAnsicht(page);if(jetzt===ziel)return;
   if(!ziel){await page.locator('#pOverview').click();await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
+  if(ziel==='evaluations'){await elternAnsichtOeffnen(page,'practice');await page.locator('[data-practice-link]').click();await page.waitForSelector('#pEvaluations');return;}
+  if(ziel==='practice'){await page.locator('#pPractice').click();await page.waitForSelector('#pPracticeBack');return;}
   await page.locator(ziel==='settings'?'#pSettings':'#pHelp').click();await page.waitForSelector(ziel==='settings'?'#pSetBack':'#pHelpBack');
 }
 /** Open existing native disclosures with actual keyboard-operable summary clicks. */
@@ -117,7 +121,10 @@ export async function detailsOeffnen(page, selector){
 /** Grown-ups area: overview on top, chapters (school, sheets, support, concept) open in place; settings, backup,
  *  grants and "about the app" are in ⚙, the admin chapter stays on the overview; the guide ('app') is the ? help view. 'home' leaves a subject
  *  page or a view; every other chapter is opened with real clicks (⚙ first where needed, then its title). */
+export async function toggleEvaluations(page){await elternSeite(page,(await elternAnsicht(page))==='evaluations'?'home':'school');}
 export async function elternSeite(page, seite) {
+  if(seite==='school'){await elternAnsichtOeffnen(page,'evaluations');return;}
+  if(seite==='sheets'){await elternAnsichtOeffnen(page,'practice');return;}
   if (seite === 'home') {
     await elternAnsichtOeffnen(page, null);
     if (await page.$('#pBack')) await page.locator('#pOverview').click();
@@ -197,3 +204,9 @@ export async function frageBeantworten(page, q) {
     await klick(page, '#checkOrder');
   }
 }
+
+/** Approved moved focus controls. Accept only the explicit mode-change confirmation. */
+export async function focusOeffnen(page){await elternAnsichtOeffnen(page,'practice');await detailsOeffnen(page,'#pManualFocus');await page.locator('#pManualFocus details').evaluateAll(ds=>ds.forEach(d=>d.open=true));}
+export async function focusAktion(page,action){const dialog=d=>{if(!/^(Sind Sie sich sicher\?|Are you sure\?)/.test(d.message()))throw Error('Unexpected confirmation: '+d.message());d.accept();};page.on('dialog',dialog);try{return await action();}finally{page.off('dialog',dialog);}}
+export async function focusModus(page,mode){await elternAnsichtOeffnen(page,'practice');await focusAktion(page,()=>page.locator(`[data-fmode="${mode}"]`).first().click());}
+export async function focusQuest(page,k){await focusOeffnen(page);await focusAktion(page,()=>page.locator(`[data-focus-quest="${k}"]`).click());}

@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 import { MODUL_JSON } from '../werkzeug/module.mjs';
 // Vorbereitung Stufe 4, Aufgabe "Familienfassung bauen" (05.11.): Bauart "Familie" (werkzeug/familie.mjs, familieBauen
 // in werkzeug/bauen.mjs) - die echte App mit Konto-, GitHub- und Abgleich-Modulen, ohne konten.json, ohne Schuldaten,
@@ -512,9 +513,9 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
     assert.equal(await page.locator('.pnokid').count(), 0, 'normal account login provides the child');
     assert.equal(await page.evaluate(([id, events]) => localStorage.getItem('bqf_' + id + '__events') === events, [childId, expectedEvents]), true, 'same complete child event history after normal login');
     await elternSeite(page, 'home');
-    await page.locator('[data-psec="school"] > summary').click();
+    await toggleEvaluations(page);
     await page.locator('.psrow').first().waitFor();
-    await page.locator('[data-psec="school"] > summary').click();
+    await toggleEvaluations(page);
     assert.equal(await page.locator('.pbackup-note').count(), 1, 'family overview shows backup tip after practice');
     const records = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)])));
     for (const lang of ['de', 'en']) {
@@ -522,8 +523,8 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
       const note = await page.locator('.pbackup-note').innerText();
       assert.match(note, lang === 'de' ? /Tipp: Sichern Sie .+s Lernstand – so bleiben alle Erfolge erhalten\./ : /Tip: Back up .+’s learning progress to keep every achievement\./);
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), lang === 'de' ? 'Jetzt sichern' : 'Back up now');
-      await page.locator('[data-psec="school"] > summary').click();
-      const school = await page.locator('[data-psec="school"]').innerText();
+      await toggleEvaluations(page);
+      const school = await page.locator('#pEvaluations').innerText();
       assert.match(school, /Evaluations/); assert.match(school, /Consolidating \(C\)|Requires support \(RS\)/);
       const sourceTask = BEISPIEL.kinder.kathie.tasks[0];
       const sourceRow = page.locator('.psrow').filter({ hasText: sourceTask.title });
@@ -537,7 +538,7 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
       assert.ok(detail.includes(sourceTask.good[lang]), 'family teacher text stays verbatim');
       assert.equal(verboteneTreffer(await page.locator('body').innerText(), WOERTER).length, 0, 'built family surface contains no prohibited terms');
       assert.deepEqual(await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)]))), records, 'reading text leaves stored events unchanged');
-      await page.locator('[data-psec="school"] > summary').click();
+      await toggleEvaluations(page);
       const subjects = await page.locator('[data-psubj]').evaluateAll(buttons => buttons.map(button => button.dataset.psubj));
       for (const subject of subjects) {
         await page.locator(`[data-psubj="${subject}"]`).click();

@@ -28,6 +28,8 @@
     { "name": "lueckentexte", "bau": "live", "browserTests": ["auftrag2-bestaetigt", "elternbereich-d1", "elternbereich-d4"] },
     { "name": "elterntexte", "bau": "live", "browserTests": ["auftrag2-bestaetigt", "elternbereich-d1", "elternbereich-d2", "elternbereich-d4", "elternbereich-e1", "elternbereich-e3", "elternbereich-f6"] },
     { "name": "ansichtszustand", "bau": "live", "browserTests": ["paket3-nachbesserung"] },
+    { "name": "practice-settings", "bau": "live", "browserTests": ["paket3-schritt2"] },
+    { "name": "parent-loading", "bau": "live", "browserTests": ["paket3-schritt2", "konto-anmeldung-browser"] },
     { "name": "elternuebersicht", "bau": "live", "browserTests": ["paket3-schritt1", "elternbereich-e1", "elternbereich-e3"] },
     { "name": "krypto", "bau": "test", "browserTests": ["testbau"] },
     { "name": "ereignisse", "bau": "test", "browserTests": ["testbau"] },

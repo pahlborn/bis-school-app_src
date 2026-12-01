@@ -561,14 +561,14 @@ final class BrowserPage: NSObject, ObservableObject, WKScriptMessageHandlerWithR
     private var nativeTask: Task<Void, Never>?
     private let readKey: () throws -> String
     private let transport: ClaudeClient.Transport?
-    private let loader: (WKWebView, URL) -> Void
+    private let loader: @MainActor (WKWebView, URL) -> Void
     var toddleOpener: (@MainActor () async -> Bool)?
     private let url: URL
     private let persistent: Bool
 
     init(url: URL, persistent: Bool, readKey: @escaping () throws -> String = { try ClaudeKey.read() },
          transport: ClaudeClient.Transport? = nil,
-         loader: @escaping (WKWebView, URL) -> Void = { view, url in view.load(URLRequest(url: url)) }) {
+         loader: @escaping @MainActor (WKWebView, URL) -> Void = { view, url in view.load(URLRequest(url: url)) }) {
         self.url = url
         self.persistent = persistent
         self.readKey = readKey
@@ -584,7 +584,7 @@ final class BrowserPage: NSObject, ObservableObject, WKScriptMessageHandlerWithR
             configuration.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "bigQuestEvaluation")
             configuration.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "bigQuestDeviceConnection")
             // Native-only view wording for the import button (main frame, this origin only). Display text, never key material.
-            let nativeImport = "Object.defineProperty(window,'bigQuestNativeImport',{value:Object.freeze({label:Object.freeze({de:'Aus Toddle',en:'From Toddle'})})});"
+            let nativeImport = "Object.defineProperty(window,'bigQuestNativeImport',{value:Object.freeze({evaluationProtocol:'consent.v1',label:Object.freeze({de:'Aus Toddle',en:'From Toddle'})})});"
             configuration.userContentController.addUserScript(WKUserScript(source: nativeImport, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page))
         }
         let webView = WKWebView(frame: .zero, configuration: configuration)

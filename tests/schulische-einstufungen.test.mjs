@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 // Evaluations neu gestaltet (Peter, 05.11., Punkt 4). Erfundene Schuldaten (60 Aufgaben über gut ein Schuljahr),
 // keine echten. Echte Klicks.
 //  T1  Tabelle: eine Zeile je bewerteter Aufgabe (Datum · Fach · Aufgabe · Einstufungen in Worten · Details), neueste zuerst;
@@ -77,9 +78,9 @@ async function erwachsen(page, wer, pw = C[wer]) {
   if (pw === C[wer]) await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#parentClose');
 }
-const kapitel = (page) => page.locator('details.psec[data-psec="school"]');
-async function kapitelOeffnen(page) { if (!(await kapitel(page).evaluate((e) => e.open))) await kapitel(page).locator('> summary').click(); }
-const zeilen = (page) => page.$$eval('details.psec[data-psec="school"] tr.psrow', (r) => r.map((x) => Number(x.dataset.psrow)));
+const kapitel = (page) => page.locator('#pEvaluations');
+async function kapitelOeffnen(page) { if(!await page.locator('#pEvaluations').count())await toggleEvaluations(page); }
+const zeilen = (page) => page.$$eval('#pEvaluations tr.psrow', (r) => r.map((x) => Number(x.dataset.psrow)));
 async function filtern(page, f) {
   for (const k of ['area', 'period', 'sort']) if (f[k] !== undefined) await kapitel(page).locator(`select[data-psf="${k}"]`).selectOption(f[k]);
   if (f.weak !== undefined) await kapitel(page).locator('input[data-psf="weak"]').setChecked(f.weak);
@@ -299,7 +300,7 @@ test('T5 iPhone width: cards instead of the table, nothing sticks out', async ()
   assert.ok(td.every((x) => x[1] === 'block') && /Datum/.test(td[0][2]), JSON.stringify(td[0]));
   await karte.locator('[data-psdet]').click();
   assert.ok(await k.locator('tr.psdet[data-psdetrow="0"]').isVisible());
-  const breit = await page.evaluate(() => ({ seite: document.documentElement.scrollWidth, fenster: window.innerWidth, zu: [...document.querySelectorAll('details.psec[data-psec="school"] *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => e.tagName + '.' + e.className).slice(0, 5) }));
+  const breit = await page.evaluate(() => ({ seite: document.documentElement.scrollWidth, fenster: window.innerWidth, zu: [...document.querySelectorAll('#pEvaluations *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => e.tagName + '.' + e.className).slice(0, 5) }));
   assert.ok(breit.seite <= breit.fenster, JSON.stringify(breit));
   assert.deepEqual(breit.zu, []);
   // closed details stay hidden in the card layout

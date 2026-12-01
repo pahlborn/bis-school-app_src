@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 import { MODUL_JSON } from '../werkzeug/module.mjs';
 // Stufe 3c, Werkzeug-Teil: Bauart "Testinstanz" (werkzeug/testinstanz.mjs, testinstanzBauen in werkzeug/bauen.mjs).
 // Testbau ohne Schuldaten, ohne konten.json, ohne Familienpasswort; Speicher unter bqt_, Token unter bqt_gh. Der Suchlauf
@@ -470,7 +471,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
     assert.deepEqual(imported.map(e => e.type), ['school_import'], 'only the requested school import was added');
     assert.deepEqual(imported[0].payload.data, example.kinder.kathie, 'the complete imported school source stays unchanged');
     await elternSeite(page, 'home');
-    await page.locator('[data-psec="school"] > summary').waitFor();
+    await page.locator('#pPractice').waitFor();
     assert.equal(await page.locator('.pbackup-note').count(), 1, 'candidate test parent sees the backup tip after practice');
     const records = () => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)])));
     const before = await records();
@@ -478,8 +479,8 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       await page.locator(`.phdr [data-plang="${lang}"]`).click();
       assert.match(await page.locator('.pbackup-note').innerText(), lang === 'de' ? /Tipp: Sichern Sie .+s Lernstand – so bleiben alle Erfolge erhalten\./ : /Tip: Back up .+’s learning progress to keep every achievement\./);
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), lang === 'de' ? 'Jetzt sichern' : 'Back up now');
-      await page.locator('[data-psec="school"] > summary').click();
-      const school = page.locator('[data-psec="school"]');
+      await toggleEvaluations(page);
+      const school = page.locator('#pEvaluations');
       assert.match(await school.innerText(), /Evaluations[\s\S]*(Consolidating \(C\)|Requires support \(RS\))/);
       const sourceRow = school.locator('.psrow').filter({ hasText: example.kinder.kathie.tasks[0].title });
       const sourceIndex = await sourceRow.getAttribute('data-psrow');
@@ -492,7 +493,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.ok(detail.includes(example.kinder.kathie.tasks[0].good[lang]), 'candidate test teacher text stays verbatim');
       assert.equal(verboteneTreffer(await page.locator('body').innerText(), woerterLesen(lies(QUELLEN.woerter))).length, 0, 'built test surface contains no prohibited terms');
       assert.deepEqual(await records(), before, 'candidate test reading leaves every stored event unchanged');
-      await page.locator('[data-psec="school"] > summary').click();
+      await toggleEvaluations(page);
       const subjects = await page.locator('[data-psubj]').evaluateAll(buttons => buttons.map(button => button.dataset.psubj));
       for (const subject of subjects) {
         await page.locator(`[data-psubj="${subject}"]`).click();

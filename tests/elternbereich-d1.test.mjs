@@ -1,3 +1,4 @@
+import {focusAktion} from './app-hilfen.mjs';
 // Paket D1/D1b (Konzept Elternbereich 6.2–6.5): Lücken-Logik, seit D1b je Standard (Peter 02.11., Entscheidung B).
 // Erfundene Schuldaten, keine echten.
 //  T14 (ohne Anteil in Practise Today, der kommt mit D2):
@@ -95,7 +96,7 @@ test('T14 gaps: which quests, one active, order, focus, reaching secure before t
   assert.ok(!l.offen.some((x) => x.startsWith('M-N4')), 'old quest record closes its standard'); assert.equal(l.aktiv, 'M-N2', 'old quest key for the active gap');
   // manual focus: untouched by gaps
   await setze(page, { gaps: null });
-  const manuell = await page.evaluate(() => { const G = window.__g; G.setFocusMode('manual'); return G.focusTopics(); });
+  const manuell = await focusAktion(page,()=>page.evaluate(() => { const G = window.__g; G.setFocusMode('manual'); return G.focusTopics(); }));
   await setze(page, { gaps: { closed: {}, active: 'M-N2' } });
   assert.deepEqual(await page.evaluate(() => window.__g.focusTopics()), manuell, 'manual focus stays as chosen');
   assert.deepEqual(fehler, []);
@@ -130,8 +131,8 @@ test('T14 a teacher looking through a grant writes nothing; parents see the gap 
   assert.match(await karte('detective').locator('.ptag.gapwait').innerText(), /Learning goal · Consolidating \(C\) · Evaluation \d\d\.\d\d\.\d{4} · wartet/);
   for (const k of ['combos', 'wordprob']) assert.equal(await karte(k).locator('.ptag.gapwait').count(), 1, 'both quests of a waiting gap marked: ' + k);
   assert.equal(await karte('round').locator('.ptag.gap, .ptag.gapwait').count(), 0, 'no gap tag without a gap');
-  assert.equal(await page.getAttribute('[data-pfocus="numbers"]', 'aria-pressed'), 'true', 'active gap switched on in the automatic focus');
-  assert.equal(await page.getAttribute('[data-pfocus="detective"]', 'aria-pressed'), 'false', 'waiting gap not in the focus');
+  assert.equal(String(await page.locator('[data-parent-quest=\"numbers\"] .ptag.focus').count()>0), 'true', 'active gap switched on in the automatic focus');
+  assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false', 'waiting gap not in the focus');
   await page.locator('.phdr [data-plang="en"]').click();
   assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /Learning goal · Requires support \(RS\) · Evaluation/);
   assert.deepEqual(fehler, []);

@@ -36,7 +36,7 @@ import WebKit
             let view = page.view
             view.frame = CGRect(x: 0, y: 0, width: 768, height: 1024)
             try await ready(view)
-            let origin = try await view.evaluateJavaScript("location.href + ' | ' + location.origin")
+            let origin = (try await view.evaluateJavaScript("location.href + ' | ' + location.origin") as? String) ?? "unavailable"
             print("Synthetic WK location/origin: \(origin); active native scope: \(page.isEvaluationPage)")
             let before = observed.count
             let result = try await view.callAsyncJavaScript("return await window.runProof()", arguments: [:], in: nil, contentWorld: .page) as! [String: Any]

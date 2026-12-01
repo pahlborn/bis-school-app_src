@@ -1,3 +1,4 @@
+import {focusOeffnen,focusModus,focusQuest} from './app-hilfen.mjs';
 // Schreibhaken 3b-1b-1 (S12, Aufgabe 3b-1): Profil, Sprache des Kindes, Spannungsgrenze (storyCap), Tageshinweise
 // (Begruessung, Raetsel, Geburtstagsfeier) und Checklisten schreiben im Testbau je ein Ereignis ("Letzte gilt").
 // Mit echten Klicks; danach liefert derive(Ereignisse) fuer diese Werte genau das, was die App gespeichert hat.
@@ -173,15 +174,15 @@ test('3b-1b-2 Listen: Advent-Tuerchen (Kind), Freischalten und Fokus je Quest, F
   await page.locator(`.ppreview [data-punlock="${zweite}"]`).click();
   r = await vergleich(page);
   assert.ok(r.app.unlocked.includes('fractions'));
-  if(!await page.locator('.pfocus-choice').evaluate(d=>d.open))await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="fractions"]').click();                       // automatic -> manual with the automatic list +- fractions
+  await focusOeffnen(page);await focusQuest(page,'fractions');                       // automatic -> manual with the automatic list +- fractions
   r = await vergleich(page);
   assert.equal(r.app.focusMode, 'manual'); assert.ok(Array.isArray(r.app.focusManual));
-  if(!await page.locator('.pfocus-choice').evaluate(d=>d.open))await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="fractions"]').click();
+  await focusOeffnen(page);await focusQuest(page,'fractions');
   r = await vergleich(page);
-  await page.locator('[data-fmode="auto"]').click();
+  await focusModus(page,'auto');
   r = await vergleich(page);
   assert.equal('focusMode' in r.app, false); assert.equal('focusManual' in r.app, false);
-  await page.locator('[data-fmode="manual"]').click();
+  await focusModus(page,'manual');
   await page.locator('[data-all-unlocks]').click();
   await page.locator('#pAllUnlocks [data-punlock="fractions"]').click();              // lock again
   r = await vergleich(page);

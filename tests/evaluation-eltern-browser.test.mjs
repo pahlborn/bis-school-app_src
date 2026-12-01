@@ -147,7 +147,7 @@ async function evaluationFamily(t, options = {}) {
   const admin = await ersteAnmeldung({ zugang: access, code: adminCode.code, passwort: 'Werkzeug-Admin-Passwort-1', now: Date.now() });
   const parentCode = await startcodeAusstellen({ zugang: access, aussteller: admin, anmeldename: 'mira.sonnenweg', art: 'parent', now: Date.now() });
   const config = JSON.stringify({ art: 'github', repo: REPO, wurzel: '', basis: storage.basis });
-  const server = await appServer({ bauart: 'test', anpassen: (h) => h.replace('/*BQ_SPEICHER*/null', () => config).replace(/\}\)\(\);\s*<\/script>/, 'window.__evaluationIntegration={eventHook,evVersion,schoolLogVersion,schoolEvaluationTarget,schoolFromAccount,renderSheets,openGaps,activeGap,focusTopics,classTopics,schoolStandFor,standOf,buildToday,gapData,kontoAbgleich,beginYearRound(){const questions=[];for(let i=0;i<8&&questions.length<8;i++)questions.push(...WORLDS.numbers.build().filter(q=>q.kind==="mc"&&levelOf(q)===2&&!q.assisted));if(questions.length<8)throw new Error("Missing real year-level questions");startRound("numbers");state.round=questions.slice(0,8);state.results=state.round.map(()=>null);renderQuestion();},currentAnswer:()=>state.round[state.idx].answer,schoolSectionOpen:()=>state.popen?.includes("school"),openLegacy(){const t=schoolEvaluationTarget();schoolEvaluationDraft={child:t.id,author:t.author,title:"",day:"",standard:"",rating:"",evaluation:crypto.randomUUID(),revision:crypto.randomUUID(),preview:false,focus:false};renderSheets();},draft:()=>schoolEvaluationDraft,adult:()=>adultUser&&{user:adultUser.user,role:adultUser.role},viewedKid,viewerGrant:()=>{const g=viewerGrant();return g&&{scope:[...g.scope]};},async loginAs(name,password){show("login");renderLogin("adult",{name});await kontoLoginAbsenden("adult",name,password);return adultUser&&adultUser.user;}};})();</script>') });
+  const server = await appServer({ bauart: 'test', anpassen: (h) => h.replace('/*BQ_SPEICHER*/null', () => config).replace(/\}\)\(\);\s*<\/script>/, 'window.__evaluationIntegration={eventHook,evVersion,schoolLogVersion,schoolEvaluationTarget,schoolFromAccount,renderSheets,openGaps,activeGap,focusTopics,classTopics,schoolStandFor,standOf,buildToday,gapData,kontoAbgleich,beginYearRound(){const questions=[];for(let i=0;i<8&&questions.length<8;i++)questions.push(...WORLDS.numbers.build().filter(q=>q.kind==="mc"&&levelOf(q)===2&&!q.assisted));if(questions.length<8)throw new Error("Missing real year-level questions");startRound("numbers");state.round=questions.slice(0,8);state.results=state.round.map(()=>null);renderQuestion();},currentAnswer:()=>state.round[state.idx].answer,schoolSectionOpen:()=>state.pview==="evaluations",openLegacy(){const t=schoolEvaluationTarget();schoolEvaluationDraft={child:t.id,author:t.author,title:"",day:"",standard:"",rating:"",evaluation:crypto.randomUUID(),revision:crypto.randomUUID(),preview:false,focus:false};renderSheets();},draft:()=>schoolEvaluationDraft,adult:()=>adultUser&&{user:adultUser.user,role:adultUser.role},viewedKid,viewerGrant:()=>{const g=viewerGrant();return g&&{scope:[...g.scope]};},async loginAs(name,password){show("login");renderLogin("adult",{name});await kontoLoginAbsenden("adult",name,password);return adultUser&&adultUser.user;}};})();</script>') });
   t.after(() => server.close());
   const browser = await browserStarten();
   t.after(() => browser.close());
@@ -1320,7 +1320,7 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   await P.page.waitForFunction(name => window.__evaluationIntegration?.adult()?.user === name, TEACHER, { timeout: 60000 });
   // Actual parent authenticates again (no parentAbmelden: the parent key must stay open in this account folder).
   assert.equal(await P.page.evaluate(([name, password]) => window.__evaluationIntegration.loginAs(name, password), [PARENT, parentPassword]), PARENT);
-  await P.page.waitForSelector('#aboutBody details.psec[data-psec="school"]', { timeout: 60000 });
+  await P.page.waitForSelector('#pPractice', { timeout: 60000 });
   await elternSeite(P.page, 'school');
   await P.page.waitForFunction(name => {
     const app = window.__evaluationIntegration;
@@ -1349,7 +1349,7 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   // Actual teacher authenticates again; the parent key stays open in the same account folder.
   assert.equal(await P.page.evaluate(([name, password]) => window.__evaluationIntegration.loginAs(name, password), [TEACHER, teacherPassword]), TEACHER);
   assert.deepEqual(await P.page.evaluate(() => window.__evaluationIntegration.adult()), { user: TEACHER, role: 'teacher' });
-  await P.page.waitForSelector('#aboutBody details.psec[data-psec="school"]', { timeout: 60000 });
+  await P.page.waitForSelector('#pPractice', { timeout: 60000 });
   await elternSeite(P.page, 'school');
   await P.page.waitForFunction(login => {
     const app = window.__evaluationIntegration;

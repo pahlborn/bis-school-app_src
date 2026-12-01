@@ -1,3 +1,4 @@
+import {START_PACKAGE} from './startpaket-fixture.mjs';
 // Uebungsblaetter zum Ausdrucken, Eintragen durch das Kind (A9), Stand fuer Erwachsene (A10), Seite "About".
 //   node --test tests/blaetter.test.mjs
 
@@ -10,7 +11,6 @@ import { WURZEL, QUELLEN } from '../werkzeug/bauen.mjs';
 import { appServer, browserStarten, appOeffnen, klick, zurStart, elternOeffnen, elternSeite, aboutAbschnitt, zustand, sichtbar, frageBeantworten } from './app-hilfen.mjs';
 
 const quelltext = await appLesen('utf8');
-const FOCUS = new Function('return ' + quelltext.match(/const FOCUS=(\[[^\]]*\]);/)[1])();
 const VERBOTEN = ['requires support', 'consolidating', 'meeting expectations', 'extending', 'level '];
 
 let browser, server;
@@ -39,7 +39,7 @@ test('Uebungsblatt: 6 Aufgaben aus den Fokus-Themen, Schreibaufgabe, Loesungssei
   const blaetter = await lies(page, 'sheets');
   assert.equal(blaetter.length, 1);
   assert.equal(blaetter[0].items.length, 6);
-  assert.deepEqual(blaetter[0].items.map((i) => i.q.world).filter((w) => !FOCUS.includes(w)), []);
+  assert.deepEqual(blaetter[0].items.map((i) => i.q.world).filter((w) => !START_PACKAGE.includes(w)), []);
   const text = (await page.evaluate(() => document.querySelector('#printArea').innerText)).toLowerCase();
   assert.deepEqual(VERBOTEN.filter((w) => text.includes(w)), []);
   assert.deepEqual(fehler, []);

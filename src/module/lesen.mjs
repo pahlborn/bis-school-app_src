@@ -24,7 +24,7 @@ import { effectiveTime } from './ereignisse.mjs';
    abgeleitet or letzte-gilt; tests/module/lesen.test.mjs compares both lists). Not here: treeStage (a device note:
    "the tree grew" is shown once per device - the tree itself follows the practice days), events. */
 export const LESEN_KIND = Object.freeze(['attempts', 'ev', 'due', 'total', 'badges', 'tried', 'rankSeen', 'rankPolicy', 'name', 'lastName', 'birthday', 'mySchool', 'emoji',
-  'bdayParty', 'sheets', 'sheetNo', 'focusMode', 'focusManual', 'unlocked', 'storyCap', 'greetDay', 'mysteryDone', 'storyRead',
+  'bdayParty', 'sheets', 'sheetNo', 'focusMode', 'focusManual', 'unlocked', 'locked', 'topicRequests', 'storyCap', 'greetDay', 'mysteryDone', 'storyRead',
   'treeLedger', 'starLedger', 'jokeSeen', 'contentFeedback', 'jokeRejected', 'kidLang', 'gaps', 'grants', 'grantlog', 'lastBackup']);
 export const LESEN_KIND_PRAEFIX = Object.freeze(['best_', 'chk_', 'advent']);
 /* a person's own values (area person:<id>); muted of a child is in the child's log (profile_set) */
