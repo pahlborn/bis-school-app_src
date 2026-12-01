@@ -7035,9 +7035,9 @@ function schoolSourceHTML(d,de){
   if(d.sourceStage==='review')return `<section class="pcard" data-eval-consent><h3>2 · ${de?'Vor dem Senden prüfen':'Check before sending'}</h3><p>${de?'Big Quest schickt diesen Text an Claude (Anthropic, USA). Claude ordnet ihn den Quests zu. Namen hat Big Quest schon durch [Name] ersetzt.':'Big Quest sends this text to Claude (Anthropic, USA). Claude matches it to quests. Big Quest has already replaced names with [Name].'}</p><p>${de?'Die Erlaubnis gilt nur für diese eine Evaluation. Prüfen Sie auch andere persönliche Angaben.':'Permission applies only to this evaluation. Check for other personal details, too.'} <a href="#eltern/einstellungen/aboutapp/privacy" data-eval-privacy>${de?'Datenschutzerklärung':'Privacy policy'}</a></p><label>${de?'Bereinigter Text':'Sanitized text'}<textarea name="source"${d.busy?' readonly':''}>${esc(d.source||'')}</textarea></label><button class="btn" type="button" data-eval-action="ai"${d.busy?' disabled':''}>${d.busy?(de?'Claude verarbeitet …':'Claude is processing …'):(de?'Einverstanden, an Claude senden':'I agree, send to Claude')}</button><button type="button" class="btn small" data-eval-action="source-back"${d.busy?' disabled':''}>${de?'‹ Zurück':'‹ Back'}</button></section>`;
   return `<section class="pcard" data-eval-source><h3>1 · ${de?'Text holen':'Get the text'}</h3><h4>📋 ${de?'Text einfügen':'Paste text'}</h4><label>${de?'Evaluationstext':'Evaluation text'}<textarea name="source">${esc(d.source||'')}</textarea></label>${schoolNativeImportControl(d,de)}${schoolNativeCanSend()?`<button type="button" class="btn" data-eval-action="review">${de?'Vor dem Senden prüfen':'Check before sending'}</button>`:`<p class="small" data-eval-shell-update>${window.bigQuestNativeImport?(de?'Aktualisieren Sie die iPad-Hülle, um Text mit Einmalerlaubnis an Claude zu senden. Bis dahin können Sie die Angaben unten lokal eingeben.':'Update the iPad shell to send text to Claude with permission for each evaluation. Until then, enter the details locally below.'):(de?'Claude ist in der aktuellen iPad-Hülle verfügbar. Hier können Sie die Angaben lokal eingeben.':'Claude is available in the current iPad shell. Enter the details locally here.')}</p>`}<p class="small">${de?'Oder tragen Sie die Angaben unten selbst ein. Dabei wird nichts an Claude gesendet.':'Or enter the details yourself below. This sends nothing to Claude.'}</p></section>`;
 }
-function schoolEvaluationEffects(d,de){
+function schoolEvaluationEffects(d,de,{actions=false}={}){
   const ratings=d.assessment?schoolEvaluationStandards(d.assessment.criteria,{standardOverrides:d.standardOverrides||{}}):{[d.standard]:d.rating},keys=uniq(Object.keys(ratings).filter(s=>schoolEvaluationNeedsPractice(ratings[s])).flatMap(s=>schoolStandardInfo(s)?.quests||[]));
-  return `<section data-eval-effects><h4>${de?'Wirkt in Big Quest':'Effect in Big Quest'}</h4>${keys.map(k=>`<p>${esc(WORLDS[k]?.name||k)} · ${isLocked(k)?(de?'gesperrt · erst nach der Freigabe berücksichtigt':'locked · included only once turned on'):'Learning goal'}${isLocked(k)?` <button type="button" class="btn small" data-eval-unlock="${k}">${de?'Freigeben':'Turn on'}</button>`:''}</p>`).join('')||`<p>${de?'Kein zusätzlicher Übungsfokus.':'No additional practice focus.'}</p>`}${focusManualMode()?`<p>${de?'Der Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.':'Focus is set to Manual. This evaluation does not change it.'} <button type="button" class="btn small" data-eval-action="automatic">${de?'Zu Automatisch wechseln':'Switch to Automatic'}</button></p>`:''}</section>`;
+  return `<section data-eval-effects><h4>${de?'Wirkt in Big Quest':'Effect in Big Quest'}</h4>${keys.map(k=>`<p>${esc(WORLDS[k]?.name||k)} · ${isLocked(k)?(de?'gesperrt · erst nach der Freigabe berücksichtigt':'locked · included only once turned on'):Object.keys(ratings).some(s=>schoolEvaluationNeedsPractice(ratings[s])&&schoolStandardInfo(s)?.questRanks[k]===0)?'Learning goal':(de?'Zuordnung · kein zusätzliches Learning goal':'Mapping · no additional Learning goal')}${isLocked(k)&&actions?` <button type="button" class="btn small" data-eval-unlock="${k}">${de?'Freigeben':'Turn on'}</button>`:''}</p>`).join('')||`<p>${de?'Kein zusätzlicher Übungsfokus.':'No additional practice focus.'}</p>`}${focusManualMode()?`<p>${de?'Der Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.':'Focus is set to Manual. This evaluation does not change it.'}${actions?` <button type="button" class="btn small" data-eval-action="automatic">${de?'Zu Automatisch wechseln':'Switch to Automatic'}</button>`:''}</p>`:''}</section>`;
 }
 function schoolDocumentHTML(d,target){
   const de=PL()==='de', lang=de?'de':'en', doc=d.assessment, area=schoolArea(doc.area,schoolTexts(de));
@@ -7144,7 +7144,7 @@ function schoolEvaluationHTML(){
   const d=draft?.child===target.id && draft.author===target.author ? draft : null;
   if(d?.assessment && !d.withdrawn) return schoolDocumentHTML(d,target);
   const status=schoolEvaluationNotice?.child===target.id && schoolEvaluationNotice.author===target.author
-    ? `<p role="status">4 · ${de?'Bestätigt':'Confirmed'} · ${schoolEvaluationSyncHTML(schoolEvaluationNotice.revision,anmSchuleAbgeglicheneRevisionen(localStorage, target.id),de)}</p>` : '';
+    ? `<p role="status">4 · ${de?'Bestätigt':'Confirmed'} · ${schoolEvaluationSyncHTML(schoolEvaluationNotice.revision,anmSchuleAbgeglicheneRevisionen(localStorage, target.id),de)}</p>${schoolEvaluationNotice.effect?schoolEvaluationEffects(schoolEvaluationNotice.effect,de,{actions:true}):''}` : '';
   const criteria=de?STANDARD_TEXT:STANDARD_TEXT_EN;
   const start=`<button type="button" class="btn small" data-eval-action="open">${de?'Evaluation hinzufügen':'Add evaluation'}</button>`;
   if(!d) return `<div id="pSchoolEvaluation">${start}${status}${schoolEvaluationRemapHTML(target,de)}</div>`;
@@ -7199,7 +7199,8 @@ function bindSchoolEvaluation(body){
     return t && d?.child===t.id && d.author===t.author ? d : null;
   };
   box.addEventListener('click',async e=>{
-    const unlock=e.target.closest('[data-eval-unlock]');if(unlock&&current()){if(setQuestAvailable(unlock.dataset.evalUnlock,true)){renderHome();redraw();}return;}
+    const notice=schoolEvaluationNotice,target=schoolEvaluationTarget(),confirmed=notice&&notice.child===target?.id&&notice.author===target?.author&&schoolFromAccount(target.id)?.tasks.some(t=>t.manual?.revision===notice.revision);
+    const unlock=e.target.closest('[data-eval-unlock]');if(unlock&&confirmed){if(setQuestAvailable(unlock.dataset.evalUnlock,true)){renderHome();redraw();}return;}
     const remove=e.target.closest('[data-doc-remove]');
     if(remove && current()?.assessment && !current().preview && !current().busy){
       const d=current(), i=Number(remove.dataset.docRemove);
@@ -7229,7 +7230,7 @@ function bindSchoolEvaluation(body){
       catch(error){ if(current()===d){ d.error=error?.message||String(error); redraw(); } }
       return;
     }
-    if(action==='automatic'){if(setFocusMode('auto')){renderHome();redraw();}return;}
+    if(action==='automatic'){if(!confirmed)return;if(setFocusMode('auto')){renderHome();redraw();}return;}
     if(action==='review'&&current()?.assessment){
       const d=current();if(d.busy||!schoolNativeCanSend()||!d.source?.trim())return;d.busy=true;try{await schoolReviewSource(d,t);}catch(error){if(current()===d)d.error=error.message||String(error);}finally{d.busy=false;}redraw();body.querySelector('[data-eval-consent] textarea')?.focus();return;
     }
@@ -7350,7 +7351,7 @@ function bindSchoolEvaluation(body){
       evNeuLaden(); d.error=de?'Speichern fehlgeschlagen. Ihre Eingaben sind noch da.':'Saving failed. Your entries are still here.';
       redraw(); return;
     }
-    schoolEvaluationNotice={child,author:d.author,revision};
+    schoolEvaluationNotice={child,author:d.author,revision,effect:d.withdrawn?null:JSON.parse(JSON.stringify({assessment:d.assessment,standardOverrides:d.standardOverrides,standard:d.standard,rating:d.rating}))};
     schoolEvaluationCancel();
     state.sopen=[];
     renderSheets();

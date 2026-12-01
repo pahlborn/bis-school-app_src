@@ -41,7 +41,7 @@ English additions are listed here for PR #344. Existing school names, quest name
 - Update the iPad shell to send text to Claude with permission for each evaluation. Until then, enter the details locally below.
 - Claude is available in the current iPad shell. Enter the details locally here.
 - Or enter the details yourself below. This sends nothing to Claude.
-- Effect in Big Quest; locked · included only once turned on; Turn on; no additional practice focus; withdrawn
+- Mapping · no additional Learning goal; Effect in Big Quest; locked · included only once turned on; Turn on; no additional practice focus; withdrawn
 - Focus is set to Manual. This evaluation does not change it.
 - Confirmed; Learning goals; Instructions; Teacher feedback; Assessment Criteria (original quoted headings)
 - Evaluation with Claude (optional): In the current iPad shell, parents can send evaluation text to Claude (Anthropic, USA) to match it to quests. Big Quest replaces known first and last names of all family children and common teacher-name patterns on this device with [Name]. Only after reviewing the editable text and explicitly giving permission for this one evaluation does the shell send that text to Anthropic. Sending stays blocked if children’s profiles are missing. Manual entry stays local and needs no Claude permission. A preview is saved in the school area only after confirmation.

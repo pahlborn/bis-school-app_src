@@ -598,7 +598,7 @@ test('EV4/EV7 manual: confirmed criteria activate the visible gap, automatic foc
   t.diagnostic('Received confirmed school source: '+JSON.stringify({learningVersion:effect.learningVersion,schoolVersion:effect.schoolVersion,focus:effect.focus}));
   assert.ok(effect.focus.includes('numbers'), 'the actual automatic focus contains Time & Numbers');
   const actualRound=await K.page.evaluate(()=>window.__evaluationIntegration.buildToday());
-  assert.equal(actualRound.length,8,'the genuine child round has eight questions');assert.ok(actualRound.every(q=>q.world==='numbers'),'with no other current topic the received active goal supplies all eight questions');
+  const composition=actualRound.map(q=>({world:q.world,warmup:!!q.warmup,neuland:!!q.neuland,gap:!!q.gap}));t.diagnostic('Actual received-goal round: '+JSON.stringify(composition));assert.equal(actualRound.length,8,'the genuine child round has eight questions');assert.equal(actualRound.filter(q=>q.world==='round'&&q.warmup).length,1,'the existing M school starting point supplies the independent warm-up');assert.equal(actualRound.filter(q=>q.world==='numbers').length,7,'all seven remaining questions use the received active topic');assert.equal(actualRound.filter(q=>q.neuland).length,1,'the existing discovery slot is retained');
   assert.deepEqual(effect.school, { st: 'C', day: events[0].payload.day });
   assert.equal(effect.stand, 'C', 'standOf really starts at C before any own answers');
   // Existing test-build storage adapter prepares only invented practice evidence;
