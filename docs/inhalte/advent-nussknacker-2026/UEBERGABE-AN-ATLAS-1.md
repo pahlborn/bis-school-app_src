@@ -1,7 +1,10 @@
 # Big Quest · Adventsgeschichte für Atlas 1
 
 **Auftrag für den Einbau**
- Zeige in jedem der 24 Türchen des bestehenden Adventskalenders die zugehörige Folge von „Nussknacker und Mausekönig“ samt Illustration. Es ist eine zusammenhängende Geschichte. Türchen 24 enthält ihren Abschluss.
+
+Zeige in jedem der 24 Türchen des bestehenden Adventskalenders die zugehörige Folge von „Nussknacker und Mausekönig“ samt Illustration. Es ist eine zusammenhängende Geschichte. Türchen 24 enthält ihren Abschluss.
+
+**Langfassung vom 1. Dezember 2026.** Die Folgen umfassen auf Deutsch 191–214 Wörter und sind ungefähr doppelt so lang wie in der ersten Fassung. Verwende die Texte aus diesem Paket als redaktionelle Quelle für alle 24 Tage.
 
 ## Inhalt des Pakets
 

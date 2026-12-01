@@ -11,12 +11,20 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [{
-      en: 'Each available Advent door now reveals one illustrated episode of The Nutcracker and the Mouse King after either answer. Read it again directly in the child’s reading language. All 24 supplied illustrations are included for offline reading.',
-      de: 'Jedes verfügbare Adventstürchen zeigt nach jeder Antwort eine bebilderte Folge von Nussknacker und Mausekönig. Beim erneuten Öffnen lässt sie sich direkt in der Lesesprache des Kindes lesen. Alle 24 mitgelieferten Bilder sind auch offline enthalten.'
+      en: 'All 24 illustrated Nutcracker episodes now use the longer English and German edition. Opened Advent doors keep their reading progress and show the longer story directly, with the same pictures available offline.',
+      de: 'Alle 24 bebilderten Nussknacker-Folgen verwenden jetzt die längere deutsche und englische Fassung. Bereits geöffnete Adventstürchen behalten ihren Stand und zeigen direkt den längeren Text. Dieselben Bilder bleiben offline verfügbar.'
     }],
     bugfixes: []
   },
   history: [{
+    version: 'V 0.162.1 (Betaversion)',
+    epics: [],
+    stories: [{
+      en: 'Each available Advent door now reveals one illustrated episode of The Nutcracker and the Mouse King after either answer. Read it again directly in the child’s reading language. All 24 supplied illustrations are included for offline reading.',
+      de: 'Jedes verfügbare Adventstürchen zeigt nach jeder Antwort eine bebilderte Folge von Nussknacker und Mausekönig. Beim erneuten Öffnen lässt sie sich direkt in der Lesesprache des Kindes lesen. Alle 24 mitgelieferten Bilder sind auch offline enthalten.'
+    }],
+    bugfixes: []
+  }, {
     version: 'V 0.162 (Betaversion)',
     epics: [],
     stories: [{
