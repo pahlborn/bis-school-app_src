@@ -12,7 +12,7 @@ let browser, server;
 before(async () => { server = await appServer(); browser = await browserStarten(); });
 after(async () => { await browser?.close(); server?.close(); });
 
-const TEILE = ['stuck', 'goal', 'trip', 'way', 'ask', 'home'];
+const TEILE = ['goal', 'stuck', 'trip', 'ask', 'way', 'home'];
 
 test('T16 every quest card in every subject has the three levels; "How to help" has only the parts of 5.11 in their order', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -27,20 +27,21 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
     assert.equal(await page.locator('.pfmode .info-btn[data-help="focusmode"]').count(), 1);
     const r = await page.$$eval('.pquest', (qs) => qs.map((q) => ({
       name: q.querySelector('.pqn')?.textContent || '',
-      stand: !!q.querySelector('.phead .pqchips .pst'),
+      stand: !!q.querySelector('.pq2 .pqchips .pst'),
       zeile: q.querySelector('.pq2')?.textContent.trim() || '',
       hilfe: !!q.querySelector('details.phelpq, .phelp'),
       teile: [...q.querySelectorAll('details.phelpq .phpart')].map((p) => [...p.classList].find((c) => c !== 'phpart')),
       fuss: !!q.querySelector('details.phelpq .pfoot') || !q.querySelector('details.phelpq'),
       basis: !!q.querySelector('details.pbasis > summary'),
       blatt: !!q.querySelector('.pq3 [data-psheetq]'),
-      fokus: !!q.querySelector('.pq3 [data-pfocus]')
+      fokus: !q.querySelector('.pq3 [data-pfocus]') && !!document.querySelector('[data-pfocus="'+q.dataset.parentQuest+'"]'),
+      preview: !!q.querySelector('[data-ppreview]')
     })));
     for (const q of r) {
       karten++;
       assert.ok(q.name && q.stand, 'level 1: ' + JSON.stringify(q));
-      assert.match(q.zeile, /^(Noch nicht geübt|\d+ Aufgaben · \d+ selbst gelöst)/, 'level 2: ' + q.name);
-      assert.ok(q.hilfe && q.basis && q.blatt && q.fokus, 'level 3: ' + JSON.stringify(q));
+      assert.match(q.zeile, /Übungsstand in Big Quest[\s\S]*(Noch nicht geübt|\d+ Aufgaben · \d+ selbst gelöst)/, 'level 2: ' + q.name);
+      assert.ok(q.hilfe && q.basis && q.blatt && q.fokus && q.preview, 'level 3: ' + JSON.stringify(q));
       assert.ok(q.fuss, 'source as a footer: ' + q.name);
       assert.ok(q.teile.every((x) => TEILE.includes(x)), 'only the parts of 5.11: ' + q.teile.join(','));
       assert.deepEqual(q.teile, TEILE.filter((x) => q.teile.includes(x)), 'fixed order: ' + q.name + ' ' + q.teile.join(','));
@@ -52,8 +53,9 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
   // "ⓘ What is this based on?" opens a table
   await page.locator('[data-psubj="maths"]').first().click();
   const b = page.locator('.pquest').first().locator('details.pbasis');
-  await b.locator('summary').click();
-  assert.ok((await b.innerText()).includes('Worauf beruht das?'));
+  assert.equal(await b.evaluate(d=>d.open),true,'details open by default');
+  assert.ok((await b.innerText()).includes('Details zum Übungsstand'));
+  await b.locator('summary').click();assert.equal(await b.evaluate(d=>d.open),false,'details still close');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

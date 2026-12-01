@@ -80,8 +80,8 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.match(b, /Areas of Development[\s\S]*Daraus im automatischen Fokus: [^\n]*Word Problems/);
   assert.ok(!/Friction|S-F1|Kräfte/.test(b), 'no science standard in maths');
   // the school rating next to the app status at the quest
-  const round = await page.locator('.pquest', { has: page.locator('[data-pfocus="round"]') }).innerText();
-  assert.match(round, /🏫 Evaluation 27\.10\.2026\s+Meeting expectations \(M\)/);
+  const round = await page.locator('[data-parent-quest="round"]').innerText();
+  assert.match(round, /Evaluation 27\.10\.2026[\s\S]*Meeting expectations \(M\)/);
   // automatic focus = the teacher's next steps (Peter 01.11.): word problems yes, data detective no
   assert.equal(await page.getAttribute('[data-pfocus="wordprob"]', 'aria-pressed'), 'true');
   assert.equal(await page.getAttribute('[data-pfocus="detective"]', 'aria-pressed'), 'false');
@@ -93,7 +93,7 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   // English
   await page.locator('#pBack').click(); await page.locator('[data-psubj="maths"]').click();
   await page.locator('.phdr [data-plang="en"]').click();
-  assert.match(await page.locator('.pquest', { has: page.locator('[data-pfocus="round"]') }).innerText(), /🏫 Evaluation Oct 27, 2026\s+Meeting expectations \(M\)/);
+  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
   assert.match(await page.locator('#pSchool').innerText(), /From school/);
   assert.deepEqual(fehler, []);
   await ctx.close();

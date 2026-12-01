@@ -139,8 +139,8 @@ test('W1 parent shows the school M starting point with five wrong own answers an
   await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#parentClose');
   for(const lang of['de','en']){
    if(await page.locator('#pBack').count())await page.locator('#pBack').tap();await sprache(page,lang);await page.locator('[data-psubj="maths"]').tap();
-   const card=page.locator('.pquest').filter({has:page.locator('[data-pfocus="numbers"]')});
-   assert.match(await card.locator('.pqchips .pst').first().innerText(),lang==='de'?/Meeting expectations \(M\)/:/Meeting expectations \(M\)/);await card.locator('.pbasis summary').tap();
+   const card=page.locator('[data-parent-quest="numbers"]');
+   assert.match(await card.locator('.pqchips .pst').first().innerText(),lang==='de'?/Meeting expectations \(M\)/:/Meeting expectations \(M\)/);assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),true);
    assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt: Evaluation/:/Starting point: Evaluation/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
   }
   assert.deepEqual(fehler,[]);

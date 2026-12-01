@@ -134,6 +134,7 @@ test('T12 release notes: only the admin sees them; Epic / User Story / Bugfix ar
 test('T11 ⓘ of the assessment names the responsibility; the info page outside the grown-ups area keeps note and privacy', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kindDann(page, 'papa');
+  await page.locator('.poverview-details > summary').click();
   await page.locator('#aboutBody .info-btn[data-help="overview"]').first().click();
   assert.ok((await page.locator('#helpDlg').innerText()).includes(VERANTWORTUNG_DE), 'ⓘ of the assessment');
   await page.locator('#helpClose').click();

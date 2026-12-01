@@ -12,6 +12,14 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>[hidden]{display:none!important}html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}
+
+/* Paket 3, step 1: a calm reading hierarchy for the grown-ups area. */
+.pglance-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.pglance-head small{color:var(--muted);font-size:.76rem}
+.pwhere .psubject{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}.pwhere .pname{display:flex;flex-direction:column;gap:3px}.pwhere .pname small{font-size:.75rem;color:var(--muted);font-weight:400}.psubject-status{display:flex;justify-content:flex-end;align-items:center;gap:5px;flex-wrap:wrap}.psubject-status .pst{font-size:12px}
+.pwhere .psubjects{display:flex;flex-direction:column;gap:5px}.pwhere h3{margin:14px 0 6px}.plegend{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.pdots i.school-base{background:transparent;outline:2px solid currentColor;outline-offset:-2px}.poverview-details{margin-top:12px}.pquest-link{border:0;background:transparent;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px}.pquest-link:hover{color:var(--world)}
+.pquest{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:12px 0}.pquest .phead{padding-bottom:12px;border-bottom:1px solid var(--line)}.pquest .phead>div:first-child{flex:1;min-width:0}.pquest .phead>.pqchips{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;max-width:42%}.pqmilestone{font-size:12px;font-weight:600;white-space:normal;overflow-wrap:anywhere;max-width:100%;text-align:right;color:#52636c}.pqmilestone.secure{color:#33654b}.pqmilestone.extending{color:#795121}.ptag.focus{background:#edf1f4;color:#40505b;font-size:12px}.passessment,.pstatus-row{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:8px;align-items:start;padding:12px 0;font-size:.86rem;border-bottom:1px solid var(--line)}.passessment p,.pstatus-row p{margin:0 0 7px}.passessment .pst,.pstatus-row .pst{font-size:12px}.pstatus-row b{font-weight:600}.pstatus-row.pq2{font-weight:400}.pjourney-mini{display:flex;gap:3px;flex-wrap:wrap;margin:9px 0}.pjourney-mini span{padding:3px 6px;border-radius:4px;background:#edf0f3;color:#697784;font-size:.72rem}.pjourney-mini span.done{background:#e2eee5;color:#2b6542}
+.paccuracy{height:30px;position:relative;background:#edf0f3;border-radius:4px;margin:12px 0 15px}.paccuracy i{display:block;height:9px;background:#568466;border-radius:4px}.paccuracy span{position:absolute;top:11px;font-size:.65rem;transform:translateX(-50%)}.paccuracy .c{left:50%}.paccuracy .m{left:80%}.pbasis{font-size:.84rem;margin:10px 0}.pbasis>summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.pquest .phelpq{background:#f5f7f8}.pquest .phelpq.need{border-left:3px solid #c5b88d;background:#faf8f1}.pquest .pq3{padding-top:8px}.pquest .pqchips{max-width:100%;flex-wrap:wrap}.ppreview>summary{cursor:pointer;font-weight:600;padding:8px 0}.pfmode{margin-top:18px}.pfchoices{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}.pfaq,.pissue{padding:10px 0;border-bottom:1px solid var(--line)}.pfaq>summary,.pissue>summary,.pissues>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.phelp-view section,.pissues{margin:20px 0}.pfirststeps>li{padding-bottom:14px}.pfirststeps p{margin:5px 0}.pissue h4{font-size:.9rem;margin:13px 0 4px}.phelp-view .linkbtn{font-size:.86rem}.phelp-view p{line-height:1.55}.parent-preview-note{padding:10px 12px;border:1px solid #bac5ce;border-radius:10px;background:#f2f5f7;font-size:.9rem}
+@media(max-width:420px){.passessment,.pstatus-row{grid-template-columns:80px minmax(0,1fr)}.passessment>.pst,.pstatus-row>.pqchips{grid-column:2}.pquest{padding:12px}.pwhere .psubject-status .focus{display:none}}
 </style>
 <title>Grade 3 – Big Quest</title>
 <!-- Fredoka and Nunito are embedded when building (werkzeug/schriften.mjs, SIL Open Font License) - the app loads no fonts from outside -->
@@ -710,6 +718,7 @@ ol.steps{padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
     </div>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <div class="qcard">
+      <div id="parentPreviewNote" class="note-banner parent-preview-note" role="status" hidden></div>
       <div id="playNote" class="note-banner" hidden></div>
       <div class="eyebrow" id="qLabel"></div>
       <p class="small" id="roundStarRule"></p>
@@ -840,6 +849,8 @@ const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4
    bq2_<id>__<key>; passwords under bq2_pw_<id>. Before (and as a fallback if the move on this device
    failed): the FIRST student account used bq2_<key>, every other one bq2_<user>__<key>. Device-wide keys
    stay shared. */
+var parentPreview=null;
+const previewCopy = value => parentPreview && value!==undefined ? JSON.parse(JSON.stringify(value)) : value;
 const GLOBAL_KEYS=/^(session|sessionPrev|adultSession|adultUnlock|pw_.+|parentPin|muted|parentLang|migr|kidsHere|lastSeen|conceptSeen|glance|evDevice|personEvents|kontoListe|pendingAdmission)$/;
 let ID_STORAGE=false;
 /* account for a stored reference {id} or {user} (id first: login names may change, IDs never do) */
@@ -865,9 +876,9 @@ const pwKey = u => 'pw_'+(ID_STORAGE ? u.id : u.user);
 const sessionOf = u => ({user:u.user, id:u.id});
 const storeKey = k => { const ns=GLOBAL_KEYS.test(k)?'':childNs(); return 'bq2_'+(ns?ns+'__':'')+k; };
 const store = {
-get(k,d){ const q=evQuelle(k); if(q) return evLesen(q,k,d); try{ const v=localStorage.getItem(storeKey(k)); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
-set(k,v){ if(evQuelle(k)) return; try{ localStorage.setItem(storeKey(k), JSON.stringify(v)); }catch(e){} },   // test build: the event is the change (3b-2a)
-del(k){ if(evQuelle(k)) return; try{ localStorage.removeItem(storeKey(k)); }catch(e){} }
+get(k,d){ const q=evQuelle(k); if(q) return previewCopy(evLesen(q,k,d)); try{ const v=localStorage.getItem(storeKey(k)); return previewCopy(v===null?d:JSON.parse(v)); }catch(e){ return d; } },
+set(k,v){ if(parentPreview || evQuelle(k)) return; try{ localStorage.setItem(storeKey(k), JSON.stringify(v)); }catch(e){} },   // test build: the event is the change (3b-2a)
+del(k){ if(parentPreview || evQuelle(k)) return; try{ localStorage.removeItem(storeKey(k)); }catch(e){} }
 };
 /* Stage 2, task 3b-1: where the app stores something that is synced later, it also hands the change to
    eventHook(type, payload). Only the test build has the module "schreiber"; there the event goes to
@@ -888,6 +899,7 @@ function eventWho(){
    caller means (grants: kidAccount) - if the store shows another child, nothing is written (eventErrors).
    Returns the stored event (its time "at" is what the app keeps, e.g. in the grant log) or null. */
 function eventHook(type, payload, kid){
+  if(parentPreview)return null;
   if(typeof evSchreiber!=='function') return null;
   const own=typeof bereichVonEreignis==='function' && bereichVonEreignis({type, payload})==='person';
   if(own && !eventWho()){ eventNoPerson.push(type); return null; }     // nobody logged in (e.g. the sound on the login page)
@@ -2343,12 +2355,12 @@ function gapsSubjectHTML(key){
     rows.push(`<li class="pgap ${on?'on':'wait'}"><b>${on?'🎯 ':''}${name(g.s)}</b> <span class="small">(Learning goal · ${esc(PSTAND[PL()][SL[g.st]])} · Evaluation ${fmtDay(g.day)} · ${qn(g)})</span><br>`
       +`${on?gapProgressHTML(g):`<span class="small">${de?'wartet':'waiting'}</span>`}`
       +(g.held?` <span class="small">· ${de?'von Ihnen offen gehalten':'kept open by you'} (${fmtDay(d.hold[g.s].at)})</span>`:'')
-      +(on?'':btn('go',g.s,de?'Jetzt angehen':'Work on it now'))+btn('close',g.s,de?'Als geschlossen markieren':'Mark as closed')+gapJourneyHTML(g.s,{st:g.st,day:g.day})+`</li>`);
+      +(on?'':btn('go',g.s,de?'Dieses zuerst üben':'Practice this one first'))+btn('close',g.s,de?'Nicht mehr extra üben':'Stop extra practice')+gapJourneyHTML(g.s,{st:g.st,day:g.day})+`</li>`);
   }
   for(const [s,c] of Object.entries(gapVisibleClosures(d))){
     const r=stdRating(s); if(!r || stdSubject(s)!==key || c.schoolDay<r.day || !GAP_WEAK.includes(r.st)) continue;
     rows.push(`<li class="pgap done"><b>${de?'Learning goal geschlossen':'Learning goal closed'} ✓</b> ${name(s)} <span class="small">(${fmtDay(c.at)} · ${c.by==='parents'?(de?'von Ihnen geschlossen':'closed by you'):(de?'laut den Antworten in Big Quest':'according to the answers in Big Quest')})</span>`
-      +(c.by==='app'?btn('hold',s,de?'Weiter üben':'Keep practicing'):'')+gapJourneyHTML(s,r,c)+`</li>`);
+      +btn('hold',s,de?'Wieder extra üben':'Practice it again')+gapJourneyHTML(s,r,c)+`</li>`);
   }
   for(const s of Object.keys(d.journey||{})){const r=stdRating(s);if(r&&stdSubject(s)===key&&['M','E'].includes(r.st))rows.push(`<li class="pgap done"><b>${de?'Learning goal geschlossen':'Learning goal closed'} ✓</b> ${name(s)}${gapJourneyHTML(s,r,d.closed[s])}</li>`);}
   if(!rows.length) return '';
@@ -2498,15 +2510,16 @@ function openRankPath(){
 const state={screen:'home', world:null, round:[], idx:0, stars:0, streak:0, answered:false, typed:'', picked:[], results:[], studio:null, subject:null, back:'home'};
 const starRewards=createStarRewards({store,eventHook,canWrite:()=>rankWritingReady&&!parentAccess&&!adultUser&&(!accountsOn()||!!studentSession()),standOf,eligible:()=>SUBJECTS.flatMap(questsIn),levelOf,evidenceMax:EVIDENCE_MAX});
 const earnedRound=()=>Number(state.earnedStars||0)+Number(state.bonusStars||0);
-const knowledgeTree=createKnowledgeTree({store,eventHook,canWrite:()=>rankWritingReady&&!parentAccess&&!adultUser&&(!accountsOn()||!!studentSession()),standOf,eligible:()=>SUBJECTS.flatMap(questsIn),starHistory:()=>starRewards.read(),evidenceMax:EVIDENCE_MAX,legacyStage:()=>Math.max(store.get('treeStage',0),treeStage(practiceDays()))});
+const knowledgeTree=createKnowledgeTree({store,eventHook,canWrite:()=>rankWritingReady&&!parentAccess&&!adultUser&&(!accountsOn()||!!studentSession()),standOf,eligible:()=>SUBJECTS.flatMap(questsIn),starHistory:()=>starRewards.read(),evidenceMax:EVIDENCE_MAX,legacyStage:()=>Math.max(store.get('treeStage',0),treeStage(practiceDays())),day:()=>dayKey()});
 function beginStarRound(){state.starRound='r_'+Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');state.earnedStars=0;state.bonusStars=0;state.roundCommitted=false;}
 const play=$('#play'), home=$('#home'), results=$('#results'), studioScreen=$('#studioScreen'), subjectScreen=$('#subject'), aboutScreen=$('#about');
 let timerId=null, timerStart=0, timerElapsed=0;
 
 function show(name){
-  if(name!=='about') parentLock();
+  if(parentPreview && name!=='play')parentPreview=null;
+  if(name!=='about' && !parentPreview) parentLock();
   // With accounts, every screen needs a login: children their own, grown-ups only the grown-ups area.
-  if(accountsOn() && name!=='login' && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
+  if(accountsOn() && name!=='login' && !(parentPreview && parentAccess) && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
   state.screen=name;
   $('#login').hidden=name!=='login';
   if(name==='login' && !$('#loginBody').innerHTML) renderLogin();
@@ -2581,10 +2594,23 @@ function openSubject(key){
 }
 /* Back from a quest, its results or a studio: to the subject it was opened from, else home. */
 function goBack(){
+  if(parentPreview){endParentPreview();return;}
   if(SUBJECTS.some(s=>s.key===state.back)) openSubject(state.back);
   else { renderHome(); show('home'); snapshot(); }
 }
 
+function startParentPreview(k){
+  if(!parentAccess || !WORLDS[k] || isLocked(k))return;
+  const nm=playerName()||viewedKid()||(PL()==='de'?'Ihr Kind':'your child');
+  parentPreview={saved:JSON.parse(JSON.stringify(state)),notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
+  startRound(k);
+}
+function endParentPreview(){
+  if(!parentPreview)return;
+  const saved=parentPreview.saved;parentPreview=null;
+  for(const key of Object.keys(state))if(!Object.hasOwn(saved,key))delete state[key];
+  Object.assign(state,saved);renderSheets();show('about');window.scrollTo(0,0);snapshot();
+}
 function startRound(k){
   starRewards.observe();
   state.sheet=null;
@@ -2637,8 +2663,10 @@ function renderDots(){
 function renderQuestion(){
   const q=state.round[state.idx];
   if(!state.starRound)beginStarRound();
-  state.starOffer=starRewards.offer(q,state.world==='today');
+  state.starOffer=parentPreview?{stars:0,bonus:false}:starRewards.offer(q,state.world==='today');
   $('#roundStarRule').textContent=(state.starOffer.stars?STAR_TEXT[contentLanguage()].one:STAR_TEXT[contentLanguage()].zero)+(state.starOffer.bonus?' '+STAR_TEXT[contentLanguage()].bonus:'');
+  const previewNote=$('#parentPreviewNote');previewNote.hidden=!parentPreview;previewNote.textContent=parentPreview?parentPreview.notice:'';
+  if(parentPreview)$('#roundStarRule').textContent='';
   state.answered=false; state.typed=''; state.picked=[];
   state.attempts=0; state.evidenceRecorded=false; state.firstResponse=null; state.locked=[];
   state.rejected=[]; state.hinted=false; state.exampled=false; state.example=null;
@@ -2656,7 +2684,7 @@ function renderQuestion(){
   const vis=$('#qVisual'); vis.innerHTML=q.visual||''; vis.hidden=!q.visual;
   const A=$('#qAnswers'); A.innerHTML=''; A.className='answers'+(q.grid?' grid':'')+(q.grid3?' grid3':'');
   const fb=$('#feedback'); fb.hidden=true; fb.innerHTML=''; fb.className='feedback';
-  const nb=$('#nextBtn'); nb.hidden=true; nb.textContent=state.idx===state.round.length-1?'See my stars':'Next question';
+  const nb=$('#nextBtn'); nb.hidden=true; nb.textContent=state.idx===state.round.length-1?(parentPreview?'Back to the subject':'See my stars'):'Next question';
   $('#helpRow').hidden=false; $('#helpBtn').hidden=false; $('#helpBtn').textContent=helpLabels(q)[0]; $('#answerBtn').textContent=helpLabels(q)[1]; $('#answerBtn').hidden=true;   // the answer only after the tip (Peter, 01.11.)
   if(q.kind==='mc'){
     q.options.forEach((o,i)=>{
@@ -2741,7 +2769,7 @@ function observeAttempt(q, ok, response){
     state.firstResponse=response; recordAnswer(state.hinted?Object.assign({},q,{assisted:true}):q,ok); state.evidenceRecorded=true;
     if(!ok) rememberWrong(q);
   }
-  logAttempt({day:dayKey(),skill:q.world,family:q.coach?q.coach.family:null,level:levelOf(q),attempt:state.attempts,ok:ok,response:response,qid:q.dueId||qId(q),help:state.attempts>1||!!q.assisted||!!state.hinted,example:!!state.exampled});
+  logAttempt({day:dayKey(),skill:q.world,family:q.coach?q.coach.family:(q.label||null),level:levelOf(q),attempt:state.attempts,ok:ok,response:response,qid:q.dueId||qId(q),help:state.attempts>1||!!q.assisted||!!state.hinted,example:!!state.exampled});
 }
 /* one row of the attempt log (the last 200 stay); a row of a practice sheet is written as sheet_result instead */
 function logAttempt(row){
@@ -3059,7 +3087,7 @@ function checkOrder(){
 }
 function next(){
   if(!state.answered) return;
-  if(state.idx<state.round.length-1){ state.idx++; renderQuestion(); } else showResults();
+  if(state.idx<state.round.length-1){ state.idx++; renderQuestion(); } else if(parentPreview)endParentPreview(); else showResults();
 }
 function showResults(){
   const n=state.round.length, s=state.stars, k=state.world, name=playerName(),firstPresentation=!state.roundCommitted;
@@ -3857,7 +3885,7 @@ const SCHOOLTERM={rs:'Requires support (RS)',c:'Consolidating (C)',m:'Meeting ex
 /* What is practised and how grown-ups can help – plain language, per quest. */
 const QUEST_INFO={
   numbers:{de:['Uhrzeit, Zahlenstrahl und Stellenwert bis 9999.','Fragen: „Wie viele Tausender, Hunderter, Zehner, Einer hat die Zahl?“ – mit Geld oder Bauklötzen legen.'],en:['Clocks, number lines and place value to 9,999.','Ask: “How many thousands, hundreds, tens, ones?” – build it with coins or blocks.']},
-  round:{de:['Auf Zehner und Hunderter runden – mit dem Zahlenstrahl und der Mitte.','Nicht die Regel vorsagen. Fragen: „Welche Hunderter liegen davor und danach? Wo ist die Mitte?“'],en:['Rounding to tens and hundreds – with the number line and the halfway point.','Don’t tell the rule. Ask: “Which hundreds are before and after? Where is the halfway point?”']},
+  round:{de:['Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte.','Nicht die Regel vorsagen. Fragen: „Welche Hunderter liegen davor und danach? Wo ist die Mitte?“'],en:['Rounding to tens, hundreds and thousands – with the number line and the halfway point.','Don’t tell the rule. Ask: “Which hundreds are before and after? Where is the halfway point?”']},
   combos:{de:['Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200).','Fragen: „Findest du noch einen anderen Weg?“ – jeder richtige Weg zählt.'],en:['Make a number in more than one way (e.g. 500 = 300 + 200).','Ask: “Can you find another way?” – every correct way counts.']},
   wordprob:{de:['Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503).','Nicht vorrechnen. Fragen: „Was weißt du schon, was fehlt?“ und auf einem Zahlenstrahl springen lassen.'],en:['Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503).','Don’t calculate for her. Ask: “What do you know, what is missing?” and let her jump on a number line.']},
   detective:{de:['Tabellen lesen, schätzen, mit > und < vergleichen.','Beim Einkaufen Preise vergleichen lassen: „Was ist größer, um wie viel?“'],en:['Read tables, estimate, compare with > and <.','Compare prices while shopping: “Which is bigger, by how much?”']},
@@ -3876,11 +3904,11 @@ const QUEST_INFO={
   school:{de:['Glows & Grows: sich selbst einschätzen, Lernstrategien.','Fragen: „Was ist dir heute gut gelungen? Was übst du als Nächstes?“'],en:['Glows & Grows: self-assessment, learning strategies.','Ask: “What went well today? What will you practice next?”']},
   music:{de:['Rhythmus, Schlagwerk und die Aufführung.','Gemeinsam einen Rhythmus klatschen und nachmachen lassen.'],en:['Rhythm, percussion and the show.','Clap a rhythm together and let her copy it.']},
   trip:{de:['Der Schulausflug (Archiv).','–'],en:['The school trip (archive).','–']},
-  times:{de:['Malnehmen als gleich große Gruppen und Punktefelder (Ausblick).','Beim Tischdecken fragen: „4 Teller, je 2 Gabeln – wie viele Gabeln?“'],en:['Multiplication as equal groups and arrays (coming up).','When setting the table: “4 plates, 2 forks each – how many forks?”']},
-  fractions:{de:['Halbe, Drittel und Viertel (Ausblick).','Eine Pizza oder Schokolade gerecht teilen und benennen: „Jeder bekommt ein Viertel.“'],en:['Halves, thirds and quarters (coming up).','Share a pizza or a chocolate bar fairly and name it: “Everyone gets a quarter.”']},
-  area:{de:['Fläche (Kästchen zählen) und Umfang (einmal rundherum) (Ausblick).','Einen Tisch mit Bierdeckeln auslegen (Fläche) und mit einer Schnur umfahren (Umfang).'],en:['Area (count the squares) and perimeter (once around) (coming up).','Cover a table with coasters (area) and go around it with a string (perimeter).']},
-  elapsed:{de:['Zeitspannen: Wie lange dauert es? Minuten und Stunden (Ausblick).','„Wir fahren um 3:15 los und sind um 3:45 da – wie lange fahren wir?“'],en:['Elapsed time: how long does it take? Minutes and hours (coming up).','“We leave at 3:15 and arrive at 3:45 – how long is the trip?”']},
-  mass:{de:['Gewicht in g und kg, Rauminhalt in ml und l (Ausblick).','Beim Backen abwiegen und abmessen lassen und die Einheit dazu sagen lassen.'],en:['Mass in g and kg, capacity in ml and l (coming up).','When baking, let your child weigh and measure and say the unit.']}
+  times:{de:['Malnehmen als gleich große Gruppen und Punktefelder.','Beim Tischdecken fragen: „4 Teller, je 2 Gabeln – wie viele Gabeln?“'],en:['Multiplication as equal groups and arrays.','When setting the table: “4 plates, 2 forks each – how many forks?”']},
+  fractions:{de:['Halbe, Drittel und Viertel.','Eine Pizza oder Schokolade gerecht teilen und benennen: „Jeder bekommt ein Viertel.“'],en:['Halves, thirds and quarters.','Share a pizza or a chocolate bar fairly and name it: “Everyone gets a quarter.”']},
+  area:{de:['Fläche (Kästchen zählen) und Umfang (einmal rundherum).','Einen Tisch mit Bierdeckeln auslegen (Fläche) und mit einer Schnur umfahren (Umfang).'],en:['Area (count the squares) and perimeter (once around).','Cover a table with coasters (area) and go around it with a string (perimeter).']},
+  elapsed:{de:['Zeitspannen: Wie lange dauert es? Minuten und Stunden.','„Wir fahren um 3:15 los und sind um 3:45 da – wie lange fahren wir?“'],en:['Elapsed time: how long does it take? Minutes and hours.','“We leave at 3:15 and arrive at 3:45 – how long is the trip?”']},
+  mass:{de:['Gewicht in g und kg, Rauminhalt in ml und l.','Beim Backen abwiegen und abmessen lassen und die Einheit dazu sagen lassen.'],en:['Mass in g and kg, capacity in ml and l.','When baking, let your child weigh and measure and say the unit.']}
 };
 const qInfo = (k,i) => { const x=QUEST_INFO[k]; return x?x[PL()][i]:(i===0?(WORLDS[k]&&WORLDS[k].sub)||'':''); };
 /* "How you can help" per quest (Peter, 01.11.: build now, review later through a real test with child,
@@ -3890,8 +3918,8 @@ const qInfo = (k,i) => { const x=QUEST_INFO[k]; return x?x[PL()][i]:(i===0?(WORL
 const HELP_Q={
   numbers:{de:["Zahlen bis 9.999 in Stellen zerlegen und vergleichen; Uhrzeit auf die Minute.", ["Die Null als Platzhalter fehlt (4.006 wird 406).", "Ziffern statt Stellen verglichen; Uhrzeit und Zeitspanne verwechselt."], ["4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“", "An der Uhr: „Wie spät ist es in 8 Minuten?“"], "nur in 5-Minuten-Schritten üben.", "Standards der Schule (Lernplattform); Common Core 3.MD.1"],
     en:["Break apart and compare numbers to 9,999 by place value; tell time to the minute.", ["The zero as a placeholder is missing (4,006 becomes 406).", "Digits compared instead of places; clock time mixed up with time passed."], ["Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”", "At a clock: “What time will it be in 8 minutes?”"], "practicing only in 5-minute steps.", "School standards (learning platform); Common Core 3.MD.1"]},
-  round:{de:["Auf Zehner und Hunderter runden und erklären, woher man es weiß.", ["Falsche Nachbarzahlen (347 → 340/350 statt 300/400).", "Unsicher genau auf der Mitte (350)."], ["300, 350, 400 markieren, 347 eintragen: „Welcher Hunderter ist näher – woher weißt du das?“", "349, 350 und 351 vergleichen."], "nur „ab 5 wird aufgerundet“.", "Unterrichtsaufgabe Lesson 4 (Lernplattform); Common Core 3.NBT.1"],
-    en:["Round to the nearest ten and hundred and explain how you know.", ["Wrong neighbors (347 → 340/350 instead of 300/400).", "Unsure exactly at the halfway point (350)."], ["Mark 300, 350, 400, place 347: “Which hundred is closer – how do you know?”", "Compare 349, 350 and 351."], "only “5 or more, round up”.", "Class assignment Lesson 4 (learning platform); Common Core 3.NBT.1"]},
+  round:{de:["Auf Zehner, Hunderter und Tausender runden und erklären, woher man es weiß.", ["Falsche Nachbarzahlen (347 → 340/350 statt 300/400).", "Unsicher genau auf der Mitte (350)."], ["300, 350, 400 markieren, 347 eintragen: „Welcher Hunderter ist näher – woher weißt du das?“", "349, 350 und 351 vergleichen."], "nur „ab 5 wird aufgerundet“.", "Unterrichtsaufgabe Lesson 4 (Lernplattform); Common Core 3.NBT.1"],
+    en:["Round to the nearest ten, hundred and thousand and explain how you know.", ["Wrong neighbors (347 → 340/350 instead of 300/400).", "Unsure exactly at the halfway point (350)."], ["Mark 300, 350, 400, place 347: “Which hundred is closer – how do you know?”", "Compare 349, 350 and 351."], "only “5 or more, round up”.", "Class assignment Lesson 4 (learning platform); Common Core 3.NBT.1"]},
   combos:{de:["Eine Zahl auf mehreren Wegen zerlegen, mit Gleichung; ein zweiter Weg ist „Extending (E)“.", ["Dieselbe Zerlegung mehrmals oder nur die naheliegende (503 = 500 + 3)."], ["„Wie viele Wege findest du für 500?“ – jeden als Gleichung.", "Mit Münzen oder Spielgeld legen."], "einen „richtigen“ Weg vorgeben.", "Bewertungsraster der Schule zur Zahlenzerlegung; Common Core 3.NBT.2"],
     en:["Break apart a number in more than one way, with an equation; a second way counts as “Extending (E)”.", ["The same breakdown several times, or only the obvious one (503 = 500 + 3)."], ["“How many ways can you find to make 500?” – each as an equation.", "Build them with coins or play money."], "giving one “right” way.", "School rubrics for breaking numbers apart; Common Core 3.NBT.2"]},
   wordprob:{de:["Sachaufgaben bis 9.999, auch in zwei Schritten, lösen und mit Überschlag prüfen.", ["Nach dem ersten Schritt aufgehört; Minus nur als „wegnehmen“, nicht als „was fehlt?“."], ["Eine eigene Zwei-Schritt-Geschichte erfinden, aufmalen, rechnen: „Passt das ungefähr?“"], "Schlüsselwort-Tricks („mehr heißt plus“) und Spaltenrechnung als ersten Weg.", "Standards der Schule; Common Core 3.OA.8; IES-Leitfaden Mathematik 2021"],
@@ -3938,27 +3966,23 @@ const helpPart = (cls, icon, title, body) => `<div class="phpart ${cls}"><p clas
    block (with "better not") · how school shows it · ask instead of explaining · ideas for home; the source as a
    grey footer. The texts are today's (E2 sorts and shortens them per subject). */
 function helpHTML(a){
-  const k=a.k, h=HELP_Q[k], L=HQ_T[PL()], T=PT[PL()], de=PL()==='de', need=a.level==='rs'||a.level==='c';
-  if(!h){ const tip=qInfo(k,1); return (tip&&tip!=='–'?`<p class="phelp">${T.how}: ${esc(tip)}</p>`:'')+stuckHTML(k); }
-  const [exp,trip,home,avoid,src]=h[PL()], w=SCHOOL_WAY[k] && SCHOOL_WAY[k][de?'de':'en'], stuck=stuckHTML(k);
-  const parts=[
-    stuck ? `<div class="phpart stuck">${stuck}</div>` : '',
-    helpPart('goal','🎯', de?'Ziel':'Goal', `<p>${esc(exp)}</p>`),
-    helpPart('trip','⚠️', de?'Stolperstein':'Stumbling block', `<ul>${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),
-    w ? helpPart('way','🏫', L.way, `<p>${esc(w.text)}</p><p class="small">${esc(w.source)}</p>`) : '',
-    w ? helpPart('ask','💬', L.ask, `<ul>${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`) : '',
-    helpPart('home','💡', L.home, `<ul>${home.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)
-  ].join('');
-  return `<details class="phelpq${need?' need':''}"${need||stuck?' open':''}><summary>💡 ${T.how.replace(/^💡\s*/,'')}</summary><div class="phelpq-body">${parts}<p class="small pfoot">${L.src}: ${esc(src)}</p></div></details>`;
+  const k=a.k,h=HELP_Q[k],L=HQ_T[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||PT[PL()].child),need=a.level==='rs'||a.level==='c';
+  if(!h){const tip=qInfo(k,1);return tip&&tip!=='–'?`<p class="phelp">${esc(tip)}</p>`:'';}
+  const [exp,trip,home,avoid,src]=h[PL()],w=SCHOOL_WAY[k]?.[de?'de':'en'],weak=parentWeakestFamily(store.get('attempts',[]),k);
+  const example=weak?.example,question=example?String(example.qid).split('|')[0]:'',answer=example?String(example.qid).split('|').at(-1):'';
+  const familyNames={'missing-part':de?'Fehlende Teile':'Missing parts','place-value':de?'Stellenwert':'Place value',benchmark:de?'Nachbarzahlen':'Benchmark numbers',round:de?'Runden':'Rounding','round-explain':de?'Runden erklären':'Explain rounding'};
+  const measured=weak?helpPart('stuck','🔎',de?`Hier übt ${nm} noch`:`What ${nm} is practicing`, `<p>${esc(familyNames[weak.family]||weak.family)} · ${weak.right} ${de?'von':'of'} ${weak.n} ${de?'beim ersten Versuch richtig':'correct on the first try'}</p>${question?`<p>${de?'Beispiel':'Example'}: ${esc(strip(question))}<br>${L.right}: ${esc(strip(answer))}${example.response!=null?` · ${L.first}: ${esc(responseText(example.response))}`:''}</p>`:''}`):'';
+  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),measured,helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul>${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul>${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p><p class="small">${esc(w.source)}</p>`):'',helpPart('home','💡',L.home,`<ul>${home.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)].join('');
+  return `<details class="phelpq${need?' need':''}"${need||weak?' open':''}><summary>${de?`So können Sie ${nm} helfen`:`How you can help ${nm}`}</summary><div class="phelpq-body">${parts}<p class="small pfoot">${L.src}: ${esc(src)}</p></div></details>`;
 }
 /* "ⓘ What is this based on?" (concept 5.11, E1): the details of the assessment as a small table */
 function basisHTML(a){
   const T=PT[PL()], de=PL()==='de';
   const sch=a.schoolBase?schoolStandFor(a.k):null;
   const source=sch?`${de?'Ausgangspunkt':'Starting point'}: Evaluation ${fmtDay(sch.day)}. ${de?'Gilt, solange noch zu wenige eigene Antworten vorliegen.':'Applies while there are too few own answers.'}`:'';
-  if(!a.n) return `<details class="pbasis"><summary>ⓘ ${T.basis}</summary><p class="small">${source||(a.evidenceN?(de?`${a.evidenceN} gespeicherte Antworten bilden den Quest-Stand.`:`${a.evidenceN} saved answers provide the quest status.`):(de?'Noch nicht geübt.':'Not practiced yet.'))}</p></details>`;
+  if(!a.n) return `<details class="pbasis" open><summary>${PL()==='de'?'Details zum Übungsstand':'Practice status details'}</summary><p class="small">${source||(a.evidenceN?(de?`${a.evidenceN} gespeicherte Antworten bilden den Quest-Stand.`:`${a.evidenceN} saved answers provide the quest status.`):(de?'Noch nicht geübt.':'Not practiced yet.'))}</p></details>`;
   const row=(l,v)=>`<tr><th>${l}</th><td>${v}</td></tr>`;
-  return `<details class="pbasis"><summary>ⓘ ${T.basis}</summary>${source?`<p class="small">${source}</p>`:''}<table class="dt pbasis-t"><tbody>`
+  return `<details class="pbasis" open><summary>${PL()==='de'?'Details zum Übungsstand':'Practice status details'}</summary>${source?`<p class="small">${source}</p>`:''}<table class="dt pbasis-t"><tbody>`
     +row(de?'Aufgaben (erster Versuch)':'Tasks (first try)', T.tasks(a.n,a.days))
     +row(T.self, a.self)
     +row(T.hint, a.hint+(a.ex?` (${T.ex(a.ex)})`:''))
@@ -3967,7 +3991,7 @@ function basisHTML(a){
     +row(T.recent, a.old?`<span class="pold">${T.old}</span>`:T.ago(a.age))
     +row(T.sure, PT[PL()].sw[a.sure]+(a.sure!=='confirmed'?`<br><span class="small">${T.when}</span>`:''))
     +(a.due?row(de?'Wiederholungen':'Reviews', T.due(a.due)):'')
-    +`</tbody></table></details>`;
+    +`</tbody></table>${stuckHTML(a.k)}</details>`;
 }
 const daysBetween = (a,b) => Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
 function assessQuest(k){
@@ -4053,57 +4077,67 @@ function glanceHTML(){
   // ⭐ what works: up to 2 quests practiced last with secure or beyond
   const all=SUBJECTS.flatMap(questsIn).map(assessQuest);
   const good=all.filter(a=>(a.level==='m'||a.level==='e') && a.last).sort((x,y)=>x.last<y.last?1:x.last>y.last?-1:y.n-x.n).slice(0,2);
-  if(good.length) rows.push(`⭐ <b>${de?'Das gelingt':'Going well'}:</b> ${good.map(a=>esc(WORLDS[a.k].name)).join(', ')}`);
+  if(good.length) rows.push(`⭐ <b>${de?'Das gelingt':'Going well'}:</b> ${good.map(a=>parentQuestLink(a.k)).join(', ')}`);
   // 🎯 what we work on: the active gap with its bar, otherwise the first current class topic in the focus
   const g=activeGap(), focus=focusTopics();
   const qs=g ? g.quests : [classTopics().find(k=>focus.includes(k)) || focus[0]].filter(k=>k && WORLDS[k]);
-  if(qs.length) rows.push(`🎯 <b>${de?'Daran arbeiten wir':'What we work on'}:</b> ${qs.map(k=>esc(WORLDS[k].name)).join(', ')}${g?` <span class="small">(Learning goal · ${esc(PSTAND[PL()][SL[g.st]])})</span> ${gapProgressHTML(g)}`:''}`);
+  if(qs.length) rows.push(`🎯 <b>${de?'Daran arbeiten wir':'What we work on'}:</b> ${qs.map(k=>parentQuestLink(k)).join(', ')}${g?` <span class="small">(Learning goal · ${esc(PSTAND[PL()][SL[g.st]])})</span> ${gapProgressHTML(g)}`:''}`);
   // 💡 an idea for home from "How you can help" of that quest - the next one on every visit
   const ideas=qs.flatMap(k=>HELP_Q[k]?HELP_Q[k][PL()][2]:[]);
   if(ideas.length) rows.push(`💡 <b>${de?'Idee für zu Hause':'Idea for home'}:</b> ${esc(ideas[base.idea%ideas.length])}`);
   if(!rows.length) return '';
   const subj=qs.length ? SUBJECTS.find(s=>questsIn(s).includes(qs[0])) : null;
-  return `<div class="pcard pglance" id="pGlance"><h2>${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2>${rows.map(r=>`<p>${r}</p>`).join('')}${subj?`<p class="pgmore"><button type="button" class="btn small" data-pmore="${subj.key}">${de?'Mehr dazu':'More'} → ${esc(subj.name)}</button></p>`:''}</div>`;
+  return `<div class="pcard pglance" id="pGlance"><div class="pglance-head"><h2>${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2><small>${de?'Ihr letzter Besuch':'Your last visit'}: ${base.at?new Date(base.at+'T12:00:00').toLocaleDateString(de?'de-DE':'en-US',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):(de?'erster Besuch':'first visit')}</small></div>${rows.map(r=>`<p>${r}</p>`).join('')}</div>`;
 }
+function parentQuestLink(k){const s=SUBJECTS.find(s=>s.items.includes(k));return s?`<button type="button" class="pquest-link" data-pquest-subject="${s.key}" data-pquest="${k}">${esc(WORLDS[k].name)} ›</button>`:esc(WORLDS[k]?.name||k);}
+function parentCounts(s){return parentQuestCounts(s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])),k=>!isLocked(k));}
+function parentCountsText(s){const c=parentCounts(s);return PL()==='de'?`${c.free} von ${c.total} Quests frei`:`${c.free} of ${c.total} quests available`;}
 function parentHomeHTML(){
-  const T=PT[PL()], de=PL()==='de', focus=focusTopics(), all=[];
-  const tiles=SUBJECTS.map(s=>{ const qs=questsIn(s), list=qs.map(assessQuest); all.push(...list); const f=qs.filter(k=>focus.includes(k)).length;
-    return `<button type="button" class="psubject" data-psubj="${s.key}"><span class="prow"><span class="pico" style="background:${s.color}">${ICONS[s.icon]||''}</span><span class="pname">${esc(s.name)}</span></span><span class="pdots">${list.map(a=>`<i class="${a.level}" title="${esc(WORLDS[a.k].name)}"></i>`).join('')}</span><span>${pChip(subjectLevel(list))}${(()=>{ const sl=schoolSubjectLevel(s.key); return sl?` <span class="pschooldot" title="Evaluation · ${esc(PSTAND[PL()][sl])}"><span class="small">🏫</span><span class="pdots"><i class="${sl}"></i></span></span>`:''; })()}${f?` <span class="focus">${T.focusN(f)}</span>`:''}</span></button>`; }).join('');
-  // A waiting practice sheet is mentioned once, calmly, with a way straight to it (not for teachers).
-  const wait=isTeacher()?[]:waitingSheets(), w=wait[wait.length-1];
-  // A10 (02.11.): the child enters the sheet itself - the note says where, the button only shows the state
+  const T=PT[PL()],de=PL()==='de',focus=focusTopics(),all=[];
+  const tiles=SUBJECTS.map(s=>{const qs=questsIn(s),list=qs.map(assessQuest);all.push(...list);const f=qs.filter(k=>focus.includes(k)).length,other=['learner','events'].includes(s.key);
+    return `<button type="button" class="psubject" data-psubj="${s.key}"><span class="pname"><b>${esc(s.name)}</b>${other?'':`<small>${parentCountsText(s)}</small>`}</span><span class="psubject-status"><span class="pdots">${list.map(a=>`<i class="${a.level}${a.schoolBase?' school-base':''}" title="${esc(WORLDS[a.k].name)}"></i>`).join('')}</span>${pChip(subjectLevel(list))}${(()=>{const sl=schoolSubjectLevel(s.key);return sl?`<span class="pschooldot" title="Evaluation · ${esc(PSTAND[PL()][sl])}"><span class="small">🏫</span><span class="pdots"><i class="${sl}"></i></span></span>`:'';})()}${f?` <span class="focus">${T.focusN(f)}</span>`:''}</span></button>`;});
+  const wait=isTeacher()?[]:waitingSheets(),w=wait[wait.length-1];
   const note=w?`<p class="phow psheet-note">📄 ${wait.length===1?(de?`${sheetName(w)} ist noch offen.`:`${sheetName(w)} is still open.`):(de?`${wait.length} Übungsblätter sind noch offen.`:`${wait.length} practice sheets are still open.`)} ${de?'Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“.':'Your child enters the answers: start page → “My sheets”.'} <button type="button" class="btn small" data-opensheet="${w.id}">${de?'Stand ansehen':'See progress'}</button></p>`:'';
-  const noKid=accountsOn() && !viewedKid() ? myKidsNote() : '';
-  if(noKid) return noKid;   // nothing to show: without a logged-in child the data on this device are not the child's
-  // concept 5.3 (B4): notes only when something is to do - data move, backup, waiting sheet, "new here?"
-  return `${migrLine()}${backupLine()}${note}${schoolYearLine()}${newHereLine()}${gapOverviewHTML()}${glanceHTML()}${parentContentFeedbackHTML()}${dailyUI.explainHTML()}<div class="playout"><div class="psubjects">${tiles}</div><aside class="pside"><div class="pcard" id="pSummary">${summaryHTML(all)}</div><div class="pcard">${legendHTML()}</div></aside></div>`;
+  const noKid=accountsOn()&&!viewedKid()?myKidsNote():'';if(noKid)return noKid;
+  const notices=parentNoticeOrder([{always:true,html:migrLine()},{always:true,html:schoolYearLine()},{kind:'new',html:newHereLine()},{kind:'child',html:''},{kind:'backup',html:backupLine()},{kind:'sheets',html:note}]);
+  const nm=esc(playerName()||viewedKid()||T.child),regular=SUBJECTS.filter(s=>!['learner','events'].includes(s.key));
+  return notices.map(n=>n.html).join('')+glanceHTML()+`<section class="pcard pwhere" id="pWhere"><h2>${de?`Wo steht ${nm}?`:`How is ${nm} doing?`}</h2><h3>${de?'Fächer':'Subjects'}</h3><div class="psubjects">${regular.map(s=>tiles[SUBJECTS.indexOf(s)]).join('')}</div><h3>${de?'Weitere':'More'}</h3><div class="psubjects pother">${SUBJECTS.filter(s=>!regular.includes(s)).map(s=>tiles[SUBJECTS.indexOf(s)]).join('')}</div>${legendHTML()}<details class="poverview-details"><summary>${de?'Details zum Übungsstand':'Practice status details'}</summary><div id="pSummary">${summaryHTML(all)}</div></details></section>`+parentContentFeedbackHTML()+dailyUI.explainHTML();
 }
 function legendHTML(){
-  // One line, dot + common status; evidence quantity is described separately.
   const de=PL()==='de';
-  return `<p class="pleg-line" role="list" aria-label="${de?'Farben':'Colors'}">`+['m','e','c','rs','na'].map(l=>`<span class="pleg" role="listitem"${SCHOOLTERM[l]?` title="${esc(SCHOOLTERM[l])}"`:''}><span class="pdots"><i class="${l}"></i></span> ${PSTAND[PL()][l]}</span>`).join('')+`</p>`;
+  return `<div class="plegend"><b>${de?'Übungsstand in Big Quest':'Practice status in Big Quest'}</b><p class="pleg-line" role="list" aria-label="${de?'Farben':'Colors'}">`+['e','m','c','rs','na'].map(l=>`<span class="pleg" role="listitem"${SCHOOLTERM[l]?` title="${esc(SCHOOLTERM[l])}"`:''}><span class="pdots"><i class="${l}"></i></span> ${l==='na'?(de?'noch nicht geübt':'not practiced yet'):PSTAND[PL()][l]}</span>`).join('')+`</p><p class="small">${de?'umrandet = Ausgangspunkt aus der schulischen Evaluation, bis Ihr Kind in dieser Quest mindestens sechs Fragen beantwortet hat':'outlined = starting point from the teacher’s evaluation until your child has answered at least six questions in this quest'}</p></div>`;
 }
+function parentQuestStatus(k,a){
+  const de=PL()==='de',badge=parentQuestBadge(k,knowledgeTree.view(),!!(a.n||a.evidenceN||store.get('tried',[]).includes(k))),date=badge.date?` ${de?'seit':'since'} ${fmtDay(badge.date)}`:'';
+  return `<span class="pqmilestone ${badge.kind}">${badge.kind==='extending'?'🍎 Extending'+date:badge.kind==='secure'?'🍃 '+(de?'sicher':'secure')+date:badge.kind==='growing'?'🌱 '+(de?'wächst':'growing'):'🆕 '+(de?'Neuland':'New')}</span>`;
+}
+function parentQuestJourney(k){
+  const s=mainStd(k),r=stdRating(s),d=gapData(),trace=d.journey?.[s],v=trace?.quests?.[k];
+  if(!r||(!GAP_WEAK.includes(r.st)&&!v))return '';
+  const de=PL()==='de',held=gapIsHeld(v)&&!v?.uncertain,practiced=!!v?.first?.length,reached=!!v?.reached||['M','E'].includes(standOf(k)),done=[true,practiced,reached,held];
+  const labels=[de?'Evaluation':'Evaluation',de?'Übt':'Practicing',reached?(de?'M erreicht':'Reached M'):(de?'M erreichen':'Reach M'),de?'Gehalten':'Held'];
+  return `<div class="pjourney-mini" aria-label="${de?'Lernverlauf':'Learning journey'}">${labels.map((t,i)=>`<span class="${done[i]?'done':''}">${t}</span>`).join('')}</div>${held?`<p class="small">${de?`Gehalten: ${gapIndependentCount(v.checks)} von 6 beim ersten Versuch richtig`:`Held: ${gapIndependentCount(v.checks)} of 6 correct on the first try`}</p>`:''}`;
+}
+function parentPracticeStatus(a){
+  const de=PL()==='de',rows=yearLevelEv(a.k),right=rows.reduce((n,r)=>n+r[2],0),pct=rows.length?Math.round(right/rows.length*100):0;
+  const sch=schoolStandFor(a.k),txt=a.schoolBase?`${de?'noch der Ausgangspunkt aus der Evaluation':'still the starting point from the evaluation'}<br>${a.evidenceN} ${de?'von 6 Antworten – dann stuft Big Quest selbst ein':'of 6 answers – then Big Quest uses its own practice evidence'}`:rows.length?`${de?'Letzte':'Latest'} ${rows.length} ${de?'Aufgaben auf Klassenniveau':'grade-level tasks'}: ${right} ${de?'beim ersten Versuch richtig':'correct on the first try'} (${pct} %)`:a.n?`${a.n} ${de?'Aufgaben':'tasks'} · ${a.self} ${de?'selbst gelöst':'solved independently'}`:(de?'Noch nicht geübt':'Not practiced yet');
+  return `<div class="pstatus-row pq2"><b>${de?'Übungsstand in Big Quest':'Practice status in Big Quest'}</b><div><p>${a.n?(de?`${a.n} Aufgaben · ${a.self} selbst gelöst`:`${a.n} tasks · ${a.self} on own`)+'<br>':''}${txt}</p>${rows.length&&!a.schoolBase?`<div class="paccuracy" role="img" aria-label="${pct}% · C 50% · M 80%"><i style="width:${pct}%"></i><span class="c">C 50 %</span><span class="m">M 80 %</span></div>`:''}</div><div class="pqchips">${pChip(a.level,a.sure)}</div></div>`;
+}
+let parentUnlockUndo=null;
 function parentSubjectHTML(key){
-  if(accountsOn() && !viewedKid()) return parentHomeHTML();
-  const T=PT[PL()], s=SUBJECTS.find(x=>x.key===key), focus=focusTopics(), list=questsIn(s).map(assessQuest), teacher=isTeacher(), man=focusManualMode();
-  const gaps=openGaps(), actG=activeGap(), act=actG&&actG.s;
-  const cards=list.map(a=>{ const k=a.k, g=gaps.find(x=>x.quests.includes(k)), on=g&&g.s===act;
-    // concept 5.11/6.6 (D1/D1b): the gap of the quest's standard as a reason for the focus; a waiting gap is marked
-    const tags=[classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:'', g?`<span class="ptag ${on?'gap':'gapwait'}">${on?'🎯 ':''}${T.gap(fmtDay(g.day),PSTAND[PL()][SL[g.st]])}${on?'':' · '+T.gapWait}</span>`:'', (a.level==='rs'||a.level==='c')?`<span class="ptag need">${T.need}</span>`:''].join('');
-    const sch=schoolStandFor(k);
-    return `<div class="pquest"><div class="phead"><div><div class="pqn">${esc(WORLDS[k].name)}</div><div class="small">${esc(qInfo(k,0))}</div></div><div class="pqchips"><span class="pqchip"><span class="small">Big Quest</span> ${pChip(a.level,a.sure)}</span>${sch?`<span class="pqchip pqschool"><span class="small">🏫 Evaluation ${fmtDay(sch.day)}</span> ${pChip(SL[sch.st]||'rs')}</span>`:''}</div></div>
-      <div class="ptags">${tags}</div>
-      <p class="pline pq2">${a.n?(PL()==='de'?`${a.n} Aufgaben · ${a.self} selbst gelöst`:`${a.n} tasks · ${a.self} on own`):a.evidenceN?(PL()==='de'?`${a.evidenceN} gespeicherte Antworten`:`${a.evidenceN} saved answers`):(PL()==='de'?'Noch nicht geübt':'Not practiced yet')}${a.schoolBase&&sch?` · ${PL()==='de'?'Ausgangspunkt':'Starting point'}: Evaluation ${fmtDay(sch.day)}`:''}${on?` · ${gapProgressHTML(g)}`:''}</p>
-      ${helpHTML(a)}
-      ${basisHTML(a)}
-      <div class="pq3">${teacher?'':`<button type="button" class="btn small" data-psheetq="${k}" title="${HQ_T[PL()].sheet}">📄 ${PL()==='de'?'Übungsblatt':'Sheet'}</button><button type="button" class="psw" data-pfocus="${k}" aria-pressed="${focus.includes(k)}"><i></i>${T.focus}</button>`}</div></div>`; }).join('');
-  // Coming up (Peter, 01.11.): topics for later, invisible to the child until switched on here - one place only.
-  const pv=s.items.filter(k=>WORLDS[k] && WORLDS[k].preview);
-  const pvHTML=pv.length?`<div class="pcard ppreview"><h3>${T.pvT}</h3><p class="small">${T.pvTxt}</p>${pv.map(k=>{ const on=!isLocked(k); return `<div class="pv-row"><div><b>${esc(WORLDS[k].name)}</b><div class="small">${esc(qInfo(k,0))}</div></div>${teacher?`<span class="small">${on?T.pvOn:T.pvOff}</span>`:`<button type="button" class="psw" data-punlock="${k}" aria-pressed="${on}"><i></i>${T.pvBtn}</button>`}</div>`; }).join('')}</div>`:'';
-  return `<button type="button" class="btn small" id="pBack">${T.back}</button><h2 class="psubjtitle">${esc(s.name)} <span class="small">· ${T.quests(list.length)}</span></h2>${schoolSubjectHTML(key)}
-    ${teacher?'':`<div class="pfmode"><div class="phdr-row"><b>${T.fm}:</b><span class="plang" role="group" aria-label="${T.fm}"><button type="button" data-fmode="auto" class="${man?'':'on'}" aria-pressed="${!man}">${T.fAuto}</button><button type="button" data-fmode="manual" class="${man?'on':''}" aria-pressed="${man}">${T.fMan}</button></span></div><p class="small">${PL()==='de'?'Automatisch: Big Quest wählt. Manuell: Sie wählen.':'Automatic: Big Quest chooses. Manual: you choose.'} <button type="button" class="info-btn" data-help="focusmode" aria-label="Info">ⓘ</button></p></div>`}
-    <div class="playout"><div class="pquests">${cards}${pvHTML}</div><aside class="pside"><div class="pcard">${summaryHTML(list, s.name)}</div></aside></div>`;
+  if(accountsOn()&&!viewedKid())return parentHomeHTML();
+  const T=PT[PL()],de=PL()==='de',s=SUBJECTS.find(x=>x.key===key),focus=focusTopics(),list=questsIn(s).map(assessQuest),teacher=isTeacher(),man=focusManualMode();
+  const cards=list.map(a=>{const k=a.k,sch=schoolStandFor(k),std=mainStd(k),g=openGaps().find(g=>g.quests.includes(k)),on=g&&g.s===activeGap()?.s;
+    return `<article class="pquest" data-parent-quest="${k}" id="parent-quest-${k}"><div class="phead"><div><div class="pqn">${esc(WORLDS[k].name)}</div><div class="small">${esc(qInfo(k,0))}</div></div><div class="pqchips">${focus.includes(k)?`<span class="ptag focus">🎯 ${T.focus}</span>`:''}${parentQuestStatus(k,a)}</div></div>`
+      +`<div class="passessment"><b>Assessment</b><div>${sch?`<button type="button" class="pquest-link" data-pevaluation="${std}">Evaluation ${fmtDay(sch.day)} ›</button><p class="small">“${esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[std]||std)}”</p>`:`<p class="small">${de?'Noch keine Evaluation zu diesem Thema.':'No evaluation for this topic yet.'}</p>`}${g?`<p class="small">Learning goal · ${on?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')}</p>`:''}${parentQuestJourney(k)}</div>${sch?pChip(SL[sch.st]||'rs'):''}</div>`
+      +`<div class="ptags">${classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:''}${g?`<span class="ptag ${on?'gap':'gapwait'}">${on?'🎯 ':''}${T.gap(fmtDay(g.day),PSTAND[PL()][SL[g.st]])}${on?'':' · '+T.gapWait}</span>`:''}${a.level==='rs'||a.level==='c'?`<span class="ptag need">${T.need}</span>`:''}</div>`+parentPracticeStatus(a)+basisHTML(a)+helpHTML(a)+`<div class="pq3"><button type="button" class="btn small" data-ppreview="${k}">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type="button" class="btn small" data-psheetq="${k}" title="${HQ_T[PL()].sheet}">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></article>`;}).join('');
+  const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));
+  const coming=`<details class="pcard ppreview" open><summary>🔭 Coming up · ${locked.length} ${de?'Quests noch nicht freigegeben':'quests not available yet'}</summary><p class="small">${de?'Diese Quests stehen in derselben Reihenfolge wie beim Kind. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.':'These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.'}</p>${locked.map(k=>`<div class="pv-row" data-coming-quest="${k}"><div><b>🔒 ${esc(WORLDS[k].name)}</b><div class="small">${esc(qInfo(k,0))}</div></div>${teacher?`<span class="small">${T.pvOff}</span>`:`<button type="button" class="btn small" data-punlock="${k}" aria-pressed="false">${de?'Freigeben':'Turn on'}</button>`}</div>`).join('')}<button type="button" class="pquest-link" data-all-unlocks>${de?'Alle Fächer: Quests freigeben ›':'All subjects: turn on quests ›'}</button></details>`;
+  const undo=parentUnlockUndo&&s.items.includes(parentUnlockUndo)?`<p class="phow punlock-confirm">✓ ${esc(WORLDS[parentUnlockUndo].name)} ${de?'ist freigegeben und steht jetzt bei den offenen Quests.':'is available and now appears with the open quests.'} <button type="button" class="btn small" data-punlock-undo="${parentUnlockUndo}">${de?'Rückgängig':'Undo'}</button></p>`:'';
+  const controls=teacher?'':`<section class="pcard pfmode"><div class="phdr-row"><b>${T.fm} · ${man?T.fMan:T.fAuto} · ${de?'gilt für alle Fächer':'applies to all subjects'}</b><span class="plang" role="group" aria-label="${T.fm}"><button type="button" data-fmode="auto" class="${man?'':'on'}" aria-pressed="${!man}">${T.fAuto}</button><button type="button" data-fmode="manual" class="${man?'on':''}" aria-pressed="${man}">${T.fMan}</button></span><button type="button" class="info-btn" data-help="focusmode" aria-label="Info">ⓘ</button></div><p class="small">${de?'Automatisch: Big Quest wählt. Manuell: Sie wählen.':'Automatic: Big Quest chooses. Manual: you choose.'}</p><details class="pfocus-choice" open><summary>${de?'Quests für den Fokus auswählen':'Choose focus quests'}</summary>${list.map(a=>`<button type="button" class="psw" data-pfocus="${a.k}" aria-pressed="${focus.includes(a.k)}"><i></i>${esc(WORLDS[a.k].name)}</button>`).join('')}</details></section>`;
+  return `<button type="button" class="btn small" id="pBack">${T.back}</button><h2 class="psubjtitle">${esc(s.name)} <span class="small">· ${parentCountsText(s)}</span></h2><div class="pquests">${cards}</div>${undo}${coming}${teacher?'':`<details class="pcard" id="pAllUnlocks"><summary>${de?'Quests freigeben · alle Fächer':'Make quests available · all subjects'}</summary>${SUBJECTS.map(sub=>{const qs=sub.items.filter(k=>WORLDS[k]?.preview&&!isArchived(WORLDS[k]));return qs.length?`<h3>${esc(sub.name)}</h3>${qs.map(k=>`<div class="pv-row"><span>${esc(WORLDS[k].name)}</span><button type="button" class="psw" data-punlock="${k}" aria-pressed="${!isLocked(k)}"><i></i>${de?'Freigeben':'Turn on'}</button></div>`).join('')}`:'';}).join('')}</details>`}${schoolSubjectHTML(key)}${controls}<details class="pcard"><summary>${de?'Zusammenfassung zum Fach':'Subject summary'}</summary>${summaryHTML(list,s.name)}</details>${legendHTML()}<p class="small psubject-disclaimer">${de?'Learning goals stammen aus den Evaluations der Lehrkraft. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.':'Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.'}</p>`;
 }
+
 const sheetDay = d => PL()==='de' ? d.split('-').reverse().join('.') : new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const sheetName = sh => (sh.no?(PL()==='de'?'Blatt ':'Sheet ')+sh.no+' · ':'')+sheetDay(sh.day);
 /* State of a sheet: open (nothing entered), part, done, or stale (open and older than 14 days). */
@@ -4312,7 +4346,7 @@ function markConceptSeen(){ const s=store.get('conceptSeen',{})||{}; if(s[concep
 function newHereLine(){
   if(conceptSeen()) return '';
   const de=PL()==='de';
-  return `<p class="phow pnew-note">👋 ${de?'Neu hier?':'New here?'} <button type="button" class="btn small" data-pconcept>${ABOUT_UI[PL()].title}</button></p>`;
+  return `<p class="phow pnew-note">👋 ${de?'Neu hier?':'New here?'} <button type="button" class="btn small" data-pfirststeps>${de?'Erste Schritte':'First steps'}</button></p>`;
 }
 function backupHTML(){
   const de=PL()==='de', last=store.get('lastBackup',null), undo=store.get('vorRueckspielen',null);
@@ -4495,10 +4529,121 @@ function closeParentView(){
 }
 function leaveParentRoute(){ if(/^#eltern\//.test(location.hash)){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} } }
 /* ? Help (concept 5.6, package B2): the guide for the role of the grown-up, unchanged, in a view of its own. */
+// Temporary help destinations: only existing sections of the concept chapter.
+// Paket 5 replaces destinations here, without changing the neutral link labels.
+const PARENT_HELP_TARGETS={
+  colors:['Wie Big Quest einstuft','How Big Quest judges'],selection:['Aufbau','Structure'],locked:['Aufbau','Structure'],goal:['Wie Big Quest einstuft','How Big Quest judges'],rewards:['Wie Big Quest einstuft','How Big Quest judges'],evaluation:['Wie Big Quest einstuft','How Big Quest judges'],support:['Helfen wie die Schule','Helping the way school does'],login:null,devices:null,ipad:null,backup:null,privacy:null,password:null,
+  control:['Aufbau','Structure'],rewardTopic:['Wie Big Quest einstuft','How Big Quest judges'],evaluationTopic:['Wie Big Quest einstuft','How Big Quest judges'],data:null
+};
+function parentLearnMore(key,label){
+  const target=PARENT_HELP_TARGETS[key]?.[PL()==='de'?0:1];
+  if(!target||!aboutParts(PL()).sections.some(s=>s.title===target&&!PRIVACY_TITLES.includes(s.title)))return label?`<span>${label}</span>`:'';
+  return `<button type="button" class="linkbtn" data-phelp-concept="${key}">${label||(PL()==='de'?'Mehr dazu ›':'Learn more ›')}</button>`;
+}
+function parentChapter(id,inner){
+  state.pview=null;state.psubj=null;
+  history.replaceState(null,'',location.pathname+location.search+'#eltern');
+  const open=state.popen||(state.popen=[]);if(!open.includes(id))open.push(id);
+  renderSheets();const d=$(`#aboutBody details.psec[data-psec="${id}"]`);if(!d)return;
+  d.open=true;
+  if(inner){const target=[...d.querySelectorAll('details.about-sec')].find(x=>x.querySelector('summary')?.textContent===inner);if(target){target.open=true;target.scrollIntoView({block:'start'});return;}}
+  d.scrollIntoView({block:'start'});
+}
+function lostAccessParts(de,modern=KONTO_UI){
+  if(!modern)return de?[
+    'Sie können sich weder mit Ihrem Passwort noch mit Ihrem Startcode anmelden.',
+    'Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.',
+    'Versuchen Sie Ihren Startcode. Ist er nicht mehr vorhanden oder funktioniert er nicht, wenden Sie sich für einen neuen Startcode an den Admin. Der Lernstand Ihres Kindes bleibt erhalten.'
+  ]:[
+    'You cannot log in with your password or start code.',
+    'Your child can keep practicing. The learning record stays.',
+    'Try your start code. If it is no longer available or does not work, contact the admin for a new one. Your child’s learning record stays.'
+  ];
+  return de?[
+    'Sie kommen nicht mehr in den Elternbereich: Das Passwort ist vergessen, und der Wiederherstellungscode ist nicht mehr da.',
+    'Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.',
+    'Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien. Big Quest hat ihn beim ersten Passwort als Datei angeboten. Ist er nicht mehr da, wenden Sie sich an den Admin. Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.'
+  ]:[
+    'You cannot enter the grown-ups area because you have forgotten your password and lost your recovery code.',
+    'Your child can keep practicing. The learning record stays.',
+    'Look for the recovery code in your password manager or files. Big Quest offered it as a file when you set your first password. If you no longer have it, contact the admin. The admin checks your request and helps you regain access.'
+  ];
+}
+function lostAccessLoginHTML(modern){
+  const labels=['What happened?','What does this mean for your child?','What you can do'];
+  return `<div class="login-lost-access" data-login-issue="BQ-2001"><p><b>BQ-2001 · Lost access</b></p>${lostAccessParts(false,modern).map((text,i)=>`<p><b>${labels[i]}</b><br>${esc(text)}</p>`).join('')}</div>`;
+}
+function parentHelpBody(){
+  const de=PL()==='de',native=!!window.bigQuestNativeImport,name=esc(playerName()||viewedKid()||PT[PL()].child),practice=esc(PARENT_PRACTICE_NAME);
+  const goto=(target,text)=>`<button type="button" class="linkbtn" data-help-go="${target}">${text} ›</button>`;
+  const steps=de?[
+    ['Kind anlegen','Legen Sie Ihr Kind an. Erstellen Sie den Start-QR-Code und scannen Sie ihn mit dem Gerät Ihres Kindes – oder geben Sie dort Benutzername und Startcode ein. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.','family','Familie'],
+    ['Profil und Schule (freiwillig)','Das trägt Ihr Kind meist selbst ein (My profile, My school). Der Name erscheint in der Begrüßung, zum Geburtstag gibt es einen Gruß, und nach der Jahrgangsstufe richten sich die Aufgaben. Klasse und Schule sind freiwillig; eine Lehrkraft sieht diese Angaben nur mit Ihrer Freigabe.','profile','Persönliche Einstellungen'],
+    ['Evaluation übernehmen (freiwillig)','Ihr Kind kann sofort loslegen. Wenn Sie eine Evaluation aus Toddle übernehmen, richtet Big Quest Schwierigkeit und Fokus nach der Bewertung der Lehrkraft aus.','school','Evaluations'],
+    ['Fokus ansehen (freiwillig)',`Hier sehen Sie, woraus „${practice}“ die meisten Aufgaben nimmt. Sie können weitere Quests freigeben und den Fokus auch selbst wählen.`,'practice','Aufgabensteuerung'],
+    ['Kalender-Erinnerung (freiwillig)','Sie wählen Wochentage und Uhrzeit, Big Quest erstellt daraus eine Kalenderdatei. Die Erinnerung kommt dann aus Ihrem eigenen Kalender.','calendar','Kalender-Erinnerung'],
+    ['Lehrkraft freigeben (freiwillig)','Wenn eine Lehrkraft mitschauen soll, geben Sie der Lehrkraft Einblick: befristet, nur lesend und jederzeit beendbar. Das geht mit einem Konto.','grants','Zugriff & Freigaben'],
+    ['Regelmäßig sichern','Eine Sicherung als Datei schützt den Lernstand, zum Beispiel bei einem Gerätewechsel. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt.','backup','Sicherung & Daten']
+  ]:[
+    ['Add your child','Add your child. Create the start QR code and scan it with your child’s device – or enter the user name and start code there. Add other children in the same way; invite a second parent if needed.','family','Family'],
+    ['Profile and school (optional)','Your child usually enters these details in My profile and My school. Your child’s name appears in the greeting, the birthday brings a greeting, and the grade determines the tasks. Class and school are optional; a teacher sees these details only with your permission.','profile','Personal settings'],
+    ['Import an evaluation (optional)','Your child can start right away. If you import an evaluation from Toddle, Big Quest uses the teacher’s assessment to choose difficulty and focus.','school','Evaluations'],
+    ['Check the focus (optional)',`See where “${practice}” gets most of its tasks. You can make more quests available and choose the focus yourself.`,'practice','Practice settings'],
+    ['Calendar reminder (optional)','Choose weekdays and a time. Big Quest creates a calendar file; the reminder then comes from your own calendar.','calendar','Calendar reminder'],
+    ['Give a teacher access (optional)','If a teacher should follow along, grant access for a limited time, with read-only permission that you can end at any time. This requires an account.','grants','Access & grants'],
+    ['Back up regularly','A backup file protects the learning record, for example when changing devices. It is best to make the backup on the device your child uses.','backup','Backup & data']
+  ];
+  const faq=de?[
+    ['colors','Was bedeuten die Farben?','Sie zeigen den Übungsstand in Big Quest, in denselben Stufen wie die Evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · grau noch nicht geübt. Umrandet ist der Ausgangspunkt aus der Evaluation, bis Ihr Kind in der Quest sechs Fragen beantwortet hat. Die Bewertung macht die Schule.'],
+    ['selection','Wie wählt Big Quest die Aufgaben aus?',`„${practice}“ nimmt die meisten Aufgaben aus dem Fokus: aus den Areas of Development der Lehrkraft, dem aktuellen Learning goal und den Quests, in denen Üben hilft. In der Fachansicht können Sie die Fokusthemen auch selbst wählen (Manuell). Dann passt Big Quest die Fokusthemen nicht mehr an; Wiederholungen, Neuland und die Herausforderung stellt Big Quest weiter zusammen. ${goto('practice','Evaluations & Aufgabensteuerung')}`],
+    ['locked','Warum kann mein Kind manche Quests noch nicht üben?',`Zum Start sind die ersten Quests jedes Fachs freigegeben. Weitere geben Sie frei, wenn sie in der Schule drankommen. ${goto('unlocks','Evaluations & Aufgabensteuerung › Quests freigeben')}`],
+    ['goal','Was ist ein Learning goal?','Ein Standard, den die Lehrkraft mit Consolidating (C) oder Requires support (RS) bewertet hat. Big Quest übt immer eines davon gezielt mit, bis Ihr Kind es sicher kann und hält (5 von 6 Aufgaben selbst richtig).'],
+    ['rewards','Wofür gibt es Sterne, Titel und Abzeichen?','Sterne gibt es für Aufgaben, bei denen Üben lohnt. Titel zeigen, wie viele Quests Ihr Kind sicher kann. Abzeichen würdigen Mut, Ausdauer und Neugier, auch wenn etwas nicht klappt. Der Wissensbaum wächst mit jeder sicheren Quest: Every quest makes you grow. Gewürdigt werden Ausdauer, Mut und Wachstum. Erreichtes bleibt.'],
+    ['evaluation','Wie übernehme ich eine Evaluation?',`${goto('school','Evaluations & Aufgabensteuerung › Evaluation übernehmen')}: Text aus Toddle einfügen${native?' oder auf dem iPad „Aus Toddle“ holen':''}, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details. ${goto('catalog','Welche Quest übt welchen Standard?')}`],
+    ['support','Wie kann ich mein Kind unterstützen?',`Oft und kurz wirkt am besten. Hilfreich ist oft, zuerst zu fragen, wie es in der Klasse gemacht wird, und genau dort weiterzuhelfen, zum Beispiel mit „Zeig mir deinen ersten Schritt.“ Ideen je Thema finden Sie in jedem Fach unter „So können Sie ${name} helfen“.`],
+    ['login','Wie melde ich mich an?','„I’m a parent or teacher“, dann Benutzername und Startcode oder Startlink, danach ein eigenes Passwort. Ihr Kind meldet sich mit „I’m a student“ und dem eigenen Startcode an.'],
+    ['devices','Wie verbinde ich ein weiteres Gerät?',`${goto('devices','⚙️ Einstellungen › Einstellungen für die Familie › Meine Geräte')} › „Weiteres Gerät verbinden“. Dann den QR-Code scannen oder den Link auf dem neuen Gerät öffnen.`],
+    ['ipad','Big Quest auf dem iPad mit Swift Playgrounds','Nach einem Update verbinden Sie das iPad einmal neu; danach bleibt die Verbindung erhalten. Nur in dieser iPad-Fassung kann Big Quest eine Evaluation direkt aus Toddle übernehmen.'],
+    ['backup','Wie sichere ich den Lernstand meines Kindes?',`${goto('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“. Die Datei können Sie zum Beispiel in „Dateien“ aufbewahren.`],
+    ['privacy','Wer sieht den Lernstand meines Kindes?',`Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ${goto('grants','⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben')}.`],
+    ['password','Passwort vergessen?',KONTO_UI?`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe BQ-2001 unter „Meldungen und Lösungen“. Für Ihr Kind: ${goto('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`:'Melden Sie sich mit Ihrem Startcode an. Ist er nicht mehr vorhanden oder funktioniert er nicht, hilft der Admin mit einem neuen Startcode. Siehe BQ-2001 unter „Meldungen und Lösungen“. Der Lernstand Ihres Kindes bleibt erhalten.']
+  ]:[
+    ['colors','What do the colors mean?','They show practice status in Big Quest using the same levels as the evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · gray for not practiced yet. An outline marks the starting point from the evaluation until your child has answered six questions in that quest. The school makes the assessment.'],
+    ['selection','How does Big Quest choose tasks?',`“${practice}” takes most tasks from the focus: the teacher’s Areas of Development, the current Learning goal, and quests where practice helps. In the subject view, you can choose focus topics yourself (Manual). Big Quest then stops adjusting those focus topics; it still selects reviews, discovery tasks, and the challenge. ${goto('practice','Evaluations & Practice Settings')}`],
+    ['locked','Why are some quests not available yet?',`The first quests in each subject are available at the start. Make more available when they come up at school. ${goto('unlocks','Evaluations & Practice Settings › Make quests available')}`],
+    ['goal','What is a Learning goal?','A standard that the teacher assessed as Consolidating (C) or Requires support (RS). Big Quest practices one at a time until your child reaches and retains it (5 of 6 tasks correct independently).'],
+    ['rewards','What are stars, titles, and badges for?','Stars reward tasks where practice helps. Titles show how many quests your child can do securely. Badges recognize courage, perseverance, and curiosity, even when something does not work out. The knowledge tree grows with each secure quest: Every quest makes you grow. Perseverance, courage, and growth are recognized. Achievements stay.'],
+    ['evaluation','How do I import an evaluation?',`${goto('school','Evaluations & Practice Settings › Import an evaluation')}: paste text from Toddle${native?' or choose “From Toddle” on the iPad':''}, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details. ${goto('catalog','Which quest practices which standard?')}`],
+    ['support','How can I support my child?',`Short, frequent practice works best. It often helps to ask how the class does it and continue from there, for example, “Show me your first step.” Each subject has ideas under “How you can help ${name}.”`],
+    ['login','How do I log in?','Choose “I’m a parent or teacher,” enter your username and start code or open your start link, and then choose your own password. Your child uses “I’m a student” and your child’s own start code.'],
+    ['devices','How do I connect another device?',`${goto('devices','⚙️ Settings › Family settings › My devices')} › “Connect another device.” Scan the QR code or open the link on the new device.`],
+    ['ipad','Big Quest on the iPad with Swift Playgrounds','After an update, reconnect the iPad once; the connection then stays. Only this iPad edition can import an evaluation directly from Toddle.'],
+    ['backup','How do I back up my child’s learning record?',`${goto('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.” You can keep the file in Files, for example.`],
+    ['privacy','Who can see my child’s learning record?',`Your family. A teacher or the admin can see your child only with your permission: for a limited time, read-only, and revocable at any time. ${goto('grants','⚙️ Settings › Settings for your child › Access & grants')}`],
+    ['password','Forgot your password?',KONTO_UI?`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See BQ-2001 under “Messages and solutions.” For your child: ${goto('family','⚙️ Settings › Family settings › Family')} › “🔑 New password.” The learning record stays.`:'Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See BQ-2001 under “Messages and solutions.” Your child’s learning record stays.']
+  ];
+  const issue=(code,title,parts)=>`<details class="pissue" data-issue="${code}"><summary>${code} · ${title}</summary>${parts.map((p,i)=>`<h4>${(de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'])[i]}</h4><p>${p}</p>`).join('')}${code==='BQ-1001'?`<button type="button" class="btn small" data-migrretry>${de?'Erneut versuchen':'Try again'}</button>`:''}${BQ_SUPPORT_EMAIL?`<button type="button" class="btn small" data-support-mail="${code}">${de?'✉️ Per E-Mail melden':'✉️ Report by email'}</button><p class="small">${de?'Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie können den Text vor dem Absenden ändern.':'The email includes the code, version, device, browser, and date, with no child data. You can edit it before sending.'}</p>`:''}${code==='BQ-2001'?`<p class="small">${de?'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.':'This information is also on the login page under “❓ Help.”'}</p>`:''}</details>`;
+  const issues=de?[
+    issue('BQ-1001','Datenaktualisierung konnte nicht vollständig durchgeführt werden',[
+      'Big Quest ordnet die gespeicherten Daten auf jedem Gerät einmal neu. Dabei wird alles kopiert und Wert für Wert geprüft. Hat das nicht geklappt, macht Big Quest die Änderung vollständig rückgängig und arbeitet mit der bisherigen Ablage weiter.',
+      'Es geht nichts verloren. Ihr Kind kann normal weiter üben; Übungsstand, Sterne, Abzeichen und Titel sind aktuell. Bis die Aktualisierung geklappt hat, ist auf diesem Gerät einiges eingeschränkt: Im Elternbereich sehen Sie nur das Kind, das gerade angemeldet ist. Freigaben für eine Lehrkraft lassen sich nicht nutzen. Bei der Anmeldung fehlt die Auswahl „Who’s here?“.',
+      `Big Quest nur in einem Fenster öffnen und nicht im privaten Modus des Browsers. Auf dem Gerät Speicherplatz freigeben, zum Beispiel nicht mehr benötigte Fotos oder Apps löschen. Den Lernstand sichern: ${goto('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“. „Erneut versuchen“ tippen. Big Quest lädt dann neu und startet die Aktualisierung noch einmal.`]),
+    issue('BQ-2001','Zugang verloren',lostAccessParts(true))
+  ]:[
+    issue('BQ-1001','Data update could not be completed',[
+      'Big Quest reorganizes the saved data once on each device. It copies everything and checks each value. If that fails, Big Quest undoes the entire change and keeps using the previous storage.',
+      'Nothing is lost. Your child can keep practicing; practice status, stars, badges, and titles are up to date. Until the update succeeds, some features on this device are limited: the grown-ups area shows only the child currently logged in, teacher grants cannot be used, and “Who’s here?” is unavailable at login.',
+      `Open Big Quest in only one window and avoid private browsing. Free up storage on the device, for example, by removing photos or apps you no longer need. Back up the learning record: ${goto('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.” Choose “Try again.” Big Quest reloads and retries the update.`]),
+    issue('BQ-2001','Lost access',lostAccessParts(false))
+  ];
+  const topics=de?[['control','Steuerung','Fokus, Learning goals, Übungsstand'],['rewardTopic','Belohnungen','Sterne, Titel, Abzeichen, Wissensbaum'],['evaluationTopic','Evaluations','Übernehmen und was Big Quest daraus macht'],['data','Daten und Sicherheit','Abgleich, Sicherung, Freigaben']]:[['control','Practice settings','Focus, Learning goals, practice status'],['rewardTopic','Rewards','Stars, titles, badges, knowledge tree'],['evaluationTopic','Evaluations','Importing and how Big Quest uses them'],['data','Data and security','Sync, backup, grants']];
+  return `<section id="pFirstSteps"><h3>👋 ${de?'Erste Schritte':'First steps'}</h3><ol class="steps pfirststeps">${steps.map(([title,text,target,label])=>`<li><b>${title}</b><p>${text}</p>${goto(target,label)}</li>`).join('')}</ol></section><section id="pQuickAnswers"><h3>${de?'Kurz beantwortet':'Quick answers'}</h3>${faq.filter(([key])=>key!=='ipad'||native).map(([key,title,text])=>`<details class="pfaq" data-faq="${key}"><summary>${title}</summary><p>${text}</p>${parentLearnMore(key)}</details>`).join('')}</section><details class="pissues"><summary>🛠️ ${de?'Meldungen und Lösungen':'Messages and solutions'}</summary><p>${de?'Zeigt Big Quest eine Meldung mit Nummer (BQ-…), finden Sie hier, was sie bedeutet und was Sie tun können.':'If Big Quest shows a message with a code (BQ-…), find its meaning and what you can do here.'}</p>${issues.join('')}</details><section id="pLearnMore"><h3>${de?'Mehr erfahren':'Learn more'}</h3>${topics.map(([key,title,text])=>`<p>${parentLearnMore(key,`<b>${title}</b>`)}<br><span class="small">${text}</span></p>`).join('')}</section><section><h3>📖 ${de?'Leitgedanken von Big Quest':'Big Quest principles'}</h3><p><b>Be curious. Be brave. Keep growing.</b></p><p>${de?'Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.':'Big Quest helps families practice. Decisions stay with the school, parents, and children.'}</p></section>`;
+}
 function helpViewHTML(){
   const de=PL()==='de';
-  return `<button type="button" class="btn small" id="pHelpBack">${de?'← Zurück zur Übersicht':'← Back to the overview'}</button><h2 class="psubjtitle">❓ ${de?'Hilfe':'Help'}</h2><div class="phelp-view">${guideAdultFor(de)}</div>`;
+  return `<button type="button" class="btn small" id="pHelpBack">${de?'← Zurück zur Übersicht':'← Back to the overview'}</button><h2 class="psubjtitle">❓ ${de?'Hilfe':'Help'}</h2><div class="phelp-view">${isTeacher()?(de?GUIDE_TEACHER_DE:GUIDE_TEACHER_EN):parentHelpBody()}${accountsOn()&&adultUser?.admin?(de?GUIDE_ADMIN_DE:GUIDE_ADMIN_EN):''}</div>`;
 }
+
 /* Grown-ups area (Peter, 31.10.): fixed header (language flags, version, log out); overview on top;
    below, chapters that open in place. Each thing can be set in one place only: focus at the quest
    (overview), the rest under "For your child". Reading matter (guide, how the class supports,
@@ -4531,7 +4676,15 @@ function renderSheets(){
   body.innerHTML=html;
   if(KONTO_UI) kontoNativeHinweisZeigen();
   body.querySelectorAll('details.psec').forEach(d=>d.addEventListener('toggle',()=>{ const id=d.dataset.psec, i=open.indexOf(id); if(d.open && i<0) open.push(id); if(!d.open && i>=0) open.splice(i,1); if(d.open && id==='concept') markConceptSeen(); }));
-  const nh=body.querySelector('[data-pconcept]'); if(nh) nh.addEventListener('click',()=>{ if(!parentAccess) return; markConceptSeen(); if(!open.includes('concept')) open.push('concept'); renderSheets(); const d=$('#aboutBody details.psec[data-psec="concept"]'); if(d) d.scrollIntoView({block:'start'}); });
+  const nh=body.querySelector('[data-pfirststeps]'); if(nh) nh.addEventListener('click',()=>{ if(!parentAccess)return;markConceptSeen();openParentView('help'); });
+  body.querySelectorAll('[data-phelp-concept]').forEach(b=>b.addEventListener('click',()=>{if(parentAccess)parentChapter('concept',PARENT_HELP_TARGETS[b.dataset.phelpConcept]?.[de?0:1]);}));
+  body.querySelectorAll('[data-help-go]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const target=b.dataset.helpGo;
+    if(target==='school'||target==='catalog'){parentChapter('school');const d=target==='catalog'?$('#pStandardCatalog'):$('#pSchoolEvaluation');if(d){if(d.tagName==='DETAILS')d.open=true;d.scrollIntoView({block:'start'});}return;}
+    if(target==='practice'||target==='unlocks'){state.pview=null;state.psubj=SUBJECTS[0].key;history.replaceState(null,'',location.pathname+location.search+'#eltern');renderSheets();const d=$('#aboutBody '+(target==='practice'?'.pfmode':'#pAllUnlocks'));if(d){d.open=true;d.scrollIntoView({block:'start'});}return;}
+    const sec={family:'familie',profile:'kind',calendar:'kind',grants:'freigaben',backup:'sicherung',devices:'geraete'}[target];
+    if(sec){pviewPushed=true;location.hash=VIEW_HASH.settings+'/'+sec;}
+  }));
+  body.querySelectorAll('[data-support-mail]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const url=parentSupportMail({code:b.dataset.supportMail,version:versionRaw(APP_VERSION)||'development',device:navigator.platform||'unknown',browser:navigator.userAgent,date:new Date().toISOString()});if(!url)return;if(confirm(de?'Sie verlassen Big Quest. Ihre E-Mail-App öffnet sich mit dem vorbereiteten Text. Sie können ihn vor dem Absenden ändern.':'You are leaving Big Quest. Your email app opens with the prepared message. You can edit it before sending.'))location.href=url;}));
   body.querySelectorAll('[data-pgoto]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess) return; pviewPushed=true; location.hash=VIEW_HASH.settings+'/'+b.dataset.pgoto; }));
   body.querySelectorAll('[data-plang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.plang)));
   [['#pSettings','settings'],['#pHelp','help']].forEach(([sel,view])=>{ const b=$(sel); if(b) b.addEventListener('click',()=>{ if(!parentAccess) return; if(state.pview===view) closeParentView(); else openParentView(view); }); });
@@ -4539,10 +4692,13 @@ function renderSheets(){
   const real=$('#pRealData'); if(real) real.addEventListener('click',()=>{ if(!parentAccess) return; restoreRealChild(); renderSheets(); });
   const kidSel=$('#pKidSel'); if(kidSel) kidSel.addEventListener('change',()=>{ const k=kidSel.value; if(!parentAccess || !kidChoices().includes(k)) return; const s=studentSession(); viewUser=(s && s.user===k)?null:k; state.psubj=null; state.sopen=[]; schoolEvaluationDraft=null; schoolEvaluationCapture=null; renderSheets(); });
   const play=$('#pPlayTest'); if(play) play.addEventListener('click',playTest);
-  body.querySelectorAll('[data-psubj],[data-pmore]').forEach(b=>b.addEventListener('click',()=>{ state.psubj=b.dataset.psubj||b.dataset.pmore; renderSheets(); window.scrollTo(0,0); }));
+  body.querySelectorAll('[data-psubj],[data-pmore],[data-pquest]').forEach(b=>b.addEventListener('click',()=>{ state.psubj=b.dataset.psubj||b.dataset.pmore||b.dataset.pquestSubject; renderSheets(); const q=b.dataset.pquest&&document.getElementById('parent-quest-'+b.dataset.pquest);if(q)q.scrollIntoView({block:'start'});else window.scrollTo(0,0); }));
   const back=$('#pBack'); if(back) back.addEventListener('click',()=>{ state.psubj=null; renderSheets(); window.scrollTo(0,0); });
   body.querySelectorAll('[data-pfocus]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess||isTeacher()) return; toggleFocus(b.dataset.pfocus); renderHome(); renderSheets(); }));
-  body.querySelectorAll('[data-punlock]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess||isTeacher()) return; const k=b.dataset.punlock, u=store.get('unlocked',[]), nu=u.includes(k)?u.filter(x=>x!==k):u.concat([k]); store.set('unlocked', nu); listEvents('unlocked',u,nu).forEach(p=>eventHook('list_set',p)); renderHome(); renderSheets(); }));
+  body.querySelectorAll('[data-ppreview]').forEach(b=>b.addEventListener('click',()=>startParentPreview(b.dataset.ppreview)));
+  body.querySelectorAll('[data-pevaluation]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const d=schoolData(),std=b.dataset.pevaluation;if(!d)return;const row=d.tasks.map((t,i)=>({t,i})).filter(({t})=>!t.pending&&t.std?.[std]&&!t.manual?.withdrawn).sort((a,b)=>b.t.day.localeCompare(a.t.day))[0];if(!row)return;state.sfilt={...SCHOOL_FILTER0};state.sopen=[row.i];parentChapter('school');$('#aboutBody [data-psdetrow="'+row.i+'"]')?.scrollIntoView({block:'start'});}));
+  body.querySelectorAll('[data-punlock],[data-punlock-undo]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess||isTeacher())return;const undo=!!b.dataset.punlockUndo,k=b.dataset.punlock||b.dataset.punlockUndo,u=store.get('unlocked',[]),nu=undo||u.includes(k)?u.filter(x=>x!==k):uniq(u.concat([k]));store.set('unlocked',nu);listEvents('unlocked',u,nu).forEach(p=>eventHook('list_set',p));parentUnlockUndo=undo||u.includes(k)?null:k;renderHome();renderSheets(); }));
+  body.querySelectorAll('[data-all-unlocks]').forEach(b=>b.addEventListener('click',()=>{const d=$('#pAllUnlocks');if(d){d.open=true;d.scrollIntoView({block:'start'});}}));
   body.querySelectorAll('[data-gapact]').forEach(b=>b.addEventListener('click',()=>{ if(!gapCanAct()) return; gapAct(b.dataset.gapact, b.dataset.gapstd); renderHome(); renderSheets(); }));
   body.querySelectorAll('[data-fmode]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess||isTeacher()) return; setFocusMode(b.dataset.fmode); renderHome(); renderSheets(); }));
   body.querySelectorAll('[data-psheetq]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess||isTeacher()) return; printSheet([b.dataset.psheetq]); renderSheets(); }));
@@ -4566,6 +4722,7 @@ function renderSheets(){
    an accidental-access guard, not protection against someone editing code/storage. */
 var parentAccess=false, parentFailures=0, parentBlockedUntil=0, parentEpoch=0;
 function parentLock(){
+  parentPreview=null;
   parentEpoch++;
   parentAccess=false; viewUser=null; state.pview=null; pviewPushed=false; leaveParentRoute();
   if(accountsOn()) adultUser=null;
@@ -4787,9 +4944,9 @@ const HELP={
   record:{kid:true,title:'Recording yourself',text:'<p>Tap “● Aufnahme starten”, read aloud, tap “■ Stopp”. Then listen to yourself!</p><p>The last three recordings stay on this iPad. To hand one in, tap “Teilen / Sichern” together with a grown-up.</p>'},
   sheet:{kid:true,title:'Practice sheet',text:'<p>A sheet with 6 tasks and a writing task, plus an answer page for grown-ups.</p><p>Share it as a PDF (by mail, message or into Files) or print it. When you are done on paper, tap your sheet under “My sheets” and type in your answers.</p>'},
   gaps:GAP_TEXT.de.help,
-  overview:{title:'Wie entsteht die Einschätzung?',text:'<p>Der Elternbereich zeigt denselben <b>Quest-Stand</b> wie die Aufgabenwahl. Gezählt werden Menge und Richtigkeit der ersten Antworten, nicht Übungstage. Solange weniger als 6 eigene Antworten vorliegen, gilt eine vorhandene Schulbeurteilung als Ausgangspunkt.</p><ul><li><b>Belegumfang:</b> wenige, erste oder breitere Belege; ab etwa 20 ersten Versuchen ist die Menge breiter. Das ist keine weitere Hürde für den Quest-Stand.</li><li><b>Tendenz:</b> nur, wenn zwei Zeiträume genug Aufgaben haben.</li><li><b>Ältere Belege:</b> nach mehr als 3 Wochen Pause – Ferien ändern den Wissensstand nicht.</li></ul><p>Das ist <b>keine schulische Bewertung</b> und wird dem Kind nie gezeigt.</p><p>Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Einschätzung ist ein Hinweis; die Verantwortung liegt bei den Eltern.</p>'},
-  focusmode:{title:'Fokus: Automatisch oder Manuell',text:'<p><b>Automatisch:</b> Big Quest wählt selbst und passt sich von selbst an:</p><ul><li>die Areas of Development der Lehrkraft,</li><li>was laut Einschätzung Unterstützung braucht,</li><li>das aktive Learning goal.</li></ul><p>Tippen Sie bei einer Quest auf „Im Fokus“, wechselt die Wahl auf „Manuell“.</p><p><b>Manuell:</b> Sie legen selbst fest, woraus „Practise Today“ und das Übungsblatt Aufgaben nehmen – zum Beispiel vor einem Test. Mit „Automatisch“ übernimmt wieder Big Quest.</p><p>Alle Quests bleiben für das Kind spielbar; der Fokus bestimmt nur, was „Practise Today“ und das Übungsblatt bevorzugen. Mehr dazu in „📖 Das Konzept von Big Quest → Wie Big Quest einstuft“.</p>'},
-  focus:{title:'Fokus-Themen',text:'<p>Aus diesen Themen stellt „Practise Today“ die 8 Aufgaben zusammen; auch die Übungsblätter nutzen sie. Auf der Startseite tragen sie das Zeichen „Focus“.</p><p>Big Quest wählt sie selbst: die Areas of Development der Lehrkraft, Quests, bei denen Übung hilft, und das aktive Learning goal. Unter „🎯 Fokus“ können Sie auf „Manuell“ umstellen und selbst wählen.</p>'},
+  overview:{title:'Wie entsteht die Einschätzung?',text:'<p>Der Elternbereich zeigt denselben <b>Quest-Stand</b> wie die Aufgabenwahl. Gezählt werden Menge und Richtigkeit der ersten Antworten, nicht Übungstage. Solange weniger als 6 eigene Antworten vorliegen, gilt eine vorhandene Schulbeurteilung als Ausgangspunkt.</p><ul><li><b>Belegumfang:</b> wenige, erste oder breitere Belege; ab etwa 20 ersten Versuchen ist die Menge breiter. Das ist keine weitere Hürde für den Quest-Stand.</li><li><b>Tendenz:</b> nur, wenn zwei Zeiträume genug Aufgaben haben.</li><li><b>Ältere Belege:</b> nach mehr als 3 Wochen Pause – Ferien ändern den Wissensstand nicht.</li></ul><p>Das ist <b>keine schulische Bewertung</b> und wird dem Kind nie gezeigt.</p><p>Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Einschätzung ist lediglich ein Hinweis; die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen.</p>'},
+  focusmode:{title:'Fokus: Automatisch oder Manuell',text:`<p><b>Automatisch:</b> Big Quest wählt selbst und passt sich von selbst an:</p><ul><li>die Areas of Development der Lehrkraft,</li><li>was laut Einschätzung Unterstützung braucht,</li><li>das aktive Learning goal.</li></ul><p>Wählen Sie in der Fokus-Auswahl eine Quest, wechselt die Wahl auf „Manuell“.</p><p><b>Manuell:</b> Sie legen selbst fest, woraus „${PARENT_PRACTICE_NAME}“ und das Übungsblatt Aufgaben nehmen – zum Beispiel vor einem Test. Mit „Automatisch“ übernimmt wieder Big Quest.</p><p>Alle Quests bleiben für das Kind spielbar; der Fokus bestimmt nur, was „${PARENT_PRACTICE_NAME}“ und das Übungsblatt bevorzugen. Mehr dazu in „📖 Das Konzept von Big Quest → Wie Big Quest einstuft“.</p>`},
+  focus:{title:'Fokus-Themen',text:`<p>Aus diesen Themen stellt „${PARENT_PRACTICE_NAME}“ die 8 Aufgaben zusammen; auch die Übungsblätter nutzen sie. Auf der Startseite tragen sie das Zeichen „Focus“.</p><p>Big Quest wählt sie selbst: die Areas of Development der Lehrkraft, Quests, bei denen Übung hilft, und das aktive Learning goal. Unter „🎯 Fokus“ können Sie auf „Manuell“ umstellen und selbst wählen.</p>`},
   school:{title:'Evaluations',text:'<p>Eine Zeile je bewerteter Aufgabe. Filtern Sie nach Fach, Zeitraum oder nur Requires support (RS) und Consolidating (C); sortieren Sie nach Datum, Fach oder Einstufung. „Details“ zeigt immer gleich gegliedert: Standards, Bewertungsraster (Lehrkraft und Selbsteinschätzung Ihres Kindes), Strengths und Areas of Development.</p><p>„Stand der Daten“ ist der Tag, an dem die Bewertungen von der Lernplattform übernommen wurden.</p><p>Die Einstufungen stammen aus den bewerteten Aufgaben auf der Lernplattform der Schule. Am Anfang richtet Big Quest die Schwierigkeit der Aufgaben danach aus. Ab 6 eigenen Antworten zählt die eigene Übung.</p><p>Der Elternbereich zeigt denselben Quest-Stand einschließlich des schulischen Ausgangspunkts bei zu wenigen eigenen Antworten. Übernehmen Sie neue Evaluations selbst mit „Evaluation übernehmen“ und bestätigen Sie die Vorschau.</p>'},
   calendar:{title:'Kalender-Erinnerung',text:'<p>Freiwillig: erzeugt eine Kalenderdatei mit einer wiederkehrenden, freundlichen Einladung zum Üben. Big Quest selbst schickt keine Nachrichten.</p>'},
   storycap:{title:'Pisolala-Geschichten',text:'<p>Hier legen Sie fest, wie spannend eine Geschichte höchstens sein darf. Das Kind wählt selbst bis zu dieser Grenze. Jede Stufe bleibt freundlich.</p>'},
@@ -4803,9 +4960,9 @@ const HELP={
 /* Grown-ups help in English: meaning-based, American English (Peter, 31.10.). */
 const HELP_EN={
   gaps:GAP_TEXT.en.help,
-  overview:{title:'How is the summary made?',text:'<p>The grown-ups area shows the same <b>quest status</b> used to choose tasks. It uses the quantity and accuracy of first answers, not practice days. With fewer than 6 own answers, an available school rating provides the starting point.</p><ul><li><b>Evidence amount:</b> little, initial, or broader evidence; about 20 first tries provide a broader quantity. This is no extra hurdle for the quest status.</li><li><b>Trend:</b> only when two periods have enough tasks.</li><li><b>Older evidence:</b> after a break of more than 3 weeks – vacations do not change knowledge.</li></ul><p>This is <b>not a school assessment</b> and is never shown to your child.</p><p>Big Quest does not know who solved a task or with what help. The summary is a hint; responsibility lies with the parents.</p>'},
-  focusmode:{title:'Focus: automatic or manual',text:'<p><b>Automatic:</b> Big Quest chooses by itself and adapts by itself:</p><ul><li>the teacher’s Areas of Development,</li><li>what needs support according to the summary,</li><li>the active learning goal.</li></ul><p>Tapping “In focus” at a quest switches to “Manual”.</p><p><b>Manual:</b> you decide where “Practise Today” and the practice sheet take their tasks from – for example before a test. Choose “Automatic” to let Big Quest take over again.</p><p>All quests stay playable for your child; the focus only decides what “Practise Today” and the practice sheet prefer. More in “📖 The Big Quest concept → How Big Quest judges”.</p>'},
-  focus:{title:'Focus topics',text:'<p>“Practise Today” builds its 8 tasks from these topics; practice sheets use them too. On the start page they carry the “Focus” sign.</p><p>Big Quest picks them by itself: the teacher’s Areas of Development, quests where practice helps, and the active learning goal. Under “🎯 Focus” you can switch to “Manual” and choose yourself.</p>'},
+  overview:{title:'How is the summary made?',text:'<p>The grown-ups area shows the same <b>quest status</b> used to choose tasks. It uses the quantity and accuracy of first answers, not practice days. With fewer than 6 own answers, an available school rating provides the starting point.</p><ul><li><b>Evidence amount:</b> little, initial, or broader evidence; about 20 first tries provide a broader quantity. This is no extra hurdle for the quest status.</li><li><b>Trend:</b> only when two periods have enough tasks.</li><li><b>Older evidence:</b> after a break of more than 3 weeks – vacations do not change knowledge.</li></ul><p>This is <b>not a school assessment</b> and is never shown to your child.</p><p>Big Quest does not know who solved a task or with what help. The summary is for guidance only; Big Quest cannot take responsibility for learning success or for decisions.</p>'},
+  focusmode:{title:'Focus: automatic or manual',text:`<p><b>Automatic:</b> Big Quest chooses by itself and adapts by itself:</p><ul><li>the teacher’s Areas of Development,</li><li>what needs support according to the summary,</li><li>the active learning goal.</li></ul><p>Choosing a quest in the focus controls switches to “Manual”.</p><p><b>Manual:</b> you decide where “${PARENT_PRACTICE_NAME}” and the practice sheet take their tasks from – for example before a test. Choose “Automatic” to let Big Quest take over again.</p><p>All quests stay playable for your child; the focus only decides what “${PARENT_PRACTICE_NAME}” and the practice sheet prefer. More in “📖 The Big Quest concept → How Big Quest judges”.</p>`},
+  focus:{title:'Focus topics',text:`<p>“${PARENT_PRACTICE_NAME}” builds its 8 tasks from these topics; practice sheets use them too. On the start page they carry the “Focus” sign.</p><p>Big Quest picks them by itself: the teacher’s Areas of Development, quests where practice helps, and the active learning goal. Under “🎯 Focus” you can switch to “Manual” and choose yourself.</p>`},
   school:{title:'Evaluations',text:'<p>One row per evaluated assignment. Filter by subject, period or only Requires support (RS) and Consolidating (C); sort by date, subject or rating. “Details” always has the same outline: standards, rubric (the teacher’s and your child’s own rating), Strengths and Areas of Development.</p><p>“Data as of” is the day the evaluations were taken from the learning platform.</p><p>The assessments come from the evaluated assignments on the school’s learning platform. At first, Big Quest sets the difficulty of the tasks by them. From 6 own answers, your child’s own practice counts.</p><p>The grown-ups area shows the same quest status, including the school starting point when there are too few own answers. Add new evaluations yourself with “Bring in an evaluation” and confirm the preview.</p>'},
   calendar:{title:'Calendar reminder',text:'<p>Optional: creates a calendar file with a recurring, friendly invitation to practice. Big Quest itself never sends messages.</p>'},
   storycap:{title:'Pisolala stories',text:'<p>Set how exciting a story may be at most. Your child chooses up to this limit. Every level stays kind.</p>'},
@@ -4839,14 +4996,14 @@ const LOGIN_HELP=`<details class="login-help"><summary>❓ Help</summary>
 <p><b>Students:</b> Tap <b>I'm a student</b>. Tap your name under “Who's here?” or type it, then enter your password. The first time, use the start code (or the link or QR code) from your grown-up. Then choose a strong password: three words and a number work well. Let the iPad remember it. If you need to check it for a moment, tap the eye in the password field.</p>
 <p><b>Parents and teachers:</b> Tap <b>I'm a parent or teacher</b>. The first time, enter your user name and start code (or open the start link or QR code). Then choose your own password: at least 12 characters, or take Big Quest’s suggestion of three words and a number. Save it in your password manager. If you need to check it for a moment, tap the eye in the password field. For now, the password only works on this device. Parents see only their own children. Teachers see a child only with the parents' permission.</p>
 <p><b>Forgot your password?</b> Students: ask your parents. Grown-ups: your start code still works; if not, the admin can give you a new one. After 5 wrong tries, wait 30 seconds.</p>
-<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p></details>`;
+<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p>${lostAccessLoginHTML(false)}</details>`;
 /* the same help with accounts in the storage (test build, KONTO_UI): one password for all devices, recovery code */
 const LOGIN_HELP_KONTO=`<details class="login-help"><summary>❓ Help</summary>
 <p><b>The first time:</b> open the link of your invitation or scan its QR code. The device connects by itself (“✅ Device connected”), your user name is already there, and you choose your own password – your device can suggest a strong one and remember it. If you need to check it for a moment, tap the eye in the password field. On a device without the link, tap “📷 Scan QR code” or paste the link. The access code connects a device – once per device, for everyone who logs in there. It is not anyone’s password.</p>
 <p><b>Students:</b> Tap <b>I'm a student</b>. Tap your name under “Who's here?” or type it, then enter your password. Let the iPad remember it. On another iPad, use the same user name and password.</p>
 <p><b>Parents and teachers:</b> Tap <b>I'm a parent or teacher</b>, then your user name and password. After your first password you get a recovery code: save it – in your password manager and as a file. On another device, use the same user name and password.</p>
 <p><b>Forgot your password?</b> Students: ask your parents for a new start code. Grown-ups: tap “Forgot your password?”, enter your recovery code and choose a new password. You are logged in right away; save the new code in the area that opens. An invitation works once and for 7 days; the same link connects another device later. After 5 wrong tries, wait 30 seconds.</p>
-<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p></details>`;
+<p>After logging in, students tap “❓ Help”. Grown-ups find their guide in the grown-ups area.</p>${lostAccessLoginHTML(true)}</details>`;
 /* "Who's here?" (S11 Stufe 1, P3): on a device where children have logged in before, they pick themselves
    instead of typing the name; the password is still asked (the password manager fills it in). */
 function whosHereHTML(){
@@ -6235,8 +6392,8 @@ function schoolEvaluationPilot(){
     && /^http:\/\/127\.0\.0\.1:\d+\/*$/.test(KONTO_SPEICHER.basis||'');
 }
 const SCHOOL_EVALUATION_EXERCISES={
-  'two-step':{build:twoStepQ, de:'Zweischrittige Subtraktion in Practise Today üben', en:'Practise two-step subtraction in Practise Today'},
-  'round-distance':{build:()=>Object.assign(distanceExplainQ(),RND), de:'Runden mit Abstandsbegründung in Practise Today üben', en:'Practise rounding by comparing distances in Practise Today'},
+  'two-step':{build:twoStepQ, de:`Zweischrittige Subtraktion in ${PARENT_PRACTICE_NAME} üben`, en:`Practise two-step subtraction in ${PARENT_PRACTICE_NAME}`},
+  'round-distance':{build:()=>Object.assign(distanceExplainQ(),RND), de:`Runden mit Abstandsbegründung in ${PARENT_PRACTICE_NAME} üben`, en:`Practise rounding by comparing distances in ${PARENT_PRACTICE_NAME}`},
 };
 function schoolEvaluationQuestions(used){
   if(!schoolEvaluationPilot() || focusManualMode()) return [];
@@ -7141,7 +7298,7 @@ const ABOUT_DE=()=>`
 <h3>Aufbau</h3>
 <ul>
 <li><b>Fächer</b> wie in der Schule: Maths, Science, English, Deutsch, Library &amp; Reading, Me as a Learner, Events.</li>
-<li><b>„Practise Today“:</b> eine kurze, gemischte Runde aus 8 Aufgaben, vor allem aus dem Fokus. Höchstens 2 davon stammen aus dem Learning goal, an dem das Kind gerade arbeitet.</li>
+<li><b>„${PARENT_PRACTICE_NAME}“:</b> eine kurze, gemischte Runde aus 8 Aufgaben, vor allem aus dem Fokus. Höchstens 2 davon stammen aus dem Learning goal, an dem das Kind gerade arbeitet.</li>
 <li><b>Fokus:</b> Big Quest wählt ihn selbst – aus den Areas of Development der Lehrkraft, den Learning goals und den Quests, bei denen Übung hilft. In der Fachansicht können Eltern auf „Manuell“ umstellen und selbst wählen.</li>
 <li><b>Übungsblätter</b> zum Ausdrucken für das, was nur auf Papier geht: beschriftete Rechenwege, Einheiten, ein zweiter Lösungsweg, eigene Texte. Die Antworten trägt das Kind danach selbst in Big Quest ein.</li>
 </ul>
@@ -7235,7 +7392,7 @@ const ABOUT_EN=()=>`
 <h3>Structure</h3>
 <ul>
 <li><b>Subjects</b> as at school: Maths, Science, English, Deutsch, Library &amp; Reading, Me as a Learner, Events.</li>
-<li><b>“Practise Today”:</b> a short, mixed round of 8 tasks, mostly from the focus. At most 2 of them come from the learning goal your child is working on.</li>
+<li><b>“${PARENT_PRACTICE_NAME}”:</b> a short, mixed round of 8 tasks, mostly from the focus. At most 2 of them come from the learning goal your child is working on.</li>
 <li><b>Focus:</b> Big Quest picks it by itself – from the teacher’s Areas of Development, the learning goals and the quests where practice helps. In the subject view, parents can switch to “Manual” and choose themselves.</li>
 <li><b>Practice sheets</b> to print, for what only works on paper: labeled working, units, a second way to solve, your child’s own texts. Afterwards your child types in the answers in Big Quest.</li>
 </ul>

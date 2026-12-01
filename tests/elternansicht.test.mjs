@@ -37,7 +37,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   const kinderFaecher = await page.$$eval('#subjects button.subject .name', (n) => n.map((x) => x.textContent));
   await mitDaten(page, SERIEN);
   await elternOeffnen(page);
-  assert.deepEqual(await page.$$eval('#aboutBody .psubject .pname', (n) => n.map((x) => x.textContent)), kinderFaecher);
+  assert.deepEqual(await page.$$eval('#aboutBody .psubject .pname b', (n) => n.map((x) => x.textContent)), kinderFaecher);
   const s = await page.textContent('#pSummary');
   // F6: on the overview "what works" is in "At a glance" only, not again in the summary
   assert.doesNotMatch(s, /Das gelingt schon gut/); assert.match(await page.locator('#pGlance').innerText(), /⭐ Das gelingt:[^\n]*Rounding Road/);
@@ -47,7 +47,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   assert.match(s, /keine schulische Beurteilung/);
   assert.doesNotMatch(await page.textContent('#aboutBody'), /So lesen Sie diese Seite/, 'no self-explanation (B4)');
   assert.deepEqual(await page.$$eval('#aboutBody .pleg-line .pleg', (l) => l.map((x) => x.textContent.trim())),
-    ['Meeting expectations (M)', 'Extending (E)', 'Consolidating (C)', 'Requires support (RS)', 'Noch nicht einschätzbar'], 'colours explained in one line');
+    ['Extending (E)', 'Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'noch nicht geübt'], 'colours explained in one line');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -61,11 +61,11 @@ test('subject page: status with school term, how sure, basis, trend, recency, ti
   const units = await page.locator('.pquest', { hasText: 'Units & Measuring' }).textContent();
   assert.match(units, /Requires support \(RS\)/); assert.match(units,/erste Belege/);
   assert.match(units, /10 Aufgaben · 2 selbst gelöst/);   // E1: level 2
-  await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis > summary').click();
+  assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),true);
   assert.match(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis table').innerText(), /10 Aufgaben an 3 Tagen[\s\S]*selbst gelöst\s+2/);
   assert.match(units, /noch keine verlässliche Tendenz/);
   assert.match(units,/Breitere Belege ab etwa 20 ersten Versuchen; der Quest-Stand gilt schon vorher/);
-  assert.match(units, /So helfen Sie/);
+  assert.match(units, /So können Sie/);
   const graphs = await page.locator('.pquest', { hasText: 'Bar Graphs' }).textContent();
   assert.match(graphs, /Noch nicht einschätzbar/);
   assert.ok(!/Requires|Consolidating|Meeting|Extending/.test(graphs), 'no level word with too little evidence');
@@ -129,7 +129,7 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   const s = await page.textContent('#aboutBody');
   assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Going well/); assert.match(s, /not a school assessment/);
   await page.locator('[data-psubj="science"]').click();
-  assert.match(await page.textContent('#aboutBody'), /What is this based on\?.*Requires support \(RS\)/s);
+  assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Practice status details/s);
   await page.reload(); await page.waitForSelector('#aboutBtn');
   await elternOeffnen(page);
   assert.match(await page.textContent('#aboutBody'), /Grown-ups area/);

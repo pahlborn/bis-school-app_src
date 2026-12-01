@@ -144,10 +144,10 @@ test('observation overview uses the school words only behind PIN and labels shar
   await page.locator('[data-psubj="maths"]').click();
   const text=await page.textContent('#aboutBody');
   assert.ok(text.includes('Meeting expectations'));
-  const card=page.locator('.pquest').filter({has:page.locator('[data-pfocus="round"]')});
+  const card=page.locator('[data-parent-quest="round"]');
   assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/,'the same ten correct L2 answers already meet the common status');
   assert.equal(await card.locator('.psure').innerText(),'erste Belege','quantity describes the sample, never vetoes M');
-  assert.ok(text.includes('Worauf beruht das?'));
+  assert.ok(text.includes('Details zum Übungsstand'));
   assert.ok(text.includes('keine schulische Beurteilung'));
   await page.locator('.phdr [data-plang="en"]').click();
   assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/);

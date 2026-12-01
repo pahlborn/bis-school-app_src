@@ -61,7 +61,8 @@ test('Ausblick: Erwachsene geben ein Thema frei – es erscheint fuer das Kind, 
   assert.equal(await block.locator('[data-punlock]').count(), 5);
   assert.deepEqual(await block.locator('[data-punlock]').evaluateAll((b) => b.map((x) => x.getAttribute('aria-pressed'))), ['false', 'false', 'false', 'false', 'false']);
   await block.locator('[data-punlock="fractions"]').click();
-  assert.equal(await page.locator('.ppreview [data-punlock="fractions"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.ppreview [data-punlock="fractions"]').count(),0,'unlocked quest leaves Coming up');
+  assert.equal(await page.locator('#pAllUnlocks [data-punlock="fractions"]').getAttribute('aria-pressed'),'true');
   // only one place to switch it: no focus switch for a locked quest, one for the unlocked one
   assert.equal(await page.locator('[data-pfocus="times"]').count(), 0);
   assert.equal(await page.locator('[data-pfocus="fractions"]').count(), 1);
@@ -79,7 +80,8 @@ test('Ausblick: Erwachsene geben ein Thema frei – es erscheint fuer das Kind, 
   await zurStart(page);
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
-  await page.locator('.ppreview [data-punlock="fractions"]').click();
+  await page.locator('[data-all-unlocks]').click();
+  await page.locator('#pAllUnlocks [data-punlock="fractions"]').click();
   await page.reload();
   await page.waitForSelector('#home');
   karten = await mathsKarten(page);

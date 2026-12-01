@@ -101,9 +101,9 @@ test('T4 data move: warning line only on failure, "try again" only in ⚙; "new 
 
   // "new here?": shown at first, gone after opening, stays gone after a new login
   assert.match(await page.textContent('.pnew-note'), /Neu hier\?/);
-  await page.locator('.pnew-note [data-pconcept]').click();
+  await page.locator('.pnew-note [data-pfirststeps]').click();
   await page.waitForSelector('.pnew-note', { state: 'detached' });
-  assert.ok(await page.locator('details.psec[data-psec="concept"]').evaluate((d) => d.open), 'chapter opened');
+  assert.ok(await page.locator('#pFirstSteps').isVisible(), 'first steps opened');
   await abmelden(page); await erwachsen(page, 'papa', false);
   assert.equal(await page.locator('.pnew-note').count(), 0, 'gone for papa on this device');
   await abmelden(page);

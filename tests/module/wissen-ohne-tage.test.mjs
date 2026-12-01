@@ -57,5 +57,5 @@ test('month pause and reload retain knowledge; dates remain descriptive and save
 });
 test('unrelated review/help and EP02 algorithms stay byte-identical; EP04 reward projections have actual score/currency tests',()=>{
  const old=appSandbox({seed:19,anpassen:()=>committedApp(BASE)}),S=appSandbox({seed:19});
- for(const name of['observeAttempt','logAttempt','rememberWrong','advanceDue','dueToday','queueBridge','bridgeFor','exampleFor','guidance','qId','buildToday','neulandEntry','gapAct'])assert.equal(String(S.holen(name)),String(old.holen(name)),name);
+ for(const name of['observeAttempt','logAttempt','rememberWrong','advanceDue','dueToday','queueBridge','bridgeFor','exampleFor','guidance','qId','buildToday','neulandEntry','gapAct']){let expected=String(old.holen(name));if(name==='observeAttempt'){const before='family:q.coach?q.coach.family:null';assert.equal(expected.split(before).length,2,'one authorized task-type metadata fallback');expected=expected.replace(before,'family:q.coach?q.coach.family:(q.label||null)');}assert.equal(String(S.holen(name)),expected,name);}
 });

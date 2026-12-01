@@ -13,7 +13,28 @@ test('CI repairs preserve tree/star/knowledge modules and exact focus/generator 
    ["rule:'Grows through knowledge. Everything you have grown stays.'","rule:'Every quest makes you grow. Everything you have grown stays.'"],
    ["rule:'Wächst durch Wissen. Alles Gewachsene bleibt.'","rule:'Jede Quest lässt dich wachsen. Alles Gewachsene bleibt.'"]
   ]){assert.equal(expected.split(before).length,2,'one exact authorized tree-rule baseline literal');expected=expected.replace(before,after);}
-  assert.equal(fs.readFileSync(`src/module/${name}.mjs`,'utf8'),expected,name+' exact module text outside the authorized C wording and Paket 2 rule literals');
+  if(name==='wissensbaum'){
+   // Paket 3 B4: only these six literal date additions are authorized.
+   // The entire observer, write guard, growth and graphics remain byte-compared.
+   const dateDeltas=[
+    ["date-map validation helper","const treeFacts =","const treeDates = v => Object.fromEntries(Object.entries(v||{}).filter(([k,d])=>/^[a-z][a-z0-9_]*$/.test(k)&&typeof d==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d));\nconst treeFacts ="],
+    ["retain the optional first dates","opened:Array.isArray(v.opened)?[...new Set(v.opened.filter(n=>Number.isInteger(n)&&n>0))]:[]};}","opened:Array.isArray(v.opened)?[...new Set(v.opened.filter(n=>Number.isInteger(n)&&n>0))]:[],...(Object.keys(treeDates(v.secureSince)).length?{secureSince:treeDates(v.secureSince)}:{}),...(Object.keys(treeDates(v.extendingSince)).length?{extendingSince:treeDates(v.extendingSince)}:{})};}"],
+    ["merge first dates without replacing earlier ones","out.baseline[k]=[...new Set(x.baseline[k].concat(y.baseline[k]))];return out;}","out.baseline[k]=[...new Set(x.baseline[k].concat(y.baseline[k]))];for(const field of ['secureSince','extendingSince']){const dates={...treeDates(x[field])};for(const [k,d]of Object.entries(treeDates(y[field])))if(!dates[k]||d<dates[k])dates[k]=d;if(Object.keys(dates).length)out[field]=dates;}return out;}"],
+    ["project dated new facts; leave baseline facts undated","if(type!=='tree_record')return{};const next=mergeTreeLedger(v,{version:1,...p,legacyStage:p.legacy","if(type!=='tree_record')return{};const dated={};if(p.day&&!p.baseline)for(const [field,map]of [['secure','secureSince'],['extending','extendingSince']]){const dates={};for(const k of p[field]||[])if(!v[field].includes(k)||v[map]?.[k])dates[k]=p.day;if(Object.keys(dates).length)dated[map]=dates;}const next=mergeTreeLedger(v,{version:1,...p,...dated,legacyStage:p.legacy"],
+    ["inject the existing calendar day provider","evidenceMax,legacyStage}){","evidenceMax,legacyStage,day=()=>new Date().toISOString().slice(0,10)}){"],
+    ["attach that day to the existing tree record","function publish(p){if(!canWrite())return read();const patch","function publish(p){if(!canWrite())return read();if(!p.baseline)p={...p,day:day()};const patch"],
+   ];
+   for(const [reason,before,after]of dateDeltas){assert.equal(expected.split(before).length,2,'one exact authorized date delta: '+reason);expected=expected.replace(before,after);}
+  }
+  const actual=fs.readFileSync(`src/module/${name}.mjs`,'utf8');
+  const protect=text=>assert.equal(text,expected,name+' exact module outside approved literals and first-date additions');
+  protect(actual);
+  if(name==='wissensbaum')for(const [before,after]of[
+   ['function publish(p){if(!canWrite())return read();','function publish(p){if(false)return read();'],
+   ['if(!v.version)return publish(','if(v.version)return publish('],
+   ['const merged=mergeTreeLedger(v,f),tokens=','const merged=mergeTreeLedger(v,{}),tokens=']
+  ]){assert.equal(actual.split(before).length,2,'one mutation target inside the real observer');assert.throws(()=>protect(actual.replace(before,after)),assert.AssertionError,'counterprobe rejects a foreign write/growth/observer change');}
+
  }
  const html=committedApp(BASE).replace(/\/\*BQ_JSON:(DAILY_WORD_DATA|DAILY_EXPLAIN_DATA)\*\/null/g,(_,name)=>JSON.stringify(JSON.parse(execFileSync('git',['show',`${BASE}:${MODUL_JSON[name]}`],{encoding:'utf8'}))).replace(/</g,'\\u003c'));
  const old=appSandbox({seed:71,anpassen:()=>html}),current=appSandbox({seed:71});

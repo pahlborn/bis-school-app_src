@@ -374,7 +374,7 @@ async function allesSichtbar(page) {
   await page.$$eval('#aboutBody details', (d) => d.forEach((x) => (x.open = true)));
   const texte = [await page.locator('#about').innerText()];
   for (const s of await page.$$eval('[data-psubj]', (b) => [...new Set(b.map((x) => x.dataset.psubj))])) { await page.locator(`[data-psubj="${s}"]`).first().click(); texte.push(await page.locator('#about').innerText()); await page.locator('#pBack').click(); }
-  const infos = async () => { for (const k of await page.$$eval('#aboutBody .info-btn', (b) => [...new Set(b.map((x) => x.dataset.help))])) { await page.locator(`#aboutBody .info-btn[data-help="${k}"]`).first().click(); texte.push(await page.locator('#helpDlg').innerText()); await page.locator('#helpClose').click(); } };
+  const infos = async () => { await page.$$eval('#aboutBody details',d=>d.forEach(x=>x.open=true)); for (const k of await page.$$eval('#aboutBody .info-btn', (b) => [...new Set(b.map((x) => x.dataset.help))])) { await page.locator(`#aboutBody .info-btn[data-help="${k}"]`).first().click(); texte.push(await page.locator('#helpDlg').innerText()); await page.locator('#helpClose').click(); } };
   await infos();
   // ⚙ settings (B1): the child's settings, backup, grants, about the app
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');

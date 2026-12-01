@@ -81,7 +81,7 @@ test('rank policy extends only the existing title payload; old validator rejects
 });
 test('W1 questions, guidance, Today, held/R2 and tree stay exact; approved EP04 reward/joke deltas preserve common status',()=>{
  const S=appSandbox({seed:203}),B=appSandbox({seed:203,anpassen:()=>committedApp(BASE)});
- for(const name of['yearLevelEv','meetsOf','qId','recordAnswer','observeAttempt','logAttempt','guidance','exampleFor','bridgeFor','buildToday','neulandEntry','gapAct','gapProgress','openGaps','storyFor'])assert.equal(String(S.holen(name)),String(B.holen(name)),name);
+ for(const name of['yearLevelEv','meetsOf','qId','recordAnswer','observeAttempt','logAttempt','guidance','exampleFor','bridgeFor','buildToday','neulandEntry','gapAct','gapProgress','openGaps','storyFor']){let expected=String(B.holen(name));if(name==='observeAttempt'){const before='family:q.coach?q.coach.family:null';assert.equal(expected.split(before).length,2,'one authorized task-type metadata fallback');expected=expected.replace(before,'family:q.coach?q.coach.family:(q.label||null)');}assert.equal(String(S.holen(name)),expected,name);}
  assert.equal(String(S.holen('legacyTreeSVG')).replace('legacyTreeSVG','treeSVG'),String(B.holen('treeSVG')),'exact historical tree drawing retained by EP05');
  // Only the three approved standOf substitutions: same rules, optional historical evidence.
  const expectedStand=String(B.holen('standOf')).replace('function standOf(skill){','function standOf(skill,evidence){').replace("const e=(store.get('ev',{})[skill])||[];","const e=evidence===undefined?((store.get('ev',{})[skill])||[]):evidence;").replace('.slice(-20)','.slice(-KNOWLEDGE_YEAR_WINDOW)');

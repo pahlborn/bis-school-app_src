@@ -38,21 +38,23 @@ const text = (page) => page.locator('.phelp-view').innerText();
 async function pruefen(page, rolle, links, oeffnen = links) {
   for (const lang of ['de', 'en']) {
     await page.locator(`.phdr [data-plang="${lang}"]`).click();
-    await page.waitForFunction((l) => document.querySelector('.phelp-view')?.innerText.includes(l === 'de' ? 'Hilfe für' : 'Help for'), lang);
+    await page.waitForFunction(({l,role}) => document.querySelector('.phelp-view')?.innerText.includes(role==='teacher'?(l==='de'?'Hilfe für':'Help for'):(l==='de'?'Erste Schritte':'First steps')), {l:lang,role:rolle});
     const t = await text(page);
-    assert.ok(t.length <= 2000, `${rolle} ${lang}: ${t.length} characters (at most 2 000)`);
+    // Paket 3 replaces the short guide with seven steps and thirteen accordion answers.
+    // Each individual step/answer stays short; the unchanged teacher guide retains its bound.
+    if(rolle==='teacher') assert.ok(t.length<=2000,`${rolle} ${lang}: ${t.length} characters`);
+    else for(const length of await page.locator('#pFirstSteps li, .pfaq').evaluateAll(xs=>xs.map(x=>x.textContent.length)))assert.ok(length<=2000,'each help item is short');
     for (const w of STREICHEN) assert.ok(!t.includes(w), `${rolle} ${lang}: struck out: ${w}`);
-    assert.deepEqual(await page.locator('.phelp-view a.pgo').evaluateAll((a) => a.map((x) => x.dataset.pgoto)), links, `${rolle} ${lang}: links into ⚙`);
+    const routes=await page.locator('.phelp-view a.pgo, #pFirstSteps [data-help-go]').evaluateAll(xs=>xs.map(x=>x.dataset.pgoto||({backup:'sicherung',grants:'freigaben'}[x.dataset.helpGo])).filter(Boolean));
+    assert.deepEqual(routes.sort(),links.slice().sort(),`${rolle} ${lang}: backup/grants links into settings`);
   }
   await page.locator('.phdr [data-plang="de"]').click();
-  // every link names a section of ⚙ and opens it
-  for (const sec of oeffnen) {
-    const label = (await page.locator(`.phelp-view a.pgo[data-pgoto="${sec}"]`).innerText()).match(/„(.+)“/)[1];
-    await page.locator(`.phelp-view a.pgo[data-pgoto="${sec}"]`).click();
-    await page.waitForSelector('#pSetBack');
-    const open = page.locator('#aboutBody details.psec[open] > summary', { hasText: label });
-    assert.equal(await open.count(), 1, `${rolle}: „${label}“ exists in ⚙ and is open`);
-    await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
+  for(const sec of oeffnen){
+    const target={sicherung:'backup',freigaben:'grants'}[sec];
+    const link=page.locator(`#pFirstSteps [data-help-go="${target}"], .phelp-view a.pgo[data-pgoto="${sec}"]`).first();
+    await link.click();await page.waitForSelector('#pSetBack');
+    assert.equal(await page.locator(`#aboutBody details.psec[data-psec="${target}"][open]`).count(),1,`${rolle}: existing settings target opens`);
+    await page.locator('#pHelp').click();await page.waitForSelector('#pHelpBack');
   }
 }
 
@@ -62,10 +64,11 @@ test('T5/T7/T12 help per role: short, links into ⚙ that exist and open, no str
   await page.waitForSelector('#home:not([hidden])');
   await hilfe(page, 'papa');
   let t = await text(page);
-  // 7.3: the seven points for parents, in this order
-  const punkte = ['Einmal einrichten', 'Anmelden', 'Kind anmelden', 'Nachsehen', 'Sichern', 'Freigaben', 'Passwort vergessen'];
-  assert.deepEqual(await page.locator('.phelp-view ol.steps > li > b:first-child').allInnerTexts(), punkte.map((p) => p + ':'));
-  assert.match(t, /Danach abmelden/); assert.match(t, /Who's here\?/); assert.match(t, /5 Fehlversuchen 30 Sekunden/);
+  const punkte=['Kind anlegen','Profil und Schule (freiwillig)','Evaluation übernehmen (freiwillig)','Fokus ansehen (freiwillig)','Kalender-Erinnerung (freiwillig)','Lehrkraft freigeben (freiwillig)','Regelmäßig sichern'];
+  assert.deepEqual(await page.locator('#pFirstSteps ol.steps > li > b:first-child').allInnerTexts(),punkte);
+  assert.equal(await page.locator('.pfaq').count(),12,'native-only iPad question excluded');
+  await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
+  t=await text(page);assert.match(t,/Startcode/);assert.match(t,/BQ-2001/);assert.match(t,/Start-QR-Code/);
   await pruefen(page, 'parents', ['sicherung', 'freigaben']);
   await hilfe(page, 'frau');
   t = await text(page);
@@ -73,7 +76,7 @@ test('T5/T7/T12 help per role: short, links into ⚙ that exist and open, no str
   await pruefen(page, 'teacher', []);
   await hilfe(page, 'chef');
   t = await text(page);
-  assert.match(t, /Hilfe für Eltern[\s\S]*Für den Admin[\s\S]*🧪 Testkinder/);
+  assert.match(t, /Erste Schritte[\s\S]*Für den Admin[\s\S]*🧪 Testkinder/);
   // backup/grants come from the parent help; the admin part explains the new administration chapter in words.
   await pruefen(page, 'admin', ['sicherung', 'freigaben'], []);
   assert.deepEqual(fehler, []);
