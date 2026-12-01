@@ -2649,7 +2649,7 @@ function startParentPreview(k,push=true){
   const nm=playerName()||viewedKid()||(PL()==='de'?'Ihr Kind':'your child');
   rememberParent();const reading=readingState($('#aboutBody'),window);
   parentPreview={reading,saved:JSON.parse(JSON.stringify(state)),notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
-  if(push)history.pushState({bqPreview:true,bqPreviewReturn:true,bqOrigin:parentEntry?.id},'','#eltern/vorschau/'+k);
+  if(push)history.pushState({bqPreview:true,bqPreviewReturn:true,bqOrigin:parentEntry?.id},'',parentHref('#eltern/vorschau/'+k));
   else if(!history.state?.bqPreview)history.replaceState({bqPreview:true,bqPreviewReturn:false,bqOrigin:parentEntry?.id},'',location.href);
   startRound(k);
 }
@@ -2657,7 +2657,7 @@ function endParentPreview(){
   if(!parentPreview)return;
   const saved=parentPreview.saved,reading=parentPreview.reading;parentPreview=null;
   for(const key of Object.keys(state))if(!Object.hasOwn(saved,key))delete state[key];
-  Object.assign(state,saved);renderSheets();show('about');restoreReading($('#aboutBody'),window,reading);if(history.state?.bqPreview){if(history.state.bqPreviewReturn)history.back();else{if(parentEntry)parentEntry.hash='#eltern/fach/'+state.psubj;history.replaceState({bqReading:parentEntry?.id},'','#eltern/fach/'+state.psubj);}}snapshot();
+  Object.assign(state,saved);renderSheets();show('about');restoreReading($('#aboutBody'),window,reading);if(history.state?.bqPreview){if(history.state.bqPreviewReturn)history.back();else{const hash=parentHref('#eltern/fach/'+state.psubj);if(parentEntry)parentEntry.hash=hash;history.replaceState({bqReading:parentEntry?.id},'',hash);}}snapshot();
 }
 function startRound(k){
   starRewards.observe();
@@ -4538,7 +4538,7 @@ function settingsViewHTML(secHTML){
 const SET_ROUTES={kind:'settings', sicherung:'backup', freigaben:'grants', konten:'accounts', ueber:'aboutapp', familie:'family', geraete:'devices'};
 const VIEW_HASH={settings:'#eltern/einstellungen', help:'#eltern/hilfe'};
 let pviewPushed=false, pendingRoute=null;
-// History stores only an opaque entry ID; presentation snapshots stay in this authenticated UI session.
+// History stores technical IDs and preview flags; presentation snapshots stay in this authenticated UI session.
 const parentReadings=new Map();let parentEntry=null,parentRestoring=false,parentRendered=null;
 const parentContext=()=>({pview:state.pview||null,psubj:state.psubj||null,viewUser,popen:[...(state.popen||[])],sopen:[...(state.sopen||[])],sfilt:state.sfilt?{...state.sfilt}:null,psheetOpen:state.psheetOpen||null,kontoBlatt:KONTO_UI?kontoBlatt:null});
 function restorableParentDialog(b){
@@ -4558,13 +4558,38 @@ function startParentEntry(previous=null){
   parentEntry={id:crypto.randomUUID(),hash:location.hash,previous,context:parentContext(),reading:null};parentReadings.set(parentEntry.id,parentEntry);
   history.replaceState({bqReading:parentEntry.id},'',location.href);
 }
-function navigateParent(hash){
-  if(!parentAccess)return;
-  rememberParent();const previous=parentEntry?.id||null;
-  history.pushState({bqReading:null},'',hash);startParentEntry(previous);applyParentRoute();
+// A content cache is not proof of permission. Reuse the current checked membership / active grant.
+function parentKidAccess(id){
+  if(!parentAccess||!accountsOn()||!adultUser)return null;
+  if(!KONTO_UI){const acc=myKids().find(a=>a.id===id);return acc?{id:acc.id,user:acc.user,acc,owner:isParentOf(accByRef({user:adultUser.user}),acc),grant:myGrantFor(acc)}:null;}
+  const k=kontoIch(),me=accByRef({user:adultUser.user});if(!k||!me)return null;
+  const v=kontoVerb(k),child=v.kinder.find(c=>c.id===id),acc=accByRef({id});
+  if(k.art==='parent'&&v.eltern.includes(k.kennung)&&child)return {id,user:acc?.user||child.name,acc,owner:true,grant:null};
+  if(!acc||acc.role!=='student')return null;
+  const grant=activeGrantFor(kidRead(acc,'grants',[]),me.id,dayKey());return grant?{id,user:acc.user,acc,owner:false,grant}:null;
 }
-function parentRoute(){
-  const parts=(location.hash||'').split('/');if(parts[0]!=='#eltern')return null;
+function parentKidContentAvailable(child){return !!(child?.acc&&(child.acc.test||kidHasData(child.acc)));}
+function parentLinkKid(){return state.routeKidId&&parentKidAccess(state.routeKidId)?state.routeKidId:(parentAccess&&accountsOn()?accByRef({user:viewedKid()})?.id:null);}
+function parentHref(hash,kid){
+  if(!/^#eltern(?:\/|\?|$)/.test(hash))return hash;
+  if(kid===undefined)kid=parentLinkKid();
+  if(!kid)return hash;const [path,query='']=hash.split('?'),params=new URLSearchParams(query);if(!params.has('kind'))params.set('kind',kid);return path+'?'+params;
+}
+function qualifyParentLinks(root){const kid=parentLinkKid();root.querySelectorAll('a[href^="#eltern"]').forEach(a=>a.setAttribute('href',parentHref(a.getAttribute('href'),kid)));}
+function resolveParentRouteKid(r){
+  state.routeKidUnavailable=false;state.routeKidId=r.kid||null;if(r.kid===null||r.kid===undefined)return true;
+  const child=parentKidAccess(r.kid);
+  if(!child){state.routeKidUnavailable=true;state.psubj=null;state.pview=null;if(KONTO_UI)kontoBlatt=null;return false;}
+  const signed=studentSession();viewUser=parentKidContentAvailable(child)?(signed?.user===child.user?null:child.user):'__none__';return true;
+}
+function navigateParent(hash,remember=true){
+  if(!parentAccess)return;
+  if(remember)rememberParent();const previous=parentEntry?.id||null;
+  history.pushState({bqReading:null},'',parentHref(hash));startParentEntry(previous);applyParentRoute();
+}
+function parentRoute(){const [path,query='']=(location.hash||'').split('?'),r=parentRouteCore(path),params=new URLSearchParams(query);return r?{...r,kid:params.has('kind')?params.get('kind'):null}:null;}
+function parentRouteCore(path){
+  const parts=path.split('/');if(parts[0]!=='#eltern')return null;
   if(parts.length===1)return {view:null};
   if(parts[1]==='einstellungen')return {view:'settings',sec:parts[2]||null};
   if(parts[1]==='vorschau'&&WORLDS[parts[2]]){const subject=SUBJECTS.find(s=>s.items.includes(parts[2]));return subject?{view:null,subject:subject.key,quest:parts[2],preview:true}:null;}
@@ -4578,6 +4603,7 @@ function parentRoute(){
 }
 function parentEvaluationRow(std){const d=schoolData();return d?.tasks.map((t,i)=>({t,i})).filter(({t})=>!t.pending&&t.std?.[std]&&!t.manual?.withdrawn).sort((a,b)=>b.t.day.localeCompare(a.t.day))[0]||null;}
 function setParentView(r){
+  if(!resolveParentRouteKid(r))return;
   state.pview=r.view;state.psubj=r.subject||null;
   if(r.evaluation){const row=parentEvaluationRow(r.evaluation);if(row){state.sfilt={...SCHOOL_FILTER0};state.sopen=[row.i];}}
   if(r.view==='settings'){const id=SET_ROUTES[r.sec],o=state.popen||(state.popen=[]);if(id&&!o.includes(id))o.push(id);}
@@ -4588,7 +4614,7 @@ function openReadingTarget(el){
   el.scrollIntoView({block:'start'});const header=$('#aboutBody .phdr');if(header){const covered=el.getBoundingClientRect().top-header.getBoundingClientRect().bottom-12;if(covered<0)window.scrollBy(0,covered);}
 }
 function scrollToRouteSec(r){
-  if(!r)return;
+  if(!r||state.routeKidUnavailable)return;
   let d=r.sec&&$(`#aboutBody details.psec[data-psec="${SET_ROUTES[r.sec]}"]`);
   if(r.chapter)d=$(`#aboutBody details.psec[data-psec="${r.chapter}"]`);
   if(r.concept)d=$(`#aboutBody [data-concept-anchor="${r.concept}"]`)||d;
@@ -4601,11 +4627,15 @@ function applyParentRoute(){
   const r=parentRoute();if(!r)return false;
   if(history.state?.bqReading!==parentEntry?.id||parentEntry?.hash!==location.hash)rememberParent();
   if(!parentAccess){pendingRoute={...r,hash:location.hash};if(!(accountsOn()&&!adultUser&&adultResume()))openAbout('sheets');return true;}
+  if(!resolveParentRouteKid(r)){
+    parentRestoring=true;if(!parentEntry||parentEntry.hash!==location.hash)startParentEntry();
+    if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();window.scrollTo(0,0);parentRestoring=false;return true;
+  }
   if(r.preview){
     if(parentPreview)return true;
     const origin=parentReadings.get(history.state?.bqOrigin);parentRestoring=true;
     if(origin){parentEntry=origin;const c=origin.context;if(c.viewUser===null||kidChoices().includes(c.viewUser))viewUser=c.viewUser;Object.assign(state,{pview:c.pview,psubj:c.psubj,popen:[...c.popen],sopen:[...c.sopen],sfilt:c.sfilt||undefined});}else setParentView(r);
-    renderSheets();if(origin?.reading)restoreReading($('#aboutBody'),window,origin.reading);parentRestoring=false;startParentPreview(r.quest,false);return true;
+    resolveParentRouteKid(r);renderSheets();if(origin?.reading)restoreReading($('#aboutBody'),window,origin.reading);parentRestoring=false;startParentPreview(r.quest,false);return true;
   }
   const candidate=parentReadings.get(history.state?.bqReading),saved=candidate?.hash===location.hash?candidate:null;
   parentRestoring=true;
@@ -4614,7 +4644,8 @@ function applyParentRoute(){
     if(c.viewUser===null||kidChoices().includes(c.viewUser))viewUser=c.viewUser;
     Object.assign(state,{pview:c.pview,psubj:c.psubj,popen:[...c.popen],sopen:[...c.sopen],sfilt:c.sfilt||undefined,psheetOpen:c.psheetOpen});
     if(KONTO_UI)kontoBlatt=restorableParentDialog(c.kontoBlatt);
-  }else{if(KONTO_UI)kontoBlatt=null;setParentView(r);if(!saved)startParentEntry();}
+  }else{if(saved)saved.reading=null;if(KONTO_UI)kontoBlatt=null;setParentView(r);if(!saved)startParentEntry();}
+  resolveParentRouteKid(r);
   if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();
   if(parentEntry?.reading)restoreReading($('#aboutBody'),window,parentEntry.reading);
   else{window.scrollTo(0,0);scrollToRouteSec(r);}
@@ -4684,17 +4715,17 @@ function syncDiagnosticAreas(){
   const allowed=new Set();if(!KONTO_UI||!parentAccess)return allowed;
   const k=kontoIch(),me=adultUser&&accByRef({user:adultUser.user});if(!k||!me)return allowed;
   allowed.add('person:'+k.kennung);
-  const v=kontoVerb(k),owned=new Set(v.kinder.map(c=>c.id));
-  if(k.art==='parent'&&v.eltern.includes(k.kennung))for(const f of v.familien||[])if(f.id)allowed.add('familie:'+f.id);
-  for(const name of kidChoices()){
-    const child=accByRef({user:name});if(!child)continue;
-    if(k.art==='parent'&&owned.has(child.id)&&isParentOf(me,child)){
-      for(const type of ['kind:lern','kind:privat','schule','eltern:allg'])allowed.add(type+':'+child.id);
-      for(const grant of kidRead(child,'grants',[]))if(grant.id)allowed.add('freigabe:'+grant.id);
-    }else{
-      const grant=activeGrantFor(kidRead(child,'grants',[]),me.id,dayKey());if(!grant)continue;
-      for(const type of bereicheFuer(k.art,grant.scope))if(type!=='freigabe')allowed.add(type+':'+child.id);
-      if(grant.id)allowed.add('freigabe:'+grant.id);
+  const v=kontoVerb(k),member=k.art==='parent'&&v.eltern.includes(k.kennung);
+  if(member)for(const f of v.familien||[])if(f.id)allowed.add('familie:'+f.id);
+  const ids=new Set([...v.kinder.map(c=>c.id),...APP_ACCOUNTS.users.filter(u=>u.role==='student').map(u=>u.id)]);
+  for(const id of ids){
+    const child=parentKidAccess(id);if(!child)continue;
+    if(child.owner){
+      for(const type of ['kind:lern','kind:privat','schule','eltern:allg'])allowed.add(type+':'+id);
+      if(child.acc)for(const grant of kidRead(child.acc,'grants',[]))if(grant.id)allowed.add('freigabe:'+grant.id);
+    }else if(child.grant){
+      for(const type of bereicheFuer('teacher',child.grant.scope))if(type!=='freigabe')allowed.add(type+':'+id);
+      if(child.grant.id)allowed.add('freigabe:'+child.grant.id);
     }
   }
   return allowed;
@@ -4796,17 +4827,20 @@ function renderSheets(){
   if(!parentAccess){ renderParentGate(); return; }
   if(!parentRestoring)rememberParent();
   aboutChrome();
-  syncViewUser(); grantOpened();
+  if(!state.routeKidUnavailable){syncViewUser();grantOpened();}
   const previousReading=!parentRestoring&&parentEntry&&parentContextKey(parentEntry.context)===parentContextKey(parentContext())?parentEntry.reading:null;
   const body=$('#aboutBody'), lang=PL(), T=PT[lang], de=lang==='de', teacher=isTeacher(), open=state.popen||(state.popen=[]), kidOk=!accountsOn() || !!viewedKid();
   const secHTML = list => '<div class="psecs">'+list.map(([id,title,b])=>`<details class="psec" data-psec="${id}"${open.includes(id)?' open':''}><summary><span><span class="psection-title">${title}</span>${parentSectionSubtitle(id)?`<small>${parentSectionSubtitle(id)}</small>`:''}</span></summary><div class="psec-body">${b}</div></details>`).join('')+'</div>';
   let html=parentHeaderHTML();
   if(KONTO_UI) html+=kontoCodeHinweisHTML();
-  if(KONTO_UI && kontoBlatt) html+=kontoBlattHTML();   // a step of family/devices (task "Einladungen - Oberflaeche")
+  const routeChild=state.routeKidId&&parentKidAccess(state.routeKidId),missingContent=!!(routeChild&&!parentKidContentAvailable(routeChild));
+  if(state.routeKidUnavailable)html+=`<p class="phow" role="status" id="pRouteUnavailable">${de?'Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.':'This child is not available in your current view. Choose a child you can access.'}</p>`;
+  else if(KONTO_UI && kontoBlatt) html+=kontoBlattHTML();   // a step of family/devices (task "Einladungen - Oberflaeche")
   else if(state.pview==='settings') html+=settingsViewHTML(secHTML);
   else if(state.pview==='help') html+=helpViewHTML();
   else {
-    html+=state.psubj ? parentSubjectHTML(state.psubj) : parentHomeHTML();
+    if(missingContent)html+=`<p class="phow" role="status" id="pRouteNoContent">${de?'Der Lernstand dieses Kindes ist auf diesem Gerät nicht verfügbar. Sie können Meldungen und Lösungen prüfen.':'This child’s learning record is not available on this device. You can check Messages and solutions.'}</p>`+parentTopic('#eltern/hilfe/BQ-3002',de?'Meldungen und Lösungen':'Messages and solutions','', 'data-help-go="diagnosis"');
+    else html+=state.psubj ? parentSubjectHTML(state.psubj) : parentHomeHTML();
     // the chapters only on the overview, not again inside a subject (Peter, 01.11.)
     const onOverview=!state.psubj || (accountsOn() && !viewedKid());
     // Concept 5.3 (B4): The Big Quest concept · How to support your child · Evaluations · Practice sheets (titles: Peter, 05.11.).
@@ -4819,10 +4853,10 @@ function renderSheets(){
     if(!teacher && kidOk) secs.push(['sheets', T.sheets, sheetsPageHTML()]);
     if(onOverview) html+=secHTML(secs);
   }
-  body.innerHTML=html;
+  body.innerHTML=html;qualifyParentLinks(body);
   if(!parentEntry){if(!parentRoute())history.replaceState(null,'','#eltern');startParentEntry();}
   if(previousReading)restoreReading(body,window,previousReading);
-  parentRendered=parentContext();if(parentEntry){parentEntry.context=parentRendered;parentEntry.ready=true;}
+  parentRendered=parentContext();if(parentEntry){parentEntry.context=parentRendered;parentEntry.ready=!state.routeKidUnavailable;}
   if(KONTO_UI) kontoNativeHinweisZeigen();
   body.querySelectorAll('details.psec').forEach(d=>d.addEventListener('toggle',()=>{ const id=d.dataset.psec, i=open.indexOf(id); if(d.open && i<0) open.push(id); if(!d.open && i>=0) open.splice(i,1); if(d.open && id==='concept') markConceptSeen(); }));
   const nh=body.querySelector('[data-pfirststeps]'); if(nh) nh.addEventListener('click',()=>{ if(!parentAccess)return;markConceptSeen();openParentView('help');openReadingTarget($('#pFirstSteps')); });
@@ -4843,7 +4877,7 @@ function renderSheets(){
   [['#pSettings','settings'],['#pHelp','help']].forEach(([sel,view])=>{ const b=$(sel); if(b) b.addEventListener('click',()=>{ if(!parentAccess) return; if(state.pview===view) closeParentView(); else openParentView(view); }); });
   ['#pSetBack','#pHelpBack'].forEach(sel=>{ const b=$(sel); if(b) b.addEventListener('click',closeParentView); });
   const real=$('#pRealData'); if(real) real.addEventListener('click',()=>{ if(!parentAccess) return; restoreRealChild(); renderSheets(); });
-  const kidSel=$('#pKidSel'); if(kidSel) kidSel.addEventListener('change',()=>{ const k=kidSel.value; if(!parentAccess || !kidChoices().includes(k)) return; const s=studentSession(); viewUser=(s && s.user===k)?null:k; state.psubj=null; state.sopen=[]; schoolEvaluationDraft=null; schoolEvaluationCapture=null; renderSheets(); });
+  const kidSel=$('#pKidSel'); if(kidSel) kidSel.addEventListener('change',()=>{ const k=kidSel.value; if(!parentAccess || !kidChoices().includes(k)) return; rememberParent();const s=studentSession();viewUser=(s&&s.user===k)?null:k;state.routeKidUnavailable=false;state.routeKidId=null;state.psubj=null;state.sopen=[];schoolEvaluationDraft=null;schoolEvaluationCapture=null;const r=parentRoute(),hash=state.pview?(VIEW_HASH[state.pview]+(r?.sec?'/'+r.sec:'')):'#eltern';navigateParent(hash,false); });
   const play=$('#pPlayTest'); if(play) play.addEventListener('click',playTest);
   body.querySelectorAll('[data-psubj],[data-pmore],[data-pquest]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault(); navigateParent('#eltern/fach/'+(b.dataset.psubj||b.dataset.pmore||b.dataset.pquestSubject)+(b.dataset.pquest?'/'+b.dataset.pquest:'')); }));
   const back=$('#pBack'); if(back) back.addEventListener('click',closeParentView);
@@ -4877,7 +4911,7 @@ var parentAccess=false, parentFailures=0, parentBlockedUntil=0, parentEpoch=0;
 function parentLock(){
   parentPreview=null;
   parentEpoch++;
-  parentAccess=false; viewUser=null; state.pview=null; pviewPushed=false; leaveParentRoute();
+  parentAccess=false; viewUser=null; state.pview=null; state.routeKidUnavailable=false; state.routeKidId=null; pviewPushed=false; leaveParentRoute();
   if(accountsOn()) adultUser=null;
   if(state.aboutTab==='sheets') $('#aboutBody').innerHTML='';
 }
@@ -4933,6 +4967,7 @@ function kidChoices(){ return myKids().filter(u=>u.test || kidHasData(u)).sort((
 const viewedKid = () => {
   if(!accountsOn()) return null;
   if(!adultUser) return viewUser || (studentSession()||{}).user || null;
+  if(state.routeKidId){const c=parentKidAccess(state.routeKidId);return parentKidContentAvailable(c)?c.user:null;}
   const ch=kidChoices(), cur=(studentSession()||{}).user;
   if(viewUser && ch.includes(viewUser)) return viewUser;
   if(cur && ch.includes(cur)) return cur;
@@ -5004,7 +5039,7 @@ function parentHeaderHTML(){
   const close=accountsOn()?(de?'Abmelden':'Log out'):(de?'Sperren':'Lock');
   // whose data is shown (Peter, 01.11.): the child logged in on this device - data stay on the device
   // whose data: the child chosen here or the one logged in on this device; a choice when several children use this device
-  const kid=viewedKid(), kids=kidChoices();
+  const routeChild=state.routeKidId&&parentKidAccess(state.routeKidId),kid=routeChild?.user||viewedKid(),kids=kidChoices();if(routeChild?.user&&!kids.includes(routeChild.user))kids.push(routeChild.user);
   // concept 5.1 (B5): a list from two children on; test children (admin account only) in a group of their own
   const opt=u=>`<option value="${esc(u)}"${u===kid?' selected':''}>${isTestUser(u)?'🧪':'👧'} ${esc(kidChipLabel(u))}</option>`, real=kids.filter(u=>!isTestUser(u)), tests=kids.filter(isTestUser);
   const kidChip=!accountsOn()?'':kids.length>1
@@ -5881,6 +5916,7 @@ function kontoKontenAuffrischen(){
 /* after a sync in the background: show what is new - but never under the hands of someone filling in a form */
 function kontoNeuZeichnen(geaendert){
   if(state.screen==='about' && state.aboutTab==='sheets' && parentAccess){
+    if(state.routeKidUnavailable&&parentRoute()?.kid){applyParentRoute();return;}
     if(kontoBlatt && kontoBlatt.art==='qr') return void kontoQrStatus();
     if(kontoBlatt) return;
     if(geaendert) renderSheets();
@@ -5939,6 +5975,7 @@ function kontoZeileAuffrischen(){
   }
 }
 function kontoZeileBinden(z){
+  qualifyParentLinks(z);
   z.querySelector('[data-sync-details]')?.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();navigateParent('#eltern/hilfe/BQ-3002');});
   const a=z.querySelector('#kNeuAnmelden'); if(a) a.addEventListener('click',()=>{ if(!parentAccess) return; parentAbmelden(); showLogin('adult'); });
   const t=z.querySelector('#kTokenNeu'); if(t) t.addEventListener('click',()=>{ if(parentAccess) kontoBlattZeigen({art:'token'}); });
@@ -6258,7 +6295,7 @@ function kontoBlattZeigen(b){
   }
   if(b.art==='code')kontoCodeHinweis=null;
   const previous=parentEntry?.id||null;kontoBlatt=b;
-  history.pushState({bqReading:null},'','#eltern/dialog/'+b.art);startParentEntry(previous);renderSheets();window.scrollTo(0,0);
+  history.pushState({bqReading:null},'',parentHref('#eltern/dialog/'+b.art));startParentEntry(previous);renderSheets();window.scrollTo(0,0);
   if(b.art==='qr'){void kontoQrStatus();kontoQrTakt(b.id);}
 }
 function kontoFehler(err){

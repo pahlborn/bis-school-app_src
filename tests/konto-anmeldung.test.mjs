@@ -350,7 +350,7 @@ test('2b Erwachsenenhinweise: offenes Pending spaeter sichtbar, Dauerfehler mit 
   assert.match(syncZeile(A).text, /kathie\.b: Aufnahme fehlgeschlagen\./, syncZeile(A).text);
   assert.match(syncZeile(A).html, /data-kgoto="familie"/, syncZeile(A).html);
   A.S.lauf(() => A.S.$('#aboutBody').querySelector('[data-kgoto="familie"]').click());
-  assert.equal(A.S.ctx.location.hash, '#eltern/einstellungen/familie');
+  assert.equal(A.S.ctx.location.hash.split('?')[0], '#eltern/einstellungen/familie');
 });
 
 test('2c Gegenproben: zweites Kindgeraet wartet vor der Aufnahme; fremder Elternteil sieht keinen Pending-Hinweis', async (t) => {

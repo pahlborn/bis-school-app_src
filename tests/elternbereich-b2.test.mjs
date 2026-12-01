@@ -69,7 +69,7 @@ test('B2 routes: #eltern/hilfe, browser back, "← back", ? again; switching ⚙
   await hilfe(page); assert.equal(await page.locator('#pSetBack').count(), 0);
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
   await hilfe(page);
-  assert.equal(await page.evaluate(() => location.hash), '#eltern/hilfe');
+  assert.equal(await page.evaluate(() => location.hash.split('?')[0]), '#eltern/hilfe');
   await page.goBack(); await weg(page, '#pHelpBack');
   assert.equal(await page.locator('#pSetBack').count(),1,'one step back: actual settings origin');
   await page.locator('#pOverview').click();

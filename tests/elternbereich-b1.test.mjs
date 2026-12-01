@@ -80,7 +80,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   await p.page.locator('#parentClose2').click();
   await p.page.waitForSelector('#home:not([hidden])');
   assert.equal(await p.page.evaluate(() => localStorage.getItem('bq2_adultSession')), null, 'grown-up logged out');
-  assert.ok(!/einstellungen/.test(await p.page.evaluate(() => location.hash)), 'no route left behind');
+  assert.ok(!/einstellungen/.test(await p.page.evaluate(() => location.hash.split('?')[0])), 'no route left behind');
 
   // teacher without a grant: only "about the app"
   const l = await oeffnen(browser, server);
@@ -112,7 +112,7 @@ test('T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; br
   assert.ok(await page.locator('.psubject').count(), 'overview after browser back');
   // ⚙ with a click, then browser back
   await einstellungen(page);
-  assert.equal(await page.evaluate(() => location.hash), '#eltern/einstellungen');
+  assert.equal(await page.evaluate(() => location.hash.split('?')[0]), '#eltern/einstellungen');
   await page.goBack();
   await page.waitForSelector('#pSetBack', { state: 'detached' });
   assert.ok(await page.locator('.psubject').count());
