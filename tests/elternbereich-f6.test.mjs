@@ -55,9 +55,9 @@ async function allesSammeln(page) {
   const datenschutz = await page.locator('#aboutBody details[data-about="privacy"]').innerText();
   seiten.push((await page.locator('#aboutBody').innerText()).replace(datenschutz, '')); await infosLesen();
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
-  seiten.push(await page.locator('#aboutBody').innerText());
+  await auf();seiten.push(await page.locator('#aboutBody').innerText());
   const hilfe = await page.locator('.phelp-view').innerText();
-  await page.locator('#pHelpBack').click(); await page.waitForSelector('#pHelpBack', { state: 'detached' });
+  await page.locator('#pOverview').click(); await page.waitForSelector('#pHelpBack', { state: 'detached' });
   return { seiten: seiten.join('\n'), infos, hilfe, datenschutz };
 }
 

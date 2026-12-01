@@ -72,8 +72,7 @@ test('recordings survive a reload of the app', async () => {
   const { ctx, page } = await studio();
   await aufnehmen(page, 500);
   await page.waitForFunction(() => document.querySelectorAll('#recList .rec-item').length === 1);
-  await page.reload(); await page.waitForSelector('#home h1');
-  await karteOeffnen(page, (await alleKarten(page)).find((k) => k.item === 'studio:read'));
+  await page.reload(); await page.waitForSelector('#studioScreen:not([hidden])');
   await page.waitForFunction(() => document.querySelectorAll('#recList .rec-item').length === 1);
   await ctx.close();
 });

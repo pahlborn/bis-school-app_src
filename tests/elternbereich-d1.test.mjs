@@ -124,6 +124,7 @@ test('T14 a teacher looking through a grant writes nothing; parents see the gap 
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#parentClose');
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pBack');
+  await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
   assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /🎯 Learning goal · Requires support \(RS\) · Evaluation \d\d\.\d\d\.\d{4}/);
   assert.match(await karte('detective').locator('.ptag.gapwait').innerText(), /Learning goal · Consolidating \(C\) · Evaluation \d\d\.\d\d\.\d{4} · wartet/);

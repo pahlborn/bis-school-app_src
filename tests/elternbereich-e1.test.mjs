@@ -53,7 +53,8 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
   // "ⓘ What is this based on?" opens a table
   await page.locator('[data-psubj="maths"]').first().click();
   const b = page.locator('.pquest').first().locator('details.pbasis');
-  assert.equal(await b.evaluate(d=>d.open),true,'details open by default');
+  assert.equal(await b.evaluate(d=>d.open),false,'details start closed');
+  await page.locator('.pquest').first().locator(':scope > summary').click();await b.locator('summary').click();assert.equal(await b.evaluate(d=>d.open),true,'details open by summary');
   assert.ok((await b.innerText()).includes('Details zum Übungsstand'));
   await b.locator('summary').click();assert.equal(await b.evaluate(d=>d.open),false,'details still close');
   assert.deepEqual(fehler, []);

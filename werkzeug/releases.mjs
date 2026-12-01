@@ -10,6 +10,18 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [],
+    bugfixes: [{
+      en: 'The grown-ups area keeps reading positions and open sections when navigating back or changing language. Quest cards and help sections start closed, with consistent disclosure arrows and clear topic links. The Big Quest heading and motto are also shown for grown-ups.',
+      de: 'Der Elternbereich behält Lesepositionen und offene Abschnitte beim Zurückkehren und beim Sprachwechsel. Quest-Karten und Hilfeabschnitte starten geschlossen, mit einheitlichen Aufklapppfeilen und klaren Themenlinks. Big-Quest-Kopf und Motto erscheinen auch im Erwachsenenbereich.'
+    }, {
+      en: 'BQ-1001 offers a retry only at the current, authorized error notice. BQ-3002 explains saved sync rejections with their recorded reason and time, an honest status, and a manual admin route. Existing rejection records and security checks stay in place.',
+      de: 'BQ-1001 bietet einen Wiederholungsversuch nur am aktuellen, berechtigten Fehlerhinweis. BQ-3002 erklärt gespeicherte Abgleichzurückweisungen mit gespeichertem Grund und Zeitpunkt, ehrlichem Status und manuellem Adminweg. Ablehnungsverlauf und Sicherheitsprüfungen bleiben erhalten.'
+    }]
+  },
+  history: [{
+    version: 'V 0.161.0 (Betaversion)',
+    epics: [],
     stories: [{
       en: 'The grown-ups overview now links directly to individual quests. Subject pages show assessments, learning journeys and retained achievements, with task previews that do not save answers. Help has first steps, quick answers and messages with solutions; existing practice controls remain available during the transition.',
       de: 'Die Elternübersicht führt direkt zu einzelnen Quests. Fachseiten zeigen Assessment, Lernverlauf und festgehaltene Erfolge; Aufgaben lassen sich ohne gespeicherte Antworten ansehen. Die Hilfe bietet erste Schritte, kurze Antworten und Meldungen mit Lösungen; die bisherigen Übungssteuerungen bleiben im Übergang erreichbar.'
@@ -18,8 +30,8 @@ export const RELEASE_NOTES = {
       en: 'The Advent calendar appears below the subjects from December 1 through December 24. After that, it disappears without leaving an empty panel.',
       de: 'Der Adventskalender erscheint vom 1. bis 24. Dezember unter den Fächern. Danach wird er ohne leeren Kalenderkasten ausgeblendet.'
     }]
-  },
-  history: [{
+
+  }, {
     version: 'V 0.160.0 (Betaversion)',
     epics: [],
     stories: [{

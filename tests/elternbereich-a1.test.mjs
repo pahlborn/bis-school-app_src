@@ -18,7 +18,7 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => x.textContent.trim()));
+const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
 
 test('A1: the welcome names an existing chapter, the concept describes the focus correctly, no "details are in the parent area"', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 1000, height: 900 } });

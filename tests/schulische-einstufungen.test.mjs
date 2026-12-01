@@ -138,6 +138,7 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
     await page.locator(`.phdr [data-plang="${lang}"]`).click();
     await kapitelOeffnen(page);
     const catalog = page.locator('#pStandardCatalog');
+    if(await catalog.evaluate(d=>d.open)){await catalog.locator('summary').focus();await page.keyboard.press('Enter');assert.equal(await catalog.evaluate(d=>d.open),false,'native keyboard closes the preserved state');}
     await catalog.locator('summary').focus();
     await page.keyboard.press('Enter');
     assert.equal(await catalog.evaluate(element => element.open), true, 'native Tastaturbedienung');

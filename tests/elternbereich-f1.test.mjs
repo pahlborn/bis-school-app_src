@@ -33,7 +33,7 @@ async function hilfe(page, wer) {
   await page.waitForSelector('#parentClose');
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
 }
-const text = (page) => page.locator('.phelp-view').innerText();
+const text = async(page) => {await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));return page.locator('.phelp-view').innerText();};
 
 async function pruefen(page, rolle, links, oeffnen = links) {
   for (const lang of ['de', 'en']) {
@@ -52,6 +52,7 @@ async function pruefen(page, rolle, links, oeffnen = links) {
   for(const sec of oeffnen){
     const target={sicherung:'backup',freigaben:'grants'}[sec];
     const link=page.locator(`#pFirstSteps [data-help-go="${target}"], .phelp-view a.pgo[data-pgoto="${sec}"]`).first();
+    if(await page.locator('#pFirstSteps').count())await page.locator('#pFirstSteps').evaluate(d=>d.open=true);
     await link.click();await page.waitForSelector('#pSetBack');
     assert.equal(await page.locator(`#aboutBody details.psec[data-psec="${target}"][open]`).count(),1,`${rolle}: existing settings target opens`);
     await page.locator('#pHelp').click();await page.waitForSelector('#pHelpBack');

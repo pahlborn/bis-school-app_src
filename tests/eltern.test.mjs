@@ -34,7 +34,7 @@ test('first setup stores a salted PIN verifier, not the PIN; mismatched confirma
 test('wrong PIN and reload never expose observations or settings; correct PIN opens them',async()=>{
   const {ctx,page,fehler}=await open();
   await elternOeffnen(page);await page.reload();
-  await page.waitForSelector('#aboutBtn');await klick(page,'#aboutBtn');await klick(page,'#tabSheets');
+  await page.waitForSelector('#parentForm');
   assert.equal(await page.locator('#focusForm').count(),0);assert.equal(await page.locator('.psubject').count(),0);
   await unlock(page,'1111');await page.waitForFunction(()=>document.querySelector('#parentMessage').textContent.includes('stimmt nicht'));
   assert.equal(await page.locator('.psubject').count(),0);
@@ -87,7 +87,7 @@ test('an in-flight PIN check cannot reopen the area after it was left or hidden'
 async function fokusSchalter(page,k){
   for(const s of await page.$$eval('[data-psubj]',b=>b.map(x=>x.dataset.psubj))){
     await page.locator(`[data-psubj="${s}"]`).first().click();
-    if(await page.locator(`[data-pfocus="${k}"]`).count()){ await page.locator(`[data-pfocus="${k}"]`).click(); await page.locator('#pBack').click(); return; }
+    if(await page.locator(`[data-pfocus="${k}"]`).count()){ await page.locator('.pfocus-choice > summary').click(); await page.locator(`[data-pfocus="${k}"]`).click(); await page.locator('#pBack').click(); return; }
     await page.locator('#pBack').click();
   }
   throw new Error('no switch for '+k);
@@ -144,7 +144,7 @@ test('observation overview uses the school words only behind PIN and labels shar
   await page.locator('[data-psubj="maths"]').click();
   const text=await page.textContent('#aboutBody');
   assert.ok(text.includes('Meeting expectations'));
-  const card=page.locator('[data-parent-quest="round"]');
+  const card=page.locator('[data-parent-quest="round"]');await card.locator(':scope > summary').click();
   assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/,'the same ten correct L2 answers already meet the common status');
   assert.equal(await card.locator('.psure').innerText(),'erste Belege','quantity describes the sample, never vetoes M');
   assert.ok(text.includes('Details zum Übungsstand'));

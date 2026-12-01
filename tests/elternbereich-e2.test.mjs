@@ -16,7 +16,7 @@ const woerter = (s) => s.trim().split(/\s+/).length;
 async function teile(page, fach) {
   if (await page.$('#pBack')) await page.locator('#pBack').click();
   await page.locator(`[data-psubj="${fach}"]`).first().click(); await page.waitForSelector('#pBack');
-  await page.$$eval('details.phelpq', (d) => d.forEach((x) => { x.open = true; }));
+  await page.$$eval('.pquest, details.phelpq', (d) => d.forEach((x) => { x.open = true; }));
   return page.$$eval('.pquest', (qs) => qs.filter((q) => q.querySelector('details.phelpq')).map((q) => {
     const p = (c) => q.querySelector(`.phpart.${c}`);
     return {

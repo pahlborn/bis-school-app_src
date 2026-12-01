@@ -34,6 +34,7 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   assert.equal(await page.locator('#aboutBody details.psec[data-psec="app"]').count(), 0, 'no guide chapter on the overview');
   await hilfe(page);
   assert.match(await page.textContent('#aboutBody h2.psubjtitle'), /Hilfe/);
+  await page.locator('#pFirstSteps > summary').click();
   const t = await page.locator('.phelp-view').innerText();
   assert.ok(t.includes('Erste Schritte') && t.includes('Kind anlegen'), 'parents guide');
   assert.equal(await page.locator('.psubject, details.psec').count(), 0, 'nothing else in the help view');
@@ -41,7 +42,7 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   assert.ok(await page.locator('.phdr #parentClose').isVisible(), 'log out stays in view');
   await page.locator('.phdr [data-plang="en"]').click();
   await page.waitForFunction(() => document.querySelector('.phelp-view')?.innerText.includes('First steps'));
-  assert.match(await page.textContent('#pHelpBack'), /Back to the overview/);
+  assert.match(await page.textContent('#pHelpBack'), /← Back/);
   await page.locator('.phdr [data-plang="de"]').click();
   // teacher: own guide
   const l = await oeffnen(browser, server);
@@ -53,7 +54,7 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   await ctx.close(); await l.ctx.close();
 });
 
-test('B2 routes: #eltern/hilfe, browser back, "← back", ? again; switching ⚙ ↔ ? does not pile up history; route survives the login', async () => {
+test('B2 routes: #eltern/hilfe, browser back, "← back", ? again; switching ⚙ ↔ ? preserves each actual origin; route survives the login', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kindDann(page, 'papa');
   await page.evaluate(() => { location.hash = '#eltern/hilfe'; });
@@ -68,10 +69,10 @@ test('B2 routes: #eltern/hilfe, browser back, "← back", ? again; switching ⚙
   await hilfe(page); assert.equal(await page.locator('#pSetBack').count(), 0);
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
   await hilfe(page);
-  assert.equal(await page.evaluate(() => location.hash), '#eltern/hilfe');
+  assert.equal(await page.evaluate(() => location.hash.split('?')[0]), '#eltern/hilfe');
   await page.goBack(); await weg(page, '#pHelpBack');
-  assert.ok(await page.locator('.psubject').count(), 'one step back: overview');
-  assert.equal(await page.locator('#pSetBack').count(), 0);
+  assert.equal(await page.locator('#pSetBack').count(),1,'one step back: actual settings origin');
+  await page.locator('#pOverview').click();
   // before the login: the help view after the login
   await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])');
   await page.evaluate(() => { location.hash = '#eltern/hilfe'; });

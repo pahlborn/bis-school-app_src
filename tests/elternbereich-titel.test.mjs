@@ -40,7 +40,7 @@ async function elternbereich(page) {
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#parentClose');
 }
-const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => x.textContent.trim()));
+const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
 async function info(page, psec) {
   const d = page.locator(`details.psec[data-psec="${psec}"]`);
   if (!(await d.evaluate((e) => e.open))) await d.locator('> summary').click();

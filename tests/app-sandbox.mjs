@@ -289,6 +289,14 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
   // Ereignisse am Fenster werden gemerkt (z. B. "online"), ausgeloest nur vom Test (fenster(typ))
   const fensterOn = {};
   ctx.addEventListener = (t, f) => { (fensterOn[t] ||= []).push(f); }; ctx.removeEventListener = (t, f) => { fensterOn[t] = (fensterOn[t] || []).filter((x) => x !== f); };
+  // Model the History API used by the app's local reading routes. These VM tests remain
+  // component tests; actual async browser history/scroll acceptance lives in Playwright.
+  const historyEntries=[{url:ctx.location.href,state:null}];let historyIndex=0;
+  const historyLocation=url=>{const u=new URL(url,ctx.location.href);for(const key of ['href','origin','protocol','host','hostname','pathname','search','hash'])ctx.location[key]=u[key];};
+  ctx.history.pushState=(state,title,url)=>{const entry={url:url===undefined?ctx.location.href:new URL(url,ctx.location.href).href,state:structuredClone(state)};historyEntries.splice(historyIndex+1);historyEntries.push(entry);historyIndex++;ctx.history.state=entry.state;ctx.history.length=historyEntries.length;historyLocation(entry.url);};
+  ctx.history.replaceState=(state,title,url)=>{const entry={url:url===undefined?ctx.location.href:new URL(url,ctx.location.href).href,state:structuredClone(state)};historyEntries[historyIndex]=entry;ctx.history.state=entry.state;historyLocation(entry.url);};
+  ctx.history.go=delta=>{const next=historyIndex+Number(delta);if(!Number.isInteger(next)||next<0||next>=historyEntries.length||next===historyIndex)return;const oldHash=ctx.location.hash;historyIndex=next;const entry=historyEntries[next];ctx.history.state=entry.state;historyLocation(entry.url);for(const f of [...(fensterOn.popstate||[])])f({type:'popstate',state:entry.state});if(oldHash!==ctx.location.hash)for(const f of [...(fensterOn.hashchange||[])])f({type:'hashchange'});};
+  ctx.history.back=()=>ctx.history.go(-1);ctx.history.forward=()=>ctx.history.go(1);
   ctx.claude = { hot: { snapshot() {}, ready: (boot) => boot({}) } };    // wie im Browser-Test: Start ohne Vorgaben
   Object.assign(ctx, globale);
   if (uhr) ctx.__bqUhr = () => uhr.jetzt();

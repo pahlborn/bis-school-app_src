@@ -148,7 +148,7 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   await einstellungen(page);
   const sek = page.locator('details.psec[data-psec="settings"]');
   assert.match(await sek.textContent(), /Schule und Klasse\s*Noch nicht eingetragen\./);
-  await page.locator('.pschool-edit summary').click();
+  if(!await page.locator('.pschool-edit').evaluate(d=>d.open))await page.locator('.pschool-edit summary').click();
   await page.fill('#psClass', 'Blue Owls');
   await page.locator('#pSchoolForm button[type="submit"]').click();
   assert.equal(await page.textContent('#pSchoolMsg'), 'Bitte die Jahrgangsstufe wählen.');
@@ -160,7 +160,7 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   assert.equal((await page.textContent('#pSchoolLine')).trim(), `Jahrgangsstufe 3 · Klasse B <i>Owl</i> · Sunny Hill · Schuljahr ${schuljahr()}`);
   assert.equal(await page.locator('#pSchoolLine i').count(), 0, 'nie als HTML');
   assert.equal(await page.locator('.pgrade-note').count(), 0, 'Jahrgangsstufe 3: kein Hinweis');
-  await page.locator('.pschool-edit summary').click();
+  if(!await page.locator('.pschool-edit').evaluate(d=>d.open))await page.locator('.pschool-edit summary').click();
   assert.deepEqual([await page.inputValue('#psGrade'), await page.inputValue('#psClass'), await page.inputValue('#psSchool')], ['3', 'B <i>Owl</i>', 'Sunny Hill']);
   // Jahrgangsstufe 4: Hinweis in den Einstellungen und auf der Uebersicht
   await page.selectOption('#psGrade', '4');

@@ -194,14 +194,14 @@ test('grown-ups header: language flags, ? help, ⚙ settings and log out always 
   await page.locator('.phdr [data-plang="en"]').click();
   assert.match(await page.textContent('.phdr'), /Grown-ups area/);
   assert.match(await page.textContent('#parentClose'), /Log out/);
-  assert.deepEqual(await page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => x.textContent.trim())),
+  assert.deepEqual(await page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim())),
     ['📖 The Big Quest concept', '🤝 How to support your child', '🏫 Evaluations', '📄 Practice sheets']);
   // guide and info pages are one reading chapter: reading keeps the grown-up logged in
   await page.locator('#aboutBody details.psec[data-psec="concept"] > summary').click();
   const ab = page.locator('#aboutBody details.psec[data-psec="concept"] details.about-sec').first();
   await ab.locator('summary').click();
   assert.ok(await ab.locator('.about-sec-body').isVisible());
-  const kapitel = await page.$$eval('#aboutBody details.psec[data-psec="concept"] details.about-sec > summary', (s) => s.map((x) => x.textContent.trim()));
+  const kapitel = await page.$$eval('#aboutBody details.psec[data-psec="concept"] details.about-sec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
   assert.ok(!kapitel.some((t) => t.startsWith('How to use Big Quest')), 'no child guide in the grown-ups area');
   assert.ok(await page.locator('.psubject').count(), 'still logged in');
   await page.locator('.phdr [data-plang="de"]').click();
