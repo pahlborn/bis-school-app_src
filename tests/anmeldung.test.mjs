@@ -13,7 +13,7 @@ import { WURZEL, QUELLEN, distBauen } from '../werkzeug/bauen.mjs';
 import { entschluesseln, tresorAusHuelle, ohneTresor } from '../werkzeug/kern.mjs';
 import { kontenEinsetzen, kontenPruefen, pbkdf2Hex, normCode, codeErzeugen, ausV1 } from '../werkzeug/konten.mjs';
 import { TEST_PW } from './hilfen.mjs';
-import { browserStarten, appOeffnen } from './app-hilfen.mjs';
+import { browserStarten, appOeffnen, elternSeite } from './app-hilfen.mjs';
 
 const CODES = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2', probe: 'TEST-2345', chef: 'CHEF-2345', lia: 'LIAA-2345', tim: 'TIMM-2345' };
 async function konto(user, role, kinder) {
@@ -195,7 +195,7 @@ test('grown-ups header: language flags, ? help, ⚙ settings and log out always 
   assert.match(await page.textContent('.phdr'), /Grown-ups area/);
   assert.match(await page.textContent('#parentClose'), /Log out/);
   assert.deepEqual(await page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim())),
-    ['📖 The Big Quest concept', '🤝 How to support your child', '🏫 Evaluations', '📄 Practice sheets']);
+    ['📖 The Big Quest concept', '🤝 How to support your child']);
   // guide and info pages are one reading chapter: reading keeps the grown-up logged in
   await page.locator('#aboutBody details.psec[data-psec="concept"] > summary').click();
   const ab = page.locator('#aboutBody details.psec[data-psec="concept"] details.about-sec').first();
@@ -216,11 +216,12 @@ test('grown-ups area: chapters open in place, no sub-pages', async () => {
   await kindDann(page, 'papa', 'langes-passwort');
   assert.equal(await page.locator('[data-ppage]').count(), 0, 'no page buttons any more');
   assert.equal(await page.locator('#aboutBody details.psec[open]').count(), 0, 'chapters closed at the start');
-  for (const id of ['sheets', 'support', 'concept']) {
+  for (const id of ['support', 'concept']) {
     const d = page.locator(`#aboutBody details.psec[data-psec="${id}"]`);
     await d.locator('summary').first().click();
     assert.ok(await d.locator('.psec-body').isVisible(), id);
   }
+  await elternSeite(page,'sheets');assert.equal(await page.locator('#pPracticeSheets').count(),1);await elternSeite(page,'school');assert.equal(await page.locator('#pEvaluations').count(),1);await elternSeite(page,'home');
   // the guide is the ? help view (B2)
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
   assert.ok(await page.locator('.phelp-view').isVisible(), 'guide in ?');
@@ -370,12 +371,13 @@ test('grown-up stays logged in: no timer, not when the iPad sleeps, not when the
 
 /* Peter 31.10.: DE/EN must work everywhere in the grown-ups branch (meaning-based, American English). */
 async function allesSichtbar(page) {
-  for (const id of ['sheets', 'support', 'concept']) { const d = page.locator(`#aboutBody details.psec[data-psec="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click(); }
+  for (const id of ['support', 'concept']) { const d = page.locator(`#aboutBody details.psec[data-psec="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click(); }
   await page.$$eval('#aboutBody details', (d) => d.forEach((x) => (x.open = true)));
   const texte = [await page.locator('#about').innerText()];
   for (const s of await page.$$eval('[data-psubj]', (b) => [...new Set(b.map((x) => x.dataset.psubj))])) { await page.locator(`[data-psubj="${s}"]`).first().click(); texte.push(await page.locator('#about').innerText()); await page.locator('#pBack').click(); }
   const infos = async () => { await page.$$eval('#aboutBody details',d=>d.forEach(x=>x.open=true)); for (const k of await page.$$eval('#aboutBody .info-btn', (b) => [...new Set(b.map((x) => x.dataset.help))])) { await page.locator(`#aboutBody .info-btn[data-help="${k}"]`).first().click(); texte.push(await page.locator('#helpDlg').innerText()); await page.locator('#helpClose').click(); } };
   await infos();
+  for(const view of ['sheets','school']){await elternSeite(page,view);await page.$$eval('#aboutBody details',ds=>ds.forEach(d=>d.open=true));texte.push(await page.locator('#about').innerText());await infos();}await elternSeite(page,'home');
   // ⚙ settings (B1): the child's settings, backup, grants, about the app
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
   await page.$$eval('#aboutBody details', (d) => d.forEach((x) => (x.open = true)));

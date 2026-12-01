@@ -1,3 +1,4 @@
+import {START_PACKAGE,withFocusProbe} from './startpaket-fixture.mjs';
 // Uebungsblaetter zum Ausdrucken, Eintragen durch das Kind (A9), Stand fuer Erwachsene (A10), Seite "About".
 //   node --test tests/blaetter.test.mjs
 
@@ -10,11 +11,10 @@ import { WURZEL, QUELLEN } from '../werkzeug/bauen.mjs';
 import { appServer, browserStarten, appOeffnen, klick, zurStart, elternOeffnen, elternSeite, aboutAbschnitt, zustand, sichtbar, frageBeantworten } from './app-hilfen.mjs';
 
 const quelltext = await appLesen('utf8');
-const FOCUS = new Function('return ' + quelltext.match(/const FOCUS=(\[[^\]]*\]);/)[1])();
 const VERBOTEN = ['requires support', 'consolidating', 'meeting expectations', 'extending', 'level '];
 
 let browser, server;
-before(async () => { server = await appServer(); browser = await browserStarten(); });
+before(async () => { server = await appServer({anpassen:withFocusProbe}); browser = await browserStarten(); });
 after(async () => { await browser?.close(); server?.close(); });
 
 async function app() {
@@ -26,6 +26,9 @@ const lies = (page, k) => page.evaluate((key) => JSON.parse(localStorage.getItem
 
 test('Uebungsblatt: 6 Aufgaben aus den Fokus-Themen, Schreibaufgabe, Loesungsseite, Druck ausgeloest', async () => {
   const { ctx, page, fehler } = await app();
+  // The Show-your-work contract needs actual Maths. The approved full starter set also has non-Maths topics.
+  const selected=['numbers','sentences'];await page.evaluate(keys=>{localStorage.setItem('bq2_focusMode',JSON.stringify('manual'));localStorage.setItem('bq2_focusManual',JSON.stringify(keys));},selected);
+  assert.equal(await lies(page,'focusMode'),'manual');assert.deepEqual(await lies(page,'focusManual'),selected);assert.deepEqual(await page.evaluate(()=>window.__sheetFocus()),{manual:true,topics:selected});
   await page.locator('#sheetBtn').click();
   await page.locator('#sheetPrint').click();
   await page.waitForTimeout(200);
@@ -39,7 +42,8 @@ test('Uebungsblatt: 6 Aufgaben aus den Fokus-Themen, Schreibaufgabe, Loesungssei
   const blaetter = await lies(page, 'sheets');
   assert.equal(blaetter.length, 1);
   assert.equal(blaetter[0].items.length, 6);
-  assert.deepEqual(blaetter[0].items.map((i) => i.q.world).filter((w) => !FOCUS.includes(w)), []);
+  assert.ok(blaetter[0].items.some(i=>i.q.world==='numbers'),'non-vacuous Math working-box fixture');assert.ok(blaetter[0].items.some(i=>i.q.world==='sentences'),'actual language task alongside Maths');assert.equal(await page.locator('#printArea .work').count(),blaetter[0].items.filter(i=>i.q.world==='numbers').length+1);assert.equal(await page.locator('#printArea .work').filter({hasText:'Check it another way'}).count(),1,'mandatory second-way positive');assert.ok(blaetter[0].items.every(i=>selected.includes(i.q.world)),'the real Manual focus is respected');
+  assert.deepEqual(blaetter[0].items.map((i) => i.q.world).filter((w) => !START_PACKAGE.includes(w)), []);
   const text = (await page.evaluate(() => document.querySelector('#printArea').innerText)).toLowerCase();
   assert.deepEqual(VERBOTEN.filter((w) => text.includes(w)), []);
   assert.deepEqual(fehler, []);
@@ -218,4 +222,20 @@ test('About: Hinweis, Leitgedanken, Lernlogik, Herkunft, Datenschutz und Quellen
   assert.ok(await page.isVisible('#home'));
   assert.deepEqual(fehler, []);
   await ctx.close();
+});
+
+
+test('full automatic starter and explicit non-Maths sheets retain task/answer/print contracts without inventing a Maths task',async()=>{
+ for(const selected of [null,['sentences','examples','words']]){
+  const{ctx,page,fehler}=await app();try{
+   if(selected){await page.evaluate(keys=>{localStorage.setItem('bq2_focusMode',JSON.stringify('manual'));localStorage.setItem('bq2_focusManual',JSON.stringify(keys));},selected);assert.equal(await lies(page,'focusMode'),'manual');assert.deepEqual(await lies(page,'focusManual'),selected);assert.deepEqual(await page.evaluate(()=>window.__sheetFocus()),{manual:true,topics:selected});}
+   if(!selected)assert.deepEqual(await page.evaluate(()=>window.__sheetFocus()),{manual:false,topics:START_PACKAGE},'the actual Automatic default contains the entire 19-topic starter set');
+   await page.locator('#sheetBtn').click();await page.locator('#sheetPrint').click();await page.waitForFunction(()=>window.__gedruckt===1);
+   const sheets=await lies(page,'sheets');assert.equal(sheets.length,1);const items=sheets[0].items;assert.equal(items.length,6);assert.ok(items.every(i=>(selected||START_PACKAGE).includes(i.q.world)));
+   assert.equal(await page.locator('#printArea .sheet').count(),2);assert.equal(await page.locator('#printArea .sheet:first-child .task').count(),8);assert.equal(await page.locator('#printArea .answers-page li').count(),7);
+   const math=items.filter(i=>['numbers','round','combos','wordprob','detective','units','graphs'].includes(i.q.world)).length;
+   assert.equal(await page.locator('#printArea .sheet:first-child .work').count(),math+(math?1:0),'each real Maths task gets working space and one gets the second-way box');if(selected)assert.equal(math,0,'explicit language-only selection remains language-only');
+   const text=(await page.locator('#printArea').innerText()).toLowerCase();assert.deepEqual(VERBOTEN.filter(w=>text.includes(w)),[]);assert.deepEqual(fehler,[]);
+  }finally{await ctx.close();}
+ }
 });

@@ -1,3 +1,4 @@
+import {START_PACKAGE} from './startpaket-fixture.mjs';
 // Startseite und Faecher (Gliederung seit 29.10.).
 //   node --test tests/startseite.test.mjs
 
@@ -16,7 +17,6 @@ const MIXE = ['mix_maths', 'mix_science', 'mix_english', 'mix_reading', 'mix_lea
 const STUDIOS = ['studio:read', 'studio:grow', 'studio:stage'];
 
 const quelltext = await appLesen('utf8');
-const FOCUS = new Function('return ' + quelltext.match(/const FOCUS=(\[[^\]]*\]);/)[1])();
 
 let browser, server;
 before(async () => { server = await appServer(); browser = await browserStarten(); });
@@ -54,14 +54,14 @@ test('jede Quest, jeder Mix und jedes Studio steht genau einmal in einem Fach un
 test('Focus: jedes Fokus-Thema traegt das Zeichen, die Kacheln zaehlen richtig', async () => {
   const { ctx, page } = await app();
   const kacheln = await page.$$eval('#subjects button.subject', (b) => b.map((x) => +((x.querySelector('.focus') || {}).textContent || '0').split(' ')[0]));
-  assert.equal(kacheln.reduce((a, b) => a + b, 0), FOCUS.length);
+  assert.equal(kacheln.reduce((a, b) => a + b, 0), START_PACKAGE.length);
   const mitZeichen = [];
   for (let f = 0; f < FAECHER.length; f++) {
     await zurStart(page);
     await page.evaluate((i) => document.querySelectorAll('#subjects button.subject')[i].click(), f);
     mitZeichen.push(...await page.$$eval('#subjectBody button.world', (b) => b.filter((x) => x.querySelector('.quest-marker[aria-label="Focus"]')).map((x) => x.dataset.item)));
   }
-  assert.deepEqual(mitZeichen.sort(), [...FOCUS].sort());
+  assert.deepEqual(mitZeichen.sort(), [...START_PACKAGE].sort());
   await ctx.close();
 });
 
@@ -109,7 +109,7 @@ test('Practise Today behaelt die Fokus-Themen neben genau einem Neuland-Platz', 
     assert.equal(round.filter(q=>q.neuland).length,1,'genau ein Neuland-Platz');
     round.filter(q=>!q.neuland).forEach((q) => gesehen.add(q.world));
   }
-  assert.deepEqual([...gesehen].filter((w) => !FOCUS.includes(w)), []);
-  assert.ok(gesehen.size >= FOCUS.length - 1, `nur ${gesehen.size} Fokus-Themen in 20 Runden`);
+  assert.deepEqual([...gesehen].filter((w) => !START_PACKAGE.includes(w)), []);
+  assert.ok(gesehen.size >= START_PACKAGE.length - 1, `nur ${gesehen.size} Fokus-Themen in 20 Runden`);
   await ctx.close();
 });

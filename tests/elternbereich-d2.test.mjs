@@ -1,3 +1,4 @@
+import {focusAktion} from './app-hilfen.mjs';
 // Paket D2 (Konzept Elternbereich 6.5): Anteil der aktiven Lücke in Practise Today und im Übungsblatt.
 // Erfundene Schuldaten, keine echten.
 //  T14 (Anteil): Practise Today höchstens 2 von 8 Aufgaben aus der aktiven Lücke, die erste davon eine Grundlage-Aufgabe;
@@ -64,13 +65,13 @@ test('T14 share: Practise Today at most 2 of 8 from the active gap, foundation f
   await page.evaluate((id) => localStorage.setItem('bq2_' + id + '__gaps', JSON.stringify({ closed: {}, active: 'M-N4' })), ID('mia'));
   pruefen(await runden(page, ['combos', 'wordprob']), ['combos', 'wordprob'], true);
   // a sheet on one topic and manual focus: no gap lane
-  const r = await page.evaluate(() => {
+  const r = await focusAktion(page,()=>page.evaluate(() => {
     const G = window.__g;
     const thema = Array.from({ length: 5 }, () => G.buildSheet(['combos'])).map((s) => s.items.filter((it) => it.q.gap).length);
     G.setFocusMode('manual');
     const manuell = Array.from({ length: 10 }, () => G.buildToday()).map((rd) => rd.filter((q) => q.gap).length);
     return { thema, manuell };
-  });
+  }));
   assert.deepEqual(r.thema, [0, 0, 0, 0, 0], 'a sheet on one topic has no gap lane');
   assert.deepEqual(r.manuell, Array(10).fill(0), 'manual focus: no gap lane');
   assert.deepEqual(fehler, []);

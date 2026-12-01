@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 // S11 Stufe 1, Phase P0 (Charakterisierung): haelt das Verhalten VOR Stufe 1 fest, damit jede
 // spaetere Aenderung bewusst ist. Tests, die eine Phase absichtlich aendert, werden dort umgestellt
 // und in docs/pruefung begruendet (Befunde B1, B3; Speicher nach Namen; Schuldaten nach Namen).
@@ -82,7 +83,8 @@ test('Schuldaten haengen an der Kennung: nur das richtige Kind; ein anderes Kind
     await page.locator('#adultBtn').click();
     await anmelden(page, 'adult', eltern, C[eltern]); await passwortSetzen(page, 'langes-passwort');
     await page.waitForSelector('#parentClose');
-    const t = await page.evaluate(() => document.querySelector('#aboutBody details.psec[data-psec="school"]')?.textContent || '');
+    await toggleEvaluations(page);
+    const t = await page.evaluate(() => document.querySelector('#pEvaluations')?.textContent || '');
     await ctx.close(); return t;
   };
   assert.match(await schule('kathie', 'mama'), /Milestone/, 'the right child');

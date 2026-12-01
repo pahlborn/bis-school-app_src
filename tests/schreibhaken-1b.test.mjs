@@ -1,3 +1,5 @@
+import {questFreigabe} from './app-hilfen.mjs';
+import {focusOeffnen,focusModus,focusQuest} from './app-hilfen.mjs';
 // Schreibhaken 3b-1b-1 (S12, Aufgabe 3b-1): Profil, Sprache des Kindes, Spannungsgrenze (storyCap), Tageshinweise
 // (Begruessung, Raetsel, Geburtstagsfeier) und Checklisten schreiben im Testbau je ein Ereignis ("Letzte gilt").
 // Mit echten Klicks; danach liefert derive(Ereignisse) fuer diese Werte genau das, was die App gespeichert hat.
@@ -173,17 +175,16 @@ test('3b-1b-2 Listen: Advent-Tuerchen (Kind), Freischalten und Fokus je Quest, F
   await page.locator(`.ppreview [data-punlock="${zweite}"]`).click();
   r = await vergleich(page);
   assert.ok(r.app.unlocked.includes('fractions'));
-  if(!await page.locator('.pfocus-choice').evaluate(d=>d.open))await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="fractions"]').click();                       // automatic -> manual with the automatic list +- fractions
+  await focusOeffnen(page);await focusQuest(page,'fractions');                       // automatic -> manual with the automatic list +- fractions
   r = await vergleich(page);
   assert.equal(r.app.focusMode, 'manual'); assert.ok(Array.isArray(r.app.focusManual));
-  if(!await page.locator('.pfocus-choice').evaluate(d=>d.open))await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="fractions"]').click();
+  await focusOeffnen(page);await focusQuest(page,'fractions');
   r = await vergleich(page);
-  await page.locator('[data-fmode="auto"]').click();
+  await focusModus(page,'auto');
   r = await vergleich(page);
   assert.equal('focusMode' in r.app, false); assert.equal('focusManual' in r.app, false);
-  await page.locator('[data-fmode="manual"]').click();
-  await page.locator('[data-all-unlocks]').click();
-  await page.locator('#pAllUnlocks [data-punlock="fractions"]').click();              // lock again
+  await focusModus(page,'manual');
+  await questFreigabe(page,'fractions',false);              // lock again
   r = await vergleich(page);
   assert.equal(r.app.unlocked.includes('fractions'), false);
   assert.equal(r.app.focusMode, 'manual');
@@ -235,7 +236,7 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     const mia = ks.konten.users.find((u) => u.user === 'mia').id, papa = ks.konten.users.find((u) => u.user === 'papa').id;
     const setze = (page, d) => page.evaluate(([id, daten]) => { for (const [k, v] of Object.entries(daten)) localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(v)); }, [mia, d]);
     async function mathe(page) {
-      if (await page.$('#pBack')) await page.locator('#pBack').click();
+      await elternSeite(page,'home');
       await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();   // render again
       await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
     }
@@ -251,14 +252,14 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
     await page.waitForSelector('#parentClose');
     await mathe(page);
-    await page.locator('[data-gapact="go"][data-gapstd="M-N2"]').click();
+    await focusOeffnen(page);await page.locator('[data-gapact="go"][data-gapstd="M-N2"]').click();
     await page.waitForSelector('[data-gapact="go"][data-gapstd="M-N1"]');
     let r = await vergleich(page, mia);
     assert.equal(r.app.gaps.active, 'M-N2');
     // EP03: the login page does not migrate or write a child's title.
     assert.deepEqual([...new Set(await page.evaluate(() => window.__bqh.ohneKind()))], []);
-    await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
-    await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
+    await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
+    await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N2'].by, 'parents');
     // The sixth genuine following answer is written by the child. Opening the
@@ -270,13 +271,13 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     await mathe(page);
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N1'].by, 'app');
-    await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
-    await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
+    await focusOeffnen(page);await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
+    await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('.pfmode')?.innerText || ''));
     await mathe(page);                                                                // held: the app does not close it again
     r = await vergleich(page, mia);
     assert.ok(r.app.gaps.hold['M-N1'] && !r.app.gaps.closed['M-N1']);
-    await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
-    await page.waitForFunction(() => /Stellenwert[^\n]*von Ihnen geschlossen/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
+    await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
+    await page.waitForFunction(() => /Stellenwert[^\n]*von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
     r = await vergleich(page, mia);
     const art = (e) => e.type + ':' + (e.payload.state || '') + ':' + (e.payload.by || '');
     assert.deepEqual(r.events.filter((e) => e.type.startsWith('gap')).map(art), ['gap_active::', 'gap_state:closed:parents', 'gap_state:closed:app', 'gap_state:hold:parents', 'gap_state:closed:parents']);

@@ -11,12 +11,26 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [{
-      en: 'The Advent calendar has 24 Christmas gift doors with festive illustrations and Saint Nicholas on December 6. Door numbers and opened checkmarks stay visible. Familiar questions and jokes accompany each available door.',
-      de: 'Der Adventskalender zeigt 24 Weihnachtspäckchen mit festlichen Bildern und dem Nikolaus am 6. Dezember. Türnummern und Haken geöffneter Türchen bleiben sichtbar. Vertraute Fragen und Witze begleiten jedes verfügbare Türchen.'
+      en: 'Evaluations & Practice Settings brings evaluations, focus, Learning goals, quest access and practice sheets together. Automatic and Manual changes ask first. Without an evaluation, focus follows your child’s practice progress or the full starter set.',
+      de: 'Evaluations & Aufgabensteuerung bündelt Evaluations, Fokus, Learning goals, Quest-Freigaben und Übungsblätter. Wechsel zwischen Automatisch und Manuell fragen nach. Ohne Evaluation folgt der Fokus dem Übungsstand oder dem ganzen Startpaket.'
+    }, {
+      en: 'Before sending an evaluation to Claude (Anthropic, USA), Big Quest replaces family children’s names on this device. Parents review the editable text and give permission for that one evaluation. The updated iPad shell is required; manual entry stays available.',
+      de: 'Vor dem Senden einer Evaluation an Claude (Anthropic, USA) ersetzt Big Quest die Namen der Familienkinder auf diesem Gerät. Eltern prüfen den bearbeitbaren Text und erlauben den Versand für genau diese Evaluation. Dafür ist die aktualisierte iPad-Hülle erforderlich; manuelle Eingabe bleibt verfügbar.'
+    }, {
+      en: 'Children can report a locked Coming up quest with “We did this at school!” Parents receive the request and can turn on the quest or choose Not now. Parent login waits for all children’s data, with loading progress, a pending notice and recovery help if needed.',
+      de: 'Kinder melden eine gesperrte Coming-up-Quest mit „We did this at school!“. Eltern erhalten die Meldung und können freigeben oder „Nicht jetzt“ wählen. Die Elternanmeldung wartet auf die Daten aller Kinder, mit Ladefortschritt, Wartehinweis und Hilfe bei Problemen.'
     }],
     bugfixes: []
   },
   history: [{
+    version: 'V 0.161.2 (Betaversion)',
+epics: [],
+    stories: [{
+      en: 'The Advent calendar has 24 Christmas gift doors with festive illustrations and Saint Nicholas on December 6. Door numbers and opened checkmarks stay visible. Familiar questions and jokes accompany each available door.',
+      de: 'Der Adventskalender zeigt 24 Weihnachtspäckchen mit festlichen Bildern und dem Nikolaus am 6. Dezember. Türnummern und Haken geöffneter Türchen bleiben sichtbar. Vertraute Fragen und Witze begleiten jedes verfügbare Türchen.'
+    }],
+    bugfixes: []
+  }, {
     version: 'V 0.161.1 (Betaversion)',
     epics: [],
     stories: [],

@@ -1,3 +1,4 @@
+import {focusOeffnen,questFreigabe} from './app-hilfen.mjs';
 // Ausblick (01.11.): Mathe-Themen fuer spaeter (Einmaleins, Brueche, Flaeche/Umfang, Zeitspannen,
 // Gewicht/Rauminhalt). Fuer das Kind unsichtbar, bis Erwachsene sie je Kind freigeben – nur an einer
 // Stelle (Elternbereich, Maths, "Ausblick"). Gesperrt: nicht im Fokus, nicht im Mix, nicht auf Blaettern.
@@ -38,7 +39,7 @@ const mathsKarten = async (page) => {
   return page.$$eval('#subjectBody button.world .name', (n) => n.map((x) => x.textContent));
 };
 
-test('Ausblick: fuer das Kind unsichtbar, nicht im Fokus und nicht im Mix, solange nicht freigegeben', async () => {
+test('Ausblick: fuer das Kind gesperrt und nicht spielbar, nicht im Fokus und nicht im Mix, solange nicht freigegeben', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url);
   const karten = await mathsKarten(page);
   assert.deepEqual(NAMEN.filter((n) => karten.includes(n)), [], 'no preview quest on the child page');
@@ -62,10 +63,10 @@ test('Ausblick: Erwachsene geben ein Thema frei – es erscheint fuer das Kind, 
   assert.deepEqual(await block.locator('[data-punlock]').evaluateAll((b) => b.map((x) => x.getAttribute('aria-pressed'))), ['false', 'false', 'false', 'false', 'false']);
   await block.locator('[data-punlock="fractions"]').click();
   assert.equal(await page.locator('.ppreview [data-punlock="fractions"]').count(),0,'unlocked quest leaves Coming up');
-  assert.equal(await page.locator('#pAllUnlocks [data-punlock="fractions"]').getAttribute('aria-pressed'),'true');
+  await focusOeffnen(page);assert.equal(await page.locator('#pAllUnlocks [data-quest-available="fractions"]').isChecked(),true);
   // only one place to switch it: no focus switch for a locked quest, one for the unlocked one
-  assert.equal(await page.locator('[data-pfocus="times"]').count(), 0);
-  assert.equal(await page.locator('[data-pfocus="fractions"]').count(), 1);
+  assert.equal(await page.locator('[data-focus-quest="times"]').count(), 0);
+  assert.equal(await page.locator('[data-focus-quest="fractions"]').count(), 1);
   await page.reload();
   await page.waitForSelector('#parentForm');await zurStart(page);
   let karten = await mathsKarten(page);
@@ -81,7 +82,7 @@ test('Ausblick: Erwachsene geben ein Thema frei – es erscheint fuer das Kind, 
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
   await page.locator('.ppreview > summary').click();await page.locator('[data-all-unlocks]').click();
-  await page.locator('#pAllUnlocks [data-punlock="fractions"]').click();
+  await questFreigabe(page,'fractions',false);
   await page.reload();
   await page.waitForSelector('#parentForm');await zurStart(page);
   karten = await mathsKarten(page);

@@ -100,7 +100,7 @@ test('richtiges Passwort: App startet, alte Sterne bleiben, Quest spielbar, nach
   await anmelden(page, TEST_PW);
   await page.waitForSelector('#home h1');
   // S8 (30.10.): neutral title without class or school; "–" also checks non-ASCII after decryption
-  assert.equal(await page.textContent('#home h1'), 'Grade 3 – Big Quest');
+  assert.equal(await page.textContent('#home h1'), 'Big Quest');
   assert.equal(await page.textContent('#totalStars'), '7', 'vorhandene Sterne muessen erhalten bleiben');
   assert.equal(await page.textContent('#profileName'), 'Probe');
   const start = await page.textContent('#home');

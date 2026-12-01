@@ -1,3 +1,4 @@
+import {focusOeffnen,focusModus,focusQuest} from './app-hilfen.mjs';
 // Grown-ups view v2 (Peter, 31.10.): same structure as the child's page plus a careful summary in words.
 //   node --test tests/elternansicht.test.mjs
 
@@ -91,32 +92,32 @@ test('focus: "Automatic" (class topics + where support helps) or "Manual", each 
   // detective is not a class topic, but needs support → in focus automatically
   await mitDaten(page, { ...SERIEN, detective: serie('detective', Array.from({ length: 10 }, (_, i) => [[5, 3, 1][i % 3], i % 5 === 0])) });
   await elternOeffnen(page);
-  await page.locator('[data-psubj="maths"]').click();
-  assert.equal(await page.getAttribute('[data-pfocus="detective"]', 'aria-pressed'), 'true', 'needs support → automatic focus');
-  assert.equal(await page.getAttribute('[data-pfocus="round"]', 'aria-pressed'), 'true', 'class topic → automatic focus');
+  await focusOeffnen(page);
+  assert.equal(await page.locator('[data-focus-quest=\"detective\"]').evaluate(c=>String(c.checked)), 'true', 'needs support → automatic focus');
+  assert.equal(await page.locator('[data-focus-quest=\"units\"]').evaluate(c=>String(c.checked)), 'true', 'own RS status → automatic focus without an evaluation');
   assert.equal(await page.getAttribute('[data-fmode="auto"]', 'aria-pressed'), 'true', 'automatic by default');
   assert.match(await page.textContent('.pfmode'), /Automatisch: Big Quest wählt\. Manuell: Sie wählen\./);   // E1: one sentence, the rest in ⓘ
   await page.locator('.pfmode .info-btn[data-help="focusmode"]').click();
   assert.match(await page.locator('#helpDlg').innerText(), /Big Quest wählt selbst[\s\S]*Sie legen selbst fest/);
   await page.locator('#helpClose').click();
   // a switch in automatic mode starts manual mode from the current choice
-  await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="round"]').click();
+  await focusOeffnen(page);await focusQuest(page,'units');
   assert.equal(await page.getAttribute('[data-fmode="manual"]', 'aria-pressed'), 'true');
   assert.equal(await page.getAttribute('[data-fmode="manual"]', 'aria-pressed'), 'true', 'manual is marked');
-  assert.equal(await page.getAttribute('[data-pfocus="round"]', 'aria-pressed'), 'false');
-  assert.equal(await page.getAttribute('[data-pfocus="detective"]', 'aria-pressed'), 'true', 'the rest of the choice stays');
-  await page.locator('[data-pfocus="numbers"]').click();
-  assert.equal(await page.getAttribute('[data-pfocus="numbers"]', 'aria-pressed'), 'true');
+  assert.equal(await page.locator('[data-focus-quest=\"units\"]').evaluate(c=>String(c.checked)), 'false');
+  assert.equal(await page.locator('[data-focus-quest=\"detective\"]').evaluate(c=>String(c.checked)), 'true', 'the rest of the choice stays');
+  await focusQuest(page,'numbers');
+  assert.equal(await page.locator('[data-focus-quest=\"numbers\"]').evaluate(c=>String(c.checked)), 'true');
   // back to automatic
-  await page.locator('[data-fmode="auto"]').click();
-  assert.equal(await page.getAttribute('[data-pfocus="round"]', 'aria-pressed'), 'true');
-  assert.equal(await page.getAttribute('[data-pfocus="numbers"]', 'aria-pressed'), 'false');
+  await focusModus(page,'auto');
+  assert.equal(await page.locator('[data-focus-quest=\"units\"]').evaluate(c=>String(c.checked)), 'true');
+  assert.equal(await page.locator('[data-focus-quest=\"numbers\"]').evaluate(c=>String(c.checked)), 'false');
   // manual without changing anything keeps the current choice
-  await page.locator('[data-fmode="manual"]').click();
-  assert.equal(await page.getAttribute('[data-pfocus="detective"]', 'aria-pressed'), 'true');
+  await focusModus(page,'manual');
+  assert.equal(await page.locator('[data-focus-quest=\"detective\"]').evaluate(c=>String(c.checked)), 'true');
   // inside a subject no other chapters (Peter 01.11.)
   assert.equal(await page.locator('#aboutBody .psecs').count(), 0);
-  await page.locator('#pBack').click();
+  await page.locator('#pPracticeBack').click();
   assert.equal(await page.locator('#aboutBody .psecs').count(), 1);
   await ctx.close();
 });

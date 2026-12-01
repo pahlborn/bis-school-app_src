@@ -217,6 +217,8 @@ function abApplyWinner(st, e) {
   switch (e.type) {
     case 'profile_set': abSetField(st, p.field, p.value); break;
     case 'setting_set': abSetField(st, p.setting, p.value); break;
+    case 'topic_requested': if(p.quest!=='__proto__'){st.topicRequests=st.topicRequests||{};st.topicRequests[p.quest]={day:p.day,at:e.at};} break;
+    case 'topic_resolved': st.topicRequests=st.topicRequests||{};delete st.topicRequests[p.quest]; break;
     case 'day_flag': st[p.flag] = p.day; break;
     case 'checklist_set': {                                                     // one tick; the list grows as far as the highest tick
       const key = 'chk_' + p.studio, a = Array.isArray(st[key]) ? st[key].slice() : [];

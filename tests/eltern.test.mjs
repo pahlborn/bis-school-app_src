@@ -1,3 +1,5 @@
+import {START_PACKAGE} from './startpaket-fixture.mjs';
+import {focusModus,focusQuest} from './app-hilfen.mjs';
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import { appLesen } from '../werkzeug/module.mjs';
@@ -5,7 +7,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {WURZEL,QUELLEN} from '../werkzeug/bauen.mjs';
 import {appServer,browserStarten,appOeffnen,klick,elternOeffnen,elternSeite,zurStart,zustand} from './app-hilfen.mjs';
-const FOCUS=new Function('return '+(await appLesen('utf8')).match(/const FOCUS=(\[[^\]]*\]);/)[1])();
 let server,browser;
 before(async()=>{server=await appServer();browser=await browserStarten();});
 after(async()=>{await browser?.close();server?.close();});
@@ -84,14 +85,8 @@ test('an in-flight PIN check cannot reopen the area after it was left or hidden'
 });
 
 /* Focus is automatic; grown-ups deviate only with the switch at each quest (Peter 31.10./01.11.). */
-async function fokusSchalter(page,k){
-  for(const s of await page.$$eval('[data-psubj]',b=>b.map(x=>x.dataset.psubj))){
-    await page.locator(`[data-psubj="${s}"]`).first().click();
-    if(await page.locator(`[data-pfocus="${k}"]`).count()){ await page.locator('.pfocus-choice > summary').click(); await page.locator(`[data-pfocus="${k}"]`).click(); await page.locator('#pBack').click(); return; }
-    await page.locator('#pBack').click();
-  }
-  throw new Error('no switch for '+k);
-}
+async function fokusSchalter(page,k){await focusQuest(page,k);await elternSeite(page,'home');}
+
 test('parent-selected focus persists and controls Today, badges and paper worksheets',async()=>{
   const {ctx,page}=await open();
   const assertTodayFocus=async()=>{
@@ -126,12 +121,12 @@ test('empty focus remains empty but allows mixed practice; "Automatic" restores 
   await klick(page,'#parentClose');
   await zurStart(page);await klick(page,'#todayBtn');assert.equal((await zustand(page)).round.length,8);
   await zurStart(page);await elternOeffnen(page);
-  await page.locator('[data-psubj]').first().click();await page.locator('[data-fmode="auto"]').click();
+  await page.locator('[data-psubj]').first().click();await focusModus(page,'auto');
   assert.equal(await data(page,'focusMode'),null);assert.equal(await data(page,'focusManual'),null);
   assert.equal(await page.getAttribute('[data-fmode="auto"]','aria-pressed'),'true');
   await klick(page,'#parentClose');await zurStart(page);
   const n=(await page.$$eval('#subjects .focus',e=>e.map(x=>+x.textContent.split(' ')[0]))).reduce((a,b)=>a+b,0);
-  assert.equal(n,FOCUS.length);await ctx.close();
+  assert.equal(n,START_PACKAGE.length);await ctx.close();
 });
 
 test('observation overview uses the school words only behind PIN and labels shared evidence honestly',async()=>{

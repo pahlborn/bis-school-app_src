@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 // School ratings (Peter, 01.11.): overview in the grown-ups area, the school line at each quest, and the
 // ratings as the starting point for choosing tasks while there is too little own practice. Real clicks.
 //   node --test tests/schule.test.mjs
@@ -58,22 +59,22 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   await page.locator('#adultBtn').click(); await login(page, 'adult', 'papa', 'langes-passwort');
   await page.waitForSelector('#parentClose');
   // history chapter: only the assignments (evaluated and waiting), with rubric and next steps
-  await page.locator('details.psec[data-psec="school"] > summary').click();
-  const t = await page.locator('details.psec[data-psec="school"]').innerText();
+  await toggleEvaluations(page);
+  const t = await page.locator('#pEvaluations').innerText();
   assert.match(t, /Evaluations/);
   for (const w of ['Mastering Basic Numbers and Calculations – Milestone', 'Persuade for the Park!', 'Friction Frenzy', 'Lesson 4', 'Awaiting evaluation']) assert.ok(t.includes(w), w);
   assert.ok(!t.includes('Standards – zuletzt') && !t.includes('ES = mit Unterstützung'), 'standards table and learning skills moved to the subjects');
   assert.ok(!/BIS\b|3B/.test(t), 'neutral wording');
   // rubric: the teacher's rating and the child's own rating side by side (Peter 01.11.) - since 05.11. in the details row
-  const zeile = page.locator('details.psec[data-psec="school"] tr.psrow', { hasText: 'Milestone' });
+  const zeile = page.locator('#pEvaluations tr.psrow', { hasText: 'Milestone' });
   const disclosure=zeile.locator('[data-psdet]');assert.equal(await disclosure.getAttribute('aria-expanded'),'false');const before=await disclosure.evaluate(el=>({marker:getComputedStyle(el,'::after').content,background:getComputedStyle(el,'::after').backgroundColor,transform:getComputedStyle(el,'::after').transform}));assert.equal(before.marker,'"›"');assert.equal(before.background,'rgba(0, 0, 0, 0)');
   await disclosure.click();assert.equal(await disclosure.getAttribute('aria-expanded'),'true');assert.notEqual(await disclosure.evaluate(el=>getComputedStyle(el,'::after').transform),before.transform,'table disclosure arrow follows the handler state');
-  const ms = page.locator(`details.psec[data-psec="school"] tr.psdet[data-psdetrow="${await zeile.getAttribute('data-psrow')}"]`);
+  const ms = page.locator(`#pEvaluations tr.psdet[data-psdetrow="${await zeile.getAttribute('data-psrow')}"]`);
   assert.deepEqual(await ms.locator('table.psrub tbody tr', { hasText: 'Sticker combinations' }).locator('td').allInnerTexts(), ['Sticker combinations', 'Consolidating (C)', 'Extending (E)']);
   assert.match(t, /Stand der Daten: 01\.11\.2026 · neueste Evaluation: 27\.10\.2026\. Einstufungen der Lehrkraft/);
   assert.match(await ms.innerText(), /Daraus im automatischen Fokus: Word Problems/);
   // maths: "From school" with the standards of maths and the next steps
-  await page.locator('[data-psubj="maths"]').click();
+  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
   const b = await page.locator('#pSchool').innerText();
   assert.match(b, /Aus der Schule/);
   assert.match(b, /Runden auf Zehner, Hunderter und Tausender\s+Meeting expectations \(M\) 27\.10\.2026\s+vorher: Consolidating \(C\) \(03\.10\.2026\)/);
@@ -85,15 +86,15 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   const round = await page.locator('[data-parent-quest="round"]').innerText();
   assert.match(round, /Evaluation 27\.10\.2026[\s\S]*Meeting expectations \(M\)/);
   // automatic focus = the teacher's next steps (Peter 01.11.): word problems yes, data detective no
-  assert.equal(await page.getAttribute('[data-pfocus="wordprob"]', 'aria-pressed'), 'true');
-  assert.equal(await page.getAttribute('[data-pfocus="detective"]', 'aria-pressed'), 'false');
+  assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true');
+  assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false');
   assert.match(round, /Areas of Development \(Lehrkraft\)/);
   // Me as a Learner: learning skills and learner profile
   await page.locator('#pBack').click();
-  await page.locator('[data-psubj="learner"]').click();
+  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="learner"]').click();
   assert.match(await page.locator('#pSchool').innerText(), /Weitere Einschätzungen[\s\S]*ES = mit Unterstützung/);
   // English
-  await page.locator('#pBack').click(); await page.locator('[data-psubj="maths"]').click();
+  await page.locator('#pBack').click(); if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
   await page.locator('.phdr [data-plang="en"]').click();
   await page.locator('[data-parent-quest="round"] > summary').click();
   assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
@@ -126,9 +127,9 @@ test('another child has no school ratings: overview says so, no starting point',
   await login(page, 'student', 'lia', 'Owl-Cake-Moon-1357');
   await page.locator('#adultBtn').click(); await login(page, 'adult', 'papa', 'langes-passwort');
   await page.waitForSelector('#parentClose');
-  await page.locator('details.psec[data-psec="school"] > summary').click();
-  assert.match(await page.locator('details.psec[data-psec="school"]').innerText(), /Hier erscheinen die übernommenen Evaluations Ihres Kindes\./);
-  await page.locator('[data-psubj="maths"]').click();
+  await toggleEvaluations(page);
+  assert.match(await page.locator('#pEvaluations').innerText(), /Hier erscheinen die übernommenen Evaluations Ihres Kindes\./);
+  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
   assert.equal(await page.locator('.pquest', { hasText: '🏫 Schule' }).count(), 0);
   assert.deepEqual(fehler, []);
   await ctx.close();

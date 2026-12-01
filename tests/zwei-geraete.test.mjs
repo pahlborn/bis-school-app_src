@@ -1,3 +1,4 @@
+import {confirmedSandboxAction} from './sandbox-confirmation.mjs';
 // Aufgabe 3b-2b (S12, Abschluss Stufe 2 = M3): echte App-Instanzen (Testbau in der Node-Sandbox, tests/app-sandbox.mjs)
 // gleichen ueber den simulierten Speicher ab - lokalerSpeicher + abgleich, mit bereiche, zulassung, annahme; die Bruecke
 // zwischen dem Ereignis-Speicher der App und dem Abgleich ist das Modul geraeteabgleich (von Hand ausgeloest).
@@ -117,8 +118,9 @@ test('E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern
   const items = ['round', 'numbers', 'units', 'round', 'numbers', 'units', 'round'];
   items.forEach((it, i) => runde(A.S, it, i % 3 === 0 ? [2] : []));
   items.forEach((it, i) => runde(A2.S, it, i % 2 === 0 ? [5] : []));
-  const thema = ['graphs', 'units', 'numbers'].find((k) => !fokus(B).includes(k));
-  B.S.lauf(() => B.S.holen('toggleFocus')(thema));
+  const thema='graphs';assert.ok(fokus(B).includes(thema),'the full starter set includes the topic');
+  confirmedSandboxAction(B.S,()=>B.S.lauf(()=>B.S.holen('setFocusMode')('manual')));
+  B.S.lauf(()=>{for(const k of Array.from(B.S.holen('focusTopics')()))if(k!==thema)B.S.holen('toggleFocus')(k);});assert.deepEqual(fokus(B),[thema],'the explicit Manual choice contains exactly one topic');
   assert.ok(fokus(B).includes(thema) && B.wert('focusMode') === 'manual', 'Peter sieht seine Wahl sofort');
   for (const G of [A, A2, B]) {
     const r = await G.abgleichen();
@@ -292,7 +294,7 @@ test('E1 mit der echten App: zwei Familien mit gleichen Namen (zweimal kathie, z
   const B2 = await geraet(t, welt, f2, { name: 'Familie 2: Peters Laptop', wer: 'peter', kinder: ['kathie'] });
   const A2 = await geraet(t, welt, f2, { name: 'Familie 2: Kathies iPad', wer: 'kathie', kinder: ['kathie'] });
   runde(A1.S, 'round', [1]); runde(A2.S, 'numbers'); runde(A2.S, 'units', [0, 4]);
-  B1.S.lauf(() => B1.S.holen('toggleFocus')('graphs'));
+  confirmedSandboxAction(B1.S,()=>B1.S.lauf(() => B1.S.holen('toggleFocus')('graphs')));
   for (const G of [A1, A2, B1, B2, A1, A2]) { const r = await G.abgleichen(); assert.deepEqual(r.verworfen, [], G.name); }
   // nichts Gemeinsames: jede Familie sieht genau ihr Kind
   assert.deepEqual(stand(B1), stand(A1)); assert.deepEqual(stand(B2), stand(A2));

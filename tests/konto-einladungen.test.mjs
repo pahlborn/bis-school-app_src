@@ -407,7 +407,7 @@ test('3 Eigene Geraete bleiben bis Abmelden im Erwachsenenbereich; auf dem Kinde
   assert.match(K.im('#loginMeldung').textContent, /Face ID|Passwort/, 'Rueckkehr nur mit Face ID oder Passwort');
   assert.equal(K.erwachsen(), null, 'nicht direkt wieder im Erwachsenenbereich');
   K.tippe('#loginPw', P.pw); K.absenden('#loginGo');
-  await K.warten(() => K.erwachsen(), 'Peter wieder im Elternbereich');
+  await K.warten(() => K.erwachsen(), 'Peter wieder im Elternbereich');await K.wartenAuf('#parentClose');
   // Abmelden: Peters Schluessel weg, Kathie bleibt
   K.klick('#parentClose');
   assert.deepEqual(K.offen(), [kid], 'nur Kathies Schluessel bleibt');

@@ -43,7 +43,7 @@ const versuch = (day) => ({ day, skill: 'round', level: 2, attempt: 1, ok: true,
 test('T8 chapter order, no "how to read", colours in one line', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kind(page); await erwachsen(page, 'papa');
-  assert.deepEqual(await page.$$eval('#aboutBody details.psec', (d) => d.map((x) => x.dataset.psec)), ['concept', 'support', 'school', 'sheets']);
+  assert.deepEqual(await page.$$eval('#aboutBody details.psec', (d) => d.map((x) => x.dataset.psec)), ['concept', 'support']);
   const t = await page.textContent('#aboutBody');
   assert.ok(!t.includes('So lesen Sie diese Seite') && !t.includes('Was bedeuten die Farben?'));
   assert.equal(await page.locator('#aboutBody .pleg-line').count(), 1);

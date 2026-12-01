@@ -305,7 +305,7 @@ function einsetzen(h, konten, schule) {
 }
 function elternbereich(S) {
   return JSON.parse(JSON.stringify(S.lauf(() => {
-    S.holen('state').pview = null; S.holen('renderSheets')();
+    S.holen('state').pview = 'evaluations'; S.holen('renderSheets')();
     const h = S.holen;
     return {
       verlauf: h('schoolHTML')(),
@@ -313,7 +313,7 @@ function elternbereich(S) {
       luecken: JSON.parse(JSON.stringify(h('openGaps')())),
       fokus: h('classTopics')().slice(),
       autoFokus: h('focusTopics')().slice(),
-      kapitel: S.$('#aboutBody').querySelectorAll('details.psec').map((d) => d.dataset.psec),
+      evaluationsView: !!S.$('#aboutBody').querySelector('#pEvaluations'),
     };
   })));   // (eigene Kopie: die Sandbox hat eigene Array-Prototypen)
 }
@@ -341,7 +341,7 @@ test('Testbau: nach der Uebernahme zeigt der Elternbereich dieselben Einstufunge
   assert.ok(heute.luecken.length >= 2, 'schwache Einstufungen sind Luecken: ' + JSON.stringify(heute.luecken.map((g) => g.s)));
   assert.ok(heute.luecken.some((g) => g.s === 'M-N3' && g.st === 'C'), 'M-N3 (zuletzt C) ist eine Luecke');
   assert.ok(heute.fokus.includes('wordprob'), 'naechster Schritt der Schule im Fokus');
-  assert.ok(heute.kapitel.includes('school'));
+  assert.equal(heute.evaluationsView,true,'the actual dedicated evaluation view is available');
   // und genau dasselbe nach der Uebernahme
   assert.deepEqual(nachher, heute, 'Elternbereich gleich');
   assert.notDeepEqual(ohne.fokus, heute.fokus, 'Gegenprobe: ohne Schuldaten ein anderer Fokus');

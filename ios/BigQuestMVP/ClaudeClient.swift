@@ -1,5 +1,7 @@
 import Foundation
 import Security
+import WebKit
+import Combine
 
 enum MVPError: LocalizedError {
     case message(String)
@@ -152,12 +154,20 @@ enum BigQuestBridgePolicy {
               address.user == nil, address.password == nil else { return nil }
         guard let path = URLComponents(url: address, resolvingAgainstBaseURL: false)?.percentEncodedPath else { return nil }
         // The complete app root reuses the device-credential scope of the first full-app probe
-        // (same origin, same stored device access). Exact root paths only, no query/fragment.
-        if address.query == nil, address.fragment == nil, ["/", "/index.html"].contains(path) { return "probe-evaluation-form" }
+        // (same origin, same stored device access). Exact root paths and known parent fragments only; no URL query.
+        if address.query == nil, allowedRootFragment(address.fragment), ["/", "/index.html"].contains(path) { return "probe-evaluation-form" }
         for scope in ["probe-evaluation-form", "probe-evaluation-local"] {
             if ["/" + scope, "/" + scope + "/", "/" + scope + "/index.html"].contains(path) { return scope }
         }
         return nil
+    }
+
+    private static func allowedRootFragment(_ fragment: String?) -> Bool {
+        guard let fragment else { return true }
+        let parts = fragment.components(separatedBy: "?")
+        guard parts.count <= 2, ["eltern", "eltern/steuerung", "eltern/evaluations"].contains(parts[0]) else { return false }
+        if parts.count == 1 { return true }
+        return parts[1].range(of: "^kind=p_[0-9A-HJKMNP-TV-Z]{26}$", options: .regularExpression) != nil
     }
 
     static func scope(active: URL?) -> String? { pageScope(active) }
@@ -278,11 +288,13 @@ enum ClaudeClient {
         var missing: [String]
     }
 
-    static func extractEvaluation(source: String, key: String, catalog: [StandardCatalogEntry]) async throws -> Evaluation {
+    typealias Transport = (URLRequest) async throws -> (Data, URLResponse)
+
+    static func extractEvaluation(source: String, key: String, catalog: [StandardCatalogEntry], transport: Transport? = nil) async throws -> Evaluation {
         guard !source.isEmpty, source.utf8.count <= 48000, !catalog.isEmpty else {
             throw MVPError.message("Bitte den erfassten Evaluationstext prüfen.")
         }
-        let raw = try await respond(source, key: key, schema: evaluationSchema(catalog: catalog), catalog: catalog)
+        let raw = try await respond(source, key: key, schema: evaluationSchema(catalog: catalog), catalog: catalog, transport: transport)
         return try validateEvaluation(raw: raw, source: source, catalog: catalog)
     }
 
@@ -383,7 +395,7 @@ enum ClaudeClient {
             + catalog.map { "- \($0.code): \($0.en) (\($0.subject))" }.joined(separator: "\n")
     }
 
-    private static func respond(_ source: String, key: String, schema: [String: Any], catalog: [StandardCatalogEntry]) async throws -> String {
+    private static func respond(_ source: String, key: String, schema: [String: Any], catalog: [StandardCatalogEntry], transport: Transport?) async throws -> String {
         var request = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -411,12 +423,18 @@ enum ClaudeClient {
         ]
         payload["system"] = ((payload["system"] as? String) ?? "") + catalogPrompt(catalog)
         request.httpBody = try JSONSerialization.data(withJSONObject: payload)
-        let config = URLSessionConfiguration.ephemeral
-        config.timeoutIntervalForRequest = 60
-        config.timeoutIntervalForResource = 90
-        let session = URLSession(configuration: config, delegate: ClaudeNoRedirect(), delegateQueue: nil)
-        defer { session.finishTasksAndInvalidate() }
-        let (body, response) = try await session.data(for: request)
+        let body: Data, response: URLResponse
+        if let transport {
+            // Native test construction supplies a fully blocking synthetic transport. No web payload can select it.
+            (body, response) = try await transport(request)
+        } else {
+            let config = URLSessionConfiguration.ephemeral
+            config.timeoutIntervalForRequest = 60
+            config.timeoutIntervalForResource = 90
+            let session = URLSession(configuration: config, delegate: ClaudeNoRedirect(), delegateQueue: nil)
+            defer { session.finishTasksAndInvalidate() }
+            (body, response) = try await session.data(for: request)
+        }
         guard let http = response as? HTTPURLResponse else {
             throw MVPError.message("Claude hat keine gültige HTTP-Antwort gesendet.")
         }
@@ -528,4 +546,154 @@ enum ToddleRubric {
             && rows.allSatisfy { !$0.rating.isEmpty }
         return Result(rows: rows, complete: complete)
     }
+}
+
+@MainActor
+final class BrowserPage: NSObject, ObservableObject, WKScriptMessageHandlerWithReply {
+    private var busy = false
+    private struct Prepared {
+        let ticket: String, context: String, evaluation: String, source: String
+        let catalog: [StandardCatalogEntry]
+    }
+    private var prepared: Prepared?
+    private var activeContext: String?, activeEvaluation: String?
+    private var generation = 0
+    private var nativeTask: Task<Void, Never>?
+    private let readKey: () throws -> String
+    private let transport: ClaudeClient.Transport?
+    private let loader: @MainActor (WKWebView, URL) -> Void
+    var toddleOpener: (@MainActor () async -> Bool)?
+    private let url: URL
+    private let persistent: Bool
+
+    init(url: URL, persistent: Bool, readKey: @escaping () throws -> String = { try ClaudeKey.read() },
+         transport: ClaudeClient.Transport? = nil,
+         loader: @escaping @MainActor (WKWebView, URL) -> Void = { view, url in view.load(URLRequest(url: url)) }) {
+        self.url = url
+        self.persistent = persistent
+        self.readKey = readKey
+        self.transport = transport
+        self.loader = loader
+        super.init()
+    }
+
+    lazy var view: WKWebView = {
+        let configuration = WKWebViewConfiguration()
+        configuration.websiteDataStore = persistent ? .default() : .nonPersistent()
+        if url.host == "big-quest-test.github.io" {
+            configuration.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "bigQuestEvaluation")
+            configuration.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "bigQuestDeviceConnection")
+            // Native-only view wording for the import button (main frame, this origin only). Display text, never key material.
+            let nativeImport = "Object.defineProperty(window,'bigQuestNativeImport',{value:Object.freeze({evaluationProtocol:'consent.v1',label:Object.freeze({de:'Aus Toddle',en:'From Toddle'})})});"
+            configuration.userContentController.addUserScript(WKUserScript(source: nativeImport, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: .page))
+        }
+        let webView = WKWebView(frame: .zero, configuration: configuration)
+        loader(webView, url)
+        return webView
+    }()
+    var isEvaluationPage: Bool { BigQuestBridgePolicy.scope(active: view.url) != nil }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        guard message.webView === view,
+              let scope = BigQuestBridgePolicy.scope(active: view.url, frame: message.frameInfo.request.url,
+                mainFrame: message.frameInfo.isMainFrame, originProtocol: message.frameInfo.securityOrigin.protocol,
+                originHost: message.frameInfo.securityOrigin.host, originPort: message.frameInfo.securityOrigin.port) else {
+            replyHandler(nil, KeychainText.text("Ungültiger App-Aufruf.", "Invalid app request.")); return
+        }
+        if message.name == "bigQuestDeviceConnection" {
+            guard let body = message.body as? [String: Any], let action = body["action"] as? String else {
+                replyHandler(nil, KeychainText.text("Ungültiger Geräteaufruf.", "Invalid device request.")); return
+            }
+            switch action {
+            case "read":
+                let (status, code) = DeviceAccessKey.read(scope: scope)
+                if status == errSecItemNotFound { replyHandler(["status": "missing"], nil) }
+                else if status == errSecSuccess, let code { replyHandler(["status": "ok", "code": code], nil) }
+                else { replyHandler(["status": "error"], nil) }
+            case "remember", "forget":
+                guard let code = body["code"] as? String, DeviceAccessKey.valid(code) else {
+                    replyHandler(nil, KeychainText.text("Ungültiger Geräteaufruf.", "Invalid device request.")); return
+                }
+                let ok = action == "remember" ? DeviceAccessKey.save(code, scope: scope) : DeviceAccessKey.forget(code, scope: scope)
+                replyHandler(["status": ok ? "ok" : "error"], nil)
+            default:
+                replyHandler(nil, KeychainText.text("Ungültiger Geräteaufruf.", "Invalid device request."))
+            }
+            return
+        }
+        guard message.name == "bigQuestEvaluation", let body = message.body as? [String: Any] else {
+            replyHandler(nil, KeychainText.text("Ungültiger Formularaufruf.", "Invalid form request.")); return
+        }
+        guard let action = body["action"] as? String else {
+            // Legacy {source: raw} requests cannot bypass per-evaluation permission.
+            replyHandler(nil, "Review this evaluation and give permission first."); return
+        }
+        if action == "import" {
+            guard body.count == 1, !busy, let opener = toddleOpener else {
+                replyHandler(nil, KeychainText.text("Ungültiger Formularaufruf.", "Invalid form request.")); return
+            }
+            Task {
+                if await opener() { replyHandler("opened", nil) }
+                else { replyHandler(nil, KeychainText.text("Bitte zuerst ein neues, noch leeres Formular im Bereich Evaluations öffnen.", "Open a new, empty form in Evaluations first.")) }
+            }
+            return
+        }
+        guard let context = body["context"] as? String, let evaluation = body["evaluation"] as? String,
+              (8...200).contains(context.utf8.count), (8...100).contains(evaluation.utf8.count) else {
+            replyHandler(nil, "Invalid evaluation context."); return
+        }
+        if action == "cancel" {
+            guard body.count == 3 else { replyHandler(nil, "Invalid cancellation."); return }
+            if context == activeContext && evaluation == activeEvaluation {
+                generation += 1; nativeTask?.cancel(); nativeTask = nil
+                prepared = nil; activeContext = nil; activeEvaluation = nil; busy = false
+            }
+            replyHandler("cancelled", nil); return
+        }
+        if action == "prepare" {
+            guard body.count == 5, !busy, let source = body["source"] as? String,
+                  !source.isEmpty, source.utf8.count <= 48000, let catalog = StandardCatalog.parse(body["catalog"]) else {
+                replyHandler(nil, "Invalid evaluation review."); return
+            }
+            generation += 1
+            let run = generation, candidate = Prepared(ticket: UUID().uuidString.lowercased(), context: context, evaluation: evaluation, source: source, catalog: catalog)
+            prepared = nil; activeContext = context; activeEvaluation = evaluation
+            nativeTask = Task {
+                guard await self.authorized(candidate), self.generation == run, !Task.isCancelled else {
+                    replyHandler(nil, "Evaluation review is no longer current."); return
+                }
+                self.prepared = candidate
+                replyHandler(["ticket": candidate.ticket], nil)
+            }
+            return
+        }
+        guard action == "send", body.count == 4, !busy, let ticket = body["ticket"] as? String,
+              let candidate = prepared, candidate.ticket == ticket,
+              candidate.context == context, candidate.evaluation == evaluation else {
+            replyHandler(nil, "Review this evaluation and give permission again."); return
+        }
+        prepared = nil // a ticket is consumed exactly once, including provider errors
+        busy = true
+        let run = generation
+        nativeTask = Task {
+            defer { if self.generation == run { self.busy = false; self.activeContext = nil; self.activeEvaluation = nil } }
+            do {
+                guard await self.authorized(candidate), self.generation == run, !Task.isCancelled else { throw MVPError.message("Evaluation cancelled.") }
+                let result = try await ClaudeClient.extractEvaluation(source: candidate.source, key: self.readKey(), catalog: candidate.catalog, transport: self.transport)
+                guard self.generation == run, !Task.isCancelled, await self.authorized(candidate) else { throw MVPError.message("Evaluation cancelled.") }
+                replyHandler(try JSONSerialization.jsonObject(with: JSONEncoder().encode(result)), nil)
+            } catch { replyHandler(nil, error.localizedDescription) }
+        }
+    }
+
+    private func authorized(_ candidate: Prepared) async -> Bool {
+        guard isEvaluationPage else { return false }
+        let result = try? await view.callAsyncJavaScript(
+            "return window.bigQuestEvaluationForm?.authorized(context, evaluation, source) === true",
+            arguments: ["context": candidate.context, "evaluation": candidate.evaluation, "source": candidate.source],
+            in: nil, contentWorld: .page)
+        return result as? Bool == true
+    }
+
 }

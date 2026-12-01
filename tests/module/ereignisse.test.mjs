@@ -24,7 +24,7 @@ const rand0 = bytesOf(seeded(20261102));
 const ev = (type, payload, { at = iso(NOW - HOUR), author = 'p_k1', device = 'd_a1', rand = rand0 } = {}) => newEvent({ type, author, device, payload, at }, { rand });
 const answer = (device, i, ms, rand) => ev('answer', { day: iso(ms).slice(0, 10), skill: 'round', level: 2, attempt: 1, ok: i % 3 !== 0, qid: 'q' + i }, { at: iso(ms), device, rand });
 const name = (value, ms, device, rand = rand0) => ev('profile_set', { field: 'name', value }, { at: iso(ms), device, rand });
-const KONZEPT_TYPEN = ['answer', 'tree_record', 'tree_open', 'reward_seen', 'discovery_bonus', 'round_reward', 'round_done', 'badge', 'review', 'practice_day', 'profile_set', 'rank_seen', 'sheet_created', 'sheet_result', 'sheet_discarded', 'setting_set', 'checklist_set', 'day_flag', 'school_import', 'school_evaluation', 'grant_set', 'grant_revoked', 'grant_opened', 'member_added', 'member_removed', 'device_added', 'device_removed', 'key_rotated', 'snapshot', 'gap_state', 'gap_active', 'list_set', 'advent_open', 'joke_seen', 'content_vote', 'story_read', 'person_set', 'glance_set', 'backup_made', 'anchor_set', 'family_set', 'invite_set'];
+const KONZEPT_TYPEN = ['answer', 'tree_record', 'tree_open', 'reward_seen', 'discovery_bonus', 'round_reward', 'round_done', 'badge', 'review', 'practice_day', 'profile_set', 'rank_seen', 'sheet_created', 'sheet_result', 'sheet_discarded', 'setting_set', 'checklist_set', 'day_flag', 'school_import', 'school_evaluation', 'grant_set', 'grant_revoked', 'grant_opened', 'member_added', 'member_removed', 'device_added', 'device_removed', 'key_rotated', 'snapshot', 'gap_state', 'gap_active', 'list_set', 'topic_requested', 'topic_resolved', 'advent_open', 'joke_seen', 'content_vote', 'story_read', 'person_set', 'glance_set', 'backup_made', 'anchor_set', 'family_set', 'invite_set'];
 const SAMPLE = {
   answer: { day: DAY, skill: 'round', family: null, level: 2, attempt: 1, ok: true, response: '3', qid: 'q|v|o|a', help: false, example: false },
   tree_record:{secure:['numbers'],extending:[],discovered:[],baseline:true,legacy:2,tokens:[]},
@@ -58,6 +58,8 @@ const SAMPLE = {
   gap_state: { standard: 'MA.3.NBT.2', state: 'closed', by: 'app', schoolDay: '2026-10-20', day: DAY, quest: 'round' },
   gap_active: { standard: 'MA.3.NBT.2' },
   list_set: { list: 'unlocked', item: 'fractions', on: true },
+  topic_requested: { quest: 'times', day: DAY },
+  topic_resolved: { quest: 'times', decision: 'notnow' },
   advent_open: { year: 2026, door: 3 },
   joke_seen: { joke: 'gb-tired', forget: ['us-cow'] },
   content_vote: { kind: 'joke', item: 'gb-tired', value: 'down' },
@@ -73,10 +75,10 @@ const gut = ev('answer', SAMPLE.answer);
 const mitGrund = (e, re, wo = '') => { const f = checkEvent(e); assert.ok(f.some((x) => re.test(x)), `${wo}: expected ${re}, got ${JSON.stringify(f)}`); };
 
 /* ---------- US7.1: format ---------- */
-test('US7.1: 42 Typen wie im Konzept 9.1 (23 + 2 fuer Luecken, 3b-0, + 2 fuer Listen und Advent, 3b-1b-2, + 2 fuer Witze und Geschichten, 3b-1b-4, + 3 fuer Person, Blick und Sicherung, 3b-1c, + 3 fuer Anker, Familie und Einladung, Einladungen; Schulevaluation und freiwillige Inhaltsdaumen); je Typ ein gueltiges Ereignis', () => {
+test('US7.1: 44 Typen wie im Konzept 9.1 (23 + 2 fuer Luecken, 3b-0, + 2 fuer Listen und Advent, 3b-1b-2, + 2 fuer Witze und Geschichten, 3b-1b-4, + 3 fuer Person, Blick und Sicherung, 3b-1c, + 3 fuer Anker, Familie und Einladung, Einladungen; Schulevaluation und freiwillige Inhaltsdaumen); je Typ ein gueltiges Ereignis', () => {
   assert.equal(EVENT_VERSION, 1);
   assert.deepEqual(EVENT_TYPES, KONZEPT_TYPEN);
-  assert.equal(EVENT_TYPES.length, 42);
+  assert.equal(EVENT_TYPES.length, 44);
   assert.deepEqual(Object.keys(SAMPLE), EVENT_TYPES);
   for (const type of EVENT_TYPES) {
     const e = ev(type, SAMPLE[type]);
@@ -339,7 +341,9 @@ test('US7.4 Feldschluessel: je "Letzte gilt"-Feld ein Schluessel; Protokoll-Erei
   assert.equal(fieldKey(ev('anchor_set', SAMPLE.anchor_set)), 'anchor_set:family');
   assert.equal(fieldKey(ev('family_set', SAMPLE.family_set)), 'family_set:p_k1');
   assert.equal(fieldKey(ev('invite_set', SAMPLE.invite_set)), 'invite_set:s' + 'a'.repeat(64));
-  for (const t of EVENT_TYPES.filter((x) => !['profile_set', 'setting_set', 'day_flag', 'checklist_set', 'rank_seen', 'gap_state', 'gap_active', 'list_set', 'person_set', 'glance_set', 'backup_made', 'anchor_set', 'family_set', 'invite_set'].includes(x))) assert.equal(fieldKey(ev(t, SAMPLE[t])), null, t);
+  assert.equal(fieldKey(ev('topic_requested', SAMPLE.topic_requested)), 'topic_requested:times');
+  assert.equal(fieldKey(ev('topic_resolved', SAMPLE.topic_resolved)), 'topic_requested:times');
+  for (const t of EVENT_TYPES.filter((x) => !['profile_set', 'setting_set', 'day_flag', 'checklist_set', 'rank_seen', 'gap_state', 'gap_active', 'list_set', 'person_set', 'glance_set', 'backup_made', 'anchor_set', 'family_set', 'invite_set', 'topic_requested', 'topic_resolved'].includes(x))) assert.equal(fieldKey(ev(t, SAMPLE[t])), null, t);
   for (const x of [null, undefined, 5, {}, { type: 'profile_set' }, { type: 'profile_set', payload: {} }, { type: 'toString', payload: {} }, { type: 'constructor', payload: { field: 'name' } }]) assert.equal(fieldKey(x), null);
 });
 

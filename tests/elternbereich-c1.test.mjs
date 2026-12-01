@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 // Paket C1 (Konzept Elternbereich 5.3, 5.4, 5.9): Schule in der Fachansicht. Erfundene Schuldaten, keine echten.
 //  T13: „Aus der Schule“ zeigt nur die Standards des Fachs, jeder Standard steht in genau einem Fach;
 //       Lehrkraft ohne Umfang „Schuldaten“ sieht weder Block noch Schul-Punkt noch Verlauf; Fokus-Etikett passt zu den nächsten Schritten.
@@ -25,7 +26,7 @@ const SCHULE = { version: 1, kinder: { mia: { asOf: tag(-2), tasks: [
 
 let browser, server;
 before(async () => {
-  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: app => app.replace('function schoolHTML(){', 'window.__cgSource=()=>JSON.parse(JSON.stringify(schoolData()));function schoolHTML(){') });
+  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: app => app.replace(/\}\)\(\);\s*<\/script>/, 'window.__cgSource=()=>JSON.parse(JSON.stringify(schoolData()));})();</script>') });
   browser = await browserStarten();
 });
 after(async () => { await browser?.close(); server?.close(); });
@@ -67,7 +68,7 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   assert.ok(!b.includes('Begründen, warum etwas rutscht'), 'science next step not in maths');
   await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   assert.match(await page.locator('[data-parent-quest="wordprob"]').innerText(), /Areas of Development \(Lehrkraft\)/);
-  assert.equal(await page.getAttribute('[data-pfocus="wordprob"]', 'aria-pressed'), 'true', 'focus tag matches the automatic focus');
+  assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true', 'focus tag matches the automatic focus');
   assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation \d\d\.\d\d\.\d{4}[\s\S]*Meeting expectations \(M\)/);
   // learner: learning skills
   await fach(page, 'learner');
@@ -79,11 +80,11 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   await page.locator('.phdr [data-plang="de"]').click();
   // history: only the assignments, the waiting one included; no standards table
   await page.locator('#pBack').click();
-  await page.locator('details.psec[data-psec="school"] > summary').click();
-  const h = await page.locator('details.psec[data-psec="school"]').innerText();
+  await toggleEvaluations(page);
+  const h = await page.locator('#pEvaluations').innerText();
   for (const w of ['Evaluations', 'Rounding check B', 'Forces lab', 'Awaiting evaluation', 'Persuasive letter']) assert.ok(h.includes(w), w);
   // since 05.11. one table of the assignments (and rubrics in the details), still no standards table
-  assert.equal(await page.locator('details.psec[data-psec="school"] table:not(.pstab):not(.psrub)').count(), 0, 'no standards table in the history');
+  assert.equal(await page.locator('#pEvaluations table:not(.pstab):not(.psrub)').count(), 0, 'no standards table in the history');
   assert.ok(!h.includes('Standards – zuletzt'));
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -107,7 +108,7 @@ test('T13 teacher: with "learning" only no school data anywhere; with "school da
   await anmelden(page, 'adult', 'frau', 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#parentClose');
   assert.ok(await page.locator('.pschooldot').count(), 'school data: dot');
-  assert.equal(await page.locator('details.psec[data-psec="school"]').count(), 1, 'school data: history');
+  await toggleEvaluations(page);assert.equal(await page.locator('#pEvaluations .pstab').count(),1,'school grant: actual evaluations route contains history');await toggleEvaluations(page);
   await fach(page, 'maths');
   assert.equal(await page.locator('#pSchool').count(), 1, 'school data: block');
   assert.deepEqual(fehler, []);
@@ -138,13 +139,13 @@ test('C/G original school terms in both parent languages preserve source data', 
     assert.equal(await nextText.locator('b, script').count(), 0, `${lang}: teacher markup stays literal text`);
     assert.doesNotMatch(school, /Lücke|\b[Gg]aps?\b/);
     await page.locator('#pBack').click();
-    await page.locator('details.psec[data-psec="school"] > summary').click();
-    assert.match(await page.locator('[data-psec="school"]').innerText(), /Evaluations[\s\S]*Awaiting evaluation/);
+    await toggleEvaluations(page);
+    assert.match(await page.locator('#pEvaluations').innerText(), /Evaluations[\s\S]*Awaiting evaluation/);
     await page.locator('[data-psdet]').first().click();
     assert.match(await page.locator('.psdet').first().innerText(), /Strengths[\s\S]*Areas of Development/);
     assert.deepEqual(await page.evaluate(() => window.__cgSource()), source, `${lang}: original source records unchanged`);
     assert.deepEqual(await snapshot(), before, `${lang}: school data and revisions unchanged`);
-    await page.locator('details.psec[data-psec="school"] > summary').click();
+    await toggleEvaluations(page);
   }
   assert.deepEqual(fehler, []);
   await ctx.close();

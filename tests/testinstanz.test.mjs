@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 import { MODUL_JSON } from '../werkzeug/module.mjs';
 // Stufe 3c, Werkzeug-Teil: Bauart "Testinstanz" (werkzeug/testinstanz.mjs, testinstanzBauen in werkzeug/bauen.mjs).
 // Testbau ohne Schuldaten, ohne konten.json, ohne Familienpasswort; Speicher unter bqt_, Token unter bqt_gh. Der Suchlauf
@@ -173,7 +174,7 @@ test('Gegenproben Umwandlung: geaenderte Stellen in index.html und Namensgleichh
   const withSVG=testinstanzUmwandeln(testbau.replace('<body>', '<body>'+svg+embedded), ERSATZ);
   assert.ok(withSVG.includes(svg),'body SVG title remains untouched');
   assert.ok(withSVG.includes(embedded),'embedded document head/title strings after body remain untouched');
-  assert.match(withSVG, /<head>[\s\S]*?<title>Grade 3 – Big Quest \(Test\)<\/title>[\s\S]*?<\/head>/,'exact document title still receives the test suffix');
+  assert.match(withSVG, /<head>[\s\S]*?<title>Big Quest \(Test\)<\/title>[\s\S]*?<\/head>/,'exact document title still receives the test suffix');
   assert.throws(() => testinstanzUmwandeln(testbau.replace('<meta name="apple-mobile-web-app-title"', '<meta name="x"'), ERSATZ), /apple-mobile-web-app-title 0x/);
   assert.throws(() => testinstanzUmwandeln(testbau.replace("localStorage.getItem('bq_schluessel')", "localStorage.getItem('bq_key')"), ERSATZ), /publishedVersion \(mit Schluessel\) 0x/);
   assert.throws(() => testinstanzUmwandeln(testbau.replace(SPEICHER_MARKE, 'null'), ERSATZ), /Marke \/\*BQ_SPEICHER\*\/null 0x statt 1x/);
@@ -353,7 +354,7 @@ async function testBrowserBeenden(browser, ctx, server) {
 test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal eingeben, Kind meldet sich ueber das Test-Repo an, ein Fach oeffnet sich, nur bqt_-Eintraege gelesen und geschrieben', async (t) => {
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-test-kandidat');
   const candidate = await testinstanzBauen({ ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 161, 2, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 162, 0, 'beta']);
   assert.equal(candidate.pruefungen.length, 18);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate test build passes every existing search check');
   const server = http.createServer((req, res) => {
@@ -470,7 +471,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
     assert.deepEqual(imported.map(e => e.type), ['school_import'], 'only the requested school import was added');
     assert.deepEqual(imported[0].payload.data, example.kinder.kathie, 'the complete imported school source stays unchanged');
     await elternSeite(page, 'home');
-    await page.locator('[data-psec="school"] > summary').waitFor();
+    await page.locator('#pPractice').waitFor();
     assert.equal(await page.locator('.pbackup-note').count(), 1, 'candidate test parent sees the backup tip after practice');
     const records = () => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)])));
     const before = await records();
@@ -478,8 +479,8 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       await page.locator(`.phdr [data-plang="${lang}"]`).click();
       assert.match(await page.locator('.pbackup-note').innerText(), lang === 'de' ? /Tipp: Sichern Sie .+s Lernstand – so bleiben alle Erfolge erhalten\./ : /Tip: Back up .+’s learning progress to keep every achievement\./);
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), lang === 'de' ? 'Jetzt sichern' : 'Back up now');
-      await page.locator('[data-psec="school"] > summary').click();
-      const school = page.locator('[data-psec="school"]');
+      await toggleEvaluations(page);
+      const school = page.locator('#pEvaluations');
       assert.match(await school.innerText(), /Evaluations[\s\S]*(Consolidating \(C\)|Requires support \(RS\))/);
       const sourceRow = school.locator('.psrow').filter({ hasText: example.kinder.kathie.tasks[0].title });
       const sourceIndex = await sourceRow.getAttribute('data-psrow');
@@ -492,7 +493,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.ok(detail.includes(example.kinder.kathie.tasks[0].good[lang]), 'candidate test teacher text stays verbatim');
       assert.equal(verboteneTreffer(await page.locator('body').innerText(), woerterLesen(lies(QUELLEN.woerter))).length, 0, 'built test surface contains no prohibited terms');
       assert.deepEqual(await records(), before, 'candidate test reading leaves every stored event unchanged');
-      await page.locator('[data-psec="school"] > summary').click();
+      await toggleEvaluations(page);
       const subjects = await page.locator('[data-psubj]').evaluateAll(buttons => buttons.map(button => button.dataset.psubj));
       for (const subject of subjects) {
         await page.locator(`[data-psubj="${subject}"]`).click();
@@ -509,7 +510,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.deepEqual(await records(), before, 'test help navigation preserves every stored child event');
     }
     assert.deepEqual(fehler, []);
-    t.diagnostic('C/G candidate test: 0.161.2-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+    t.diagnostic('C/G candidate test: 0.162.0-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
   } finally { await testBrowserBeenden(browser, ctx, server); }
 });
 

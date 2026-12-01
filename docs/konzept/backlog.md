@@ -212,3 +212,17 @@ Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel �
 - BQ-1001 Datenaktualisierung: bei einem Fehlschlag automatisch bis zu dreimal bei den nächsten Starts erneut versuchen, erst danach die Leiste zeigen (Peter 29.11.: „kommt in den Backlog für v2“).
 - **Britisches Englisch (Peter 30.11., Textleitlinie Regel 10):** kurze Liste der Abweichungen vom amerikanischen Englisch (z. B. color → colour, favorite → favourite; im Britischen „practice“ Hauptwort, „practise“ Verb), automatisch nach Region des Geräts, kein zweiter Schalter. Voraussetzung: Texte im Code sauber getrennt (Paket 6). Umstellung der heutigen britischen Schreibweisen im Code auf amerikanisch (practise, colour, favourite, metre …) in Paket 5; Begriffe der Schule (z. B. „Maths“) bleiben.
 - **Kalender-Erinnerung neu (Peter 29.11.):** bis dahin bleibt die heutige Kalenderdatei (nur F-005 beheben). Neuentwurf mit Apple zuerst: Kinder nutzen iPad, iPhone, Watch; die Erinnerung muss auf dem Gerät des Kindes ankommen (gemeinsamer Familienkalender der Apple-Familienfreigabe oder Kalenderdatei auf dem Gerät des Kindes in Safari öffnen). „Von Hand eintragen“ (Angaben zum Abschreiben) als Weg, der immer funktioniert; Google-Link nur als Zusatz für Eltern. Vorher auf echten Geräten prüfen: Kalenderdatei aus der App vom Home-Bildschirm und aus der Playgrounds-Hülle (Herunterladen dort laut WebKit-Fehlermeldungen unzuverlässig). Fertige Bausteine geprüft: „Add to Calendar Button“ eingeschränkte Lizenz, „calendar-link“ (MIT) ohne Mehrwert.
+
+## Funktionsabgleich Paket 3, Schritt 2 · Quellkandidat 0.162.0-beta
+
+Umsetzung A–E im eigenen PR; unabhängige Abnahme, finale vollständige Tests und Merge bleiben getrennte Nachweise. Keine Veröffentlichung und kein Schritt-3-/Paket-4-/Paket-5-/V2-Umfang.
+
+- [x] Eigene Steuerungs-/Evaluationsrouten und Kopfzeile; doppelte Übersichtskapitel und Fach-Schalter umgezogen, vorhandene Lernverlaufsinformationen lesbar erhalten.
+- [x] Rückfrage in beiden Fokus-Richtungen; RS→C-/Startpaket-Fallback ohne feste `FOCUS`-Liste; aktive/wartende/abgeschlossene/pausierte Learning goals mit bisherigen Aktionen und Verlauf.
+- [x] Datengestützte Quest-/Studiofähigkeiten, tatsächlicher Grade-3-Bestand, App-Reihenfolge, gemischte Sammelschalter, nur freigegebene manuelle Fokuswahl; Me as a Learner/Events immer frei.
+- [x] Evaluations mit vier Schritten, Reading/Fachreihenfolge, Zeitraum/C/RS, Originalzitaten, Wirkung, Vorschau/Bestätigung, Korrektur und Rücknahmeverlauf.
+- [x] Familienweite lokale Namensersetzung, editierbare Claude-/USA-Erlaubnis je Evaluation, fehlende Profile sperren Versand, native Einmaltickets und Legacy-Abweisung; manuelle Eingabe ohne Claude.
+- [x] Synchronisierte Kindmeldung mit Asked/Bestätigung und Elternauflösung an drei Stellen; Anfrage allein schaltet nie frei.
+- [x] Kind-Titel/Motto/Begrüßung, Grade bei My profile, schmale Folgeseiten, 🆕 New! bei Fragen.
+- [x] Tatsächliche Eltern-Ladesperre mit Kinderzähler, zentraler 15-s-Schwelle, Warte-/Fehler-/Retry-Zustand, BQ-3001-Hilfe und Schutz vor späten Sitzungsantworten.
+Finale vollständige CI und unabhängige A–E-Abnahme am unveränderlichen Lieferkopf sind Voraussetzung für den Merge; konkrete Nachweise und Ergebnis stehen in [PR #344](https://github.com/pahlborn/bis-school-app_src/pull/344).

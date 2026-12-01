@@ -72,8 +72,8 @@ test('generated questions of every quest (50 builds each, incl. archived) contai
 
 test('title and home screen are neutral; own motto fully visible on a 320 px phone', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
-  assert.equal(await page.title(), 'Grade 3 – Big Quest');
-  assert.equal(await page.textContent('#home h1'), 'Grade 3 – Big Quest');
+  assert.equal(await page.title(), 'Big Quest');
+  assert.equal(await page.textContent('#home h1'), 'Big Quest');
   assert.equal(await page.locator('#home .hero .eyebrow').count(), 0);
   const sichtbarerText = (p) => p.$eval('#home .hero .motto', e => [...e.childNodes].filter(n => n.id !== 'themeIcon').map(n => n.textContent).join(''));
   assert.equal((await sichtbarerText(page)).trim(), 'Be curious. Be brave. Keep growing.');

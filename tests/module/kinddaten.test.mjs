@@ -101,10 +101,10 @@ async function welt(W, { mitAnna = true } = {}) {
     ['round_done', { day: HEUTE, skill: 'numbers', stars: 3, count: 5 }], ['badge', { day: HEUTE, badge: 'first-steps' }], ['review', { day: HEUTE, qid: 'q0', box: 0 }],
     ['practice_day', { day: HEUTE }], ['rank_seen', { rank: 'Investigator' }], ['sheet_created', { sheet: 's1', day: HEUTE, no: 1, writing: 'en', items: [] }],
     ['checklist_set', { studio: 'reading', index: 0, value: true }], ['day_flag', { flag: 'greetDay', day: HEUTE }], ['day_flag', { flag: 'mysteryDone', day: HEUTE }], ['day_flag', { flag: 'bdayParty', day: HEUTE }],
-    ['advent_open', { year: 2026, door: 1 }], ['joke_seen', { joke: 'j1' }], ['story_read', { story: 's1' }]]) K.schreibt(kk, t, p);
+    ['topic_requested',{quest:'times',day:HEUTE}], ['advent_open', { year: 2026, door: 1 }], ['joke_seen', { joke: 'j1' }], ['story_read', { story: 's1' }]]) K.schreibt(kk, t, p);
   // Eltern: Nachname, Geburtstag, Einstellungen, Schule, Luecken, Freigabe, Sicherung
   for (const [t, p] of [['profile_set', { field: 'lastName', value: 'Beispiel' }], ['profile_set', { field: 'birthday', value: '2017-05-14' }],
-    ['setting_set', { setting: 'focusMode', value: 'manual' }], ['setting_set', { setting: 'storyCap', value: 2 }], ['list_set', { list: 'focusManual', item: 'numbers', on: true }], ['list_set', { list: 'unlocked', item: 'space', on: true }],
+    ['list_set',{list:'locked',item:'round',on:true}], ['setting_set', { setting: 'focusMode', value: 'manual' }], ['setting_set', { setting: 'storyCap', value: 2 }], ['list_set', { list: 'focusManual', item: 'numbers', on: true }], ['list_set', { list: 'unlocked', item: 'space', on: true }],
     ['school_import', { asOf: '2026-11-01', source: 'test', data: { 'MA.3.1': [{ day: '2026-10-20', level: 'Meeting expectations' }], 'EN.3.2': [{ day: '2026-10-22', level: 'Consolidating' }] } }],
     ['gap_state', { standard: 'EN.3.2', state: 'hold', by: 'parents', schoolDay: '2026-10-22', day: HEUTE }], ['gap_active', { standard: 'EN.3.2' }],
     ['grant_set', { grant: 'g1', grantee: 'p_LEHRKRAFT1', scope: ['learning', 'school'], from: HEUTE, until: '2026-11-30', text: 'Einwilligung' }],
@@ -153,7 +153,7 @@ jedeWelt('Export: jede Speicherstelle aus 7.2 kommt vor, mit Wert oder Grund; JS
   assert.ok(w.attempts.length === 3 && w.total >= 3 && w.badges['first-steps'] && w.rankSeen === 'Investigator' && w.sheetNo === 1, 'Lernstand');
   assert.ok(w.best_ && Object.keys(w.best_).length && w.chk_ && w.advent && w.ev && w.due && w.tried, 'Praefix-Stellen und abgeleitete Werte');
   assert.deepEqual([w.focusMode, w.focusManual, w.unlocked, w.storyCap, w.greetDay, w.mysteryDone, w.bdayParty, w.storyRead, w.jokeSeen], ['manual', ['numbers'], ['space'], 2, HEUTE, HEUTE, HEUTE, ['s1'], ['j1']]);
-  assert.equal(w.gaps.active, 'EN.3.2');
+  assert.equal(w.gaps.active, 'EN.3.2');assert.deepEqual(w.locked,['round']);assert.equal(w.topicRequests.times.day,HEUTE);assert.ok(w.events.some(e=>e.type==='topic_requested'&&e.payload.quest==='times'));assert.ok(w.events.some(e=>e.type==='list_set'&&e.payload.list==='locked'));assert.ok(x.html.includes('topicRequests')&&x.html.includes('times')&&x.html.includes('locked'),'readable export contains both actual values');
   assert.deepEqual(w.grants.map((g) => [g.id || g.grant, g.grantee]).map((g) => g[1]), ['p_LEHRKRAFT1']);
   assert.ok(w.grantlog.length >= 1 && w.lastBackup === HEUTE, 'Freigaben mit Protokoll, Sicherung');
   assert.ok(w.events.length >= 30 && w.events.every((e) => e.id && e.type), 'alle Ereignisse');

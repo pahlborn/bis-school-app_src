@@ -17,6 +17,17 @@ import { TEST_PW } from './hilfen.mjs';
 const questions = JSON.parse(await fs.readFile(new URL('./fixtures/advent-questions.json', import.meta.url)));
 const provenance = JSON.parse(await fs.readFile(new URL('../docs/lizenzen/advent-grafiken.json', import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+// Only the approved title and one exact Step-2 block normalize to the original calendar baseline.
+function originalNonAdventStyles(source){
+  const blocks=[...source.matchAll(/\n\/\* Paket 3 step 2, scoped parent\/Coming up layout\. \*\/[\s\S]*?(?=\/\* about page \*\/)/g)];
+  assert.equal(blocks.length,1,'one bounded approved Step-2 style block');
+  assert.equal(sha(blocks[0][0]),'ee612658fd2a5f40c07eaf5cb39f4b7754cab854c47be03ebaa6edac98efbce1','exact approved Step-2 CSS, no arbitrary exemption');
+  assert.equal(source.split('<title>Big Quest</title>').length,2,'one exact approved title');
+  const normalized=source.replace(blocks[0][0],'').replace('<title>Big Quest</title>','<title>Grade 3 – Big Quest</title>');
+  const after=normalized.indexOf('.bday{',normalized.indexOf('/* Christmas gifts:'));
+  return normalized.slice(0,normalized.indexOf('/* Christmas gifts:'))+normalized.slice(after,normalized.indexOf('</style>',after));
+}
+const protectNonAdventStyles=source=>assert.equal(sha(originalNonAdventStyles(source)),'48d7bcbf93e1b28eedc7e7daaacdceff86a7707691ecfc0d06291a3b7621da25','original styles outside Advent unchanged except the exact approved Step-2 title/CSS');
 let browser, server;
 before(async () => { server = await appServer(); browser = await browserStarten(); });
 after(async () => { await browser?.close(); server?.close(); });
@@ -35,9 +46,7 @@ test('original question objects and approved artwork retain their exact provenan
   const source = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
   const chunk = source.slice(source.indexOf('const MYSTERY=['), source.indexOf('const dayNo ='));
   assert.equal(sha(chunk), 'f4c53d81fe94dc7dc232662a63eb41939d42183c32c5db96c21039c708a0b7da', 'question objects unchanged from a2caa486');
-  const after = source.indexOf('.bday{', source.indexOf('/* Christmas gifts:'));
-  const outsideAdventStyles = source.slice(0, source.indexOf('/* Christmas gifts:')) + source.slice(after, source.indexOf('</style>', after));
-  assert.equal(sha(outsideAdventStyles), '48d7bcbf93e1b28eedc7e7daaacdceff86a7707691ecfc0d06291a3b7621da25', 'all styles outside Advent unchanged from a2caa486');
+  protectNonAdventStyles(source);
   assert.equal(ADVENT_PICTURES.length, 24);
   assert.deepEqual(ADVENT_PICTURES, provenance.doors);
   assert.equal(Object.keys(ADVENT_ART).length, 18, 'only 17 used SVGs and the original PNG');
@@ -47,6 +56,13 @@ test('original question objects and approved artwork retain their exact provenan
   }
   assert.equal(ADVENT_PICTURES[5], 'custom-nicholas');
   assert.equal(ADVENT_ART['custom-nicholas'].src.startsWith('data:image/png;base64,'), true);
+});
+
+test('Step-2 style/title allowance is exact and rejects changes to the block or any original neighbor',async()=>{
+ const source=await fs.readFile(new URL('../index.html',import.meta.url),'utf8');protectNonAdventStyles(source);
+ for(const [a,b]of [['/* Paket 3 step 2, scoped parent/Coming up layout. */','/* Paket 3 step 2, scoped parent/Coming up layout. */\nbody{color:red}'],['<title>Big Quest</title>','<title>Other title</title>'],['/* about page */','/* about page */\nbody{color:red}'],['.bday{','.bday{color:red;']]){
+  assert.equal(source.split(a).length,2,'one real source mutation target');assert.throws(()=>protectNonAdventStyles(source.replace(a,b)),assert.AssertionError,'rejects changed approved block, title or original neighboring style');
+ }
 });
 
 test('privacy guard accepts only complete immutable originals and retains every adjacent text', () => {

@@ -35,9 +35,9 @@ test('T6/T7 part 2: short, gaps explained honestly, exact thresholds folded away
   await page.waitForSelector('#parentClose');
   const S = {
     de: { helfen: 'Helfen wie die Schule', ein: 'Wie Big Quest einstuft', kern: 'keinen zweiten Weg', luecken: 'Learning goals erreichen', genau: 'Genaue Schwellen', quellen: 'Quellen',
-      ehrlich: 'Meeting expectations (M) beschreibt die Antworten in Big Quest. Wer geantwortet hat und mit welchen Hilfsmitteln, weiß Big Quest nicht', knoepfe: ['Jetzt angehen', 'Als geschlossen markieren', 'Weiter üben'] },
+      ehrlich: 'Meeting expectations (M) beschreibt die Antworten in Big Quest. Wer geantwortet hat und mit welchen Hilfsmitteln, weiß Big Quest nicht', knoepfe: ['Dieses zuerst üben', 'Nicht mehr extra üben', 'Wieder extra üben'] },
     en: { helfen: 'Helping the way school does', ein: 'How Big Quest judges', kern: 'don’t add a second method', luecken: 'Reaching learning goals', genau: 'Exact thresholds', quellen: 'Sources',
-      ehrlich: 'Meeting expectations (M) describes the answers in Big Quest. Big Quest does not know who answered', knoepfe: ['Work on it now', 'Mark as closed', 'Keep practicing'] }
+      ehrlich: 'Meeting expectations (M) describes the answers in Big Quest. Big Quest does not know who answered', knoepfe: ['Practice this first', 'Stop extra practice', 'Resume extra practice'] }
   };
   for (const lang of ['de', 'en']) {
     const L = S[lang];

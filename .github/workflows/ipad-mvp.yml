@@ -6,6 +6,9 @@ on:
     paths:
       - 'ios/**'
       - 'tests/ios-keychain-diagnostics.swift'
+      - 'tests/ios-evaluation-consent.swift'
+      - 'tests/native-consent-proof.mjs'
+      - 'src/module/evaluation-consent.mjs'
       - '.github/workflows/ipad-mvp.yml'
 
 permissions:
@@ -31,3 +34,20 @@ jobs:
         run: |
           swiftc -parse-as-library ios/BigQuestMVP/ClaudeClient.swift tests/ios-keychain-diagnostics.swift -o /tmp/bq-keychain-diagnostics
           /tmp/bq-keychain-diagnostics
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Real WK consent path with a fully blocked synthetic HTTP transport
+        run: |
+          node tests/native-consent-proof.mjs /tmp/bq-native-consent.html
+          swiftc -parse-as-library ios/BigQuestMVP/ClaudeClient.swift tests/ios-evaluation-consent.swift -o /tmp/bq-native-consent
+          python3 -c 'import subprocess; subprocess.run(["/tmp/bq-native-consent", "/tmp/bq-native-consent.html", "/tmp/bq-native-consent.json"], check=True, timeout=90)'
+      - name: Upload synthetic native proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-consent-proof-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            /tmp/bq-native-consent.json
+            /tmp/bq-native-consent.html
+          retention-days: 7

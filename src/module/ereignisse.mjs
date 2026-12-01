@@ -120,8 +120,10 @@ const EV_SPEC = {
   gap_state: ['standard:str state:enum(closed|hold|open) by:enum(app|parents) schoolDay:day day:day', 'quest:str'],
   gap_active: ['standard:nstr', ''],
   // lists the app stores whole, synced per entry (task 3b-1b-2): one entry on or off ("last wins" per list and entry)
-  list_set: ['list:enum(unlocked|focusManual) item:str on:bool', ''],
+  list_set: ['list:enum(unlocked|focusManual|locked) item:str on:bool', ''],
   // Advent calendar: a door is opened (only opening, never closing; index.html openDoor, key advent<year>)
+  topic_requested: ['quest:str day:day', ''],
+  topic_resolved: ['quest:str decision:enum(enable|notnow)', ''],
   advent_open: ['year:pos door:pos', ''],
   // jokes shown and stories read (task 3b-1b-4; before only on the device). A joke goes to the end; forget = the ids the
   // app drops when every joke of the moment was shown and the round starts again (witze.mjs jokeNext)
@@ -216,6 +218,7 @@ export function checkEvent(e) {
       if (base === revision || ((withdrawn || resolves) && !base)) err.push('payload.base: invalid revision base');
       if (Array.isArray(resolves) && (resolves.includes(revision) || resolves.includes(base))) err.push('payload.resolves: invalid conflict revisions');
     }
+    if(['topic_requested','topic_resolved'].includes(e.type)&&(!/^[a-z][a-z0-9_]{0,40}$/.test(e.payload.quest||'')||['__proto__','constructor','prototype'].includes(e.payload.quest)))err.push('payload.quest: invalid quest key');
     if(e.type==='tree_record'&&(e.payload.legacy>6||e.payload.baseline&&e.payload.tokens?.length||!e.payload.baseline&&e.payload.legacy!==0))err.push('payload: invalid tree migration');
     if(e.type==='round_reward'&&(e.payload.correct>e.payload.count||e.payload.stars>e.payload.correct))err.push('payload: invalid reward counts');
     for (const k of Object.keys(e.payload)) if (!evOwn(req, k) && !evOwn(opt, k)) err.push(`payload.${k}: unknown field`);
@@ -271,12 +274,12 @@ export function mergeLog(logs, now) {
 
 /* ---------- "last wins" fields ----------
    type -> payload fields that name the field. Everything else is a protocol event (not listed here). */
-const EV_LAST_WINS = { profile_set: ['field'], setting_set: ['setting'], day_flag: ['flag'], checklist_set: ['studio', 'index'], rank_seen: [], gap_state: ['standard'], gap_active: [], list_set: ['list', 'item'], person_set: ['field'], glance_set: ['child'], backup_made: [], anchor_set: ['kind'], family_set: ['person'], invite_set: ['invite'] };
+const EV_LAST_WINS = { profile_set: ['field'], setting_set: ['setting'], day_flag: ['flag'], checklist_set: ['studio', 'index'], rank_seen: [], gap_state: ['standard'], gap_active: [], list_set: ['list', 'item'], topic_requested: ['quest'], topic_resolved: ['quest'], person_set: ['field'], glance_set: ['child'], backup_made: [], anchor_set: ['kind'], family_set: ['person'], invite_set: ['invite'] };
 /* key of the field an event sets, e.g. "profile_set:name"; null for protocol events */
 export function fieldKey(e) {
   if (!evObj(e) || !evObj(e.payload) || !evOwn(EV_LAST_WINS, e.type)) return null;
   const parts = EV_LAST_WINS[e.type].map((f) => e.payload[f]);
-  return parts.some((p) => p === undefined || p === null) ? null : [e.type, ...parts].join(':');
+  return parts.some((p) => p === undefined || p === null) ? null : [e.type==='topic_resolved'?'topic_requested':e.type, ...parts].join(':');
 }
 /* per field the winning event: youngest effective time; tie -> larger device ID; then larger event id.
    Every device decides the same, whatever order it got the events in. Returns { fieldKey: event }. */

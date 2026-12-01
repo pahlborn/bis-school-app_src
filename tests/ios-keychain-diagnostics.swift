@@ -153,6 +153,12 @@ import Security
         precondition(BigQuestBridgePolicy.scope(active: URL(string: root)) == scope)
         precondition(policy(root, root) == scope && policy(root, root, port: 443) == scope)
         precondition(policy(host + "/index.html", host + "/index.html") == scope)
+        for route in ["#eltern", "#eltern/steuerung", "#eltern/evaluations", "#eltern/evaluations?kind=p_00000000000000000000000001"] {
+            precondition(policy(root + route, root + route) == scope, "Only explicit parent routes are supported")
+        }
+        for route in ["#eltern/other", "#eltern/evaluations?kind=foreign", "#eltern/evaluations?kind=p_00000000000000000000000001&next=1"] {
+            precondition(policy(root + route, root + route) == nil, "Unknown routes/parameters remain blocked")
+        }
         precondition(policy(host + "/probe-evaluation-form/", host + "/probe-evaluation-form/") == scope, "accepted probe stays")
         precondition(policy(root, root, main: false) == nil && policy(root, root, proto: "http") == nil)
         precondition(policy(root, root, originHost: "example.invalid") == nil && policy(root, root, port: 8443) == nil)

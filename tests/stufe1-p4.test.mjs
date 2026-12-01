@@ -75,7 +75,8 @@ async function sicht(page) {
     uebersicht: await n('.psubject'), schule: await n('details.psec[data-psec="school"]'), einstellungen: false,
     sicherung: false, freigaben: false, konten: await n('details.psec[data-psec="administration"] details[data-admin="accounts"]'), fokus: false, schulzeile: false
   };
-  if (r.uebersicht) { await page.locator('[data-psubj="maths"]').click(); const t = await page.textContent('#aboutBody'); r.fokus = await n('[data-pfocus]'); r.schulzeile = await n('.passessment [data-pevaluation]'); if(r.schulzeile){await page.locator('.pquest').filter({has:page.locator('[data-pevaluation]')}).first().locator(':scope > summary').click();}if(r.schulzeile) assert.match(await page.locator('.passessment [data-pevaluation]').first().innerText(), /Evaluation \d/); r.profil = r.profil || PROFIL(t); await page.locator('#pBack').click(); }
+  await page.locator('#pPractice').click();r.schule=await n('[data-practice-link]');r.fokus=await n('#pManualFocus [data-focus-quest]:not([disabled])');await page.locator('#pOverview').click();
+  if (r.uebersicht) { await page.locator('[data-psubj="maths"]').click(); const t = await page.textContent('#aboutBody'); r.schulzeile = await n('.passessment [data-pevaluation]'); if(r.schulzeile){await page.locator('.pquest').filter({has:page.locator('[data-pevaluation]')}).first().locator(':scope > summary').click();}if(r.schulzeile) assert.match(await page.locator('.passessment [data-pevaluation]').first().innerText(), /Evaluation \d/); r.profil = r.profil || PROFIL(t); await page.locator('#pBack').click(); }
   // ⚙ settings (B1): the child's settings (with the profile), backup and grants
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
   r.profil = r.profil || PROFIL(await page.textContent('#aboutBody'));
@@ -168,7 +169,7 @@ test('Freigabe mit echten Klicks: Einwilligungstext, nur Lehrkraft/Admin, Ersetz
   await page.waitForFunction(() => document.querySelectorAll('.pgrants li').length === 2);
   assert.equal(await page.locator('[data-grantrevoke]').count(), 1, 'only one active grant per person');
   await erwachsen(page, 'frau');
-  assert.equal(await page.locator('details.psec[data-psec="school"]').count(), 1);
+  await page.locator('#pPractice').click();assert.equal(await page.locator('[data-practice-link]').count(),1);await page.locator('#pOverview').click();
   // the parent ends it: immediately nothing
   await erwachsen(page, 'papa');
   await kapitel(page, 'grants');
