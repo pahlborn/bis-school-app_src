@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modern,expand,register} from './paket3-schritt2-hilfen.mjs';
 import {elternSeite} from './app-hilfen.mjs';
+import {START_PACKAGE} from './startpaket-fixture.mjs';
 import {anmEinladungslink} from '../src/module/anmeldung.mjs';
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const events=page=>page.evaluate(()=>Object.keys(localStorage).filter(k=>/^bq2_p_[^_]+__events$/.test(k)).flatMap(k=>JSON.parse(localStorage.getItem(k)||'[]')));
@@ -83,4 +84,23 @@ test('E: actual post-login malformed child cache produces BQ-3001 and recovers w
  assert.equal(await page.evaluate(()=>window.__step2.loading().state.code),'BQ-3001');assert.equal(await page.evaluate(()=>window.__step2.notice().code),'BQ-3001');assert.match(await page.locator('[data-parent-load-notice]').innerText(),/BQ-3001/);
  await page.locator('[data-parent-load-help]').click();await page.waitForSelector('[data-issue="BQ-3001"][open]');assert.match(await page.locator('[data-issue="BQ-3001"]').innerText(),/Messages|storage|Speicher/);
  await page.evaluate(value=>localStorage.setItem('bq_abgleich',value),original);await page.locator('[data-parent-load-retry]').click();await page.waitForSelector('[data-parent-load-notice]',{state:'detached'});assert.equal(await page.evaluate(()=>window.__step2.loading().state.state),'ready');assert.deepEqual(f.errors,[]);
+});
+
+
+test('A: reselected Manual focus stays in app display order while stored insertion order and Automatic priority stay intact',async t=>{
+ const f=await modern(t),{page}=f;await practice(page);
+ const names=await page.evaluate(()=>Object.fromEntries(window.__step2.practiceData().flatMap(s=>s.items).map(i=>[i.id,i.name])));
+ const visible=()=>page.locator('.pfmode > .pv-row > div > b').allTextContents();
+ assert.deepEqual(await page.evaluate(()=>window.__step2.focusTopics()),START_PACKAGE);
+ await expand(page,'#pManualFocus');await expand(page,'#pManualFocus .ppractice-subject:has([data-focus-quest="graphs"])');
+ await confirmClick(page,'[data-focus-quest="graphs"]',true);assert.equal(await page.locator('[data-fmode="manual"]').getAttribute('aria-pressed'),'true');
+ await expand(page,'#pManualFocus');await expand(page,'#pManualFocus .ppractice-subject:has([data-focus-quest="graphs"])');await page.locator('[data-focus-quest="graphs"]').check();
+ const insertion=START_PACKAGE.filter(k=>k!=='graphs').concat('graphs');
+ assert.deepEqual(await page.evaluate(()=>window.__step2.manualSelection()),insertion,'stored list-event insertion order is retained');assert.deepEqual(await page.evaluate(()=>window.__step2.focusTopics()),insertion,'the mixer/cache receives exactly the same insertion order');
+ assert.deepEqual(await visible(),START_PACKAGE.map(k=>names[k]),'only the visible Manual list follows app order');
+ await page.reload();await page.waitForSelector('#pAllUnlocks');assert.deepEqual(await visible(),START_PACKAGE.map(k=>names[k]));assert.deepEqual(await page.evaluate(()=>window.__step2.focusTopics()),insertion);
+ await confirmClick(page,'[data-fmode="auto"]',true);assert.deepEqual(await page.evaluate(()=>window.__step2.focusTopics()),START_PACKAGE);assert.deepEqual(await visible(),START_PACKAGE.map(k=>names[k]));
+ // Actual child answer events make the RS topic later in App order outrank the C topic.
+ await f.K.page.evaluate(()=>{const day=new Date().toISOString().slice(0,10);for(const [skill,right]of [['words',0],['numbers',3]])for(let i=0;i<6;i++)window.__step2.eventHook('answer',{day,skill,level:2,attempt:1,ok:i<right,qid:'synthetic-order-'+skill+'-'+i});});await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await page.evaluate(()=>window.__step2.kontoAbgleich());
+ assert.deepEqual(await page.evaluate(()=>window.__step2.focusTopics()),['words','numbers'],'Automatic retains RS before C rather than App order');assert.deepEqual(await visible(),[names.words,names.numbers],'presentation does not reorder the Automatic priority lane');assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
 });
