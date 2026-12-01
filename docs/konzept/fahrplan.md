@@ -1,6 +1,6 @@
 # Fahrplan der Änderungen
 
-Stand 30.11.2026 · Peters Vorgabe: Änderungen in sinnvoller Reihenfolge und sinnvollen Paketen, damit das Projekt nicht aus den Fugen gerät.
+Stand 01.12.2026 · Peters Vorgabe: Änderungen in sinnvoller Reihenfolge und sinnvollen Paketen, damit das Projekt nicht aus den Fugen gerät.
 
 ## Regeln
 
@@ -24,6 +24,8 @@ Seit dem 28.11.2026 nach der Bestandsaufnahme vom 27.11. angelegt (Git-Tags lass
 | `sicherung/vor-umbau-2026-11-28` | `81b5a96` (Merge #250) | main vor dem Umbau, Quellstand 0.152.9-beta |
 | `sicherung/stand-test-0.152.9` | `81b5a96` (Merge #250) | Quellstand des Testsystems, 0.152.9-beta mit den Quest-Kennzeichen (J), veröffentlicht am 28.11.2026 (Veröffentlichungs-Commit `07830de`, `--live-pruefen` gleich, 1.279/1.279 Tests) |
 | `sicherung/stand-test-0.160.0` | `865202f` (Code wie Merge #315, `e5f4c2a`; danach nur `docs/`) | Quellstand des Testsystems, 0.160.0-beta mit Paket 2, veröffentlicht am 30.11.2026 (Veröffentlichungs-Commit `85746ec`, `--live-pruefen` gleich, 1.288/1.288 Tests; Motto, Abzeichen und „Über Big Quest“ geprüft) |
+| `sicherung/stand-test-0.161.0` | `4a691b9` (Merge #333) | Stand vor der Veröffentlichungsprüfung am 01.12.2026; wegen drei Testfehlern nicht veröffentlicht. Dieser Sicherungspunkt bleibt unverändert. |
+| `sicherung/stand-test-0.161.0-freigabe` | `a8d6387` (Merge #334; enthält #333) | Quellstand des Testsystems, 0.161.0-beta mit Paket 3, Schritt 1 und freigegebener Adventskorrektur, veröffentlicht am 01.12.2026 (Veröffentlichungs-Commit `13867f4`, `--live-pruefen` gleich, 1.307/1.307 Tests). |
 
 Der Quellstand des bisherigen Produktivsystems (Legacy v148, Veröffentlichung `7a988ef` vom 06.11.2026 06:40) ist nicht eindeutig belegt und hat deshalb keinen Sicherungspunkt.
 
@@ -67,7 +69,7 @@ Jede Stufe hat Bedingungen, die vorher erfüllt sein müssen (Prüfliste „Appl
 | --- | --- | --- | --- | --- |
 | 1 | **Grundlagen** (nur Dokumente) | Leitbild, dieser Fahrplan, Anhalten von A und D; Wichtiger Hinweis; Textleitlinie Regel 8 | – | erledigt (PR #253) |
 | 2 | **Rechtliche Bereinigung** (App, klein; dringend, weil das Testsystem unverschlüsselt öffentlich ist) | Textdurchsicht aus dem Leitbild: IB/PYP und Motto der Schule entfernen, neues Motto, Leitsatz im Wissensbaum, Über Big Quest und Wichtiger Hinweis neu, Zitate der Schule im Konzept ersetzen, Rückmeldungen, Code-Kommentare, Quizfrage „ATL“, Pisolala „Risk-taker“, Quellengruppe; **Abzeichen-Namen** | Paket 1 gemergt; Abzeichen-Namen endgültig (Regel „Name ohne Steigerung“) | umgesetzt (PR #315), veröffentlicht am 30.11.2026 als 0.160.0-beta auf dem Testsystem; Quelle `865202f`, Veröffentlichung `85746ec`, Sicherung siehe oben |
-| 3 | **Elternbereich neu** (ersetzt A, D und E) | Klickdummy-Seiten 1–6 als Abschnitt I: Übersicht, Fachansicht, Hilfe, Verwalten mit Aufgabensteuerung, Evaluations, ⚙️ Einstellungen; Extras-Schalter, Start auf Englisch, Learning-goal-Punkte aus dem Backlog, Vormerkungen; Apple-Entscheidungen A5 (Links nur im Elternbereich, Hinweis „Sie verlassen Big Quest.“) und A14 (Hinweis, Erlaubnis und Vorschau mit ersetzten Namen bei „Evaluation übernehmen“). Anmeldung, Konto und Sicherung nur so weit, wie Stufe 1 sie braucht, weil sie vom künftigen Speicher abhängen (A4) | Klickdummy entschieden; Paket 2 umgesetzt | Schritt 1 (Übersicht, Fachansicht, Hilfe): Auftrag freigegeben 30.11. (`docs/konzept/auftrag-atlas-paket3-schritt1.md`); Schritte 2 und 3 folgen |
+| 3 | **Elternbereich neu** (ersetzt A, D und E) | Klickdummy-Seiten 1–6 als Abschnitt I: Übersicht, Fachansicht, Hilfe, Verwalten mit Aufgabensteuerung, Evaluations, ⚙️ Einstellungen; Extras-Schalter, Start auf Englisch, Learning-goal-Punkte aus dem Backlog, Vormerkungen; Apple-Entscheidungen A5 (Links nur im Elternbereich, Hinweis „Sie verlassen Big Quest.“) und A14 (Hinweis, Erlaubnis und Vorschau mit ersetzten Namen bei „Evaluation übernehmen“). Anmeldung, Konto und Sicherung nur so weit, wie Stufe 1 sie braucht, weil sie vom künftigen Speicher abhängen (A4) | Klickdummy entschieden; Paket 2 umgesetzt | Schritt 1 (Übersicht, Fachansicht, Hilfe) umgesetzt (PR #333, Veröffentlichungskorrektur #334), veröffentlicht am 01.12.2026 als 0.161.0-beta auf dem Testsystem; Quelle `a8d6387`, Veröffentlichung `13867f4`, Sicherung siehe oben. Schritte 2 und 3 folgen |
 | 4 | **Karriereleiter** (Belohnungen) | Sterne, Sternenregen, Titel, Abzeichen-Auslöser und Stufen nach der Analyse vom 28.11. (Befunde 2–10), Frage „vier Belohnungen zu viel?“, Grafik fürs Handbuch | Entscheidungen zur Analyse; Paket 2 umgesetzt (Namen) | Analyse fertig, Entscheidungen offen |
 | 5 | **Englisch und Handbuch** | Klickdummy und Elterntexte auf Englisch durchsehen; Handbuch ersetzt nach gemeinsamem Abgleich den Elternteil des Konzepttexts | Pakete 3 und 4 umgesetzt | später |
 | 6 | **Echte App** (vor Stufe 2a) | Web-App ins App-Paket, ohne Netz lauffähig, Updates über neue App-Versionen (A2, A3); Privacy Manifest (A9); Apple Developer Program (A13); Richtung für den Apple-Speicher entscheiden (A4); dient als Vorlage für spätere Apps | Paket 3 umgesetzt | später |
