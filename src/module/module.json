@@ -33,6 +33,7 @@
     { "name": "ereignisse", "bau": "test", "browserTests": ["testbau"] },
     { "name": "ableitung", "bau": "test", "browserTests": ["ableitung-vergleich"] },
     { "name": "evaluation-zuordnung", "bau": "test", "browserTests": ["evaluation-eltern-browser"] },
+    { "name": "evaluation-consent", "bau": "live", "browserTests": ["paket3-schritt2", "evaluation-eltern-browser"] },
     { "name": "evaluation-uebernahme", "bau": "test", "browserTests": ["evaluation-eltern-browser"] },
     { "name": "bereiche", "bau": "test", "browserTests": ["testbau", "lehrkraft-schueler"] },
     { "name": "annahme", "bau": "test", "browserTests": ["testbau"] },
