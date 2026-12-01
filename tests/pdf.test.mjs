@@ -1,6 +1,7 @@
 // Practice sheet as PDF (Peter, 30.10.): used on the go without a printer; home-screen apps cannot print.
 //   node --test tests/pdf.test.mjs
 
+import {withFocusProbe} from './startpaket-fixture.mjs';
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -9,7 +10,7 @@ import { appServer, browserStarten, appOeffnen } from './app-hilfen.mjs';
 let browser, server;
 // No system share sheet in tests: the PDF is offered as a download instead.
 const ohneTeilen = (page) => page.evaluate(() => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'canShare', { value: undefined, configurable: true }); });
-before(async () => { server = await appServer(); browser = await browserStarten(); });
+before(async () => { server = await appServer({anpassen:withFocusProbe}); browser = await browserStarten(); });
 after(async () => { await browser?.close(); server?.close(); });
 
 /** Checks the PDF structure: header, objects at the xref offsets, page count, trailer. */
@@ -29,6 +30,9 @@ test('practice sheet: dialog with PDF first; PDF has tasks, writing task and the
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { acceptDownloads: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const anfragen = []; page.on('request', (q) => { if (!q.url().startsWith(server.url)) anfragen.push(q.url()); });
   await ohneTeilen(page);
+  // Guarantee a genuine working-box example while keeping a mixed Maths/language focus.
+  const selected=['numbers','sentences'];await page.evaluate(keys=>{localStorage.setItem('bq2_focusMode',JSON.stringify('manual'));localStorage.setItem('bq2_focusManual',JSON.stringify(keys));},selected);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq2_focusMode'))),'manual');assert.deepEqual(await page.evaluate(()=>window.__sheetFocus()),{manual:true,topics:selected});
   await page.locator('#sheetBtn').click();
   assert.ok(await page.isVisible('#sheetDlg'));
   assert.ok(await page.isVisible('#sheetPdf'));
@@ -37,8 +41,9 @@ test('practice sheet: dialog with PDF first; PDF has tasks, writing task and the
   const buf = await fs.readFile(await download.path());
   const pdf = pruefePdf(buf);
   assert.ok(pdf.seiten >= 2, 'task page(s) and answer page: ' + pdf.seiten);
-  for (const t of ['My Practice Sheet', 'Answers', 'Show your work', 'proud of', 'Be curious. Be brave. Keep growing.']) assert.ok(pdf.text.includes(t), t);
+  for (const t of ['My Practice Sheet', 'Answers', 'Show your work', 'Check it another way', 'proud of', 'Be curious. Be brave. Keep growing.']) assert.ok(pdf.text.includes(t), t);
   const blatt = await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_sheets')).slice(-1)[0]);
+  assert.equal(blatt.items.length,6);assert.ok(blatt.items.some(i=>i.q.world==='numbers'),'non-vacuous Maths PDF fixture');assert.ok(blatt.items.some(i=>i.q.world==='sentences'),'actual language task alongside Maths');assert.ok(blatt.items.every(i=>selected.includes(i.q.world)),'PDF uses the actual Manual selection');
   const ersteFrage = blatt.items[0].q.prompt.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 12).replace(/[^\x20-\x7e]/g, '');
   assert.ok(pdf.text.replace(/\\\(|\\\)/g, '').includes(ersteFrage.replace(/[()\\]/g, '')) || ersteFrage.length < 4, 'first task in PDF: ' + ersteFrage);
   assert.match(await page.textContent('#sheetMsg'), /PDF gespeichert/);
