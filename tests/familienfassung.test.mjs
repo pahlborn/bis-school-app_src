@@ -344,7 +344,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
-  t.diagnostic('C/G candidate family: 0.161.0-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+  t.diagnostic('C/G candidate family: 0.161.1-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
 
 
   // Export: lesbare Seite und JSON

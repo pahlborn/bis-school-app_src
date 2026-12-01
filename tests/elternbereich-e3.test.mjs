@@ -70,7 +70,7 @@ test('T15 at a glance: counted since the last visit of each grown-up; sentence w
   await raus(page);
   // nothing practised: the calm sentence
   t = await besuch(page, 'papa');
-  assert.match(t, /🌱 Seit Ihrem letzten Besuch wurde nicht geübt – das ist in Ordnung\./);
+  assert.match(t, /🌱 Seit Ihrem letzten Besuch wurde nicht geübt\./);
   await raus(page);
   // mama's first visit: her own last visit, so no first line
   t = await besuch(page, 'mama');

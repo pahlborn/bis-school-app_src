@@ -65,6 +65,7 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   assert.match(b, /Meeting expectations \(M\)[\s\S]*vorher: Consolidating \(C\)/);
   assert.match(b, /Sachaufgaben in zwei Schritten üben\.[\s\S]*Daraus im automatischen Fokus: Word Problems/);
   assert.ok(!b.includes('Begründen, warum etwas rutscht'), 'science next step not in maths');
+  await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   assert.match(await page.locator('[data-parent-quest="wordprob"]').innerText(), /Areas of Development \(Lehrkraft\)/);
   assert.equal(await page.getAttribute('[data-pfocus="wordprob"]', 'aria-pressed'), 'true', 'focus tag matches the automatic focus');
   assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation \d\d\.\d\d\.\d{4}[\s\S]*Meeting expectations \(M\)/);
@@ -124,6 +125,7 @@ test('C/G original school terms in both parent languages preserve source data', 
     await page.locator(`.phdr [data-plang="${lang}"]`).click();
     await fach(page, 'maths');
     const school = await page.locator('#pSchool').innerText();
+    await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
     assert.deepEqual(await page.locator('.pquest .pq2 > b').allInnerTexts(), Array(await page.locator('.pquest').count()).fill(lang==='de'?'Übungsstand in Big Quest':'Practice status in Big Quest'), 'practice source names Big Quest in either language');
     assert.doesNotMatch(school, /\b(?:die App|the app)\b/i, 'visible explanatory text names Big Quest');
     for (const term of ['Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'Areas of Development', 'Learning goals', 'Evaluation']) assert.ok(school.includes(term), `${lang}: ${term}`);

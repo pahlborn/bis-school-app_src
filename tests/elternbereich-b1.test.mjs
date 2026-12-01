@@ -48,7 +48,7 @@ test('T1 header on 320 px: child, flags, ?, ⚙ and log out in view; no version 
   // B5: "▶ Play as test child" is in the test data row, not in the header row and not in ⚙
   assert.equal(await b.page.locator('.phdr .phdr-row:first-child #pPlayTest').count(), 0);
   assert.ok(await b.page.locator('.phdr-test #pPlayTest').isVisible(), 'in the test data row');
-  assert.equal((await b.page.textContent('details.psec[data-psec="administration"] > summary')).trim(), '🛠 Administration');
+  assert.equal((await b.page.textContent('details.psec[data-psec="administration"] > summary .psection-title')).trim(), '🛠 Administration');
   await einstellungen(b.page);
   assert.equal(await b.page.locator('details.psec[data-psec="accounts"]').count(), 0, 'not in ⚙ any more');
   assert.deepEqual([...fehler, ...b.fehler], []);
@@ -64,8 +64,8 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   assert.deepEqual(uebersicht, ['concept', 'support', 'school', 'sheets']);
   await einstellungen(p.page);
   assert.deepEqual(await abschnitte(p.page), ['settings', 'backup', 'grants', 'aboutapp'], 'parent');
-  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary')).trim(), '👧 Für mia', 'names the child');
-  assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary')).trim(), '💾 Sicherung & Daten');
+  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), '👧 Für mia', 'names the child');
+  assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary .psection-title')).trim(), '💾 Sicherung & Daten');
   assert.equal(await p.page.locator('.psubject').count(), 0, 'no overview inside ⚙');
   await p.page.locator('details.psec[data-psec="aboutapp"] > summary').click();
   assert.ok(await p.page.locator('#versionInfo').isVisible(), 'version in ⚙ → Über die App');
@@ -73,8 +73,8 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   // English
   await p.page.locator('.phdr [data-plang="en"]').click();
   assert.ok(await p.page.locator('#pSetBack').count(), 'stays in ⚙ when switching language');
-  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary')).trim(), '👧 For mia');
-  assert.match(await p.page.textContent('#pSetBack'), /Back to the overview/);
+  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), '👧 For mia');
+  assert.match(await p.page.textContent('#pSetBack'), /← Back/);
   await p.page.locator('.phdr [data-plang="de"]').click();
   // log out at the end of ⚙: like the header button
   await p.page.locator('#parentClose2').click();

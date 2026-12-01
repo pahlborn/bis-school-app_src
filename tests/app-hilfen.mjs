@@ -90,7 +90,7 @@ export async function elternOeffnen(page){
 
 /** Sections in ⚙ Settings (concept "Elternbereich" 5.5, B1); the guide ('app') is the ? help view (B2);
  *  all other chapters are on the overview. */
-export const EINSTELLUNGEN = ['settings', 'backup', 'grants', 'accounts', 'aboutapp'];
+export const EINSTELLUNGEN = ['settings', 'backup', 'grants', 'accounts', 'aboutapp', 'family', 'devices'];
 
 /** Which view of the grown-ups area is open: 'settings' (⚙), 'help' (?) or null (overview / subject). */
 export async function elternAnsicht(page) {
@@ -100,19 +100,27 @@ export async function elternAnsicht(page) {
 }
 /** Open a view of the grown-ups area with real clicks: 'settings', 'help' or null (overview). */
 export async function elternAnsichtOeffnen(page, ziel) {
-  const jetzt = await elternAnsicht(page);
-  if (jetzt === ziel) return;
-  if (jetzt) { const sel = jetzt === 'settings' ? '#pSetBack' : '#pHelpBack'; await page.locator(sel).click(); await page.waitForSelector(sel, { state: 'detached' }); }
-  if (ziel) { await page.locator(ziel === 'settings' ? '#pSettings' : '#pHelp').click(); await page.waitForSelector(ziel === 'settings' ? '#pSetBack' : '#pHelpBack'); }
+  const jetzt=await elternAnsicht(page);if(jetzt===ziel)return;
+  if(!ziel){await page.locator('#pOverview').click();await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
+  await page.locator(ziel==='settings'?'#pSettings':'#pHelp').click();await page.waitForSelector(ziel==='settings'?'#pSetBack':'#pHelpBack');
 }
-
+/** Open existing native disclosures with actual keyboard-operable summary clicks. */
+export async function detailsOeffnen(page, selector){
+  const list=page.locator(selector);
+  for(let i=0;i<await list.count();i++){
+    const d=list.nth(i);
+    const ancestors=await d.evaluateHandle(d=>{const a=[];for(let p=d.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)a.unshift(p);return a;});
+    const props=await ancestors.getProperties();for(const h of props.values()){const el=h.asElement();if(el)await (await el.$(':scope > summary')).click();}await ancestors.dispose();
+    if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();
+  }
+}
 /** Grown-ups area: overview on top, chapters (school, sheets, support, concept) open in place; settings, backup,
  *  grants and "about the app" are in ⚙, the admin chapter stays on the overview; the guide ('app') is the ? help view. 'home' leaves a subject
  *  page or a view; every other chapter is opened with real clicks (⚙ first where needed, then its title). */
 export async function elternSeite(page, seite) {
   if (seite === 'home') {
     await elternAnsichtOeffnen(page, null);
-    if (await page.$('#pBack')) await page.locator('#pBack').click();
+    if (await page.$('#pBack')) await page.locator('#pOverview').click();
     return;
   }
   if (seite === 'app') { await elternAnsichtOeffnen(page, 'help'); return; }
