@@ -483,11 +483,75 @@ ol.steps{padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
 .help-row{gap:8px}
 .help-row .btn{flex:1 1 140px}
 .story{background:var(--soft);border-radius:14px;padding:14px 16px;line-height:1.6;white-space:pre-line}
-.advent{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px}
-.doors{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
-.door{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--soft);font-family:var(--display);font-weight:600;font-size:1rem;cursor:pointer;color:var(--ink)}
-.door.open{background:var(--good-soft);border-color:var(--good)}
-.door:disabled{opacity:.45;cursor:default}
+/* Christmas gifts: every rule stays inside the child's Advent section. */
+#advent{--ink:#193f38;--muted:#675337;--surface:#fffdf8;--soft:#f3eadc;--line:#d8cab5;--accent:#805212;background:#fff8f0;color:var(--ink);border:1px solid #ecdcc9;border-radius:22px;padding:24px 28px 14px;box-shadow:0 12px 35px #985c1710}
+#advent .advent-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 25px;color:#8e6c46;font-size:1rem;font-weight:700}
+#advent .advent-heading span{font-size:26px;color:#b57720}
+#advent .doors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 22px;grid-auto-rows:220px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 238' preserveAspectRatio='none'%3E%3Cpath d='M-10 2Q500 42 1010 2' fill='none' stroke='%23c9a077' stroke-width='2.5'/%3E%3C/svg%3E");background-size:100% 238px;background-repeat:repeat-y}
+#advent .advent-hanger{position:relative;min-width:0;height:220px;display:flex;justify-content:center;align-items:flex-start;padding-top:var(--drop)}
+#advent .advent-hanger:before{content:"";position:absolute;top:var(--cord-start,10px);height:calc(var(--drop) - var(--cord-start,10px) + 10px);width:1.5px;background:#c8a47f;left:50%}
+#advent .door{--cream:#fff2df;position:relative;margin:0;width:100%;height:160px;min-width:44px;min-height:44px;border:0;border-radius:4px 7px 5px 9px;padding:15px 8px 8px;color:var(--cream);background-color:var(--parcel);background-image:radial-gradient(#fff0cc45 1.7px,transparent 2px);background-size:19px 24px;box-shadow:inset 4px 0 #ffffff12,inset -4px -3px #0000000c,0 5px 6px #75451b10;transform:rotate(var(--tilt));transition:transform .18s,filter .18s;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#advent .door:not(:disabled):hover{transform:rotate(0) translateY(-4px);filter:brightness(1.05)}
+#advent .door:focus-visible{outline:3px solid #805212;outline-offset:6px;transform:rotate(0)}
+#advent .door:disabled{opacity:1;cursor:default}
+#advent .bow{position:absolute;left:50%;top:-19px;width:33px;height:24px;transform:translateX(-50%);pointer-events:none}
+#advent .bow:before,#advent .bow:after{content:"";position:absolute;width:15px;height:23px;border:2px solid var(--parcel);border-radius:70% 70% 5% 70%;left:3px;transform:rotate(-30deg)}
+#advent .bow:after{left:16px;transform:rotate(35deg) scaleX(-1)}
+#advent .day{position:absolute;font-family:Georgia,serif;font-weight:400;font-size:40px;line-height:1;left:10px;top:10px;color:var(--cream)}
+#advent .parcel-gold .day{color:#402b13}
+#advent .door img{height:82px;width:92px;max-width:90%;object-fit:contain;margin:20px auto 0;filter:drop-shadow(0 3px 1px #0001);pointer-events:none}
+#advent .shape-round{border-radius:47% 47% 45% 45%;height:148px;margin-top:8px;background-size:22px 26px}
+#advent .shape-round .day{left:50%;top:12px;transform:translateX(-50%)}
+#advent .shape-round img{height:74px;width:88px;margin-bottom:4px}
+#advent .shape-pouch{border-radius:30px 30px 12px 12px;height:164px;background-image:repeating-linear-gradient(15deg,transparent 0 27px,#fff0cc12 28px 38px)}
+#advent .shape-tall{width:85%;height:175px;background-image:repeating-linear-gradient(84deg,transparent 0 24px,#fff0cc16 25px 35px)}
+#advent .shape-wide{height:139px;margin-top:9px;border-radius:8px 5px 9px 4px}
+#advent .shape-wide img{height:70px;width:80px}
+#advent .shape-wide .day{font-size:37px}
+#advent .shape-nicholas{background:#f1ddbd;color:#9e2443;border:2px solid #cca76b;border-radius:48% 48% 6px 6px;height:180px;width:94%;padding:2px;box-shadow:inset 0 0 0 5px #fff3da,0 4px 8px #75451b12}
+#advent .shape-nicholas .day{color:#a92345;left:9px;top:16px;font-size:36px}
+#advent .shape-nicholas img{height:155px;width:100%;max-width:100%;margin:2px auto -2px;filter:none}
+#advent .shape-nicholas .bow:before,#advent .shape-nicholas .bow:after{border-color:#b67c39}
+#advent .advent-open,#advent .advent-lock{position:absolute;right:5px;bottom:5px;background:#fff2df;color:#204d40;border:1px solid #204d40;border-radius:50%;width:24px;height:24px;font:bold 17px/22px system-ui;text-align:center}
+#advent #doorBody{scroll-margin:20px;line-height:1.5}
+#advent #doorBody:not(:empty){margin-top:12px;padding:14px;background:#fffdf8;border:1px solid #ecdcc9;border-radius:12px}
+#advent #doorBody:focus-visible{outline:3px solid #805212;outline-offset:3px}
+#advent #doorBody .row{flex-wrap:wrap}
+#advent .advent-credits{font-size:12px;line-height:1.5;color:#675337;margin-top:12px;overflow-wrap:anywhere}
+#advent .advent-credits summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+#advent .advent-credits summary:after{content:"›";font-size:17px}
+#advent .advent-credits[open] summary:after{transform:rotate(90deg)}
+@media(max-width:850px){
+  #advent .doors{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #advent .advent-hanger:nth-child(n){--cord-start:10px!important}
+  #advent .advent-hanger:nth-child(4n+2),#advent .advent-hanger:nth-child(4n+3){--cord-start:19px!important}
+}
+@media(max-width:600px){
+  #advent{padding:15px 13px 10px;border-radius:17px}
+  #advent .advent-heading{font-size:14px;margin-bottom:14px}
+  #advent .doors{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;grid-auto-rows:172px;background-size:100% 184px}
+  #advent .advent-hanger{height:172px;padding-top:calc(var(--drop)*.7)}
+  #advent .advent-hanger:nth-child(n){--cord-start:10px!important}
+  #advent .advent-hanger:nth-child(3n+2){--cord-start:17px!important}
+  #advent .advent-hanger:before{height:calc(var(--drop)*.7 - var(--cord-start,10px) + 10px)}
+  #advent .door{height:119px;padding:15px 3px 5px}
+  #advent .day{font-size:30px;left:6px;top:7px}
+  #advent .door img{height:59px;width:64px;margin:17px auto 0;max-width:93%}
+  #advent .bow{transform:translateX(-50%) scale(.8);top:-18px}
+  #advent .shape-round{height:113px;margin-top:3px}
+  #advent .shape-round .day{left:50%;top:8px}
+  #advent .shape-round img{height:52px;margin-bottom:3px}
+  #advent .shape-pouch{height:124px}
+  #advent .shape-tall{height:132px;width:90%}
+  #advent .shape-wide{height:103px;margin-top:6px}
+  #advent .shape-wide .day{font-size:28px}
+  #advent .shape-wide img{height:49px}
+  #advent .shape-nicholas{height:135px;width:100%}
+  #advent .shape-nicholas .day{font-size:25px;left:5px;top:9px}
+  #advent .shape-nicholas img{height:117px;width:100%;margin-bottom:-2px;max-width:100%}
+  #advent .advent-open,#advent .advent-lock{width:20px;height:20px;font-size:14px;line-height:18px;right:3px;bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){#advent .door{transition:none}}
 .bday{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bday select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
 /* about page */
@@ -3328,19 +3392,24 @@ function renderAdvent(){
   if(th!=='advent' && !(th==='christmas' && d.getDate()===24)){ box.hidden=true; return; }
   box.hidden=false;
   const key='advent'+d.getFullYear(), opened=store.get(key,[]);
-  box.innerHTML=`<div class="eyebrow">Advent calendar</div><div class="doors">${Array.from({length:24},(_,i)=>i+1).map(n=>`<button type="button" class="door${opened.includes(n)?' open':''}" data-door="${n}"${n>d.getDate()?' disabled':''}>${opened.includes(n)?'✓':n}</button>`).join('')}</div><div id="doorBody"></div>`;
+  const colors=['#ab214b','#0e745b','#cf882e','#075c4b','#b6264b','#aa2147'], shapes=['round','tall','wide','pouch','round','tall'], drops=[29,44,31,42,27,25], tilts=[-5,4,-3,3,-4,4];
+  box.innerHTML=`<h2 class="advent-heading">Advent calendar <span aria-hidden="true">✧</span></h2><div class="doors">${ADVENT_PICTURES.map((id,i)=>{
+    const n=i+1, art=ADVENT_ART[id], done=opened.includes(n), locked=n>d.getDate(), color=(i+Math.floor(i/6)*2)%6, shape=n===6?'nicholas':shapes[(i+Math.floor(i/6))%6];
+    return `<div class="advent-hanger" style="--drop:${drops[i%6]}px;--tilt:${tilts[i%6]}deg;--parcel:${colors[color]};--cord-start:${[8,17,21,21,17,8][i%6]}px"><button type="button" class="door shape-${shape}${color===2?' parcel-gold':''}${done?' open':''}" data-door="${n}" aria-controls="doorBody" aria-label="${esc('Door '+n+': '+art.label+(done?', opened':locked?', available December '+n:', open door'))}"${locked?' disabled':''}><span class="bow" aria-hidden="true"></span><span class="day" aria-hidden="true">${n}</span><img src="${art.src}" alt="" aria-hidden="true" draggable="false">${done?'<span class="advent-open" aria-hidden="true">✓</span>':locked?'<span class="advent-lock" aria-hidden="true">🔒</span>':''}</button></div>`;
+  }).join('')}</div><div id="doorBody" tabindex="-1" role="region" aria-label="Advent door" aria-live="polite"></div><details class="advent-credits"><summary>Picture credits</summary><p>${esc(ADVENT_CREDIT)}</p></details>`;
   box.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>openDoor(+b.dataset.door)));
 }
 function openDoor(n){
   const key='advent'+new Date().getFullYear(), opened=store.get(key,[]), body=$('#doorBody');
   const treat=()=>{ const j=jokeForDoor(n,rejectedJokes()); if(!j)return `<p>${FEEDBACK_TEXT[contentLanguage()].none}</p>`;return `<div class="story"><b>Door ${n}</b>\n${j.lang==='en'?`<span class="small joke-from">${esc(jokeOrigin(j))}</span>\n`:''}${esc(j.q)}\n<i>${esc(j.a)}</i>${j.note?`\n<span class="small joke-note">💡 ${esc(j.note)}</span>`:''}</div>${contentFeedbackHTML('joke',j.id)}`; };
-  if(opened.includes(n)){ body.innerHTML=treat();bindContentFeedback(body);return; }
+  if(opened.includes(n)){ body.innerHTML=treat();bindContentFeedback(body);body.focus();return; }
   const pool=THEME_MYSTERY.advent.concat(MYSTERY), m=pool[n%pool.length], opts=shuffle([m[1]].concat(m[2]));
   body.innerHTML=`<p><b>Door ${n}:</b> ${esc(m[0])}</p><div class="row">${opts.map(o=>`<button type="button" class="btn small" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   body.querySelectorAll('button[data-a]').forEach(b=>b.addEventListener('click',()=>{
     const ok=b.dataset.a===m[1]; opened.push(n); store.set(key,opened); eventHook('advent_open',{year:+key.slice(6), door:n}); beep(ok?'good':'bad');
-    renderAdvent(); $('#doorBody').innerHTML=`<p>${ok?'Yes!':'Good try! It is '+esc(m[1])+'.'}</p>`+treat();bindContentFeedback($('#doorBody'));
+    renderAdvent(); $('#doorBody').innerHTML=`<p>${ok?'Yes!':'Good try! It is '+esc(m[1])+'.'}</p>`+treat();bindContentFeedback($('#doorBody'));$('#doorBody').focus();
   }));
+  body.querySelector('button[data-a]').focus();
 }
 /* My profile: first and last name, birthday (day + month, year optional) and an emoji in one dialog.
    Task "Name und Geburtsdatum" (Peter, 04.11.): with the last name and the birthday a teacher with a grant can tell two

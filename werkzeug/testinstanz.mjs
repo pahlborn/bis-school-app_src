@@ -24,6 +24,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATEN_RE, GOOGLE_FONTS as GOOGLE_IM_MANIFEST, ohneSchriften, schriftenLesen, schriftenPruefen } from './schriften.mjs';
+import { adventGrafikenSchuetzen, ohneAdventGrafiken } from './adventgrafik.mjs';
 
 export const TESTINSTANZ = Object.freeze({
   praefix: 'bqt_',                                   // statt bq2_ (Daten der App) und bq_ (Geraetedaten)
@@ -94,12 +95,14 @@ const VERSION_AUS_TRESOR = /async function publishedVersion\(\)\{\r?\n {2}const 
 export function testinstanzUmwandeln(app, ersatz, { speicher = JSON.stringify(SPEICHER_TESTINSTANZ) } = {}) {
   // eingebettete Schriften (Base64) bleiben unberuehrt: Ersetzungen ohne Ruecksicht auf Gross/klein koennten sonst
   // zufaellig mitten in den Daten treffen
-  const daten = [];
-  const geschuetzt = String(app).replace(DATEN_RE, (m) => { daten.push(m); return `url(data:font/woff2;base64,BQSCHRIFT${daten.length - 1}x)`; });
-  const t = umwandeln(geschuetzt, ersatz, speicher);
-  const n = (t.match(/BQSCHRIFT\d+x/g) || []).length;
-  if (n !== daten.length) throw new Error(`Testinstanz: eingebettete Schriften ${n}x statt ${daten.length}x nach der Umwandlung - nichts gebaut.`);
-  return t.replace(/url\(data:font\/woff2;base64,BQSCHRIFT(\d+)x\)/g, (_, i) => daten[Number(i)]);
+  return adventGrafikenSchuetzen(app, app => {
+    const daten = [];
+    const geschuetzt = String(app).replace(DATEN_RE, (m) => { daten.push(m); return `url(data:font/woff2;base64,BQSCHRIFT${daten.length - 1}x)`; });
+    const t = umwandeln(geschuetzt, ersatz, speicher);
+    const n = (t.match(/BQSCHRIFT\d+x/g) || []).length;
+    if (n !== daten.length) throw new Error(`Testinstanz: eingebettete Schriften ${n}x statt ${daten.length}x nach der Umwandlung - nichts gebaut.`);
+    return t.replace(/url\(data:font\/woff2;base64,BQSCHRIFT(\d+)x\)/g, (_, i) => daten[Number(i)]);
+  });
 }
 
 function umwandeln(app, ersatz, speicher) {
@@ -155,8 +158,8 @@ export function testinstanzPruefen(app, manifest, { woerter = [], auchVerboten =
   const pruefungen = [];
   const pruef = (name, fund) => pruefungen.push({ name, ok: !fund, fund: fund || '' });
   // Textsuchen ohne die eingebetteten Schriften: in rund 90 KB Base64 tauchen kurze Woerter zufaellig auf. Die Schriften
-  // selbst prueft "Schriften eingebettet" (nur Base64-Zeichen, genau die Daten aus werkzeug/schriften/schriften.json).
-  const alles = ohneSchriften(app) + '\n' + manifest;
+  // selbst prueft "Schriften eingebettet"; Adventbilder werden nur mit exakt verifizierten Original-URIs ausgenommen.
+  const alles = ohneAdventGrafiken(ohneSchriften(app)) + '\n' + manifest;
 
   // keine Schuldaten
   pruef('Schuldaten leer (SCHOOL_DATA=null)', /const SCHOOL_DATA=null\|\|\{\};/.test(app) ? '' : 'SCHOOL_DATA ist nicht null');

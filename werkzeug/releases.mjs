@@ -10,6 +10,15 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [{
+      en: 'The Advent calendar has 24 Christmas gift doors with festive illustrations and Saint Nicholas on December 6. Door numbers and opened checkmarks stay visible. Familiar questions and jokes accompany each available door.',
+      de: 'Der Adventskalender zeigt 24 Weihnachtspäckchen mit festlichen Bildern und dem Nikolaus am 6. Dezember. Türnummern und Haken geöffneter Türchen bleiben sichtbar. Vertraute Fragen und Witze begleiten jedes verfügbare Türchen.'
+    }],
+    bugfixes: []
+  },
+  history: [{
+    version: 'V 0.161.1 (Betaversion)',
+    epics: [],
     stories: [],
     bugfixes: [{
       en: 'The grown-ups area keeps reading positions and open sections when navigating back or changing language. Quest cards and help sections start closed, with consistent disclosure arrows and clear topic links. The Big Quest heading and motto are also shown for grown-ups.',
@@ -18,8 +27,7 @@ export const RELEASE_NOTES = {
       en: 'BQ-1001 offers a retry only at the current, authorized error notice. BQ-3002 explains saved sync rejections with their recorded reason and time, an honest status, and a manual admin route. Existing rejection records and security checks stay in place.',
       de: 'BQ-1001 bietet einen Wiederholungsversuch nur am aktuellen, berechtigten Fehlerhinweis. BQ-3002 erklärt gespeicherte Abgleichzurückweisungen mit gespeichertem Grund und Zeitpunkt, ehrlichem Status und manuellem Adminweg. Ablehnungsverlauf und Sicherheitsprüfungen bleiben erhalten.'
     }]
-  },
-  history: [{
+  }, {
     version: 'V 0.161.0 (Betaversion)',
     epics: [],
     stories: [{

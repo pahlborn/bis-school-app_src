@@ -1,0 +1,296 @@
+{
+  "sourceCommit": "b49ac907d84457783367598eca673cfc2690c036",
+  "version": "0.161.1-beta",
+  "rule": "pool[door % pool.length]",
+  "uniqueQuestionCount": 16,
+  "days": [
+    {
+      "day": 1,
+      "poolIndex": 1,
+      "question": "A snowman is 120 cm tall. Is that more or less than 1 m?",
+      "correct": "More",
+      "options": [
+        "More",
+        "Less",
+        "The same",
+        "Nobody can tell"
+      ]
+    },
+    {
+      "day": 2,
+      "poolIndex": 2,
+      "question": "I am a number between 30 and 40. Rounded to the nearest ten I am 40. My ones digit is 7. Who am I?",
+      "correct": "37",
+      "options": [
+        "37",
+        "34",
+        "47",
+        "33"
+      ]
+    },
+    {
+      "day": 3,
+      "poolIndex": 3,
+      "question": "What has a neck but no head?",
+      "correct": "A bottle",
+      "options": [
+        "A bottle",
+        "A snake",
+        "A pencil",
+        "A spoon"
+      ]
+    },
+    {
+      "day": 4,
+      "poolIndex": 4,
+      "question": "What gets wetter the more it dries?",
+      "correct": "A towel",
+      "options": [
+        "A towel",
+        "The sun",
+        "Sand",
+        "A biscuit"
+      ]
+    },
+    {
+      "day": 5,
+      "poolIndex": 5,
+      "question": "Which is heavier: 1 kg of feathers or 1 kg of stones?",
+      "correct": "They weigh the same",
+      "options": [
+        "They weigh the same",
+        "The stones",
+        "The feathers",
+        "Nobody knows"
+      ]
+    },
+    {
+      "day": 6,
+      "poolIndex": 6,
+      "question": "A snail climbs up 3 cm every day and slides down 1 cm every night. How high is it after 2 days and 2 nights?",
+      "correct": "4 cm",
+      "options": [
+        "4 cm",
+        "6 cm",
+        "2 cm",
+        "5 cm"
+      ]
+    },
+    {
+      "day": 7,
+      "poolIndex": 7,
+      "question": "I have keys but I open no locks. What am I?",
+      "correct": "A piano",
+      "options": [
+        "A piano",
+        "A door",
+        "A car",
+        "A treasure chest"
+      ]
+    },
+    {
+      "day": 8,
+      "poolIndex": 8,
+      "question": "On which surface would a sledge slide the farthest?",
+      "correct": "Ice",
+      "options": [
+        "Ice",
+        "Grass",
+        "Sand",
+        "Carpet"
+      ]
+    },
+    {
+      "day": 9,
+      "poolIndex": 9,
+      "question": "What comes once in a minute, twice in a moment, but never in a thousand years?",
+      "correct": "The letter M",
+      "options": [
+        "The letter M",
+        "A second",
+        "A blink",
+        "A star"
+      ]
+    },
+    {
+      "day": 10,
+      "poolIndex": 10,
+      "question": "Round 449 to the nearest hundred.",
+      "correct": "400",
+      "options": [
+        "400",
+        "500",
+        "450",
+        "440"
+      ]
+    },
+    {
+      "day": 11,
+      "poolIndex": 11,
+      "question": "What has many teeth but cannot bite?",
+      "correct": "A comb",
+      "options": [
+        "A comb",
+        "A shark",
+        "A zip",
+        "A saw"
+      ]
+    },
+    {
+      "day": 12,
+      "poolIndex": 12,
+      "question": "Tom has 3 sisters. Each sister has 1 brother. How many children are in the family?",
+      "correct": "4",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "day": 13,
+      "poolIndex": 13,
+      "question": "What can you catch but not throw?",
+      "correct": "A cold",
+      "options": [
+        "A cold",
+        "A ball",
+        "A fish",
+        "A bus"
+      ]
+    },
+    {
+      "day": 14,
+      "poolIndex": 14,
+      "question": "Which number comes next? 250, 500, 750, …",
+      "correct": "1,000",
+      "options": [
+        "1,000",
+        "800",
+        "900",
+        "1,250"
+      ]
+    },
+    {
+      "day": 15,
+      "poolIndex": 15,
+      "question": "What goes up but never comes down?",
+      "correct": "Your age",
+      "options": [
+        "Your age",
+        "A balloon",
+        "A kite",
+        "A ball"
+      ]
+    },
+    {
+      "day": 16,
+      "poolIndex": 0,
+      "question": "There are 24 doors in an Advent calendar. You opened 9. How many are left?",
+      "correct": "15",
+      "options": [
+        "15",
+        "13",
+        "16",
+        "14"
+      ]
+    },
+    {
+      "day": 17,
+      "poolIndex": 1,
+      "question": "A snowman is 120 cm tall. Is that more or less than 1 m?",
+      "correct": "More",
+      "options": [
+        "More",
+        "Less",
+        "The same",
+        "Nobody can tell"
+      ]
+    },
+    {
+      "day": 18,
+      "poolIndex": 2,
+      "question": "I am a number between 30 and 40. Rounded to the nearest ten I am 40. My ones digit is 7. Who am I?",
+      "correct": "37",
+      "options": [
+        "37",
+        "34",
+        "47",
+        "33"
+      ]
+    },
+    {
+      "day": 19,
+      "poolIndex": 3,
+      "question": "What has a neck but no head?",
+      "correct": "A bottle",
+      "options": [
+        "A bottle",
+        "A snake",
+        "A pencil",
+        "A spoon"
+      ]
+    },
+    {
+      "day": 20,
+      "poolIndex": 4,
+      "question": "What gets wetter the more it dries?",
+      "correct": "A towel",
+      "options": [
+        "A towel",
+        "The sun",
+        "Sand",
+        "A biscuit"
+      ]
+    },
+    {
+      "day": 21,
+      "poolIndex": 5,
+      "question": "Which is heavier: 1 kg of feathers or 1 kg of stones?",
+      "correct": "They weigh the same",
+      "options": [
+        "They weigh the same",
+        "The stones",
+        "The feathers",
+        "Nobody knows"
+      ]
+    },
+    {
+      "day": 22,
+      "poolIndex": 6,
+      "question": "A snail climbs up 3 cm every day and slides down 1 cm every night. How high is it after 2 days and 2 nights?",
+      "correct": "4 cm",
+      "options": [
+        "4 cm",
+        "6 cm",
+        "2 cm",
+        "5 cm"
+      ]
+    },
+    {
+      "day": 23,
+      "poolIndex": 7,
+      "question": "I have keys but I open no locks. What am I?",
+      "correct": "A piano",
+      "options": [
+        "A piano",
+        "A door",
+        "A car",
+        "A treasure chest"
+      ]
+    },
+    {
+      "day": 24,
+      "poolIndex": 8,
+      "question": "On which surface would a sledge slide the farthest?",
+      "correct": "Ice",
+      "options": [
+        "Ice",
+        "Grass",
+        "Sand",
+        "Carpet"
+      ]
+    }
+  ]
+}

@@ -17,6 +17,8 @@ import { schuleLesen } from '../werkzeug/schule.mjs';
 import { TEST_PW } from './hilfen.mjs';
 import { versionEinsetzen } from '../werkzeug/version.mjs';
 import { kontenEinsetzen, kontenLesen } from '../werkzeug/konten.mjs';
+import { ohneAdventGrafiken } from '../werkzeug/adventgrafik.mjs';
+import { ADVENT_ART } from '../src/module/adventgrafik.mjs';
 
 const q = await quellenLesen();
 const appText = q.app.toString('utf8');
@@ -69,10 +71,16 @@ test('Huelle: Platzhalter genau einmal, sonst Abbruch', () => {
 // 01.11.: names of teachers, places and the platform appear in the app only base64-encoded (old-text rewriting).
 const BEWUSST_ENTFERNT = ['International School', 'Grade 3B', '3B Big Quest', '3B Quest', 'Bavarian', 'Bhan', 'Zeckser', 'Schlüer', "Haimhausen"]; // C/G: one own help reference is now absent from the complete assembled app; the forbidden list and detector stay unchanged. // C/G: two own help references intentionally neutralized; the forbidden list and detector stay unchanged.
 test('jedes verbotene Wort steht in der App oder ist bewusst entfernt (sonst schuetzt es nichts)', () => {
-  const fehlt = q.woerter.filter((w) => !appText.toLowerCase().includes(w.toLowerCase()) && !BEWUSST_ENTFERNT.includes(w));
+  const text = ohneAdventGrafiken(appText); // only complete, hash-verified original image bytes; all source text remains
+  const fehlt = q.woerter.filter((w) => !text.toLowerCase().includes(w.toLowerCase()) && !BEWUSST_ENTFERNT.includes(w));
   assert.deepEqual(fehlt, [], 'Diese Woerter stehen nicht in index.html - Liste nachziehen: ' + fehlt.join(', '));
-  const nichtEntfernt = BEWUSST_ENTFERNT.filter((w) => appText.includes(w));
+  const nichtEntfernt = BEWUSST_ENTFERNT.filter((w) => text.includes(w));
   assert.deepEqual(nichtEntfernt, [], 'als entfernt gefuehrt, steht aber noch in der App: ' + nichtEntfernt.join(', '));
+  const uri = ADVENT_ART['custom-nicholas'].src;
+  assert.deepEqual(BEWUSST_ENTFERNT.filter(w => ohneAdventGrafiken(JSON.stringify(uri)).includes(w)), []);
+  for (const input of ['Bhan ' + JSON.stringify(uri), JSON.stringify(uri) + ' Bhan', '"data:image/png;base64,Bhan"', JSON.stringify(uri + 'suffix'), JSON.stringify(uri.replace('base64,', 'base64,A'))]) {
+    assert.ok(BEWUSST_ENTFERNT.filter(w => ohneAdventGrafiken(input).includes(w)).includes('Bhan'), 'adjacent text and unknown/mutated/suffixed URI remain detected');
+  }
 });
 
 test('Wortpruefung greift ausserhalb des Tresors und nicht innerhalb', () => {

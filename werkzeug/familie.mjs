@@ -24,6 +24,7 @@ import { TESTINSTANZ, SPEICHER_MARKE, geraeteNamen } from './testinstanz.mjs';
 import { TESTPERSONEN } from './testpersonen.mjs';
 import { ohneTresor, verboteneTreffer } from './kern.mjs';
 import { GOOGLE_FONTS, ohneSchriften, schriftenLesen, schriftenPruefen } from './schriften.mjs';
+import { adventGrafikenSchuetzen, ohneAdventGrafiken } from './adventgrafik.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -59,23 +60,25 @@ function einmal(text, re, ersatz, was) {
  * (familiePruefen) verlangt genau diesen.
  */
 export function familieUmwandeln(app, { speicher = JSON.stringify(SPEICHER_FAMILIE) } = {}) {
-  let t = String(app);
-  t = einmal(t, new RegExp(reEsc(SPEICHER_MARKE)), () => speicher, 'Marke ' + SPEICHER_MARKE);
-  t = einmal(t, new RegExp(reEsc(TOKEN_ZEILE_TESTBAU)), () => TOKEN_ZEILE_FAMILIE, 'Token-Eintrag ' + TESTINSTANZ.tokenEintrag);
-  einmal(t, new RegExp("localStorage\\.getItem\\('" + reEsc(FAMILIE.huellenSchluessel) + "'\\)"), '', FAMILIE.huellenSchluessel + ' (Selbst-Aktualisierung)');
+  return adventGrafikenSchuetzen(app, app => {
+    let t = String(app);
+    t = einmal(t, new RegExp(reEsc(SPEICHER_MARKE)), () => speicher, 'Marke ' + SPEICHER_MARKE);
+    t = einmal(t, new RegExp(reEsc(TOKEN_ZEILE_TESTBAU)), () => TOKEN_ZEILE_FAMILIE, 'Token-Eintrag ' + TESTINSTANZ.tokenEintrag);
+    einmal(t, new RegExp("localStorage\\.getItem\\('" + reEsc(FAMILIE.huellenSchluessel) + "'\\)"), '', FAMILIE.huellenSchluessel + ' (Selbst-Aktualisierung)');
 
-  // Geraetedaten (bq_abgleich ...) und der Token liegen kuenftig unter demselben Praefix wie die Daten der App. Damit sie
-  // nie als Daten eines Kindes gelten (Umzug auf Kennungen, Sicherung), werden sie geraeteweit (wie in der Testinstanz).
-  const huelle = FAMILIE.huellenSchluessel.slice(3);
-  const geraet = [...geraeteNamen(t).filter((n) => n !== huelle), FAMILIE.tokenEintrag.slice(FAMILIE.praefix.length)].sort();
-  for (const n of geraet) {
-    if (new RegExp('\\bbq2_' + reEsc(n) + '\\b').test(t) || new RegExp(`(?:store\\.(?:get|set|del)|storeKey)\\(\\s*['"]${reEsc(n)}['"]`).test(t))
-      throw new Error(`Familienfassung: "${n}" ist Geraetename und zugleich Speicherstelle der App - unter bqf_ wuerden sie sich ueberschreiben.`);
-  }
-  t = einmal(t, /const GLOBAL_KEYS=\/\^\(/, () => 'const GLOBAL_KEYS=/^(' + geraet.join('|') + '|', 'GLOBAL_KEYS');
+    // Geraetedaten (bq_abgleich ...) und der Token liegen kuenftig unter demselben Praefix wie die Daten der App. Damit sie
+    // nie als Daten eines Kindes gelten (Umzug auf Kennungen, Sicherung), werden sie geraeteweit (wie in der Testinstanz).
+    const huelle = FAMILIE.huellenSchluessel.slice(3);
+    const geraet = [...geraeteNamen(t).filter((n) => n !== huelle), FAMILIE.tokenEintrag.slice(FAMILIE.praefix.length)].sort();
+    for (const n of geraet) {
+      if (new RegExp('\\bbq2_' + reEsc(n) + '\\b').test(t) || new RegExp(`(?:store\\.(?:get|set|del)|storeKey)\\(\\s*['"]${reEsc(n)}['"]`).test(t))
+        throw new Error(`Familienfassung: "${n}" ist Geraetename und zugleich Speicherstelle der App - unter bqf_ wuerden sie sich ueberschreiben.`);
+    }
+    t = einmal(t, /const GLOBAL_KEYS=\/\^\(/, () => 'const GLOBAL_KEYS=/^(' + geraet.join('|') + '|', 'GLOBAL_KEYS');
 
-  t = t.replace(/bq2_/g, FAMILIE.praefix).replace(new RegExp('\\bbq_(?!' + reEsc(huelle) + '\\b)', 'g'), FAMILIE.praefix);
-  return t;
+    t = t.replace(/bq2_/g, FAMILIE.praefix).replace(new RegExp('\\bbq_(?!' + reEsc(huelle) + '\\b)', 'g'), FAMILIE.praefix);
+    return t;
+  });
 }
 
 /** alle Texte (>= min Zeichen) in einem JSON-Wert, auch Schluessel */
@@ -102,8 +105,8 @@ export function familiePruefen(volleApp, html, manifest, { woerter = [], schule 
   const pruefungen = [];
   const pruef = (name, fund) => pruefungen.push({ name, ok: !fund, fund: fund || '' });
   // Textsuchen ohne die eingebetteten Schriften (rund 90 KB Base64 - darin tauchen kurze Woerter zufaellig auf); die
-  // Schriften selbst prueft "Schriften eingebettet"
-  const app = ohneSchriften(volleApp);
+  // Schriften selbst prueft "Schriften eingebettet"; Adventbilder nur als exakt verifizierte Original-URIs
+  const app = ohneAdventGrafiken(ohneSchriften(volleApp));
   const sf = [...schriftenPruefen(volleApp, schriften), ...(GOOGLE_FONTS.test(manifest) ? ['Google Fonts im Manifest'] : [])];
   pruef(`Schriften eingebettet, nichts von Google Fonts (${schriften.map((s) => s.familie).join(', ')})`, sf.join(', '));
 
