@@ -1,6 +1,6 @@
 # Auftrag an Atlas: Paket 3, Schritt 2 · Evaluations & Aufgabensteuerung, Evaluations, Ausblick des Kindes
 
-**Status: Entwurf vom 01.12.2026, wartet auf Peters Freigabe.** Erst nach Freigabe umsetzen (`docs/konzept/fahrplan.md`, Regel 1). **Beginn erst, wenn die elf Nachbesserungen zu Schritt 1 gemergt sind** (Fahrplan, Regel 2: nicht zwei Pakete gleichzeitig in `index.html`).
+**Status: von Peter am 01.12.2026 zur Umsetzung freigegeben.** **Beginn erst, wenn die elf Nachbesserungen zu Schritt 1 gemergt sind** (Fahrplan, Regel 2: nicht zwei Pakete gleichzeitig in `index.html`).
 
 Grundlagen: Klickdummy „Elternbereich Entwurf“ **Version 197** (Seiten 4, 5, 9, 14, 15; Peter stellt ihn bereit), Backlog `docs/konzept/backlog.md` (3.8, 3.8a, 3.8b, 3.8c, 3.12, 3.16, Prüfliste Apple-Vorgaben A5, A6, A14, Einträge vom 30.11. und 01.12.), `docs/konzept/textleitlinie.md` (Regel 4, 8, 9, 10), Auftrag Schritt 1 (`docs/konzept/auftrag-atlas-paket3-schritt1.md`, Grundregeln gelten weiter). Ausgangsstand: `main` mit 0.161.x (Schritt 1 und Nachbesserungen).
 
