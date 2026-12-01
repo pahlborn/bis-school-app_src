@@ -25,6 +25,7 @@ import { RELEASE_NOTES, releaseEinsetzen } from './releases.mjs';
 import { kontenLesen, kontenEinsetzen } from './konten.mjs';
 import { schuleLesen, schuleEinsetzen } from './schule.mjs';
 import { moduleEinsetzen } from './module.mjs';
+import { adventGrafikenPruefen } from './adventgrafik.mjs';
 import { TESTINSTANZ, ersatzLesen, testinstanzUmwandeln, testinstanzManifest, testinstanzPruefen } from './testinstanz.mjs';
 import { FAMILIE, familieUmwandeln, familiePruefen } from './familie.mjs';
 import { schriftenLesen, schriftenEinsetzen, schriftenPruefen } from './schriften.mjs';
@@ -52,8 +53,10 @@ export async function quellenLesen(wurzel = WURZEL) {
   const salz = JSON.parse(await lies(QUELLEN.salz, 'utf8'));
   const salt = unb64(salz.salt || '');
   if (salt.length < 16) throw new Error(`${QUELLEN.salz}: Salt fehlt oder ist kuerzer als 16 Bytes.`);
+  const app = moduleEinsetzen(await lies(QUELLEN.app), { ordner: path.join(wurzel, 'src', 'module') });
+  adventGrafikenPruefen(app);
   return {
-    app: moduleEinsetzen(await lies(QUELLEN.app), { ordner: path.join(wurzel, 'src', 'module') }),   // modules (src/module) into the one file
+    app,   // modules (src/module) into the one file
     vorlage: await lies(QUELLEN.vorlage, 'utf8'),
     manifest: await lies(QUELLEN.manifest, 'utf8'),
     salt,

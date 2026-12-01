@@ -1,0 +1,228 @@
+// Authorized Christmas calendar integration; synthetic dates and no real child data.
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import { createHash } from 'node:crypto';
+import { appServer, browserStarten, appOeffnen, klick, zurStart } from './app-hilfen.mjs';
+import { distBauen, testinstanzBauen, familieBauen } from '../werkzeug/bauen.mjs';
+import { testinstanzPruefen } from '../werkzeug/testinstanz.mjs';
+import { adventGrafikenPruefen, ohneAdventGrafiken, adventGrafikenSchuetzen } from '../werkzeug/adventgrafik.mjs';
+import { entschluesseln, tresorAusHuelle, ohneTresor } from '../werkzeug/kern.mjs';
+import { ADVENT_ART, ADVENT_PICTURES } from '../src/module/adventgrafik.mjs';
+import { TEST_PW } from './hilfen.mjs';
+
+const questions = JSON.parse(await fs.readFile(new URL('./fixtures/advent-questions.json', import.meta.url)));
+const provenance = JSON.parse(await fs.readFile(new URL('../docs/lizenzen/advent-grafiken.json', import.meta.url)));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+let browser, server;
+before(async () => { server = await appServer(); browser = await browserStarten(); });
+after(async () => { await browser?.close(); server?.close(); });
+const open = (options = {}) => appOeffnen(browser, server.url, { zeit: '2026-12-24T12:00:00', ...options });
+
+async function decode(page) {
+  const result = await page.locator('#advent .door img').evaluateAll(async images => {
+    await Promise.all(images.map(i => i.decode()));
+    return images.map(i => ({ data: i.src.startsWith('data:image/'), width: i.naturalWidth, height: i.naturalHeight }));
+  });
+  assert.equal(result.length, 24);
+  assert.ok(result.every(i => i.data && i.width > 0 && i.height > 0), 'all 24 images decode locally');
+}
+
+test('original question objects and approved artwork retain their exact provenance', async () => {
+  const source = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const chunk = source.slice(source.indexOf('const MYSTERY=['), source.indexOf('const dayNo ='));
+  assert.equal(sha(chunk), 'f4c53d81fe94dc7dc232662a63eb41939d42183c32c5db96c21039c708a0b7da', 'question objects unchanged from a2caa486');
+  const after = source.indexOf('.bday{', source.indexOf('/* Christmas gifts:'));
+  const outsideAdventStyles = source.slice(0, source.indexOf('/* Christmas gifts:')) + source.slice(after, source.indexOf('</style>', after));
+  assert.equal(sha(outsideAdventStyles), '48d7bcbf93e1b28eedc7e7daaacdceff86a7707691ecfc0d06291a3b7621da25', 'all styles outside Advent unchanged from a2caa486');
+  assert.equal(ADVENT_PICTURES.length, 24);
+  assert.deepEqual(ADVENT_PICTURES, provenance.doors);
+  assert.equal(Object.keys(ADVENT_ART).length, 18, 'only 17 used SVGs and the original PNG');
+  for (const asset of provenance.assets) {
+    const bytes = Buffer.from(ADVENT_ART[asset.id].src.split(',')[1], 'base64');
+    assert.equal(sha(bytes), asset.sha256, asset.id + ' unchanged');
+  }
+  assert.equal(ADVENT_PICTURES[5], 'custom-nicholas');
+  assert.equal(ADVENT_ART['custom-nicholas'].src.startsWith('data:image/png;base64,'), true);
+});
+
+test('privacy guard accepts only complete immutable originals and retains every adjacent text', () => {
+  const original = ADVENT_ART['custom-nicholas'].src;
+  const quoted = JSON.stringify(original);
+  assert.ok(original.toLowerCase().includes('bhan'), 'reproduces the accidental binary substring');
+  const adjacent = 'BQ_SYNTHETIC_PRIVATE ' + quoted + ' BQ_SYNTHETIC_PRIVATE';
+  const stripped = ohneAdventGrafiken(adjacent);
+  assert.equal(stripped.split('BQ_SYNTHETIC_PRIVATE').length, 3, 'both neighboring text hits remain');
+  assert.equal(stripped.includes(original), false);
+  for (const uri of [original + 'BQ_SYNTHETIC_PRIVATE', original + '_BQ_SYNTHETIC_PRIVATE', original.slice(0, -8) + 'BQ_SYNTHETIC_PRIVATE', original + ' BQ_SYNTHETIC_PRIVATE']) {
+    assert.equal(ohneAdventGrafiken(JSON.stringify(uri)), JSON.stringify(uri), 'mutated/suffixed URI stays fully searchable');
+  }
+  assert.equal(ohneAdventGrafiken('"data:image/png;base64,QlFfU1lOVEhFVElDX1BSSVZBVEU="'), '"data:image/png;base64,QlFfU1lOVEhFVElDX1BSSVZBVEU="', 'unknown image gets no exception');
+  assert.equal(adventGrafikenSchuetzen(adjacent, s => s.replace(/bhan/gi, 'SYNTHETIC_REPLACEMENT')), adjacent, 'name replacements never change original bytes');
+  for (const src of [original + 'suffix', original.slice(0, -8) + 'AAAA']) {
+    const changed = { ...ADVENT_ART, 'custom-nicholas': { ...ADVENT_ART['custom-nicholas'], src } };
+    assert.throws(() => adventGrafikenPruefen('const ADVENT_ART=' + JSON.stringify(changed) + ';'), /differs from the verified originals/, 'changed asset map fails closed');
+  }
+});
+
+test('date boundaries hide the calendar without a gap; future doors stay disabled', async () => {
+  for (const [zeit, visible, unlocked] of [
+    ['2026-11-30T23:59:59', false, 0], ['2026-12-01T00:00:00', true, 1],
+    ['2026-12-06T12:00:00', true, 6], ['2026-12-24T23:59:59', true, 24],
+    ['2026-12-25T00:00:00', false, 0], ['2027-01-01T00:00:00', false, 0]
+  ]) {
+    const { ctx, page, fehler } = await open({ zeit });
+    try {
+      assert.equal(await page.locator('#advent').isVisible(), visible, zeit);
+      if (visible) {
+        assert.equal(await page.locator('#advent .door').count(), 24);
+        assert.equal(await page.locator('#advent .door:enabled').count(), unlocked);
+        if (unlocked < 24) {
+          await klick(page, `.door[data-door="${unlocked + 1}"]`);
+          assert.equal(await page.locator('#doorBody').textContent(), '');
+          assert.match(await page.locator(`.door[data-door="${unlocked + 1}"]`).getAttribute('aria-label'), /available December/);
+        }
+      } else assert.equal(await page.locator('#advent').evaluate(e => e.getBoundingClientRect().height), 0);
+      assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+  }
+});
+
+test('all 24 original question/answer mappings; keyboard, feedback, reload and yearly state', async () => {
+  const { ctx, page, fehler } = await open();
+  try {
+    const rewardKeys = ['total', 'starLedger', 'treeLedger', 'badges'];
+    const rewards = () => page.evaluate(keys => keys.map(k => localStorage.getItem('bq2_' + k)), rewardKeys);
+    const beforeRewards = await rewards();
+    for (const q of questions.days) {
+      const button = page.locator(`.door[data-door="${q.day}"]`);
+      await button.focus();
+      await page.keyboard.press(q.day % 2 ? 'Enter' : 'Space');
+      assert.equal(await page.locator('#doorBody > p').textContent(), `Door ${q.day}: ${q.question}`);
+      assert.deepEqual((await page.locator('#doorBody [data-a]').allTextContents()).sort(), [...q.options].sort());
+      assert.equal(await page.locator('#doorBody [data-a]').first().evaluate(e => document.activeElement === e), true);
+    }
+    await klick(page, '.door[data-door="1"]');
+    await page.locator('#doorBody [data-a]').filter({ hasText: /^More$/ }).click();
+    assert.match(await page.locator('#doorBody').textContent(), /^Yes!/);
+    assert.equal(await page.locator('.door[data-door="1"] .day').textContent(), '1');
+    assert.equal(await page.locator('.door[data-door="1"] .advent-open').textContent(), '✓');
+    assert.equal(await page.locator('#doorBody').evaluate(e => document.activeElement === e), true);
+    const joke = await page.locator('#doorBody .story').textContent();
+    await klick(page, '.door[data-door="2"]');
+    await page.locator('#doorBody [data-a]').filter({ hasText: /^34$/ }).click();
+    assert.match(await page.locator('#doorBody').textContent(), /^Good try! It is 37\./);
+    assert.deepEqual(await rewards(), beforeRewards, 'calendar adds no stars, badges or tree rewards');
+    await klick(page, '#aboutBtn');
+    await zurStart(page);
+    assert.equal(await page.locator('.door.open').count(), 2);
+    await page.reload();
+    await page.waitForSelector('#home h1');
+    assert.equal(await page.locator('.door.open').count(), 2);
+    await klick(page, '.door[data-door="1"]');
+    assert.equal(await page.locator('#doorBody .story').textContent(), joke);
+    assert.equal(await page.locator('#doorBody [data-content-vote]').count() > 0, true, 'existing content feedback remains');
+    await page.clock.setFixedTime(new Date('2027-12-01T12:00:00'));
+    await page.reload();
+    await page.waitForSelector('#home h1');
+    assert.equal(await page.locator('.door.open').count(), 0);
+    assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_advent2026'))), [1, 2]);
+    assert.deepEqual(fehler, []);
+  } finally { await ctx.close(); }
+});
+
+test('desktop, iPad portrait/landscape and 320px display 24 readable, separate gifts', async () => {
+  for (const [name, width, height, touch] of [['desktop', 1440, 1000, false], ['ipad-portrait', 768, 1024, true], ['ipad-landscape', 1024, 768, true], ['mobile320', 320, 740, true]]) {
+    const { ctx, page, fehler } = await open({ viewport: { width, height }, hasTouch: touch, isMobile: touch });
+    try {
+      await decode(page);
+      const layout = await page.evaluate(() => {
+        const box = document.querySelector('#advent').getBoundingClientRect();
+        const doors = [...document.querySelectorAll('#advent .door')].map(e => {
+          const r = e.getBoundingClientRect(), n = e.querySelector('.day').getBoundingClientRect();
+          return { x: r.x, y: r.y, right: r.right, bottom: r.bottom, width: r.width, height: r.height, number: e.querySelector('.day').textContent, font: parseFloat(getComputedStyle(e.querySelector('.day')).fontSize), nx: n.x, ny: n.y, nr: n.right, nb: n.bottom };
+        });
+        return { box: { x: box.x, right: box.right }, viewport: innerWidth, scroll: document.documentElement.scrollWidth, doors };
+      });
+      assert.equal(layout.doors.length, 24);
+      assert.ok(layout.box.x >= 0 && layout.box.right <= width, name + ' calendar in viewport');
+      assert.ok(layout.scroll <= layout.viewport, name + ' no horizontal overflow');
+      for (let i = 0; i < 24; i++) {
+        const d = layout.doors[i];
+        assert.equal(d.number, String(i + 1));
+        assert.ok(d.font >= 25 && d.width >= 44 && d.height >= 44, name + ' readable/touch size');
+        assert.ok(d.nx >= d.x && d.nr <= d.right && d.ny >= d.y && d.nb <= d.bottom, name + ' number inside gift');
+        for (let j = i + 1; j < 24; j++) {
+          const b = layout.doors[j];
+          assert.ok(Math.min(d.right, b.right) <= Math.max(d.x, b.x) || Math.min(d.bottom, b.bottom) <= Math.max(d.y, b.y), name + ' no overlapping doors');
+        }
+      }
+      assert.match(await page.locator('.door[data-door="6"]').getAttribute('aria-label'), /Saint Nicholas with mitre and crozier/);
+      assert.equal(await page.locator('#advent input, #advent select, #advent dialog, #advent [data-art]').count(), 0);
+      if (touch) {
+        await page.locator('.door[data-door="6"]').tap();
+        assert.match(await page.locator('#doorBody').textContent(), /A snail climbs up 3 cm/);
+      }
+      if (process.env.BQ_ADVENT_EVIDENCE) {
+        await fs.mkdir(process.env.BQ_ADVENT_EVIDENCE, { recursive: true });
+        await page.locator('#advent').screenshot({ path: path.join(process.env.BQ_ADVENT_EVIDENCE, name + '.png') });
+      }
+      assert.deepEqual(fehler, []);
+    } finally { await ctx.close(); }
+  }
+});
+
+test('encrypted one-file build unlocks and decodes all gifts with network offline', async () => {
+  const target = await fs.mkdtemp(path.join(os.tmpdir(), 'bq-advent-local-'));
+  const ctx = await browser.newContext({ viewport: { width: 768, height: 1024 }, hasTouch: true, isMobile: true });
+  let local;
+  try {
+    await distBauen(TEST_PW, { ziel: target, konten: null, schule: null }); // synthetic account-free build
+    const html = await fs.readFile(path.join(target, 'index.html'), 'utf8');
+    const clear = Buffer.from(await entschluesseln(tresorAusHuelle(html), TEST_PW)).toString('utf8');
+    assert.ok(clear.includes(ADVENT_ART['custom-nicholas'].src));
+    assert.ok(!ohneTresor(html).includes('ADVENT_ART'), 'graphics and attribution remain in the private vault');
+    for (const build of ['test', 'family']) {
+      const output = path.join(target, build);
+      if (build === 'test') await testinstanzBauen({ ziel: output });
+      else await familieBauen(TEST_PW, { ziel: output });
+      const built = await fs.readFile(path.join(output, 'index.html'), 'utf8');
+      const app = build === 'test' ? built : Buffer.from(await entschluesseln(tresorAusHuelle(built), TEST_PW)).toString('utf8');
+      const assets = JSON.parse(/const ADVENT_ART=(\{[^\r\n]*\});/.exec(app)[1]);
+      for (const asset of provenance.assets) assert.equal(sha(Buffer.from(assets[asset.id].src.split(',')[1], 'base64')), asset.sha256, build + ': ' + asset.id);
+      if (build === 'test') {
+        const checks = testinstanzPruefen(app + '\nBQ_SYNTHETIC_PRIVATE', '{}', { woerter: ['BQ_SYNTHETIC_PRIVATE'] });
+        assert.ok(checks.funde.some(f => f.startsWith('keine verbotenen Woerter') && f.includes('BQ_SYNTHETIC_PRIVATE')), 'real adjacent text is still rejected by the privacy search');
+      }
+    }
+
+    assert.deepEqual((await fs.readdir(target)).sort(), ['family', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'index.html', 'manifest.webmanifest', 'test']);
+    local = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(html); });
+    await new Promise(resolve => local.listen(0, '127.0.0.1', resolve));
+    const url = `http://127.0.0.1:${local.address().port}/`;
+    const page = await ctx.newPage();
+    const network = [], errors = [];
+    page.on('request', r => { if (/^https?:/.test(r.url()) && !r.url().startsWith(url)) network.push(r.url()); });
+    page.on('pageerror', e => errors.push(e.message));
+    await page.clock.setFixedTime(new Date('2026-12-06T12:00:00'));
+    await page.goto(url);
+    await ctx.setOffline(true); // disconnect before decrypting or creating any Advent image
+    await page.locator('#passwort').fill(TEST_PW);
+    await page.locator('#oeffnen').click();
+    await page.waitForSelector('#home h1');
+    await decode(page);
+    await page.locator('.door[data-door="6"]').tap();
+    assert.match(await page.locator('#doorBody').textContent(), /A snail climbs/);
+    await page.locator('#doorBody [data-a]').first().tap();
+    assert.equal(await page.locator('.door[data-door="6"] .advent-open').textContent(), '✓');
+    await klick(page, '.door[data-door="6"]');
+    assert.match(await page.locator('#doorBody .story').textContent(), /Door 6/);
+    await decode(page);
+    assert.deepEqual(network, []);
+    assert.deepEqual(errors, []);
+    if (process.env.BQ_ADVENT_EVIDENCE) await page.locator('#advent').screenshot({ path: path.join(process.env.BQ_ADVENT_EVIDENCE, 'local-encrypted-offline.png') });
+  } finally { await ctx.close(); local?.close(); await fs.rm(target, { recursive: true, force: true }); }
+});

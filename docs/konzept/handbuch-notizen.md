@@ -101,3 +101,10 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 - Big Quest und „Be curious. Be brave. Keep growing.“ stehen ruhig auch im Erwachsenenbereich. Der Seit-dem-letzten-Besuch-Text bleibt neutral.
 
 Veröffentlichungsnachweis: Quelle `b49ac90`, Veröffentlichung `b92bc5d`, `--live-pruefen` gleich, 1.323/1.323 Tests auf unverändertem Main. Vollständige CI 1.323/1.323, unabhängige QA aller elf Kriterien PASS; Pages und Versionsprüfung erfolgreich, fünf öffentliche Dateien bytegleich, DE/EN-Tablet- und Vorschauprüfung bestanden. Physisches Safari/iPad und Peters konkreter Ablehnungseintrag wurden damit nicht geprüft.
+
+
+## Adventskalender (0.161.2-beta)
+- Vom 1. bis 24. Dezember erscheint unter den Fächern ein Kalender mit 24 roten, grünen und goldenen Weihnachtspäckchen. Am 6. Dezember zeigt er den Nikolaus mit Mitra und Stab.
+- Bis zum heutigen Datum können Türchen geöffnet werden. Nach einer Antwort erscheint der vertraute Witz; das Türchen behält seine Nummer und erhält einen Haken. Bereits geöffnete Türchen zeigen ihren Witz erneut. Der Stand wird für jedes Jahr getrennt gespeichert.
+- Mit Tab ein verfügbares Türchen wählen und mit Enter oder der Leertaste öffnen. Der Fokus führt zu den Antworten und danach zur Rückmeldung. Die Bildquellen stehen unter „Picture credits“.
+- EN: From December 1 through 24, open the available Christmas gift doors below the subjects. Saint Nicholas appears on December 6. Numbers and opened checkmarks remain visible; progress is saved separately for each year. Use Tab and Enter or Space to explore the doors. Picture credits appear below the calendar.
