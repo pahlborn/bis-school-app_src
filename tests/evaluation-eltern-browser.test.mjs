@@ -598,7 +598,7 @@ test('EV4/EV7 manual: confirmed criteria activate the visible gap, automatic foc
   t.diagnostic('Received confirmed school source: '+JSON.stringify({learningVersion:effect.learningVersion,schoolVersion:effect.schoolVersion,focus:effect.focus}));
   assert.ok(effect.focus.includes('numbers'), 'the actual automatic focus contains Time & Numbers');
   const actualRound=await K.page.evaluate(()=>window.__evaluationIntegration.buildToday());
-  assert.ok(actualRound.some(q=>q.world==='numbers'&&q.gap),'the real Practise Today contains the received active gap');
+  assert.equal(actualRound.length,8,'the genuine child round has eight questions');assert.ok(actualRound.every(q=>q.world==='numbers'),'with no other current topic the received active goal supplies all eight questions');
   assert.deepEqual(effect.school, { st: 'C', day: events[0].payload.day });
   assert.equal(effect.stand, 'C', 'standOf really starts at C before any own answers');
   // Existing test-build storage adapter prepares only invented practice evidence;
@@ -1478,7 +1478,7 @@ test('EV5.4 native journey: from the open new form, one full catalog, same draft
   const stored = await P.page.evaluate(() => JSON.stringify({ l: Object.entries(localStorage), s: Object.entries(sessionStorage) }));
   assert.doesNotMatch(stored, /api.?key|authorization|anthropic/i);
   assert.doesNotMatch(JSON.stringify(requests), /api.?key|authorization|anthropic|secret/i);
-  assert.deepEqual(await P.page.evaluate(() => Object.keys(window.bigQuestEvaluationForm)), ['context', 'source']);
+  assert.deepEqual(await P.page.evaluate(() => Object.keys(window.bigQuestEvaluationForm)), ['authorized','context','source']);
   assert.deepEqual(P.errors, []);
 });
 

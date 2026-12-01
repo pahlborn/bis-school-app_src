@@ -210,3 +210,4 @@ export async function focusOeffnen(page){await elternAnsichtOeffnen(page,'practi
 export async function focusAktion(page,action){const dialog=d=>{if(!/^(Sind Sie sich sicher\?|Are you sure\?)/.test(d.message()))throw Error('Unexpected confirmation: '+d.message());d.accept();};page.on('dialog',dialog);try{return await action();}finally{page.off('dialog',dialog);}}
 export async function focusModus(page,mode){await elternAnsichtOeffnen(page,'practice');await focusAktion(page,()=>page.locator(`[data-fmode="${mode}"]`).first().click());}
 export async function focusQuest(page,k){await focusOeffnen(page);await focusAktion(page,()=>page.locator(`[data-focus-quest="${k}"]`).click());}
+export async function questFreigabe(page,k,on){await elternAnsichtOeffnen(page,'practice');await detailsOeffnen(page,'#pAllUnlocks');await page.locator('#pAllUnlocks details').evaluateAll(ds=>ds.forEach(d=>d.open=true));await page.locator(`[data-quest-available="${k}"]`).setChecked(on);}

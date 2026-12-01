@@ -1,3 +1,4 @@
+import {questFreigabe} from './app-hilfen.mjs';
 import {focusOeffnen,focusModus,focusQuest} from './app-hilfen.mjs';
 // Schreibhaken 3b-1b-1 (S12, Aufgabe 3b-1): Profil, Sprache des Kindes, Spannungsgrenze (storyCap), Tageshinweise
 // (Begruessung, Raetsel, Geburtstagsfeier) und Checklisten schreiben im Testbau je ein Ereignis ("Letzte gilt").
@@ -183,8 +184,7 @@ test('3b-1b-2 Listen: Advent-Tuerchen (Kind), Freischalten und Fokus je Quest, F
   r = await vergleich(page);
   assert.equal('focusMode' in r.app, false); assert.equal('focusManual' in r.app, false);
   await focusModus(page,'manual');
-  await page.locator('[data-all-unlocks]').click();
-  await page.locator('#pAllUnlocks [data-punlock="fractions"]').click();              // lock again
+  await questFreigabe(page,'fractions',false);              // lock again
   r = await vergleich(page);
   assert.equal(r.app.unlocked.includes('fractions'), false);
   assert.equal(r.app.focusMode, 'manual');
@@ -252,13 +252,13 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
     await page.waitForSelector('#parentClose');
     await mathe(page);
-    await page.locator('[data-gapact="go"][data-gapstd="M-N2"]').click();
+    await focusOeffnen(page);await page.locator('[data-gapact="go"][data-gapstd="M-N2"]').click();
     await page.waitForSelector('[data-gapact="go"][data-gapstd="M-N1"]');
     let r = await vergleich(page, mia);
     assert.equal(r.app.gaps.active, 'M-N2');
     // EP03: the login page does not migrate or write a child's title.
     assert.deepEqual([...new Set(await page.evaluate(() => window.__bqh.ohneKind()))], []);
-    await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
+    await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
     await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N2'].by, 'parents');
@@ -271,12 +271,12 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     await mathe(page);
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N1'].by, 'app');
-    await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
+    await focusOeffnen(page);await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
     await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
     await mathe(page);                                                                // held: the app does not close it again
     r = await vergleich(page, mia);
     assert.ok(r.app.gaps.hold['M-N1'] && !r.app.gaps.closed['M-N1']);
-    await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
+    await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
     await page.waitForFunction(() => /Stellenwert[^\n]*von Ihnen geschlossen/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
     r = await vergleich(page, mia);
     const art = (e) => e.type + ':' + (e.payload.state || '') + ':' + (e.payload.by || '');

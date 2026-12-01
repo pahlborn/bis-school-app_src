@@ -26,7 +26,7 @@ const SCHULE = { version: 1, kinder: { mia: { asOf: tag(-2), tasks: [
 
 let browser, server;
 before(async () => {
-  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: app => app.replace('function schoolHTML(){', 'window.__cgSource=()=>JSON.parse(JSON.stringify(schoolData()));function schoolHTML(){') });
+  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: app => app.replace(/\}\)\(\);\s*<\/script>/, 'window.__cgSource=()=>JSON.parse(JSON.stringify(schoolData()));})();</script>') });
   browser = await browserStarten();
 });
 after(async () => { await browser?.close(); server?.close(); });
