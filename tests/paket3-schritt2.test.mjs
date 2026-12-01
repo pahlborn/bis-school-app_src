@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {modern,expand,register} from './paket3-schritt2-hilfen.mjs';
-import {elternSeite} from './app-hilfen.mjs';
+import {elternSeite,frageBeantworten} from './app-hilfen.mjs';
 import {START_PACKAGE} from './startpaket-fixture.mjs';
 import {anmEinladungslink} from '../src/module/anmeldung.mjs';
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -103,4 +103,23 @@ test('A: reselected Manual focus stays in app display order while stored inserti
  // Actual child answer events make the RS topic later in App order outrank the C topic.
  await f.K.page.evaluate(()=>{const day=new Date().toISOString().slice(0,10);for(const [skill,right]of [['words',0],['numbers',3]])for(let i=0;i<6;i++)window.__step2.eventHook('answer',{day,skill,level:2,attempt:1,ok:i<right,qid:'synthetic-order-'+skill+'-'+i});});await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await page.evaluate(()=>window.__step2.kontoAbgleich());
  assert.deepEqual(await page.evaluate(()=>window.__step2.focusTopics()),['words','numbers'],'Automatic retains RS before C rather than App order');assert.deepEqual(await visible(),[names.words,names.numbers],'presentation does not reorder the Automatic priority lane');assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
+});
+
+
+test('D: complete child rounds show the slim result header and Back returns to the real origin without duplicate learning or rewards',async t=>{
+ const f=await modern(t),page=f.K.page;
+ await page.evaluate(()=>window.__step2.kontoAbgleich());await f.page.evaluate(()=>window.__step2.kontoAbgleich());await page.evaluate(()=>window.__step2.kontoAbgleich());await page.waitForFunction(()=>window.__step2.kontoKindIstBereit(window.__step2.activeChild()));
+ const progress=()=>page.evaluate(()=>Object.fromEntries(['total','best_today','best_numbers','starLedger'].map(k=>[k,window.__step2.read(k,null)])));
+ const learning=async()=> (await events(page)).filter(e=>['answer','round_done','round_reward','discovery_bonus'].includes(e.type)).sort((a,b)=>a.id.localeCompare(b.id));
+ for(const origin of ['home','maths']){
+  if(origin==='home')await page.locator('#todayBtn').click();else{await page.locator('#subjects .subject').filter({hasText:'Maths'}).click();await page.locator('[data-item="numbers"]').click();}
+  await page.waitForSelector('#play:not([hidden])');assert.equal(await page.evaluate(()=>window.__step2.roundState().round.length),8);
+  for(let i=0;i<8;i++){const s=await page.evaluate(()=>window.__step2.roundState());assert.equal(s.idx,i);await frageBeantworten(page,s.round[s.idx]);await page.locator('#nextBtn').click();}
+  await page.waitForSelector('#results:not([hidden])');assert.equal(await page.locator('#resScore').innerText(),'8');assert.equal(await page.locator('#resCount').innerText(),'8');
+  assert.deepEqual(await page.locator('#results .topbar .child-brand').allTextContents(),['Big Quest']);assert.equal(await page.locator('#results .motto:visible').count(),0);assert.equal(await page.locator('#resultsBack').isVisible(),true);assert.ok(await page.locator('#againBtn').isVisible());assert.ok(await page.locator('#homeBtn').isVisible());
+  await page.evaluate(()=>window.__step2.kontoAbgleich());const before=await progress(),recorded=await learning();assert.ok(recorded.some(e=>e.type==='round_reward'&&e.payload.count===8),JSON.stringify({types:recorded.map(e=>e.type),before,keys:await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.endsWith('events')||k.endsWith('pendingEvents'))),activeChild:await page.evaluate(()=>window.__step2.activeChild())}));
+  await page.locator('#resultsBack').click();await page.waitForSelector(origin==='home'?'#home:not([hidden])':'#subject:not([hidden])');if(origin==='maths'){assert.equal(await page.locator('#subjectChip').innerText(),'Maths');assert.ok(await page.locator('[data-item="numbers"]').isVisible());}
+  assert.deepEqual(await progress(),before,'Back leaves actual points/bests/reward receipts intact');assert.deepEqual(await learning(),recorded,'Back neither writes answers nor commits rewards again');
+ }
+ assert.deepEqual(f.K.errors,[]);
 });

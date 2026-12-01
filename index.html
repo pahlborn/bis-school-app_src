@@ -811,6 +811,7 @@ ol.steps{padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
 
   <!-- RESULTS -->
   <section id="results" class="screen results" hidden>
+    <div class="topbar" style="width:100%"><button class="iconbtn" id="resultsBack" type="button" aria-label="Back to quests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b class="child-brand">Big Quest</b></div>
     <div class="eyebrow" id="resWorld">Forces Lab</div>
     <div class="resultcard">
       <div class="bigstars" id="bigStars"></div>
@@ -8149,6 +8150,7 @@ $('#helpBtn').addEventListener('click',()=>{ if(state.answered) return; if(!stat
 $('#answerBtn').addEventListener('click',showWorked);
 $('#againBtn').addEventListener('click',()=>startRound(state.world));
 $('#homeBtn').addEventListener('click',goBack);
+$('#resultsBack').addEventListener('click',goBack);
 $('#treeOpen').addEventListener('click',openKnowledgeTree);
 $('#treeClose').addEventListener('click',closeKnowledgeTree);
 $('#treeDlg').addEventListener('close',()=>{const target=treeReturnFocus;treeReturnFocus=null;if(target?.isConnected)target.focus();});

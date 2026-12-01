@@ -35,6 +35,8 @@ Existing help access follows the moved evaluations, focus and sheet controls. Ex
 
 The next exact-head full CI on `1b104d5` completed **1,349/1,349 PASS**, zero failures/skips/cancellations/todo, with Build, native iOS simulator build plus actual macOS WK proof, and Package export all successful. Independent QA then found a visible Manual focus ordering defect: removing/reselecting a quest appended it in the displayed list. Its bounded successor uses App order only for the Manual presentation, retaining stored list-event insertion order, `focusTopics` and Automatic RS→C priority. The actual browser regression covers remove/reselect/confirmation/reload, exact stored versus displayed order, and real synced child answers producing RS before C in Automatic. No mixer/cache behavior changes.
 
+The same independent D5 pass found that actual completed-round results lacked the requested slim child header. The bounded correction reuses the existing topbar/brand and `goBack` handler on results. A real eight-answer Today round and a real eight-answer subject quest both exercise result→Back to their correct origin; points, bests, answer events and reward receipts are compared before/after navigation, and the existing result actions remain. No scoring/reward/result logic changes.
+
 ## Peter's checklist (9 points)
 
 1. At 320 px and on a tablet, open the new header button and return through Back/history; selected child and reading positions stay correct.

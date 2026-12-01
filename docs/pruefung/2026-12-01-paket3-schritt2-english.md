@@ -68,3 +68,4 @@ The EN/DE release paragraphs are in `werkzeug/releases.mjs`; the handbook note i
 
 Existing “Focus topics” help now points to “🎯 Practice settings”; its ⓘ remains reachable beside the moved focus list.
 The strict saved-cache reader uses the diagnostic “Progress cache could not be read.”; the parent-facing failure remains the bilingual BQ-3001 notice and Messages and solutions recovery.
+Result-page slim-header back button: “Back to quests” (accessible label); existing “Play again” and “Choose a quest” actions remain.

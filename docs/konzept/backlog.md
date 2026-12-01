@@ -225,4 +225,4 @@ Umsetzung A–E im eigenen PR; unabhängige Abnahme, finale vollständige Tests 
 - [x] Synchronisierte Kindmeldung mit Asked/Bestätigung und Elternauflösung an drei Stellen; Anfrage allein schaltet nie frei.
 - [x] Kind-Titel/Motto/Begrüßung, Grade bei My profile, schmale Folgeseiten, 🆕 New! bei Fragen.
 - [x] Tatsächliche Eltern-Ladesperre mit Kinderzähler, zentraler 15-s-Schwelle, Warte-/Fehler-/Retry-Zustand, BQ-3001-Hilfe und Schutz vor späten Sitzungsantworten.
-- [ ] Finale vollständige CI und unabhängige A–E-Abnahme am unveränderlichen Lieferkopf dokumentiert.
+Finale vollständige CI und unabhängige A–E-Abnahme am unveränderlichen Lieferkopf sind Voraussetzung für den Merge; konkrete Nachweise und Ergebnis stehen in [PR #344](https://github.com/pahlborn/bis-school-app_src/pull/344).
