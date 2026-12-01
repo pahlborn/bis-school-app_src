@@ -22,6 +22,7 @@ test('no fixed focus list: unlocked RS before C, otherwise entire data start pac
  const a={numbers:{level:'m',n:10},detective:{level:'c',n:6},times:{level:'rs',n:6},elapsed:{level:'rs',n:6}};
  assert.deepEqual(practiceFallback(items,k=>a[k],k=>k!=='elapsed'),['times','detective']);
  assert.deepEqual(practiceFallback(items,()=>({n:0}),()=>true),['numbers','detective','finish']);
+ assert.deepEqual(practiceFallback(items,()=>({level:'rs',n:0}),()=>true),['numbers','detective','finish'],'a default RS label without answers is still the actual starter set');
  assert.deepEqual(practiceFallback(items,()=>({level:'m',n:10}),()=>true),[]);
 });
 function fixture(){let timer,active=true,done,fail;const opened=[],states=[],progress=[];

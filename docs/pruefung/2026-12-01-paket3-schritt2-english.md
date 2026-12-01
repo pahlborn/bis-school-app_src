@@ -46,7 +46,7 @@ English additions are listed here for PR #344. Existing school names, quest name
 - Confirmed; Learning goals; Instructions; Teacher feedback; Assessment Criteria (original quoted headings)
 - Evaluation with Claude (optional): In the current iPad shell, parents can send evaluation text to Claude (Anthropic, USA) to match it to quests. Big Quest replaces known first and last names of all family children and common teacher-name patterns on this device with [Name]. Only after reviewing the editable text and explicitly giving permission for this one evaluation does the shell send that text to Anthropic. Sending stays blocked if children’s profiles are missing. Manual entry stays local and needs no Claude permission. A preview is saved in the school area only after confirmation.
 - You decide under “Evaluations & Practice Settings”: “Practice this first,” “Stop extra practice,” or “Resume extra practice.”
-- Native guard/recovery messages: Review this evaluation and give permission again.; Evaluation permission could not be verified.; Evaluation cancelled.; Review a new evaluation. Native protocol refusals retain the existing bilingual error presentation.
+- Native guard/recovery messages: Review this evaluation and give permission again.; Evaluation permission could not be verified.; Evaluation cancelled.; Review a new evaluation. Additional native guard messages: Review this evaluation and give permission first.; Invalid evaluation context.; Invalid cancellation.; Invalid evaluation review.; Evaluation review is no longer current. Existing app/device/form and empty-form errors keep their bilingual wording.
 
 ## Child requests, branding and loading
 
