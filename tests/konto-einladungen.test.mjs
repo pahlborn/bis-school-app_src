@@ -76,7 +76,7 @@ function geraet(t, welt, { name, hash = '', ua = UA.ipad, speicher = {}, anpasse
   /* was in der App der Takt ausloest: ein Abgleich */
   G.sync = () => S.lauf(() => S.holen('kontoAbgleich')());
   /* ⚙ Einstellungen (im Browser: Klick auf ⚙ -> Adresse #eltern/einstellungen -> hashchange) */
-  G.einstellungen = (sec) => S.lauf(() => { S.ctx.location.hash = '#eltern/einstellungen' + (sec ? '/' + sec : ''); S.holen('applyParentRoute')(); });
+  G.einstellungen = (sec) => S.lauf(() => S.holen('navigateParent')('#eltern/einstellungen' + (sec ? '/' + sec : '')));
   G.abschnitt = (id) => S.lauf(() => { const d = S.$('#aboutBody').querySelector(`details.psec[data-psec="${id}"]`); return d ? d.textContent : null; });
   G.antworten = (kind) => JSON.parse(S.ablage.get('bq2_' + kind + '__events') || '[]').filter((e) => e.type === 'answer').map((e) => e.id).sort();
   return G;

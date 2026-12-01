@@ -6459,7 +6459,8 @@ function kontoBinden(body){
       kontoLokalWeg(b.kind);
       kontoMeldungen.push({art:'ok', text:de?`✓ ${b.name} ist gelöscht.`:`✓ ${b.name} is deleted.`});
       kontoKontenAuffrischen(); evNeuLaden();
-      kontoBlattZeigen(null);
+      // This completed action returns to the parent's family; old deleted-child URLs stay invalid.
+      kontoBlatt=null; navigateParent('#eltern/einstellungen/familie');
     }));
   });
   form('#kKlForm',()=>{
