@@ -65,3 +65,6 @@ English additions are listed here for PR #344. Existing school names, quest name
 - What you can do; Check your internet connection, tap “Try again,” or open Big Quest again later.
 
 The EN/DE release paragraphs are in `werkzeug/releases.mjs`; the handbook note includes protocol-version and physical-device boundaries. They form part of this English-copy review.
+
+Existing “Focus topics” help now points to “🎯 Practice settings”; its ⓘ remains reachable beside the moved focus list.
+The strict saved-cache reader uses the diagnostic “Progress cache could not be read.”; the parent-facing failure remains the bilingual BQ-3001 notice and Messages and solutions recovery.

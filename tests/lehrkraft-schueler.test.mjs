@@ -187,9 +187,10 @@ test('Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - 
   assert.ok(schule('kathie').some((e) => e.type === 'school_import'), 'Kathie 1: Schulbewertungen (Freigabe mit Schuldaten)');
   assert.deepEqual(schule('kathie.b'), [], 'Kathie 2: keine Schulbewertungen (nur Lernstand)');
   waehlen(C, 'kathie');
-  C.S.lauf(()=>{C.S.holen('state').pview='evaluations';C.S.holen('renderSheets')();});assert.ok(C.S.$('#aboutBody').querySelector('#pEvaluations .pstab'),'Kathie 1: actual evaluation view with school grant');
+  // This legacy school_import fixture proves route admission, not a structured task table.
+  C.S.lauf(()=>{C.S.holen('state').pview='evaluations';C.S.holen('renderSheets')();});assert.ok(C.S.$('#aboutBody').querySelector('#pEvaluations [data-help="school"]'),'Kathie 1: actual evaluation view with school grant: '+C.S.$('#aboutBody').textContent);assert.equal(C.S.$('#aboutBody').querySelector('#pEvaluations [data-eval-action]'),null,'teacher still has no parent import actions');
   waehlen(C, 'kathie.b');
-  C.S.lauf(()=>C.S.holen('renderSheets')());assert.equal(C.S.$('#aboutBody').querySelector('#pEvaluations .pstab'),null,'Kathie 2: no school view without school grant');
+  C.S.lauf(()=>C.S.holen('renderSheets')());assert.equal(C.S.$('#aboutBody').querySelector('#pEvaluations [data-help="school"]'),null,'Kathie 2: no school view without school grant');assert.match(C.S.$('#aboutBody').textContent,/keine Freigabe|not included in your grant/,'direct view is denied explicitly');
   // nichts aus eltern:allg (ausser ihrer eigenen Freigabe) und nichts aus kind:privat
   for (const kid of ['kathie', 'kathie.b']) {
     const fremd = C.log(kid).filter((e) => { const b = bereichVonEreignis(e); return b === 'kind:privat' || (b === 'eltern:allg' && !(/^grant_(set|revoked)$/.test(e.type) && e.payload.grantee === L.id)); });

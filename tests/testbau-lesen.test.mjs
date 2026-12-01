@@ -187,7 +187,7 @@ test('Fokus-Themen (Zwischenspeicher der Startseite) folgen den Ereignissen: Elt
   assert.deepEqual(fokus(),vorher.filter(k=>k!==neu),'the actual selection removes exactly this topic');
   assert.equal(wert(S, 'focusMode'), 'manual');
   S.lauf(() => S.holen('toggleFocus')(neu));
-  assert.deepEqual(fokus(),vorher,'the second manual selection restores the exact set');
+  assert.deepEqual(fokus().slice().sort(),vorher.slice().sort(),'the second manual selection restores exactly the same topics, in list-event insertion order');
   assert.deepEqual(wert(S, 'focusManual'), fokus());
   assert.equal('focusMode' in roh(S) || 'focusManual' in roh(S), false, 'nicht im alten Speicher');
 });

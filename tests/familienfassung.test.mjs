@@ -503,7 +503,7 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
     assert.equal(await page.locator('[data-psec="school"]').count(), 0, 'counterproof: no school section before account login');
     assert.equal(await page.locator('.pbackup-note').count(), 0, 'counterproof: no backup tip before account login');
     await page.locator('#parentClose').click();
-    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.161\b/);
+    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.162\b/);
     await page.locator('#roleAdult').click();
     await page.locator('#loginUser').fill(accountUser);
     await page.locator('#loginPw').fill(P.pw);

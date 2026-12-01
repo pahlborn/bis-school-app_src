@@ -35,6 +35,7 @@ const mal = (n, tage, ok = true, lvl = 2) => Array.from({ length: n }, (_, i) =>
 const setze = (page, d) => page.evaluate(([id, daten]) => { for (const [k, v] of Object.entries(daten)) { if (v === null) localStorage.removeItem('bq2_' + id + '__' + k); else localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(v)); } }, [ID('mia'), d]);
 const sprache = async (page, l) => { await page.locator(`.phdr [data-plang="${l === 'de' ? 'en' : 'de'}"]`).click(); await page.locator(`.phdr [data-plang="${l}"]`).click(); };
 async function mathe(page, l = 'de') {
+  if(await page.locator('#pPracticeBack').count())await elternSeite(page,'home');
   if (await page.$('#pBack')) await page.locator('#pBack').click();
   await sprache(page, l);   // render again with the new data
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');

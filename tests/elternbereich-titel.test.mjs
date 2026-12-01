@@ -42,7 +42,7 @@ async function elternbereich(page) {
 }
 const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
 async function info(page, psec) {
-  if(psec==='school'){await elternSeite(page,'school');await page.locator('#pSchool > h2 .info-btn').click();await page.waitForSelector('#helpDlg[open]');const title=(await page.textContent('#helpTitle')).trim();await page.locator('#helpClose').click();await elternSeite(page,'home');return title;}
+  if(psec==='school'){await elternSeite(page,'school');await page.locator('#pEvaluations > h2 .info-btn').click();await page.waitForSelector('#helpDlg[open]');const title=(await page.textContent('#helpTitle')).trim();await page.locator('#helpClose').click();await elternSeite(page,'home');return title;}
   const d = page.locator(`details.psec[data-psec="${psec}"]`);
   if (!(await d.evaluate((e) => e.open))) await d.locator('> summary').click();
   await d.locator('h2 .info-btn').first().click();
