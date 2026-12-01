@@ -108,7 +108,7 @@ test('T13 teacher: with "learning" only no school data anywhere; with "school da
   await anmelden(page, 'adult', 'frau', 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#parentClose');
   assert.ok(await page.locator('.pschooldot').count(), 'school data: dot');
-  assert.equal(await page.locator('details.psec[data-psec="school"]').count(), 1, 'school data: history');
+  await toggleEvaluations(page);assert.equal(await page.locator('#pEvaluations .pstab').count(),1,'school grant: actual evaluations route contains history');await toggleEvaluations(page);
   await fach(page, 'maths');
   assert.equal(await page.locator('#pSchool').count(), 1, 'school data: block');
   assert.deepEqual(fehler, []);

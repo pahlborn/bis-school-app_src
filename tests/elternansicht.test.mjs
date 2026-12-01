@@ -94,23 +94,23 @@ test('focus: "Automatic" (class topics + where support helps) or "Manual", each 
   await elternOeffnen(page);
   await focusOeffnen(page);
   assert.equal(await page.locator('[data-focus-quest=\"detective\"]').evaluate(c=>String(c.checked)), 'true', 'needs support → automatic focus');
-  assert.equal(await page.locator('[data-focus-quest=\"round\"]').evaluate(c=>String(c.checked)), 'true', 'class topic → automatic focus');
+  assert.equal(await page.locator('[data-focus-quest=\"units\"]').evaluate(c=>String(c.checked)), 'true', 'own RS status → automatic focus without an evaluation');
   assert.equal(await page.getAttribute('[data-fmode="auto"]', 'aria-pressed'), 'true', 'automatic by default');
   assert.match(await page.textContent('.pfmode'), /Automatisch: Big Quest wählt\. Manuell: Sie wählen\./);   // E1: one sentence, the rest in ⓘ
   await page.locator('.pfmode .info-btn[data-help="focusmode"]').click();
   assert.match(await page.locator('#helpDlg').innerText(), /Big Quest wählt selbst[\s\S]*Sie legen selbst fest/);
   await page.locator('#helpClose').click();
   // a switch in automatic mode starts manual mode from the current choice
-  await focusOeffnen(page);await focusQuest(page,'round');
+  await focusOeffnen(page);await focusQuest(page,'units');
   assert.equal(await page.getAttribute('[data-fmode="manual"]', 'aria-pressed'), 'true');
   assert.equal(await page.getAttribute('[data-fmode="manual"]', 'aria-pressed'), 'true', 'manual is marked');
-  assert.equal(await page.locator('[data-focus-quest=\"round\"]').evaluate(c=>String(c.checked)), 'false');
+  assert.equal(await page.locator('[data-focus-quest=\"units\"]').evaluate(c=>String(c.checked)), 'false');
   assert.equal(await page.locator('[data-focus-quest=\"detective\"]').evaluate(c=>String(c.checked)), 'true', 'the rest of the choice stays');
   await focusQuest(page,'numbers');
   assert.equal(await page.locator('[data-focus-quest=\"numbers\"]').evaluate(c=>String(c.checked)), 'true');
   // back to automatic
   await focusModus(page,'auto');
-  assert.equal(await page.locator('[data-focus-quest=\"round\"]').evaluate(c=>String(c.checked)), 'true');
+  assert.equal(await page.locator('[data-focus-quest=\"units\"]').evaluate(c=>String(c.checked)), 'true');
   assert.equal(await page.locator('[data-focus-quest=\"numbers\"]').evaluate(c=>String(c.checked)), 'false');
   // manual without changing anything keeps the current choice
   await focusModus(page,'manual');

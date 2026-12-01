@@ -510,7 +510,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.deepEqual(await records(), before, 'test help navigation preserves every stored child event');
     }
     assert.deepEqual(fehler, []);
-    t.diagnostic('C/G candidate test: 0.161.2-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+    t.diagnostic('C/G candidate test: 0.162.0-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
   } finally { await testBrowserBeenden(browser, ctx, server); }
 });
 

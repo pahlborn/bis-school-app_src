@@ -40,7 +40,7 @@ const AUFGABEN = Array.from({ length: 60 }, (_, i) => {
 const WARTET = { day: tag(-1), area: 'english', title: 'Glows check', std: {}, quests: [], focusNext: [], pending: true, good: txt('', ''), next: txt('', '') };
 const ASOF = tag(-1);
 const SCHULE = { version: 1, kinder: { mia: { asOf: ASOF, tasks: [...AUFGABEN, WARTET] } } };
-const GLIEDERUNG = { de: ['Standards', 'Bewertungsraster', 'Strengths', 'Areas of Development'], en: ['Standards', 'Rubric', 'Strengths', 'Areas of Development'] };
+const GLIEDERUNG = { de: ['Standards', 'Assessment Criteria', 'Strengths', 'Areas of Development'], en: ['Standards', 'Assessment Criteria', 'Strengths', 'Areas of Development'] };
 const WORT = { de: { rs: 'Requires support (RS)', c: 'Consolidating (C)', m: 'Meeting expectations (M)', e: 'Extending (E)' }, en: { rs: 'Requires support (RS)', c: 'Consolidating (C)', m: 'Meeting expectations (M)', e: 'Extending (E)' } };
 const LV = { RS: 'rs', N: 'rs', C: 'c', M: 'm', E: 'e' }, ORDER = ['rs', 'c', 'm', 'e'];
 
@@ -50,13 +50,13 @@ const schwach = (t) => { const l = Object.values(t.std).map((r) => ORDER.indexOf
 function erwartet(f, heute) {
   const [y, m] = heute.split('-').map(Number), jahr = (m >= 8 ? y : y - 1) + '-08-01';
   let l = AUFGABEN.map((t, i) => ({ t, i }));
-  if (f.area) l = l.filter((x) => x.t.area === f.area);
+  if (f.area) l = l.filter((x) => (x.t.area==='math'?'maths':x.t.area) === f.area);
   if (f.period === '8w') l = l.filter((x) => tage(x.t.day, heute) <= 56);
   if (f.period === 'year') l = l.filter((x) => x.t.day >= jahr);
   if (f.weak) l = l.filter((x) => Object.values(x.t.std).some((r) => ['RS', 'N', 'C'].includes(r)));
   const datum = (a, b) => (a.t.day < b.t.day ? 1 : a.t.day > b.t.day ? -1 : a.i - b.i);
-  const fach = ['math', 'science', 'english', 'deutsch', 'learner'];   // the school's order (Maths, Science, English, Deutsch, Me as a Learner)
-  const cmp = f.sort === 'subject' ? (a, b) => fach.indexOf(a.t.area) - fach.indexOf(b.t.area) || datum(a, b) : f.sort === 'level' ? (a, b) => schwach(a.t) - schwach(b.t) || datum(a, b) : datum;
+  const fach = ['maths', 'science', 'english', 'deutsch', 'reading','learner','events'];   // the school's order (Maths, Science, English, Deutsch, Me as a Learner)
+  const cmp = f.sort === 'subject' ? (a, b) => fach.indexOf(a.t.area==='math'?'maths':a.t.area) - fach.indexOf(b.t.area==='math'?'maths':b.t.area) || datum(a, b) : f.sort === 'level' ? (a, b) => schwach(a.t) - schwach(b.t) || datum(a, b) : datum;
   return l.sort(cmp).map((x) => x.i);
 }
 
@@ -196,7 +196,7 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   const chips = (await k.locator('tr.psrow .pslv').allInnerTexts()).join(' | ');
   assert.ok(!/\b(RS|C|M|E|N)\b/.test(chips.replace(/Extending \(E\)|Meeting expectations \(M\)|Consolidating \(C\)|Requires support \(RS\)/g, '')), 'level codes occur only with their original terms');
   // T2: filters (each alone and combined) and sorting - expectation computed here
-  const faelle = [{ area: 'math' }, { area: 'learner' }, { period: '8w' }, { period: 'year' }, { weak: true }, { sort: 'subject' }, { sort: 'level' },
+  const faelle = [{ area: 'maths' }, { area: 'learner' }, { period: '8w' }, { period: 'year' }, { weak: true }, { sort: 'subject' }, { sort: 'level' },
     { area: 'english', period: 'year', weak: true, sort: 'level' }, { area: 'science', period: '8w', sort: 'date' }];
   for (const f of faelle) {
     const voll = { area: '', period: 'all', weak: false, sort: 'date', ...f };
@@ -245,7 +245,7 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   await k.locator('tr.psrow[data-psrow="3"] [data-psdet]').click();
   assert.deepEqual(await k.locator('tr.psdet[data-psdetrow="3"] h4:has-text("Weitere Einschätzungen") + ul > li').allInnerTexts(), ['Thinkers: mit Unterstützung']);
   // details stay open while filtering
-  await filtern(page, { area: 'math' });
+  await filtern(page, { area: 'maths' });
   assert.ok(await k.locator('tr.psdet[data-psdetrow="0"]').isVisible(), 'still open after filtering');
   await k.locator('tr.psrow[data-psrow="0"] [data-psdet]').click();
   assert.ok(!(await k.locator('tr.psdet[data-psdetrow="0"]').isVisible()));
@@ -324,7 +324,7 @@ test('T6 the child sees none of it; a teacher only with the grant "school data" 
   await erwachsen(page, 'frau', 'Moon-Glass-Paper-8812');
   await kapitelOeffnen(page);
   assert.equal(await kapitel(page).locator('tr.psrow').count(), 60, 'the same table');
-  await kapitel(page).locator('select[data-psf="area"]').selectOption('math');
+  await kapitel(page).locator('select[data-psf="area"]').selectOption('maths');
   assert.equal(await kapitel(page).locator('tr.psrow').count(), 12, 'the teacher can filter');
   await kapitel(page).locator('tr.psrow').first().locator('[data-psdet]').click();
   assert.equal(await kapitel(page).locator('tr.psdet:not([hidden]) h4').count(), 4);

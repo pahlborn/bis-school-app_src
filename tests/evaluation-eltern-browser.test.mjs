@@ -1,3 +1,4 @@
+import {toggleEvaluations} from './app-hilfen.mjs';
 // Both learning targets, correction and withdrawal through the normal parent and child views.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -582,7 +583,7 @@ test('EV4/EV7 manual: confirmed criteria activate the visible gap, automatic foc
   assert.equal(derived.area, 'maths');
   assert.equal(derived.manual.focus, 'none', 'criterion evaluations keep revision metadata without pilot cards');
   t.diagnostic('Setup reached: real form preview wrote zero events; double confirmation stored one validated three-criterion evaluation and derived M-N1=C / M-N3=M.');
-  await P.page.locator('[data-psubj="maths"]').click();
+  if(await P.page.locator('#pEvaluations').count())await toggleEvaluations(P.page);await P.page.locator('[data-psubj="maths"]').click();
   assert.equal(await P.page.locator('.pgap.on').count(), 1, 'confirmed M-N1=C is visibly the active school gap');
   assert.match(await P.page.locator('.pgap.on').innerText(), /Stellenwert.*Time & Numbers/s);
   assert.equal(await P.page.locator('.pgap.wait').count(), 0, 'M-N3=M does not create another gap');
@@ -804,13 +805,40 @@ async function captureSynthetic(page) {
   },NATIVE_DOCUMENT.criteria.map(c=>c.evidence).join('\n'));
 }
 
+// Legacy synthetic result/deferred-response fixtures now sit behind the actual
+// consent protocol. Their callback represents the blocked serialized transport,
+// never a legacy web {source} entry point. Production native policy is tested separately.
+async function sendSyntheticConsent(page,form){
+  await page.evaluate(()=>{
+    const bridge=window.webkit.messageHandlers.bigQuestEvaluation;
+    if(!bridge.__consentV1){const respond=bridge.postMessage.bind(bridge);let pending=null;
+      bridge.postMessage=async request=>{
+        if(request.action==='cancel'){pending=null;return 'cancelled';}
+        if(request.action==='prepare'){
+          if(!window.bigQuestEvaluationForm.authorized(request.context,request.evaluation,request.source))throw Error('Missing live consent');
+          pending={...request,ticket:crypto.randomUUID()};return{ticket:pending.ticket};
+        }
+        if(request.action==='send'){
+          const p=pending;pending=null;if(!p||p.ticket!==request.ticket||p.context!==request.context||p.evaluation!==request.evaluation)throw Error('Invalid ticket');
+          return respond({source:p.source});
+        }
+        throw Error('Legacy bridge call refused');
+      };bridge.__consentV1=true;
+    }
+    if(window.bigQuestNativeImport?.evaluationProtocol!=='consent.v1')Object.defineProperty(window,'bigQuestNativeImport',{configurable:true,value:{evaluationProtocol:'consent.v1'}});
+    window.__evaluationIntegration.renderSheets();
+  });
+  await form.locator('[data-eval-action="review"]').click();
+  await form.locator('[data-eval-action="ai"]').click();
+}
+
 test('EV4 native: synthetic bridge fills the shared draft and preserves original evidence until confirmation', {timeout:120000},async t=>{
   const {P}=await evaluationFamily(t);
   await elternSeite(P.page,'school');
   await P.page.evaluate(result=>{window.webkit={messageHandlers:{bigQuestEvaluation:{postMessage:async request=>{window.__syntheticRequest=request;return result;}}}};},NATIVE_DOCUMENT);
   await captureSynthetic(P.page);
   const form=P.page.locator('#pSchoolEvaluation');
-  await form.locator('[data-eval-action="ai"]').click();
+  await sendSyntheticConsent(P.page,form);
   await form.locator('[name="title"]').waitFor({state:'visible'});
   await P.page.waitForFunction(()=>document.querySelector('[name="title"]')?.value==='Invented native evaluation');
   assert.deepEqual(await form.locator('[data-doc-standard] option:checked').evaluateAll(options=>options.map(o=>o.value)),['none','none'],'missing proposals stay none until EV5');
@@ -838,7 +866,7 @@ test('EV4 native guards: cancellation and account logout discard late synthetic 
   await P.page.evaluate(()=>{window.webkit={messageHandlers:{bigQuestEvaluation:{postMessage:()=>new Promise(resolve=>{window.__finishSynthetic=resolve;})}}};});
   const form=P.page.locator('#pSchoolEvaluation');
   await captureSynthetic(P.page);
-  await form.locator('[data-eval-action="ai"]').click();
+  await sendSyntheticConsent(P.page,form);
   await P.page.waitForFunction(()=>typeof window.__finishSynthetic==='function');
   await form.locator('[data-eval-action="cancel"]').click();
   await form.locator('[data-eval-action="open"]').click();
@@ -848,7 +876,7 @@ test('EV4 native guards: cancellation and account logout discard late synthetic 
   assert.deepEqual(await evaluationEvents(P.page),[]);
   await form.locator('[data-eval-action="cancel"]').click();
   await captureSynthetic(P.page);
-  await form.locator('[data-eval-action="ai"]').click();
+  await sendSyntheticConsent(P.page,form);
   await P.page.waitForFunction(()=>document.querySelector('[data-eval-action="ai"]')?.disabled);
   await form.evaluate(box=>window.__staleEvaluationForm=box.querySelector('form'));
   await P.page.locator('#parentClose').click();
@@ -934,7 +962,7 @@ test('EV4 child guard: changing the actual child selection invalidates capture a
   await elternSeite(P.page,'school');
   await P.page.evaluate(()=>{window.webkit={messageHandlers:{bigQuestEvaluation:{postMessage:()=>new Promise(resolve=>window.__finishSynthetic=resolve)}}};});
   const context=await captureSynthetic(P.page);
-  await P.page.locator('[data-eval-action="ai"]').click();
+  await sendSyntheticConsent(P.page,P.page.locator('#pSchoolEvaluation'));
   await P.page.waitForFunction(()=>typeof window.__finishSynthetic==='function');
   await P.page.locator('#pKidSel').selectOption('lina.sonnenweg');
   await P.page.evaluate(result=>window.__finishSynthetic(result),NATIVE_DOCUMENT);
@@ -1217,7 +1245,7 @@ test('EV5 source: a present unsafe per-criterion binding is none, not known or n
     return form.source(context, 'invented-transfer', text);
   }, source);
   assert.equal(opened, 'opened');
-  await P.page.locator('[data-eval-action="ai"]').click();
+  await sendSyntheticConsent(P.page,P.page.locator('#pSchoolEvaluation'));
   await P.page.waitForFunction(() => window.__evaluationIntegration.draft()?.extracted === true);
   const expected = ['none', 'E-S1', 'none', 'none'];
   assert.deepEqual(await P.page.evaluate(() => window.__evaluationIntegration.draft().assessment.criteria.map(c => c.standard)), expected, 'unsafe binding is none, not E-S1 or M-N6; unbound row keeps known');
@@ -1377,10 +1405,13 @@ const NATIVE_SOURCE = NATIVE_DOCUMENT.criteria.map(c => c.evidence).join('\n');
 async function installNativeMock(page, response, { label = true } = {}) {
   await page.evaluate(({ response, source, label }) => {
     window.__nativeRequests = [];
-    if (label) Object.defineProperty(window, 'bigQuestNativeImport', { configurable: true, value: Object.freeze({ label: Object.freeze({ de: 'Aus Toddle', en: 'From Toddle' }) }) });
-    window.webkit = { messageHandlers: { bigQuestEvaluation: { postMessage: async request => {
+    if (label) Object.defineProperty(window, 'bigQuestNativeImport', { configurable: true, value: Object.freeze({ evaluationProtocol:'consent.v1',label: Object.freeze({ de: 'Aus Toddle', en: 'From Toddle' }) }) });
+    let pending=null;
+    window.webkit = { messageHandlers: { bigQuestEvaluation: { __consentV1:true,postMessage: async request => {
       window.__nativeRequests.push(JSON.parse(JSON.stringify(request)));
-      if (request.action === 'catalog') return 'ok';
+      if(request.action==='cancel'){pending=null;return 'cancelled';}
+      if(request.action==='prepare'){if(!window.bigQuestEvaluationForm.authorized(request.context,request.evaluation,request.source))throw Error('Missing live consent');pending={...request,ticket:crypto.randomUUID()};return{ticket:pending.ticket};}
+      if(request.action==='send'){const p=pending;pending=null;if(!p||p.ticket!==request.ticket||p.context!==request.context||p.evaluation!==request.evaluation)throw Error('Invalid ticket');return response;}
       if (request.action === 'import') {
         const form = window.bigQuestEvaluationForm, context = form.context();
         if (!context) throw new Error('No open new form');
@@ -1388,7 +1419,7 @@ async function installNativeMock(page, response, { label = true } = {}) {
         if (result !== 'opened') throw new Error(result);
         return 'opened';
       }
-      return response;
+      throw Error('Legacy bridge call refused');
     } } } };
   }, { response, source: NATIVE_SOURCE, label });
 }
@@ -1420,13 +1451,13 @@ test('EV5.4 native journey: from the open new form, one full catalog, same draft
   assert.equal(await form.locator('[name="source"]').inputValue(), NATIVE_SOURCE);
   assert.equal(await form.locator('[name="title"]').inputValue(), 'Invented manual start', 'the captured source enters the same draft');
   assert.deepEqual(await evaluationEvents(P.page), []);
-  await form.locator('[data-eval-action="ai"]').click();
+  await sendSyntheticConsent(P.page,form);
   await P.page.waitForFunction(() => document.querySelector('[name="title"]')?.value === 'Invented native evaluation');
   const requests = await P.page.evaluate(() => window.__nativeRequests);
-  assert.deepEqual(requests.map(r => r.action || 'source'), ['import', 'catalog', 'source']);
+  assert.deepEqual(requests.map(r => r.action || 'source'), ['import', 'prepare', 'send']);
   assert.deepEqual(Object.keys(requests[0]), ['action']);
-  assert.deepEqual(Object.keys(requests[1]).sort(), ['action', 'catalog']);
-  assert.deepEqual(Object.keys(requests[2]), ['source']);
+  assert.deepEqual(Object.keys(requests[1]).sort(), ['action','catalog','context','evaluation','source']);
+  assert.deepEqual(Object.keys(requests[2]).sort(), ['action','context','evaluation','ticket']);
   const catalog = requests[1].catalog, codes = catalog.map(e => e.code);
   assert.equal(new Set(codes).size, codes.length);
   assert.ok(catalog.every(e => JSON.stringify(Object.keys(e).sort()) === JSON.stringify(['code', 'de', 'en', 'quest', 'subject']) && typeof e.quest === 'boolean'));
@@ -1461,10 +1492,10 @@ test('EV5.4 native: an invalid returned standard is rejected, never silently dro
   await form.locator('[name="source"]').waitFor({ state: 'visible' });
   for (const bad of ['Z-NOT-IN-CATALOG', '', 7, null]) {
     await installNativeMock(P.page, { ...NATIVE_DOCUMENT, criteria: NATIVE_DOCUMENT.criteria.map((c, i) => i ? c : { ...c, standard: bad }) });
-    await form.locator('[data-eval-action="ai"]').click();
+    await sendSyntheticConsent(P.page,form);
     await P.page.waitForFunction(() => /Ungültiger KI-Entwurf|Invalid AI draft/.test(document.querySelector('#pSchoolEvaluation [role="alert"]')?.textContent || ''));
     assert.equal(await form.locator('[name="title"]').inputValue(), '', 'nothing from the rejected answer is applied');
-    assert.equal(await form.locator('[data-eval-action="ai"]').isDisabled(), false);
+    assert.equal(await form.locator('[data-eval-action="review"]').isDisabled(), false);
     assert.deepEqual(await evaluationEvents(P.page), []);
   }
   assert.deepEqual(P.errors, []);
@@ -1493,8 +1524,8 @@ test('EV5.4 native guards: old, canceled, busy and logged-out contexts cannot fi
   assert.deepEqual(accepted, { once: 'opened', again: 'invalid' }, 'a transfer is consumed once');
   assert.equal(await form.locator('[name="source"]').inputValue(), NATIVE_SOURCE);
   const busyContext = await P.page.evaluate(() => window.bigQuestEvaluationForm.context());
-  await P.page.evaluate(() => { window.webkit.messageHandlers.bigQuestEvaluation.postMessage = async r => r.action === 'catalog' ? 'ok' : new Promise(() => {}); });
-  await form.locator('[data-eval-action="ai"]').click();
+  await P.page.evaluate(() => { window.webkit.messageHandlers.bigQuestEvaluation.postMessage = async r => r.action === 'prepare' ? {ticket:'synthetic-busy-once'} : new Promise(() => {}); });
+  await sendSyntheticConsent(P.page,form);
   await P.page.waitForFunction(() => document.querySelector('[data-eval-action="ai"]')?.disabled);
   assert.equal(await P.page.evaluate(() => window.bigQuestEvaluationForm.context()), null, 'no capture while Claude is busy');
   assert.equal(await P.page.evaluate(({ c, s }) => window.bigQuestEvaluationForm.source(c, 'invented-transfer', s), { c: busyContext, s: NATIVE_SOURCE }), 'invalid');

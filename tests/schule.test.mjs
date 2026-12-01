@@ -74,7 +74,7 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.match(t, /Stand der Daten: 01\.11\.2026 · neueste Evaluation: 27\.10\.2026\. Einstufungen der Lehrkraft/);
   assert.match(await ms.innerText(), /Daraus im automatischen Fokus: Word Problems/);
   // maths: "From school" with the standards of maths and the next steps
-  await page.locator('[data-psubj="maths"]').click();
+  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
   const b = await page.locator('#pSchool').innerText();
   assert.match(b, /Aus der Schule/);
   assert.match(b, /Runden auf Zehner, Hunderter und Tausender\s+Meeting expectations \(M\) 27\.10\.2026\s+vorher: Consolidating \(C\) \(03\.10\.2026\)/);
@@ -91,10 +91,10 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.match(round, /Areas of Development \(Lehrkraft\)/);
   // Me as a Learner: learning skills and learner profile
   await page.locator('#pBack').click();
-  await page.locator('[data-psubj="learner"]').click();
+  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="learner"]').click();
   assert.match(await page.locator('#pSchool').innerText(), /Weitere Einschätzungen[\s\S]*ES = mit Unterstützung/);
   // English
-  await page.locator('#pBack').click(); await page.locator('[data-psubj="maths"]').click();
+  await page.locator('#pBack').click(); if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
   await page.locator('.phdr [data-plang="en"]').click();
   await page.locator('[data-parent-quest="round"] > summary').click();
   assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
@@ -129,7 +129,7 @@ test('another child has no school ratings: overview says so, no starting point',
   await page.waitForSelector('#parentClose');
   await toggleEvaluations(page);
   assert.match(await page.locator('#pEvaluations').innerText(), /Hier erscheinen die übernommenen Evaluations Ihres Kindes\./);
-  await page.locator('[data-psubj="maths"]').click();
+  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
   assert.equal(await page.locator('.pquest', { hasText: '🏫 Schule' }).count(), 0);
   assert.deepEqual(fehler, []);
   await ctx.close();
