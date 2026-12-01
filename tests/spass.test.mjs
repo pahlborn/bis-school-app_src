@@ -218,7 +218,7 @@ test('Mottozeiten: Halloween-Kuerbis, Adventskalender mit Tuerchen bis heute', a
   assert.deepEqual(await lies(page, 'advent2026'), [3]);
   assert.equal(await page.textContent('.door[data-door="3"] .day'), '3');
   assert.equal(await page.textContent('.door[data-door="3"] .advent-open'), '✓');
-  assert.ok((await page.textContent('#doorBody')).includes('Door 3'));
+  assert.equal(await page.locator('#doorBody [data-advent-story-day]').getAttribute('data-advent-story-day'),'3');assert.equal(await page.locator('#doorBody h4').innerText(),'A wooden face');
   assert.deepEqual(fehler, []);
   await a.ctx.close();
 

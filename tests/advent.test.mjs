@@ -127,7 +127,7 @@ test('all 24 original question/answer mappings; keyboard, feedback, reload and y
     assert.equal(await page.locator('.door[data-door="1"] .day').textContent(), '1');
     assert.equal(await page.locator('.door[data-door="1"] .advent-open').textContent(), '✓');
     assert.equal(await page.locator('#doorBody').evaluate(e => document.activeElement === e), true);
-    const joke = await page.locator('#doorBody .story').textContent();
+    const story = await page.locator('#doorBody .advent-story').textContent();
     await klick(page, '.door[data-door="2"]');
     await page.locator('#doorBody [data-a]').filter({ hasText: /^34$/ }).click();
     assert.match(await page.locator('#doorBody').textContent(), /^Good try! It is 37\./);
@@ -139,8 +139,8 @@ test('all 24 original question/answer mappings; keyboard, feedback, reload and y
     await page.waitForSelector('#home h1');
     assert.equal(await page.locator('.door.open').count(), 2);
     await klick(page, '.door[data-door="1"]');
-    assert.equal(await page.locator('#doorBody .story').textContent(), joke);
-    assert.equal(await page.locator('#doorBody [data-content-vote]').count() > 0, true, 'existing content feedback remains');
+    assert.equal(await page.locator('#doorBody .advent-story').textContent(), story);
+    assert.equal(await page.locator('#doorBody [data-content-vote]').count(),0,'calendar story replaces only the calendar joke; general feedback stays tested separately');
     await page.clock.setFixedTime(new Date('2027-12-01T12:00:00'));
     await page.reload();
     await page.waitForSelector('#home h1');
@@ -191,7 +191,7 @@ test('desktop, iPad portrait/landscape and 320px display 24 readable, separate g
   }
 });
 
-test('light and dark themes keep answers, joke, origin, note and feedback readable', async () => {
+test('light and dark themes keep calendar answers, supplied story, title and localized credit readable', async () => {
   for (const scheme of ['light', 'dark']) {
     const { ctx, page, fehler } = await open({ zeit: '2026-12-06T12:00:00', colorScheme: scheme, viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true });
     const measurements = [];
@@ -199,7 +199,7 @@ test('light and dark themes keep answers, joke, origin, note and feedback readab
       assert.equal(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches), scheme === 'dark');
       const check = async (label, required) => {
         for (const selector of required) assert.ok(await page.locator(selector).count() > 0, label + ': ' + selector + ' exists');
-        const values = await page.locator('#doorBody > p, #doorBody .btn, #doorBody .story, #doorBody .joke-from, #doorBody .joke-note, #doorBody .content-feedback > span, #doorBody .content-feedback > p').evaluateAll(elements => elements.map(e => {
+        const values = await page.locator('#doorBody > p, #doorBody .btn, #doorBody .advent-story h3, #doorBody .advent-story h4, #doorBody .advent-story p').evaluateAll(elements => elements.map(e => {
           const rgb = color => color.match(/[\d.]+/g).map(Number);
           const foreground = rgb(getComputedStyle(e).color);
           let ancestor = e, background;
@@ -220,17 +220,13 @@ test('light and dark themes keep answers, joke, origin, note and feedback readab
       await page.locator('.door[data-door="6"]').tap();
       await check('question', ['#doorBody > p', '#doorBody [data-a]']);
       await page.locator('#doorBody [data-a]').first().tap();
-      await check('day6 joke', ['#doorBody .story', '#doorBody .joke-from', '#doorBody .content-feedback > span', '#doorBody .content-feedback > p']);
-      const joke = await page.locator('#doorBody .story').textContent();
-      await page.locator('#doorBody [data-content-vote="up"]').tap();
-      await check('feedback selected', ['#doorBody [data-content-vote="up"][aria-pressed="true"]']);
-      await page.locator('.door[data-door="1"]').tap();
-      await page.locator('#doorBody [data-a]').first().tap();
-      await check('original note-bearing joke', ['#doorBody .joke-note', '#doorBody .joke-from']);
-      if (process.env.BQ_ADVENT_EVIDENCE) await page.locator('#advent').screenshot({ path: path.join(process.env.BQ_ADVENT_EVIDENCE, scheme + '-note-feedback.png') });
-      await page.locator('.door[data-door="6"]').tap();
-      assert.equal(await page.locator('#doorBody .story').textContent(), joke, 'opened joke is retained');
-      await check('reopened day6 joke', ['#doorBody .story']);
+      await check('day6 story', ['#doorBody .advent-story h3','#doorBody .advent-story h4','#doorBody [data-advent-story-text] p','#doorBody .advent-story-credit']);
+      const story=await page.locator('#doorBody .advent-story').textContent();
+      assert.equal(await page.locator('#doorBody [data-content-vote]').count(),0);
+      await page.locator('.door[data-door="1"]').tap();await page.locator('#doorBody [data-a]').first().tap();
+      await check('another supplied episode', ['#doorBody [data-advent-story-day="1"]','#doorBody .advent-story-credit']);
+      if(process.env.BQ_ADVENT_EVIDENCE)await page.locator('#advent').screenshot({path:path.join(process.env.BQ_ADVENT_EVIDENCE,scheme+'-story-credit.png')});
+      await page.locator('.door[data-door="6"]').tap();assert.equal(await page.locator('#doorBody .advent-story').textContent(),story,'opened episode is retained');await check('reopened day6 story',['#doorBody .advent-story h4']);
       assert.deepEqual(fehler, []);
       console.log('Advent contrast ' + scheme + ': ' + JSON.stringify(measurements));
     } finally { await ctx.close(); }
@@ -281,7 +277,7 @@ test('encrypted one-file build unlocks and decodes all gifts with network offlin
     await page.locator('#doorBody [data-a]').first().tap();
     assert.equal(await page.locator('.door[data-door="6"] .advent-open').textContent(), '✓');
     await klick(page, '.door[data-door="6"]');
-    assert.match(await page.locator('#doorBody .story').textContent(), /Door 6/);
+    assert.equal(await page.locator('#doorBody [data-advent-story-day]').getAttribute('data-advent-story-day'),'6');assert.equal(await page.locator('#doorBody h4').innerText(),'When the clock struck');
     await decode(page);
     assert.deepEqual(network, []);
     assert.deepEqual(errors, []);

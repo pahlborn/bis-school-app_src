@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {adventGeschichteDaten,ADVENT_STORY_FILES} from './adventgeschichte.mjs';
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const MODUL_ORDNER = path.join(WURZEL, 'src', 'module');
@@ -22,6 +23,7 @@ export const MODUL_JSON = Object.freeze({
   DAILY_WORD_DATA:'docs/inhalte/words-trivia-365.json',
   DAILY_EXPLAIN_DATA:'docs/inhalte/explain-it-daily-365.json'
 });
+export const MODUL_DATEIEN=Object.freeze([...Object.values(MODUL_JSON),...ADVENT_STORY_FILES]);
 
 /** Modulliste aus module.json; bauart 'live' liefert nur Live-Module, 'test' alle. */
 export function modulListe(bauart = 'live', ordner = MODUL_ORDNER) {
@@ -65,6 +67,12 @@ export function moduleEinsetzen(app, { bauart = 'live', ordner = MODUL_ORDNER } 
       const marker=`/*BQ_JSON:${name}*/null`;
       if(quelle.split(marker).length!==2)throw new Error(`Tagesinhalt ${name}: genau eine Datenmarke erforderlich.`);
       const data=JSON.parse(fs.readFileSync(path.resolve(ordner,'..','..',file),'utf8'));
+      quelle=quelle.replace(marker,()=>JSON.stringify(data).replace(/</g,'\\u003c'));
+    }
+    if(m.name==='adventgeschichte'){
+      const marker='/*BQ_ADVENT_STORY*/null';
+      if(quelle.split(marker).length!==2)throw new Error('Advent story: exactly one data marker required.');
+      const data=adventGeschichteDaten({wurzel:path.resolve(ordner,'..','..')});
       quelle=quelle.replace(marker,()=>JSON.stringify(data).replace(/</g,'\\u003c'));
     }
     for (const name of exportNamen(quelle)) {

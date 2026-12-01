@@ -1,0 +1,152 @@
+{
+  "sourceCommit": "7a8ca0c717b7651572df9a0b1a7be531dbc65011",
+  "sourceDirectory": "docs/inhalte/advent-nussknacker-2026",
+  "storySha256": "c1807b8ceb5946a4f82b4402bb74ae0bb4dd5c70ffb5437e6c236ea75009044a",
+  "illustrationOrigin": "AI-generated illustrations supplied with the authorized story package.",
+  "assets": [
+    {
+      "day": 1,
+      "path": "bilder/tuerchen-01.webp",
+      "bytes": 64214,
+      "sha256": "215b8082fbb6f7aba9587f64ea1be760e949b52aceacc2d971a2211d0b55e681"
+    },
+    {
+      "day": 2,
+      "path": "bilder/tuerchen-02.webp",
+      "bytes": 78616,
+      "sha256": "2b9b4379a1ff75d655b3a39225170afde0a2fc516ad36e046756f186f3599613"
+    },
+    {
+      "day": 3,
+      "path": "bilder/tuerchen-03.webp",
+      "bytes": 82392,
+      "sha256": "39675933b4dedcfa23540625dd719453a07421b13c69ec9f3ee274881d72bba9"
+    },
+    {
+      "day": 4,
+      "path": "bilder/tuerchen-04.webp",
+      "bytes": 75134,
+      "sha256": "4755fac915f95fd68511bf0ed3f9266fcf758a5ed04302daa97cbe852c3c5243"
+    },
+    {
+      "day": 5,
+      "path": "bilder/tuerchen-05.webp",
+      "bytes": 74166,
+      "sha256": "770004e4bf7b031901d654048cedb8c66fcd13b2f7790e9b3e68bd061ef2ca3c"
+    },
+    {
+      "day": 6,
+      "path": "bilder/tuerchen-06.webp",
+      "bytes": 61320,
+      "sha256": "aac70ec1f98da4951eea06bef898e14845da7ad811902adf808d8fc6ecf6a48b"
+    },
+    {
+      "day": 7,
+      "path": "bilder/tuerchen-07.webp",
+      "bytes": 76374,
+      "sha256": "1f6559cb1789a3693c64ade893e16da49c60b115c4cfc2ff5f22d15a9104e3b3"
+    },
+    {
+      "day": 8,
+      "path": "bilder/tuerchen-08.webp",
+      "bytes": 84846,
+      "sha256": "408fc125ccba3b1c5228fba7091d0fa50d3cec971bfc8fd8010fb19d7b25c770"
+    },
+    {
+      "day": 9,
+      "path": "bilder/tuerchen-09.webp",
+      "bytes": 74354,
+      "sha256": "15553ea82773f71cce275dfeaa946c50c5c3654b18aa0f2dbba6fba63055b1b8"
+    },
+    {
+      "day": 10,
+      "path": "bilder/tuerchen-10.webp",
+      "bytes": 85488,
+      "sha256": "89b2c3d8dc48f5256e13d1356939b2977766362c719f3aede5fbd1a2171266df"
+    },
+    {
+      "day": 11,
+      "path": "bilder/tuerchen-11.webp",
+      "bytes": 92772,
+      "sha256": "cd2823f824858d47e5871c798c032a77a63b98ad00c7e16f72978f4b33723041"
+    },
+    {
+      "day": 12,
+      "path": "bilder/tuerchen-12.webp",
+      "bytes": 85444,
+      "sha256": "29c1058ef690eca724ae394c76d7825e8b80a687507f062f6d618399d0342639"
+    },
+    {
+      "day": 13,
+      "path": "bilder/tuerchen-13.webp",
+      "bytes": 76120,
+      "sha256": "74f299e61784f1d07d4aab542bb53fc27ab787d1402cd95c70fda472026907de"
+    },
+    {
+      "day": 14,
+      "path": "bilder/tuerchen-14.webp",
+      "bytes": 72150,
+      "sha256": "b7ef0543510f3d3c0d8fea43b2f932b3621f9b86511ba8860265e616da0c5495"
+    },
+    {
+      "day": 15,
+      "path": "bilder/tuerchen-15.webp",
+      "bytes": 68850,
+      "sha256": "1861869a4ccbe2ea627196f4f8d9ae7c95510c1844fe7af025772abd8565cdac"
+    },
+    {
+      "day": 16,
+      "path": "bilder/tuerchen-16.webp",
+      "bytes": 59880,
+      "sha256": "630e7fdbe8470c51e422a102d1812b0b3a27ed5a64d7237d1f3c789b8674a496"
+    },
+    {
+      "day": 17,
+      "path": "bilder/tuerchen-17.webp",
+      "bytes": 78750,
+      "sha256": "9a231aa80c17711312f20361334f5be7b4be7f649b2e7ba46e34f867577d5df0"
+    },
+    {
+      "day": 18,
+      "path": "bilder/tuerchen-18.webp",
+      "bytes": 73400,
+      "sha256": "c2626cd608e934ec8fce32131a61ef8c9b14645a104e542f8b49f626813ed120"
+    },
+    {
+      "day": 19,
+      "path": "bilder/tuerchen-19.webp",
+      "bytes": 73862,
+      "sha256": "0c1677bed15850d76cba5c340308224647e0a5a440c11fac456e0f80b6290a41"
+    },
+    {
+      "day": 20,
+      "path": "bilder/tuerchen-20.webp",
+      "bytes": 71826,
+      "sha256": "a0bc08d4ef5605c2d646116f59a74b70a649ee38c5f8d82bceac736af29ca40f"
+    },
+    {
+      "day": 21,
+      "path": "bilder/tuerchen-21.webp",
+      "bytes": 87820,
+      "sha256": "8afd868675af93a72d9ee80172a7738ce6b137c89bccca189da7f08de2450b51"
+    },
+    {
+      "day": 22,
+      "path": "bilder/tuerchen-22.webp",
+      "bytes": 83456,
+      "sha256": "5b48a6c10632216f9f53363c879de754c021ca0fa4ae580836881e6dcad3eff9"
+    },
+    {
+      "day": 23,
+      "path": "bilder/tuerchen-23.webp",
+      "bytes": 75566,
+      "sha256": "e07de88d01f0f4f522231ca223f5109e8b5b2e56733b8b9a0552284702b94968"
+    },
+    {
+      "day": 24,
+      "path": "bilder/tuerchen-24.webp",
+      "bytes": 75502,
+      "sha256": "ae3347e9f239e790898a2373b7634a8b890e16965134243595a6f966bd9f3013"
+    }
+  ]
+}

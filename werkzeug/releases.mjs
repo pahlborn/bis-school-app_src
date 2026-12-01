@@ -11,6 +11,15 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [{
+      en: 'Each available Advent door now reveals one illustrated episode of The Nutcracker and the Mouse King after either answer. Read it again directly in the child’s reading language. All 24 supplied illustrations are included for offline reading.',
+      de: 'Jedes verfügbare Adventstürchen zeigt nach jeder Antwort eine bebilderte Folge von Nussknacker und Mausekönig. Beim erneuten Öffnen lässt sie sich direkt in der Lesesprache des Kindes lesen. Alle 24 mitgelieferten Bilder sind auch offline enthalten.'
+    }],
+    bugfixes: []
+  },
+  history: [{
+    version: 'V 0.162 (Betaversion)',
+    epics: [],
+    stories: [{
       en: 'Evaluations & Practice Settings brings evaluations, focus, Learning goals, quest access and practice sheets together. Automatic and Manual changes ask first. Without an evaluation, focus follows your child’s practice progress or the full starter set.',
       de: 'Evaluations & Aufgabensteuerung bündelt Evaluations, Fokus, Learning goals, Quest-Freigaben und Übungsblätter. Wechsel zwischen Automatisch und Manuell fragen nach. Ohne Evaluation folgt der Fokus dem Übungsstand oder dem ganzen Startpaket.'
     }, {
@@ -21,8 +30,7 @@ export const RELEASE_NOTES = {
       de: 'Kinder melden eine gesperrte Coming-up-Quest mit „We did this at school!“. Eltern erhalten die Meldung und können freigeben oder „Nicht jetzt“ wählen. Die Elternanmeldung wartet auf die Daten aller Kinder, mit Ladefortschritt, Wartehinweis und Hilfe bei Problemen.'
     }],
     bugfixes: []
-  },
-  history: [{
+  }, {
     version: 'V 0.161.2 (Betaversion)',
 epics: [],
     stories: [{

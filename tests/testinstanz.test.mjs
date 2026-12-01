@@ -1,5 +1,5 @@
 import {toggleEvaluations} from './app-hilfen.mjs';
-import { MODUL_JSON } from '../werkzeug/module.mjs';
+import { MODUL_DATEIEN } from '../werkzeug/module.mjs';
 // Stufe 3c, Werkzeug-Teil: Bauart "Testinstanz" (werkzeug/testinstanz.mjs, testinstanzBauen in werkzeug/bauen.mjs).
 // Testbau ohne Schuldaten, ohne konten.json, ohne Familienpasswort; Speicher unter bqt_, Token unter bqt_gh. Der Suchlauf
 // (testinstanzPruefen) findet jede Abweichung - hier je Pruefung mit einer absichtlich falschen Fassung belegt.
@@ -217,7 +217,7 @@ test('Bau bricht ab und schreibt nichts, wenn ein verbotenes Wort ohne Ersatz in
   const w = fs.mkdtempSync(path.join(os.tmpdir(), 'bq-ti-wurzel-'));
   try {
     for (const d of ['src/module', 'werkzeug']) fs.cpSync(path.join(WURZEL, d), path.join(w, d), { recursive: true, filter: (q) => !q.includes('node_modules') });
-    for(const file of Object.values(MODUL_JSON)){fs.mkdirSync(path.dirname(path.join(w,file)),{recursive:true});fs.copyFileSync(path.join(WURZEL,file),path.join(w,file));}
+    for(const file of MODUL_DATEIEN){fs.mkdirSync(path.dirname(path.join(w,file)),{recursive:true});fs.copyFileSync(path.join(WURZEL,file),path.join(w,file));}
     for (const d of ['icon-180.png', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(WURZEL, d), path.join(w, d));
     fs.writeFileSync(path.join(w, 'index.html'), lies('index.html').replace('</body>', '<!-- Zeckser --></body>'));
     const ziel = path.join(w, 'ziel');
@@ -354,7 +354,7 @@ async function testBrowserBeenden(browser, ctx, server) {
 test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal eingeben, Kind meldet sich ueber das Test-Repo an, ein Fach oeffnet sich, nur bqt_-Eintraege gelesen und geschrieben', async (t) => {
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-test-kandidat');
   const candidate = await testinstanzBauen({ ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 162, 0, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 162, 1, 'beta']);
   assert.equal(candidate.pruefungen.length, 18);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate test build passes every existing search check');
   const server = http.createServer((req, res) => {
@@ -510,7 +510,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.deepEqual(await records(), before, 'test help navigation preserves every stored child event');
     }
     assert.deepEqual(fehler, []);
-    t.diagnostic('C/G candidate test: 0.162.0-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+    t.diagnostic('C/G candidate test: 0.162.1-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
   } finally { await testBrowserBeenden(browser, ctx, server); }
 });
 

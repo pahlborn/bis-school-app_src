@@ -57,14 +57,14 @@ test('actual ChildWriter votes survive replay, base, snapshot/new device and a m
  const fallback=await stateFrom(replacements,snapshot,{now:now+1000});assert.equal(fallback.weg,'voll');assert.deepEqual(fallback.state.jokeRejected,[id]);
  assert.deepEqual(plain(S.holen('eventErrors')),[]);
 });
-test('greeting and freshly opened Advent door attach real thumb handlers and never choose a rejected joke again',()=>{
+test('greeting retains active thumb handlers; Advent story does not alter general joke feedback',()=>{
  for(const bauart of['live','test']){
   const S=titleApp({}, {bauart,seite:true,uhr:stellbareUhr(Date.parse('2026-12-01T10:00:00Z'))}),store=S.holen('store');
   S.holen('greetGo')('joke');const id=S.$('#greetJoke [data-content-vote]').dataset.contentItem;
   S.klick('#greetJoke [data-content-vote="down"]');assert.ok(store.get('jokeRejected',[]).includes(id));
   S.holen('greetGo')('joke');assert.notEqual(S.$('#greetJoke [data-content-vote]').dataset.contentItem,id);
-  S.holen('openDoor')(1);S.klick('#doorBody [data-a]');const doorID=S.$('#doorBody [data-content-vote]').dataset.contentItem;
-  S.klick('#doorBody [data-content-vote="down"]');assert.ok(store.get('jokeRejected',[]).includes(doorID),'newly created Advent DOM must have an active child vote handler');
-  S.holen('openDoor')(1);assert.notEqual(S.$('#doorBody [data-content-vote]').dataset.contentItem,doorID);assert.deepEqual(plain(S.holen('eventErrors')),[]);
+  const rejected=plain(store.get('jokeRejected',[])),feedback=plain(store.get('contentFeedback',{}));
+  S.holen('openDoor')(1);S.klick('#doorBody [data-a]');assert.ok(S.$('#doorBody').querySelector('[data-advent-story-day="1"]'));const text=S.$('#doorBody').querySelector('[data-advent-story-day]').textContent;
+  assert.equal(S.$('#doorBody').querySelectorAll('[data-content-vote]').length,0,'only the calendar joke was replaced');S.holen('openDoor')(1);assert.equal(S.$('#doorBody').querySelector('[data-advent-story-day]').textContent,text);assert.deepEqual(plain(store.get('jokeRejected',[])),rejected);assert.deepEqual(plain(store.get('contentFeedback',{})),feedback);assert.deepEqual(plain(S.holen('eventErrors')),[]);
  }
 });
