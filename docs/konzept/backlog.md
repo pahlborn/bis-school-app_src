@@ -199,6 +199,8 @@ Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel �
 
 ## v2 · später
 
+- **Testkind-Auswahl prüfen und entscheiden (Peter 01.12.):** Eine Auswahl künstlicher Testkinder mit „Als Testkind spielen“ ist wünschenswert. Für v2 prüfen und dann entscheiden, **ob und für wen** diese Funktion unterstützt werden soll. Die ältere Kontenfassung konnte Testkinder kennzeichnen; die aktuelle Kontenübernahme reicht dieses Merkmal nicht weiter, sodass die besondere Auswahl dort fehlt. Den Hintergrund dieser Lücke bei der V2-Entscheidung klären; eine bewusste Abschaffungsentscheidung ist bislang nicht belegt. **Entscheidung über die Unterstützung offen, kein aktueller Umsetzungsauftrag.**
+
 - **Automatische Fehlermeldung an den Admin mit Diagnoseprotokoll (Peter 01.12.):** Für Fälle wie „1 Eintrag nicht übernommen“ eine Fehlernachricht automatisch erstellen und den Admin damit benachrichtigen, damit er die Ursache untersuchen kann. Dafür Protokollierung und eine Logdatei vorsehen, datensparsam und möglichst anonymisiert; technische Angaben wie BQ-Fehlernummer, App-Version, Zeitpunkt und Ablehnungsgrund genügen als Ausgangspunkt, keine Lernantworten, Klarnamen oder Zugangsdaten protokollieren. Übermittlung und Anonymisierung vor der Umsetzung konkret festlegen. **Gehört zu v2.** Die aktuelle Nachbesserung erhält Fehlercode, verständliche Details und einen passenden Lösungsweg; automatischer Adminversand und das neue Protokoll-/Logdateisystem folgen erst in v2.
 
 - BQ-1001 Datenaktualisierung: bei einem Fehlschlag automatisch bis zu dreimal bei den nächsten Starts erneut versuchen, erst danach die Leiste zeigen (Peter 29.11.: „kommt in den Backlog für v2“).
