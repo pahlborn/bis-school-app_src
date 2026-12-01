@@ -41,6 +41,7 @@ test('current error retry reloads once; general help has no retry action',async(
   await page.locator('#pHelp').click();await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));assert.equal(await page.locator('[data-migrretry]').count(),0);
   await page.locator('#pOverview').click();await page.evaluate(()=>localStorage.setItem('bq2_migr',JSON.stringify({ok:false})));await page.locator('.phdr [data-plang="en"]').click();
   assert.equal(await page.evaluate(()=>window.__fixCheck.canRetry()),true);
+  await page.locator('#pHelp').click();await page.locator('#pMessages > summary').click();await page.locator('[data-issue="BQ-1001"] > summary').click();assert.equal(await page.locator('[data-issue="BQ-1001"] [data-help-go="backup"]').count(),0,'PIN context does not link to an unavailable backup section');await page.locator('[data-issue="BQ-1001"] [data-help-go="migration"]').click();assert.equal(await page.locator('.pmigr-note:visible').count(),1);assert.equal(await page.locator('[data-migrretry]:visible').count(),1);assert.ok(await page.locator('.pmigr-note').evaluate(p=>p.getBoundingClientRect().bottom>document.querySelector('.phdr').getBoundingClientRect().bottom),'actual warning is visible after the help link');
   await Promise.all([page.waitForNavigation(),page.locator('[data-migrretry]').click()]);await page.waitForSelector('#parentForm');assert.notEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq2_migr')||'null')?.ok),false);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
