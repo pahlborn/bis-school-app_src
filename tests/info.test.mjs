@@ -73,6 +73,7 @@ test('grown-ups area: every section has ⓘ with a German explanation; no guide 
   await elternSeite(page, 'settings');
   await elternSeite(page, 'aboutapp');
   keys.push(...(await infos()));
+  await elternSeite(page,'sheets');keys.push(...await infos());await elternSeite(page,'settings');
   for (const k of ['guidance', 'calendar', 'storycap', 'profile', 'version', 'sheets']) assert.ok(keys.includes(k), 'info at ' + k);
   const t = await hilfe(page, '#aboutBody .info-btn[data-help="storycap"]', 'Pisolala-Geschichten');
   assert.match(t, /spannend/);

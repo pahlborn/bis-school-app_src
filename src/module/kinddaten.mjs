@@ -52,7 +52,7 @@ export const KINDDATEN_FORMAT = 'bq-kinddaten';
 export const KINDDATEN_STELLEN = Object.freeze([
   ['attempts', 'kind'], ['ev', 'kind'], ['due', 'kind'], ['best_', 'kind', 1], ['total', 'kind'], ['badges', 'kind'], ['tried', 'kind'],
   ['treeLedger','kind'], ['treeStage', 'kind'], ['rankSeen', 'kind'], ['rankPolicy', 'kind'], ['name', 'kind'], ['lastName', 'kind'], ['birthday', 'kind'], ['mySchool', 'kind'], ['emoji', 'kind'],
-  ['bdayParty', 'kind'], ['sheets', 'kind'], ['sheetNo', 'kind'], ['focusMode', 'kind'], ['focusManual', 'kind'], ['unlocked', 'kind'],
+  ['bdayParty', 'kind'], ['sheets', 'kind'], ['sheetNo', 'kind'], ['focusMode', 'kind'], ['focusManual', 'kind'], ['unlocked', 'kind'], ['locked','kind'], ['topicRequests','kind'],
   ['storyCap', 'kind'], ['greetDay', 'kind'], ['mysteryDone', 'kind'], ['storyRead', 'kind'], ['jokeSeen', 'kind'], ['starLedger','kind'], ['contentFeedback','kind'], ['jokeRejected','kind'], ['chk_', 'kind', 1],
   ['advent', 'kind', 1], ['kidLang', 'kind'], ['muted', 'kind'], ['events', 'kind'],
   ['gaps', 'schule'],

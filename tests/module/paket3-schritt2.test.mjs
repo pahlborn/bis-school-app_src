@@ -59,3 +59,32 @@ test('school topic requests replay/sync once, resolve persistently and never con
  const later=event('topic_requested',{quest:'times',day:'2026-12-01'},'2026-12-01T11:00:00Z');assert.ok(derive([asked,dismissed,later],{now}).topicRequests.times);
  const invalid=event('topic_requested',{quest:'__proto__',day:'2026-12-01'},'2026-12-01T10:00:00Z');assert.ok(checkEvent(invalid).length);
 });
+
+test('legacy own-answer evidence participates in the existing RS/C fallback without a new evidence rule',()=>{
+ const items=practiceHierarchy(subjects,worlds,{}).flatMap(s=>s.items);
+ const evidence=k=>({level:k==='detective'?'c':'m',n:0,evidenceN:k==='detective'?10:0});
+ assert.deepEqual(practiceFallback(items,evidence,()=>true),['detective']);
+ assert.deepEqual(practiceFallback(items,()=>({level:'m',n:0,evidenceN:10}),()=>true),[],'existing secure legacy answers are not a new empty child');
+});
+
+test('later readiness exceptions surface BQ-3001; recovery, superseding scans and logout retain ownership',async()=>{
+ let mode='ready',current=true,waiters=[];const statuses=[],progress=[];
+ const loading=createParentLoading({sync:async()=>{},children:()=>['a','b'],ready:async id=>{if(mode==='error')throw Error('synthetic cache failure');if(mode==='delayed')return new Promise((resolve,reject)=>waiters.push({resolve,reject,id}));return true;},isCurrent:()=>current,progress:s=>progress.push(s),open(){},status:s=>statuses.push(s)});
+ await loading.start();assert.equal(loading.state.state,'ready');mode='error';await loading.refresh();assert.equal(loading.state.state,'error');assert.equal(loading.state.code,'BQ-3001');
+ mode='ready';await loading.refresh();assert.deepEqual(loading.state,{state:'ready',loaded:2,total:2});
+ mode='delayed';const broken=loading.refresh();await flush();waiters[0].reject(Error('synthetic malformed cache'));await broken;assert.equal(loading.state.code,'BQ-3001');const n=progress.length;waiters[1].resolve(true);await flush();assert.equal(progress.length,n,'late sibling success cannot overwrite an error');assert.equal(loading.state.code,'BQ-3001');
+ waiters=[];const stale=loading.refresh();await flush();mode='ready';await loading.refresh();const snapshot=loading.state;waiters[0].reject(Error('stale failed read'));waiters[1].resolve(true);await stale;assert.deepEqual(loading.state,snapshot,'older refresh cannot replace newer ready state');
+ mode='delayed';waiters=[];const cancelled=loading.refresh();await flush();const count=statuses.length;loading.cancel();current=false;waiters.forEach(w=>w.reject(Error('logged out')));await cancelled;assert.equal(statuses.length,count);assert.equal(loading.state,null);
+});
+
+test('actual saved child-cache reader distinguishes absent/new data from malformed or inaccessible storage',async()=>{
+ const{anmKindDatenGeladen}=await import('../../src/module/anmeldung.mjs');const kind='p_Synthetic';let raw=null,report;
+ const read=()=>anmKindDatenGeladen({ablage:{getItem:()=>raw},kind,bericht:report});const fails=()=>assert.throws(read,e=>e.code==='BQ-3001');
+ assert.equal(read(),false);raw='{}';assert.equal(read(),false);
+ for(const value of ['{broken','null','[]','7','{"kind:privat:p_Synthetic":null}']){raw=value;fails();}
+ const states=Object.fromEntries(['kind:lern','kind:privat','schule','eltern:allg'].map(type=>{const area=type+':'+kind;return[area,{bereich:area,log:[],merker:{}}];}));raw=JSON.stringify(states);assert.equal(read(),true,'a genuinely new child with empty valid area logs is ready');
+ const pending=structuredClone(states);pending['schule:'+kind].merker=null;raw=JSON.stringify(pending);assert.equal(read(),false);
+ const broken=structuredClone(states);delete broken['kind:lern:'+kind];broken['schule:'+kind].log=null;raw=JSON.stringify(broken);fails();
+ raw=JSON.stringify(states);report={bereiche:{['schule:'+kind]:{ok:false,fehler:'offline'}}};fails();report={bereiche:{['schule:'+kind]:{ok:true}}};assert.equal(read(),true);
+ assert.throws(()=>anmKindDatenGeladen({ablage:{getItem(){throw Error('synthetic storage access denied');}},kind}),e=>e.code==='BQ-3001');
+});

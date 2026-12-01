@@ -9,9 +9,10 @@ export function createParentLoading({sync,children,ready,isCurrent,progress,open
     const active=()=>generation===run&&isCurrent();
     const show=value=>{if(!active())return;latest=value;status(value);if(!opened){opened=true;open(value);}};
     const scan=async(allowOpen)=>{
-      const version=++scanVersion,ids=[...new Set(children())];let loaded=0;
+      const version=++scanVersion,ids=[...new Set(children())];let loaded=0,failed=false;
       if(!active())return;latest={state:'loading',loaded,total:ids.length};progress(latest);
-      await Promise.all(ids.map(async id=>{if(await ready(id)){if(!active()||version!==scanVersion)return;loaded++;latest={state:'loading',loaded,total:ids.length};progress(latest);}}));
+      try { await Promise.all(ids.map(async id=>{if(await ready(id)){if(failed||!active()||version!==scanVersion)return;loaded++;latest={state:'loading',loaded,total:ids.length};progress(latest);}})); }
+      catch(error) { failed=true;if(active()&&version===scanVersion){clear();show({...latest,state:'error',code:'BQ-3001'});}return; }
       if(!active()||version!==scanVersion||!allowOpen)return;
       if(loaded===ids.length){clear();show({state:'ready',loaded,total:ids.length});}
       else if(opened)show({state:'pending',loaded,total:ids.length});

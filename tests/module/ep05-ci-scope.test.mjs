@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {execFileSync} from 'node:child_process';
+import {test} from 'node:test';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';import fs from 'node:fs';import {execFileSync} from 'node:child_process';
 import {appSandbox} from '../app-sandbox.mjs';import {committedApp} from './ep01-rest-fixtures.mjs';import {MODUL_JSON} from '../../werkzeug/module.mjs';
 const BASE='ef8d2b0b02c22f6b431f773f3cd68161d9d44c81';
 test('CI repairs preserve tree/star/knowledge modules and exact focus/generator behavior outside the approved causes',()=>{
@@ -38,8 +38,11 @@ test('CI repairs preserve tree/star/knowledge modules and exact focus/generator 
  }
  const html=committedApp(BASE).replace(/\/\*BQ_JSON:(DAILY_WORD_DATA|DAILY_EXPLAIN_DATA)\*\/null/g,(_,name)=>JSON.stringify(JSON.parse(execFileSync('git',['show',`${BASE}:${MODUL_JSON[name]}`],{encoding:'utf8'}))).replace(/</g,'\\u003c'));
  const old=appSandbox({seed:71,anpassen:()=>html}),current=appSandbox({seed:71});
- assert.equal(String(current.holen('focusTopics')).replace(',schoolLogVersion()',''),String(old.holen('focusTopics')));
- for(const name of ['focusAuto','focusNeed','cleanFocus','classTopics','standOf','score','showResults','buildExamples','buildToday','qId','levelOf','rnd','shuffle','pick'])assert.equal(String(current.holen(name)),String(old.holen(name)),name);
+ // A's approved data-driven fallback, availability and cache key are protected exactly; all other functions below remain baseline byte comparisons.
+ const focusHashes={focusTopics:'d6991eacf1ac5f2f21fea4d88853e0606eb839136776df0ee91970af4dcd9ec0',focusAuto:'e5f680716e28a78b422dad92ce533d4bc6c30365dc68a5f3f03708191566383f',cleanFocus:'ad48bb76d958ccc8cb51dabb0136c2801c54cad91b6e05749213b90bce9cab97'};
+ for(const [name,hash]of Object.entries(focusHashes)){const actual=String(current.holen(name)),protect=text=>assert.equal(createHash('sha256').update(text).digest('hex'),hash,name+' exact approved Step-2 source');protect(actual);assert.throws(()=>protect(actual+'/* mutation */'),assert.AssertionError,'even an appended source change is rejected');const target=name==='focusTopics'?"raw('locked'),":name==='focusAuto'?'!t.manual?.withdrawn':'!isLocked(k)';assert.ok(actual.includes(target));assert.throws(()=>protect(actual.replace(target,'')),assert.AssertionError,'real availability/revision/cache protection cannot be removed');}
+
+ for(const name of ['focusNeed','classTopics','standOf','score','showResults','buildExamples','buildToday','qId','levelOf','rnd','shuffle','pick'])assert.equal(String(current.holen(name)),String(old.holen(name)),name);
  const specific=String(current.holen('specificExampleQ')).replace('function specificExampleQ(r=pick(SPECIFIC)){\n  const swap=','function specificExampleQ(){\n  const r=pick(SPECIFIC), swap=');assert.equal(specific,String(old.holen('specificExampleQ')),'only optional existing-row injection; all default random positions and question content stay exact');
  const worlds=current.holen('WORLDS');for(const k of Object.keys(worlds).filter(k=>k!=='examples'))assert.equal(String(worlds[k].build),String(old.holen('WORLDS')[k].build),k+' original wrapper');
  assert.equal(String(current.holen('examplesRandomRound')),String(old.holen('WORLDS').examples.build),'normal random refills unchanged');

@@ -11,13 +11,14 @@ const DAY='2026-11-18',secure=()=>Array.from({length:10},(_,i)=>['2026-11-'+(16+
 const eligible=S=>Array.from(S.holen('SUBJECTS')).flatMap(s=>Array.from(S.holen('questsIn')(s)));
 function onlyNew(quest='numbers',options={}){
  const S=appSandbox({seed:18112026,...options}),ev=Object.fromEntries(eligible(S).filter(k=>k!==quest).map(k=>[k,secure()]));
- S.setzen('bq2_ev',ev);S.setzen('bq2_focusMode','manual');S.setzen('bq2_focusManual',['graphs']);return S;
+ S.setzen('bq2_ev',ev);S.setzen('bq2_focusMode',JSON.stringify('manual'));S.setzen('bq2_focusManual',['graphs']);return S;
 }
 function reachDiscovery(S){S.klick('#todayBtn');let q;for(let i=0;i<8;i++){q=S.zustand().round[S.zustand().idx];if(q.neuland)return q;S.frageBeantworten(q);S.klick('#nextBtn');}assert.fail('real Today round has no discovery');}
 function again(S){S.klick('#quitBtn');S.klick('#todayBtn');return S.zustand().round.find(q=>q.neuland);}
 
 test('EP02 actual Today replaces one normal card: one foundation discovery, eight distinct tasks, outside manual focus',()=>{
  const old=process.env.BQ_EP02_CONTROL==='old',S=onlyNew('numbers',old?{anpassen:()=>committedApp(BASE)}:{});
+ assert.equal(S.holen('focusManualMode')(),true,'fixture is genuinely in Manual');assert.deepEqual(Array.from(S.holen('focusTopics')()),['graphs']);
  S.klick('#todayBtn');const round=S.zustand().round;
  assert.equal(round.length,8);assert.equal(new Set(round.map(S.holen('qId'))).size,8);
  const discoveries=round.filter(q=>q.neuland);assert.equal(discoveries.length,1);

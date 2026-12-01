@@ -342,7 +342,8 @@ test('2b Erwachsenenhinweise: offenes Pending spaeter sichtbar, Dauerfehler mit 
   assert.match(syncZeile(A).text, /kathie\.b: Ein Elternteil muss die Aufnahme fertigstellen\./, syncZeile(A).text);
 
   A.S.lauf(() => {
-    A.S.holen('loginDone')({ id: mamaId, user: 'mama.b', role: 'parent' });
+    // Isolated role/display fixture without the parent's key; preserve the pending-state premise.
+    A.S.holen("adultUser={user:'mama.b',role:'parent'};parentAccess=true");A.S.holen('openAbout')('sheets');
     A.S.holen('kontoKindPendingSetzen')(kind.id, { status: 'error', reason: 'invite-missing' });
     A.S.holen('renderSheets')();
   });
@@ -371,7 +372,8 @@ test('2c Gegenproben: zweites Kindgeraet wartet vor der Aufnahme; fremder Eltern
 
   A.S.lauf(() => {
     A.S.holen('APP_ACCOUNTS').users.push({ id: W.offen['fremd.b'].kennung, user: 'fremd.b', role: 'parent' });
-    A.S.holen('loginDone')({ id: W.offen['fremd.b'].kennung, user: 'fremd.b', role: 'parent' });
+    // Isolated role/display fixture, not authentication: a real parent sync would admit the child.
+    A.S.holen("adultUser={user:'fremd.b',role:'parent'};parentAccess=true");A.S.holen('openAbout')('sheets');
   });
   await A.warten(() => !!syncZeile(A), 'Statuszeile');
   assert.doesNotMatch(syncZeile(A).text, /kathie\.b|Aufnahme|Admission/, syncZeile(A).text);
@@ -401,7 +403,8 @@ test('2c Geschwisterwechsel: Pending-Hinweise des ersten Kindes bleiben auf dem 
 
   A.S.lauf(() => {
     A.S.holen('APP_ACCOUNTS').users.push({ id: mamaId, user: 'mama.b', role: 'parent' });
-    A.S.holen('loginDone')({ id: mamaId, user: 'mama.b', role: 'parent' });
+    // Isolated role/display fixture without the parent's key; preserve the pending-state premise.
+    A.S.holen("adultUser={user:'mama.b',role:'parent'};parentAccess=true");A.S.holen('openAbout')('sheets');
   });
   await A.warten(() => !!syncZeile(A), 'Statuszeile');
   assert.match(syncZeile(A).text, /kathie\.b: Aufnahme noch offen\./, syncZeile(A).text);

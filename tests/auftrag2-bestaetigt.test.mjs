@@ -2,7 +2,7 @@
 // Synthetic school/account histories; actual app answers and parent touch rendering.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten, zustand } from './app-hilfen.mjs';
+import { browserStarten, zustand, elternSeite } from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -115,10 +115,10 @@ test('W1 real touch journey separates reached M and held, permits help, survives
    assert.equal(await journey.locator('.gjstations>li').count(),4);
    const boxes=await journey.locator('.gjstations>li').evaluateAll(es=>es.map(e=>({x:Math.round(e.getBoundingClientRect().x),y:Math.round(e.getBoundingClientRect().y)})));
    if(viewport.width===768)assert.equal(new Set(boxes.map(b=>b.x)).size,1,'portrait: one vertical connected track');else assert.equal(new Set(boxes.map(b=>b.y)).size,1,'landscape: four stations in one connected row');
-   assert.ok(await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').evaluate(e=>e.getBoundingClientRect().height>=44));
+   await elternSeite(page,'sheets');assert.ok(await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').evaluate(e=>e.getBoundingClientRect().height>=44));await mathe(page,lang);
    await journey.screenshot({path:process.env.BQ_HELD_SCREENSHOTS?process.env.BQ_HELD_SCREENSHOTS+'/'+lang+'-'+viewport.width+'.png':'/tmp/bq-held-'+lang+'-'+viewport.width+'.png'});
   }}
-  await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').tap();assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1);assert.match(await journey.innerText(),/kept open by you/);
+  await elternSeite(page,'sheets');await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').tap();assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1);assert.match(await journey.innerText(),/kept open by you/);
   await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').tap();assert.match(await journey.innerText(),/Closed by you/);
   await page.evaluate(()=>{for(let i=0;i<25;i++)window.__g.recordAnswer({world:'numbers',level:2},false);});
   t=await mathe(page,'en');assert.match(t,/Shaky lately/);assert.equal(await page.evaluate(()=>window.__g.openGaps().length),0);

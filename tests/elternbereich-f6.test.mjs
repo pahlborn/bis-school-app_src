@@ -1,3 +1,4 @@
+import {elternSeite} from './app-hilfen.mjs';
 // Paket F6 (Konzept Elternbereich 7.0, 7.6, 7.9): Schlussdurchgang. Erfundene Schuldaten, keine echten.
 //  Gesammelt wird der sichtbare Text aller Elternseiten (Übersicht, alle Fächer, alle Kapitel, ⚙ mit allen Abschnitten,
 //  ? Hilfe) und aller ⓘ-Texte, je Sprache.
@@ -50,6 +51,7 @@ async function allesSammeln(page) {
     await auf(); seiten.push(await page.locator('#aboutBody').innerText()); await infosLesen();
     await page.locator('#pBack').click(); await page.waitForSelector('#pBack', { state: 'detached' });
   }
+  for(const view of ['sheets','school']){await elternSeite(page,view);await auf();seiten.push(await page.locator('#aboutBody').innerText());await infosLesen();}await elternSeite(page,'home');
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
   await auf();
   const datenschutz = await page.locator('#aboutBody details[data-about="privacy"]').innerText();

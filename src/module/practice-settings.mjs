@@ -28,8 +28,8 @@ export function practiceNotice({requested=false,development=false,isNew=false}={
 }
 export function practiceFallback(items, assessment, available) {
   const open=items.filter(i=>i.canFocus&&available(i.id)),rows=open.map(i=>({i,a:assessment(i.id)}));
-  if(!rows.some(r=>(r.a?.n||0)>0))return open.filter(i=>i.start).map(i=>i.id);
+  if(!rows.some(r=>Math.max(r.a?.n||0,r.a?.evidenceN||0)>0))return open.filter(i=>i.start).map(i=>i.id);
   const weak=['rs','c'].flatMap(level=>rows.filter(r=>r.a?.level===level&&!r.a?.schoolBase).map(r=>r.i.id));
   if(weak.length)return weak;
-  return rows.some(r=>(r.a?.n||0)>0)?[]:open.filter(i=>i.start).map(i=>i.id);
+  return rows.some(r=>Math.max(r.a?.n||0,r.a?.evidenceN||0)>0)?[]:open.filter(i=>i.start).map(i=>i.id);
 }

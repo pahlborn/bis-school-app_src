@@ -187,9 +187,9 @@ test('Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - 
   assert.ok(schule('kathie').some((e) => e.type === 'school_import'), 'Kathie 1: Schulbewertungen (Freigabe mit Schuldaten)');
   assert.deepEqual(schule('kathie.b'), [], 'Kathie 2: keine Schulbewertungen (nur Lernstand)');
   waehlen(C, 'kathie');
-  assert.ok(C.S.$('#aboutBody').querySelectorAll('details.psec').some((d) => d.dataset.psec === 'school'), 'Kathie 1: Kapitel Schulbewertungen');
+  C.S.lauf(()=>{C.S.holen('state').pview='evaluations';C.S.holen('renderSheets')();});assert.ok(C.S.$('#aboutBody').querySelector('#pEvaluations .pstab'),'Kathie 1: actual evaluation view with school grant');
   waehlen(C, 'kathie.b');
-  assert.equal(C.S.$('#aboutBody').querySelectorAll('details.psec').some((d) => d.dataset.psec === 'school'), false, 'Kathie 2: kein Kapitel Schulbewertungen');
+  C.S.lauf(()=>C.S.holen('renderSheets')());assert.equal(C.S.$('#aboutBody').querySelector('#pEvaluations .pstab'),null,'Kathie 2: no school view without school grant');
   // nichts aus eltern:allg (ausser ihrer eigenen Freigabe) und nichts aus kind:privat
   for (const kid of ['kathie', 'kathie.b']) {
     const fremd = C.log(kid).filter((e) => { const b = bereichVonEreignis(e); return b === 'kind:privat' || (b === 'eltern:allg' && !(/^grant_(set|revoked)$/.test(e.type) && e.payload.grantee === L.id)); });

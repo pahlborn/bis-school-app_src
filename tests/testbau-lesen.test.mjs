@@ -1,3 +1,4 @@
+import {confirmedSandboxAction} from './sandbox-confirmation.mjs';
 // Aufgabe 3b-2a (S12; US7.2): der Testbau liest die abzugleichenden Werte aus den Ereignissen - die echte App ohne
 // Browser (Node-Sandbox, tests/app-sandbox.mjs). Dazu laufen die langen Aufgaben-Durchlaeufe und einige Bedienwege im
 // Browser hier noch einmal gegen den Testbau (BQ_BAUART=test; Browser-Tests lesen den Speicher ueber tests/testbau-leser.mjs).
@@ -181,12 +182,12 @@ test('Fokus-Themen (Zwischenspeicher der Startseite) folgen den Ereignissen: Elt
   S.holen('parentAccess=true');
   const fokus = () => JSON.parse(JSON.stringify(S.lauf(() => S.holen('focusTopics')())));
   const vorher = fokus();
-  const neu = ['units', 'graphs', 'numbers'].find((k) => !vorher.includes(k));
-  S.lauf(() => S.holen('toggleFocus')(neu));
-  assert.ok(fokus().includes(neu), 'gewaehlt: ' + neu + ' in ' + fokus());
+  const neu='graphs';assert.ok(vorher.includes(neu),'the full starter set includes graphs');
+  confirmedSandboxAction(S,()=>S.lauf(() => S.holen('toggleFocus')(neu)));
+  assert.deepEqual(fokus(),vorher.filter(k=>k!==neu),'the actual selection removes exactly this topic');
   assert.equal(wert(S, 'focusMode'), 'manual');
   S.lauf(() => S.holen('toggleFocus')(neu));
-  assert.equal(fokus().includes(neu), false, 'wieder heraus');
+  assert.deepEqual(fokus(),vorher,'the second manual selection restores the exact set');
   assert.deepEqual(wert(S, 'focusManual'), fokus());
   assert.equal('focusMode' in roh(S) || 'focusManual' in roh(S), false, 'nicht im alten Speicher');
 });

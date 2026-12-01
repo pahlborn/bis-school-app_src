@@ -407,6 +407,24 @@ export async function anmKindBereit({ ablage, zugang, konto, now }) {
   }
 }
 
+/* Parent loading: an absent/new area is pending; an unreadable saved cache is a real load failure. */
+export function anmKindDatenGeladen({ ablage, kind, bericht }) {
+  const unreadable = () => { const error = new Error('Progress cache could not be read.'); error.code = 'BQ-3001'; return error; };
+  let states;
+  try { const raw=ablage.getItem(GERAETEABGLEICH_SPEICHER.staende);states=JSON.parse(raw==null?'{}':raw); }
+  catch(error) { throw unreadable(); }
+  if(!states || typeof states!=='object' || Array.isArray(states)) throw unreadable();
+  let ready=true;
+  for(const type of ['kind:lern','kind:privat','schule','eltern:allg']){
+    const area=type+':'+kind,st=states[area],report=bericht?.bereiche?.[area];
+    if(report && report.fehler && report.fehler!=='geloescht')throw unreadable();
+    if(st===undefined){ready=false;continue;}
+    if(!st || typeof st!=='object' || st.bereich!==area || !Array.isArray(st.log))throw unreadable();
+    if(st.merker===null || st.merker===undefined || report&&report.ok!==true)ready=false;
+  }
+  return ready;
+}
+
 /* ---------- the sync in the app (task "Abgleich in der App"; concept 9.1, 9.4) ---------- */
 const anmStaende = (ablage) => { try { const s = JSON.parse(ablage.getItem(GERAETEABGLEICH_SPEICHER.staende) || '{}'); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; } catch (e) { return {}; } };
 const anmEvents = (st) => (st && Array.isArray(st.log) ? st.log.map((x) => x && x.event).filter((e) => e && typeof e === 'object' && e.payload && typeof e.payload === 'object') : []);

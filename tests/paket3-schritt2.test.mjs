@@ -75,3 +75,12 @@ test('C: locked/manual effects wait for confirmed evaluation before separate par
  await page.locator('#pSchoolEvaluation button[type="submit"]').click();await page.waitForSelector('[data-eval-unlock="numbers"]');assert.equal(await page.evaluate(()=>window.__step2.isLocked('numbers')),true);await page.locator('[data-eval-unlock="numbers"]').click();assert.equal(await page.evaluate(()=>window.__step2.isLocked('numbers')),false);assert.equal((await events(page)).filter(e=>e.type==='school_evaluation').length,before.filter(e=>e.type==='school_evaluation').length+1);
  await confirmClick(page,'[data-eval-action="automatic"]',false);assert.equal((await events(page)).filter(e=>e.type==='setting_set'&&e.payload.setting==='focusMode').at(-1).payload.value,'manual');await confirmClick(page,'[data-eval-action="automatic"]',true);assert.equal((await events(page)).filter(e=>e.type==='setting_set'&&e.payload.setting==='focusMode').at(-1).payload.value,null);assert.deepEqual(f.errors,[]);
 });
+
+test('E: actual post-login malformed child cache produces BQ-3001 and recovers without cross-session callbacks',async t=>{
+ const f=await modern(t),{page}=f;await page.reload();await page.waitForSelector('#parentClose');
+ const original=await page.evaluate(()=>localStorage.getItem('bq_abgleich'));assert.ok(original);
+ await page.evaluate(async()=>{localStorage.setItem('bq_abgleich','{invalid synthetic child cache');await window.__step2.loading().refresh();});
+ assert.equal(await page.evaluate(()=>window.__step2.loading().state.code),'BQ-3001');assert.equal(await page.evaluate(()=>window.__step2.notice().code),'BQ-3001');assert.match(await page.locator('[data-parent-load-notice]').innerText(),/BQ-3001/);
+ await page.locator('[data-parent-load-help]').click();await page.waitForSelector('[data-issue="BQ-3001"][open]');assert.match(await page.locator('[data-issue="BQ-3001"]').innerText(),/Messages|storage|Speicher/);
+ await page.evaluate(value=>localStorage.setItem('bq_abgleich',value),original);await page.locator('[data-parent-load-retry]').click();await page.waitForSelector('[data-parent-load-notice]',{state:'detached'});assert.equal(await page.evaluate(()=>window.__step2.loading().state.state),'ready');assert.deepEqual(f.errors,[]);
+});

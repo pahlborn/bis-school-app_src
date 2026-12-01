@@ -10,7 +10,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { appLesen } from '../werkzeug/module.mjs';
-import { browserStarten } from './app-hilfen.mjs';
+import { browserStarten, elternSeite } from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -28,8 +28,8 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 
 const NEU = {
-  de: ['📖 Das Konzept von Big Quest', '🤝 So unterstützen Sie Ihr Kind', '🏫 Evaluations', '📄 Übungsblätter'],
-  en: ['📖 The Big Quest concept', '🤝 How to support your child', '🏫 Evaluations', '📄 Practice sheets'],
+  de: ['📖 Das Konzept von Big Quest', '🤝 So unterstützen Sie Ihr Kind'],
+  en: ['📖 The Big Quest concept', '🤝 How to support your child'],
 };
 const ALT = ['So funktioniert Big Quest', 'Ihr Kind unterstützen', 'Bewertungen der Schule – Verlauf', 'Einstufungen der Schule', 'How Big Quest works', 'Supporting your child', 'School evaluations – history'];
 
@@ -42,6 +42,7 @@ async function elternbereich(page) {
 }
 const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
 async function info(page, psec) {
+  if(psec==='school'){await elternSeite(page,'school');await page.locator('#pSchool > h2 .info-btn').click();await page.waitForSelector('#helpDlg[open]');const title=(await page.textContent('#helpTitle')).trim();await page.locator('#helpClose').click();await elternSeite(page,'home');return title;}
   const d = page.locator(`details.psec[data-psec="${psec}"]`);
   if (!(await d.evaluate((e) => e.open))) await d.locator('> summary').click();
   await d.locator('h2 .info-btn').first().click();
