@@ -552,6 +552,9 @@ ol.steps{padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
   #advent .advent-open,#advent .advent-lock{width:20px;height:20px;font-size:14px;line-height:18px;right:3px;bottom:3px}
 }
 @media(prefers-reduced-motion:reduce){#advent .door{transition:none}}
+/* Nussknacker story: only the existing calendar content region. */
+#advent .advent-story{background:#fffaf0;color:#193f38;border:1px solid #d5c9b2;border-radius:14px;padding:clamp(12px,3vw,24px);text-align:left;line-height:1.55;overflow-wrap:anywhere}#advent .advent-story h3,#advent .advent-story h4{color:inherit;margin:0 0 12px}#advent .advent-story h4{font-size:1.2rem}#advent .advent-story img{display:block;width:100%;height:auto;border-radius:10px;margin:12px 0}#advent .advent-story p{white-space:normal;margin:12px 0}#advent .advent-story-credit{font-size:.85rem;color:#35564c}
+
 .bday{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .bday select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);min-height:44px}
 
@@ -3406,17 +3409,21 @@ function renderAdvent(){
   box.querySelectorAll('.door').forEach(b=>b.addEventListener('click',()=>openDoor(+b.dataset.door)));
 }
 function openDoor(n){
-  const key='advent'+new Date().getFullYear(), opened=store.get(key,[]), body=$('#doorBody');
-  const treat=()=>{ const j=jokeForDoor(n,rejectedJokes()); if(!j)return `<p>${FEEDBACK_TEXT[contentLanguage()].none}</p>`;return `<div class="story"><b>Door ${n}</b>\n${j.lang==='en'?`<span class="small joke-from">${esc(jokeOrigin(j))}</span>\n`:''}${esc(j.q)}\n<i>${esc(j.a)}</i>${j.note?`\n<span class="small joke-note">💡 ${esc(j.note)}</span>`:''}</div>${contentFeedbackHTML('joke',j.id)}`; };
-  if(opened.includes(n)){ body.innerHTML=treat();bindContentFeedback(body);body.focus();return; }
+  const date=new Date();if(!adventDoorAvailable(n,date))return false;
+  const key='advent'+date.getFullYear(), opened=store.get(key,[]), body=$('#doorBody');if(!body)return false;
+  const treat=()=>adventStoryMarkup(ADVENT_STORY_DATA,n,contentLanguage(),esc);
+  if(opened.includes(n)){body.innerHTML=treat();body.focus();return;}
   const pool=THEME_MYSTERY.advent.concat(MYSTERY), m=pool[n%pool.length], opts=shuffle([m[1]].concat(m[2]));
   body.innerHTML=`<p><b>Door ${n}:</b> ${esc(m[0])}</p><div class="row">${opts.map(o=>`<button type="button" class="btn small" data-a="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
   body.querySelectorAll('button[data-a]').forEach(b=>b.addEventListener('click',()=>{
-    const ok=b.dataset.a===m[1]; opened.push(n); store.set(key,opened); eventHook('advent_open',{year:+key.slice(6), door:n}); beep(ok?'good':'bad');
-    renderAdvent(); $('#doorBody').innerHTML=`<p>${ok?'Yes!':'Good try! It is '+esc(m[1])+'.'}</p>`+treat();bindContentFeedback($('#doorBody'));$('#doorBody').focus();
+    const now=new Date();if(!adventDoorAvailable(n,now)||key!=='advent'+now.getFullYear())return;
+    const current=store.get(key,[]);if(current.includes(n))return;
+    const ok=b.dataset.a===m[1];store.set(key,current.concat(n));eventHook('advent_open',{year:+key.slice(6),door:n});beep(ok?'good':'bad');
+    renderAdvent();$('#doorBody').innerHTML=`<p>${ok?'Yes!':'Good try! It is '+esc(m[1])+'.'}</p>`+treat();$('#doorBody').focus();
   }));
   body.querySelector('button[data-a]').focus();
 }
+
 /* My profile: first and last name, birthday (day + month, year optional) and an emoji in one dialog.
    Task "Name und Geburtsdatum" (Peter, 04.11.): with the last name and the birthday a teacher with a grant can tell two
    children with the same first name apart; the child enters the year itself (or the parents in the grown-ups area).

@@ -1,5 +1,5 @@
 import {toggleEvaluations} from './app-hilfen.mjs';
-import { MODUL_JSON } from '../werkzeug/module.mjs';
+import { MODUL_DATEIEN } from '../werkzeug/module.mjs';
 // Vorbereitung Stufe 4, Aufgabe "Familienfassung bauen" (05.11.): Bauart "Familie" (werkzeug/familie.mjs, familieBauen
 // in werkzeug/bauen.mjs) - die echte App mit Konto-, GitHub- und Abgleich-Modulen, ohne konten.json, ohne Schuldaten,
 // ohne Testpersonen, verschluesselt mit dem Familienpasswort, Speicher pahlborn/bis-school-app-familie, Eintraege im
@@ -169,7 +169,7 @@ test('Bau bricht ab und schreibt nichts, wenn eine Testperson in index.html steh
   const w = fs.mkdtempSync(path.join(os.tmpdir(), 'bq-fam-wurzel-'));
   try {
     for (const d of ['src/module', 'werkzeug']) fs.cpSync(path.join(WURZEL, d), path.join(w, d), { recursive: true, filter: (q) => !q.includes('node_modules') });
-    for(const file of Object.values(MODUL_JSON)){fs.mkdirSync(path.dirname(path.join(w,file)),{recursive:true});fs.copyFileSync(path.join(WURZEL,file),path.join(w,file));}
+    for(const file of MODUL_DATEIEN){fs.mkdirSync(path.dirname(path.join(w,file)),{recursive:true});fs.copyFileSync(path.join(WURZEL,file),path.join(w,file));}
     for (const d of ['icon-180.png', 'icon-192.png', 'icon-512.png']) fs.copyFileSync(path.join(WURZEL, d), path.join(w, d));
     fs.writeFileSync(path.join(w, 'index.html'), lies('index.html').replace('</body>', '<!-- Peter Ahlborn --></body>'));
     const ziel = path.join(w, 'ziel');
@@ -341,11 +341,11 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   await familyCopyBrowser(P, W);
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-familie-kandidat');
   const candidate = await familieBauen(TEST_PW, { ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 162, 0, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 162, 1, 'beta']);
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
-  t.diagnostic('C/G candidate family: 0.162.0-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+  t.diagnostic('C/G candidate family: 0.162.1-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
 
 
   // Export: lesbare Seite und JSON

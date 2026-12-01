@@ -1,3 +1,4 @@
+import {adventGeschichteDaten} from '../../werkzeug/adventgeschichte.mjs';
 // Modulrahmen (werkzeug/module.mjs): Module werden genau einmal und unveraendert in die App gesetzt;
 // Regelverstoesse brechen den Bau ab.
 //   node --test tests/module/rahmen.test.mjs
@@ -24,6 +25,7 @@ test('die App enthaelt jedes Live-Modul genau einmal und ohne import/export', ()
     let quelle = fs.readFileSync(path.join(MODUL_ORDNER, m.name + '.mjs'), 'utf8');
     if(m.name==='tagesinhalte')for(const [name,file]of Object.entries(MODUL_JSON)){const json=JSON.parse(fs.readFileSync(new URL('../../'+file,import.meta.url),'utf8'));assert.equal(json.items.length,365);quelle=quelle.replace('/*BQ_JSON:'+name+'*/null',JSON.stringify(json).replace(/</g,'\\u003c'));}
 
+    if(m.name==='adventgeschichte')quelle=quelle.replace('/*BQ_ADVENT_STORY*/null',()=>JSON.stringify(adventGeschichteDaten()).replace(/</g,'\\u003c'));
     assert.equal(app.split(`/* ---- Modul ${m.name} `).length - 1, 1, m.name);
     assert.ok(app.includes(modulUmwandeln(m.name, quelle).replace(/\n/g, '\r\n').trim()) || app.includes(modulUmwandeln(m.name, quelle).trim()), m.name + ' unchanged');
     for (const n of exportNamen(quelle)) assert.match(app, new RegExp(`(function|const|let|class) ${n}\\b`), n);

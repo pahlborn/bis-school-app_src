@@ -1,0 +1,662 @@
+{
+  "id": "nussknacker-und-mausekoenig",
+  "title": {
+    "de": "Nussknacker und Mausekönig",
+    "en": "The Nutcracker and the Mouse King"
+  },
+  "credit": {
+    "de": "Frei nach E. T. A. Hoffmanns Märchen von 1816. Für Big Quest in 24 Folgen nacherzählt.",
+    "en": "Based on E. T. A. Hoffmann’s 1816 fairy tale. Retold for Big Quest in 24 episodes."
+  },
+  "source": {
+    "firstPublished": 1816,
+    "author": "E. T. A. Hoffmann",
+    "work": "Nußknacker und Mausekönig",
+    "text": "https://projekt-gutenberg.org/authors/eta-hoffmann/books/nussknacker-und-mausekoenig/",
+    "reference": "https://etahoffmann.staatsbibliothek-berlin.de/portfolio-item/nussknacker-und-mausekoenig/"
+  },
+  "episodes": [
+    {
+      "day": 1,
+      "illustration": {
+        "src": "bilder/tuerchen-01.webp",
+        "alt": {
+          "de": "Marie und Fritz warten vor der geschlossenen Tür. Darunter fällt warmes Licht.",
+          "en": "Marie and Fritz wait outside a closed door with warm light shining underneath."
+        }
+      },
+      "de": {
+        "title": "Hinter der Tür",
+        "paragraphs": [
+          "Am Nachmittag des Heiligen Abends saßen Marie und Fritz auf der untersten Treppenstufe. Vor ihnen lag der Flur im Dämmerlicht. Hinter der Tür zum großen Zimmer hörte Marie ein Scharren. Dann wurde es wieder still.",
+          "„Ein Pferd“, flüsterte Fritz. „Eins aus Holz, das selber läuft.“ Marie hielt ein Schloss mit Fenstern aus buntem Glas für wahrscheinlicher. Pate Drosselmeier konnte schließlich Uhren reparieren. Warum sollte er kein Schloss bauen können?",
+          "Draußen begann es zu schneien. Drinnen glitt ein Streifen Licht unter der Tür hervor. Noch bevor ihre Mutter nach ihnen rief, hörte Marie drei leise Glockentöne."
+        ]
+      },
+      "en": {
+        "title": "Behind the door",
+        "paragraphs": [
+          "On Christmas Eve, Marie and Fritz sat on the bottom stair. The hallway was growing dark. Marie heard a scraping sound behind the sitting-room door. Then everything went quiet again.",
+          "“A horse,” Fritz whispered. “A wooden one that walks by itself.” Marie thought a castle with coloured windows was more likely. Godfather Drosselmeier could mend clocks, after all. Why shouldn’t he be able to build a castle?",
+          "Outside, snow began to fall. Inside, a strip of light slid out from under the door. Before their mother called them, Marie heard three soft notes from a bell."
+        ]
+      }
+    },
+    {
+      "day": 2,
+      "illustration": {
+        "src": "bilder/tuerchen-02.webp",
+        "alt": {
+          "de": "Die Kinder schauen auf den Weihnachtsbaum und die Geschenke.",
+          "en": "The children look at the Christmas tree and the presents."
+        }
+      },
+      "de": {
+        "title": "Die Bescherung",
+        "paragraphs": [
+          "Als sich die Tür öffnete, duftete das Zimmer nach Tannennadeln und Wachs. Zwischen den Zweigen leuchteten Kerzen. Auf dem Tisch warteten Bücher, Puppensachen und eine Reihe winziger Husaren. Fritz stellte gleich den ersten Reiter auf die Fensterbank.",
+          "Pate Drosselmeier hob ein Tuch von seinem Geschenk. Darunter stand tatsächlich ein Schloss. Hinter den Fenstern drehten sich kleine Figuren im Kreis. Marie hätte gern eine von ihnen herausgeholt, aber das Schloss ließ sich nicht öffnen.",
+          "Da bemerkte sie unten am Baum einen hölzernen Mann mit einer hohen blauen Mütze. Er stand ein wenig schief, als müsse er sich an den Stamm lehnen."
+        ]
+      },
+      "en": {
+        "title": "Christmas presents",
+        "paragraphs": [
+          "When the door opened, the room smelled of fir needles and candle wax. Candles glowed among the branches. On the table were books, dolls’ things and a row of tiny soldiers on horseback. Fritz put the first rider on the windowsill straight away.",
+          "Godfather Drosselmeier lifted a cloth from his present. It really was a castle. Little figures turned in circles behind the windows. Marie wanted to lift one out, but the castle would not open.",
+          "Then she spotted a wooden man in a tall blue hat at the foot of the tree. He stood a little crookedly, as if he needed to lean against the trunk."
+        ]
+      }
+    },
+    {
+      "day": 3,
+      "illustration": {
+        "src": "bilder/tuerchen-03.webp",
+        "alt": {
+          "de": "Marie entdeckt den hölzernen Nussknacker unter dem Baum.",
+          "en": "Marie discovers the wooden nutcracker beneath the tree."
+        }
+      },
+      "de": {
+        "title": "Ein Gesicht aus Holz",
+        "paragraphs": [
+          "Marie nahm den kleinen Mann in die Hand. Seine Jacke war rot bemalt, und sein schwarzer Schnurrbart sah aus, als hätte ihn jemand mit einem einzigen Pinselstrich gezogen. Seltsam fand sie nur seinen großen Mund.",
+          "Ihr Vater zeigte ihr den Hebel am Rücken. Marie legte eine Haselnuss zwischen die Zähne und drückte vorsichtig. Es knackte. Die Schale fiel in zwei Hälften auf den Tisch.",
+          "Jetzt wollten alle den Nussknacker ausprobieren. Marie suchte die kleinsten Nüsse aus. Fritz griff nach einer großen Walnuss. „Warte“, sagte Marie. Doch Fritz hatte den Hebel schon in der Hand."
+        ]
+      },
+      "en": {
+        "title": "A wooden face",
+        "paragraphs": [
+          "Marie picked up the little man. His coat was painted red, and his black moustache looked as if someone had made it with a single brushstroke. The only odd thing was his very large mouth.",
+          "Her father showed her the lever at the back. Marie put a hazelnut between the teeth and pressed gently. Crack! Two halves of shell fell onto the table.",
+          "Now everyone wanted a turn with the nutcracker. Marie picked out the smallest nuts. Fritz reached for a big walnut. “Wait,” said Marie. But Fritz already had his hand on the lever."
+        ]
+      }
+    },
+    {
+      "day": 4,
+      "illustration": {
+        "src": "bilder/tuerchen-04.webp",
+        "alt": {
+          "de": "Marie verbindet den Nussknacker mit einem violetten Band. Auf dem Tisch liegen Nussschalen.",
+          "en": "Marie wraps the nutcracker’s jaw with a purple ribbon. Nut shells lie on the table."
+        }
+      },
+      "de": {
+        "title": "Drei harte Nüsse",
+        "paragraphs": [
+          "Die erste Walnuss sprang auf. Bei der zweiten musste Fritz beide Hände nehmen. Als er die dritte knackte, hörte Marie ein Geräusch, das anders klang. Drei kleine Holzzähne lagen zwischen den Schalen.",
+          "„Der ist kaputt“, sagte Fritz. Er wollte schon nach dem nächsten Geschenk greifen. Marie hob die Holzzähne auf und wickelte sie in ein Stück Papier. Dann band sie dem Nussknacker ein schmales violettes Band um den Kiefer.",
+          "„Jetzt hast du Feierabend“, sagte sie zu ihm. Sie rückte seine blaue Mütze zurecht. Pate Drosselmeier hatte ihr zugesehen. „Du kümmerst dich gut um ihn“, sagte er. „Das merkt man.“"
+        ]
+      },
+      "en": {
+        "title": "Three hard nuts",
+        "paragraphs": [
+          "The first walnut cracked open. Fritz needed both hands for the second. When he squeezed the third, Marie heard a different sort of crack. Three little wooden teeth lay among the shells.",
+          "“He’s broken,” said Fritz. He was already reaching for another present. Marie picked up the teeth and wrapped them in a scrap of paper. Then she tied a narrow purple ribbon round the nutcracker’s jaw.",
+          "“You’ve done enough work for today,” she told him, straightening his blue hat. Godfather Drosselmeier had been watching her. “You take good care of him,” he said. “Anyone can see that.”"
+        ]
+      }
+    },
+    {
+      "day": 5,
+      "illustration": {
+        "src": "bilder/tuerchen-05.webp",
+        "alt": {
+          "de": "Marie legt den Nussknacker in ein kleines Bett im Spielzeugschrank.",
+          "en": "Marie lays the nutcracker in a little bed inside the toy cupboard."
+        }
+      },
+      "de": {
+        "title": "Das Bett im Spielzeugschrank",
+        "paragraphs": [
+          "Später gingen Fritz und Luise nach oben. Marie durfte noch bleiben, bis die letzte Kerze heruntergebrannt war. Sie öffnete den Spielzeugschrank und rückte für den Nussknacker ein Bett frei. Ihre Puppe Trutchen musste dafür ein Stück zur Seite rutschen.",
+          "Marie deckte den kleinen Mann mit einem Taschentuch zu. Beim Schließen der Glastür meinte sie, einen Blick von ihm aufgefangen zu haben. So, als wollte er ihr etwas sagen.",
+          "„Morgen“, flüsterte sie. „Morgen sehen wir weiter.“",
+          "Sie nahm die Kerze und wandte sich zur Tür. Hinter ihr klapperte es einmal leise im Schrank. Marie blieb stehen."
+        ]
+      },
+      "en": {
+        "title": "A bed in the toy cupboard",
+        "paragraphs": [
+          "Later, Fritz and Luise went upstairs. Marie was allowed to stay until the last candle burned down. She opened the toy cupboard and made room for the nutcracker in a little bed. Her rag doll, Trutchen, had to move over a bit.",
+          "Marie covered the little man with a handkerchief. As she shut the glass door, she could have sworn he glanced at her, as if he wanted to tell her something.",
+          "“Tomorrow,” she whispered. “We’ll see what to do tomorrow.”",
+          "She picked up the candle and turned towards the door. Behind her, something gave a soft rattle inside the cupboard. Marie stopped."
+        ]
+      }
+    },
+    {
+      "day": 6,
+      "illustration": {
+        "src": "bilder/tuerchen-06.webp",
+        "alt": {
+          "de": "Die Uhr schlägt Mitternacht. Unter den Möbeln huschen Mäuse umher.",
+          "en": "The clock strikes midnight as mice dart beneath the furniture."
+        }
+      },
+      "de": {
+        "title": "Als die Uhr schlug",
+        "paragraphs": [
+          "Die große Wanduhr holte zum Schlagen aus. Marie zählte bis zwölf. Während der letzte Ton noch nachklang, raschelte es unter dem Ofen. Eine Maus huschte über die Dielen. Dann kam eine zweite, und kurz darauf liefen so viele über den Boden, dass Marie sie gar nicht zählen konnte.",
+          "Hinter der Glastür richtete sich der Nussknacker auf. Trutchen setzte sich im Bett hin. Ganz hinten im Schrank drehte einer der Husaren sein Pferd in Richtung Tür.",
+          "Marie trat einen Schritt zurück. Genau da bemerkte sie mitten auf den Dielen einen schmalen Spalt. In der Dunkelheit darunter glänzte etwas Goldenes."
+        ]
+      },
+      "en": {
+        "title": "When the clock struck",
+        "paragraphs": [
+          "The big clock began to strike. Marie counted to twelve. While the last note was still ringing, something rustled beneath the stove. A mouse darted across the floorboards. Then came a second. Soon there were so many mice on the floor that Marie could not count them.",
+          "Behind the glass door, the nutcracker sat up. Trutchen sat up too. At the back of the cupboard, one of the toy soldiers turned his horse towards the door.",
+          "Marie took a step backwards. Just then she noticed a narrow gap in the middle of the floor. Something golden glinted in the darkness below."
+        ]
+      }
+    },
+    {
+      "day": 7,
+      "illustration": {
+        "src": "bilder/tuerchen-07.webp",
+        "alt": {
+          "de": "Ein gekrönter Mausekönig taucht mit seinen Mäusen zwischen den Dielen auf.",
+          "en": "A crowned Mouse King appears between the floorboards with his mice."
+        }
+      },
+      "de": {
+        "title": "Der König unter den Dielen",
+        "paragraphs": [
+          "Aus dem Spalt kam zuerst eine winzige Krone zum Vorschein. Dann folgte ein Mäusekopf. Marie wollte sich schon sagen, dass die Maus eben eine Krone gefunden hatte. Doch da erschien neben der ersten eine zweite und dann noch eine. Auf sieben Köpfen saßen sieben goldene Kronen. Alle gehörten demselben Mausekönig.",
+          "Als er pfiff, hielten die Mäuse auf den Dielen inne. Dann rückten sie dicht zusammen und wandten sich zum Spielzeugschrank.",
+          "„Die wollen zu euch“, rief Marie.",
+          "Ein Schlüssel klirrte. Die Glastür sprang auf. Im Schrank rief der Nussknacker: „Alle, die auf zwei Beinen stehen können, zu mir!“"
+        ]
+      },
+      "en": {
+        "title": "The king under the floor",
+        "paragraphs": [
+          "First, a tiny crown appeared in the gap. A mouse’s head followed. Marie was about to tell herself that the mouse had simply found a crown. But then a second crown appeared beside the first, and then another. There were seven golden crowns on seven heads, all belonging to the very same Mouse King.",
+          "When he whistled, the mice on the floor froze. Then they crowded together and turned towards the toy cupboard.",
+          "“They’re coming for you!” cried Marie.",
+          "A key rattled. The glass door flew open. From inside the cupboard the nutcracker called, “Everyone who can stand on two legs, come to me!”"
+        ]
+      }
+    },
+    {
+      "day": 8,
+      "illustration": {
+        "src": "bilder/tuerchen-08.webp",
+        "alt": {
+          "de": "Der Nussknacker und die Spielzeugarmee treten den Mäusen auf dem Teppich entgegen.",
+          "en": "The nutcracker and his toy army face the mice on the carpet."
+        }
+      },
+      "de": {
+        "title": "Die Spielzeugarmee",
+        "paragraphs": [
+          "Zuerst kamen die Husaren aus dem Schrank. Hinter ihnen marschierten kleine Figuren aus Holz und Pfefferkuchen. Ein Trommler schlug so schnell, dass ihm beinahe die Stöcke aus der Hand flogen.",
+          "Der Nussknacker stellte seine Truppe am Rand des Teppichs auf. Marie sah, wie eine Maus einen Husaren samt Pferd an der Mähne zog. Zwei Pfefferkuchenmänner gerieten ins Stolpern. Die übrigen wichen zurück.",
+          "Bald stand der Nussknacker ganz allein zwischen Schrank und Sessel. Der Mausekönig kam näher. Ein Kopf nach dem anderen richtete sich auf den kleinen Mann. Marie sah sich um. Was lag nah genug, dass sie es werfen konnte?"
+        ]
+      },
+      "en": {
+        "title": "The toy army",
+        "paragraphs": [
+          "The soldiers were first out of the cupboard. Little figures made of wood and gingerbread marched behind them. A drummer played so fast that he nearly dropped his sticks.",
+          "The nutcracker lined up his troops at the edge of the carpet. Marie saw a mouse tug at the mane of a toy horse, rider and all. Two gingerbread men stumbled. The others fell back.",
+          "Soon the nutcracker stood all alone between the cupboard and the armchair. The Mouse King drew closer. One head after another turned towards the little man. Marie looked around. Was there anything close enough for her to throw?"
+        ]
+      }
+    },
+    {
+      "day": 9,
+      "illustration": {
+        "src": "bilder/tuerchen-09.webp",
+        "alt": {
+          "de": "Marie wirft ihren hellblauen Pantoffel vor die Mäuse auf die Dielen.",
+          "en": "Marie throws her pale blue slipper onto the floorboards in front of the mice."
+        }
+      },
+      "de": {
+        "title": "Maries Pantoffel",
+        "paragraphs": [
+          "Marie hielt sich am Sessel fest und zog einen Pantoffel aus. Er war aus weichem Stoff und wog fast nichts. Aber es war das Einzige, was sie zu fassen bekam.",
+          "„Hierher!“, rief sie. Als der Mausekönig sich umwandte, warf sie. Der Pantoffel landete vor ihm auf den Dielen. Die Mäuse sprangen auseinander, und der Nussknacker schlüpfte zum Schrank zurück.",
+          "Marie machte einen Schritt, um ihm zu folgen. Sie stieß mit der Hand ans Glas des Schranks. Dabei fiel ihre Kerze um und erlosch. Im Dunkeln hörte Marie noch, wie jemand ihren Namen sagte. Als sie wieder die Augen öffnete, war es hell."
+        ]
+      },
+      "en": {
+        "title": "Marie’s slipper",
+        "paragraphs": [
+          "Marie held on to the armchair and slipped off one slipper. It was made of soft cloth and hardly weighed a thing. But it was the only thing she could reach.",
+          "“Over here!” she called. When the Mouse King turned, she threw it. The slipper landed on the floorboards in front of him. The mice scattered, and the nutcracker slipped back towards the cupboard.",
+          "Marie stepped forward to follow him. Her hand bumped against the cupboard glass. The candle tipped over and went out. In the darkness, Marie heard someone say her name. When she opened her eyes again, the room was bright."
+        ]
+      }
+    },
+    {
+      "day": 10,
+      "illustration": {
+        "src": "bilder/tuerchen-10.webp",
+        "alt": {
+          "de": "Marie sieht im Morgenlicht den Nussknacker auf ihrem Nachttisch.",
+          "en": "In the morning light, Marie sees the nutcracker on her bedside table."
+        }
+      },
+      "de": {
+        "title": "War das ein Traum?",
+        "paragraphs": [
+          "Marie lag in ihrem Bett. Um einen Finger hatte ihre Mutter einen kleinen Verband gewickelt. „Wir haben dich im Wohnzimmer gefunden“, sagte sie. „Du hast dich wohl erschreckt.“",
+          "„Der Nussknacker war in Gefahr“, sagte Marie. Sie erzählte von den Mäusen, den Kronen und ihrem Pantoffel. Ihre Mutter hörte zu. Dann meinte sie, das könne sich in einem Traum sehr wirklich anfühlen.",
+          "Auf dem Nachttisch lag der Nussknacker. Neben ihm lag das violette Band. Wie mochte es sich gelöst haben? Als Pate Drosselmeier zu Besuch kam, nahm er den kleinen Mann in die Hand. „Möchtest du wissen, wie jemand zu so einer Gestalt kommt?“, fragte er."
+        ]
+      },
+      "en": {
+        "title": "Was it a dream?",
+        "paragraphs": [
+          "Marie was lying in bed. Her mother had wrapped a little bandage round one finger. “We found you in the sitting room,” she said. “You must have had a fright.”",
+          "“The nutcracker was in danger,” Marie said. She told her about the mice, the crowns and her slipper. Her mother listened. Then she said that things in dreams could feel quite real.",
+          "The nutcracker lay on the bedside table. The purple ribbon lay beside him. How had it come untied? When Godfather Drosselmeier came to visit, he picked the little man up. “Would you like to know how someone comes to look like that?” he asked."
+        ]
+      }
+    },
+    {
+      "day": 11,
+      "illustration": {
+        "src": "bilder/tuerchen-11.webp",
+        "alt": {
+          "de": "Katzen und Wächterinnen sitzen im Mondlicht um die Wiege der Prinzessin.",
+          "en": "Cats and guards sit in the moonlight around the princess’s cradle."
+        }
+      },
+      "de": {
+        "title": "Pirlipats Wiege",
+        "paragraphs": [
+          "„Vor langer Zeit“, begann der Pate, „gab es eine Prinzessin namens Pirlipat. Ihr Vater ließ ihre Wiege jede Nacht bewachen. Auch Katzen mussten mit ins Zimmer. Schlief eine Katze ein, wurde sie gleich geweckt.“",
+          "„Warum Katzen?“, fragte Marie.",
+          "„Weil die Königin Angst vor einer einzigen Maus hatte. Sie hieß Frau Mauserinks und kannte jeden Spalt im Schloss. Sie wusste sogar, welche Vorratskammer nachts unverschlossen blieb.“",
+          "Marie stellte sich vor, wie die Wächterinnen auf ihren Stühlen saßen und die Katzen auf ihren Schößen schnurrten. Wenn so viele aufpassten, konnte doch nichts passieren. Oder wusste Frau Mauserinks einen Weg, den selbst die Katzen nicht kannten?"
+        ]
+      },
+      "en": {
+        "title": "Pirlipat’s cradle",
+        "paragraphs": [
+          "“Long ago,” began her godfather, “there was a princess called Pirlipat. Her father had her cradle guarded every night. Cats had to be there too. If one fell asleep, someone woke it straight away.”",
+          "“Why cats?” asked Marie.",
+          "“Because the queen was afraid of a single mouse. Her name was Dame Mouserinks, and she knew every crack in the castle. She even knew which pantry was left unlocked at night.”",
+          "Marie pictured the guards sitting on their chairs with cats purring on their laps. Surely nothing could happen with so many watching. Or did Dame Mouserinks know a way in that even the cats had missed?"
+        ]
+      }
+    },
+    {
+      "day": 12,
+      "illustration": {
+        "src": "bilder/tuerchen-12.webp",
+        "alt": {
+          "de": "Frau Mauserinks huscht mit einem Stück Speck aus der Schlossküche.",
+          "en": "Dame Mouserinks slips out of the palace kitchen with a scrap of bacon."
+        }
+      },
+      "de": {
+        "title": "Der Streit in der Schlossküche",
+        "paragraphs": [
+          "Frau Mauserinks war einmal in die Schlossküche gekommen und hatte vom Speck für das königliche Fest genascht. Ihre Mäuse wollten auch etwas. Als der König den leeren Teller sah, ließ er die Mäuse aus der Küche vertreiben.",
+          "Frau Mauserinks schlüpfte davon. Sie war so zornig, dass sie sich bis zur Wiege der Prinzessin wagte. In einer Nacht, als auch die letzte Katze eingenickt war, kroch sie durch einen Spalt und sprach einen Zauber.",
+          "Am Morgen hatte Pirlipat einen Kiefer wie ein Nussknacker. Der König bat den Hofuhrmacher und den Hofastronomen um Hilfe. Die beiden fanden heraus, dass es ein Mittel gab. Sie brauchten eine ganz bestimmte Nuss."
+        ]
+      },
+      "en": {
+        "title": "Trouble in the palace kitchen",
+        "paragraphs": [
+          "Dame Mouserinks had once slipped into the palace kitchen and tasted the bacon meant for a royal feast. Her mice wanted some too. When the king saw the empty plate, he had the mice chased out of the kitchen.",
+          "Dame Mouserinks escaped. She was so angry that she dared to go as far as the princess’s cradle. One night, when even the last cat had dozed off, she crept through a crack and cast a spell.",
+          "By morning, Pirlipat had a jaw like a nutcracker. The king called for his clockmaker and his astronomer. The two discovered that there was a way to undo the spell. They needed one very particular nut."
+        ]
+      }
+    },
+    {
+      "day": 13,
+      "illustration": {
+        "src": "bilder/tuerchen-13.webp",
+        "alt": {
+          "de": "Der Uhrmacher und der Astronom halten die große Nuss Krakatuk in den Händen.",
+          "en": "The clockmaker and the astronomer hold the large Krakatuk nut."
+        }
+      },
+      "de": {
+        "title": "Die Nuss Krakatuk",
+        "paragraphs": [
+          "Die Nuss hieß Krakatuk. Der Hofuhrmacher und der Hofastronom suchten viele Jahre nach ihr. Sie öffneten Kisten und Säcke, kauften Nüsse auf Märkten und befragten Händler. Keine passte.",
+          "Schließlich kamen sie nach Nürnberg. Dort holte der Bruder des Uhrmachers eine alte Nuss aus einer Lade. Sie war schwer und hatte eine seltsam gewellte Schale. Der Hofastronom drehte sie in den Händen. „Das ist sie.“",
+          "Nun brauchten sie jemanden, der Krakatuk mit den Zähnen öffnen konnte. Der Sohn des Hauses knackte Nüsse flink und geschickt. Er war bereit, es zu versuchen. Aber der Astronom hatte noch eine Warnung. Auf den Rückweg kam es ebenso an wie auf die Nuss."
+        ]
+      },
+      "en": {
+        "title": "The Krakatuk nut",
+        "paragraphs": [
+          "The nut was called Krakatuk. The clockmaker and the astronomer spent years looking for it. They opened boxes and sacks, bought nuts at markets and asked merchants. None was right.",
+          "At last they came to Nuremberg. There the clockmaker’s brother fetched an old nut from a drawer. It was heavy, and its shell had an odd rippled shape. The astronomer turned it over in his hands. “This is the one.”",
+          "Now they needed someone who could crack it with his teeth. The son of the house was quick and skilful at cracking nuts. He was willing to try. But the astronomer had one last warning. The steps afterwards mattered just as much as the nut."
+        ]
+      }
+    },
+    {
+      "day": 14,
+      "illustration": {
+        "src": "bilder/tuerchen-14.webp",
+        "alt": {
+          "de": "Im Schloss geht der junge Mann rückwärts. Eine Maus läuft ihm vor die Füße.",
+          "en": "In the palace, the young man steps backwards. A mouse runs across his path."
+        }
+      },
+      "de": {
+        "title": "Sieben Schritte rückwärts",
+        "paragraphs": [
+          "Im Schloss legte der junge Mann die Nuss zwischen seine Zähne. Die Schale sprang auf. Mit geschlossenen Augen reichte er Pirlipat den Kern. Kaum hatte sie ihn gegessen, löste sich ihr Zauber.",
+          "Der junge Mann musste jetzt sieben Schritte rückwärts gehen, ohne zu stolpern. Der erste gelang, der zweite auch. Marie zählte im Bett leise mit, während der Pate erzählte.",
+          "Beim siebten Schritt lief ihm Frau Mauserinks vor die Füße. Er geriet aus dem Gleichgewicht. Im selben Augenblick wurde sein Kiefer eckig und steif. Die Prinzessin war befreit. Der junge Mann aber sah nun aus wie ein Nussknacker."
+        ]
+      },
+      "en": {
+        "title": "Seven steps backwards",
+        "paragraphs": [
+          "At the palace, the young man put the nut between his teeth. The shell snapped open. With his eyes closed, he handed the kernel to Pirlipat. As soon as she ate it, the spell was broken.",
+          "Now he had to take seven steps backwards without stumbling. The first went well, and so did the second. In bed, Marie counted softly as her godfather told the story.",
+          "On the seventh step, Dame Mouserinks ran in front of his feet. He lost his balance. At that very moment his jaw grew square and stiff. The princess was free, but the young man now looked like a nutcracker."
+        ]
+      }
+    },
+    {
+      "day": 15,
+      "illustration": {
+        "src": "bilder/tuerchen-15.webp",
+        "alt": {
+          "de": "Marie betrachtet den Nussknacker. Pate Drosselmeier sitzt neben ihr.",
+          "en": "Marie studies the nutcracker. Godfather Drosselmeier sits beside her."
+        }
+      },
+      "de": {
+        "title": "Der Neffe aus Nürnberg",
+        "paragraphs": [
+          "Marie blickte von ihrem Paten zum Nussknacker. „Der Uhrmacher in deiner Geschichte heißt Drosselmeier“, sagte sie. „Genau wie du. Und der junge Mann ist sein Neffe.“",
+          "Der Pate nickte. „Der Hofastronom glaubte, dass der Neffe wieder seine alte Gestalt annehmen könnte. Dazu müsste er den Mausekönig besiegen. Und jemand müsste ihn auch mit seinem hölzernen Gesicht gernhaben.“",
+          "„Das tue ich doch längst“, sagte Marie. Sie hob den Nussknacker auf und setzte ihn auf den Nachttisch, wo er sie ansehen konnte.",
+          "In der Nacht erwachte sie von einem Kratzen. Es kam aus der Ecke ihres Zimmers. Dort saß eine Maus, deren Kronen im Mondlicht schimmerten."
+        ]
+      },
+      "en": {
+        "title": "The nephew from Nuremberg",
+        "paragraphs": [
+          "Marie looked from her godfather to the nutcracker. “The clockmaker in your story is called Drosselmeier,” she said. “Just like you. And the young man is his nephew.”",
+          "Her godfather nodded. “The astronomer believed the nephew could get his old shape back. He would have to defeat the Mouse King. And someone would have to care for him even with his wooden face.”",
+          "“I already do,” said Marie. She picked up the nutcracker and sat him on the bedside table, where he could see her.",
+          "That night, a scratching sound woke her. It came from the corner of her room. A mouse sat there, its crowns glimmering in the moonlight."
+        ]
+      }
+    },
+    {
+      "day": 16,
+      "illustration": {
+        "src": "bilder/tuerchen-16.webp",
+        "alt": {
+          "de": "Der Mausekönig schaut vom Boden aus zu Maries Süßigkeiten hinauf.",
+          "en": "From the floor, the Mouse King looks up at Marie’s sweets."
+        }
+      },
+      "de": {
+        "title": "Was der König verlangte",
+        "paragraphs": [
+          "Der Mausekönig sprach leise. Marie musste sich vorbeugen, um ihn zu verstehen. „Stell mir deine Zuckerplätzchen hin“, sagte er. „Dann lasse ich deinen Nussknacker heute Nacht in Ruhe.“",
+          "Marie wollte ihn fortschicken. Doch der Mausekönig war schon unterm Tisch verschwunden. Sie wusste noch, wie nah er dem Nussknacker in der ersten Nacht gekommen war.",
+          "Also holte sie die Plätzchen aus ihrer Schachtel und stellte sie auf einen Teller. Am Morgen war der Teller leer. Auf dem Rand lagen ein paar Krümel. Marie sah zum Nussknacker. Ihm fehlte nichts. Nur hatte der Mausekönig ausdrücklich von dieser einen Nacht gesprochen."
+        ]
+      },
+      "en": {
+        "title": "What the king wanted",
+        "paragraphs": [
+          "The Mouse King spoke softly. Marie had to lean closer to understand him. “Put out your sugar biscuits for me,” he said. “Then I’ll leave your nutcracker alone tonight.”",
+          "Marie wanted to tell him to go away. But the Mouse King had already vanished under the table. She remembered how close he had come to the nutcracker on the first night.",
+          "So she took the biscuits from their box and put them on a plate. In the morning, only a few crumbs lay on the rim. Marie looked at the nutcracker. He was safe. But the Mouse King had spoken only of that one night."
+        ]
+      }
+    },
+    {
+      "day": 17,
+      "illustration": {
+        "src": "bilder/tuerchen-17.webp",
+        "alt": {
+          "de": "Marie hält ihre Puppe fest. Neben ihr stehen ein leerer Teller und der Spielzeugschrank.",
+          "en": "Marie holds her doll close beside an empty plate and the toy cupboard."
+        }
+      },
+      "de": {
+        "title": "Der Preis wird höher",
+        "paragraphs": [
+          "In der nächsten Nacht wollte der Mausekönig Maries Zuckerfiguren. Auch die bekam er. In der Nacht danach verlangte er ihr Puppenkleid. Marie hielt Trutchen im Arm. Morgen würde er womöglich die Puppe selbst verlangen.",
+          "„Das hört ja nie auf“, sagte sie, als die Maus fort war.",
+          "Da bewegte sich der Nussknacker. „Du hast schon genug für mich getan“, sagte er. „Wenn ich einen Säbel hätte, könnte ich ihm selber entgegentreten.“",
+          "Marie dachte an die Husaren, an ihre winzigen Stiefel und daran, was Fritz ihr beim Auspacken gezeigt hatte. Sie wusste, wo sie einen Säbel finden konnte. Nur musste sie Fritz erst um Hilfe bitten."
+        ]
+      },
+      "en": {
+        "title": "The price goes up",
+        "paragraphs": [
+          "The next night, the Mouse King wanted Marie’s sugar figures. He got those too. The night after that, he demanded her doll’s dress. Marie held Trutchen close. Tomorrow he might ask for the doll herself.",
+          "“This is never going to stop,” she said when the mouse had gone.",
+          "Then the nutcracker moved. “You’ve done enough for me,” he said. “If I had a sword, I could face him myself.”",
+          "Marie thought of the toy soldiers, their tiny boots, and something Fritz had shown her when they opened their presents. She knew where to find a sword. First, though, she would have to ask Fritz for help."
+        ]
+      }
+    },
+    {
+      "day": 18,
+      "illustration": {
+        "src": "bilder/tuerchen-18.webp",
+        "alt": {
+          "de": "Fritz reicht Marie den kleinen Spielzeugsäbel. Der Nussknacker wartet im Schrank.",
+          "en": "Fritz hands Marie the little toy sword. The nutcracker waits in the cupboard."
+        }
+      },
+      "de": {
+        "title": "Fritz’ Säbel",
+        "paragraphs": [
+          "Am Morgen suchte Marie ihren Bruder. Sie erzählte ihm, dass der Nussknacker in Schwierigkeiten steckte. Fritz stellte erst eine Menge Fragen. Dann nahm er einen seiner Husaren aus dem Schrank und löste den kleinen Säbel vom Gürtel.",
+          "„Der hier braucht ihn gerade nicht“, sagte er und legte ihn Marie in die Hand.",
+          "Sie brachte den Säbel zum Nussknacker. Der Griff passte genau in seine Hand. Marie schob die Glastür ein Stück auf, bevor sie schlafen ging.",
+          "In dieser Nacht wartete sie lange. Schließlich hörte sie zwei kurze Töne, als stieße Metall gegen Holz. Dann war alles still."
+        ]
+      },
+      "en": {
+        "title": "Fritz’s toy sword",
+        "paragraphs": [
+          "In the morning, Marie found her brother. She told him the nutcracker was in trouble. At first Fritz asked a great many questions. Then he took one of his soldiers out of the cupboard and unfastened the little sword from its belt.",
+          "“This fellow doesn’t need it just now,” he said, putting it in Marie’s hand.",
+          "She carried the sword to the nutcracker. The handle fitted his hand exactly. Before she went to sleep, Marie slid the glass door open a little.",
+          "She waited a long time that night. At last she heard two sharp taps, like metal striking wood. Then everything went still."
+        ]
+      }
+    },
+    {
+      "day": 19,
+      "illustration": {
+        "src": "bilder/tuerchen-19.webp",
+        "alt": {
+          "de": "Kleine goldene Kronen liegen vor Marie und dem Nussknacker auf dem Tisch.",
+          "en": "Little golden crowns lie on the table in front of Marie and the nutcracker."
+        }
+      },
+      "de": {
+        "title": "Die sieben Kronen",
+        "paragraphs": [
+          "Als Marie im Dunkeln nach der Kerze tastete, hörte sie die Stimme des Nussknackers. „Ich bin’s. Du kannst das Licht anmachen.“",
+          "Auf dem Tisch lagen sieben kleine Kronen. Der Nussknacker hatte sie vor Marie aufgereiht. „Der Mausekönig kommt heute nicht wieder“, sagte er. „Und morgen auch nicht.“",
+          "Marie strich mit dem Finger über die kleinste Krone. Sie war kühl und hatte einen winzigen Kratzer. „Dann habe ich ihn wirklich gesehen“, sagte sie.",
+          "Der Nussknacker neigte den Kopf. „Wenn du magst, zeige ich dir jetzt, woher ich komme.“ Er ging auf den großen Kleiderschrank zu. „Weißt du, wo der alte Mantel deines Vaters hängt?“"
+        ]
+      },
+      "en": {
+        "title": "The seven crowns",
+        "paragraphs": [
+          "As Marie fumbled for the candle in the dark, she heard the nutcracker’s voice. “It’s me. You can light it now.”",
+          "Seven little crowns lay on the table. The nutcracker had lined them up in front of Marie. “The Mouse King won’t come back tonight,” he said. “Or tomorrow, either.”",
+          "Marie ran a finger over the smallest crown. It felt cool and had a tiny scratch. “So I really did see him,” she said.",
+          "The nutcracker bowed his head. “If you like, I can show you where I come from.” He walked towards the big wardrobe. “Do you know where your father’s old coat is hanging?”"
+        ]
+      }
+    },
+    {
+      "day": 20,
+      "illustration": {
+        "src": "bilder/tuerchen-20.webp",
+        "alt": {
+          "de": "Im Ärmel des alten Mantels öffnet sich ein hell erleuchteter Weg.",
+          "en": "A brightly lit passage opens inside the sleeve of the old coat."
+        }
+      },
+      "de": {
+        "title": "Der Ärmel im Schrank",
+        "paragraphs": [
+          "Hinten im Kleiderschrank hing der alte Mantel. Marie wusste, wie schwer er war und wie sehr er nach Wolle roch, wenn er vom Regen nass wurde. Sie konnte sich beim besten Willen nicht vorstellen, wohin er sie führen sollte.",
+          "Der Nussknacker hob einen Ärmel an. Wo sonst das Futter war, lag eine helle Treppe. Marie musste den Kopf einziehen, um hineinzusehen. Auf den Stufen glitzerte etwas wie Zucker.",
+          "„Geh nur vor“, sagte sie.",
+          "Oben wurde es so hell, dass Marie blinzeln musste. Als sie wieder klar sah, stand sie auf einer Wiese. Vor ihr floss ein Fluss, der nach Zitronen duftete."
+        ]
+      },
+      "en": {
+        "title": "The sleeve in the wardrobe",
+        "paragraphs": [
+          "At the back of the wardrobe hung the old coat. Marie knew how heavy it was and how strongly it smelled of wool when rain soaked it. She could not imagine where it might take her.",
+          "The nutcracker lifted one sleeve. Where the lining ought to be, there was a bright staircase. Marie had to duck to see inside. Something like sugar sparkled on the steps.",
+          "“You go first,” she said.",
+          "At the top, it grew so bright that Marie had to blink. When she could see again, she was standing in a meadow. A river flowed in front of her, and it smelled of lemons."
+        ]
+      }
+    },
+    {
+      "day": 21,
+      "illustration": {
+        "src": "bilder/tuerchen-21.webp",
+        "alt": {
+          "de": "Marie und der Nussknacker fahren zwischen Zuckerhügeln und Pfefferkuchenhäusern im Boot.",
+          "en": "Marie and the nutcracker sail between sugar hills and gingerbread houses."
+        }
+      },
+      "de": {
+        "title": "Am Limonadenstrom",
+        "paragraphs": [
+          "Am Ufer wartete ein kleines buntes Boot. Der Nussknacker half Marie hinein. Als sie ablegten, kamen sie an Hügeln vorbei, die aussahen, als hätte jemand Zucker darübergestreut. Auf der anderen Seite standen Häuser mit Dächern aus Pfefferkuchen.",
+          "Marie beugte sich übers Wasser und hielt einen Finger hinein. Es schmeckte tatsächlich nach Limonade. „Deshalb heißt er so“, sagte der Nussknacker und reichte ihr sein Taschentuch.",
+          "Hinter einer Biegung sah Marie helle Türme am Ufer. Aus den Fenstern fiel Licht. Sie hörte Stimmen, als würden dort viele Leute durcheinanderreden. Als das Boot näher kam, trat jemand auf den Steg und winkte ihnen zu."
+        ]
+      },
+      "en": {
+        "title": "On the Lemonade River",
+        "paragraphs": [
+          "A little painted boat waited at the bank. The nutcracker helped Marie aboard. As they pushed off, they passed hills that looked as though someone had sprinkled sugar over them. On the other side were houses with gingerbread roofs.",
+          "Marie leaned over and dipped a finger in the water. It really did taste of lemonade. “That’s why it’s called the Lemonade River,” said the nutcracker, handing her his handkerchief.",
+          "Beyond a bend, Marie saw pale towers on the bank. Light spilled from the windows. She heard the sound of people talking all at once. As the boat drew closer, someone stepped onto the landing and waved."
+        ]
+      }
+    },
+    {
+      "day": 22,
+      "illustration": {
+        "src": "bilder/tuerchen-22.webp",
+        "alt": {
+          "de": "Am Schloss aus Marzipan werden Marie und der Nussknacker am Steg begrüßt.",
+          "en": "Marie and the nutcracker are welcomed at the landing by the marzipan palace."
+        }
+      },
+      "de": {
+        "title": "Das Schloss aus Marzipan",
+        "paragraphs": [
+          "Am Steg warteten die Schwestern des Nussknackers. Sie führten Marie über eine Brücke ins Schloss. An einem der hellen Türme war ein Stück abgebrochen. Darunter sah man, dass er bis ins Innere aus Marzipan bestand.",
+          "Im Schloss roch es nach gerösteten Mandeln. Die Schwestern brachten Marie einen Becher und wollten hören, was im Zimmer mit dem Spielzeugschrank geschehen war. Marie erzählte ihnen vom Pantoffel. „Gut, dass du da warst“, sagte eine von ihnen.",
+          "Marie wollte noch fragen, wann sie wiederkommen dürfe. Doch ihre Augen wurden schwer. Das Letzte, was sie sah, war der Nussknacker am Fenster. Er hob die Hand, als winke er ihr zum Abschied."
+        ]
+      },
+      "en": {
+        "title": "The marzipan palace",
+        "paragraphs": [
+          "The nutcracker’s sisters were waiting on the landing. They led Marie across a bridge and into the palace. A piece had broken off one of the pale towers. You could see that it was made of marzipan all the way through.",
+          "The palace smelled of toasted almonds. The sisters brought Marie a cup and asked what had happened in the room with the toy cupboard. Marie told them about the slipper. “I’m glad you were there,” one of them said.",
+          "Marie meant to ask when she could come back. But her eyelids grew heavy. The last thing she saw was the nutcracker by the window, raising a hand as though to wave goodbye."
+        ]
+      }
+    },
+    {
+      "day": 23,
+      "illustration": {
+        "src": "bilder/tuerchen-23.webp",
+        "alt": {
+          "de": "Beim Frühstück legt Marie die kleinen Kronen auf den Tisch.",
+          "en": "At breakfast, Marie lays the little crowns on the table."
+        }
+      },
+      "de": {
+        "title": "Sieben Kronen auf dem Tisch",
+        "paragraphs": [
+          "Am Morgen erzählte Marie beim Frühstück vom Boot, von den Schwestern und von den Türmen aus Marzipan. Ihr Vater fragte, wie man wohl durch einen Mantel in ein anderes Land kommen sollte.",
+          "Marie holte die Kronen und legte sie auf den Tisch. „Die habe ich auch nicht geträumt“, sagte sie. Ihre Mutter nahm eine in die Hand. „Die ist sehr fein gemacht.“ Woher sie kam, konnte sie auch nicht sagen.",
+          "Später saß Marie allein beim Spielzeugschrank. „Wenn du wirklich der Neffe bist“, sagte sie zum Nussknacker, „brauchst du meinetwegen nie wieder anders auszusehen.“ Da klopfte es an der Haustür."
+        ]
+      },
+      "en": {
+        "title": "Seven crowns on the table",
+        "paragraphs": [
+          "At breakfast, Marie told her family about the boat, the sisters and the marzipan towers. Her father asked how anyone could get to another country through a coat.",
+          "Marie fetched the crowns and put them on the table. “I didn’t dream these, either,” she said. Her mother picked one up. “It’s very finely made.” But she could not say where it had come from.",
+          "Later, Marie sat alone by the toy cupboard. “If you really are the nephew,” she told the nutcracker, “you never have to look any different for my sake.” Then there was a knock at the front door."
+        ]
+      }
+    },
+    {
+      "day": 24,
+      "illustration": {
+        "src": "bilder/tuerchen-24.webp",
+        "alt": {
+          "de": "Marie begegnet Drosselmeiers Neffen an der Tür. Hinter ihm fällt Schnee.",
+          "en": "Marie meets Drosselmeier’s nephew at the door. Snow falls behind him."
+        }
+      },
+      "de": {
+        "title": "Der Besuch",
+        "paragraphs": [
+          "Vor der Tür stand Pate Drosselmeier mit einem jungen Mann im blauen Rock. „Mein Neffe aus Nürnberg“, sagte er. Der Gast verbeugte sich. Marie kannte die kleine Bewegung ganz genau.",
+          "„Danke für den Pantoffel“, sagte er leise. Marie sah ihn an. Davon hatte sie ihm nichts erzählt. Er lächelte, und da wusste sie, wen sie vor sich hatte.",
+          "Marie ging noch einmal zum Spielzeugschrank. Auf dem kleinen Bett lag nur das violette Band, das sie dem Nussknacker umgebunden hatte. Sie nahm es mit ans Fenster. Draußen fiel wieder Schnee. Hinter ihr fragte jemand: „Marie, willst du uns von der Reise erzählen?“",
+          "Diesmal fingen alle an zuzuhören."
+        ]
+      },
+      "en": {
+        "title": "The visitor",
+        "paragraphs": [
+          "Godfather Drosselmeier stood at the door with a young man in a blue coat. “My nephew from Nuremberg,” he said. The visitor bowed. Marie knew that little movement very well.",
+          "“Thank you for the slipper,” he said softly. Marie looked at him. She had never told him about that. He smiled, and then she knew who was standing in front of her.",
+          "Marie went back to the toy cupboard. All that lay on the little bed was the purple ribbon she had tied round the nutcracker. She took it to the window. Outside, snow was falling again. Behind her, someone asked, “Marie, will you tell us about the journey?”",
+          "This time, everyone listened."
+        ]
+      }
+    }
+  ]
+}
