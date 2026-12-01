@@ -39,7 +39,7 @@ const mathsKarten = async (page) => {
   return page.$$eval('#subjectBody button.world .name', (n) => n.map((x) => x.textContent));
 };
 
-test('Ausblick: fuer das Kind unsichtbar, nicht im Fokus und nicht im Mix, solange nicht freigegeben', async () => {
+test('Ausblick: fuer das Kind gesperrt und nicht spielbar, nicht im Fokus und nicht im Mix, solange nicht freigegeben', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url);
   const karten = await mathsKarten(page);
   assert.deepEqual(NAMEN.filter((n) => karten.includes(n)), [], 'no preview quest on the child page');

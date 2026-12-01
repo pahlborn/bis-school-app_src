@@ -236,7 +236,7 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     const mia = ks.konten.users.find((u) => u.user === 'mia').id, papa = ks.konten.users.find((u) => u.user === 'papa').id;
     const setze = (page, d) => page.evaluate(([id, daten]) => { for (const [k, v] of Object.entries(daten)) localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(v)); }, [mia, d]);
     async function mathe(page) {
-      if (await page.$('#pBack')) await page.locator('#pBack').click();
+      await elternSeite(page,'home');
       await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();   // render again
       await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
     }
@@ -259,7 +259,7 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     // EP03: the login page does not migrate or write a child's title.
     assert.deepEqual([...new Set(await page.evaluate(() => window.__bqh.ohneKind()))], []);
     await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
-    await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
+    await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N2'].by, 'parents');
     // The sixth genuine following answer is written by the child. Opening the
@@ -272,12 +272,12 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N1'].by, 'app');
     await focusOeffnen(page);await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
-    await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
+    await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('.pfmode')?.innerText || ''));
     await mathe(page);                                                                // held: the app does not close it again
     r = await vergleich(page, mia);
     assert.ok(r.app.gaps.hold['M-N1'] && !r.app.gaps.closed['M-N1']);
     await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
-    await page.waitForFunction(() => /Stellenwert[^\n]*von Ihnen geschlossen/.test(document.querySelector('#pSchool .pgaps')?.innerText || ''));
+    await page.waitForFunction(() => /Stellenwert[^\n]*von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
     r = await vergleich(page, mia);
     const art = (e) => e.type + ':' + (e.payload.state || '') + ':' + (e.payload.by || '');
     assert.deepEqual(r.events.filter((e) => e.type.startsWith('gap')).map(art), ['gap_active::', 'gap_state:closed:parents', 'gap_state:closed:app', 'gap_state:hold:parents', 'gap_state:closed:parents']);

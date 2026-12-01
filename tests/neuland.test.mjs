@@ -41,7 +41,7 @@ test('EP02 touch: actual Today badge, portrait/landscape, self success, 8/8 and 
   const q=await reach(page);assert.equal(q.level,1);assert.equal(q.world,'numbers');
   for(const viewport of[{width:390,height:844},{width:844,height:390}]){
    await page.setViewportSize(viewport);await page.locator('#qLabel').scrollIntoViewIfNeeded();
-   assert.match(await page.locator('#qLabel').textContent(),/🧭 Neu entdeckt/);
+   assert.match(await page.locator('#qLabel').textContent(),/🆕 New!/);
    const box=await page.locator('#qLabel').boundingBox();assert.ok(box.x>=0&&box.x+box.width<=viewport.width+1);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal clipping');
    assert.ok(await page.locator('#qAnswers button').first().evaluate(e=>e.getBoundingClientRect().height>=44));
