@@ -77,7 +77,7 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 - Abzeichen zeigen eigene englische Namen; vorhandene Abzeichen und Zähler bleiben erhalten. Evaluations zeigen die übernommene Überschrift für weitere Einschätzungen; fehlt sie in älteren Daten, steht dort „Further assessments“ / „Weitere Einschätzungen“.
 
 
-## Paket 3, Schritt 1 · 0.161.0-beta (30.11.2026, PR-Abnahme offen)
+## Paket 3, Schritt 1 · 0.161.0-beta (veröffentlicht am 01.12.2026, PR #333 und #334)
 - Auf einen Blick: einzelne Quests führen direkt zur Fachkarte; letzter Besuch mit Datum. Wo steht das Kind: feste Fachreihenfolge, freigegebene Quests und alle Quests der Jahrgangsstufe; Me as a Learner und Events unter Weitere.
 - Fachkarten: Assessment aus der Evaluation, vier Schritte des Learning goals, bisheriger Übungsstand und aufklappbare Details. Der höchste erreichte sichere/Extending-Stand bleibt; neue erste Erreichensdaten werden gespeichert, historische ohne Datum bleiben undatiert.
 - Aufgaben ansehen: echte englische Kinderrunde mit Antwortprüfung und Hilfen, ohne gespeicherte Antworten oder Belohnungen. Übungsblatt bleibt daneben.
