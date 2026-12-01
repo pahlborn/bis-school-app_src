@@ -175,6 +175,52 @@ test('desktop, iPad portrait/landscape and 320px display 24 readable, separate g
   }
 });
 
+test('light and dark themes keep answers, joke, origin, note and feedback readable', async () => {
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page, fehler } = await open({ zeit: '2026-12-06T12:00:00', colorScheme: scheme, viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true });
+    const measurements = [];
+    try {
+      assert.equal(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches), scheme === 'dark');
+      const check = async (label, required) => {
+        for (const selector of required) assert.ok(await page.locator(selector).count() > 0, label + ': ' + selector + ' exists');
+        const values = await page.locator('#doorBody > p, #doorBody .btn, #doorBody .story, #doorBody .joke-from, #doorBody .joke-note, #doorBody .content-feedback > span, #doorBody .content-feedback > p').evaluateAll(elements => elements.map(e => {
+          const rgb = color => color.match(/[\d.]+/g).map(Number);
+          const foreground = rgb(getComputedStyle(e).color);
+          let ancestor = e, background;
+          while (ancestor) {
+            const color = rgb(getComputedStyle(ancestor).backgroundColor);
+            if (color.length === 3 || color[3] === 1) { background = color; break; }
+            ancestor = ancestor.parentElement;
+          }
+          if (!background) throw new Error('No opaque background for visible Advent text');
+          const luminance = color => color.slice(0, 3).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
+          const a = luminance(foreground), b = luminance(background);
+          return { group: e.className || e.tagName, foreground, background, ratio: (Math.max(a, b) + .05) / (Math.min(a, b) + .05) };
+        }));
+        assert.ok(values.length > 0);
+        for (const value of values) assert.ok(value.ratio >= 4.5, scheme + ' ' + label + ' ' + value.group + ' ratio ' + value.ratio);
+        measurements.push({ label, values });
+      };
+      await page.locator('.door[data-door="6"]').tap();
+      await check('question', ['#doorBody > p', '#doorBody [data-a]']);
+      await page.locator('#doorBody [data-a]').first().tap();
+      await check('day6 joke', ['#doorBody .story', '#doorBody .joke-from', '#doorBody .content-feedback > span', '#doorBody .content-feedback > p']);
+      const joke = await page.locator('#doorBody .story').textContent();
+      await page.locator('#doorBody [data-content-vote="up"]').tap();
+      await check('feedback selected', ['#doorBody [data-content-vote="up"][aria-pressed="true"]']);
+      await page.locator('.door[data-door="1"]').tap();
+      await page.locator('#doorBody [data-a]').first().tap();
+      await check('original note-bearing joke', ['#doorBody .joke-note', '#doorBody .joke-from']);
+      if (process.env.BQ_ADVENT_EVIDENCE) await page.locator('#advent').screenshot({ path: path.join(process.env.BQ_ADVENT_EVIDENCE, scheme + '-note-feedback.png') });
+      await page.locator('.door[data-door="6"]').tap();
+      assert.equal(await page.locator('#doorBody .story').textContent(), joke, 'opened joke is retained');
+      await check('reopened day6 joke', ['#doorBody .story']);
+      assert.deepEqual(fehler, []);
+      console.log('Advent contrast ' + scheme + ': ' + JSON.stringify(measurements));
+    } finally { await ctx.close(); }
+  }
+});
+
 test('encrypted one-file build unlocks and decodes all gifts with network offline', async () => {
   const target = await fs.mkdtemp(path.join(os.tmpdir(), 'bq-advent-local-'));
   const ctx = await browser.newContext({ viewport: { width: 768, height: 1024 }, hasTouch: true, isMobile: true });

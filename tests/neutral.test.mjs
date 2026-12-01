@@ -3,6 +3,8 @@
 
 import { test, before, after } from 'node:test';
 import { appLesen } from '../werkzeug/module.mjs';
+import { ohneAdventGrafiken } from '../werkzeug/adventgrafik.mjs';
+import { ADVENT_ART } from '../src/module/adventgrafik.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import http from 'node:http';
@@ -37,7 +39,7 @@ before(async () => { server = await appServer(); browser = await browserStarten(
 after(async () => { await browser?.close(); server?.close(); });
 
 test('source: every question pool, text and archived quest is free of class, school, teacher and place names', () => {
-  const ohne = quelltext
+  const ohne = ohneAdventGrafiken(quelltext)
     .replace(/\/\*[\s\S]*?\*\//g, '')                       // code comments (never visible)
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/const PRIVATE_RE=.*\r?\n/, '')                  // the detector itself
@@ -46,6 +48,11 @@ test('source: every question pool, text and archived quest is free of class, sch
     .replace(/https:\/\/pahlborn\.github\.io\/bis-school-app\//g, ''); // public address (Peter decides)
   const zeilen = ohne.split('\n').map((z, i) => [i, z]).filter(([, z]) => treffer(z).length);
   assert.deepEqual(zeilen.map(([, z]) => z.trim().slice(0, 120)), []);
+  const uri = ADVENT_ART['custom-nicholas'].src;
+  assert.deepEqual(treffer(ohneAdventGrafiken(JSON.stringify(uri))), []);
+  for (const input of ['Bhan ' + JSON.stringify(uri), JSON.stringify(uri) + ' Bhan', '"data:image/png;base64,Bhan"', JSON.stringify(uri + 'suffix'), JSON.stringify(uri.replace('base64,', 'base64,A'))]) {
+    assert.ok(treffer(ohneAdventGrafiken(input)).includes('/Bhan/i'), 'original patterns still detect adjacent text and unknown/mutated/suffixed URI');
+  }
 });
 
 test('generated questions of every quest (50 builds each, incl. archived) contain no private names', async () => {
