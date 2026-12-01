@@ -1,6 +1,6 @@
 # Auftrag an Atlas: Paket 3, Schritt 3 · ⚙️ Einstellungen und Dialoge
 
-**Status: Entwurf vom 01.12.2026, wartet auf Peters Freigabe.** Erst nach Freigabe umsetzen (`docs/konzept/fahrplan.md`, Regel 1). **Beginn erst, wenn Schritt 2 gemergt ist** (Fahrplan, Regel 2).
+**Status: von Peter am 01.12.2026 zur Umsetzung freigegeben.** **Beginn erst, wenn Schritt 2 gemergt ist** (Fahrplan, Regel 2).
 
 Grundlagen: Klickdummy „Elternbereich Entwurf“ **Version 197** (Seiten 6, 7, 8, 10, 11; Peter stellt ihn bereit), Backlog `docs/konzept/backlog.md` (3.9, 3.16, 3.21, Befund 11 und 18, Einträge vom 30.11. zu den Seiten 6–11, Prüfliste Apple-Vorgaben A5, A10, A1), Fehler-Backlog `docs/fehler-backlog.md` (F-001, F-002, F-003, F-005, F-006), `docs/konzept/textleitlinie.md` (Regel 4, 8, 9, 10). Grundregeln wie in den Aufträgen zu Schritt 1 und 2.
 
