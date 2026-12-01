@@ -55,7 +55,7 @@ export function syncRejectionDetails(storage, allowedAreas=new Set()) {
       v.grund==='entschluesseln'?['Ask the admin to check the account keys and the entry’s intended area. Do not delete the local learning record.','Bitten Sie den Admin, die Kontoschlüssel und den vorgesehenen Bereich des Eintrags zu prüfen. Löschen Sie den lokalen Lernstand nicht.']:
       ['nicht-mitglied','rolle-darf-nicht','bereich-falsch'].includes(v.grund)?['Ask the parent responsible for the child and the admin to check the membership, grant, and intended area.','Bitten Sie den zuständigen Elternteil und den Admin, Mitgliedschaft, Freigabe und vorgesehenen Bereich zu prüfen.']:
       ['Ask the admin to inspect the existing entry’s format and assignment before another attempt.','Bitten Sie den Admin, Format und Zuordnung des vorhandenen Eintrags vor einem weiteren Versuch zu prüfen.'],
-    at:typeof v.am==='string'&&/^\d{4}-\d\d-\d\dT/.test(v.am)&&Number.isFinite(Date.parse(v.am))?new Date(v.am).toISOString():null,
+    at:typeof v.am==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(v.am)&&Number.isFinite(Date.parse(v.am))&&new Date(v.am).toISOString().slice(0,19)===v.am.slice(0,19)?new Date(v.am).toISOString():null,
     area:safe(v.bereich,/^(?:(?:kind:(?:lern|privat)|schule|eltern:allg|person|familie):)?p_[0-9A-HJKMNP-TV-Z]{26}$/),
     type:['answer','profile_set','person_set','device_added','device_removed','school_evaluation','list_set'].includes(v.typ)?v.typ:null,
     // Only the defined opaque event/device ID formats, no arbitrary backend text.

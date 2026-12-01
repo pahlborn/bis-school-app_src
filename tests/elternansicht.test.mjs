@@ -61,7 +61,7 @@ test('subject page: status with school term, how sure, basis, trend, recency, ti
   const units = await page.locator('.pquest', { hasText: 'Units & Measuring' }).textContent();
   assert.match(units, /Requires support \(RS\)/); assert.match(units,/erste Belege/);
   assert.match(units, /10 Aufgaben · 2 selbst gelöst/);   // E1: level 2
-  assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),true);
+  assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),false);await page.locator('.pquest', {hasText:'Units & Measuring'}).locator(':scope > summary').click();await page.locator('.pquest', {hasText:'Units & Measuring'}).locator('details.pbasis > summary').click();
   assert.match(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis table').innerText(), /10 Aufgaben an 3 Tagen[\s\S]*selbst gelöst\s+2/);
   assert.match(units, /noch keine verlässliche Tendenz/);
   assert.match(units,/Breitere Belege ab etwa 20 ersten Versuchen; der Quest-Stand gilt schon vorher/);
@@ -100,7 +100,7 @@ test('focus: "Automatic" (class topics + where support helps) or "Manual", each 
   assert.match(await page.locator('#helpDlg').innerText(), /Big Quest wählt selbst[\s\S]*Sie legen selbst fest/);
   await page.locator('#helpClose').click();
   // a switch in automatic mode starts manual mode from the current choice
-  await page.locator('[data-pfocus="round"]').click();
+  await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="round"]').click();
   assert.equal(await page.getAttribute('[data-fmode="manual"]', 'aria-pressed'), 'true');
   assert.equal(await page.getAttribute('[data-fmode="manual"]', 'aria-pressed'), 'true', 'manual is marked');
   assert.equal(await page.getAttribute('[data-pfocus="round"]', 'aria-pressed'), 'false');
@@ -130,8 +130,7 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Going well/); assert.match(s, /not a school assessment/);
   await page.locator('[data-psubj="science"]').click();
   assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Practice status details/s);
-  await page.reload(); await page.waitForSelector('#aboutBtn');
-  await elternOeffnen(page);
+  await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#parentClose');
   assert.match(await page.textContent('#aboutBody'), /Grown-ups area/);
   await ctx.close();
 });

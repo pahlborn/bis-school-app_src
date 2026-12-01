@@ -134,7 +134,7 @@ test('mit Konten: Begruessung am naechsten Tag und Sprache der Kinder-Anleitung 
     r = await vergleich(page, mia);
     assert.equal(r.app.kidLang, 'en');
     await page.clock.setFixedTime(new Date('2026-11-03T09:00:00'));
-    await page.reload(); await page.waitForSelector('#home:not([hidden])');
+    await page.reload();if(await page.locator('#about:not([hidden])').count())await page.locator('#aboutBack').click();await page.waitForSelector('#home:not([hidden])');
     assert.equal(await page.locator('#greetDlg').evaluate((d) => d.open), true, 'greeting on the next day');
     await page.locator('#greetSkip').click();
     r = await vergleich(page, mia);
@@ -168,15 +168,15 @@ test('3b-1b-2 Listen: Advent-Tuerchen (Kind), Freischalten und Fokus je Quest, F
   // grown-ups: unlock a preview quest, switch its focus on and off, automatic, manual, lock it again
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
-  await page.locator('.ppreview [data-punlock="fractions"]').click();
+  await page.locator('.ppreview > summary').click();await page.locator('.ppreview [data-punlock="fractions"]').click();
   const zweite = (await page.locator('.ppreview [data-punlock]').evaluateAll((b) => b.map((x) => x.dataset.punlock))).find((k) => k !== 'fractions');
   await page.locator(`.ppreview [data-punlock="${zweite}"]`).click();
   r = await vergleich(page);
   assert.ok(r.app.unlocked.includes('fractions'));
-  await page.locator('[data-pfocus="fractions"]').click();                       // automatic -> manual with the automatic list +- fractions
+  if(!await page.locator('.pfocus-choice').evaluate(d=>d.open))await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="fractions"]').click();                       // automatic -> manual with the automatic list +- fractions
   r = await vergleich(page);
   assert.equal(r.app.focusMode, 'manual'); assert.ok(Array.isArray(r.app.focusManual));
-  await page.locator('[data-pfocus="fractions"]').click();
+  if(!await page.locator('.pfocus-choice').evaluate(d=>d.open))await page.locator('.pfocus-choice > summary').click();await page.locator('[data-pfocus="fractions"]').click();
   r = await vergleich(page);
   await page.locator('[data-fmode="auto"]').click();
   r = await vergleich(page);

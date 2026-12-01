@@ -12,3 +12,5 @@ test('unknown reasons, malformed storage and injected diagnostic strings stay ho
 });
 
 test('diagnostic reader fails closed for other accounts and revoked areas',()=>{const log=storage([{grund:'unterschrift',bereich:'person:p_owner',am:'2026-12-01T10:00:00Z'},{grund:'entschluesseln',bereich:'schule:p_other'}]);assert.deepEqual(syncRejectionDetails(log),[]);assert.equal(syncRejectionDetails(log,new Set(['person:p_owner'])).length,1);assert.deepEqual(syncRejectionDetails(log,new Set()),[]);});
+
+test('impossible stored timestamps stay unknown rather than becoming another day',()=>{const r=syncRejectionDetails(storage([{bereich:'person:p_owner',grund:'unterschrift',am:'2026-02-31T10:00:00Z'}]),new Set(['person:p_owner']));assert.equal(r[0].at,null);});

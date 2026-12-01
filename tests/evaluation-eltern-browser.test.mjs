@@ -475,6 +475,7 @@ test('integration F2: stored long criteria, rubric and parent links fit 320 px a
     await P.page.locator('#pHelp').click();
     await settledSchoolLayout(P.page);
     assert.ok(await P.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'parent help links also fit 320 px');
+    if(!await P.page.locator('#pFirstSteps').evaluate(d=>d.open))await P.page.locator('#pFirstSteps > summary').click();
     const link = P.page.locator('#pFirstSteps [data-help-go="backup"]:visible').first();
     await link.focus();
     await P.page.keyboard.press('Enter');

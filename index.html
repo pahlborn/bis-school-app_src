@@ -25,8 +25,8 @@
 summary{list-style:none;cursor:pointer;min-height:44px}
 summary::-webkit-details-marker{display:none}
 summary::marker{content:""}
-summary::after{content:"›";display:inline-block;font-size:1.25rem;font-weight:400;line-height:1;flex:none;margin-left:10px;color:currentColor;transform:rotate(0deg);background:none}
-details[open]>summary::after{transform:rotate(90deg)}
+summary::after,[aria-expanded]::after{content:"›";display:inline-block;font-size:1.25rem;font-weight:400;line-height:1;flex:none;margin-left:10px;color:currentColor;transform:rotate(0deg);background:none}
+details[open]>summary::after,[aria-expanded="true"]::after{transform:rotate(90deg)}
 summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .pquest>summary{display:flex;align-items:center;gap:8px}.pquest>summary .phead{flex:1;min-width:0;margin:0;padding:0;border:0}.pquest[open]>summary{padding-bottom:12px;border-bottom:1px solid var(--line)}
 .ptopic{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;color:var(--ink);text-decoration:none;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface);min-height:48px}
@@ -4540,16 +4540,23 @@ const VIEW_HASH={settings:'#eltern/einstellungen', help:'#eltern/hilfe'};
 let pviewPushed=false, pendingRoute=null;
 // History stores only an opaque entry ID; presentation snapshots stay in this authenticated UI session.
 const parentReadings=new Map();let parentEntry=null,parentRestoring=false,parentRendered=null;
-const parentContext=()=>({pview:state.pview||null,psubj:state.psubj||null,viewUser,popen:[...(state.popen||[])],sopen:[...(state.sopen||[])],psheetOpen:state.psheetOpen||null,kontoBlatt:KONTO_UI?kontoBlatt:null});
+const parentContext=()=>({pview:state.pview||null,psubj:state.psubj||null,viewUser,popen:[...(state.popen||[])],sopen:[...(state.sopen||[])],sfilt:state.sfilt?{...state.sfilt}:null,psheetOpen:state.psheetOpen||null,kontoBlatt:KONTO_UI?kontoBlatt:null});
+function restorableParentDialog(b){
+  if(!b)return null;const k=kontoIch();if(!k)return null;
+  if(b.kind&&b.kind!==k.kennung&&!kontoVerb(k).kinder.some(c=>c.id===b.kind))return null;
+  if((b.art==='adminEltern'||b.art==='qr'&&b.zweck==='adminEltern')&&k.art!=='admin')return null;
+  if(['kind1','kind2','eltern','neu','wegkind','loeschkind','frageneu'].includes(b.art)&&k.art!=='parent')return null;
+  return b;
+}
 const parentContextKey=c=>[c.pview,c.psubj,c.viewUser,c.kontoBlatt?.art].join('|');
 function rememberParent(){
   if(!parentEntry||!parentAccess||!parentRendered||state.screen!=='about')return;
   parentEntry.reading=readingState($('#aboutBody'),window);
-  parentEntry.context={...parentRendered,popen:[...(state.popen||[])],sopen:[...(state.sopen||[])],psheetOpen:state.psheetOpen||null};
+  parentEntry.context={...parentRendered,popen:[...(state.popen||[])],sopen:[...(state.sopen||[])],sfilt:state.sfilt?{...state.sfilt}:null,psheetOpen:state.psheetOpen||null};
 }
 function startParentEntry(previous=null){
   parentEntry={id:crypto.randomUUID(),hash:location.hash,previous,context:parentContext(),reading:null};parentReadings.set(parentEntry.id,parentEntry);
-  history.replaceState({...history.state,bqReading:parentEntry.id},'',location.href);
+  history.replaceState({bqReading:parentEntry.id},'',location.href);
 }
 function navigateParent(hash){
   if(!parentAccess)return;
@@ -4597,16 +4604,16 @@ function applyParentRoute(){
   if(r.preview){
     if(parentPreview)return true;
     const origin=parentReadings.get(history.state?.bqOrigin);parentRestoring=true;
-    if(origin){parentEntry=origin;const c=origin.context;if(c.viewUser===null||kidChoices().includes(c.viewUser))viewUser=c.viewUser;Object.assign(state,{pview:c.pview,psubj:c.psubj,popen:[...c.popen],sopen:[...c.sopen]});}else setParentView(r);
+    if(origin){parentEntry=origin;const c=origin.context;if(c.viewUser===null||kidChoices().includes(c.viewUser))viewUser=c.viewUser;Object.assign(state,{pview:c.pview,psubj:c.psubj,popen:[...c.popen],sopen:[...c.sopen],sfilt:c.sfilt||undefined});}else setParentView(r);
     renderSheets();if(origin?.reading)restoreReading($('#aboutBody'),window,origin.reading);parentRestoring=false;startParentPreview(r.quest,false);return true;
   }
   const candidate=parentReadings.get(history.state?.bqReading),saved=candidate?.hash===location.hash?candidate:null;
   parentRestoring=true;
-  if(saved&&saved!==parentEntry){
+  if(saved&&saved.ready){
     parentEntry=saved;const c=saved.context;
     if(c.viewUser===null||kidChoices().includes(c.viewUser))viewUser=c.viewUser;
-    Object.assign(state,{pview:c.pview,psubj:c.psubj,popen:[...c.popen],sopen:[...c.sopen],psheetOpen:c.psheetOpen});
-    if(KONTO_UI)kontoBlatt=c.kontoBlatt;
+    Object.assign(state,{pview:c.pview,psubj:c.psubj,popen:[...c.popen],sopen:[...c.sopen],sfilt:c.sfilt||undefined,psheetOpen:c.psheetOpen});
+    if(KONTO_UI)kontoBlatt=restorableParentDialog(c.kontoBlatt);
   }else{if(KONTO_UI)kontoBlatt=null;setParentView(r);if(!saved)startParentEntry();}
   if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();
   if(parentEntry?.reading)restoreReading($('#aboutBody'),window,parentEntry.reading);
@@ -4631,8 +4638,8 @@ function helpGoHash(target){
 // Temporary help destinations: only existing sections of the concept chapter.
 // Paket 5 replaces destinations here, without changing the neutral link labels.
 const PARENT_HELP_TARGETS={
-  colors:'status',selection:'focus',locked:'structure',goal:'goals',rewards:'rewards',evaluation:'evaluations',support:'support',login:null,devices:null,ipad:null,backup:null,privacy:null,password:null,
-  control:'focus',rewardTopic:'rewards',evaluationTopic:null,data:null
+  colors:'status',selection:'practice-focus',locked:'structure',goal:'goals',rewards:'rewards',evaluation:'evaluations',support:'support',login:null,devices:null,ipad:null,backup:null,privacy:null,password:null,
+  control:'practice-focus',rewardTopic:'rewards',evaluationTopic:null,data:null
 };
 function parentTopic(href,title,text='',attrs=''){
   return `<a class="ptopic" href="${href}" ${attrs}><span><b>${title}</b>${text?`<small>${text}</small>`:''}</span><span class="pnav-arrow" aria-hidden="true">›</span></a>`;
@@ -4698,12 +4705,12 @@ function scopedRejectionCount(){
 // BQ-3002 is permanent. BQ-3001 is reserved for loading progress (package 3, step 2).
 function syncRejectionsHTML(){
   const de=PL()==='de',list=KONTO_UI&&parentAccess?syncRejectionDetails(localStorage,syncDiagnosticAreas()):[];
-  const explanation=de?'Big Quest hat einen oder mehrere Abgleicheinträge zurückgewiesen. Die gespeicherten Einträge sind ein Verlauf, kein Zähler nur des letzten Abgleichs.':'Big Quest rejected one or more sync entries. The saved entries are a history, not a count only of the last sync.';
+  const explanation=!list.length?(de?'Dieser Hinweis erklärt Abgleicheinträge, die Big Quest nicht übernimmt. Für die Bereiche, auf die Sie aktuell Zugriff haben, sind keine Ablehnungseinträge vorhanden.':'This message explains sync entries that Big Quest does not accept. No rejection entries are available for the areas you can currently access.'):(de?'Big Quest hat einen oder mehrere Abgleicheinträge zurückgewiesen. Die gespeicherten Einträge sind ein Verlauf, kein Zähler nur des letzten Abgleichs.':'Big Quest rejected one or more sync entries. The saved entries are a history, not a count only of the last sync.');
   const effect=de?'Zurückgewiesene Einträge wurden nicht in den Lernstand übernommen. Aus dem Ablehnungsprotokoll allein lässt sich nicht erkennen, ob der betreffende Inhalt später erfolgreich angekommen ist. Der übrige vorhandene Lernstand bleibt erhalten.':'Rejected entries were not added to the learning record. The rejection history alone does not show whether the same content arrived successfully later. The other existing learning records stay.';
   const action=de?'Prüfen Sie Grund und Zeitpunkt unten. Bitten Sie den Admin, den vorhandenen Ablehnungseintrag und die Zugangs- und Gerätezuordnung zu prüfen. Nennen Sie BQ-3002, Zeitpunkt und Grund. Schicken Sie keine Zugangscodes, Schlüssel oder Inhalte Ihres Kindes. Eine erneute Übernahme lässt sich aus dieser Meldung nicht sicher auslösen.':'Check the reason and time below. Ask the admin to inspect the existing rejection record and the access and device assignment. Include BQ-3002, the time, and the reason. Do not send access codes, keys, or your child’s content. This message cannot safely trigger another attempt to accept the entry.';
   const labels=de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'];
   return `<details class="pissue" data-issue="BQ-3002"><summary>BQ-3002 · ${de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted'}</summary>${[explanation,effect,action].map((t,i)=>`<h4>${labels[i]}</h4><p>${t}</p>`).join('')}`
-    +(!list.length?`<p>${de?'Auf diesem Gerät sind keine Ablehnungseinträge gespeichert.':'No rejection entries are saved on this device.'}</p>`:list.map((v,i)=>{
+    +(!list.length?`<p>${de?'Für Ihre aktuell zugänglichen Bereiche sind keine Ablehnungseinträge vorhanden.':'No rejection entries are available for the areas you can currently access.'}</p>`:list.map((v,i)=>{
       const current=kontoStatus.rejectionSince&&v.at&&Date.parse(v.at)>=kontoStatus.rejectionSince;
       const status=current?(de?'Beim letzten beobachteten Abgleich zurückgewiesen. Ob inzwischen behoben, ist unbekannt.':'Rejected during the last observed sync. Whether it has since been resolved is unknown.'):(de?'Gespeicherter Verlauf. Ob noch offen oder bereits behoben, ist unbekannt.':'Saved history. Whether it is still open or already resolved is unknown.');
       return `<article class="pdiag"><h4>${de?'Eintrag':'Entry'} ${list.length-i}</h4><p>${v.at?esc(new Date(v.at).toLocaleString(de?'de-DE':'en-US')):(de?'Zeitpunkt nicht gespeichert.':'Time not recorded.')} · ${status}</p><p><b>${de?'Grund':'Reason'}:</b> ${esc(v.explanation[de?1:0])}</p><p>${esc(v.action[de?1:0])}</p><p>${de?'Auswirkung: Dieser Eintrag wurde bei diesem Versuch nicht übernommen.':'Effect: this entry was not accepted in that attempt.'}</p><details><summary>${de?'Technische Diagnose für den Admin':'Technical diagnosis for the admin'}</summary><dl><dt>${de?'Grundkennung':'Reason code'}</dt><dd>${esc(v.reason)}</dd><dt>UTC</dt><dd>${esc(v.at||'—')}</dd>${v.area?`<dt>${de?'Bereich':'Area'}</dt><dd>${esc(v.area)}</dd>`:''}${v.type?`<dt>${de?'Eintragstyp':'Entry type'}</dt><dd>${esc(v.type)}</dd>`:''}${v.id?`<dt>ID</dt><dd>${esc(v.id)}</dd>`:''}</dl></details></article>`;
@@ -4787,9 +4794,9 @@ function helpViewHTML(){
 function renderSheets(){
   if(!parentAccess){ renderParentGate(); return; }
   if(!parentRestoring)rememberParent();
-  const previousReading=!parentRestoring&&parentEntry&&parentContextKey(parentEntry.context)===parentContextKey(parentContext())?parentEntry.reading:null;
   aboutChrome();
   syncViewUser(); grantOpened();
+  const previousReading=!parentRestoring&&parentEntry&&parentContextKey(parentEntry.context)===parentContextKey(parentContext())?parentEntry.reading:null;
   const body=$('#aboutBody'), lang=PL(), T=PT[lang], de=lang==='de', teacher=isTeacher(), open=state.popen||(state.popen=[]), kidOk=!accountsOn() || !!viewedKid();
   const secHTML = list => '<div class="psecs">'+list.map(([id,title,b])=>`<details class="psec" data-psec="${id}"${open.includes(id)?' open':''}><summary><span><span class="psection-title">${title}</span>${parentSectionSubtitle(id)?`<small>${parentSectionSubtitle(id)}</small>`:''}</span></summary><div class="psec-body">${b}</div></details>`).join('')+'</div>';
   let html=parentHeaderHTML();
@@ -4814,7 +4821,7 @@ function renderSheets(){
   body.innerHTML=html;
   if(!parentEntry){if(!parentRoute())history.replaceState(null,'','#eltern');startParentEntry();}
   if(previousReading)restoreReading(body,window,previousReading);
-  parentRendered=parentContext();
+  parentRendered=parentContext();if(parentEntry){parentEntry.context=parentRendered;parentEntry.ready=true;}
   if(KONTO_UI) kontoNativeHinweisZeigen();
   body.querySelectorAll('details.psec').forEach(d=>d.addEventListener('toggle',()=>{ const id=d.dataset.psec, i=open.indexOf(id); if(d.open && i<0) open.push(id); if(!d.open && i>=0) open.splice(i,1); if(d.open && id==='concept') markConceptSeen(); }));
   const nh=body.querySelector('[data-pfirststeps]'); if(nh) nh.addEventListener('click',()=>{ if(!parentAccess)return;markConceptSeen();openParentView('help');openReadingTarget($('#pFirstSteps')); });
@@ -4848,7 +4855,7 @@ function renderSheets(){
   body.querySelectorAll('[data-psheetq]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess||isTeacher()) return; printSheet([b.dataset.psheetq]); renderSheets(); }));
   body.querySelectorAll('[data-discard]').forEach(b=>b.addEventListener('click',()=>discardSheet(b.dataset.discard)));
   body.querySelectorAll('details.psheet').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) state.psheetOpen=d.dataset.sheetid; else if(state.psheetOpen===d.dataset.sheetid) state.psheetOpen=null; }));
-  body.querySelectorAll('[data-opensheet]').forEach(b=>b.addEventListener('click',()=>{ state.psheetOpen=b.dataset.opensheet; if(!open.includes('sheets')) open.push('sheets'); renderSheets(); const d=$('#aboutBody details.psheet[open]'); if(d) d.scrollIntoView({block:'start'}); }));
+  body.querySelectorAll('[data-opensheet]').forEach(b=>b.addEventListener('click',()=>{ state.psheetOpen=b.dataset.opensheet; if(!open.includes('sheets')) open.push('sheets'); renderSheets(); const d=$('#aboutBody details.psheet[data-sheetid="'+b.dataset.opensheet+'"]');openReadingTarget(d); }));
   body.querySelectorAll('[data-backup]').forEach(b=>b.addEventListener('click',makeBackup));
   body.querySelectorAll('[data-pyear]').forEach(b=>b.addEventListener('click',()=>answerSchoolYear(b.dataset.pyear)));
   const rf=$('#pRestoreFile'); if(rf) rf.addEventListener('change',()=>{ if(rf.files && rf.files[0]) readRestoreFile(rf.files[0]); });
@@ -7457,7 +7464,7 @@ const ABOUT_DE=()=>`
 <ul>
 <li><b>Fächer</b> wie in der Schule: Maths, Science, English, Deutsch, Library &amp; Reading, Me as a Learner, Events.</li>
 <li><b>„${PARENT_PRACTICE_NAME}“:</b> eine kurze, gemischte Runde aus 8 Aufgaben, vor allem aus dem Fokus. Höchstens 2 davon stammen aus dem Learning goal, an dem das Kind gerade arbeitet.</li>
-<li data-concept-anchor="focus"><b>Fokus:</b> Big Quest wählt ihn selbst – aus den Areas of Development der Lehrkraft, den Learning goals und den Quests, bei denen Übung hilft. In der Fachansicht können Eltern auf „Manuell“ umstellen und selbst wählen.</li>
+<li data-concept-anchor="practice-focus"><b>Fokus:</b> Big Quest wählt ihn selbst – aus den Areas of Development der Lehrkraft, den Learning goals und den Quests, bei denen Übung hilft. In der Fachansicht können Eltern auf „Manuell“ umstellen und selbst wählen.</li>
 <li><b>Übungsblätter</b> zum Ausdrucken für das, was nur auf Papier geht: beschriftete Rechenwege, Einheiten, ein zweiter Lösungsweg, eigene Texte. Die Antworten trägt das Kind danach selbst in Big Quest ein.</li>
 </ul>
 <h3>So lernt das Kind</h3>
@@ -7493,7 +7500,7 @@ const ABOUT_DE=()=>`
 <li><b>Interner Stand:</b> Big Quest führt je Quest einen Stand nach dem Bewertungsschlüssel der Schule. Das Kind sieht ihn nie.</li>
 <li><b>Startwert:</b> Am Anfang zählt die letzte Einstufung der Schule, ab 6 eigenen Antworten die eigene Übung.</li>
 <li data-concept-anchor="status"><b>Einschätzung im Elternbereich:</b> derselbe Quest-Stand wie bei der Aufgabenwahl, ohne Tageshürde. Der Belegumfang beschreibt nur die Menge bisheriger Erstversuche.</li>
-<li data-concept-anchor="focus"><b>Fokus:</b> die Areas of Development der Lehrkraft, die Quests, bei denen Übung hilft, und das aktive Learning goal.</li>
+<li data-concept-anchor="practice-focus"><b>Fokus:</b> die Areas of Development der Lehrkraft, die Quests, bei denen Übung hilft, und das aktive Learning goal.</li>
 </ul>
 <p>Die Schwellen sind Annahmen der Eltern, keine Schulvorgaben.</p>
 <h4 data-concept-anchor="goals">Learning goals erreichen</h4>
@@ -7514,7 +7521,7 @@ const ABOUT_DE=()=>`
 <li><b>Interner Stand je Quest</b> (nur zur Aufgabenwahl, das Kind sieht ihn nie): Grundlage sind die letzten 60 ersten Versuche dieser Quest, je mit Tag, Stufe (1 Grundlage, 2 Klassenniveau, 3 Herausforderung) und richtig/falsch. Mit Tipp, Beispiel oder Brücke gelöste Aufgaben zählen auf Stufe 1. Noch nicht einschätzbar: weniger als 6 eigene Antworten (dann gilt eine vorhandene Schulbeurteilung). Meeting expectations (M): unter den letzten 20 Antworten auf Klassenniveau mindestens 6, davon mindestens 80 % richtig. Extending (E): zusätzlich unter den letzten 12 Herausforderungs-Antworten mindestens 4, davon mindestens 70 % richtig. Consolidating (C): Klassenniveau mindestens 50 % richtig (ohne Klassenniveau: Grundlage mindestens 80 %). Sonst: Requires support (RS). Danach richtet sich die nächste Runde: bei „Requires support (RS)“ keine Herausforderungen und mindestens zwei Grundlage-Aufgaben, bei „Consolidating (C)“ höchstens eine Herausforderung, bei „Meeting expectations (M)“ zwei bis drei, bei „Extending (E)“ drei bis vier.</li>
 <li data-concept-anchor="evaluations"><b>Startwert aus der Schule:</b> Bei weniger als 6 eigenen Antworten für eine Quest nutzt der gemeinsame Quest-Stand die letzte vorhandene Schuleinstufung zum Hauptstandard. Das gilt auch im Elternbereich.</li>
 <li data-concept-anchor="status"><b>Einschätzung im Elternbereich:</b> derselbe Quest-Stand, ohne zusätzliche Mengen- oder Tageshürde. Unter 8 protokollierten Erstversuchen stehen „wenig Belege“, ab 8 „erste Belege“, ab 20 „breitere Belege“; diese Beschreibung ändert den Wissensstand nicht. Eine Tendenz steht erst ab 16 ersten Versuchen, wenn beide Hälften an mindestens 3 Tagen geübt wurden: steigend oder fallend, wenn sich der Anteil „selbst gelöst“ um mehr als 15 Prozentpunkte ändert. Liegt die letzte Übung mehr als 21 Tage zurück, steht „ältere Belege“ – Ferien ändern den Wissensstand nicht.</li>
-<li data-concept-anchor="focus"><b>Fokus:</b> automatisch die Themen, die die Lehrkraft in den Bewertungen der letzten 8 Wochen als Areas of Development nennt (gibt es keine so neuen, alle bisherigen; ohne Bewertungen die Unterrichtsthemen), plus jede Quest mit „Requires support (RS)“ oder „Consolidating (C)“ und die Quests des aktiven Learning goals; Erwachsene können unter „🎯 Fokus“ auf „Manuell“ umstellen und selbst wählen.</li>
+<li data-concept-anchor="practice-focus"><b>Fokus:</b> automatisch die Themen, die die Lehrkraft in den Bewertungen der letzten 8 Wochen als Areas of Development nennt (gibt es keine so neuen, alle bisherigen; ohne Bewertungen die Unterrichtsthemen), plus jede Quest mit „Requires support (RS)“ oder „Consolidating (C)“ und die Quests des aktiven Learning goals; Erwachsene können unter „🎯 Fokus“ auf „Manuell“ umstellen und selbst wählen.</li>
 </ul>
 </details>
 <h3>Herkunft der Aufgaben</h3>
@@ -7551,7 +7558,7 @@ const ABOUT_EN=()=>`
 <ul>
 <li><b>Subjects</b> as at school: Maths, Science, English, Deutsch, Library &amp; Reading, Me as a Learner, Events.</li>
 <li><b>“${PARENT_PRACTICE_NAME}”:</b> a short, mixed round of 8 tasks, mostly from the focus. At most 2 of them come from the learning goal your child is working on.</li>
-<li data-concept-anchor="focus"><b>Focus:</b> Big Quest picks it by itself – from the teacher’s Areas of Development, the learning goals and the quests where practice helps. In the subject view, parents can switch to “Manual” and choose themselves.</li>
+<li data-concept-anchor="practice-focus"><b>Focus:</b> Big Quest picks it by itself – from the teacher’s Areas of Development, the learning goals and the quests where practice helps. In the subject view, parents can switch to “Manual” and choose themselves.</li>
 <li><b>Practice sheets</b> to print, for what only works on paper: labeled working, units, a second way to solve, your child’s own texts. Afterwards your child types in the answers in Big Quest.</li>
 </ul>
 <h3>How your child learns</h3>
@@ -7587,7 +7594,7 @@ const ABOUT_EN=()=>`
 <li><b>Internal level:</b> to choose tasks, Big Quest keeps a level per quest based on the school’s assessment key. Your child never sees it.</li>
 <li><b>Starting point:</b> at first, the school’s latest rating counts; from 6 own answers, your child’s own practice.</li>
 <li data-concept-anchor="status"><b>Summary in the grown-ups area:</b> the same quest status used to choose tasks, without a day requirement. Evidence amount only describes the quantity of recorded first tries.</li>
-<li data-concept-anchor="focus"><b>Focus:</b> the teacher’s Areas of Development, the quests where practice helps, and the active learning goal.</li>
+<li data-concept-anchor="practice-focus"><b>Focus:</b> the teacher’s Areas of Development, the quests where practice helps, and the active learning goal.</li>
 </ul>
 <p>All thresholds are reasoned assumptions by the parents, not requirements of the school.</p>
 <h4 data-concept-anchor="goals">Reaching learning goals</h4>
@@ -7608,7 +7615,7 @@ const ABOUT_EN=()=>`
 <li><b>Internal level per quest</b> (only for choosing tasks, never shown to the child): based on the last 60 first tries of this quest, each with day, level (1 support, 2 grade level, 3 challenge) and right/wrong. Tasks solved with a tip, an example or a bridge count at level 1. Not yet possible to judge: fewer than 6 own answers (then an available school rating applies). Meeting expectations (M): among the last 20 grade-level answers at least 6, at least 80 % right. Extending (E): in addition, among the last 12 challenge answers at least 4, at least 70 % right. Consolidating (C): grade level at least 50 % right (without grade-level answers: support level at least 80 %). Otherwise: Requires support (RS). The next round follows from this: with “Requires support (RS)” no challenges and at least two support tasks, with “Consolidating (C)” at most one challenge, with “Meeting expectations (M)” two to three, with “Extending (E)” three to four.</li>
 <li data-concept-anchor="evaluations"><b>Starting point from school:</b> with fewer than 6 own answers for a quest, the common quest status uses the latest school rating of its main standard, including in the grown-ups area.</li>
 <li data-concept-anchor="status"><b>Summary in the grown-ups area:</b> the same quest status with no extra quantity or day hurdle. Fewer than 8 recorded first tries give “little evidence”, from 8 “initial evidence”, and from 20 “broader evidence”; this description does not change knowledge. A trend is shown only from 16 first tries, when both halves were practiced on at least 3 days: rising or falling when the share solved on their own changes by more than 15 percentage points. If the last practice was more than 21 days ago, it says “older evidence” – vacations do not change knowledge.</li>
-<li data-concept-anchor="focus"><b>Focus:</b> automatically the topics the teacher names as Areas of Development in the evaluations of the last 8 weeks (if there are none that recent, all earlier ones; without evaluations, the class topics), plus every quest with “Requires support (RS)” or “Consolidating (C)” and the quests of the active learning goal; grown-ups can switch to “Manual” under “🎯 Focus” and choose themselves.</li>
+<li data-concept-anchor="practice-focus"><b>Focus:</b> automatically the topics the teacher names as Areas of Development in the evaluations of the last 8 weeks (if there are none that recent, all earlier ones; without evaluations, the class topics), plus every quest with “Requires support (RS)” or “Consolidating (C)” and the quests of the active learning goal; grown-ups can switch to “Manual” under “🎯 Focus” and choose themselves.</li>
 </ul>
 </details>
 <h3>Origin of the tasks</h3>

@@ -461,7 +461,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   P.klick(`[data-kweg="${K.kennung}|${K2.geraetId()}"]`);
   await P.wartenAuf('#kWegJa'); P.klick('#kWegJa'); await P.wartenAuf('#kNeuSpaeter'); P.klick('#kNeuSpaeter');
   await runde(K2, W, 0); await K2.sync(); await P.sync();
-  assert.match(P.zeile(), /\d+ Einträge? nicht übernommen ⓘ$/, P.zeile());
+  assert.match(P.zeile(), /BQ-3002 · \d+ gespeicherte Zurückweisungen? Details und Lösung ⓘ$/, P.zeile());
   // ⓘ (im Browser oeffnet ein Klick darauf die Hilfe ueber den Klick-Waechter am Dokument)
   assert.equal(P.S.lauf(() => P.S.$('#aboutBody').querySelector('#kSync .info-btn').dataset.help), 'abgleich');
   P.S.lauf(() => P.S.holen('openHelp')('abgleich'));
@@ -469,7 +469,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.match(P.S.lauf(() => P.S.$('#helpText').textContent), /Nicht übernommen:.*entfernten Gerät/);
   // Englisch
   P.S.lauf(() => P.S.holen('setLang')('en'));
-  assert.match(P.zeile(), /🔄 Last sync: (just now|\d+ min ago) · \d+ entr(y|ies) not taken over/, P.zeile());
+  assert.match(P.zeile(), /🔄 Last sync: (just now|\d+ min ago) · BQ-3002 · \d+ saved rejections?/, P.zeile());
   // das Kind: auch bei Problemen nichts vom Abgleich (offline, Zugang)
   K.S.sichtbarkeit(true); K.netz = false; await W.uhr.vor(MIN);
   K.S.ablage.set('bqt_gh', FALSCH); K.S.lauf(() => K.S.holen('kontoZug=null')); K.netz = true;

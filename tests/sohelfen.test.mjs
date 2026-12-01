@@ -37,7 +37,7 @@ test('every quest with an assessment has help in German and English (4 parts and
   }
 });
 
-test('help sits at the quest: open and highlighted where support helps, closed elsewhere; German and English', async () => {
+test('help sits at the quest: closed initially, highlighted where support helps; German and English', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await mitDaten(page, {
     units: serie('units', Array.from({ length: 10 }, (_, i) => [[5, 3, 1][i % 3], i % 5 === 0])),
@@ -46,7 +46,7 @@ test('help sits at the quest: open and highlighted where support helps, closed e
   await elternOeffnen(page);
   await page.locator('[data-psubj="science"]').click();
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
-  assert.ok(await karte('units').locator('details.phelpq.need').evaluate((d) => d.open), 'needs support → open');
+  assert.equal(await karte('units').locator('details.phelpq.need').evaluate((d) => d.open),false, 'needs support starts closed too');await karte('units').locator(':scope > summary').click();await karte('units').locator('details.phelpq > summary').click();
   assert.equal(await karte('forces').locator('details.phelpq').evaluate((d) => d.open), false, 'secure → closed');
   const text = await karte('units').locator('.phelpq-body').innerText();
   // E1: fixed parts in a fixed order (concept 5.11)
@@ -77,6 +77,7 @@ test('"where it got stuck" shows an open review with the right answer and the ch
   await page.locator('#quitBtn').click(); await zurStart(page);
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
+  await page.locator('[data-parent-quest="round"] > summary').click();await page.locator('[data-parent-quest="round"] .pbasis > summary').click();
   const stuck = page.locator('[data-parent-quest="round"]').locator('.pstuck li');
   assert.equal(await stuck.count(), 1);
   const t = await stuck.innerText();
@@ -92,7 +93,7 @@ test('a practice sheet on one topic straight from the quest', async () => {
   await page.evaluate(() => { window.print = () => {}; });
   await elternOeffnen(page);
   await page.locator('[data-psubj="science"]').click();
-  await page.locator('[data-psheetq="units"]').click();
+  await page.locator('[data-parent-quest="units"] > summary').click();await page.locator('[data-psheetq="units"]').click();
   assert.ok(await page.locator('#sheetDlg').isVisible());
   const blatt = await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_sheets')).slice(-1)[0]);
   assert.ok(blatt.items.length >= 4 && blatt.items.every((i) => i.q.world === 'units'), 'only the chosen topic');
@@ -112,8 +113,9 @@ test('basis line shows how much help was used: with help, of them with an exampl
   await page.locator('[data-psubj="maths"]').click();
   // E1: level 2 is one line, the details are in "ⓘ Worauf beruht das?"
   const k = page.locator('[data-parent-quest="round"]');
+  await k.locator(':scope > summary').click();
   assert.match(await k.locator('.pq2').innerText(), /Übungsstand in Big Quest[\s\S]*\d+ Aufgaben · 2 selbst gelöst/);
-  assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),true);
+  assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),false);await k.locator('details.pbasis > summary').click();
   const tab = await k.locator('details.pbasis table').innerText();
   assert.match(tab, /selbst gelöst\s+2/); assert.match(tab, /mit Hilfe\s+3 \(davon 1 mit Beispiel\)/);
   await ctx.close();

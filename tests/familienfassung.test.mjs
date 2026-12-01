@@ -269,7 +269,7 @@ function geraet(t, W, { name, hash = '' } = {}) {
   G.sitzung = () => JSON.parse(S.ablage.get('bqf_session') || 'null');
   G.liste = () => JSON.parse(S.ablage.get('bqf_kontoListe') || '[]');
   G.sync = () => S.lauf(() => S.holen('kontoAbgleich')());
-  G.einstellungen = (sec) => S.lauf(() => { S.ctx.location.hash = '#eltern/einstellungen' + (sec ? '/' + sec : ''); S.holen('applyParentRoute')(); });
+  G.einstellungen = (sec) => S.lauf(() => S.holen('navigateParent')('#eltern/einstellungen' + (sec ? '/' + sec : '')));
   G.gelesen = () => [...new Set(S.ctx.__bqGelesen || [])];
   return G;
 }
@@ -340,7 +340,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   await familyCopyBrowser(P, W);
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-familie-kandidat');
   const candidate = await familieBauen(TEST_PW, { ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 161, 0, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 161, 1, 'beta']);
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
@@ -460,8 +460,10 @@ test('Sandbox: "nicht uebernommen" zaehlt nur Gefaelschtes und Eintraege ohne Be
   const setze = (l) => P.S.ablage.set('bqf_abgleichVerworfen', JSON.stringify(l));
   setze([{ bereich: 'familie:x', grund: 'autor-unbekannt' }, { grund: 'geraet-nicht-angemeldet' }, { grund: 'stand-alt' }, { grund: 'format' }]);
   assert.doesNotMatch(zeile(), /nicht übernommen/, 'harmlos: keine Zahl');
-  setze([{ grund: 'autor-unbekannt' }, { grund: 'unterschrift' }, { grund: 'nach-entfernung' }, { grund: 'rolle-darf-nicht' }]);
-  assert.match(zeile(), /3 Einträge nicht übernommen/);
+  const area='person:'+P.liste()[0].id;
+  setze([{ grund: 'autor-unbekannt' }, ...['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund})), {bereich:'person:p_foreign',grund:'unterschrift'}]);
+  assert.match(zeile(), /BQ-3002[\s\S]*3 gespeicherte Zurückweisungen/);
+  assert.doesNotMatch(zeile(), /4 gespeicherte/, 'foreign rejection does not count for this parent');
 });
 
 test('Kathies App (Live-Bau): nichts davon - kein Export/Loeschen, kein Abschnitt dazu, Schuldaten weiter aus dem Bau', () => {
