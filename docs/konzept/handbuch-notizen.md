@@ -88,3 +88,6 @@ Regeln für das Handbuch (Stand der Entscheidungen; „geplant“ = erst nach Um
 - Der Elternname der täglichen Runde kommt aus einer zentralen Textstelle. „Explain it to me“ bleibt eine Gesprächsfrage im Elternbereich.
 
 - BQ-2001 ist ohne Anmeldung unter ❓ Help erreichbar. Moderne Konten verwenden Wiederherstellungscode/Admin; die weiter unterstützte ältere Fassung erklärt ihren Startcode-/Admin-Weg, ohne einen nicht vorhandenen Recovery-Knopf zu versprechen. Die Loginlogik bleibt unverändert.
+
+## Freigegebene Veröffentlichungskorrektur · 01.12.2026
+- Der Adventskalender steht unter den Fächern, damit diese auch auf kleinen Handys direkt sichtbar bleiben. Er erscheint weiterhin nur vom 1. bis 24. Dezember. Ab dem 25. Dezember verschwindet der Kalenderkasten vollständig; es bleibt kein leerer Platz. Türchen, Inhalte und Belohnungen bleiben erhalten.

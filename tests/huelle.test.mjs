@@ -105,7 +105,7 @@ test('richtiges Passwort: App startet, alte Sterne bleiben, Quest spielbar, nach
   assert.equal(await page.textContent('#profileName'), 'Probe');
   const start = await page.textContent('#home');
   assert.ok(start.includes('Be curious. Be brave. Keep growing.'), 'eigenes Motto kommt nach dem Entschluesseln richtig an');
-  assert.equal(await page.locator('#home .eyebrow').count(), 0, 'alte Programmzeile entfernt');
+  assert.equal(await page.locator('#home .hero .eyebrow').count(), 0, 'alte Programmzeile im Kopf entfernt; Advent hat eine eigene Überschrift');
   assert.ok(await page.evaluate(() => document.documentElement.outerHTML.includes('Ameisen aßen am Abend')), 'ß kommt nach dem Entschluesseln richtig an');
   assert.ok(await page.evaluate((k) => localStorage.getItem(k), SCHLUESSEL), 'Schluessel gemerkt');
 

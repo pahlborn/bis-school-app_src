@@ -11,7 +11,8 @@ import fs from 'node:fs';
 import { BEREICH_ARTEN, BEREICH_JE_TYP, BEREICH_AUCH, bereichName, bereichZerlegen, bereichVonEreignis, passtZumBereich, bereicheFuer, halter, schluesselLesen, schluesselVerteilen, schluesselFuer } from '../../src/module/bereiche.mjs';
 import { lokalerSpeicher } from '../../src/module/speicher.mjs';
 import { abgleichStand, vormerken, senden, holen } from '../../src/module/abgleich.mjs';
-import { newPersonKeys, publicKeysOf, newAreaKey, wrapKeyFor, signBytes, openEntryText, entryAad } from '../../src/module/krypto.mjs';
+import { newPersonKeys, publicKeysOf, newAreaKey, wrapKeyFor, unwrapKey, signBytes, sealEntry, b64ToBytes, openEntryText, entryAad } from '../../src/module/krypto.mjs';
+import {assertStorageDumpPrivate,E5_WORDS} from '../e5-speicher-orakel.mjs';
 import { newEvent, EVENT_TYPES } from '../../src/module/ereignisse.mjs';
 import { signEvent, acceptEvent, ANNAHME_RECHTE } from '../../src/module/annahme.mjs';
 import { derive } from '../../src/module/ableitung.mjs';
@@ -381,10 +382,42 @@ test('Schreibrechte passen zu den Schluesseln: jede Rolle hat fuer jeden erlaubt
 /* ---------- 6 Speicher sieht nichts (E5) ---------- */
 test('E5: im Speicherabzug kein Klartext und keine Namen', async () => {
   const f = await familie(), z = f.s.geraet('d_x1');
-  let abzug = '';
-  for (const area of [L, PR, S, EA, F1, F2, F3, PE1, ...FREMD]) abzug += (await z.exportFile(area)) + JSON.stringify(await z.keys(area));
-  assert.ok(abzug.length > 5000, 'der Abzug enthaelt die Daten (verschluesselt)');
-  for (const w of ['Kathie', '2017-05-14', '2017-02-02', 'storyCap', 'greetDay', 'MA.3.NBT.2', 'school_import', 'profile_set', 'grant_opened', 'birthday', '"type"', '"payload"', '"fox"']) assert.equal(abzug.includes(w), false, w);
+  let size=0,clear='';
+  for(const area of [L,PR,S,EA,F1,F2,F3,PE1,...FREMD]){
+    const text=await z.exportFile(area),keys=await z.keys(area);size+=text.length+JSON.stringify(keys).length;
+    assertStorageDumpPrivate(text,keys);
+    const read=await lesen(f,area,area.endsWith('p_k7')?'p_e7':'p_e1');
+    assert.deepEqual(read.sch.ungueltig,[],'all signed key entries valid '+area);
+    assert.deepEqual(read.h.verworfen,[],'authenticated area '+area);
+    assert.deepEqual(read.h.wartend,[],'no undecrypted entries '+area);
+    assert.ok(gleich(read.events.map(e=>e.id),f.ids.get(area)||[]),'all seeded entries authenticated '+area);
+    for(const [holder,entry]of Object.entries(keys))for(const [version,wrapped]of Object.entries(entry.versionen)){
+      const unwrapped=await unwrapKey(wrapped,KEYS[holder],holder,area,Number(version));
+      assert.deepEqual(await crypto.subtle.exportKey('raw',unwrapped),await crypto.subtle.exportKey('raw',read.sch.keys.get(Number(version))),'authenticated wrapped key '+area+' '+holder);
+    }
+    clear+=JSON.stringify(read.events);
+  }
+  assert.ok(size>5000,'der Abzug enthaelt die Daten (verschluesselt)');
+  for(const word of E5_WORDS)assert.ok(clear.includes(word),'seeded private content really decrypted: '+word);
+});
+
+test('E5 oracle: authenticated Base64 collision passes; exposed metadata and fake ciphertext fail',async()=>{
+  const key=await newAreaKey(),area='synthetic:privacy',id='e_probe',aad=entryAad(area,1,id),plain=JSON.stringify({name:'Zoë synthetic probe'});
+  const sealed=await sealEntry(key,plain,aad,()=>b64ToBytes('KathieAAAAAAAAAA'));
+  const dump={format:'bq-buendel-datei',v:1,bereich:area,buendel:[{geraet:'d_probe',nr:1,inhalt:{v:1,kv:1,eintraege:[{id,...sealed}]}}]};
+  assert.ok(JSON.stringify(dump).includes('Kathie'),'the original whole-string oracle would fail');
+  assertStorageDumpPrivate(JSON.stringify(dump),{});
+  assert.equal(await openEntryText(key,sealed,aad),plain,'collision is authenticated, not a bypass');
+  const leak=structuredClone(dump);leak.bereich='Kathie';
+  assert.throws(()=>assertStorageDumpPrivate(JSON.stringify(leak),{}),/cleartext outside binary fields: Kathie/);
+  const extra=structuredClone(dump);extra.buendel[0].inhalt.eintraege[0].name='Kathie';
+  assert.throws(()=>assertStorageDumpPrivate(JSON.stringify(extra),{}),/exact wire fields/);
+  const duplicate=JSON.stringify(dump).replace('"bereich":"synthetic:privacy"','"bereich":"Kathie","bereich":"synthetic:privacy"');
+  assert.throws(()=>assertStorageDumpPrivate(duplicate,{}),/canonical storage JSON/,'a duplicate property must not hide a cleartext marker');
+  const invalid=structuredClone(dump);invalid.buendel[0].inhalt.eintraege[0].iv='Kathie';
+  assert.throws(()=>assertStorageDumpPrivate(JSON.stringify(invalid),{}),/canonical Base64|binary length/);
+  const fake={iv:sealed.iv,ct:Buffer.from(plain).toString('base64')};
+  await assert.rejects(openEntryText(key,fake,aad),'mere Base64 encoding is not authenticated encryption');
 });
 
 /* ---------- untergeschobene Schluessel ---------- */

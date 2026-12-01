@@ -24,16 +24,26 @@ before(async () => { server = await appServer(); browser = await browserStarten(
 after(async () => { await browser?.close(); server?.close(); });
 
 // Geraetepruefung 29.10.: auf dem Handy war beim Start keine einzige Quest zu sehen.
-test('iPhone SE: beim Start sind Practise Today und mindestens vier Faecher zu sehen', async () => {
-  const { ctx, page } = await appOeffnen(browser, server.url, IPHONE_SE);
+for (const [day, calendar] of [['2026-11-30',false],['2026-12-01',true],['2026-12-24',true],['2026-12-25',false],['2027-01-01',false]]) {
+test(`iPhone SE ${day}: beim Start sind Practise Today und mindestens vier Faecher zu sehen`, async () => {
+  const { ctx, page } = await appOeffnen(browser, server.url, {...IPHONE_SE,zeit:day+'T12:00:00Z'});
   const ganz = await page.evaluate(() => {
     const drin = (e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; };
     return { heute: drin(document.querySelector('#todayBtn')), faecher: [...document.querySelectorAll('#subjects button.subject')].filter(drin).length };
   });
   assert.ok(ganz.heute, 'Practise Today');
   assert.ok(ganz.faecher >= 4, `nur ${ganz.faecher} Faecher ganz zu sehen`);
+  const advent=page.locator('#advent');
+  assert.equal(await advent.isVisible(),calendar,'Kalender nur vom 1. bis 24. Dezember');
+  if(calendar){
+    assert.equal(await advent.locator('[data-door]').count(),24,'alle Türchen bleiben erhalten');
+    assert.ok(await page.evaluate(()=>document.querySelector('#subjects').compareDocumentPosition(document.querySelector('#advent')) & Node.DOCUMENT_POSITION_FOLLOWING),'Kalender nach den Fächern');
+    await advent.locator('[data-door="1"]').click();
+    assert.ok((await page.locator('#doorBody').innerText()).length>0,'Türchen bleibt bedienbar');
+  }else assert.equal(await advent.evaluate(e=>e.getBoundingClientRect().height),0,'kein leerer Kalenderkasten');
   await ctx.close();
 });
+}
 
 for (const [name, opts, warten] of GERAETE) {
   test(`${name}: nach jeder Antwort ist "Weiter" ganz zu sehen`, async () => {

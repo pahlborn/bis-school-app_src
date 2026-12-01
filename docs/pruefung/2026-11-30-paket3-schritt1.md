@@ -236,3 +236,7 @@ Two pre-existing evaluation exercise labels now take the daily-round name from t
 - Practise rounding by comparing distances in [parent practice name]
 
 “Learn more ›” targets remain centralized. Date badges now wrap at narrow widths; this changes no wording.
+
+## Freigegebener Zusatz vom 01.12.2026 · Release-Hinweis
+
+- The Advent calendar appears below the subjects from December 1 through December 24. After that, it disappears without leaving an empty panel.

@@ -14,7 +14,10 @@ export const RELEASE_NOTES = {
       en: 'The grown-ups overview now links directly to individual quests. Subject pages show assessments, learning journeys and retained achievements, with task previews that do not save answers. Help has first steps, quick answers and messages with solutions; existing practice controls remain available during the transition.',
       de: 'Die Elternübersicht führt direkt zu einzelnen Quests. Fachseiten zeigen Assessment, Lernverlauf und festgehaltene Erfolge; Aufgaben lassen sich ohne gespeicherte Antworten ansehen. Die Hilfe bietet erste Schritte, kurze Antworten und Meldungen mit Lösungen; die bisherigen Übungssteuerungen bleiben im Übergang erreichbar.'
     }],
-    bugfixes: []
+    bugfixes: [{
+      en: 'The Advent calendar appears below the subjects from December 1 through December 24. After that, it disappears without leaving an empty panel.',
+      de: 'Der Adventskalender erscheint vom 1. bis 24. Dezember unter den Fächern. Danach wird er ohne leeren Kalenderkasten ausgeblendet.'
+    }]
   },
   history: [{
     version: 'V 0.160.0 (Betaversion)',
