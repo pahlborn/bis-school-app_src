@@ -13,5 +13,7 @@ export function adventStoryMarkup(data,day,language,escape){
   const episode=adventStoryEpisode(data,day),lang=language==='de'?'de':'en';
   if(!episode || !episode.illustration.src.startsWith('data:image/webp;base64,'))return '';
   const text=episode[lang];
-  return `<article class="advent-story" data-advent-story-day="${day}" lang="${lang}"><h3>${escape(data.title[lang])}</h3><h4>${escape(text.title)}</h4><img src="${escape(episode.illustration.src)}" alt="${escape(episode.illustration.alt[lang])}"><div data-advent-story-text>${text.paragraphs.map(p=>`<p>${escape(p)}</p>`).join('')}</div><p class="advent-story-credit">${escape(data.credit[lang])}</p></article>`;
+  // The app's text escaper leaves quotes alone; attributes need their own serialization.
+  const attribute=value=>String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<article class="advent-story" data-advent-story-day="${day}" lang="${lang}"><h3>${escape(data.title[lang])}</h3><h4>${escape(text.title)}</h4><img src="${attribute(episode.illustration.src)}" alt="${attribute(episode.illustration.alt[lang])}"><div data-advent-story-text>${text.paragraphs.map(p=>`<p>${escape(p)}</p>`).join('')}</div><p class="advent-story-credit">${escape(data.credit[lang])}</p></article>`;
 }

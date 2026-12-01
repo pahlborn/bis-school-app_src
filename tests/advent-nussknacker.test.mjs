@@ -10,6 +10,27 @@ async function built({lang='en',opened=[],viewport={width:768,height:1024},schem
 async function exact(page,day,lang){const e=source.episodes[day-1],s=page.locator(`[data-advent-story-day="${day}"]`);assert.equal(await s.getAttribute('lang'),lang);assert.equal(await s.locator('h3').innerText(),source.title[lang]);assert.equal(await s.locator('h4').innerText(),e[lang].title);assert.deepEqual(await s.locator('[data-advent-story-text] p').allTextContents(),e[lang].paragraphs);assert.equal(await s.locator('img').getAttribute('alt'),e.illustration.alt[lang]);assert.equal(await s.locator('.advent-story-credit').innerText(),source.credit[lang]);await s.locator('img').evaluate(i=>i.decode());assert.equal(await page.locator('#doorBody [data-content-vote]').count(),0);}
 const state=page=>page.evaluate(()=>({opened:window.__nuss.read('advent2026',[]),events:window.__nuss.events().filter(e=>e.type==='advent_open'),other:Object.fromEntries(['total','badges','starLedger','treeLedger','attempts','ev','jokeSeen','jokeRejected','storyRead','contentFeedback'].map(k=>[k,window.__nuss.read(k,null)]))}));
 
+test('real app esc caller preserves literal story fields and quoted image attributes without creating markup',async()=>{
+ const{ctx,page,fehler}=await appOeffnen(browser,live.url,{zeit:'2026-12-24T12:00:00Z'});
+ try{
+  const text='<img src=x onerror="window.__bad=1"> & <script>window.__bad=2</script> " &quot; \'',result=await page.evaluate(async text=>{
+   const results=[];
+   for(const hostileSource of[false,true]){
+    const data=structuredClone(window.__nuss.data()),image=data.episodes[0].illustration;
+    data.title.en=text;data.credit.en=text;data.episodes[0].en={title:text,paragraphs:[text]};image.alt.en=text;
+    if(hostileSource)image.src+='" onerror="window.__bad=3"><img data-injected="yes';
+    const host=document.createElement('div');host.innerHTML=window.__nuss.markup(data,1,'en');document.body.append(host);
+    const img=host.querySelector('img');if(!hostileSource)await img.decode();
+    results.push({expectedSrc:image.src,src:img.getAttribute('src'),alt:img.getAttribute('alt'),attributes:img.getAttributeNames().sort(),tags:[...host.querySelectorAll('*')].map(e=>e.tagName),fields:['h3','h4','[data-advent-story-text] p','.advent-story-credit'].map(s=>host.querySelector(s).textContent),executed:window.__bad??null});host.remove();
+   }
+   return results;
+  },text);
+  assert.equal(result.length,2);
+  for(const r of result){assert.equal(r.src,r.expectedSrc);assert.equal(r.alt,text);assert.deepEqual(r.attributes,['alt','src']);assert.deepEqual(r.tags,['ARTICLE','H3','H4','IMG','DIV','P','P']);assert.deepEqual(r.fields,[text,text,text,text]);assert.equal(r.executed,null);}
+  assert.deepEqual(fehler,[]);
+ }finally{await ctx.close();}
+});
+
 test('actual correct/wrong answers reach the same supplied story, reopen is direct and first-open events/rewards cannot duplicate',async()=>{
  const{ctx,page,fehler}=await appOeffnen(browser,eventServer.url,{zeit:'2026-12-24T12:00:00Z'});try{const initial=await state(page);for(const [day,right]of [[1,true],[2,false]]){await page.locator(`[data-door="${day}"]`).focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#doorBody [data-a]').first().evaluate(e=>e===document.activeElement),true);const q=questions.days.find(q=>q.day===day),answer=right?q.correct:q.options.find(o=>o!==q.correct);await page.locator('#doorBody [data-a]').filter({hasText:new RegExp('^'+answer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')}).evaluate(e=>{e.click();e.click();});assert.match(await page.locator('#doorBody > p').innerText(),right?/^Yes!/:/^Good try!/);await exact(page,day,'en');assert.equal(await page.locator('#doorBody').evaluate(e=>e===document.activeElement),true);const once=await state(page);assert.equal(once.events.length,day);await page.locator(`[data-door="${day}"]`).click();await exact(page,day,'en');assert.equal(await page.locator('#doorBody [data-a]').count(),0);assert.deepEqual(await state(page),once);}assert.deepEqual((await state(page)).other,initial.other);await page.reload();await page.waitForSelector('#advent .door');await page.locator('[data-door="1"]').click();await exact(page,1,'en');assert.equal((await state(page)).events.length,2);assert.deepEqual(fehler,[]);}finally{await ctx.close();}
 });
