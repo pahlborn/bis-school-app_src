@@ -185,7 +185,7 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   assert.equal((await k.locator('.pscount').innerText()).trim(), '60 von 60 Aufgaben');
   const erste = AUFGABEN[(await zeilen(page))[0]];
   const zelle = await k.locator('tr.psrow').first().locator('td').allInnerTexts();
-  assert.deepEqual(zelle.slice(0, 3), [fmtDe(erste.day), { math: 'Mathe', english: 'Englisch', science: 'Science', learner: 'Lernen', deutsch: 'Deutsch' }[erste.area], erste.title]);
+  assert.deepEqual(zelle.slice(0, 3), [fmtDe(erste.day), { math: 'Maths', english: 'English', science: 'Science', learner: 'Lernen', deutsch: 'Deutsch' }[erste.area], erste.title]);
   // ratings in words, weakest first, with the number of standards; never letter codes
   for (const i of [0, 1, 2, 4]) {
     const t = AUFGABEN[i], n = {};

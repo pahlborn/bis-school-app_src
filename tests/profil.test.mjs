@@ -3,10 +3,11 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import {schriftenEinsetzen,schriftenLesen} from '../werkzeug/schriften.mjs';
 import { appServer, browserStarten, appOeffnen, elternOeffnen, elternSeite } from './app-hilfen.mjs';
 
 let browser, server;
-before(async () => { server = await appServer(); browser = await browserStarten(); });
+before(async () => { server = await appServer({anpassen:h=>schriftenEinsetzen(h,schriftenLesen(new URL('../',import.meta.url).pathname))}); browser = await browserStarten(); });
 after(async () => { await browser?.close(); server?.close(); });
 
 const lies = (page, k) => page.evaluate((key) => localStorage.getItem('bq2_' + key), k);
@@ -22,11 +23,14 @@ const GERAETE = [
 for (const [name, kontext] of GERAETE) {
   test(`${name}: profile button visible at start, dialog fully on screen, save shows one confirmation`, async () => {
     const { ctx, page, fehler } = await appOeffnen(browser, server.url, kontext);
+    // Check the actual embedded product fonts, including clipping inside the modal.
+    await page.evaluate(()=>document.fonts.ready);
     const anfragen = [];
     page.on('request', (r) => { if (!r.url().startsWith(server.url)) anfragen.push(r.url()); });
     assert.ok(await imBild(page, '#profileBtn'), 'profile button in view without scrolling');
     await page.locator('#profileBtn').click();
     for (const sel of ['#pfName', '#pfLast', '#pfDay', '#pfMonth', '#pfEmojis', '#pfClose', '#pfSave']) assert.ok(await imBild(page, sel), sel + ' fully on screen');
+    for(const sel of ['#pfClose','#pfSave'])assert.ok(await page.locator(sel).evaluate(e=>{const r=e.getBoundingClientRect(),d=document.querySelector('#profileDlg').getBoundingClientRect();return r.top>=d.top&&r.bottom<=d.bottom;}),sel+' is inside the visible modal, not clipped');
     const ueber = await page.$eval('#profileDlg', (d) => d.scrollWidth - d.clientWidth);
     assert.ok(ueber <= 0, 'no horizontal overflow: ' + ueber);
     const klein = await page.$$eval('#profileDlg button, #profileDlg select, #profileBtn', (b) => b.filter((x) => { const r = x.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).map((x) => x.id || x.textContent));

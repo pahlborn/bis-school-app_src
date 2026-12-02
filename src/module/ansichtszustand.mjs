@@ -17,10 +17,13 @@ function readingNode(root,path){
   }
   return n;
 }
+// Closed details can retain measurable descendant boxes in Chromium. They are
+// not reading anchors: only that details element's own summary is visible.
+function readingVisible(el,root){for(let p=el.parentElement;p&&p!==root;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open){const summary=[...p.children].find(c=>c.tagName==='SUMMARY');if(!summary?.contains(el))return false;}return true;}
 export function readingState(root, win) {
   const nodes=[...root.querySelectorAll('details,summary,h2,h3,h4,p,li,[data-reading]')];
   const top=Math.max(0,root.querySelector('.phdr')?.getBoundingClientRect().bottom||0)+8;
-  const visible=nodes.map((el,i)=>({el,i,r:el.getBoundingClientRect()})).filter(x=>x.r.height>0 && x.r.bottom>top && x.r.top<win.innerHeight);
+  const visible=nodes.filter(el=>readingVisible(el,root)).map((el,i)=>({el,i,r:el.getBoundingClientRect()})).filter(x=>x.r.height>0 && x.r.bottom>top && x.r.top<win.innerHeight);
   const anchor=visible.filter(x=>x.el.tagName!=='DETAILS' && x.r.top<=top+50).sort((a,b)=>Math.abs(a.r.top-top)-Math.abs(b.r.top-top)||a.r.height-b.r.height)[0]||visible[0];
   return {details:[...root.querySelectorAll('details')].map(d=>({path:readingPath(d,root),open:d.open})),y:win.scrollY,
     anchor:anchor?{path:readingPath(anchor.el,root),offset:(anchor.r.top-top)/Math.max(1,anchor.r.height)}:null};

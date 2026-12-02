@@ -153,7 +153,7 @@ test('observation overview uses the school words only behind PIN and labels shar
 });
 
 test('calendar download has valid recurrence, escaping, folding and reminder with no child identity',async()=>{
-  const {ctx,page}=await open();await elternOeffnen(page);await elternSeite(page,'settings');
+  const {ctx,page}=await open();await elternOeffnen(page);await elternSeite(page,'reminder');
   await page.locator('#reminderForm input[value="MO"]').check();
   await page.locator('#reminderForm input[value="TH"]').check();
   await page.fill('#reminderTime','17:30');
@@ -172,7 +172,7 @@ test('calendar download has valid recurrence, escaping, folding and reminder wit
 });
 
 test('calendar requires selected days instead of inventing a practice schedule',async()=>{
-  const {ctx,page}=await open();await elternOeffnen(page);await elternSeite(page,'settings');await page.fill('#reminderTime','17:30');
+  const {ctx,page}=await open();await elternOeffnen(page);await elternSeite(page,'reminder');await page.fill('#reminderTime','17:30');
   await page.locator('#reminderForm button').click();
   assert.ok((await page.textContent('#reminderMessage')).includes('mindestens einen Tag'));
   await ctx.close();

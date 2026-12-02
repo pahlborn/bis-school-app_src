@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: all24 exact bilingual source records, credits, alt and immutable WebP day hashes survive bundling
+ok 1 - all24 exact bilingual source records, credits, alt and immutable WebP day hashes survive bundling
+  ---
+  duration_ms: 57.77863
+  type: 'test'
+  ...
+# Subtest: local December1–24 gate rejects future, invalid and out-of-season direct calls without inventing a year rule
+ok 2 - local December1–24 gate rejects future, invalid and out-of-season direct calls without inventing a year rule
+  ---
+  duration_ms: 0.694518
+  type: 'test'
+  ...
+# Subtest: story text and attributes stay literal even when the caller escapes text but leaves quotes alone
+ok 3 - story text and attributes stay literal even when the caller escapes text but leaves quotes alone
+  ---
+  duration_ms: 1.191467
+  type: 'test'
+  ...
+# Subtest: new image protection accepts only exact originals; adjacent text and unknown/mutated/suffixed URI remain searchable
+ok 4 - new image protection accepts only exact originals; adjacent text and unknown/mutated/suffixed URI remain searchable
+  ---
+  duration_ms: 222.652014
+  type: 'test'
+  ...
+# Subtest: copied-root source or image mutation fails closed before it can enter the generated app
+ok 5 - copied-root source or image mutation fails closed before it can enter the generated app
+  ---
+  duration_ms: 25.976483
+  type: 'test'
+  ...
+# Subtest: general jokes, Pisolala, stars and knowledge-tree sources remain exactly987b87d; only exact commissioned A/F feedback deltas are allowed
+ok 6 - general jokes, Pisolala, stars and knowledge-tree sources remain exactly987b87d; only exact commissioned A/F feedback deltas are allowed
+  ---
+  duration_ms: 25.619184
+  type: 'test'
+  ...
+# Subtest: A/F literal allowance rejects a changed approved delta and unchanged vote-state neighbor
+ok 7 - A/F literal allowance rejects a changed approved delta and unchanged vote-state neighbor
+  ---
+  duration_ms: 6.00271
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 549.889998

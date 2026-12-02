@@ -214,13 +214,13 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
   await c.page.setInputFiles('#pRestoreFile', datei);
   await c.page.waitForSelector('#pRestoreGo');
   assert.match(await c.page.textContent('#pRestorePreview'), /210 Antworten · 3 Übungsblätter · 1 Aufnahmen/);
-  await c.page.locator('#pRestoreGo').click();
+  await c.page.locator('#pRestoreGo').click();await c.page.waitForSelector('#pRestoreGo',{state:'detached'});
   await c.page.waitForFunction(() => /Zurückgespielt/.test(document.querySelector('#pBackupMsg').textContent));
   const nachher = await kinderSchluessel(c.page);
   for (const [k,v]of Object.entries(body.data))if(!ABGELEITET.includes(k)&&k!=='badges') assert.equal(nachher[k], v, k);
   assert.deepEqual(await aufnahmen(c.page), [['r1', 3000]]);
   // undo once
-  await c.page.locator('[data-restoreundo]').click();
+  await c.page.locator('[data-restoreundo]').click();await c.page.waitForSelector('[data-restoreundo]',{state:'detached'});
   await c.page.waitForFunction(() => /vor dem Zurückspielen/.test(document.querySelector('#pBackupMsg').textContent));
   const zurueck = await kinderSchluessel(c.page);
   for (const k of Object.keys(vorher)) {

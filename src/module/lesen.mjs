@@ -19,7 +19,7 @@ import {birthdayOnly} from './sicherung.mjs';
 // Names: helpers start with "le"/"LE" because all modules and index.html share one scope in the app.
 
 import { derive } from './ableitung.mjs';
-import { effectiveTime } from './ereignisse.mjs';
+import { effectiveTime,mergeLog,lastWins } from './ereignisse.mjs';
 
 /* the child's values that come from its log (werkzeug/speicherstellen.json: bereich kind/eltern, abgleich protokoll,
    abgeleitet or letzte-gilt; tests/module/lesen.test.mjs compares both lists). Not here: treeStage (a device note:
@@ -118,3 +118,7 @@ export function grantsAblauf(st, heute) {
   }
   return { grants: gs, grantlog: log.slice(-200) };
 }
+
+// Inspect signed intent before projection normalization; a newer restore/clear
+// suppresses a legacy base value. Only the event-reading build needs ordering.
+export function birthdayCurrentIntent(events,now){const ordered=mergeLog([events],now).events;let candidates=[],value,restored=false;for(const e of ordered){if(e.type==='restore_state'&&e.payload.field==='learning'){value=e.payload.state.birthday;candidates=[];restored=true;}else if(e.type==='profile_set'&&e.payload.field==='birthday')candidates.push(e);}if(candidates.length)value=Object.values(lastWins(candidates,now))[0]?.payload.value;return{value,restored};}

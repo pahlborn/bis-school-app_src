@@ -1,6 +1,6 @@
 # Paket 3, Schritt 3 · 0.163.0-beta
 
-Prüfbarer Kandidat auf `01a998e1fc20453988b8a53641826ac83f0a27e5`. Implementiert A–G auf dem heutigen vorhandenen Freigabeweg, gemäß [Auftrag](../../konzept/auftrag-atlas-paket3-schritt3.md) und [Peters verbindlichen C-/D-Entscheidungen](decisions.md). Keine Aussage über bereits erfolgte Abnahme, Merge oder Veröffentlichung.
+Prüfbarer Kandidat auf `01a998e1fc20453988b8a53641826ac83f0a27e5`. Implementiert A–G auf dem heutigen vorhandenen Freigabeweg, gemäß [verbindlichem Auftrag einschließlich G.5–G.7 an fd23b81](https://github.com/pahlborn/bis-school-app_src/blob/fd23b81440469d37022a650170fdc3eb515ce224/docs/konzept/auftrag-atlas-paket3-schritt3.md) und [Peters verbindlichen C-/D-Entscheidungen](decisions.md). Keine Aussage über bereits erfolgte Abnahme, Merge oder Veröffentlichung.
 
 ## Funktionsnachweis und Grenzen
 
@@ -13,7 +13,7 @@ Prüfbarer Kandidat auf `01a998e1fc20453988b8a53641826ac83f0a27e5`. Implementier
 | D2 | Moderne bekannte Lehrkraft sieht Übersicht/Fachansicht/Steuerung und mit Schulumfang dieselben Evaluationskriterien, ohne Einstellungen. Lesebanner mit Enddatum; Steuerungen deaktiviert, synthetische Aktivierung und altes Elternformular schreiben nichts. Kern-/Legacy-Fälle prüfen zwei Familien, Umfang, Ablauf und Widerruf. Diese Belege beweisen keine frische entfernte Empfängerentdeckung. |
 | E | Ursprüngliche SHA vor Normalisierung alter bq-sicherung-1-Datei; drei elternberechtigte, bereichsgebundene `restore_state`-Ereignisse statt localStorage-Umgehung. Tatsächliche 8-Fragen-Runde, Restore auf null Antworten, Abgleich zum Kind und genau ein Undo zurück auf neun Antworten. Abzeichen je Maximum, höhere Titel/Sterne/Baum und Bonusbelege bleiben; derselbe Erstbonus zahlt nach Abgleich nicht erneut. Falsche Datei/Kind/SHA und verformte Zustände abgewiesen. Kind, unangemeldete Sitzung sowie aktive/abgelaufene Lehrkraft können auch mit alter Restore-Freigabe nichts schreiben. |
 | F | Primärdarstellung des gewählten Daumens, kurz Thanks! als Status; gleiche zweite Wahl schreibt keinen neuen `content_vote`. Vorhandene Witzausblendung bleibt. |
-| G.1–G.4 | SUBJECTS-Namen beider Sprachen, x von y frei, kein hochgetragenes „neu“, Sammelschalter ein/teils/aus; einzelne Quests binär, manuelle Auswahl weiter Haken. Vorhandenes `.psw`-Trackelement; Sammelschalter ist zugänglicher nativer Toggle-Button mit `aria-pressed="mixed"`, keine ungültige gemischte Switch-Rolle; Space/Enter tatsächlich geprüft. Elternkopf ohne Kinderlogo/Motto. |
+| G.1–G.7 | SUBJECTS-Namen beider Sprachen, x von y frei, kein hochgetragenes „neu“, Sammelschalter ein/teils/aus; einzelne Quests binär, manuelle Auswahl weiter Haken. Vorhandenes `.psw`-Trackelement; Sammelschalter ist zugänglicher nativer Toggle-Button mit `aria-pressed="mixed"`, keine ungültige gemischte Switch-Rolle; Space/Enter tatsächlich geprüft. Elternkopf ohne Kinderlogo/Motto. Ladefortschritt folgt der gespeicherten Kontosprache; Sprachwechsel hält die sichtbare Quest; aktiver Fokusmodus nutzt die vorhandene `on`-Klasse. |
 
 **Ausdrücklich offen:** Historische signierte Geburtsjahre bleiben unverändert und werden mit **Paket 6 / A4** bereinigt (Peters C-Bedingung 3). Kein Anspruch vollständiger historischer/entfernter Löschung. Die Rollenprüfung ist **BQ-SEC-ROLE-01**, Owner Atlas, spätestens **vor Stufe 2b**; siehe [konkreter Sicherheitsauftrag](../../konzept/backlog.md#bq-sec-role-01--rollenprüfung-für-freigabeempfänger). Kein „nur Lehrkräfte“-Versprechen im Formular.
 
@@ -21,23 +21,28 @@ Prüfbarer Kandidat auf `01a998e1fc20453988b8a53641826ac83f0a27e5`. Implementier
 
 Geburtstags-Snapshotgrenze: Die echte App liest in `index.html` über `evKindBasis`/`evKindLog` per-Kind-Basiswerte plus Ereignisse (`altStand`/`createEventReader`), nicht `stateFrom` eines alten Snapshot-Payloads. `geraeteabgleich.mjs:253–255,305` lässt `*`-Ereignisse einschließlich Snapshots nicht in das App-Protokoll einfließen. Ein ausschließlich in einem Snapshot liegendes Jahr kann deshalb keine aktuelle UI-Migration verhindern. Der zusätzliche reine Test deckt alte Snapshot-/Basisprojektion und neue Schnappschüsse ab; originale Bytes bleiben identisch.
 
+Aufnahmen werden beim Zurückspielen als kompletter Satz des gewählten Kindes ersetzt (höchstens drei), einschließlich leerem Satz. Das einmalige Undo stellt auch die vorherigen Audio-Bytes und Metadaten nach einem Neuladen wieder her. Original-SHA, kanonisches Base64, Metadaten und Kapazität werden vor jeder Mutation geprüft; fehlgeschlagene Aufnahme-/Undo-/Ereignis-Speicherung hinterlässt im gezielten Fehlerfall den bisherigen Zustand. Ein nicht möglicher Audio-Rollback wird ausdrücklich gemeldet statt als Erfolg verschluckt. Aufnahmen bleiben lokal und werden nicht Teil des Familien-Ereignisprotokolls.
+
+Profil-Speicherhinweise unterscheiden die Bauarten: im modernen Konto werden die Angaben auf den verbundenen Geräten der Familie abgeglichen; im lokalen/live Weg bleiben sie auf diesem Gerät. Tatsächliche EN-/DE-Dialogtexte und der Kinderprofil-Hinweis sind geprüft.
+
 Sicherungen behalten das Format `bq-sicherung-1` und lesen vorhandene Dateien. Alte Konto-, Sitzungs-, Freigabe- oder Administrationswerte werden nicht wiederbelebt. Neue Restore-Payloads sind begrenzt und anhand zulässiger Schlüssel/Datentypen pro Bereich validiert; vorhandene signierte Ereignisse werden nicht umgeschrieben. Vierstellige Antwort-Evidenzzeilen mit dem tatsächlich gespeicherten booleschen Selbständigkeitsmerkmal bleiben gültig.
 
 ## Gezielte Prüfung
 
-Die Ergebnisse werden **nicht addiert**: Läufe überlappen und frühe Stände gehen späteren Korrekturen voraus. [Maschinenlesbarer Laufnachweis](test-results.json) enthält Befehle, Auswahl, ursprüngliche Ergebnisse und Log-SHA. Die entscheidenden Logkopien sind hier unter [logs/](logs/) enthalten (nur Leerzeichen am Zeilenende entfernt; Original- und Kopie-SHA dokumentiert); die übrigen frühen Rohlogs bleiben im lokalen Kontrollpaket. Tests und Bildbelege sind reproduzierbar.
+Die Ergebnisse werden **nicht addiert**: Läufe überlappen und frühe Stände gehen späteren Korrekturen voraus. [Maschinenlesbarer Laufnachweis](test-results.json) enthält Auswahl, Ergebnisse und Log-SHA; ursprüngliche Fehlbefunde bleiben erhalten. [Benannte Nacharbeit](recovery.md) trennt echte Produktfehler von veralteten Testnavigationen und engen, negativ geprüften Quellfreigaben.
 
-- Letzter vollständiger bestehender Versionstest: 12/12 innerhalb der benannten Consumer-Regression nach Kalender-Linkkorrektur; zuvor ebenfalls 12/12 im 19/19-Lauf mit allen sieben `stufe1-p4`-Fällen nach finalem D-Produkttext.
-- Unverkleideter moderner Ereignisbau + Restore-Modul + vollständige Versionstest-Datei: 19/19. Zusatzlauf Kind/ohne Anmeldung/abgelaufene Lehrkraft: 2/2.
-- Geerbte Restore-/Titel-/Sterne-/Baum-/Zwei-Geräte-/Altlasten-Regression: 52/53 im ersten erweiterten Lauf; einziger Fehler war der falsch geformte neue Snapshot-Test (`base.upTo` fehlte), anschließend im 19/19-Lauf korrigiert und bestanden. Die anderen 52 Fälle wurden nicht als später erneut ausgeführt ausgegeben.
-- Frühere gezielte Kernprüfung: 167/167; fokussierte Navigation/Schalter/Version: 54/54. Diese sind Vorstände des letzten D-Texts und kein Ersatz für finale CI.
-- Moderner heutiger D2-Weg abschließend 1/1: echte bekannte Lehrkraft, Übersicht/Fach/Steuerung/Evaluations, Banner, gesperrte Steuerungen und altes Elternformular ohne neue Ereignisse; heutiger lokaler D1-Ersatz-/Widerrufsweg im 19/19-Lauf bestanden.
-- Benannte abschließende Navigation/Consumer: 43/44 im ersten Lauf; einziger Restfehler war der direkte alte Gerätezugriff nach dem fokussierten Familienweg, anschließend beide Konto-Browserfälle 2/2. Historischer Upgrade-Browser 1/1. Diese Ergebnisse werden nicht zu einem künstlichen Gesamt-PASS addiert.
-- Vollständige finale CI: **NOT_RUN vor diesem lokalen Freeze**. Unabhängige Sentinel-Abnahme und tatsächlicher Claude-Bildvergleich: **NOT_RUN hier**, Atlas führt ihre wirklichen Ergebnisse separat. Peters Abnahme/Merge/Deployment: ausstehend.
+- Erste vollständige CI an `3c1aeb67f65a26aafe44c73dbee5da8d6f39a7bd`: **1373 Tests, 1346 bestanden, 27 fehlgeschlagen, 0 übersprungen**, sechs tatsächliche Shards; [Original-Lauf](https://github.com/pahlborn/bis-school-app_src/actions/runs/46901723566). Kein finaler PASS. Build erfolgreich; zusätzliche Linux-Playgrounds erfolgreich, kein Nachweis nativer Geräte.
+- Unabhängige Sentinel-Prüfung am vorherigen Produktstand fand zusätzlich den tatsächlichen Audiofehler: Restore mischte A+B, Undo ließ A+B zurück, ungültiges Base64 mit passender SHA wurde als gespeicherte Aufnahme gezählt. Diese Befunde wurden gezielt behoben; sie werden nicht in die 27 CI-Fehler eingerechnet.
+- Abschließender gezielter Lauf: **33/33 bestanden, davon vollständiger Versionstest 12/12**. Enthält die **vollständige bestehende Versionstest-Datei**, echte moderne E-/G-/C-Wege, lokale Profilhinweise und tatsächliche eingebettete Produktfonts einschließlich 320×568-Modalgrenzen. Engine: offizielles CI HeadlessShell 141.0.7390.37 / Playwright 1.56.1.
+- Weitere benannte Recovery-Läufe: ursprünglicher Live-Modul-Guard/Schul-Kriterien-Snapshot/Restore-Modul **15/15**; geschützter Advent-/Feedback-Quellnachweis einschließlich negativer Nachbarprobe **7/7**; aktuelle Familie/60-Aufgaben-Fälle **15/15**; deterministische echte Hinweis-/Beispiel-Zweige **2/2**. Die selektiven Läufe sind kein Ersatz für die folgende finale CI.
+- Frühere gezielte Ergebnisse einschließlich der tatsächlichen heutigen D1-/D2-Rechte bleiben als **historische Vorstände** in [test-results.json](test-results.json). Keine Summierung zu einem künstlichen Gesamt-PASS.
+- Neue vollständige finale CI: **NOT_RUN vor diesem Recovery-Freeze**. Unabhängiger Recovery-Retest und tatsächlicher Claude-Bildvergleich: **NOT_RUN hier**, Atlas führt ihre wirklichen Ergebnisse separat. Peters Abnahme/Merge/Deployment bleiben ausstehend.
 
-Keine komplette lokale npm-Suite zusätzlich zur finalen CI. Kein neuer nativer Code; keine Behauptung über physisches iPad, Safari, PWA oder entfernten Produktivspeicher.
+Keine komplette lokale npm-Suite zusätzlich zur finalen CI. Kein neuer nativer Code; keine Behauptung über physisches iPad, Safari, PWA oder entfernten Produktivspeicher. Die alte SE-CI-Abweichung ließ sich lokal selbst mit der identischen Engine nicht exakt reproduzieren; die ursprünglichen Fehler bleiben erhalten. Der reduzierte vorhandene Geburtstags-Legendentext wird mit echten Fonts und strengeren Grenzen **innerhalb** des Modals geprüft, zusätzlich zu den unveränderten ursprünglichen Viewport-/44px-Behauptungen.
 
 ## Bildschirmfotos neben Vorlage
+
+**Phasen beachten:** `app/` und `additional/` zeigen den ursprünglichen Produktstand; `calendar-fix/` den ersten Linkfix. Für die sichtbar geänderten Recovery-Flächen gelten die neuen Aufnahmen in `recovery/` und `profile-storage/` weiter unten. [Quellkorrelation](photo-correlation.json) benennt jede Phase und die unveränderten gerenderten Funktionen.
 
 Originale feste Browseransichten, keine neu gezeichnete Produktoberfläche und kein zusammengebautes Ganzseitenbild. Desktop 1280×900, Telefon 390×844; die beiden Gerätewahl-/Feedback-Nachweise 390×900. Weiter unten liegende Inhalte mit echten Scrollpositionen gesondert aufgenommen; Sticky-Kopf bleibt jeweils unverändert. [App-Manifest](app/manifest.json) hält Quell-SHA von index.html, Dokument-/Body-/App-Ausdehnung, tatsächliche geladene Fredoka/Nunito-Familien und `hover:none` vor/nach **jeder** Aufnahme fest. Alle 32 Ansichts-/Breitenprüfungen hatten keine horizontale Überbreite; 768×1024 und 1024×768 zusätzlich per Touch/Tap geprüft. Keine echten Geräte.
 
@@ -45,7 +50,7 @@ Die App nutzt unverändertes `appLesen(test)` mit dem vorhandenen `schriftenEins
 
 Vorlagen: vorhandene gesicherte Quelle, Transportstand 200; **nicht** als bestätigte Designversion 197 ausgegeben. Ursprüngliches 820px-Design beibehalten, daher Überlauf bei der 390px-Vorlage; dies ist keine Freigabe für Überlauf in der App. Verifizierte lokale Fredoka/Nunito derselben Familien ersetzen die externe Googlefont-Ladung; keine Behauptung bytegleicher Googlefont-Versionen. Nur Plattformskripte/externes Fontladen für die statische Darstellung ersetzt. [Manifest A–E](mock/manifest-a-e.json), [Manifest G](mock/manifest-g.json), inklusive Original-/Bild-SHA; lediglich Dateipfade für dieses Paket relativiert. Illustrative QR-Muster der Familienvorlage ausdrücklich verdeckt. Historische unmaskierte Dateien nicht enthalten.
 
-Funktionale Struktur: fokussierte Familie/Profil/Freigaben/Sicherungsansichten mit eigenem Titel und Rückweg zu Einstellungen; Extras/Kalender bleiben Settings-Accordion. Bestehende Karten, Details, Formulare, Buttons und `.psw` bleiben sichtbar; kein Anspruch Pixelidentität und kein 0.162-Restyling. In G nur G.1–G.4 vergleichen, nicht neue Produktnamen/Beispielzahlen aus der übrigen Vorlage. Für F gibt es keine zugeordnete eigene Mockseite.
+Funktionale Struktur: fokussierte Familie/Profil/Freigaben/Sicherungsansichten mit eigenem Titel und Rückweg zu Einstellungen; Extras/Kalender bleiben Settings-Accordion. Bestehende Karten, Details, Formulare, Buttons und `.psw` bleiben sichtbar; kein Anspruch Pixelidentität und kein 0.162-Restyling. In G die genehmigten G.1–G.7 vergleichen, nicht neue Produktnamen/Beispielzahlen aus der übrigen Vorlage. Für F gibt es keine zugeordnete eigene Mockseite.
 
 ### Desktop · 1280px
 
@@ -85,7 +90,7 @@ Die übrigen Hauptfotos oben verwenden dieselbe index.html-/Modul-/Fontquelle, a
 
 ### Benannter Rückwegfehler vor finaler CI korrigiert
 
-Der bestehende Kalender-Hilfelink führte nach der Dialogaufteilung noch zu `kind` und damit zum Profil statt zum Kalender. Nur `supportGuideHTML` wurde auf den vorhandenen Weg `kalender` und dessen vorhandene Bezeichnung umgestellt. Die alten Reminder-Inhaltsprüfungen bleiben wirksam. [Quell-/Fotokorrelation](photo-correlation.json): Module und die in den bisherigen 56 Fotos gerenderten Funktionen bleiben unverändert; die einzige Produktänderung seit dem ersten Freeze betrifft diesen hier neu aufgenommenen Link. Kein vollständiger Fotoneustart und keine Aussage, die älteren Aufnahmen hätten die neue index.html-SHA.
+Der bestehende Kalender-Hilfelink führte nach der Dialogaufteilung noch zu `kind` und damit zum Profil statt zum Kalender. Nur `supportGuideHTML` wurde auf den vorhandenen Weg `kalender` und dessen vorhandene Bezeichnung umgestellt. Die alten Reminder-Inhaltsprüfungen bleiben wirksam. [Quell-/Fotokorrelation](photo-correlation.json): Diese vier Fotos belegen den ersten Linkfix an `3c1aeb6`; damals war dies die einzige Produktänderung zum ersten Freeze. Die folgende Recovery ändert zusätzlich die ausdrücklich benannten E-/G-/C-/Navigationsflächen. Ältere Aufnahmen erhalten ihren ursprünglichen Quellstand und sind kein Nachweis der neuen Funktionen.
 
 | Tatsächlich geänderter Weg | Desktop | Telefon |
 | --- | --- | --- |
@@ -93,6 +98,23 @@ Der bestehende Kalender-Hilfelink führte nach der Dialogaufteilung noch zu `kin
 | Tatsächliches Kalenderziel nach Tippen | ![Calendar destination desktop](calendar-fix/calendar-destination-1280.png) | ![Calendar destination phone](calendar-fix/calendar-destination-390.png) |
 
 [Manifest des korrigierten Wegs](calendar-fix/manifest.json): echter Builder, verifizierte Fonts, feste Ansichten, tatsächliches Tippen/Scrollen und hover:none vor/nach Aufnahme. Zusätzlich wurden nur die konkret benannten bestehenden Formular-/Einladungs-/Extras-Testnavigationen an die fokussierten Ziele angepasst; ihre fachlichen Behauptungen bleiben erhalten.
+
+### Recovery · tatsächlich betroffene Flächen
+
+Echter vorhandener Builder mit zurückgelesener **0.163.0-beta**-Marke, lokal verifizierten Fredoka/Nunito, HeadlessShell 141 und originalen festen Ansichten. Alle Aufnahmen sind synthetisch und lokal; `hover:none` vor/nach jeder Aufnahme, echte Taps sowie Dokument-/Body-/App-Ausdehnung stehen in den [17 Recovery-Messungen](recovery/manifest.json) und [2 Profilhilfe-Messungen](profile-storage/manifest.json). Die anfänglich falsch zentrierten Fokusfotos sowie die erste nicht bestätigte Auto-Umschaltung bleiben begrenzte lokale Vorbelege und werden hier nicht als aktuelle Mode-Beweise verwendet.
+
+| Fläche | Vorlage / Bedeutung | Desktop 1280 | Telefon 390 |
+| --- | --- | --- | --- |
+| G7 Automatisch aktiv | [Einstellungen7](mock/Einstellungen7-1280.png), vorhandene aktive Komponente | ![Automatic active desktop](recovery/focus-auto-1280.png) | ![Automatic active phone](recovery/focus-auto-390.png) |
+| G7 Manuell aktiv | [Einstellungen7](mock/Einstellungen7-390.png), gleiche Komponente | ![Manual active desktop](recovery/focus-manual-1280.png) | ![Manual active phone](recovery/focus-manual-390.png) |
+| G6 Sprache vorher → nachher | gleiche echte Quest an ihrer Leseposition | [EN vorher](recovery/language-before-1280.png) · [DE nachher](recovery/language-after-1280.png) | [EN vorher](recovery/language-before-390.png) · [DE nachher](recovery/language-after-390.png) |
+| G5 gespeichertes Englisch | tatsächlicher Ladefortschritt während pausiertem lokalem Transport, kein erzeugter Dialogtext | ![Saved English loading desktop](recovery/loading-english-1280.png) | ![Saved English loading phone](recovery/loading-english-390.png) |
+| D2 heutige bekannte Lehrkraft | reales registriertes lokales Konto, echtes Elternformular; Banner/Ende/kein Zahnrad, keine entfernte Entdeckung behauptet | ![Read-only teacher desktop](recovery/teacher-overview-1280.png) | ![Read-only teacher phone](recovery/teacher-overview-390.png) |
+| D2 Über Big Quest unter Hilfe | bestehender Inhalt bleibt lesend erreichbar | [Teacher About desktop](recovery/teacher-about-1280.png) | [Teacher About phone](recovery/teacher-about-390.png) |
+| C Kinderprofil | Geburtstag-Hilfe in vorhandener Legende, moderner Familienabgleich-Hinweis, Schließen/Speichern im Modal | ![Child profile desktop](recovery/child-profile-1280.png) | ![Child profile phone](recovery/child-profile-390.png) · [320×568](recovery/child-profile-320.png) |
+| C Profilhilfe | tatsächlicher moderner Speicherhinweis; lokaler Hinweis separat funktional geprüft | ![Profile sync help desktop](profile-storage/profile-information-1280.png) | ![Profile sync help phone](profile-storage/profile-information-390.png) |
+
+**G6-Ursache:** Der bisherige Sprachwechsel öffnete die About-Fläche erneut und setzte damit die Scrollposition zurück. Zusätzlich konnte Chromium messbare Nachfahren geschlossener Details als vermeintliche Leseanker liefern. Die bestehende Leseposition wird jetzt ohne erneutes Öffnen wiederhergestellt; verborgene Details-Inhalte werden als Anker ausgeschlossen. Die konkrete Quest bleibt beim echten EN→DE→EN-Wechsel mit Produktfonts an derselben Stelle (Testgrenze unter 8px, unverändert). Keine neuen Stilwerte.
 
 ### F · tatsächliche Rückmeldung, keine eigene Vorlage
 
@@ -110,9 +132,9 @@ Der bestehende Kalender-Hilfelink führte nach der Dialogaufteilung noch zu `kin
 4. Neues Kind über alle drei Schritte; zurück/vor; auf demselben Gerät anmelden: Eltern abgemeldet, Geschwister weiter vorhanden. Zweiten Elternteil einladen; E-Mail-Entwurf bestätigen/abbrechen.
 5. Profilfelder einzeln leeren, Emoji entfernen, Februar 29 ohne Jahr; Schule/Klasse leer mit Pflichtjahrgang speichern. Historischen aktuellen Geburtstag beim Elternöffnen einmal korrigieren; Datenexport und neue Sicherung ohne Jahr.
 6. Heutiger bekannter Empfänger: Lernstand/Evaluations, Dauer 1/90, Zusammenfassung, Ersatz derselben Person und Protokoll; tatsächliche Lehrkraft nur lesend mit Ablaufleiste und ohne ⚙️. Offene Rollenprüfung und entfernte Produktgrenze beachten.
-7. Alte passende Sicherung nach Vorschau zurückspielen; Antworten/Blätter ersetzt, höhere Abzeichen/Titel/Sterne/Baum erhalten, Erstbonus nicht erneut; Undo einmal. Falsche Datei/Kind/SHA mit verständlicher Fehlerhilfe.
+7. Alte passende Sicherung nach Vorschau zurückspielen; Antworten/Blätter ersetzt, höhere Abzeichen/Titel/Sterne/Baum erhalten, Erstbonus nicht erneut; Aufnahmen einschließlich leerem Satz ersetzen und nach Neuladen einmal per Undo wiederherstellen. Falsche Datei/Kind/SHA/Base64 mit verständlicher Fehlerhilfe; keine falsche Erfolgsmeldung.
 8. Daumen: Auswahl und kurzes Thanks!, zweiter gleicher Tipp ohne weiteres Ereignis; abgelehnter Witz bleibt verborgen.
-9. Quest-Freigaben: Fach-/Gruppenschalter teils/ein/aus mit Tastatur und Touch, einzelne Quests, manuelle Haken; Fachnamen wie beim Kind, „neu“ nur bei Quest; Telefon/Tablet ohne horizontale Überbreite.
+9. Quest-Freigaben: Fach-/Gruppenschalter teils/ein/aus mit Tastatur und Touch, einzelne Quests, manuelle Haken; Fachnamen wie beim Kind, „neu“ nur bei Quest; Automatisch/Manuell sichtbar aktiv; tief im Inhalt EN/DE wechseln ohne Positionssprung und gespeichertes Englisch beim Laden prüfen; Telefon/Tablet ohne horizontale Überbreite.
 
 ## English text inventory
 

@@ -179,7 +179,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   // vorher und nachher abgeglichen: die Einladung (invite_set) ist schon gesendet, wenn der QR-Code erscheint
   const pst = JSON.parse(P.S.ablage.get('bq_abgleich'))['person:' + P.kennung];
   assert.ok(pst.log.some((x) => x.event.type === 'invite_set') && pst.ausgang.length === 0, 'Einladung schon im Speicher');
-  assert.match(P.eltern(), /Start-QR-Code für Kathie/);
+  assert.match(P.eltern(), /Kathie ist angelegt · Wo übt Ihr Kind/);
   assert.match(P.im('#kQrStatus').textContent, /Warte auf die erste Anmeldung/);
   assert.ok(kq.link.endsWith('/' + P.fp), 'der QR-Code traegt die Pruefwoerter (Fingerabdruck) des Elternteils');
   // die Einladung liegt schon im Speicher: der Code gilt (ohne ihn zu verbrauchen sieht man das am Verzeichnis nicht -

@@ -150,7 +150,7 @@ function geraet(t, W, { name, hash = '', ua = UA.ipad, speicher = {}, idb = idbN
   G.sitzung = () => JSON.parse(S.ablage.get('bq2_session') || 'null');
   G.liste = () => JSON.parse(S.ablage.get('bq2_kontoListe') || '[]');
   G.sync = () => S.lauf(() => S.holen('kontoAbgleich')());
-  G.einstellungen = (sec) => S.lauf(() => { S.ctx.location.hash = '#eltern/einstellungen' + (sec ? '/' + sec : ''); S.holen('applyParentRoute')(); });
+  G.einstellungen = (sec) => S.lauf(() => S.holen('navigateParent')('#eltern/einstellungen' + (sec ? '/' + sec : '')));
   G.abschnitt = (id) => S.lauf(() => { const d = S.$('#aboutBody').querySelector(`details.psec[data-psec="${id}"]`); return d ? d.textContent : null; });
   G.log = (kind) => JSON.parse(S.ablage.get('bq2_' + kind + '__events') || '[]');
   G.antworten = (kind) => G.log(kind).filter((e) => e.type === 'answer').map((e) => e.id).sort();

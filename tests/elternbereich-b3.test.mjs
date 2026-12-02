@@ -42,7 +42,7 @@ async function kindDann(page, wer) {
   await page.waitForSelector('#parentClose');
 }
 async function ueberDieApp(page) {
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
+  if(await page.locator('#pSettings').count()){await page.locator('#pSettings').click();await page.waitForSelector('#pSetBack');}else{await page.locator('#pHelp').click();await page.waitForSelector('.phelp-view');}
   const d = page.locator('#aboutBody details.psec[data-psec="aboutapp"]');
   await d.locator(':scope > summary').click();
   await d.evaluate((e) => e.querySelectorAll('details').forEach((x) => { x.open = true; }));

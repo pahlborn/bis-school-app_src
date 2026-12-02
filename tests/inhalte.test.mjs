@@ -55,9 +55,9 @@ test('live: real file backup/restore and undo keep permanent joke rejection; eve
   await page.locator('#homeBtn').tap();await parent(page);await page.locator('#pSettings').tap();await page.locator('details[data-psec="backup"] > summary').tap();await page.locator('[data-focus-setting="backup"]').first().tap();
   const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-backup]').click()]);const backup=JSON.parse(await readFile(await download.path(),'utf8'));assert.ok(JSON.parse(backup.data.jokeRejected).includes(rejected));assert.ok(JSON.parse(backup.data.contentFeedback)['joke:'+rejected]);
   const data={total:'0'},audio=[],body={format:'bq-sicherung-1',child:id,user:'mia',createdAt:'2026-11-20T08:00:00Z',data,audio};body.sha256=createHash('sha256').update(JSON.stringify({data,audio})).digest('hex');
-  await page.locator('#pRestoreFile').setInputFiles({name:'synthetic-older-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});await page.waitForSelector('#pRestoreGo');await page.locator('#pRestoreGo').tap();
+  await page.locator('#pRestoreFile').setInputFiles({name:'synthetic-older-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});await page.waitForSelector('#pRestoreGo');await page.locator('#pRestoreGo').tap();await page.waitForSelector('#pRestoreGo',{state:'detached'});
   assert.ok((await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected),'an older valid file cannot undo a joke rejection');
-  await page.locator('[data-restoreundo]').tap();assert.ok((await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected));assert.deepEqual(fehler,[]);
+  await page.locator('[data-restoreundo]').tap();await page.waitForSelector('[data-restoreundo]',{state:'detached'});assert.ok((await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected));assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
 for(const user of['frau','chef'])test(`${user}: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload`,async()=>{

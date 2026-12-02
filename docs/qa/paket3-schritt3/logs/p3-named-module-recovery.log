@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: criteria held: twelve genuine first answers reach M then held in app and replay
+ok 1 - criteria held: twelve genuine first answers reach M then held in app and replay
+  ---
+  duration_ms: 1192.306267
+  type: 'test'
+  ...
+# Subtest: criteria held: four independent answers stay open; five of the next separate six hold
+ok 2 - criteria held: four independent answers stay open; five of the next separate six hold
+  ---
+  duration_ms: 14.68353
+  type: 'test'
+  ...
+# Subtest: criteria held: revision, withdrawal and later replacement import agree across every snapshot cut
+ok 3 - criteria held: revision, withdrawal and later replacement import agree across every snapshot cut
+  ---
+  duration_ms: 74.63313
+  type: 'test'
+  ...
+# Subtest: criteria held: legacy pilot, pending and withdrawn rows remain outside the regular source
+ok 4 - criteria held: legacy pilot, pending and withdrawn rows remain outside the regular source
+  ---
+  duration_ms: 1.655517
+  type: 'test'
+  ...
+# Subtest: criteria held: actual pre-fix snapshots hydrate available roots before a later correction or withdrawal
+ok 5 - criteria held: actual pre-fix snapshots hydrate available roots before a later correction or withdrawal
+  ---
+  duration_ms: 452.433568
+  type: 'test'
+  ...
+# Subtest: criteria held: an old prefix plus an orphan correction never invents a source or holding proof
+ok 6 - criteria held: an old prefix plus an orphan correction never invents a source or holding proof
+  ---
+  duration_ms: 2.736458
+  type: 'test'
+  ...
+# Subtest: die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+ok 7 - die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+  ---
+  duration_ms: 1018.128689
+  type: 'test'
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+ok 8 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 463.903018
+  type: 'test'
+  ...
+# Subtest: Testbau-Module fehlen im Live-Bau
+ok 9 - Testbau-Module fehlen im Live-Bau
+  ---
+  duration_ms: 1.602617
+  type: 'test'
+  ...
+# Subtest: Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+ok 10 - Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+  ---
+  duration_ms: 0.819276
+  type: 'test'
+  ...
+# Subtest: Regelverstoesse brechen ab
+ok 11 - Regelverstoesse brechen ab
+  ---
+  duration_ms: 6.347184
+  type: 'test'
+  ...
+# Subtest: restore replaces answers, retains maximum earned badges and receipts, is replayable, and cannot award a second discovery bonus
+ok 12 - restore replaces answers, retains maximum earned badges and receipts, is replayable, and cannot award a second discovery bonus
+  ---
+  duration_ms: 39.240792
+  type: 'test'
+  ...
+# Subtest: restore is parent-only, section-limited and rejects authority injection and malformed state
+ok 13 - restore is parent-only, section-limited and rejects authority injection and malformed state
+  ---
+  duration_ms: 0.89482
+  type: 'test'
+  ...
+# Subtest: legacy snapshot/base projection and new snapshots expose only day/month without changing old bytes
+ok 14 - legacy snapshot/base projection and new snapshots expose only day/month without changing old bytes
+  ---
+  duration_ms: 1.441074
+  type: 'test'
+  ...
+# Subtest: audio backup validates complete legacy records and rejects malformed encoding/metadata, duplicates and over-capacity before mutation
+ok 15 - audio backup validates complete legacy records and rejects malformed encoding/metadata, duplicates and over-capacity before mutation
+  ---
+  duration_ms: 0.972336
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1875.125403

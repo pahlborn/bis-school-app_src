@@ -1,0 +1,377 @@
+{
+  "createdAt": "2026-12-02T15:08:36.487Z",
+  "build": "actual appLesen(test)+appZusammensetzen; synthetic transport/hooks only afterwards; no testbauLeser",
+  "sourceIndexSHA256": "80ba288876735db6c027d3bd6b5e8ec52fdaa33d124e46900a68c7b9e0c129df",
+  "assembledSHA256": "e9822bd07846f0663ac1939807e199cc5773fe0a7f118f6cb251274fcce5ade9",
+  "buildVersion": {
+    "n": 319,
+    "major": 0,
+    "minor": 163,
+    "patch": 0,
+    "kanal": "beta",
+    "hash": "3c1aeb6",
+    "date": "02.12.2026 16:08",
+    "draft": true
+  },
+  "transport": "local encrypted mock only",
+  "realDevices": "NOT_RUN",
+  "screens": [
+    {
+      "name": "focus-auto",
+      "mock": "Einstellungen7",
+      "file": "focus-auto-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 344,
+      "document": 2695,
+      "body": 2695,
+      "appBottom": 2694.703125,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 von 1 geladen …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "focus-manual",
+      "mock": "Einstellungen7",
+      "file": "focus-manual-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 344,
+      "document": 2816,
+      "body": 2816,
+      "appBottom": 2815.9375,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 von 1 geladen …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "language-before",
+      "mock": "Einstellungen7",
+      "file": "language-before-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 2368,
+      "document": 3874,
+      "body": 3874,
+      "appBottom": 3874.390625,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 von 1 geladen …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "language-after",
+      "mock": "Einstellungen7",
+      "file": "language-after-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 2368,
+      "document": 3874,
+      "body": 3874,
+      "appBottom": 3874.390625,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 von 1 geladen …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "loading-english",
+      "mock": null,
+      "file": "loading-english-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 0,
+      "document": 900,
+      "body": 900,
+      "appBottom": 900,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": false,
+      "loadingProgress": "1 of 1 loaded …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "focus-auto",
+      "mock": "Einstellungen7",
+      "file": "focus-auto-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 368,
+      "document": 3124,
+      "body": 3124,
+      "appBottom": 3123.625,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 of 1 loaded …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "focus-manual",
+      "mock": "Einstellungen7",
+      "file": "focus-manual-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 368,
+      "document": 3267,
+      "body": 3267,
+      "appBottom": 3267.140625,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 of 1 loaded …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "language-before",
+      "mock": "Einstellungen7",
+      "file": "language-before-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 2944,
+      "document": 4942,
+      "body": 4942,
+      "appBottom": 4941.875,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 of 1 loaded …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "language-after",
+      "mock": "Einstellungen7",
+      "file": "language-after-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 2923,
+      "document": 4987,
+      "body": 4987,
+      "appBottom": 4987.25,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 of 1 loaded …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "loading-english",
+      "mock": null,
+      "file": "loading-english-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 0,
+      "document": 844,
+      "body": 844,
+      "appBottom": 844,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": false,
+      "loadingProgress": "1 of 1 loaded …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "teacher-overview",
+      "mock": null,
+      "file": "teacher-overview-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 0,
+      "document": 2155,
+      "body": 2155,
+      "appBottom": 2154.859375,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": "Lehrkraft-Ansicht · nur lesend · Freigabe bis 15.12",
+      "settingsButton": false,
+      "loadingProgress": null,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "teacher-about",
+      "mock": null,
+      "file": "teacher-about-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 697,
+      "document": 1768,
+      "body": 1768,
+      "appBottom": 1767.734375,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": "Lehrkraft-Ansicht · nur lesend · Freigabe bis 15.12",
+      "settingsButton": false,
+      "loadingProgress": null,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "teacher-overview",
+      "mock": null,
+      "file": "teacher-overview-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 0,
+      "document": 2590,
+      "body": 2590,
+      "appBottom": 2590.125,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": "Lehrkraft-Ansicht · nur lesend · Freigabe bis 15.12",
+      "settingsButton": false,
+      "loadingProgress": null,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "teacher-about",
+      "mock": null,
+      "file": "teacher-about-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 1281,
+      "document": 2994,
+      "body": 2994,
+      "appBottom": 2993.703125,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": "Lehrkraft-Ansicht · nur lesend · Freigabe bis 15.12",
+      "settingsButton": false,
+      "loadingProgress": null,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "child-profile",
+      "mock": null,
+      "file": "child-profile-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 0,
+      "document": 2471,
+      "body": 2471,
+      "appBottom": 2470.625,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": false,
+      "loadingProgress": null,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "child-profile",
+      "mock": null,
+      "file": "child-profile-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 0,
+      "document": 3020,
+      "body": 3020,
+      "appBottom": 3020.265625,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": false,
+      "loadingProgress": null,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "child-profile",
+      "mock": null,
+      "file": "child-profile-320.png",
+      "width": 320,
+      "height": 568,
+      "scrollY": 0,
+      "document": 3113,
+      "body": 3113,
+      "appBottom": 3112.8125,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": false,
+      "loadingProgress": null,
+      "hoverNoneAfterCapture": true
+    }
+  ]
+}

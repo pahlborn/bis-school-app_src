@@ -62,7 +62,7 @@ test('child: ⓘ while playing, in the reading studio and at the practice sheet'
 test('grown-ups area: every section has ⓘ with a German explanation; no guide jump (would log out)', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url);
   await elternOeffnen(page);
-  const infos = async () => page.$$eval('#aboutBody h2 .info-btn', (b) => b.map((x) => x.dataset.help));
+  const infos = async () => page.$$eval('#aboutBody .info-btn', (b) => b.map((x) => x.dataset.help));
   assert.ok((await infos()).includes('overview'), 'info at the summary');
   await elternSeite(page, 'support');
   const keys = await infos();
@@ -70,16 +70,20 @@ test('grown-ups area: every section has ⓘ with a German explanation; no guide 
   await elternSeite(page, 'app');
   keys.push(...(await infos()));
   // ⚙ settings (B1): the child's settings and "about the app" with the version
-  await elternSeite(page, 'settings');
+  await elternSeite(page, 'settings');keys.push(...await infos());await elternSeite(page,'extras');keys.push(...await infos());await elternSeite(page,'reminder');keys.push(...await infos());
   await elternSeite(page, 'aboutapp');
   keys.push(...(await infos()));
-  await elternSeite(page,'sheets');keys.push(...await infos());await elternSeite(page,'settings');
+  await elternSeite(page,'sheets');keys.push(...await infos());await elternSeite(page,'extras');
   for (const k of ['guidance', 'calendar', 'storycap', 'profile', 'version', 'sheets']) assert.ok(keys.includes(k), 'info at ' + k);
   const t = await hilfe(page, '#aboutBody .info-btn[data-help="storycap"]', 'Pisolala-Geschichten');
   assert.match(t, /spannend/);
   assert.equal(await page.isVisible('#helpGuide'), false);
   await page.locator('#helpClose').click();
   assert.ok(await page.locator('#parentClose').count(), 'still in the grown-ups area');
+  await elternSeite(page,'settings');
+  assert.match(await hilfe(page,'#aboutBody .info-btn[data-help="profile"]','Profilangaben'),/Die Angaben liegen nur auf diesem Gerät\./);
+  await page.locator('#helpClose').click();await page.locator('[data-plang="en"]').click();
+  const localProfile=await hilfe(page,'#aboutBody .info-btn[data-help="profile"]','Profile details');assert.match(localProfile,/Stored only on this device\./);assert.doesNotMatch(localProfile,/sync across/);await page.locator('#helpClose').click();
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

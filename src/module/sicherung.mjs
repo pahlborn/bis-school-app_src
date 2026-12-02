@@ -65,3 +65,14 @@ export function restoreProjection(current,incoming,field){
 
 // Copies for export only. Stored events/signatures retain their original bytes.
 export function birthdayPublicEvent(event){const copy=JSON.parse(JSON.stringify(event));if(copy.type==='profile_set'&&copy.payload?.field==='birthday')copy.payload.value=birthdayOnly(copy.payload.value);if(['snapshot','restore_state'].includes(copy.type)&&copy.payload?.state?.birthday)copy.payload.state.birthday=birthdayOnly(copy.payload.state.birthday);return copy;}
+
+// Existing backup audio format, decoded before any state is replaced. The app
+// records at most three items. Old files may omit the redundant byte-size field.
+export function backupAudioRows(audio){
+ if(!Array.isArray(audio)||audio.length>3)throw Error('backup audio count');const ids=new Set();
+ return audio.map(r=>{
+  if(!rsObject(r)||typeof r.id!=='string'||!r.id||r.id.length>200||ids.has(r.id)||!Number.isSafeInteger(r.created)||r.created<0||!Number.isSafeInteger(r.durationMs)||r.durationMs<0||typeof r.mime!=='string'||r.mime.length>200||!/^audio\/[a-z0-9.+-]+(?:\s*;\s*codecs=[a-z0-9., +"-]+)?$/i.test(r.mime)||typeof r.base64!=='string'||!r.base64.length||r.base64.length>128*1024*1024||!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(r.base64))throw Error('backup audio');
+  const binary=atob(r.base64);if(btoa(binary)!==r.base64||r.size!==undefined&&(!Number.isSafeInteger(r.size)||r.size!==binary.length))throw Error('backup audio bytes');ids.add(r.id);
+  return {id:r.id,created:r.created,durationMs:r.durationMs,mime:r.mime,bytes:Uint8Array.from(binary,c=>c.charCodeAt(0))};
+ });
+}

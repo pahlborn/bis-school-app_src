@@ -156,7 +156,7 @@ test('Freigabe mit echten Klicks: Einwilligungstext, vorhandene lokale Empfänge
   await page.setViewportSize({ width: 1280, height: 720 });
   // her guide says so (DE and EN)
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
-  assert.match(await page.locator('.phelp-view').innerText(), /Oben stehen Vor- und Nachname des Kindes, damit Sie wissen, mit wem Sie arbeiten; heißen zwei Kinder gleich, auch das Geburtstag \(Tag und Monat\)\. Klasse und Schule stehen dabei, wenn die Familie sie eingetragen hat\. Emoji und Einstellungen sehen Sie nicht\./);
+  assert.match(await page.locator('.phelp-view').innerText(), /Oben stehen Vor- und Nachname des Kindes, damit Sie wissen, mit wem Sie arbeiten; heißen zwei Kinder gleich, auch den Geburtstag \(Tag und Monat\)\. Klasse und Schule stehen dabei, falls eingetragen\. Emoji und Einstellungen sehen Sie nicht\./);
   await page.locator('.phdr [data-plang="en"]').click();
   await page.waitForFunction(() => /Help for teachers/.test(document.querySelector('.phelp-view')?.innerText || ''));
   assert.match(await page.locator('.phelp-view').innerText(), /The child’s first and last name are shown at the top, so you know whom you are working with; if two children have the same name, the birthday \(day and month\) too\. The class and school are shown if the family entered them\. You do not see the emoji or settings\./);

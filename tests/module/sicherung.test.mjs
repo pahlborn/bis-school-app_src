@@ -14,3 +14,9 @@ test('restore is parent-only, section-limited and rejects authority injection an
 });
 
 test('legacy snapshot/base projection and new snapshots expose only day/month without changing old bytes',async()=>{const profile=ev('profile_set',{field:'birthday',value:'2016-02-29'}),fresh=await makeSnapshot([profile],{now,author:'p_parent',device:'d_here'});assert.equal(fresh.payload.state.birthday,'02-29');const old=JSON.parse(JSON.stringify(fresh));old.payload.state.birthday='2016-02-29';const original=JSON.stringify(old),base={upTo:old.payload.upTo,state:old.payload.state};assert.equal(derive([],{now,base}).birthday,'02-29');assert.equal((await stateFrom([],old,{now})).state.birthday,'02-29');assert.equal(JSON.stringify(old),original);assert.equal(profile.payload.value,'2016-02-29');});
+
+test('audio backup validates complete legacy records and rejects malformed encoding/metadata, duplicates and over-capacity before mutation',async()=>{
+ const {backupAudioRows}=await import('../../src/module/sicherung.mjs'),r={id:'synthetic-wav',created:Date.parse('2026-12-01T10:00:00Z'),durationMs:100,mime:'audio/wav',base64:'UklGRg=='};
+ assert.equal(backupAudioRows([r])[0].bytes.length,4);assert.equal(backupAudioRows([{...r,size:4}]).length,1);assert.deepEqual(backupAudioRows([]),[]);
+ for(const a of [[{...r,base64:'!invalid-base64!'}],[{...r,base64:'Ug== ',size:1}],[{...r,base64:'Uh=='}],[{...r,size:8}],[{...r,mime:'text/html'}],[{...r,created:'yesterday'}],[{...r,durationMs:-1}],[r,r],Array.from({length:4},(_,i)=>({...r,id:'r'+i}))])assert.throws(()=>backupAudioRows(a));
+});

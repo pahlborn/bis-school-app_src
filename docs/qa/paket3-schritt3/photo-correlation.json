@@ -1,9 +1,67 @@
 {
   "originalProductFreeze": "47bcede3bc80adf2e0c5834e1252f243453b8b79",
-  "mainAndAdditionalCapturedIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
-  "calendarFixCapturedIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218",
-  "unchangedModuleTree": "be1d83c7ff68284824f83036c731fa64c466d97b",
-  "onlyProductDelta": "supportGuideHTML: calendar help link target kind -> kalender, using existing calendar label; no other product source changes from original freeze.",
-  "mainAndAdditionalPhotoValidity": "Their rendered settings/dialog/controls remain unchanged. The newly changed support link and destination have separate original fixed-viewport desktop/phone evidence.",
-  "newCaptureManifest": "calendar-fix/manifest.json"
+  "initialCIHead": "3c1aeb67f65a26aafe44c73dbee5da8d6f39a7bd",
+  "canonicalTask": "fd23b81440469d37022a650170fdc3eb515ce224:docs/konzept/auftrag-atlas-paket3-schritt3.md",
+  "phases": [
+    {
+      "manifest": "app/manifest.json",
+      "sourceIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
+      "purpose": "50 initial fonted fixed-view photographs. Version metadata was not assembled; not a version proof. Retained as original phase, not relabelled as recovery photographs."
+    },
+    {
+      "manifest": "additional/manifest.json",
+      "sourceIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
+      "purpose": "6 real-builder initial version/school/quest-choice photographs; draft metadata from the actual builder, no DOM version rewriting."
+    },
+    {
+      "manifest": "calendar-fix/manifest.json",
+      "sourceIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218",
+      "purpose": "4 original viewport photographs of corrected calendar support link and destination at initial CI head."
+    },
+    {
+      "manifest": "recovery/manifest.json",
+      "sourceIndexSHA256": "80ba288876735db6c027d3bd6b5e8ec52fdaa33d124e46900a68c7b9e0c129df",
+      "purpose": "17 current real-builder/fonted/touch photographs: G5 progress, G6 position, G7 modes, modern known-local teacher overview/About, changed child profile and footer."
+    },
+    {
+      "manifest": "profile-storage/manifest.json",
+      "sourceIndexSHA256": "80ba288876735db6c027d3bd6b5e8ec52fdaa33d124e46900a68c7b9e0c129df",
+      "purpose": "2 current actual modern profile-information dialogs with accurate family-sync copy."
+    }
+  ],
+  "renderFunctionCorrelationToInitial50": {
+    "extrasHTML": {
+      "unchanged": true,
+      "baselineSHA256": "1ff1e21af13e9f377187aaafe7da5dd53b12b53f994897f3f1d6007fbfea482f",
+      "currentSHA256": "1ff1e21af13e9f377187aaafe7da5dd53b12b53f994897f3f1d6007fbfea482f"
+    },
+    "profileAdminHTML": {
+      "unchanged": true,
+      "baselineSHA256": "b2b8a79e0790cdad3fde2d82ad005f24679aa16658d2320f86072c855f36c493",
+      "currentSHA256": "b2b8a79e0790cdad3fde2d82ad005f24679aa16658d2320f86072c855f36c493"
+    },
+    "grantsHTML": {
+      "unchanged": true,
+      "baselineSHA256": "b39ea20efb64b189315923722ca7855e09cdef733d02cebac049a83f7b1e6f3d",
+      "currentSHA256": "b39ea20efb64b189315923722ca7855e09cdef733d02cebac049a83f7b1e6f3d"
+    },
+    "backupHTML": {
+      "unchanged": true,
+      "baselineSHA256": "b3afb8a6d6f788c4a6faddae7b23ad6212b36a5a84e23fa94dab02b9c1c77926",
+      "currentSHA256": "b3afb8a6d6f788c4a6faddae7b23ad6212b36a5a84e23fa94dab02b9c1c77926"
+    },
+    "settingsViewHTML": {
+      "unchanged": true,
+      "baselineSHA256": "412cf6d1028b8c1354219b372bd4a324ae9a03356b35c4ec32e2739a2db5ebc1",
+      "currentSHA256": "412cf6d1028b8c1354219b372bd4a324ae9a03356b35c4ec32e2739a2db5ebc1"
+    }
+  },
+  "interpretation": "Equal source blocks substantiate unchanged displayed forms/Extras including the original story-cap info button; they do not prove changed event, recording, synchronization or reading-position behavior. Current screenshots supersede affected initial mode/profile/teacher surfaces; functional tests separately cover E and current route behavior. Parent profile help copy and child profile markup/footer changed and have current originals. No blanket unchanged-module claim.",
+  "recoverySourceModulesSHA256": {
+    "src/module/ableitung.mjs": "ecf0f56f532454f1f17c0e92c4bba286f1f6d0fedb4e799fcebd8aadf3d70947",
+    "src/module/ansichtszustand.mjs": "17c95ecec6e7fb8873d9a1fb5fffd6c0e34bbe0d0b27b75dedfd5eed0f72f2a9",
+    "src/module/lesen.mjs": "c521b7bda3e0ebd8f768710fba7f57d05540d0dc3f4dd984a061d4d818e1cf3c",
+    "src/module/sicherung.mjs": "d964dfb50a102af9deacdc9aaca8f5578627b45ea0b2ed989553912ad977408d"
+  },
+  "buildIdentity": "Current screenshots were built from these working-tree inputs using appZusammensetzen/versionErmitteln; actual metadata honestly shows base 3c1aeb6 and draft=true. Final commit correlates identical input hashes, not a fictional earlier clean commit."
 }

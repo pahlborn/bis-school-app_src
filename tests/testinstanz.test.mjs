@@ -101,7 +101,7 @@ test('Umwandlung: alle Speicherstellen bqt_, Geraetedaten und Token geraeteweit,
   for (const k of ["'bqt_session'", "'bqt_abgleich'", "'bqt_abgleichVerworfen'", "'bqt_evDevice'", "'bqt_gh'", "'bqtUpdateTo'"]) assert.ok(APP.includes(k), k);
   assert.ok(!APP.includes('bqt_schluessel'), 'kein Familienschluessel');
   assert.ok(APP.includes(VERSION_AUS_KLARTEXT), 'Aktualisierung ohne Schluessel');
-  assert.ok(APP.includes('Stage Show') && APP.includes('Save the Park') && APP.includes('https://big-quest-test.github.io/') && !APP.includes('bis-school-app-test/'));
+  assert.ok(APP.includes('Stage Show') && APP.includes('Save the Park') && !APP.includes('bis-school-app-test/'));
   // ausser Praefixen, Ersetzungen, GLOBAL_KEYS, Speicher, Titeln und publishedVersion ist jede Zeile gleich
   const ohnePV = (x) => x.replace(/async function publishedVersion\(\)\{[\s\S]*?\n\}/, 'PUBLISHED_VERSION');
   const zeilenA = ohnePV(roh).split('\n'), zeilenB = ohnePV(APP).split('\n');
@@ -115,6 +115,8 @@ test('Umwandlung: alle Speicherstellen bqt_, Geraetedaten und Token geraeteweit,
     || ERSATZ.ersetzen.some(([s]) => a.toLowerCase().includes(s.toLowerCase())));
   assert.equal(anders.length, erklaert.length, 'unerklaerte Aenderung: ' + anders.filter((x) => !erklaert.includes(x)).map(([a]) => a.trim().slice(0, 80)).join(' | '));
 });
+
+test('built test-instance calendar uses the actual running URL, strips query/start intent and keeps old static destinations out',()=>{const S=appSandbox({bauart:'test',anpassen:()=>APP});for(const address of ['https://big-quest-test.github.io/index.html?unused=1#eltern','http://127.0.0.1:8123/actual-test/?unused=1#eltern']){S.ctx.location.href=address;const ics=S.holen('calendarText')(['MO'],'15:00','Synthetic reminder',new Date('2026-12-02T12:00:00Z')).replace(/\r\n /g,'');const expected=new URL(address);expected.hash='';expected.search='';assert.ok(ics.includes('URL:'+expected.href));assert.ok(!ics.includes('bis-school-app-test/')&&!ics.includes('unused=1'));}});
 
 test('Gegenproben Suchlauf: jede Abweichung wird gefunden (Schuldaten, Konten, Tresor, Salz, alte Praefixe, verbotene Woerter, GLOBAL_KEYS, Testbau, Version, Name)', () => {
   // Kathies Schuldaten wieder drin
@@ -354,7 +356,7 @@ async function testBrowserBeenden(browser, ctx, server) {
 test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal eingeben, Kind meldet sich ueber das Test-Repo an, ein Fach oeffnet sich, nur bqt_-Eintraege gelesen und geschrieben', async (t) => {
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-test-kandidat');
   const candidate = await testinstanzBauen({ ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 162, 1, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 163, 0, 'beta']);
   assert.equal(candidate.pruefungen.length, 18);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate test build passes every existing search check');
   const server = http.createServer((req, res) => {

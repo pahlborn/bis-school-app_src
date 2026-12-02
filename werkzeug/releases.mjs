@@ -20,8 +20,8 @@ export const RELEASE_NOTES = {
             "de": "Geburtstage verwenden nur Tag und Monat. Eltern können Profilfelder einzeln leeren, auch das Emoji. Beim Öffnen des Elternbereichs erhält ein aktueller alter Geburtstag mit Jahr einen neuen Eintrag ohne Jahr. Historische signierte Einträge bleiben bis zum Speicherwechsel unverändert."
         },
         {
-            "en": "Backups restore in the event build and can be undone once. Earned titles, stars, badge maxima and knowledge-tree growth stay; discovery bonuses are not awarded twice. BQ-5001, BQ-5002 and BQ-5003 explain unsuitable backup files.",
-            "de": "Sicherungen lassen sich im Ereignisbau zurückspielen und einmal rückgängig machen. Erreichte Titel, Sterne, höhere Abzeichenstände und der Wissensbaum bleiben; ein Erstbonus wird nicht erneut vergeben. BQ-5001, BQ-5002 und BQ-5003 erklären unpassende Sicherungsdateien."
+            "en": "Backups restore in the event build and can be undone once, including replacing recordings and restoring their previous set after a reload. Invalid audio and failed writes are reported without claiming skipped recordings were saved. Earned titles, stars, badge maxima and knowledge-tree growth stay; discovery bonuses are not awarded twice. BQ-5001, BQ-5002 and BQ-5003 explain unsuitable backup files.",
+            "de": "Sicherungen lassen sich im Ereignisbau zurückspielen und einmal rückgängig machen, einschließlich Ersetzen der Aufnahmen und Wiederherstellen der vorherigen Auswahl nach einem Neustart. Ungültige Aufnahmen und fehlgeschlagene Schreibvorgänge melden einen Fehler statt einen falschen Erfolg. Erreichte Titel, Sterne, höhere Abzeichenstände und der Wissensbaum bleiben; ein Erstbonus wird nicht erneut vergeben. BQ-5001, BQ-5002 und BQ-5003 erklären unpassende Sicherungsdateien."
         }
     ],
     "bugfixes": [
@@ -30,8 +30,8 @@ export const RELEASE_NOTES = {
             "de": "Gewählte Inhaltsdaumen sind hervorgehoben und zeigen kurz Thanks! Wiederholtes Tippen schreibt keinen weiteren Daumen. Kalenderdateien verweisen auf die laufende Big-Quest-Adresse. Einladungen verwenden neutrale Texte und Benutzername."
         },
         {
-            "en": "Quest access uses toggles and available-quest counts. Subject names match the child’s app, and the grown-ups area starts with its own header. Teacher views show read-only access and its end date; role verification remains open as a separate security task. Fresh remote modern-account discovery and delivery remain an existing product limitation.",
-            "de": "Quest-Freigaben verwenden Schalter und die Anzahl freier Quests. Fachnamen entsprechen dem Kinderbereich; der Elternbereich beginnt mit seiner eigenen Kopfzeile. Die Lehrkraft-Ansicht zeigt den Lesezugriff mit Enddatum; die Rollenprüfung bleibt als eigener Sicherheitsauftrag offen. Das Finden neuer entfernter moderner Konten und die Zustellung bleiben eine bestehende Produktgrenze."
+            "en": "Quest access uses toggles and available-quest counts. Loading progress follows the saved language, language changes retain the reading position, and the active focus mode is visible. Subject names match the child’s app, and the grown-ups area starts with its own header. Teacher views show read-only access and its end date; role verification remains open as a separate security task. Fresh remote modern-account discovery and delivery remain an existing product limitation.",
+            "de": "Quest-Freigaben verwenden Schalter und die Anzahl freier Quests. Der Ladefortschritt folgt der gespeicherten Sprache, beim Sprachwechsel bleibt die Lesestelle erhalten und der aktive Fokusmodus ist sichtbar. Fachnamen entsprechen dem Kinderbereich; der Elternbereich beginnt mit seiner eigenen Kopfzeile. Die Lehrkraft-Ansicht zeigt den Lesezugriff mit Enddatum; die Rollenprüfung bleibt als eigener Sicherheitsauftrag offen. Das Finden neuer entfernter moderner Konten und die Zustellung bleiben eine bestehende Produktgrenze."
         }
     ]
 },
