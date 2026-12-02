@@ -131,6 +131,38 @@ try{
   await go(page,'seite-4');
   await page.locator('[data-segment="manual"]').first().click();check(await page.locator('[data-mode-question]').isVisible(),'mode confirmation');await page.locator('[data-cancel-mode]').first().click();check(!await page.locator('[data-mode-question]').isVisible(),'cancel');await page.locator('[data-segment="manual"]').first().click();await page.locator('[data-confirm-mode]').first().click();check(await page.locator('[data-mode-manual]').isVisible(),'manual');
   const sw=page.locator('[data-switch][aria-label="Time Passes"]');const before=await sw.getAttribute('aria-checked');await sw.focus();await sw.press('Space');check(await sw.getAttribute('aria-checked')!==before,'keyboard switch');
+  // Both parent header choices at actual mobile/desktop widths, each theme.
+  for(const theme of ['light','dark'])for(const head of ['parent','child']){
+    await go(page,'home');await showPanel(page);await select(page,'preset','dummy');await select(page,'theme',theme);await select(page,'parentHead',head);await select(page,'device',width===390?'phone':'desktop');
+    await page.locator('#sg-controls-close').click();
+    for(const n of [1,4]){
+      await go(page,'seite-'+n);await page.locator('[data-compare-view="bq"]').click();
+      const preview=page.locator('.sg-pane--bq .sg-preview'), child=preview.locator('.bq-child-brand'), parent=preview.locator('.bq-parent-header');
+      check(await child.isVisible()===(head==='child'),'child header visibility');
+      check(await parent.isVisible()===(n===1||head==='child'),'parent controls on appropriate page');
+      check(Math.abs((await preview.boundingBox()).width-820)<1,'header comparison 820');
+      if(head==='child'){
+        check(await child.getByText('Big Quest',{exact:true}).count()===1,'child brand');
+        check((await child.locator('.bq-child-motto').textContent()).includes('Be curious. Be brave. Keep growing.'),'motto');
+        check(await child.getByText('Hi, [Name]! 👋',{exact:true}).count()===1,'greeting');
+        check(await child.getByText('Grade 3',{exact:true}).count()===1,'grade');
+        check((await child.locator('.bq-child-rank').textContent()).includes('Investigator')&&await child.getByRole('img',{name:'207 Sterne'}).count()===1,'stars and rank');
+        check(await child.locator('.bq-child-brand-title').evaluate(e=>getComputedStyle(e).fontSize)==='38.4px','source brand size');
+      }
+      // Phone evidence is the actual responsive BQ view, not a cropped 820px pane.
+      if(width===390)await go(page,'alle');
+      const m=await measure(page);results.push({width,preset:'dummy',theme,route:'head-'+head+'-'+n,...m});
+      check(m.overflow<=1&&!m.small.length&&!m.contrast.length&&!m.warning,'header accessibility '+JSON.stringify(m));
+      if(photos){
+        if(width===390){await page.locator('.sg-gallery [data-bq-page="'+n+'"]').screenshot({path:resolve(out,'kopf-'+n+'-'+head+'-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:85});}
+        else{await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:resolve(out,'kopf-'+n+'-'+head+'-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:85,fullPage:true});}
+      }
+    }
+  }
+  await go(page,'katalog');check(await page.locator('.sg-example .bq-child-brand').isVisible(),'child header catalog');
+  await page.reload();check(await page.locator('html').getAttribute('data-parent-head')==='child','header choice persists');
+  await showPanel(page);await page.locator('#sg-export').click();check((await page.locator('#sg-export-text').inputValue()).includes('Kopf wie im Kinderteil'),'header export');
+  await page.locator('#sg-reset').click();check(await page.locator('html').getAttribute('data-parent-head')==='parent','header reset default');
   await context.close();
  }
  if(photos){
@@ -141,10 +173,17 @@ try{
     if(await page.locator('#sg-controls').isVisible())await page.locator('#sg-controls-close').click();
     await page.screenshot({path:resolve(out,route+'-korrektur-beide-1720.jpg'),type:'jpeg',quality:85,fullPage:true});
   }
+  for(const head of ['parent','child']){
+    await go(page,'home');await showPanel(page);await select(page,'parentHead',head);await page.locator('#sg-controls-close').click();
+    for(const n of [1,4]){
+      await go(page,'seite-'+n);await page.locator('[data-compare-view="both"]').click();await page.locator('.sg-reference').evaluate(e=>e.decode());
+      await page.screenshot({path:resolve(out,'kopf-'+n+'-'+head+'-beide-1720.jpg'),type:'jpeg',quality:85,fullPage:true});
+    }
+  }
   await ctx.close();
  }
  // Storage denied: style and navigation remain functional.
  const ctx=await browser.newContext();await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled');}});});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));await go(page,'home');await showPanel(page);await select(page,'preset','app');await go(page,'seite-4');check(await page.locator('html').getAttribute('data-preset')==='app','style without storage');await ctx.close();
  check(!errors.length,'browser errors: '+errors.join('; '));
- console.log(JSON.stringify({result:'PASS',cases:results.length,controlsMeasured:results.reduce((n,x)=>n+x.controls,0),defaultMinimumCheck:'all visible text >=4.5',screenshots:photos?24:0,errors},null,2));
+ console.log(JSON.stringify({result:'PASS',cases:results.length,controlsMeasured:results.reduce((n,x)=>n+x.controls,0),defaultMinimumCheck:'all visible text >=4.5',screenshots:photos?44:0,errors},null,2));
 }catch(e){console.error(e);console.error(JSON.stringify({last:results.at(-1),errors},null,2));process.exitCode=1;}finally{await browser.close();await new Promise(r=>server.close(r));}
