@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-0[14]\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-0[14]-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -75,13 +75,53 @@ try{
   check(await page.locator('.bq-switch--quest:disabled').count()>=2,'disabled quest/list examples');
   check(await page.locator('.bq-switch--quest[data-state="focus"]').count()>=2,'focus quest/list examples');
   await go(page,'seite-4');
-  if(width===390){await page.locator('[data-compare-view="bq"]').click();check(!await page.locator('.sg-pane--dummy').isVisible(),'mobile view');await page.locator('[data-compare-view="both"]').click();}
+  for(const route of ['seite-1','seite-4']){
+    await go(page,route);
+    const ref=page.locator('.sg-reference'), preview=page.locator('.sg-pane--bq .sg-preview');
+    await ref.evaluate(e=>e.decode());
+    check(await ref.evaluate(e=>e.naturalWidth===820 && e.naturalHeight>1500),'complete reference image');
+    check(Math.abs((await ref.boundingBox()).width-820)<1,'reference width');
+    check(Math.abs((await preview.boundingBox()).width-820)<1,'BQ width');
+    await page.locator('[data-compare-view="dummy"]').click();
+    check(!await preview.isVisible()&&await ref.isVisible(),'dummy view '+width);
+    const x=(await ref.boundingBox()).x;
+    await page.locator('[data-compare-view="bq"]').click();
+    check(!await ref.isVisible()&&await preview.isVisible(),'BQ view '+width);
+    check(Math.abs((await preview.boundingBox()).x-x)<1,'same position');
+    if(photos&&route==='seite-4'){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:resolve(out,'seite-4-korrektur-bq-'+width+'.jpg'),type:'jpeg',quality:85,fullPage:true});}
+    await page.locator('[data-compare-view="both"]').click();
+    check(await ref.isVisible()&&await preview.isVisible(),'both view '+width);
+  }
+  if(photos&&width===390){
+    await go(page,'alle');
+    await page.locator('.sg-gallery [data-bq-page="4"]').screenshot({path:resolve(out,'seite-4-korrektur-handy-responsiv.jpg'),type:'jpeg',quality:85});
+  }
+  await go(page,'katalog');
+  const broken=await page.locator('.bq-segments .bq-button').evaluateAll(buttons=>buttons.flatMap(btn=>{
+    const walker=document.createTreeWalker(btn,NodeFilter.SHOW_TEXT), failures=[];
+    for(let node;node=walker.nextNode();){
+      for(const word of node.textContent.matchAll(/\S+/g)){
+        const range=document.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+        if(new Set([...range.getClientRects()].map(r=>Math.round(r.top))).size>1)failures.push(word[0]);
+      }
+    }return failures;
+  }));
+  check(!broken.length,'segment word splits '+broken.join(', '));
+  await go(page,'seite-4');
   await page.locator('[data-segment="manual"]').first().click();check(await page.locator('[data-mode-question]').isVisible(),'mode confirmation');await page.locator('[data-cancel-mode]').first().click();check(!await page.locator('[data-mode-question]').isVisible(),'cancel');await page.locator('[data-segment="manual"]').first().click();await page.locator('[data-confirm-mode]').first().click();check(await page.locator('[data-mode-manual]').isVisible(),'manual');
   const sw=page.locator('[data-switch][aria-label="Time Passes"]');const before=await sw.getAttribute('aria-checked');await sw.focus();await sw.press('Space');check(await sw.getAttribute('aria-checked')!==before,'keyboard switch');
   await context.close();
  }
+ if(photos){
+  const ctx=await browser.newContext({viewport:{width:1720,height:900}});const page=await ctx.newPage();
+  await go(page,'seite-4');await page.locator('[data-compare-view="both"]').click();
+  await page.locator('.sg-reference').evaluate(e=>e.decode());
+  if(await page.locator('#sg-controls').isVisible())await page.locator('#sg-controls-close').click();
+  await page.screenshot({path:resolve(out,'seite-4-korrektur-beide-1720.jpg'),type:'jpeg',quality:85,fullPage:true});
+  await ctx.close();
+ }
  // Storage denied: style and navigation remain functional.
  const ctx=await browser.newContext();await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled');}});});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));await go(page,'home');await showPanel(page);await select(page,'preset','app');await go(page,'seite-4');check(await page.locator('html').getAttribute('data-preset')==='app','style without storage');await ctx.close();
  check(!errors.length,'browser errors: '+errors.join('; '));
- console.log(JSON.stringify({result:'PASS',cases:results.length,controlsMeasured:results.reduce((n,x)=>n+x.controls,0),defaultMinimumCheck:'all visible text >=4.5',screenshots:photos?16:0,errors},null,2));
+ console.log(JSON.stringify({result:'PASS',cases:results.length,controlsMeasured:results.reduce((n,x)=>n+x.controls,0),defaultMinimumCheck:'all visible text >=4.5',screenshots:photos?20:0,errors},null,2));
 }catch(e){console.error(e);console.error(JSON.stringify({last:results.at(-1),errors},null,2));process.exitCode=1;}finally{await browser.close();await new Promise(r=>server.close(r));}
