@@ -275,3 +275,6 @@
 .bq-badge--assessment.bq-badge--rs { color: var(--bq-danger); background: var(--bq-danger-bg); }
 .bq-badge--assessment.bq-badge--c { color: var(--bq-warning); background: var(--bq-warning-bg); }
 .bq-badge--assessment.bq-badge--m { color: var(--bq-success); background: var(--bq-success-bg); }
+.bq-disclosure > summary[aria-disabled="true"],.bq-subject-row:disabled { background: var(--bq-disabled-bg); color: var(--bq-disabled-ink); cursor: not-allowed; border-radius: var(--bq-radius); }
+.bq-subject-row:disabled .bq-muted { color: var(--bq-disabled-ink); }
+.bq-switch[data-state="active"],.bq-check[data-state="active"],.bq-subject-row[data-state="active"],.bq-disclosure > summary[data-state="active"],.bq-disclosure > summary:active { transform: translateY(2px); }

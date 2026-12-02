@@ -67,7 +67,14 @@ try{
   await page.locator('[name="radius"]').fill('20');await go(page,'seite-1');
   check(await page.locator('html').getAttribute('data-subjects')==='tiles','variant retained');check(await page.locator('.bq-language--single').first().isVisible(),'single language');
   await showPanel(page);await page.locator('#sg-export').click();const exported=await page.locator('#sg-export-text').inputValue();for(const word of ['Voreinstellung','Rundung','Schatten','Knopfhöhe','Sprachwahl','Farbmodus','Breite'])check(exported.includes(word),'export '+word);
-  await page.locator('#sg-reset').click();await page.locator('#sg-controls-close').click();await go(page,'seite-4');
+  await page.locator('#sg-reset').click();await page.locator('#sg-controls-close').click();
+  await go(page,'katalog');
+  const disabledDisclosure=page.locator('summary[aria-disabled="true"]');
+  await disabledDisclosure.scrollIntoViewIfNeeded();const db=await disabledDisclosure.boundingBox();await page.mouse.click(db.x+db.width/2,db.y+db.height/2);check(!await disabledDisclosure.evaluate(e=>e.parentElement.open),'disabled disclosure stays closed');
+  check(await page.locator('.bq-subject-row:disabled').count()===1,'disabled subject example');
+  check(await page.locator('.bq-switch--quest:disabled').count()>=2,'disabled quest/list examples');
+  check(await page.locator('.bq-switch--quest[data-state="focus"]').count()>=2,'focus quest/list examples');
+  await go(page,'seite-4');
   if(width===390){await page.locator('[data-compare-view="bq"]').click();check(!await page.locator('.sg-pane--dummy').isVisible(),'mobile view');await page.locator('[data-compare-view="both"]').click();}
   await page.locator('[data-segment="manual"]').first().click();check(await page.locator('[data-mode-question]').isVisible(),'mode confirmation');await page.locator('[data-cancel-mode]').first().click();check(!await page.locator('[data-mode-question]').isVisible(),'cancel');await page.locator('[data-segment="manual"]').first().click();await page.locator('[data-confirm-mode]').first().click();check(await page.locator('[data-mode-manual]').isVisible(),'manual');
   const sw=page.locator('[data-switch][aria-label="Time Passes"]');const before=await sw.getAttribute('aria-checked');await sw.focus();await sw.press('Space');check(await sw.getAttribute('aria-checked')!==before,'keyboard switch');
