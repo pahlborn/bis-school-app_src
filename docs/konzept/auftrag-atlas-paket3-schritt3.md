@@ -52,6 +52,9 @@ Gefunden bei Peters Test von 0.162.0-beta. Nur Inhalt und Funktion; die übrige 
 2. **„Quests freigeben“ ohne erfundene Zusätze:** Fach- und Gruppenzeilen zeigen „x von y Quests frei“ (z. B. „Zahlen und Rechnen · 4 von 4 Quests frei“), nicht „4 / 4 neu“ oder „Grade 3 neu“. Der Hinweis „neu“ steht nur an einer Quest als schwächster Hinweis in der Rangfolge Meldung des Kindes › Areas of Development › neu; nach oben wandert nur der wichtigste Hinweis (Backlog 3.8a).
 3. **Schalter statt Häkchen** in „Quests freigeben“: Sammelschalter je Fach und Gruppe mit den drei Zuständen ein / teils / aus, je Quest ein / aus (3.8a, Klickdummy Seite 4). „Quests manuell auswählen“ behält die Haken.
 4. **Elternbereich ohne den Titel des Kindes:** „Big Quest“ mit Motto steht nur auf der Startseite des Kindes. Der Elternbereich beginnt mit seiner Kopfzeile „Elternbereich · [Benutzer]“, Kind-Auswahl und Navigation (Klickdummy Seite 1).
+5. **Ladefortschritt in der eingestellten Sprache** (P02-01, `docs/styleguide/vorlagenabgleich-0162.md`): Ist Englisch eingestellt, erscheint der Fortschritt beim Laden auf Englisch, nicht „x von x geladen“. (Ergänzt mit Peters Ja, 02.12.)
+6. **Sprachwechsel ohne Verrutschen** (P02-06): Nach einem Wechsel zwischen English und Deutsch bleibt die Ansicht an derselben Stelle. Die Ursache benennst du im PR. (Ergänzt mit Peters Ja, 02.12.)
+7. **Aktiver Fokusmodus sichtbar** (P02-08, VA-02): „Automatisch“ und „Manuell“ unterscheiden sich sichtbar; der aktive Modus ist mit einem vorhandenen Baustein der App hervorgehoben (z. B. wie ein Hauptknopf), keine neuen Farben oder Größen. Die endgültige Gestaltung kommt mit dem Paket „Styleguide und Gestaltung“. (Ergänzt mit Peters Ja, 02.12.)
 
 ## Nicht in diesem Schritt
 
@@ -65,7 +68,7 @@ Gefunden bei Peters Test von 0.162.0-beta. Nur Inhalt und Funktion; die übrige 
 ## Abnahme
 
 - Funktionsliste im Backlog für ⚙️ und die Dialoge aktualisieren; damit ist Paket 3 vollständig.
-- Alle bestehenden Tests grün, keiner abgeschwächt; neue Tests u. a. für: Extras-Schalter, Link der Kalenderdatei, „Auf diesem Gerät anmelden“ (auch mit Geschwisterkind), Geburtstag ohne Jahr und Löschen gespeicherter Jahre, Profil ohne „Angaben löschen“, Abzeichen beim Zurückspielen, Zurückspielen im Testbau, Daumen-Rückmeldung.
+- Alle bestehenden Tests grün, keiner abgeschwächt; neue Tests u. a. für: Extras-Schalter, Link der Kalenderdatei, „Auf diesem Gerät anmelden“ (auch mit Geschwisterkind), Geburtstag ohne Jahr und Löschen gespeicherter Jahre, Profil ohne „Angaben löschen“, Abzeichen beim Zurückspielen, Zurückspielen im Testbau, Daumen-Rückmeldung, Ladefortschritt auf Englisch, Ansicht nach Sprachwechsel, sichtbarer aktiver Fokusmodus.
 - `docs/fehler-backlog.md`: F-001, F-002, F-003, F-005, F-006 auf „umgesetzt“ setzen.
 - Version **0.163.0-beta**, Release-Hinweis EN und DE, Eintrag in `docs/konzept/handbuch-notizen.md`, Prüfliste für Peters Test (höchstens 10 Punkte). **Bildschirmfotos** der geänderten Seiten (Desktop und Handybreite) neben der passenden Seite des Klickdummys im PR; Merge erst nach Vergleich durch Claude und Peters Ja.
 - Eigener Zweig, PR gegen `main`, kein Merge und keine Veröffentlichung ohne Peters Ja.
