@@ -4,6 +4,8 @@
 
 Grundlagen: Klickdummy „Elternbereich Entwurf“ **Version 197** (Seiten 6, 7, 8, 10, 11; Peter stellt ihn bereit), Backlog `docs/konzept/backlog.md` (3.9, 3.16, 3.21, Befund 11 und 18, Einträge vom 30.11. zu den Seiten 6–11, Prüfliste Apple-Vorgaben A5, A10, A1), Fehler-Backlog `docs/fehler-backlog.md` (F-001, F-002, F-003, F-005, F-006), `docs/konzept/textleitlinie.md` (Regel 4, 8, 9, 10). Grundregeln wie in den Aufträgen zu Schritt 1 und 2.
 
+**Vorab (ergänzt 02.12.):** Deinen Bildvergleich `vorlagenabgleich-v1.md` legst du als eigenen kleinen PR unter `docs/styleguide/vorlagenabgleich-0162.md` ins Repo, ohne Code-Änderung. Jeden Befund ordnest du „Inhalt/Funktion“ oder „Gestaltung“ zu; Befunde, die Peters Test von 0.162 blockieren, markierst du gesondert. Funktionsbefunde nimmt Claude mit Peters Ja in Abschnitt G auf; Gestaltungsbefunde gehen an Atlas 2 (Styleguide-Bestandsaufnahme). Die vorlagengetreue Nachbesserung von 0.162 setzt du nicht um. Danach beginnst du mit A.
+
 ## A · ⚙️ Einstellungen (Klickdummy Seite 6, Backlog 3.9)
 
 1. Zwei Teile, Unterkapitel aufklappbar: **„Einstellungen für [Name]“** (gilt nur für dieses Kind): Persönliche Einstellungen · Extras · Kalender-Erinnerung (freiwillig) · Sicherung & Daten (mit „noch nie gesichert“ bzw. Datum der letzten Sicherung im Titel) · Zugriff & Freigaben (nur mit Konto). **„Einstellungen für die Familie“** (gilt für alle Kinder und Geräte): Familie (nur mit Konto) · Meine Geräte (nur mit Konto, „Weiteres Gerät verbinden“). „Über Big Quest“ immer sichtbar (Inhalt aus Paket 2, Version aktuell).
@@ -58,6 +60,7 @@ Gefunden bei Peters Test von 0.162.0-beta. Nur Inhalt und Funktion; die übrige 
 - Kalender-Erinnerung neu, BQ-1001 mit automatischem Wiederholen, Testkind-Auswahl: v2.
 - Trinkgeld (A15): vor Stufe 3.
 - Speicher statt GitHub (A4): Paket 6 bzw. vor Stufe 3.
+- Optische Nachbesserung von 0.162 und Umstellung auf zentrale Bausteine: Paket „Styleguide und Gestaltung“ (Fahrplan, Paket S). Neue Elemente in diesem Schritt baust du mit den vorhandenen Bausteinen der App; keine neuen Farben, Schatten oder Größen. Dateien unter `docs/styleguide/` bearbeitet Atlas 2.
 
 ## Abnahme
 
