@@ -259,3 +259,4 @@ Gleicher Punkt wie A17 in der Prüfliste Apple-Vorgaben; hier die Einzelheiten.
 
 - **Für den Styleguide (Paket S):** Der Sammelschalter „teils“ sieht in der App aus wie „aus“ (grau, Knopf links); nur die Beschriftung unterscheidet. Im Styleguide hat „teils“ eine eigene Farbe – beim Umstellen übernehmen.
 - **Für die Textdurchsicht (Paket 5):** Die Ansicht der Lehrkraft zeigt Texte für Eltern („Idee für zu Hause“, „Ihr letzter Besuch“); prüfen, was die Lehrkraft stattdessen sehen soll. „Freigabe bis 15.12“ ohne Schlusspunkt beim Datum.
+- **Sicherung aus der heutigen App gegen den neuen Stand testen (Peter 02.12.):** Peter hat auf dem iPad Sicherungsdateien aus der heutigen App erzeugt (nur Testdaten). Atlas 1 prüft damit das Zurückspielen in 0.163 bzw. im umgestalteten Stand (Vorschau, Erreichtes bleibt, Erstbonus nicht erneut, einmal rückgängig); Dateien nicht ins Repo. Spätestens vor der Freigabe des umgestalteten Stands für die Kinder.
