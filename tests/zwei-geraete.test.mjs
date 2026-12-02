@@ -163,7 +163,7 @@ test('E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern
 /* ---------- Freigaben in der App (Peters Laptop): erteilen und beenden mit dem Formular des Elternbereichs ---------- */
 function freigeben(B, wer, tage = 10) {
   B.S.lauf(() => {
-    B.S.holen('state').pview = 'settings'; B.S.holen('renderSheets')();
+    B.S.holen('navigateParent')('#eltern/einstellungen/freigaben');
     B.S.$('#pGrantWho').value = wer; B.S.$('#pGrantDays').value = String(tage);
     B.S.$('#pGrantForm').dispatchEvent({ type: 'submit', preventDefault() {} });
   });
@@ -173,7 +173,7 @@ function freigeben(B, wer, tage = 10) {
 }
 function beenden(B, g) {
   B.S.lauf(() => {
-    B.S.holen('state').pview = 'settings'; B.S.holen('renderSheets')();
+    B.S.holen('navigateParent')('#eltern/einstellungen/freigaben');
     const k = B.S.$('#aboutBody').querySelectorAll('[data-grantrevoke]').find((x) => x.dataset.grantrevoke === g.id);
     assert.ok(k, 'Knopf "Beenden" fuer ' + g.id); k.click();
   });

@@ -205,7 +205,7 @@ test('Messwert: 5 000 Ereignisse - ein neues Ereignis fortschreiben dauert Milli
 test('Reinheit: kein Netz, kein Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen mit le/LE', () => {
   const src = fs.readFileSync(new URL('../../src/module/lesen.mjs', import.meta.url), 'utf8');
   for (const w of ['fetch(', 'XMLHttpRequest', 'localStorage', 'indexedDB', 'Math.random', 'Date.now', 'new Date()', 'setTimeout', 'document.', 'window.']) assert.equal(src.includes(w), false, w);
-  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./ableitung.mjs', './ereignisse.mjs']);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./sicherung.mjs', './ableitung.mjs', './ereignisse.mjs']);
   for (const m of src.matchAll(/^(?:export\s+)?(?:async\s+)?(?:function\s+([\w$]+)|(?:const|let|class)\s+([\w$]+))/gm)) {
     const name = m[1] || m[2];
     assert.ok(m[0].startsWith('export') || /^(le|LE)/.test(name), name);

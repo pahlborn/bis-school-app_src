@@ -29,6 +29,7 @@
     { "key": "unlocked", "bereich": "kind", "abgleich": "letzte-gilt", "sicherung": true, "autor": "eltern" },
     { "key": "locked", "bereich": "kind", "abgleich": "letzte-gilt", "sicherung": true, "autor": "eltern" },
     { "key": "topicRequests", "bereich": "kind", "abgleich": "letzte-gilt", "sicherung": true, "hinweis": "Kind meldet ein Schulthema; nur Eltern loesen die Meldung auf, ohne Freigaberecht fuer das Kind." },
+    { "key": "extras", "bereich": "kind", "abgleich": "letzte-gilt", "sicherung": true, "autor": "eltern" },
     { "key": "storyCap", "bereich": "kind", "abgleich": "letzte-gilt", "sicherung": true, "autor": "eltern" },
     { "key": "greetDay", "bereich": "kind", "abgleich": "letzte-gilt", "sicherung": true },
     { "key": "mysteryDone", "bereich": "kind", "abgleich": "letzte-gilt", "sicherung": true },

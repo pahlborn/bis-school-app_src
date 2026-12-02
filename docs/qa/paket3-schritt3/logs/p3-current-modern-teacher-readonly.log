@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: EV6.2 teacher: a granted teacher on the same browser sees the evaluation read-only without remap or form
+not ok 1 - EV6.2 teacher: a granted teacher on the same browser sees the evaluation read-only without remap or form
+  ---
+  duration_ms: 34230.713221
+  type: 'test'
+  location: '/workspace/work/bq-paket3-schritt3-20261202/tests/evaluation-eltern-browser.test.mjs:1335:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#kKindAnlegen')[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    evaluationFamily (/workspace/work/bq-paket3-schritt3-20261202/tests/evaluation-eltern-browser.test.mjs:166:41)
+    async TestContext.<anonymous> (/workspace/work/bq-paket3-schritt3-20261202/tests/evaluation-eltern-browser.test.mjs:1336:18)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35093.324158

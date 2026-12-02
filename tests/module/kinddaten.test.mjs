@@ -149,7 +149,7 @@ jedeWelt('Export: jede Speicherstelle aus 7.2 kommt vor, mit Wert oder Grund; JS
   }
   // die Werte des Kindes (aus allen Bereichen) sind da
   const w = d.daten;
-  assert.deepEqual([w.name, w.lastName, w.birthday, w.emoji, w.kidLang, w.muted], ['Kathie', 'Beispiel', '2017-05-14', '🦊', 'en', true]);
+  assert.deepEqual([w.name, w.lastName, w.birthday, w.emoji, w.kidLang, w.muted], ['Kathie', 'Beispiel', '05-14', '🦊', 'en', true]);
   assert.ok(w.attempts.length === 3 && w.total >= 3 && w.badges['first-steps'] && w.rankSeen === 'Investigator' && w.sheetNo === 1, 'Lernstand');
   assert.ok(w.best_ && Object.keys(w.best_).length && w.chk_ && w.advent && w.ev && w.due && w.tried, 'Praefix-Stellen und abgeleitete Werte');
   assert.deepEqual([w.focusMode, w.focusManual, w.unlocked, w.storyCap, w.greetDay, w.mysteryDone, w.bdayParty, w.storyRead, w.jokeSeen], ['manual', ['numbers'], ['space'], 2, HEUTE, HEUTE, HEUTE, ['s1'], ['j1']]);

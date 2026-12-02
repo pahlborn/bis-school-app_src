@@ -4,12 +4,12 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 
 | Nr. | gefunden | Version | Fehler | Stand |
 | --- | --- | --- | --- | --- |
-| F-001 | Peter, 28.11.2026 | 0.152.9-beta | Daumen 👍/👎 bei Witz, Pisolala, Word of the Day: keine sichtbare Rückmeldung, lässt sich mehrfach drücken | freigegeben (Peter 29.11.) |
-| F-002 | Peter, 28.11.2026 | 0.152.9-beta | „Kind anlegen“ zeigt nur einen QR-Code, keinen Link – auf demselben Gerät wie dem der Eltern nicht nutzbar | Lösung B, freigegeben (Peter 29.11.) |
-| F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | freigegeben (Peter 29.11.) |
+| F-001 | Peter, 28.11.2026 | 0.152.9-beta | Daumen 👍/👎 bei Witz, Pisolala, Word of the Day: keine sichtbare Rückmeldung, lässt sich mehrfach drücken | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
+| F-002 | Peter, 28.11.2026 | 0.152.9-beta | „Kind anlegen“ zeigt nur einen QR-Code, keinen Link – auf demselben Gerät wie dem der Eltern nicht nutzbar | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
+| F-003 | Abgleich, 28.11.2026 | 0.152.9-beta | Elterntexte mit Pronomen für Kind, Lehrkraft und zweiten Elternteil („her“, „she“, „er“) statt neutraler Formulierung | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | erledigt durch Entscheidung: Knopf entfällt (Peter 29.11.), Umsetzung in Paket 3 |
-| F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | freigegeben (Peter 29.11.) |
-| F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | Weg B entschieden (Peter 29.11.): mit 0.16x, auf 0.152 nichts ändern |
+| F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
+| F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -65,3 +65,9 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
   - C: so lassen.
 - **Grenzen:** keine Änderung an Sicherungsdateien; bestehende Tests bleiben grün.
 - **Entscheidung (Peter, 29.11.):** Weg B. „Wenn wir es in der Beta nicht umsetzen und testen, kommt es nie in die Prod-Version.“ Zurückspielen wird für den Testbau (Ereignisse) nachgerüstet, auf `main` mit 0.16x, zusammen mit Paket 3 Schritt 3 (⚙️ Einstellungen, Dialog „Sicherung und Zurückspielen“). Auf dem Pflegezweig 0.152 ändert sich nichts. Dabei prüfen: Sicherungsdateien, die Tester heute anlegen, lassen sich später zurückspielen.
+
+## Umsetzung Paket 3, Schritt 3 · 0.163.0-beta
+
+F-001: bestehende Speicherung und Witz-Ausblendung erhalten; gewählter Daumen mit vorhandener Primärdarstellung, vier Sekunden „Thanks!“, zweiter gleicher Druck ohne weiteres Ereignis. F-002: echte Elternabmeldung mit Entfernung der offenen Elternschlüssel; erste Anmeldung des neuen Kindes auf demselben Gerät, Geschwisterkonto weiter in „Who’s here?“. F-003: kindneutrale Hilfen und Einladungen; Benutzername / User name. F-005: erzeugte ICS-Datei verwendet die laufende Adresse ohne Einladungsfragment. F-006: geprüfte alte bq-sicherung-1-Dateien schreiben im Testbau echte, signierbare Restore-Ereignisse; ein Undo, höhere Abzeichenstände und Bonusbelege bleiben.
+
+Die Bereinigung historischer signierter Geburtsjahre ist ausdrücklich noch offen für Paket 6 / A4 (Peter, 02.12.2026), siehe [Umsetzungsbeleg](qa/paket3-schritt3/README.md). Neue Ansichten, Exporte, Sicherungen und Schnappschüsse enthalten nur Tag und Monat. Die Zustellung an frische entfernte moderne Empfänger bleibt eine bestehende Produktgrenze; Peters enge Verschiebung der Rollenprüfung (spätestens vor Stufe 2b) löst die bestehende entfernte Produktgrenze nicht. Paket 3 ist damit nicht insgesamt als fertiggestellt behauptet.

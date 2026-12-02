@@ -1,3 +1,4 @@
+import {birthdayPublicEvent} from './sicherung.mjs';
 // Module kinddaten - export and deletion of a child's data, deletion of a parent's account (preparation of stage 4,
 // task "Export und Loeschen"; EP12: US12.1, US12.2, E8; concept 7.2, 13). Test build only (module.json: bau "test",
 // after geraete). No screen, no timer, no clock, no network of its own: device storage, storage access, opened account
@@ -53,7 +54,7 @@ export const KINDDATEN_STELLEN = Object.freeze([
   ['attempts', 'kind'], ['ev', 'kind'], ['due', 'kind'], ['best_', 'kind', 1], ['total', 'kind'], ['badges', 'kind'], ['tried', 'kind'],
   ['treeLedger','kind'], ['treeStage', 'kind'], ['rankSeen', 'kind'], ['rankPolicy', 'kind'], ['name', 'kind'], ['lastName', 'kind'], ['birthday', 'kind'], ['mySchool', 'kind'], ['emoji', 'kind'],
   ['bdayParty', 'kind'], ['sheets', 'kind'], ['sheetNo', 'kind'], ['focusMode', 'kind'], ['focusManual', 'kind'], ['unlocked', 'kind'], ['locked','kind'], ['topicRequests','kind'],
-  ['storyCap', 'kind'], ['greetDay', 'kind'], ['mysteryDone', 'kind'], ['storyRead', 'kind'], ['jokeSeen', 'kind'], ['starLedger','kind'], ['contentFeedback','kind'], ['jokeRejected','kind'], ['chk_', 'kind', 1],
+  ['extras','kind'], ['storyCap','kind'], ['greetDay', 'kind'], ['mysteryDone', 'kind'], ['storyRead', 'kind'], ['jokeSeen', 'kind'], ['starLedger','kind'], ['contentFeedback','kind'], ['jokeRejected','kind'], ['chk_', 'kind', 1],
   ['advent', 'kind', 1], ['kidLang', 'kind'], ['muted', 'kind'], ['events', 'kind'],
   ['gaps', 'schule'],
   ['grants', 'eltern'], ['grantlog', 'eltern'], ['lastBackup', 'eltern'],
@@ -208,7 +209,7 @@ export async function kindDatenExport({ ablage, konto, kind, now, heute, sprache
   const st = derive(log, { now });
   const ga = grantsAblauf(st, heute);
   st.grants = ga.grants; st.grantlog = ga.grantlog;
-  const { daten, stellen } = kdtStellen(st, log, T);
+  const { daten, stellen } = kdtStellen(st, log.map(birthdayPublicEvent), T);
   const schulbewertungen = log.filter((e) => e.type === 'school_import' && kdtObj(e.payload)).map((e) => ({ asOf: e.payload.asOf, source: e.payload.source || null, data: kdtKlon(e.payload.data), eingetragen: e.at }));
   const namen = {};                                                    // login names the family knows
   for (const [pid, p] of kdtFamilie(ablage, v.familie, now)) if (typeof p.name === 'string') namen[pid] = p.name;
@@ -228,7 +229,7 @@ export async function kindDatenExport({ ablage, konto, kind, now, heute, sprache
     von: { kennung: konto.kennung, anmeldename: konto.anmeldename || null },
     kind: { kennung: kind, anmeldename: k.name || null },
     daten, uebungstage: st._days.slice(), schulbewertungen, geraete, zugriff, speicherstellen: stellen,
-    hinweise: T.hinweisText.slice(),
+    hinweise: T.hinweisText.concat(sprache==='en'?'Birth years are omitted from this export, including historical event copies. Stored signed history is unchanged.':'Geburtsjahre sind in diesem Export ausgelassen, auch in Kopien historischer Einträge. Gespeicherte signierte Einträge bleiben unverändert.'),
   };
   // ---- readable page ----
   const d = daten, anzeige = [d.name, d.lastName].filter((x) => typeof x === 'string' && x).join(' ') || k.name || kind;
@@ -242,7 +243,7 @@ export async function kindDatenExport({ ablage, konto, kind, now, heute, sprache
     [kdtEsc(T.tage), kdtWert(st._days.length, T)], [kdtEsc(T.antworten), kdtWert(antworten, T)],
   ].concat(zeilen(['best_', 'badges', 'tried', 'treeStage', 'rankSeen', 'ev', 'due', 'attempts']))));
   abschnitt(T.blaetter, kdtTabelle([T.feld, T.wert], zeilen(['sheetNo', 'sheets'])));
-  abschnitt(T.einstellungen, kdtTabelle([T.feld, T.wert], zeilen(['focusMode', 'focusManual', 'unlocked', 'storyCap', 'greetDay', 'mysteryDone', 'chk_', 'advent', 'storyRead', 'jokeSeen'])));
+  abschnitt(T.einstellungen, kdtTabelle([T.feld, T.wert], zeilen(['focusMode', 'focusManual', 'unlocked', 'extras', 'storyCap', 'greetDay', 'mysteryDone', 'chk_', 'advent', 'storyRead', 'jokeSeen'])));
   abschnitt(T.schule, schulbewertungen.length ? kdtTabelle([T.asOf, T.quelle, T.wert], schulbewertungen.map((s) => [kdtEsc(s.asOf), kdtWert(s.source, T), kdtWert(s.data, T)])) : '<p>' + kdtEsc(T.gruende.leer) + '</p>');
   abschnitt(T.luecken, kdtWert(d.gaps, T));
   const gs = Array.isArray(d.grants) ? d.grants : [];
@@ -253,7 +254,7 @@ export async function kindDatenExport({ ablage, konto, kind, now, heute, sprache
   abschnitt(T.zugriff, kdtTabelle([T.bereich, T.person, T.rolle], zugriff.flatMap((z) => z.mitglieder.map((m) => [kdtEsc(z.bereich), kdtWert(m.name || m.person, T), kdtEsc(m.rolle)]))));
   abschnitt(T.stellen, kdtTabelle([T.feld, T.bereich, T.imExport, T.grund], Object.entries(stellen).map(([key, s]) => ['<code>' + kdtEsc(key) + '</code>', kdtEsc(s.bereich), kdtEsc(s.imExport ? T.ja : T.nein), kdtWert(s.grund, T)])));
   abschnitt(T.hinweise, '<ul>' + T.hinweisText.map((t) => '<li>' + kdtEsc(t) + '</li>').join('') + '</ul>');
-  abschnitt(T.ereignisse + ' (' + log.length + ')', kdtTabelle([T.zeit, T.was, T.wert], log.map((e) => [kdtEsc(e.at), kdtEsc(e.type), kdtWert(e.payload, T)])));
+  abschnitt(T.ereignisse + ' (' + log.length + ')', kdtTabelle([T.zeit, T.was, T.wert], log.map(birthdayPublicEvent).map((e) => [kdtEsc(e.at), kdtEsc(e.type), kdtWert(e.payload, T)])));
   // (the title tag is put together: the build of the test instance changes the app's own title and expects it once)
   const html = '<!DOCTYPE html><html lang="' + (T === KDT_TEXT.en ? 'en' : 'de') + '"><head><meta charset="utf-8"><' + 'title>' + kdtEsc(T.titel + ' ' + anzeige) + '</' + 'title>' +
     '<style>body{font-family:system-ui,sans-serif;margin:2em;max-width:60em}table{border-collapse:collapse;margin:.5em 0}th,td{border:1px solid #ccc;padding:.25em .5em;text-align:left;vertical-align:top}pre{margin:0;white-space:pre-wrap;font-size:.85em}</style></head><body>' +

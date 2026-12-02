@@ -1,3 +1,4 @@
+import {birthdayOnly} from './sicherung.mjs';
 // Module lesen - the test build reads the synced values from events (S12, task 3b-2a; EP7 / US7.2).
 // Test build only (module.json: bau "test"). No screen, no network: storage access, clock and the old stored values are
 // passed in, so it runs in Node.
@@ -24,7 +25,7 @@ import { effectiveTime } from './ereignisse.mjs';
    abgeleitet or letzte-gilt; tests/module/lesen.test.mjs compares both lists). Not here: treeStage (a device note:
    "the tree grew" is shown once per device - the tree itself follows the practice days), events. */
 export const LESEN_KIND = Object.freeze(['attempts', 'ev', 'due', 'total', 'badges', 'tried', 'rankSeen', 'rankPolicy', 'name', 'lastName', 'birthday', 'mySchool', 'emoji',
-  'bdayParty', 'sheets', 'sheetNo', 'focusMode', 'focusManual', 'unlocked', 'locked', 'topicRequests', 'storyCap', 'greetDay', 'mysteryDone', 'storyRead',
+  'bdayParty', 'sheets', 'sheetNo', 'focusMode', 'focusManual', 'unlocked', 'locked', 'topicRequests', 'extras', 'storyCap', 'greetDay', 'mysteryDone', 'storyRead',
   'treeLedger', 'starLedger', 'jokeSeen', 'contentFeedback', 'jokeRejected', 'kidLang', 'gaps', 'grants', 'grantlog', 'lastBackup']);
 export const LESEN_KIND_PRAEFIX = Object.freeze(['best_', 'chk_', 'advent']);
 /* a person's own values (area person:<id>); muted of a child is in the child's log (profile_set) */
@@ -47,6 +48,7 @@ export function lesenArt(key) {
 export function altStand(werte) {
   const st = {};
   for (const [k, v] of Object.entries(werte || {})) if (lesenArt(k) === 'kind' && v !== undefined && v !== null) st[k] = v;
+  if(st.birthday)st.birthday=birthdayOnly(st.birthday);
   if (!Object.keys(st).length) return null;
   const days = new Set();
   for (const l of Object.values(st.ev && typeof st.ev === 'object' ? st.ev : {})) for (const r of leList(l)) if (Array.isArray(r)) days.add(r[0]);

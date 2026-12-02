@@ -1,0 +1,135 @@
+{
+  "createdAt": "2026-12-02T14:13:15.238Z",
+  "build": "appLesen(test) + actual appZusammensetzen (version/release/accounts/school/fonts), before synthetic transport config/hooks",
+  "sourceIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
+  "assembledAppSHA256": "87491b612fd24e6f67673c9c2cdecdf711dea00e3a2e54341b678bcacbd83e11",
+  "readBackVersion": {
+    "n": 317,
+    "major": 0,
+    "minor": 163,
+    "patch": 0,
+    "kanal": "beta",
+    "hash": "01a998e",
+    "date": "02.12.2026 15:13",
+    "draft": true
+  },
+  "priorFontOnlyPhotos": "Same index.html hash, modules and verified fonts; those omit build metadata and are not version evidence.",
+  "transport": "local encrypted mock; synthetic accounts only",
+  "realDevices": "NOT_RUN",
+  "screens": [
+    {
+      "page": "quest-choices",
+      "mock": "Einstellungen7",
+      "file": "quest-choices-1280.png",
+      "width": 1280,
+      "height": 900,
+      "hoverNone": true,
+      "scrollY": 2283,
+      "document": 3874,
+      "body": 3874,
+      "appBottom": 3874.390625,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "school-form",
+      "mock": "DialogProfil",
+      "file": "school-form-1280.png",
+      "width": 1280,
+      "height": 900,
+      "hoverNone": true,
+      "scrollY": 62,
+      "document": 962,
+      "body": 962,
+      "appBottom": 962.140625,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "about-version",
+      "mock": "Zahnrad",
+      "file": "about-version-1280.png",
+      "width": 1280,
+      "height": 900,
+      "hoverNone": true,
+      "scrollY": 1216,
+      "document": 2116,
+      "body": 2116,
+      "appBottom": 2115.546875,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "quest-choices",
+      "mock": "Einstellungen7",
+      "file": "quest-choices-390.png",
+      "width": 390,
+      "height": 844,
+      "hoverNone": true,
+      "scrollY": 2774,
+      "document": 4987,
+      "body": 4987,
+      "appBottom": 4987.25,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "school-form",
+      "mock": "DialogProfil",
+      "file": "school-form-390.png",
+      "width": 390,
+      "height": 844,
+      "hoverNone": true,
+      "scrollY": 293,
+      "document": 1137,
+      "body": 1137,
+      "appBottom": 1137.328125,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "about-version",
+      "mock": "Zahnrad",
+      "file": "about-version-390.png",
+      "width": 390,
+      "height": 844,
+      "hoverNone": true,
+      "scrollY": 2150,
+      "document": 2994,
+      "body": 2994,
+      "appBottom": 2993.953125,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    }
+  ]
+}

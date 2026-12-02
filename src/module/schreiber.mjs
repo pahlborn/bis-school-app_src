@@ -19,7 +19,7 @@
 //
 // Names: helpers start with "sw"/"SW_" because all modules and index.html share one scope in the app.
 
-import { newEvent, checkEvent } from './ereignisse.mjs';
+import { newEvent, checkEvent, effectiveTime } from './ereignisse.mjs';
 import { roleMayWrite } from './annahme.mjs';
 import {RANK_POLICY,RANK_MIGRATION,rankIdx} from './titel.mjs';
 
@@ -47,7 +47,8 @@ export function evSchreiber({ read, write, device, who, now, rand = swRandom, ti
     const list = swList(read());
     let last = -Infinity;
     for (const x of list) if (x && x.device === device) { const t = Date.parse(x.at); if (t > last) last = t; }
-    const t = Math.max(Math.floor(now()), last + 1);
+    let t = Math.max(Math.floor(now()), last + 1);
+    if(type==='profile_set'&&payload?.field==='birthday')for(const e of list)if(e.type==='profile_set'&&e.payload?.field==='birthday'&&checkEvent(e).length===0)t=Math.max(t,effectiveTime(e.at,now())+1);
     if (typeof w.person !== 'string' || typeof w.role !== 'string') return refuse(type, 'wer-unbekannt');
     // EP03 only: a migration written after an already observed cutover is
     // causally later even when this device's clock sorts it before that cutover.

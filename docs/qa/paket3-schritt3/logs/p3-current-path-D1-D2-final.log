@@ -1,0 +1,38 @@
+TAP version 13
+# Subtest: EV6.2 teacher: a granted teacher on the same browser sees the evaluation read-only without remap or form
+not ok 1 - EV6.2 teacher: a granted teacher on the same browser sees the evaluation read-only without remap or form
+  ---
+  duration_ms: 11716.012317
+  type: 'test'
+  location: '/workspace/work/bq-paket3-schritt3-20261202/tests/evaluation-eltern-browser.test.mjs:1332:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    teacher practice settings stay read-only
+
+    28 !== 0
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 28
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/bq-paket3-schritt3-20261202/tests/evaluation-eltern-browser.test.mjs:1379:268)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Freigabe mit echten Klicks: Einwilligungstext, vorhandene lokale Empfänger, Ersetzen, Widerruf, Protokoll (K9)
+ok 2 - Freigabe mit echten Klicks: Einwilligungstext, vorhandene lokale Empfänger, Ersetzen, Widerruf, Protokoll (K9)
+  ---
+  duration_ms: 7406.770046
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12353.91826

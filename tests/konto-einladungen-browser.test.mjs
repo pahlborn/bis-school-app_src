@@ -222,7 +222,7 @@ test('Browser: Admin laedt einen Elternteil ein, zeigt Link/QR, speichert die Ei
   await A.page.waitForSelector('#kAdminForm');
   await A.page.locator('#kAdminLogin').fill('mira.sonnental');
   await A.page.locator('#kAdminGo').click();
-  await A.page.waitForFunction(() => /Anmeldename ist schon vergeben|login name is taken/i.test(document.querySelector('#kMsg')?.textContent || ''), null, { timeout: 30000 });
+  await A.page.waitForFunction(() => /Benutzername ist schon vergeben|user name is taken/i.test(document.querySelector('#kMsg')?.textContent || ''), null, { timeout: 30000 });
 
   assert.deepEqual(A.fehler, []);
   assert.deepEqual(P.fehler, []);

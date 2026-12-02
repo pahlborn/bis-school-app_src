@@ -9,14 +9,43 @@ export const MARKE = '/*BQ_RELEASES*/null';
 
 export const RELEASE_NOTES = {
   current: {
+    "epics": [],
+    "stories": [
+        {
+            "en": "Settings are grouped by child and family. Five optional extras can be turned off. Families can start a new child’s first login on this device after logging the parent out; an existing sibling remains available.",
+            "de": "Die Einstellungen sind nach Kind und Familie gegliedert. Fünf Extras lassen sich ausschalten. Familien können die erste Anmeldung eines neuen Kindes auf diesem Gerät öffnen; das Elternteil wird abgemeldet, ein Geschwisterkind bleibt verfügbar."
+        },
+        {
+            "en": "Birthdays use only day and month. Parents can clear individual profile fields, including the emoji. On parent entry, a current historical birthday with a year gets a new yearless entry. Historical signed records remain unchanged until the storage migration.",
+            "de": "Geburtstage verwenden nur Tag und Monat. Eltern können Profilfelder einzeln leeren, auch das Emoji. Beim Öffnen des Elternbereichs erhält ein aktueller alter Geburtstag mit Jahr einen neuen Eintrag ohne Jahr. Historische signierte Einträge bleiben bis zum Speicherwechsel unverändert."
+        },
+        {
+            "en": "Backups restore in the event build and can be undone once. Earned titles, stars, badge maxima and knowledge-tree growth stay; discovery bonuses are not awarded twice. BQ-5001, BQ-5002 and BQ-5003 explain unsuitable backup files.",
+            "de": "Sicherungen lassen sich im Ereignisbau zurückspielen und einmal rückgängig machen. Erreichte Titel, Sterne, höhere Abzeichenstände und der Wissensbaum bleiben; ein Erstbonus wird nicht erneut vergeben. BQ-5001, BQ-5002 und BQ-5003 erklären unpassende Sicherungsdateien."
+        }
+    ],
+    "bugfixes": [
+        {
+            "en": "Selected content thumbs are highlighted and briefly say Thanks! Repeated taps do not write another vote. Calendar files point to the running Big Quest address. Invitations use neutral wording and User name.",
+            "de": "Gewählte Inhaltsdaumen sind hervorgehoben und zeigen kurz Thanks! Wiederholtes Tippen schreibt keinen weiteren Daumen. Kalenderdateien verweisen auf die laufende Big-Quest-Adresse. Einladungen verwenden neutrale Texte und Benutzername."
+        },
+        {
+            "en": "Quest access uses toggles and available-quest counts. Subject names match the child’s app, and the grown-ups area starts with its own header. Teacher views show read-only access and its end date; role verification remains open as a separate security task. Fresh remote modern-account discovery and delivery remain an existing product limitation.",
+            "de": "Quest-Freigaben verwenden Schalter und die Anzahl freier Quests. Fachnamen entsprechen dem Kinderbereich; der Elternbereich beginnt mit seiner eigenen Kopfzeile. Die Lehrkraft-Ansicht zeigt den Lesezugriff mit Enddatum; die Rollenprüfung bleibt als eigener Sicherheitsauftrag offen. Das Finden neuer entfernter moderner Konten und die Zustellung bleiben eine bestehende Produktgrenze."
+        }
+    ]
+},
+  history: [{
+    version: 'V 0.162.1 (Betaversion)',
+
     epics: [],
     stories: [{
       en: 'Each available Advent door now reveals one illustrated episode of The Nutcracker and the Mouse King after either answer. Read it again directly in the child’s reading language. All 24 supplied illustrations are included for offline reading.',
       de: 'Jedes verfügbare Adventstürchen zeigt nach jeder Antwort eine bebilderte Folge von Nussknacker und Mausekönig. Beim erneuten Öffnen lässt sie sich direkt in der Lesesprache des Kindes lesen. Alle 24 mitgelieferten Bilder sind auch offline enthalten.'
     }],
     bugfixes: []
-  },
-  history: [{
+  }, {
+
     version: 'V 0.162 (Betaversion)',
     epics: [],
     stories: [{

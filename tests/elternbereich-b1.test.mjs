@@ -63,9 +63,9 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   for (const id of ['settings', 'backup', 'grants', 'accounts', 'aboutapp']) assert.ok(!uebersicht.includes(id), 'not on the overview: ' + id);
   assert.deepEqual(uebersicht, ['concept', 'support']);
   await einstellungen(p.page);
-  assert.deepEqual(await abschnitte(p.page), ['settings', 'backup', 'grants', 'aboutapp'], 'parent');
-  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), '👧 Für mia', 'names the child');
-  assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary .psection-title')).trim(), '💾 Sicherung & Daten');
+  assert.deepEqual(await abschnitte(p.page), ['settings','extras','reminder', 'backup', 'grants', 'aboutapp'], 'parent');
+  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), 'Persönliche Einstellungen', 'personal section');
+  assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary .psection-title')).trim(), '💾 Sicherung & Daten · noch nie gesichert');
   assert.equal(await p.page.locator('.psubject').count(), 0, 'no overview inside ⚙');
   await p.page.locator('details.psec[data-psec="aboutapp"] > summary').click();
   assert.ok(await p.page.locator('#versionInfo').isVisible(), 'version in ⚙ → Über die App');
@@ -73,11 +73,11 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   // English
   await p.page.locator('.phdr [data-plang="en"]').click();
   assert.ok(await p.page.locator('#pSetBack').count(), 'stays in ⚙ when switching language');
-  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), '👧 For mia');
+  assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), 'Personal settings');
   assert.match(await p.page.textContent('#pSetBack'), /← Back/);
   await p.page.locator('.phdr [data-plang="de"]').click();
   // log out at the end of ⚙: like the header button
-  await p.page.locator('#parentClose2').click();
+  assert.equal(await p.page.locator('#parentClose2').count(),0);await p.page.locator('#parentClose').click();
   await p.page.waitForSelector('#home:not([hidden])');
   assert.equal(await p.page.evaluate(() => localStorage.getItem('bq2_adultSession')), null, 'grown-up logged out');
   assert.ok(!/einstellungen/.test(await p.page.evaluate(() => location.hash.split('?')[0])), 'no route left behind');
@@ -85,8 +85,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   // teacher without a grant: only "about the app"
   const l = await oeffnen(browser, server);
   await kindDann(l.page, 'frau');
-  await einstellungen(l.page);
-  assert.deepEqual(await abschnitte(l.page), ['aboutapp'], 'teacher');
+  assert.equal(await l.page.locator('#pSettings').count(),0);await l.page.evaluate(()=>location.hash='#eltern/einstellungen');assert.equal(await l.page.locator('[data-psec="settings"]').count(),0,'teacher has no settings');
   // admin (not a parent, no grant): administration on the overview, settings only for the shown child and "about the app"
   const a = await oeffnen(browser, server);
   await kindDann(a.page, 'chef');
@@ -94,7 +93,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   await a.page.locator('details.psec[data-psec="administration"] > summary').click();
   assert.deepEqual(await a.page.locator('details.psec[data-psec="administration"] details[data-admin] > summary').allInnerTexts(), ['Kontenübersicht', 'Versions- und Releaseinformationen']);
   await einstellungen(a.page);
-  assert.deepEqual(await abschnitte(a.page), ['settings', 'aboutapp'], 'admin: the test child shown (B5) has its settings');
+  assert.deepEqual(await abschnitte(a.page), ['settings','extras','reminder', 'aboutapp'], 'admin: the test child shown (B5) has its settings');
   assert.deepEqual([...p.fehler, ...l.fehler, ...a.fehler], []);
   await p.ctx.close(); await l.ctx.close(); await a.ctx.close();
 });

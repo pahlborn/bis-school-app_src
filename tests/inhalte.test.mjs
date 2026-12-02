@@ -28,7 +28,7 @@ for(const bauart of['live','test'])test(`${bauart}: daily word has no learning c
   const before=await learning(page),word=await page.evaluate(()=>window.__contentTest.word());
   assert.equal(await page.locator('#totalStars').textContent(),'0');assert.equal(await page.locator('#pDailyExplain:visible').count(),0);
   await page.locator('[data-open-word]').tap();assert.deepEqual(await page.locator('[data-word-option]').allTextContents(),word.options);
-  await page.locator(`[data-word-option="${word.answer}"]`).tap();assert.ok((await page.locator('#dailyWord').innerText()).includes(word.example));await page.locator('#dailyWord [data-content-vote="up"]').tap();
+  await page.locator(`[data-word-option="${word.answer}"]`).tap();assert.ok((await page.locator('#dailyWord').innerText()).includes(word.example));await page.locator('#dailyWord [data-content-vote="up"]').tap();assert.match(await page.locator('#dailyWord [role="status"]').innerText(),/Thanks!/);assert.ok((await page.locator('#dailyWord [data-content-vote="up"]').getAttribute('class')).includes('primary'));const feedbackBefore=JSON.stringify(await page.evaluate(()=>window.__contentTest.events()));await page.locator('#dailyWord [data-content-vote="up"]').tap();assert.equal(JSON.stringify(await page.evaluate(()=>window.__contentTest.events())),feedbackBefore,'repeated same thumb writes no event');
   assert.deepEqual(await learning(page),before,'word exploration and its vote produce no stars, attempts or knowledge');
   await page.evaluate(()=>window.__contentTest.start('numbers'));
   for(let i=0;i<8;i++){const s=await zustand(page);await frageBeantworten(page,s.round[s.idx]);await klick(page,'#nextBtn');}

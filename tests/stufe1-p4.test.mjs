@@ -19,7 +19,7 @@ let browser, server;
 before(async () => {
   browser = await browserStarten();
   const s = await schuleLesen();   // the school data of the real child, here for "mia"
-  server = await kontenServer(KONTEN, { schule: { version: 1, kinder: { mia: s.kinder.kathie } } });
+  server = await kontenServer(KONTEN, { anpassen:h=>h.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__restoreGuard={allowed:canBackup,stale:()=>{restoreCandidate={data:{total:'9999'},audio:[]};return applyRestore();}};})();</script>`), schule: { version: 1, kinder: { mia: s.kinder.kathie } } });
 });
 after(async () => { await browser?.close(); server?.close(); });
 
@@ -41,11 +41,13 @@ async function geraet() {
 const IN_EINSTELLUNGEN = ['settings', 'backup', 'grants', 'aboutapp'];
 async function kapitel(page, id) {
   // B1 / 2026.0011: settings, backup, grants and aboutapp are in ⚙; administration stays on the overview.
+  if(!await page.locator(`details.psec[data-psec="${id}"]`).count()&&await page.locator('[data-settings-back]').count()){await page.locator('[data-settings-back]').click();}
   const inSet = !!(await page.$('#pSetBack'));
   if (IN_EINSTELLUNGEN.includes(id) && !inSet) { await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack'); }
   if (!IN_EINSTELLUNGEN.includes(id) && inSet) { await page.locator('#pSetBack').click(); await page.waitForSelector('#pSetBack', { state: 'detached' }); }
   const d = page.locator(`details.psec[data-psec="${id}"]`);
   if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click();
+  const focus=page.locator(`[data-focus-setting="${id}"]`).first();if(await focus.count()){await focus.click();await page.waitForSelector(`[data-focused-setting="${id}"]`);}
 }
 async function erwachsen(page, wer) {
   if (await page.locator('#parentClose').count()) { await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden]), #login:not([hidden])'); }
@@ -78,6 +80,7 @@ async function sicht(page) {
   await page.locator('#pPractice').click();r.schule=await n('[data-practice-link]');r.fokus=await n('#pManualFocus [data-focus-quest]:not([disabled])');await page.locator('#pOverview').click();
   if (r.uebersicht) { await page.locator('[data-psubj="maths"]').click(); const t = await page.textContent('#aboutBody'); r.schulzeile = await n('.passessment [data-pevaluation]'); if(r.schulzeile){await page.locator('.pquest').filter({has:page.locator('[data-pevaluation]')}).first().locator(':scope > summary').click();}if(r.schulzeile) assert.match(await page.locator('.passessment [data-pevaluation]').first().innerText(), /Evaluation \d/); r.profil = r.profil || PROFIL(t); await page.locator('#pBack').click(); }
   // ⚙ settings (B1): the child's settings (with the profile), backup and grants
+  if(!await page.locator('#pSettings').count()){assert.equal(await page.locator('[data-psec="settings"],[data-psec="backup"],[data-psec="grants"]').count(),0);return r;}
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
   r.profil = r.profil || PROFIL(await page.textContent('#aboutBody'));
   r.einstellungen = await n('details.psec[data-psec="settings"]'); r.sicherung = await n('details.psec[data-psec="backup"]');
@@ -115,21 +118,22 @@ test('Rechtematrix Stufe 1: jede Rolle sieht genau, was sie darf (K10, K1); mit 
   await ctx.close();
 });
 
-test('Freigabe mit echten Klicks: Einwilligungstext, nur Lehrkraft/Admin, Ersetzen, Widerruf, Protokoll (K9)', async () => {
+test('Freigabe mit echten Klicks: Einwilligungstext, vorhandene lokale Empfänger, Ersetzen, Widerruf, Protokoll (K9)', async () => {
   const { ctx, page, fehler } = await geraet();
   await erwachsen(page, 'papa');
   await kapitel(page, 'grants');
-  // not a teacher/admin, unknown name
+  assert.match(await page.locator('label[for="pGrantWho"]').innerText(),/Benutzername der Person, die Sie freigeben möchten/);assert.doesNotMatch(await page.locator('#pGrantForm').innerText(),/Nur Lehrkräfte/);
+  // Existing local account eligibility remains; independently verified role binding is deferred.
   for (const n of ['fremd', 'niemand']) {
     await page.locator('#pGrantWho').fill(n); await page.locator('#pGrantForm button[type="submit"]').click();
-    assert.match(await page.textContent('#pGrantMsg'), /keine Lehrkraft und keinen Admin/);
+    assert.match(await page.textContent('#pGrantMsg'), /auf diesem Gerät nicht für eine Freigabe verfügbar/);
   }
   await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantDays').fill('10');
-  assert.equal(await page.textContent('#pGrantConsent'), 'Sie geben frau für 10 Tage Einblick in: Lernstand. frau sieht dabei Vor- und Nachnamen und das Geburtsdatum Ihres Kindes (und Jahrgangsstufe, Klasse und Schule, falls eingetragen), aber nicht Emoji und Einstellungen. frau kann nichts ändern. Sie können das jederzeit beenden. Was frau bis dahin gesehen hat, kann man nicht ungesehen machen.');
+  assert.equal(await page.textContent('#pGrantConsent'), 'Sie geben frau für 10 Tage Einblick in: Lernstand. frau sieht dabei Vor- und Nachnamen und den Geburtstag (Tag und Monat) Ihres Kindes (und Jahrgangsstufe, Klasse und Schule, falls eingetragen), aber nicht Emoji und Einstellungen. frau kann nichts ändern. Sie können das jederzeit beenden. Was frau bis dahin gesehen hat, kann man nicht ungesehen machen.');
   await page.locator('.phdr [data-plang="en"]').click();
   await page.waitForFunction(() => /You give/.test(document.querySelector('#pGrantConsent')?.textContent || ''));
   await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantDays').fill('10');
-  assert.equal(await page.textContent('#pGrantConsent'), 'You give frau access for 10 days to: learning progress. frau will see your child’s first and last name and date of birth (and the grade, class and school, if entered), but not the emoji or settings. frau cannot change anything. You can end this at any time. What frau has seen until then cannot be unseen.');
+  assert.equal(await page.textContent('#pGrantConsent'), 'You give frau access for 10 days to: learning progress. frau will see your child’s first and last name and birthday (day and month) (and the grade, class and school, if entered), but not the emoji or settings. frau cannot change anything. You can end this at any time. What frau has seen until then cannot be unseen.');
   await page.locator('.phdr [data-plang="de"]').click();
   await page.waitForFunction(() => /Sie geben/.test(document.querySelector('#pGrantConsent')?.textContent || ''));
   await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantDays').fill('10');
@@ -138,7 +142,7 @@ test('Freigabe mit echten Klicks: Einwilligungstext, nur Lehrkraft/Admin, Ersetz
   assert.match(await page.textContent('.pgrants'), /frau · Lernstand · läuft bis/);
   // the consent text as given is kept in the log and in the event
   const erteilt = await page.evaluate((id) => JSON.parse(localStorage.getItem('bq2_' + id + '__grantlog') || '[]').find((e) => e.ev === 'erteilt'), ID('mia'));
-  assert.match(erteilt.text, /sieht dabei Vor- und Nachnamen und das Geburtsdatum Ihres Kindes \(und Jahrgangsstufe, Klasse und Schule, falls eingetragen\), aber nicht Emoji und Einstellungen/);
+  assert.match(erteilt.text, /sieht dabei Vor- und Nachnamen und den Geburtstag \(Tag und Monat\) Ihres Kindes \(und Jahrgangsstufe, Klasse und Schule, falls eingetragen\), aber nicht Emoji und Einstellungen/);
   // the teacher looks: read-only, without school ratings; the name, but no other profile details; logged as viewed (once a day)
   await erwachsen(page, 'frau');
   assert.equal((await page.textContent('#pKid')).trim(), '👧 Mia Sonnenschein (mia)', 'Peter, 03.11.: she must see whom she works with');
@@ -152,10 +156,10 @@ test('Freigabe mit echten Klicks: Einwilligungstext, nur Lehrkraft/Admin, Ersetz
   await page.setViewportSize({ width: 1280, height: 720 });
   // her guide says so (DE and EN)
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
-  assert.match(await page.locator('.phelp-view').innerText(), /Oben stehen Vor- und Nachname des Kindes, damit Sie wissen, mit wem Sie arbeiten; heißen zwei Kinder gleich, auch das Geburtsdatum\. Klasse und Schule stehen dabei, wenn die Familie sie eingetragen hat\. Emoji und Einstellungen sehen Sie nicht\./);
+  assert.match(await page.locator('.phelp-view').innerText(), /Oben stehen Vor- und Nachname des Kindes, damit Sie wissen, mit wem Sie arbeiten; heißen zwei Kinder gleich, auch das Geburtstag \(Tag und Monat\)\. Klasse und Schule stehen dabei, wenn die Familie sie eingetragen hat\. Emoji und Einstellungen sehen Sie nicht\./);
   await page.locator('.phdr [data-plang="en"]').click();
   await page.waitForFunction(() => /Help for teachers/.test(document.querySelector('.phelp-view')?.innerText || ''));
-  assert.match(await page.locator('.phelp-view').innerText(), /The child’s first and last name are shown at the top, so you know whom you are working with; if two children have the same name, the date of birth too\. The class and school are shown if the family entered them\. You do not see the emoji or settings\./);
+  assert.match(await page.locator('.phelp-view').innerText(), /The child’s first and last name are shown at the top, so you know whom you are working with; if two children have the same name, the birthday \(day and month\) too\. The class and school are shown if the family entered them\. You do not see the emoji or settings\./);
   await page.locator('.phdr [data-plang="de"]').click();
   await page.waitForFunction(() => /Hilfe für Lehrkräfte/.test(document.querySelector('.phelp-view')?.innerText || ''));
   await page.locator('#pHelpBack').click();
@@ -164,7 +168,7 @@ test('Freigabe mit echten Klicks: Einwilligungstext, nur Lehrkraft/Admin, Ersetz
   await erwachsen(page, 'papa');
   await kapitel(page, 'grants');
   await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantSchool').check();
-  assert.match(await page.textContent('#pGrantConsent'), /Lernstand und Schuldaten/);
+  assert.match(await page.textContent('#pGrantConsent'), /Lernstand und Evaluations/);
   await page.locator('#pGrantForm button[type="submit"]').click();
   await page.waitForFunction(() => document.querySelectorAll('.pgrants li').length === 2);
   assert.equal(await page.locator('[data-grantrevoke]').count(), 1, 'only one active grant per person');
@@ -194,11 +198,14 @@ test('Ablauf: nach dem Enddatum sieht die Lehrkraft nichts mehr, das Protokoll v
   await setzeFreigabe(page, freigabe('frau', ['learning'], { from: tag(), until: tag(1) }));
   await erwachsen(page, 'frau');
   assert.match(await page.textContent('#pKid'), /mia/);
+  const childBytes=()=>page.evaluate(id=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('bq2_'+id+'__')).sort().map(k=>[k,Storage.prototype.getItem.call(localStorage,k)])),ID('mia'));
+  assert.equal(await page.evaluate(()=>window.__restoreGuard.allowed()),false,'active teacher cannot restore');let bytes=await childBytes();await page.evaluate(()=>window.__restoreGuard.stale());assert.deepEqual(await childBytes(),bytes);
   await page.clock.setFixedTime(new Date(Date.now() + 3 * 864e5));
   await page.reload(); await page.waitForSelector('#parentClose');
   assert.ok(!(await page.textContent('.phdr')).includes('mia'), 'expired');
   const log = await page.evaluate((id) => JSON.parse(localStorage.getItem('bq2_' + id + '__grantlog') || '[]').map((e) => e.ev), ID('mia'));
   assert.ok(log.includes('abgelaufen'));
+  assert.equal(await page.evaluate(()=>window.__restoreGuard.allowed()),false,'expired teacher cannot restore');bytes=await childBytes();await page.evaluate(()=>window.__restoreGuard.stale());assert.deepEqual(await childBytes(),bytes,'a stale restore approval writes no child value/event after expiry');
   await ctx.close();
 });
 
@@ -222,52 +229,52 @@ test('Name mit Freigabe (Peter, 03.11.): Kinderliste der Lehrkraft mit Namen, El
   await ctx.close();
 });
 
-test('Name und Geburtsdatum (Peter, 04.11.): zwei Kinder gleichen Namens - die Lehrkraft unterscheidet sie mit Nachnamen, bei gleichem Namen mit Geburtsdatum (DE und EN); Eltern unveraendert', async () => {
+test('Name und Geburtstag (Tag und Monat) (Peter, 04.11.): zwei Kinder gleichen Namens - die Lehrkraft unterscheidet sie mit Nachnamen, bei gleichem Namen mit Geburtstag (Tag und Monat) (DE und EN); Eltern unveraendert', async () => {
   const { ctx, page, fehler } = await geraet();
   const setze = (werte) => page.evaluate((w) => { for (const [k, v] of w) v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); }, werte);
   const P = (k, f) => 'bq2_' + ID(k) + '__' + f;
   await page.evaluate(([mia, lia, gm, gl]) => { localStorage.setItem('bq2_' + mia + '__grants', JSON.stringify([gm])); localStorage.setItem('bq2_' + lia + '__grants', JSON.stringify([gl])); },
     [ID('mia'), ID('lia'), freigabe('frau', ['learning']), { ...freigabe('frau', ['learning']), id: 'g-frau-lia', by: ID('fremd') }]);
-  // beide heissen Mia, verschiedene Nachnamen -> ohne Geburtsdatum
+  // beide heissen Mia, verschiedene Nachnamen -> ohne Geburtstag (Tag und Monat)
   await setze([[P('mia', 'name'), 'Mia'], [P('mia', 'lastName'), 'Sonnenschein'], [P('mia', 'birthday'), '2017-05-17'], [P('lia', 'name'), 'Mia'], [P('lia', 'lastName'), 'Regen'], [P('lia', 'birthday'), '09-03']]);
   await erwachsen(page, 'frau');
   let liste = await page.$$eval('#pKidSel option', (o) => o.map((x) => x.textContent.trim()));
   assert.deepEqual(liste.sort(), ['👧 Mia Regen (lia)', '👧 Mia Sonnenschein (mia)']);
-  // gleicher Vor- und Nachname -> Geburtsdatum dazu (mit Jahr, wenn eingetragen)
+  // gleicher Vor- und Nachname -> Geburtstag (Tag und Monat) dazu (mit Jahr, wenn eingetragen)
   await setze([[P('lia', 'lastName'), 'Sonnenschein']]);
   await erwachsen(page, 'frau');
   liste = await page.$$eval('#pKidSel option', (o) => o.map((x) => x.textContent.trim()));
-  assert.deepEqual(liste.sort(), ['👧 Mia Sonnenschein, 03.09. (lia)', '👧 Mia Sonnenschein, 17.05.2017 (mia)']);
+  assert.deepEqual(liste.sort(), ['👧 Mia Sonnenschein, 03.09. (lia)', '👧 Mia Sonnenschein, 17.05. (mia)']);
   await page.locator('#pKidSel').selectOption('mia');
-  await page.waitForFunction(() => /Auf einen Blick · Mia Sonnenschein, 17\.05\.2017/.test(document.querySelector('#aboutBody')?.textContent || ''));
+  await page.waitForFunction(() => /Auf einen Blick · Mia Sonnenschein, 17\.05\./.test(document.querySelector('#aboutBody')?.textContent || ''));
   assert.ok(!(await page.textContent('#aboutBody')).includes('🦉'), 'kein Emoji');
   await page.locator('.phdr [data-plang="en"]').click();
-  await page.waitForFunction(() => [...document.querySelectorAll('#pKidSel option')].some((o) => o.textContent.includes('May 17, 2017')));
+  await page.waitForFunction(() => [...document.querySelectorAll('#pKidSel option')].some((o) => o.textContent.includes('May 17')));
   liste = await page.$$eval('#pKidSel option', (o) => o.map((x) => x.textContent.trim()));
-  assert.deepEqual(liste.sort(), ['👧 Mia Sonnenschein, May 17, 2017 (mia)', '👧 Mia Sonnenschein, September 3 (lia)']);
+  assert.deepEqual(liste.sort(), ['👧 Mia Sonnenschein, May 17 (mia)', '👧 Mia Sonnenschein, September 3 (lia)']);
   await page.locator('.phdr [data-plang="de"]').click();
-  // die Eltern: Kopf unveraendert, im Profil Name, Nachname und Geburtsdatum
+  // die Eltern: Kopf unveraendert, im Profil Name, Nachname und Geburtstag (Tag und Monat)
   await erwachsen(page, 'papa');
   assert.equal((await page.textContent('#pKid')).trim(), '👧 mia');
   await kapitel(page, 'settings');
   const t = await page.textContent('details.psec[data-psec="settings"]');
-  assert.ok(t.includes('Mia Sonnenschein') && t.includes('17.05.2017'), t);
+  assert.ok(t.includes('Mia Sonnenschein') && t.includes('17.05.'), t);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
 
-// Aufgabe "Name und Geburtsdatum" (Peter, 04.11.): mit Freigabe auch Nachname und Geburtsdatum; Emoji und Einstellungen nie
-test('Anleitungen und Freigabe-Hinweis nennen Name, Nachname und Geburtsdatum (Eltern, Lehrkraft, Admin; DE und EN)', async () => {
+// Aufgabe "Name und Geburtstag (Tag und Monat)" (Peter, 04.11.): mit Freigabe auch Nachname und Geburtstag (Tag und Monat); Emoji und Einstellungen nie
+test('Anleitungen und Freigabe-Hinweis nennen Name, Nachname und Geburtstag (Tag und Monat) (Eltern, Lehrkraft, Admin; DE und EN)', async () => {
   const { readFile } = await import('node:fs/promises');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   // (seit "Anmeldung im Testbau": const X=kontoTexte(`...`, KONTO_GUIDE.x); - der Text selbst ist der von Kathies App)
   const teil = (name) => { const m = html.match(new RegExp('const ' + name + '=(?:kontoTexte\\()?`([\\s\\S]*?)`(?:, KONTO_GUIDE\\.\\w+\\))?;')); assert.ok(m, name); return m[1]; };
-  for (const g of ['GUIDE_ADULT_DE', 'GUIDE_TEACHER_DE', 'GUIDE_ADMIN_DE']) assert.match(teil(g), /Vor- und Nachname[^<]*Geburtsdatum[^<]*Emoji und Einstellungen/, g);
-  for (const g of ['GUIDE_ADULT_EN', 'GUIDE_TEACHER_EN', 'GUIDE_ADMIN_EN']) assert.match(teil(g), /first and last name[^<]*date of birth[^<]*emoji (and|or) settings/, g);
+  for (const g of ['GUIDE_ADULT_DE', 'GUIDE_TEACHER_DE', 'GUIDE_ADMIN_DE']) assert.match(teil(g), /Vor- und Nachname[^<]*Geburtstag \(Tag und Monat\)[^<]*Emoji und Einstellungen/, g);
+  for (const g of ['GUIDE_ADULT_EN', 'GUIDE_TEACHER_EN', 'GUIDE_ADMIN_EN']) assert.match(teil(g), /first and last name[^<]*birthday \(day and month\)[^<]*emoji (and|or) settings/, g);
   for (const alt of ['Den Namen aus dem Profil sehen Sie nicht', 'You do not see the name from the profile', 'Geburtstag, Emoji und Einstellungen', 'birthday, emoji or settings', 'birthday, emoji and settings', 'Geburtstag (ohne Jahr)', 'birthday (without year)']) assert.ok(!html.includes(alt), alt);
   // Aufgabe "Schule und Klasse" (Peter, 05.11.): Klasse und Schule kommen dazu
-  assert.match(html, /sieht den Lernstand, Namen, Geburtsdatum, Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben/);
-  assert.match(html, /sees your child’s progress, name, date of birth, class and school only if you allow it here/);
+  assert.match(html, /sieht den Lernstand, Namen, Geburtstag \(Tag und Monat\), Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben/);
+  assert.match(html, /sees your child’s progress, name, birthday \(day and month\), class and school only if you allow it here/);
 });
 
 test('Admin ohne Freigabe: nur Verwaltungsangaben, keine Inhalte und keine Anzeigenamen', async () => {

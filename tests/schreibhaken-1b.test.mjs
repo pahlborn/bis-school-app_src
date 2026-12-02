@@ -52,11 +52,11 @@ test('ohne Konten: Profil, Geburtstagsfeier, Checkliste, Raetsel, Spannungsgrenz
   // Profil: Name, Nachname, Geburtstag heute mit Jahr (-> Geburtstagsfeier auf der Startseite), Emoji
   await page.locator('#profileBtn').click();
   await page.fill('#pfName', 'Alex'); await page.fill('#pfLast', 'Becker');
-  await page.selectOption('#pfDay', '02'); await page.selectOption('#pfMonth', '11'); await page.selectOption('#pfYear', '2017');
+  await page.selectOption('#pfDay', '02'); await page.selectOption('#pfMonth', '11');
   await page.locator('#pfEmojis button').nth(2).click();
   await page.locator('#pfSave').click();
   let r = await vergleich(page);
-  assert.equal(r.app.name, 'Alex'); assert.equal(r.app.lastName, 'Becker'); assert.equal(r.app.birthday, '2017-11-02'); assert.equal(r.app.bdayParty, '2026-11-02');
+  assert.equal(r.app.name, 'Alex'); assert.equal(r.app.lastName, 'Becker'); assert.equal(r.app.birthday, '11-02'); assert.equal(r.app.bdayParty, '2026-11-02');
   // der Name wird geaendert, der Geburtstag bleibt (kein zweites Ereignis dafuer)
   await page.locator('#profileBtn').click(); await page.fill('#pfName', 'Sam'); await page.locator('#pfSave').click();
   r = await vergleich(page);
@@ -90,27 +90,27 @@ test('ohne Konten: Profil, Geburtstagsfeier, Checkliste, Raetsel, Spannungsgrenz
 
   // Eltern: Spannungsgrenze, dann Name/Geburtstag/Emoji loeschen
   await elternOeffnen(page);
-  await elternSeite(page, 'settings');
+  await elternSeite(page, 'extras');
   await page.selectOption('#storyCap', '3');
   r = await vergleich(page);
   assert.equal(r.app.storyCap, 3); assert.equal(r.app.mysteryDone, '2026-11-02');
   // Eltern aendern Nachname und Geburtsjahr (Aufgabe "Name und Geburtsdatum", 04.11.)
-  await page.locator('.pprofile-edit summary').click();
-  await page.fill('#ppLast', 'Schmidt'); await page.selectOption('#ppYear', '2018');
+  await elternSeite(page,'settings');if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit summary').click();
+  await page.fill('#ppLast', 'Schmidt');await page.selectOption('#ppDay','03');
   await page.locator('#pProfileForm button[type="submit"]').click();
   r = await vergleich(page);
-  assert.equal(r.app.name, 'Sam'); assert.equal(r.app.lastName, 'Schmidt'); assert.equal(r.app.birthday, '2018-11-02');
+  assert.equal(r.app.name, 'Sam'); assert.equal(r.app.lastName, 'Schmidt'); assert.equal(r.app.birthday, '11-03');
   // Eltern tragen Schule und Klasse ein (Aufgabe "Schule und Klasse", 05.11.)
   await page.locator('.pschool-edit summary').click();
   await page.selectOption('#psGrade', '3'); await page.fill('#psClass', 'Blue Owls');
   await page.locator('#pSchoolForm button[type="submit"]').click();
   r = await vergleich(page);
   assert.deepEqual(r.app.mySchool, { grade: 3, cls: 'Blue Owls', year: '2026/27' });
-  page.once('dialog', (d) => d.accept());
-  await page.locator('#profileDelete').click();
+  if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit summary').click();await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.selectOption('#ppEmoji','');await page.locator('#pProfileForm button[type="submit"]').click();
   await page.locator('#parentClose').click();
   r = await vergleich(page);
-  for (const k of ['name', 'lastName', 'birthday', 'emoji', 'mySchool']) assert.equal(k in r.app, false, k + ' deleted');
+  assert.equal(r.app.name,'');assert.deepEqual(r.app.mySchool,{grade:3,cls:'Blue Owls',year:'2026/27'});
+  for (const k of ['lastName', 'birthday', 'emoji']) assert.equal(k in r.app, false, k + ' deleted');
 
   const a = arten(r.events);
   for (const t of ['profile_set:name', 'profile_set:lastName', 'profile_set:birthday', 'profile_set:mySchool', 'profile_set:emoji', 'day_flag:bdayParty', 'day_flag:mysteryDone', 'setting_set:storyCap', 'checklist_set']) assert.ok(a[t] > 0, 'reached: ' + t);
@@ -355,8 +355,10 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     }
     async function kapitel(id) {                                                      // grants and backup are in the settings
       if (!(await page.$('#pSetBack'))) { await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack'); }
+      if(!await page.locator(`details.psec[data-psec="${id}"]`).count()&&await page.locator('[data-settings-back]').count())await page.locator('[data-settings-back]').click();
       const d = page.locator(`details.psec[data-psec="${id}"]`);
       if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click();
+      const focus=page.locator(`[data-focus-setting="${id}"]`).first();if(await focus.count()){await focus.click();await page.waitForSelector(`[data-focused-setting="${id}"]`);}
     }
     // papa: the overview (glance), the language of the grown-ups' area, "How Big Quest works"
     await erwachsen('papa');

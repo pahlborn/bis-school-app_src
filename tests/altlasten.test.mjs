@@ -80,7 +80,7 @@ test('mit Konten: Start loescht alte Fokus-Form in jedem Bereich und die alte PI
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Papa-Eltern-Test-1');
   await page.waitForSelector('#parentClose');
   await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
-  await page.locator('details.psec[data-psec="backup"] > summary').click();
+  await page.locator('details.psec[data-psec="backup"] > summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
   await page.setInputFiles('#pRestoreFile', { name: 'alt.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(body)) });
   await page.waitForSelector('#pRestoreGo'); await page.locator('#pRestoreGo').click();
   await page.waitForFunction(() => /Zurückgespielt/.test(document.querySelector('#pBackupMsg').textContent));

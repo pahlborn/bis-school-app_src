@@ -1,0 +1,74 @@
+{
+  "captured_at": "2026-12-02T13:31:43.187Z",
+  "renderer": "Playwright 1.56.1",
+  "chromium": "156.0.8078.79",
+  "source": "mock-candidate200/reference.json",
+  "fontSubstitution": "Removed Googlefont links and embedded verified local BigQuest Fredoka/Nunito latin WOFF2 using existing schriftenLesen/schriftenCss. Same families, locally pinned files; not claimed byte-identical to Google requested versions.",
+  "canvas": "Original source design canvas preserved, see perimage metrics. Reference overflow is not a candidate responsiveness allowance.",
+  "files": [
+    {
+      "name": "Einstellungen7",
+      "width": 1280,
+      "file": "Einstellungen7-1280.png",
+      "rawSHA256": "6ed28aa8852bc3e4c418e586ced7679f9913c17c1b71c70e3c1fe49566fdf7c6",
+      "imageSHA256": "51e7115f14990ba65358e45aeed1bad421326e2720d28e584da5acd47c84084a",
+      "metrics": {
+        "title": "Elternbereich – Evaluations & Aufgabensteuerung",
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "bodyHeight": 3060,
+        "fontLoaded": true,
+        "details": 19
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "Einstellungen7",
+      "width": 390,
+      "file": "Einstellungen7-390.png",
+      "rawSHA256": "6ed28aa8852bc3e4c418e586ced7679f9913c17c1b71c70e3c1fe49566fdf7c6",
+      "imageSHA256": "0f88d1693d078b2629cc21a2b5bda5eb448ba7e034a19a33d2605d022195fc6a",
+      "metrics": {
+        "title": "Elternbereich – Evaluations & Aufgabensteuerung",
+        "documentWidth": 820,
+        "viewportWidth": 390,
+        "bodyHeight": 3060,
+        "fontLoaded": true,
+        "details": 19
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "ZustaendeSteuerung",
+      "width": 1280,
+      "file": "ZustaendeSteuerung-1280.png",
+      "rawSHA256": "95a41cefa912ced9a0788131d9c5eb8ac34a84ffb83aa93ba87bedbd5998fd91",
+      "imageSHA256": "5d925a625288f924727729efcdc1df5e8c65c639ce2af077af50c0b95bfee730",
+      "metrics": {
+        "title": "Elternbereich – Aufgabensteuerung: weitere Zustände",
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "bodyHeight": 1650,
+        "fontLoaded": true,
+        "details": 0
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "ZustaendeSteuerung",
+      "width": 390,
+      "file": "ZustaendeSteuerung-390.png",
+      "rawSHA256": "95a41cefa912ced9a0788131d9c5eb8ac34a84ffb83aa93ba87bedbd5998fd91",
+      "imageSHA256": "a1d81a428661376d8921d34c42e2b379ab581e5b75589cc9acb8fd10282d1118",
+      "metrics": {
+        "title": "Elternbereich – Aufgabensteuerung: weitere Zustände",
+        "documentWidth": 820,
+        "viewportWidth": 390,
+        "bodyHeight": 1650,
+        "fontLoaded": true,
+        "details": 0
+      },
+      "blockedRequests": []
+    }
+  ]
+}

@@ -1,0 +1,1054 @@
+{
+  "createdAt": "2026-12-02T14:02:46.144Z",
+  "build": "actual appLesen(test) + verified schriftenEinsetzen fonts, no testbauLeser",
+  "transport": "local encrypted GitHub mock",
+  "realDevices": "NOT_RUN",
+  "touchProof": "hasTouch browser context, tap interactions, hover:none asserted before/after each original fixed viewport screenshot; CDP captureBeyondViewport:false; real scrollY recorded, no layout/style changes",
+  "sourceIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
+  "screens": [
+    {
+      "page": "settings",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 1184,
+      "extent": {
+        "document": 1184,
+        "body": 1184,
+        "appBottom": 1183.921875
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "settings-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "settings-1280-bottom.png",
+          "part": "bottom",
+          "scrollY": 284,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "Zahnrad",
+      "file": "settings-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "extras",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 1656,
+      "extent": {
+        "document": 1655,
+        "body": 1655,
+        "appBottom": 1655.390625
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "extras-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "extras-1280-scroll-1.png",
+          "part": "scroll-1",
+          "scrollY": 715,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "extras-1280-bottom.png",
+          "part": "bottom",
+          "scrollY": 755,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "Zahnrad",
+      "file": "extras-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "profile",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 1109,
+      "extent": {
+        "document": 1108,
+        "body": 1108,
+        "appBottom": 1108.125
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "profile-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "profile-1280-bottom.png",
+          "part": "bottom",
+          "scrollY": 208,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogProfil",
+      "file": "profile-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "grants",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 900,
+      "extent": {
+        "document": 900,
+        "body": 900,
+        "appBottom": 900
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "grants-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogFreigabe",
+      "file": "grants-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "backup",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 900,
+      "extent": {
+        "document": 900,
+        "body": 900,
+        "appBottom": 900
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "backup-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogSicherung",
+      "file": "backup-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "family",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 900,
+      "extent": {
+        "document": 900,
+        "body": 900,
+        "appBottom": 900
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "family-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogFamilie",
+      "file": "family-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "quest-access",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 3512,
+      "extent": {
+        "document": 3511,
+        "body": 3511,
+        "appBottom": 3511.453125
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "quest-access-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-1280-scroll-1.png",
+          "part": "scroll-1",
+          "scrollY": 715,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-1280-scroll-2.png",
+          "part": "scroll-2",
+          "scrollY": 1430,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-1280-scroll-3.png",
+          "part": "scroll-3",
+          "scrollY": 2145,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-1280-bottom.png",
+          "part": "bottom",
+          "scrollY": 2611,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "Einstellungen7",
+      "file": "quest-access-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "settings",
+      "width": 390,
+      "height": 844,
+      "documentExtent": 1364,
+      "extent": {
+        "document": 1363,
+        "body": 1363,
+        "appBottom": 1363.078125
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "settings-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "settings-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 519,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "Zahnrad",
+      "file": "settings-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "extras",
+      "width": 390,
+      "height": 844,
+      "documentExtent": 1998,
+      "extent": {
+        "document": 1997,
+        "body": 1997,
+        "appBottom": 1997.171875
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "extras-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "extras-390-scroll-1.png",
+          "part": "scroll-1",
+          "scrollY": 526,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "extras-390-scroll-2.png",
+          "part": "scroll-2",
+          "scrollY": 1052,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "extras-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 1153,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "Zahnrad",
+      "file": "extras-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "profile",
+      "width": 390,
+      "height": 844,
+      "documentExtent": 1373,
+      "extent": {
+        "document": 1373,
+        "body": 1373,
+        "appBottom": 1372.84375
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "profile-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "profile-390-scroll-1.png",
+          "part": "scroll-1",
+          "scrollY": 526,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "profile-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 529,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogProfil",
+      "file": "profile-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "grants",
+      "width": 390,
+      "height": 844,
+      "documentExtent": 1291,
+      "extent": {
+        "document": 1290,
+        "body": 1290,
+        "appBottom": 1290.328125
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "grants-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "grants-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 446,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogFreigabe",
+      "file": "grants-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "backup",
+      "width": 390,
+      "height": 844,
+      "documentExtent": 1196,
+      "extent": {
+        "document": 1196,
+        "body": 1196,
+        "appBottom": 1195.5
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "backup-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "backup-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 352,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogSicherung",
+      "file": "backup-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "family",
+      "width": 390,
+      "height": 844,
+      "documentExtent": 946,
+      "extent": {
+        "document": 946,
+        "body": 946,
+        "appBottom": 945.671875
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "family-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "family-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 102,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogFamilie",
+      "file": "family-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "quest-access",
+      "width": 390,
+      "height": 844,
+      "documentExtent": 4325,
+      "extent": {
+        "document": 4324,
+        "body": 4324,
+        "appBottom": 4324.15625
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "quest-access-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-390-scroll-1.png",
+          "part": "scroll-1",
+          "scrollY": 526,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-390-scroll-2.png",
+          "part": "scroll-2",
+          "scrollY": 1052,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-390-scroll-3.png",
+          "part": "scroll-3",
+          "scrollY": 1578,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-390-scroll-4.png",
+          "part": "scroll-4",
+          "scrollY": 2104,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-390-scroll-5.png",
+          "part": "scroll-5",
+          "scrollY": 2630,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-390-scroll-6.png",
+          "part": "scroll-6",
+          "scrollY": 3156,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "quest-access-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 3480,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "Einstellungen7",
+      "file": "quest-access-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "settings",
+      "width": 768,
+      "height": 1024,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "extras",
+      "width": 768,
+      "height": 1024,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "profile",
+      "width": 768,
+      "height": 1024,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "grants",
+      "width": 768,
+      "height": 1024,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "backup",
+      "width": 768,
+      "height": 1024,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "family",
+      "width": 768,
+      "height": 1024,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "quest-access",
+      "width": 768,
+      "height": 1024,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "settings",
+      "width": 1024,
+      "height": 768,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "extras",
+      "width": 1024,
+      "height": 768,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "profile",
+      "width": 1024,
+      "height": 768,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "grants",
+      "width": 1024,
+      "height": 768,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "backup",
+      "width": 1024,
+      "height": 768,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "family",
+      "width": 1024,
+      "height": 768,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "quest-access",
+      "width": 1024,
+      "height": 768,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "child-device-choice",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 900,
+      "extent": {
+        "document": 900,
+        "body": 900,
+        "appBottom": 900
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "child-device-choice-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogFamilie",
+      "file": "child-device-choice-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "child-device-choice",
+      "width": 390,
+      "height": 900,
+      "documentExtent": 1205,
+      "extent": {
+        "document": 1205,
+        "body": 1205,
+        "appBottom": 1204.5625
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "child-device-choice-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "child-device-choice-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 305,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": "DialogFamilie",
+      "file": "child-device-choice-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "content-feedback",
+      "width": 1280,
+      "height": 900,
+      "documentExtent": 2845,
+      "extent": {
+        "document": 2845,
+        "body": 2845,
+        "appBottom": 2844.765625
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "content-feedback-1280-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "content-feedback-1280-scroll-1.png",
+          "part": "scroll-1",
+          "scrollY": 850,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "content-feedback-1280-scroll-2.png",
+          "part": "scroll-2",
+          "scrollY": 1700,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "content-feedback-1280-bottom.png",
+          "part": "bottom",
+          "scrollY": 1945,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": null,
+      "file": "content-feedback-1280-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    },
+    {
+      "page": "content-feedback",
+      "width": 390,
+      "height": 900,
+      "documentExtent": 3460,
+      "extent": {
+        "document": 3460,
+        "body": 3460,
+        "appBottom": 3459.75
+      },
+      "capture": "original fixed viewport screenshots, with top/scroll/bottom; no style or image editing",
+      "captures": [
+        {
+          "file": "content-feedback-390-top.png",
+          "part": "top",
+          "scrollY": 0,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "content-feedback-390-scroll-1.png",
+          "part": "scroll-1",
+          "scrollY": 850,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "content-feedback-390-scroll-2.png",
+          "part": "scroll-2",
+          "scrollY": 1700,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "content-feedback-390-scroll-3.png",
+          "part": "scroll-3",
+          "scrollY": 2550,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        },
+        {
+          "file": "content-feedback-390-bottom.png",
+          "part": "bottom",
+          "scrollY": 2560,
+          "hoverNoneBeforeCapture": true,
+          "hoverNoneAfterCapture": true
+        }
+      ],
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true,
+      "mock": null,
+      "file": "content-feedback-390-top.png",
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "synthetic": true,
+      "masked": [
+        "invitation QR",
+        "start code",
+        "connection links"
+      ],
+      "hoverNone": true,
+      "overflow": false
+    }
+  ]
+}
