@@ -30,7 +30,7 @@ Soll-Quellen: [Seite 1](bilder/soll-01-voll.jpg), [Seite 4](bilder/soll-04-voll.
 
 ## Kopf im Elternbereich · Peter 02.12.2026
 
-Beide Kopfoptionen mit Klickdummy-Preset, je Breite identische Darstellungsskala. 1280: BQ-Vergleichsfläche 820px, Einzelansicht; 390: responsive BQ-Seite unter „Alle BQ-Seiten“; jeweils echte Chromium-Viewportbreite.
+Aktualisierter Stand: freier Kinderkopf nur mit Titel und Motto (ohne Begrüßung/Kinderinformationszeile). Beide Kopfoptionen mit Klickdummy-Preset, je Breite identische Darstellungsskala. 1280: BQ-Vergleichsfläche 820px, Einzelansicht; 390: responsive BQ-Seite unter „Alle BQ-Seiten“; jeweils echte Chromium-Viewportbreite.
 
 | Seite | Kopfvariante | Viewport | Hell | Dunkel |
 |---|---|---:|---|---|
