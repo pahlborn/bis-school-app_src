@@ -1,6 +1,6 @@
 # Auftrag an Atlas 2: Big Quest Styleguide, Lieferung 1
 
-**Status: Entwurf, Freigabe durch Peter steht aus.**
+**Status: von Peter am 02.12.2026 zur Umsetzung freigegeben.**
 
 Zweck: Peter will die Gestaltung von Big Quest nicht in Tabellen festlegen, sondern sehen und ausprobieren (Peter 02.12.). Dafür entsteht eine eigene Seite **„Big Quest Styleguide“**: Jede Seite des Klickdummys steht neben ihrem Gegenstück im Big-Quest-Stil, alle Gegenstücke werden aus denselben zentralen Bausteinen gebaut, und ein einblendbares Bedienfeld verändert Grundwerte und Varianten live. Was Peter dort festhält, ist die Entscheidung für den Styleguide (Fahrplan, Paket S, Teil 2). Die Bausteine sind dieselben, die danach in die App kommen (Teil 3) – es wird nichts abgeschrieben.
 
