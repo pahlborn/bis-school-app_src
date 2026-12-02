@@ -63,5 +63,18 @@
     "src/module/lesen.mjs": "c521b7bda3e0ebd8f768710fba7f57d05540d0dc3f4dd984a061d4d818e1cf3c",
     "src/module/sicherung.mjs": "d964dfb50a102af9deacdc9aaca8f5578627b45ea0b2ed989553912ad977408d"
   },
-  "buildIdentity": "Current screenshots were built from these working-tree inputs using appZusammensetzen/versionErmitteln; actual metadata honestly shows base 3c1aeb6 and draft=true. Final commit correlates identical input hashes, not a fictional earlier clean commit."
+  "buildIdentity": "Current screenshots were built from these working-tree inputs using appZusammensetzen/versionErmitteln; actual metadata honestly shows base 3c1aeb6 and draft=true. Final commit correlates identical input hashes, not a fictional earlier clean commit.",
+  "finalProductIndexSHA256": "0166cf19d79c0341e4ab5cc09f6a726b86f92b3ccb6c7940b2ce9d1646eee443",
+  "postCaptureFixes": {
+    "capturedHead": "7a57e6a2d177b69830791e3238f9178437a38737",
+    "capturedIndexSHA256": "80ba288876735db6c027d3bd6b5e8ec52fdaa33d124e46900a68c7b9e0c129df",
+    "finalIndexSHA256": "0166cf19d79c0341e4ab5cc09f6a726b86f92b3ccb6c7940b2ce9d1646eee443",
+    "exactSourceChanges": [
+      "Existing profile footer span receives id=pfStorageText; openProfile selects the same span via direct ID.",
+      "kontoElternStart withholds numeric progress while current account language is unknown; saved cached language remains usable immediately; first successful account sync establishes the preference/default."
+    ],
+    "visualCorrelation": "No stylesheet references the new id; footer text, element type/order, classes and layout are unchanged. G5 changes the earlier unknown-preference initialization, not the captured English counter after saved English is known. Current 19 original photographs retain their exact captured input hashes and remain static surface evidence; they do not prove the absence of earlier wrong-language frames.",
+    "functionalEvidence": "Final targeted37/37: actual original teacher/family cases, real fonted profile/modal/copy, complete version12/12 and strengthened G5 delayed first-sync/two-animation-frame/all-numeric-writes check. Independent original painted-language counterexample requires a separate rerun.",
+    "priorFailure": "7a57 CI failed4/1378 on the limited fake DOM descendant selector; independent saved-English fresh-login probe additionally showed a visible German counter before account preferences arrived. Both original failures retained."
+  }
 }

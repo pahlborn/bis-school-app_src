@@ -2,7 +2,7 @@
   "runtime": "Node 22.23.4; Chromium /usr/bin/chromium; CHROMIUM_PATH set; local synthetic transport only",
   "sourceIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
   "countsMustNotBeCombined": true,
-  "fullFinalCI": "NOT_RUN at coherent recovery freeze; first CI failure preserved separately",
+  "fullFinalCI": "NOT_RUN at coherent footer-ID/G5 initialization freeze; two earlier full failures preserved separately",
   "actualClaudeComparison": "NOT_RUN by this author",
   "runs": [
     {
@@ -227,9 +227,25 @@
       "cancelled": 0,
       "skipped": 0,
       "todo": 0
+    },
+    {
+      "log": "logs/p3-final-G5-footer-version.log",
+      "sha256": "455cdf8502d1692d63e54b798e31309ce22da6e0bcbffdfd5ca8af0a1ff738e9",
+      "sourceLogSHA256": "455cdf8502d1692d63e54b798e31309ce22da6e0bcbffdfd5ca8af0a1ff738e9",
+      "command": "node --test tests/version.test.mjs tests/info.test.mjs tests/profil.test.mjs tests/paket3-schritt3.test.mjs tests/lehrkraft-schueler.test.mjs",
+      "scope": "Final footer-ID/G5 initialization source; complete version12/12, original four teacher/family cases, actual profile/EN+DE/local+modern copy/font/modal, all S3 E/C/G paths with delayed fresh-device G5 all-numeric-writes assertion",
+      "productIndexSHA256": "0166cf19d79c0341e4ab5cc09f6a726b86f92b3ccb6c7940b2ce9d1646eee443",
+      "runtime": "Node22.23.4, Playwright1.56.1, official CI HeadlessShell141.0.7390.37",
+      "tests": 37,
+      "pass": 37,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "normalization": "Trailing spaces removed in public copy only; original raw log retained privately."
     }
   ],
-  "latestProductIndexSHA256": "80ba288876735db6c027d3bd6b5e8ec52fdaa33d124e46900a68c7b9e0c129df",
+  "latestProductIndexSHA256": "0166cf19d79c0341e4ab5cc09f6a726b86f92b3ccb6c7940b2ce9d1646eee443",
   "initialFullCI": {
     "head": "3c1aeb67f65a26aafe44c73dbee5da8d6f39a7bd",
     "run": "46901723566",
@@ -287,6 +303,79 @@
         "pass": 31,
         "fail": 2
       }
+    },
+    {
+      "localRawLog": "p3-footer-id-before.log",
+      "sha256": "887b911990f8472da61af1dd66e033e4956a291504c99e13354ea49e13823204",
+      "scope": "Unchanged original teacher/family file locally reproduces all four direct compound-selector failures before stable footer ID fix.",
+      "publicRawLog": "not copied; original retained privately",
+      "result": {
+        "tests": 4,
+        "pass": 0,
+        "fail": 4
+      }
     }
-  ]
+  ],
+  "recoveryFullCI": {
+    "head": "7a57e6a2d177b69830791e3238f9178437a38737",
+    "run": "46912340204",
+    "url": "https://github.com/pahlborn/bis-school-app_src/actions/runs/46912340204",
+    "conclusion": "FAILURE",
+    "tests": 1378,
+    "pass": 1374,
+    "fail": 4,
+    "skip": 0,
+    "build": "SUCCESS",
+    "perShard": [
+      {
+        "shard": 1,
+        "job": 143570861646,
+        "tests": 261,
+        "pass": 261,
+        "fail": 0
+      },
+      {
+        "shard": 2,
+        "job": 143570861343,
+        "tests": 218,
+        "pass": 218,
+        "fail": 0
+      },
+      {
+        "shard": 3,
+        "job": 143570861202,
+        "tests": 238,
+        "pass": 238,
+        "fail": 0
+      },
+      {
+        "shard": 4,
+        "job": 143570861601,
+        "tests": 265,
+        "pass": 265,
+        "fail": 0
+      },
+      {
+        "shard": 5,
+        "job": 143570861293,
+        "tests": 193,
+        "pass": 193,
+        "fail": 0
+      },
+      {
+        "shard": 6,
+        "job": 143570861649,
+        "tests": 203,
+        "pass": 199,
+        "fail": 4
+      }
+    ],
+    "scope": "All six original TAP totals; four unchanged teacher/family sandbox cases fail on compound profile-footer selector. Raw originals retained privately. Independent early painted G5 language failure is separate, not included in CI fail count."
+  },
+  "g5OriginalCounterexample": {
+    "head": "7a57e6a2d177b69830791e3238f9178437a38737",
+    "scope": "Independent actual saved-English fresh-login screenshot showed numeric German text after two animation frames; own previous final-label-only check passed despite wrong earlier writes.",
+    "status": "FAIL at7a57, retained as original; independent rerun pending final source.",
+    "authorRetest": "Actual delayed first-sync line is empty through two animation frames; all subsequent numeric labels are English; original last-label assertion retained."
+  }
 }

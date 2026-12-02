@@ -676,7 +676,7 @@ ol.steps{padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
         <div class="pf-bday"><select id="pfDay" aria-label="Day"></select><select id="pfMonth" aria-label="Month"></select></div>
       </fieldset>
       <fieldset class="pf-set"><legend>Pick your emoji</legend><div id="pfEmojis" class="pf-emojis"></div></fieldset>
-      <p class="small pf-foot"><span>This stays on this device.</span><button class="btn small" id="pfSchool" type="button" aria-haspopup="dialog">🏫 My school</button></p>
+      <p class="small pf-foot"><span id="pfStorageText">This stays on this device.</span><button class="btn small" id="pfSchool" type="button" aria-haspopup="dialog">🏫 My school</button></p>
       <p id="pfMessage" class="small" role="status"></p>
       <div class="row"><button class="btn" id="pfClose" type="button">Close</button><button class="btn primary" id="pfSave" type="submit">Save</button></div>
     </form>
@@ -3462,7 +3462,7 @@ function profileStorageText(de=false,short=false){
   return short?'This stays on this device.':(de?'Die Angaben liegen nur auf diesem Gerät.':'Stored only on this device.');
 }
 function openProfile(){
-  $('#profileDlg .pf-foot > span').textContent=profileStorageText(false,true);
+  $('#pfStorageText').textContent=profileStorageText(false,true);
   const o=bdayOptions(store.get('birthday',''), false), e=store.get('emoji','');
   $('#pfName').value=playerName(); $('#pfLast').value=String(store.get('lastName','')||'');
   $('#pfDay').innerHTML=o.day; $('#pfMonth').innerHTML=o.month;
@@ -6337,13 +6337,14 @@ async function kontoKindIstBereit(id){
 }
 function kontoElternStart(user,weiter){
   parentLoading?.cancel();const epoch=parentEpoch,id=user.id;
+  let languageReady=['en','de'].includes(store.get('parentLang',null));
   const current=()=>parentAccess&&parentEpoch===epoch&&adultUser?.user===user.user&&accByRef({user:adultUser.user})?.id===id;
   $('#loginBody').innerHTML=`<h2>Welcome to Big Quest</h2><p>One moment … Getting your things ready.</p><p id="parentLoadProgress" class="small" role="status"></p>`;
   show('login',{waitingForParent:true});
   parentLoading=createParentLoading({
     isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:kontoKindIstBereit,
-    sync:async()=>{await kontoKeysReady;if(!current())return;await parentLoading?.refresh();const r=await kontoAbgleich();if(!current())return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');},
-    progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()?'':value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
+    sync:async()=>{await kontoKeysReady;if(!current())return;await parentLoading?.refresh();const r=await kontoAbgleich();if(!current())return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},
+    progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
     open:()=>{if(current())weiter();},
     status:value=>{if(!current())return;parentLoadNotice=value.state==='ready'?null:value;if(state.screen==='about'&&state.aboutTab==='sheets')renderSheets();}
   });
