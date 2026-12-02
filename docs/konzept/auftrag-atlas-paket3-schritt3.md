@@ -42,6 +42,15 @@ Grundlagen: Klickdummy „Elternbereich Entwurf“ **Version 197** (Seiten 6, 7,
 
 **F-001:** Der gewählte Daumen 👍/👎 bei Witz, Pisolala und Word of the Day ist deutlich hervorgehoben, dazu kurz „Thanks!“; ein zweiter Druck auf denselben Daumen ändert nichts. Speichern und „👎 bei einem Witz blendet ihn aus“ bleiben unverändert.
 
+## G · Abweichungen aus Schritt 2 bei Inhalt und Funktion (ergänzt mit Peters Ja, 02.12.)
+
+Gefunden bei Peters Test von 0.162.0-beta. Nur Inhalt und Funktion; die übrige Gestaltung kommt mit dem Paket „Styleguide und Gestaltung“ nach Paket 3.
+
+1. **Fachnamen** wie in der App (`SUBJECTS`): „Maths“, „Science“, „English“, „Deutsch“, „Library & Reading“ – in beiden Sprachen, auch in der Liste der Evaluations (heute dort „Mathe“). Begriffe der Schule bleiben im Original (Textleitlinie Regel 4).
+2. **„Quests freigeben“ ohne erfundene Zusätze:** Fach- und Gruppenzeilen zeigen „x von y Quests frei“ (z. B. „Zahlen und Rechnen · 4 von 4 Quests frei“), nicht „4 / 4 neu“ oder „Grade 3 neu“. Der Hinweis „neu“ steht nur an einer Quest als schwächster Hinweis in der Rangfolge Meldung des Kindes › Areas of Development › neu; nach oben wandert nur der wichtigste Hinweis (Backlog 3.8a).
+3. **Schalter statt Häkchen** in „Quests freigeben“: Sammelschalter je Fach und Gruppe mit den drei Zuständen ein / teils / aus, je Quest ein / aus (3.8a, Klickdummy Seite 4). „Quests manuell auswählen“ behält die Haken.
+4. **Elternbereich ohne den Titel des Kindes:** „Big Quest“ mit Motto steht nur auf der Startseite des Kindes. Der Elternbereich beginnt mit seiner Kopfzeile „Elternbereich · [Benutzer]“, Kind-Auswahl und Navigation (Klickdummy Seite 1).
+
 ## Nicht in diesem Schritt
 
 - Umbenennung „Practise Today“ → „Practice your skills“, Kachel 🎯, britische → amerikanische Schreibweise, englische Textdurchsicht: Paket 5.
@@ -55,6 +64,6 @@ Grundlagen: Klickdummy „Elternbereich Entwurf“ **Version 197** (Seiten 6, 7,
 - Funktionsliste im Backlog für ⚙️ und die Dialoge aktualisieren; damit ist Paket 3 vollständig.
 - Alle bestehenden Tests grün, keiner abgeschwächt; neue Tests u. a. für: Extras-Schalter, Link der Kalenderdatei, „Auf diesem Gerät anmelden“ (auch mit Geschwisterkind), Geburtstag ohne Jahr und Löschen gespeicherter Jahre, Profil ohne „Angaben löschen“, Abzeichen beim Zurückspielen, Zurückspielen im Testbau, Daumen-Rückmeldung.
 - `docs/fehler-backlog.md`: F-001, F-002, F-003, F-005, F-006 auf „umgesetzt“ setzen.
-- Version **0.163.0-beta**, Release-Hinweis EN und DE, Eintrag in `docs/konzept/handbuch-notizen.md`, Prüfliste für Peters Test (höchstens 10 Punkte).
+- Version **0.163.0-beta**, Release-Hinweis EN und DE, Eintrag in `docs/konzept/handbuch-notizen.md`, Prüfliste für Peters Test (höchstens 10 Punkte). **Bildschirmfotos** der geänderten Seiten (Desktop und Handybreite) neben der passenden Seite des Klickdummys im PR; Merge erst nach Vergleich durch Claude und Peters Ja.
 - Eigener Zweig, PR gegen `main`, kein Merge und keine Veröffentlichung ohne Peters Ja.
 - Bei Unklarheiten nicht raten, sondern nachfragen.
