@@ -29,7 +29,7 @@ Der gemerkte Schlüssel ist nur eine Abkürzung. Er entsteht immer wieder aus de
 
 **Was Peter dafür braucht**
 - das Familienpasswort (im Passwortspeicher),
-- einen Rechner mit Git, Node.js und Zugang zu den Repos `pahlborn/bis-school-app_src` (privat) und `pahlborn/bis-school-app`.
+- einen Rechner mit Git, Node.js und Zugang zu den Repos `pahlborn/bis-school-app_src` (öffentlich, gewollt; Peter 02.12.) und `pahlborn/bis-school-app`.
 
 **Schritte**
 1. Beide Repos klonen.
