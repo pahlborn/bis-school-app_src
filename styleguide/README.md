@@ -1,4 +1,4 @@
-# Big Quest Styleguide · Lieferungen 1 und 2A
+# Big Quest Styleguide · Lieferungen 1 und 2
 
 Freigegebener Auftrag: [Lieferung 1](../docs/konzept/auftrag-atlas-styleguide-lieferung1.md). Basis main nach PR #353: cb36cc5b8dbc8c677ff3239b774b38b4b8bf3a58. Die App und ihr Build sind nicht verändert.
 
@@ -20,7 +20,7 @@ Zugang nach Auftrag Lieferung 2: Claude stellt den Stand nach Merge auf Peters p
 
 Die Soll-Werte in der Bestandsaufnahme und die sichtbaren Vorlagen-Seiten 1 und 4 sind Ausgang. In der Bestandsaufnahme noch nicht gemessener Hintergrund wurde aus den beiden JPEGs als ungefähr #EEF2FB abgelesen (JPEG-Quantisierung); eine erneute Live-CSS-Abfrage lief in einen Timeout. Hinweisflächen sind aus den Soll-Farbrollen/pastelligen Bildflächen abgeleitete Entwurfswerte; Dunkelpalette ist eine AA-taugliche Ableitung, da kein dunkles Soll-Artboard belegt ist. Das sind **keine beschlossenen Werte**.
 
-- Tippflächen: Mindestmaß 44×44 CSS-px; Vorlage teilweise 24–40px hoch (Schalterspur 38×22 bzw. 32×18 bleibt bewusst optisch klein). Auch Links/Segmente/Flaggen und symbolische Knöpfe haben größere Wirkflächen; dadurch mehr Höhe/Umbruch.
+- Tippflächen: Mindestmaß 44×44 CSS-px; Vorlage teilweise 24–40px hoch (Schalterspur 38×22 bzw. 32×18 bleibt bewusst optisch klein). Auch eigenständige Links, Segmente, Flaggen und symbolische Knöpfe haben größere Wirkflächen; dadurch mehr Höhe/Umbruch. Echte Fließtextlinks sind ausdrücklich ausgenommen (siehe Lieferung 2B).
 - Soll-RS #D9534F mit Weiß erreicht 3,96:1. Die gefüllte Variante verwendet #B53835 mit Weiß (mindestens 4,5:1), die kompakte Evaluations-Karte verwendet die weiche Signalfarbvariante.
 - Seite 1 in der Voreinstellung ohne Kinder-Markenkopf (G.4); Coming up auf Seite 1 nach korrigiertem Auftrag entfernt (nicht in der Vorlage); die Meldungsleiste bleibt erhalten. Seite 4 enthält wie im Soll lediglich den erklärenden Verweis auf Coming up. Die eigene Fachansichts-Seite folgt in Lieferung 2A. Texte/Anordnung aus der am 02.12.2026 tatsächlich gelesenen sichtbaren Vorlage. Die vollständigen Inhaltsaufnahmen (820×1653 und 820×2993) wurden aus überlappenden Bildschirmaufnahmen ohne Reskalierung zusammengesetzt; der jeweils untere 67px-Rand ist wegen der überlagernden Claude-Anmeldeaufforderung nicht enthalten (keine Inhalte fehlen). Die ursprünglichen Bestandsaufnahme-Ausschnitte bleiben unverändert. In der öffentlichen Vorlage nicht aufgeklappte Questgruppen besitzen reine Beispielzeilen aus den Fach-/Questnamen; keine fremden Evaluationstexte.
 - BQ-Seiten sind rein grafische interaktive Beispiele; Handbuch, Hilfe, Evaluationsübernahme, Abmelden usw. werden nicht mit Produktfunktionen verbunden. Ein ausgewählter Demo-Fokusmodus hat eine sichtbare Rückfrage. Die Browserfenster-Variante bleibt eine simulierte Darstellung.
@@ -53,3 +53,11 @@ Freigegebener [Auftrag](../docs/konzept/auftrag-atlas-styleguide-lieferung2.md),
 Die dritte Voreinstellung **Auswahl Peter (02.12.)** übernimmt Klickdummy-Werte mit dezentem Schatten, Knöpfen mit Schatten, zwei Fachkacheln, freiem Big-Quest-Kopf und Farbmodus „Folgt dem Gerät“. Der Modus reagiert auf Änderungen am Betriebssystem; Hell/Dunkel sind manuell weiterhin auswählbar. Klickdummy ist der Startwert ohne gespeicherte Auswahl.
 
 Prüfung: `CHROMIUM_PATH=/usr/bin/chromium node styleguide/pruefen-lieferung2.mjs --bilder`. [Bildmatrix und Abweichungen](../docs/styleguide/lieferung2-a-abgleich.md). Kein Deployment.
+
+## Lieferung 2 · Teil B (02.12.2026)
+
+Seiten 12, 13 und 15 ergänzen die übrigen Kinderseiten gemäß [Auftrag](../docs/konzept/auftrag-atlas-styleguide-lieferung2.md). Damit sind alle 15 Seiten als maßstabsgleiche Soll/BQ-Vergleiche verfügbar. Kinderseiten zeigen den dort dokumentierten warmen hellen Hintergrund und die gemeinsame abgeleitete Dunkelpalette. Keine Elternnavigation im Kinderteil.
+
+**Fließtextlinks (WCAG 2.2, 2.5.8 – Inline-Ausnahme):** Nur ausdrücklich als `.bq-inline-link` gekennzeichnete Links mit tatsächlichem Textkontext verwenden die normale Inline-Typografie ohne Padding, künstliche Abstände oder 44px Mindesthöhe. Die 44×44-Regel bleibt für Knöpfe, Schalter, eigenständige Links und alle sonstigen Controls bestehen. Katalog zeigt beide Linkarten. Tests prüfen Kontext, Unterstreichung, Zeilenhöhe, Satzzeichenabstand und weiterhin Textkontrast. Historische Fotos aus Lieferung 1/2A bleiben unverändert; aktuelle Korrekturbelege sind in der 2B-Bildmatrix.
+
+Prüfung: `CHROMIUM_PATH=/usr/bin/chromium node styleguide/pruefen-lieferung2-b.mjs --bilder`; [Bildmatrix und Abweichungen](../docs/styleguide/lieferung2-b-abgleich.md). Kein Deployment.

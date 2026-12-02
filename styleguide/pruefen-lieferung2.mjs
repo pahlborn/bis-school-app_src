@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[014])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -29,7 +29,24 @@ async function measure(page,selector="body"){
   const scope=document.querySelector(selector)||document.body;
   const visible=e=>e.checkVisibility()&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;
   const controls=[...scope.querySelectorAll('button,a[href],select,input,textarea,summary')].filter(visible);
-  const small=controls.map(e=>({label:(e.getAttribute('aria-label')||e.textContent||e.id).trim().slice(0,60),w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})).filter(x=>x.w<43.99||x.h<43.99);
+  // WCAG 2.2 2.5.8 inline exception: only explicit, valid prose anchors.
+  // Keep their contrast and count; all other targets retain the 44px check.
+  const inline=controls.filter(e=>e.matches('a.bq-inline-link'));
+  const inlineErrors=inline.flatMap(e=>{
+   const c=getComputedStyle(e), prose=e.closest('p,.bq-evaluation-impact'), reasons=[];
+   if(!prose||!prose.textContent.replace(e.textContent,'').trim())reasons.push('no prose context');
+   if(c.display!=='inline'||c.textDecorationLine!=='underline')reasons.push('not inline underlined');
+   if(['paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft'].some(k=>parseFloat(c[k])!==0))reasons.push('artificial spacing');
+   if(c.lineHeight!==getComputedStyle(e.parentElement).lineHeight)reasons.push('line height');
+   const next=e.nextSibling;if(next?.nodeType===3&&/^\s+[,.;:!?]/.test(next.textContent))reasons.push('whitespace before punctuation');
+   if(next?.nodeType===3&&/^[,.;:!?]/.test(next.textContent)){
+    const r=document.createRange();r.selectNodeContents(e);const rects=[...r.getClientRects()],last=rects.at(-1);
+    r.setStart(next,0);r.setEnd(next,1);const punct=r.getBoundingClientRect();
+    if(last&&Math.abs(last.top-punct.top)<2&&punct.left-last.right>1.5)reasons.push('gap before punctuation');
+   }
+   return reasons.length?[{label:e.textContent,reasons}]:[];
+  });
+  const small=controls.filter(e=>!e.matches('a.bq-inline-link')).map(e=>({label:(e.getAttribute('aria-label')||e.textContent||e.id).trim().slice(0,60),w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})).filter(x=>x.w<43.99||x.h<43.99);
   const rgb=v=>v.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];
   const L=a=>a.slice(0,3).map(x=>x/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
   const blend=(f,b)=>{const a=f[3]??1;return f.slice(0,3).map((v,i)=>v*a+b[i]*(1-a));};
@@ -39,7 +56,7 @@ async function measure(page,selector="body"){
     if(e.matches('script,style,option'))continue;const bg=background(e),fg=blend(rgb(getComputedStyle(e).color),bg);const [x,y]=[L(bg),L(fg)].sort((a,b)=>b-a);
     const ratio=(x+.05)/(y+.05);if(ratio<4.5-0.00001)contrast.push({element:e.tagName,cls:e.className?.toString().slice(0,80),text:e.textContent.trim().slice(0,50),ratio:+ratio.toFixed(3)});
   }
-  return {width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,controls:controls.length,small,contrast,warning:document.querySelectorAll('#contrast-warnings li').length};
+  return {width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,controls:controls.length,inline: inline.length,inlineErrors,small,contrast,warning:document.querySelectorAll('#contrast-warnings li').length};
  },selector);
 }
 async function select(page,name,value){await page.locator('#sg-form [name="'+name+'"]').selectOption(value);}
@@ -76,7 +93,7 @@ try{
      check(await actual.isVisible(),'page visible '+n);
      const m=await measure(page,width===390?'.sg-gallery [data-bq-page="'+n+'"]':'.sg-pane--bq');results.push({width,preset,theme,route,...m});
      check(m.overflow<=1,route+' horizontal overflow '+m.overflow);
-     check(!m.small.length,route+' small controls '+JSON.stringify(m.small));
+     check(!m.small.length,route+' small controls '+JSON.stringify(m.small));check(!m.inlineErrors.length,route+' inline links '+JSON.stringify(m.inlineErrors));
      check(!m.contrast.length,route+' contrast '+JSON.stringify(m.contrast));check(!m.warning,route+' warning');
      if(photos&&preset==='peter'){
       if(width===390)await actual.screenshot({path:resolve(out,'seite-'+n+'-peter-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:80});
@@ -99,7 +116,7 @@ try{
     await go(page,'seite-14');await page.locator('[data-state14-box="first"] [data-state14-request="manual"]').click();await page.locator('[data-state14-confirm="manual"]').click();
     check(await page.locator('[data-state14-box="first"]').getAttribute('data-state14-current')==='manual','focus confirmation');
    }
-   await go(page,'katalog');const c=await measure(page);check(!c.small.length&&!c.contrast.length&&c.overflow<=1,'catalog '+JSON.stringify(c));
+   await go(page,'katalog');const c=await measure(page);check(!c.small.length&&!c.inlineErrors.length&&!c.contrast.length&&c.overflow<=1,'catalog '+JSON.stringify(c));
    // Device theme changes live, without touching the preset.
    await page.emulateMedia({colorScheme:theme==='dark'?'light':'dark'});
    await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected,theme==='dark'?'light':'dark');
