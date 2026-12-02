@@ -181,8 +181,7 @@
 :root[data-dialog="browser"] .bq-question__chrome { display: block; font-size: .875em; background: var(--bq-soft); padding: 6px; color: var(--bq-muted); }
 .bq-mini-title { font-size: .8125em; font-weight: 800; letter-spacing: .035em; text-transform: uppercase; color: var(--bq-muted); }
 .bq-section-title { margin-top: 6px !important; }
-.bq-glance-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
-.bq-glance-line .bq-button--text { justify-content: flex-start; text-align: left; }
+/* Glance lines are ordinary paragraphs; punctuation follows inline links directly. */
 .bq-back { justify-self: start; }
 .bq-pane-title { display: grid; gap: 4px; }
 @container (max-width: 460px) {
@@ -396,7 +395,7 @@
 .bq-radio-option:focus-within { outline: 3px solid var(--bq-focus); outline-offset: 2px; }
 .bq-radio-option:has(input:disabled) { background: var(--bq-disabled-bg); color: var(--bq-disabled-ink); cursor: not-allowed; }
 .bq-radio-option[data-state="active"] { transform: translateY(2px); }
-.bq-inline-link { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; max-width: 100%; color: var(--bq-link); text-decoration: underline; white-space: normal; }
+.bq-inline-link { display: inline; font: inherit; color: var(--bq-link); text-decoration: underline; margin: 0; padding: 0; border: 0; background: transparent; vertical-align: baseline; white-space: normal; }
 .bq-evaluation-impact { border-radius: var(--bq-radius); padding: 7px 10px; font-size: .875em; overflow-wrap: anywhere; }
 .bq-evaluation-impact--warning { background: var(--bq-warning-bg); color: var(--bq-warning); }
 .bq-evaluation-impact--area { background: var(--bq-new-bg); color: var(--bq-new); }
@@ -580,3 +579,118 @@
 .bq-card-disclosure > summary[data-state="active"],
 .bq-plain-disclosure > summary:active,.bq-plain-disclosure > summary[data-state="active"] { transform: translateY(2px); }
 .bq-card-disclosure > summary[aria-disabled="true"],.bq-plain-disclosure > summary[aria-disabled="true"] { background: var(--bq-disabled-bg); color: var(--bq-disabled-ink); cursor: not-allowed; }
+
+/* Kinder-Questkarten und Coming up: Farben der Vorlage, ohne weitere Produktlogik. */
+:root {
+  --bq-child-lock-bg: #f5f1e8; --bq-child-lock-ink: #4d453a; --bq-child-lock-muted: #665b50;
+  --bq-child-lock-symbol: #e2dacc; --bq-child-lock-border: #c6bcad;
+  --bq-quest-time: #80b3ee; --bq-quest-round: #efb36b; --bq-quest-combination: #a98ce8;
+  --bq-quest-word: #f0898a; --bq-quest-data: #70cf97;
+}
+:root[data-theme="dark"] {
+  --bq-child-lock-bg: var(--bq-soft); --bq-child-lock-ink: var(--bq-ink); --bq-child-lock-muted: var(--bq-muted);
+  --bq-child-lock-symbol: var(--bq-line); --bq-child-lock-border: var(--bq-button-line);
+}
+.bq-child-quest-list { display: grid; gap: 10px; min-width: 0; }
+.bq-child-quest { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 14px; min-width: 0; border: 1px solid var(--bq-line); border-bottom: 3px solid var(--bq-quest-tint,var(--bq-accent)); border-radius: var(--bq-card-radius); background: var(--bq-surface); color: var(--bq-ink); }
+.bq-child-quest--time { --bq-quest-tint: var(--bq-quest-time); }
+.bq-child-quest--round { --bq-quest-tint: var(--bq-quest-round); }
+.bq-child-quest--combination { --bq-quest-tint: var(--bq-quest-combination); }
+.bq-child-quest--word { --bq-quest-tint: var(--bq-quest-word); }
+.bq-child-quest--data { --bq-quest-tint: var(--bq-quest-data); }
+.bq-child-quest__symbol { display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: var(--bq-quest-tint,var(--bq-line)); font-size: 1.05em; }
+.bq-child-quest__content { flex: 1 1 160px; min-width: 0; }
+.bq-child-quest__content > strong { overflow-wrap: anywhere; }
+.bq-child-quest__content > p { font-size: .875em; }
+.bq-child-quest__status { margin-inline-start: auto; font-size: .875em; font-weight: 800; color: var(--bq-muted); text-align: end; min-width: 0; }
+.bq-child-quest--locked { border: 1px dashed var(--bq-child-lock-border); background: var(--bq-child-lock-bg); color: var(--bq-child-lock-ink); }
+.bq-child-quest--locked .bq-child-quest__symbol { background: var(--bq-child-lock-symbol); }
+.bq-child-quest--locked .bq-muted { color: var(--bq-child-lock-muted); }
+.bq-school-report { border: 2px solid var(--bq-link); border-radius: 999px; padding: 6px 12px; color: var(--bq-link); background: var(--bq-surface); font-size: .875em; font-weight: 800; min-height: 44px; }
+.bq-school-report:disabled { border-color: var(--bq-line); color: var(--bq-disabled-ink); background: var(--bq-disabled-bg); }
+.bq-school-asked { color: var(--bq-success); font-weight: 800; }
+.bq-school-confirmation { max-width: 514px; min-width: 0; }
+.bq .bq-school-confirmation > h2 { font: 800 1.125em/1.3 var(--bq-body); }
+@container (max-width: 460px) {
+ .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }
+ .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }
+}
+
+/* Kinderbereich: warme Soll-Fläche und gemeinsame Abzeichen-/Übungskachel-Bausteine. */
+:root {
+  --bq-child-bg:#fff9ef;
+  --bq-achievement-bronze-border:#b67835;
+  --bq-achievement-bronze-bg:#fff2e4;
+  --bq-achievement-bronze-text:#8b4d18;
+  --bq-achievement-silver-border:#9aa3ad;
+  --bq-achievement-silver-bg:#f1f4f7;
+  --bq-achievement-silver-text:#4a5568;
+  --bq-achievement-gold-border:#dca724;
+  --bq-achievement-gold-bg:#fff5cf;
+  --bq-achievement-gold-text:#855805;
+  --bq-practice-shadow:#2f4fb3;
+  --bq-practice-icon-bg:rgba(255,255,255,.10);
+}
+:root[data-theme="dark"] {
+  --bq-child-bg:var(--bq-bg);
+  --bq-achievement-bronze-border:#d89a5c;
+  --bq-achievement-bronze-bg:#3d2d22;
+  --bq-achievement-bronze-text:#f4bc88;
+  --bq-achievement-silver-border:#bac8dc;
+  --bq-achievement-silver-bg:#293646;
+  --bq-achievement-silver-text:#d4e0f0;
+  --bq-achievement-gold-border:#f2cf69;
+  --bq-achievement-gold-bg:#473b1e;
+  --bq-achievement-gold-text:#ffe1a0;
+  --bq-practice-shadow:#647bd6;
+  --bq-practice-icon-bg:rgba(15,22,38,.14);
+}
+.bq-child-page { background:var(--bq-child-bg); }
+.bq-badge-stage { display:grid; gap:var(--bq-gap); min-width:0; margin-block:8px; }
+.bq-achievement-list { display:flex; flex-wrap:wrap; gap:8px; align-items:center; min-width:0; }
+.bq-achievement-chip {
+  display:inline-flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:3px;
+  font-family:var(--bq-body); font-size:.9375em; line-height:1.35; font-weight:800;
+  padding:6px 12px; max-width:100%; border:3px solid var(--bq-achievement-border);
+  border-radius:999px; color:var(--bq-ink); background:var(--bq-achievement-bg);
+}
+.bq-achievement-chip--bronze,.bq-achievement-progress--bronze { --bq-achievement-border:var(--bq-achievement-bronze-border); --bq-achievement-bg:var(--bq-achievement-bronze-bg); }
+.bq-achievement-chip--silver,.bq-achievement-progress--silver { --bq-achievement-border:var(--bq-achievement-silver-border); --bq-achievement-bg:var(--bq-achievement-silver-bg); }
+.bq-achievement-chip--gold,.bq-achievement-progress--gold { --bq-achievement-border:var(--bq-achievement-gold-border); --bq-achievement-bg:var(--bq-achievement-gold-bg); }
+.bq-achievement-count { color:var(--bq-muted); font-weight:700; }
+.bq-achievement-chip[aria-pressed="true"] { outline:3px solid var(--bq-focus); outline-offset:2px; }
+.bq-achievement-chip:disabled .bq-achievement-count { color:var(--bq-disabled-ink); }
+.bq-achievement-grid { display:grid; gap:var(--bq-gap); grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); }
+.bq-achievement-detail { align-content:start; gap:8px; }
+.bq-achievement-detail--selected { outline:3px solid var(--bq-focus); outline-offset:2px; }
+.bq-achievement-level { font-size:.875em; }
+.bq-achievement-level--bronze { color:var(--bq-achievement-bronze-text); }
+.bq-achievement-level--silver { color:var(--bq-achievement-silver-text); }
+.bq-achievement-level--gold { color:var(--bq-achievement-gold-text); }
+.bq-achievement-progress {
+  appearance:none; width:100%; height:8px; border:0; border-radius:999px; background:var(--bq-line); accent-color:var(--bq-achievement-border);
+}
+.bq-achievement-progress::-webkit-progress-bar { border-radius:999px; background:var(--bq-line); }
+.bq-achievement-progress::-webkit-progress-value { border-radius:999px; background:var(--bq-achievement-border); }
+.bq-achievement-progress::-moz-progress-bar { border-radius:999px; background:var(--bq-achievement-border); }
+.bq-award-grid { display:grid; gap:var(--bq-gap); grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.bq-award-card { align-content:start; gap:12px; }
+.bq-practice-tile {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:14px; align-items:center;
+  min-width:44px; min-height:80px; width:100%; text-align:start; padding:16px 18px;
+  border:0; border-radius:calc(var(--bq-radius) + 8px); color:var(--bq-on-accent); background:var(--bq-accent);
+  box-shadow:0 4px 0 var(--bq-practice-shadow);
+}
+.bq-practice-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:var(--bq-practice-icon-bg); font-size:1.55em; }
+.bq-practice-copy { display:grid; min-width:0; gap:2px; }
+.bq-practice-copy strong { font-family:var(--bq-heading); font-size:1.375em; line-height:1.2; font-weight:700; }
+.bq-practice-copy > span { font-family:var(--bq-body); font-size:.875em; font-weight:400; }
+.bq-practice-play { font-size:1.5em; }
+.bq-practice-tile:disabled { box-shadow:none; }
+.bq-practice-tile:active,.bq-practice-tile[data-state="active"] { box-shadow:none; }
+@container (max-width:450px) {
+  .bq-practice-tile { gap:8px; padding:12px 10px; }
+  .bq-practice-icon { width:36px; height:36px; border-radius:10px; font-size:1.35em; }
+  .bq-practice-play { font-size:1.1em; }
+  .bq-practice-copy strong { font-size:1.125em; }
+}
