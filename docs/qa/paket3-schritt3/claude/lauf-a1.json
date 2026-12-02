@@ -1,0 +1,53 @@
+{
+  "schema": "agentarium.relay-result.v2",
+  "task_id": "AG-BQ-P3S3-VISUAL-20261202-A1",
+  "source_commit": "ac435a8acb3d9808591592b2497fe408b92c086c",
+  "activation_commit": "017d85ddcdd19e425020c1955f0627b31986c464",
+  "run_id": "46913883323",
+  "phase": "result_ready",
+  "started_at": "2026-12-02T15:23:50.179640+00:00",
+  "stopped_at": "2026-12-02T15:25:44.070014+00:00",
+  "elapsed_seconds": 113.89553247600001,
+  "session_id": "1f469d0d-20b5-4c6e-a01b-fd70fc6dc245",
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 75293,
+    "cache_read_input_tokens": 166994,
+    "output_tokens": 16564,
+    "output_tokens_details": {
+      "thinking_tokens": 8151
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 75293
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 742,
+        "cache_read_input_tokens": 63711,
+        "cache_creation_input_tokens": 11582,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 11582,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.3706039,
+  "failure": null,
+  "changed_paths": [
+    "handoffs/bq-p3s3-claude-compare-20261202/result-v1.md"
+  ],
+  "secret_scan": "passed",
+  "handback_sha256": "19cd95e1b42c209a6979b319e3d004f202502b4c25ba21eb3ab917bb12a967e7"
+}
