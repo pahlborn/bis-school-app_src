@@ -110,8 +110,11 @@ try{
     await page.locator('[data-compare-view="both"]').click();
     check(await ref.isVisible()&&await preview.isVisible(),'both view '+width);
   }
-  if(photos&&width===390){
+  if(width===390){
     await go(page,'alle');
+    check(await page.locator('.bq-quest-highlight').evaluateAll(nodes=>nodes.every(e=>e.scrollWidth<=e.clientWidth+1)),'no inner overflow of highlighted quest rows');
+  }
+  if(photos&&width===390){
     for(const n of [1,4])await page.locator('.sg-gallery [data-bq-page="'+n+'"]').screenshot({path:resolve(out,'seite-'+n+'-korrektur-handy-responsiv.jpg'),type:'jpeg',quality:85});
   }
   await go(page,'katalog');

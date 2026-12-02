@@ -355,3 +355,6 @@
   .bq-focus-row { display: grid; grid-template-columns: minmax(0,29%) minmax(0,1fr) auto; }
   .bq-sheet-row { display: grid; grid-template-columns: minmax(0,41%) 130px minmax(0,1fr); }
 }
+
+/* Preserve both label and track inside narrow highlighted rows. */
+.bq-list-row > .bq-switch { flex-shrink: 0; }
