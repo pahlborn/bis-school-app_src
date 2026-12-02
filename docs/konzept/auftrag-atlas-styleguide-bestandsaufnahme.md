@@ -1,6 +1,6 @@
 # Auftrag an Atlas 2: Styleguide, Teil 1 · Bestandsaufnahme
 
-**Status: Entwurf, Freigabe durch Peter steht aus.**
+**Status: von Peter am 02.12.2026 zur Umsetzung freigegeben.**
 
 Zweck: Fahrplan, Paket S „Styleguide und Gestaltung“, Teil (1). Die Bestandsaufnahme ist die Grundlage, auf der Peter und Claude jeden Baustein festlegen und dem Klickdummy zuordnen (Teil 2). Danach baut Atlas die Bausteine zentral und stellt alle Seiten um (Teil 3, eigener Auftrag). **Dieser Auftrag ist nur ein Dokument: keine Änderung am Code.**
 
