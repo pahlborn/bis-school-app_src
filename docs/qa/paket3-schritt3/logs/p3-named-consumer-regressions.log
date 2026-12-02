@@ -1,0 +1,306 @@
+TAP version 13
+# Subtest: with accounts the app starts with the login: role choice, no list of names, nothing behind it reachable
+ok 1 - with accounts the app starts with the login: role choice, no list of names, nothing behind it reachable
+  ---
+  duration_ms: 2569.58959
+  type: 'test'
+  ...
+# Subtest: student: first login with start code, then own password; stays logged in; own password works after logout
+ok 2 - student: first login with start code, then own password; stays logged in; own password works after logout
+  ---
+  duration_ms: 2367.607057
+  type: 'test'
+  ...
+# Subtest: wrong password, unknown name and the wrong role are refused; after 5 tries a short wait
+ok 3 - wrong password, unknown name and the wrong role are refused; after 5 tries a short wait
+  ---
+  duration_ms: 1723.585315
+  type: 'test'
+  ...
+# Subtest: child view has no grown-ups tab; "Grown-ups" opens the grown-ups login openly; leaving returns to the child
+ok 4 - child view has no grown-ups tab; "Grown-ups" opens the grown-ups login openly; leaving returns to the child
+  ---
+  duration_ms: 3094.926364
+  type: 'test'
+  ...
+# Subtest: grown-ups header: language flags, ? help, ⚙ settings and log out always in view (B1); info pages open in place without logout
+ok 5 - grown-ups header: language flags, ? help, ⚙ settings and log out always in view (B1); info pages open in place without logout
+  ---
+  duration_ms: 1957.448394
+  type: 'test'
+  ...
+# Subtest: grown-ups area: chapters open in place, no sub-pages
+ok 6 - grown-ups area: chapters open in place, no sub-pages
+  ---
+  duration_ms: 2448.738378
+  type: 'test'
+  ...
+# Subtest: test account: own data apart from the child, "+1 Tag" with ⓘ, reset clears only test data
+ok 7 - test account: own data apart from the child, "+1 Tag" with ⓘ, reset clears only test data
+  ---
+  duration_ms: 2528.939956
+  type: 'test'
+  ...
+# Subtest: admin: try the test child and come back without a new login; log out returns the device to the real child
+ok 8 - admin: try the test child and come back without a new login; log out returns the device to the real child
+  ---
+  duration_ms: 2425.341262
+  type: 'test'
+  ...
+# Subtest: admin on a device without a child logged in: after the test child, log out leads to the login, not to the test account
+ok 9 - admin on a device without a child logged in: after the test child, log out leads to the login, not to the test account
+  ---
+  duration_ms: 1409.62518
+  type: 'test'
+  ...
+# Subtest: test child: the way back stays when the iPad sleeps and when the app is reopened
+ok 10 - test child: the way back stays when the iPad sleeps and when the app is reopened
+  ---
+  duration_ms: 1836.618514
+  type: 'test'
+  ...
+# Subtest: grown-up stays logged in: no timer, not when the iPad sleeps, not when the app is reopened; only "Abmelden" ends it
+ok 11 - grown-up stays logged in: no timer, not when the iPad sleeps, not when the app is reopened; only "Abmelden" ends it
+  ---
+  duration_ms: 3017.204966
+  type: 'test'
+  ...
+# Subtest: language: the English grown-ups area has no German left-overs, the German one no English UI labels
+ok 12 - language: the English grown-ups area has no German left-overs, the German one no English UI labels
+  ---
+  duration_ms: 7718.07972
+  type: 'test'
+  ...
+# Subtest: whose data: grown-ups see only their own children; without their data on this device a clear note; with it the overview at once (E2)
+ok 13 - whose data: grown-ups see only their own children; without their data on this device a clear note; with it the overview at once (E2)
+  ---
+  duration_ms: 1967.67824
+  type: 'test'
+  ...
+# Subtest: teacher sees observations read-only: no focus, settings, profile or sheet entry
+ok 14 - teacher sees observations read-only: no focus, settings, profile or sheet entry
+  ---
+  duration_ms: 1405.564261
+  type: 'test'
+  ...
+# Subtest: accounts file is checked; the build puts accounts only into the vault, never a start code
+ok 15 - accounts file is checked; the build puts accounts only into the vault, never a start code
+  ---
+  duration_ms: 1002.057762
+  type: 'test'
+  ...
+# Subtest: Meine Kinder (B1 behoben): Eltern waehlen nur zwischen ihren eigenen Kindern, ohne Kind-Anmeldung; ein fremdes Kind und das Testkind erscheinen nie; der Admin sieht nur das Testkind
+ok 16 - Meine Kinder (B1 behoben): Eltern waehlen nur zwischen ihren eigenen Kindern, ohne Kind-Anmeldung; ein fremdes Kind und das Testkind erscheinen nie; der Admin sieht nur das Testkind
+  ---
+  duration_ms: 2812.302775
+  type: 'test'
+  ...
+# Subtest: T17 supporting your child: our suggestion on top, link to the calendar reminder, five rules, no time words
+ok 17 - T17 supporting your child: our suggestion on top, link to the calendar reminder, five rules, no time words
+  ---
+  duration_ms: 4101.505982
+  type: 'test'
+  ...
+# Subtest: a teacher with a grant sees the chapter without the link into ⚙
+ok 18 - a teacher with a grant sees the chapter without the link into ⚙
+  ---
+  duration_ms: 1948.590735
+  type: 'test'
+  ...
+# Subtest: A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollenwahl zum Passwort (fest im HTML, Regeln, Knopf); Link wiederverwenden; falscher Zugangscode; E-Mail-Entwurf
+ok 19 - A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollenwahl zum Passwort (fest im HTML, Regeln, Knopf); Link wiederverwenden; falscher Zugangscode; E-Mail-Entwurf
+  ---
+  duration_ms: 8700.743863
+  type: 'test'
+  ...
+# Subtest: B Home-Bildschirm-App ohne Zugangscode: zuerst nur "Geraet verbinden"; QR-Code mit der Kamera IN der App -> das Kind waehlt sein Passwort
+ok 20 - B Home-Bildschirm-App ohne Zugangscode: zuerst nur "Geraet verbinden"; QR-Code mit der Kamera IN der App -> das Kind waehlt sein Passwort
+  ---
+  duration_ms: 3183.121091
+  type: 'test'
+  ...
+# Subtest: live: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+ok 21 - live: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+  ---
+  duration_ms: 4637.077406
+  type: 'test'
+  ...
+# Subtest: test: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+ok 22 - test: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+  ---
+  duration_ms: 4531.37937
+  type: 'test'
+  ...
+# Subtest: live: real file backup/restore and undo keep permanent joke rejection; event restore has separate unwrapped modern coverage
+ok 23 - live: real file backup/restore and undo keep permanent joke rejection; event restore has separate unwrapped modern coverage
+  ---
+  duration_ms: 2946.27294
+  type: 'test'
+  ...
+# Subtest: frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 24 - frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 2273.30801
+  type: 'test'
+  ...
+# Subtest: chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 25 - chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 2220.036843
+  type: 'test'
+  ...
+# Subtest: DE/US-EN daily word and existing parent overview are touch-readable at 320/768/1024 without hover
+ok 26 - DE/US-EN daily word and existing parent overview are touch-readable at 320/768/1024 without hover
+  ---
+  duration_ms: 8077.210307
+  type: 'test'
+  ...
+# Subtest: Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel erneuern (Felder); eigenes Geraet startet direkt im Erwachsenenbereich
+not ok 27 - Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel erneuern (Felder); eigenes Geraet startet direkt im Erwachsenenbereich
+  ---
+  duration_ms: 38434.128829
+  type: 'test'
+  location: '/workspace/work/bq-paket3-schritt3-20261202/tests/konto-einladungen-browser.test.mjs:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.click: Timeout 30000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('details.psec[data-psec="devices"] > summary')[22m
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/workspace/work/bq-paket3-schritt3-20261202/tests/konto-einladungen-browser.test.mjs:114:71)
+  ...
+# Subtest: Browser: Admin laedt einen Elternteil ein, zeigt Link/QR, speichert die Einladung und der erste Eltern-Login klappt
+ok 28 - Browser: Admin laedt einen Elternteil ein, zeigt Link/QR, speichert die Einladung und der erste Eltern-Login klappt
+  ---
+  duration_ms: 3270.745614
+  type: 'test'
+  ...
+# Subtest: Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - beide mit Name und Lernstand, Schuldaten nur mit Freigabe, nach dem Ende verschwindet nur dieses Kind, nichts aus eltern:allg oder kind:privat
+ok 29 - Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - beide mit Name und Lernstand, Schuldaten nur mit Freigabe, nach dem Ende verschwindet nur dieses Kind, nichts aus eltern:allg oder kind:privat
+  ---
+  duration_ms: 6186.611533
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=221061887
+# Familie 1: Kathies iPad: BQ_SEED=221062206
+# Familie 2: Peters Laptop: BQ_SEED=221062429
+# Familie 2: Kathies iPad: BQ_SEED=221062699
+# Geraet der Lehrkraft: BQ_SEED=221063035
+# Subtest: Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eindeutig, bei gleichem Namen mit Geburtsdatum (Jahr vom Kind oder von den Eltern)
+ok 30 - Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eindeutig, bei gleichem Namen mit Geburtsdatum (Jahr vom Kind oder von den Eltern)
+  ---
+  duration_ms: 3102.438495
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=221068026
+# Familie 1: Kathies iPad: BQ_SEED=221068392
+# Familie 2: Peters Laptop: BQ_SEED=221068670
+# Familie 2: Kathies iPad: BQ_SEED=221069026
+# Geraet der Lehrkraft: BQ_SEED=221070022
+# Subtest: Lehrkraft: eine Freigabe der anderen Familie wird keinem Kind gleichen Namens zugeordnet (falsche Einladung)
+ok 31 - Lehrkraft: eine Freigabe der anderen Familie wird keinem Kind gleichen Namens zugeordnet (falsche Einladung)
+  ---
+  duration_ms: 2233.782985
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=221071125
+# Familie 1: Kathies iPad: BQ_SEED=221071438
+# Familie 2: Peters Laptop: BQ_SEED=221071694
+# Familie 2: Kathies iPad: BQ_SEED=221071938
+# Geraet der Lehrkraft: BQ_SEED=221072704
+# zweites Geraet der Lehrkraft: BQ_SEED=221072954
+# Subtest: Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft sieht Klasse und Schule nur mit Freigabe; die andere Familie nie
+ok 32 - Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft sieht Klasse und Schule nur mit Freigabe; die andere Familie nie
+  ---
+  duration_ms: 2854.012573
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=221073354
+# Familie 1: Kathies iPad: BQ_SEED=221073795
+# Familie 2: Peters Laptop: BQ_SEED=221074097
+# Familie 2: Kathies iPad: BQ_SEED=221074396
+# Geraet der Lehrkraft: BQ_SEED=221075225
+# Subtest: version comes from package.json plus git metadata
+ok 33 - version comes from package.json plus git metadata
+  ---
+  duration_ms: 236.207846
+  type: 'test'
+  ...
+# Subtest: same commit gives the same release and hash; uncommitted changes mark the version as draft
+ok 34 - same commit gives the same release and hash; uncommitted changes mark the version as draft
+  ---
+  duration_ms: 58.447422
+  type: 'test'
+  ...
+# Subtest: version text formats beta and final releases for the UI
+ok 35 - version text formats beta and final releases for the UI
+  ---
+  duration_ms: 0.360865
+  type: 'test'
+  ...
+# Subtest: the app contains the version marker exactly once; inserting and reading back works
+ok 36 - the app contains the version marker exactly once; inserting and reading back works
+  ---
+  duration_ms: 68.976185
+  type: 'test'
+  ...
+# Subtest: the app contains the release marker exactly once; inserting the current release works
+ok 37 - the app contains the release marker exactly once; inserting the current release works
+  ---
+  duration_ms: 82.686915
+  type: 'test'
+  ...
+# Subtest: dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+ok 38 - dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+  ---
+  duration_ms: 1058.720829
+  type: 'test'
+  ...
+# Subtest: unbuilt app: About shows "Entwicklungsstand", no errors
+ok 39 - unbuilt app: About shows "Entwicklungsstand", no errors
+  ---
+  duration_ms: 776.972278
+  type: 'test'
+  ...
+# Subtest: built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+ok 40 - built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+  ---
+  duration_ms: 1279.585494
+  type: 'test'
+  ...
+# Subtest: published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+ok 41 - published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+  ---
+  duration_ms: 3818.885932
+  type: 'test'
+  ...
+# Subtest: automatic update: a newer published version is loaded by itself (no manual reinstall)
+ok 42 - automatic update: a newer published version is loaded by itself (no manual reinstall)
+  ---
+  duration_ms: 6035.514115
+  type: 'test'
+  ...
+# Subtest: automatic update waits while the child is in a round and updates back on the start page
+ok 43 - automatic update waits while the child is in a round and updates back on the start page
+  ---
+  duration_ms: 7577.019651
+  type: 'test'
+  ...
+# Subtest: live check: same version, other version, unreachable
+ok 44 - live check: same version, other version, unreachable
+  ---
+  duration_ms: 772.933814
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 43
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63721.562657

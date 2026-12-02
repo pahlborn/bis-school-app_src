@@ -47,12 +47,12 @@ for(const bauart of['live','test'])test(`${bauart}: daily word has no learning c
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
-test('live: real file backup/restore and undo keep permanent joke rejection; event build remains blocked elsewhere',async()=>{
+test('live: real file backup/restore and undo keep permanent joke rejection; event restore has separate unwrapped modern coverage',async()=>{
  const{ctx,page,fehler,server,id,pre}=await setup('live');try{
   // Actual child UI creates the ban before entering the existing parent restore route.
   await page.evaluate(()=>window.__contentTest.start('numbers'));for(let i=0;i<8;i++){const s=await zustand(page);await frageBeantworten(page,s.round[s.idx]);await klick(page,'#nextBtn');}
   await page.locator('[data-treat="joke"]').tap();const rejected=await page.locator('#treatBody [data-content-vote]').first().getAttribute('data-content-item');await page.locator('#treatBody [data-content-vote="down"]').tap();
-  await page.locator('#homeBtn').tap();await parent(page);await page.locator('#pSettings').tap();await page.locator('details[data-psec="backup"] > summary').tap();
+  await page.locator('#homeBtn').tap();await parent(page);await page.locator('#pSettings').tap();await page.locator('details[data-psec="backup"] > summary').tap();await page.locator('[data-focus-setting="backup"]').first().tap();
   const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-backup]').click()]);const backup=JSON.parse(await readFile(await download.path(),'utf8'));assert.ok(JSON.parse(backup.data.jokeRejected).includes(rejected));assert.ok(JSON.parse(backup.data.contentFeedback)['joke:'+rejected]);
   const data={total:'0'},audio=[],body={format:'bq-sicherung-1',child:id,user:'mia',createdAt:'2026-11-20T08:00:00Z',data,audio};body.sha256=createHash('sha256').update(JSON.stringify({data,audio})).digest('hex');
   await page.locator('#pRestoreFile').setInputFiles({name:'synthetic-older-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});await page.waitForSelector('#pRestoreGo');await page.locator('#pRestoreGo').tap();

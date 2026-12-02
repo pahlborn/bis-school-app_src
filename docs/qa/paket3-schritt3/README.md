@@ -27,11 +27,12 @@ Sicherungen behalten das Format `bq-sicherung-1` und lesen vorhandene Dateien. A
 
 Die Ergebnisse werden **nicht addiert**: Läufe überlappen und frühe Stände gehen späteren Korrekturen voraus. [Maschinenlesbarer Laufnachweis](test-results.json) enthält Befehle, Auswahl, ursprüngliche Ergebnisse und Log-SHA. Die entscheidenden Logkopien sind hier unter [logs/](logs/) enthalten (nur Leerzeichen am Zeilenende entfernt; Original- und Kopie-SHA dokumentiert); die übrigen frühen Rohlogs bleiben im lokalen Kontrollpaket. Tests und Bildbelege sind reproduzierbar.
 
-- Letzter vollständiger bestehender Versionstest: 12/12 innerhalb des 19/19-Laufs mit allen sieben `stufe1-p4`-Fällen nach finalem D-Produkttext.
+- Letzter vollständiger bestehender Versionstest: 12/12 innerhalb der benannten Consumer-Regression nach Kalender-Linkkorrektur; zuvor ebenfalls 12/12 im 19/19-Lauf mit allen sieben `stufe1-p4`-Fällen nach finalem D-Produkttext.
 - Unverkleideter moderner Ereignisbau + Restore-Modul + vollständige Versionstest-Datei: 19/19. Zusatzlauf Kind/ohne Anmeldung/abgelaufene Lehrkraft: 2/2.
 - Geerbte Restore-/Titel-/Sterne-/Baum-/Zwei-Geräte-/Altlasten-Regression: 52/53 im ersten erweiterten Lauf; einziger Fehler war der falsch geformte neue Snapshot-Test (`base.upTo` fehlte), anschließend im 19/19-Lauf korrigiert und bestanden. Die anderen 52 Fälle wurden nicht als später erneut ausgeführt ausgegeben.
 - Frühere gezielte Kernprüfung: 167/167; fokussierte Navigation/Schalter/Version: 54/54. Diese sind Vorstände des letzten D-Texts und kein Ersatz für finale CI.
 - Moderner heutiger D2-Weg abschließend 1/1: echte bekannte Lehrkraft, Übersicht/Fach/Steuerung/Evaluations, Banner, gesperrte Steuerungen und altes Elternformular ohne neue Ereignisse; heutiger lokaler D1-Ersatz-/Widerrufsweg im 19/19-Lauf bestanden.
+- Benannte abschließende Navigation/Consumer: 43/44 im ersten Lauf; einziger Restfehler war der direkte alte Gerätezugriff nach dem fokussierten Familienweg, anschließend beide Konto-Browserfälle 2/2. Historischer Upgrade-Browser 1/1. Diese Ergebnisse werden nicht zu einem künstlichen Gesamt-PASS addiert.
 - Vollständige finale CI: **NOT_RUN vor diesem lokalen Freeze**. Unabhängige Sentinel-Abnahme und tatsächlicher Claude-Bildvergleich: **NOT_RUN hier**, Atlas führt ihre wirklichen Ergebnisse separat. Peters Abnahme/Merge/Deployment: ausstehend.
 
 Keine komplette lokale npm-Suite zusätzlich zur finalen CI. Kein neuer nativer Code; keine Behauptung über physisches iPad, Safari, PWA oder entfernten Produktivspeicher.
@@ -81,6 +82,17 @@ Die übrigen Hauptfotos oben verwenden dieselbe index.html-/Modul-/Fontquelle, a
 | Version unter Über Big Quest | [Zahnrad](mock/Zahnrad-1280.png) | ![Actual builder version desktop](additional/about-version-1280.png) | ![Actual builder version phone](additional/about-version-390.png) |
 | Geöffnetes Schulformular | [Dialog Profil](mock/DialogProfil-1280.png) | ![School form desktop](additional/school-form-1280.png) | ![School form phone](additional/school-form-390.png) |
 | Gruppen- und einzelne Questschalter | [G Einstellungen](mock/Einstellungen7-1280.png) | ![Quest choices desktop](additional/quest-choices-1280.png) | ![Quest choices phone](additional/quest-choices-390.png) |
+
+### Benannter Rückwegfehler vor finaler CI korrigiert
+
+Der bestehende Kalender-Hilfelink führte nach der Dialogaufteilung noch zu `kind` und damit zum Profil statt zum Kalender. Nur `supportGuideHTML` wurde auf den vorhandenen Weg `kalender` und dessen vorhandene Bezeichnung umgestellt. Die alten Reminder-Inhaltsprüfungen bleiben wirksam. [Quell-/Fotokorrelation](photo-correlation.json): Module und die in den bisherigen 56 Fotos gerenderten Funktionen bleiben unverändert; die einzige Produktänderung seit dem ersten Freeze betrifft diesen hier neu aufgenommenen Link. Kein vollständiger Fotoneustart und keine Aussage, die älteren Aufnahmen hätten die neue index.html-SHA.
+
+| Tatsächlich geänderter Weg | Desktop | Telefon |
+| --- | --- | --- |
+| Kalender-Hilfelink im Unterstützungsblock | ![Calendar help desktop](calendar-fix/calendar-help-1280.png) | ![Calendar help phone](calendar-fix/calendar-help-390.png) |
+| Tatsächliches Kalenderziel nach Tippen | ![Calendar destination desktop](calendar-fix/calendar-destination-1280.png) | ![Calendar destination phone](calendar-fix/calendar-destination-390.png) |
+
+[Manifest des korrigierten Wegs](calendar-fix/manifest.json): echter Builder, verifizierte Fonts, feste Ansichten, tatsächliches Tippen/Scrollen und hover:none vor/nach Aufnahme. Zusätzlich wurden nur die konkret benannten bestehenden Formular-/Einladungs-/Extras-Testnavigationen an die fokussierten Ziele angepasst; ihre fachlichen Behauptungen bleiben erhalten.
 
 ### F · tatsächliche Rückmeldung, keine eigene Vorlage
 

@@ -1,0 +1,9 @@
+{
+  "originalProductFreeze": "47bcede3bc80adf2e0c5834e1252f243453b8b79",
+  "mainAndAdditionalCapturedIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
+  "calendarFixCapturedIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218",
+  "unchangedModuleTree": "be1d83c7ff68284824f83036c731fa64c466d97b",
+  "onlyProductDelta": "supportGuideHTML: calendar help link target kind -> kalender, using existing calendar label; no other product source changes from original freeze.",
+  "mainAndAdditionalPhotoValidity": "Their rendered settings/dialog/controls remain unchanged. The newly changed support link and destination have separate original fixed-viewport desktop/phone evidence.",
+  "newCaptureManifest": "calendar-fix/manifest.json"
+}

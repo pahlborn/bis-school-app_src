@@ -51,11 +51,11 @@ test('T17 supporting your child: our suggestion on top, link to the calendar rem
   await page.locator('.phdr [data-plang="de"]').click();
   // the link opens ⚙ "For <child>" with the calendar reminder
   const d = await kapitel(page);
-  const link = d.locator('a.pgo[data-pgoto="kind"]');
-  assert.match(await link.innerText(), /⚙️ → „👧 Für mia“/);
+  const link = d.locator('a.pgo[data-pgoto="kalender"]');
+  assert.match(await link.innerText(), /⚙️ → „Kalender-Erinnerung \(freiwillig\)“/);
   await link.click(); await page.waitForSelector('#pSetBack');
-  assert.equal(await page.locator('#aboutBody details.psec[data-psec="settings"][open]').count(), 1);
-  assert.match(await page.locator('#aboutBody details.psec[data-psec="settings"]').innerText(), /Freiwillige Kalender-Erinnerung/);
+  assert.equal(await page.locator('#aboutBody details.psec[data-psec="reminder"][open]').count(), 1);
+  assert.match(await page.locator('#aboutBody details.psec[data-psec="reminder"]').innerText(), /Freiwillige Kalender-Erinnerung/);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

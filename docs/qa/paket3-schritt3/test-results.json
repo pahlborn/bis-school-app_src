@@ -102,6 +102,52 @@
       "todo": 0,
       "sourceLogSHA256": "f7a5eb5011e2ef4ae5e6cbbb723f7975d743fae65f8e201e24ae270710edc268",
       "normalization": "Trailing spaces removed in public copy only; original raw source log retained in local control package."
+    },
+    {
+      "log": "logs/p3-named-consumer-regressions.log",
+      "sha256": "258e51d18cad34cdd9a4ebc444c84110298bb3c44d5660b1da8c267147ecc999",
+      "sourceLogSHA256": "5f78144316c66846db5bcc3a73145fe30fc9b8fde66f3d235945ca5f249bfe22",
+      "command": "node --test tests/konto-einladungen-browser.test.mjs tests/erstanmeldung-browser.test.mjs tests/inhalte.test.mjs tests/lehrkraft-schueler.test.mjs tests/elternbereich-f5.test.mjs tests/anmeldung.test.mjs tests/version.test.mjs",
+      "scope": "43/44; remaining old devices/account-delete navigation fixed and retested next; calendar help route and complete version file passed",
+      "productIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218",
+      "normalization": "Trailing spaces removed in public copy only; original raw log retained locally.",
+      "tests": 44,
+      "pass": 43,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "log": "logs/p3-named-konto-consumer-recovery.log",
+      "sha256": "4786f437f01b3d6f2736e38f8ef40345e119f37e1754710fbcd1fa34ec48fd30",
+      "sourceLogSHA256": "4786f437f01b3d6f2736e38f8ef40345e119f37e1754710fbcd1fa34ec48fd30",
+      "command": "node --test tests/konto-einladungen-browser.test.mjs",
+      "scope": "2/2; explicit devices/family return after focused child-creation, all prior password/QR/clipboard/account-delete assertions retained",
+      "productIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218",
+      "normalization": "Trailing spaces removed in public copy only; original raw log retained locally.",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "log": "logs/p3-named-upgrade-consumer.log",
+      "sha256": "95b087249df841893969b1a7f142bc32bcb7c795c17ae5f3f140fc2de5e1a949",
+      "sourceLogSHA256": "95b087249df841893969b1a7f142bc32bcb7c795c17ae5f3f140fc2de5e1a949",
+      "command": "node --test tests/evaluation-upgrade-browser.test.mjs",
+      "scope": "1/1; exact historical client rejects original assessment, upgraded actual profile recovers it; only current family navigation adapted",
+      "productIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218",
+      "normalization": "Trailing spaces removed in public copy only; original raw log retained locally.",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
     }
-  ]
+  ],
+  "latestProductIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218"
 }

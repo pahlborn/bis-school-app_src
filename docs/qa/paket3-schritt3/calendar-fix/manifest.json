@@ -1,0 +1,97 @@
+{
+  "createdAt": "2026-12-02T14:18:27.844Z",
+  "build": "appLesen(test) + actual appZusammensetzen (version/release/accounts/school/fonts), before synthetic transport config/hooks",
+  "sourceIndexSHA256": "5cca2b306845a1ff01517013c2f319e79e637384bd379b21a2e90237c9f0a218",
+  "assembledAppSHA256": "fd27d7006d3947d3787f64b90203ee56c946943d5a436b3fa58e38908df02b08",
+  "readBackVersion": {
+    "n": 318,
+    "major": 0,
+    "minor": 163,
+    "patch": 0,
+    "kanal": "beta",
+    "hash": "47bcede",
+    "date": "02.12.2026 15:18",
+    "draft": true
+  },
+  "priorFontOnlyPhotos": "Same index.html hash, modules and verified fonts; those omit build metadata and are not version evidence.",
+  "transport": "local encrypted mock; synthetic accounts only",
+  "realDevices": "NOT_RUN",
+  "screens": [
+    {
+      "page": "calendar-help",
+      "mock": null,
+      "file": "calendar-help-1280.png",
+      "width": 1280,
+      "height": 900,
+      "hoverNone": true,
+      "scrollY": 1722,
+      "document": 2622,
+      "body": 2622,
+      "appBottom": 2622.390625,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "calendar-destination",
+      "mock": "Zahnrad",
+      "file": "calendar-destination-1280.png",
+      "width": 1280,
+      "height": 900,
+      "hoverNone": true,
+      "scrollY": 500,
+      "document": 1965,
+      "body": 1965,
+      "appBottom": 1965.421875,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "calendar-help",
+      "mock": null,
+      "file": "calendar-help-390.png",
+      "width": 390,
+      "height": 844,
+      "hoverNone": true,
+      "scrollY": 2418,
+      "document": 3493,
+      "body": 3493,
+      "appBottom": 3492.546875,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "page": "calendar-destination",
+      "mock": "Zahnrad",
+      "file": "calendar-destination-390.png",
+      "width": 390,
+      "height": 844,
+      "hoverNone": true,
+      "scrollY": 788,
+      "document": 2289,
+      "body": 2289,
+      "appBottom": 2288.578125,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "hoverNoneBeforeCapture": true,
+      "hoverNoneAfterCapture": true
+    }
+  ]
+}

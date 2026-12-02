@@ -8,7 +8,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten } from './app-hilfen.mjs';
+import { appServer, browserStarten,elternSeite } from './app-hilfen.mjs';
 import { githubNachbau } from './module/github-nachbau.mjs';
 import { githubSpeicher } from '../src/module/github.mjs';
 import { startcodeAusstellen, ersteAnmeldung } from '../src/module/konto.mjs';
@@ -83,6 +83,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   // ⚙ -> Abschnitt "Familie" aufklappen -> Kind anlegen
   await P.page.locator('#pSettings').click();
   await P.page.locator('details.psec[data-psec="family"] > summary').click();
+  await P.page.locator('[data-focus-setting="family"]').click();
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill('Kathie');
   await P.page.locator('#kKindWeiter').click();
@@ -110,7 +111,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   await P.page.locator('#kQrFertig').click();
 
   // ⚙ "Meine Geraete" -> Zugang neu absichern: Felder fuer den Passwortspeicher
-  await P.page.locator('details.psec[data-psec="devices"] > summary').click();
+  await elternSeite(P.page,'devices');
   assert.match(await P.page.locator('details.psec[data-psec="devices"]').textContent(), /Meine Geräte[\s\S]*\(dieses Gerät\)[\s\S]*Zugang neu absichern[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/);
   // Device handoff shows a copyable link AND the same exact URL inside its QR graphic.
   // This works for another browser/WebView on the same tablet, not only a second screen.
@@ -158,6 +159,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   await P.page.locator('#kBack').click();
 
   // Konto loeschen: Passwortfeld hat denselben Schalter
+  await elternSeite(P.page,'family');
   await P.page.locator('#kKontoLoeschen').click();
   await P.page.waitForSelector('#kKlForm');
   await togglePruefen(P.page, 'kKlPw', 'Werkzeug-Eltern-Passwort-1', 'current-password');
@@ -197,6 +199,7 @@ test('Browser: Admin laedt einen Elternteil ein, zeigt Link/QR, speichert die Ei
   assert.match(link, /#zugang=.*&start=mira\.sonnental\//);
   assert.ok(link.includes('/' + code), 'Link traegt den Startcode');
   assert.equal(d, /<path fill="#000" d="([^"]*)"/.exec(qrSvg(link, { ecc: 'M', rand: 4 }))[1], 'QR-Code traegt genau den sichtbaren Link');
+  A.page.once('dialog',d=>d.accept());
   const [download] = await Promise.all([A.page.waitForEvent('download'), A.page.locator('#kQrMail').click()]);
   assert.equal(download.suggestedFilename(), 'Big-Quest-invitation-mira.sonnental.html');
   await A.page.locator('#kQrFertig').click();
