@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de" data-preset="dummy" data-theme="light" data-device="desktop" data-button="flat" data-language="flags" data-dialog="surface" data-subjects="list" data-notice="strip">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Big Quest Styleguide</title>
+  <link rel="stylesheet" href="bausteine.css">
+  <script src="styleguide.js" defer></script>
+</head>
+<body class="sg">
+  <header class="sg-toolbar">
+    <a class="bq-button bq-button--text sg-brand" href="#home">Big Quest Styleguide</a>
+    <nav class="sg-nav" aria-label="Styleguide">
+      <a class="bq-button bq-button--secondary" href="#seite-1">1 · Übersicht</a>
+      <a class="bq-button bq-button--secondary" href="#seite-4">4 · Aufgabensteuerung</a>
+      <a class="bq-button bq-button--secondary" href="#alle">Alle BQ-Seiten</a>
+      <a class="bq-button bq-button--secondary" href="#katalog">Bausteinkatalog</a>
+    </nav>
+    <button class="bq-button bq-button--primary" id="sg-controls-toggle" aria-controls="sg-controls" aria-expanded="false">⚙ Bedienfeld</button>
+  </header>
+  <div class="sg-layout">
+    <main id="sg-main" tabindex="-1"></main>
+    <aside id="sg-controls" class="sg-controls" hidden aria-label="Gestaltungsbedienfeld">
+      <div class="sg-controls-heading"><h2>Gestaltung</h2><button class="bq-button bq-button--icon" id="sg-controls-close" aria-label="Bedienfeld schließen">✕</button></div>
+      <form id="sg-form">
+        <fieldset><legend>Voreinstellung</legend>
+          <label class="sg-field">Voreinstellung<select id="preset" name="preset"><option value="dummy">Klickdummy</option><option value="app">App heute</option></select></label>
+        </fieldset>
+        <fieldset><legend>Grundwerte</legend>
+          <label class="sg-field">Akzentfarbe <input type="color" name="accent" data-token="--bq-accent"></label>
+          <label class="sg-field">Hintergrund <input type="color" name="background" data-token="--bq-bg"></label>
+          <label class="sg-field">Rundung (px) <output for="radius" id="radius-value"></output><input id="radius" type="range" min="0" max="28" step="1" name="radius" data-token="--bq-radius"></label>
+          <label class="sg-field">Schatten<select name="shadow" data-choice="shadow"><option value="none">Aus</option><option value="subtle">Dezent</option><option value="strong">Kräftig</option></select></label>
+          <label class="sg-field">Rahmenstärke (px)<output for="border" id="border-value"></output><input id="border" type="range" min="0" max="4" step="1" name="border" data-token="--bq-border"></label>
+          <label class="sg-field">Überschriften<select name="heading" data-token="--bq-heading"><option value="Fredoka">Fredoka</option><option value="Nunito">Nunito</option></select></label>
+          <label class="sg-field">Knopfschrift<select name="buttonFont" data-token="--bq-button-font"><option value="Nunito">Nunito</option><option value="Fredoka">Fredoka</option></select></label>
+          <label class="sg-field">Grundschriftgröße (px)<output for="font-size" id="font-size-value"></output><input id="font-size" type="range" min="14" max="22" step="1" name="fontSize" data-token="--bq-font-size"></label>
+          <label class="sg-field">Abstände<select name="spacing" data-choice="spacing"><option value="compact">Kompakt</option><option value="normal">Normal</option><option value="generous">Großzügig</option></select></label>
+          <label class="sg-field">Knopfhöhe (px)<output for="button-height" id="button-height-value"></output><input id="button-height" type="range" min="44" max="64" step="1" name="buttonHeight" data-token="--bq-button-height"></label>
+        </fieldset>
+        <fieldset><legend>Varianten</legend>
+          <label class="sg-field">Knopf<select name="button" data-choice="button"><option value="flat">Flach</option><option value="shadow">Mit Schatten</option></select></label>
+          <label class="sg-field">Sprachwahl<select name="language" data-choice="language"><option value="flags">Zwei Flaggen</option><option value="single">Aktuelle Flagge + DE/EN</option></select></label>
+          <label class="sg-field">Rückfrage<select name="dialog" data-choice="dialog"><option value="surface">Eigene Fläche</option><option value="browser">Browserfenster (angedeutet)</option></select></label>
+          <label class="sg-field">Fachzeilen<select name="subjects" data-choice="subjects"><option value="list">Liste</option><option value="tiles">Zwei Kacheln</option></select></label>
+          <label class="sg-field">Hinweisleiste<select name="notice" data-choice="notice"><option value="strip">Leiste</option><option value="card">Karte</option></select></label>
+        </fieldset>
+        <fieldset><legend>Ansicht</legend>
+          <label class="sg-field">Farbmodus<select name="theme" data-choice="theme"><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
+          <label class="sg-field">Breite<select name="device" data-choice="device"><option value="phone">Handy (390 px)</option><option value="desktop">Desktop (1280 px)</option></select></label>
+        </fieldset>
+        <section class="sg-contrast" aria-labelledby="contrast-title"><h3 id="contrast-title">Kontrast · WCAG 2.2 AA</h3><div id="contrast-status" role="status" aria-live="polite"></div><ul id="contrast-warnings"></ul></section>
+        <div class="bq-actions">
+          <button type="button" class="bq-button bq-button--primary" id="sg-export">Auswahl festhalten</button>
+          <button type="button" class="bq-button bq-button--secondary" id="sg-reset">Zurücksetzen</button>
+        </div>
+        <section id="sg-export-section" hidden><label class="sg-field">Auswahl zum Kopieren<textarea id="sg-export-text" rows="12" readonly></textarea></label><button class="bq-button bq-button--secondary" type="button" id="sg-copy">Text kopieren</button><p id="sg-copy-status" role="status"></p></section>
+      </form>
+    </aside>
+  </div>
+  <footer class="sg-footer">Lieferung 1 · Gestaltung zum Ausprobieren · ausschließlich Beispieldaten</footer>
+  <noscript>Bitte JavaScript aktivieren, um den Styleguide auszuprobieren.</noscript>
+</body>
+</html>
