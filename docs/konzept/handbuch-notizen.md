@@ -130,3 +130,9 @@ Veröffentlichungsnachweis: Quelle `b49ac90`, Veröffentlichung `b92bc5d`, `--li
 ## Veröffentlichungsnachweis · 0.162.1-beta · 01.12.2026
 
 Paket 3, Schritt 2 und die Nussknacker-Erweiterung sind gemeinsam auf **https://big-quest-test.github.io/** veröffentlicht. Quelle `6106e06238b591b8e12401e481dc4bdf6cfd5865` (Merge #345, einschließlich #344/#343), Sicherung `sicherung/stand-test-0.162.1`, Veröffentlichung `5dd71dc68f776416fa327303e9ce80b1c7954a2d`. Die vollständige Testreihe auf genau diesem Main besteht mit **1.366/1.366**, Build-Suchlauf 18/18, GitHub Pages erfolgreich und `--live-pruefen` **gleich**. Alle fünf öffentlichen Dateien sind bytegleich zum Build. Die unveränderten veröffentlichten Dateien wurden mit einer rein lokalen synthetischen Konten-Replica durchlaufen: Eltern-Aufgabensteuerung und Evaluations in EN/DE, Kind nach falscher Quizantwort und bei erneutem Öffnen, drei Kinderansichten (320px/Tablet hoch/quer), alle 24 eingebetteten Bilder decodiert und ihre Bytes gegen das Originalpaket geprüft. Keine echten Konten-/Providerdaten oder externen Speicheränderungen; keine physische Safari-/iPad-Prüfung. Das bisherige Produktivsystem wurde nicht veröffentlicht.
+
+
+## Advent: Nussknacker-Langfassung · 0.162.2-beta (Quellkandidat, nicht veröffentlicht)
+
+- Alle 24 Folgen enthalten nun die gelieferte längere Fassung auf Deutsch und Englisch. Die erste deutsche Folge umfasst im Erzähltext 196 Wörter. Bereits geöffnete Türchen zeigen sofort die längere Folge, ohne den Öffnungsstand zurückzusetzen. Bilder, Bildbeschreibungen, Lesesprachen und sämtliche Kalenderregeln bleiben erhalten; die Bilder stehen weiterhin offline bereit.
+- EN: All 24 Nutcracker episodes now contain the supplied longer English and German edition. Previously opened doors show the longer chapter directly without resetting progress. Pictures, alt descriptions, reading-language settings and calendar rules stay the same, with pictures still available offline.
