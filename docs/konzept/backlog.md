@@ -196,7 +196,7 @@ Grundlage: App Review Guidelines von Apple, Recherche 29./30.11. Reihenfolge = R
 | A13 | TestFlight: Prüfung durch Apple („Beta App Review“) vor externen Testern; Konto im Apple Developer Program | TestFlight | interne Tests ohne Prüfung möglich | offen |
 | A15 | Trinkgeld | 3.1.1, 1.3 | **Entscheidung Peter 30.11.:** Big Quest verlangt kein Geld; freiwilliges Trinkgeld als In-App-Kauf im Elternbereich (hinter der Elternsperre), schaltet nichts frei; in der Beschreibung im App Store erwähnen („freiwilliges Trinkgeld, schaltet nichts frei“). Steuerliche Behandlung vor dem Start klären. | entschieden |
 | A16 | Fernunterrichtsschutzgesetz (FernUSG) | § 1 FernUSG | **Entscheidung Peter 30.11.:** Big Quest bleibt kostenlos; damit greift das FernUSG nicht (es setzt ein Entgelt voraus). Ein Preis, auch 1 €, könnte eine Zulassung bei der ZFU erfordern, weil automatisch ausgewertete Übungsfragen als Lernerfolgskontrolle gelten könnten. Reform beobachten (Referentenentwurf August 2026 will das FernUSG samt Zulassungspflicht abschaffen). Der Hinweis „privates Produkt, kein Lernersatz“ bleibt, ändert die rechtliche Einordnung aber nicht. | entschieden |
-| A17 | Freigabe nur an bestätigte Lehrkräfte und den Admin | 5.1.4 | **Peter 02.12.:** Beim Umsetzen von Schritt 3 (D.1) fehlte eine bestätigte Zuordnung von Lehrkraftrolle und Schlüsseln. Bis dahin gilt der heutige Freigabeweg an einen vom Elternteil eingegebenen Benutzernamen, ohne Text, der „nur Lehrkräfte“ verspricht. Eigener Sicherheitsauftrag (z. B. vom Admin bestätigte Rolle, einmalige Bestätigung bestehender Konten). **Spätestens vor 2b.** |
+| A17 | Freigabe nur an bestätigte Lehrkräfte und den Admin | 5.1.4 | **Peter 02.12.:** Beim Umsetzen von Schritt 3 (D.1) fehlte eine bestätigte Zuordnung von Lehrkraftrolle und Schlüsseln. Bis dahin gilt der heutige Freigabeweg an einen vom Elternteil eingegebenen Benutzernamen, ohne Text, der „nur Lehrkräfte“ verspricht. Eigener Sicherheitsauftrag (z. B. vom Admin bestätigte Rolle, einmalige Bestätigung bestehender Konten). **Spätestens vor 2b.** Einzelheiten: BQ-SEC-ROLE-01 (unten). |
 
 - **Test der Abzeichen-Namen mit einem Kind (30.11.):** Problem Solver, Creative Cookie, Mission Finisher und Practice Pro kamen gut an; „Attitude“ und „Curiosity“ waren unbekannte Wörter; bei Brave Spark, Unplugged Hero und Curiosity Champion wählte das Kind andere Namen. **Entscheidung Peter 30.11.:** Die acht Namen bleiben wie beschlossen (umgesetzt mit Paket 2, 0.160.0-beta); Kinder lernen neue Wörter und Bedeutungen.
 
@@ -246,9 +246,16 @@ Finale vollständige CI und unabhängige A–E-Abnahme am unveränderlichen Lief
 
 ### BQ-SEC-ROLE-01 · Rollenprüfung für Freigabeempfänger
 
+Gleicher Punkt wie A17 in der Prüfliste Apple-Vorgaben; hier die Einzelheiten.
+
 - **Status:** offen, eigener Sicherheitsauftrag; ausdrücklich nicht in 0.163.0-beta als erledigt ausweisen.
 - **Owner:** Atlas für Beauftragung und Nachverfolgung; Implementierungsowner vor Beginn benennen.
 - **Termin:** spätestens **vor Stufe 2b**, gemäß Peters enger Entscheidung vom 02.12.2026.
 - **Auftrag:** Die Beschränkung der Freigabeempfänger auf Lehrkräfte und Admin sicher prüfen. Bis dahin verspricht die Oberfläche diese Beschränkung nicht. Die konkrete Sicherheitsprüfung und vorhandene Konten in einem eigenen, unabhängig geprüften Auftrag behandeln.
 - **Abnahme:** zulässige Rollen nachweisen, unzulässige Empfänger ablehnen und vorhandene Konten berücksichtigen; unabhängige Sicherheitsprüfung vor Umsetzung/Abnahme.
 - **Abgrenzung:** Die bestehende Produktgrenze bei frischen, entfernten modernen Konten (Empfängerentdeckung und Freigabezustellung) ist getrennt von der Rollenentscheidung und nicht als gelöst ausgewiesen. Keine neue entfernte Zustellung in diesem Schritt beauftragt.
+
+## Hinweise aus der Durchsicht von 0.163.0-beta (Claude, 02.12.)
+
+- **Für den Styleguide (Paket S):** Der Sammelschalter „teils“ sieht in der App aus wie „aus“ (grau, Knopf links); nur die Beschriftung unterscheidet. Im Styleguide hat „teils“ eine eigene Farbe – beim Umstellen übernehmen.
+- **Für die Textdurchsicht (Paket 5):** Die Ansicht der Lehrkraft zeigt Texte für Eltern („Idee für zu Hause“, „Ihr letzter Besuch“); prüfen, was die Lehrkraft stattdessen sehen soll. „Freigabe bis 15.12“ ohne Schlusspunkt beim Datum.
