@@ -2,7 +2,7 @@
   "runtime": "Node 22.23.4; Chromium /usr/bin/chromium; CHROMIUM_PATH set; local synthetic transport only",
   "sourceIndexSHA256": "85f072b01a654dae08365c90685089e1b87e351be82a7405fd288d8088767cf5",
   "countsMustNotBeCombined": true,
-  "fullFinalCI": "NOT_RUN at coherent footer-ID/G5 initialization freeze; two earlier full failures preserved separately",
+  "fullFinalCI": "NOT_RUN at test/docs-only known-language consumer freeze; previous three full CI failures retained separately",
   "actualClaudeComparison": "NOT_RUN by this author",
   "runs": [
     {
@@ -243,6 +243,22 @@
       "skipped": 0,
       "todo": 0,
       "normalization": "Trailing spaces removed in public copy only; original raw log retained privately."
+    },
+    {
+      "log": "logs/p3-known-language-consumers-and37.log",
+      "sha256": "c8843716e6c31d14cf53f2b234b1b6fe77df6235f78fc45add06dfd4eba92f7a",
+      "sourceLogSHA256": "c8843716e6c31d14cf53f2b234b1b6fe77df6235f78fc45add06dfd4eba92f7a",
+      "command": "node --test tests/paket3-schritt2.test.mjs tests/version.test.mjs tests/info.test.mjs tests/profil.test.mjs tests/paket3-schritt3.test.mjs tests/lehrkraft-schueler.test.mjs",
+      "scope": "Entire original Schritt2 file9/9 plus full prior37 selection including complete version12/12. Only test fixture saves actual known DE/EN via UI before held-sync counts; all original2of2/1/15s/error/retry/stale/cross-sibling consent negative assertions retained. Separate fresh-unknown G5 delayed/all-numeric-writes proof remains. No product change from5f.",
+      "productIndexSHA256": "0166cf19d79c0341e4ab5cc09f6a726b86f92b3ccb6c7940b2ce9d1646eee443",
+      "runtime": "Node22.23.4, Playwright1.56.1, official CI HeadlessShell141.0.7390.37",
+      "tests": 46,
+      "pass": 46,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "normalization": "Trailing spaces removed in public copy only; original raw log retained privately."
     }
   ],
   "latestProductIndexSHA256": "0166cf19d79c0341e4ab5cc09f6a726b86f92b3ccb6c7940b2ce9d1646eee443",
@@ -377,5 +393,61 @@
     "scope": "Independent actual saved-English fresh-login screenshot showed numeric German text after two animation frames; own previous final-label-only check passed despite wrong earlier writes.",
     "status": "FAIL at7a57, retained as original; independent rerun pending final source.",
     "authorRetest": "Actual delayed first-sync line is empty through two animation frames; all subsequent numeric labels are English; original last-label assertion retained."
+  },
+  "initializationFullCI": {
+    "head": "5f7d75b9b87466c990f6cad36ed13508979bd031",
+    "run": "46914891947",
+    "url": "https://github.com/pahlborn/bis-school-app_src/actions/runs/46914891947",
+    "conclusion": "FAILURE",
+    "tests": 1378,
+    "pass": 1376,
+    "fail": 2,
+    "skip": 0,
+    "build": "SUCCESS",
+    "perShard": [
+      {
+        "shard": 1,
+        "job": 143580049885,
+        "tests": 261,
+        "pass": 261,
+        "fail": 0
+      },
+      {
+        "shard": 2,
+        "job": 143580049019,
+        "tests": 218,
+        "pass": 218,
+        "fail": 0
+      },
+      {
+        "shard": 3,
+        "job": 143580049385,
+        "tests": 238,
+        "pass": 238,
+        "fail": 0
+      },
+      {
+        "shard": 4,
+        "job": 143580049133,
+        "tests": 265,
+        "pass": 265,
+        "fail": 0
+      },
+      {
+        "shard": 5,
+        "job": 143580049107,
+        "tests": 193,
+        "pass": 193,
+        "fail": 0
+      },
+      {
+        "shard": 6,
+        "job": 143580050510,
+        "tests": 203,
+        "pass": 201,
+        "fail": 2
+      }
+    ],
+    "scope": "All six original TAP totals. Two existing Schritt2 loading-count scenarios never save an account language, but hold all transport before expecting visible numeric progress; new unknown-preference contract leaves the line empty. C consent/negative checks precede the final held-reload wait and did not fail. Original assertions retained; fixtures now choose known DE/EN through actual UI and sync before holding. Product source unchanged."
   }
 }
