@@ -19,6 +19,10 @@ const provenance = JSON.parse(await fs.readFile(new URL('../docs/lizenzen/advent
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 // Only the approved title and one exact Step-2 block normalize to the original calendar baseline.
 function originalNonAdventStyles(source){
+  // Exact G.3 reuse of the existing switch: no exemption for surrounding CSS.
+  {const approved=".psw[aria-pressed=true] i,.psw[aria-checked=true] i{background:#2DB37A}",original=".psw[aria-pressed=true] i{background:#2DB37A}";assert.equal(source.split(approved).length,2,'one exact approved G3 selector delta');source=source.replace(approved,original);}
+  {const approved=".pstuck li{margin:4px 0}.psw[aria-pressed=true] i::after,.psw[aria-checked=true] i::after{left:23px}.psw[aria-pressed=mixed] i::after{left:50%;transform:translateX(-50%)}",original=".pstuck li{margin:4px 0}.psw[aria-pressed=true] i::after{left:23px}";assert.equal(source.split(approved).length,2,'one exact approved G3 selector delta');source=source.replace(approved,original);}
+
   const blocks=[...source.matchAll(/\n\/\* Paket 3 step 2, scoped parent\/Coming up layout\. \*\/[\s\S]*?(?=\/\* about page \*\/)/g)];
   assert.equal(blocks.length,1,'one bounded approved Step-2 style block');
   assert.equal(sha(blocks[0][0]),'ee612658fd2a5f40c07eaf5cb39f4b7754cab854c47be03ebaa6edac98efbce1','exact approved Step-2 CSS, no arbitrary exemption');
@@ -60,7 +64,7 @@ test('original question objects and approved artwork retain their exact provenan
 
 test('Step-2 style/title allowance is exact and rejects changes to the block or any original neighbor',async()=>{
  const source=await fs.readFile(new URL('../index.html',import.meta.url),'utf8');protectNonAdventStyles(source);
- for(const [a,b]of [['/* Paket 3 step 2, scoped parent/Coming up layout. */','/* Paket 3 step 2, scoped parent/Coming up layout. */\nbody{color:red}'],['<title>Big Quest</title>','<title>Other title</title>'],['/* about page */','/* about page */\nbody{color:red}'],['.bday{','.bday{color:red;']]){
+ for(const [a,b]of [['/* Paket 3 step 2, scoped parent/Coming up layout. */','/* Paket 3 step 2, scoped parent/Coming up layout. */\nbody{color:red}'],['<title>Big Quest</title>','<title>Other title</title>'],['/* about page */','/* about page */\nbody{color:red}'],['.bday{','.bday{color:red;'],['.psw[aria-checked=true] i{background:#2DB37A}', '.psw[aria-checked=true] i{background:red}'],['[aria-pressed=mixed] i::after{left:50%','[aria-pressed=mixed] i::after{left:51%']]){
   assert.equal(source.split(a).length,2,'one real source mutation target');assert.throws(()=>protectNonAdventStyles(source.replace(a,b)),assert.AssertionError,'rejects changed approved block, title or original neighboring style');
  }
 });

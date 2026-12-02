@@ -149,7 +149,7 @@ for(const[lang,width,height]of[['de',768,1024],['en',1024,768],['de',320,568]])t
 test('real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload',async()=>{
  const source=await restoreFamily('live');
  const{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),false,'this complete file-restore path belongs to the live build');await page.locator('#pSettings').click();await page.waitForSelector('#pSetBack');
- const backup=page.locator('details[data-psec="backup"]');await backup.locator('> summary').click();
+ const backup=page.locator('details[data-psec="backup"]');await backup.locator('> summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
  async function restore(data){
   const previous=await page.locator('#pBackupMsg').textContent();
   await page.locator('#pRestoreFile').setInputFiles(validRestoreFile(source,data));
@@ -157,7 +157,7 @@ test('real parent file restore converts legacy once, preserves a higher earned t
   catch(error){const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:document.querySelector('#pRestorePreview')?.textContent,fileCount:document.querySelector('#pRestoreFile')?.files?.length,route:location.hash}));throw new Error('Restore preview absent: '+JSON.stringify(diagnostic),{cause:error});}
   const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:!!document.querySelector('#pRestoreGo'),route:location.hash}));
   assert.equal(diagnostic.preview,true,'Restore parser rejected the fixture: '+JSON.stringify(diagnostic));
-  await page.locator('#pRestoreGo').click();
+  await page.locator('#pRestoreGo').click();await page.waitForSelector('#pRestoreGo',{state:'detached'});
  }
 
  await restore({total:'130',rankSeen:'"Explorer"'});assert.deepEqual(await rawTitle(page,source),{rankSeen:'"Professor"',rankPolicy:'"knowledge.v1"'});
@@ -165,13 +165,12 @@ test('real parent file restore converts legacy once, preserves a higher earned t
  const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-backup]').click()]);const body=JSON.parse(await readFile(await download.path(),'utf8'));assert.equal(body.data.rankPolicy,'"knowledge.v1"');assert.equal(body.data.rankSeen,'"Professor"');
  assert.equal(await feiern(page),0,'no adult celebration');await page.locator('#pSetBack').click();await page.locator('#parentClose').click();await page.reload();await page.waitForSelector('#home:not([hidden])');assert.equal(await page.textContent('#rankName'),'Professor');assert.equal(await page.locator('#rankNote:visible').count(),0);assert.deepEqual(fehler,[]);await ctx.close();
 });
-test('event-reading build deliberately blocks file restore with a valid backup and unchanged child data',async()=>{
- const source=await restoreFamily('test'),{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),true,'the event-reading build remains explicitly covered');
- await page.locator('#pSettings').click();await page.waitForSelector('#pSetBack');await page.locator('details[data-psec="backup"] > summary').click();
- const before=await rawChild(page,source);await page.locator('#pRestoreFile').setInputFiles(validRestoreFile(source,{total:'130',rankSeen:'"Explorer"'}));
- await page.waitForFunction(()=>document.querySelector('#pBackupMsg')?.textContent==='In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.');
- assert.equal(await page.locator('#pRestoreGo').count(),0,'the blocked build never offers restore approval');assert.equal(await page.locator('#pRestorePreview').textContent(),'');assert.deepEqual(await rawChild(page,source),before,'selecting a valid backup changes no child storage or event');assert.deepEqual(fehler,[]);await ctx.close();
+test('event-reading parent restore and one undo preserve higher earned title and write replayable checkpoints',async()=>{
+ const source=await restoreFamily('test'),{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),true);
+ await page.locator('#pSettings').click();await page.waitForSelector('#pSetBack');await page.locator('details[data-psec="backup"] > summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
+ const before=await rawChild(page,source);await page.locator('#pRestoreFile').setInputFiles(validRestoreFile(source,{total:'130',rankSeen:'"Explorer"'}));await page.waitForSelector('#pRestoreGo');assert.deepEqual(await rawChild(page,source),before,'preview changes no child storage or event');await page.locator('#pRestoreGo').click();await page.waitForSelector('#pRestoreGo',{state:'detached'});assert.equal(await page.evaluate(()=>window.__titleTest.read('rankSeen')),'Professor');const restored=await rawChild(page,source),events=Object.entries(restored).filter(([k])=>k.endsWith('__events')).flatMap(([,v])=>JSON.parse(v));assert.equal(events.filter(e=>e.type==='restore_state').length,3);await page.locator('[data-restoreundo]').click();await page.waitForSelector('[data-restoreundo]',{state:'detached'});assert.equal(await page.evaluate(()=>window.__titleTest.read('rankSeen')),'Professor');assert.equal(await page.locator('[data-restoreundo]').count(),0);assert.equal(await feiern(page),0);assert.deepEqual(fehler,[]);await ctx.close();
 });
+
 for(const user of['papa','frau','chef'])test(`${user}: adult/grant view reads the knowledge title, does not migrate/write a child's title or celebrate`,async()=>{
  const{ctx,page,fehler}=await oeffnen(browser,family);await child(page);
  await page.evaluate(([pre,grantee,parent])=>{localStorage.setItem(pre+'total','130');localStorage.removeItem(pre+'rankPolicy');localStorage.setItem(pre+'grants',JSON.stringify([{id:'g-title',grantee,by:parent,scope:['learning','school'],from:new Date().toISOString().slice(0,10),until:new Date(Date.now()+14*864e5).toISOString().slice(0,10)}]));},[familyPrefix(),familyID(user),familyID('papa')]);

@@ -1,0 +1,30 @@
+{
+  "scope": "Exact Paket3 A visibility + F selected vote/Thanks changes only; original neighbors remain protected.",
+  "baseline": "987b87d",
+  "deltas": [
+    {
+      "approved": "export function createContentFeedbackUI({store,eventHook,canVote,language,parentLanguage,canParentRead,visible=()=>true,jokes,stories,words,escape:esc}){\n",
+      "original": "export function createContentFeedbackUI({store,eventHook,canVote,language,parentLanguage,canParentRead,jokes,stories,words,escape:esc}){\n"
+    },
+    {
+      "approved": " function html(kind,item,lang=language(),thanks=false){\n  if(!canVote()||!visible(kind))return '';\n",
+      "original": " function html(kind,item,lang=language()){\n  if(!canVote())return '';\n"
+    },
+    {
+      "approved": "  return `<div class=\"content-feedback\"><span class=\"small\">${T.optional}</span> ${['up','down'].map(value=>`<button type=\"button\" class=\"btn small${vote?.value===value?' primary':''}\" data-content-vote=\"${value}\" data-content-kind=\"${kind}\" data-content-item=\"${esc(item).replace(/\"/g,'&quot;')}\" aria-label=\"${value==='up'?T.up:T.down}\" aria-pressed=\"${vote?.value===value}\">${value==='up'?'👍':'👎'}</button>`).join('')}<span role=\"status\">${thanks?'Thanks!':''}</span>${kind==='joke'?`<p class=\"small\">${hidden?T.hidden:T.hide}</p>`:''}</div>`;\n",
+      "original": "  return `<div class=\"content-feedback\"><span class=\"small\">${T.optional}</span> ${['up','down'].map(value=>`<button type=\"button\" class=\"btn small\" data-content-vote=\"${value}\" data-content-kind=\"${kind}\" data-content-item=\"${esc(item).replace(/\"/g,'&quot;')}\" aria-label=\"${value==='up'?T.up:T.down}\" aria-pressed=\"${vote?.value===value}\">${value==='up'?'👍':'👎'}</button>`).join('')}${kind==='joke'?`<p class=\"small\">${hidden?T.hidden:T.hide}</p>`:''}</div>`;\n"
+    },
+    {
+      "approved": "   if(!canVote()||!visible(button.dataset.contentKind))return;\n",
+      "original": "   if(!canVote())return;\n"
+    },
+    {
+      "approved": "   button.closest('.content-feedback').outerHTML=html(payload.kind,payload.item,language(),true);bind(root);const status=root.querySelector('.content-feedback [role=\"status\"]');if(status)globalThis.setTimeout(()=>{if(status.textContent==='Thanks!')status.textContent='';},4000);\n",
+      "original": "   button.closest('.content-feedback').outerHTML=html(payload.kind,payload.item);bind(root);\n"
+    },
+    {
+      "approved": "  if(!canParentRead()||!['joke','story','word'].some(visible))return '';\n  const lang=parentLanguage(),T=FEEDBACK_TEXT[lang],votes=Object.values(store.get('contentFeedback',{})).filter(v=>visible(v.kind));\n  for(const item of visible('joke')?rejected():[])if(!votes.some(v=>v.kind==='joke'&&v.item===item))votes.push({kind:'joke',item,value:'down'});\n",
+      "original": "  if(!canParentRead())return '';\n  const lang=parentLanguage(),T=FEEDBACK_TEXT[lang],votes=Object.values(store.get('contentFeedback',{}));\n  for(const item of rejected())if(!votes.some(v=>v.kind==='joke'&&v.item===item))votes.push({kind:'joke',item,value:'down'});\n"
+    }
+  ]
+}

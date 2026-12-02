@@ -28,7 +28,7 @@ for(const bauart of['live','test'])test(`${bauart}: daily word has no learning c
   const before=await learning(page),word=await page.evaluate(()=>window.__contentTest.word());
   assert.equal(await page.locator('#totalStars').textContent(),'0');assert.equal(await page.locator('#pDailyExplain:visible').count(),0);
   await page.locator('[data-open-word]').tap();assert.deepEqual(await page.locator('[data-word-option]').allTextContents(),word.options);
-  await page.locator(`[data-word-option="${word.answer}"]`).tap();assert.ok((await page.locator('#dailyWord').innerText()).includes(word.example));await page.locator('#dailyWord [data-content-vote="up"]').tap();
+  await page.locator(`[data-word-option="${word.answer}"]`).tap();assert.ok((await page.locator('#dailyWord').innerText()).includes(word.example));await page.locator('#dailyWord [data-content-vote="up"]').tap();assert.match(await page.locator('#dailyWord [role="status"]').innerText(),/Thanks!/);assert.ok((await page.locator('#dailyWord [data-content-vote="up"]').getAttribute('class')).includes('primary'));const feedbackBefore=JSON.stringify(await page.evaluate(()=>window.__contentTest.events()));await page.locator('#dailyWord [data-content-vote="up"]').tap();assert.equal(JSON.stringify(await page.evaluate(()=>window.__contentTest.events())),feedbackBefore,'repeated same thumb writes no event');
   assert.deepEqual(await learning(page),before,'word exploration and its vote produce no stars, attempts or knowledge');
   await page.evaluate(()=>window.__contentTest.start('numbers'));
   for(let i=0;i<8;i++){const s=await zustand(page);await frageBeantworten(page,s.round[s.idx]);await klick(page,'#nextBtn');}
@@ -47,17 +47,17 @@ for(const bauart of['live','test'])test(`${bauart}: daily word has no learning c
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
-test('live: real file backup/restore and undo keep permanent joke rejection; event build remains blocked elsewhere',async()=>{
+test('live: real file backup/restore and undo keep permanent joke rejection; event restore has separate unwrapped modern coverage',async()=>{
  const{ctx,page,fehler,server,id,pre}=await setup('live');try{
   // Actual child UI creates the ban before entering the existing parent restore route.
   await page.evaluate(()=>window.__contentTest.start('numbers'));for(let i=0;i<8;i++){const s=await zustand(page);await frageBeantworten(page,s.round[s.idx]);await klick(page,'#nextBtn');}
   await page.locator('[data-treat="joke"]').tap();const rejected=await page.locator('#treatBody [data-content-vote]').first().getAttribute('data-content-item');await page.locator('#treatBody [data-content-vote="down"]').tap();
-  await page.locator('#homeBtn').tap();await parent(page);await page.locator('#pSettings').tap();await page.locator('details[data-psec="backup"] > summary').tap();
+  await page.locator('#homeBtn').tap();await parent(page);await page.locator('#pSettings').tap();await page.locator('details[data-psec="backup"] > summary').tap();await page.locator('[data-focus-setting="backup"]').first().tap();
   const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-backup]').click()]);const backup=JSON.parse(await readFile(await download.path(),'utf8'));assert.ok(JSON.parse(backup.data.jokeRejected).includes(rejected));assert.ok(JSON.parse(backup.data.contentFeedback)['joke:'+rejected]);
   const data={total:'0'},audio=[],body={format:'bq-sicherung-1',child:id,user:'mia',createdAt:'2026-11-20T08:00:00Z',data,audio};body.sha256=createHash('sha256').update(JSON.stringify({data,audio})).digest('hex');
-  await page.locator('#pRestoreFile').setInputFiles({name:'synthetic-older-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});await page.waitForSelector('#pRestoreGo');await page.locator('#pRestoreGo').tap();
+  await page.locator('#pRestoreFile').setInputFiles({name:'synthetic-older-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});await page.waitForSelector('#pRestoreGo');await page.locator('#pRestoreGo').tap();await page.waitForSelector('#pRestoreGo',{state:'detached'});
   assert.ok((await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected),'an older valid file cannot undo a joke rejection');
-  await page.locator('[data-restoreundo]').tap();assert.ok((await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected));assert.deepEqual(fehler,[]);
+  await page.locator('[data-restoreundo]').tap();await page.waitForSelector('[data-restoreundo]',{state:'detached'});assert.ok((await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected));assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
 for(const user of['frau','chef'])test(`${user}: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload`,async()=>{

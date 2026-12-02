@@ -1,3 +1,4 @@
+import {restoreProjection,birthdayOnly} from './sicherung.mjs';
 // Module ableitung - the stored state (today's storage keys and formats) computed from events
 // (S12 P2, task 3a; EP7 / US7.2; concept 7.2 and 9.2).
 // Pure functions: no screen, no storage, no network; "now" is passed in. Test build only (module.json: bau "test").
@@ -315,7 +316,7 @@ function abGaps(st, list, now) {
                   it seeds only these title fields, never a raw evidence/time base.
    The result has one extra key, _days (the practice days so far), that a later base needs; it is not a storage key.
    Likewise _focusManual (task 3b-2a): the focus list while the focus is not manual, only when it has entries. */
-export function derive(events, { now, base, retainedTitle, retainedJokeRejections } = {}) {
+function deriveCore(events, { now, base, retainedTitle, retainedJokeRejections,knownSchoolEvents=[] } = {}) {
   if (now === undefined || now === null) throw new Error('derive: "now" is missing');
   const st = Object.assign({ attempts: [], ev: {}, due: [], total: 0, badges: {}, tried: [], treeStage: 0, sheets: [], sheetNo: 0, _days: [] }, base ? abClone(base.state) : {});
   // A known snapshot policy must suppress old star titles before replay, even
@@ -329,7 +330,7 @@ export function derive(events, { now, base, retainedTitle, retainedJokeRejection
   let list = mergeLog([Array.isArray(events) ? events : []], now).events;
   // A pre-fix snapshot may lack the criterion context. Hydrate only from
   // genuinely available school events, including roots before its answer cut.
-  const schoolEvents=list.filter(e=>e.type==='school_import'||e.type==='school_evaluation');
+  const schoolEvents=mergeLog([list,knownSchoolEvents],now).events.filter(e=>e.type==='school_import'||e.type==='school_evaluation');
   if (base) {
     const upTo = effectiveTime(base.upTo, now);
     if (Number.isNaN(upTo)) throw new Error('derive: base.upTo is not a UTC time');
@@ -507,4 +508,17 @@ export function deriveSchool(events, { now } = {}) {
   school.tasks.push(...tasks);
   if (manualAsOf > school.asOf) school.asOf = manualAsOf;
   return school;
+}
+
+// Restore is a signed parent action, not an edited historical event. Each section
+// replaces its earlier projection; the other sections and earned receipts survive.
+export function derive(events, options = {}) {
+ const {now,base}=options;if(now===undefined||now===null)throw Error('derive: "now" is missing');
+ if(base&&Number.isNaN(effectiveTime(base.upTo,now)))throw Error('derive: base.upTo is not a UTC time');
+ const known=mergeLog([Array.isArray(events)?events:[]],now).events,knownSchoolEvents=known.filter(e=>e.type==='school_import'||e.type==='school_evaluation');
+ const list=known.filter(e=>!base||effectiveTime(e.at,now)>effectiveTime(base.upTo,now));
+ let state=base?abClone(base.state):null,pending=[];
+ const project=()=>deriveCore(pending,{...options,knownSchoolEvents,base:state?{upTo:'1970-01-01T00:00:00.000Z',state}:undefined});
+ for(const e of list){if(e.type!=='restore_state'){pending.push(e);continue;}state=project();pending=[];state=restoreProjection(state,e.payload.state,e.payload.field);}
+ const result=project();if(result.birthday)result.birthday=birthdayOnly(result.birthday);return result;
 }

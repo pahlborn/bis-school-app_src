@@ -1,3 +1,4 @@
+import {birthdayOnly} from './sicherung.mjs';
 // Module lesen - the test build reads the synced values from events (S12, task 3b-2a; EP7 / US7.2).
 // Test build only (module.json: bau "test"). No screen, no network: storage access, clock and the old stored values are
 // passed in, so it runs in Node.
@@ -18,13 +19,13 @@
 // Names: helpers start with "le"/"LE" because all modules and index.html share one scope in the app.
 
 import { derive } from './ableitung.mjs';
-import { effectiveTime } from './ereignisse.mjs';
+import { effectiveTime,mergeLog,lastWins } from './ereignisse.mjs';
 
 /* the child's values that come from its log (werkzeug/speicherstellen.json: bereich kind/eltern, abgleich protokoll,
    abgeleitet or letzte-gilt; tests/module/lesen.test.mjs compares both lists). Not here: treeStage (a device note:
    "the tree grew" is shown once per device - the tree itself follows the practice days), events. */
 export const LESEN_KIND = Object.freeze(['attempts', 'ev', 'due', 'total', 'badges', 'tried', 'rankSeen', 'rankPolicy', 'name', 'lastName', 'birthday', 'mySchool', 'emoji',
-  'bdayParty', 'sheets', 'sheetNo', 'focusMode', 'focusManual', 'unlocked', 'locked', 'topicRequests', 'storyCap', 'greetDay', 'mysteryDone', 'storyRead',
+  'bdayParty', 'sheets', 'sheetNo', 'focusMode', 'focusManual', 'unlocked', 'locked', 'topicRequests', 'extras', 'storyCap', 'greetDay', 'mysteryDone', 'storyRead',
   'treeLedger', 'starLedger', 'jokeSeen', 'contentFeedback', 'jokeRejected', 'kidLang', 'gaps', 'grants', 'grantlog', 'lastBackup']);
 export const LESEN_KIND_PRAEFIX = Object.freeze(['best_', 'chk_', 'advent']);
 /* a person's own values (area person:<id>); muted of a child is in the child's log (profile_set) */
@@ -47,6 +48,7 @@ export function lesenArt(key) {
 export function altStand(werte) {
   const st = {};
   for (const [k, v] of Object.entries(werte || {})) if (lesenArt(k) === 'kind' && v !== undefined && v !== null) st[k] = v;
+  if(st.birthday)st.birthday=birthdayOnly(st.birthday);
   if (!Object.keys(st).length) return null;
   const days = new Set();
   for (const l of Object.values(st.ev && typeof st.ev === 'object' ? st.ev : {})) for (const r of leList(l)) if (Array.isArray(r)) days.add(r[0]);
@@ -116,3 +118,7 @@ export function grantsAblauf(st, heute) {
   }
   return { grants: gs, grantlog: log.slice(-200) };
 }
+
+// Inspect signed intent before projection normalization; a newer restore/clear
+// suppresses a legacy base value. Only the event-reading build needs ordering.
+export function birthdayCurrentIntent(events,now){const ordered=mergeLog([events],now).events;let candidates=[],value,restored=false;for(const e of ordered){if(e.type==='restore_state'&&e.payload.field==='learning'){value=e.payload.state.birthday;candidates=[];restored=true;}else if(e.type==='profile_set'&&e.payload.field==='birthday')candidates.push(e);}if(candidates.length)value=Object.values(lastWins(candidates,now))[0]?.payload.value;return{value,restored};}

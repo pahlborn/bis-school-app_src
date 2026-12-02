@@ -1,0 +1,62 @@
+{
+  "createdAt": "2026-12-02T15:09:36.273Z",
+  "build": "actual appLesen(test)+appZusammensetzen; synthetic transport/hooks only afterwards; no testbauLeser",
+  "sourceIndexSHA256": "80ba288876735db6c027d3bd6b5e8ec52fdaa33d124e46900a68c7b9e0c129df",
+  "assembledSHA256": "129c3748d6850ee5b5fb0e6c0299b3231e73ca5e93d5f2a0db8bf8afb324b795",
+  "buildVersion": {
+    "n": 319,
+    "major": 0,
+    "minor": 163,
+    "patch": 0,
+    "kanal": "beta",
+    "hash": "3c1aeb6",
+    "date": "02.12.2026 16:09",
+    "draft": true
+  },
+  "transport": "local encrypted mock only",
+  "realDevices": "NOT_RUN",
+  "screens": [
+    {
+      "name": "profile-information",
+      "mock": null,
+      "file": "profile-information-1280.png",
+      "width": 1280,
+      "height": 900,
+      "scrollY": 0,
+      "document": 900,
+      "body": 900,
+      "appBottom": 900,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 von 1 geladen …",
+      "hoverNoneAfterCapture": true
+    },
+    {
+      "name": "profile-information",
+      "mock": null,
+      "file": "profile-information-390.png",
+      "width": 390,
+      "height": 844,
+      "scrollY": 0,
+      "document": 844,
+      "body": 844,
+      "appBottom": 844,
+      "hoverNoneBeforeCapture": true,
+      "fonts": [
+        "Fredoka",
+        "Nunito"
+      ],
+      "overflow": false,
+      "teacherBanner": null,
+      "settingsButton": true,
+      "loadingProgress": "1 von 1 geladen …",
+      "hoverNoneAfterCapture": true
+    }
+  ]
+}

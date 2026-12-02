@@ -1,3 +1,4 @@
+import {restoreStateValid} from './sicherung.mjs';
 // Module ereignisse - event format v1 and merge rules for stage 2 (concept 9.1 and 9.2; EP7: US7.1, US7.3, US7.4).
 // Pure functions: no screen, no storage, no network. Clock and randomness are passed in (now, rand).
 // Test build only (module.json: bau "test"). Signing, encryption and the rights check come in later tasks.
@@ -94,7 +95,7 @@ const EV_SPEC = {
   sheet_created: ['sheet:str day:day no:pos writing:enum(de|en) items:arr', ''],
   sheet_result: ['sheet:str index:int res:enum(ok|no|help) day:day qid:str', ''],
   sheet_discarded: ['sheet:str', ''],
-  setting_set: ['setting:enum(focusMode|storyCap) value:any', ''],   // the lists focusManual and unlocked: list_set (task 3b-1b-2)
+  setting_set: ['setting:enum(focusMode|storyCap|extras) value:any', ''],   // the lists focusManual and unlocked: list_set (task 3b-1b-2)
   checklist_set: ['studio:str index:int value:bool', 'size:pos'],   // size: number of items (the app stores the whole list, task 3b-1b)
   day_flag: ['flag:enum(greetDay|mysteryDone|bdayParty) day:day', ''],
   school_import: ['asOf:day data:obj', 'source:str'],
@@ -137,6 +138,7 @@ const EV_SPEC = {
   glance_set: ['child:pid value:obj', ''],
   // the last backup of the child's data (index.html makeBackup, key lastBackup; area eltern:allg)
   backup_made: ['day:day', ''],
+  restore_state: ['field:enum(learning|private|school) state:obj', ''],
   // invitations and connections (task "Einladungen", module einladung): where a person belongs, in its own area -
   // a parent: the family (its founding parent); a child: the parent who created it (anchor of its areas)
   anchor_set: ['kind:enum(family|child) person:pid pub:pub', ''],
@@ -192,6 +194,7 @@ export function checkEvent(e) {
     const { req, opt } = EV_PARSED[e.type];
     for (const [f, ok] of Object.entries(req)) { if (!evHas(e.payload, f)) err.push(`payload.${f}: missing`); else if (!ok(e.payload[f])) err.push(`payload.${f}: invalid`); }
     for (const [f, ok] of Object.entries(opt)) if (evHas(e.payload, f) && !ok(e.payload[f])) err.push(`payload.${f}: invalid`);
+    if(e.type==='restore_state'&&!restoreStateValid(e.payload.field,e.payload.state))err.push('payload.state: invalid restore checkpoint');
     if(e.type==='rank_seen' && evHas(e.payload,'after') && (e.payload.policy!=='legacy.v1' || e.payload.after===e.id))err.push('payload.after: requires a preceding title policy');
     if (e.type === 'school_evaluation') {
       const { standard, focus, rating, revision, base, withdrawn, resolves, assessment, standardOverrides } = e.payload;

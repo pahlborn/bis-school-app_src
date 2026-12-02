@@ -48,7 +48,7 @@ test('current error retry reloads once; general help has no retry action',async(
 test('touch layouts and native keyboard state at phone, portrait tablet and landscape tablet sizes',async()=>{
  for(const [width,height]of[[320,740],[768,1024],[1024,768]]){
   const{ctx,page,fehler}=await open({width,height});try{
-   assert.match(await page.locator('.pbrand').innerText(),/Big Quest[\s\S]*Be curious\. Be brave\. Keep growing\./);
+   assert.equal(await page.locator('.pbrand').count(),0);assert.match(await page.locator('.phdr-who').innerText(),/Elternbereich|Grown-ups area/);
    await page.locator('#pHelp').click();const summary=page.locator('#pLearnMore > summary');await summary.focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#pLearnMore').evaluate(d=>d.open),true);
    const ax=await ctx.newCDPSession(page),name=(await summary.textContent()).trim();const expanded=async()=>{const tree=await ax.send('Accessibility.getFullAXTree');const node=tree.nodes.find(n=>n.role?.value==='DisclosureTriangle'&&n.name?.value.startsWith(name));assert.ok(node,'native disclosure is exposed to assistive technology');return node.properties.find(p=>p.name==='expanded')?.value.value;};assert.equal(await expanded(),true);await page.keyboard.press('Space');assert.equal(await expanded(),false);await page.keyboard.press('Enter');assert.equal(await expanded(),true);await ax.detach();
    const marker=await summary.evaluate(s=>({before:getComputedStyle(s,'::before').content,after:getComputedStyle(s,'::after').content,bg:getComputedStyle(s,'::after').backgroundColor,style:getComputedStyle(s).listStyleType}));assert.equal(marker.after,'"›"');assert.equal(marker.bg,'rgba(0, 0, 0, 0)');assert.equal(marker.style,'none');

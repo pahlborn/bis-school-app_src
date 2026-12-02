@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: Rechtematrix Stufe 1: jede Rolle sieht genau, was sie darf (K10, K1); mit Freigabe den Namen, sonst nichts vom Profil
+ok 1 - Rechtematrix Stufe 1: jede Rolle sieht genau, was sie darf (K10, K1); mit Freigabe den Namen, sonst nichts vom Profil
+  ---
+  duration_ms: 11100.250088
+  type: 'test'
+  ...
+# Subtest: Freigabe mit echten Klicks: Einwilligungstext, nur Lehrkraft/Admin, Ersetzen, Widerruf, Protokoll (K9)
+ok 2 - Freigabe mit echten Klicks: Einwilligungstext, nur Lehrkraft/Admin, Ersetzen, Widerruf, Protokoll (K9)
+  ---
+  duration_ms: 5043.416892
+  type: 'test'
+  ...
+# Subtest: Ablauf: nach dem Enddatum sieht die Lehrkraft nichts mehr, das Protokoll vermerkt es
+ok 3 - Ablauf: nach dem Enddatum sieht die Lehrkraft nichts mehr, das Protokoll vermerkt es
+  ---
+  duration_ms: 2175.585512
+  type: 'test'
+  ...
+# Subtest: Name mit Freigabe (Peter, 03.11.): Kinderliste der Lehrkraft mit Namen, Eltern unveraendert, Ende der Freigabe nimmt den Namen mit
+ok 4 - Name mit Freigabe (Peter, 03.11.): Kinderliste der Lehrkraft mit Namen, Eltern unveraendert, Ende der Freigabe nimmt den Namen mit
+  ---
+  duration_ms: 2251.581732
+  type: 'test'
+  ...
+# Subtest: Name und Geburtstag (Tag und Monat) (Peter, 04.11.): zwei Kinder gleichen Namens - die Lehrkraft unterscheidet sie mit Nachnamen, bei gleichem Namen mit Geburtstag (Tag und Monat) (DE und EN); Eltern unveraendert
+ok 5 - Name und Geburtstag (Tag und Monat) (Peter, 04.11.): zwei Kinder gleichen Namens - die Lehrkraft unterscheidet sie mit Nachnamen, bei gleichem Namen mit Geburtstag (Tag und Monat) (DE und EN); Eltern unveraendert
+  ---
+  duration_ms: 2707.650116
+  type: 'test'
+  ...
+# Subtest: Anleitungen und Freigabe-Hinweis nennen Name, Nachname und Geburtstag (Tag und Monat) (Eltern, Lehrkraft, Admin; DE und EN)
+ok 6 - Anleitungen und Freigabe-Hinweis nennen Name, Nachname und Geburtstag (Tag und Monat) (Eltern, Lehrkraft, Admin; DE und EN)
+  ---
+  duration_ms: 22.948979
+  type: 'test'
+  ...
+# Subtest: Admin ohne Freigabe: nur Verwaltungsangaben, keine Inhalte und keine Anzeigenamen
+ok 7 - Admin ohne Freigabe: nur Verwaltungsangaben, keine Inhalte und keine Anzeigenamen
+  ---
+  duration_ms: 1789.838225
+  type: 'test'
+  ...
+# Subtest: version comes from package.json plus git metadata
+ok 8 - version comes from package.json plus git metadata
+  ---
+  duration_ms: 444.824005
+  type: 'test'
+  ...
+# Subtest: same commit gives the same release and hash; uncommitted changes mark the version as draft
+ok 9 - same commit gives the same release and hash; uncommitted changes mark the version as draft
+  ---
+  duration_ms: 88.444065
+  type: 'test'
+  ...
+# Subtest: version text formats beta and final releases for the UI
+ok 10 - version text formats beta and final releases for the UI
+  ---
+  duration_ms: 0.648728
+  type: 'test'
+  ...
+# Subtest: the app contains the version marker exactly once; inserting and reading back works
+ok 11 - the app contains the version marker exactly once; inserting and reading back works
+  ---
+  duration_ms: 117.586824
+  type: 'test'
+  ...
+# Subtest: the app contains the release marker exactly once; inserting the current release works
+ok 12 - the app contains the release marker exactly once; inserting the current release works
+  ---
+  duration_ms: 127.442656
+  type: 'test'
+  ...
+# Subtest: dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+ok 13 - dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+  ---
+  duration_ms: 2049.284043
+  type: 'test'
+  ...
+# Subtest: unbuilt app: About shows "Entwicklungsstand", no errors
+ok 14 - unbuilt app: About shows "Entwicklungsstand", no errors
+  ---
+  duration_ms: 1643.05173
+  type: 'test'
+  ...
+# Subtest: built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+ok 15 - built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+  ---
+  duration_ms: 1579.790746
+  type: 'test'
+  ...
+# Subtest: published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+ok 16 - published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+  ---
+  duration_ms: 4620.561358
+  type: 'test'
+  ...
+# Subtest: automatic update: a newer published version is loaded by itself (no manual reinstall)
+ok 17 - automatic update: a newer published version is loaded by itself (no manual reinstall)
+  ---
+  duration_ms: 6114.462277
+  type: 'test'
+  ...
+# Subtest: automatic update waits while the child is in a round and updates back on the start page
+ok 18 - automatic update waits while the child is in a round and updates back on the start page
+  ---
+  duration_ms: 7810.270453
+  type: 'test'
+  ...
+# Subtest: live check: same version, other version, unreachable
+ok 19 - live check: same version, other version, unreachable
+  ---
+  duration_ms: 868.263196
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26309.128631

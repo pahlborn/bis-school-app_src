@@ -248,7 +248,7 @@ test('Geburtstag: das Kind traegt ihn selbst ein; zwei Tage vorher Vorfreude, am
 test('Elternbereich: Spannungsgrenze fuer Pisolala einstellbar (Voreinstellung: ein bisschen spannend)', async () => {
   const { ctx, page } = await app();
   await elternOeffnen(page);
-  await elternSeite(page, 'settings');
+  await elternSeite(page, 'extras');
   assert.equal(await page.inputValue('#storyCap'), '2');
   await page.selectOption('#storyCap', '1');
   assert.equal(await lies(page, 'storyCap'), 1);

@@ -90,7 +90,7 @@ export async function elternOeffnen(page){
 
 /** Sections in ⚙ Settings (concept "Elternbereich" 5.5, B1); the guide ('app') is the ? help view (B2);
  *  all other chapters are on the overview. */
-export const EINSTELLUNGEN = ['settings', 'backup', 'grants', 'accounts', 'aboutapp', 'family', 'devices'];
+export const EINSTELLUNGEN = ['settings', 'extras','reminder', 'backup', 'grants', 'accounts', 'aboutapp', 'family', 'devices'];
 
 /** Which view of the grown-ups area is open: 'settings' (⚙), 'help' (?) or null (overview / subject). */
 export async function elternAnsicht(page) {
@@ -132,9 +132,11 @@ export async function elternSeite(page, seite) {
   }
   if (seite === 'app') { await elternAnsichtOeffnen(page, 'help'); return; }
   await elternAnsichtOeffnen(page, EINSTELLUNGEN.includes(seite) ? 'settings' : null);
+  if(!await page.locator(`#aboutBody details.psec[data-psec="${seite}"]`).count()&&await page.locator('[data-settings-back]').count()){await page.locator('[data-settings-back]').click();await page.waitForSelector(`#aboutBody details.psec[data-psec="${seite}"]`);}
   const d = page.locator(`#aboutBody details.psec[data-psec="${seite}"]`);
   if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click();
   await page.waitForSelector(`#aboutBody details.psec[data-psec="${seite}"][open]`);
+  const focus=page.locator(`[data-focus-setting="${seite}"]`).first();if(await focus.count()){await focus.click();await page.waitForSelector(`[data-focused-setting="${seite}"]`);}
 }
 
 /** "So funktioniert Big Quest": open the topic whose title contains the text (real click). */

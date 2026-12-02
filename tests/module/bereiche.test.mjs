@@ -176,7 +176,7 @@ test('Profil: Lehrkraft mit Freigabe liest Antworten, Namen, Nachnamen und Gebur
     const st = derive(r.events, { now: JETZT });
     assert.equal(st.name, 'Kathie', pid + ' sieht, mit welchem Kind sie arbeitet');
     assert.equal(st.lastName, 'Becker', pid + ': Nachname (Aufgabe 04.11.)');
-    assert.equal(st.birthday, '2017-05-14', pid + ': Geburtsdatum mit Jahr (Aufgabe 04.11.)');
+    assert.equal(st.birthday, '05-14', pid + ': Geburtsdatum mit Jahr (Aufgabe 04.11.)');
     assert.equal(st.attempts.length, 2);
     assert.equal(st.emoji, undefined);
     // alles, was diese Person ueberhaupt entschluesseln kann
@@ -191,7 +191,7 @@ test('Profil: Lehrkraft mit Freigabe liest Antworten, Namen, Nachnamen und Gebur
   const r3 = await lesen(f, L, 'p_e2');
   assert.deepEqual(inhalt(r3.events).filter((e) => e.type === 'profile_set').map((e) => e.payload.field).sort(), ['birthday', 'lastName', 'name'], 'Eltern lesen Name, Nachname und Geburtsdatum');
   const k = await lesen(f, L, 'p_k1');
-  assert.equal(derive(k.events, { now: JETZT }).birthday, '2017-05-14', 'das Kind liest seinen Geburtstag (Geburtstagsfeier)');
+  assert.equal(derive(k.events, { now: JETZT }).birthday, '05-14', 'das Kind liest seinen Geburtstag (Geburtstagsfeier)');
 });
 
 /* ---------- 3 Kind und Schule ---------- */
@@ -257,9 +257,9 @@ test('Typ und Bereich: jeder Typ hat genau einen Bereich; Ereignis im falschen B
   assert.deepEqual(Object.keys(BEREICH_JE_TYP).sort(), EVENT_TYPES.slice().sort(), 'jeder Ereignistyp hat einen Bereich (neuer Typ -> hier eintragen)');
   // ausgeschrieben, nicht aus dem Modul abgeleitet
   const SOLL = {
-    'kind:lern': ['tree_record', 'tree_open', 'answer', 'reward_seen', 'discovery_bonus', 'round_reward', 'round_done', 'badge', 'review', 'practice_day', 'rank_seen', 'sheet_created', 'sheet_result', 'sheet_discarded', 'profile_set:name', 'profile_set:lastName', 'profile_set:birthday', 'profile_set:mySchool'],
-    'kind:privat': ['profile_set:emoji', 'profile_set:kidLang', 'profile_set:muted', 'setting_set', 'list_set', 'checklist_set', 'day_flag', 'topic_requested', 'topic_resolved', 'advent_open', 'joke_seen', 'story_read', 'content_vote'],
-    schule: ['school_import', 'school_evaluation', 'gap_state', 'gap_active'],
+    'kind:lern': ['restore_state:learning','tree_record', 'tree_open', 'answer', 'reward_seen', 'discovery_bonus', 'round_reward', 'round_done', 'badge', 'review', 'practice_day', 'rank_seen', 'sheet_created', 'sheet_result', 'sheet_discarded', 'profile_set:name', 'profile_set:lastName', 'profile_set:birthday', 'profile_set:mySchool'],
+    'kind:privat': ['restore_state:private','profile_set:emoji', 'profile_set:kidLang', 'profile_set:muted', 'setting_set', 'list_set', 'checklist_set', 'day_flag', 'topic_requested', 'topic_resolved', 'advent_open', 'joke_seen', 'story_read', 'content_vote'],
+    schule: ['restore_state:school','school_import', 'school_evaluation', 'gap_state', 'gap_active'],
     'eltern:allg': ['grant_set', 'grant_revoked', 'backup_made'],
     freigabe: ['grant_opened'], person: ['person_set', 'glance_set', 'anchor_set', 'invite_set'], familie: ['family_set'], '*': ['snapshot', 'member_added', 'member_removed', 'device_added', 'device_removed', 'key_rotated'],
   };

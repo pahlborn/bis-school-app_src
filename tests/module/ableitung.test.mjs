@@ -287,7 +287,7 @@ test('"Letzte gilt": Profil, Einstellungen, Tageshinweise und Haken der Checklis
   const s = run(shuffledCopy(v.list, 3));
   const { attempts, ev, due, total, badges, tried, treeStage, sheets, sheetNo, _days, ...rest } = s;
   assert.deepEqual(rest, {
-    name: 'Kathie', birthday: '2017-05-12', emoji: '🦊', kidLang: 'de', focusMode: 'manual', focusManual: ['round', 'units'], unlocked: ['x'], storyCap: 3,
+    name: 'Kathie', birthday: '05-12', emoji: '🦊', kidLang: 'de', focusMode: 'manual', focusManual: ['round', 'units'], unlocked: ['x'], storyCap: 3,
     greetDay: D2, mysteryDone: D1, bdayParty: D3, chk_grow: [false, false, true], chk_read: [false, true],
   });
   // a cleared field is no stored key; a later value brings it back

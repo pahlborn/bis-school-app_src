@@ -162,7 +162,7 @@ async function evaluationFamily(t, options = {}) {
   await P.page.locator('#welcomeGo').click();
   await P.page.locator('#parentClose').waitFor();
   await P.page.locator('#pSettings').click();
-  await P.page.locator('details.psec[data-psec="family"] > summary').click();
+  await elternSeite(P.page, 'family');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill(CHILD);
   await P.page.locator('#kKindWeiter').click();
@@ -935,8 +935,7 @@ test('EV4 child guard: changing the actual child selection invalidates capture a
   const {P,K,browser,allowed}=await evaluationFamily(t);
   await elternSeite(P.page,'school');
   await P.page.locator('#pSettings').click();
-  const family=P.page.locator('details.psec[data-psec="family"]');
-  if(!await family.evaluate(details=>details.open)) await family.locator(':scope > summary').click();
+  await elternSeite(P.page, 'family');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill('Lina Sonnenweg');
   await P.page.locator('#kKindWeiter').click();
@@ -1185,9 +1184,7 @@ test('EV6 stale base: a remap draft is rejected after a concurrent revision and 
 
 /* ---- A2 corrections (invented data only) ---- */
 async function addChild(parent, browser, allowed, name, login) {
-  const family = parent.page.locator('details.psec[data-psec="family"]');
-  await elternAnsichtOeffnen(parent.page, 'settings');
-  if (!await family.evaluate(details => details.open)) await family.locator(':scope > summary').click();
+  await elternSeite(parent.page, 'family');
   await parent.page.locator('#kKindAnlegen').click();
   await parent.page.locator('#kKindName').fill(name);
   await parent.page.locator('#kKindWeiter').click();
@@ -1378,6 +1375,9 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   assert.equal(await P.page.evaluate(([name, password]) => window.__evaluationIntegration.loginAs(name, password), [TEACHER, teacherPassword]), TEACHER);
   assert.deepEqual(await P.page.evaluate(() => window.__evaluationIntegration.adult()), { user: TEACHER, role: 'teacher' });
   await P.page.waitForSelector('#pPractice', { timeout: 60000 });
+  assert.equal(await P.page.locator('#pSettings').count(),0,'teacher has no settings entry');assert.match(await P.page.locator('[data-teacher-banner]').innerText(),/Lehrkraft-Ansicht · nur lesend · Freigabe bis \d{2}\.\d{2}/);
+  await P.page.locator('#pOverview').click();await P.page.waitForSelector('#pGlance');await P.page.locator('[data-psubj="maths"]').click();await P.page.waitForSelector('#pBack');await P.page.locator('#pBack').click();await P.page.locator('#pPractice').click();const controls=P.page.locator('[data-quest-available],[data-quest-bulk],[data-focus-quest]');assert.ok(await controls.count()>0);for(const c of await controls.all())assert.equal(await c.isDisabled(),true,'teacher controls are inspectable but disabled');const childEvents=()=>P.page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.endsWith('__events')).map(k=>[k,Storage.prototype.getItem.call(localStorage,k)]))),beforeControl=await childEvents();await P.page.locator('[data-quest-bulk]').first().dispatchEvent('click');assert.deepEqual(await childEvents(),beforeControl,'synthetic activation of a disabled teacher control still writes no event');
+
   await elternSeite(P.page, 'school');
   await P.page.waitForFunction(login => {
     const app = window.__evaluationIntegration;

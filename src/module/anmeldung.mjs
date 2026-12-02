@@ -2,13 +2,13 @@
 // concept 10.2, 10.3, 10.6). Test build only (module.json: bau "test", after konto). Pure functions: no screen, no
 // browser storage, no clock. The screens are in index.html (KONTO_UI), the accounts themselves in module konto.
 //
-//   Start link (US9.2): <address>#start=<login name>/<start code>[/<fingerprint>]
+//   Start link (US9.2): <address>#start=<user name>/<start code>[/<fingerprint>]
 //     start code = 22 characters base64url (module konto); fingerprint = the issuer's 6 words (krypto.keyFingerprint),
 //     optional - the QR code of task "Einladungen" carries it. "/" never occurs in a name, a code or a fingerprint.
 //     The app reads the link once and removes it from the address (browser history).
 //   Recovery code in the password manager (concept 10.6): an own entry with the user name "<name> (Wiederherstellungscode)"
 //     (EN "(recovery code)") - so it never replaces the login entry "<name>". When the password manager fills that entry
-//     into "Forgot your password?", anmNameAusEintrag gives back the login name.
+//     into "Forgot your password?", anmNameAusEintrag gives back the user name.
 //   Recovery code as a file: anmCodeDatei (text for the share menu / download).
 //   Device list: the accounts that logged in on this device [{ id, user, art }] (device data, never synced). The app
 //     turns it into accounts v2 like konten.json (anmGeraetKonten -> rechte.normAccounts); children, parents and grants
@@ -212,14 +212,14 @@ export function anmEinladungMail({ link, qr, anmeldename, bis, sprache = 'de' } 
   const datum = de ? `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}, ${p(d.getHours())}:${p(d.getMinutes())} Uhr` : `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}, ${(d.getHours() % 12) || 12}:${p(d.getMinutes())} ${d.getHours() < 12 ? 'AM' : 'PM'}`;
   const betreff = de ? `Big Quest – Ihre Einladung (${n})` : `Big Quest – your invitation (${n})`;
   const absaetze = de ? [
-    `Sie sind zu <b>Big Quest</b> eingeladen. Ihr Anmeldename: <b>${x(n)}</b>.`,
+    `Sie sind zu <b>Big Quest</b> eingeladen. Ihr Benutzername: <b>${x(n)}</b>.`,
     '<b>Lesen Sie dies auf dem iPhone oder iPad selbst, tippen Sie auf den Link:</b>',
     `<a href="${x(link)}">Big Quest öffnen und anmelden</a><br><span style="font-size:.75rem;word-break:break-all;color:#556">${x(link)}</span>`,
     '<b>Sonst:</b> Den QR-Code mit der Kamera des Geräts scannen, auf dem Sie Big Quest nutzen möchten.',
     'Danach legen Sie Ihr eigenes Passwort fest – Ihr Gerät schlägt ein starkes vor und merkt es sich.',
     `Die Einladung gilt 7 Tage (bis ${x(datum)}) und nur für eine Anmeldung. Ein weiteres Gerät verbinden Sie später mit demselben Link oder QR-Code. Bitte nicht weitergeben.`
   ] : [
-    `You are invited to <b>Big Quest</b>. Your login name: <b>${x(n)}</b>.`,
+    `You are invited to <b>Big Quest</b>. Your user name: <b>${x(n)}</b>.`,
     '<b>If you are reading this on your iPhone or iPad, tap the link:</b>',
     `<a href="${x(link)}">Open Big Quest and log in</a><br><span style="font-size:.75rem;word-break:break-all;color:#556">${x(link)}</span>`,
     '<b>Otherwise:</b> scan the QR code with the camera of the device you want to use Big Quest on.',
@@ -234,7 +234,7 @@ export function anmEinladungMail({ link, qr, anmeldename, bis, sprache = 'de' } 
 export function anmCodeEintrag(anmeldename, sprache = 'de') {
   return String(anmeldename) + (sprache === 'en' ? ANM_EINTRAG.en : ANM_EINTRAG.de);
 }
-/* typed or filled-in user name -> the login name (without the recovery entry's addition, trimmed, small letters) */
+/* typed or filled-in user name -> the user name (without the recovery entry's addition, trimmed, small letters) */
 export function anmNameAusEintrag(text) {
   let t = String(text === undefined || text === null ? '' : text).trim();
   for (const z of Object.values(ANM_EINTRAG)) if (t.toLowerCase().endsWith(z.toLowerCase())) t = t.slice(0, t.length - z.length).trim();
@@ -249,21 +249,21 @@ export function anmCodeDatei({ anmeldename, code, datum, sprache = 'de' } = {}) 
   const text = de ? [
     'Big Quest - Wiederherstellungscode',
     '',
-    'Anmeldename: ' + n,
+    'Benutzername: ' + n,
     'Wiederherstellungscode: ' + code,
     'Erstellt am: ' + datum,
     '',
-    'Wofuer: Passwort vergessen? Auf der Anmeldeseite "Passwort vergessen?" tippen, Anmeldename und diesen Code eingeben',
+    'Wofuer: Passwort vergessen? Auf der Anmeldeseite "Passwort vergessen?" tippen, Benutzername und diesen Code eingeben',
     'und ein neues Passwort waehlen. Danach zeigt Big Quest einen neuen Code - dieser hier gilt dann nicht mehr.',
     'Sicher aufbewahren und nicht weitergeben.'
   ] : [
     'Big Quest - recovery code',
     '',
-    'Login name: ' + n,
+    'User name: ' + n,
     'Recovery code: ' + code,
     'Created on: ' + datum,
     '',
-    'What for: forgot your password? On the login page tap "Forgot your password?", enter your login name and this code',
+    'What for: forgot your password? On the login page tap "Forgot your password?", enter your user name and this code',
     'and choose a new password. Then Big Quest shows a new code - this one no longer works.',
     'Keep it safe and do not share it.'
   ];
@@ -323,7 +323,7 @@ export const anmZugangscode = (speicher, ablage) => (speicher && speicher.art ==
 export function anmTokenSpeichern(ablage, token) {
   githubTokenSpeichern(ablage, token);
 }
-/* login name as module konto compares it, or null */
+/* user name as module konto compares it, or null */
 export const anmName = (text) => kontoName(text);
 /* the login form: user name + password or start code.
    -> { erstesMal: { anmeldename, code } } when it is a start code for a name without an account (first login: the person
@@ -356,7 +356,7 @@ export function anmAbgleich({ ablage, zugang, konten, now, heute, geraetName, in
 }
 /* families, children, other parents, open invitations of an opened account (from the logs on this device) */
 export const anmVerbindungen = ({ ablage, konto, now }) => verbindungen({ ablage, konto, now });
-/* a free login name for a child's first name */
+/* a free user name for a child's first name */
 export const anmNameVorschlag = ({ zugang, anzeigename }) => anmeldenameVorschlag({ zugang, anzeigename });
 /* start QR code for a new child / invitation of the second parent / invitation of a parent by the admin /
    new password of a child / withdraw */

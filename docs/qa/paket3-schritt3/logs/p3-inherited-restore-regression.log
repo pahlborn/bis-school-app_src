@@ -1,0 +1,356 @@
+TAP version 13
+# Subtest: Quelltext: nichts liest, schreibt oder wandelt die alte Fokus-Form; parentPin nur noch im PIN-Tor ohne Konten
+ok 1 - Quelltext: nichts liest, schreibt oder wandelt die alte Fokus-Form; parentPin nur noch im PIN-Tor ohne Konten
+  ---
+  duration_ms: 1404.545557
+  type: 'test'
+  ...
+# Subtest: mit Konten: Start loescht alte Fokus-Form in jedem Bereich und die alte PIN; nichts wird uebernommen
+ok 2 - mit Konten: Start loescht alte Fokus-Form in jedem Bereich und die alte PIN; nichts wird uebernommen
+  ---
+  duration_ms: 4036.519188
+  type: 'test'
+  ...
+# Subtest: ohne Konten: alte Fokus-Form wird beim Start geloescht, die PIN bleibt das Tor zum Elternbereich
+ok 3 - ohne Konten: alte Fokus-Form wird beim Start geloescht, die PIN bleibt das Tor zum Elternbereich
+  ---
+  duration_ms: 2511.614638
+  type: 'test'
+  ...
+# Subtest: restore replaces answers, retains maximum earned badges and receipts, is replayable, and cannot award a second discovery bonus
+ok 4 - restore replaces answers, retains maximum earned badges and receipts, is replayable, and cannot award a second discovery bonus
+  ---
+  duration_ms: 35.465229
+  type: 'test'
+  ...
+# Subtest: restore is parent-only, section-limited and rejects authority injection and malformed state
+ok 5 - restore is parent-only, section-limited and rejects authority injection and malformed state
+  ---
+  duration_ms: 1.283775
+  type: 'test'
+  ...
+# Subtest: legacy base and new snapshots expose only day/month while original base bytes remain unchanged
+not ok 6 - legacy base and new snapshots expose only day/month while original base bytes remain unchanged
+  ---
+  duration_ms: 0.400594
+  type: 'test'
+  location: '/workspace/work/bq-paket3-schritt3-20261202/tests/module/sicherung.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: 'derive: base.upTo is not a UTC time'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    derive (file:///workspace/work/bq-paket3-schritt3-20261202/src/module/ableitung.mjs:517:60)
+    TestContext.<anonymous> (file:///workspace/work/bq-paket3-schritt3-20261202/tests/module/sicherung.test.mjs:16:178)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: live: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+ok 7 - live: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+  ---
+  duration_ms: 4176.056189
+  type: 'test'
+  ...
+# Subtest: test: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+ok 8 - test: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+  ---
+  duration_ms: 3144.747321
+  type: 'test'
+  ...
+# Subtest: actual zero-success challenge round gives courage and a short next route, no treat; reveals never earn
+ok 9 - actual zero-success challenge round gives courage and a short next route, no treat; reveals never earn
+  ---
+  duration_ms: 3767.872021
+  type: 'test'
+  ...
+# Subtest: actual novice paid round triggers star rain from earned currency; Word is an optional treat as well as a free home offer
+ok 10 - actual novice paid round triggers star rain from earned currency; Word is an optional treat as well as a free home offer
+  ---
+  duration_ms: 2009.989062
+  type: 'test'
+  ...
+# Subtest: actual discovery after unsuccessful practice pays one bonus; older lower-total backup and undo retain earned currency/claims
+ok 11 - actual discovery after unsuccessful practice pays one bonus; older lower-total backup and undo retain earned currency/claims
+  ---
+  duration_ms: 2740.319795
+  type: 'test'
+  ...
+# Subtest: DE/US-EN modified star cards/question/result routes work at320/768/1024 touch without hover or overflow
+ok 12 - DE/US-EN modified star cards/question/result routes work at320/768/1024 touch without hover or overflow
+  ---
+  duration_ms: 10516.046591
+  type: 'test'
+  ...
+# Subtest: F01 live parent: legacy missing-marker reload/navigation preserves the entire child namespace
+ok 13 - F01 live parent: legacy missing-marker reload/navigation preserves the entire child namespace
+  ---
+  duration_ms: 3740.699901
+  type: 'test'
+  ...
+# Subtest: F01 live teacher: legacy missing-marker reload/navigation preserves the entire child namespace
+ok 14 - F01 live teacher: legacy missing-marker reload/navigation preserves the entire child namespace
+  ---
+  duration_ms: 3514.773252
+  type: 'test'
+  ...
+# Subtest: F01 live admin: legacy missing-marker reload/navigation preserves the entire child namespace
+ok 15 - F01 live admin: legacy missing-marker reload/navigation preserves the entire child namespace
+  ---
+  duration_ms: 3716.185512
+  type: 'test'
+  ...
+# Subtest: F01 test parent: legacy missing-marker reload/navigation preserves the entire child namespace
+ok 16 - F01 test parent: legacy missing-marker reload/navigation preserves the entire child namespace
+  ---
+  duration_ms: 4444.113826
+  type: 'test'
+  ...
+# Subtest: F01 test teacher: legacy missing-marker reload/navigation preserves the entire child namespace
+ok 17 - F01 test teacher: legacy missing-marker reload/navigation preserves the entire child namespace
+  ---
+  duration_ms: 3782.884301
+  type: 'test'
+  ...
+# Subtest: F01 test admin: legacy missing-marker reload/navigation preserves the entire child namespace
+ok 18 - F01 test admin: legacy missing-marker reload/navigation preserves the entire child namespace
+  ---
+  duration_ms: 3003.727388
+  type: 'test'
+  ...
+# Subtest: F01 live child: restored role initializes legacy markers before interaction, shows past-M fallback card and preserves safe8/8 at zero currency
+ok 19 - F01 live child: restored role initializes legacy markers before interaction, shows past-M fallback card and preserves safe8/8 at zero currency
+  ---
+  duration_ms: 2373.329349
+  type: 'test'
+  ...
+# Subtest: F01 test child: restored role initializes legacy markers before interaction, shows past-M fallback card and preserves safe8/8 at zero currency
+ok 20 - F01 test child: restored role initializes legacy markers before interaction, shows past-M fallback card and preserves safe8/8 at zero currency
+  ---
+  duration_ms: 2277.270634
+  type: 'test'
+  ...
+# Subtest: 0 stars: chip shows 🧭 Explorer with readable contrast
+ok 21 - 0 stars: chip shows 🧭 Explorer with readable contrast
+  ---
+  duration_ms: 3358.492126
+  type: 'test'
+  ...
+# Subtest: 25 stars: chip shows 🔍 Investigator with readable contrast
+ok 22 - 25 stars: chip shows 🔍 Investigator with readable contrast
+  ---
+  duration_ms: 1664.091961
+  type: 'test'
+  ...
+# Subtest: 60 stars: chip shows 🔬 Scientist with readable contrast
+ok 23 - 60 stars: chip shows 🔬 Scientist with readable contrast
+  ---
+  duration_ms: 1550.50972
+  type: 'test'
+  ...
+# Subtest: 120 stars: chip shows 🎓 Professor with readable contrast
+ok 24 - 120 stars: chip shows 🎓 Professor with readable contrast
+  ---
+  duration_ms: 1494.602387
+  type: 'test'
+  ...
+# Subtest: 250 stars: chip shows 🌟 Legend with readable contrast
+ok 25 - 250 stars: chip shows 🌟 Legend with readable contrast
+  ---
+  duration_ms: 1530.658965
+  type: 'test'
+  ...
+# Subtest: new title: exactly one celebration and one line; reload does not celebrate again
+ok 26 - new title: exactly one celebration and one line; reload does not celebrate again
+  ---
+  duration_ms: 2340.81771
+  type: 'test'
+  ...
+# Subtest: first start with many stars: title remembered quietly, no celebration
+ok 27 - first start with many stars: title remembered quietly, no celebration
+  ---
+  duration_ms: 2405.106714
+  type: 'test'
+  ...
+# Subtest: knowledge jumps over several titles: one celebration for the highest
+ok 28 - knowledge jumps over several titles: one celebration for the highest
+  ---
+  duration_ms: 1646.27303
+  type: 'test'
+  ...
+# Subtest: title never goes down
+ok 29 - title never goes down
+  ---
+  duration_ms: 1473.611275
+  type: 'test'
+  ...
+# Subtest: reduced motion: no confetti, the line still appears
+ok 30 - reduced motion: no confetti, the line still appears
+  ---
+  duration_ms: 1898.804617
+  type: 'test'
+  ...
+# Subtest: explorer path with 13 stars (real click, fully on a 320 px phone): "Next: Investigator · 3 more secure quests"
+ok 31 - explorer path with 13 stars (real click, fully on a 320 px phone): "Next: Investigator · 3 more secure quests"
+  ---
+  duration_ms: 1373.955245
+  type: 'test'
+  ...
+# Subtest: explorer path with 59 stars (real click, fully on a 320 px phone): "Next: Scientist · 6 more secure quests · 2 more subjects"
+ok 32 - explorer path with 59 stars (real click, fully on a 320 px phone): "Next: Scientist · 6 more secure quests · 2 more subjects"
+  ---
+  duration_ms: 1889.651055
+  type: 'test'
+  ...
+# Subtest: explorer path with 250 stars (real click, fully on a 320 px phone): "You are a Legend! Keep exploring."
+ok 33 - explorer path with 250 stars (real click, fully on a 320 px phone): "You are a Legend! Keep exploring."
+  ---
+  duration_ms: 1530.198073
+  type: 'test'
+  ...
+# Subtest: actual family login and real Numbers tasks reach the third M at zero total stars; reload keeps title without another celebration
+ok 34 - actual family login and real Numbers tasks reach the third M at zero total stars; reload keeps title without another celebration
+  ---
+  duration_ms: 2567.065689
+  type: 'test'
+  ...
+# Subtest: de existing title path: real touch 768×1024, no overflow and readable next requirements
+ok 35 - de existing title path: real touch 768×1024, no overflow and readable next requirements
+  ---
+  duration_ms: 1759.330634
+  type: 'test'
+  ...
+# Subtest: en existing title path: real touch 1024×768, no overflow and readable next requirements
+ok 36 - en existing title path: real touch 1024×768, no overflow and readable next requirements
+  ---
+  duration_ms: 1199.109071
+  type: 'test'
+  ...
+# Subtest: de existing title path: real touch 320×568, no overflow and readable next requirements
+ok 37 - de existing title path: real touch 320×568, no overflow and readable next requirements
+  ---
+  duration_ms: 1985.911857
+  type: 'test'
+  ...
+# Subtest: real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload
+ok 38 - real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload
+  ---
+  duration_ms: 3390.867462
+  type: 'test'
+  ...
+# Subtest: event-reading parent restore and one undo preserve higher earned title and write replayable checkpoints
+ok 39 - event-reading parent restore and one undo preserve higher earned title and write replayable checkpoints
+  ---
+  duration_ms: 3293.733411
+  type: 'test'
+  ...
+# Subtest: papa: adult/grant view reads the knowledge title, does not migrate/write a child's title or celebrate
+ok 40 - papa: adult/grant view reads the knowledge title, does not migrate/write a child's title or celebrate
+  ---
+  duration_ms: 3297.233943
+  type: 'test'
+  ...
+# Subtest: frau: adult/grant view reads the knowledge title, does not migrate/write a child's title or celebrate
+ok 41 - frau: adult/grant view reads the knowledge title, does not migrate/write a child's title or celebrate
+  ---
+  duration_ms: 2583.10471
+  type: 'test'
+  ...
+# Subtest: chef: adult/grant view reads the knowledge title, does not migrate/write a child's title or celebrate
+ok 42 - chef: adult/grant view reads the knowledge title, does not migrate/write a child's title or celebrate
+  ---
+  duration_ms: 3055.105679
+  type: 'test'
+  ...
+# Subtest: live: real answers grow branch/leaf/fruit, sequential surprise/feedback persists through reload
+ok 43 - live: real answers grow branch/leaf/fruit, sequential surprise/feedback persists through reload
+  ---
+  duration_ms: 4448.426842
+  type: 'test'
+  ...
+# Subtest: test: real answers grow branch/leaf/fruit, sequential surprise/feedback persists through reload
+ok 44 - test: real answers grow branch/leaf/fruit, sequential surprise/feedback persists through reload
+  ---
+  duration_ms: 4162.962048
+  type: 'test'
+  ...
+# Subtest: live and event file restore/undo keep earned tree and opened growth surprises
+ok 45 - live and event file restore/undo keep earned tree and opened growth surprises
+  ---
+  duration_ms: 7584.953188
+  type: 'test'
+  ...
+# Subtest: papa: missing tree marker on adult login/reload/navigation never writes child tree events
+ok 46 - papa: missing tree marker on adult login/reload/navigation never writes child tree events
+  ---
+  duration_ms: 2579.237431
+  type: 'test'
+  ...
+# Subtest: frau: missing tree marker on adult login/reload/navigation never writes child tree events
+ok 47 - frau: missing tree marker on adult login/reload/navigation never writes child tree events
+  ---
+  duration_ms: 3069.06341
+  type: 'test'
+  ...
+# Subtest: chef: missing tree marker on adult login/reload/navigation never writes child tree events
+ok 48 - chef: missing tree marker on adult login/reload/navigation never writes child tree events
+  ---
+  duration_ms: 2958.380195
+  type: 'test'
+  ...
+# Subtest: original whole 2A DE/US-EN: five touch signs, distinct counted marks, keyboard close/focus, no hover/reduced motion and 320/768/1024 layouts
+ok 49 - original whole 2A DE/US-EN: five touch signs, distinct counted marks, keyboard close/focus, no hover/reduced motion and 320/768/1024 layouts
+  ---
+  duration_ms: 10952.765702
+  type: 'test'
+  ...
+# Subtest: E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+ok 50 - E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+  ---
+  duration_ms: 13700.527647
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=219767953
+# Kathies iPad: BQ_SEED=219768552
+# Familien-Laptop (Kathie): BQ_SEED=219768807
+# Peters Handy: BQ_SEED=219781035
+# Subtest: E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+ok 51 - E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+  ---
+  duration_ms: 4427.12738
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=219781513
+# Kathies iPad: BQ_SEED=219781759
+# Geraet der Lehrkraft: BQ_SEED=219781953
+# Subtest: E10 mit der echten App: Eintraege der Lehrkraft, eines fremden Geraets, mit fremder Unterschrift oder kaputt werden von allen verworfen und nicht angezeigt
+ok 52 - E10 mit der echten App: Eintraege der Lehrkraft, eines fremden Geraets, mit fremder Unterschrift oder kaputt werden von allen verworfen und nicht angezeigt
+  ---
+  duration_ms: 1760.167634
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=219785952
+# Kathies iPad: BQ_SEED=219786304
+# Geraet der Lehrkraft: BQ_SEED=219786524
+# Peters Handy: BQ_SEED=219787042
+# Subtest: E1 mit der echten App: zwei Familien mit gleichen Namen (zweimal kathie, zweimal peter) im selben Speicher - nichts Gemeinsames, kein Rollen-Paar liest fremde Bereiche, Fremdes wird verworfen
+ok 53 - E1 mit der echten App: zwei Familien mit gleichen Namen (zweimal kathie, zweimal peter) im selben Speicher - nichts Gemeinsames, kein Rollen-Paar liest fremde Bereiche, Fremdes wird verworfen
+  ---
+  duration_ms: 3153.827505
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=219787745
+# Familie 1: Kathies iPad: BQ_SEED=219788535
+# Familie 2: Peters Laptop: BQ_SEED=219788750
+# Familie 2: Kathies iPad: BQ_SEED=219788978
+1..53
+# tests 53
+# suites 0
+# pass 52
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68392.072507

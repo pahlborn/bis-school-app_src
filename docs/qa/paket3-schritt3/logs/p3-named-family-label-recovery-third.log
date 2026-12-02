@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: Bau: Suchlauf bestanden, fuenf Dateien, Huelle mit Tresor, im Tresor der umgewandelte Testbau, Manifest wie Kathies App
+ok 1 - Bau: Suchlauf bestanden, fuenf Dateien, Huelle mit Tresor, im Tresor der umgewandelte Testbau, Manifest wie Kathies App
+  ---
+  duration_ms: 2143.180716
+  type: 'test'
+  ...
+# Subtest: Umwandlung: ausser Praefixen nur Speicher, Token-Eintrag und GLOBAL_KEYS
+ok 2 - Umwandlung: ausser Praefixen nur Speicher, Token-Eintrag und GLOBAL_KEYS
+  ---
+  duration_ms: 397.948748
+  type: 'test'
+  ...
+# Subtest: Gegenproben Suchlauf: jede Abweichung wird gefunden
+ok 3 - Gegenproben Suchlauf: jede Abweichung wird gefunden
+  ---
+  duration_ms: 5105.207954
+  type: 'test'
+  ...
+# Subtest: Gegenproben Umwandlung: geaenderte Stellen in index.html und Namensgleichheit brechen ab
+ok 4 - Gegenproben Umwandlung: geaenderte Stellen in index.html und Namensgleichheit brechen ab
+  ---
+  duration_ms: 576.77085
+  type: 'test'
+  ...
+# Subtest: Bau bricht ab und schreibt nichts, wenn eine Testperson in index.html steht; gleiche Quelle -> gleiche App
+ok 5 - Bau bricht ab und schreibt nichts, wenn eine Testperson in index.html steht; gleiche Quelle -> gleiche App
+  ---
+  duration_ms: 1865.436793
+  type: 'test'
+  ...
+# Subtest: Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbewertungen aus dem Konto, Export, Kind loeschen, Konto loeschen; nur bqf_
+ok 6 - Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbewertungen aus dem Konto, Export, Kind loeschen, Konto loeschen; nur bqf_
+  ---
+  duration_ms: 26423.223436
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=222881783
+# Kathies iPad: BQ_SEED=222882676
+# C/G candidate family: 0.163.0-beta, source 3c1aeb6, checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, /tmp/bq-cg-v3-familie-kandidat
+# Bens Tablet: BQ_SEED=222905052
+# Peters iPhone: BQ_SEED=222906818
+# Subtest: Sandbox: "nicht uebernommen" zaehlt nur Gefaelschtes und Eintraege ohne Berechtigung
+ok 7 - Sandbox: "nicht uebernommen" zaehlt nur Gefaelschtes und Eintraege ohne Berechtigung
+  ---
+  duration_ms: 771.760135
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=222908110
+# Subtest: Kathies App (Live-Bau): nichts davon - kein Export/Loeschen, kein Abschnitt dazu, Schuldaten weiter aus dem Bau
+ok 8 - Kathies App (Live-Bau): nichts davon - kein Export/Loeschen, kein Abschnitt dazu, Schuldaten weiter aus dem Bau
+  ---
+  duration_ms: 244.707777
+  type: 'test'
+  ...
+# Subtest: Browser: Huelle -> Familienpasswort -> die Familienfassung startet mit der Anmeldung; alte Eintraege bleiben
+ok 9 - Browser: Huelle -> Familienpasswort -> die Familienfassung startet mit der Anmeldung; alte Eintraege bleiben
+  ---
+  duration_ms: 1134.61446
+  type: 'test'
+  ...
+# Subtest: EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Tastatur bei 320 px
+ok 10 - EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Tastatur bei 320 px
+  ---
+  duration_ms: 3928.913948
+  type: 'test'
+  ...
+# Subtest: T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
+ok 11 - T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
+  ---
+  duration_ms: 3446.868589
+  type: 'test'
+  ...
+# Subtest: T4 English: the same view, no German
+ok 12 - T4 English: the same view, no German
+  ---
+  duration_ms: 2194.974145
+  type: 'test'
+  ...
+# Subtest: T5 iPhone width: cards instead of the table, nothing sticks out
+ok 13 - T5 iPhone width: cards instead of the table, nothing sticks out
+  ---
+  duration_ms: 1329.31633
+  type: 'test'
+  ...
+# Subtest: T6 the child sees none of it; a teacher only with the grant "school data" - then the same view
+ok 14 - T6 the child sees none of it; a teacher only with the grant "school data" - then the same view
+  ---
+  duration_ms: 1894.317847
+  type: 'test'
+  ...
+# Subtest: T7 no fixed dates: the concept page is as of the build of the version; the home page names no date
+ok 15 - T7 no fixed dates: the concept page is as of the build of the version; the home page names no date
+  ---
+  duration_ms: 802.632027
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39292.495121

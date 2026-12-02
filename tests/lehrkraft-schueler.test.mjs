@@ -87,14 +87,14 @@ function profil(S, name, [monat, tagNr, jahr] = [], nachname) {
     S.holen('openProfile')();
     S.$('#pfName').value = name;
     if (nachname !== undefined) S.$('#pfLast').value = nachname;
-    if (monat) { S.$('#pfMonth').value = monat; S.$('#pfDay').value = tagNr; S.$('#pfYear').value = jahr || ''; }
+    if (monat) { S.$('#pfMonth').value = monat; S.$('#pfDay').value = tagNr; }
     S.holen('saveProfile')();
   });
 }
 /* Freigabe im Elternbereich erteilen bzw. beenden - mit dem Formular und dem Knopf der App */
 function freigeben(B, wer, { schule = false, tage = 10 } = {}) {
   B.S.lauf(() => {
-    B.S.holen('state').pview = 'settings'; B.S.holen('renderSheets')();
+    B.S.holen('navigateParent')('#eltern/einstellungen/freigaben');
     B.S.$('#pGrantWho').value = wer; B.S.$('#pGrantDays').value = String(tage); B.S.$('#pGrantSchool').checked = schule;
     B.S.$('#pGrantForm').dispatchEvent({ type: 'submit', preventDefault() {} });
   });
@@ -105,7 +105,7 @@ function freigeben(B, wer, { schule = false, tage = 10 } = {}) {
 }
 function beenden(B, g) {
   B.S.lauf(() => {
-    B.S.holen('state').pview = 'settings'; B.S.holen('renderSheets')();
+    B.S.holen('navigateParent')('#eltern/einstellungen/freigaben');
     const k = B.S.$('#aboutBody').querySelectorAll('[data-grantrevoke]').find((x) => x.dataset.grantrevoke === g.id);
     assert.ok(k, 'Knopf "Beenden" fuer ' + g.id); k.click();
     B.S.holen('state').pview = null;
@@ -233,9 +233,9 @@ test('Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - 
 /* die Eltern tragen Nachname und Geburtsdatum im Elternbereich ein - mit dem Formular und dem Knopf der App */
 function elternProfil(B, { nachname, tag: tagNr, monat, jahr }) {
   B.S.lauf(() => {
-    B.S.holen('state').pview = 'settings'; B.S.holen('renderSheets')();
+    B.S.holen('navigateParent')('#eltern/einstellungen/kind');
     if (nachname !== undefined) B.S.$('#ppLast').value = nachname;
-    if (monat) { B.S.$('#ppDay').value = tagNr; B.S.$('#ppMonth').value = monat; B.S.$('#ppYear').value = jahr || ''; }
+    if (monat) { B.S.$('#ppDay').value = tagNr; B.S.$('#ppMonth').value = monat; }
     B.S.$('#pProfileForm').dispatchEvent({ type: 'submit', preventDefault() {} });
     B.S.holen('state').pview = null;
   });
@@ -263,18 +263,18 @@ test('Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eind
   assert.deepEqual(kopf(C), ['👧 Kathie Becker (kathie)', '👧 Kathie Schmidt (kathie.b)'], 'mit Nachnamen eindeutig');
   waehlen(C, 'kathie');
   assert.equal(blick(C), 'Auf einen Blick · Kathie Becker');
-  assert.equal(liest(C, 'kathie', 'birthday', null), '2017-05-14', 'die Lehrkraft hat das Geburtsjahr');
+  assert.equal(liest(C, 'kathie', 'birthday', null), '05-14', 'die Lehrkraft sieht nur Tag und Monat');
 
   // Familie 2: die Eltern aendern den Nachnamen auf den gleichen und tragen das Jahr nach -> gleicher Name, Geburtsdatum dazu
-  elternProfil(B2, { nachname: 'Becker', tag: '03', monat: '09', jahr: '2016' });
-  assert.equal(B2.wert('lastName'), 'Becker'); assert.equal(B2.wert('birthday'), '2016-09-03');
-  assert.ok(B2.log('kathie.b').some((e) => e.type === 'profile_set' && e.payload.field === 'birthday' && e.payload.value === '2016-09-03' && e.author === ins.P['peter.b'].id), 'Ereignis vom Elternteil');
+  elternProfil(B2, { nachname: 'Becker', tag: '04', monat: '09' });
+  assert.equal(B2.wert('lastName'), 'Becker'); assert.equal(B2.wert('birthday'), '09-04');
+  assert.ok(B2.log('kathie.b').some((e) => e.type === 'profile_set' && e.payload.field === 'birthday' && e.payload.value === '09-04' && e.author === ins.P['peter.b'].id), 'Ereignis vom Elternteil');
   await sync(B2, A2, C);
-  assert.equal(A2.wert('birthday'), '2016-09-03', 'beim Kind angekommen');
-  assert.deepEqual(kopf(C), ['👧 Kathie Becker, 14.05.2017 (kathie)', '👧 Kathie Becker, 03.09.2016 (kathie.b)'], 'gleicher Name: mit Geburtsdatum');
+  assert.equal(A2.wert('birthday'), '09-04', 'beim Kind angekommen');
+  assert.deepEqual(kopf(C), ['👧 Kathie Becker, 14.05. (kathie)', '👧 Kathie Becker, 04.09. (kathie.b)'], 'gleicher Name: mit Geburtsdatum');
   waehlen(C, 'kathie.b');
-  assert.equal(blick(C), 'Auf einen Blick · Kathie Becker, 03.09.2016');
-  assert.equal(C.S.lauf(() => C.S.holen('fmtBirthday')('2016-09-03', false)), 'September 3, 2016', 'englisch: amerikanische Schreibweise');
+  assert.equal(blick(C), 'Auf einen Blick · Kathie Becker, 04.09.');
+  assert.equal(C.S.lauf(() => C.S.holen('fmtBirthday')('09-04', false)), 'September 4', 'englisch: amerikanische Schreibweise');
   // die Eltern sehen weiter nur ihr Kind mit Anmeldenamen im Kopf; das Kind sieht sich selbst wie bisher
   assert.deepEqual(kopf(B1), ['👧 kathie']);
   assert.equal(A1.S.lauf(() => A1.S.$('#profileName').textContent), 'Kathie');
@@ -361,7 +361,7 @@ test('Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft si
   assert.ok(!alles.includes('Red Foxes') && !alles.includes('Hill Top'), 'nichts von Familie 2 auf dem Geraet der Lehrkraft');
   // Eltern aendern (Formular im Elternbereich): neue Klasse, Jahrgangsstufe 4 -> Hinweis, dass es dafuer noch keine Aufgaben gibt
   const hinweis = B1.S.lauf(() => {
-    B1.S.holen('state').pview = 'settings'; B1.S.holen('renderSheets')();
+    B1.S.holen('navigateParent')('#eltern/einstellungen/kind');
     B1.S.$('#psGrade').value = '4'; B1.S.$('#psClass').value = '4 Green'; B1.S.$('#psSchool').value = 'Sunny Hill';
     B1.S.$('#pSchoolForm').dispatchEvent({ type: 'submit', preventDefault() {} });
     const t2 = B1.S.$('#aboutBody').textContent; B1.S.holen('state').pview = null; return t2;

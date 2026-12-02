@@ -1,0 +1,308 @@
+TAP version 13
+# Subtest: child: ❓ Help opens the child guide; ⓘ at the learning tree explains it and leads to the guide
+ok 1 - child: ❓ Help opens the child guide; ⓘ at the learning tree explains it and leads to the guide
+  ---
+  duration_ms: 1298.08801
+  type: 'test'
+  ...
+# Subtest: child: ⓘ while playing, in the reading studio and at the practice sheet
+ok 2 - child: ⓘ while playing, in the reading studio and at the practice sheet
+  ---
+  duration_ms: 1908.134401
+  type: 'test'
+  ...
+# Subtest: grown-ups area: every section has ⓘ with a German explanation; no guide jump (would log out)
+ok 3 - grown-ups area: every section has ⓘ with a German explanation; no guide jump (would log out)
+  ---
+  duration_ms: 1608.629982
+  type: 'test'
+  ...
+# Subtest: Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - beide mit Name und Lernstand, Schuldaten nur mit Freigabe, nach dem Ende verschwindet nur dieses Kind, nichts aus eltern:allg oder kind:privat
+ok 4 - Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - beide mit Name und Lernstand, Schuldaten nur mit Freigabe, nach dem Ende verschwindet nur dieses Kind, nichts aus eltern:allg oder kind:privat
+  ---
+  duration_ms: 6381.642469
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=225679684
+# Familie 1: Kathies iPad: BQ_SEED=225680018
+# Familie 2: Peters Laptop: BQ_SEED=225680382
+# Familie 2: Kathies iPad: BQ_SEED=225680822
+# Geraet der Lehrkraft: BQ_SEED=225681224
+# Subtest: Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eindeutig, bei gleichem Namen mit Geburtsdatum (Jahr vom Kind oder von den Eltern)
+ok 5 - Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eindeutig, bei gleichem Namen mit Geburtsdatum (Jahr vom Kind oder von den Eltern)
+  ---
+  duration_ms: 3385.920613
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=225686005
+# Familie 1: Kathies iPad: BQ_SEED=225686439
+# Familie 2: Peters Laptop: BQ_SEED=225686811
+# Familie 2: Kathies iPad: BQ_SEED=225687252
+# Geraet der Lehrkraft: BQ_SEED=225688285
+# Subtest: Lehrkraft: eine Freigabe der anderen Familie wird keinem Kind gleichen Namens zugeordnet (falsche Einladung)
+ok 6 - Lehrkraft: eine Freigabe der anderen Familie wird keinem Kind gleichen Namens zugeordnet (falsche Einladung)
+  ---
+  duration_ms: 1899.697548
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=225689388
+# Familie 1: Kathies iPad: BQ_SEED=225689665
+# Familie 2: Peters Laptop: BQ_SEED=225689867
+# Familie 2: Kathies iPad: BQ_SEED=225690089
+# Geraet der Lehrkraft: BQ_SEED=225690746
+# zweites Geraet der Lehrkraft: BQ_SEED=225690953
+# Subtest: Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft sieht Klasse und Schule nur mit Freigabe; die andere Familie nie
+ok 7 - Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft sieht Klasse und Schule nur mit Freigabe; die andere Familie nie
+  ---
+  duration_ms: 2831.081671
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=225691305
+# Familie 1: Kathies iPad: BQ_SEED=225691646
+# Familie 2: Peters Laptop: BQ_SEED=225692028
+# Familie 2: Kathies iPad: BQ_SEED=225692440
+# Geraet der Lehrkraft: BQ_SEED=225693232
+# Subtest: A: real route, data counts, separate focus picker, both confirmations and sheet relocation at 320px
+ok 8 - A: real route, data counts, separate focus picker, both confirmations and sheet relocation at 320px
+  ---
+  duration_ms: 8340.921846
+  type: 'test'
+  ...
+# Subtest: D: actual encrypted two-device request, Asked, parent resolution and child cannot play or unlock
+ok 9 - D: actual encrypted two-device request, Asked, parent resolution and child cannot play or unlock
+  ---
+  duration_ms: 11392.198292
+  type: 'test'
+  ...
+# Subtest: C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+ok 10 - C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+  ---
+  duration_ms: 16745.215253
+  type: 'test'
+  ...
+# Subtest: E: actual parent login waits for sync, real loaded count, 15s pending, BQ-3001 recovery and stale logout
+ok 11 - E: actual parent login waits for sync, real loaded count, 15s pending, BQ-3001 recovery and stale logout
+  ---
+  duration_ms: 25872.378797
+  type: 'test'
+  ...
+# Subtest: B: evaluation page uses app subject order including Reading, true quotations, C/RS filtering and retained withdrawal history
+ok 12 - B: evaluation page uses app subject order including Reading, true quotations, C/RS filtering and retained withdrawal history
+  ---
+  duration_ms: 8104.784732
+  type: 'test'
+  ...
+# Subtest: C: locked/manual effects wait for confirmed evaluation before separate parent actions
+ok 13 - C: locked/manual effects wait for confirmed evaluation before separate parent actions
+  ---
+  duration_ms: 7434.936475
+  type: 'test'
+  ...
+# Subtest: E: actual post-login malformed child cache produces BQ-3001 and recovers without cross-session callbacks
+ok 14 - E: actual post-login malformed child cache produces BQ-3001 and recovers without cross-session callbacks
+  ---
+  duration_ms: 7769.032107
+  type: 'test'
+  ...
+# Subtest: A: reselected Manual focus stays in app display order while stored insertion order and Automatic priority stay intact
+ok 15 - A: reselected Manual focus stays in app display order while stored insertion order and Automatic priority stay intact
+  ---
+  duration_ms: 8826.235497
+  type: 'test'
+  ...
+# Subtest: D: complete child rounds show the slim result header and Back returns to the real origin without duplicate learning or rewards
+ok 16 - D: complete child rounds show the slim result header and Back returns to the real origin without duplicate learning or rewards
+  ---
+  duration_ms: 9146.04755
+  type: 'test'
+  ...
+# Subtest: A/C/E/F/G actual unwrapped test build: extras, calendar, old restore, undo, duplicate bonus and file failure/recovery
+ok 17 - A/C/E/F/G actual unwrapped test build: extras, calendar, old restore, undo, duplicate bonus and file failure/recovery
+  ---
+  duration_ms: 13201.757156
+  type: 'test'
+  ...
+# Subtest: B actual local first login logs parent out and preserves existing sibling in Who’s here
+ok 18 - B actual local first login logs parent out and preserves existing sibling in Who’s here
+  ---
+  duration_ms: 10824.293754
+  type: 'test'
+  ...
+# Subtest: C actual parent entry writes one correction after a current legacy birthday; exports and new backups omit years without editing signed history
+ok 19 - C actual parent entry writes one correction after a current legacy birthday; exports and new backups omit years without editing signed history
+  ---
+  duration_ms: 9734.521241
+  type: 'test'
+  ...
+# Subtest: C actual legacy base-only birthday writes one parent correction and respects a later clear
+ok 20 - C actual legacy base-only birthday writes one parent correction and respects a later clear
+  ---
+  duration_ms: 8732.485292
+  type: 'test'
+  ...
+# Subtest: E actual WAV download/replace/reload/one undo, empty/capacity and malformed or failed writes preserve the original child audio and event state
+ok 21 - E actual WAV download/replace/reload/one undo, empty/capacity and malformed or failed writes preserve the original child audio and event state
+  ---
+  duration_ms: 9476.52506
+  type: 'test'
+  ...
+# Subtest: G5 saved account English reaches actual fresh-device loading progress; G6 language keeps the visible quest; G7 current mode is visibly active
+ok 22 - G5 saved account English reaches actual fresh-device loading progress; G6 language keeps the visible quest; G7 current mode is visibly active
+  ---
+  duration_ms: 10255.779246
+  type: 'test'
+  ...
+# G5 delayed first sync: empty numeric line across two animation frames; actual numeric writes ["0 of 1 loaded …","1 of 1 loaded …","0 of 1 loaded …","1 of 1 loaded …"]
+# Subtest: iPhone SE: profile button visible at start, dialog fully on screen, save shows one confirmation
+ok 23 - iPhone SE: profile button visible at start, dialog fully on screen, save shows one confirmation
+  ---
+  duration_ms: 1396.591163
+  type: 'test'
+  ...
+# Subtest: Smartphone: profile button visible at start, dialog fully on screen, save shows one confirmation
+ok 24 - Smartphone: profile button visible at start, dialog fully on screen, save shows one confirmation
+  ---
+  duration_ms: 807.621222
+  type: 'test'
+  ...
+# Subtest: iPad: profile button visible at start, dialog fully on screen, save shows one confirmation
+ok 25 - iPad: profile button visible at start, dialog fully on screen, save shows one confirmation
+  ---
+  duration_ms: 870.77919
+  type: 'test'
+  ...
+# Subtest: Laptop: profile button visible at start, dialog fully on screen, save shows one confirmation
+ok 26 - Laptop: profile button visible at start, dialog fully on screen, save shows one confirmation
+  ---
+  duration_ms: 848.47148
+  type: 'test'
+  ...
+# Subtest: existing name and birthday are pre-filled; Close and Save without change keep storage byte-identical
+ok 27 - existing name and birthday are pre-filled; Close and Save without change keep storage byte-identical
+  ---
+  duration_ms: 981.445377
+  type: 'test'
+  ...
+# Subtest: birthday: "—" removes it, half a date or a non-existent day is not saved
+ok 28 - birthday: "—" removes it, half a date or a non-existent day is not saved
+  ---
+  duration_ms: 898.73035
+  type: 'test'
+  ...
+# Subtest: data minimisation: exactly first name, last name, birthday (day and month only), emoji; no age field; school only behind its own button; old controls are gone
+ok 29 - data minimisation: exactly first name, last name, birthday (day and month only), emoji; no age field; school only behind its own button; old controls are gone
+  ---
+  duration_ms: 514.971508
+  type: 'test'
+  ...
+# Subtest: stored birth year is erased; last name is independent and leap-day birthdays need no year
+ok 30 - stored birth year is erased; last name is independent and leap-day birthdays need no year
+  ---
+  duration_ms: 1085.106756
+  type: 'test'
+  ...
+# Subtest: birthday party with the year: two days before a countdown, on the day the wish with the name
+ok 31 - birthday party with the year: two days before a countdown, on the day the wish with the name
+  ---
+  duration_ms: 1340.188484
+  type: 'test'
+  ...
+# Subtest: parents add last name with day/month birthday in the grown-ups area; a half date is refused; the name is shown as text
+ok 32 - parents add last name with day/month birthday in the grown-ups area; a half date is refused; the name is shown as text
+  ---
+  duration_ms: 1267.458608
+  type: 'test'
+  ...
+# Subtest: name is shown as text, never as HTML
+ok 33 - name is shown as text, never as HTML
+  ---
+  duration_ms: 604.479567
+  type: 'test'
+  ...
+# Subtest: parents clear profile fields separately without removing learning or school data
+ok 34 - parents clear profile fields separately without removing learning or school data
+  ---
+  duration_ms: 1187.070282
+  type: 'test'
+  ...
+# Subtest: version comes from package.json plus git metadata
+ok 35 - version comes from package.json plus git metadata
+  ---
+  duration_ms: 482.247545
+  type: 'test'
+  ...
+# Subtest: same commit gives the same release and hash; uncommitted changes mark the version as draft
+ok 36 - same commit gives the same release and hash; uncommitted changes mark the version as draft
+  ---
+  duration_ms: 49.593338
+  type: 'test'
+  ...
+# Subtest: version text formats beta and final releases for the UI
+ok 37 - version text formats beta and final releases for the UI
+  ---
+  duration_ms: 0.698526
+  type: 'test'
+  ...
+# Subtest: the app contains the version marker exactly once; inserting and reading back works
+ok 38 - the app contains the version marker exactly once; inserting and reading back works
+  ---
+  duration_ms: 59.529961
+  type: 'test'
+  ...
+# Subtest: the app contains the release marker exactly once; inserting the current release works
+ok 39 - the app contains the release marker exactly once; inserting the current release works
+  ---
+  duration_ms: 55.713686
+  type: 'test'
+  ...
+# Subtest: dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+ok 40 - dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+  ---
+  duration_ms: 1101.970636
+  type: 'test'
+  ...
+# Subtest: unbuilt app: About shows "Entwicklungsstand", no errors
+ok 41 - unbuilt app: About shows "Entwicklungsstand", no errors
+  ---
+  duration_ms: 596.361254
+  type: 'test'
+  ...
+# Subtest: built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+ok 42 - built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+  ---
+  duration_ms: 781.2208
+  type: 'test'
+  ...
+# Subtest: published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+ok 43 - published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+  ---
+  duration_ms: 3865.694247
+  type: 'test'
+  ...
+# Subtest: automatic update: a newer published version is loaded by itself (no manual reinstall)
+ok 44 - automatic update: a newer published version is loaded by itself (no manual reinstall)
+  ---
+  duration_ms: 5829.321361
+  type: 'test'
+  ...
+# Subtest: automatic update waits while the child is in a round and updates back on the start page
+ok 45 - automatic update waits while the child is in a round and updates back on the start page
+  ---
+  duration_ms: 7251.034938
+  type: 'test'
+  ...
+# Subtest: live check: same version, other version, unreachable
+ok 46 - live check: same version, other version, unreachable
+  ---
+  duration_ms: 907.428784
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104134.182534

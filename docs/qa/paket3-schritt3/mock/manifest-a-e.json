@@ -1,0 +1,183 @@
+{
+  "captured_at": "2026-12-02T13:00:59.817Z",
+  "renderer": "Playwright 1.56.1",
+  "chromium": "156.0.8078.79",
+  "source": "mock-candidate200/reference.json",
+  "fontSubstitution": "Removed Googlefont links and embedded verified local BigQuest Fredoka/Nunito latin WOFF2 using existing schriftenLesen/schriftenCss. Same families, locally pinned files; not claimed byte-identical to Google requested versions.",
+  "canvas": "Original fixed820px mock design preserved. At390 viewport it naturally overflows, this is referencecanvas behavior, not responsivecandidate behavior.",
+  "files": [
+    {
+      "name": "Zahnrad",
+      "width": 1280,
+      "file": "Zahnrad-1280.png",
+      "rawSHA256": "8591a4d0b44b83e66a12b3e87978e2131c765ccecdcfc3c15acd44969fab9cb1",
+      "imageSHA256": "07984142b2bffee9486c886868d7663714ddc15e95d8b29b8d23c68feab75d9a",
+      "metrics": {
+        "title": "Elternbereich – Einstellungen (6)",
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "bodyHeight": 1720,
+        "fontLoaded": true,
+        "details": 9
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "Zahnrad",
+      "width": 390,
+      "file": "Zahnrad-390.png",
+      "rawSHA256": "8591a4d0b44b83e66a12b3e87978e2131c765ccecdcfc3c15acd44969fab9cb1",
+      "imageSHA256": "c1c7a7d89fd62b09d8302c81bc5ba9f90623fa0fb2376fc931215db473a09615",
+      "metrics": {
+        "title": "Elternbereich – Einstellungen (6)",
+        "documentWidth": 820,
+        "viewportWidth": 390,
+        "bodyHeight": 1720,
+        "fontLoaded": true,
+        "details": 9
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "DialogFamilie",
+      "width": 1280,
+      "file": "DialogFamilie-1280.png",
+      "rawSHA256": "e2cd911243fef1f2a4f21c2ed19af2d7b6393ba2fe91737d1982a0ca97e113a8",
+      "imageSHA256": "0c40257e32b1139d6b030040ad40c0e1cb636874760b879780dcd17ac067919d",
+      "metrics": {
+        "title": "Elternbereich – Dialog Familie",
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "bodyHeight": 2600,
+        "fontLoaded": true,
+        "details": 1
+      },
+      "blockedRequests": [],
+      "privacyMasking": {
+        "maskedElements": 2,
+        "label": "QR-Beispiel verdeckt",
+        "appliedBeforeScreenshot": true,
+        "onlyIllustrativeQRPatternsChanged": true
+      }
+    },
+    {
+      "name": "DialogFamilie",
+      "width": 390,
+      "file": "DialogFamilie-390.png",
+      "rawSHA256": "e2cd911243fef1f2a4f21c2ed19af2d7b6393ba2fe91737d1982a0ca97e113a8",
+      "imageSHA256": "87af0e44368856ec622dc09b9cb191dea6a71a4e73a06dff34d112c088f6f82e",
+      "metrics": {
+        "title": "Elternbereich – Dialog Familie",
+        "documentWidth": 820,
+        "viewportWidth": 390,
+        "bodyHeight": 2600,
+        "fontLoaded": true,
+        "details": 1
+      },
+      "blockedRequests": [],
+      "privacyMasking": {
+        "maskedElements": 2,
+        "label": "QR-Beispiel verdeckt",
+        "appliedBeforeScreenshot": true,
+        "onlyIllustrativeQRPatternsChanged": true
+      }
+    },
+    {
+      "name": "DialogProfil",
+      "width": 1280,
+      "file": "DialogProfil-1280.png",
+      "rawSHA256": "d6403dbe706b1a2596ca43aed15321c7f93f2744eec20e40a320373f7656b430",
+      "imageSHA256": "46974c301682d55fda0bf0be4e940112e97184e6855c4ed14324a243a5788c04",
+      "metrics": {
+        "title": "Elternbereich – Dialog Profil und Schule",
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "bodyHeight": 1800,
+        "fontLoaded": true,
+        "details": 0
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "DialogProfil",
+      "width": 390,
+      "file": "DialogProfil-390.png",
+      "rawSHA256": "d6403dbe706b1a2596ca43aed15321c7f93f2744eec20e40a320373f7656b430",
+      "imageSHA256": "0426719e3b9e7900dee45849ac8548dfbb2067ad4097c05b0965f666575a85a2",
+      "metrics": {
+        "title": "Elternbereich – Dialog Profil und Schule",
+        "documentWidth": 820,
+        "viewportWidth": 390,
+        "bodyHeight": 1800,
+        "fontLoaded": true,
+        "details": 0
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "DialogFreigabe",
+      "width": 1280,
+      "file": "DialogFreigabe-1280.png",
+      "rawSHA256": "414a92e2e22242e4af1e6c1c8692374094e66481e7f8970b5c5c9bbd267bbe81",
+      "imageSHA256": "f42a3a1ca31bf8af5bc295562e628a2c7fb4098e69f0bcce83541d7754c131ff",
+      "metrics": {
+        "title": "Elternbereich – Dialog Freigabe erteilen",
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "bodyHeight": 1300,
+        "fontLoaded": true,
+        "details": 1
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "DialogFreigabe",
+      "width": 390,
+      "file": "DialogFreigabe-390.png",
+      "rawSHA256": "414a92e2e22242e4af1e6c1c8692374094e66481e7f8970b5c5c9bbd267bbe81",
+      "imageSHA256": "d6d9ecfecf5fdc36a80a63bc68f79e0044306fdca1a1b1320c2c0fdb662a51b4",
+      "metrics": {
+        "title": "Elternbereich – Dialog Freigabe erteilen",
+        "documentWidth": 820,
+        "viewportWidth": 390,
+        "bodyHeight": 1300,
+        "fontLoaded": true,
+        "details": 1
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "DialogSicherung",
+      "width": 1280,
+      "file": "DialogSicherung-1280.png",
+      "rawSHA256": "15a18cdd78f4ef1c08b7cac1193538055a093baf641536adfd36bd7cb4859aac",
+      "imageSHA256": "8f3feec554cb11a73b64352b7d4b1be9b188abd8d3f54be915243c59b153d1eb",
+      "metrics": {
+        "title": "Elternbereich – Dialog Sicherung und Zurückspielen",
+        "documentWidth": 1280,
+        "viewportWidth": 1280,
+        "bodyHeight": 1500,
+        "fontLoaded": true,
+        "details": 0
+      },
+      "blockedRequests": []
+    },
+    {
+      "name": "DialogSicherung",
+      "width": 390,
+      "file": "DialogSicherung-390.png",
+      "rawSHA256": "15a18cdd78f4ef1c08b7cac1193538055a093baf641536adfd36bd7cb4859aac",
+      "imageSHA256": "21536c4a0949bad44bae95e160a37416db6ff8a1d1d2df31d080bb5d59509b03",
+      "metrics": {
+        "title": "Elternbereich – Dialog Sicherung und Zurückspielen",
+        "documentWidth": 820,
+        "viewportWidth": 390,
+        "bodyHeight": 1500,
+        "fontLoaded": true,
+        "details": 0
+      },
+      "blockedRequests": []
+    }
+  ],
+  "updated_at": "2026-12-02T13:04:15.197Z"
+}

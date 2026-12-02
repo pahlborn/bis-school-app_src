@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: live: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+ok 1 - live: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+  ---
+  duration_ms: 2373.151616
+  type: 'test'
+  ...
+# Subtest: test: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+ok 2 - test: actual safe8/8 shows0 earned, best8 and no treat/rain; direct challenge preserves originalL3 after hint/example
+  ---
+  duration_ms: 1952.044766
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5221.92765

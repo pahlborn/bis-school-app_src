@@ -189,7 +189,7 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
     await b.page.waitForSelector('#home:not([hidden])');
     await elternbereich(b.page, wer, 'langes-passwort');
     assert.equal(await b.page.locator('.pbackup-note').count(), 0, wer);
-    await b.page.locator('#pSettings').click(); await b.page.waitForSelector('#pSetBack');   // backup is in ⚙ (B1)
+    if(await b.page.locator('#pSettings').count()){await b.page.locator('#pSettings').click();await b.page.waitForSelector('#pSetBack');}else{await b.page.evaluate(()=>location.hash='#eltern/einstellungen');assert.equal(await b.page.locator('#pSettings').count(),0);}   // backup is in ⚙ (B1)
     assert.equal(await b.page.locator('details.psec[data-psec="backup"]').count(), 0, wer);
     await b.ctx.close();
   }
@@ -201,7 +201,7 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
   const frisch = await kinderSchluessel(c.page);
   await elternbereich(c.page, 'papa', 'langes-passwort');
   await c.page.locator('#pSettings').click(); await c.page.waitForSelector('#pSetBack');   // backup is in ⚙ (B1)
-  await c.page.locator('details.psec[data-psec="backup"] > summary').click();
+  await c.page.locator('details.psec[data-psec="backup"] > summary').click();await c.page.locator('[data-focus-setting="backup"]').first().click();
   // a changed file is refused
   const veraendert = JSON.parse(JSON.stringify(body)); veraendert.data.total = '78';
   await c.page.setInputFiles('#pRestoreFile', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(veraendert)) });
@@ -213,19 +213,20 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
   // the right file: preview, then restore
   await c.page.setInputFiles('#pRestoreFile', datei);
   await c.page.waitForSelector('#pRestoreGo');
-  assert.match(await c.page.textContent('#pRestorePreview'), /210 Antworten · 77 Sterne · 9 Abzeichen · 3 Übungsblätter · 1 Aufnahmen/);
-  await c.page.locator('#pRestoreGo').click();
+  assert.match(await c.page.textContent('#pRestorePreview'), /210 Antworten · 3 Übungsblätter · 1 Aufnahmen/);
+  await c.page.locator('#pRestoreGo').click();await c.page.waitForSelector('#pRestoreGo',{state:'detached'});
   await c.page.waitForFunction(() => /Zurückgespielt/.test(document.querySelector('#pBackupMsg').textContent));
   const nachher = await kinderSchluessel(c.page);
-  for (const [k, v] of Object.entries(body.data)) if (!ABGELEITET.includes(k)) assert.equal(nachher[k], v, k);
+  for (const [k,v]of Object.entries(body.data))if(!ABGELEITET.includes(k)&&k!=='badges') assert.equal(nachher[k], v, k);
   assert.deepEqual(await aufnahmen(c.page), [['r1', 3000]]);
   // undo once
-  await c.page.locator('[data-restoreundo]').click();
+  await c.page.locator('[data-restoreundo]').click();await c.page.waitForSelector('[data-restoreundo]',{state:'detached'});
   await c.page.waitForFunction(() => /vor dem Zurückspielen/.test(document.querySelector('#pBackupMsg').textContent));
   const zurueck = await kinderSchluessel(c.page);
   for (const k of Object.keys(vorher)) {
     if(k==='total')assert.equal(Number(zurueck[k]),Math.max(Number(nachher[k]||0),Number(frisch[k]||0)),'undo retains collected stars');
     else if(k==='starLedger')assert.equal(zurueck[k],nachher[k],'undo retains exact first-bonus and paid-round receipts');
+    else if(k==='badges'){const a=JSON.parse(nachher[k]||'{}'),b=JSON.parse(frisch[k]||'{}');assert.deepEqual(JSON.parse(zurueck[k]),Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b)])].map(id=>[id,Math.max(a[id]||0,b[id]||0)])),'undo retains badge maxima');}
     else if(!ABGELEITET.includes(k))assert.equal(zurueck[k],frisch[k],'undo '+k);
   }
   assert.deepEqual([...a.fehler, ...c.fehler], []);

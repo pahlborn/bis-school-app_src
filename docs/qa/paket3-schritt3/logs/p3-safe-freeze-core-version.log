@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: restore replaces answers, retains maximum earned badges and receipts, is replayable, and cannot award a second discovery bonus
+ok 1 - restore replaces answers, retains maximum earned badges and receipts, is replayable, and cannot award a second discovery bonus
+  ---
+  duration_ms: 34.856085
+  type: 'test'
+  ...
+# Subtest: restore is parent-only, section-limited and rejects authority injection and malformed state
+ok 2 - restore is parent-only, section-limited and rejects authority injection and malformed state
+  ---
+  duration_ms: 1.187909
+  type: 'test'
+  ...
+# Subtest: legacy snapshot/base projection and new snapshots expose only day/month without changing old bytes
+ok 3 - legacy snapshot/base projection and new snapshots expose only day/month without changing old bytes
+  ---
+  duration_ms: 2.638063
+  type: 'test'
+  ...
+# Subtest: A/C/E/F/G actual unwrapped test build: extras, calendar, old restore, undo, duplicate bonus and file failure/recovery
+ok 4 - A/C/E/F/G actual unwrapped test build: extras, calendar, old restore, undo, duplicate bonus and file failure/recovery
+  ---
+  duration_ms: 14880.561001
+  type: 'test'
+  ...
+# Subtest: B actual local first login logs parent out and preserves existing sibling in Who’s here
+ok 5 - B actual local first login logs parent out and preserves existing sibling in Who’s here
+  ---
+  duration_ms: 11953.107752
+  type: 'test'
+  ...
+# Subtest: C actual parent entry writes one correction after a current legacy birthday; exports and new backups omit years without editing signed history
+ok 6 - C actual parent entry writes one correction after a current legacy birthday; exports and new backups omit years without editing signed history
+  ---
+  duration_ms: 10700.167016
+  type: 'test'
+  ...
+# Subtest: C actual legacy base-only birthday writes one parent correction and respects a later clear
+ok 7 - C actual legacy base-only birthday writes one parent correction and respects a later clear
+  ---
+  duration_ms: 9529.019601
+  type: 'test'
+  ...
+# Subtest: version comes from package.json plus git metadata
+ok 8 - version comes from package.json plus git metadata
+  ---
+  duration_ms: 384.746536
+  type: 'test'
+  ...
+# Subtest: same commit gives the same release and hash; uncommitted changes mark the version as draft
+ok 9 - same commit gives the same release and hash; uncommitted changes mark the version as draft
+  ---
+  duration_ms: 79.814025
+  type: 'test'
+  ...
+# Subtest: version text formats beta and final releases for the UI
+ok 10 - version text formats beta and final releases for the UI
+  ---
+  duration_ms: 0.407134
+  type: 'test'
+  ...
+# Subtest: the app contains the version marker exactly once; inserting and reading back works
+ok 11 - the app contains the version marker exactly once; inserting and reading back works
+  ---
+  duration_ms: 117.740253
+  type: 'test'
+  ...
+# Subtest: the app contains the release marker exactly once; inserting the current release works
+ok 12 - the app contains the release marker exactly once; inserting the current release works
+  ---
+  duration_ms: 117.119974
+  type: 'test'
+  ...
+# Subtest: dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+ok 13 - dist: vault holds the app with version byte for byte; shell and manifest contain no version data
+  ---
+  duration_ms: 2072.669597
+  type: 'test'
+  ...
+# Subtest: unbuilt app: About shows "Entwicklungsstand", no errors
+ok 14 - unbuilt app: About shows "Entwicklungsstand", no errors
+  ---
+  duration_ms: 1023.334286
+  type: 'test'
+  ...
+# Subtest: built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+ok 15 - built app: child sees the beta version at the end of About (DE and EN); adults see version, build time and hash
+  ---
+  duration_ms: 1417.43687
+  type: 'test'
+  ...
+# Subtest: published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+ok 16 - published shell: "check for new version" says current, then reports a newer one; only own address is contacted
+  ---
+  duration_ms: 3964.631953
+  type: 'test'
+  ...
+# Subtest: automatic update: a newer published version is loaded by itself (no manual reinstall)
+ok 17 - automatic update: a newer published version is loaded by itself (no manual reinstall)
+  ---
+  duration_ms: 5877.310119
+  type: 'test'
+  ...
+# Subtest: automatic update waits while the child is in a round and updates back on the start page
+ok 18 - automatic update waits while the child is in a round and updates back on the start page
+  ---
+  duration_ms: 7918.3142
+  type: 'test'
+  ...
+# Subtest: live check: same version, other version, unreachable
+ok 19 - live check: same version, other version, unreachable
+  ---
+  duration_ms: 890.209648
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47934.215908

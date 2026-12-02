@@ -127,10 +127,12 @@ test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollen
 
   // zweiter Elternteil: Einladung als E-Mail-Entwurf (HTML-Datei mit Link und QR-Code)
   await A.page.locator('details.psec[data-psec="family"] > summary').click();
+  await A.page.locator('[data-focus-setting="family"]').click();
   await A.page.locator('#kElternEinladen').click();
   await A.page.locator('#kElternLogin').fill('jonas.wellenberg');
   await A.page.locator('#kElternGo').click();
   await A.page.waitForSelector('#kQr svg');
+  A.page.once('dialog',d=>d.accept());
   const [download] = await Promise.all([A.page.waitForEvent('download'), A.page.locator('#kQrMail').click()]);
   assert.equal(download.suggestedFilename(), 'Big-Quest-Einladung-jonas.wellenberg.html');
   const mail = fs.readFileSync(await download.path(), 'utf8');
