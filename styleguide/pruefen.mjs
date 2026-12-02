@@ -144,9 +144,8 @@ try{
       if(head==='child'){
         check(await child.getByText('Big Quest',{exact:true}).count()===1,'child brand');
         check((await child.locator('.bq-child-motto').textContent()).includes('Be curious. Be brave. Keep growing.'),'motto');
-        check(await child.getByText('Hi, [Name]! 👋',{exact:true}).count()===1,'greeting');
-        check(await child.getByText('Grade 3',{exact:true}).count()===1,'grade');
-        check((await child.locator('.bq-child-rank').textContent()).includes('Investigator')&&await child.getByRole('img',{name:'207 Sterne'}).count()===1,'stars and rank');
+        check(await child.evaluate(e=>e.children.length===2&&e.children[0].classList.contains('bq-child-brand-title')&&e.children[1].classList.contains('bq-child-motto')),'brand contains only title and motto');
+        check(await parent.locator('select').isVisible()&&await parent.locator('nav').isVisible(),'unchanged parent selection and navigation');
         check(await child.locator('.bq-child-brand-title').evaluate(e=>getComputedStyle(e).fontSize)==='38.4px','source brand size');
       }
       // Phone evidence is the actual responsive BQ view, not a cropped 820px pane.
