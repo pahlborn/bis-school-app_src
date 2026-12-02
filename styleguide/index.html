@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="de" data-preset="dummy" data-theme="light" data-device="desktop" data-button="flat" data-language="flags" data-dialog="surface" data-subjects="list" data-quest-display="bars" data-parent-head="parent" data-notice="strip">
+<html lang="de" data-preset="dummy" data-theme="light" data-theme-choice="light" data-device="desktop" data-button="flat" data-language="flags" data-dialog="surface" data-subjects="list" data-quest-display="bars" data-parent-head="parent" data-notice="strip">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Big Quest Styleguide</title>
   <link rel="stylesheet" href="bausteine.css">
+  <script src="lieferung2-23.js" defer></script>
+  <script src="lieferung2-5614.js" defer></script>
+  <script src="lieferung2-711.js" defer></script>
   <script src="styleguide.js" defer></script>
 </head>
 <body class="sg">
@@ -25,7 +28,7 @@
       <div class="sg-controls-heading"><h2>Gestaltung</h2><button class="bq-button bq-button--icon" id="sg-controls-close" aria-label="Bedienfeld schließen">✕</button></div>
       <form id="sg-form">
         <fieldset><legend>Voreinstellung</legend>
-          <label class="sg-field">Voreinstellung<select id="preset" name="preset"><option value="dummy">Klickdummy</option><option value="app">App heute</option></select></label>
+          <label class="sg-field">Voreinstellung<select id="preset" name="preset"><option value="dummy">Klickdummy</option><option value="app">App heute</option><option value="peter">Auswahl Peter (02.12.)</option></select></label>
         </fieldset>
         <fieldset><legend>Grundwerte</legend>
           <label class="sg-field">Akzentfarbe <input type="color" name="accent" data-token="--bq-accent"></label>
@@ -49,7 +52,7 @@
           <label class="sg-field">Hinweisleiste<select name="notice" data-choice="notice"><option value="strip">Leiste</option><option value="card">Karte</option></select></label>
         </fieldset>
         <fieldset><legend>Ansicht</legend>
-          <label class="sg-field">Farbmodus<select name="theme" data-choice="theme"><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
+          <label class="sg-field">Farbmodus<select name="theme" data-choice="themeChoice"><option value="light">Hell</option><option value="dark">Dunkel</option><option value="system">Folgt dem Gerät</option></select></label>
           <label class="sg-field">Breite<select name="device" data-choice="device"><option value="phone">Handy (390 px)</option><option value="desktop">Desktop (1280 px)</option></select></label>
         </fieldset>
         <section class="sg-contrast" aria-labelledby="contrast-title"><h3 id="contrast-title">Kontrast · WCAG 2.2 AA</h3><div id="contrast-status" role="status" aria-live="polite"></div><ul id="contrast-warnings"></ul></section>
@@ -61,7 +64,7 @@
       </form>
     </aside>
   </div>
-  <footer class="sg-footer">Lieferung 1 · Gestaltung zum Ausprobieren · ausschließlich Beispieldaten</footer>
+  <footer class="sg-footer">Lieferungen 1 und 2A · Gestaltung zum Ausprobieren · ausschließlich Beispieldaten</footer>
   <noscript>Bitte JavaScript aktivieren, um den Styleguide auszuprobieren.</noscript>
 </body>
 </html>

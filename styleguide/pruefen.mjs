@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-0[14]-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[014])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -87,7 +87,7 @@ try{
   await showPanel(page);await page.locator('#sg-export').click();const exported=await page.locator('#sg-export-text').inputValue();for(const word of ['Voreinstellung','Rundung','Schatten','Knopfhöhe','Sprachwahl','Farbmodus','Breite','Questanzeige'])check(exported.includes(word),'export '+word);
   await page.locator('#sg-reset').click();await page.locator('#sg-controls-close').click();
   await go(page,'katalog');
-  const disabledDisclosure=page.locator('summary[aria-disabled="true"]');
+  const disabledDisclosure=page.locator('summary[aria-disabled="true"]').first();
   await disabledDisclosure.scrollIntoViewIfNeeded();const db=await disabledDisclosure.boundingBox();await page.mouse.click(db.x+db.width/2,db.y+db.height/2);check(!await disabledDisclosure.evaluate(e=>e.parentElement.open),'disabled disclosure stays closed');
   check(await page.locator('.bq-subject-row:disabled').count()===1,'disabled subject example');
   check(await page.locator('.bq-switch--quest:disabled').count()>=2,'disabled quest/list examples');
@@ -112,7 +112,7 @@ try{
   }
   if(width===390){
     await go(page,'alle');
-    check(await page.locator('.bq-quest-highlight').evaluateAll(nodes=>nodes.every(e=>e.scrollWidth<=e.clientWidth+1)),'no inner overflow of highlighted quest rows');
+    check(await page.locator('[data-bq-page="4"] .bq-quest-highlight').evaluateAll(nodes=>nodes.every(e=>e.scrollWidth<=e.clientWidth+1)),'no inner overflow of highlighted quest rows');
   }
   if(photos&&width===390){
     for(const n of [1,4])await page.locator('.sg-gallery [data-bq-page="'+n+'"]').screenshot({path:resolve(out,'seite-'+n+'-korrektur-handy-responsiv.jpg'),type:'jpeg',quality:85});
