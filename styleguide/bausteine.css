@@ -276,3 +276,82 @@
 .bq-disclosure > summary[aria-disabled="true"],.bq-subject-row:disabled { background: var(--bq-disabled-bg); color: var(--bq-disabled-ink); cursor: not-allowed; border-radius: var(--bq-radius); }
 .bq-subject-row:disabled .bq-muted { color: var(--bq-disabled-ink); }
 .bq-switch[data-state="active"],.bq-check[data-state="active"],.bq-subject-row[data-state="active"],.bq-disclosure > summary[data-state="active"],.bq-disclosure > summary:active { transform: translateY(2px); }
+
+/* Reference building blocks — Version 197. Paint-only rating colors are
+   separate from the AA-safe foreground/background colors of text badges. */
+:root {
+  --bq-marker-rs: #d9534f;
+  --bq-marker-c: #e8a33b;
+  --bq-marker-e: #3b5bdb;
+  --bq-marker-m: #2c955d;
+  --bq-marker-na: #d8deeb;
+}
+:root[data-theme="dark"] {
+  --bq-marker-rs: #f18d89;
+  --bq-marker-c: #f0bc67;
+  --bq-marker-e: #9db0ff;
+  --bq-marker-m: #81d6a1;
+  --bq-marker-na: #52627a;
+}
+.bq-quest-mark { --bq-mark: var(--bq-marker-na); display: block; height: 12px; min-width: 0; border: 2px solid var(--bq-mark); background: var(--bq-mark); border-radius: 3px; }
+.bq-quest-mark--rs { --bq-mark: var(--bq-marker-rs); }
+.bq-quest-mark--c { --bq-mark: var(--bq-marker-c); }
+.bq-quest-mark--e { --bq-mark: var(--bq-marker-e); }
+.bq-quest-mark--m { --bq-mark: var(--bq-marker-m); }
+.bq-quest-mark--outline { background: transparent; }
+.bq-quest-meter { display: flex; gap: 3px; align-items: center; width: 100%; min-width: 0; }
+.bq-quest-meter > .bq-quest-mark { flex: 1 1 0; }
+:root[data-quest-display="dots"] .bq-quest-meter:not([data-meter-variant]) > .bq-quest-mark,
+.bq-quest-meter[data-meter-variant="dots"] > .bq-quest-mark { flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; }
+.bq-subject-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.05fr) auto; align-items: center; }
+:root[data-subjects="tiles"] .bq-subject-row { display: flex; }
+.bq-rating-legend { display: grid; gap: 5px; padding-top: 10px; border-top: 1px solid var(--bq-line); font-size: .875em; color: var(--bq-muted); }
+.bq-legend-items { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+.bq-legend-item { display: inline-flex; align-items: baseline; gap: 5px; }
+.bq-legend-item .bq-quest-mark { width: 12px; height: 12px; flex: 0 0 12px; align-self: center; }
+.bq-legend-outline { align-items: flex-start; }
+.bq-legend-outline .bq-quest-mark { width: 24px; flex-basis: 24px; align-self: flex-start; margin-top: 4px; }
+.bq-interest-label { font-variant-caps: all-small-caps; font-weight: 800; color: var(--bq-muted); }
+.bq-explain-box { display: grid; gap: 5px; padding: 12px; border-radius: var(--bq-radius); background: var(--bq-info-bg); color: var(--bq-ink); }
+.bq-practice { display: grid; gap: var(--bq-gap); background: var(--bq-soft); border-radius: var(--bq-radius); padding: 14px; min-width: 0; }
+.bq-focus-group { display: grid; gap: 0; background: var(--bq-surface); border: 1px solid var(--bq-line); border-radius: var(--bq-radius); padding: 12px; min-width: 0; }
+.bq-focus-heading { display: flex; gap: 5px 8px; flex-wrap: wrap; align-items: baseline; margin-bottom: 6px; }
+.bq-focus-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 8px; border-bottom: 1px solid var(--bq-line); min-width: 0; }
+.bq-focus-row:last-child { border-bottom: 0; }
+.bq-focus-row > div:first-child { flex: 1 1 150px; min-width: 0; }
+.bq-focus-details { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; flex: 1.5 1 200px; min-width: 0; }
+.bq-focus-actions { display: grid; gap: 4px; justify-items: end; margin-left: auto; min-width: 0; }
+.bq-focus-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bq-badge[class*="bq-badge--focus-"] { padding: 2px 8px; line-height: 1.35; border: 1px solid var(--bq-line); font-size: .8125em; }
+.bq-badge--focus-neutral { color: var(--bq-info); background: var(--bq-info-bg); }
+.bq-badge--focus-learning { color: var(--bq-warning); background: var(--bq-warning-bg); border-color: var(--bq-marker-c) !important; }
+.bq-badge--focus-area { color: var(--bq-new); background: var(--bq-new-bg); }
+.bq-badge--focus-done { color: var(--bq-success); background: var(--bq-success-bg); }
+.bq-rating-outline { display: inline-block; color: var(--bq-ink); border: 2px solid var(--bq-marker-c); border-radius: 999px; font-size: .8em; line-height: 1; font-weight: 800; padding: 1px 5px; }
+.bq-rating-outline--rs { border-color: var(--bq-marker-rs); }
+.bq-group-label { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.bq-group-count { margin-inline-start: auto; }
+.bq-quest-highlight { padding-inline: 8px; border-radius: var(--bq-radius); }
+.bq-quest-highlight--new { background: var(--bq-success-bg); color: var(--bq-ink); }
+.bq-quest-highlight--area { background: var(--bq-new-bg); color: var(--bq-ink); }
+.bq-quest-highlight--message { background: var(--bq-warning-bg); color: var(--bq-ink); }
+.bq-quest-note { font-weight: 800; font-size: .875em; }
+.bq-quest-highlight--new .bq-quest-note { color: var(--bq-success); }
+.bq-quest-highlight--area .bq-quest-note { color: var(--bq-new); }
+.bq-quest-highlight--message .bq-quest-note { color: var(--bq-warning); }
+.bq-sheet-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding-block: 10px; border-top: 1px solid var(--bq-line); }
+.bq-sheet-row > div:first-child { flex: 1 1 170px; min-width: 0; }
+.bq-sheet-progress { display: grid; gap: 3px; flex: 0 1 130px; min-width: 0; }
+.bq-sheet-progress progress { appearance: none; width: 100%; height: 6px; border: 0; border-radius: 999px; background: var(--bq-line); color: var(--bq-accent); }
+.bq-sheet-progress progress::-webkit-progress-bar { background: var(--bq-line); border-radius: 999px; }
+.bq-sheet-progress progress::-webkit-progress-value { background: var(--bq-accent); border-radius: 999px; }
+.bq-sheet-progress progress::-moz-progress-bar { background: var(--bq-accent); border-radius: 999px; }
+.bq-sheet-status { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: flex-end; margin-inline-start: auto; }
+
+/* On wide component surfaces the recipe aligns the meaningful columns;
+   narrow catalog cards and phone previews retain their wrapping rows. */
+.bq-focus-group,.bq-card:has(> .bq-sheet-row) { container-type: inline-size; }
+@container (min-width: 540px) {
+  .bq-focus-row { display: grid; grid-template-columns: minmax(0,29%) minmax(0,1fr) auto; }
+  .bq-sheet-row { display: grid; grid-template-columns: minmax(0,41%) 130px minmax(0,1fr); }
+}

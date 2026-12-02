@@ -63,10 +63,28 @@ try{
   await go(page,'seite-4');await showPanel(page);await select(page,'preset','dummy');await select(page,'theme','light');await select(page,'device',width===390?'phone':'desktop');
   await page.locator('[name="accent"]').fill('#ffffff');check(await page.locator('#contrast-warnings li').count()>0,'poor accent warning');
   await page.locator('#sg-reset').click();check(await page.locator('#contrast-warnings li').count()===0,'reset removes warnings');
+  await go(page,'seite-1');
+  const markers=page.locator('.bq-subject-row .bq-quest-meter');
+  check(await markers.count()===5,'five subject meters');
+  const pattern=await markers.evaluateAll(nodes=>nodes.map(n=>[...n.children].map(m=>m.className)));
+  const expected=[['rs','c','e','c-outline','na'],['na','na','na'],['m-outline','na','na','na'],['na','na'],['na','na']];
+  check(pattern.every((row,i)=>row.length===expected[i].length&&row.every((cls,j)=>cls.includes('bq-quest-mark--'+expected[i][j].split('-')[0])&&cls.includes('bq-quest-mark--outline')===expected[i][j].endsWith('-outline'))),'exact rating order / outlined states');
+  check(!await page.locator('[data-bq-page="1"]').getByText('Coming up').count(),'no Coming up on page 1');
+  check(await page.locator('.bq-interest-label').count()===5&&await page.locator('.bq-explain-box').count()===1,'interests and explain box');
+  await showPanel(page);await select(page,'questDisplay','dots');
+  check(await markers.first().locator('.bq-quest-mark').first().evaluate(e=>getComputedStyle(e).borderRadius==='50%'),'dots option');
+  await page.reload();check(await page.locator('html').getAttribute('data-quest-display')==='dots','quest choice retained');
+  await showPanel(page);await page.locator('#sg-reset').click();check(await page.locator('html').getAttribute('data-quest-display')==='bars','dummy reset bars');
+  await select(page,'preset','app');check(await page.locator('html').getAttribute('data-quest-display')==='dots','app dots default');
+  await select(page,'preset','dummy');
+  await go(page,'seite-4');check(await page.locator('.bq-focus-row').count()===7,'seven focus rows');
+  check(await page.locator('.bq-quest-highlight').count()===3,'three highlighted quest rows');
+  check(await page.locator('summary .bq-badge').getByText('Meldung von [Name]',{exact:true}).count()===3,'message badges on summaries');
+  check(JSON.stringify(await page.locator('.bq-sheet-progress progress').evaluateAll(es=>es.map(e=>[e.value,e.max])))==='[[0,6],[3,6],[6,6]]','sheet progress values');
   await select(page,'subjects','tiles');await select(page,'language','single');await select(page,'dialog','browser');await select(page,'notice','card');await select(page,'button','shadow');await select(page,'spacing','generous');
   await page.locator('[name="radius"]').fill('20');await go(page,'seite-1');
   check(await page.locator('html').getAttribute('data-subjects')==='tiles','variant retained');check(await page.locator('.bq-language--single').first().isVisible(),'single language');
-  await showPanel(page);await page.locator('#sg-export').click();const exported=await page.locator('#sg-export-text').inputValue();for(const word of ['Voreinstellung','Rundung','Schatten','Knopfhöhe','Sprachwahl','Farbmodus','Breite'])check(exported.includes(word),'export '+word);
+  await showPanel(page);await page.locator('#sg-export').click();const exported=await page.locator('#sg-export-text').inputValue();for(const word of ['Voreinstellung','Rundung','Schatten','Knopfhöhe','Sprachwahl','Farbmodus','Breite','Questanzeige'])check(exported.includes(word),'export '+word);
   await page.locator('#sg-reset').click();await page.locator('#sg-controls-close').click();
   await go(page,'katalog');
   const disabledDisclosure=page.locator('summary[aria-disabled="true"]');
@@ -88,13 +106,13 @@ try{
     await page.locator('[data-compare-view="bq"]').click();
     check(!await ref.isVisible()&&await preview.isVisible(),'BQ view '+width);
     check(Math.abs((await preview.boundingBox()).x-x)<1,'same position');
-    if(photos&&route==='seite-4'){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:resolve(out,'seite-4-korrektur-bq-'+width+'.jpg'),type:'jpeg',quality:85,fullPage:true});}
+    if(photos){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:resolve(out,route+'-korrektur-bq-'+width+'.jpg'),type:'jpeg',quality:85,fullPage:true});}
     await page.locator('[data-compare-view="both"]').click();
     check(await ref.isVisible()&&await preview.isVisible(),'both view '+width);
   }
   if(photos&&width===390){
     await go(page,'alle');
-    await page.locator('.sg-gallery [data-bq-page="4"]').screenshot({path:resolve(out,'seite-4-korrektur-handy-responsiv.jpg'),type:'jpeg',quality:85});
+    for(const n of [1,4])await page.locator('.sg-gallery [data-bq-page="'+n+'"]').screenshot({path:resolve(out,'seite-'+n+'-korrektur-handy-responsiv.jpg'),type:'jpeg',quality:85});
   }
   await go(page,'katalog');
   const broken=await page.locator('.bq-segments .bq-button').evaluateAll(buttons=>buttons.flatMap(btn=>{
@@ -114,14 +132,16 @@ try{
  }
  if(photos){
   const ctx=await browser.newContext({viewport:{width:1720,height:900}});const page=await ctx.newPage();
-  await go(page,'seite-4');await page.locator('[data-compare-view="both"]').click();
-  await page.locator('.sg-reference').evaluate(e=>e.decode());
-  if(await page.locator('#sg-controls').isVisible())await page.locator('#sg-controls-close').click();
-  await page.screenshot({path:resolve(out,'seite-4-korrektur-beide-1720.jpg'),type:'jpeg',quality:85,fullPage:true});
+  for(const route of ['seite-1','seite-4']){
+    await go(page,route);await page.locator('[data-compare-view="both"]').click();
+    await page.locator('.sg-reference').evaluate(e=>e.decode());
+    if(await page.locator('#sg-controls').isVisible())await page.locator('#sg-controls-close').click();
+    await page.screenshot({path:resolve(out,route+'-korrektur-beide-1720.jpg'),type:'jpeg',quality:85,fullPage:true});
+  }
   await ctx.close();
  }
  // Storage denied: style and navigation remain functional.
  const ctx=await browser.newContext();await ctx.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled');}});});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));await go(page,'home');await showPanel(page);await select(page,'preset','app');await go(page,'seite-4');check(await page.locator('html').getAttribute('data-preset')==='app','style without storage');await ctx.close();
  check(!errors.length,'browser errors: '+errors.join('; '));
- console.log(JSON.stringify({result:'PASS',cases:results.length,controlsMeasured:results.reduce((n,x)=>n+x.controls,0),defaultMinimumCheck:'all visible text >=4.5',screenshots:photos?20:0,errors},null,2));
+ console.log(JSON.stringify({result:'PASS',cases:results.length,controlsMeasured:results.reduce((n,x)=>n+x.controls,0),defaultMinimumCheck:'all visible text >=4.5',screenshots:photos?24:0,errors},null,2));
 }catch(e){console.error(e);console.error(JSON.stringify({last:results.at(-1),errors},null,2));process.exitCode=1;}finally{await browser.close();await new Promise(r=>server.close(r));}
