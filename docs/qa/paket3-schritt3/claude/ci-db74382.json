@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-02T15:50:37.773Z",
+  "run": 46917472182,
+  "head": "db7438265dd030a13a5526ce059139541d3b1b0e",
+  "build": "success",
+  "jobs": [
+    {
+      "job": 143589371990,
+      "name": "verify (1)",
+      "head": "db7438265dd030a13a5526ce059139541d3b1b0e",
+      "tests": 261,
+      "pass": 261,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": 143589372571,
+      "name": "verify (2)",
+      "head": "db7438265dd030a13a5526ce059139541d3b1b0e",
+      "tests": 218,
+      "pass": 218,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": 143589372657,
+      "name": "verify (6)",
+      "head": "db7438265dd030a13a5526ce059139541d3b1b0e",
+      "tests": 203,
+      "pass": 203,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": 143589372742,
+      "name": "verify (4)",
+      "head": "db7438265dd030a13a5526ce059139541d3b1b0e",
+      "tests": 265,
+      "pass": 265,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": 143589372767,
+      "name": "verify (5)",
+      "head": "db7438265dd030a13a5526ce059139541d3b1b0e",
+      "tests": 193,
+      "pass": 193,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "job": 143589372798,
+      "name": "verify (3)",
+      "head": "db7438265dd030a13a5526ce059139541d3b1b0e",
+      "tests": 238,
+      "pass": 238,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  ],
+  "totals": {
+    "tests": 1378,
+    "pass": 1378,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "verdict": "PASS",
+  "scope": "completeoriginalsuiteall6shards, rawlogsarchived, no deployment"
+}
