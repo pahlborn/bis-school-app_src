@@ -176,7 +176,7 @@ Grundlage: App Review Guidelines von Apple, Recherche 29./30.11. Reihenfolge = R
 
 **Stufen (Peter 30.11.):** 1 GitHub (heute) · 2a TestFlight intern (bis 100 Personen im eigenen App-Store-Connect-Team, ohne Prüfung durch Apple) · 2b TestFlight extern (bis 10.000 Personen; der erste Build jeder Version geht durch den Beta App Review nach den App Review Guidelines) · 3 App Store. Jede Stufe hat Bedingungen, die vorher erfüllt sein müssen. Themen späterer Stufen werden früh mitgeprüft, damit kein großer Umbau nötig wird.
 
-**Spätestens vor:** 2a: A9, A13 · 2b: A1, A2, A3, A5, A6, A8, A14 · 3: A4, A7, A15 (Trinkgeld-Knopf in 2a/2b zum Ausprobieren möglich; Käufe in TestFlight sind kostenlos), A16 · erfüllt: A10, A11, A12.
+**Spätestens vor:** 2a: A9, A13 · 2b: A1, A2, A3, A5, A6, A8, A14, A17 · 3: A4, A7, A15 (Trinkgeld-Knopf in 2a/2b zum Ausprobieren möglich; Käufe in TestFlight sind kostenlos), A16 · erfüllt: A10, A11, A12.
 
 | Nr. | Punkt | Richtlinie | Stand heute | Status |
 |---|---|---|---|---|
@@ -196,6 +196,7 @@ Grundlage: App Review Guidelines von Apple, Recherche 29./30.11. Reihenfolge = R
 | A13 | TestFlight: Prüfung durch Apple („Beta App Review“) vor externen Testern; Konto im Apple Developer Program | TestFlight | interne Tests ohne Prüfung möglich | offen |
 | A15 | Trinkgeld | 3.1.1, 1.3 | **Entscheidung Peter 30.11.:** Big Quest verlangt kein Geld; freiwilliges Trinkgeld als In-App-Kauf im Elternbereich (hinter der Elternsperre), schaltet nichts frei; in der Beschreibung im App Store erwähnen („freiwilliges Trinkgeld, schaltet nichts frei“). Steuerliche Behandlung vor dem Start klären. | entschieden |
 | A16 | Fernunterrichtsschutzgesetz (FernUSG) | § 1 FernUSG | **Entscheidung Peter 30.11.:** Big Quest bleibt kostenlos; damit greift das FernUSG nicht (es setzt ein Entgelt voraus). Ein Preis, auch 1 €, könnte eine Zulassung bei der ZFU erfordern, weil automatisch ausgewertete Übungsfragen als Lernerfolgskontrolle gelten könnten. Reform beobachten (Referentenentwurf August 2026 will das FernUSG samt Zulassungspflicht abschaffen). Der Hinweis „privates Produkt, kein Lernersatz“ bleibt, ändert die rechtliche Einordnung aber nicht. | entschieden |
+| A17 | Freigabe nur an bestätigte Lehrkräfte und den Admin | 5.1.4 | **Peter 02.12.:** Beim Umsetzen von Schritt 3 (D.1) fehlte eine bestätigte Zuordnung von Lehrkraftrolle und Schlüsseln. Bis dahin gilt der heutige Freigabeweg an einen vom Elternteil eingegebenen Benutzernamen, ohne Text, der „nur Lehrkräfte“ verspricht. Eigener Sicherheitsauftrag (z. B. vom Admin bestätigte Rolle, einmalige Bestätigung bestehender Konten). **Spätestens vor 2b.** |
 
 - **Test der Abzeichen-Namen mit einem Kind (30.11.):** Problem Solver, Creative Cookie, Mission Finisher und Practice Pro kamen gut an; „Attitude“ und „Curiosity“ waren unbekannte Wörter; bei Brave Spark, Unplugged Hero und Curiosity Champion wählte das Kind andere Namen. **Entscheidung Peter 30.11.:** Die acht Namen bleiben wie beschlossen (umgesetzt mit Paket 2, 0.160.0-beta); Kinder lernen neue Wörter und Bedeutungen.
 

@@ -30,7 +30,7 @@ Grundlagen: Klickdummy „Elternbereich Entwurf“ **Version 197** (Seiten 6, 7,
 
 ## D · Dialog Freigabe und Ansicht der Lehrkraft (Klickdummy Seite 10, Befund 18)
 
-1. **Freigabe erteilen:** Benutzername der Person (nur Lehrkräfte und der Admin), Häkchen „Lernstand · immer dabei“ und „**Evaluations**“ (statt „Schuldaten“), Dauer 1–90 Tage, Zusammenfassung mit „Geburtstag (Tag und Monat)“ statt „Geburtsdatum“; eine neue Freigabe ersetzt eine laufende derselben Person; Protokoll.
+1. **Freigabe erteilen:** Benutzername der Person auf dem heutigen Freigabeweg, Text etwa „Benutzername der Person, die Sie freigeben möchten (z. B. die Lehrkraft)“; **die Prüfung „nur Lehrkräfte und der Admin“ bleibt offen** (Peter 02.12.: fehlende bestätigte Zuordnung von Lehrkraftrolle und Schlüsseln; eigener Sicherheitsauftrag, Backlog A17), kein Text, der sie verspricht, im PR als offen ausweisen; Häkchen „Lernstand · immer dabei“ und „**Evaluations**“ (statt „Schuldaten“), Dauer 1–90 Tage, Zusammenfassung mit „Geburtstag (Tag und Monat)“ statt „Geburtsdatum“; eine neue Freigabe ersetzt eine laufende derselben Person; Protokoll.
 2. **Ansicht der Lehrkraft** (Befund 18, Teil 1): dieselben Seiten wie die Eltern, nur lesend – Übersicht, Fachansicht (mit „👀 Aufgaben ansehen“), Evaluations nur mit Häkchen „Evaluations“, Evaluations & Aufgabensteuerung nur zum Anschauen, ⚙️ nicht; oben die Leiste „Lehrkraft-Ansicht · nur lesend · Freigabe bis TT.MM.“. Was davon heute schon besteht, angleichen; was fehlt, im PR benennen. „Antworten des Kindes ansehen“ (Teil B) kommt später mit eigenem Häkchen.
 
 ## E · Dialog Sicherung und Zurückspielen (Klickdummy Seite 11)
