@@ -1,0 +1,36 @@
+{
+  "run": 47151719131,
+  "task": "AG-BQ-STYLE-STEP2-VISUAL-20261203-G",
+  "sourcePrepare": "ec98cd09f9339dd12049dc6adb78f388fa5fd18c",
+  "productHead": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "session": "7482b32d-4560-42c3-b3b5-4c69c7ec2492",
+  "actualModels": [
+    "claude-sonnet-5-5"
+  ],
+  "phase": "result_ready",
+  "expectedImages": 16,
+  "successfulImageReadResults": 16,
+  "missing": [],
+  "reportSHA256": "70ae1c7cdd3024234a43965d1bc4a4fb2aeaa7e594f219c103da0130836e0104",
+  "costUSD": 0.4844545,
+  "changedPaths": [
+    "handoffs/bq-style-step2-visual-g-20261203/result.md"
+  ],
+  "mandatoryReadResults": {
+    "AGENTS.md": true,
+    "CLAUDE.md": true,
+    ".claude/agents/coding-agent.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/request.json": true,
+    "governance/ergebnisverantwortung-und-kosten-2026-11-16.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/approved-spec.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/context.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/photo-manifest.json": true,
+    "handoffs/bq-style-step2-visual-g-20261203/actual-A-handback.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/actual-B-handback.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/actual-C-handback.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/actual-D-handback.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/actual-E-handback.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/actual-F-handback.md": true,
+    "handoffs/bq-style-step2-visual-g-20261203/actual-Sentinel-final.md": true
+  }
+}

@@ -1,3 +1,7 @@
-# Actual static reviews
+# Actual static review evidence
 
-Original role-authored reports are unchanged. B remains an actual intermediate FAIL; the precise unchanged-baseline counterevidence is provided separately, pending the final integration review. Host records verify successful original image Read results, exact request/source/session, actual model and available cost. No complete Claude static acceptance or merge/deployment approval is claimed here yet.
+[Final integration G](G.md): **geprüft, in Ordnung**, qualified to the integrated static scope on product headed11719. [Actual host/source/session/read-result records](actual-runs-A-G.json) verify all204 successful image tool results across seven real sessions, including G’s16 images and all15 mandatory text Read results. This is not204 unique photographs or personal reinspection of all earlier images by G.
+
+Original role-authored A–G reports remain unchanged. B is an actual historical FAIL. G reclassifies its specific E1 on the independently verified unchanged approved-baseline renderer, without relabelling B or inventing a code fix. A’s lower-Help gap is closed by the eight supplementary current/reference originals. Source provenance/carryforward and physical/native/older-backup limits are explicit. Technical QA and CI are separate; Peter’s test, merge and publication decisions remain separate.
+
+First B–E activations were cancelled by GitHub concurrency before any job; the same immutable no-job runs were then actually executed sequentially at attempt2. A–D/F skipped some mandatory text reads and this is disclosed; G explicitly completed all15 required text reads. Requested runtime setting was sonnet; actual model/session/cost are preserved in unchanged technical host records. Available total model cost: USD2.7360805. Native-agent and Actions costs remain unknown.
