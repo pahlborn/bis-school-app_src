@@ -264,3 +264,22 @@ Gleicher Punkt wie A17 in der Prüfliste Apple-Vorgaben; hier die Einzelheiten.
 - **Farbmodus folgt dem Gerät (Peter 02.12.):** Die App zeigt hell oder dunkel je nach Einstellung des Geräts; kein fester dunkler Modus. Die dunkle Palette im Styleguide ist abgeleitet (keine Vorlage im Klickdummy) und wird in beiden Modi beurteilt.
 - **Kopf im Elternbereich, ersetzt G.4 (Peter 02.12.):** oben großer Titel „Big Quest“ mit Motto wie im Kinderteil, ohne „Hi, [Name]!“ und ohne Zeile mit dem Kind; darunter die Kopfzeile „Elternbereich“ mit Kind-Auswahl und Navigation. Variante im Styleguide (PR #355) wird entsprechend angepasst; Umsetzung in der App mit Paket S, Teil 3.
 - **Hinweise aus der Durchsicht von Styleguide Lieferung 2 Teil A (PR #366, Claude 02.12.):** (1) Textlinks mitten im Fließtext erhalten 44 px Höhe; dadurch entstehen große Zeilenabstände und Lücken vor Satzzeichen (z. B. „Wirkt in Big Quest“, „Datenschutzerklärung .“, „Das gelingt: … , …“). WCAG 2.2, 2.5.8 nimmt Ziele im Fließtext von der Mindestgröße aus; die 44-Regel gilt für Knöpfe, Schalter und eigenständige Links. Für Teil B bzw. Teil 3 klären. (2) Seite 10 zeigt den Klickdummy-Text „Nur Lehrkräfte und der Admin können eine Freigabe bekommen.“ In der App gilt bis A17 der Text aus D.1; bei Teil 3 nicht den Klickdummy-Text übernehmen.
+
+### Peters Durchsicht des Styleguides (Peter 03.12.)
+
+Offene Fragen zu Aufbau und Inhalt, vor dem Auftrag für Paket S, Teil 3, zu entscheiden:
+
+- **Navigation Elternbereich:** Der feste Menüpunkt „Evaluations & Aufgabensteuerung“ wirkt fehl am Platz (Peter). Klären: Navigation zwischen den Hauptseiten (z. B. Übersicht / Evaluations & Aufgabensteuerung als umschaltbare Reiter).
+- **Hilfe:** „Erste Schritte“ und „Kurz beantwortet“ getrennt und ein-/ausklappbar.
+- **Hilfe, Rückfrage „Sie verlassen Big Quest“:** Zusammenhang fehlt; sie gehört zu „Per E-Mail melden“ unter „Meldungen und Lösungen“. In Styleguide und App muss erkennbar sein, wozu sie erscheint.
+- **„Leitgedanken von Big Quest“ und „Über Big Quest“:** wirken auf Hilfe bzw. Einstellungen deplatziert; einen gemeinsamen Ort festlegen.
+- **Familie:** Liste „Kinder“ ein-/ausklappbar.
+- **Kind anlegen:** zwei Schritte (Name, Benutzername) prüfen; ggf. ein Schritt mit vorausgefülltem Benutzernamen.
+- **Kopf auf Unterseiten:** Familie, Profil und Schule, Sicherung & Daten (und weitere) haben keinen Kopf. Festlegen, auf welchen Seiten Titel/Motto und Kopfzeile erscheinen.
+- **Sprachwahl unter Windows:** Windows zeigt keine Flaggen-Emojis, sondern Buchstaben („DE“, „US“). Sprachwahl so gestalten, dass sie auf allen Geräten verständlich ist.
+
+Für V2:
+
+- **Wechsel der Jahrgangsstufe:** Ändert das Kind seine Jahrgangsstufe, bleiben die Aufgaben der alten Stufe. Konzept für den Wechsel (Fortschritt, offene Quests, Learning goals, Hinweis an Eltern).
+- **Evaluation übernehmen, rechtliche Frage:** weitere Lösungsansätze prüfen, u. a. ein allgemeiner Weg, mit dem Eltern Angaben aus externen Programmen selbst in Big Quest eintragen und verwalten.
+- **Adventskalender abschaltbar:** Advent gibt es in vielen Kulturen nicht. Ein-/ausschaltbar machen, eingebettet in eine allgemeine Steuerung für Ereignisse und Jahreszeiten.
