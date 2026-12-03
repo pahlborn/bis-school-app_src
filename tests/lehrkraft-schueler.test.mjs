@@ -275,8 +275,8 @@ test('Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eind
   waehlen(C, 'kathie.b');
   assert.equal(blick(C), 'Auf einen Blick · Kathie Becker, 04.09.');
   assert.equal(C.S.lauf(() => C.S.holen('fmtBirthday')('09-04', false)), 'September 4', 'englisch: amerikanische Schreibweise');
-  // die Eltern sehen weiter nur ihr Kind mit Anmeldenamen im Kopf; das Kind sieht sich selbst wie bisher
-  assert.deepEqual(kopf(B1), ['Kathie']);
+  // Eltern sehen weiterhin nur ihr eigenes Kind mit vorhandenem vollständigen Namen; die Kinderanzeige bleibt unverändert.
+  assert.deepEqual(kopf(B1), ['Kathie Becker']);
   assert.equal(A1.S.lauf(() => A1.S.$('#profileName').textContent), 'Kathie');
   // Emoji und Einstellungen bleiben bei der Lehrkraft verborgen
   profil(A1.S, 'Kathie', ['05', '14', '2017'], 'Becker');
