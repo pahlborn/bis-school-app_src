@@ -887,6 +887,7 @@ function bqPresent(root) {
   e.classList.toggle('bq-back',back);
   e.classList.toggle('bq-button--text',!special&&(e.classList.contains('ghost')||e.matches('.info-btn,.iconbtn,.pw-toggle,.linkbtn')));
   e.classList.toggle('bq-button--small',!primary&&!back&&e.classList.contains('small'));
+  e.classList.toggle('bq-button--secondary',!special&&!e.matches('.bq-button--primary,.bq-button--text,.bq-button--danger,.danger')&&(back||e.matches('#aboutBody .btn,#aboutBody .pfmode [data-fmode]')));
  });
  each('input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),textarea',e=>e.classList.add('bq-input'));
  each('input[type="file"],input[type="checkbox"],input[type="radio"]',e=>e.classList.add('bq-control'));
@@ -4527,7 +4528,7 @@ function backupHTML(){
     <p class="phow">${de?'Sichert den Lernstand dieses Kindes als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie sie z. B. in „Dateien“ auf oder schicken Sie sie sich selbst. Bitte dort sichern, wo Ihr Kind übt: auf seinem Gerät in Big Quest vom Home-Bildschirm, nicht in Safari.':'Saves this child’s progress as a file: answers, stars, badges, practice sheets, settings and recordings. Keep it e.g. in “Files” or send it to yourself. Please back up where your child practices: on their device, in Big Quest from the Home Screen, not in Safari.'}</p>
     <p><b>${de?'Letzte Sicherung':'Last backup'}:</b> ${last?fmtDay(last):(de?'noch nie':'never')}</p>
     <p class="row"><button type="button" class="bq-button btn small" data-backup>💾 ${de?'Jetzt sichern':'Back up now'}</button>
-    <label class="bq-button btn small" for="pRestoreFile">📂 ${de?'Sicherung zurückspielen':'Restore a backup'}</label><input type="file" id="pRestoreFile" accept=".json,application/json" hidden></p>
+    <label class="bq-button bq-button--secondary btn small" for="pRestoreFile">📂 ${de?'Sicherung zurückspielen':'Restore a backup'}</label><input type="file" id="pRestoreFile" accept=".json,application/json" hidden></p>
     <div id="pRestorePreview"></div>
     ${undo?`<p><button type="button" class="bq-button btn small" data-restoreundo>↩️ ${de?'Zurückspielen rückgängig machen':'Undo the restore'}</button></p>`:''}
     <p id="pBackupMsg" class="small" role="status">${esc(backupNote)}</p>`;
