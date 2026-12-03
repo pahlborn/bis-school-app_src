@@ -1,0 +1,27 @@
+TAP version 13
+# Subtest: Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eindeutig, bei gleichem Namen mit Geburtsdatum (Jahr vom Kind oder von den Eltern)
+ok 1 - Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eindeutig, bei gleichem Namen mit Geburtsdatum (Jahr vom Kind oder von den Eltern)
+  ---
+  duration_ms: 4586.8225
+  type: 'test'
+  ...
+# Familie 1: Peters Laptop: BQ_SEED=313340831
+# Familie 1: Kathies iPad: BQ_SEED=313341428
+# Familie 2: Peters Laptop: BQ_SEED=313341978
+# Familie 2: Kathies iPad: BQ_SEED=313342373
+# Geraet der Lehrkraft: BQ_SEED=313343669
+# Subtest: STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion
+ok 2 - STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion
+  ---
+  duration_ms: 21611.873345
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22258.030194

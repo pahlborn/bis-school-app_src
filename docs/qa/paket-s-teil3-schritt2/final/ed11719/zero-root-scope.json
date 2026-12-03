@@ -1,0 +1,130 @@
+[
+  {
+    "width": 390,
+    "mode": "light",
+    "lang": "de",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "lang": "en",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "lang": "de",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "lang": "en",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "lang": "de",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 390,
+    "mode": "light",
+    "lang": "en",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "lang": "de",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 390,
+    "mode": "dark",
+    "lang": "en",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "light",
+    "lang": "de",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "light",
+    "lang": "en",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "dark",
+    "lang": "de",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "dark",
+    "lang": "en",
+    "hasChild": true,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "light",
+    "lang": "de",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "light",
+    "lang": "en",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "dark",
+    "lang": "de",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  },
+  {
+    "width": 1280,
+    "mode": "dark",
+    "lang": "en",
+    "hasChild": false,
+    "originalGrouping": true,
+    "correctScope": true
+  }
+]

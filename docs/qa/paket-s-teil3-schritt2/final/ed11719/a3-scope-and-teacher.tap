@@ -1,0 +1,31 @@
+TAP version 13
+# Subtest: STEP2 critical actual local-core teacher grant keeps read-only menu without Settings or writes
+ok 1 - STEP2 critical actual local-core teacher grant keeps read-only menu without Settings or writes
+  ---
+  duration_ms: 2927.618404
+  type: 'test'
+  ...
+# Subtest: STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion
+not ok 2 - STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion
+  ---
+  duration_ms: 11699.860667
+  type: 'test'
+  location: '/workspace/work/bq-paket-s3-step2-20261203/tests/paket-s-teil3-schritt2.test.mjs:142:1'
+  failureType: 'testCodeFailure'
+  error: 'full replacement menu text/order/state differs: {"actual":"Evaluations & Practice Settings⚙ SettingsLanguageDeutschEnglishAbout Big QuestLog out","expected":"Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden","languages":[["de","Deutsch","false"],["en","English","true"]],"valid":false}'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    approvedStep2Projection (file:///workspace/work/bq-paket-s3-step2-20261203/tests/paket-s-teil3-schritt2-hilfen.mjs:49:162)
+    async TestContext.<anonymous> (file:///workspace/work/bq-paket-s3-step2-20261203/tests/paket-s-teil3-schritt2.test.mjs:146:631)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15356.45964

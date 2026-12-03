@@ -1,0 +1,15 @@
+{
+  "artifactFiles": 242,
+  "mismatches": [],
+  "appOriginals": 152,
+  "pairIssues": [],
+  "actualOrigins": {
+    "70a8cfdc0d554178097cffc87d856c5c6051f320": 112,
+    "cf0ec00688739fc41512c2abd9861421db91b5e1": 26,
+    "ed11719a0d4f1811eba01f9526268df843de8a33": 14
+  },
+  "referenceOriginals": 76,
+  "rootCases": [
+    "zero-child-settings-root"
+  ]
+}

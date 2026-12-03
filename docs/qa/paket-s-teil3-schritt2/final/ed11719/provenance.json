@@ -1,0 +1,90 @@
+{
+  "sourceCommit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "base": "cf0ec00688739fc41512c2abd9861421db91b5e1",
+  "indexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "buildSHA256": "53598c39ba05769f1de877e2549d4c02cb657c0f1977ff5d28a6f8e31854a874",
+  "version": {
+    "major": 0,
+    "minor": 165,
+    "patch": 0,
+    "kanal": "beta",
+    "n": 353,
+    "hash": "ed11719",
+    "date": "03.12.2026 16:59",
+    "draft": false
+  },
+  "buildPass": 18,
+  "delta": {
+    "base": "cf0ec00688739fc41512c2abd9861421db91b5e1",
+    "indexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+    "onlyRuntimeDifference": "One existing child heading/scope pair in Settings root is conditional on the original standalone-or-viewed-child convention.",
+    "reverseExactConditionalRestoresCompleteBaseIndex": true,
+    "allOtherIndexBytesIdentical": true,
+    "headIdenticalSHA256": "e2cd420cd41d9a9b9aa7cf63d5d97aa89cfa974cbe5650980c8d5e14196e6e00",
+    "allFourStyleBlocksIdenticalSHA256": "c24d589d335a2077a45207a007134b7888db5d95e4a76c076d1ab41c15a3cfda",
+    "canonicalAndProtectedModulesIOSUnchanged": true,
+    "noNewCopyDesignGroupingOrPermissions": true,
+    "testAdapter": "Exact parent selected-name expectation becomes Kathie Becker, all other teacher/birthday/isolation criteria retained."
+  },
+  "newOriginals": 14,
+  "currentRootOriginals": 4,
+  "currentAboutMetadataOriginals": 10,
+  "historicalOriginals": 138,
+  "sourceBands": {
+    "70a8cfdc0d554178097cffc87d856c5c6051f320": 112,
+    "cf0ec00688739fc41512c2abd9861421db91b5e1": 26,
+    "ed11719a0d4f1811eba01f9526268df843de8a33": 14
+  },
+  "allOriginalHashesDimensionsAndMediaValidated": true,
+  "tests": [
+    {
+      "file": "a3-cf0-before.tap",
+      "sha256": "09987d98f01505595a2306171709af85362771c15fe91d56cd2a675c9ea4340c",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "a3-scope-and-teacher.tap",
+      "sha256": "417ac68709e35d2dac062378452d23bee5f025daa459e55aea1878eefe09d5b1",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    {
+      "file": "a3-scope-and-fullname.tap",
+      "sha256": "e3beb00fd20a83659b74a6e1d7e41ba51a48f4775451980e79f3f627bf16332f",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "scopeConfigurations": 16,
+  "noLocalFullSuite": true,
+  "priorCIcf0": {
+    "tests": 1394,
+    "pass": 1393,
+    "fail": 1,
+    "skip": 0,
+    "acceptance": false
+  },
+  "actor": "actual native Codex substitute / springer",
+  "task": "BQ-STYLE-STEP2-DEV-FIX-A3-20261203",
+  "independentAcceptance": "pending Atlas/Sentinel/actual Claude/Peter gates"
+}

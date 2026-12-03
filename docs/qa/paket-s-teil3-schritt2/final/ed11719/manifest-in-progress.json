@@ -1,0 +1,812 @@
+{
+  "synthetic": true,
+  "physicalDevice": false,
+  "createdAt": "2026-12-03T15:59:02.231Z",
+  "sourceCommitAtCapture": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "workingIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "captureHarnessSHA256": "d53594560694d4e20c421ae55efa9f630f6cc17b176f5823dc3c1d193591e671",
+  "environment": "Chromium141;390 mobile/touch emulation and1280 native desktop hover; fixed900 original pixels; no stitching/scaling",
+  "captures": [
+    {
+      "appCase": "about",
+      "canonicalPage": 16,
+      "width": 390,
+      "mode": "light",
+      "file": "images/synthetic-about-light-390.png",
+      "sha256": "edde6595cffec1f8a1c33d7095849548274d167e443627b5dc26e27af8a165f7",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-top-light-390.png",
+        "sha256": "063e9a36710d2794d1fb766bcde89e13a4244be87493a3384faf2fbdfe3b7bd3",
+        "canonicalPage": 16,
+        "state": "about-top",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about",
+      "canonicalPage": 16,
+      "width": 390,
+      "mode": "dark",
+      "file": "images/synthetic-about-dark-390.png",
+      "sha256": "2c5d498ebb98aa8d44d594576a33800a9d098f9e0b3dabf97dc345726a346096",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-top-dark-390.png",
+        "sha256": "3101dae8041c96c83183babdfe688b98c426b31d2aeeec2f86ba8a74fcf7e84e",
+        "canonicalPage": 16,
+        "state": "about-top",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about-links",
+      "canonicalPage": 16,
+      "width": 390,
+      "mode": "light",
+      "file": "images/synthetic-about-links-light-390.png",
+      "sha256": "f228e8415cde897e924220ff1838fdfc2488cf5bf13a714a3b8e6e2841d67afe",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": ".bq-about-links",
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 271,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 271,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-bottom-light-390.png",
+        "sha256": "5a4a941393c246590bdd2928f74818f96f14201fc6b00c3c84e1aea3894a344b",
+        "canonicalPage": 16,
+        "state": "about-bottom",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about-links",
+      "canonicalPage": 16,
+      "width": 390,
+      "mode": "dark",
+      "file": "images/synthetic-about-links-dark-390.png",
+      "sha256": "38079c9b3036d3b3d15c6eb7d1a9f5cd88c9934d3fe703cf21261cff4a082255",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": ".bq-about-links",
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 271,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 271,
+        "documentHeight": 1171,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_2R976WRWA8Q1GTKP36R202AW0G"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-bottom-dark-390.png",
+        "sha256": "0021dea9bc2c09bb520b14bd5a6b372da6c1c6844db075bbe76c1b9927002285",
+        "canonicalPage": 16,
+        "state": "about-bottom",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "zero-child-settings-root",
+      "canonicalPage": 6,
+      "width": 390,
+      "mode": "light",
+      "file": "images/synthetic-zero-child-settings-root-light-390.png",
+      "sha256": "54bedc7981d2964f7abfddc21130139e5a93886680026fe41c85757f1360edcd",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "route": "#eltern/einstellungen"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "route": "#eltern/einstellungen"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/reference-fixed-p06-light-390.png",
+        "sha256": "52305ed104eab2165c9399d0c32c35cab09d8bcabc70f327eb31e5b83c66e109",
+        "canonicalPage": 6,
+        "state": "first fragment",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "zero-child-settings-root",
+      "canonicalPage": 6,
+      "width": 390,
+      "mode": "dark",
+      "file": "images/synthetic-zero-child-settings-root-dark-390.png",
+      "sha256": "45c8b1503065056161b4d50920177d432aabba450acbf555ab4763c995ec1183",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "route": "#eltern/einstellungen"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "route": "#eltern/einstellungen"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/reference-fixed-p06-dark-390.png",
+        "sha256": "f3e70b4c33326f1c3ab7e792ad1dca67cc7d5386d43e087ddf61542ab887703a",
+        "canonicalPage": 6,
+        "state": "first fragment",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about",
+      "canonicalPage": 16,
+      "width": 1280,
+      "mode": "light",
+      "file": "images/synthetic-about-light-1280.png",
+      "sha256": "4e1831936f981c4ac76c4339ac118a5cf6d00018fcc4681e20db72e322e9e68e",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-top-light-1280.png",
+        "sha256": "4e47756cd9aa07e31d83bab7aa3357be325edd195b901712a432575223e62072",
+        "canonicalPage": 16,
+        "state": "about-top",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about",
+      "canonicalPage": 16,
+      "width": 1280,
+      "mode": "dark",
+      "file": "images/synthetic-about-dark-1280.png",
+      "sha256": "9d9536ef182fedcc662c7255bb64d511269151f20fca55814bd0f39e52d36f3b",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-top-dark-1280.png",
+        "sha256": "89124baefb1956e4c4c4a345580298f99144c1a89aacc850c0e8b5365fb7a521",
+        "canonicalPage": 16,
+        "state": "about-top",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about-links",
+      "canonicalPage": 16,
+      "width": 1280,
+      "mode": "light",
+      "file": "images/synthetic-about-links-light-1280.png",
+      "sha256": "4e1831936f981c4ac76c4339ac118a5cf6d00018fcc4681e20db72e322e9e68e",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": ".bq-about-links",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-bottom-light-1280.png",
+        "sha256": "5e4e6f8fecb3cb8b0d54d2646b3eec987ae4c5c5c0a03ce06db0886060caff1b",
+        "canonicalPage": 16,
+        "state": "about-bottom",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about-links",
+      "canonicalPage": 16,
+      "width": 1280,
+      "mode": "dark",
+      "file": "images/synthetic-about-links-dark-1280.png",
+      "sha256": "9d9536ef182fedcc662c7255bb64d511269151f20fca55814bd0f39e52d36f3b",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": ".bq-about-links",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-bottom-dark-1280.png",
+        "sha256": "89d99515a3c665cc2bc53e2a55634736778dc781244c793209bbb03d934dad43",
+        "canonicalPage": 16,
+        "state": "about-bottom",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about-privacy",
+      "canonicalPage": 16,
+      "width": 1280,
+      "mode": "light",
+      "file": "images/synthetic-about-privacy-light-1280.png",
+      "sha256": "19aea19c0b9cd08361bf6dd8de7f5fcb9d440ac08ebd6f3dc40a8c63689aef63",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": "#pAbout-privacy",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 449,
+        "documentHeight": 1454,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 449,
+        "documentHeight": 1454,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-bottom-light-1280.png",
+        "sha256": "5e4e6f8fecb3cb8b0d54d2646b3eec987ae4c5c5c0a03ce06db0886060caff1b",
+        "canonicalPage": 16,
+        "state": "about-bottom",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "about-privacy",
+      "canonicalPage": 16,
+      "width": 1280,
+      "mode": "dark",
+      "file": "images/synthetic-about-privacy-dark-1280.png",
+      "sha256": "a0be0f1e778fd2e13e751bc5d2e7d226539d35b2eba8099042a23f9bc5d14720",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": "#pAbout-privacy",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 449,
+        "documentHeight": 1454,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 449,
+        "documentHeight": 1454,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/ueber?kind=p_15KVHQYFGS6XB3VHHMS66WW47V"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-step2-control-20261203/references-extra/reference-p16-about-bottom-dark-1280.png",
+        "sha256": "89d99515a3c665cc2bc53e2a55634736778dc781244c793209bbb03d934dad43",
+        "canonicalPage": 16,
+        "state": "about-bottom",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "zero-child-settings-root",
+      "canonicalPage": 6,
+      "width": 1280,
+      "mode": "light",
+      "file": "images/synthetic-zero-child-settings-root-light-1280.png",
+      "sha256": "5da518af2232b5c7ce699e23eaf000d14769bd9f64f35412f396fde264b97ca4",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/einstellungen"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "route": "#eltern/einstellungen"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/reference-fixed-p06-light-1280.png",
+        "sha256": "2f53d4ef6db5c978362e4ffe0652a3097d9c73553ade5acde87b579e8bbe2f4f",
+        "canonicalPage": 6,
+        "state": "first fragment",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    },
+    {
+      "appCase": "zero-child-settings-root",
+      "canonicalPage": 6,
+      "width": 1280,
+      "mode": "dark",
+      "file": "images/synthetic-zero-child-settings-root-dark-1280.png",
+      "sha256": "cada9bf7ecddc130cac5eeaeab86077d348503fbbedfcf49b634346ba9158f4a",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "selector": null,
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/einstellungen"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 0,
+        "documentHeight": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "route": "#eltern/einstellungen"
+      },
+      "reference": {
+        "manifest": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/manifest.json",
+        "file": "/workspace/work/bq-paket-s3-control-20261203/references-fixed-v2/reference-fixed-p06-dark-1280.png",
+        "sha256": "95961e2765aa62244441a87da8a5c323e03c0f6112bd8ff7389eec8b1291df0c",
+        "canonicalPage": 6,
+        "state": "first fragment",
+        "scope": "matched existing component; synthetic data and original app fields remain"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "page": 16,
+      "state": "about",
+      "width": 390,
+      "mode": "light",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about",
+      "width": 390,
+      "mode": "dark",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about-links",
+      "width": 390,
+      "mode": "light",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about-links",
+      "width": 390,
+      "mode": "dark",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 6,
+      "state": "zero-child-settings-root",
+      "width": 390,
+      "mode": "light",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 8
+    },
+    {
+      "page": 6,
+      "state": "zero-child-settings-root",
+      "width": 390,
+      "mode": "dark",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 8
+    },
+    {
+      "page": 16,
+      "state": "about",
+      "width": 1280,
+      "mode": "light",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about",
+      "width": 1280,
+      "mode": "dark",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about-links",
+      "width": 1280,
+      "mode": "light",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about-links",
+      "width": 1280,
+      "mode": "dark",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about-privacy",
+      "width": 1280,
+      "mode": "light",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 16,
+      "state": "about-privacy",
+      "width": 1280,
+      "mode": "dark",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 28
+    },
+    {
+      "page": 6,
+      "state": "zero-child-settings-root",
+      "width": 1280,
+      "mode": "light",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 8
+    },
+    {
+      "page": 6,
+      "state": "zero-child-settings-root",
+      "width": 1280,
+      "mode": "dark",
+      "checks": {
+        "targets": [],
+        "inline": [],
+        "text": [],
+        "closed": [],
+        "overflow": false,
+        "canvas": false
+      },
+      "canonicalSlots": 8
+    }
+  ]
+}
