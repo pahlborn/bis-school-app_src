@@ -887,7 +887,7 @@ function bqPresent(root) {
   e.classList.toggle('bq-back',back);
   e.classList.toggle('bq-button--text',!special&&(e.classList.contains('ghost')||e.matches('.info-btn,.iconbtn,.pw-toggle,.linkbtn')));
   e.classList.toggle('bq-button--small',!primary&&!back&&e.classList.contains('small'));
-  e.classList.toggle('bq-button--secondary',!special&&!e.matches('.bq-button--primary,.bq-button--text,.bq-button--danger,.danger')&&(back||e.matches('#aboutBody .btn,#aboutBody .pfmode [data-fmode]')));
+  e.classList.toggle('bq-button--secondary',!special&&!e.closest('.phdr')&&!e.matches('.bq-button--primary,.bq-button--text,.bq-button--danger,.danger')&&(back||e.matches('#aboutBody .btn,#aboutBody .pfmode [data-fmode]')));
  });
  each('input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),textarea',e=>e.classList.add('bq-input'));
  each('input[type="file"],input[type="checkbox"],input[type="radio"]',e=>e.classList.add('bq-control'));
