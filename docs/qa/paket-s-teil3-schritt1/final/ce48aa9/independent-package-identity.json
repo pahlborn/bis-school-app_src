@@ -1,0 +1,597 @@
+{
+  "checkedAt": "2026-12-03T11:49:21.038449+00:00",
+  "sourceCommit": "ce48aa9ea733780ca25e0302fd93dcb668f0edc0",
+  "sourceIndexSHA256": "d7a0c6aaff8b2ea72b3be8447903a34224a59ab69f8c6f84712bbd2bfd8c1fc9",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "sourceProof": "Whole-index six exact transformations e7\u2192ce48 and three exact mappings 8b\u2192e7; no excluded regions; protected/module/build implementation paths identical.",
+  "currentOriginalsVerified": [
+    {
+      "file": "images/a5-p02-top-light-390.png",
+      "sha256": "66118b2582d8c837e505067bd466145781eeeaa160eae3d060ab1d92c3f82182",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-light-390.png",
+      "sha256": "0fb866fea0aee064c7cdce026c1269ae626e8debef0bb5cf8ae0c9f0fb41fb74",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 458,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-lower-light-390.png",
+      "sha256": "12fbf59715e072e877bacec63c1bba46442e4117e4d214324a09f2e883f11b75",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 797,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-closed-cards-light-390.png",
+      "sha256": "a663163d92f41efd6b0cda2ca2cfea97fb26c03f56d2b4be9789f9df2d081f84",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 1552,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-top-dark-390.png",
+      "sha256": "1a37d4533dff67267e2f353034692c66168307f14a8181d22f9d888b725bc4b1",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-dark-390.png",
+      "sha256": "792ec122e0933c772c92bc982015e0a04b2d620af3ab9ce85f3e1ea80fad9878",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 458,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-lower-dark-390.png",
+      "sha256": "16a3222228b42dd2ee42ba31498a597c15a54b52dcfbe4a11c4583ec5ea5e1ad",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 797,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-closed-cards-dark-390.png",
+      "sha256": "37658817a1cbef405c1979c5c7b732134fafdeac65a0383e3e26e396e5562972",
+      "media": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 1552,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_70WTR8E896AAQA9SG7RPPV4ZYV"
+      }
+    },
+    {
+      "file": "images/a5-p02-top-light-1280.png",
+      "sha256": "2de32ffb10283b6f2332ebf832f0a408af75bc2065c33eed2b4983193cf10f85",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-light-1280.png",
+      "sha256": "caae981204e78c22ed07cc03b6e56db5e24d7feba93b2c082af160c2f5db7df3",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 383,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-lower-light-1280.png",
+      "sha256": "f510ae11904efb571ead91fcc2131b6c5c2bebaad753b1c3ec750a14141af89a",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 502,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    },
+    {
+      "file": "images/a5-p02-closed-cards-light-1280.png",
+      "sha256": "ac289e970108ede05f300229611c78076cf5133eb79440c57bdddee02d116620",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 827,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    },
+    {
+      "file": "images/a5-p02-top-dark-1280.png",
+      "sha256": "3b3bb78c8e40ea047bce32e042ab917b13b8cf8cf53835155911639204a037d0",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-dark-1280.png",
+      "sha256": "a9b046b6015beaab8e80dc8ffbb22ac3eb93a0e8d37892eb4a71befb897a7222",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 383,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    },
+    {
+      "file": "images/a5-p02-help-lower-dark-1280.png",
+      "sha256": "598c981f8147f42144257cbf3b98ee77e964645cb55d4a7302ab0900cb552c98",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 502,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    },
+    {
+      "file": "images/a5-p02-closed-cards-dark-1280.png",
+      "sha256": "321b33e9676e8562b280689d3e5b3ecddc3134458c28202d922603a060dc3a36",
+      "media": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 827,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_377GH9QBBBFE5DEHC0SNK95DDS"
+      }
+    }
+  ],
+  "galleryPairsVerified": [
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p01-overview-dark-390-top.png",
+      "appSHA256": "13d1d0a297e4a062af304e3172375a23d9900ff7e4c7150571f9f4b3da967c74",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p01-dark-390.png",
+      "referenceSHA256": "2383110df703ce7c91f770732b91676d0b95f321a69eb9e142c881231243f1f5"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p01-overview-light-390-top.png",
+      "appSHA256": "914f9bfeb19d559d9f642c3183e773f2459cd8bbaacf50d8237f0318384aadd7",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p01-light-390.png",
+      "referenceSHA256": "09046f30563f84223e3586c247ae9d54abddf2aa893b1ddc183b556e48ae74d3"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p01-overview-dark-1280-top.png",
+      "appSHA256": "bc880456b4f89fc288f785728840eb0cce420e7f2a55b452d3862982b7a30c36",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p01-dark-1280.png",
+      "referenceSHA256": "b08f85cf6f0e1f894ec44e18c0df34a712a80d40c103935c04a664b52de9d55c"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p01-overview-light-1280-top.png",
+      "appSHA256": "5e554624c92af38217738c5bf21b14745ce8162280bf32abc25ff465ca81fca8",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p01-light-1280.png",
+      "referenceSHA256": "c1f28dcae9c3879290b9bca3c5d5445e59160accdd18a6caeecdfa36fdf2df4f"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/ce48aa9/images/a5-p02-top-dark-390.png",
+      "appSHA256": "1a37d4533dff67267e2f353034692c66168307f14a8181d22f9d888b725bc4b1",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p02-dark-390.png",
+      "referenceSHA256": "9c8fa4bf565bd2b76225d462694cb0f64d6c8057226087783c86287e0c1c1190"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/ce48aa9/images/a5-p02-top-light-390.png",
+      "appSHA256": "66118b2582d8c837e505067bd466145781eeeaa160eae3d060ab1d92c3f82182",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p02-light-390.png",
+      "referenceSHA256": "ea4300e8bd2ff49e0f86770626e26dcbd37363de38cf67de42bef8d1dda4393d"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/ce48aa9/images/a5-p02-top-dark-1280.png",
+      "appSHA256": "3b3bb78c8e40ea047bce32e042ab917b13b8cf8cf53835155911639204a037d0",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p02-dark-1280.png",
+      "referenceSHA256": "12bfbd84b8b35db85b28768b3b09dd423ad53fe9b11db3c1592304b4d5a52d30"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/ce48aa9/images/a5-p02-top-light-1280.png",
+      "appSHA256": "2de32ffb10283b6f2332ebf832f0a408af75bc2065c33eed2b4983193cf10f85",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p02-light-1280.png",
+      "referenceSHA256": "616e543cac13f992a72a26388c82f9f037b70ad19410ff7345a67b3300c66ee5"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p03-help-expanded-dark-390-top.png",
+      "appSHA256": "e15bae6020f07a1f18612de2a962360cfb663f15f3da7b797778c4f226b7a9dd",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p03-dark-390.png",
+      "referenceSHA256": "dea52fbef2fb9d52a86c1d5cbed1e3ff058c0f292a117cd3b641c8569c7cec46"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p03-help-expanded-light-390-top.png",
+      "appSHA256": "8bf68f64d124c7ef93e7b45472414919107a72c3f7022f11d287107894ef70b9",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p03-light-390.png",
+      "referenceSHA256": "7e27a3f2035ca00d95a12d890a49c3a72a74112479a3f7529cc4242c99ec9c34"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p03-help-expanded-dark-1280-top.png",
+      "appSHA256": "47ebf1c05889041d28cfacc29644a1a129e4b86294ec8eb80d49ae4113906472",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p03-dark-1280.png",
+      "referenceSHA256": "8f24c0ec156f30af3d433e9a8d1fbb85a3dc1b02635eef6d3a3c4246ec027fdd"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p03-help-expanded-light-1280-top.png",
+      "appSHA256": "64fa15ee8e3a66e3bf089789541446990b82a1120a4dda69432e4ee9c16c1ef1",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p03-light-1280.png",
+      "referenceSHA256": "676326d1d0f61c6f38a74c2d969a0877f37b806200f773092b3a459ed5590c23"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p04-practice-dark-390-top.png",
+      "appSHA256": "42810485d7766b6cf1f84567475f9e152c71d933e6cb35372347ea5a5398ef5d",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p04-dark-390.png",
+      "referenceSHA256": "32430fc66445457153e8996ae3396c2b7cc4a9922b42eb457066e7ae78fdc45d"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p04-practice-light-390-top.png",
+      "appSHA256": "e869319440ca3e11b23026979a5d0ebfc95a37d4552f68e801f5c28c6de6b6df",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p04-light-390.png",
+      "referenceSHA256": "191a871dfcd8b46f114f044e96953e7bd00c329ebf0513c72f8c2fb0baced8a4"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p04-practice-dark-1280-top.png",
+      "appSHA256": "673cd1b32e932d64b9741d3707b1e07941b86c924ee0b2a029e11298810ae468",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p04-dark-1280.png",
+      "referenceSHA256": "ccb476ca424f26b6c47d78f64699d3bf7c5ef7f3f1813ef39f3f9ce001392a55"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p04-practice-light-1280-top.png",
+      "appSHA256": "706824fa7f96e5138a91307745ae7c8177575552525ffa2ad49c49d978e7c5e8",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p04-light-1280.png",
+      "referenceSHA256": "ff60c8b48fd8d3cebc7a1bbf355641ca830a0013f0a8be8636f7a22b97a21f87"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p05-evaluations-populated-dark-390-top.png",
+      "appSHA256": "3cd417bc116a2bc91df8bab95f00c1616550cedf7655da8437f11148f7293d71",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p05-dark-390.png",
+      "referenceSHA256": "589fd2cda8510dff821912055e6a06f3c65e828c399e13413ec3c1a9c3f98228"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p05-evaluations-populated-light-390-top.png",
+      "appSHA256": "bbef5d7614b515abc28ec8a13f186333790d38cde39f3a606f66b2297fe2c3e1",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p05-light-390.png",
+      "referenceSHA256": "5b4b6b004b91cf6c79e0c15d66024f54ee893a62de447959bb85f98fc4e212ac"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p05-evaluations-populated-dark-1280-top.png",
+      "appSHA256": "97c32b518dcab447439b0b9abef3675ffd5b06f2e997c771c5bdc09dcea20985",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p05-dark-1280.png",
+      "referenceSHA256": "5bb73753d7159424f314d16b3e678902ec3897ce4d2e912c442cdb3b02e70ebd"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p05-evaluations-populated-light-1280-top.png",
+      "appSHA256": "398d5de5a8353eec672ff94ddb083c4ec0bd5634a774114d5da7cb5b276c74e5",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p05-light-1280.png",
+      "referenceSHA256": "2e3e68bfc8940b45f5eb06902838996ed8ed08671c67e0aa8bb975e9bcac4044"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p06-settings-dark-390-top.png",
+      "appSHA256": "fe5ddf3ba461c92d1d22dcf3bfb4757c567dae1f2dc9bb5480e0e64435445c62",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p06-dark-390.png",
+      "referenceSHA256": "f3e70b4c33326f1c3ab7e792ad1dca67cc7d5386d43e087ddf61542ab887703a"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p06-settings-light-390-top.png",
+      "appSHA256": "b103194ed23f89a4d8dd53127f31e29071e1b3d7c708a0689ecdcf3f6f69cf47",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p06-light-390.png",
+      "referenceSHA256": "52305ed104eab2165c9399d0c32c35cab09d8bcabc70f327eb31e5b83c66e109"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p06-settings-dark-1280-top.png",
+      "appSHA256": "eecf3c77f962e7b8087ac75a1bb4a796611b71a365963c54158e0326b4db648f",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p06-dark-1280.png",
+      "referenceSHA256": "95961e2765aa62244441a87da8a5c323e03c0f6112bd8ff7389eec8b1291df0c"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p06-settings-light-1280-top.png",
+      "appSHA256": "53a8bbc4d7a45f3595f3949e554255bca6ef75d83ef51b2babb8af619394654d",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p06-light-1280.png",
+      "referenceSHA256": "2f53d4ef6db5c978362e4ffe0652a3097d9c73553ade5acde87b579e8bbe2f4f"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p07-family-dark-390-top.png",
+      "appSHA256": "1538f7b43f65046e7d39fd33f634f848a39c38b10806ae2eb60bfb4114769789",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p07-dark-390.png",
+      "referenceSHA256": "60606f53d700bac7b86f2caa8022cf94890baa8d5c83f4601ec6f83f5a495736"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p07-family-light-390-top.png",
+      "appSHA256": "a66da8867c70c9a05eb9f5dcbff7a7a6fd08c1599eab9647f651b4e5bf8d7093",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p07-light-390.png",
+      "referenceSHA256": "820de7240599350020e7e9fe29e042ac5ffc694f2caba3d125ee72f5899511e5"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p07-family-dark-1280-top.png",
+      "appSHA256": "23aa42db599655c7655dd77b39837c36934875ada7f40d37e8f1ec94461d70ad",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p07-dark-1280.png",
+      "referenceSHA256": "aea8ba69de72aea3803204be860750900a4b7093e142facd6c014c3effc0e430"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p07-family-light-1280-top.png",
+      "appSHA256": "f83a2c99ea3524f5fe8cd493fe9096c5e3c26f8e3b19f47139db152412842526",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p07-light-1280.png",
+      "referenceSHA256": "ccf3ffb8709a3ffa319ce2d7a28a14e56a94fb360387b37e335370e910f04495"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p08-profile-school-dark-390-top.png",
+      "appSHA256": "306d213b18633dfe0c6577e4703e1c5ae9d1764d0b6a6d7602ee06b23746a429",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p08-dark-390.png",
+      "referenceSHA256": "62b98e75fc18c6ded38ab823d18c9730149f426820d12d4e71c4203e563ef344"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p08-profile-school-light-390-top.png",
+      "appSHA256": "9d998f7084d0af97515e346b601b071f72d58a4292be3259b6962fa123fb437f",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p08-light-390.png",
+      "referenceSHA256": "846ca7b320067d347919789d1253e37330adcf4a9045c5c9de076dab4c24b500"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p08-profile-school-dark-1280-top.png",
+      "appSHA256": "6844b7e41220be1b26ddee387f8b3403e374e58a44bb2268532f66779514aea4",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p08-dark-1280.png",
+      "referenceSHA256": "3d9877e607f22f5c75c40354e95329921a28f98ec699808d55353b277fd3e097"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p08-profile-school-light-1280-top.png",
+      "appSHA256": "5b419ac48d05b5103018c779c2d584e139929f6df53a2b85ffe1dfbc422f2f4d",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p08-light-1280.png",
+      "referenceSHA256": "ddcafa38da8a419759177b213ad955653768cbbcabc7ce4e3556ac9565b60707"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p09-evaluation-confirmation-dark-390-top.png",
+      "appSHA256": "084c4b1f4905f75853f6c6082b33c2090b4bf821028c1db42bca746f7f289de7",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p09-dark-390.png",
+      "referenceSHA256": "a735a4ec4b981d18f2cd3db1960f820bc019c527cdb0625cde616657cc68ce9e"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p09-evaluation-confirmation-light-390-top.png",
+      "appSHA256": "de75d581b4132e503d4d318ee8a48b25d2caa4de907db4773a9d9150629cb824",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p09-light-390.png",
+      "referenceSHA256": "250e0709962071c5217fe49e82aba31b2707c6e549d2fea2be4848a75beb3c93"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p09-evaluation-confirmation-dark-1280-top.png",
+      "appSHA256": "1ea54191e62a910d5f236ea46de0d498dd09d2bee5b6ea6d3efb831204a6afed",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p09-dark-1280.png",
+      "referenceSHA256": "0dcb9cb6d79fa6aac3066c5036b3feb042b5b9cbedfc2924b7d4d3f3e7a478be"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p09-evaluation-confirmation-light-1280-top.png",
+      "appSHA256": "8fa57c166ba421be15f3b245e020e4177c778fd7b417e7c39a8c3ce33128fb2b",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p09-light-1280.png",
+      "referenceSHA256": "69b411206133a4dd8be13f49320c20aa0bb8d82e3109484f59bc1e96e2e55673"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p10-grants-dark-390-top.png",
+      "appSHA256": "bd5b6899c76fc5a4d2b4338eaaf1e39e86a8cbd454196c85d54488b1bd454ca7",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p10-dark-390.png",
+      "referenceSHA256": "4d1fcdd44b55987a05462c345197f13807d5b774c8bdb6d8d860c5be31ffcf34"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p10-grants-light-390-top.png",
+      "appSHA256": "515e0383c09ed1b4e79f5d34db822980f211e0f444889a1c8c3c6eaf495223a5",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p10-light-390.png",
+      "referenceSHA256": "e1626480e1c6af45d60c892521b8ba1d9121c458d8820be6d66bd8b61d18ed3c"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p10-grants-dark-1280-top.png",
+      "appSHA256": "67c12e570e15dda08113bd5f421a6417e4286bad7b69a0ecde19606667a218f6",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p10-dark-1280.png",
+      "referenceSHA256": "e3a005cded035697ef6b0f54baf4a5f58ad90ca5171bbed554ffcc6ff3b2d268"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p10-grants-light-1280-top.png",
+      "appSHA256": "fc2011a092ab3cb82acc61e07b6281b1e641476275d426189e72b567df2d88bd",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p10-light-1280.png",
+      "referenceSHA256": "0394f03c8a0dcc659f5a2500d408f0c754370cff49f09423f6a07532fe6c9cad"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p11-backup-preview-dark-390-top.png",
+      "appSHA256": "6780122dfac9f09113960c5b55569ad17adf65204b8658e276c68f9c7b4c5bc2",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p11-dark-390.png",
+      "referenceSHA256": "eca74d90e5f54bef00a8853b91f11aa7a9a5b02462d9c170cd14e9c242b8bdd1"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p11-backup-preview-light-390-top.png",
+      "appSHA256": "51028062c232ebd6e37f36261a7659f82e224a3781ab62942fbef25e92e72485",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p11-light-390.png",
+      "referenceSHA256": "cc26f29faa378c519203dd37105240f004c4991667307d93ff31083960c0861a"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p11-backup-preview-dark-1280-top.png",
+      "appSHA256": "37e2cd01635057e66bbfab3b8fd766347136ceb25111d2981c9dd0d38186b0f8",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p11-dark-1280.png",
+      "referenceSHA256": "fde811c5fbec06930a9270c059cc66d8bf16fbbb6bdb00ba4e98028bcfb8fd76"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p11-backup-preview-light-1280-top.png",
+      "appSHA256": "52fd1fd7df7335965e9db5b5e9b1e95f9c20ac59411d0607b9dafdd94b94d8aa",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p11-light-1280.png",
+      "referenceSHA256": "65387675b9bd6549a2b31df4ae7208a779d5dbe4b2881a5c5d504fdb0e7caafb"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p12-child-badges-dark-390-top.png",
+      "appSHA256": "aea4f903ae568a06378dde179b0cc31d202fe4afd5ed0f5a8d1b30f733c315f1",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p12-dark-390.png",
+      "referenceSHA256": "73b03ba730ece2ff28e1720d63d53d6f0822039233a0984889bcf66cb2c431af"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p12-child-badges-light-390-top.png",
+      "appSHA256": "9cf4d40d57436cd08ce56d7bf0eaa352fada8f97d564dc26581060213bf233fd",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p12-light-390.png",
+      "referenceSHA256": "b47bb9cd3362e0af82d9110dac9078ccae6a7d488b16b9cb44b2b62e91585131"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p12-child-badges-dark-1280-top.png",
+      "appSHA256": "51ab8372ccd8ee3acaedd469cd193215db25b3d85dd21e7438e0ba1c24849365",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p12-dark-1280.png",
+      "referenceSHA256": "f0a12fb28b10ec48515096a71f819dddc5c5d9fdcfa8be9bf758d9bb39ccb7dd"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p12-child-badges-light-1280-top.png",
+      "appSHA256": "c437a9dc2f3ea172d84ae63f63148dea83385a8c707c2b066d6033f35a61880b",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p12-light-1280.png",
+      "referenceSHA256": "ec23b51ed5950f2401576a085c2cb5751155c05f83d62c71a5f39f8671a580cb"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p13-child-home-dark-390-top.png",
+      "appSHA256": "e79d21e76406e7a054898a0e103bb5b61934de45578abf11e3f867cac246fd32",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p13-dark-390.png",
+      "referenceSHA256": "5145129a3db89faf02a7d04dcc90790f4d5df82aa94d965c5c99bcbdac161928"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p13-child-home-light-390-top.png",
+      "appSHA256": "9cf4d40d57436cd08ce56d7bf0eaa352fada8f97d564dc26581060213bf233fd",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p13-light-390.png",
+      "referenceSHA256": "cf4585e7d5bc52af33955723bc1bcbedd4d7123bdc2246043f2245944ca557ae"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p13-child-home-dark-1280-top.png",
+      "appSHA256": "abe2a6454f9c361f6e8c75ac298889a20f928f2d8709e6eb8de467678e0f51b2",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p13-dark-1280.png",
+      "referenceSHA256": "06bdcff7a526afc733d1b925e4363fd426e9148c62eb9909fa34e1cf65282d49"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p13-child-home-light-1280-top.png",
+      "appSHA256": "c437a9dc2f3ea172d84ae63f63148dea83385a8c707c2b066d6033f35a61880b",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p13-light-1280.png",
+      "referenceSHA256": "597de05a4566f510036c7a59fbac7da21c1b74ec10c00742b5c0efc5ab3caaa5"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p14-practice-manual-dark-390-top.png",
+      "appSHA256": "18ae88fd7baafae0f5a2c60078a3b71d58163e0ca9258602d430f9440569dc1e",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p14-dark-390.png",
+      "referenceSHA256": "5e9ec9b49f811b2d2e970a6de3b5ab042e67a40fdd72e961777b575f7607fad5"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p14-practice-manual-light-390-top.png",
+      "appSHA256": "b117ca3bb6ae2d1c3f03eb3a4ab56281aacced98419f4efd1e8be691b08cc31e",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p14-light-390.png",
+      "referenceSHA256": "e95551a0f3fbbd161f9d6a4b7ab1eccc74498f3e396f6fe5ee507967a5424311"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p14-practice-manual-dark-1280-top.png",
+      "appSHA256": "7fc7a72268bf16914ef1a033df180ee71aed65c34aea5fd37f98a35552bd41cb",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p14-dark-1280.png",
+      "referenceSHA256": "d5ea08b543ce01de5698d3bed37832ec85c1616086813fb4a35f5b45dbd62c14"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p14-practice-manual-light-1280-top.png",
+      "appSHA256": "cd2b40b44757db6c95476ec73ad526cbdd6486e55ab670f1f0855d66de1f0223",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p14-light-1280.png",
+      "referenceSHA256": "689b574b67ca97855e920341dafbd8e17fa6334b2b91ebe63bee1aa7a4efbe9c"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p15-child-coming-up-dark-390-top.png",
+      "appSHA256": "848d602b494a48c82f0282ac7a35c249ebeba6d0a45721635fda50ec49d1d446",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p15-dark-390.png",
+      "referenceSHA256": "c45554eaf626c9c2e7a1ca1917b5532c5bf079bf76700ff13739a5db96eef043"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p15-child-coming-up-light-390-top.png",
+      "appSHA256": "645f6a2f21b17734ceaf6821945f6456517b577edd51b64505637bbe9b4e835e",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p15-light-390.png",
+      "referenceSHA256": "376b3f8d6331e37d301d59a6473cfe29b4b38d0ebc0dbcf1d266e36f9c89bf5d"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p15-child-coming-up-dark-1280-top.png",
+      "appSHA256": "1be6605b6630cf94ab8e67a5acc6e1f7733acb2bf4b423baf52285d896f37b79",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p15-dark-1280.png",
+      "referenceSHA256": "8ca4a314f5d61b94bf8d682b599125e04284d6a83977b1a46518c66957309e06"
+    },
+    {
+      "app": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/images/synthetic-p15-child-coming-up-light-1280-top.png",
+      "appSHA256": "b86872f1ac14a1b907e1c13dc4cd0535dc3a0b5e7a4da41be3e9db9f4157a0ac",
+      "reference": "/workspace/work/bq-style-step1-evidence-20261203/docs/qa/paket-s-teil3-schritt1/final/8b26c9e/references-fixed/reference-fixed-p15-light-1280.png",
+      "referenceSHA256": "3af9040d75c8e8a22c49bd939e39c627cdb327a9b1c8923eddd697aad2f6d0d5"
+    }
+  ],
+  "authorBuildSHA256": "96619239efe72b65962bcf023f9cdd56ac0edc67b90e8139be2c81c78291afbe",
+  "authorBuildChecks": 18,
+  "authorVersion": {
+    "major": 0,
+    "minor": 164,
+    "patch": 0,
+    "kanal": "beta",
+    "n": 356,
+    "hash": "ce48aa9",
+    "date": "03.12.2026 12:37",
+    "draft": false
+  },
+  "ownBuildSHA256": "b15422243b0e5ddb2fe92c35512a1099ed75675d0d9b348f8a91c22b2db8192a",
+  "buildHashDifference": "Separate generation times in version date; both exact ce48 n356/draftfalse, not asserted byte-identical builds.",
+  "a6HandbackSHA256": "f09dbec9ebb0145030841802fa15d7f028bf11b701f742e86d1ae3637a589e6f",
+  "a6Scope": "Actual static image review only, current p2; other-page scoped A4/A5 via explicit source chain; no functional approval.",
+  "authorCaptureHarnessReadNowSHA256": "31d3aa2144a4fd1dca33244bce7eef27b22efc2fba1d83ec7da25c9c3e39088a",
+  "captureHarnessLimit": "Author capture script inspected and hashed at audit; manifest has no executed script hash. Own executed harness identity and four original images independently bind final measurements."
+}

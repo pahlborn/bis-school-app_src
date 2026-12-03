@@ -1,0 +1,2330 @@
+{
+  "commit": "ce48aa9ea733780ca25e0302fd93dcb668f0edc0",
+  "startedAt": "2026-12-03T11:41:23.937Z",
+  "sourceSHA256": "d7a0c6aaff8b2ea72b3be8447903a34224a59ab69f8c6f84712bbd2bfd8c1fc9",
+  "cssSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "harnessSHA256": "2de7e42696818834db870364332775903251d1a9e563b355d8b41fea3081dde4",
+  "referenceHelperSHA256": "dbcfa05188de0c222f6f903ff4ca14ae20378de509a4fcd6e73d637da3fb9628",
+  "sourceProof": {
+    "base": "e7f2ff190c1d2e8b9cd8db4ee0ed5dddb95e1177",
+    "baseSHA256": "0c7cc7108315d9ae6c6d781ddb431ea6d33b9da95e695c00b1b382deb99448d9",
+    "changedFiles": [
+      "index.html",
+      "tests/advent.test.mjs",
+      "tests/paket-s-teil3-schritt1-hilfen.mjs",
+      "tests/paket-s-teil3-schritt1.test.mjs",
+      "tests/sohelfen.test.mjs"
+    ],
+    "runtimeDiffSHA256": "0a3a3aae2e5e8ae0eeb43722060cd9019b858c9d8a83dd8603bdef2c540e87d8",
+    "scope": "Independently read exact diff: only matched help legacy rules retired, canonical mini-label/bullet classes consumed; no data text, handler, module, canonical CSS or build implementation change. Earlier e7 observations remain explicitly e7 evidence."
+  },
+  "rows": [
+    {
+      "device": "touch",
+      "mode": "light",
+      "expected": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(74, 85, 104)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "actual": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(74, 85, 104)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "oldSourceActual": {
+        "tile": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "4px"
+        },
+        "outer": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "6px",
+          "marginBottom": "6px",
+          "paddingInlineStart": "22px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(74, 85, 104)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 24,
+        "actualTitleBodyGap": 9,
+        "actualSiblingListGap": 0
+      },
+      "oldSourceMeasuredAt": "2026-12-03T11:41:28.790Z",
+      "oldSourceAssembly": "e7 source, same current modules/CSS/build-version metadata held constant; actual old DOM measurement made now, not claimed for the previous run",
+      "originalText": "So können Sie Ihr Kind helfen🎯 ZielZahlen bis 9.999 in Stellen zerlegen und vergleichen; Uhrzeit auf die Minute.👀 Hilfreich ist oftDie Null als Platzhalter fehlt (4.006 wird 406).Ziffern statt Stellen verglichen; Uhrzeit und Zeitspanne verwechselt.Besser nicht: nur in 5-Minuten-Schritten üben.💡 Ideen für zu Hause4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“An der Uhr: „Wie spät ist es in 8 Minuten?“Grundlage: Standards der Schule (Lernplattform); Common Core 3.MD.1",
+      "minimumContrast": 5.23546020139237
+    },
+    {
+      "device": "touch",
+      "mode": "dark",
+      "expected": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(174, 187, 208)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "actual": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(174, 187, 208)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "oldSourceActual": {
+        "tile": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "4px"
+        },
+        "outer": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "6px",
+          "marginBottom": "6px",
+          "paddingInlineStart": "22px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(174, 187, 208)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 24,
+        "actualTitleBodyGap": 9,
+        "actualSiblingListGap": 0
+      },
+      "oldSourceMeasuredAt": "2026-12-03T11:41:28.911Z",
+      "oldSourceAssembly": "e7 source, same current modules/CSS/build-version metadata held constant; actual old DOM measurement made now, not claimed for the previous run",
+      "originalText": "So können Sie Ihr Kind helfen🎯 ZielZahlen bis 9.999 in Stellen zerlegen und vergleichen; Uhrzeit auf die Minute.👀 Hilfreich ist oftDie Null als Platzhalter fehlt (4.006 wird 406).Ziffern statt Stellen verglichen; Uhrzeit und Zeitspanne verwechselt.Besser nicht: nur in 5-Minuten-Schritten üben.💡 Ideen für zu Hause4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“An der Uhr: „Wie spät ist es in 8 Minuten?“Grundlage: Standards der Schule (Lernplattform); Common Core 3.MD.1",
+      "minimumContrast": 5.508411599546209
+    },
+    {
+      "device": "desktop",
+      "mode": "light",
+      "expected": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(74, 85, 104)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "actual": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(74, 85, 104)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "oldSourceActual": {
+        "tile": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "4px"
+        },
+        "outer": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "6px",
+          "marginBottom": "6px",
+          "paddingInlineStart": "22px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(74, 85, 104)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 24,
+        "actualTitleBodyGap": 9,
+        "actualSiblingListGap": 0
+      },
+      "oldSourceMeasuredAt": "2026-12-03T11:41:32.567Z",
+      "oldSourceAssembly": "e7 source, same current modules/CSS/build-version metadata held constant; actual old DOM measurement made now, not claimed for the previous run",
+      "originalText": "So können Sie Ihr Kind helfen🎯 ZielZahlen bis 9.999 in Stellen zerlegen und vergleichen; Uhrzeit auf die Minute.👀 Hilfreich ist oftDie Null als Platzhalter fehlt (4.006 wird 406).Ziffern statt Stellen verglichen; Uhrzeit und Zeitspanne verwechselt.Besser nicht: nur in 5-Minuten-Schritten üben.💡 Ideen für zu Hause4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“An der Uhr: „Wie spät ist es in 8 Minuten?“Grundlage: Standards der Schule (Lernplattform); Common Core 3.MD.1",
+      "minimumContrast": 5.23546020139237
+    },
+    {
+      "device": "desktop",
+      "mode": "dark",
+      "expected": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(174, 187, 208)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "actual": {
+        "tile": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "outer": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "0px",
+          "marginBottom": "0px",
+          "paddingInlineStart": "19.2px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(174, 187, 208)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 8,
+        "actualTitleBodyGap": 5,
+        "actualSiblingListGap": 3
+      },
+      "oldSourceActual": {
+        "tile": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "marginLeft": "0px",
+          "marginRight": "0px",
+          "paddingTop": "10px",
+          "paddingBottom": "10px",
+          "paddingLeft": "12px",
+          "paddingRight": "12px",
+          "borderRadius": "10px"
+        },
+        "title": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "letterSpacing": "0.455px",
+          "textTransform": "uppercase",
+          "marginTop": "0px",
+          "marginBottom": "4px"
+        },
+        "outer": {
+          "marginTop": "8px",
+          "marginBottom": "8px",
+          "paddingTop": "0px",
+          "paddingBottom": "0px"
+        },
+        "list": {
+          "marginTop": "6px",
+          "marginBottom": "6px",
+          "paddingInlineStart": "22px",
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "lineHeight": "23.2px"
+        },
+        "footer": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "color": "rgb(174, 187, 208)",
+          "marginTop": "0px",
+          "marginBottom": "0px"
+        },
+        "actualFooterGap": 6,
+        "gridGap": "8px",
+        "actualRowGap": 24,
+        "actualTitleBodyGap": 9,
+        "actualSiblingListGap": 0
+      },
+      "oldSourceMeasuredAt": "2026-12-03T11:41:32.694Z",
+      "oldSourceAssembly": "e7 source, same current modules/CSS/build-version metadata held constant; actual old DOM measurement made now, not claimed for the previous run",
+      "originalText": "So können Sie Ihr Kind helfen🎯 ZielZahlen bis 9.999 in Stellen zerlegen und vergleichen; Uhrzeit auf die Minute.👀 Hilfreich ist oftDie Null als Platzhalter fehlt (4.006 wird 406).Ziffern statt Stellen verglichen; Uhrzeit und Zeitspanne verwechselt.Besser nicht: nur in 5-Minuten-Schritten üben.💡 Ideen für zu Hause4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“An der Uhr: „Wie spät ist es in 8 Minuten?“Grundlage: Standards der Schule (Lernplattform); Common Core 3.MD.1",
+      "minimumContrast": 5.508411599546209
+    }
+  ],
+  "checks": [
+    {
+      "name": "touch light complete live canonical help slots and old-source discrimination",
+      "status": "passed",
+      "data": {
+        "previousGap": 24,
+        "actualGap": 8,
+        "canonicalGap": 8
+      }
+    },
+    {
+      "name": "touch dark complete live canonical help slots and old-source discrimination",
+      "status": "passed",
+      "data": {
+        "previousGap": 24,
+        "actualGap": 8,
+        "canonicalGap": 8
+      }
+    },
+    {
+      "name": "touch actual margin/font/bullet counterfaults rejected",
+      "status": "passed",
+      "data": [
+        "old tile margin",
+        "wrong mini font",
+        "wrong bullet indent"
+      ]
+    },
+    {
+      "name": "touch semantic help reading and disclosures survive navigation/language",
+      "status": "passed",
+      "data": {
+        "before": {
+          "quest": "numbers",
+          "part": "home",
+          "top": 368.578125,
+          "bottom": 531.359375,
+          "header": 198.1875,
+          "visibleLines": 7.016433189655173,
+          "questOpen": true,
+          "helpOpen": true
+        },
+        "back": {
+          "quest": "numbers",
+          "part": "home",
+          "top": 368.578125,
+          "bottom": 531.359375,
+          "header": 198.1875,
+          "visibleLines": 7.016433189655173,
+          "questOpen": true,
+          "helpOpen": true
+        },
+        "english": {
+          "quest": "numbers",
+          "part": "home",
+          "top": 368.359375,
+          "bottom": 531.140625,
+          "header": 198.1875,
+          "visibleLines": 7.016433189655173,
+          "questOpen": true,
+          "helpOpen": true
+        },
+        "noPixelIdentityThreshold": true
+      }
+    },
+    {
+      "name": "desktop light complete live canonical help slots and old-source discrimination",
+      "status": "passed",
+      "data": {
+        "previousGap": 24,
+        "actualGap": 8,
+        "canonicalGap": 8
+      }
+    },
+    {
+      "name": "desktop dark complete live canonical help slots and old-source discrimination",
+      "status": "passed",
+      "data": {
+        "previousGap": 24,
+        "actualGap": 8,
+        "canonicalGap": 8
+      }
+    },
+    {
+      "name": "desktop actual margin/font/bullet counterfaults rejected",
+      "status": "passed",
+      "data": [
+        "old tile margin",
+        "wrong mini font",
+        "wrong bullet indent"
+      ]
+    },
+    {
+      "name": "desktop semantic help reading and disclosures survive navigation/language",
+      "status": "passed",
+      "data": {
+        "before": {
+          "quest": "numbers",
+          "part": "home",
+          "top": 379.078125,
+          "bottom": 521.671875,
+          "header": 98.1875,
+          "visibleLines": 6.146282327586207,
+          "questOpen": true,
+          "helpOpen": true
+        },
+        "back": {
+          "quest": "numbers",
+          "part": "home",
+          "top": 379.078125,
+          "bottom": 521.671875,
+          "header": 98.1875,
+          "visibleLines": 6.146282327586207,
+          "questOpen": true,
+          "helpOpen": true
+        },
+        "english": {
+          "quest": "numbers",
+          "part": "home",
+          "top": 379.078125,
+          "bottom": 544.859375,
+          "header": 98.1875,
+          "visibleLines": 7.145743534482759,
+          "questOpen": true,
+          "helpOpen": true
+        },
+        "noPixelIdentityThreshold": true
+      }
+    },
+    {
+      "name": "independent exact final standalone build",
+      "status": "passed",
+      "data": {
+        "ziel": "/workspace/work/bq-paket-s3-control-20261203/qa/final-ce48aa9/testinstance-build/",
+        "dateien": [
+          "index.html",
+          "manifest.webmanifest",
+          "icon-180.png",
+          "icon-192.png",
+          "icon-512.png"
+        ],
+        "appBytes": 7070345,
+        "version": {
+          "major": 0,
+          "minor": 164,
+          "patch": 0,
+          "kanal": "beta",
+          "n": 356,
+          "hash": "ce48aa9",
+          "date": "03.12.2026 12:41",
+          "draft": false
+        },
+        "pruefungen": [
+          {
+            "name": "Schuldaten leer (SCHOOL_DATA=null)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "kein Text aus schuldaten.json (35 gesucht)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Konten leer (APP_ACCOUNTS ohne konten.json)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "keine Kennung und kein Startcode-Hash aus konten.json (12 gesucht)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "ohne Familienpasswort (kein Tresor, App im Klartext)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Salz des Familienpassworts fehlt",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "kein bq2_, bq_, Token der Werkstatt-Apps, bqUpdateTo",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "feste Speicherstellen nur mit bqt (13 gefunden)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Token-Eintrag bqt_gh",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Geraetedaten und Token geraeteweit (GLOBAL_KEYS)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "mit dem Test-Repo verbunden (pahlborn/bis-school-app-testdaten)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Schulbewertungen nur auf der Testinstanz",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Aktualisierung ohne Schluessel (Version aus der Seite im Klartext)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "keine verbotenen Woerter (17 gesucht, ganze App)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Schriften eingebettet, nichts von Google Fonts (Fredoka, Nunito)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Testbau (Module github, konto, geraeteabgleich)",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Version eingesetzt",
+            "ok": true,
+            "fund": ""
+          },
+          {
+            "name": "Name \"Test\" auf dem Home-Bildschirm",
+            "ok": true,
+            "fund": ""
+          }
+        ],
+        "htmlSHA256": "b15422243b0e5ddb2fe92c35512a1099ed75675d0d9b348f8a91c22b2db8192a"
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "help-slots-touch-light.png",
+      "sha256": "d9dcf93a71257443d146a2452d3a73964697634c800b61eb1286789108db919d",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "help-slots-touch-dark.png",
+      "sha256": "11376621fc4fcfe95f513193bad9a73e971e857043bf0d93ec2dd333734df7ae",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "help-slots-desktop-light.png",
+      "sha256": "6b93f3a2be3826e384aea741bcab0fc981d35f02a55fff76990ee11a05e51643",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "help-slots-desktop-dark.png",
+      "sha256": "53cc8d52184e91f0d1f7575ba6257a1da1231f1e5cf9e2b19ed2510bd6291d31",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    }
+  ],
+  "errors": [],
+  "browser": "141.0.7390.37",
+  "reference": {
+    "touch": {
+      "light": {
+        "subjectLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "subjectCount": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(74, 85, 104)"
+        },
+        "parentPageTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "600",
+          "lineHeight": "33.6px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "questTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "detailLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(74, 85, 104)"
+        },
+        "helpDisclosureTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "practiceCardTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "childBrand": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "38.4px",
+          "fontWeight": "600",
+          "lineHeight": "44.16px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "childQuestName": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "childQuestDescription": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(74, 85, 104)"
+        },
+        "evaluationAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(59, 91, 219)",
+          "borderColor": "rgb(59, 91, 219)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "createChildAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(59, 91, 219)",
+          "borderColor": "rgb(59, 91, 219)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backupAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(59, 91, 219)",
+          "borderColor": "rgb(59, 91, 219)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)",
+          "background": "rgb(255, 255, 255)",
+          "borderColor": "rgb(201, 213, 232)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "restoreAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)",
+          "background": "rgb(255, 255, 255)",
+          "borderColor": "rgb(201, 213, 232)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "achievementLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "800",
+          "lineHeight": "20.25px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "practiceTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "700",
+          "lineHeight": "21.6px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "practiceBody": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "_neutral": {
+          "normal": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "23.2px"
+          },
+          "small": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "lineHeight": "20.3px"
+          },
+          "segments": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "700",
+            "lineHeight": "18.85px"
+          }
+        },
+        "_formCaption": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "_helpPrimitive": {
+          "tile": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "marginLeft": "0px",
+            "marginRight": "0px",
+            "paddingTop": "10px",
+            "paddingBottom": "10px",
+            "paddingLeft": "12px",
+            "paddingRight": "12px",
+            "borderRadius": "10px"
+          },
+          "title": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "800",
+            "lineHeight": "18.85px",
+            "letterSpacing": "0.455px",
+            "textTransform": "uppercase",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "outer": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          },
+          "list": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingInlineStart": "19.2px",
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          },
+          "footer": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20.3px",
+            "color": "rgb(74, 85, 104)",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "actualFooterGap": 6,
+          "gridGap": "8px",
+          "actualRowGap": 8,
+          "actualTitleBodyGap": 5,
+          "actualSiblingListGap": 3
+        },
+        "_helpSurfaces": {
+          "outer": [
+            255,
+            255,
+            255
+          ],
+          "tile": [
+            247,
+            249,
+            253
+          ]
+        },
+        "_helpMini": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(74, 85, 104)"
+        },
+        "_switchLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "_questPaint": {
+          "Time & Numbers": {
+            "borderBottomColor": "rgb(128, 179, 238)",
+            "symbolBackground": "rgb(128, 179, 238)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Rounding Road": {
+            "borderBottomColor": "rgb(239, 179, 107)",
+            "symbolBackground": "rgb(239, 179, 107)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Number Combinations": {
+            "borderBottomColor": "rgb(169, 140, 232)",
+            "symbolBackground": "rgb(169, 140, 232)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Word Problems": {
+            "borderBottomColor": "rgb(240, 137, 138)",
+            "symbolBackground": "rgb(240, 137, 138)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Data Detective": {
+            "borderBottomColor": "rgb(112, 207, 151)",
+            "symbolBackground": "rgb(112, 207, 151)",
+            "symbolColor": "rgb(27, 35, 51)"
+          }
+        }
+      },
+      "dark": {
+        "subjectLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "subjectCount": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(174, 187, 208)"
+        },
+        "parentPageTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "600",
+          "lineHeight": "33.6px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "questTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "detailLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(174, 187, 208)"
+        },
+        "helpDisclosureTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "practiceCardTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "childBrand": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "38.4px",
+          "fontWeight": "600",
+          "lineHeight": "44.16px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "childQuestName": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "childQuestDescription": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(174, 187, 208)"
+        },
+        "evaluationAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)",
+          "background": "rgb(157, 176, 255)",
+          "borderColor": "rgb(157, 176, 255)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "createChildAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)",
+          "background": "rgb(157, 176, 255)",
+          "borderColor": "rgb(157, 176, 255)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backupAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)",
+          "background": "rgb(157, 176, 255)",
+          "borderColor": "rgb(157, 176, 255)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)",
+          "background": "rgb(26, 35, 56)",
+          "borderColor": "rgb(82, 98, 122)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "restoreAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)",
+          "background": "rgb(26, 35, 56)",
+          "borderColor": "rgb(82, 98, 122)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "achievementLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "800",
+          "lineHeight": "20.25px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "practiceTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "700",
+          "lineHeight": "21.6px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)"
+        },
+        "practiceBody": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)"
+        },
+        "_neutral": {
+          "normal": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "23.2px"
+          },
+          "small": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "lineHeight": "20.3px"
+          },
+          "segments": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "700",
+            "lineHeight": "18.85px"
+          }
+        },
+        "_formCaption": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "_helpPrimitive": {
+          "tile": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "marginLeft": "0px",
+            "marginRight": "0px",
+            "paddingTop": "10px",
+            "paddingBottom": "10px",
+            "paddingLeft": "12px",
+            "paddingRight": "12px",
+            "borderRadius": "10px"
+          },
+          "title": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "800",
+            "lineHeight": "18.85px",
+            "letterSpacing": "0.455px",
+            "textTransform": "uppercase",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "outer": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          },
+          "list": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingInlineStart": "19.2px",
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          },
+          "footer": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20.3px",
+            "color": "rgb(174, 187, 208)",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "actualFooterGap": 6,
+          "gridGap": "8px",
+          "actualRowGap": 8,
+          "actualTitleBodyGap": 5,
+          "actualSiblingListGap": 3
+        },
+        "_helpSurfaces": {
+          "outer": [
+            26,
+            35,
+            56
+          ],
+          "tile": [
+            39,
+            52,
+            78
+          ]
+        },
+        "_helpMini": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(174, 187, 208)"
+        },
+        "_switchLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "_questPaint": {
+          "Time & Numbers": {
+            "borderBottomColor": "rgb(128, 179, 238)",
+            "symbolBackground": "rgb(128, 179, 238)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Rounding Road": {
+            "borderBottomColor": "rgb(239, 179, 107)",
+            "symbolBackground": "rgb(239, 179, 107)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Number Combinations": {
+            "borderBottomColor": "rgb(169, 140, 232)",
+            "symbolBackground": "rgb(169, 140, 232)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Word Problems": {
+            "borderBottomColor": "rgb(240, 137, 138)",
+            "symbolBackground": "rgb(240, 137, 138)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Data Detective": {
+            "borderBottomColor": "rgb(112, 207, 151)",
+            "symbolBackground": "rgb(112, 207, 151)",
+            "symbolColor": "rgb(238, 243, 250)"
+          }
+        }
+      }
+    },
+    "desktop": {
+      "light": {
+        "subjectLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "subjectCount": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(74, 85, 104)"
+        },
+        "parentPageTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "600",
+          "lineHeight": "33.6px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "questTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "detailLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(74, 85, 104)"
+        },
+        "helpDisclosureTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "practiceCardTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "childBrand": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "38.4px",
+          "fontWeight": "600",
+          "lineHeight": "44.16px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "childQuestName": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "childQuestDescription": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(74, 85, 104)"
+        },
+        "evaluationAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(59, 91, 219)",
+          "borderColor": "rgb(59, 91, 219)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "createChildAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(59, 91, 219)",
+          "borderColor": "rgb(59, 91, 219)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backupAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(59, 91, 219)",
+          "borderColor": "rgb(59, 91, 219)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)",
+          "background": "rgb(255, 255, 255)",
+          "borderColor": "rgb(201, 213, 232)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "restoreAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)",
+          "background": "rgb(255, 255, 255)",
+          "borderColor": "rgb(201, 213, 232)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "achievementLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "800",
+          "lineHeight": "20.25px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "practiceTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "lineHeight": "26.4px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "practiceBody": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(255, 255, 255)"
+        },
+        "_neutral": {
+          "normal": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "23.2px"
+          },
+          "small": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "lineHeight": "20.3px"
+          },
+          "segments": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "700",
+            "lineHeight": "18.85px"
+          }
+        },
+        "_formCaption": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "_helpPrimitive": {
+          "tile": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "marginLeft": "0px",
+            "marginRight": "0px",
+            "paddingTop": "10px",
+            "paddingBottom": "10px",
+            "paddingLeft": "12px",
+            "paddingRight": "12px",
+            "borderRadius": "10px"
+          },
+          "title": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "800",
+            "lineHeight": "18.85px",
+            "letterSpacing": "0.455px",
+            "textTransform": "uppercase",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "outer": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          },
+          "list": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingInlineStart": "19.2px",
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          },
+          "footer": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20.3px",
+            "color": "rgb(74, 85, 104)",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "actualFooterGap": 6,
+          "gridGap": "8px",
+          "actualRowGap": 8,
+          "actualTitleBodyGap": 5,
+          "actualSiblingListGap": 3
+        },
+        "_helpSurfaces": {
+          "outer": [
+            255,
+            255,
+            255
+          ],
+          "tile": [
+            247,
+            249,
+            253
+          ]
+        },
+        "_helpMini": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(74, 85, 104)"
+        },
+        "_switchLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(27, 35, 51)"
+        },
+        "_questPaint": {
+          "Time & Numbers": {
+            "borderBottomColor": "rgb(128, 179, 238)",
+            "symbolBackground": "rgb(128, 179, 238)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Rounding Road": {
+            "borderBottomColor": "rgb(239, 179, 107)",
+            "symbolBackground": "rgb(239, 179, 107)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Number Combinations": {
+            "borderBottomColor": "rgb(169, 140, 232)",
+            "symbolBackground": "rgb(169, 140, 232)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Word Problems": {
+            "borderBottomColor": "rgb(240, 137, 138)",
+            "symbolBackground": "rgb(240, 137, 138)",
+            "symbolColor": "rgb(27, 35, 51)"
+          },
+          "Data Detective": {
+            "borderBottomColor": "rgb(112, 207, 151)",
+            "symbolBackground": "rgb(112, 207, 151)",
+            "symbolColor": "rgb(27, 35, 51)"
+          }
+        }
+      },
+      "dark": {
+        "subjectLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "subjectCount": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(174, 187, 208)"
+        },
+        "parentPageTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "28px",
+          "fontWeight": "600",
+          "lineHeight": "33.6px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "questTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "detailLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(174, 187, 208)"
+        },
+        "helpDisclosureTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "practiceCardTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "600",
+          "lineHeight": "24px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "childBrand": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "38.4px",
+          "fontWeight": "600",
+          "lineHeight": "44.16px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "childQuestName": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "childQuestDescription": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(174, 187, 208)"
+        },
+        "evaluationAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)",
+          "background": "rgb(157, 176, 255)",
+          "borderColor": "rgb(157, 176, 255)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "createChildAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)",
+          "background": "rgb(157, 176, 255)",
+          "borderColor": "rgb(157, 176, 255)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backupAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "800",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)",
+          "background": "rgb(157, 176, 255)",
+          "borderColor": "rgb(157, 176, 255)",
+          "borderWidth": "0px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "backAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)",
+          "background": "rgb(26, 35, 56)",
+          "borderColor": "rgb(82, 98, 122)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "restoreAction": {
+          "fontFamily": "Nunito, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "700",
+          "lineHeight": "23.2px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)",
+          "background": "rgb(26, 35, 56)",
+          "borderColor": "rgb(82, 98, 122)",
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "padding": "8px 14px",
+          "minHeight": "44px"
+        },
+        "achievementLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "800",
+          "lineHeight": "20.25px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "practiceTitle": {
+          "fontFamily": "Fredoka, sans-serif",
+          "fontSize": "22px",
+          "fontWeight": "700",
+          "lineHeight": "26.4px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)"
+        },
+        "practiceBody": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(15, 22, 38)"
+        },
+        "_neutral": {
+          "normal": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "16px",
+            "fontWeight": "700",
+            "lineHeight": "23.2px"
+          },
+          "small": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "lineHeight": "20.3px"
+          },
+          "segments": {
+            "fontFamily": "Nunito, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "700",
+            "lineHeight": "18.85px"
+          }
+        },
+        "_formCaption": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "700",
+          "lineHeight": "20.3px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "_helpPrimitive": {
+          "tile": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "marginLeft": "0px",
+            "marginRight": "0px",
+            "paddingTop": "10px",
+            "paddingBottom": "10px",
+            "paddingLeft": "12px",
+            "paddingRight": "12px",
+            "borderRadius": "10px"
+          },
+          "title": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "13px",
+            "fontWeight": "800",
+            "lineHeight": "18.85px",
+            "letterSpacing": "0.455px",
+            "textTransform": "uppercase",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "outer": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          },
+          "list": {
+            "marginTop": "0px",
+            "marginBottom": "0px",
+            "paddingInlineStart": "19.2px",
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "16px",
+            "lineHeight": "23.2px"
+          },
+          "footer": {
+            "fontFamily": "Nunito, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "20.3px",
+            "color": "rgb(174, 187, 208)",
+            "marginTop": "0px",
+            "marginBottom": "0px"
+          },
+          "actualFooterGap": 6,
+          "gridGap": "8px",
+          "actualRowGap": 8,
+          "actualTitleBodyGap": 5,
+          "actualSiblingListGap": 3
+        },
+        "_helpSurfaces": {
+          "outer": [
+            26,
+            35,
+            56
+          ],
+          "tile": [
+            39,
+            52,
+            78
+          ]
+        },
+        "_helpMini": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "uppercase",
+          "letterSpacing": "0.455px",
+          "color": "rgb(174, 187, 208)"
+        },
+        "_switchLabel": {
+          "fontFamily": "Nunito, system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "800",
+          "lineHeight": "18.85px",
+          "textTransform": "none",
+          "letterSpacing": "normal",
+          "color": "rgb(238, 243, 250)"
+        },
+        "_questPaint": {
+          "Time & Numbers": {
+            "borderBottomColor": "rgb(128, 179, 238)",
+            "symbolBackground": "rgb(128, 179, 238)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Rounding Road": {
+            "borderBottomColor": "rgb(239, 179, 107)",
+            "symbolBackground": "rgb(239, 179, 107)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Number Combinations": {
+            "borderBottomColor": "rgb(169, 140, 232)",
+            "symbolBackground": "rgb(169, 140, 232)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Word Problems": {
+            "borderBottomColor": "rgb(240, 137, 138)",
+            "symbolBackground": "rgb(240, 137, 138)",
+            "symbolColor": "rgb(238, 243, 250)"
+          },
+          "Data Detective": {
+            "borderBottomColor": "rgb(112, 207, 151)",
+            "symbolBackground": "rgb(112, 207, 151)",
+            "symbolColor": "rgb(238, 243, 250)"
+          }
+        }
+      }
+    }
+  },
+  "completedAt": "2026-12-03T11:41:33.556Z"
+}

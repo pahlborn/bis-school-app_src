@@ -1,0 +1,75 @@
+{
+  "commit": "ce48aa9ea733780ca25e0302fd93dcb668f0edc0",
+  "checkedAt": "2026-12-03T11:42:34.916Z",
+  "guardSHA256": "e744061ed7655ab1ada1a85d07ae40dc9e052914789ef43463306b3146026c2f",
+  "sourceSHA256": "d7a0c6aaff8b2ea72b3be8447903a34224a59ab69f8c6f84712bbd2bfd8c1fc9",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "checks": [
+    {
+      "name": "actual candidate accepted by its exact strict guard",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects product title",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects neighbor inline CSS",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects additional inline style anywhere in head",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects additional external stylesheet in head",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects canonical source link omitted",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects canonical source link redirected",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects calendar day style inside original protected range",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects document-height regression neighbor",
+      "status": "passed"
+    },
+    {
+      "name": "strict guard rejects appended canonical stylesheet bytes",
+      "status": "passed"
+    },
+    {
+      "name": "complete original question bank exact and independent mutation rejected by frozen hash",
+      "status": "passed"
+    },
+    {
+      "name": "complete original Advent CSS range exact",
+      "status": "passed",
+      "data": "73e09f334ddb4bb1bef09d0090b0db1e7dde36e54dbe5ffc624b63b4f666e899"
+    },
+    {
+      "name": "all original artwork/door mapping exact",
+      "status": "passed",
+      "data": {
+        "assets": 18,
+        "doors": 24
+      }
+    },
+    {
+      "name": "one-byte artwork counterexample rejected without a region exemption",
+      "status": "passed",
+      "data": "twemoji-snowman"
+    },
+    {
+      "name": "mutated artwork remains searchable by privacy guard",
+      "status": "passed"
+    }
+  ]
+}

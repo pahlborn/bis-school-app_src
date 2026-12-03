@@ -1,3 +1,9 @@
+# Final technical status · ready for Peter's acceptance
+
+Source **ce48aa9ea733780ca25e0302fd93dcb668f0edc0**, **0.164.0-beta n356**. [Independent Sentinel QA PASS](QA_REPORT.md) · [exact CI1384/1384](ci-summary.json) · [independent six-log SHA readback](independent-ci-log-hashes.json) · [actual final qualified visual PASS/geprüft,inOrdnung](../../claude/a6/report.md) · [all60pairedoriginals](gallery.md) · [16currenthelporiginals](details-gallery.md). No open required failure. Peter's merge decision and later release acceptance remain separate; no merge or deployment performed.
+
+[Independent package identity](independent-package-identity.json), [final primitive measurements/counterchecks](independent-final-component-results.json), [strict15Advent checks](independent-advent-audit.json). Every historical source/report/estimate remains version-scoped below/in earlier commits. Earlier pending-checkpoint wording below is historical; the final status is this header and the exact reports linked above.
+
 Final exact-source CI [1384/1384 passed, zero fail/skip/TODO/cancel](ci-summary.json), with [independent raw-log hashes](independent-ci-log-hashes.json). [Actual A6 final image report](../../claude/a6/report.md) is combined qualifiedSTATICPASS_WITH_LIMITS, “geprüft, in Ordnung”; all22assignedimages were actually read and host/handbackidentity verified. Independent finalQA report will be added after original-package identity readback; no merge/deployment/Peteracceptance. The pending statements below describe the earlier checkpoint and are preserved as history.
 
 # Current integration · 0.164.0-beta · ce48aa9

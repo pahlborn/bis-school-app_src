@@ -1,3 +1,9 @@
+# Final integration evidence · STEP1 · 0.164.0-beta
+
+Exact source **ce48aa9ea733780ca25e0302fd93dcb668f0edc0**. [Final status/QA/build/source proof](final/ce48aa9/README.md) · [all60truthfullycaptioned paired originals](final/ce48aa9/gallery.md) · [16currenthelporiginals](final/ce48aa9/details-gallery.md) · [real final visual report](claude/a6/report.md). Full exact CI1384/1384, independentQA PASS, actualqualifiedSTATICPASS_WITH_LIMITS/geprüft,inOrdnung. Merge requires Peter's specific Ja; no publication performed.
+
+The evidence-only branch is for review records, not an app build source. Historical checkpoints below remain preserved with their own source identities and are not current status.
+
 Current integration: [ce48aa9 source/build/slot/provenance](final/ce48aa9/README.md) · [60 primary paired originals with truthful origin captions](final/ce48aa9/gallery.md) · [16 new help originals](final/ce48aa9/details-gallery.md). Final exactCI/independentQA/narrowrealvisualreview remain pending. Historical checkpoints below are preserved.
 
 Current integration: [e7f2ff1 source/build/provenance](final/e7f2ff1/README.md) · [all60 paired originals with truthful origin captions](final/e7f2ff1/gallery.md) · [16 newp2 originals](final/e7f2ff1/details-gallery.md). Full finalCI/independentQA/realClaude review are pending; no acceptance is inferred. Historical evidence below remains unchanged.
