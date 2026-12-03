@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
-import {styledFixture,surfaces,inspectPresentation,failures,root} from './paket-s-teil3-schritt1-hilfen.mjs';
+import {styledFixture,surfaces,inspectPresentation,failures,root,completedWorksheet,decorativeOrdinals,presentationRoles} from './paket-s-teil3-schritt1-hilfen.mjs';
 const clean=m=>assert.deepEqual(failures(m),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});
 
 test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks',async t=>{
@@ -43,7 +43,11 @@ test('STEP1 all matching real surfaces: 390/1280, both modes, composite text con
  const f=await styledFixture(t),rows=[];let targets=0,texts=0,inline=0,minContrast=Infinity;
  await surfaces(f,async(n,name,p)=>{for(const width of[390,1280])for(const mode of['light','dark']){
   await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);
-  const m=await inspectPresentation(p),bad=failures(m);rows.push({page:n,state:name,width,mode,bad});
+  const m=await inspectPresentation(p),bad=failures(m),roles=await presentationRoles(n,name,p);rows.push({page:n,state:name,width,mode,bad,roles});assert.deepEqual(roles.filter(x=>!x.valid),[],name+' canonical roles');assert.deepEqual((await decorativeOrdinals(p)).filter(x=>!x.valid),[],name+' exact decorative ordinals');
+  if(width===390&&mode==='light'&&name==='subject'){const fault=await p.addStyleTag({content:'#aboutBody h1{font-size:20px!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>!x.valid),'countercheck catches a page title retaining the h2 size');await fault.evaluate(e=>e.remove());}
+  if(width===390&&mode==='light'&&name==='help-expanded'){const ordinal=p.locator('[data-bq-ordinal]').first(),old=await ordinal.textContent();await ordinal.evaluate(e=>e.textContent='99');assert.ok((await decorativeOrdinals(p)).some(x=>!x.valid),'countercheck rejects arbitrary numeric content in an ordinal slot');await ordinal.evaluate((e,v)=>e.textContent=v,old);}
+  if(width===390&&mode==='light'&&name==='child-coming-up'){const fault=await p.addStyleTag({content:'.bq-child-quest--time .bq-child-quest__symbol{background:var(--bq-quest-data)!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>!x.valid),'countercheck catches the wrong quest tint in actual symbol paint');await fault.evaluate(e=>e.remove());}
+
   assert.deepEqual(bad,{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},name+' '+width+' '+mode);
   targets+=m.targets.length;texts+=m.text.length;inline+=m.inline.length;minContrast=Math.min(minContrast,...m.text.map(x=>x.ratio));
   const compact=await p.locator('details.bq-card-disclosure:not([open])').evaluateAll(xs=>xs.map(e=>({card:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height,border:parseFloat(getComputedStyle(e).borderTopWidth)+parseFloat(getComputedStyle(e).borderBottomWidth)})));
@@ -57,7 +61,16 @@ test('STEP1 all matching real surfaces: 390/1280, both modes, composite text con
 test('STEP1 visited text and form labels exactly match the prechange real app; baseline paint fails the canonical requirement',async t=>{
  const source=execFileSync('git',['show','72b2eb46b467f696767042b2b73acb035662e153:index.html'],{cwd:root,encoding:'utf8',maxBuffer:12*1024*1024});
  const before=await styledFixture(t,{source}),after=await styledFixture(t),a=[],b=[];
- const collect=rows=>async(n,name,p)=>{rows.push({n,name,text:await p.evaluate(()=>{const a=[],w=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(!n.textContent.trim()||!e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})||e.closest('script,style,option,.sr,.sr-only'))continue;const r=document.createRange();r.selectNodeContents(n);if([...r.getClientRects()].some(r=>r.width&&r.height))a.push(n.textContent.trim());}return a;}),fields:await p.locator('#app input,#app select,#app textarea').evaluateAll(xs=>xs.filter(e=>e.checkVisibility()).map(e=>({id:e.id,name:e.name,type:e.type,placeholder:e.getAttribute('placeholder'),labels:[...e.labels||[]].map(l=>l.textContent)})))});};
+ const collect=rows=>async(n,name,p)=>{assert.deepEqual((await decorativeOrdinals(p)).filter(x=>!x.valid),[]);rows.push({n,name,text:await p.evaluate(()=>{const a=[],steps=new Set(),w=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(!n.textContent.trim()||!e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})||e.closest('script,style,option,.sr,.sr-only,[data-bq-ordinal]'))continue;const r=document.createRange();r.selectNodeContents(n);if([...r.getClientRects()].some(r=>r.width&&r.height)){const step=e.closest('ol.steps.bq-step-list.bq-step-cards > li.bq-step-card');if(step){if(!steps.has(step)){const copy=step.cloneNode(true);copy.querySelectorAll('[data-bq-ordinal]').forEach(e=>e.remove());a.push(copy.textContent.trim());steps.add(step);}}else a.push(n.textContent.trim());}}return a;}),fields:await p.locator('#app input,#app select,#app textarea').evaluateAll(xs=>xs.filter(e=>e.checkVisibility()).map(e=>({id:e.id,name:e.name,type:e.type,placeholder:e.getAttribute('placeholder'),labels:[...e.labels||[]].map(l=>l.textContent)})))});};
  await surfaces(before,collect(a));await surfaces(after,collect(b));assert.deepEqual(b,a,'presentation changes retain actual visited product text/form labels and existing steps');
  await before.page.emulateMedia({colorScheme:'light'});assert.notEqual(await before.page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(238, 242, 251)','prechange real product fails the canonical Peter paint check');
+});
+
+
+test('STEP1 actual completed worksheet: canonical success/warning paint, both modes, retained six results and color countercheck',async t=>{
+ const f=await completedWorksheet(t),p=f.page;assert.equal(await p.locator('.sheetrow').count(),6);assert.ok(await p.locator('.sres.ok').count());assert.equal(await p.locator('.sres.help').count(),1);
+ const content=await p.locator('.psheet').innerText();
+ const paint=()=>p.locator('.sres.ok,.sres.help').evaluateAll(xs=>xs.map(e=>{const s=getComputedStyle(e),probe=document.createElement('span');probe.style.color=e.classList.contains('ok')?'var(--bq-success)':'var(--bq-warning)';document.body.append(probe);const expected=getComputedStyle(probe).color;probe.remove();return{color:s.color,expected,valid:s.color===expected};}));
+ for(const width of[390,1280])for(const mode of['light','dark']){await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);assert.deepEqual((await paint()).filter(x=>!x.valid),[]);clean(await inspectPresentation(p));assert.equal(await p.locator('.psheet').innerText(),content);}
+ const fault=await p.addStyleTag({content:'.sheetrow .sres.help{color:#8A4B00!important}'});assert.ok((await paint()).some(x=>!x.valid));assert.ok((await inspectPresentation(p)).text.some(x=>x.id.includes('sres')&&!x.valid));await fault.evaluate(e=>e.remove());clean(await inspectPresentation(p));assert.deepEqual(f.errors,[]);
 });

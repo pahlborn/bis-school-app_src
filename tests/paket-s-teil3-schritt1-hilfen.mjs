@@ -1,6 +1,6 @@
 // Real app assembly + isolated synthetic account transport. No provider requests.
 import {modern} from './paket3-schritt2-hilfen.mjs';
-import {elternSeite} from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,klick,frageBeantworten,zustand,elternOeffnen,elternSeite} from './app-hilfen.mjs';
 import {appZusammensetzen} from '../werkzeug/bauen.mjs';
 import {moduleEinsetzen} from '../werkzeug/module.mjs';
 import {versionErmitteln} from '../werkzeug/version.mjs';
@@ -63,3 +63,31 @@ export async function surfaces(f,visit){
  await k.locator('[data-school-topic="times"]').click();await k.waitForSelector('dialog[open]');await visit(15,'child-confirmation',k);
  await k.locator('dialog[open] button').click();await visit(15,'child-requested',k);
 }
+
+// Actual six-question worksheet, completed through the existing child controls,
+// with one assisted answer; the parent opens its retained result detail.
+export async function completedWorksheet(t,contextOptions={}){
+ const server=await appServer({anpassen:h=>String(appZusammensetzen(h,versionErmitteln(root),null,null))});t.after(()=>server.close());
+ const browser=await browserStarten();t.after(()=>browser.close());const f=await appOeffnen(browser,server.url,contextOptions),p=f.page;
+ await klick(p,'#sheetBtn');await p.locator('#sheetClose').click();await p.locator('#mySheets [data-mysheet]').click();
+ for(let i=0;i<6;i++){const st=await zustand(p);if(i===1)await klick(p,'#helpBtn');await frageBeantworten(p,st.round[st.idx]);await klick(p,'#nextBtn');}
+ await p.locator('#homeBtn').click();await elternOeffnen(p);await elternSeite(p,'sheets');await expand(p,'.psheet');
+ return {...f,errors:f.fehler};
+}
+// Numeric content is never generally ignored. Only the exact added native-list
+// marker at the beginning of each canonical ordered step is decorative.
+export async function decorativeOrdinals(page){return page.locator('[data-bq-ordinal]').evaluateAll(xs=>xs.map(e=>{const li=e.closest('li'),ol=li?.parentElement,index=ol?[...ol.children].indexOf(li)+1:0;return{value:e.textContent,valid:e.tagName==='SPAN'&&e.getAttribute('aria-hidden')==='true'&&ol?.matches('ol.bq-step-list')&&e===li.querySelector('[data-bq-ordinal]')&&(e.parentElement===li&&e===li.firstElementChild&&e.classList.contains('bq-step-number')&&e.textContent===String(index)||e.parentElement===li.firstElementChild&&e.parentElement.tagName==='STRONG'&&e===e.parentElement.firstChild&&li.classList.contains('bq-step-card')&&e.textContent===index+' · ')}}));}
+export async function presentationRoles(n,name,page){return page.evaluate(({n,name})=>{
+ const visible=e=>e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true});const rows=[];
+ const check=(role,e,expected)=>{const s=getComputedStyle(e),ok=Object.entries(expected).every(([k,v])=>s[k]===v);rows.push({role,text:e.textContent.trim().slice(0,55),actual:Object.fromEntries(Object.keys(expected).map(k=>[k,s[k]])),expected,valid:ok});};
+ const tokens=getComputedStyle(document.documentElement),token=k=>tokens.getPropertyValue(k).trim();
+ if(![1,12,13,15].includes(n)){const title=[...document.querySelectorAll('#aboutBody h1')].find(visible);rows.push({role:'page-title-exists',valid:!!title});if(title)check('page-title',title,{fontSize:token('--bq-h1-size'),fontFamily:token('--bq-heading')});}
+ for(const e of document.querySelectorAll('#aboutBody h2,.psection-title'))if(visible(e))check('matched-card-heading',e,{fontSize:token('--bq-h2-size'),fontFamily:token('--bq-heading')});
+ for(const e of document.querySelectorAll('.passessment > b,.pstatus-row > b'))if(visible(e)){check('mini-label',e,{textTransform:'uppercase',color:token('--bq-muted').startsWith('#')?(()=>{const a=document.createElement('span');a.style.color=token('--bq-muted');document.body.append(a);const c=getComputedStyle(a).color;a.remove();return c;})():token('--bq-muted')});rows.push({role:'mini-label-class',valid:e.classList.contains('bq-mini-title')});}
+ for(const e of document.querySelectorAll('[data-evaluation-new],[data-eval-action="open"],#kKindAnlegen,[data-backup]'))if(visible(e))rows.push({role:'primary-normal-action',valid:e.classList.contains('bq-button--primary')&&!e.classList.contains('bq-button--small')});
+ for(const e of document.querySelectorAll('#pBack,#pSetBack,#pHelpBack,#pPracticeBack,#kBack,button[data-settings-back],button[data-practice-go]'))if(visible(e)){rows.push({role:'normal-intrinsic-back',valid:e.classList.contains('bq-back')&&!e.classList.contains('bq-button--small')&&e.getBoundingClientRect().width<e.parentElement.getBoundingClientRect().width});}
+ for(const e of document.querySelectorAll('[data-focused-setting]'))if(visible(e)){const card=e.parentElement,probe=document.createElement('section');probe.className='bq-card';card.parentElement.append(probe);const s=getComputedStyle(probe),expected={borderRadius:s.borderRadius,paddingTop:s.paddingTop};probe.remove();check('focused-form-card',card,expected);rows.push({role:'focused-form-flush',valid:card.classList.contains('bq-card')&&e.classList.contains('bq-disclosure--flush')});}
+ if(n===13){const e=document.querySelector('#home h1 > .bq-child-brand-title');rows.push({role:'semantic-child-brand',valid:!!e});if(e)check('child-brand',e,{fontSize:innerWidth<=380?'25.6px':'38.4px'});}
+ if(n===15)for(const [id,variant]of Object.entries({numbers:'time',round:'round',combos:'combination',wordprob:'word',detective:'data'})){const e=document.querySelector('[data-item="'+id+'"]');if(!e){rows.push({role:'quest-present-'+variant,valid:false});continue;}const symbol=e.querySelector('.bq-child-quest__symbol');rows.push({role:'quest-'+variant,valid:e.classList.contains('bq-child-quest--'+variant)&&!!e.querySelector('.bq-child-quest__content > strong.name')&&!!e.querySelector('.bq-child-quest__content > p.bq-muted')});check('quest-symbol-'+variant,symbol,{backgroundColor:(()=>{const a=document.createElement('span');a.style.color=token('--bq-quest-'+variant);document.body.append(a);const c=getComputedStyle(a).color;a.remove();return c;})()});}
+ return rows;
+ },{n,name});}

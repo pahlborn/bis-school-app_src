@@ -1,18 +1,18 @@
 // Opt-in original product screenshots; synthetic isolated account transport only.
-import {styledFixture,surfaces,inspectPresentation,failures,root} from './paket-s-teil3-schritt1-hilfen.mjs';
+import {styledFixture,surfaces,inspectPresentation,failures,root,completedWorksheet,presentationRoles,decorativeOrdinals} from './paket-s-teil3-schritt1-hilfen.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {execFileSync} from 'node:child_process';import path from 'node:path';import assert from 'node:assert/strict';
 const out=process.env.BQ_S1_EVIDENCE||path.join(root,'docs/qa/paket-s-teil3-schritt1'),images=path.join(out,'images');await mkdir(images,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex'),cleanup=[],t={after:f=>cleanup.push(f),diagnostic:console.log};
 const primary={1:'overview',2:'subject-expanded',3:'help-expanded',4:'practice',5:'evaluations-populated',6:'settings',7:'family',8:'profile-school',9:'evaluation-confirmation',10:'grants',11:'backup-preview',12:'child-badges',13:'child-home',14:'practice-manual',15:'child-coming-up'};
-const focused={2:['.pquest[open]'],3:['#pMessages'],4:['.pfmode'],12:['#badges'],14:['#pAllUnlocks']};
-const extra=new Set(['family-name','family-username','evaluation-source','evaluation-form','child-confirmation','child-requested']);
+const focused={2:['.pquest[open]'],3:['#pMessages'],4:['.pfmode'],5:['.psrow'],12:['#badges'],14:['#pAllUnlocks']};
+const extra=new Set(['family-name','family-username','evaluation-source','evaluation-form','child-confirmation','child-requested','worksheet-completed']);
 const manifest={synthetic:true,physicalDevice:false,environment:'Desktop Chromium 141:390px mobile/touch emulation and1280px native desktop hover; original CSS pixels, no screenshot scaling/editing/stitching',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceIndexSHA256:hash(await readFile(root+'index.html')),canonicalCSSSHA256:hash(await readFile(root+'styleguide/bausteine.css')),captureHarnessSHA256:hash(await readFile(new URL(import.meta.url))),createdAt:new Date().toISOString(),captures:[],checks:[]};
 try{
  for(const width of[390,1280]){
   const mobile=width===390,f=await styledFixture(t,{contextOptions:{viewport:{width,height:900},hasTouch:mobile,isMobile:mobile}});manifest.browser=f.page.context().browser().version();
-  await surfaces(f,async(n,state,p,other={})=>{for(const mode of['light','dark']){
+  const visit=async(n,state,p,other={})=>{for(const mode of['light','dark']){
    await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);
-   const checks=failures(await inspectPresentation(p));assert.deepEqual(checks,{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},state+' '+mode+' '+width);manifest.checks.push({page:n,state,width,mode,checks,...other});
+   const checks=failures(await inspectPresentation(p));const roles=state==='worksheet-completed'?[]:await presentationRoles(n,state,p);assert.deepEqual(roles.filter(x=>!x.valid),[]);assert.deepEqual((await decorativeOrdinals(p)).filter(x=>!x.valid),[]);assert.deepEqual(checks,{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},state+' '+mode+' '+width);manifest.checks.push({page:n,state,width,mode,checks,roles,...other});
    if(primary[n]!==state&&!extra.has(state))continue;
    const cdp=await p.context().newCDPSession(p);
    async function capture(kind,selector,y=0){
@@ -32,9 +32,10 @@ try{
     const extent=await p.evaluate(()=>({maxScroll:Math.max(0,document.documentElement.scrollHeight-innerHeight),sticky:Math.ceil(Math.max(0,...[...document.querySelectorAll('.phdr,.pseval-child')].filter(e=>getComputedStyle(e).position==='sticky'&&e.checkVisibility()).map(e=>e.getBoundingClientRect().height)))}));
     const step=Math.max(200,900-extent.sticky-60);let i=0;for(let y=step;y<extent.maxScroll;y+=step)await capture('scroll-'+String(++i).padStart(2,'0'),null,y);if(extent.maxScroll>0)await capture('bottom',null,extent.maxScroll);
     for(const selector of focused[n]||[])if(await p.locator(selector).count())await capture('viewport',selector);
-   }else await capture('viewport',state==='child-confirmation'?'dialog[open]':null);
+   }else if(state==='worksheet-completed'){await capture('viewport','.psheet');await capture('status-help','.sres.help');await capture('status-end','.sheetrow:last-child');}else await capture('viewport',state==='child-confirmation'?'dialog[open]':null);
    await cdp.detach();
-  }});
+  }};
+  await surfaces(f,visit);const worksheet=await completedWorksheet(t,{viewport:{width,height:900},hasTouch:mobile,isMobile:mobile});await worksheet.page.setViewportSize({width,height:900});await visit(4,'worksheet-completed',worksheet.page);assert.deepEqual(worksheet.errors,[]);
   assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
  }
  await writeFile(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2));

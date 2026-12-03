@@ -186,7 +186,7 @@ test('upgrade recovers an assessment rejected by the exact legacy app without re
   await form.getByRole('button', { name: 'Vorschau anzeigen' }).click();
   assert.deepEqual(await evaluationEvents(P.page), []);
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
-  await P.page.getByRole('row').filter({ hasText: TITLE }).waitFor();
+  await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const written = await evaluationEvents(P.page);
   assert.equal(written.length, 1);
   const { id, payload: { revision }, device: writer } = written[0];

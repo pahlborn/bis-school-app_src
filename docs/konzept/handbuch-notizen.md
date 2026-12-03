@@ -150,4 +150,5 @@ Paket 3, Schritt 2 und die Nussknacker-Erweiterung sind gemeinsam auf **https://
 ## Gestaltung · Paket S, Teil 3, Schritt 1 (Kandidat 0.164.0-beta)
 
 - Eltern- und Kinderbereich verwenden die gemeinsamen Styleguide-Bausteine mit „Auswahl Peter (02.12.)“. Hell/Dunkel folgt weiterhin dem Gerät; Fließtextlinks behalten den normalen Zeilenabstand. Eigenständige Bedienelemente haben mindestens 44 × 44 CSS-Pixel Tippfläche.
+- Vorhandene Seitentitel, Karten, Schrittfolgen, Evaluationskarten und abgeschlossene Übungsblatt-Ergebnisse nutzen die passenden Bausteine. Die Evaluationskarten behalten alle bisherigen Felder, Filter, Reihenfolgen und Aktionen. Für native Checkboxen und die bisherige Kinder-Fächerübersicht fehlt eine entsprechende zusammengesetzte Vorlage; echte Eingaben und Bedienwege bleiben erhalten.
 - Dieser Schritt ändert Gestaltung und zugängliche Zustandsdarstellung, keine Lernregeln, Texte oder Bedienwege. Kopfzeile, Flaggen, Hilfeaufbau, zweistufiges Kind-Anlegen und der bisherige Ort von „Über Big Quest“ bleiben bis Schritt 2 bestehen. Schritt 2 beginnt erst nach Merge von Schritt 1; Abnahme und Veröffentlichung sind offen.
