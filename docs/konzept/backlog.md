@@ -278,6 +278,10 @@ Offene Fragen zu Aufbau und Inhalt, vor dem Auftrag für Paket S, Teil 3, zu ent
 - **Kopf auf Unterseiten:** Familie, Profil und Schule, Sicherung & Daten (und weitere) haben keinen Kopf. Festlegen, auf welchen Seiten Titel/Motto und Kopfzeile erscheinen.
 - **Sprachwahl unter Windows:** Windows zeigt keine Flaggen-Emojis, sondern Buchstaben („DE“, „US“). Sprachwahl so gestalten, dass sie auf allen Geräten verständlich ist.
 
+Entschieden (Peter 03.12.):
+
+- **Kopf auf Unterseiten:** Die Kopfzeile erscheint auf jeder Seite des Elternbereichs. Der große Titel „Big Quest“ mit Motto steht nur auf der Übersicht.
+
 Für V2:
 
 - **Wechsel der Jahrgangsstufe:** Ändert das Kind seine Jahrgangsstufe, bleiben die Aufgaben der alten Stufe. Konzept für den Wechsel (Fortschritt, offene Quests, Learning goals, Hinweis an Eltern).
