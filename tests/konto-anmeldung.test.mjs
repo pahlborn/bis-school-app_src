@@ -196,6 +196,15 @@ test('1 Erwachsener: Startlink -> eigenes Passwort -> Wiederherstellungscode (Pa
   assert.equal(nutzer.getAttribute('name'), 'username');
   assert.equal(feld.type, 'password'); assert.equal(feld.getAttribute('name'), 'password'); assert.equal(feld.value, rc);
   A.klick('#recFile');
+  await A.wartenAuf('[data-parent-exit-continue]');
+  assert.equal(A.geteilt.length,0,'no sharing before the real new confirmation');
+  A.klick('[data-parent-exit-cancel]');
+  assert.equal(A.da('[data-parent-exit-continue]'),false,'Cancel removes the question and restores the original file trigger');
+  assert.equal(A.geteilt.length,0,'Cancel leaves the recovery file unshared');
+  A.klick('#recFile');
+  await A.wartenAuf('[data-parent-exit-continue]');
+  assert.equal(A.geteilt.length,0);
+  A.klick('[data-parent-exit-continue]');
   await A.warten(() => A.geteilt.length === 1, 'Teilen-Menue');
   const datei = A.geteilt[0].files[0];
   assert.equal(datei.name, 'Big-Quest-Wiederherstellungscode-peter.a.txt');

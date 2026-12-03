@@ -6,7 +6,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, appOeffnen, elternOeffnen } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,elternOeffnen,elternMenueAktion} from './app-hilfen.mjs';
 
 let browser, server;
 before(async () => { server = await appServer(); browser = await browserStarten(); });
@@ -50,7 +50,7 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   assert.equal(de.find((q) => q.k === 'round').ziel, 'Auf Zehner, Hunderter und Tausender runden und erklären, woher man es weiß.');
   const alt = ['Erst mit Begründung erfüllt', 'eine Regel wird aufgesagt', 'Zahlen im Text ungenau gelesen', '400 + 90 + 13', 'A hat 278', '+22 → 300', 'Markieren Sie 100 und 200'];
   for (const s of alt) assert.ok(!de.some((q) => q.alles.includes(s)), 'old long text gone: ' + s);
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const en = await teile(page, 'maths');
   for (const q of en) regeln(q, 'Better not:');
   assert.equal(en.find((q) => q.k === 'wordprob').ideen.length, 1);
@@ -70,7 +70,7 @@ test('E2b English: shortened "How to help" in the parts of 5.11, German and Engl
   assert.equal(O.ideen.length, 1, 'opinion writing: the idea repeating "ask instead of explaining" is gone');
   assert.ok(!O.ideen.join(' ').includes('Hast du ein Beispiel'));
   for (const s of ['in logischer Reihenfolge', 'Eigennamen klein', 'Vorsilbe benannt, aber nicht gesagt, was sie bewirkt']) assert.ok(!de.some((q) => q.alles.includes(s)), 'old text gone: ' + s);
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const en = await teile(page, 'english');
   for (const q of en) regeln(q, 'Better not:');
   assert.equal(en.find((q) => q.k === 'opinion').ideen.length, 1);
@@ -86,12 +86,12 @@ async function fachPruefen(page, fach, quests, extra = () => {}) {
   assert.deepEqual(de.map((q) => q.k).sort(), quests.slice().sort());
   for (const q of de) regeln(q, 'Besser nicht:');
   extra(de);
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const en = await teile(page, fach);
   for (const q of en) regeln(q, 'Better not:');
   assert.ok(!en.some((q) => /[äöüß]|„/.test(q.alles.replace(/Als Erstes|Als Nächstes|Danach|Zum Schluss|Zuerst faltet man|Danach schneidet man|Dann schneidet man das Papier|aus\.“|“du”|“man”/g, ''))), 'English only');
   assert.ok(!en.some((q) => /practis(ed|ing)|colour/.test(q.alles)), 'American English');
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
 }
 
 test('E2c German: "Anleitung schreiben" shortened; the goal no longer repeats "how school shows it"', async () => {

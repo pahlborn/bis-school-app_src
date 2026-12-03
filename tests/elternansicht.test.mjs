@@ -1,10 +1,10 @@
-import {focusOeffnen,focusModus,focusQuest} from './app-hilfen.mjs';
+import {focusOeffnen,focusModus,focusQuest,elternMenueAktion,appServer,browserStarten,appOeffnen,elternOeffnen} from './app-hilfen.mjs';
 // Grown-ups view v2 (Peter, 31.10.): same structure as the child's page plus a careful summary in words.
 //   node --test tests/elternansicht.test.mjs
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, appOeffnen, elternOeffnen } from './app-hilfen.mjs';
+
 
 let browser, server;
 before(async () => { server = await appServer(); browser = await browserStarten(); });
@@ -117,7 +117,7 @@ test('focus: "Automatic" (class topics + where support helps) or "Manual", each 
   assert.equal(await page.locator('[data-focus-quest=\"detective\"]').evaluate(c=>String(c.checked)), 'true');
   // inside a subject no other chapters (Peter 01.11.)
   assert.equal(await page.locator('#aboutBody .psecs').count(), 0);
-  await page.locator('#pPracticeBack').click();
+  await elternMenueAktion(page,'#pPracticeBack');
   assert.equal(await page.locator('#aboutBody .psecs').count(), 1);
   await ctx.close();
 });
@@ -126,12 +126,12 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   const { ctx, page } = await appOeffnen(browser, server.url);
   await mitDaten(page, SERIEN);
   await elternOeffnen(page);
-  await page.locator('[data-plang="en"]').click();
+  await elternMenueAktion(page,'[data-plang="en"]');
   const s = await page.textContent('#aboutBody');
   assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Going well/); assert.match(s, /not a school assessment/);
   await page.locator('[data-psubj="science"]').click();
   assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Practice status details/s);
-  await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#parentClose');
+  await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('#aboutBody'), /Grown-ups area/);
   await ctx.close();
 });

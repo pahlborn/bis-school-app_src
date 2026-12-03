@@ -8,7 +8,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten,elternSeite } from './app-hilfen.mjs';
+import {appServer,browserStarten,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import { githubNachbau } from './module/github-nachbau.mjs';
 import { githubSpeicher } from '../src/module/github.mjs';
 import { startcodeAusstellen, ersteAnmeldung } from '../src/module/konto.mjs';
@@ -54,7 +54,7 @@ async function erwachsenenLogin(page, name, passwort) {
   await page.locator('#loginUser').fill(name);
   await page.locator('#loginPw').fill(passwort);
   await page.locator('#loginGo').click();
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const attr = (page, sel) => page.locator(sel).evaluate((e) => ({ autocomplete: e.getAttribute('autocomplete'), name: e.getAttribute('name'), type: e.type }));
 async function togglePruefen(page, id, wert, autocomplete) {
@@ -84,15 +84,14 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   await registrieren(P.page);
   await P.page.waitForSelector('#recGo', { timeout: 30000 }); await P.page.locator('#recGo').click();
   await P.page.locator('#welcomeGo').click();
-  await P.page.waitForSelector('#parentClose');
+  await P.page.waitForSelector('#pMenu');
 
   // ⚙ -> Abschnitt "Familie" aufklappen -> Kind anlegen
-  await P.page.locator('#pSettings').click();
+  await elternMenueAktion(P.page,'#pSettings');
   await P.page.locator('details.psec[data-psec="family"] > summary').click();
   await P.page.locator('[data-focus-setting="family"]').click();
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill('Kathie');
-  await P.page.locator('#kKindWeiter').click();
   await P.page.waitForSelector('#kKindLogin');
   assert.equal(await P.page.locator('#kKindLogin').inputValue(), 'kathie');
   await P.page.locator('#kKindGo').click();
@@ -173,9 +172,9 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
 
   // eigenes Geraet: nach dem Neuladen direkt wieder im Erwachsenenbereich
   await P.page.reload();
-  await P.page.waitForSelector('#parentClose');
+  await P.page.waitForSelector('#pMenu');
   // Abmelden: danach zur Anmeldung
-  await P.page.locator('#parentClose').click();
+  await elternMenueAktion(P.page,'#parentClose');
   await P.page.waitForSelector('#login:not([hidden])');
   assert.deepEqual(P.fehler, []); assert.deepEqual(K.fehler, []);
   await P.ctx.close(); await K.ctx.close();
@@ -205,8 +204,8 @@ test('Browser: Admin laedt einen Elternteil ein, zeigt Link/QR, speichert die Ei
   assert.match(link, /#zugang=.*&start=mira\.sonnental\//);
   assert.ok(link.includes('/' + code), 'Link traegt den Startcode');
   assert.equal(d, /<path fill="#000" d="([^"]*)"/.exec(qrSvg(link, { ecc: 'M', rand: 4 }))[1], 'QR-Code traegt genau den sichtbaren Link');
-  A.page.once('dialog',d=>d.accept());
-  const [download] = await Promise.all([A.page.waitForEvent('download'), A.page.locator('#kQrMail').click()]);
+  await A.page.locator('#kQrMail').click();assert.equal(await A.page.locator('.bq-exit-question h3').textContent(),'Einladung sichern');
+  const [download] = await Promise.all([A.page.waitForEvent('download'), A.page.locator('[data-parent-exit-continue]').click()]);
   assert.equal(download.suggestedFilename(), 'Big-Quest-invitation-mira.sonnental.html');
   await A.page.locator('#kQrFertig').click();
   if (!(await admin.evaluate((e) => e.open))) await admin.locator('summary').click();
@@ -221,7 +220,7 @@ test('Browser: Admin laedt einen Elternteil ein, zeigt Link/QR, speichert die Ei
   await P.page.waitForSelector('#recGo', { timeout: 30000 });
   await P.page.locator('#recGo').click();
   await P.page.locator('#welcomeGo').click();
-  await P.page.waitForSelector('#parentClose');
+  await P.page.waitForSelector('#pMenu');
   assert.equal(await P.page.locator('details.psec[data-psec="administration"]').count(), 0, 'nicht als Admin angemeldet -> keine Funktion');
 
   if (!(await admin.evaluate((e) => e.open))) await admin.locator('summary').click();

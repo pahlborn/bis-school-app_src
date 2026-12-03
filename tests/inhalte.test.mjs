@@ -4,7 +4,7 @@ import assert from'node:assert/strict';
 import{createHash}from'node:crypto';
 import{readFile}from'node:fs/promises';
 import{konto,kontenServer,oeffnen,anmelden,passwortSetzen}from'./konten-hilfen.mjs';
-import{appServer,appOeffnen,elternOeffnen,browserStarten,zustand,frageBeantworten,klick}from'./app-hilfen.mjs';
+import {appServer,appOeffnen,elternOeffnen,browserStarten,zustand,frageBeantworten,klick,elternMenueAktion} from './app-hilfen.mjs';
 import{mkdir}from'node:fs/promises';
 import path from'node:path';
 const code={mia:'ABCD-EFGH',papa:'PAPA-2345',frau:'FRAU-2345',chef:'CHEF-2345'},password={mia:'Tiger-Lamp-River-4271',papa:'Moon-Glass-Paper-8812',frau:'Teacher-Only-Ready-123',chef:'Admin-Only-Ready-123'};
@@ -22,7 +22,7 @@ async function setup(bauart,lang='en',viewport={width:768,height:1024}){
  return{...a,server,id,pre};
 }
 const learning=page=>page.evaluate(()=>Object.fromEntries(['total','ev','attempts','tried','badges'].map(k=>[k,window.__contentTest.read(k,null)])));
-async function parent(page,user='papa'){await page.locator('#adultBtn').tap();await anmelden(page,'adult',user,code[user]);await passwortSetzen(page,password[user]);await page.waitForSelector('#parentClose');}
+async function parent(page,user='papa'){await page.locator('#adultBtn').tap();await anmelden(page,'adult',user,code[user]);await passwortSetzen(page,password[user]);await page.waitForSelector('#pMenu');}
 for(const bauart of['live','test'])test(`${bauart}: daily word has no learning credit; real round story/joke feedback survives reload and parent read`,async()=>{
  const{ctx,page,fehler}=await setup(bauart);try{
   const before=await learning(page),word=await page.evaluate(()=>window.__contentTest.word());
@@ -43,7 +43,7 @@ for(const bauart of['live','test'])test(`${bauart}: daily word has no learning c
   await page.locator('[data-open-word]').tap();assert.equal(await page.locator('#dailyWord h3').textContent(),word.word);assert.equal(await page.locator('#dailyWord [data-content-vote="up"]').getAttribute('aria-pressed'),'true');
   await parent(page);assert.equal(await page.locator('#pContentFeedback').count(),1);assert.ok((await page.locator('#pContentFeedback').innerText()).includes('👍'));assert.ok((await page.locator('#pContentFeedback').innerText()).includes('Pisolala'));
   assert.equal(await page.locator('#pDailyExplain [data-content-vote]').count(),0);assert.ok((await page.locator('#pDailyExplain').innerText()).includes((await page.evaluate(()=>window.__contentTest.explain())).question));
-  const saved=await page.evaluate(()=>window.__contentTest.read('contentFeedback',{}));await page.reload();await page.waitForSelector('#parentClose');assert.deepEqual(await page.evaluate(()=>window.__contentTest.read('contentFeedback',{})),saved);assert.equal(await page.locator('[data-content-vote]:visible').count(),0);
+  const saved=await page.evaluate(()=>window.__contentTest.read('contentFeedback',{}));await page.reload();await page.waitForSelector('#pMenu');assert.deepEqual(await page.evaluate(()=>window.__contentTest.read('contentFeedback',{})),saved);assert.equal(await page.locator('[data-content-vote]:visible').count(),0);
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
@@ -52,7 +52,7 @@ test('live: real file backup/restore and undo keep permanent joke rejection; eve
   // Actual child UI creates the ban before entering the existing parent restore route.
   await page.evaluate(()=>window.__contentTest.start('numbers'));for(let i=0;i<8;i++){const s=await zustand(page);await frageBeantworten(page,s.round[s.idx]);await klick(page,'#nextBtn');}
   await page.locator('[data-treat="joke"]').tap();const rejected=await page.locator('#treatBody [data-content-vote]').first().getAttribute('data-content-item');await page.locator('#treatBody [data-content-vote="down"]').tap();
-  await page.locator('#homeBtn').tap();await parent(page);await page.locator('#pSettings').tap();await page.locator('details[data-psec="backup"] > summary').tap();await page.locator('[data-focus-setting="backup"]').first().tap();
+  await page.locator('#homeBtn').tap();await parent(page);await elternMenueAktion(page,'#pSettings',{touch:true});await page.locator('details[data-psec="backup"] > summary').tap();await page.locator('[data-focus-setting="backup"]').first().tap();
   const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-backup]').click()]);const backup=JSON.parse(await readFile(await download.path(),'utf8'));assert.ok(JSON.parse(backup.data.jokeRejected).includes(rejected));assert.ok(JSON.parse(backup.data.contentFeedback)['joke:'+rejected]);
   const data={total:'0'},audio=[],body={format:'bq-sicherung-1',child:id,user:'mia',createdAt:'2026-11-20T08:00:00Z',data,audio};body.sha256=createHash('sha256').update(JSON.stringify({data,audio})).digest('hex');
   await page.locator('#pRestoreFile').setInputFiles({name:'synthetic-older-backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});await page.waitForSelector('#pRestoreGo');await page.locator('#pRestoreGo').tap();await page.waitForSelector('#pRestoreGo',{state:'detached'});
@@ -69,7 +69,7 @@ for(const user of['frau','chef'])test(`${user}: a granted adult neither sees pri
   },{pre,adult,parentID});
   const raw=()=>page.evaluate(pre=>['contentFeedback','jokeRejected','events'].map(k=>localStorage.getItem(pre+k)),pre),before=await raw();
   await parent(page,user);assert.equal(await page.locator('#pContentFeedback').count(),0);assert.equal(await page.locator('#pDailyExplain').count(),0);assert.equal(await page.locator('[data-content-vote]:visible').count(),0);
-  await page.locator('[data-psubj="maths"]').tap();await page.locator('#pBack').tap();await page.reload();await page.waitForSelector('#parentClose');assert.deepEqual(await raw(),before);assert.equal(await page.locator('#pContentFeedback').count(),0);assert.equal(await page.locator('#pDailyExplain').count(),0);assert.deepEqual(fehler,[]);
+  await page.locator('[data-psubj="maths"]').tap();await page.locator('#pBack').tap();await page.reload();await page.waitForSelector('#pMenu');assert.deepEqual(await raw(),before);assert.equal(await page.locator('#pContentFeedback').count(),0);assert.equal(await page.locator('#pDailyExplain').count(),0);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
 test('DE/US-EN daily word and existing parent overview are touch-readable at 320/768/1024 without hover',async()=>{
@@ -82,7 +82,7 @@ test('DE/US-EN daily word and existing parent overview are touch-readable at 320
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'word has no horizontal overflow at '+width);
    for(const selector of['[data-open-word]','#dailyWord [data-content-vote="up"]','#dailyWord [data-content-vote="down"]']){const r=await page.locator(selector).boundingBox();assert.ok(r.width>=44&&r.height>=44,selector);}
    if(process.env.BQ_SCREEN_DIR){await mkdir(process.env.BQ_SCREEN_DIR,{recursive:true});await page.locator('#dailyWord').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(process.env.BQ_SCREEN_DIR,`word-${lang}-${width}.png`)});}
-   await elternOeffnen(page);await page.locator(`.phdr [data-plang="${lang}"]`).tap();assert.equal(await page.locator('#pContentFeedback').count(),1);assert.equal(await page.locator('#pDailyExplain').count(),1);assert.equal(await page.locator('#pDailyExplain [data-content-vote]').count(),0);
+   await elternOeffnen(page);await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`,{touch:true});assert.equal(await page.locator('#pContentFeedback').count(),1);assert.equal(await page.locator('#pDailyExplain').count(),1);assert.equal(await page.locator('#pDailyExplain [data-content-vote]').count(),0);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'parent has no horizontal overflow at '+width);
    if(process.env.BQ_SCREEN_DIR){await page.locator('#pContentFeedback').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(process.env.BQ_SCREEN_DIR,`parent-${lang}-${width}.png`)});}
    assert.deepEqual(fehler,[]);

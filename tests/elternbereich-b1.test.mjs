@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2', chef: 'CHEF-2345', probe: 'TEST-2345' };
@@ -27,24 +27,24 @@ async function kindDann(page, wer) {
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const abschnitte = (page) => page.$$eval('#aboutBody details.psec', (d) => d.map((x) => x.dataset.psec));
-async function einstellungen(page) { await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack'); }
+async function einstellungen(page) { await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack'); }
 const sichtbarImBild = (page, sel) => page.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.left >= 0 && r.right <= window.innerWidth + 1; });
 
-test('T1 header on 320 px: child, flags, ?, ⚙ and log out in view; no version and no test child button in the header', async () => {
+test('T1 header on 320 px: child, Help and menu in view; language/settings/logout reachable in menu; no version and no test child button in the header', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
   await kindDann(page, 'papa');
-  for (const sel of ['#pKid', '.phdr [data-plang="de"]', '.phdr [data-plang="en"]', '#pHelp', '#pSettings', '#parentClose']) assert.ok(await sichtbarImBild(page, sel), 'in view: ' + sel);
+  for (const sel of ['#pKid', '#pHelp', '#pMenu']) assert.ok(await sichtbarImBild(page, sel), 'in view: ' + sel);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'no horizontal scrolling');
   assert.equal(await page.locator('.phdr #pVersion, .phdr #pPlayTest, .phdr .phdr-ver').count(), 0);
-  assert.equal(await page.getAttribute('#pSettings', 'aria-label'), 'Einstellungen');
-  assert.equal(await page.getAttribute('#pHelp', 'aria-label'), 'Hilfe');
+  await page.locator('#pMenu').click();for(const sel of ['[data-plang="de"]','[data-plang="en"]','#pSettings','#parentClose'])assert.ok(await sichtbarImBild(page,sel),'real open menu: '+sel);assert.equal(await page.locator('[data-plang="de"]').textContent(),'Deutsch');assert.equal(await page.locator('[data-plang="en"]').textContent(),'English');assert.equal(await page.locator('.phdr .flags').count(),0);await page.locator('#pMenu').press('Escape');
+  assert.equal(await page.locator('#pHelp').textContent(), 'Hilfe');
   // the admin: no test child button in the header either (it is only in the test data row since B5)
   const b = await oeffnen(browser, server, { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
   await anmelden(b.page, 'adult', 'chef', C.chef); await passwortSetzen(b.page, 'Moon-Glass-Paper-8812');
-  await b.page.waitForSelector('#parentClose');
+  await b.page.waitForSelector('#pMenu');
   // B5: "▶ Play as test child" is in the test data row, not in the header row and not in ⚙
   assert.equal(await b.page.locator('.phdr .phdr-row:first-child #pPlayTest').count(), 0);
   assert.ok(await b.page.locator('.phdr-test #pPlayTest').isVisible(), 'in the test data row');
@@ -63,21 +63,20 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   for (const id of ['settings', 'backup', 'grants', 'accounts', 'aboutapp']) assert.ok(!uebersicht.includes(id), 'not on the overview: ' + id);
   assert.deepEqual(uebersicht, ['concept', 'support']);
   await einstellungen(p.page);
-  assert.deepEqual(await abschnitte(p.page), ['settings','extras','reminder', 'backup', 'grants', 'aboutapp'], 'parent');
+  assert.deepEqual(await abschnitte(p.page), ['settings','extras','reminder', 'backup', 'grants'], 'parent');
   assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), 'Persönliche Einstellungen', 'personal section');
   assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary .psection-title')).trim(), '💾 Sicherung & Daten · noch nie gesichert');
   assert.equal(await p.page.locator('.psubject').count(), 0, 'no overview inside ⚙');
-  await p.page.locator('details.psec[data-psec="aboutapp"] > summary').click();
-  assert.ok(await p.page.locator('#versionInfo').isVisible(), 'version in ⚙ → Über die App');
+  assert.equal(await p.page.locator('[data-psec="aboutapp"],#versionInfo').count(),0,'About/version moved to own menu destination');
   assert.ok(await p.page.locator('#pSettings[aria-pressed="true"]').count(), '⚙ marked as open');
   // English
-  await p.page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(p.page,'.phdr [data-plang="en"]');
   assert.ok(await p.page.locator('#pSetBack').count(), 'stays in ⚙ when switching language');
   assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), 'Personal settings');
   assert.match(await p.page.textContent('#pSetBack'), /← Back/);
-  await p.page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(p.page,'.phdr [data-plang="de"]');
   // log out at the end of ⚙: like the header button
-  assert.equal(await p.page.locator('#parentClose2').count(),0);await p.page.locator('#parentClose').click();
+  assert.equal(await p.page.locator('#parentClose2').count(),0);await elternMenueAktion(p.page,'#parentClose');
   await p.page.waitForSelector('#home:not([hidden])');
   assert.equal(await p.page.evaluate(() => localStorage.getItem('bq2_adultSession')), null, 'grown-up logged out');
   assert.ok(!/einstellungen/.test(await p.page.evaluate(() => location.hash.split('?')[0])), 'no route left behind');
@@ -93,7 +92,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   await a.page.locator('details.psec[data-psec="administration"] > summary').click();
   assert.deepEqual(await a.page.locator('details.psec[data-psec="administration"] details[data-admin] > summary').allInnerTexts(), ['Kontenübersicht', 'Versions- und Releaseinformationen']);
   await einstellungen(a.page);
-  assert.deepEqual(await abschnitte(a.page), ['settings','extras','reminder', 'aboutapp'], 'admin: the test child shown (B5) has its settings');
+  assert.deepEqual(await abschnitte(a.page), ['settings','extras','reminder'], 'admin: the test child shown (B5) has its settings');
   assert.deepEqual([...p.fehler, ...l.fehler, ...a.fehler], []);
   await p.ctx.close(); await l.ctx.close(); await a.ctx.close();
 });
@@ -120,8 +119,8 @@ test('T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; br
   await page.locator('#pSetBack').click();
   await page.waitForSelector('#pSetBack', { state: 'detached' });
   await einstellungen(page);
-  await page.locator('#pSettings').click();
-  await page.waitForSelector('#pSetBack', { state: 'detached' });
+  await elternMenueAktion(page,'#pSettings');
+  assert.ok(await page.locator('#pSetBack').isVisible(),'current menu destination stays open');await page.locator('#pSetBack').click();await page.waitForSelector('#pSetBack',{state:'detached'});
   // from a subject page ⚙ opens settings, back leads to the overview
   await page.locator('[data-psubj="maths"]').first().click(); await page.waitForSelector('#pBack');
   await einstellungen(page);
@@ -134,7 +133,7 @@ test('T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; br
   assert.equal(await page.locator('#pSetBack').count(), 0, '⚙ left');
   assert.ok(await page.locator('.phelp-view').isVisible(), 'guide open');
   // a route when not logged in: login first, then ⚙
-  await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])');
+  await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])');
   await page.evaluate(() => { location.hash = '#eltern/einstellungen/sicherung'; });
   await page.waitForSelector('#loginUser');
   await page.locator('#loginUser').fill('papa'); await page.locator('#loginPw').fill('Moon-Glass-Paper-8812'); await page.locator('#loginGo').click();

@@ -1,4 +1,4 @@
-import {focusAktion} from './app-hilfen.mjs';
+import {focusAktion,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 // Paket D1/D1b (Konzept Elternbereich 6.2–6.5): Lücken-Logik, seit D1b je Standard (Peter 02.11., Entscheidung B).
 // Erfundene Schuldaten, keine echten.
 //  T14 (ohne Anteil in Practise Today, der kommt mit D2):
@@ -12,7 +12,7 @@ import {focusAktion} from './app-hilfen.mjs';
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2' };
@@ -114,16 +114,16 @@ test('T14 a teacher looking through a grant writes nothing; parents see the gap 
   const beforeGrant=await lies(page,'gaps');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'frau', C.frau); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pBack');
   assert.deepEqual(await lies(page, 'gaps'),beforeGrant,'teacher: render does not persist computed closure or move the gap');
   assert.ok(!(await page.locator('.pquest', { has: page.locator('.pqn', { hasText: 'Time & Numbers' }) }).innerText()).includes('Learning goal'), 'teacher view: numbers is (computed) closed already');
-  await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])');
+  await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])');
   // parents (no new confirmed answers): nothing was stored by the teacher, so numbers is an open gap; tags at the quests
   await setze(page, { attempts: [], ev: {},gaps:null });
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pBack');
   await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
@@ -133,7 +133,7 @@ test('T14 a teacher looking through a grant writes nothing; parents see the gap 
   assert.equal(await karte('round').locator('.ptag.gap, .ptag.gapwait').count(), 0, 'no gap tag without a gap');
   assert.equal(String(await page.locator('[data-parent-quest=\"numbers\"] .ptag.focus').count()>0), 'true', 'active gap switched on in the automatic focus');
   assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false', 'waiting gap not in the focus');
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /Learning goal · Requires support \(RS\) · Evaluation/);
   assert.deepEqual(fehler, []);
   await ctx.close();

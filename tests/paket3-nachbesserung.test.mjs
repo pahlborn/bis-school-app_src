@@ -1,7 +1,7 @@
 // Authorized local synthetic profiles; no external requests or production data.
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
-import {appServer,browserStarten,appOeffnen,elternOeffnen} from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,elternOeffnen,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 let browser,server;
 before(async()=>{browser=await browserStarten();server=await appServer({anpassen:h=>h.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__fixCheck={migrRetry,canRetry:migrCanRetry,lock:parentLock};})();</script>`)});});
 after(async()=>{await browser?.close();server?.close();});
@@ -9,8 +9,8 @@ async function open(viewport={width:768,height:1024}){const a=await appOeffnen(b
 async function expand(page,selector){const d=page.locator(selector);if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();}
 for(const lang of ['en','de'])test(`${lang}: actual concept route, browser back/forward and app back restore help reading and disclosures`,async()=>{
  const{ctx,page,fehler}=await open();try{
-  await page.locator(`.phdr [data-plang="${lang}"]`).click();await page.locator('#pHelp').click();
-  assert.equal(await page.locator('.phelp-view details[open]').count(),0);
+  await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);await page.locator('#pHelp').click();
+  assert.deepEqual(await page.locator('.phelp-view details[open]').evaluateAll(xs=>xs.map(x=>x.id)),['pFirstSteps'],'only the approved First steps starts open');
   await expand(page,'#pQuickAnswers');await expand(page,'[data-faq="colors"]');await expand(page,'#pLearnMore');
   const link=page.locator('#pLearnMore [data-phelp-concept="rewardTopic"]');assert.equal(await link.evaluate(x=>x.tagName),'A');
   await link.scrollIntoViewIfNeeded();const y=await page.evaluate(()=>scrollY);await link.click();
@@ -22,7 +22,7 @@ for(const lang of ['en','de'])test(`${lang}: actual concept route, browser back/
 });
 test('BQ-1001 stale handler cannot remove the marker after recovery or permission loss',async()=>{
  const{ctx,page,fehler}=await open();try{
-  await page.evaluate(()=>localStorage.setItem('bq2_migr',JSON.stringify({ok:false})));await page.locator('.phdr [data-plang="en"]').click();
+  await page.evaluate(()=>localStorage.setItem('bq2_migr',JSON.stringify({ok:false})));await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.equal(await page.locator('[data-migrretry]').count(),1);
   await page.evaluate(()=>{window.__staleRetry=document.querySelector('[data-migrretry]');localStorage.setItem('bq2_migr',JSON.stringify({ok:true}));window.__staleRetry.click();});assert.equal(await page.evaluate(()=>window.__fixCheck.migrRetry()),false);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq2_migr')).ok),true);
   await page.evaluate(()=>{localStorage.setItem('bq2_migr',JSON.stringify({ok:false}));window.__fixCheck.lock();window.__staleRetry.click();});assert.equal(await page.evaluate(()=>window.__fixCheck.migrRetry()),false);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq2_migr')).ok),false);assert.deepEqual(fehler,[]);
@@ -39,7 +39,7 @@ test('quest cards expose only the existing head while closed, keyboard opens nes
 test('current error retry reloads once; general help has no retry action',async()=>{
  const{ctx,page,fehler}=await open();try{
   await page.locator('#pHelp').click();await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));assert.equal(await page.locator('[data-migrretry]').count(),0);
-  await page.locator('#pOverview').click();await page.evaluate(()=>localStorage.setItem('bq2_migr',JSON.stringify({ok:false})));await page.locator('.phdr [data-plang="en"]').click();
+  await elternSeite(page,'home');await page.evaluate(()=>localStorage.setItem('bq2_migr',JSON.stringify({ok:false})));await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.equal(await page.evaluate(()=>window.__fixCheck.canRetry()),true);
   await page.locator('#pHelp').click();await page.locator('#pMessages > summary').click();await page.locator('[data-issue="BQ-1001"] > summary').click();assert.equal(await page.locator('[data-issue="BQ-1001"] [data-help-go="backup"]').count(),0,'PIN context does not link to an unavailable backup section');await page.locator('[data-issue="BQ-1001"] [data-help-go="migration"]').click();assert.equal(await page.locator('.pmigr-note:visible').count(),1);assert.equal(await page.locator('[data-migrretry]:visible').count(),1);assert.ok(await page.locator('.pmigr-note').evaluate(p=>p.getBoundingClientRect().bottom>document.querySelector('.phdr').getBoundingClientRect().bottom),'actual warning is visible after the help link');
   await Promise.all([page.waitForNavigation(),page.locator('[data-migrretry]').click()]);await page.waitForSelector('#parentForm');assert.notEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq2_migr')||'null')?.ok),false);assert.deepEqual(fehler,[]);
@@ -48,7 +48,7 @@ test('current error retry reloads once; general help has no retry action',async(
 test('touch layouts and native keyboard state at phone, portrait tablet and landscape tablet sizes',async()=>{
  for(const [width,height]of[[320,740],[768,1024],[1024,768]]){
   const{ctx,page,fehler}=await open({width,height});try{
-   assert.equal(await page.locator('.pbrand').count(),0);assert.match(await page.locator('.phdr-who').innerText(),/Elternbereich|Grown-ups area/);
+   assert.equal(await page.locator('.pbrand').count(),0);assert.equal(await page.locator('#aboutBody .bq-child-brand-title').textContent(),'Big Quest');assert.match(await page.locator('.bq-parent-title h2').innerText(),/Elternbereich|Grown-ups area/);
    await page.locator('#pHelp').click();const summary=page.locator('#pLearnMore > summary');await summary.focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#pLearnMore').evaluate(d=>d.open),true);
    const ax=await ctx.newCDPSession(page),name=(await summary.textContent()).trim();const expanded=async()=>{const tree=await ax.send('Accessibility.getFullAXTree');const node=tree.nodes.find(n=>n.role?.value==='DisclosureTriangle'&&n.name?.value.startsWith(name));assert.ok(node,'native disclosure is exposed to assistive technology');return node.properties.find(p=>p.name==='expanded')?.value.value;};assert.equal(await expanded(),true);await page.keyboard.press('Space');assert.equal(await expanded(),false);await page.keyboard.press('Enter');assert.equal(await expanded(),true);await ax.detach();
    const marker=await summary.evaluate(s=>({before:getComputedStyle(s,'::before').content,after:getComputedStyle(s,'::after').content,bg:getComputedStyle(s,'::after').backgroundColor,style:getComputedStyle(s).listStyleType}));assert.equal(marker.after,'"›"');assert.equal(marker.bg,'rgba(0, 0, 0, 0)');assert.equal(marker.style,'none');

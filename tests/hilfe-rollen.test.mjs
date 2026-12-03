@@ -4,7 +4,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'MIAA-2345', papa: 'PAPA-2345', frau: 'FRAU-2345', chef: 'CHEF-2345' };
@@ -15,10 +15,10 @@ before(async () => { browser = await browserStarten(); server = await kontenServ
 after(async () => { await browser?.close(); server?.close(); });
 
 async function anleitung(page, wer) {
-  if (await page.locator('#parentClose').count()) { await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])'); }
+  if (await page.locator('#parentClose').count()) { await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])'); }
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, PW[wer]);
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   // the guide is the ? help view (B2)
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
   await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
@@ -44,11 +44,11 @@ test('Eltern, Lehrkraft und Admin sehen je ihre eigene Anleitung (DE und EN)', a
   const eltern = await anleitung(page, 'papa');
   for (const s of ['Erste Schritte', 'Kind anlegen', 'Zugriff & Freigaben', 'Sicherung', 'Startcode', 'Startlink', 'Admin']) assert.ok(eltern.includes(s), 'parents: ' + s);
   for (const s of ['Hilfe für Lehrkräfte', 'Für den Admin']) assert.ok(!eltern.includes(s), 'parents not: ' + s);
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
   const parentsEn = await page.locator('.phelp-view').innerText();
   assert.ok(parentsEn.includes('First steps') && parentsEn.includes('Access & grants'));
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   const lehrkraft = await anleitung(page, 'frau');
   for (const s of ['Hilfe für Lehrkräfte', 'Einblick nur mit Freigabe', 'nicht für den dienstlichen Einsatz', 'Protokoll']) assert.ok(lehrkraft.includes(s), 'teacher: ' + s);
   for (const s of ['Erste Schritte', 'Kind anmelden', 'Für den Admin']) assert.ok(!lehrkraft.includes(s), 'teacher not: ' + s);
@@ -63,11 +63,9 @@ test('Datenschutz (B3: in ⚙ → Über die App) beschreibt Konten, Freigaben un
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, PW.mia);
   await page.waitForSelector('#home:not([hidden])');
   await anleitung(page, 'papa');
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
-  await page.locator('#aboutBody details.psec[data-psec="aboutapp"] > summary').click();
-  const sec = page.locator('#aboutBody details.psec[data-psec="aboutapp"] details[data-about="privacy"]');
-  assert.equal((await sec.locator('summary').innerText()).trim(), 'Datenschutz');
-  await sec.locator('summary').click();
+  await elternMenueAktion(page,'#pAbout');await page.waitForSelector('[data-parent-about]');
+  const toggle=page.locator('[data-about-toggle="privacy"]');assert.equal(await toggle.textContent(),'Datenschutz');await toggle.click();
+  const sec=page.locator('#pAbout-privacy');assert.ok(await sec.isVisible());
   const t = await sec.innerText();
   assert.match(t, /festen, zufälligen Kennung/); assert.match(t, /nur mit Freigabe der Eltern/); assert.match(t, /Sicherungsdatei/);
   assert.match(t, /⚙ → „🔐 Zugriff & Freigaben“/, 'points to the grants instead of repeating them');

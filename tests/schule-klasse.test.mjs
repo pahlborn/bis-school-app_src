@@ -8,7 +8,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion,elternSeite,elternKindWaehlen} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen as kontenOeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'MIAA-2345', lia: 'LIAA-2345', papa: 'PAPA-2345', frau: 'FRAU-2345' };
@@ -18,7 +18,7 @@ const KONTEN = { users: [
   await konto('papa', 'parent', C.papa, { kinder: ['mia', 'lia'] }), await konto('frau', 'teacher', C.frau)
 ] };
 let browser, server;
-before(async () => { browser = await browserStarten(); server = await kontenServer(KONTEN); });
+before(async () => { browser = await browserStarten(); server = await kontenServer(KONTEN,{anpassen:h=>h.replace(/\}\)\(\);\s*<\/script>/,'window.__schoolGrantInfo=grantKidInfo;})();</script>')}); });
 after(async () => { await browser?.close(); server?.close(); });
 
 // fehlt ein Element, wird der Test nach 20 s rot statt endlos zu warten (Gegenproben)
@@ -40,27 +40,27 @@ async function kindAnmelden(page, k, erstesMal) {
   await page.waitForSelector('#home:not([hidden])');
 }
 async function erwachsen(page, wer) {
-  if (await page.locator('#parentClose').count()) { await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden]), #login:not([hidden])'); }
+  if (await page.locator('#parentClose').count()) { await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden]), #login:not([hidden])'); }
   if (await page.locator('#adultBtn').isVisible().catch(() => false)) await page.locator('#adultBtn').click();
   else if (await page.locator('#roleAdult').count()) await page.locator('#roleAdult').click();
   await page.locator('#loginUser').fill(wer);
   const ersterMal = !(await page.evaluate((id) => localStorage.getItem('bq2_pw_' + id), ID(wer)));
   await page.locator('#loginPw').fill(ersterMal ? C[wer] : PW[wer]); await page.locator('#loginGo').click();
   if (ersterMal) { await page.waitForSelector('#setPwForm'); await page.locator('#newPw1').fill(PW[wer]); await page.locator('#newPw2').fill(PW[wer]); await page.locator('#setPwGo').click(); await page.locator('#welcomeGo').click(); }
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 async function einstellungen(page) {
-  if (!(await page.$('#pSetBack'))) { await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack'); }
+  if (!(await page.$('#pSetBack'))) { await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack'); }
   const d = page.locator('details.psec[data-psec="settings"]');
   if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click();
   const focus=page.locator('[data-focus-setting="settings"]');if(await focus.count()){await focus.click();await page.waitForSelector('[data-focused-setting="settings"]');}
 }
 async function uebersicht(page) {
-  if(await page.$('#pSetBack')){await page.locator('#pOverview').click();await page.waitForSelector('#pSetBack',{state:'detached'});}
+  if(await page.$('#pSetBack')){await elternSeite(page,'home');await page.waitForSelector('#pSetBack',{state:'detached'});}
 }
 async function kindWaehlen(page, k) {
-  if (await page.locator('#pKidSel').count()) { await page.locator('#pKidSel').selectOption(k); return; }
-  assert.match(await page.textContent('#pKid'), new RegExp('\\(?' + k + '\\b'), 'nur ein Kind: ' + k);
+  if (await page.locator('#pKidTrigger').count()) { await elternKindWaehlen(page,k); return; }
+  assert.equal(await page.locator('[data-selected-child]').getAttribute('data-selected-child'),k,'nur ein Kind: '+k);
 }
 
 test('Kind, erste Anmeldung: Startseite fragt nach der Jahrgangsstufe, "My school" auf Englisch, ohne Jahrgangsstufe nichts gespeichert, Klasse und Schule freiwillig', async () => {
@@ -172,14 +172,14 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   await uebersicht(page);
   assert.equal((await page.textContent('#aboutBody .pgrade-note')).trim(), hinweis, 'auch auf der Übersicht');
   // EN (amerikanisch)
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.waitForFunction(() => /Big Quest has no tasks/.test(document.querySelector('#aboutBody')?.textContent || ''));
   assert.equal((await page.textContent('#aboutBody .pgrade-note')).trim(), 'Big Quest has no tasks for grade 4 yet. Your child keeps practicing with the grade 3 tasks.');
   await einstellungen(page);
   assert.match(await sek.textContent(), /School and class/);
   assert.equal((await page.textContent('#pSchoolLine')).trim(), `Grade 4 · Class B <i>Owl</i> · Sunny Hill · school year ${schuljahr()}`);
   assert.match(await sek.textContent(), /A teacher sees the class and school only with your grant\./);
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   await page.waitForFunction(() => /Schule und Klasse/.test(document.querySelector('#aboutBody')?.textContent || ''));
   // "Angaben löschen" entfernt auch Schule und Klasse (Profilangaben), Lerndaten bleiben
   await setze(page, 'mia', 'total', 7);
@@ -204,16 +204,16 @@ for (const [antwort, erwartet, knopf] of [['Ja', { grade: 4, school: 'Sunny Hill
     const frage = page.locator('#aboutBody .pyear-note');
     assert.equal(await frage.count(), 1, 'Frage zum neuen Schuljahr');
     assert.equal((await frage.textContent()).trim().replace(/\s+/g, ' '), `📅 Neues Schuljahr ${schuljahr()}: Ist Ihr Kind jetzt in Jahrgangsstufe 4? Ja, Jahrgangsstufe 4 Nein, bleibt 3`);
-    await page.locator('.phdr [data-plang="en"]').click();
+    await elternMenueAktion(page,'.phdr [data-plang="en"]');
     await page.waitForFunction(() => /New school year/.test(document.querySelector('#aboutBody')?.textContent || ''));
     assert.equal((await frage.textContent()).trim().replace(/\s+/g, ' '), `📅 New school year ${schuljahr()}: Is your child in grade 4 now? Yes, grade 4 No, stays in 3`);
-    await page.locator('.phdr [data-plang="de"]').click();
+    await elternMenueAktion(page,'.phdr [data-plang="de"]');
     await page.waitForFunction(() => /Neues Schuljahr/.test(document.querySelector('#aboutBody')?.textContent || ''));
     await page.locator('#aboutBody [data-pyear]', { hasText: knopf }).click();
     assert.deepEqual(await lies(page, 'mia', 'mySchool'), { ...erwartet, year: schuljahr() });
     assert.match((await frage.textContent()).trim(), antwort === 'Ja' ? /^✓ Gespeichert: Jahrgangsstufe 4\. Die neue Klasse können Sie unter ⚙ bei „Schule und Klasse“ eintragen\.$/ : /^✓ Gespeichert: Jahrgangsstufe 3\.$/);
     // die Frage kommt nicht wieder (auch nicht nach dem Neuladen)
-    await page.reload(); await page.waitForSelector('#parentClose');
+    await page.reload(); await page.waitForSelector('#pMenu');
     await kindWaehlen(page, 'mia').catch(() => {});
     assert.equal(await page.locator('#aboutBody .pyear-note').count(), 0, 'nur einmal');
     assert.equal(await page.locator('#aboutBody .pgrade-note').count(), antwort === 'Ja' ? 1 : 0, 'Jahrgangsstufe 4: Hinweis, dass es noch keine Aufgaben gibt');
@@ -241,21 +241,22 @@ test('Lehrkraft: Klasse und Schule nur mit Freigabe (Liste und Kopf, DE und EN);
   // Freigabe nur fuer Mia
   await setze(page, 'mia', 'grants', [{ id: 'g-frau', grantee: ID('frau'), scope: ['learning'], from: tag(), until: tag(13), by: ID('papa') }]);
   await erwachsen(page, 'frau');
-  assert.equal((await page.textContent('#pKid')).trim(), '👧 Mia Sonnenschein (mia) · Klasse Blue Owls · Sunny Hill');
+  assert.equal((await page.textContent('#pKid')).trim(), 'Mia Sonnenschein');
   t = await page.textContent('#app');
   assert.ok(!t.includes('Red Foxes') && !t.includes('Hill Top'), 'Lia ohne Freigabe: nichts');
-  await page.locator('.phdr [data-plang="en"]').click();
-  await page.waitForFunction(() => /Class Blue Owls/.test(document.querySelector('#pKid')?.textContent || ''));
-  assert.equal((await page.textContent('#pKid')).trim(), '👧 Mia Sonnenschein (mia) · Class Blue Owls · Sunny Hill');
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
+  assert.deepEqual((await page.evaluate(()=>window.__schoolGrantInfo('mia'))).school,{grade:3,cls:'Blue Owls',school:'Sunny Hill',year:schuljahr()});
+  assert.equal((await page.textContent('#pKid')).trim(), 'Mia Sonnenschein');
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // nur die Schule eingetragen: nur sie
   await setze(page, 'mia', 'mySchool', { grade: 3, school: 'Sunny Hill', year: schuljahr() });
   await erwachsen(page, 'frau');
-  assert.equal((await page.textContent('#pKid')).trim(), '👧 Mia Sonnenschein (mia) · Sunny Hill');
+  assert.equal((await page.textContent('#pKid')).trim(), 'Mia Sonnenschein');
+  assert.equal((await page.evaluate(()=>window.__schoolGrantInfo('mia'))).school.school,'Sunny Hill','existing permitted school data remain in the real grant reader');
   // Freigabe abgelaufen: wieder nichts
   await setze(page, 'mia', 'grants', [{ id: 'g-frau', grantee: ID('frau'), scope: ['learning'], from: tag(-20), until: tag(-1), by: ID('papa') }]);
   await erwachsen(page, 'frau');
-  assert.ok(!(await page.textContent('#app')).includes('Sunny Hill'), 'nach Ablauf nichts');
+  assert.ok(!(await page.textContent('#app')).includes('Sunny Hill'), 'nach Ablauf nichts');assert.equal(await page.evaluate(()=>window.__schoolGrantInfo('mia')),null,'expired grant still hides the actual grant reader');
   // die Eltern sehen im Kopf weiter den Anmeldenamen (wie bisher), die Angaben unter ⚙
   await erwachsen(page, 'papa');
   assert.ok(!(await page.textContent('.phdr')).includes('Sunny Hill'));

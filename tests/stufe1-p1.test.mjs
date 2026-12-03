@@ -9,7 +9,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { WURZEL, QUELLEN } from '../werkzeug/bauen.mjs';
 import { ausV1, kontenPruefen, kontenLesen, kennungErzeugen, startlink, ID_RE, APP_URL } from '../werkzeug/konten.mjs';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const quelltext = await appLesen('utf8');
@@ -152,7 +152,7 @@ async function kindMitDaten(page) {
 async function elternbereich(page, wer, pw) {
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, pw);
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const kinderSchluessel = (page) => page.evaluate((kind) => { const { pre } = new Function('return ' + kind)()(); return Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith(pre)).map((k) => [k.slice(pre.length), localStorage.getItem(k)]).filter(([k]) => !/^(lastBackup|vorRueckspielen|bridgeNext|dayOffset)$/.test(k))); }, KIND.toString());
 const aufnahmen = (page) => page.evaluate((kind) => new Promise((res) => { const r = indexedDB.open(new Function('return ' + kind)()().audio, 1); r.onupgradeneeded = () => r.result.createObjectStore('rec', { keyPath: 'id' }); r.onsuccess = () => { const q = r.result.transaction('rec').objectStore('rec').getAll(); q.onsuccess = () => { res(q.result.map((x) => [x.id, x.blob.size])); r.result.close(); }; }; }), KIND.toString());
@@ -179,7 +179,7 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
   assert.ok(!keys.some((k) => /^(pw_|session|adultSession|sessionPrev|parentLang|muted|lastBackup)/.test(k)), 'no device keys: ' + keys.join(','));
   assert.deepEqual(body.audio.map((x) => [x.id, x.size]), [['r1', 3000]]);
   await a.page.waitForFunction(() => !document.querySelector('.pbackup-note'));   // backed up: no note on the overview (B4)
-  await a.page.locator('#pSettings').click(); await a.page.waitForSelector('#pSetBack');
+  await elternMenueAktion(a.page,'#pSettings'); await a.page.waitForSelector('#pSetBack');
   assert.match(await a.page.textContent('details.psec[data-psec="backup"]'), /Letzte Sicherung:\s*\d\d\.\d\d\.\d{4}/);
 
   // the admin (not a parent, B3) and the teacher see no backup
@@ -189,7 +189,7 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
     await b.page.waitForSelector('#home:not([hidden])');
     await elternbereich(b.page, wer, 'langes-passwort');
     assert.equal(await b.page.locator('.pbackup-note').count(), 0, wer);
-    if(await b.page.locator('#pSettings').count()){await b.page.locator('#pSettings').click();await b.page.waitForSelector('#pSetBack');}else{await b.page.evaluate(()=>location.hash='#eltern/einstellungen');assert.equal(await b.page.locator('#pSettings').count(),0);}   // backup is in ⚙ (B1)
+    if(await b.page.locator('#pSettings').count()){await elternMenueAktion(b.page,'#pSettings');await b.page.waitForSelector('#pSetBack');}else{await b.page.evaluate(()=>location.hash='#eltern/einstellungen');assert.equal(await b.page.locator('#pSettings').count(),0);}   // backup is in ⚙ (B1)
     assert.equal(await b.page.locator('details.psec[data-psec="backup"]').count(), 0, wer);
     await b.ctx.close();
   }
@@ -200,7 +200,7 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
   await c.page.waitForSelector('#home:not([hidden])');
   const frisch = await kinderSchluessel(c.page);
   await elternbereich(c.page, 'papa', 'langes-passwort');
-  await c.page.locator('#pSettings').click(); await c.page.waitForSelector('#pSetBack');   // backup is in ⚙ (B1)
+  await elternMenueAktion(c.page,'#pSettings'); await c.page.waitForSelector('#pSetBack');   // backup is in ⚙ (B1)
   await c.page.locator('details.psec[data-psec="backup"] > summary').click();await c.page.locator('[data-focus-setting="backup"]').first().click();
   // a changed file is refused
   const veraendert = JSON.parse(JSON.stringify(body)); veraendert.data.total = '78';

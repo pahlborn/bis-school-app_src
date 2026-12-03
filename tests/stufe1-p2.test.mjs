@@ -5,7 +5,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { ausV1, pbkdf2Hex } from '../werkzeug/konten.mjs';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten} from './app-hilfen.mjs';
 import { konto, kontenServer, anmelden } from './konten-hilfen.mjs';
 
 const C = { mia: 'MIAA-2345', lia: 'LIAA-2345', papa: 'PAPA-2345' };
@@ -105,7 +105,7 @@ test('Umzug abgebrochen, wenn eine Kopie nicht gelingt: App arbeitet mit den alt
   // grown-ups see a calm warning line; "view" leads to ⚙ → backup & data with the note and "try again" (B4)
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('.pmigr-line'), /Datenumzug nicht abgeschlossen/);
   assert.equal(await page.locator('.pmigr-note').count(), 0, 'the full note is not on the overview');
   await page.locator('.pmigr-line [data-pgoto]').click();
@@ -115,7 +115,7 @@ test('Umzug abgebrochen, wenn eine Kopie nicht gelingt: App arbeitet mit den alt
   // free the storage, try again
   await page.evaluate(() => { for (let i = 0; i < 1000; i++) localStorage.removeItem('junk' + i); });
   await Promise.all([page.waitForNavigation(), page.locator('[data-migrretry]').click()]);
-  await page.waitForSelector('#parentClose, #home:not([hidden]), #login:not([hidden])');
+  await page.waitForSelector('#pMenu, #home:not([hidden]), #login:not([hidden])');
   assert.equal((await migr(page)).ok, true);
   assert.deepEqual(fehler, []);
   await ctx.close();

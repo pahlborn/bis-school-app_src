@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -32,7 +32,7 @@ test('T6/T7 part 2: short, gaps explained honestly, exact thresholds folded away
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   const S = {
     de: { helfen: 'Helfen wie die Schule', ein: 'Wie Big Quest einstuft', kern: 'keinen zweiten Weg', luecken: 'Learning goals erreichen', genau: 'Genaue Schwellen', quellen: 'Quellen',
       ehrlich: 'Meeting expectations (M) beschreibt die Antworten in Big Quest. Wer geantwortet hat und mit welchen Hilfsmitteln, weiß Big Quest nicht', knoepfe: ['Dieses zuerst üben', 'Nicht mehr extra üben', 'Wieder extra üben'] },
@@ -41,7 +41,7 @@ test('T6/T7 part 2: short, gaps explained honestly, exact thresholds folded away
   };
   for (const lang of ['de', 'en']) {
     const L = S[lang];
-    await page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     const konzept = page.locator('#aboutBody details.psec[data-psec="concept"]');
     if (!(await konzept.evaluate((d) => d.open))) await konzept.locator(':scope > summary').click();
     const alles = await page.locator('#aboutBody').textContent();
@@ -69,7 +69,7 @@ test('T6/T7 part 2: short, gaps explained honestly, exact thresholds folded away
     assert.equal(await genau.evaluate((d) => d.open), false, `${lang}: exact thresholds folded away`);
     for (const term of ['Requires support (RS)', 'Consolidating (C)', 'Meeting expectations (M)', 'Extending (E)']) assert.ok(et.includes(term), `${lang}: original level ${term}`);
   }
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // focus ⓘ and the introduction "From school" name the gap
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
   assert.match(await page.locator('#pSchool > p.small').first().innerText(), /Learning goals mit Consolidating \(C\) oder Requires support \(RS\) übt Big Quest, bis sie geschlossen sind\./);

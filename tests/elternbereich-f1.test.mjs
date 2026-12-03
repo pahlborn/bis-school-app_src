@@ -6,7 +6,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'MIAA-2345', papa: 'PAPA-2345', frau: 'FRAU-2345', chef: 'CHEF-2345' };
@@ -27,17 +27,17 @@ const STREICHEN = [
 ];
 
 async function hilfe(page, wer) {
-  if (await page.locator('#parentClose').count()) { await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])'); }
+  if (await page.locator('#parentClose').count()) { await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])'); }
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, PW[wer]);
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
 }
 const text = async(page) => {await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));return page.locator('.phelp-view').innerText();};
 
 async function pruefen(page, rolle, links, oeffnen = links) {
   for (const lang of ['de', 'en']) {
-    await page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await page.waitForFunction(({l,role}) => document.querySelector('.phelp-view')?.innerText.includes(role==='teacher'?(l==='de'?'Hilfe für':'Help for'):(l==='de'?'Erste Schritte':'First steps')), {l:lang,role:rolle});
     const t = await text(page);
     // Paket 3 replaces the short guide with seven steps and thirteen accordion answers.
@@ -48,7 +48,7 @@ async function pruefen(page, rolle, links, oeffnen = links) {
     const routes=await page.locator('.phelp-view a.pgo, #pFirstSteps [data-help-go]').evaluateAll(xs=>xs.map(x=>x.dataset.pgoto||({backup:'sicherung',grants:'freigaben'}[x.dataset.helpGo])).filter(Boolean));
     assert.deepEqual(routes.sort(),links.slice().sort(),`${rolle} ${lang}: backup/grants links into settings`);
   }
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   for(const sec of oeffnen){
     const target={sicherung:'backup',freigaben:'grants'}[sec];
     const link=page.locator(`#pFirstSteps [data-help-go="${target}"], .phelp-view a.pgo[data-pgoto="${sec}"]`).first();

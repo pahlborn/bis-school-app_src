@@ -11,7 +11,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { WURZEL, QUELLEN } from '../werkzeug/bauen.mjs';
 import { kontenEinsetzen, pbkdf2Hex, normCode, ausV1 } from '../werkzeug/konten.mjs';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten} from './app-hilfen.mjs';
 
 const CODES = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
 async function konto(user, role, kinder) {
@@ -125,8 +125,8 @@ test('Begruessung: Practise Today mit einem Tipp; passt ohne Scrollen auf 320 x 
 test('Begruessung: nie fuer Erwachsene, und deren Anmeldung zaehlt nicht als begruesst', async () => {
   const { ctx, page, fehler } = await oeffnen();
   await erstesMal(page, 'papa');
-  await page.waitForSelector('#parentClose');
-  await page.clock.setFixedTime(TAG2); await page.reload(); await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
+  await page.clock.setFixedTime(TAG2); await page.reload(); await page.waitForSelector('#pMenu');
   assert.equal(await offen(page), false);
   const tage = await page.evaluate(() => Object.keys(localStorage).filter((k) => /greetDay/.test(k)));
   assert.deepEqual(tage, []);

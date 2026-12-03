@@ -1,8 +1,8 @@
-import {toggleEvaluations} from './app-hilfen.mjs';
+import {toggleEvaluations,elternMenueAktion,elternSeite,appServer,browserStarten,elternAnsichtOeffnen,elternKindWaehlen} from './app-hilfen.mjs';
 // Both learning targets, correction and withdrawal through the normal parent and child views.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, elternSeite, elternAnsichtOeffnen } from './app-hilfen.mjs';
+
 import { githubNachbau } from './module/github-nachbau.mjs';
 import { githubSpeicher } from '../src/module/github.mjs';
 import { startcodeAusstellen, ersteAnmeldung } from '../src/module/konto.mjs';
@@ -160,12 +160,11 @@ async function evaluationFamily(t, options = {}) {
   const parentPassword = await register(P.page);
   await P.page.locator('#recGo').click();
   await P.page.locator('#welcomeGo').click();
-  await P.page.locator('#parentClose').waitFor();
-  await P.page.locator('#pSettings').click();
+  await P.page.locator('#pMenu').waitFor();
+  await elternMenueAktion(P.page,'#pSettings');
   await elternSeite(P.page, 'family');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill(CHILD);
-  await P.page.locator('#kKindWeiter').click();
   await P.page.locator('#kKindLogin').fill(LOGIN);
   await P.page.locator('#kKindGo').click();
   await P.page.locator('#kQr svg').waitFor();
@@ -425,7 +424,7 @@ test('integration F1: stored criterion assessments show original grades, empty r
   assert.deepEqual(derived.std, { 'E-W1': 'C', 'E-S1': 'RS' });
   assert.deepEqual(derived.rubric, INTEGRATION_CRITERIA.map(c => ({ crit: c.criterion, teacher: c.rating, self: '' })));
   for (const lang of ['de', 'en']) {
-    await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(P.page, 'school');
     const details = await showDetails(P.page, correction.title);
     assert.doesNotMatch(await details.innerText(), /undefined/, 'all visible criterion history values are defined');
@@ -455,7 +454,7 @@ test('integration F2: stored long criteria, rubric and parent links fit 320 px a
   await elternSeite(P.page, 'school');
   await storeIntegrationAssessment(P.page, integrationPayload());
   for (const lang of ['de', 'en']) {
-    await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(P.page, 'school');
     const row = P.page.locator('.psrow').filter({ hasText: INTEGRATION_TITLE });
     const button = row.locator('[data-psdet]');
@@ -497,7 +496,7 @@ test('integration F1 unmapped: Test-11 history retains criterion grades without 
   payload.assessment.criteria = payload.assessment.criteria.map(({ standard, ...criterion }) => ({ ...criterion, evidence: '' }));
   await storeIntegrationAssessment(P.page, payload);
   for (const lang of ['de', 'en']) {
-    await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(P.page, 'school');
     const details = await showDetails(P.page, payload.title);
     assert.doesNotMatch(await details.innerText(), /undefined/);
@@ -523,7 +522,7 @@ test('integration A2: a stored 160-character assessment title wraps completely i
   assert.equal(payload.title.length, 160);
   await storeIntegrationAssessment(P.page, payload);
   for (const lang of ['de', 'en']) {
-    await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(P.page, 'school');
     await settledSchoolLayout(P.page);
     const cell = P.page.locator('.psrow > .psfield').filter({ hasText: payload.title });
@@ -759,7 +758,7 @@ test('EV4 O3 and design: weaker grade, explicit parent override, catalog, DE/EN 
   assert.match(await form.locator('[data-doc-standard="0"] option[value="E-S1"]').textContent(),/keine Übung in Big Quest/);
   assert.match(await form.locator('[data-doc-area-info="2"]').innerText(),/keine Übung in Big Quest/);
   for(const lang of ['de','en']) {
-    await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await formFits(P.page);
     await P.page.screenshot({path:'/tmp/ev4-form-'+lang+'-dark320.png',fullPage:true});
     const select=form.getByRole('combobox',{name:lang==='de'?'Bereich in Big Quest · Kriterium 3':'Area in Big Quest · Criterion 3',exact:true});
@@ -879,7 +878,7 @@ test('EV4 native guards: cancellation and account logout discard late synthetic 
   await sendSyntheticConsent(P.page,form);
   await P.page.waitForFunction(()=>document.querySelector('[data-eval-action="ai"]')?.disabled);
   await form.evaluate(box=>window.__staleEvaluationForm=box.querySelector('form'));
-  await P.page.locator('#parentClose').click();
+  await elternMenueAktion(P.page,'#parentClose');
   await P.page.evaluate(result=>{window.__finishSynthetic(result);window.__staleEvaluationForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));},NATIVE_DOCUMENT);
   assert.equal(await P.page.evaluate(()=>window.__evaluationIntegration.draft()),null);
   assert.equal(await P.page.evaluate(()=>window.bigQuestEvaluationForm.context()),null);
@@ -934,11 +933,10 @@ test('EV4 revisions: document correction, sync conflict guard, resolution and wi
 test('EV4 child guard: changing the actual child selection invalidates capture and a pending native reply', {timeout:120000},async t=>{
   const {P,K,browser,allowed}=await evaluationFamily(t);
   await elternSeite(P.page,'school');
-  await P.page.locator('#pSettings').click();
+  await elternMenueAktion(P.page,'#pSettings');
   await elternSeite(P.page, 'family');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill('Lina Sonnenweg');
-  await P.page.locator('#kKindWeiter').click();
   await P.page.locator('#kKindLogin').fill('lina.sonnenweg');
   await P.page.locator('#kKindGo').click();
   await P.page.locator('#kQr svg').waitFor();
@@ -957,13 +955,13 @@ test('EV4 child guard: changing the actual child selection invalidates capture a
   await P.page.waitForFunction(()=>/ist angemeldet/.test(document.querySelector('#kQrStatus')?.textContent||''),null,{timeout:30000});
   await P.page.locator('#kQrFertig').click();
   await elternSeite(P.page,'school');
-  await P.page.locator('#pKidSel').selectOption(LOGIN);
+  await elternKindWaehlen(P.page,LOGIN);
   await elternSeite(P.page,'school');
   await P.page.evaluate(()=>{window.webkit={messageHandlers:{bigQuestEvaluation:{postMessage:()=>new Promise(resolve=>window.__finishSynthetic=resolve)}}};});
   const context=await captureSynthetic(P.page);
   await sendSyntheticConsent(P.page,P.page.locator('#pSchoolEvaluation'));
   await P.page.waitForFunction(()=>typeof window.__finishSynthetic==='function');
-  await P.page.locator('#pKidSel').selectOption('lina.sonnenweg');
+  await elternKindWaehlen(P.page,'lina.sonnenweg');
   await P.page.evaluate(result=>window.__finishSynthetic(result),NATIVE_DOCUMENT);
   assert.equal(await P.page.evaluate(()=>window.__evaluationIntegration.draft()),null);
   assert.equal(await P.page.evaluate(context=>window.bigQuestEvaluationForm.source(context,'invented-late-transfer','Invented late source'),context),'invalid');
@@ -972,7 +970,7 @@ test('EV4 child guard: changing the actual child selection invalidates capture a
   const form=P.page.locator('#pSchoolEvaluation');
   await fillDocument(form,'Invented second-child draft','maths',[{criterion:'Invented second child criterion',rating:'C',standard:'M-N1'}]);
   await form.locator('button[type="submit"]').click();
-  await P.page.locator('#pKidSel').selectOption(LOGIN);
+  await elternKindWaehlen(P.page,LOGIN);
   assert.equal(await P.page.evaluate(()=>window.__evaluationIntegration.draft()),null,'child change also discards a manual preview');
   assert.deepEqual(await evaluationEvents(P.page),[]);
   assert.deepEqual(P.errors,[]);assert.deepEqual(K.errors,[]);assert.deepEqual(other.errors,[]);
@@ -1001,7 +999,7 @@ test('EV4 legacy document: truthful preview and editable original assignment sur
   assert.doesNotMatch(await form.innerText(),/Keine zugeordneten Einstufungen\. Kein zusätzlicher Übungsfokus\./,'a known legacy assignment must not be described as absent');
   assert.match(await form.innerText(),/M-N3: Consolidating \(C\)[\s\S]*Learning goal · Consolidating \(C\)/);
   for(const lang of ['en','de']){
-    await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await formFits(P.page);
     assert.match(await form.locator('[data-eval-legacy-effect]').innerText(),/M-N3: Consolidating \(C\)/);
     assert.equal(await form.getByRole('checkbox').isChecked(),true);
@@ -1187,7 +1185,6 @@ async function addChild(parent, browser, allowed, name, login) {
   await elternSeite(parent.page, 'family');
   await parent.page.locator('#kKindAnlegen').click();
   await parent.page.locator('#kKindName').fill(name);
-  await parent.page.locator('#kKindWeiter').click();
   await parent.page.locator('#kKindLogin').fill(login);
   await parent.page.locator('#kKindGo').click();
   await parent.page.locator('#kQr svg').waitFor();
@@ -1219,7 +1216,7 @@ async function secondParent(family) {
   await register(Q.page);
   await Q.page.locator('#recGo').click();
   await Q.page.locator('#welcomeGo').click();
-  await Q.page.locator('#parentClose').waitFor();
+  await Q.page.locator('#pMenu').waitFor();
   return Q;
 }
 
@@ -1302,7 +1299,7 @@ test('EV5 known: a foreign parent and own child cannot read or reuse the first f
 test('EV6 child switch: notice and remap preview of the first child do not carry over to the second child', { timeout: 180000 }, async t => {
   const { P, browser, allowed } = await evaluationFamily(t);
   const other = await addChild(P, browser, allowed, 'Lina Sonnenweg', 'lina.sonnenweg');
-  await P.page.locator('#pKidSel').selectOption(LOGIN);
+  await elternKindWaehlen(P.page,LOGIN);
   await elternSeite(P.page, 'school');
   const payload = ev5RemapPayload(EV5_NONE_ROWS);
   await storeIntegrationAssessment(P.page, payload);
@@ -1311,12 +1308,12 @@ test('EV6 child switch: notice and remap preview of the first child do not carry
   assert.equal(await form.locator('[data-eval-remap]').count(), 1, 'positive control: notice for the first child');
   await form.locator('[data-eval-action="remap"]').click();
   assert.notEqual(await P.page.evaluate(() => window.__evaluationIntegration.draft()), null, 'remap preview is open');
-  await P.page.locator('#pKidSel').selectOption('lina.sonnenweg');
+  await elternKindWaehlen(P.page,'lina.sonnenweg');
   assert.equal(await P.page.evaluate(() => window.__evaluationIntegration.draft()), null, 'child switch discards the preview');
   await elternSeite(P.page, 'school');
   assert.equal(await P.page.locator('#pSchoolEvaluation [data-eval-remap]').count(), 0, 'no notice for the other child');
   assert.equal((await evaluationEvents(P.page)).length, 1, 'nothing written');
-  await P.page.locator('#pKidSel').selectOption(LOGIN);
+  await elternKindWaehlen(P.page,LOGIN);
   await elternSeite(P.page, 'school');
   assert.equal(await P.page.locator('#pSchoolEvaluation [data-eval-remap]').count(), 1, 'notice is computed again on read for the first child');
   assert.equal(await P.page.evaluate(() => window.__evaluationIntegration.draft()), null);
@@ -1345,7 +1342,7 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   await P.page.waitForFunction(name => window.__evaluationIntegration?.adult()?.user === name, TEACHER, { timeout: 60000 });
   // Actual parent authenticates again (no parentAbmelden: the parent key must stay open in this account folder).
   assert.equal(await P.page.evaluate(([name, password]) => window.__evaluationIntegration.loginAs(name, password), [PARENT, parentPassword]), PARENT);
-  await P.page.waitForSelector('#pPractice', { timeout: 60000 });
+  await P.page.waitForSelector('#pMenu', { timeout: 60000 });
   await elternSeite(P.page, 'school');
   await P.page.waitForFunction(name => {
     const app = window.__evaluationIntegration;
@@ -1374,9 +1371,9 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   // Actual teacher authenticates again; the parent key stays open in the same account folder.
   assert.equal(await P.page.evaluate(([name, password]) => window.__evaluationIntegration.loginAs(name, password), [TEACHER, teacherPassword]), TEACHER);
   assert.deepEqual(await P.page.evaluate(() => window.__evaluationIntegration.adult()), { user: TEACHER, role: 'teacher' });
-  await P.page.waitForSelector('#pPractice', { timeout: 60000 });
+  await P.page.waitForSelector('#pMenu', { timeout: 60000 });
   assert.equal(await P.page.locator('#pSettings').count(),0,'teacher has no settings entry');assert.match(await P.page.locator('[data-teacher-banner]').innerText(),/Lehrkraft-Ansicht · nur lesend · Freigabe bis \d{2}\.\d{2}/);
-  await P.page.locator('#pOverview').click();await P.page.waitForSelector('#pGlance');await P.page.locator('[data-psubj="maths"]').click();await P.page.waitForSelector('#pBack');await P.page.locator('#pBack').click();await P.page.locator('#pPractice').click();const controls=P.page.locator('[data-quest-available],[data-quest-bulk],[data-focus-quest]');assert.ok(await controls.count()>0);for(const c of await controls.all())assert.equal(await c.isDisabled(),true,'teacher controls are inspectable but disabled');const childEvents=()=>P.page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.endsWith('__events')).map(k=>[k,Storage.prototype.getItem.call(localStorage,k)]))),beforeControl=await childEvents();await P.page.locator('[data-quest-bulk]').first().dispatchEvent('click');assert.deepEqual(await childEvents(),beforeControl,'synthetic activation of a disabled teacher control still writes no event');
+  await elternSeite(P.page,'home');await P.page.waitForSelector('#pGlance');await P.page.locator('[data-psubj="maths"]').click();await P.page.waitForSelector('#pBack');await P.page.locator('#pBack').click();await elternMenueAktion(P.page,'#pPractice');const controls=P.page.locator('[data-quest-available],[data-quest-bulk],[data-focus-quest]');assert.ok(await controls.count()>0);for(const c of await controls.all())assert.equal(await c.isDisabled(),true,'teacher controls are inspectable but disabled');const childEvents=()=>P.page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.endsWith('__events')).map(k=>[k,Storage.prototype.getItem.call(localStorage,k)]))),beforeControl=await childEvents();await P.page.locator('[data-quest-bulk]').first().dispatchEvent('click');assert.deepEqual(await childEvents(),beforeControl,'synthetic activation of a disabled teacher control still writes no event');
 
   await elternSeite(P.page, 'school');
   await P.page.waitForFunction(login => {
@@ -1446,7 +1443,7 @@ test('EV5.4 native journey: from the open new form, one full catalog, same draft
   await form.locator('[data-eval-action="open"]').click();
   await form.locator('[name="title"]').fill('Invented manual start');
   assert.match(await form.locator('[data-eval-action="import"]').innerText(), /^(Aus Toddle|From Toddle)$/, 'label supplied by the native capability');
-  await form.locator('[data-eval-action="import"]').click();
+  await form.locator('[data-eval-action="import"]').click();await P.page.locator('[data-parent-exit-continue]').click();
   await form.locator('[name="source"]').waitFor({ state: 'visible' });
   assert.equal(await form.locator('[name="source"]').inputValue(), NATIVE_SOURCE);
   assert.equal(await form.locator('[name="title"]').inputValue(), 'Invented manual start', 'the captured source enters the same draft');
@@ -1488,7 +1485,7 @@ test('EV5.4 native: an invalid returned standard is rejected, never silently dro
   const form = P.page.locator('#pSchoolEvaluation');
   await installNativeMock(P.page, NATIVE_DOCUMENT);
   await form.locator('[data-eval-action="open"]').click();
-  await form.locator('[data-eval-action="import"]').click();
+  await form.locator('[data-eval-action="import"]').click();await P.page.locator('[data-parent-exit-continue]').click();
   await form.locator('[name="source"]').waitFor({ state: 'visible' });
   for (const bad of ['Z-NOT-IN-CATALOG', '', 7, null]) {
     await installNativeMock(P.page, { ...NATIVE_DOCUMENT, criteria: NATIVE_DOCUMENT.criteria.map((c, i) => i ? c : { ...c, standard: bad }) });
@@ -1529,7 +1526,7 @@ test('EV5.4 native guards: old, canceled, busy and logged-out contexts cannot fi
   await P.page.waitForFunction(() => document.querySelector('[data-eval-action="ai"]')?.disabled);
   assert.equal(await P.page.evaluate(() => window.bigQuestEvaluationForm.context()), null, 'no capture while Claude is busy');
   assert.equal(await P.page.evaluate(({ c, s }) => window.bigQuestEvaluationForm.source(c, 'invented-transfer', s), { c: busyContext, s: NATIVE_SOURCE }), 'invalid');
-  await P.page.locator('#parentClose').click();
+  await elternMenueAktion(P.page,'#parentClose');
   assert.equal(await P.page.evaluate(() => window.bigQuestEvaluationForm.context()), null, 'logged out / child context gone');
   assert.equal(await P.page.evaluate(({ c, s }) => window.bigQuestEvaluationForm.source(c, 'invented-transfer', s), { c: busyContext, s: NATIVE_SOURCE }), 'invalid');
   assert.deepEqual(await evaluationEvents(P.page), []);
@@ -1546,20 +1543,20 @@ test('EV5.4 native label: the import button text comes from the runtime native c
   assert.equal(await form.locator('[data-eval-action="import"]').count(), 0, 'a bridge without the label capability shows no import control');
   for (const bad of [null, 7, {}, { de: '', en: '' }, { de: 'x'.repeat(41), en: 'x'.repeat(41) }, { de: 7, en: 7 }]) {
     await P.page.evaluate(label => Object.defineProperty(window, 'bigQuestNativeImport', { configurable: true, value: { label } }), bad);
-    await P.page.locator('.phdr [data-plang="de"]').click();
+    await elternMenueAktion(P.page,'.phdr [data-plang="de"]');
     assert.equal(await form.locator('[data-eval-action="import"]').count(), 0, 'an invalid label shows no control: ' + JSON.stringify(bad));
   }
   await P.page.evaluate(() => Object.defineProperty(window, 'bigQuestNativeImport', { configurable: true, value: { label: { de: 'Invented <b>runtime</b> label', en: 'Invented runtime label' } } }));
-  await P.page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(P.page,'.phdr [data-plang="en"]');
   assert.equal(await form.locator('[data-eval-action="import"]').innerText(), 'Invented runtime label', 'the wording is exactly the runtime value');
-  await P.page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(P.page,'.phdr [data-plang="de"]');
   assert.equal(await form.locator('[data-eval-action="import"] b').count(), 0, 'the label is text, not markup');
   await installNativeMock(P.page, NATIVE_DOCUMENT);
   for (const [lang, text] of [['de', 'Aus Toddle'], ['en', 'From Toddle']]) {
-    await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     assert.equal(await form.locator('[data-eval-action="import"]').innerText(), text);
   }
-  await form.locator('[data-eval-action="import"]').click();
+  await form.locator('[data-eval-action="import"]').click();await P.page.locator('[data-parent-exit-continue]').click();
   await form.locator('[name="source"]').waitFor({ state: 'visible' });
   assert.equal(await form.locator('[name="source"]').inputValue(), NATIVE_SOURCE, 'same actual capture and source into the existing form');
   assert.deepEqual((await P.page.evaluate(() => window.__nativeRequests)).map(r => r.action), ['import']);

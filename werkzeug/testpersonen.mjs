@@ -13,7 +13,7 @@
 // Der Token kommt aus %LOCALAPPDATA%\bis-school-app\testdaten-token.txt (anderer Pfad: BQ_GH_TOKEN_DATEI). Er ist zugleich der
 // Zugangscode der Geraete (Aufgabe "Erstanmeldung per QR-Code", 06.11.): Mit --anlegen schreibt das Werkzeug je Person eine
 // Einladung als HTML-Datei (QR-Code und Link mit Zugangscode und Startcode) NUR lokal nach ...\testinstanz\einladungen\ -
-// nie ins Repo, nie in die Ausgabe. Peter verschickt sie selbst. Erwachsene: E-Mail-Entwurf; Kinder: keine E-Mail, eine
+// nie ins Repo, nie in die Ausgabe. Peter verschickt sie selbst. Erwachsene: Einladungsdatei; Kinder: keine E-Mail, eine
 // Seite mit dem QR-Code zum Zeigen; Konten des Werkzeugs (ohne Startcode): "Geraet verbinden" (nur der Zugangscode).
 //
 // Wer was bekommt (Ausstellerkette wie im Konto-Modul: Admin -> Erwachsene):

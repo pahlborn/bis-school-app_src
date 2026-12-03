@@ -1,4 +1,4 @@
-import {elternSeite} from './app-hilfen.mjs';
+import {elternSeite,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 // Paket F6 (Konzept Elternbereich 7.0, 7.6, 7.9): Schlussdurchgang. Erfundene Schuldaten, keine echten.
 //  Gesammelt wird der sichtbare Text aller Elternseiten (Übersicht, alle Fächer, alle Kapitel, ⚙ mit allen Abschnitten,
 //  ? Hilfe) und aller ⓘ-Texte, je Sprache.
@@ -9,7 +9,7 @@ import {elternSeite} from './app-hilfen.mjs';
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -52,14 +52,15 @@ async function allesSammeln(page) {
     await page.locator('#pBack').click(); await page.waitForSelector('#pBack', { state: 'detached' });
   }
   for(const view of ['sheets','school']){await elternSeite(page,view);await auf();seiten.push(await page.locator('#aboutBody').innerText());await infosLesen();}await elternSeite(page,'home');
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
+  await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await auf();
-  const datenschutz = await page.locator('#aboutBody details[data-about="privacy"]').innerText();
-  seiten.push((await page.locator('#aboutBody').innerText()).replace(datenschutz, '')); await infosLesen();
+  seiten.push(await page.locator('#aboutBody').innerText());await infosLesen();
+  await elternMenueAktion(page,'#pAbout');await page.locator('[data-about-toggle="privacy"]').click();await page.locator('[data-about-toggle="imprint"]').click();await page.locator('[data-about-toggle="notice"]').click();
+  const datenschutz=await page.locator('#pAbout-privacy').innerText();seiten.push((await page.locator('#aboutBody').innerText()).replace(datenschutz,''));await infosLesen();
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
   await auf();seiten.push(await page.locator('#aboutBody').innerText());
   const hilfe = await page.locator('.phelp-view').innerText();
-  await page.locator('#pOverview').click(); await page.waitForSelector('#pHelpBack', { state: 'detached' });
+  await elternSeite(page,'home'); await page.waitForSelector('#pHelpBack', { state: 'detached' });
   return { seiten: seiten.join('\n'), infos, hilfe, datenschutz };
 }
 
@@ -72,9 +73,9 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); "what works" once;
   await page.evaluate(([id, d]) => { for (const [k, x] of Object.entries(d)) localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(x)); }, [ID('mia'), { attempts: v('numbers', 6, [1, 2, 3]).concat(f), ev: { forces: f.map((x) => [x.day, 2, 1]) } }]);
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   for (const lang of ['de', 'en']) {
-    await page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     const { seiten, infos, hilfe, datenschutz } = await allesSammeln(page);
     const alles = seiten + '\n' + infos.join('\n');
     assert.ok(infos.length >= 8, `${lang}: ⓘ texts collected (${infos.length})`);
@@ -88,15 +89,15 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); "what works" once;
     // T5: every place name with a symbol, quoted in help and ⓘ texts, exists on the pages
     const orte = [...(hilfe + '\n' + infos.join('\n')).matchAll(/[„“]((?:📖|⚙️|💡|🎯|🔐|💾|🤝|🏫|👧|🛠|ℹ️|📄)[^“”„]*?)(?:\s→[^“”]*)?[“”]/g)].map((m) => m[1].trim());
     assert.ok(orte.length >= 3, `${lang}: places found in help/ⓘ: ${orte.join(' | ')}`);
-    for (const o of new Set(orte)) assert.ok(seiten.includes(o), `${lang}: place named in help/ⓘ exists: „${o}“`);
+    for (const o of new Set(orte)) assert.ok(seiten.includes(o), `${lang}: place named in help/ⓘ exists: „${o}“; actual start: ${seiten.slice(0,800)}`);
   }
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // "what works" once on the overview (E3/F6)
   assert.equal((await page.locator('#aboutBody').innerText()).split('Das gelingt').length - 1, 1, '"Das gelingt" once on the overview');
   // pressed ? readable: white on blue
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
   const farbe = await page.evaluate(() => getComputedStyle(document.querySelector('#pHelp')).color);
-  assert.equal(farbe, 'rgb(255, 255, 255)', 'the pressed ? is white');
+  assert.equal(farbe,await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bq-ink').trim()).then(async token=>page.evaluate(token=>{const e=document.createElement('span');e.style.color=token;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c;},token)),'Help consumes the canonical normal-button ink');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

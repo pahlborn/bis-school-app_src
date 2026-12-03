@@ -178,6 +178,13 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
     append(...cs) { for (const c of cs) this.appendChild(typeof c === 'object' ? c : Object.assign(new Knoten('#text'), { _text: String(c) })); }
     prepend(...cs) { for (const c of [...cs].reverse()) { const k = typeof c === 'object' ? c : Object.assign(new Knoten('#text'), { _text: String(c) }); k.remove(); k.parentNode = this; this.childNodes.unshift(k); } }
     insertBefore(c, ref) { c.remove(); const i = this.childNodes.indexOf(ref); c.parentNode = this; if (i < 0) this.childNodes.push(c); else this.childNodes.splice(i, 0, c); return c; }
+    before(...cs) {
+      const parent=this.parentNode;if(!parent)return;
+      const nodes=cs.flatMap(c=>c instanceof Knoten?(c.tagName==='FRAGMENT'?[...c.childNodes]:[c]):[Object.assign(new Knoten('#text'),{_text:String(c)})]);
+      let i=parent.childNodes.indexOf(this)-1;while(i>=0&&nodes.includes(parent.childNodes[i]))i--;
+      const previous=parent.childNodes[i]||null;for(const n of nodes)n.remove();
+      const anchor=previous?parent.childNodes[parent.childNodes.indexOf(previous)+1]:parent.childNodes[0];for(const n of nodes)parent.insertBefore(n,anchor);
+    }
     removeChild(c) { this.childNodes = this.childNodes.filter((x) => x !== c); c.parentNode = null; return c; }
     replaceChildren(...cs) { this._leeren(); this.append(...cs); }
     remove() { if (this.parentNode) this.parentNode.removeChild(this); }

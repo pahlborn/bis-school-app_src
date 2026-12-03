@@ -165,7 +165,7 @@ jedeWelt('Einladungen (Aufgabe "Erstanmeldung per QR-Code"): je Person eine HTML
   assert.equal(r.aus.includes(ZC), false, 'Zugangscode nie in der Ausgabe');
   assert.match(r.aus, /Einladungen \(3, nur auf diesem Rechner/);
   const st = lesen(ordner).personen, lies = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
-  // Erwachsene: E-Mail-Entwurf mit Link und QR-Code; der Link traegt Zugangscode, Startcode und die Pruefwoerter des Ausstellers
+  // Erwachsene: Einladungsdatei mit Link und QR-Code; der Link traegt Zugangscode, Startcode und die Pruefwoerter des Ausstellers
   const mail = lies('Big-Quest-Einladung-peter.ahlborn.html');
   const link = anmEinladungslink(TESTINSTANZ.adresse, { zugang: ZC, anmeldename: 'peter.ahlborn', code: st['peter.ahlborn'].startcode.code, fingerabdruck: st['peter.ahlborn'].startcode.fp });
   assert.ok(mail.includes('href="' + link.replace(/&/g, '&amp;') + '"'), 'Link');

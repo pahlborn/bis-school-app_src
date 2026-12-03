@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2' };
@@ -23,7 +23,7 @@ async function kindDann(page, wer) {
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const hilfe = async (page) => { await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack'); };
 const weg = (page, sel) => page.waitForSelector(sel, { state: 'detached' });
@@ -34,16 +34,16 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   assert.equal(await page.locator('#aboutBody details.psec[data-psec="app"]').count(), 0, 'no guide chapter on the overview');
   await hilfe(page);
   assert.match(await page.textContent('#aboutBody h1.psubjtitle'), /Hilfe/);
-  await page.locator('#pFirstSteps > summary').click();
+  assert.equal(await page.locator('#pFirstSteps').evaluate(d=>d.open),true,'First steps starts open');
   const t = await page.locator('.phelp-view').innerText();
   assert.ok(t.includes('Erste Schritte') && t.includes('Kind anlegen'), 'parents guide');
   assert.equal(await page.locator('.psubject, details.psec').count(), 0, 'nothing else in the help view');
   assert.equal(await page.getAttribute('#pHelp', 'aria-pressed'), 'true');
-  assert.ok(await page.locator('.phdr #parentClose').isVisible(), 'log out stays in view');
-  await page.locator('.phdr [data-plang="en"]').click();
+  await page.locator('#pMenu').click();assert.ok(await page.locator('.phdr #parentClose').isVisible(), 'log out in actual menu');await page.locator('#pMenu').press('Escape');
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.waitForFunction(() => document.querySelector('.phelp-view')?.innerText.includes('First steps'));
   assert.match(await page.textContent('#pHelpBack'), /← Back/);
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // teacher: own guide
   const l = await oeffnen(browser, server);
   await kindDann(l.page, 'frau');
@@ -63,18 +63,18 @@ test('B2 routes: #eltern/hilfe, browser back, "← back", ? again; switching ⚙
   assert.ok(await page.locator('.psubject').count(), 'overview after browser back');
   // ? then "← back"; ? then ? again
   await hilfe(page); await page.locator('#pHelpBack').click(); await weg(page, '#pHelpBack');
-  await hilfe(page); await page.locator('#pHelp').click(); await weg(page, '#pHelpBack');
+  await hilfe(page); await page.locator('#pHelp').click();assert.ok(await page.locator('#pHelpBack').isVisible(),'Help remains the current destination');await page.locator('#pHelpBack').click();await weg(page,'#pHelpBack');
   // ⚙ → ? → ⚙ → ?: one browser back leads to the overview
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
+  await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await hilfe(page); assert.equal(await page.locator('#pSetBack').count(), 0);
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
+  await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await hilfe(page);
   assert.equal(await page.evaluate(() => location.hash.split('?')[0]), '#eltern/hilfe');
   await page.goBack(); await weg(page, '#pHelpBack');
   assert.equal(await page.locator('#pSetBack').count(),1,'one step back: actual settings origin');
-  await page.locator('#pOverview').click();
+  await elternSeite(page,'home');
   // before the login: the help view after the login
-  await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])');
+  await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])');
   await page.evaluate(() => { location.hash = '#eltern/hilfe'; });
   await page.waitForSelector('#loginUser');
   await page.locator('#loginUser').fill('papa'); await page.locator('#loginPw').fill('Moon-Glass-Paper-8812'); await page.locator('#loginGo').click();

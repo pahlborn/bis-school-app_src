@@ -10,7 +10,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { appLesen } from '../werkzeug/module.mjs';
-import { browserStarten, elternSeite } from './app-hilfen.mjs';
+import {browserStarten,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -38,7 +38,7 @@ async function elternbereich(page) {
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
 async function info(page, psec) {
@@ -61,7 +61,7 @@ test('T1–T3 new titles in the grown-ups area, German and English, with the ⓘ
   assert.equal((await page.textContent('#tabInfo')).trim(), NEU.de[0]);
   assert.equal(await info(page, 'support'), 'So unterstützen Sie Ihr Kind');
   assert.equal(await info(page, 'school'), 'Evaluations');
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.deepEqual(await kapitel(page), NEU.en);
   assert.equal((await page.textContent('[data-pfirststeps]')).trim(), 'First steps');
   assert.equal(await info(page, 'support'), 'How to support your child');

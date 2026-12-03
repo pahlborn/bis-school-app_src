@@ -1,4 +1,4 @@
-import {toggleEvaluations} from './app-hilfen.mjs';
+import {toggleEvaluations,elternMenueAktion,browserStarten,appServer,appOeffnen} from './app-hilfen.mjs';
 // Evaluations neu gestaltet (Peter, 05.11., Punkt 4). Erfundene Schuldaten (60 Aufgaben über gut ein Schuljahr),
 // keine echten. Echte Klicks.
 //  T1  Tabelle: eine Zeile je bewerteter Aufgabe (Datum · Fach · Aufgabe · Einstufungen in Worten · Details), neueste zuerst;
@@ -17,7 +17,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { appLesen } from '../werkzeug/module.mjs';
 import { SCHOOL_STANDARD_CATALOG } from '../src/module/standardkatalog.mjs';
-import { browserStarten, appServer, appOeffnen } from './app-hilfen.mjs';
+
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2' };
@@ -76,7 +76,7 @@ async function erwachsen(page, wer, pw = C[wer]) {
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, pw);
   if (pw === C[wer]) await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const kapitel = (page) => page.locator('#pEvaluations');
 async function kapitelOeffnen(page) { if(!await page.locator('#pEvaluations').count())await toggleEvaluations(page); }
@@ -136,7 +136,7 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
   const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 320, height: 800 } });
   await kindAnmelden(page); await erwachsen(page, 'papa');
   for (const lang of ['de', 'en']) {
-    await page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await kapitelOeffnen(page);
     const catalog = page.locator('#pStandardCatalog');
     if(await catalog.evaluate(d=>d.open)){await catalog.locator('summary').focus();await page.keyboard.press('Enter');assert.equal(await catalog.evaluate(d=>d.open),false,'native keyboard closes the preserved state');}
@@ -260,7 +260,7 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
 test('T4 English: the same view, no German', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 1000, height: 900 } });
   await kindAnmelden(page); await erwachsen(page, 'papa');
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await kapitelOeffnen(page);
   const k = kapitel(page);
   assert.deepEqual(await k.locator('.pstab > .pslabels > span').allTextContents().then((x) => x.slice(0, 4)), ['Date', 'Subject', 'Assignment', 'Rating']);
@@ -319,7 +319,7 @@ test('T6 the child sees none of it; a teacher only with the grant "school data" 
   await freigabe(['learning']);
   await erwachsen(page, 'frau');
   assert.equal(await page.locator('details.psec[data-psec="school"], .pstab').count(), 0, 'learning only: no school assessments');
-  await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])');
+  await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])');
   await freigabe(['learning', 'school']);
   await erwachsen(page, 'frau', 'Moon-Glass-Paper-8812');
   await kapitelOeffnen(page);

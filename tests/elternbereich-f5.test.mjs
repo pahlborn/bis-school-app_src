@@ -6,7 +6,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2' };
@@ -31,9 +31,9 @@ test('T17 supporting your child: our suggestion on top, link to the calendar rem
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   for (const lang of ['de', 'en']) {
-    await page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     const d = await kapitel(page);
     const body = d.locator('.psec-body');
     const erstes = body.locator('> *:nth-child(2)');
@@ -48,7 +48,7 @@ test('T17 supporting your child: our suggestion on top, link to the calendar rem
     // not in "At a glance"
     assert.ok(!(await page.locator('#pGlance').count()) || !/Vorschlag|suggestion/.test(await page.locator('#pGlance').innerText()));
   }
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // the link opens ⚙ "For <child>" with the calendar reminder
   const d = await kapitel(page);
   const link = d.locator('a.pgo[data-pgoto="kalender"]');
@@ -68,7 +68,7 @@ test('a teacher with a grant sees the chapter without the link into ⚙', async 
   await page.evaluate(([id, g]) => localStorage.setItem('bq2_' + id + '__grants', JSON.stringify(g)), [id, [{ id: 'g1', grantee: fid, scope: ['learning'], from: tag(0), until: tag(10), by: pid }]]);
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'frau', C.frau); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   const d = await kapitel(page);
   assert.match(await d.innerText(), /Unser Vorschlag/);
   assert.equal(await d.locator('a.pgo').count(), 0, 'no link into ⚙ for the teacher');

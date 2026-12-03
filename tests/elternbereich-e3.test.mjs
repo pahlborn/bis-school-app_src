@@ -4,7 +4,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', mama: 'MAMA-2345', frau: 'TEAC-HER2' };
@@ -34,10 +34,10 @@ async function besuch(page, wer) {
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, erste.has(wer) ? PW[wer] : C[wer]);
   if (!erste.has(wer)) { await passwortSetzen(page, PW[wer]); erste.add(wer); }
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   return blick(page);
 }
-async function raus(page) { await page.locator('#parentClose').click(); await page.locator('#parentClose').waitFor({ state: 'detached' }).catch(() => {}); }
+async function raus(page) { await elternMenueAktion(page,'#parentClose'); await page.locator('#parentClose').waitFor({ state: 'detached' }).catch(() => {}); }
 const idee = (t) => (t.match(/💡[^\n]*/) || [''])[0];
 
 test('T15 at a glance: counted since the last visit of each grown-up; sentence without practice; the idea changes; teacher without the first line', async () => {
@@ -61,9 +61,9 @@ test('T15 at a glance: counted since the last visit of each grown-up; sentence w
   assert.match(t, /🌱 Seit Ihrem letzten Besuch: 5 Aufgaben, 1 neues Abzeichen/);
   const idee2 = idee(t); assert.notEqual(idee2, idee1, 'the next idea on every visit');
   // rendering again inside the same visit keeps the count and the idea
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await blick(page), /🌱 Since your last visit: 5 tasks, 1 new badge/);
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   assert.equal(idee(await blick(page)), idee2);
   // "More" opens the subject of what we work on
   await page.locator('#pGlance [data-pquest="numbers"]').click(); await page.waitForSelector('#pSchool');
