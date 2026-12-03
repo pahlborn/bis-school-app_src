@@ -1,0 +1,95 @@
+{
+  "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+  "runIdReportedByAtlas": 47092697299,
+  "scope": "All6 locally archived verification raw logs independently read",
+  "aggregate": {
+    "tests": 1383,
+    "pass": 1382,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "logs": [
+    {
+      "shard": 1,
+      "sha256": "8f0d7698c68d6a6dabb734c726defe992e107a88781f44a4ccc99c2dd60d2e4b",
+      "counts": {
+        "tests": 268,
+        "pass": 268,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "shard": 2,
+      "sha256": "c1521cbc15ce157908417db76a4262640061500c57830d7a2e2aded4cf27230f",
+      "counts": {
+        "tests": 211,
+        "pass": 210,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [
+        "help sits at the quest: closed initially, highlighted where support helps; German and English"
+      ]
+    },
+    {
+      "shard": 3,
+      "sha256": "7307030f9d0dc8145221bb3dba2e380da9cc5e552154676f6a265885cf639243",
+      "counts": {
+        "tests": 237,
+        "pass": 237,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "shard": 4,
+      "sha256": "3469bfaf5a6a35e553a336fa9e4edc459fc6e62b3a6b2491a18ba2cfc6ed2b52",
+      "counts": {
+        "tests": 199,
+        "pass": 199,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "shard": 5,
+      "sha256": "754d2958bd031af7dddb8ca30e708e52d62ce2596160ff13a8f23eca6477d734",
+      "counts": {
+        "tests": 263,
+        "pass": 263,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "shard": 6,
+      "sha256": "9f267c86a11d1d901cf1fdef1c76c6b06ed7b32f0a76d9df7ebba17f50368083",
+      "counts": {
+        "tests": 205,
+        "pass": 205,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    }
+  ]
+}

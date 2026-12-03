@@ -9,3 +9,7 @@ All three real runs completed with result_ready, a unique session and31/31 assig
 |11–15|[A3](a3/report.md)|[47089196315](https://github.com/pahlborn/agentarium/actions/runs/47089196315)|
 
 Owner dispositions and corrected source/photos are pending. A prescription to shrink a native44px checkbox is not automatically accepted: the task requires44px targets and prohibits inventing a missing canonical recipe. P9 worksheet-status BLOCKED is a reviewer scope mismatch: actual completed worksheets are P4 and were supplied to A1. Historical mobile generated-prefix duplication must be distinguished from original literal words and newly stacked field headers. These points need factual dispositions, not a fictional reviewer clearance.
+
+## Actual correction review · pages6–15 · source8b26
+
+[A5 report](a5/report.md), [workflow47093824856](https://github.com/pahlborn/agentarium/actions/runs/47093824856),29/29actualimageReads,result_ready, observedcostUSD0.4073975. PASS_WITH_LIMITS and “geprüft, in Ordnung” for its statedscope only; p2D7remainsopen and futureheadcarryforwardrequiresrealunchanged-surfaceproof. Native costs unknown. Total observed real reviewcost sofarUSD1.6453992.

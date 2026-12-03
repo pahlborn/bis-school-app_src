@@ -1,3 +1,5 @@
+Current exact8b26 CI: [1383tests/1382pass/1fail, zero skipped/TODO/cancelled](ci-summary.json); [independent raw-log readback](independent-ci-log-hashes.json). Only remaining failure is the help mini-label source-word assertion under CSSuppercase; corrected assertion is pending on next source. [Independent8b26 interim report](QA_REPORT-8b26-interim.md) retains D7. [Actual Claude correction review pages6–15](../../claude/a5/report.md) is PASS_WITH_LIMITS/“geprüft, in Ordnung” within its explicitly bounded static scope, not a global acceptance or D7 waiver.
+
 **Independent remaining finding:** D7 outer help panel is still soft and merges its newly soft tiles. This8b26 evidence is not accepted; a targeted, separately versioned correction is pending. Other initial findings and scope classifications remain documented, with independent checks and real correction review separate. No photograph is relabelled as a newer source.
 
 # Paket S · Teil3 · Schritt1 · 0.164.0-beta
