@@ -281,6 +281,7 @@ Offene Fragen zu Aufbau und Inhalt, vor dem Auftrag für Paket S, Teil 3, zu ent
 Entschieden (Peter 03.12.):
 
 - **Kopf auf Unterseiten:** Die Kopfzeile erscheint auf jeder Seite des Elternbereichs. Der große Titel „Big Quest“ mit Motto steht nur auf der Übersicht.
+- **Kopfzeile und Navigation:** Die Kopfzeile trennt nach Zweck. Links „Elternbereich · [Name] ▾“ (Kindauswahl als Teil des Titels), rechts „Hilfe“ (sichtbar) und „☰“ (Menü). Im Menü: Evaluations & Aufgabensteuerung, ⚙ Einstellungen, Sprache als Wort („Deutsch / English“, auch für Windows ohne Flaggen), ganz unten Abmelden. Kein eigener Knopf „Evaluations & Aufgabensteuerung“ in der Kopfzeile und keine Reiter: Eltern sollen nicht zum Eingreifen verleitet werden. Auf der Übersicht eine ruhige Zeile wie in der Fachansicht: „🎯 Aufgaben wählt Big Quest automatisch · Anpassen ›“. Damit „Evaluation übernehmen“ trotzdem gefunden wird: Verweis in „Erste Schritte“ der Hilfe und ein Hinweis auf der Übersicht, solange keine Evaluation eingetragen ist. Vor Teil 3 als Variante im Styleguide zeigen. Ersetzt die Anordnung der Kopfzeile aus Paket 3, Schritt 2, Punkt A1.
 
 Für V2:
 
