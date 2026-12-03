@@ -1,0 +1,1226 @@
+{
+  "sourceCommit": "e7f2ff190c1d2e8b9cd8db4ee0ed5dddb95e1177",
+  "workingTree": false,
+  "indexSHA256": "0c7cc7108315d9ae6c6d781ddb431ea6d33b9da95e695c00b1b382deb99448d9",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "createdAt": "2026-12-03T11:21:14.523Z",
+  "synthetic": true,
+  "captures": [
+    {
+      "page": 2,
+      "state": "top",
+      "file": "images/a4-p02-top-light-390.png",
+      "sha256": "396b0816e7e06e5b5a21fff85fdd85f7c2ff3a6e472432272c76f7b97b9a5fb3",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help",
+      "file": "images/a4-p02-help-light-390.png",
+      "sha256": "88cbe968ab02ebdd160eaebe4d8702825479dafc042f8f87ddd308c000e307ae",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 460,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 460,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help-lower",
+      "file": "images/a4-p02-help-lower-light-390.png",
+      "sha256": "72a6b23e6462019a8db94b4a9cd075b4cb3b6cee07b9a17fdd7d07eb43cd54a4",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 853,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 853,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "closed-cards",
+      "file": "images/a4-p02-closed-cards-light-390.png",
+      "sha256": "ad48b67e6689ea11909234fd1126c8e1ad33f11e981a3fa5c473be6d8bf861c9",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 1629,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 1629,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "top",
+      "file": "images/a4-p02-top-dark-390.png",
+      "sha256": "15c1c4404b91a7cac4edcc5b228cd34244dd743fd4234624e9cf68c9a11defc6",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help",
+      "file": "images/a4-p02-help-dark-390.png",
+      "sha256": "c01161536ed00a817d05d318a4a01d2a9b167e5749dba03a98e53504b5a9458a",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 460,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 460,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help-lower",
+      "file": "images/a4-p02-help-lower-dark-390.png",
+      "sha256": "84462a47f463982229694cc131faef05175027f19c1420ad684d55147385520e",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 853,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 853,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "closed-cards",
+      "file": "images/a4-p02-closed-cards-dark-390.png",
+      "sha256": "381003db9c63e19815fed332cdffe7a8346599350a795c87941f703c6df73582",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 1629,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 1629,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/fach/maths?kind=p_1MYCG4BJ1VHFX906K89HZCDWPP"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "top",
+      "file": "images/a4-p02-top-light-1280.png",
+      "sha256": "05b8fc3e192d772791d272ba6ea39fe6aec90e5863b2ee1d6e4e1f8b757993e2",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help",
+      "file": "images/a4-p02-help-light-1280.png",
+      "sha256": "2294f17b831d40f3d5679824dd600c5cfe80032a8837b9cc444236b1ebcd7cee",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 385,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 385,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help-lower",
+      "file": "images/a4-p02-help-lower-light-1280.png",
+      "sha256": "79771f6c621ff6a834db92d01670e9b63b406fbafa67eaa559bd9ea77e3b8aaf",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 532,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 532,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "closed-cards",
+      "file": "images/a4-p02-closed-cards-light-1280.png",
+      "sha256": "4305d389e679acea2faa302537b948578f42690812a79c14cd4eb69afaf67d4a",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 875,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 875,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "surface": [
+            255,
+            255,
+            255,
+            1
+          ],
+          "soft": [
+            247,
+            249,
+            253,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                247,
+                249,
+                253,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "top",
+      "file": "images/a4-p02-top-dark-1280.png",
+      "sha256": "f08a578a9c75459dd408561c970e5a67e1f212e61b85fc74f997f5774d8dc79b",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 0,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help",
+      "file": "images/a4-p02-help-dark-1280.png",
+      "sha256": "dd73d369fd827847d9ac96dce1ea6f15ff19eb733fe4c8c6c001980387f26551",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 385,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 385,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "help-lower",
+      "file": "images/a4-p02-help-lower-dark-1280.png",
+      "sha256": "7169045b461b5c3b0c64445a31c6821cb482be63df14ff589d9ea3d08dbe476c",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 532,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 532,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "state": "closed-cards",
+      "file": "images/a4-p02-closed-cards-dark-1280.png",
+      "sha256": "b013a61e018a7a15dc576f8b4e29a9ccc3a202e135d86a52d3531d6a21fbf452",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 875,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 875,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/fach/maths?kind=p_6S9KCZ0NX2E6R2X5VT7GMFQH57"
+      },
+      "paint": [
+        {
+          "outer": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "surface": [
+            26,
+            35,
+            56,
+            1
+          ],
+          "soft": [
+            39,
+            52,
+            78,
+            1
+          ],
+          "tiles": [
+            {
+              "text": "🎯 Ziel",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "👀 Hilfreich ist oft",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            },
+            {
+              "text": "💡 Ideen für zu Hause",
+              "paint": [
+                39,
+                52,
+                78,
+                1
+              ]
+            }
+          ],
+          "valid": true
+        }
+      ]
+    }
+  ]
+}
