@@ -1,0 +1,440 @@
+{
+  "version": "0.165.0-beta",
+  "sourceCommit": "0aa8c057706625fa807831ef021dab52996b0ddd",
+  "deliveryCommit": "c6cadb430376eb9e38f48a25caac1a49704aab35",
+  "backupBranch": "sicherung/stand-test-0.165.0",
+  "sourceTreeExactlyEqualsPassedPR381": true,
+  "fullTestResult": {
+    "source": "0aa8c057706625fa807831ef021dab52996b0ddd",
+    "startedAt": "2026-12-03T17:14:35.414632+00:00",
+    "finishedAt": "2026-12-03T17:32:31.190012+00:00",
+    "originalPackageTestScriptSHA256": "0c2f515034f1611868946c77e6226d9222dc9feca902fbe52f6d3b73336d71db",
+    "onlyExecutionDifference": "test-concurrency7 to3, as existing CI job. Same entire test file list; no sharding or name filter; no timeout/assertion/source changes.",
+    "exitCode": 0,
+    "counts": {
+      "tests": 1395,
+      "pass": 1395,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "sourceClean": true,
+    "retainedOriginalFailure": "npm-test-main.tap and main-first-failures.json",
+    "log": "full-main-ci-concurrency3.tap"
+  },
+  "initial7WorkerRun": {
+    "tests": 1395,
+    "pass": 1393,
+    "fail": 2,
+    "reason": "Two UI action timeouts; first failed log preserved. Same two unchanged cases pass in isolation and in the full3worker run.",
+    "failureCases": [
+      "STEP2 every actual parent source/licence/school link is anchored and has no external effect before Continue, Cancel or Escape",
+      "E: actual parent login waits for sync, real loaded count, 15s pending, BQ-3001 recovery and stale logout"
+    ]
+  },
+  "build": {
+    "version": {
+      "n": 349,
+      "major": 0,
+      "minor": 165,
+      "patch": 0,
+      "kanal": "beta",
+      "hash": "0aa8c05",
+      "date": "03.12.2026 18:32",
+      "draft": false
+    },
+    "checks": [
+      {
+        "name": "Schuldaten leer (SCHOOL_DATA=null)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "kein Text aus schuldaten.json (35 gesucht)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Konten leer (APP_ACCOUNTS ohne konten.json)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "keine Kennung und kein Startcode-Hash aus konten.json (12 gesucht)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "ohne Familienpasswort (kein Tresor, App im Klartext)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Salz des Familienpassworts fehlt",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "kein bq2_, bq_, Token der Werkstatt-Apps, bqUpdateTo",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "feste Speicherstellen nur mit bqt (13 gefunden)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Token-Eintrag bqt_gh",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Geraetedaten und Token geraeteweit (GLOBAL_KEYS)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "mit dem Test-Repo verbunden (pahlborn/bis-school-app-testdaten)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Schulbewertungen nur auf der Testinstanz",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Aktualisierung ohne Schluessel (Version aus der Seite im Klartext)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "keine verbotenen Woerter (17 gesucht, ganze App)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Schriften eingebettet, nichts von Google Fonts (Fredoka, Nunito)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Testbau (Module github, konto, geraeteabgleich)",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Version eingesetzt",
+        "ok": true,
+        "fund": ""
+      },
+      {
+        "name": "Name \"Test\" auf dem Home-Bildschirm",
+        "ok": true,
+        "fund": ""
+      }
+    ],
+    "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+    "canonicalCSSExactlyOnce": true,
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 7083442,
+        "sha256": "d234846612c2ff554830e7af20acd1faa3fb250a5b6c90ad816fa16f92335cb9"
+      },
+      {
+        "name": "manifest.webmanifest",
+        "bytes": 301,
+        "sha256": "3fd8fd91f56de3813d2c7135afd4b15959bf567b4662b4ac29d5a73ba807d689"
+      },
+      {
+        "name": "icon-180.png",
+        "bytes": 5128,
+        "sha256": "3c63f5f3182aa21558d379836eee4e42b391e59ce417f48eff175c08efe29ee6"
+      },
+      {
+        "name": "icon-192.png",
+        "bytes": 5351,
+        "sha256": "a7978e221d0a4644f99ddde5a687178677fcad59787ac52f2400dc736ef81add"
+      },
+      {
+        "name": "icon-512.png",
+        "bytes": 7115,
+        "sha256": "0f812cebfc6dfe6c9199d51537d847a193dcf0c304ed0bf7d37a40a7c5ff6988"
+      }
+    ]
+  },
+  "pages": {
+    "run": 47163767227,
+    "head": "c6cadb430376eb9e38f48a25caac1a49704aab35",
+    "build": "success",
+    "report-build-status": "success",
+    "deploy": "success",
+    "publishedVersionCheckRun": 47163769569,
+    "publishedVersionCheck": "success"
+  },
+  "liveCompare": "gleich",
+  "publicVerification": {
+    "startedAt": "2026-12-03T17:35:17.146Z",
+    "expectedHead": "0aa8c057706625fa807831ef021dab52996b0ddd",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 7083442,
+        "sha256": "d234846612c2ff554830e7af20acd1faa3fb250a5b6c90ad816fa16f92335cb9",
+        "equalsMainBuild": true
+      },
+      {
+        "name": "manifest.webmanifest",
+        "bytes": 301,
+        "sha256": "3fd8fd91f56de3813d2c7135afd4b15959bf567b4662b4ac29d5a73ba807d689",
+        "equalsMainBuild": true
+      },
+      {
+        "name": "icon-180.png",
+        "bytes": 5128,
+        "sha256": "3c63f5f3182aa21558d379836eee4e42b391e59ce417f48eff175c08efe29ee6",
+        "equalsMainBuild": true
+      },
+      {
+        "name": "icon-192.png",
+        "bytes": 5351,
+        "sha256": "a7978e221d0a4644f99ddde5a687178677fcad59787ac52f2400dc736ef81add",
+        "equalsMainBuild": true
+      },
+      {
+        "name": "icon-512.png",
+        "bytes": 7115,
+        "sha256": "0f812cebfc6dfe6c9199d51537d847a193dcf0c304ed0bf7d37a40a7c5ff6988",
+        "equalsMainBuild": true
+      }
+    ],
+    "views": [
+      {
+        "width": 390,
+        "height": 900,
+        "mode": "light",
+        "scrollWidth": 390,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "prefersDark": false,
+        "theme": "light",
+        "bodyBackground": "rgb(238, 242, 251)",
+        "visibleVersion": "V 0.165 (Betaversion)"
+      },
+      {
+        "width": 390,
+        "height": 900,
+        "mode": "dark",
+        "scrollWidth": 390,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "prefersDark": true,
+        "theme": "dark",
+        "bodyBackground": "rgb(15, 22, 38)",
+        "visibleVersion": "V 0.165 (Betaversion)"
+      },
+      {
+        "width": 768,
+        "height": 900,
+        "mode": "light",
+        "scrollWidth": 768,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "prefersDark": false,
+        "theme": "light",
+        "bodyBackground": "rgb(238, 242, 251)",
+        "visibleVersion": "V 0.165 (Betaversion)"
+      },
+      {
+        "width": 768,
+        "height": 900,
+        "mode": "dark",
+        "scrollWidth": 768,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "prefersDark": true,
+        "theme": "dark",
+        "bodyBackground": "rgb(15, 22, 38)",
+        "visibleVersion": "V 0.165 (Betaversion)"
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "mode": "light",
+        "scrollWidth": 1280,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "prefersDark": false,
+        "theme": "light",
+        "bodyBackground": "rgb(238, 242, 251)",
+        "visibleVersion": "V 0.165 (Betaversion)"
+      },
+      {
+        "width": 1280,
+        "height": 900,
+        "mode": "dark",
+        "scrollWidth": 1280,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "prefersDark": true,
+        "theme": "dark",
+        "bodyBackground": "rgb(15, 22, 38)",
+        "visibleVersion": "V 0.165 (Betaversion)"
+      }
+    ],
+    "pageErrors": [],
+    "blockedRequests": [],
+    "surface": "Five real public HTTPS files byte-compared with the exact main build. Those unchanged downloaded bytes rendered at public origin in fresh anonymous contexts; no login, provider/storage writes, application source changes or state hooks. Browser rendering is separate from the actual HTTPS byte fetch.",
+    "physicalDevice": false,
+    "network": "Node22 --use-env-proxy with inherited proxy and TLS verification",
+    "version": {
+      "n": 349,
+      "major": 0,
+      "minor": 165,
+      "patch": 0,
+      "kanal": "beta",
+      "hash": "0aa8c05",
+      "date": "03.12.2026 18:32",
+      "draft": false
+    },
+    "adventImages": [
+      {
+        "day": 1,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 2,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 3,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 4,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 5,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 6,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 7,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 8,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 9,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 10,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 11,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 12,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 13,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 14,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 15,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 16,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 17,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 18,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 19,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 20,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 21,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 22,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 23,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "day": 24,
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "status": "PASS",
+    "finishedAt": "2026-12-03T17:35:22.951Z"
+  },
+  "otherTrackedDeliveryFilesUnchanged": true,
+  "physicalDevicesAndRealOlderBackup": "not run, remain separate before child release",
+  "localLogHashes": {
+    "npm-test-main.tap": "bf0cb7836c81595d6d05a94deb6b17f9cc5dd5048da3db39c141b764e93fe35d",
+    "main-first-failures.json": "5f33edf12dc473ed83c18a271563a6f8c9689b8587d7376553647f15ddcecfd9",
+    "two-failures-isolated.tap": "2f6ab923329cc2addf2d735c57b73507d7b389c82ac892b56dfa0f451c761442",
+    "full-main-ci-concurrency3.tap": "0ff5dc9824516f10a0a0a7f21705d916f6dba878a4d6f4b68f0efaa931e79531",
+    "main-testbuild.log": "4b6d4fda06e04c45062b7cd09bd64ec56bd5c28f21778626f7bb993930b4c643",
+    "publish.log": "41b1a5641595cdf559b70023d8990dccba177d1ce9c00f485cc6b9077ef27f22",
+    "live-compare.log": "4a1aa8625a9dd54e31f8141d2c7febf3a8f6566835644ce400bde00f98277c09",
+    "public-verification.json": "28b2155c95e30d90c6f2970ac84d940b726baaa942535d5a5081f642bd2993ba"
+  }
+}
