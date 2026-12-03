@@ -56,7 +56,7 @@ function geraet(t, welt, { name, hash = '', ua = UA.ipad, speicher = {}, anpasse
   G.text = () => S.lauf(() => S.$('#loginBody').textContent);
   G.eltern = () => S.lauf(() => S.$('#aboutBody').textContent);
   G.klick = (sel) => S.lauf(() => { const e = finde(sel) || (/^#[\w-]+$/.test(sel) && S.ctx.document.querySelector('body').querySelector(sel)); if (!e) throw new Error(name + ': nicht gefunden ' + sel); e.click(); });
-  G.tippe = (sel, v) => S.lauf(() => { const e = finde(sel); if (!e) throw new Error(name + ': Feld fehlt ' + sel); e.value = v; });
+  G.tippe = (sel, v) => S.lauf(() => { const e = finde(sel); if (!e) throw new Error(name + ': Feld fehlt ' + sel); e.value = v;e.dispatchEvent({type:'input',target:e,currentTarget:e}); });
   G.absenden = (knopf) => S.lauf(() => {
     const k = finde(knopf); if (!k) throw new Error(name + ': Knopf fehlt ' + knopf);
     k.click(); const f = k.closest('form');
@@ -136,9 +136,8 @@ async function kindAnlegen(P, vorname, erwarteterName) {
   P.einstellungen('familie');
   P.klick('#kKindAnlegen');
   await P.wartenAuf('#kKindForm');
-  P.tippe('#kKindName', vorname); P.absenden('#kKindWeiter');
-  await P.wartenAuf('#kKind2Form');
-  assert.equal(P.im('#kKindLogin').value, erwarteterName, 'Vorschlag der App fuer den Anmeldenamen');
+  P.tippe('#kKindName', vorname); await P.wartenAuf('#kKindForm');
+  const auto=vorname.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'').slice(0,20);assert.equal(P.im('#kKindLogin').value,auto,'STEP2 user name follows the actual first-name input');if(auto!==erwarteterName)P.tippe('#kKindLogin',erwarteterName);
   P.absenden('#kKindGo');
   await P.wartenAuf('#kQr');
   return { ...qrLink(P, erwarteterName), name: erwarteterName };

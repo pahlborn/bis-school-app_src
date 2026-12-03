@@ -1,4 +1,4 @@
-import {toggleEvaluations} from './app-hilfen.mjs';
+import {toggleEvaluations,elternMenueAktion,browserStarten,LADEZEIT_MS,elternSeite} from './app-hilfen.mjs';
 import { MODUL_DATEIEN } from '../werkzeug/module.mjs';
 // Vorbereitung Stufe 4, Aufgabe "Familienfassung bauen" (05.11.): Bauart "Familie" (werkzeug/familie.mjs, familieBauen
 // in werkzeug/bauen.mjs) - die echte App mit Konto-, GitHub- und Abgleich-Modulen, ohne konten.json, ohne Schuldaten,
@@ -34,7 +34,7 @@ import { anmStartlink } from '../src/module/anmeldung.mjs';
 import { neuFormular, registrieren } from './erstanmeldung-hilfen.mjs';
 import { keyFingerprint } from '../src/module/krypto.mjs';
 import { appSandbox, stellbareUhr } from './app-sandbox.mjs';
-import { browserStarten, LADEZEIT_MS, elternSeite } from './app-hilfen.mjs';
+
 import { githubNachbau } from './module/github-nachbau.mjs';
 import { TEST_PW } from './hilfen.mjs';
 
@@ -263,7 +263,7 @@ function geraet(t, W, { name, hash = '' } = {}) {
   G.text = () => S.lauf(() => S.$('#loginBody').textContent);
   G.eltern = () => S.lauf(() => S.$('#aboutBody').textContent);
   G.klick = (sel) => S.lauf(() => { const e = finde(sel); if (!e) throw new Error(name + ': nicht gefunden ' + sel); e.click(); });
-  G.tippe = (sel, v) => S.lauf(() => { const e = finde(sel); if (!e) throw new Error(name + ': Feld fehlt ' + sel); e.value = v; });
+  G.tippe = (sel, v) => S.lauf(() => { const e = finde(sel); if (!e) throw new Error(name + ': Feld fehlt ' + sel); e.value = v;e.dispatchEvent({type:'input',target:e,currentTarget:e}); });
   G.absenden = (knopf) => S.lauf(() => { const k = finde(knopf); if (!k) throw new Error(name + ': Knopf fehlt ' + knopf); k.click(); const f = k.closest('form'); f.dispatchEvent({ type: 'submit', target: f, currentTarget: f, preventDefault() {}, stopPropagation() {} }); });
   G.warten = async (bed, was, ms = 60000) => { const t0 = Date.now(); for (;;) { if (S.lauf(bed)) return; if (Date.now() - t0 > ms) throw new Error(name + ': wartet vergeblich auf ' + was + ' - Login: ' + G.text().slice(0, 200) + ' | Eltern: ' + G.eltern().slice(0, 400)); await warte(15); } };
   G.wartenAuf = (sel) => G.warten(() => G.da(sel), sel);
@@ -307,8 +307,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   // Kind anlegen -> Start-QR -> Kathies iPad
   P.einstellungen('familie');
   P.klick('#kKindAnlegen'); await P.wartenAuf('#kKindForm');
-  P.tippe('#kKindName', 'Kathie'); P.absenden('#kKindWeiter');
-  await P.wartenAuf('#kKind2Form'); P.tippe('#kKindLogin', 'kathie'); P.absenden('#kKindGo');
+  P.tippe('#kKindName', 'Kathie'); await P.wartenAuf('#kKindForm'); P.tippe('#kKindLogin', 'kathie'); P.absenden('#kKindGo');
   await P.wartenAuf('#kQr');
   const code = P.im('#kCode').textContent;
   const K = geraet(t, W, { name: 'Kathies iPad', hash: link(anmStartlink('http://127.0.0.1/', { anmeldename: 'kathie', code, fingerabdruck: fp })) });
@@ -341,11 +340,11 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   await familyCopyBrowser(P, W);
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-familie-kandidat');
   const candidate = await familieBauen(TEST_PW, { ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 164, 0, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 165, 0, 'beta']);
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
-  t.diagnostic('C/G candidate family: 0.164.0-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+  t.diagnostic('C/G candidate family: 0.165.0-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
 
 
   // Export: lesbare Seite und JSON
@@ -391,8 +390,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   // zweites Kind Ben (eigenes Geraet, uebt) und Peters zweites Geraet (Name + Passwort), das Bens Stand kennt
   P.einstellungen('familie');
   P.klick('#kKindAnlegen'); await P.wartenAuf('#kKindForm');
-  P.tippe('#kKindName', 'Ben'); P.absenden('#kKindWeiter');
-  await P.wartenAuf('#kKind2Form'); P.tippe('#kKindLogin', 'ben'); P.absenden('#kKindGo');
+  P.tippe('#kKindName', 'Ben'); await P.wartenAuf('#kKindForm'); P.tippe('#kKindLogin', 'ben'); P.absenden('#kKindGo');
   await P.wartenAuf('#kQr');
   const B = geraet(t, W, { name: 'Bens Tablet', hash: link(anmStartlink('http://127.0.0.1/', { anmeldename: 'ben', code: P.im('#kCode').textContent, fingerabdruck: fp })) });
   await registrieren(B);
@@ -497,18 +495,18 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
     await page.clock.setFixedTime(new Date(W.uhr.jetzt()));
     await page.goto(url);
     await page.fill('#passwort', TEST_PW); await page.click('#oeffnen');
-    await page.waitForSelector('#parentClose');
+    await page.waitForSelector('#pMenu');
     assert.equal((await page.locator('#pKid').innerText()).includes(childLabel), false, 'counterproof: copied parent frame has no ready child');
     assert.equal(await page.locator('.pnokid').count(), 1, 'counterproof: child assignment is missing');
     assert.equal(await page.locator('[data-psec="school"]').count(), 0, 'counterproof: no school section before account login');
     assert.equal(await page.locator('.pbackup-note').count(), 0, 'counterproof: no backup tip before account login');
-    await page.locator('#parentClose').click();
+    await elternMenueAktion(page,'#parentClose');
     if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.164\b/);
     await page.locator('#roleAdult').click();
     await page.locator('#loginUser').fill(accountUser);
     await page.locator('#loginPw').fill(P.pw);
     await page.locator('#loginGo').click();
-    await page.waitForSelector('#parentClose');
+    await page.waitForSelector('#pMenu');
     await page.waitForFunction(label => document.querySelector('#pKid')?.textContent.includes(label), childLabel);
     assert.equal(await page.locator('.pnokid').count(), 0, 'normal account login provides the child');
     assert.equal(await page.evaluate(([id, events]) => localStorage.getItem('bqf_' + id + '__events') === events, [childId, expectedEvents]), true, 'same complete child event history after normal login');
@@ -519,7 +517,7 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
     assert.equal(await page.locator('.pbackup-note').count(), 1, 'family overview shows backup tip after practice');
     const records = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)])));
     for (const lang of ['de', 'en']) {
-      await page.locator(`.phdr [data-plang="${lang}"]`).click();
+      await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
       const note = await page.locator('.pbackup-note').innerText();
       assert.match(note, lang === 'de' ? /Tipp: Sichern Sie .+s Lernstand – so bleiben alle Erfolge erhalten\./ : /Tip: Back up .+’s learning progress to keep every achievement\./);
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), lang === 'de' ? 'Jetzt sichern' : 'Back up now');

@@ -1,4 +1,4 @@
-import {toggleEvaluations} from './app-hilfen.mjs';
+import {toggleEvaluations,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 // Paket C1 (Konzept Elternbereich 5.3, 5.4, 5.9): Schule in der Fachansicht. Erfundene Schuldaten, keine echten.
 //  T13: „Aus der Schule“ zeigt nur die Standards des Fachs, jeder Standard steht in genau einem Fach;
 //       Lehrkraft ohne Umfang „Schuldaten“ sieht weder Block noch Schul-Punkt noch Verlauf; Fokus-Etikett passt zu den nächsten Schritten.
@@ -8,7 +8,7 @@ import {toggleEvaluations} from './app-hilfen.mjs';
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2' };
@@ -37,7 +37,7 @@ async function kindDann(page, wer) {
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const fach = async (page, key) => { if (await page.$('#pBack')) await page.locator('#pBack').click(); await page.locator(`[data-psubj="${key}"]`).click(); await page.waitForSelector('#pBack'); };
 const standardZeilen = (page) => page.$$eval('#pSchool table tbody tr td:first-child', (td) => td.map((x) => x.textContent.trim()));
@@ -75,9 +75,9 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   assert.match(await page.locator('#pSchool').innerText(), /Teacher <b>learning & reflection<\/b>[\s\S]*Thinker: Obs\./);
   assert.deepEqual(await page.locator('#pSchool h4.psub').allTextContents(), ['Teacher <b>learning & reflection</b>']);
   assert.equal(await page.locator('#pSchool h4 b, #pSchool h4 script').count(), 0, 'source heading is escaped');
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.deepEqual(await page.locator('#pSchool h4.psub').allTextContents(), ['Teacher <b>learning & reflection</b>'], 'source heading stays verbatim in English');
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // history: only the assignments, the waiting one included; no standards table
   await page.locator('#pBack').click();
   await toggleEvaluations(page);
@@ -98,15 +98,15 @@ test('T13 teacher: with "learning" only no school data anywhere; with "school da
   await freigabe(['learning']);
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'frau', C.frau); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.equal(await page.locator('.pschooldot, details.psec[data-psec="school"]').count(), 0, 'learning only: no dot, no history');
   await fach(page, 'maths');
   assert.equal(await page.locator('#pSchool, .pqschool').count(), 0, 'learning only: no block, no school chip');
-  await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])');
+  await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])');
   await freigabe(['learning', 'school']);
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'frau', 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.ok(await page.locator('.pschooldot').count(), 'school data: dot');
   await toggleEvaluations(page);assert.equal(await page.locator('#pEvaluations .pstab').count(),1,'school grant: actual evaluations route contains history');await toggleEvaluations(page);
   await fach(page, 'maths');
@@ -123,7 +123,7 @@ test('C/G original school terms in both parent languages preserve source data', 
   const source = await page.evaluate(() => window.__cgSource());
   assert.equal(source.tasks.length, 5, 'all source evaluations are present');
   for (const lang of ['de', 'en']) {
-    await page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await fach(page, 'maths');
     const school = await page.locator('#pSchool').innerText();
     await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));

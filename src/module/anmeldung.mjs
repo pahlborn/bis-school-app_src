@@ -201,7 +201,7 @@ export function anmGeraetName({ ua = '', touch = false, standalone = false } = {
   const wie = standalone ? 'App' : br;
   return os && wie ? `${os} (${wie})` : os || wie;
 }
-/* the invitation as an e-mail draft (an HTML file the grown-up sends himself): QR code and link, valid 7 days, once.
+/* the invitation as an HTML file the grown-up saves or shares: QR code and link, valid 7 days, once.
    qr = the QR code as SVG (anmQr); bis = end of validity (ms); sprache 'de' | 'en'. -> { betreff, html, dateiname } */
 export function anmEinladungMail({ link, qr, anmeldename, bis, sprache = 'de' } = {}) {
   const n = kontoName(anmeldename);

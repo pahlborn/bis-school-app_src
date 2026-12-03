@@ -10,7 +10,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import { WURZEL, QUELLEN } from '../werkzeug/bauen.mjs';
-import { browserStarten, appOeffnen, elternOeffnen, elternSeite, zustand, zurStart } from './app-hilfen.mjs';
+import {browserStarten,appOeffnen,elternOeffnen,elternSeite,zustand,zurStart,elternMenueAktion} from './app-hilfen.mjs';
 
 // The app runs in a closed function. For these tests only, the served copy exposes a few
 // internals at the very end of that function; the app file itself is not changed.
@@ -112,7 +112,7 @@ test('About (DE/EN) names no school, class or place; adults retain 4 neutral sch
   }
   await page.locator('#aboutBack').click();
   await elternOeffnen(page);
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   await elternSeite(page, 'concept');
   const links = page.locator('#aboutBody a[href*="bis-school.com"]');
   assert.equal(await page.locator('#aboutBody [data-school-source]').count(), 4, 'all four source references remain');
@@ -219,7 +219,7 @@ test('old practice sheets and pending bridges are shown without private names', 
   const text = await page.textContent('#aboutBody');
   assert.ok(text.includes('Your class looked up force words'), 'old sheet prompt rewritten');
   assert.deepEqual(treffer(text), []);
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await page.locator('#aboutBack').click();
   await page.locator('#todayBtn').click();
   assert.deepEqual(treffer(JSON.stringify((await zustand(page)).round)), []);

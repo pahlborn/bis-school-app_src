@@ -9,7 +9,7 @@ import{readFile}from'node:fs/promises';
 import{konto,kontenServer,oeffnen,anmelden,passwortSetzen}from'./konten-hilfen.mjs';
 import { titleRows } from './module/titel-fixtures.mjs';
 import { RANK_POLICY } from '../src/module/titel.mjs';
-import { appServer, browserStarten, appOeffnen,frageBeantworten,zustand,klick } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,frageBeantworten,zustand,klick,elternMenueAktion} from './app-hilfen.mjs';
 
 let browser, server, family, familyAccounts;
 const restoreServers=[];
@@ -120,7 +120,7 @@ for (const [sterne, satz] of [[13, 'Next: Investigator · 3 more secure quests']
 const familyID=(user,source=family)=>source.konten.users.find(u=>u.user===user).id;
 const familyPrefix=(source=family)=>`bq2_${familyID('mia',source)}__`;
 async function child(page){await anmelden(page,'student','mia',CODE.mia);await passwortSetzen(page,PASSWORD.mia);await page.waitForSelector('#home:not([hidden])');}
-async function grownup(page,user){await page.locator('#adultBtn').click();await anmelden(page,'adult',user,CODE[user]);await passwortSetzen(page,PASSWORD[user]);await page.waitForSelector('#parentClose');}
+async function grownup(page,user){await page.locator('#adultBtn').click();await anmelden(page,'adult',user,CODE[user]);await passwortSetzen(page,PASSWORD[user]);await page.waitForSelector('#pMenu');}
 const rawTitle=(page,source=family)=>page.evaluate(pre=>Object.fromEntries(['rankSeen','rankPolicy'].map(k=>[k,localStorage.getItem(pre+k)])),familyPrefix(source));
 const rawChild=(page,source)=>page.evaluate(pre=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith(pre)).sort().map(k=>[k,Storage.prototype.getItem.call(localStorage,k)])),familyPrefix(source));
 function validRestoreFile(source,data){
@@ -148,7 +148,7 @@ for(const[lang,width,height]of[['de',768,1024],['en',1024,768],['de',320,568]])t
 });
 test('real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload',async()=>{
  const source=await restoreFamily('live');
- const{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),false,'this complete file-restore path belongs to the live build');await page.locator('#pSettings').click();await page.waitForSelector('#pSetBack');
+ const{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),false,'this complete file-restore path belongs to the live build');await elternMenueAktion(page,'#pSettings');await page.waitForSelector('#pSetBack');
  const backup=page.locator('details[data-psec="backup"]');await backup.locator('> summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
  async function restore(data){
   const previous=await page.locator('#pBackupMsg').textContent();
@@ -163,11 +163,11 @@ test('real parent file restore converts legacy once, preserves a higher earned t
  await restore({total:'130',rankSeen:'"Explorer"'});assert.deepEqual(await rawTitle(page,source),{rankSeen:'"Professor"',rankPolicy:'"knowledge.v1"'});
  await restore({total:'1000',rankSeen:'"Explorer"',rankPolicy:'"knowledge.v1"'});assert.deepEqual(await rawTitle(page,source),{rankSeen:'"Professor"',rankPolicy:'"knowledge.v1"'});
  const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-backup]').click()]);const body=JSON.parse(await readFile(await download.path(),'utf8'));assert.equal(body.data.rankPolicy,'"knowledge.v1"');assert.equal(body.data.rankSeen,'"Professor"');
- assert.equal(await feiern(page),0,'no adult celebration');await page.locator('#pSetBack').click();await page.locator('#parentClose').click();await page.reload();await page.waitForSelector('#home:not([hidden])');assert.equal(await page.textContent('#rankName'),'Professor');assert.equal(await page.locator('#rankNote:visible').count(),0);assert.deepEqual(fehler,[]);await ctx.close();
+ assert.equal(await feiern(page),0,'no adult celebration');await page.locator('#pSetBack').click();await elternMenueAktion(page,'#parentClose');await page.reload();await page.waitForSelector('#home:not([hidden])');assert.equal(await page.textContent('#rankName'),'Professor');assert.equal(await page.locator('#rankNote:visible').count(),0);assert.deepEqual(fehler,[]);await ctx.close();
 });
 test('event-reading parent restore and one undo preserve higher earned title and write replayable checkpoints',async()=>{
  const source=await restoreFamily('test'),{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),true);
- await page.locator('#pSettings').click();await page.waitForSelector('#pSetBack');await page.locator('details[data-psec="backup"] > summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
+ await elternMenueAktion(page,'#pSettings');await page.waitForSelector('#pSetBack');await page.locator('details[data-psec="backup"] > summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
  const before=await rawChild(page,source);await page.locator('#pRestoreFile').setInputFiles(validRestoreFile(source,{total:'130',rankSeen:'"Explorer"'}));await page.waitForSelector('#pRestoreGo');assert.deepEqual(await rawChild(page,source),before,'preview changes no child storage or event');await page.locator('#pRestoreGo').click();await page.waitForSelector('#pRestoreGo',{state:'detached'});assert.equal(await page.evaluate(()=>window.__titleTest.read('rankSeen')),'Professor');const restored=await rawChild(page,source),events=Object.entries(restored).filter(([k])=>k.endsWith('__events')).flatMap(([,v])=>JSON.parse(v));assert.equal(events.filter(e=>e.type==='restore_state').length,3);await page.locator('[data-restoreundo]').click();await page.waitForSelector('[data-restoreundo]',{state:'detached'});assert.equal(await page.evaluate(()=>window.__titleTest.read('rankSeen')),'Professor');assert.equal(await page.locator('[data-restoreundo]').count(),0);assert.equal(await feiern(page),0);assert.deepEqual(fehler,[]);await ctx.close();
 });
 
@@ -175,7 +175,7 @@ for(const user of['papa','frau','chef'])test(`${user}: adult/grant view reads th
  const{ctx,page,fehler}=await oeffnen(browser,family);await child(page);
  await page.evaluate(([pre,grantee,parent])=>{localStorage.setItem(pre+'total','130');localStorage.removeItem(pre+'rankPolicy');localStorage.setItem(pre+'grants',JSON.stringify([{id:'g-title',grantee,by:parent,scope:['learning','school'],from:new Date().toISOString().slice(0,10),until:new Date(Date.now()+14*864e5).toISOString().slice(0,10)}]));},[familyPrefix(),familyID(user),familyID('papa')]);
  const before=await rawTitle(page);await grownup(page,user);assert.match(await page.locator('#pGlance').innerText(),/Professor/);
- await page.locator('.phdr [data-plang="en"]').click();assert.match(await page.locator('#pGlance').innerText(),/Next: Legend/);
+ await elternMenueAktion(page,'.phdr [data-plang="en"]');assert.match(await page.locator('#pGlance').innerText(),/Next: Legend/);
  await page.evaluate(()=>window.__titleTest.render());assert.deepEqual(await rawTitle(page),before);assert.equal(await feiern(page),0);assert.equal(await page.locator('#rankNote:visible').count(),0);
- await page.locator('[data-psubj="maths"]').click();await page.locator('#pBack').click();await page.reload();await page.waitForSelector('#parentClose');assert.deepEqual(await rawTitle(page),before);assert.equal(await feiern(page),0);assert.deepEqual(fehler,[]);await ctx.close();
+ await page.locator('[data-psubj="maths"]').click();await page.locator('#pBack').click();await page.reload();await page.waitForSelector('#pMenu');assert.deepEqual(await rawTitle(page),before);assert.equal(await feiern(page),0);assert.deepEqual(fehler,[]);await ctx.close();
 });

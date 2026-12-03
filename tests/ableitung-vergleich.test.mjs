@@ -9,7 +9,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, appOeffnen, zustand, klick, sichtbar, zurStart, elternOeffnen, elternSeite, alleKarten, karteOeffnen, frageBeantworten } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,zustand,klick,sichtbar,zurStart,elternOeffnen,elternSeite,alleKarten,karteOeffnen,frageBeantworten,elternMenueAktion} from './app-hilfen.mjs';
 import { derive, DERIVE_LIMITS, DERIVE_GAPS, DERIVE_TREE_AT, DERIVE_RANKS } from '../src/module/ableitung.mjs';
 import { checkEvent } from '../src/module/ereignisse.mjs';
 import { lesenArt } from '../src/module/lesen.mjs';
@@ -111,7 +111,7 @@ async function verlauf(url) {
   await page.locator(`details.psheet[data-sheetid="${b2.id}"] > summary`).click();
   page.once('dialog', (d) => d.accept());
   await page.locator(`details.psheet[data-sheetid="${b2.id}"] [data-discard]`).click();
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
 
   // Tag 2, 5 und 12: Wiederholungen werden faellig, weitergeschoben, erneut falsch, erledigt
   for (const tag of ['2026-11-03', '2026-11-06', '2026-11-13', '2026-11-14']) {
@@ -233,7 +233,7 @@ test('Live-Bau (3b-1): dieselben Klicks schreiben keine Ereignisse und keine Ger
     await klick(page, '#sheetBtn'); await page.locator('#sheetClose').click(); await zurStart(page);
     // 3b-1c: the grown-ups' area (glance, language, "How it works") writes no person log either
     await elternOeffnen(page);
-    await page.locator('.phdr [data-plang="en"]').click();
+    await elternMenueAktion(page,'.phdr [data-plang="en"]');
     await page.locator('details.psec[data-psec="concept"] > summary').click();
     await page.waitForFunction(() => localStorage.getItem('bq2_conceptSeen') !== null);   // the toggle event comes a moment later
     const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('bq2_')).sort());

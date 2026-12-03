@@ -2,7 +2,7 @@
 // Synthetic school/account histories; actual app answers and parent touch rendering.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten, zustand, elternSeite } from './app-hilfen.mjs';
+import {browserStarten,zustand,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -33,7 +33,7 @@ const reihe = (spec) => spec.map(([d, ok, lvl = 2]) => ({ day: tag(-d), skill: '
 const daten = (a) => ({ attempts: a, ev: { numbers: a.map((x) => [x.day, x.level, x.ok ? 1 : 0]) }, gaps: null });
 const mal = (n, tage, ok = true, lvl = 2) => Array.from({ length: n }, (_, i) => [tage[i % tage.length], ok, lvl]);
 const setze = (page, d) => page.evaluate(([id, daten]) => { for (const [k, v] of Object.entries(daten)) { if (v === null) localStorage.removeItem('bq2_' + id + '__' + k); else localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(v)); } }, [ID('mia'), d]);
-const sprache = async (page, l) => { await page.locator(`.phdr [data-plang="${l === 'de' ? 'en' : 'de'}"]`).click(); await page.locator(`.phdr [data-plang="${l}"]`).click(); };
+const sprache = async (page, l) => { await elternMenueAktion(page,`.phdr [data-plang="${l === 'de' ? 'en' : 'de'}"]`); await elternMenueAktion(page,`.phdr [data-plang="${l}"]`); };
 async function mathe(page, l = 'de') {
   if(await page.locator('#pPracticeBack').count())await elternSeite(page,'home');
   if (await page.$('#pBack')) await page.locator('#pBack').click();
@@ -62,7 +62,7 @@ test('Auftrag 2: Balken unter 100 % und der passende Text, wenn genau eine Bedin
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   for (const f of FAELLE) {
     await setze(page, daten(reihe(f.a)));
     const a = await page.evaluate(() => window.__g.assessQuest('numbers'));
@@ -98,7 +98,7 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   await anmelden(page,'student','mia',C.mia);await passwortSetzen(page,'Tiger-Lamp-River-4271');await page.waitForSelector('#home:not([hidden])');
   const openNumbers=async()=>{await page.locator('#subjects button.subject').filter({hasText:'Maths'}).tap();await page.locator('[data-item="numbers"]').tap();};
   const home=async()=>{await page.locator('#homeBtn').tap();if(await page.locator('#subjectBack').isVisible())await page.locator('#subjectBack').tap();};
-  const enterParent=async(first=false)=>{await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);if(first)await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#parentClose');};
+  const enterParent=async(first=false)=>{await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);if(first)await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');};
   await openNumbers();let relevant=0;
   for(let i=0;i<8;i++){const s=await zustand(page),q=s.round[s.idx];if((q.level||2)===2)relevant++;await tapRight(page,q);await page.locator('#nextBtn').tap();}
   assert.ok(relevant>=6);assert.equal(await page.locator('#resScore').textContent(),'8');await home();
@@ -107,7 +107,7 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   await enterParent(true);let t=await mathe(page);assert.match(t,/Meeting expectations \(M\) erreicht/);assert.match(t,/Learning goal noch offen/);
   const journey=page.locator('[data-journey="M-N1"]');assert.equal(await journey.locator('.gjstations>li').count(),4);assert.equal(await journey.locator('[data-stage="4"].done').count(),0);
   assert.match(await journey.innerText(),/Erste Antworten nach der Evaluation/);assert.match(await journey.innerText(),/von 6 bearbeitet/);
-  await page.locator('#parentClose').tap();await page.waitForSelector('#home:not([hidden])');await openNumbers();
+  await elternMenueAktion(page,'#parentClose',{touch:true});await page.waitForSelector('#home:not([hidden])');await openNumbers();
   for(let i=0;i<8;i++){const s=await zustand(page),q=s.round[s.idx];if(i===0){if(await page.locator('#takeChallenge').isVisible())await page.locator('#takeChallenge').tap();await page.locator('#helpBtn').tap();}await tapRight(page,q);await page.locator('#nextBtn').tap();}
   await home();await enterParent();t=await mathe(page);assert.match(t,/Learning goal geschlossen/);assert.equal(await journey.locator('[data-stage="4"].done').count(),1);
   assert.match(await journey.innerText(),/Gehalten · 5 von 6 selbst im ersten Versuch richtig/);assert.ok(await page.evaluate(()=>window.__g.gapData().journey['M-N1'].quests.numbers.checks.some(x=>x.help)),'help occupies a slot; the other five independent answers confirm');
@@ -123,10 +123,10 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').tap();assert.match(await journey.innerText(),/Closed by you/);
   await page.evaluate(()=>{for(let i=0;i<25;i++)window.__g.recordAnswer({world:'numbers',level:2},false);});
   t=await mathe(page,'en');assert.match(t,/Shaky lately/);assert.equal(await page.evaluate(()=>window.__g.openGaps().length),0);
-  await page.clock.install({time:Date.now()});await page.clock.setFixedTime(new Date(Date.now()+31*864e5));await page.reload();await page.waitForSelector('#parentClose:visible,#home:not([hidden]),#login:not([hidden])');
-  if(!await page.locator('#parentClose').isVisible()){
+  await page.clock.install({time:Date.now()});await page.clock.setFixedTime(new Date(Date.now()+31*864e5));await page.reload();await page.waitForSelector('#pMenu:visible,#home:not([hidden]),#login:not([hidden])');
+  if(!await page.locator('#pMenu').isVisible()){
    if(await page.locator('#home').isVisible())await page.locator('#adultBtn').tap();
-   await anmelden(page,'adult','papa','Moon-Glass-Paper-8812');await page.waitForSelector('#parentClose');
+   await anmelden(page,'adult','papa','Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');
   }
   t=await mathe(page,'en');assert.match(t,/Learning goal closed/);assert.match(t,/Shaky lately/);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
@@ -137,7 +137,7 @@ test('W1 parent shows the school M starting point with five wrong own answers an
   await anmelden(page,'student','mia',C.mia);await passwortSetzen(page,'Tiger-Lamp-River-4271');await page.waitForSelector('#home:not([hidden])');
   const id=meetingServer.konten.users.find(u=>u.user==='mia').id;
   await page.evaluate(([id,day])=>{const a=Array.from({length:5},()=>({day,skill:'numbers',level:2,attempt:1,ok:false,help:false}));localStorage.setItem('bq2_'+id+'__attempts',JSON.stringify(a));localStorage.setItem('bq2_'+id+'__ev',JSON.stringify({numbers:a.map(x=>[x.day,2,0])}));},[id,tag(0)]);
-  await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#parentClose');
+  await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');
   for(const lang of['de','en']){
    if(await page.locator('#pBack').count())await page.locator('#pBack').tap();await sprache(page,lang);await page.locator('[data-psubj="maths"]').tap();
    const card=page.locator('[data-parent-quest="numbers"]');
@@ -191,7 +191,7 @@ test('W1 independent-first touch: tip/example/solution preserve stars and raw co
    await page.locator('#homeBtn').tap();
   }
   assert.deepEqual(ledger.map((q,i)=>q.bridge?i:-1).filter(i=>i>=0),[6,7,10,11,12],'actual queueBridge cards were worked through and never counted independent');
-  await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#parentClose');
+  await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');
   for(const lang of['de','en']){
    await mathe(page,lang);const j=page.locator('[data-journey="M-N1"]');const text=await j.innerText();
    assert.match(text,lang==='de'?/Gruppe 3/:/Group 3/);assert.match(text,lang==='de'?/Gruppe 1: 4 von 6/:/Group 1: 4 of 6/);assert.match(text,lang==='de'?/Gruppe 2: 0 von 6/:/Group 2: 0 of 6/);assert.match(text,lang==='de'?/selbst im ersten Versuch/:/independently on the first try/);

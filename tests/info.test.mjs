@@ -4,7 +4,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, appOeffnen, alleKarten, karteOeffnen, elternOeffnen, elternSeite } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,alleKarten,karteOeffnen,elternOeffnen,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 const offen = (page) => page.$$eval('#aboutBody details.about-sec[open] > summary', (s) => s.map((x) => x.textContent.trim()));
 
 let browser, server;
@@ -82,7 +82,7 @@ test('grown-ups area: every section has ⓘ with a German explanation; no guide 
   assert.ok(await page.locator('#parentClose').count(), 'still in the grown-ups area');
   await elternSeite(page,'settings');
   assert.match(await hilfe(page,'#aboutBody .info-btn[data-help="profile"]','Profilangaben'),/Die Angaben liegen nur auf diesem Gerät\./);
-  await page.locator('#helpClose').click();await page.locator('[data-plang="en"]').click();
+  await page.locator('#helpClose').click();await elternMenueAktion(page,'[data-plang="en"]');
   const localProfile=await hilfe(page,'#aboutBody .info-btn[data-help="profile"]','Profile details');assert.match(localProfile,/Stored only on this device\./);assert.doesNotMatch(localProfile,/sync across/);await page.locator('#helpClose').click();
   assert.deepEqual(fehler, []);
   await ctx.close();

@@ -4,7 +4,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'MIAA-2345', papa: 'PAPA-2345', frau: 'FRAU-2345' };
@@ -15,11 +15,11 @@ before(async () => { browser = await browserStarten(); server = await kontenServ
 after(async () => { await browser?.close(); server?.close(); });
 
 async function erwachsen(page, wer, erstesMal = true) {
-  if (await page.locator('#parentClose').count()) { await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])'); }
+  if (await page.locator('#parentClose').count()) { await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])'); }
   await page.locator('#adultBtn').click();
   if (erstesMal) { await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, PW[wer]); }
   else await anmelden(page, 'adult', wer, PW[wer]);
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 const gelesen = (page) => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('bq2_conceptSeen') || '{}')));
 const kapitelOffen = (page) => page.locator('#aboutBody details.psec[data-psec="concept"]').evaluate((d) => d.open);

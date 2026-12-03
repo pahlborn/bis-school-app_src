@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten, appServer, appOeffnen, klick } from './app-hilfen.mjs';
+import {browserStarten,appServer,appOeffnen,klick,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2', chef: 'CHEF-2345' };
@@ -39,13 +39,12 @@ async function kindDann(page, wer) {
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 async function ueberDieApp(page) {
-  if(await page.locator('#pSettings').count()){await page.locator('#pSettings').click();await page.waitForSelector('#pSetBack');}else{await page.locator('#pHelp').click();await page.waitForSelector('.phelp-view');}
-  const d = page.locator('#aboutBody details.psec[data-psec="aboutapp"]');
-  await d.locator(':scope > summary').click();
-  await d.evaluate((e) => e.querySelectorAll('details').forEach((x) => { x.open = true; }));
+  await elternMenueAktion(page,'#pAbout');await page.waitForSelector('[data-parent-about]');
+  for(const b of await page.locator('[data-about-toggle]').all())if(await b.getAttribute('aria-expanded')!=='true')await b.click();
+  const d = page.locator('#aboutBody');
   return d;
 }
 async function administration(page) {
@@ -73,20 +72,19 @@ test('T11 ⚙ → Über die App: intro, important note with responsibility, priv
   assert.match(t, /Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter/);
   assert.match(t, /Wichtiger Hinweis\./);
   assert.ok(t.includes(VERANTWORTUNG_DE) && t.includes('die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen'), 'responsibility (R11)');
-  assert.deepEqual(await d.locator('details.about-sec > summary').allInnerTexts(), ['Datenschutz', 'Impressum']);
+  assert.deepEqual(await d.locator('[data-about-toggle]').allTextContents(), ['Datenschutz', 'Impressum', 'Hinweis zu Big Quest']);
   assert.match(t, /Konten und Rechte:[\s\S]*Leseaufnahmen:/);
-  assert.match(await d.locator('details[data-about="imprint"]').innerText(), /Wird ergänzt\./);
+  assert.match(await d.locator('[data-about="imprint"]').innerText(), /Wird ergänzt\./);
   assert.ok(await d.locator('#versionInfo').isVisible(), 'version');
   assert.match(t, /Betafassungen tragen sichtbar „\(Betaversion\)“\./);
   assert.match(t, /Finale Freigaben erscheinen später als „V 1\.0\.0“\./);
-  assert.equal(await page.locator('#aboutBody h2', { hasText: 'Über Big Quest' }).count(), 0, 'no second page title inside the section');
+  assert.equal(await page.locator('#aboutBody h1[data-parent-about]').count(), 1, 'no second page title inside the section');
   // English
-  await page.locator('.phdr [data-plang="en"]').click();
-  const en = await page.locator('#aboutBody details.psec[data-psec="aboutapp"]');
-  await en.evaluate((e) => { e.open = true; e.querySelectorAll('details').forEach((x) => { x.open = true; }); });
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
+  const en = await ueberDieApp(page);
   const te = await en.innerText();
   assert.ok(te.includes('Please note.') && te.includes(VERANTWORTUNG_EN));
-  assert.deepEqual(await en.locator('details.about-sec > summary').allInnerTexts(), ['Privacy', 'Legal notice']);
+  assert.deepEqual(await en.locator('[data-about-toggle]').allTextContents(), ['Privacy', 'Legal notice', 'Big Quest notice']);
   assert.match(te, /To be added\./);
   assert.match(te, /Beta releases visibly carry “\(Beta version\)”\./);
   assert.match(te, /Final releases later appear as “V 1\.0\.0”\./);
@@ -120,7 +118,7 @@ test('T12 release notes: only the admin sees them; Epic / User Story / Bugfix ar
   for (const x of ['Releasedokumentation', 'Nur für den Admin sichtbar', 'Epic', 'User Story', 'Bugfix', 'Releasedokumentation ist jetzt direkt im Admin-Bereich sichtbar.']) assert.ok(ta.includes(x), x);
   const ua = await ueberDieApp(a.page);
   assert.equal(await ua.locator('#releaseDocs').count(), 0, 'release notes moved out of about the app');
-  await a.page.locator('#pSetBack').click(); await a.page.waitForSelector('#pSetBack', { state: 'detached' });
+  await a.page.locator('#pAboutBack').click(); await a.page.waitForSelector('#pAboutBack', { state: 'detached' });
 
   const leer = await oeffnen(browser, server);
   await kindDann(leer.page, 'chef');

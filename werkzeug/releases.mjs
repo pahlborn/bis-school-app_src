@@ -9,17 +9,35 @@ export const MARKE = '/*BQ_RELEASES*/null';
 
 export const RELEASE_NOTES = {
   current: {
-    epics: [],
-    stories: [{
-      en: 'The grown-ups and children’s areas now use consistent colors, fonts, cards and controls. Light and dark appearance follow the device, including changes while Big Quest is open.',
-      de: 'Eltern- und Kinderbereich verwenden jetzt einheitliche Farben, Schriften, Karten und Bedienelemente. Hell und Dunkel folgen dem Gerät, auch beim Wechsel in der geöffneten Ansicht.'
-    }],
-    bugfixes: [{
-      en: 'Controls and standalone links have at least 44 × 44 pixel targets; links within prose keep the normal line spacing. Closed help cards remain compact. Existing text, learning rules and navigation stay as in 0.163; the parent menu and page structure are a separate next step.',
-      de: 'Bedienelemente und eigenständige Links haben mindestens 44 × 44 Pixel große Tippflächen; Links im Fließtext behalten den normalen Zeilenabstand. Geschlossene Hilfekarten bleiben kompakt. Texte, Lernregeln und Navigation bleiben wie in 0.163; Elternmenü und Seitenaufbau folgen in einem getrennten Schritt.'
-    }]
-  },
+  "epics": [],
+  "stories": [
+    {
+      "en": "The grown-ups area has a compact child selector, Help and a menu with language words. The overview shows who chooses the tasks and offers a direct evaluation entry when none has been added.",
+      "de": "Der Elternbereich hat eine kompakte Kindauswahl, Hilfe und ein Menü mit ausgeschriebenen Sprachen. Die Übersicht zeigt, wer die Aufgaben wählt, und bietet ohne eingetragene Evaluation einen direkten Einstieg."
+    },
+    {
+      "en": "Add a child on one card with an editable user name suggested from the first name. First steps, quick answers, About Big Quest and export/delete information have clear places. Before leaving Big Quest or opening supported sharing options, a nearby question explains what happens.",
+      "de": "Ein Kind wird auf einer Karte angelegt; der vorgeschlagene Benutzername bleibt änderbar. Erste Schritte, kurze Antworten, Über Big Quest und Informationen zum Exportieren und Löschen haben feste Orte. Vor dem Verlassen von Big Quest oder dem Öffnen unterstützter Teilen-Funktionen erklärt eine Rückfrage direkt am Auslöser, was geschieht."
+    }
+  ],
+  "bugfixes": []
+},
   history: [{
+  "version": "V 0.164 (Betaversion)",
+  "epics": [],
+  "stories": [
+    {
+      "en": "The grown-ups and children’s areas now use consistent colors, fonts, cards and controls. Light and dark appearance follow the device, including changes while Big Quest is open.",
+      "de": "Eltern- und Kinderbereich verwenden jetzt einheitliche Farben, Schriften, Karten und Bedienelemente. Hell und Dunkel folgen dem Gerät, auch beim Wechsel in der geöffneten Ansicht."
+    }
+  ],
+  "bugfixes": [
+    {
+      "en": "Controls and standalone links have at least 44 × 44 pixel targets; links within prose keep the normal line spacing. Closed help cards remain compact. Existing text, learning rules and navigation stay as in 0.163; the parent menu and page structure are a separate next step.",
+      "de": "Bedienelemente und eigenständige Links haben mindestens 44 × 44 Pixel große Tippflächen; Links im Fließtext behalten den normalen Zeilenabstand. Geschlossene Hilfekarten bleiben kompakt. Texte, Lernregeln und Navigation bleiben wie in 0.163; Elternmenü und Seitenaufbau folgen in einem getrennten Schritt."
+    }
+  ]
+}, {
     version: 'V 0.163 (Betaversion)',
     "epics": [],
     "stories": [

@@ -1,4 +1,4 @@
-import {toggleEvaluations} from './app-hilfen.mjs';
+import {toggleEvaluations,elternMenueAktion,browserStarten,LADEZEIT_MS,elternSeite,zurStart,elternKindWaehlen} from './app-hilfen.mjs';
 import { MODUL_DATEIEN } from '../werkzeug/module.mjs';
 // Stufe 3c, Werkzeug-Teil: Bauart "Testinstanz" (werkzeug/testinstanz.mjs, testinstanzBauen in werkzeug/bauen.mjs).
 // Testbau ohne Schuldaten, ohne konten.json, ohne Familienpasswort; Speicher unter bqt_, Token unter bqt_gh. Der Suchlauf
@@ -25,7 +25,7 @@ import { GITHUB_TOKEN_SCHLUESSEL, githubSpeicher } from '../src/module/github.mj
 import { startcodeAusstellen, ersteAnmeldung, kontoLookup } from '../src/module/konto.mjs';
 import { kindAnlegen, abgleichMitVerbindungen } from '../src/module/einladung.mjs';
 import { appSandbox } from './app-sandbox.mjs';
-import { browserStarten, LADEZEIT_MS, elternSeite, zurStart } from './app-hilfen.mjs';
+
 import { githubNachbau } from './module/github-nachbau.mjs';
 
 const VERSION = { major: 0, minor: 999, patch: 0, kanal: 'beta', hash: 'abc1234', date: '04.11.2026 18:00', draft: false };
@@ -356,7 +356,7 @@ async function testBrowserBeenden(browser, ctx, server) {
 test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal eingeben, Kind meldet sich ueber das Test-Repo an, ein Fach oeffnet sich, nur bqt_-Eintraege gelesen und geschrieben', async (t) => {
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-test-kandidat');
   const candidate = await testinstanzBauen({ ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 164, 0, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 165, 0, 'beta']);
   assert.equal(candidate.pruefungen.length, 18);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate test build passes every existing search check');
   const server = http.createServer((req, res) => {
@@ -459,12 +459,12 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
     });
     await page.locator('#adultBtn').click();
     await page.locator('#loginUser').fill(ELTERN.user); await page.locator('#loginPw').fill(ELTERN.pw);
-    await page.locator('#loginGo').click(); await page.waitForSelector('#parentClose');
-    await page.waitForFunction(user => document.querySelector('#pKidSel option[value="' + user + '"]') || document.querySelector('#pKid')?.textContent.includes(user), child.user);
-    if (await page.locator('#pKidSel').count()) {
-      if (await page.locator('#pKidSel').inputValue() !== child.user) await page.locator('#pKidSel').selectOption(child.user);
-      assert.equal(await page.locator('#pKidSel').inputValue(), child.user, 'parent selected the same child');
-    } else assert.ok((await page.locator('#pKid').innerText()).includes(child.user), 'parent header identifies the same child');
+    await page.locator('#loginGo').click(); await page.waitForSelector('#pMenu');
+    await page.waitForFunction(user => document.querySelector('[data-selected-child]')?.getAttribute('data-selected-child')===user, child.user);
+    if (await page.locator('#pKidTrigger').count()) {
+      if (await page.locator('[data-selected-child]').getAttribute('data-selected-child') !== child.user) await elternKindWaehlen(page,child.user);
+      assert.equal(await page.locator('[data-selected-child]').getAttribute('data-selected-child'), child.user, 'parent selected the same child');
+    } else assert.equal(await page.locator('[data-selected-child]').getAttribute('data-selected-child'),child.user,'parent header identifies the same child');
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('bqt_session')).id), child.id, 'parent login preserves the child ID');
     assert.deepEqual(await page.evaluate(id => JSON.parse(localStorage.getItem('bqt_' + id + '__events') || '[]').filter(e => e.type === 'answer'), child.id), answers, 'parent data includes the same complete regular answers');
     const parentEvents = await page.evaluate(id => JSON.parse(localStorage.getItem('bqt_' + id + '__events') || '[]'), child.id);
@@ -473,12 +473,12 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
     assert.deepEqual(imported.map(e => e.type), ['school_import'], 'only the requested school import was added');
     assert.deepEqual(imported[0].payload.data, example.kinder.kathie, 'the complete imported school source stays unchanged');
     await elternSeite(page, 'home');
-    await page.locator('#pPractice').waitFor();
+    await page.locator('#pMenu').waitFor();
     assert.equal(await page.locator('.pbackup-note').count(), 1, 'candidate test parent sees the backup tip after practice');
     const records = () => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)])));
     const before = await records();
     for (const lang of ['de', 'en']) {
-      await page.locator(`.phdr [data-plang="${lang}"]`).click();
+      await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
       assert.match(await page.locator('.pbackup-note').innerText(), lang === 'de' ? /Tipp: Sichern Sie .+s Lernstand – so bleiben alle Erfolge erhalten\./ : /Tip: Back up .+’s learning progress to keep every achievement\./);
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), lang === 'de' ? 'Jetzt sichern' : 'Back up now');
       await toggleEvaluations(page);

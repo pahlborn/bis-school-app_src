@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const CODES = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -36,7 +36,7 @@ test('A1: the welcome names an existing chapter, the concept describes the focus
   const genannt = await page.$$eval('.welcome li', (li) => [...(li.find((x) => x.textContent.startsWith('📖'))?.querySelectorAll('b') || [])].map((b) => b.textContent.trim()));
   assert.ok(genannt.length >= 1, 'the welcome says where the guide is');
   await page.locator('#welcomeGo').click();
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   const ziele = async (namen) => {
     const k = await kapitel(page);
     for (const n of namen) {
@@ -62,7 +62,7 @@ test('A1: the welcome names an existing chapter, the concept describes the focus
   assert.ok(!deText.includes('Einzelheiten stehen im Elternbereich'), 'no pointer to the page the reader is on (DE)');
 
   // English: the welcome's chapter name exists as a chapter there too, and no "Details are in the parent area"
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.waitForFunction(() => document.querySelector('#parentClose')?.textContent.includes('Log out'));
   const welcomeEn = await page.evaluate(() => {
     const s = [...document.scripts].map((x) => x.textContent).join('\n');

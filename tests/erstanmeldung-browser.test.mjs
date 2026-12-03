@@ -4,7 +4,7 @@
 //     Zugangscode wird ersetzt, "✅ Geraet verbunden", keine Rollenwahl, Anmeldename fest, ein Feld "new-password" (fest im
 //     HTML), Regeln am Feld, "Anmelden" erst bei erfuellten Regeln (auch ohne input-Ereignis), nur ein Formular in der
 //     Seite, der Zugangscode nie in einem Passwortfeld; derselbe Link auf einem neuen Geraet: "bitte anmelden"
-//     (current-password); falscher Zugangscode: ❌, nichts behalten; zweiter Elternteil: Einladung als E-Mail-Entwurf
+//     (current-password); falscher Zugangscode: ❌, nichts behalten; zweiter Elternteil: Einladung als Datei
 //   B Home-Bildschirm-App ohne Zugangscode: zuerst nur "Geraet verbinden" -> "📷 QR-Code scannen" (Kamera IN der App;
 //     hier eine Kamera-Attrappe, die ein Bild des QR-Codes zeigt) -> das Kind waehlt sein Passwort
 // Geraeteverhalten (Passwort-Vorschlag, Passwortspeicher, iPhone-Kamera) belegt dieser Test nicht - das ist auf dem
@@ -16,7 +16,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { appServer, browserStarten } from './app-hilfen.mjs';
+import {appServer,browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { githubNachbau } from './module/github-nachbau.mjs';
 import { githubSpeicher } from '../src/module/github.mjs';
 import { startcodeAusstellen, ersteAnmeldung } from '../src/module/konto.mjs';
@@ -79,7 +79,7 @@ async function togglePruefen(page, id, wert) {
   assert.equal(await feld.inputValue(), wert, 'Wert bleibt verdeckt bei ' + id);
 }
 
-test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollenwahl zum Passwort (fest im HTML, Regeln, Knopf); Link wiederverwenden; falscher Zugangscode; E-Mail-Entwurf', async () => {
+test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollenwahl zum Passwort (fest im HTML, Regeln, Knopf); Link wiederverwenden; falscher Zugangscode; Einladungsdatei', async () => {
   // fest im HTML: das Passwortfeld steht so in der ausgelieferten Seite (nicht vom Skript nachgesetzt)
   const html = fs.readFileSync(path.join(WURZEL, 'index.html'), 'utf8');
   assert.match(html, /<form id="kontoNeuForm"[^>]*>\s*<div class="field"><label[^>]*>[^<]*<\/label><input id="kontoNeuName" name="username" type="text" autocomplete="username"[^>]*readonly><\/div>\s*<div class="field"><label[^>]*>[^<]*<\/label><span class="pw-wrap"><input id="kontoNeuPw" name="new-password" type="password" autocomplete="new-password" passwordrules="minlength: 12;[^"]*"[^>]*><button type="button" class="pw-toggle" data-pw-toggle="kontoNeuPw"/);
@@ -120,10 +120,10 @@ test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollen
   assert.equal(await zaehle(A.page, '#kontoNeu'), 0, 'nach dem Absenden ist das Formular weg (dann bietet der Passwortspeicher an)');
   await A.page.locator('#recGo').click();
   await A.page.locator('#welcomeGo').click();
-  await A.page.waitForSelector('#parentClose');
+  await A.page.waitForSelector('#pMenu');
 
   // ⚙ Meine Geraete: "Weiteres Geraet verbinden" zeigt einen QR-Code mit dem Zugangscode (nur Zugangscode, kein Startcode)
-  await A.page.locator('#pSettings').click();
+  await elternMenueAktion(A.page,'#pSettings');
   await A.page.locator('details.psec[data-psec="devices"] > summary').click();
   await A.page.locator('#kVerbindenQr').click();
   await A.page.waitForSelector('#kVerbQr svg');
@@ -131,15 +131,15 @@ test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollen
   assert.equal(d, /<path fill="#000" d="([^"]*)"/.exec(qrSvg(server.url + '#zugang=' + TOKEN, { ecc: 'M', rand: 4 }))[1]);
   await A.page.locator('#kBack').click();
 
-  // zweiter Elternteil: Einladung als E-Mail-Entwurf (HTML-Datei mit Link und QR-Code)
+  // zweiter Elternteil: Einladung als Datei (HTML-Datei mit Link und QR-Code)
   await A.page.locator('details.psec[data-psec="family"] > summary').click();
   await A.page.locator('[data-focus-setting="family"]').click();
   await A.page.locator('#kElternEinladen').click();
   await A.page.locator('#kElternLogin').fill('jonas.wellenberg');
   await A.page.locator('#kElternGo').click();
   await A.page.waitForSelector('#kQr svg');
-  A.page.once('dialog',d=>d.accept());
-  const [download] = await Promise.all([A.page.waitForEvent('download'), A.page.locator('#kQrMail').click()]);
+  await A.page.locator('#kQrMail').click();assert.equal(await A.page.locator('.bq-exit-question h3').textContent(),'Einladung sichern');
+  const [download] = await Promise.all([A.page.waitForEvent('download'), A.page.locator('[data-parent-exit-continue]').click()]);
   assert.equal(download.suggestedFilename(), 'Big-Quest-Einladung-jonas.wellenberg.html');
   const mail = fs.readFileSync(await download.path(), 'utf8');
   assert.ok(mail.includes('#zugang=' + TOKEN + '&amp;start=jonas.wellenberg/'), 'Link mit Zugangscode und Startcode');
@@ -159,7 +159,7 @@ test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollen
   assert.deepEqual(await keinCodeInFeldern(B.page), []);
   await B.page.locator('#loginPw').fill('Tiger-Lamp-River-4271-Moss');
   await B.page.locator('#loginGo').click();
-  await B.page.waitForSelector('#parentClose');
+  await B.page.waitForSelector('#pMenu');
   assert.deepEqual(B.fehler, []);
 
   // falscher Zugangscode im Link: ❌, nichts behalten, kein Formular

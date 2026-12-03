@@ -8,7 +8,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', mama: 'MAMA-2345' };
@@ -30,13 +30,13 @@ async function erwachsen(page, wer, erstesMal = true) {
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, erstesMal ? C[wer] : 'Moon-Glass-Paper-8812');
   if (erstesMal) await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
-async function abmelden(page) { await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden])'); }
+async function abmelden(page) { await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden])'); }
 /** set the child's data, then render the overview again (language there and back) */
 async function setzen(page, daten) {
   await page.evaluate(([ns, d]) => { for (const [k, v] of Object.entries(d)) { if (v === null) localStorage.removeItem(ns + k); else localStorage.setItem(ns + k, JSON.stringify(v)); } }, [NS(), daten]);
-  await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');
 }
 const versuch = (day) => ({ day, skill: 'round', level: 2, attempt: 1, ok: true, help: false });
 
@@ -69,12 +69,12 @@ test('T18 backup note only after new practice and when the last backup is missin
     const h = await hinweis();
     if (soll) assert.match(h || '', soll, name); else assert.equal(h, null, name);
     if (soll) assert.equal(await page.locator('.pbackup-note [data-backup]').count(), 1, name + ': with "back up now"');
-    await page.locator('.phdr [data-plang="en"]').click();
+    await elternMenueAktion(page,'.phdr [data-plang="en"]');
     if (soll) {
       assert.match(await hinweis(), /Tip: Back up .+’s learning progress to keep every achievement\./, name + ': US English');
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), 'Back up now');
     } else assert.equal(await hinweis(), null, name + ': English visibility rule');
-    await page.locator('.phdr [data-plang="de"]').click();
+    await elternMenueAktion(page,'.phdr [data-plang="de"]');
     if (soll) assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), 'Jetzt sichern');
   }
   assert.ok(!(await page.textContent('#aboutBody')).includes('Letzte Sicherung'), 'no permanent "last backup" line on the overview');
@@ -96,7 +96,7 @@ test('T4 data move: warning line only on failure, "try again" only in ⚙; "new 
   await page.locator('#pSetBack').click();assert.ok(await page.locator('[data-psec="backup"] [data-focus-setting]').count(),'focused backup returns to settings');await page.locator('#pSetBack').click(); await page.waitForSelector('#pSetBack', { state: 'detached' });
   // move fine: no line
   await page.evaluate(() => localStorage.setItem('bq2_migr', JSON.stringify({ ok: true, at: new Date().toISOString(), audio: 'ok' })));
-  await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');
   assert.equal(await page.locator('.pmigr-line, .pmigr-note').count(), 0);
 
   // "new here?": shown at first, gone after opening, stays gone after a new login
@@ -111,7 +111,7 @@ test('T4 data move: warning line only on failure, "try again" only in ⚙; "new 
   await erwachsen(page, 'mama');
   assert.equal(await page.locator('.pnew-note').count(), 1, 'mama sees it');
   await page.locator('details.psec[data-psec="concept"] > summary').click();
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.equal(await page.locator('.pnew-note').count(), 0, 'gone after opening the chapter');
   assert.deepEqual(fehler, []);
   await ctx.close();

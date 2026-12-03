@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { WURZEL, QUELLEN } from '../werkzeug/bauen.mjs';
-import { appServer, browserStarten, appOeffnen, klick, zurStart, elternOeffnen, elternSeite, aboutAbschnitt, zustand, sichtbar, frageBeantworten } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,klick,zurStart,elternOeffnen,elternSeite,aboutAbschnitt,zustand,sichtbar,frageBeantworten,elternMenueAktion} from './app-hilfen.mjs';
 
 const quelltext = await appLesen('utf8');
 const VERBOTEN = ['requires support', 'consolidating', 'meeting expectations', 'extending', 'level '];
@@ -170,7 +170,7 @@ test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blat
   page.once('dialog', (d) => d.accept());
   await d2.locator('[data-discard]').click();
   assert.deepEqual((await lies(page, 'sheets')).map((s) => s.id), [b1.id]);
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await page.textContent(`details.psheet[data-sheetid="${b1.id}"] > summary`), /Sheet 1 · .*3 of 6 done/);
   assert.match(await page.textContent('#aboutBody'), /Your child enters the answers: start page → “My sheets”/);
   assert.deepEqual(fehler, []);
@@ -187,7 +187,7 @@ test('nicht eingetragen nach 14 Tagen: zaehlt nicht, ruhiger Vermerk, kein Hinwe
   assert.equal(await page.locator('.psheet-note').count(), 0);
   await elternSeite(page, 'sheets');
   assert.match(await page.textContent('details.psheet > summary'), /zählt nicht, ist in Ordnung/);
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await page.textContent('details.psheet > summary'), /Sheet 1 · Sep 1, 2026.*doesn’t count, and that’s fine/);
   await ctx.close();
 });

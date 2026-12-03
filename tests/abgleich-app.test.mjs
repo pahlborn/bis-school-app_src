@@ -134,7 +134,7 @@ function geraet(t, W, { name, hash = '', ua = UA.ipad, speicher = {}, idb = idbN
   G.eltern = () => S.lauf(() => S.$('#aboutBody').textContent);
   G.zeile = () => S.lauf(() => { const z = S.$('#aboutBody').querySelector('#kSync'); return z ? z.textContent : null; });
   G.klick = (sel) => S.lauf(() => { const e = finde(sel) || (/^#[\w-]+$/.test(sel) && S.ctx.document.querySelector('body').querySelector(sel)); if (!e) throw new Error(name + ': nicht gefunden ' + sel); e.click(); });
-  G.tippe = (sel, v) => S.lauf(() => { const e = finde(sel); if (!e) throw new Error(name + ': Feld fehlt ' + sel); e.value = v; });
+  G.tippe = (sel, v) => S.lauf(() => { const e = finde(sel); if (!e) throw new Error(name + ': Feld fehlt ' + sel); e.value = v;e.dispatchEvent({type:'input',target:e,currentTarget:e}); });
   G.absenden = (knopf) => S.lauf(() => {
     const k = finde(knopf); if (!k) throw new Error(name + ': Knopf fehlt ' + knopf);
     k.click(); const f = k.closest('form');
@@ -198,8 +198,7 @@ async function familie(t, W, { takt } = {}) {
   P.einstellungen('familie');
   P.klick('#kKindAnlegen');
   await P.wartenAuf('#kKindForm');
-  P.tippe('#kKindName', 'Kathie'); P.absenden('#kKindWeiter');
-  await P.wartenAuf('#kKind2Form');
+  P.tippe('#kKindName', 'Kathie'); await P.wartenAuf('#kKindForm');
   P.absenden('#kKindGo');
   await P.wartenAuf('#kQr');
   const code = P.im('#kCode').textContent;

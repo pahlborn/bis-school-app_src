@@ -1,6 +1,6 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, appOeffnen, zustand, klick, frageBeantworten, alleKarten, karteOeffnen, elternOeffnen, elternSeite, aboutAbschnitt } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,zustand,klick,frageBeantworten,alleKarten,karteOeffnen,elternOeffnen,elternSeite,aboutAbschnitt,elternMenueAktion} from './app-hilfen.mjs';
 
 let server, browser;
 before(async()=>{ server=await appServer(); browser=await browserStarten(); });
@@ -173,7 +173,7 @@ test('parent guidance and new research sources are included; unconfirmed methods
   assert.ok((await page.textContent('#aboutBody')).includes('Helfen wie die Schule'));
   // Peter 31.10.: the planning list of later topics (no links, no use) is gone
   assert.ok(!(await page.textContent('#aboutBody')).includes('Lernlandkarte'));
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.locator('[data-psubj="maths"]').click();
   assert.ok((await page.textContent('#aboutBody')).includes('not a confirmed school-wide method'), 'in English too');
   await ctx.close();

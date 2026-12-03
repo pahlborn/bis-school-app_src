@@ -117,14 +117,14 @@ function beenden(B, g) {
 function kopf(C) {
   return C.S.lauf(() => {
     C.S.holen('state').pview = null; C.S.holen('renderSheets')();
-    const body = C.S.$('#aboutBody'), sel = body.querySelector('#pKidSel');     // (im Baum suchen: $ legt Fehlendes an)
-    return sel ? sel.querySelectorAll('option').map((o) => o.textContent.trim()) : [body.querySelector('#pKid').textContent.trim()];
+    const body = C.S.$('#aboutBody'), sel = body.querySelector('#pKidPopup');     // (im Baum suchen: $ legt Fehlendes an)
+    return sel ? sel.querySelectorAll('[data-parent-child]').map((o) => o.textContent.trim()) : [body.querySelector('#pKid').textContent.trim()];
   });
 }
 const auswahl = (C) => roh(C.S.lauf(() => C.S.holen('kidChoices')()));
 /* ein Kind in der Liste waehlen (wie der Finger: Auswahl aendern) */
 function waehlen(C, user) {
-  C.S.lauf(() => { const sel = C.S.$('#aboutBody').querySelector('#pKidSel'); sel.value = user; sel.dispatchEvent({ type: 'change' }); });
+  C.S.lauf(() => { const body=C.S.$('#aboutBody');body.querySelector('#pKidTrigger').click();body.querySelector('[data-parent-child="'+user+'"]').click(); });
 }
 /* was die App der Lehrkraft von einem Kind liest (kidRead, wie die App liest) */
 const liest = (C, kid, k, d) => roh(C.S.lauf(() => { const acc = C.S.holen('APP_ACCOUNTS').users.find((u) => u.user === kid); return C.S.holen('kidRead')(acc, k, d); }));
@@ -169,7 +169,7 @@ test('Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - 
   // beide Kinder, mit Name und Lernstand - jedes mit seinen eigenen Daten
   assert.deepEqual(auswahl(C), ['kathie', 'kathie.b'], 'beide Kinder');
   // gleicher Name: dazu der Geburtstag, soweit eingetragen (Aufgabe "Name und Geburtsdatum", 04.11.)
-  assert.deepEqual(kopf(C), ['👧 Kathie, 14.05. (kathie)', '👧 Kathie (kathie.b)'], 'Name und Anmeldename im Kopf');
+  assert.deepEqual(kopf(C), ['Kathie, 14.05. (kathie)', 'Kathie (kathie.b)'], 'Name und Anmeldename im Kopf');
   assert.equal(liest(C, 'kathie', 'name', ''), 'Kathie'); assert.equal(liest(C, 'kathie.b', 'name', ''), 'Kathie');
   assert.equal(liest(C, 'kathie', 'attempts', []).length, n1, 'Lernstand Kathie 1');
   assert.equal(liest(C, 'kathie.b', 'attempts', []).length, n2, 'Lernstand Kathie 2');
@@ -220,7 +220,7 @@ test('Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - 
   runde(A1.S, 'numbers'); runde(A2.S, 'numbers');
   await sync(A1, A2, C);
   assert.deepEqual(auswahl(C), ['kathie.b'], 'nach dem Ende: nur noch Kathie 2');
-  assert.deepEqual(kopf(C), ['👧 Kathie (kathie.b)'], 'allein in der Liste: ohne Geburtstag');
+  assert.deepEqual(kopf(C), ['Kathie'], 'allein in der Liste: ohne Geburtstag');
   assert.ok(C.log('kathie').some((e) => e.type === 'grant_revoked' && e.payload.grant === g1.id), 'das Ende kommt bei der Lehrkraft an');
   assert.ok(liest(C, 'kathie', 'grants', []).find((g) => g.id === g1.id).revokedAt, 'ihre App kennt das Ende');
   assert.equal(liest(C, 'kathie', 'attempts', []).length, n1 + 8, 'Kathie 1: nichts Neues');
@@ -260,7 +260,7 @@ test('Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eind
   await sync(C);
 
   // verschiedene Nachnamen: Vor- und Nachname reichen, kein Geburtsdatum
-  assert.deepEqual(kopf(C), ['👧 Kathie Becker (kathie)', '👧 Kathie Schmidt (kathie.b)'], 'mit Nachnamen eindeutig');
+  assert.deepEqual(kopf(C), ['Kathie Becker (kathie)', 'Kathie Schmidt (kathie.b)'], 'mit Nachnamen eindeutig');
   waehlen(C, 'kathie');
   assert.equal(blick(C), 'Auf einen Blick · Kathie Becker');
   assert.equal(liest(C, 'kathie', 'birthday', null), '05-14', 'die Lehrkraft sieht nur Tag und Monat');
@@ -271,12 +271,12 @@ test('Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eind
   assert.ok(B2.log('kathie.b').some((e) => e.type === 'profile_set' && e.payload.field === 'birthday' && e.payload.value === '09-04' && e.author === ins.P['peter.b'].id), 'Ereignis vom Elternteil');
   await sync(B2, A2, C);
   assert.equal(A2.wert('birthday'), '09-04', 'beim Kind angekommen');
-  assert.deepEqual(kopf(C), ['👧 Kathie Becker, 14.05. (kathie)', '👧 Kathie Becker, 04.09. (kathie.b)'], 'gleicher Name: mit Geburtsdatum');
+  assert.deepEqual(kopf(C), ['Kathie Becker, 14.05. (kathie)', 'Kathie Becker, 04.09. (kathie.b)'], 'gleicher Name: mit Geburtsdatum');
   waehlen(C, 'kathie.b');
   assert.equal(blick(C), 'Auf einen Blick · Kathie Becker, 04.09.');
   assert.equal(C.S.lauf(() => C.S.holen('fmtBirthday')('09-04', false)), 'September 4', 'englisch: amerikanische Schreibweise');
   // die Eltern sehen weiter nur ihr Kind mit Anmeldenamen im Kopf; das Kind sieht sich selbst wie bisher
-  assert.deepEqual(kopf(B1), ['👧 kathie']);
+  assert.deepEqual(kopf(B1), ['Kathie']);
   assert.equal(A1.S.lauf(() => A1.S.$('#profileName').textContent), 'Kathie');
   // Emoji und Einstellungen bleiben bei der Lehrkraft verborgen
   profil(A1.S, 'Kathie', ['05', '14', '2017'], 'Becker');
@@ -355,7 +355,7 @@ test('Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft si
   const C = await geraet(t, welt, ins, { name: 'Geraet der Lehrkraft', wer: 'lehrer', kinder: [ins.kind('kathie', [g1.id]), ins.kind('kathie.b')] });
   await sync(C);
   assert.deepEqual(auswahl(C), ['kathie']);
-  assert.deepEqual(kopf(C), ['👧 Kathie Becker (kathie) · Klasse Blue Owls · Sunny Hill'], 'mit Freigabe: Klasse und Schule');
+  assert.deepEqual(kopf(C),['Kathie Becker'],'STEP2 single-child header shows the selected name');assert.deepEqual(liest(C,'kathie','mySchool',null),{grade:3,cls:'Blue Owls',school:'Sunny Hill',year:SCHULJAHR()},'authorized school data remains readable through the unchanged grant model');
   assert.equal(liest(C, 'kathie.b', 'mySchool', null), null, 'ohne Freigabe: nichts');
   const ls = C.S.ctx.localStorage, alles = Array.from({ length: ls.length }, (_, i) => ls.key(i) + '=' + ls.getItem(ls.key(i))).join('\n');
   assert.ok(!alles.includes('Red Foxes') && !alles.includes('Hill Top'), 'nichts von Familie 2 auf dem Geraet der Lehrkraft');
@@ -370,7 +370,7 @@ test('Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft si
   assert.ok(B1.log('kathie').some((e) => e.type === 'profile_set' && e.payload.field === 'mySchool' && e.author === ins.P.peter.id && e.payload.value.grade === 4), 'Ereignis vom Elternteil');
   await sync(B1, A1, C);
   assert.deepEqual(A1.wert('mySchool'), { grade: 4, cls: '4 Green', school: 'Sunny Hill', year: SCHULJAHR() }, 'beim Kind angekommen');
-  assert.deepEqual(kopf(C), ['👧 Kathie Becker (kathie) · Klasse 4 Green · Sunny Hill']);
+  assert.deepEqual(kopf(C),['Kathie Becker']);assert.deepEqual(liest(C,'kathie','mySchool',null),{grade:4,cls:'4 Green',school:'Sunny Hill',year:SCHULJAHR()});
   // die Eltern der anderen Familie sehen davon nichts
   assert.ok(!JSON.stringify(B2.log('kathie')).includes('Sunny') && B2.wert('mySchool').school === 'Hill Top');
   // nach dem Ende der Freigabe: nichts Neues mehr bei der Lehrkraft

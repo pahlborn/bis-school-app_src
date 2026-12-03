@@ -1,12 +1,12 @@
 // Real app assembly + isolated synthetic account transport. No provider requests.
 import {modern} from './paket3-schritt2-hilfen.mjs';
-import {appServer,browserStarten,appOeffnen,klick,frageBeantworten,zustand,elternOeffnen,elternSeite} from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,klick,frageBeantworten,zustand,elternOeffnen,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import {appZusammensetzen} from '../werkzeug/bauen.mjs';
 import {moduleEinsetzen} from '../werkzeug/module.mjs';
 import {versionErmitteln} from '../werkzeug/version.mjs';
 import {readFile} from 'node:fs/promises';
 export const root=new URL('../',import.meta.url).pathname;
-export const styledFixture=(t,{source,contextOptions={}}={})=>modern(t,{raw:true,contextOptions,decorate:h=>String(appZusammensetzen(source?moduleEinsetzen(source,{bauart:'test'}):h,versionErmitteln(root),null,null))});
+export const styledFixture=(t,{source,contextOptions={},onParentReady,onRecoveryReady}={})=>modern(t,{raw:true,contextOptions,onParentReady,onRecoveryReady,decorate:h=>String(appZusammensetzen(source?moduleEinsetzen(source,{bauart:'test'}):h,versionErmitteln(root),null,null))});
 export async function expand(page,selector){const d=page.locator(selector);if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}
 async function detailsOeffnen(page,selector){for(const d of await page.locator(selector).all()){const ancestors=await d.evaluateHandle(d=>{const a=[];for(let p=d.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)a.unshift(p);return a;});for(const h of (await ancestors.getProperties()).values()){const el=h.asElement();if(el)await (await el.$(':scope > summary')).click({position:{x:12,y:12}});}await ancestors.dispose();if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}}
 export async function inspectPresentation(page){return page.evaluate(()=>{
@@ -43,21 +43,21 @@ export async function surfaces(f,visit){
  await elternSeite(p,'home');await visit(1,'overview',p);
  await p.locator('.psubject').first().click();await visit(2,'subject',p);await detailsOeffnen(p,'.pquest:first-of-type details');await visit(2,'subject-expanded',p);
  await p.locator('#pHelp').click();await visit(3,'help',p);await detailsOeffnen(p,'.phelp-view details');await visit(3,'help-expanded',p);
- await p.locator('#pPractice').click();await visit(4,'practice',p);
+ await elternMenueAktion(p,'#pPractice');await visit(4,'practice',p);
  await elternSeite(p,'school');await visit(5,'evaluations',p);
  await p.locator('[data-eval-action="open"]').click();await visit(9,'evaluation-source',p);
  await p.locator('[name="title"]').fill('Synthetic evaluation');await visit(9,'evaluation-form',p);
  await p.locator('[name="day"]').fill('2026-11-18');await p.locator('[name="doc-area"]').selectOption('maths');await p.locator('[data-doc-criterion]').fill('Synthetic place value');await p.locator('[data-doc-standard]').selectOption('M-N1');await p.locator('[data-doc-rating]').selectOption('C');await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-effects]');await visit(9,'evaluation-confirmation',p);await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-action="open"]');await visit(5,'evaluations-populated',p);
- await p.locator('#pSettings').click();await visit(6,'settings',p);await elternSeite(p,'extras');await visit(6,'settings-extras',p);
+ await elternMenueAktion(p,'#pSettings');await visit(6,'settings',p);await elternSeite(p,'extras');await visit(6,'settings-extras',p);
  await elternSeite(p,'family');await visit(7,'family',p);
  await p.locator('#kKindAnlegen').click();await p.waitForSelector('#kKindName');await visit(7,'family-name',p);
- await p.locator('#kKindName').fill('Synthetic Sibling');await p.locator('#kKindWeiter').click();await p.waitForSelector('#kKindLogin');await visit(7,'family-username',p);
- await p.locator('#pSettings').click();await elternSeite(p,'settings');await expand(p,'.pprofile-edit');await visit(8,'profile-school',p);
+ await p.locator('#kKindName').fill('Synthetic Sibling');if(await p.locator('#kKindWeiter').count())await p.locator('#kKindWeiter').click();await p.waitForSelector('#kKindLogin');await visit(7,'family-username',p);
+ await elternMenueAktion(p,'#pSettings');await elternSeite(p,'settings');await expand(p,'.pprofile-edit');await visit(8,'profile-school',p);
  await elternSeite(p,'grants');await visit(10,'grants',p);
  await elternSeite(p,'backup');await visit(11,'backup',p);
  const data=await p.evaluate(()=>window.__p3.backupData());const file=await p.evaluate(async data=>{const b={format:'bq-sicherung-1',child:window.__step2.selectedId(),createdAt:'2026-11-12T12:00:00Z',data,audio:[]};b.sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({data,audio:[]}))))).map(n=>n.toString(16).padStart(2,'0')).join('');return JSON.stringify(b);},data);
  await p.locator('#pRestoreFile').setInputFiles({name:'synthetic-backup.json',mimeType:'application/json',buffer:Buffer.from(file)});await p.waitForSelector('#pRestoreGo');await visit(11,'backup-preview',p);
- await p.locator('#pPractice').click();await expand(p,'#pAllUnlocks');await expand(p,'#pAllUnlocks .ppractice-subject >> nth=0');await expand(p,'#pAllUnlocks .ppractice-group >> nth=0');await expand(p,'#pManualFocus');await visit(14,'practice-expanded',p);
+ await elternMenueAktion(p,'#pPractice');await expand(p,'#pAllUnlocks');await expand(p,'#pAllUnlocks .ppractice-subject >> nth=0');await expand(p,'#pAllUnlocks .ppractice-group >> nth=0');await expand(p,'#pManualFocus');await visit(14,'practice-expanded',p);
  const d=p.waitForEvent('dialog');const click=p.locator('.pfmode [data-fmode="manual"]').click();const confirm=await d;const confirmationText=confirm.message();await confirm.accept();await click;await visit(14,'practice-manual',p,{nativeConfirmation:confirmationText});
  await visit(13,'child-home',k);
  await k.evaluate(()=>{window.__step2.eventHook('badge',{day:new Date().toISOString().slice(0,10),badge:'riskTaker'});});await k.reload();await k.waitForSelector('#home:not([hidden])');await visit(12,'child-badges',k);
@@ -84,9 +84,9 @@ export async function presentationRoles(n,name,page){return page.evaluate(({n,na
  const check=(role,e,expected)=>{const s=getComputedStyle(e),ok=Object.entries(expected).every(([k,v])=>s[k]===v);rows.push({role,text:e.textContent.trim().slice(0,55),actual:Object.fromEntries(Object.keys(expected).map(k=>[k,s[k]])),expected,valid:ok});};
  const tokens=getComputedStyle(document.documentElement),token=k=>tokens.getPropertyValue(k).trim();
  if(![1,12,13,15].includes(n)){const title=[...document.querySelectorAll('#aboutBody h1')].find(visible);rows.push({role:'page-title-exists',valid:!!title});if(title)check('page-title',title,{fontSize:token('--bq-h1-size'),fontFamily:token('--bq-heading')});}
- for(const e of document.querySelectorAll('#aboutBody h2,.psection-title'))if(visible(e))check('matched-card-heading',e,{fontSize:token('--bq-h2-size'),fontFamily:token('--bq-heading')});
+ for(const e of document.querySelectorAll('#aboutBody h2,.psection-title'))if(visible(e)&&!e.closest('.bq-parent-title'))check('matched-card-heading',e,{fontSize:token('--bq-h2-size'),fontFamily:token('--bq-heading')});
  for(const e of document.querySelectorAll('.passessment > b,.pstatus-row > b'))if(visible(e)){check('mini-label',e,{textTransform:'uppercase',color:token('--bq-muted').startsWith('#')?(()=>{const a=document.createElement('span');a.style.color=token('--bq-muted');document.body.append(a);const c=getComputedStyle(a).color;a.remove();return c;})():token('--bq-muted')});rows.push({role:'mini-label-class',valid:e.classList.contains('bq-mini-title')});}
- for(const e of document.querySelectorAll('[data-evaluation-new],[data-eval-action="open"],#kKindAnlegen,[data-backup]'))if(visible(e))rows.push({role:'primary-normal-action',valid:e.classList.contains('bq-button--primary')&&!e.classList.contains('bq-button--small')&&!e.classList.contains('bq-button--secondary')&&getComputedStyle(e).fontWeight===token('--bq-button-weight')});
+ for(const e of document.querySelectorAll('[data-evaluation-new]:is(button,.bq-button),[data-eval-action="open"],#kKindAnlegen,[data-backup]'))if(visible(e))rows.push({role:'primary-normal-action',valid:e.classList.contains('bq-button--primary')&&!e.classList.contains('bq-button--small')&&!e.classList.contains('bq-button--secondary')&&getComputedStyle(e).fontWeight===token('--bq-button-weight')});
  for(const e of document.querySelectorAll('#pBack,#pSetBack,#pHelpBack,#pPracticeBack,#kBack,button[data-settings-back],button[data-practice-go]'))if(visible(e)){rows.push({role:'normal-intrinsic-back',valid:e.classList.contains('bq-back')&&!e.classList.contains('bq-button--small')&&e.getBoundingClientRect().width<e.parentElement.getBoundingClientRect().width});}
  // Compare matched normal actions with an actual canonical secondary recipe,
  // including the existing small modifier; do not infer weight from a class name.
@@ -94,7 +94,7 @@ export async function presentationRoles(n,name,page){return page.evaluate(({n,na
   const probe=document.createElement('button');probe.className='bq-button bq-button--secondary'+(e.classList.contains('bq-button--small')?' bq-button--small':'');probe.style.visibility='hidden';probe.style.position='absolute';e.parentElement.append(probe);const s=getComputedStyle(probe),expected=Object.fromEntries(['fontFamily','fontSize','fontWeight','lineHeight'].map(k=>[k,s[k]]));probe.remove();check('canonical-secondary-typography',e,expected);rows.push({role:'secondary-recipe-present',valid:e.classList.contains('bq-button--secondary')});
  }
  for(const e of document.querySelectorAll('[data-focused-setting]'))if(visible(e)){const card=e.parentElement,probe=document.createElement('section');probe.className='bq-card';card.parentElement.append(probe);const s=getComputedStyle(probe),expected={borderRadius:s.borderRadius,paddingTop:s.paddingTop};probe.remove();check('focused-form-card',card,expected);rows.push({role:'focused-form-flush',valid:card.classList.contains('bq-card')&&e.classList.contains('bq-disclosure--flush')});}
- for(const e of document.querySelectorAll('.phdr button,#home .subject,#home .today,#subject .world,#play button,#results button,#login button'))rows.push({role:'preserved-header-child-quiz-login-not-secondary',valid:!e.classList.contains('bq-button--secondary')});
+ for(const e of document.querySelectorAll('.phdr:not(.bq-parent-header) button,#home .subject,#home .today,#subject .world,#play button,#results button,#login button'))rows.push({role:'preserved-header-child-quiz-login-not-secondary',valid:!e.classList.contains('bq-button--secondary')});
  if(n===13){const e=document.querySelector('#home h1 > .bq-child-brand-title');rows.push({role:'semantic-child-brand',valid:!!e});if(e)check('child-brand',e,{fontSize:innerWidth<=380?'25.6px':'38.4px'});}
  if(n===15)for(const [id,variant]of Object.entries({numbers:'time',round:'round',combos:'combination',wordprob:'word',detective:'data'})){const e=document.querySelector('[data-item="'+id+'"]');if(!e){rows.push({role:'quest-present-'+variant,valid:false});continue;}const symbol=e.querySelector('.bq-child-quest__symbol');rows.push({role:'quest-'+variant,valid:e.classList.contains('bq-child-quest--'+variant)&&!!e.querySelector('.bq-child-quest__content > strong.name')&&!!e.querySelector('.bq-child-quest__content > p.bq-muted')});check('quest-symbol-'+variant,symbol,{backgroundColor:(()=>{const a=document.createElement('span');a.style.color=token('--bq-quest-'+variant);document.body.append(a);const c=getComputedStyle(a).color;a.remove();return c;})()});}
  for(const e of document.querySelectorAll('details.bq-disclosure:not([open])'))if(visible(e)){const r=e.getBoundingClientRect(),summary=e.querySelector(':scope > summary'),s=getComputedStyle(e);rows.push({role:'compact-closed-disclosure',text:summary.textContent.trim().slice(0,40),valid:r.height<=summary.getBoundingClientRect().height+parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth)+1});}

@@ -69,11 +69,13 @@ export async function appOeffnen(browser, url, kontextMitZeit = {}) {
 
 export const zustand = (page) => page.evaluate(() => window.__bq);
 
-export const klick = (page, sel) => page.evaluate((s) => {
+export const klick = async (page, sel) => {
+ if(/#(?:pSettings|pPractice|parentClose)|data-plang/.test(sel))return elternMenueAktion(page,sel);
+ return page.evaluate((s) => {
   const e = document.querySelector(s);
   if (!e) throw new Error('nicht gefunden: ' + s);
   e.click();
-}, sel);
+}, sel);};
 
 export const sichtbar = (page, sel) => page.evaluate((s) => {
   const e = document.querySelector(s);
@@ -89,7 +91,7 @@ export async function elternOeffnen(page){
   await page.fill('#parentPin','4826');
   if(await page.$('#parentPinAgain')) await page.fill('#parentPinAgain','4826');
   await page.locator('#parentForm button[type="submit"]').click();
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 
 /** Sections in ⚙ Settings (concept "Elternbereich" 5.5, B1); the guide ('app') is the ? help view (B2);
@@ -98,6 +100,7 @@ export const EINSTELLUNGEN = ['settings', 'extras','reminder', 'backup', 'grants
 
 /** Which view of the grown-ups area is open: 'settings' (⚙), 'help' (?) or null (overview / subject). */
 export async function elternAnsicht(page) {
+  if(await page.$('[data-parent-about]'))return 'aboutapp';
   if (await page.$('#pEvaluations')) return 'evaluations';
   if (await page.$('#pPracticeBack')) return 'practice';
   if (await page.$('#pSetBack')) return 'settings';
@@ -107,11 +110,15 @@ export async function elternAnsicht(page) {
 /** Open a view of the grown-ups area with real clicks: 'settings', 'help' or null (overview). */
 export async function elternAnsichtOeffnen(page, ziel) {
   const jetzt=await elternAnsicht(page);if(jetzt===ziel)return;
-  if(!ziel){await page.locator('#pOverview').click();await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
+  if(!ziel){const seen=new Set();while(true){const back=page.locator('#pSetBack,#pHelpBack,#pPracticeBack,#pBack,#pAboutBack,#kBack,#pEvaluations > button[data-practice-go]').first();if(!await back.count())break;const before=await page.evaluate(()=>({href:location.href,entry:history.state?.bqReading||null})),key=JSON.stringify(before);if(seen.has(key))throw Error('parent Back did not advance to its actual origin');seen.add(key);await back.click();await page.waitForFunction(before=>location.href!==before.href||(history.state?.bqReading||null)!==before.entry,before);}await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
   if(ziel==='evaluations'){await elternAnsichtOeffnen(page,'practice');await page.locator('[data-practice-link]').click();await page.waitForSelector('#pEvaluations');return;}
-  if(ziel==='practice'){await page.locator('#pPractice').click();await page.waitForSelector('#pPracticeBack');return;}
-  await page.locator(ziel==='settings'?'#pSettings':'#pHelp').click();await page.waitForSelector(ziel==='settings'?'#pSetBack':'#pHelpBack');
+  if(ziel==='practice'){await elternMenueAktion(page,'#pPractice');await page.waitForSelector('#pPracticeBack');return;}
+  await elternMenueAktion(page,ziel==='settings'?'#pSettings':'#pHelp');await page.waitForSelector(ziel==='settings'?'#pSetBack':'#pHelpBack');
 }
+/** Use the real header/menu before activating an action moved into that menu. */
+export async function elternMenueAktion(page,selector,{touch=false}={}){const control=page.locator(selector).first(),activate=e=>touch?e.tap():e.click();if(!await control.isVisible()&&await page.locator('#pMenu').count())await activate(page.locator('#pMenu'));await activate(control);}
+/** Select an authorized child through the actual current popup; archived sources keep their native select. */
+export async function elternKindWaehlen(page,option){if(await page.locator('#pKidTrigger').count()){await page.locator('#pKidTrigger').click();const value=typeof option==='string'?option:option.value;if(value)await page.locator('[data-parent-child="'+value+'"]').click();else await page.locator('#pKidPopup').getByRole('button',{name:option.label,exact:true}).click();}else await page.locator('#pKidSel').selectOption(option);}
 /** Open existing native disclosures with actual keyboard-operable summary clicks. */
 export async function detailsOeffnen(page, selector){
   const list=page.locator(selector);
@@ -127,11 +134,12 @@ export async function detailsOeffnen(page, selector){
  *  page or a view; every other chapter is opened with real clicks (⚙ first where needed, then its title). */
 export async function toggleEvaluations(page){await elternSeite(page,(await elternAnsicht(page))==='evaluations'?'home':'school');}
 export async function elternSeite(page, seite) {
+  if(seite==='aboutapp'){await elternMenueAktion(page,'#pAbout');await page.waitForSelector('[data-parent-about]');return;}
   if(seite==='school'){await elternAnsichtOeffnen(page,'evaluations');return;}
   if(seite==='sheets'){await elternAnsichtOeffnen(page,'practice');return;}
   if (seite === 'home') {
     await elternAnsichtOeffnen(page, null);
-    if (await page.$('#pBack')) await page.locator('#pOverview').click();
+    if (await page.$('#pBack')) await page.locator('#pBack').click();
     return;
   }
   if (seite === 'app') { await elternAnsichtOeffnen(page, 'help'); return; }

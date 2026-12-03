@@ -1,4 +1,4 @@
-import {toggleEvaluations} from './app-hilfen.mjs';
+import {toggleEvaluations,browserStarten,zustand,frageBeantworten} from './app-hilfen.mjs';
 // S11 Stufe 1, Phase P0 (Charakterisierung): haelt das Verhalten VOR Stufe 1 fest, damit jede
 // spaetere Aenderung bewusst ist. Tests, die eine Phase absichtlich aendert, werden dort umgestellt
 // und in docs/pruefung begruendet (Befunde B1, B3; Speicher nach Namen; Schuldaten nach Namen).
@@ -6,7 +6,7 @@ import {toggleEvaluations} from './app-hilfen.mjs';
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten, zustand, frageBeantworten } from './app-hilfen.mjs';
+
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen, alleSchluessel } from './konten-hilfen.mjs';
 import { schuleLesen } from '../werkzeug/schule.mjs';
 
@@ -66,7 +66,7 @@ test('Befund B1 behoben: ein Elternteil sieht ein fremdes Kind auf dem Geraet ni
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.equal(await page.locator('[data-pkid="lia"]').count(), 0, 'lia is not offered');
   assert.match(await page.textContent('#pKid'), /mia/, 'papa sees his own child');
   assert.ok(!(await page.textContent('.phdr')).includes('lia'));
@@ -82,7 +82,7 @@ test('Schuldaten haengen an der Kennung: nur das richtige Kind; ein anderes Kind
     await page.waitForSelector('#home:not([hidden])');
     await page.locator('#adultBtn').click();
     await anmelden(page, 'adult', eltern, C[eltern]); await passwortSetzen(page, 'langes-passwort');
-    await page.waitForSelector('#parentClose');
+    await page.waitForSelector('#pMenu');
     await toggleEvaluations(page);
     const t = await page.evaluate(() => document.querySelector('#pEvaluations')?.textContent || '');
     await ctx.close(); return t;

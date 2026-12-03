@@ -7,7 +7,7 @@ import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { appServer, browserStarten, appOeffnen, elternOeffnen } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,elternOeffnen,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen, alleSchluessel } from './konten-hilfen.mjs';
 
 const ALT = ['focus', 'focusOn', 'focusOff'];
@@ -78,8 +78,8 @@ test('mit Konten: Start loescht alte Fokus-Form in jedem Bereich und die alte PI
   body.sha256 = createHash('sha256').update(JSON.stringify({ data, audio: [] })).digest('hex');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Papa-Eltern-Test-1');
-  await page.waitForSelector('#parentClose');
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
+  await page.waitForSelector('#pMenu');
+  await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await page.locator('details.psec[data-psec="backup"] > summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
   await page.setInputFiles('#pRestoreFile', { name: 'alt.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(body)) });
   await page.waitForSelector('#pRestoreGo'); await page.locator('#pRestoreGo').click();await page.waitForSelector('#pRestoreGo',{state:'detached'});
@@ -100,7 +100,7 @@ test('ohne Konten: alte Fokus-Form wird beim Start geloescht, die PIN bleibt das
   const fokus = () => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => /focus/i.test(k)).sort().map((k) => [k, localStorage.getItem(k)])));
   assert.deepEqual(await fokus(), { bq2_focusManual: '["units"]', bq2_focusMode: '"manual"' }, 'old form deleted, current focus unchanged');
   await elternOeffnen(page);   // sets up the PIN; the parents' area reads the focus
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await page.reload(); await page.waitForSelector('#home h1');
   assert.ok((await alleSchluessel(page)).includes('bq2_parentPin'), 'without accounts the PIN stays');
   assert.deepEqual(await fokus(), { bq2_focusManual: '["units"]', bq2_focusMode: '"manual"' });

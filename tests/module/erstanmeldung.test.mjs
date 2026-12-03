@@ -1,6 +1,6 @@
 // Aufgabe "Erstanmeldung per QR-Code" (06.11.), Bausteine ohne Browser: Einladungslink lesen und bauen, eingefuegten
 // Link / gescannten Code lesen, Zugangscode pruefen und uebernehmen (ersetzt immer, Fehler behalten nichts), Startcode
-// ansehen ohne ihn zu verbrauchen, Link wiederverwenden, Geraetename, Einladung als E-Mail-Entwurf, QR-Code lesen
+// ansehen ohne ihn zu verbrauchen, Link wiederverwenden, Geraetename, Einladung als Einladungsdatei, QR-Code lesen
 // (Bild -> jsQR -> Text). Speicher: Simulation und der nachgebaute GitHub-Server. Nur Fantasienamen.
 //   node --test tests/module/erstanmeldung.test.mjs
 
@@ -170,7 +170,7 @@ test('Geraetename: Browser und Home-Bildschirm-App verstaendlich getrennt', () =
   assert.equal(anmGeraetName({ ua: 'node-sandbox' }), '');
 });
 
-test('Einladung als E-Mail-Entwurf: Betreff, Link, QR-Code, 7 Tage, einmal; DE und EN', () => {
+test('Einladung als Einladungsdatei: Betreff, Link, QR-Code, 7 Tage, einmal; DE und EN', () => {
   const link = anmEinladungslink(ADR, { zugang: TOKEN, anmeldename: 'jonas.sonnental', code: CODE });
   const bis = Date.UTC(2026, 10, 13, 9, 30);
   const de = anmEinladungMail({ link, qr: anmQr(link, 'QR'), anmeldename: 'jonas.sonnental', bis, sprache: 'de' });

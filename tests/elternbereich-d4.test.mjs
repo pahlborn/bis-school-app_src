@@ -1,4 +1,4 @@
-import {elternSeite,focusOeffnen} from './app-hilfen.mjs';
+import {elternSeite,focusOeffnen,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 // Paket D4 (Konzept Elternbereich 6.6, R10, R11): die Lücke für Eltern. Erfundene Schuldaten, keine echten.
 //  T19: „Jetzt angehen“, „Als geschlossen markieren“, „Weiter üben“ wirken und werden vermerkt; Lehrkraft sieht keine Knöpfe.
 //  T17: Fortschritt in Aufgaben, keine Zeitwörter; „Learning goal geschlossen ✓“ im Block „Aus der Schule“.
@@ -6,7 +6,7 @@ import {elternSeite,focusOeffnen} from './app-hilfen.mjs';
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserStarten } from './app-hilfen.mjs';
+
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2',admin:'ADMI-N234' };
@@ -34,7 +34,7 @@ const lies = (page) => page.evaluate((id) => JSON.parse(localStorage.getItem('bq
 const liste = (page) => page.locator('.pfmode').innerText();
 async function mathe(page) {
   await elternSeite(page,'home');
-  await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();   // render again
+  await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');   // render again
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
 }
 const karte = (page, k) => page.locator(`[data-parent-quest="${k}"]`);
@@ -46,7 +46,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await setze(page, uebung('numbers', 5, [0]));
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await mathe(page);await focusOeffnen(page);
   let t = await liste(page);
   assert.match(t, /🎯[^\n]*Stellenwert[\s\S]*noch 1 Aufgabe auf Klassenniveau richtig/, 'active gap needs one more relevant answer (five of six)');
@@ -97,7 +97,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   assert.match(h, /nächsten 6 Aufgaben zum Thema/); assert.ok(!/fällig|Rückstand|verpasst/.test(h));
   await page.locator('#helpClose').click();
   // English
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await liste(page), /Learning goal closed ✓[\s\S]*closed by you/);
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -113,11 +113,11 @@ for(const viewer of['frau','admin'])test(`T19 ${viewer} with a grant reads the j
   const before=await lies(page);
   await page.locator('#adultBtn').tap();
   await anmelden(page, 'adult', viewer, C[viewer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await page.locator('[data-psubj="maths"]').tap(); await page.waitForSelector('#pSchool');
   assert.match(await page.locator('#pSchool .pgaps').innerText(), /Stellenwert/);assert.equal(await page.locator('[data-gapact]').count(), 0, 'no gap buttons through grant');
   await page.evaluate(()=>{for(const a of['go','close','hold'])window.__gapControl.gapAct(a,'M-N2');window.__gapControl.openGaps();});
-  await page.locator('.phdr [data-plang="en"]').tap();assert.deepEqual(await lies(page),before,'render, attempted actions and language change preserve the exact gap state');
+  await elternMenueAktion(page,'.phdr [data-plang="en"]',{touch:true});assert.deepEqual(await lies(page),before,'render, attempted actions and language change preserve the exact gap state');
   assert.deepEqual(fehler, []);
   }finally{await ctx.close();}
 });

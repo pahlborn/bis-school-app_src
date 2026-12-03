@@ -2,7 +2,7 @@
 // native bridge and storage server. This is not an iPad/Keychain execution.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten } from './app-hilfen.mjs';
+import {appServer,browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import { githubNachbau } from './module/github-nachbau.mjs';
 import { githubSpeicher } from '../src/module/github.mjs';
 import { startcodeAusstellen, ersteAnmeldung } from '../src/module/konto.mjs';
@@ -186,7 +186,7 @@ test('EV-1.3: parent reconnect keeps fast and late save failures visible after t
       await d.page.locator('#loginUser').fill('admin');
       await d.page.locator('#loginPw').fill(ADMIN_PASSWORD);
       await d.page.locator('#loginGo').click();
-      await d.page.locator('#parentClose').waitFor();
+      await d.page.locator('#pMenu').waitFor();
       await d.page.evaluate(value => localStorage.setItem('bqt_gh', value), OLD);
       await d.page.reload();
       await d.page.locator('#kTokenNeu').click();
@@ -199,7 +199,7 @@ test('EV-1.3: parent reconnect keeps fast and late save failures visible after t
       assert.equal(await d.page.locator('#login').isVisible(), false);
       assert.equal(await d.page.evaluate(() => localStorage.getItem('bqt_gh')), TOKEN);
       assert.equal(d.native(), OLD, 'failed save does not become a native success');
-      await d.page.locator('#pSettings').click();
+      await elternMenueAktion(d.page,'#pSettings');
       await notice.waitFor({ state: 'visible', timeout: 5000 });
       assert.deepEqual(d.errors, []);
     } finally { release(); await d.context.close(); }

@@ -1,4 +1,4 @@
-import {toggleEvaluations} from './app-hilfen.mjs';
+import {toggleEvaluations,elternMenueAktion,browserStarten,zustand} from './app-hilfen.mjs';
 // School ratings (Peter, 01.11.): overview in the grown-ups area, the school line at each quest, and the
 // ratings as the starting point for choosing tasks while there is too little own practice. Real clicks.
 //   node --test tests/schule.test.mjs
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { WURZEL, QUELLEN } from '../werkzeug/bauen.mjs';
 import { kontenEinsetzen, pbkdf2Hex, normCode, ausV1 } from '../werkzeug/konten.mjs';
 import { schuleEinsetzen, schuleLesen } from '../werkzeug/schule.mjs';
-import { browserStarten, zustand } from './app-hilfen.mjs';
+
 
 const CODES = { kathie: 'KATH-2345', lia: 'LIAA-2345', papa: 'PAPA-2345' };
 const konto = async (user, role, x = {}) => { const salt = Array.from({ length: 16 }, (_, i) => i + user.length); return { user, role, ...x, start: { salt, hash: await pbkdf2Hex(normCode(CODES[user]), salt) } }; };
@@ -57,7 +57,7 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   const { ctx, page, fehler } = await oeffnen();
   await login(page, 'student', 'kathie', 'Tiger-Lamp-River-4271');
   await page.locator('#adultBtn').click(); await login(page, 'adult', 'papa', 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   // history chapter: only the assignments (evaluated and waiting), with rubric and next steps
   await toggleEvaluations(page);
   const t = await page.locator('#pEvaluations').innerText();
@@ -95,7 +95,7 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.match(await page.locator('#pSchool').innerText(), /Weitere Einschätzungen[\s\S]*ES = mit Unterstützung/);
   // English
   await page.locator('#pBack').click(); if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.locator('[data-parent-quest="round"] > summary').click();
   assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
   assert.match(await page.locator('#pSchool').innerText(), /From school/);
@@ -126,7 +126,7 @@ test('another child has no school ratings: overview says so, no starting point',
   const { ctx, page, fehler } = await oeffnen();
   await login(page, 'student', 'lia', 'Owl-Cake-Moon-1357');
   await page.locator('#adultBtn').click(); await login(page, 'adult', 'papa', 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await toggleEvaluations(page);
   assert.match(await page.locator('#pEvaluations').innerText(), /Hier erscheinen die übernommenen Evaluations Ihres Kindes\./);
   if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();

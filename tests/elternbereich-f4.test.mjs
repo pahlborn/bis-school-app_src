@@ -5,7 +5,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, appOeffnen, elternOeffnen, elternSeite, aboutAbschnitt } from './app-hilfen.mjs';
+import {appServer,browserStarten,appOeffnen,elternOeffnen,elternSeite,aboutAbschnitt,elternMenueAktion} from './app-hilfen.mjs';
 
 let browser, server;
 before(async () => { server = await appServer(); browser = await browserStarten(); });
@@ -45,7 +45,7 @@ test('T9 sources: six folded groups, the same number of links, school website on
   // grown-ups area: the school website in group 2
   await elternOeffnen(page);
   for (const lang of ['de', 'en']) {
-    await page.locator(`.phdr [data-plang="${lang}"]`).click();
+    await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(page, 'concept');
     const sec = await pruefen(page, '#aboutBody details.psec[data-psec="concept"]', lang, QUELLEN + SCHULLINKS);
     assert.equal(await sec.locator('details.psrc[data-src="2"] [data-school-source]').count(), SCHULE, `${lang}: all school references remain in group 2`);

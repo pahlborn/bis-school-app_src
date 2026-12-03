@@ -1,5 +1,5 @@
-import {questFreigabe} from './app-hilfen.mjs';
-import {focusOeffnen,focusModus,focusQuest} from './app-hilfen.mjs';
+import {questFreigabe,elternMenueAktion,focusOeffnen,focusModus,focusQuest,appServer,browserStarten,appOeffnen,zustand,klick,zurStart,elternOeffnen,elternSeite,alleKarten,karteOeffnen,frageBeantworten} from './app-hilfen.mjs';
+
 // Schreibhaken 3b-1b-1 (S12, Aufgabe 3b-1): Profil, Sprache des Kindes, Spannungsgrenze (storyCap), Tageshinweise
 // (Begruessung, Raetsel, Geburtstagsfeier) und Checklisten schreiben im Testbau je ein Ereignis ("Letzte gilt").
 // Mit echten Klicks; danach liefert derive(Ereignisse) fuer diese Werte genau das, was die App gespeichert hat.
@@ -8,7 +8,7 @@ import {focusOeffnen,focusModus,focusQuest} from './app-hilfen.mjs';
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { appServer, browserStarten, appOeffnen, zustand, klick, zurStart, elternOeffnen, elternSeite, alleKarten, karteOeffnen, frageBeantworten } from './app-hilfen.mjs';
+
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 import { derive } from '../src/module/ableitung.mjs';
 import { bereichVonEreignis } from '../src/module/bereiche.mjs';
@@ -107,7 +107,7 @@ test('ohne Konten: Profil, Geburtstagsfeier, Checkliste, Raetsel, Spannungsgrenz
   r = await vergleich(page);
   assert.deepEqual(r.app.mySchool, { grade: 3, cls: 'Blue Owls', year: '2026/27' });
   if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit summary').click();await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.selectOption('#ppEmoji','');await page.locator('#pProfileForm button[type="submit"]').click();
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   r = await vergleich(page);
   assert.equal(r.app.name,'');assert.deepEqual(r.app.mySchool,{grade:3,cls:'Blue Owls',year:'2026/27'});
   for (const k of ['lastName', 'birthday', 'emoji']) assert.equal(k in r.app, false, k + ' deleted');
@@ -147,9 +147,9 @@ test('mit Konten: Begruessung am naechsten Tag und Sprache der Kinder-Anleitung 
     // a parent switches the language of the grown-ups' area: that is parentLang (task 3b-1c), not the child's language
     await page.locator('#adultBtn').click();
     await anmelden(page, 'adult', 'papa', 'PAPA-2345'); await passwortSetzen(page, 'Papa-Eltern-Test-1');
-    await page.waitForSelector('#parentClose');
-    await page.locator('.phdr [data-plang="de"]').click();
-    await page.locator('.phdr [data-plang="en"]').click();
+    await page.waitForSelector('#pMenu');
+    await elternMenueAktion(page,'.phdr [data-plang="de"]');
+    await elternMenueAktion(page,'.phdr [data-plang="en"]');
     r = await vergleich(page, mia);
     assert.equal(r.app.kidLang, 'en');
     assert.equal(r.events.filter((e) => e.payload.field === 'kidLang').every((e) => e.author === mia), true, 'kidLang only from the child');
@@ -237,7 +237,7 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     const setze = (page, d) => page.evaluate(([id, daten]) => { for (const [k, v] of Object.entries(daten)) localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(v)); }, [mia, d]);
     async function mathe(page) {
       await elternSeite(page,'home');
-      await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();   // render again
+      await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');   // render again
       await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
     }
     const { ctx, page, fehler } = await oeffnen(browser, ks);
@@ -250,7 +250,7 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     assert.equal(await page.evaluate(()=>window.__bqh.gapData().journey['M-N1'].quests.numbers.checks.length),5);
     await page.locator('#adultBtn').click();
     await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
-    await page.waitForSelector('#parentClose');
+    await page.waitForSelector('#pMenu');
     await mathe(page);
     await focusOeffnen(page);await page.locator('[data-gapact="go"][data-gapstd="M-N2"]').click();
     await page.waitForSelector('[data-gapact="go"][data-gapstd="M-N1"]');
@@ -264,10 +264,10 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     assert.equal(r.app.gaps.closed['M-N2'].by, 'parents');
     // The sixth genuine following answer is written by the child. Opening the
     // parent view then writes the automatic closure on the parent's device.
-    await page.locator('#parentClose').click();await page.waitForSelector('#home:not([hidden])');
+    await elternMenueAktion(page,'#parentClose');await page.waitForSelector('#home:not([hidden])');
     await page.evaluate(()=>window.__bqh.firstYearAnswer('numbers'));
     assert.equal(await page.evaluate(()=>window.__bqh.gapData().journey['M-N1'].quests.numbers.checks.length),6);
-    await page.locator('#adultBtn').click();await anmelden(page,'adult','papa','Moon-Glass-Paper-8812');await page.waitForSelector('#parentClose');
+    await page.locator('#adultBtn').click();await anmelden(page,'adult','papa','Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');
     await mathe(page);
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N1'].by, 'app');
@@ -344,17 +344,17 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, PW.mia);
     await page.waitForSelector('#home:not([hidden])');
     async function erwachsen(wer) {                                                   // as in tests/stufe1-p4.test.mjs
-      if (await page.locator('#parentClose').count()) { await page.locator('#parentClose').click(); await page.waitForSelector('#home:not([hidden]), #login:not([hidden])'); }
+      if (await page.locator('#parentClose').count()) { await elternMenueAktion(page,'#parentClose'); await page.waitForSelector('#home:not([hidden]), #login:not([hidden])'); }
       if (await page.locator('#adultBtn').isVisible().catch(() => false)) await page.locator('#adultBtn').click();
       else if (await page.locator('#roleAdult').count()) await page.locator('#roleAdult').click();
       await page.locator('#loginUser').fill(wer);
       const ersterMal = !(await page.evaluate((id) => localStorage.getItem('bq2_pw_' + id), ID(wer)));
       await page.locator('#loginPw').fill(ersterMal ? C[wer] : PW[wer]); await page.locator('#loginGo').click();
       if (ersterMal) { await page.waitForSelector('#setPwForm'); await page.locator('#newPw1').fill(PW[wer]); await page.locator('#newPw2').fill(PW[wer]); await page.locator('#setPwGo').click(); await page.locator('#welcomeGo').click(); }
-      await page.waitForSelector('#parentClose');
+      await page.waitForSelector('#pMenu');
     }
     async function kapitel(id) {                                                      // grants and backup are in the settings
-      if (!(await page.$('#pSetBack'))) { await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack'); }
+      if (!(await page.$('#pSetBack'))) { await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack'); }
       if(!await page.locator(`details.psec[data-psec="${id}"]`).count()&&await page.locator('[data-settings-back]').count())await page.locator('[data-settings-back]').click();
       const d = page.locator(`details.psec[data-psec="${id}"]`);
       if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click();
@@ -362,7 +362,7 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     }
     // papa: the overview (glance), the language of the grown-ups' area, "How Big Quest works"
     await erwachsen('papa');
-    await page.locator('.phdr [data-plang="en"]').click(); await page.locator('.phdr [data-plang="de"]').click();
+    await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');
     await page.locator('details.psec[data-psec="concept"] > summary').click();
     // grant to the teacher, she looks, a new grant with school ratings replaces it, then papa ends it
     await kapitel('grants');
@@ -371,7 +371,7 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     await page.waitForSelector('[data-grantrevoke]');
     await erwachsen('frau');
     assert.match(await page.textContent('#pKid'), /mia/);
-    await page.reload(); await page.waitForSelector('#parentClose');                    // viewed again the same day: logged once
+    await page.reload(); await page.waitForSelector('#pMenu');                    // viewed again the same day: logged once
     await erwachsen('papa');
     await kapitel('grants');
     await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantSchool').check();
@@ -422,9 +422,9 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
 test('3b-1c ohne Konten: Sprache, "So funktioniert", Blick der Eltern -> Protokoll p_eltern, derive = gespeicherter Stand', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { zeit: '2026-11-04T09:00:00' });
   await elternOeffnen(page);
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.locator('details.psec[data-psec="concept"] > summary').click();
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await elternOeffnen(page);                                                         // a second visit: a new glance
   const r = await vergleich(page);
   assert.ok(r.events.every((e) => bereichVonEreignis(e) !== 'person'), 'no person setting in the child\'s log');

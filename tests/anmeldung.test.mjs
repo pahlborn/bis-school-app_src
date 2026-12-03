@@ -13,7 +13,7 @@ import { WURZEL, QUELLEN, distBauen } from '../werkzeug/bauen.mjs';
 import { entschluesseln, tresorAusHuelle, ohneTresor } from '../werkzeug/kern.mjs';
 import { kontenEinsetzen, kontenPruefen, pbkdf2Hex, normCode, codeErzeugen, ausV1 } from '../werkzeug/konten.mjs';
 import { TEST_PW } from './hilfen.mjs';
-import { browserStarten, appOeffnen, elternSeite } from './app-hilfen.mjs';
+import {browserStarten,appOeffnen,elternSeite,elternMenueAktion,elternKindWaehlen} from './app-hilfen.mjs';
 
 const CODES = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2', probe: 'TEST-2345', chef: 'CHEF-2345', lia: 'LIAA-2345', tim: 'TIMM-2345' };
 async function konto(user, role, kinder) {
@@ -60,12 +60,12 @@ async function kindDann(page, wer, pw) {
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', wer, CODES[wer]); await passwortSetzen(page, pw);
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
 }
 /** B5: the admin chooses the test child in the child list; "▶ Play as test child" is in the test data row. Real clicks. */
 async function testkindSpielen(page) {
   if (await page.$('#pSetBack')) { await page.locator('#pSetBack').click(); await page.waitForSelector('#pSetBack', { state: 'detached' }); }
-  if (await page.$('#pKidSel')) await page.selectOption('#pKidSel', 'probe');
+  if (await page.$('#pKidTrigger')) await elternKindWaehlen(page,'probe');
   await page.locator('.phdr-test #pPlayTest').click();
 }
 const lies = (page, k) => page.evaluate((key) => JSON.parse(localStorage.getItem('bq2_' + key) || 'null'), k);
@@ -161,12 +161,12 @@ test('child view has no grown-ups tab; "Grown-ups" opens the grown-ups login ope
   await page.locator('#newPw1').fill('kurz'); await page.locator('#newPw2').fill('kurz'); await page.locator('#setPwGo').click();
   assert.match(await page.textContent('#setPwMsg'), /mindestens 12/);
   await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('.phdr'), /Elternbereich · papa/);
   assert.equal(await page.locator('#aboutBody > p.small').count(), 0, 'no processing notes under the header');
   assert.ok(await page.locator('.psubject').count());
   assert.equal(await sichtbar(page, '#aboutBack'), false, 'no back arrow in the grown-ups area');
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await page.waitForSelector('#home:not([hidden])');
   assert.equal(await page.locator('#focusForm').count(), 0);
   await page.locator('#guideBtn').click();
@@ -178,20 +178,20 @@ test('child view has no grown-ups tab; "Grown-ups" opens the grown-ups login ope
   await ctx.close();
 });
 
-test('grown-ups header: language flags, ? help, ⚙ settings and log out always in view (B1); info pages open in place without logout', async () => {
+test('grown-ups header: child/Help/menu and exact word-language/settings/logout actions; info pages preserve login', async () => {
   const { ctx, page, fehler } = await oeffnen({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await kindDann(page, 'papa', 'langes-passwort');
-  for (const sel of ['.phdr [data-plang="de"]', '.phdr [data-plang="en"]', '#pHelp', '#pSettings', '#parentClose']) assert.ok(await sichtbar(page, sel), sel);
+  for (const sel of ['#pKid','#pHelp','#pMenu']) assert.ok(await sichtbar(page, sel), sel);assert.equal(await page.locator('.phdr .flags,.phdr .flagsvg').count(),0);await page.locator('#pMenu').click();for(const sel of ['[data-plang="de"]','[data-plang="en"]','#pSettings','#parentClose'])assert.ok(await sichtbar(page,sel),'real open menu: '+sel);assert.deepEqual(await page.locator('.phdr [data-plang]').allTextContents(),['Deutsch','English']);await page.locator('#pMenu').press('Escape');
   assert.equal(await page.locator('.phdr #pVersion, .phdr #pPlayTest').count(), 0, 'no version and no test child button in the header (B1)');
   assert.equal(await sichtbar(page, '#aboutBack'), false, 'no back arrow that leaves the area');
   assert.equal(await sichtbar(page, '#aboutTabs'), false, 'no tab row');
-  // scroll far down: header stays at the top (sticky)
+  // The protected compact header is static; return to its actual trigger before using the menu.
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const top = await page.locator('.phdr').evaluate((h) => h.getBoundingClientRect().top);
-  assert.ok(top >= -1 && top < 5, 'header stays in view: ' + top);
-  assert.ok(await page.locator('#parentClose').isVisible());
+  assert.equal(await page.locator('.phdr').evaluate(h=>getComputedStyle(h).position),'static','same canonical static header positioning');assert.ok(top<0,'scrolling moves the static header with the page');await page.locator('#pMenu').scrollIntoViewIfNeeded();
+  assert.ok(await page.locator('#pMenu').isVisible());await page.locator('#pMenu').click();assert.ok(await page.locator('#parentClose').isVisible());await page.locator('#pMenu').press('Escape');
   // English with the flag, also for the chapters
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await page.textContent('.phdr'), /Grown-ups area/);
   assert.match(await page.textContent('#parentClose'), /Log out/);
   assert.deepEqual(await page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim())),
@@ -204,7 +204,7 @@ test('grown-ups header: language flags, ? help, ⚙ settings and log out always 
   const kapitel = await page.$$eval('#aboutBody details.psec[data-psec="concept"] details.about-sec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
   assert.ok(!kapitel.some((t) => t.startsWith('How to use Big Quest')), 'no child guide in the grown-ups area');
   assert.ok(await page.locator('.psubject').count(), 'still logged in');
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   assert.ok(await page.locator('#aboutBody details.psec[data-psec="concept"]').evaluate((d) => d.open), 'opened chapter stays open after switching language');
   assert.equal(await page.locator('#pPlayTest').count(), 0, 'no test child for a parent without admin');
   assert.deepEqual(fehler, []);
@@ -226,7 +226,7 @@ test('grown-ups area: chapters open in place, no sub-pages', async () => {
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
   assert.ok(await page.locator('.phelp-view').isVisible(), 'guide in ?');
   // the child's settings are in ⚙ (B1)
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
+  await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await page.locator('#aboutBody details.psec[data-psec="extras"] > summary').click();
   assert.ok(await page.locator('#storyCap').isVisible(), 'moved Extras content remains reachable');
   assert.equal(await page.locator('#focusForm').count(), 0, 'focus only at the quest, not twice');
@@ -284,7 +284,7 @@ test('admin: try the test child and come back without a new login; log out retur
   await page.evaluate((ns) => localStorage.setItem(ns + 'total', '7'), NS('mia'));
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'chef', CODES.chef); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   // B5: the admin sees the test child at once (its own data); the device still belongs to the real child
   assert.match(await page.textContent('.phdr-test'), /Testdaten/);
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_session')).user), 'mia', 'nothing switched yet');
@@ -301,7 +301,7 @@ test('admin: try the test child and come back without a new login; log out retur
   assert.match(await page.textContent('#testBar'), /Testkonto/, 'still the test account');
   assert.ok(await page.locator('#testBack').isVisible(), 'return to the grown-ups area still there');
   await page.locator('#testBack').click();
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('.phdr'), /chef/);
   assert.match(await page.textContent('.phdr-test'), /Testdaten/, 'clearly marked: test data');
   await page.locator('#pRealData').click();
@@ -310,8 +310,8 @@ test('admin: try the test child and come back without a new login; log out retur
   assert.ok(!(await page.textContent('.phdr')).includes('mia'), 'the admin does not see the child without a grant (S11 P3/P4)');
   // play again, come back, log out: the device goes back to the real child
   await testkindSpielen(page); await page.locator('#testBack').click();
-  await page.waitForSelector('#parentClose');
-  await page.locator('#parentClose').click();
+  await page.waitForSelector('#pMenu');
+  await elternMenueAktion(page,'#parentClose');
   await page.waitForSelector('#home:not([hidden])');
   assert.equal(await page.isVisible('#testBar'), false, 'real child again');
   assert.equal(await page.textContent('#totalStars'), '7');
@@ -322,11 +322,11 @@ test('admin: try the test child and come back without a new login; log out retur
 test('admin on a device without a child logged in: after the test child, log out leads to the login, not to the test account', async () => {
   const { ctx, page, fehler } = await oeffnen();
   await anmelden(page, 'adult', 'chef', CODES.chef); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await testkindSpielen(page); await page.locator('#testBack').click();
   await page.waitForSelector('.phdr-test');
   assert.ok(await page.locator('#pRealData').isVisible(), 'way back to real data');
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await page.waitForSelector('#login:not([hidden])');
   assert.equal(await page.evaluate(() => localStorage.getItem('bq2_session')), null, 'no test session left on the device');
   assert.deepEqual(fehler, []);
@@ -336,13 +336,13 @@ test('admin on a device without a child logged in: after the test child, log out
 test('test child: the way back stays when the iPad sleeps and when the app is reopened', async () => {
   const { ctx, page } = await oeffnen();
   await anmelden(page, 'adult', 'chef', CODES.chef); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await testkindSpielen(page);
   await page.waitForSelector('#testBack');
   await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
   assert.ok(await page.locator('#testBack').isVisible(), 'still there after sleep');
   await page.reload(); await page.waitForSelector('#testBack');
-  await page.locator('#testBack').click(); await page.waitForSelector('#parentClose');
+  await page.locator('#testBack').click(); await page.waitForSelector('#pMenu');
   await ctx.close();
 });
 
@@ -352,13 +352,13 @@ test('grown-up stays logged in: no timer, not when the iPad sleeps, not when the
   await anmelden(page, 'student', 'mia', CODES.mia); await passwortSetzen(page, 'Tiger-Lamp-River-4271');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', CODES.papa); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   await page.clock.fastForward(60 * 60 * 1000);
   await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
   assert.ok(await page.locator('.psubject').count(), 'still logged in after an hour and sleep');
-  await page.reload(); await page.waitForSelector('#parentClose');
+  await page.reload(); await page.waitForSelector('#pMenu');
   assert.ok(await page.locator('.psubject').count(), 'still logged in after reopening');
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await page.waitForSelector('#home:not([hidden])');
   assert.equal(await page.evaluate(() => localStorage.getItem('bq2_adultSession')), null);
   await page.reload(); await page.waitForSelector('#home:not([hidden])');
@@ -379,7 +379,7 @@ async function allesSichtbar(page) {
   await infos();
   for(const view of ['sheets','school']){await elternSeite(page,view);await page.$$eval('#aboutBody details',ds=>ds.forEach(d=>d.open=true));texte.push(await page.locator('#about').innerText());await infos();}await elternSeite(page,'home');
   // ⚙ settings (B1): the child's settings, backup, grants, about the app
-  await page.locator('#pSettings').click(); await page.waitForSelector('#pSetBack');
+  await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await page.$$eval('#aboutBody details', (d) => d.forEach((x) => (x.open = true)));
   texte.push(await page.locator('#about').innerText());
   await infos();
@@ -395,12 +395,12 @@ test('language: the English grown-ups area has no German left-overs, the German 
   const { ctx, page, fehler } = await oeffnen({ viewport: { width: 1200, height: 900 } });
   await page.evaluate((ns) => localStorage.setItem(ns + 'attempts', JSON.stringify(Array.from({ length: 30 }, (_, i) => ({ day: '2026-10-' + (10 + i % 6), skill: i % 2 ? 'round' : 'units', level: 2, attempt: 1, ok: i % 3 !== 0, help: false })))), NS('mia'));
   await kindDann(page, 'papa', 'langes-passwort');
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   // German example sentences for the German-class quest are meant to stay German
   const en = (await allesSichtbar(page)).filter((z) => !/Grundschulkönig|Van der Kleij|Als Erstes|schneidet man|faltet man/.test(z));
   assert.deepEqual(en.filter((z) => /[äöüÄÖÜß]|\b(und|der|die|das|Sie|nicht|ist|mit|für|oder|eine|wie|auf|bei)\b/.test(z)), [], 'German in the English view');
   assert.deepEqual(en.filter((z) => /practis(ed|ing)|colours?\b|judgement/.test(z) && !/Practise Today/.test(z)), [], 'American English');
-  await page.locator('.phdr [data-plang="de"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
   const de = (await allesSichtbar(page)).join('\n');
   for (const w of ['Practice sheets', 'For your child', 'Delete details', 'Sheet from', 'Check for a new version', 'Optional calendar', 'Profile details', 'Pisolala stories', 'Supporting the way', 'Research informs the design', 'Private sources']) assert.ok(!de.includes(w), 'English in the German view: ' + w);
   assert.deepEqual(fehler, []);
@@ -411,30 +411,30 @@ test('whose data: grown-ups see only their own children; without their data on t
   const { ctx, page, fehler } = await oeffnen();
   await page.evaluate(() => localStorage.setItem('bq2_total', '9'));   // old practice on this device without login
   await anmelden(page, 'adult', 'papa', CODES.papa); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('#pKid'), /keine Daten Ihrer Kinder auf diesem Gerät/);
   assert.match(await page.textContent('.pnokid'), /Meine Kinder/);
   assert.match(await page.textContent('.pnokid'), /mia[\s\S]*Daten auf dem Gerät des Kindes/);
   assert.equal(await page.locator('.psubject').count(), 0, 'no overview of data that are not the child’s');
   assert.equal(await page.locator('details.psec[data-psec="sheets"]').count(), 0, 'no child chapters without the child’s data');
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await page.textContent('#pKid'), /none of your children/);
-  await page.locator('.phdr [data-plang="de"]').click();
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'.phdr [data-plang="de"]');
+  await elternMenueAktion(page,'#parentClose');
   // with the child logged in: name in the header, overview there
   await anmelden(page, 'student', 'mia', CODES.mia); await passwortSetzen(page, 'Tiger-Lamp-River-4271');
   await page.locator('#adultBtn').click();
   await page.locator('#loginUser').fill('papa'); await page.locator('#loginPw').fill('langes-passwort'); await page.locator('#loginGo').click();
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('#pKid'), /mia/);
   assert.equal(await page.locator('.pnokid').count(), 0);
   assert.ok(await page.locator('.psubject').count());
   // E2: nobody logged in, the child's data on the device: the grown-up sees them right after logging in
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await page.waitForSelector('#home:not([hidden])');
   await page.locator('#logoutBtn').click();
   await anmelden(page, 'adult', 'papa', 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('#pKid'), /mia/);
   assert.ok(await page.locator('.psubject').count(), 'overview with 0 taps after the login');
   assert.deepEqual(fehler, []);
@@ -450,7 +450,7 @@ test('teacher sees observations read-only: no focus, settings, profile or sheet 
   await page.evaluate(([ns, g]) => localStorage.setItem(ns + 'grants', JSON.stringify([g])), [NS('mia'), { id: 'g1', grantee: ID('frau'), scope: ['learning', 'school'], from: tag(heute), until: tag(new Date(Date.now() + 13 * 864e5)), by: ID('papa') }]);
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'frau', CODES.frau); await passwortSetzen(page, 'lehrkraft-123');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   const t = await page.textContent('#aboutBody');
   assert.ok(t.includes('Lehrkraft-Ansicht') && t.includes('Einschätzung'));
   assert.ok((await page.locator('.phdr #pHelp').count()) === 1 && t.includes('So unterstützen Sie Ihr Kind') && t.includes('Das Konzept von Big Quest'), 'support, concept and the guide (?) in the grown-ups area');
@@ -488,25 +488,25 @@ test('Meine Kinder (B1 behoben): Eltern waehlen nur zwischen ihren eigenen Kinde
   // lia (not papa's child) is logged in on the device
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', CODES.papa); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   // B5: a list from two children on
-  assert.deepEqual(await page.$$eval('#pKidSel option', (o) => o.map((x) => x.value)), ['mia', 'tim'], 'only own children: no lia (B1), no test child');
-  assert.equal(await page.$eval('#pKidSel', (s) => s.value), 'mia', 'the logged-in child is not his: his first child is shown');
+  assert.deepEqual(await page.$$eval('[data-parent-child]', (o) => o.map((x) => x.dataset.parentChild)), ['mia', 'tim'], 'only own children: no lia (B1), no test child');
+  assert.equal(await page.$eval('[data-selected-child]', (s) => s.dataset.selectedChild), 'mia', 'the logged-in child is not his: his first child is shown');
   const zeile = async () => page.textContent('#pSummary');
   assert.match(await zeile(), /an 3 Tagen geübt/);
-  await page.selectOption('#pKidSel', 'tim');
-  await page.waitForFunction(() => document.querySelector('#pKidSel')?.value === 'tim');
+  await elternKindWaehlen(page,'tim');
+  await page.waitForFunction(() => document.querySelector('[data-selected-child]')?.dataset.selectedChild === 'tim');
   assert.match(await zeile(), /an 1 Tag geübt/);
   assert.ok(!/an 5 Tagen geübt/.test(await zeile()) && !(await page.textContent('.phdr')).includes('lia'), 'nothing of lia');
   // leaving: the device still belongs to the child logged in (lia), nothing was switched
-  await page.locator('#parentClose').click();
+  await elternMenueAktion(page,'#parentClose');
   await page.waitForSelector('#home:not([hidden])');
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_session')).user), 'lia');
   // the admin: only the test child
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'chef', CODES.chef); await passwortSetzen(page, 'langes-passwort');
-  await page.waitForSelector('#parentClose');
-  assert.equal(await page.locator('#pKidSel').count(), 0, 'one child only: no choice');
+  await page.waitForSelector('#pMenu');
+  assert.equal(await page.locator('#pKidTrigger').count(), 0, 'one child only: no choice');
   assert.match(await page.textContent('#pKid'), /probe/);
   assert.match(await page.textContent('.phdr-test'), /Testdaten/);
   assert.deepEqual(fehler, []);

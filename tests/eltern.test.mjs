@@ -1,12 +1,12 @@
 import {START_PACKAGE} from './startpaket-fixture.mjs';
-import {focusModus,focusQuest} from './app-hilfen.mjs';
+import {focusModus,focusQuest,elternMenueAktion,appServer,browserStarten,appOeffnen,klick,elternOeffnen,elternSeite,zurStart,zustand} from './app-hilfen.mjs';
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import { appLesen } from '../werkzeug/module.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {WURZEL,QUELLEN} from '../werkzeug/bauen.mjs';
-import {appServer,browserStarten,appOeffnen,klick,elternOeffnen,elternSeite,zurStart,zustand} from './app-hilfen.mjs';
+
 let server,browser;
 before(async()=>{server=await appServer();browser=await browserStarten();});
 after(async()=>{await browser?.close();server?.close();});
@@ -25,7 +25,7 @@ test('first setup stores a salted PIN verifier, not the PIN; mismatched confirma
   assert.equal(await data(page,'parentPin'),null);
   assert.equal(await page.locator('#storyCap').count(),0);
   await page.fill('#parentPinAgain','4826');await page.locator('#parentForm button').click();
-  await page.waitForSelector('#parentClose');
+  await page.waitForSelector('#pMenu');
   const stored=await data(page,'parentPin');
   assert.equal(stored.salt.length,16);assert.equal(stored.hash.length,64);
   assert.ok(!JSON.stringify(stored).includes('4826'));
@@ -39,7 +39,7 @@ test('wrong PIN and reload never expose observations or settings; correct PIN op
   assert.equal(await page.locator('#focusForm').count(),0);assert.equal(await page.locator('.psubject').count(),0);
   await unlock(page,'1111');await page.waitForFunction(()=>document.querySelector('#parentMessage').textContent.includes('stimmt nicht'));
   assert.equal(await page.locator('.psubject').count(),0);
-  await unlock(page);await page.waitForSelector('#parentClose');
+  await unlock(page);await page.waitForSelector('#pMenu');
   assert.ok(await page.locator('.psubject').count()>0);
   assert.deepEqual(fehler,[]);await ctx.close();
 });
@@ -50,7 +50,7 @@ test('leaving or explicitly locking removes protected content; direct #eltern st
   assert.equal(await page.locator('.psubject').count(),0);
   await page.evaluate(()=>location.hash='eltern');await page.waitForSelector('#parentForm');
   assert.equal(await page.locator('#focusForm').count(),0);
-  await unlock(page);await page.waitForSelector('#parentClose');await klick(page,'#parentClose');
+  await unlock(page);await page.waitForSelector('#pMenu');await klick(page,'#parentClose');
   assert.equal(await page.locator('#storyCap').count(),0);
   await ctx.close();
 });
@@ -144,7 +144,7 @@ test('observation overview uses the school words only behind PIN and labels shar
   assert.equal(await card.locator('.psure').innerText(),'erste Belege','quantity describes the sample, never vetoes M');
   assert.ok(text.includes('Details zum Übungsstand'));
   assert.ok(text.includes('keine schulische Beurteilung'));
-  await page.locator('.phdr [data-plang="en"]').click();
+  await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/);
   assert.equal(await card.locator('.psure').innerText(),'initial evidence');
   await zurStart(page);
@@ -159,7 +159,7 @@ test('calendar download has valid recurrence, escaping, folding and reminder wit
   await page.fill('#reminderTime','17:30');
   await page.fill('#reminderText','Rätsel, Spaß; '+ 'Überraschung '.repeat(5));
   const downloaded=page.waitForEvent('download');
-  await page.locator('#reminderForm button').click();const download=await downloaded;
+  await page.locator('#reminderForm button').click();assert.equal(await page.locator('.bq-exit-question h3').textContent(),'Kalenderdatei sichern');await page.locator('[data-parent-exit-continue]').click();const download=await downloaded;
   const stream=await download.createReadStream();let text='';for await(const chunk of stream)text+=chunk;
   const unfolded=text.replace(/\r\n /g,'');
   assert.ok(unfolded.includes('RRULE:FREQ=WEEKLY;BYDAY=MO,TH'));
