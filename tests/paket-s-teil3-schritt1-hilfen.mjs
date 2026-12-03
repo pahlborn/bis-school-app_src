@@ -1,0 +1,64 @@
+// Real app assembly + isolated synthetic account transport. No provider requests.
+import {modern} from './paket3-schritt2-hilfen.mjs';
+import {elternSeite} from './app-hilfen.mjs';
+import {appZusammensetzen} from '../werkzeug/bauen.mjs';
+import {moduleEinsetzen} from '../werkzeug/module.mjs';
+import {versionErmitteln} from '../werkzeug/version.mjs';
+export const root=new URL('../',import.meta.url).pathname;
+export const styledFixture=(t,{source}={})=>modern(t,{raw:true,decorate:h=>String(appZusammensetzen(source?moduleEinsetzen(source,{bauart:'test'}):h,versionErmitteln(root),null,null))});
+export async function expand(page,selector){const d=page.locator(selector);if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}
+async function detailsOeffnen(page,selector){for(const d of await page.locator(selector).all()){const ancestors=await d.evaluateHandle(d=>{const a=[];for(let p=d.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)a.unshift(p);return a;});for(const h of (await ancestors.getProperties()).values()){const el=h.asElement();if(el)await (await el.$(':scope > summary')).click({position:{x:12,y:12}});}await ancestors.dispose();if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}}
+export async function inspectPresentation(page){return page.evaluate(()=>{
+ const visible=e=>e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+ const label=e=>(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].slice(0,3).join('.'));
+ const rgba=v=>{const a=v.match(/[\d.]+/g)?.map(Number)||[];return a.length>=3?[...a.slice(0,3),a.length>3?a[3]:1]:[0,0,0,0];};
+ const over=(fg,bg)=>{const a=fg[3]+bg[3]*(1-fg[3]);return a?[...fg.slice(0,3).map((v,i)=>(v*fg[3]+bg[i]*bg[3]*(1-fg[3]))/a),a]:[0,0,0,0];};
+ const luminance=c=>c.slice(0,3).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+ const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+ const background=e=>{const chain=[];for(let p=e;p;p=p.parentElement)chain.unshift(p);let bg=[255,255,255,1];for(const p of chain)bg=over(rgba(getComputedStyle(p).backgroundColor),bg);return bg;};
+ const targets=[],inline=[],text=[],closed=[];
+ for(const e of document.querySelectorAll('button,a[href],input:not([type="hidden"]),select,textarea,summary,[contenteditable="true"]')){
+  if(!visible(e)||e.closest('svg,[aria-hidden="true"]')||e.matches('option'))continue;
+  const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+  if(e.matches('a.bq-inline-link')){const context=e.closest('p,li'),copy=context?.cloneNode(true);copy?.querySelectorAll('a,button').forEach(n=>n.remove());inline.push({id:label(e),valid:!!copy&&/[\p{L}\p{N}]/u.test(copy.textContent)&&s.display==='inline'&&parseFloat(s.paddingTop)===0&&parseFloat(s.paddingBottom)===0&&parseFloat(s.minHeight)===0,display:s.display,height:r.height,minHeight:s.minHeight});}
+  else targets.push({id:label(e),width:r.width,height:r.height,valid:r.width>=43.99&&r.height>=43.99});
+ }
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const n=walker.currentNode,e=n.parentElement;if(!n.textContent.trim()||!e||!visible(e)||e.closest('script,style,option,svg,[aria-hidden="true"],.sr,.sr-only'))continue;
+  const range=document.createRange();range.selectNodeContents(n);if(![...range.getClientRects()].some(r=>r.width&&r.height))continue;
+  const s=getComputedStyle(e),bg=background(e);let fg=rgba(s.color),opacity=1;for(let p=e;p;p=p.parentElement)opacity*=Number(getComputedStyle(p).opacity);fg[3]*=opacity;fg=over(fg,bg);const ratio=contrast(fg,bg);
+  text.push({id:label(e),sample:n.textContent.trim().slice(0,75),ratio,foreground:s.color,background:bg,valid:ratio>=4.5-1e-6});
+ }
+ for(const e of document.querySelectorAll('input,textarea,select')){if(!visible(e)||e.matches('[type=checkbox],[type=radio],[type=file],[type=hidden]'))continue;const s=getComputedStyle(e),bg=background(e),value=e.value||e.getAttribute('placeholder');if(!value)continue;const fg=e.value?s.color:getComputedStyle(e,'::placeholder').color,ratio=contrast(over(rgba(fg),bg),bg);text.push({id:label(e),sample:value.slice(0,75),ratio,foreground:fg,background:bg,valid:ratio>=4.5-1e-6});}
+ for(const e of document.querySelectorAll('dialog:not([open])')){const r=e.getBoundingClientRect();closed.push({id:label(e),valid:r.width===0&&r.height===0});}
+ return {targets,inline,text,closed,overflow:document.documentElement.scrollWidth>innerWidth};
+ });}
+export function failures(m){return{targets:m.targets.filter(x=>!x.valid),inline:m.inline.filter(x=>!x.valid),text:m.text.filter(x=>!x.valid),closed:m.closed.filter(x=>!x.valid),overflow:m.overflow};}
+export async function surfaces(f,visit){
+ const p=f.page,k=f.K.page;
+ await elternSeite(p,'home');await visit(1,'overview',p);
+ await p.locator('.psubject').first().click();await visit(2,'subject',p);await detailsOeffnen(p,'.pquest:first-of-type details');await visit(2,'subject-expanded',p);
+ await p.locator('#pHelp').click();await visit(3,'help',p);await detailsOeffnen(p,'.phelp-view details');await visit(3,'help-expanded',p);
+ await p.locator('#pPractice').click();await visit(4,'practice',p);
+ await elternSeite(p,'school');await visit(5,'evaluations',p);
+ await p.locator('[data-eval-action="open"]').click();await visit(9,'evaluation-source',p);
+ await p.locator('[name="title"]').fill('Synthetic evaluation');await visit(9,'evaluation-form',p);
+ await p.locator('[name="day"]').fill('2026-11-18');await p.locator('[name="doc-area"]').selectOption('maths');await p.locator('[data-doc-criterion]').fill('Synthetic place value');await p.locator('[data-doc-standard]').selectOption('M-N1');await p.locator('[data-doc-rating]').selectOption('C');await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-effects]');await visit(9,'evaluation-confirmation',p);await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-action="open"]');await visit(5,'evaluations-populated',p);
+ await p.locator('#pSettings').click();await visit(6,'settings',p);await elternSeite(p,'extras');await visit(6,'settings-extras',p);
+ await elternSeite(p,'family');await visit(7,'family',p);
+ await p.locator('#kKindAnlegen').click();await p.waitForSelector('#kKindName');await visit(7,'family-name',p);
+ await p.locator('#kKindName').fill('Synthetic Sibling');await p.locator('#kKindWeiter').click();await p.waitForSelector('#kKindLogin');await visit(7,'family-username',p);
+ await p.locator('#pSettings').click();await elternSeite(p,'settings');await expand(p,'.pprofile-edit');await visit(8,'profile-school',p);
+ await elternSeite(p,'grants');await visit(10,'grants',p);
+ await elternSeite(p,'backup');await visit(11,'backup',p);
+ const data=await p.evaluate(()=>window.__p3.backupData());const file=await p.evaluate(async data=>{const b={format:'bq-sicherung-1',child:window.__step2.selectedId(),createdAt:'2026-11-12T12:00:00Z',data,audio:[]};b.sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({data,audio:[]}))))).map(n=>n.toString(16).padStart(2,'0')).join('');return JSON.stringify(b);},data);
+ await p.locator('#pRestoreFile').setInputFiles({name:'synthetic-backup.json',mimeType:'application/json',buffer:Buffer.from(file)});await p.waitForSelector('#pRestoreGo');await visit(11,'backup-preview',p);
+ await p.locator('#pPractice').click();await expand(p,'#pAllUnlocks');await expand(p,'#pAllUnlocks .ppractice-subject:first-of-type');await expand(p,'#pAllUnlocks .ppractice-group:first-of-type');await expand(p,'#pManualFocus');await visit(14,'practice-expanded',p);
+ const d=p.waitForEvent('dialog');const click=p.locator('.pfmode [data-fmode="manual"]').click();const confirm=await d;const confirmationText=confirm.message();await confirm.accept();await click;await visit(14,'practice-manual',p,{nativeConfirmation:confirmationText});
+ await visit(13,'child-home',k);
+ await k.evaluate(()=>{window.__step2.eventHook('badge',{day:new Date().toISOString().slice(0,10),badge:'riskTaker'});});await k.reload();await k.waitForSelector('#home:not([hidden])');await visit(12,'child-badges',k);
+ await k.locator('.subject').first().click();await visit(15,'child-coming-up',k);
+ await k.locator('[data-school-topic="times"]').click();await k.waitForSelector('dialog[open]');await visit(15,'child-confirmation',k);
+ await k.locator('dialog[open] button').click();await visit(15,'child-requested',k);
+}

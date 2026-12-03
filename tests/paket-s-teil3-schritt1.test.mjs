@@ -1,0 +1,51 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
+import {styledFixture,surfaces,inspectPresentation,failures,root} from './paket-s-teil3-schritt1-hilfen.mjs';
+const clean=m=>assert.deepEqual(failures(m),{targets:[],inline:[],text:[],closed:[],overflow:false});
+
+test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks',async t=>{
+ const f=await styledFixture(t),p=f.page;
+ const css=await readFile(root+'styleguide/bausteine.css','utf8');assert.equal(await p.locator('style[data-bq-styleguide]').textContent(),'\n'+css);
+ assert.equal(await p.locator('link[data-bq-styleguide]').count(),0,'standalone output contains its complete canonical stylesheet');
+ const fonts=await p.evaluate(async()=>{await document.fonts.ready;return [...document.fonts].map(x=>[x.family,x.status]);});assert.deepEqual(fonts,[['Fredoka','loaded'],['Nunito','loaded']]);
+ for(const [page,palette]of[[p,['rgb(238, 242, 251)','rgb(15, 22, 38)']],[f.K.page,['rgb(255, 249, 239)','rgb(15, 22, 38)']]]){
+  const before=await page.evaluate(()=>({text:document.querySelector('#app').innerText,data:window.__step2.read('attempts',[]),selected:window.__step2.activeChild()}));
+  for(const mode of['light','dark','light']){await page.emulateMedia({colorScheme:mode});await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),palette[mode==='dark'?1:0]);}
+  assert.deepEqual(await page.evaluate(()=>({text:document.querySelector('#app').innerText,data:window.__step2.read('attempts',[]),selected:window.__step2.activeChild()})),before,'OS changes preserve real visible content and stored child state');
+ }
+ clean(await inspectPresentation(p));
+ // Actual product control geometry is measured, not inferred from CSS declarations.
+ const sizeFault=await p.addStyleTag({content:'#pSettings{width:20px!important;min-width:0!important;max-width:20px!important;height:20px!important;min-height:0!important;padding:0!important;overflow:hidden!important}'});
+ assert.ok((await inspectPresentation(p)).targets.some(x=>x.id==='#pSettings'&&!x.valid));await sizeFault.evaluate(e=>e.remove());
+ const inkFault=await p.addStyleTag({content:'.pglance-head h2{color:#c0c0c0!important;background:white!important}'});
+ assert.ok((await inspectPresentation(p)).text.some(x=>!x.valid&&x.sample.includes('Synthetic')));await inkFault.evaluate(e=>e.remove());
+ const inline=p.locator('a.bq-inline-link').first();assert.ok(await inline.count(),'real overview prose includes the inline exception');
+ const inlineFault=await p.addStyleTag({content:'.bq .bq-inline-link{display:inline-block!important;min-height:44px!important;padding-top:10px!important}'});
+ assert.ok((await inspectPresentation(p)).inline.some(x=>!x.valid));await inlineFault.evaluate(e=>e.remove());
+ const dialogFault=await p.addStyleTag({content:'body.bq dialog:not([open]){display:grid!important}'});
+ assert.ok((await inspectPresentation(p)).closed.some(x=>!x.valid),'countercheck catches canonical grid exposing a closed native dialog');await dialogFault.evaluate(e=>e.remove());
+ clean(await inspectPresentation(p));assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
+});
+
+test('STEP1 all matching real surfaces: 390/1280, both modes, composite text contrast, targets, prose and collapsed cards',async t=>{
+ const f=await styledFixture(t),rows=[];let targets=0,texts=0,inline=0,minContrast=Infinity;
+ await surfaces(f,async(n,name,p)=>{for(const width of[390,1280])for(const mode of['light','dark']){
+  await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);
+  const m=await inspectPresentation(p),bad=failures(m);rows.push({page:n,state:name,width,mode,bad});
+  assert.deepEqual(bad,{targets:[],inline:[],text:[],closed:[],overflow:false},name+' '+width+' '+mode);
+  targets+=m.targets.length;texts+=m.text.length;inline+=m.inline.length;minContrast=Math.min(minContrast,...m.text.map(x=>x.ratio));
+  const compact=await p.locator('details.bq-card-disclosure:not([open])').evaluateAll(xs=>xs.map(e=>({card:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height,border:parseFloat(getComputedStyle(e).borderTopWidth)+parseFloat(getComputedStyle(e).borderBottomWidth)})));
+  assert.ok(compact.every(x=>x.card<=x.summary+x.border+1),'closed cards end directly after their summary');
+ }});
+ assert.equal(new Set(rows.map(x=>x.page)).size,15);assert.ok(inline>0);assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
+ t.diagnostic(JSON.stringify({contexts:rows.length,targets,texts,inline,minContrast,synthetic:true,browser:'Chromium '+f.page.context().browser().version()}));
+ if(process.env.BQ_S1_RESULTS){await mkdir(process.env.BQ_S1_RESULTS,{recursive:true});await writeFile(process.env.BQ_S1_RESULTS+'/computed.json',JSON.stringify({rows,targets,texts,inline,minContrast},null,2));}
+});
+
+test('STEP1 visited text and form labels exactly match the prechange real app; baseline paint fails the canonical requirement',async t=>{
+ const source=execFileSync('git',['show','72b2eb46b467f696767042b2b73acb035662e153:index.html'],{cwd:root,encoding:'utf8',maxBuffer:12*1024*1024});
+ const before=await styledFixture(t,{source}),after=await styledFixture(t),a=[],b=[];
+ const collect=rows=>async(n,name,p)=>{rows.push({n,name,text:await p.evaluate(()=>{const a=[],w=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(!n.textContent.trim()||!e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})||e.closest('script,style,option,.sr,.sr-only'))continue;const r=document.createRange();r.selectNodeContents(n);if([...r.getClientRects()].some(r=>r.width&&r.height))a.push(n.textContent.trim());}return a;}),fields:await p.locator('#app input,#app select,#app textarea').evaluateAll(xs=>xs.filter(e=>e.checkVisibility()).map(e=>({id:e.id,name:e.name,type:e.type,placeholder:e.getAttribute('placeholder'),labels:[...e.labels||[]].map(l=>l.textContent)})))});};
+ await surfaces(before,collect(a));await surfaces(after,collect(b));assert.deepEqual(b,a,'presentation changes retain actual visited product text/form labels and existing steps');
+ await before.page.emulateMedia({colorScheme:'light'});assert.notEqual(await before.page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(238, 242, 251)','prechange real product fails the canonical Peter paint check');
+});

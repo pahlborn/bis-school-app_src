@@ -23,6 +23,10 @@ export async function appServer({ bauart = process.env.BQ_BAUART || 'live', anpa
   const leser = bauart === 'test' ? testbauLeser : null;
   const inhalt = anpassen || leser ? (leser || ((h) => h))(anpassen ? anpassen(appLesen('utf8', { bauart })) : appLesen('utf8', { bauart })) : appLesen(null, { bauart });
   const server = http.createServer(async (req, res) => {
+    if (req.url.split('?')[0] === '/styleguide/bausteine.css') {
+      res.writeHead(200, { 'content-type': 'text/css; charset=utf-8' });
+      return res.end(await fs.readFile(path.join(WURZEL, 'styleguide/bausteine.css')));
+    }
     if (req.url.split('?')[0] !== '/') { res.writeHead(404); return res.end(); }
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     res.end(inhalt);
