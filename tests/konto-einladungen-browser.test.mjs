@@ -62,9 +62,15 @@ async function togglePruefen(page, id, wert, autocomplete) {
   await feld.fill(wert);
   assert.equal(await feld.getAttribute('autocomplete'), autocomplete, id + ' autocomplete');
   assert.equal(await feld.getAttribute('type'), 'password', id + ' start');
+  await knopf.scrollIntoViewIfNeeded();
+  const target=await knopf.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{width:r.width,height:r.height,hit:e===hit||e.contains(hit)};});
+  assert.ok(target.width>=44&&target.height>=44&&target.hit,id+' real 44px reveal target remains above the input: '+JSON.stringify(target));
   await knopf.click();
   assert.equal(await feld.getAttribute('type'), 'text', id + ' sichtbar');
   assert.equal(await feld.inputValue(), wert, id + ' Wert sichtbar');
+  await knopf.scrollIntoViewIfNeeded();
+  const secondTarget=await knopf.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{width:r.width,height:r.height,hit:e===hit||e.contains(hit)};});
+  assert.ok(secondTarget.width>=44&&secondTarget.height>=44&&secondTarget.hit,id+' real 44px reveal target remains above the input: '+JSON.stringify(secondTarget));
   await knopf.click();
   assert.equal(await feld.getAttribute('type'), 'password', id + ' wieder verdeckt');
   assert.equal(await feld.inputValue(), wert, id + ' Wert verdeckt');

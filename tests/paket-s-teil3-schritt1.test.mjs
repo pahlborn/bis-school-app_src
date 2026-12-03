@@ -14,6 +14,17 @@ test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retain
   assert.deepEqual(await page.evaluate(()=>({text:document.querySelector('#app').innerText,data:window.__step2.read('attempts',[]),selected:window.__step2.activeChild()})),before,'OS changes preserve real visible content and stored child state');
  }
  clean(await inspectPresentation(p));
+ // The real invitation password reveal stays hittable above its input, including a stacking fault countercheck.
+ const fresh=await f.newDevice();await fresh.page.goto(f.otherLink);await fresh.page.waitForSelector('#kontoNeuPw');
+ const reveal=fresh.page.locator('[data-pw-toggle="kontoNeuPw"]'),password=fresh.page.locator('#kontoNeuPw');await password.fill('Synthetic-Reveal-Fixture-1');await reveal.scrollIntoViewIfNeeded();
+ const revealHit=()=>reveal.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return{size:r.width>=44&&r.height>=44,hit:e===hit||e.contains(hit)};});
+ assert.deepEqual(await revealHit(),{size:true,hit:true});
+ const stackingFault=await fresh.page.addStyleTag({content:'.pw-wrap input{position:relative!important;z-index:2!important}'});assert.equal((await revealHit()).hit,false,'countercheck catches the input covering the real reveal target');await stackingFault.evaluate(e=>e.remove());
+ await reveal.click();assert.equal(await password.getAttribute('type'),'text');await reveal.click();assert.equal(await password.getAttribute('type'),'password');assert.equal(await password.inputValue(),'Synthetic-Reveal-Fixture-1');assert.deepEqual(fresh.errors,[]);
+ const subjectLabel=()=>p.locator('.psubject .pname').first().evaluate(e=>{const title=e.querySelector('strong'),count=e.querySelector('small'),r=title.getBoundingClientRect(),c=count.getBoundingClientRect();return{sameFont:getComputedStyle(title).fontFamily===getComputedStyle(e.closest('.bq-subject-row')).fontFamily,separate:c.top>=r.bottom-.5};});
+ assert.deepEqual(await subjectLabel(),{sameFont:true,separate:true},'canonical subject labels inherit body font and keep counts on the following line');
+ const fontFault=await p.addStyleTag({content:'.pname{font-family:Fredoka!important}'});assert.equal((await subjectLabel()).sameFont,false);await fontFault.evaluate(e=>e.remove());
+ const labelFault=await p.addStyleTag({content:'.pname strong{display:inline!important}'});assert.equal((await subjectLabel()).separate,false);await labelFault.evaluate(e=>e.remove());
  // Actual product control geometry is measured, not inferred from CSS declarations.
  const sizeFault=await p.addStyleTag({content:'#pSettings{width:20px!important;min-width:0!important;max-width:20px!important;height:20px!important;min-height:0!important;padding:0!important;overflow:hidden!important}'});
  assert.ok((await inspectPresentation(p)).targets.some(x=>x.id==='#pSettings'&&!x.valid));await sizeFault.evaluate(e=>e.remove());

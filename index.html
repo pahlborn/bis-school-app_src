@@ -78,7 +78,7 @@ button{font:inherit;color:inherit}
 
 .pw-wrap{position:relative;display:flex;align-items:center}
 .pw-wrap input{padding-right:58px}
-.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer}
+.pw-toggle{position:absolute;z-index:1;right:6px;top:0;bottom:0;margin-block:auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--muted);cursor:pointer}
 .pw-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .pw-toggle[aria-pressed="true"]{color:var(--accent)}
 .pw-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -590,7 +590,7 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #app{padding:var(--bq-pad);padding-bottom:48px}#home .me{display:grid;grid-template-columns:minmax(0,1fr) auto auto} .screen{gap:var(--bq-gap)}
 .about{background:transparent;border:0;border-radius:0;padding:0;display:grid;gap:var(--bq-gap)}
 .bq .about h2,.bq .about h3{margin:0}.phdr{background:var(--bq-bg);border-bottom:var(--bq-border) solid var(--bq-line);gap:6px;padding-block:8px}
-.pwhere .psubjects{display:grid}.pwhere .psubject{text-align:start}.pwhere .psubject .pwhere .psubject-status{width:100%;justify-content:start}
+.pwhere .psubjects{display:grid}.pwhere .psubject{text-align:start}.pwhere .psubject-status{width:100%;justify-content:start}
 .pwhere .psubject .pnav-arrow{align-self:end}.pdots{flex:1;min-width:80px}
 .pcard,.pquest{margin-block:0}.psec-body{padding-top:0}.phelp-section:not([open]){padding-bottom:0;margin-bottom:0;gap:0}
 .phelp-section:not([open])>summary{margin-bottom:0}.bq details:not([open]){height:auto;min-height:0}
@@ -4273,7 +4273,7 @@ function parentCountsText(s){const c=parentCounts(s);return PL()==='de'?`${c.fre
 function parentHomeHTML(){
   const T=PT[PL()],de=PL()==='de',focus=focusTopics(),all=[];
   const tiles=SUBJECTS.map(s=>{const qs=questsIn(s),list=qs.map(assessQuest);all.push(...list);const f=qs.filter(k=>focus.includes(k)).length,other=['learner','events'].includes(s.key);
-    return `<a class="psubject" href="#eltern/fach/${s.key}" data-psubj="${s.key}"><span class="pname"><b>${esc(s.name)}</b>${other?'':`<small>${parentCountsText(s)}</small>`}</span><span class="psubject-status"><span class="pdots">${list.map(a=>`<i class="${a.level}${a.schoolBase?' school-base':''}" title="${esc(WORLDS[a.k].name)}"></i>`).join('')}</span>${pChip(subjectLevel(list))}${(()=>{const sl=schoolSubjectLevel(s.key);return sl?`<span class="pschooldot" title="Evaluation · ${esc(PSTAND[PL()][sl])}"><span class="small">🏫</span><span class="pdots"><i class="${sl}"></i></span></span>`:'';})()}${f?` <span class="focus">${T.focusN(f)}</span>`:''}</span><span class="pnav-arrow" aria-hidden="true">›</span></a>`;});
+    return `<a class="psubject" href="#eltern/fach/${s.key}" data-psubj="${s.key}"><span class="pname"><strong>${esc(s.name)}</strong>${other?'':`<small>${parentCountsText(s)}</small>`}</span><span class="psubject-status"><span class="pdots">${list.map(a=>`<i class="${a.level}${a.schoolBase?' school-base':''}" title="${esc(WORLDS[a.k].name)}"></i>`).join('')}</span>${pChip(subjectLevel(list))}${(()=>{const sl=schoolSubjectLevel(s.key);return sl?`<span class="pschooldot" title="Evaluation · ${esc(PSTAND[PL()][sl])}"><span class="small">🏫</span><span class="pdots"><i class="${sl}"></i></span></span>`:'';})()}${f?` <span class="focus">${T.focusN(f)}</span>`:''}</span><span class="pnav-arrow" aria-hidden="true">›</span></a>`;});
   const wait=isTeacher()?[]:waitingSheets(),w=wait[wait.length-1];
   const note=w?`<p class="phow psheet-note">📄 ${wait.length===1?(de?`${sheetName(w)} ist noch offen.`:`${sheetName(w)} is still open.`):(de?`${wait.length} Übungsblätter sind noch offen.`:`${wait.length} practice sheets are still open.`)} ${de?'Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“.':'Your child enters the answers: start page → “My sheets”.'} <button type="button" class="bq-button btn small" data-opensheet="${w.id}">${de?'Stand ansehen':'See progress'}</button></p>`:'';
   const noKid=accountsOn()&&!viewedKid()?myKidsNote():'';if(noKid)return noKid;

@@ -24,9 +24,9 @@ const canonicalCSS=await fs.readFile(new URL('../styleguide/bausteine.css',impor
 function protectNonAdventStyles(source, canonical=canonicalCSS){
   const head=source.slice(0,source.indexOf('</head>'));
   const styles=[...head.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)].map(m=>m[0]);
-  assert.equal(sha(head),'473ca3ad19d98e713ce7ab9ec20a1af9faace9fbfdd41436f12756dea56acdd5','entire source head pinned: no additional style or stylesheet can bypass the guard');
+  assert.equal(sha(head),'5a100ee31701268b543971bcd57d173f25813bc0ec29ccc6cfa9f78f7c735242','entire source head pinned: no additional style or stylesheet can bypass the guard');
   assert.equal(styles.length,4,'all four complete source style blocks, including the font marker');
-  assert.equal(sha(styles.join('\n')),'418dc00e7bcbc0ba29b86736565c1f2c5316c72719066916ab23a82b1f053aec','exact complete STEP1 inline styles, no excluded region');
+  assert.equal(sha(styles.join('\n')),'35a39ed8b8254496b996e10045ff48e52b11737610eac4f7b7c021da8bd33422','exact complete STEP1 inline styles, no excluded region');
   assert.equal(source.split(CANONICAL_LINK).length,2,'one exact canonical stylesheet link');
   assert.ok(head.indexOf(CANONICAL_LINK)>head.lastIndexOf('</style>'),'canonical components follow app placement constraints');
   assert.equal(sha(canonical),'2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d','exact canonical stylesheet bytes');
