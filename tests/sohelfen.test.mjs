@@ -5,7 +5,7 @@
 import { test, before, after } from 'node:test';
 import { appLesen } from '../werkzeug/module.mjs';
 import { schoolStandardsByQuest } from '../src/module/standardkatalog.mjs';
-import {helpRecipePaint} from './paket-s-teil3-schritt1-hilfen.mjs';
+import {helpRecipePaint,helpRecipeSlots,inspectPresentation,failures} from './paket-s-teil3-schritt1-hilfen.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -59,9 +59,9 @@ test('help sits at the quest: closed initially, highlighted where support helps;
   const en = await karte('units').locator('.phelpq-body').textContent();
   for (const w of ['🎯 Goal', '👀 What often helps', '💡 Ideas for home', 'Better not', 'Based on']) assert.ok(en.includes(w), w);
   assert.ok(!/[äöüß]/.test(en.replace(/Als Erstes|Als Nächstes|Danach|Zum Schluss/g, '')), 'English text');
-  const mini=karte('units').locator('.phpart > .ph');assert.deepEqual(await mini.evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await mini.count()).fill('uppercase'),'canonical mini-label paint is uppercase while exact source words remain');
+  const mini=karte('units').locator('.phpart > strong.bq-mini-title');assert.ok(await mini.count()>0);assert.deepEqual(await mini.evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await mini.count()).fill('uppercase'),'canonical mini-label paint is uppercase while exact source words remain');
   await karte('forces').locator(':scope > summary').click();await karte('forces').locator('details.phelpq > summary').click();
-  for(const mode of['light','dark']){await page.emulateMedia({colorScheme:mode});await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);const paint=await helpRecipePaint(page);assert.equal(paint.length,2,'actual support and secure help are both open');assert.deepEqual(paint.filter(x=>!x.valid),[],mode+' retains surface outer and separate soft tiles, including need state');}
+  const slots=[];for(const lang of['de','en']){await page.locator('.phdr [data-plang="'+lang+'"]').click();for(const width of[390,1280])for(const mode of['light','dark']){await page.setViewportSize({width,height:844});await page.emulateMedia({colorScheme:mode});await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);const paint=await helpRecipePaint(page);assert.equal(paint.length,2,'actual support and secure help are both open');assert.deepEqual(paint.filter(x=>!x.valid),[],mode+' retains surface outer and separate soft tiles, including need state');const recipe=await helpRecipeSlots(page);assert.equal(recipe.rows.length,2);assert.deepEqual(recipe.differences,[]);assert.ok(recipe.valid);assert.ok(recipe.rows.some(r=>r.need)&&recipe.rows.some(r=>!r.need));assert.deepEqual(failures(await inspectPresentation(page)),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});slots.push({lang,width,mode,recipe});}}if(process.env.BQ_S1_RESULTS){await fs.mkdir(process.env.BQ_S1_RESULTS,{recursive:true});await fs.writeFile(process.env.BQ_S1_RESULTS+'/help-normal-need-slots.json',JSON.stringify(slots,null,2));}
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

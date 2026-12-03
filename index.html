@@ -188,7 +188,6 @@ button{font:inherit;color:inherit}
 
 
 
-.phpart{margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--soft)}.phpart .ph{margin:0 0 4px;font-weight:800}.phpart ul{margin:4px 0;padding-left:18px}.phpart p{margin:4px 0}.pfoot{color:var(--muted);margin-top:6px}
 .pq2{margin:6px 0;font-weight:700}.pq3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .pbasis{margin:6px 0}.pbasis-t th{text-align:left;font-weight:600;padding-right:10px}
 .pgaps{list-style:none;padding:0;margin:6px 0}.pgap{margin:6px 0}
@@ -202,11 +201,9 @@ button{font:inherit;color:inherit}
 
 .pfmode{margin:8px 0}
 
-.phelpq{margin:8px 0}
-.phelpq>summary{display:flex;align-items:center}
 
 
-.phelpq-body ul,.pstuck{margin:4px 0 6px}
+.pstuck{margin:4px 0 6px}
 .pstuck li{margin:4px 0}
 .test-bar{border-left-color:#7A4FD8;background:#F1EEFF}
 .welcome{display:flex;flex-direction:column;gap:10px;padding-left:0;list-style:none;margin:0}
@@ -530,7 +527,7 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 .about h2{margin:18px 0 6px}.about h2:first-child{margin-top:0}
 .about h3{margin:14px 0 4px}
 
-.about ul:not(.klist):not(.bq-step-list),.about ol:not(.bq-step-list){padding-left:22px;margin:6px 0}
+.about ul:not(.klist):not(.bq-step-list):not(.bq-bullets),.about ol:not(.bq-step-list){padding-left:22px;margin:6px 0}
 .about .note{background:var(--soft);border-left:5px solid var(--sun);border-radius:12px;padding:10px 14px;margin:10px 0}
 .about a{word-break:break-word}
 
@@ -4146,7 +4143,7 @@ function stuckHTML(k){
     return `<li>${esc(strip(sheetPrompt(d.q)).slice(0,160))}<br><span class="small">${L.right}: <b>${esc(answerText(d.q))}</b>${fr && !PRIVATE_RE.test(fr)?` · ${L.first}: ${esc(fr)}`:''}</span></li>`; }).join('')+'</ul>';
 }
 /* concept 5.11 (E1): one part of "How to help" - an icon, a title, the content */
-const helpPart = (cls, icon, title, body) => `<div class="phpart ${cls} bq-soft-card${['goal','stuck'].includes(cls)?' bq-soft-card--wide':''}"><strong class="ph bq-mini-title">${icon} ${title}</strong>${body}</div>`;
+const helpPart = (cls, icon, title, body) => `<div class="phpart ${cls} bq-soft-card${['goal','stuck'].includes(cls)?' bq-soft-card--wide':''}"><strong class="bq-mini-title">${icon} ${title}</strong>${body}</div>`;
 /* "💡 How to help" (concept 5.11, E1): always these parts in this order - (where it got stuck) · goal · stumbling
    block (with "better not") · how school shows it · ask instead of explaining · ideas for home; the source as a
    grey footer. The texts are today's (E2 sorts and shortens them per subject). */
@@ -4157,7 +4154,7 @@ function helpHTML(a){
   const example=weak?.example,question=example?String(example.qid).split('|')[0]:'',answer=example?String(example.qid).split('|').at(-1):'';
   const familyNames={'missing-part':de?'Fehlende Teile':'Missing parts','place-value':de?'Stellenwert':'Place value',benchmark:de?'Nachbarzahlen':'Benchmark numbers',round:de?'Runden':'Rounding','round-explain':de?'Runden erklären':'Explain rounding'};
   const measured=weak?helpPart('stuck','🔎',de?`Hier übt ${nm} noch`:`What ${nm} is practicing`, `<p>${esc(familyNames[weak.family]||weak.family)} · ${weak.right} ${de?'von':'of'} ${weak.n} ${de?'beim ersten Versuch richtig':'correct on the first try'}</p>${question?`<p>${de?'Beispiel':'Example'}: ${esc(strip(question))}<br>${L.right}: ${esc(strip(answer))}${example.response!=null?` · ${L.first}: ${esc(responseText(example.response))}`:''}</p>`:''}`):'';
-  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),measured,helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul>${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul>${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p><p class="small">${esc(w.source)}</p>`):'',helpPart('home','💡',L.home,`<ul>${home.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)].join('');
+  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),measured,helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul class="bq-bullets">${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul class="bq-bullets">${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p><p class="small">${esc(w.source)}</p>`):'',helpPart('home','💡',L.home,`<ul class="bq-bullets">${home.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)].join('');
   return `<details class="phelpq${need?' need':''}"><summary>${de?`So können Sie ${nm} helfen`:`How you can help ${nm}`}</summary><div class="phelpq-body"><div class="bq-advice-grid">${parts}</div><p class="small pfoot">${L.src}: ${esc(src)}</p></div></details>`;
 }
 /* "ⓘ What is this based on?" (concept 5.11, E1): the details of the assessment as a small table */
