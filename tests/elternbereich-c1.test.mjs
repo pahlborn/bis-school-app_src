@@ -46,9 +46,9 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kindDann(page, 'papa');
   // tile dots: the weakest current school rating of the subject
-  const punkt = async (key) => page.locator(`[data-psubj="${key}"] .pschooldot .pdots i`).getAttribute('class').catch(() => null);
-  assert.equal(await punkt('maths'), 'rs', 'maths: word problems need support');
-  assert.equal(await punkt('science'), 'c', 'science: forces consolidating');
+  const punkt = async (key) => page.locator(`[data-psubj="${key}"] .pschooldot .pdots i`).evaluate(e=>[...e.classList].sort()).catch(() => null);
+  assert.deepEqual(await punkt('maths'), ['rs','bq-quest-mark','bq-quest-mark--rs'].sort(), 'maths: word problems need support');
+  assert.deepEqual(await punkt('science'), ['c','bq-quest-mark','bq-quest-mark--c'].sort(), 'science: forces consolidating');
   assert.equal(await page.locator('[data-psubj="deutsch"] .pschooldot').count(), 0, 'no school rating for German');
   // every rated standard in exactly one subject
   const alle = [];

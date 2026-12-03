@@ -22,7 +22,8 @@ export async function kontenServer(konten, { anpassen, schule, bauart = process.
   let app = schuleEinsetzen(kontenEinsetzen(await appLesen(null, { bauart }), k2), schule || null, k2).toString('utf8');
   if (anpassen) app = anpassen(app);
   if (bauart === 'test') app = testbauLeser(app);   // tests read/prepare the storage through the app's logs (3b-2a)
-  const server = http.createServer((q, r) => {
+  const server = http.createServer(async (q, r) => {
+    if(q.url.split('?')[0]==='/styleguide/bausteine.css'){r.writeHead(200,{'content-type':'text/css; charset=utf-8'});return r.end(await fs.readFile(path.join(WURZEL,'styleguide/bausteine.css')));}
     // /leer: an empty page of the same origin, to prepare storage before the app runs (S11 P2 tests)
     if (q.url.split('?')[0] === '/leer') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end('<!doctype html><title>leer</title>'); }
     if (q.url.split('?')[0] !== '/') { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(app); });

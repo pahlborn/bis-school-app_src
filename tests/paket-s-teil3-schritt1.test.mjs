@@ -1,7 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
 import {styledFixture,surfaces,inspectPresentation,failures,root} from './paket-s-teil3-schritt1-hilfen.mjs';
-const clean=m=>assert.deepEqual(failures(m),{targets:[],inline:[],text:[],closed:[],overflow:false});
+const clean=m=>assert.deepEqual(failures(m),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});
 
 test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks',async t=>{
  const f=await styledFixture(t),p=f.page;
@@ -24,6 +24,7 @@ test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retain
  assert.ok((await inspectPresentation(p)).inline.some(x=>!x.valid));await inlineFault.evaluate(e=>e.remove());
  const dialogFault=await p.addStyleTag({content:'body.bq dialog:not([open]){display:grid!important}'});
  assert.ok((await inspectPresentation(p)).closed.some(x=>!x.valid),'countercheck catches canonical grid exposing a closed native dialog');await dialogFault.evaluate(e=>e.remove());
+ const canvasFault=await p.addStyleTag({content:'body.bq{height:900px!important;min-height:0!important}'});assert.equal((await inspectPresentation(p)).canvasCovered,false,'countercheck catches canonical body paint ending before the scrolled document');await canvasFault.evaluate(e=>e.remove());
  clean(await inspectPresentation(p));assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
 });
 
@@ -32,7 +33,7 @@ test('STEP1 all matching real surfaces: 390/1280, both modes, composite text con
  await surfaces(f,async(n,name,p)=>{for(const width of[390,1280])for(const mode of['light','dark']){
   await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);
   const m=await inspectPresentation(p),bad=failures(m);rows.push({page:n,state:name,width,mode,bad});
-  assert.deepEqual(bad,{targets:[],inline:[],text:[],closed:[],overflow:false},name+' '+width+' '+mode);
+  assert.deepEqual(bad,{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},name+' '+width+' '+mode);
   targets+=m.targets.length;texts+=m.text.length;inline+=m.inline.length;minContrast=Math.min(minContrast,...m.text.map(x=>x.ratio));
   const compact=await p.locator('details.bq-card-disclosure:not([open])').evaluateAll(xs=>xs.map(e=>({card:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height,border:parseFloat(getComputedStyle(e).borderTopWidth)+parseFloat(getComputedStyle(e).borderBottomWidth)})));
   assert.ok(compact.every(x=>x.card<=x.summary+x.border+1),'closed cards end directly after their summary');

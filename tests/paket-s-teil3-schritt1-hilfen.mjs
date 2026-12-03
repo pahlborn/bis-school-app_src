@@ -5,7 +5,7 @@ import {appZusammensetzen} from '../werkzeug/bauen.mjs';
 import {moduleEinsetzen} from '../werkzeug/module.mjs';
 import {versionErmitteln} from '../werkzeug/version.mjs';
 export const root=new URL('../',import.meta.url).pathname;
-export const styledFixture=(t,{source}={})=>modern(t,{raw:true,decorate:h=>String(appZusammensetzen(source?moduleEinsetzen(source,{bauart:'test'}):h,versionErmitteln(root),null,null))});
+export const styledFixture=(t,{source,contextOptions={}}={})=>modern(t,{raw:true,contextOptions,decorate:h=>String(appZusammensetzen(source?moduleEinsetzen(source,{bauart:'test'}):h,versionErmitteln(root),null,null))});
 export async function expand(page,selector){const d=page.locator(selector);if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}
 async function detailsOeffnen(page,selector){for(const d of await page.locator(selector).all()){const ancestors=await d.evaluateHandle(d=>{const a=[];for(let p=d.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)a.unshift(p);return a;});for(const h of (await ancestors.getProperties()).values()){const el=h.asElement();if(el)await (await el.$(':scope > summary')).click({position:{x:12,y:12}});}await ancestors.dispose();if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}}
 export async function inspectPresentation(page){return page.evaluate(()=>{
@@ -32,9 +32,10 @@ export async function inspectPresentation(page){return page.evaluate(()=>{
  }
  for(const e of document.querySelectorAll('input,textarea,select')){if(!visible(e)||e.matches('[type=checkbox],[type=radio],[type=file],[type=hidden]'))continue;const s=getComputedStyle(e),bg=background(e),value=e.value||e.getAttribute('placeholder');if(!value)continue;const fg=e.value?s.color:getComputedStyle(e,'::placeholder').color,ratio=contrast(over(rgba(fg),bg),bg);text.push({id:label(e),sample:value.slice(0,75),ratio,foreground:fg,background:bg,valid:ratio>=4.5-1e-6});}
  for(const e of document.querySelectorAll('dialog:not([open])')){const r=e.getBoundingClientRect();closed.push({id:label(e),valid:r.width===0&&r.height===0});}
- return {targets,inline,text,closed,overflow:document.documentElement.scrollWidth>innerWidth};
+ const bodyBottom=document.body.getBoundingClientRect().bottom+scrollY,documentBottom=Math.max(innerHeight,document.documentElement.scrollHeight);
+ return {targets,inline,text,closed,overflow:document.documentElement.scrollWidth>innerWidth,canvasCovered:bodyBottom>=documentBottom-1,bodyBottom,documentBottom};
  });}
-export function failures(m){return{targets:m.targets.filter(x=>!x.valid),inline:m.inline.filter(x=>!x.valid),text:m.text.filter(x=>!x.valid),closed:m.closed.filter(x=>!x.valid),overflow:m.overflow};}
+export function failures(m){return{targets:m.targets.filter(x=>!x.valid),inline:m.inline.filter(x=>!x.valid),text:m.text.filter(x=>!x.valid),closed:m.closed.filter(x=>!x.valid),overflow:m.overflow,canvas:!m.canvasCovered};}
 export async function surfaces(f,visit){
  const p=f.page,k=f.K.page;
  await elternSeite(p,'home');await visit(1,'overview',p);
