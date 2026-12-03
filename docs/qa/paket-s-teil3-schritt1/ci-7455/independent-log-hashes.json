@@ -1,0 +1,103 @@
+{
+  "sourceCommit": "745515f4d389aec8e5aadd2970c0f26508cc7dbf",
+  "runIdReportedByAtlas": 47086598785,
+  "scope": "All6 locally archived raw verification shard logs independently read; supersedes prior single-shard scope without changing the prior file",
+  "aggregate": {
+    "tests": 1382,
+    "pass": 1380,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "logs": [
+    {
+      "shard": 1,
+      "file": "/workspace/work/bq-paket-s3-control-20261203/ci/745515f/shard-1.log",
+      "sha256": "0bfb46e900b854778dc618196aedb824054007bcce19a9dab94bd2aee2101c56",
+      "counts": {
+        "tests": 268,
+        "pass": 268,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "shard": 2,
+      "file": "/workspace/work/bq-paket-s3-control-20261203/ci/745515f/shard-2.log",
+      "sha256": "a3cd47dffb3785499c2ee9237b337aa65f72d4048f8e40546cffb8a918b8ef64",
+      "counts": {
+        "tests": 211,
+        "pass": 210,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [
+        "basis line shows how much help was used: with help, of them with an example"
+      ]
+    },
+    {
+      "shard": 3,
+      "file": "/workspace/work/bq-paket-s3-control-20261203/ci/745515f/shard-3.log",
+      "sha256": "efecaf50c861f61c95fd5669c13d882f9cfbd2cc9bf78c4a3f79a59e72ceeabe",
+      "counts": {
+        "tests": 236,
+        "pass": 235,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [
+        "C/G original school terms in both parent languages preserve source data"
+      ]
+    },
+    {
+      "shard": 4,
+      "file": "/workspace/work/bq-paket-s3-control-20261203/ci/745515f/shard-4.log",
+      "sha256": "86e707eb7fd5753c961b351da0940d59f8654da183b30ad2a3bbdb47ea44f1ce",
+      "counts": {
+        "tests": 199,
+        "pass": 199,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "shard": 5,
+      "file": "/workspace/work/bq-paket-s3-control-20261203/ci/745515f/shard-5.log",
+      "sha256": "79c12748ef1078000acdd460fae1cff368d3d7ebae9b7a21b4023721c2273f58",
+      "counts": {
+        "tests": 263,
+        "pass": 263,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "shard": 6,
+      "file": "/workspace/work/bq-paket-s3-control-20261203/ci/745515f/shard-6.log",
+      "sha256": "9fce8a3b7420b53c493e6de37e01084bab1d1b98856a1e97de6468c05e7de682",
+      "counts": {
+        "tests": 205,
+        "pass": 205,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    }
+  ]
+}

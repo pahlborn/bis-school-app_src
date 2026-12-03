@@ -1,6 +1,8 @@
 # Paket S · Teil 3 · Schritt 1 · 0.164.0-beta
 
-**Historical checkpoint, not accepted.** Independent QA found mobile switch labels wrapping; required CI47086598785 shard3 has one exact-source-text assertion failure caused by CSS uppercase. A bounded source correction and separately identified delta evidence are pending. These original photographs remain bound to7455; they will not be relabelled.
+**Historical checkpoint, not accepted.** The [three actual visual reports](claude/README.md) retain their findings and observed runtime evidence; the author is correcting one consolidated batch. The [complete7455 CI totals](ci-7455/summary.json) are1382/1380pass/2fail, zero skipped/TODO/cancelled. [Independent raw-log SHA readback](ci-7455/independent-log-hashes.json) identifies the archived six logs.
+
+**Original checkpoint status:** Independent QA found mobile switch labels wrapping; required CI47086598785 shard3 has one exact-source-text assertion failure caused by CSS uppercase. A bounded source correction and separately identified delta evidence are pending. These original photographs remain bound to7455; they will not be relabelled.
 
 Development evidence for source commit `745515f4d389aec8e5aadd2970c0f26508cc7dbf`. Independent QA, Claude visual review, Peter’s acceptance, merge and publication remain separate gates. No deployment was performed.
 

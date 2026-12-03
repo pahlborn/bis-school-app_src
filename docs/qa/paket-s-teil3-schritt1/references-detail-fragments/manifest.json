@@ -1,0 +1,352 @@
+{
+  "referenceCommit": "4e4996d",
+  "cssSha256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "browser": "141.0.7390.37",
+  "kind": "Unaltered fixed-viewport original fragments of existing canonical pages4grant switches and6extras. No styling changes, no fullpage/stitch/downscale.",
+  "images": [
+    {
+      "page": 4,
+      "state": "switches open, fixedviewport",
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "clip": {
+        "x": 8,
+        "y": 18073,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 18073,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 18073,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "path": "reference-p04-switches-light-390.png",
+      "bytes": 67719,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "86f3f1bc72e606be8f3d06eb383dd6a371a0d2ff988bfa3350ed97f1a4f0f5b1"
+    },
+    {
+      "page": 6,
+      "state": "extras open, fixedviewport",
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "clip": {
+        "x": 8,
+        "y": 25651,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25651,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25651,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "path": "reference-p06-extras-light-390.png",
+      "bytes": 66405,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "ac3f7b33a78642bfb1d057f49dff5dc79c66b30cdea6d6ed75c49a58323c8ba6"
+    },
+    {
+      "page": 4,
+      "state": "switches open, fixedviewport",
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "clip": {
+        "x": 16,
+        "y": 10677,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 10677,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 10677,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "path": "reference-p04-switches-light-1280.png",
+      "bytes": 117770,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "8c374b4ba4bbeebe104f19701097ae518ef1b946eab3b520b056ec636b48795a"
+    },
+    {
+      "page": 6,
+      "state": "extras open, fixedviewport",
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "clip": {
+        "x": 16,
+        "y": 15384,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 15384,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 15384,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "path": "reference-p06-extras-light-1280.png",
+      "bytes": 84593,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "436e6ff6f4951e442f8716cc4a4eb3ea26334a589ed635f7115b2e4a42e174e4"
+    },
+    {
+      "page": 4,
+      "state": "switches open, fixedviewport",
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "clip": {
+        "x": 8,
+        "y": 18073,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 18073,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 18073,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "path": "reference-p04-switches-dark-390.png",
+      "bytes": 69022,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "a604227e9594bcaf6d9b6a6bd5fbe29c26db0ba7680983c53bcb4f908d230f4c"
+    },
+    {
+      "page": 6,
+      "state": "extras open, fixedviewport",
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "clip": {
+        "x": 8,
+        "y": 25651,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25651,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25651,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "path": "reference-p06-extras-dark-390.png",
+      "bytes": 68455,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "fa08143f5e0dcb84f136b9dc18a3d3ef24f95bf542a7f13459ffe46cd5aca0aa"
+    },
+    {
+      "page": 4,
+      "state": "switches open, fixedviewport",
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "clip": {
+        "x": 16,
+        "y": 10677,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 10677,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 10677,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "path": "reference-p04-switches-dark-1280.png",
+      "bytes": 120423,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "7075af6742940dbee1803de6fccd3547883648d93c4ccd75e6e6cdce988acd85"
+    },
+    {
+      "page": 6,
+      "state": "extras open, fixedviewport",
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "clip": {
+        "x": 16,
+        "y": 15384,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 15384,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 15384,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "path": "reference-p06-extras-dark-1280.png",
+      "bytes": 87713,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "dc6d8026ac623778231462a45056df79a69a695b64261e386381253b72c4ac6c"
+    }
+  ]
+}
