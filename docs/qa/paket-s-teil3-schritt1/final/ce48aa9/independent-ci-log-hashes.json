@@ -1,0 +1,100 @@
+{
+  "sourceCommit": "ce48aa9ea733780ca25e0302fd93dcb668f0edc0",
+  "runId": 47097793055,
+  "checkedAt": "2026-12-03T11:46:28.262680+00:00",
+  "scope": "All six exact locally archived verification raw logs independently read; no local full suite duplicated.",
+  "aggregate": {
+    "tests": 1384,
+    "pass": 1384,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "logs": [
+    {
+      "shard": 1,
+      "sha256": "2150fee6b573bb692dae6366f0b4199d5471f9a5b5895701a86a131d1256ccc6",
+      "counts": {
+        "tests": 268,
+        "pass": 268,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "exactCheckoutHeadPresent": true
+    },
+    {
+      "shard": 2,
+      "sha256": "5a59e71969550467bc23080e59e8983e32d033101aafb4cec9e4cd025a8913cc",
+      "counts": {
+        "tests": 211,
+        "pass": 211,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "exactCheckoutHeadPresent": true
+    },
+    {
+      "shard": 3,
+      "sha256": "b6c9926879d36fea3b2380c11d2209c5c68b7065716c1cfd446a14c8478f28be",
+      "counts": {
+        "tests": 238,
+        "pass": 238,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "exactCheckoutHeadPresent": true
+    },
+    {
+      "shard": 4,
+      "sha256": "e485a0ee2c1cc4b31c0acb5b72c93c7e1ddd132a9672bbd769e5059ab5ce5d4a",
+      "counts": {
+        "tests": 199,
+        "pass": 199,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "exactCheckoutHeadPresent": true
+    },
+    {
+      "shard": 5,
+      "sha256": "d6d9c6ae620726f2bfdcadde3c92a43a9ad1bc06fe19e376216b0c061b033b70",
+      "counts": {
+        "tests": 263,
+        "pass": 263,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "exactCheckoutHeadPresent": true
+    },
+    {
+      "shard": 6,
+      "sha256": "809bf1a03b1bdab7e2c7326196400286deafb335eb0c0ecbed6ad0854d3cb763",
+      "counts": {
+        "tests": 205,
+        "pass": 205,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": [],
+      "exactCheckoutHeadPresent": true
+    }
+  ]
+}

@@ -17,3 +17,7 @@ Owner dispositions and corrected source/photos are pending. A prescription to sh
 ## Actual e7 correction review · pages1–5 plus qualified rollup
 
 [A4 original report](a4/report.md), [workflow47096101802](https://github.com/pahlborn/agentarium/actions/runs/47096101802),28/28actualimageReads,result_ready, observedcostUSD0.4356991. Qualified combinedSTATICPASS_WITH_LIMITS/geprüft,inOrdnung; functionalQA/CI/Peter acceptance separate. The later spacing classification preserves visual estimates and will compare actual computed slots; no invented earlier DOM measurement. Total observed actual reviewcostsofarUSD2.0810983; nativecostunknown.
+
+## Actual final current p2 review · ce48aa9
+
+[A6 original report](a6/report.md), [workflow47098555542](https://github.com/pahlborn/agentarium/actions/runs/47098555542),22/22actualimageReads,result_ready, observedcostUSD0.2913397. Currentp2PASS/noresidual, combinedqualifiedSTATICPASS_WITH_LIMITS/geprüft,inOrdnung usingactualA4/A5+sourcechain. Previousimageestimatesarecorrectedtransparently; actualnewmeasurementsremainauthor/independentQAobservations,separatefromimages. TechnicalCI/QA/Peteracceptance/merge/deploymentareseparate. TotalobservedactualreviewcostUSD2.372438;nativecostunknown.

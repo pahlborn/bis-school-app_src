@@ -1,0 +1,90 @@
+{
+  "commit": "ce48aa9ea733780ca25e0302fd93dcb668f0edc0",
+  "run": 47097793055,
+  "shards": {
+    "shard-1": {
+      "counts": {
+        "tests": 268,
+        "pass": 268,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSHA256": "2150fee6b573bb692dae6366f0b4199d5471f9a5b5895701a86a131d1256ccc6"
+    },
+    "shard-2": {
+      "counts": {
+        "tests": 211,
+        "pass": 211,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSHA256": "5a59e71969550467bc23080e59e8983e32d033101aafb4cec9e4cd025a8913cc"
+    },
+    "shard-3": {
+      "counts": {
+        "tests": 238,
+        "pass": 238,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSHA256": "b6c9926879d36fea3b2380c11d2209c5c68b7065716c1cfd446a14c8478f28be"
+    },
+    "shard-4": {
+      "counts": {
+        "tests": 199,
+        "pass": 199,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSHA256": "e485a0ee2c1cc4b31c0acb5b72c93c7e1ddd132a9672bbd769e5059ab5ce5d4a"
+    },
+    "shard-5": {
+      "counts": {
+        "tests": 263,
+        "pass": 263,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSHA256": "d6d9c6ae620726f2bfdcadde3c92a43a9ad1bc06fe19e376216b0c061b033b70"
+    },
+    "shard-6": {
+      "counts": {
+        "tests": 205,
+        "pass": 205,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "rawSHA256": "809bf1a03b1bdab7e2c7326196400286deafb335eb0c0ecbed6ad0854d3cb763"
+    }
+  },
+  "aggregate": {
+    "tests": 1384,
+    "pass": 1384,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "actualStep1TestNames": [
+    "STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks",
+    "STEP1 all matching real surfaces: 390/1280, both modes, composite text contrast, targets, prose and collapsed cards",
+    "STEP1 visited text and form labels exactly match the prechange real app; baseline paint fails the canonical requirement",
+    "STEP1 actual completed worksheet: canonical success/warning paint, both modes, retained six results and color countercheck",
+    "STEP1 switch labels retain real words, one line, independent disclosure hit areas, keyboard and persisted state at390",
+    "STEP1 real quest help preserves surface backdrop and distinct soft tiles with original text, targets and disclosure state",
+    "STEP1 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance"
+  ],
+  "sourceTestDiscovery": "Exact set/number equals the committed STEP1 tests in suite file plus strict Advent guard; prior arbitrary expected5 summarizer premise was wrong, not a product failure"
+}

@@ -1,3 +1,5 @@
+Final exact-source CI [1384/1384 passed, zero fail/skip/TODO/cancel](ci-summary.json), with [independent raw-log hashes](independent-ci-log-hashes.json). [Actual A6 final image report](../../claude/a6/report.md) is combined qualifiedSTATICPASS_WITH_LIMITS, “geprüft, in Ordnung”; all22assignedimages were actually read and host/handbackidentity verified. Independent finalQA report will be added after original-package identity readback; no merge/deployment/Peteracceptance. The pending statements below describe the earlier checkpoint and are preserved as history.
+
 # Current integration · 0.164.0-beta · ce48aa9
 
 Exact source ce48aa9ea733780ca25e0302fd93dcb668f0edc0. [60 paired originals](gallery.md) · [16 new focused help originals](details-gallery.md) · [current image manifest](manifest.json) · [build manifest](build-manifest.json) · [exact source comparison](carryforward-provenance.json) · [new computed-slot summary](slot-summary.json).
