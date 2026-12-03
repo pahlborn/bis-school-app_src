@@ -71,9 +71,16 @@ function page6(ui){
  const access=settingSection5614('Zugriff &amp; Freigaben'+optional5614('(nur mit Konto)'),'<div class="bq-row"><p>Bisher hat niemand Einblick.</p>'+ui.link('Freigabe erteilen','#seite-10','primary')+'</div><p class="bq-muted">Eine Lehrkraft oder der Admin sieht [Name] nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar.</p>',false);
  const family=settingSection5614('Familie'+optional5614('(nur mit Konto)'),'<div class="bq-row"><p>Kind hinzufügen, zweiten Elternteil einladen</p>'+ui.link('Öffnen','#seite-7','text')+'</div>');
  const devices=settingSection5614('Meine Geräte'+optional5614('(nur mit Konto)'),'<div class="bq-row"><p>3 verbunden</p>'+ui.textButton('Weiteres Gerät verbinden')+'</div>',false);
- const about=ui.card('Über Big Quest','<p>Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle.</p><p><strong>Aufgaben für:</strong> Grade 3</p><div class="bq-about-links"><p><strong>Version:</strong> 0.160.0 (Betaversion) · '+ui.inlineLink('Nach neuer Version suchen')+'</p><div class="bq-actions">'+['Daten exportieren und löschen','Datenschutz','Impressum','Hinweis zu Big Quest'].map(ui.textButton).join('')+'</div></div>');
- return shell5614(6,ui,'⚙️ Einstellungen','‹ Übersicht','#seite-1',settingsCard5614('Einstellungen für [Name]','gilt nur für dieses Kind',personal+extras+calendar+backup+access)+settingsCard5614('Einstellungen für die Familie','gilt für alle Kinder und Geräte',family+devices)+about);
+ return shell5614(6,ui,'⚙️ Einstellungen','‹ Übersicht','#seite-1',settingsCard5614('Einstellungen für [Name]','gilt nur für dieses Kind',personal+extras+calendar+backup+access)+settingsCard5614('Einstellungen für die Familie','gilt für alle Kinder und Geräte',family+devices));
 }
+function page16(ui){
+ const description=ui.card('','<p>Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle.</p>');
+ const principles=ui.card('Leitgedanken','<p>Be curious. Be brave. Keep growing.</p><p>Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.</p><div>'+ui.textButton('Leitgedanken lesen ›')+'</div>');
+ const version=ui.card('','<p><strong>Aufgaben für:</strong> Grade 3</p><p><strong>Version:</strong> 0.160.0 (Betaversion) · '+ui.inlineLink('Nach neuer Version suchen')+'</p>');
+ const links='<div class="bq-about-links"><div class="bq-actions">'+['Datenschutz','Impressum','Hinweis zu Big Quest'].map(ui.textButton).join('')+ui.link('Daten exportieren und löschen ›','#seite-11','text')+'</div></div>';
+ return '<div class="bq sg-preview bq-stack" data-bq-page="16">'+ui.parentHead(16)+'<div class="bq-row">'+ui.btn('‹ Zurück','secondary','data-styleguide-back')+'</div><h1>Über Big Quest</h1>'+description+principles+version+links+'</div>';
+}
+
 const sectionNumber5614=(n,title)=>'<div class="bq-numbered-heading"><strong>'+n+'</strong><span>'+title+'</span></div>';
 const segment14=(ui,mode,id)=>'<div class="bq-segments" role="group" aria-label="Fokusmodus">'+ui.btn('Automatisch','secondary','data-state14-request="auto" data-state14-target="'+id+'" aria-pressed="'+(mode==='auto')+'"')+ui.btn('Manuell','secondary','data-state14-request="manual" data-state14-target="'+id+'" aria-pressed="'+(mode==='manual')+'"')+'</div>';
 const focusHead14=(ui,mode,id)=>'<div class="bq-row"><div><h2>Practice your skills</h2><p class="bq-muted">8 Aufgaben je Runde · eine Einstellung für alle Fächer</p></div>'+segment14(ui,mode,id)+'</div>';
@@ -133,5 +140,5 @@ function catalog5614(ui){
  ex('Rückfrageflächen nebeneinander','.bq-two-up · .bq-question--raised','<div class="bq-two-up">'+confirmation14(ui,'manual')+confirmation14(ui,'auto')+'</div>');
 }
 
-return {page5,page6,page14,handle5614Change,handle5614,catalog5614};
+return {page5,page6,page14,page16,handle5614Change,handle5614,catalog5614};
 })();

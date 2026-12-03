@@ -1,4 +1,4 @@
-# Big Quest Styleguide · Lieferungen 1 und 2
+# Big Quest Styleguide · Lieferungen 1–3
 
 Freigegebener Auftrag: [Lieferung 1](../docs/konzept/auftrag-atlas-styleguide-lieferung1.md). Basis main nach PR #353: cb36cc5b8dbc8c677ff3239b774b38b4b8bf3a58. Die App und ihr Build sind nicht verändert.
 
@@ -16,7 +16,7 @@ Zugang nach Auftrag Lieferung 2: Claude stellt den Stand nach Merge auf Peters p
 - Vergleich auf allen verfügbaren Seiten: Soll-JPEG und BQ haben beide eine feste Breite von 820 CSS-px, ohne Skalierung. „Klickdummy / BQ / Beide“ schaltet bei jeder Bildschirmbreite um; einzelne Ansichten beginnen an derselben Position. Desktop nebeneinander, Handy untereinander; bei weniger verfügbarem Platz den Vergleich seitlich wischen. „Alle BQ-Seiten“ bleibt responsiv und zeigt alle verfügbaren BQ-Seiten untereinander bis zur gewählten Breite 390/1280. Kein Skalieren echter Tippflächen unter 44px.
 - Die Kontrastprüfung im Bedienfeld vergleicht die dort benutzten semantischen Text-/Flächen-Paare und meldet <4,5:1. Die automatische Prüfung misst zusätzlich sichtbare berechnete Vorder-/Hintergrundfarben, inklusive transparenten Vorfahren. Keine allgemeine WCAG-Zertifizierung.
 
-## Abgleich und Abweichungen
+## Abgleich und Abweichungen (historischer Stand Lieferung 1)
 
 Die Soll-Werte in der Bestandsaufnahme und die sichtbaren Vorlagen-Seiten 1 und 4 sind Ausgang. In der Bestandsaufnahme noch nicht gemessener Hintergrund wurde aus den beiden JPEGs als ungefähr #EEF2FB abgelesen (JPEG-Quantisierung); eine erneute Live-CSS-Abfrage lief in einen Timeout. Hinweisflächen sind aus den Soll-Farbrollen/pastelligen Bildflächen abgeleitete Entwurfswerte; Dunkelpalette ist eine AA-taugliche Ableitung, da kein dunkles Soll-Artboard belegt ist. Das sind **keine beschlossenen Werte**.
 
@@ -61,3 +61,13 @@ Seiten 12, 13 und 15 ergänzen die übrigen Kinderseiten gemäß [Auftrag](../do
 **Fließtextlinks (WCAG 2.2, 2.5.8 – Inline-Ausnahme):** Nur ausdrücklich als `.bq-inline-link` gekennzeichnete Links mit tatsächlichem Textkontext verwenden die normale Inline-Typografie ohne Padding, künstliche Abstände oder 44px Mindesthöhe. Die 44×44-Regel bleibt für Knöpfe, Schalter, eigenständige Links und alle sonstigen Controls bestehen. Katalog zeigt beide Linkarten. Tests prüfen Kontext, Unterstreichung, Zeilenhöhe, Satzzeichenabstand und weiterhin Textkontrast. Historische Fotos aus Lieferung 1/2A bleiben unverändert; aktuelle Korrekturbelege sind in der 2B-Bildmatrix.
 
 Prüfung: `CHROMIUM_PATH=/usr/bin/chromium node styleguide/pruefen-lieferung2-b.mjs --bilder`; [Bildmatrix und Abweichungen](../docs/styleguide/lieferung2-b-abgleich.md). Kein Deployment.
+
+## Lieferung 3 (Peter, 03.12.2026)
+
+Die Entscheidungen aus dem freigegebenen Auftrag `docs/konzept/auftrag-atlas-styleguide-lieferung3.md` (PR #375) ersetzen an den bezeichneten Stellen den bisherigen Klickdummy. Referenzbilder 1–15 unverändert; Seite 16 hat bewusst kein Gegenstück. Alle bisher vorhandenen Voreinstellungen bleiben. „Klickdummy“ ist weiterhin der frische Startwert; die strukturellen Entscheidungen gelten in allen Voreinstellungen.
+
+- Gemeinsame Eltern-Kopfzeile auf 1–11, 14, 16: Kinderwahl als Teil des Titels, Hilfe und Menü mit Sprachworten. Native Knöpfe mit aria-expanded/controls, Escape und Außentipp schließen die tatsächlich geöffneten Popups und setzen Fokus zurück. Titel/Motto nur auf Seite 1, wenn die Kopfvariante gewählt ist. Frühere Flaggen-Sprachwahl im Bedienfeld entfällt, da kein gültiger Aufbau mehr.
+- Übersicht: ruhige Textzeilen, einziger neuer Regler „Übersicht: Evaluation“ mit/ohne; zeigt den vorgesehenen Hinweis als Beispieldarstellungszustand, keine vollständige Datensimulation.
+- Hilfe, Familienformular, gemeinsame Verlassen-Rückfragen und „Über Big Quest“ nach Auftrag. Die Rückfragen haben keinerlei externe Wirkung, Daten bleiben Beispieldaten.
+
+Prüfung: `CHROMIUM_PATH=/usr/bin/chromium node styleguide/pruefen-lieferung3.mjs --bilder`; [Bildmatrix/Abweichungen](../docs/styleguide/lieferung3-abgleich.md). Kein Deployment.
