@@ -1,0 +1,107 @@
+{
+  "run": 47146633217,
+  "head": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "allSixRawLogsRead": true,
+  "buildJobSuccessObserved": true,
+  "jobs": [
+    {
+      "label": "build",
+      "job": 144396321676,
+      "sha256": "62adbd95e9fe5edd6139a3b7f40c096d75f51a944e6eff6adcf1f648d336bdec",
+      "counts": {},
+      "failures": []
+    },
+    {
+      "label": "verify1",
+      "job": 144396322548,
+      "sha256": "d87b24fe48898b388ded3c01786ce1657e1c193f7e815dd88e3c0d91157c0218",
+      "counts": {
+        "tests": 270,
+        "pass": 270,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "verify2",
+      "job": 144396322453,
+      "sha256": "55d699f16e12bac903e32589034efd3b2d14f3152245debd2005cab34b3a86f4",
+      "counts": {
+        "tests": 218,
+        "pass": 218,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "verify3",
+      "job": 144396322562,
+      "sha256": "92631a5388ae382e6f2507719986b8eb7ff106913147bb3dd494f4f3fb826f9d",
+      "counts": {
+        "tests": 231,
+        "pass": 231,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "verify4",
+      "job": 144396322637,
+      "sha256": "e663909c8ee4397d6a152780db0ecd3b966747af54547c5bf47d2448236ebbc7",
+      "counts": {
+        "tests": 204,
+        "pass": 204,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "verify5",
+      "job": 144396323011,
+      "sha256": "ce10fb35edefcd4ce0763351a19754d91745cf9dad60509fffb8f00677e7234c",
+      "counts": {
+        "tests": 197,
+        "pass": 197,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    },
+    {
+      "label": "verify6",
+      "job": 144396322814,
+      "sha256": "6b8cdf66d258a13b4a12e3fa2cf01301b2f4f79f55e0586e12ef18a2d15f2570",
+      "counts": {
+        "tests": 275,
+        "pass": 275,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failures": []
+    }
+  ],
+  "totals": {
+    "tests": 1395,
+    "pass": 1395,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

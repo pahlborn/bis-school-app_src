@@ -1,0 +1,395 @@
+{
+  "sourceCommit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "indexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "harnessSHA256": "dc17f89d447b2a396c55e605e697bc24b8d009aed88f27c7f1bb89bc5caaa8f4",
+  "startedAt": "2026-12-03T16:13:58.440Z",
+  "synthetic": true,
+  "physicalDevice": false,
+  "scope": "Four additional actual lower Help fixed-viewport originals only; default disclosure states untouched.",
+  "captures": [
+    {
+      "appCase": "help-lower-defaults",
+      "canonicalPage": 3,
+      "width": 390,
+      "mode": "light",
+      "file": "synthetic-help-lower-light-390.png",
+      "sha256": "7db0d020b0efdc0eee27968447af1114fbf9acd41d63df8eaa58f519c2239d00",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "scrollY": 1272,
+        "documentHeight": 2172,
+        "route": "#eltern/hilfe?kind=p_23E1CG59CSEZHCMZZ7VAXDYVB8",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -1007.625,
+            "bottom": 659.9375
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 677.9375,
+            "bottom": 723.9375
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 741.9375,
+            "bottom": 787.9375
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 805.9375,
+            "bottom": 851.9375
+          }
+        ],
+        "principlesCard": false
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "scrollY": 1272,
+        "documentHeight": 2172,
+        "route": "#eltern/hilfe?kind=p_23E1CG59CSEZHCMZZ7VAXDYVB8",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -1007.625,
+            "bottom": 659.9375
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 677.9375,
+            "bottom": 723.9375
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 741.9375,
+            "bottom": 787.9375
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 805.9375,
+            "bottom": 851.9375
+          }
+        ],
+        "principlesCard": false
+      }
+    },
+    {
+      "appCase": "help-lower-defaults",
+      "canonicalPage": 3,
+      "width": 390,
+      "mode": "dark",
+      "file": "synthetic-help-lower-dark-390.png",
+      "sha256": "0ba73588609eae0b3d4fc0173cb5d0315a58b1f990783a7ce0d6a504845ccc73",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "scrollY": 1272,
+        "documentHeight": 2172,
+        "route": "#eltern/hilfe?kind=p_23E1CG59CSEZHCMZZ7VAXDYVB8",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -1007.625,
+            "bottom": 659.9375
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 677.9375,
+            "bottom": 723.9375
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 741.9375,
+            "bottom": 787.9375
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 805.9375,
+            "bottom": 851.9375
+          }
+        ],
+        "principlesCard": false
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "scrollY": 1272,
+        "documentHeight": 2172,
+        "route": "#eltern/hilfe?kind=p_23E1CG59CSEZHCMZZ7VAXDYVB8",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -1007.625,
+            "bottom": 659.9375
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 677.9375,
+            "bottom": 723.9375
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 741.9375,
+            "bottom": 787.9375
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 805.9375,
+            "bottom": 851.9375
+          }
+        ],
+        "principlesCard": false
+      }
+    },
+    {
+      "appCase": "help-lower-defaults",
+      "canonicalPage": 3,
+      "width": 1280,
+      "mode": "light",
+      "file": "synthetic-help-lower-light-1280.png",
+      "sha256": "aef1a771e29d7d124c3142233b013aec4bab6479dfc7cd5179130d588f5773fa",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "scrollY": 392,
+        "documentHeight": 1292,
+        "route": "#eltern/hilfe?kind=p_6XE3ZH3T2RBEJD9QG9C11GVRZQ",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -124.40625,
+            "bottom": 660.28125
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 678.28125,
+            "bottom": 724.28125
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 742.28125,
+            "bottom": 788.28125
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 806.28125,
+            "bottom": 852.28125
+          }
+        ],
+        "principlesCard": false
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "scrollY": 392,
+        "documentHeight": 1292,
+        "route": "#eltern/hilfe?kind=p_6XE3ZH3T2RBEJD9QG9C11GVRZQ",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -124.40625,
+            "bottom": 660.28125
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 678.28125,
+            "bottom": 724.28125
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 742.28125,
+            "bottom": 788.28125
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 806.28125,
+            "bottom": 852.28125
+          }
+        ],
+        "principlesCard": false
+      }
+    },
+    {
+      "appCase": "help-lower-defaults",
+      "canonicalPage": 3,
+      "width": 1280,
+      "mode": "dark",
+      "file": "synthetic-help-lower-dark-1280.png",
+      "sha256": "11f8b028a6e1a435efcec57231eb7fda08ea9d262e7df014fb55c43716f7b65f",
+      "sourceIndexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "scrollY": 392,
+        "documentHeight": 1292,
+        "route": "#eltern/hilfe?kind=p_6XE3ZH3T2RBEJD9QG9C11GVRZQ",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -124.40625,
+            "bottom": 660.28125
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 678.28125,
+            "bottom": 724.28125
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 742.28125,
+            "bottom": 788.28125
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 806.28125,
+            "bottom": 852.28125
+          }
+        ],
+        "principlesCard": false
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "scrollY": 392,
+        "documentHeight": 1292,
+        "route": "#eltern/hilfe?kind=p_6XE3ZH3T2RBEJD9QG9C11GVRZQ",
+        "sections": [
+          {
+            "id": "pFirstSteps",
+            "open": true,
+            "title": "👋 Erste Schritte",
+            "y": -124.40625,
+            "bottom": 660.28125
+          },
+          {
+            "id": "pQuickAnswers",
+            "open": false,
+            "title": "Kurz beantwortet",
+            "y": 678.28125,
+            "bottom": 724.28125
+          },
+          {
+            "id": "pMessages",
+            "open": false,
+            "title": "🛠️ Meldungen und Lösungen",
+            "y": 742.28125,
+            "bottom": 788.28125
+          },
+          {
+            "id": "pLearnMore",
+            "open": false,
+            "title": "Mehr erfahren",
+            "y": 806.28125,
+            "bottom": 852.28125
+          }
+        ],
+        "principlesCard": false
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T16:14:15.681Z",
+  "trackedStatusAfter": ""
+}

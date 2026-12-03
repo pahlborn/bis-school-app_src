@@ -1,0 +1,142 @@
+{
+  "referenceCommit": "4e4996d",
+  "preset": "peter",
+  "cssSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "scriptSHA256": "236f5bdb81648f59c790050e45c38f378d66eae8e29fc400a78107311d411a37",
+  "browser": "141.0.7390.37",
+  "capture": "Original fixed900px viewport, existing canonical Help lower section, no edits/stitch/resize",
+  "captures": [
+    {
+      "file": "reference-p03-help-lower-light-390.png",
+      "width": 390,
+      "mode": "light",
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 14901,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 14901,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true
+      },
+      "sha256": "e6c2e579a64342fed07ff1c2bc61c516a1a7c341a4710d10b64e14f5f57c3040",
+      "dimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "visibleScope": "Kurz beantwortet and lower existing canonical help; no interaction or markup mutation"
+    },
+    {
+      "file": "reference-p03-help-lower-dark-390.png",
+      "width": 390,
+      "mode": "dark",
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 14901,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "scrollY": 14901,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true
+      },
+      "sha256": "c4ec5f567825ffc572d15764047745a98f4559844391e5eda9b113425a415359",
+      "dimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "visibleScope": "Kurz beantwortet and lower existing canonical help; no interaction or markup mutation"
+    },
+    {
+      "file": "reference-p03-help-lower-light-1280.png",
+      "width": 1280,
+      "mode": "light",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 8706,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 8706,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false
+      },
+      "sha256": "c773313ab1283425620a32843b4537e9cd2fc5ce9af578c3f9a94576dcd7ca49",
+      "dimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "visibleScope": "Kurz beantwortet and lower existing canonical help; no interaction or markup mutation"
+    },
+    {
+      "file": "reference-p03-help-lower-dark-1280.png",
+      "width": 1280,
+      "mode": "dark",
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 8706,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "scrollY": 8706,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false
+      },
+      "sha256": "5092da6b9ee44f7dd19c4b9afad770c2e30087028ca69087f9ea204bf96c4f90",
+      "dimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "visibleScope": "Kurz beantwortet and lower existing canonical help; no interaction or markup mutation"
+    }
+  ]
+}
