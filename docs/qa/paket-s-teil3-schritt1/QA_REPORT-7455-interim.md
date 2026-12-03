@@ -24,7 +24,7 @@ Independent real assembled product, synthetic encrypted local transport, officia
 | Keyboard, modal, persisted bulk state, reading position, recovery | passed | Mixed→on→off via Space/Enter, route persistence/restoration; legitimate modal trigger/Escape/focus; semantic reading quest/disclosures; invalid backup→valid preview without apply. |
 | Completed worksheet | passed | Six actual answers, five success/one Help;6px question/status gap, canonical paint, minimum status contrast6.3995 light/9.5092 dark;186px gap and old dark Help brown ratio1.7837 counterfaults rejected. |
 | Content/form labels and protected content | passed in bounded scope | All27 final desktop state snapshots match independent frozen72b visible characters/form labels, whitespace normalized; ordinary-heading mutation rejected. Precise ordinal guard challenged with999 and ordinary-heading annotation. Strict Advent15 checks passed with title/CSS/link/asset/bank negatives. |
-| Exact required CI | failed | Available exact shard3 raw log:236 tests/235pass/1fail, no skipped/todo/cancelled. `elternbereich-c1:118` compared painted uppercase `innerText` with unchanged source-case strings. Other shard raw logs not locally inspected; no aggregate inferred. |
+| Exact required CI | failed | All6 exact raw verification logs independently read:1382 tests/1380pass/2fail, no skipped/todo/cancelled. `elternbereich-c1:118` and `sohelfen:107` compare painted uppercase `innerText` with unchanged source-case strings. |
 | External real Claude comparison | pending | Atlas owns this separate gate; no full npm duplicate or simulated participation. |
 
 ## 5. Execution record
@@ -33,7 +33,7 @@ Independent real assembled product, synthetic encrypted local transport, officia
 
 `package-identity-7455.json` separately verifies author source package290 PNGs,120 reference images, exact source/CSS/capture-harness hashes,60 primary pairs,88 distinct photographed context keys and112 measured contexts. This identity audit does not turn author measurements into independent acceptance.
 
-`ci-7455-readback.json` pins the independently read available shard3 log and its SHA. Atlas reported run47086598785; the suite is not green. The assertion correction must retain exact original source terms and separately permit the approved CSS text transform, without broad case-folding of arbitrary content.
+`ci-7455-readback.json` preserves the first single-shard observation. Subsequently `ci-7455-all6-readback.json` pins all6 independently read raw logs and their SHAs:1382/1380pass/2fail/0skip,todo,cancel. Atlas reported run47086598785; the suite is not green. The earlier shard3-scope report is retained separately. The assertion correction must retain exact original source terms and separately permit the approved CSS text transform, without broad case-folding of arbitrary content.
 
 ## 6. Failure
 

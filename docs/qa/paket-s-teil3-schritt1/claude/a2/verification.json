@@ -1,0 +1,17 @@
+{
+  "run": 47088410003,
+  "model": [
+    "claude-sonnet-5-5"
+  ],
+  "sourceCommit": "ada15f3a3b28d2cb1489b5657029dd209aaefc2a",
+  "task": "AG-BQ-STYLE-STEP1-VISUAL-20261203-A2",
+  "session": "71a7059c-8bcd-43ce-9c78-bb843681888a",
+  "phase": "result_ready",
+  "expectedImageReads": 31,
+  "observedUniqueImageReads": 31,
+  "missing": [],
+  "reportSHA256": "ed702e3c89b06bd730ef9686de627e18b3c08f25b9aa7f13a3e0440844941175",
+  "costUSD": 0.37979799999999997,
+  "verdict": "FAIL pages6-10, notglobal",
+  "actualStartUnknown": true
+}

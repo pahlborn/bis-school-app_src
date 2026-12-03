@@ -1,0 +1,11 @@
+# Actual first visual reviews · source745515f
+
+All three real runs completed with result_ready, a unique session and31/31 assigned PNG Read calls each. These are source-specific static reviews, **not approved**; original verdicts and disagreement remain. They do not prove functional QA. They used the existing image-only relay with no product source or code edits. The host limited writes to each exact Markdown report; secret scan passed. Unmodified technical runtime metadata preserves real model/cost/session evidence. Total observed first-review cost: USD1.2380017; native role costs are unavailable.
+
+| Pages | Report | Observed run |
+| --- | --- | --- |
+|1–5|[A1](a1/report.md)|[47088307207](https://github.com/pahlborn/agentarium/actions/runs/47088307207)|
+|6–10|[A2](a2/report.md)|[47088410003](https://github.com/pahlborn/agentarium/actions/runs/47088410003)|
+|11–15|[A3](a3/report.md)|[47089196315](https://github.com/pahlborn/agentarium/actions/runs/47089196315)|
+
+Owner dispositions and corrected source/photos are pending. A prescription to shrink a native44px checkbox is not automatically accepted: the task requires44px targets and prohibits inventing a missing canonical recipe. P9 worksheet-status BLOCKED is a reviewer scope mismatch: actual completed worksheets are P4 and were supplied to A1. Historical mobile generated-prefix duplication must be distinguished from original literal words and newly stacked field headers. These points need factual dispositions, not a fictional reviewer clearance.

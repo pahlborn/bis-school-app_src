@@ -1,0 +1,53 @@
+{
+  "schema": "agentarium.relay-result.v2",
+  "task_id": "AG-BQ-STYLE-STEP1-VISUAL-20261203-A1",
+  "source_commit": "0a8f06cf492f6749c471d313a9ab2f895aa42c79",
+  "activation_commit": "a3d184a4cb5276044384a3c0e97ced7411bc380c",
+  "run_id": "47088307207",
+  "phase": "result_ready",
+  "started_at": "2026-12-03T10:40:40.454136+00:00",
+  "stopped_at": "2026-12-03T10:43:02.031542+00:00",
+  "elapsed_seconds": 141.583132299,
+  "session_id": "5cacf1d5-3b0d-4e73-95fc-f6daa8d7c454",
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 83303,
+    "cache_read_input_tokens": 206275,
+    "output_tokens": 18146,
+    "output_tokens_details": {
+      "thinking_tokens": 9888
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 83303
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 839,
+        "cache_read_input_tokens": 78761,
+        "cache_creation_input_tokens": 4542,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4542,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "total_cost_usd": 0.410377,
+  "failure": null,
+  "changed_paths": [
+    "handoffs/bq-style-step1-visual-a1-20261203/result.md"
+  ],
+  "secret_scan": "passed",
+  "handback_sha256": "bcb87790f957260336211b12fa8fa4248acde37f3ce99c797d670d641eb909bf"
+}
