@@ -288,6 +288,10 @@ Entschieden (Peter 03.12.):
 - **Hilfe:** „Erste Schritte“ und „Kurz beantwortet“ als getrennte, ein-/ausklappbare Abschnitte (Wunsch aus Peters Durchsicht).
 - **Familie:** Liste „Kinder“ ein-/ausklappbar (Wunsch aus Peters Durchsicht).
 
+**Endgültige Auswahl im Styleguide (Peter 03.12., nach Lieferung 3, Stand `4e4996d`):** Voreinstellung „Auswahl Peter (02.12.)“ unverändert, ohne weitere Anmerkungen. Das ist die Festlegung für Paket S, Teil 3.
+
+Hinweise aus Claudes Durchsicht von Lieferung 3 (PR #376) für Teil 3: (1) Der Knopf „Benutzername vergeben“ neben „Kind anlegen“ zeigt nur im Styleguide den Fehlerzustand und kommt nicht in die App. (2) Zugeklappte Karten der Hilfe (z. B. „Kurz beantwortet“) haben unten zu viel Leerraum. (3) Das Menü „☰“ klappt im Styleguide innerhalb der Kopfzeile auf und schiebt den Inhalt nach unten.
+
 Für V2:
 
 - **Wechsel der Jahrgangsstufe:** Ändert das Kind seine Jahrgangsstufe, bleiben die Aufgaben der alten Stufe. Konzept für den Wechsel (Fortschritt, offene Quests, Learning goals, Hinweis an Eltern).
