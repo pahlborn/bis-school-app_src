@@ -1,0 +1,1627 @@
+{
+  "kind": "Derived comparison plates of unchanged originals; no scaling/stitching of originals, no UI imitation",
+  "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "pairs": [
+    {
+      "page": 1,
+      "state": "overview",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p01-overview-dark-390-top.png",
+      "appOriginalSHA256": "13d1d0a297e4a062af304e3172375a23d9900ff7e4c7150571f9f4b3da967c74",
+      "referenceOriginal": "references-fixed/reference-fixed-p01-dark-390.png",
+      "referenceOriginalSHA256": "2383110df703ce7c91f770732b91676d0b95f321a69eb9e142c881231243f1f5",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p01-dark-390.png",
+      "plateSHA256": "7576c72f7d9b9fcbf6a8bb6f43ec6fe69731614fb3407d8935cf8167df33e5e7",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:53.283Z"
+    },
+    {
+      "page": 1,
+      "state": "overview",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p01-overview-light-390-top.png",
+      "appOriginalSHA256": "914f9bfeb19d559d9f642c3183e773f2459cd8bbaacf50d8237f0318384aadd7",
+      "referenceOriginal": "references-fixed/reference-fixed-p01-light-390.png",
+      "referenceOriginalSHA256": "09046f30563f84223e3586c247ae9d54abddf2aa893b1ddc183b556e48ae74d3",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p01-light-390.png",
+      "plateSHA256": "39aad630000d086391cfb0f52391d3d0b4fe8c1682c2703f422607b65516b00c",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:53.408Z"
+    },
+    {
+      "page": 1,
+      "state": "overview",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p01-overview-dark-1280-top.png",
+      "appOriginalSHA256": "bc880456b4f89fc288f785728840eb0cce420e7f2a55b452d3862982b7a30c36",
+      "referenceOriginal": "references-fixed/reference-fixed-p01-dark-1280.png",
+      "referenceOriginalSHA256": "b08f85cf6f0e1f894ec44e18c0df34a712a80d40c103935c04a664b52de9d55c",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p01-dark-1280.png",
+      "plateSHA256": "d1996de0b08c7ac14ac2d05a4d09545d5163bbad31360d9d2a8e1a13737fca25",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:53.678Z"
+    },
+    {
+      "page": 1,
+      "state": "overview",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p01-overview-light-1280-top.png",
+      "appOriginalSHA256": "5e554624c92af38217738c5bf21b14745ce8162280bf32abc25ff465ca81fca8",
+      "referenceOriginal": "references-fixed/reference-fixed-p01-light-1280.png",
+      "referenceOriginalSHA256": "c1f28dcae9c3879290b9bca3c5d5445e59160accdd18a6caeecdfa36fdf2df4f",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p01-light-1280.png",
+      "plateSHA256": "c2cce35dfb569bf57f6b0181836a5a412e3f21b6df95475ef09eb795cb43ded5",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:53.889Z"
+    },
+    {
+      "page": 2,
+      "state": "subject-expanded",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p02-subject-expanded-dark-390-top.png",
+      "appOriginalSHA256": "2a9789a2185ae796dd38b9b2cbed3948f23fa810e92ef31f2605346047421355",
+      "referenceOriginal": "references-fixed/reference-fixed-p02-dark-390.png",
+      "referenceOriginalSHA256": "9c8fa4bf565bd2b76225d462694cb0f64d6c8057226087783c86287e0c1c1190",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p02-dark-390.png",
+      "plateSHA256": "2a7d23e01bfc100371db52999e6ca60bea08935df281935bf8f5e0d09591c631",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:53.989Z"
+    },
+    {
+      "page": 2,
+      "state": "subject-expanded",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p02-subject-expanded-light-390-top.png",
+      "appOriginalSHA256": "3c4f1feea98f138b87a911a4a01fb4e1d7b1692b4a023b9f084599ea61f2762a",
+      "referenceOriginal": "references-fixed/reference-fixed-p02-light-390.png",
+      "referenceOriginalSHA256": "ea4300e8bd2ff49e0f86770626e26dcbd37363de38cf67de42bef8d1dda4393d",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p02-light-390.png",
+      "plateSHA256": "21b5491ec2e39bf346a4cc8d1210781a3acdf7ccae784d12ecafaf9e5d65fa46",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:54.155Z"
+    },
+    {
+      "page": 2,
+      "state": "subject-expanded",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p02-subject-expanded-dark-1280-top.png",
+      "appOriginalSHA256": "ad55c426d41fe165bcbca7b257a4e248d604aac11822fd7b8e69f0b0bea79f99",
+      "referenceOriginal": "references-fixed/reference-fixed-p02-dark-1280.png",
+      "referenceOriginalSHA256": "12bfbd84b8b35db85b28768b3b09dd423ad53fe9b11db3c1592304b4d5a52d30",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p02-dark-1280.png",
+      "plateSHA256": "5b87e4c0b91230f5fd9ad5d8b417661e3e845756b73ab5fe329e442226b69c8d",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:54.370Z"
+    },
+    {
+      "page": 2,
+      "state": "subject-expanded",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p02-subject-expanded-light-1280-top.png",
+      "appOriginalSHA256": "2a1f10b0a38c072bc26774fdfab4a7be5689c33d85c72184dae0a1d080e71434",
+      "referenceOriginal": "references-fixed/reference-fixed-p02-light-1280.png",
+      "referenceOriginalSHA256": "616e543cac13f992a72a26388c82f9f037b70ad19410ff7345a67b3300c66ee5",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p02-light-1280.png",
+      "plateSHA256": "8b07b78383ea4c9d3d49c208d14307b21bdda621f4303c7e3faf4307ab0edfc3",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:54.581Z"
+    },
+    {
+      "page": 3,
+      "state": "help-expanded",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p03-help-expanded-dark-390-top.png",
+      "appOriginalSHA256": "e15bae6020f07a1f18612de2a962360cfb663f15f3da7b797778c4f226b7a9dd",
+      "referenceOriginal": "references-fixed/reference-fixed-p03-dark-390.png",
+      "referenceOriginalSHA256": "dea52fbef2fb9d52a86c1d5cbed1e3ff058c0f292a117cd3b641c8569c7cec46",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p03-dark-390.png",
+      "plateSHA256": "27e7d717093688d36081e6a4c93e70146882ee5f285e8e3a072a97809abb2e02",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:54.708Z"
+    },
+    {
+      "page": 3,
+      "state": "help-expanded",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p03-help-expanded-light-390-top.png",
+      "appOriginalSHA256": "8bf68f64d124c7ef93e7b45472414919107a72c3f7022f11d287107894ef70b9",
+      "referenceOriginal": "references-fixed/reference-fixed-p03-light-390.png",
+      "referenceOriginalSHA256": "7e27a3f2035ca00d95a12d890a49c3a72a74112479a3f7529cc4242c99ec9c34",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p03-light-390.png",
+      "plateSHA256": "da61f99f0d65aed65b83708372b607a73468d09207083e40130e5970dcca5bee",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:54.806Z"
+    },
+    {
+      "page": 3,
+      "state": "help-expanded",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p03-help-expanded-dark-1280-top.png",
+      "appOriginalSHA256": "47ebf1c05889041d28cfacc29644a1a129e4b86294ec8eb80d49ae4113906472",
+      "referenceOriginal": "references-fixed/reference-fixed-p03-dark-1280.png",
+      "referenceOriginalSHA256": "8f24c0ec156f30af3d433e9a8d1fbb85a3dc1b02635eef6d3a3c4246ec027fdd",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p03-dark-1280.png",
+      "plateSHA256": "00b406e3eba16a899112e546d1f90c175628640bd074b10cb93c7cf6bbfcaf4c",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:55.035Z"
+    },
+    {
+      "page": 3,
+      "state": "help-expanded",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p03-help-expanded-light-1280-top.png",
+      "appOriginalSHA256": "64fa15ee8e3a66e3bf089789541446990b82a1120a4dda69432e4ee9c16c1ef1",
+      "referenceOriginal": "references-fixed/reference-fixed-p03-light-1280.png",
+      "referenceOriginalSHA256": "676326d1d0f61c6f38a74c2d969a0877f37b806200f773092b3a459ed5590c23",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p03-light-1280.png",
+      "plateSHA256": "5e2e0a25a29db560347f0d81cc1eb73c157289139723c004b8ab323796030820",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:55.301Z"
+    },
+    {
+      "page": 4,
+      "state": "practice",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p04-practice-dark-390-top.png",
+      "appOriginalSHA256": "42810485d7766b6cf1f84567475f9e152c71d933e6cb35372347ea5a5398ef5d",
+      "referenceOriginal": "references-fixed/reference-fixed-p04-dark-390.png",
+      "referenceOriginalSHA256": "32430fc66445457153e8996ae3396c2b7cc4a9922b42eb457066e7ae78fdc45d",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p04-dark-390.png",
+      "plateSHA256": "56a85e03cc278244a0058a164c6f99d2f8b13474bc13834b1abd22ae4ee2fc86",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:55.407Z"
+    },
+    {
+      "page": 4,
+      "state": "practice",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p04-practice-light-390-top.png",
+      "appOriginalSHA256": "e869319440ca3e11b23026979a5d0ebfc95a37d4552f68e801f5c28c6de6b6df",
+      "referenceOriginal": "references-fixed/reference-fixed-p04-light-390.png",
+      "referenceOriginalSHA256": "191a871dfcd8b46f114f044e96953e7bd00c329ebf0513c72f8c2fb0baced8a4",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p04-light-390.png",
+      "plateSHA256": "8700396daebe6da228ad0ff21d327c922c7bd6af27a3ffaf0b169673019cafbc",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:55.504Z"
+    },
+    {
+      "page": 4,
+      "state": "practice",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p04-practice-dark-1280-top.png",
+      "appOriginalSHA256": "673cd1b32e932d64b9741d3707b1e07941b86c924ee0b2a029e11298810ae468",
+      "referenceOriginal": "references-fixed/reference-fixed-p04-dark-1280.png",
+      "referenceOriginalSHA256": "ccb476ca424f26b6c47d78f64699d3bf7c5ef7f3f1813ef39f3f9ce001392a55",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p04-dark-1280.png",
+      "plateSHA256": "117e1a8003c65b606572aa35210429b689f25666fe9f93c7e7458d25ae636885",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:55.685Z"
+    },
+    {
+      "page": 4,
+      "state": "practice",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p04-practice-light-1280-top.png",
+      "appOriginalSHA256": "706824fa7f96e5138a91307745ae7c8177575552525ffa2ad49c49d978e7c5e8",
+      "referenceOriginal": "references-fixed/reference-fixed-p04-light-1280.png",
+      "referenceOriginalSHA256": "ff60c8b48fd8d3cebc7a1bbf355641ca830a0013f0a8be8636f7a22b97a21f87",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p04-light-1280.png",
+      "plateSHA256": "536cf541c55b44bb2e1809834e98426164af27ee074aa46cb6f1502e31c9f1b8",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:55.850Z"
+    },
+    {
+      "page": 5,
+      "state": "evaluations-populated",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p05-evaluations-populated-dark-390-top.png",
+      "appOriginalSHA256": "3cd417bc116a2bc91df8bab95f00c1616550cedf7655da8437f11148f7293d71",
+      "referenceOriginal": "references-fixed/reference-fixed-p05-dark-390.png",
+      "referenceOriginalSHA256": "589fd2cda8510dff821912055e6a06f3c65e828c399e13413ec3c1a9c3f98228",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p05-dark-390.png",
+      "plateSHA256": "3d36c9c13cc3f15af4873a395ea347825e078dbea6f7c140b470956cef5eb63b",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:55.955Z"
+    },
+    {
+      "page": 5,
+      "state": "evaluations-populated",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p05-evaluations-populated-light-390-top.png",
+      "appOriginalSHA256": "bbef5d7614b515abc28ec8a13f186333790d38cde39f3a606f66b2297fe2c3e1",
+      "referenceOriginal": "references-fixed/reference-fixed-p05-light-390.png",
+      "referenceOriginalSHA256": "5b4b6b004b91cf6c79e0c15d66024f54ee893a62de447959bb85f98fc4e212ac",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p05-light-390.png",
+      "plateSHA256": "b1dcf6c78970242eff11653b822962676af200d35d3c09bee295b82f09dff2b3",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:56.057Z"
+    },
+    {
+      "page": 5,
+      "state": "evaluations-populated",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p05-evaluations-populated-dark-1280-top.png",
+      "appOriginalSHA256": "97c32b518dcab447439b0b9abef3675ffd5b06f2e997c771c5bdc09dcea20985",
+      "referenceOriginal": "references-fixed/reference-fixed-p05-dark-1280.png",
+      "referenceOriginalSHA256": "5bb73753d7159424f314d16b3e678902ec3897ce4d2e912c442cdb3b02e70ebd",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p05-dark-1280.png",
+      "plateSHA256": "20a1aed64a410ed690dc7388c45ca6206b42384f2b9deb8d24e095bddd7106a4",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:56.269Z"
+    },
+    {
+      "page": 5,
+      "state": "evaluations-populated",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p05-evaluations-populated-light-1280-top.png",
+      "appOriginalSHA256": "398d5de5a8353eec672ff94ddb083c4ec0bd5634a774114d5da7cb5b276c74e5",
+      "referenceOriginal": "references-fixed/reference-fixed-p05-light-1280.png",
+      "referenceOriginalSHA256": "2e3e68bfc8940b45f5eb06902838996ed8ed08671c67e0aa8bb975e9bcac4044",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p05-light-1280.png",
+      "plateSHA256": "11bd38d484f272dc15df531c8e30664007153debe11e2bc9096226def3640fa1",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:56.447Z"
+    },
+    {
+      "page": 6,
+      "state": "settings",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p06-settings-dark-390-top.png",
+      "appOriginalSHA256": "fe5ddf3ba461c92d1d22dcf3bfb4757c567dae1f2dc9bb5480e0e64435445c62",
+      "referenceOriginal": "references-fixed/reference-fixed-p06-dark-390.png",
+      "referenceOriginalSHA256": "f3e70b4c33326f1c3ab7e792ad1dca67cc7d5386d43e087ddf61542ab887703a",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p06-dark-390.png",
+      "plateSHA256": "486f8dbe0cb86b8f58512603c4f1305dae17b2f459b28bd0d647eb8f7c97e82d",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:56.558Z"
+    },
+    {
+      "page": 6,
+      "state": "settings",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p06-settings-light-390-top.png",
+      "appOriginalSHA256": "b103194ed23f89a4d8dd53127f31e29071e1b3d7c708a0689ecdcf3f6f69cf47",
+      "referenceOriginal": "references-fixed/reference-fixed-p06-light-390.png",
+      "referenceOriginalSHA256": "52305ed104eab2165c9399d0c32c35cab09d8bcabc70f327eb31e5b83c66e109",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p06-light-390.png",
+      "plateSHA256": "67bb753aaa0e12129f61d89073bd950ade964650b4a640e760c4b669818d7901",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:56.672Z"
+    },
+    {
+      "page": 6,
+      "state": "settings",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p06-settings-dark-1280-top.png",
+      "appOriginalSHA256": "eecf3c77f962e7b8087ac75a1bb4a796611b71a365963c54158e0326b4db648f",
+      "referenceOriginal": "references-fixed/reference-fixed-p06-dark-1280.png",
+      "referenceOriginalSHA256": "95961e2765aa62244441a87da8a5c323e03c0f6112bd8ff7389eec8b1291df0c",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p06-dark-1280.png",
+      "plateSHA256": "72e0b11325eafb0ba71dcb58946b10bd3ceb3b1846bf7be918b9f177dcca7161",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:56.842Z"
+    },
+    {
+      "page": 6,
+      "state": "settings",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p06-settings-light-1280-top.png",
+      "appOriginalSHA256": "53a8bbc4d7a45f3595f3949e554255bca6ef75d83ef51b2babb8af619394654d",
+      "referenceOriginal": "references-fixed/reference-fixed-p06-light-1280.png",
+      "referenceOriginalSHA256": "2f53d4ef6db5c978362e4ffe0652a3097d9c73553ade5acde87b579e8bbe2f4f",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p06-light-1280.png",
+      "plateSHA256": "c5e1a6e116f337760d620b49611100e7d9fe4e2ebff9451060eb64d3b1318e42",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:57.028Z"
+    },
+    {
+      "page": 7,
+      "state": "family",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p07-family-dark-390-top.png",
+      "appOriginalSHA256": "1538f7b43f65046e7d39fd33f634f848a39c38b10806ae2eb60bfb4114769789",
+      "referenceOriginal": "references-fixed/reference-fixed-p07-dark-390.png",
+      "referenceOriginalSHA256": "60606f53d700bac7b86f2caa8022cf94890baa8d5c83f4601ec6f83f5a495736",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p07-dark-390.png",
+      "plateSHA256": "ec07a434f74c7b271ff220e09e1c5f4f7b260bc1cf58bdb7f9e649466031bf14",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:57.126Z"
+    },
+    {
+      "page": 7,
+      "state": "family",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p07-family-light-390-top.png",
+      "appOriginalSHA256": "a66da8867c70c9a05eb9f5dcbff7a7a6fd08c1599eab9647f651b4e5bf8d7093",
+      "referenceOriginal": "references-fixed/reference-fixed-p07-light-390.png",
+      "referenceOriginalSHA256": "820de7240599350020e7e9fe29e042ac5ffc694f2caba3d125ee72f5899511e5",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p07-light-390.png",
+      "plateSHA256": "043c04a8f3cfd75171dfce8eb95ab5c5c52788ad76d034718a4b16bd433078f6",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:57.254Z"
+    },
+    {
+      "page": 7,
+      "state": "family",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p07-family-dark-1280-top.png",
+      "appOriginalSHA256": "23aa42db599655c7655dd77b39837c36934875ada7f40d37e8f1ec94461d70ad",
+      "referenceOriginal": "references-fixed/reference-fixed-p07-dark-1280.png",
+      "referenceOriginalSHA256": "aea8ba69de72aea3803204be860750900a4b7093e142facd6c014c3effc0e430",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p07-dark-1280.png",
+      "plateSHA256": "fee4f4b4e62d0361285bcef73fd11ce422942cee4f1ac24d8c4b42185b9d6bf7",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:57.423Z"
+    },
+    {
+      "page": 7,
+      "state": "family",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p07-family-light-1280-top.png",
+      "appOriginalSHA256": "f83a2c99ea3524f5fe8cd493fe9096c5e3c26f8e3b19f47139db152412842526",
+      "referenceOriginal": "references-fixed/reference-fixed-p07-light-1280.png",
+      "referenceOriginalSHA256": "ccf3ffb8709a3ffa319ce2d7a28a14e56a94fb360387b37e335370e910f04495",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p07-light-1280.png",
+      "plateSHA256": "903338fd30ebefe25f8fb563a6f4b4ea927bf4fb20593cdf7e11e6e94983e341",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:57.606Z"
+    },
+    {
+      "page": 8,
+      "state": "profile-school",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p08-profile-school-dark-390-top.png",
+      "appOriginalSHA256": "306d213b18633dfe0c6577e4703e1c5ae9d1764d0b6a6d7602ee06b23746a429",
+      "referenceOriginal": "references-fixed/reference-fixed-p08-dark-390.png",
+      "referenceOriginalSHA256": "62b98e75fc18c6ded38ab823d18c9730149f426820d12d4e71c4203e563ef344",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p08-dark-390.png",
+      "plateSHA256": "d37ab2b58fcd8e2b22b400a89a6ab48a8c7c0a198343027f046c4b11f1b56162",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:57.705Z"
+    },
+    {
+      "page": 8,
+      "state": "profile-school",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p08-profile-school-light-390-top.png",
+      "appOriginalSHA256": "9d998f7084d0af97515e346b601b071f72d58a4292be3259b6962fa123fb437f",
+      "referenceOriginal": "references-fixed/reference-fixed-p08-light-390.png",
+      "referenceOriginalSHA256": "846ca7b320067d347919789d1253e37330adcf4a9045c5c9de076dab4c24b500",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p08-light-390.png",
+      "plateSHA256": "e33b90096192a3fbb886e8b03a7026c0135ab072ca8b4a7bf482a44c4faa74e1",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:57.804Z"
+    },
+    {
+      "page": 8,
+      "state": "profile-school",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p08-profile-school-dark-1280-top.png",
+      "appOriginalSHA256": "6844b7e41220be1b26ddee387f8b3403e374e58a44bb2268532f66779514aea4",
+      "referenceOriginal": "references-fixed/reference-fixed-p08-dark-1280.png",
+      "referenceOriginalSHA256": "3d9877e607f22f5c75c40354e95329921a28f98ec699808d55353b277fd3e097",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p08-dark-1280.png",
+      "plateSHA256": "9971a8324bbd4d9474204e7989a96b6cc690a9e2fee0570e39e3e81e0afbf32d",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:58.057Z"
+    },
+    {
+      "page": 8,
+      "state": "profile-school",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p08-profile-school-light-1280-top.png",
+      "appOriginalSHA256": "5b419ac48d05b5103018c779c2d584e139929f6df53a2b85ffe1dfbc422f2f4d",
+      "referenceOriginal": "references-fixed/reference-fixed-p08-light-1280.png",
+      "referenceOriginalSHA256": "ddcafa38da8a419759177b213ad955653768cbbcabc7ce4e3556ac9565b60707",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p08-light-1280.png",
+      "plateSHA256": "d127fef45853b8c7dcb410928140d6152e63dabf9f7a86b0d45607646faab107",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:58.310Z"
+    },
+    {
+      "page": 9,
+      "state": "evaluation-confirmation",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p09-evaluation-confirmation-dark-390-top.png",
+      "appOriginalSHA256": "084c4b1f4905f75853f6c6082b33c2090b4bf821028c1db42bca746f7f289de7",
+      "referenceOriginal": "references-fixed/reference-fixed-p09-dark-390.png",
+      "referenceOriginalSHA256": "a735a4ec4b981d18f2cd3db1960f820bc019c527cdb0625cde616657cc68ce9e",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p09-dark-390.png",
+      "plateSHA256": "16ddd284d80d220ab16b737158df60124e3612149649f1ea6905271e15ffa81e",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:58.422Z"
+    },
+    {
+      "page": 9,
+      "state": "evaluation-confirmation",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p09-evaluation-confirmation-light-390-top.png",
+      "appOriginalSHA256": "de75d581b4132e503d4d318ee8a48b25d2caa4de907db4773a9d9150629cb824",
+      "referenceOriginal": "references-fixed/reference-fixed-p09-light-390.png",
+      "referenceOriginalSHA256": "250e0709962071c5217fe49e82aba31b2707c6e549d2fea2be4848a75beb3c93",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p09-light-390.png",
+      "plateSHA256": "844e91a6ef146b636a88ce9d92985fc0cfb5713b81ccb99478b955ba05dd6309",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:58.543Z"
+    },
+    {
+      "page": 9,
+      "state": "evaluation-confirmation",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p09-evaluation-confirmation-dark-1280-top.png",
+      "appOriginalSHA256": "1ea54191e62a910d5f236ea46de0d498dd09d2bee5b6ea6d3efb831204a6afed",
+      "referenceOriginal": "references-fixed/reference-fixed-p09-dark-1280.png",
+      "referenceOriginalSHA256": "0dcb9cb6d79fa6aac3066c5036b3feb042b5b9cbedfc2924b7d4d3f3e7a478be",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p09-dark-1280.png",
+      "plateSHA256": "3fb5271b753a2de2f0dfa0cdcc9af1f8cda0137a16ebafbabf1e7529e886d8df",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:58.773Z"
+    },
+    {
+      "page": 9,
+      "state": "evaluation-confirmation",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p09-evaluation-confirmation-light-1280-top.png",
+      "appOriginalSHA256": "8fa57c166ba421be15f3b245e020e4177c778fd7b417e7c39a8c3ce33128fb2b",
+      "referenceOriginal": "references-fixed/reference-fixed-p09-light-1280.png",
+      "referenceOriginalSHA256": "69b411206133a4dd8be13f49320c20aa0bb8d82e3109484f59bc1e96e2e55673",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p09-light-1280.png",
+      "plateSHA256": "df8b68426bdbd824b4c3ddbddc72ff68b644d2badbe17afc92bda749f2a859e1",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:58.965Z"
+    },
+    {
+      "page": 10,
+      "state": "grants",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p10-grants-dark-390-top.png",
+      "appOriginalSHA256": "bd5b6899c76fc5a4d2b4338eaaf1e39e86a8cbd454196c85d54488b1bd454ca7",
+      "referenceOriginal": "references-fixed/reference-fixed-p10-dark-390.png",
+      "referenceOriginalSHA256": "4d1fcdd44b55987a05462c345197f13807d5b774c8bdb6d8d860c5be31ffcf34",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p10-dark-390.png",
+      "plateSHA256": "432b2fee38dd347f9fc8434f55ce37df706938079af1206a7575de7526f4b211",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:59.071Z"
+    },
+    {
+      "page": 10,
+      "state": "grants",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p10-grants-light-390-top.png",
+      "appOriginalSHA256": "515e0383c09ed1b4e79f5d34db822980f211e0f444889a1c8c3c6eaf495223a5",
+      "referenceOriginal": "references-fixed/reference-fixed-p10-light-390.png",
+      "referenceOriginalSHA256": "e1626480e1c6af45d60c892521b8ba1d9121c458d8820be6d66bd8b61d18ed3c",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p10-light-390.png",
+      "plateSHA256": "ac3a465bad762f2ff88bc6eb054c38d1ec06499b658cc3951645347f33503609",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:59.184Z"
+    },
+    {
+      "page": 10,
+      "state": "grants",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p10-grants-dark-1280-top.png",
+      "appOriginalSHA256": "67c12e570e15dda08113bd5f421a6417e4286bad7b69a0ecde19606667a218f6",
+      "referenceOriginal": "references-fixed/reference-fixed-p10-dark-1280.png",
+      "referenceOriginalSHA256": "e3a005cded035697ef6b0f54baf4a5f58ad90ca5171bbed554ffcc6ff3b2d268",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p10-dark-1280.png",
+      "plateSHA256": "1b343da0ad2d7f5e5e873077cb013db19cc065e4d43d623b2d55d7edd42c9d81",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:59.375Z"
+    },
+    {
+      "page": 10,
+      "state": "grants",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p10-grants-light-1280-top.png",
+      "appOriginalSHA256": "fc2011a092ab3cb82acc61e07b6281b1e641476275d426189e72b567df2d88bd",
+      "referenceOriginal": "references-fixed/reference-fixed-p10-light-1280.png",
+      "referenceOriginalSHA256": "0394f03c8a0dcc659f5a2500d408f0c754370cff49f09423f6a07532fe6c9cad",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p10-light-1280.png",
+      "plateSHA256": "4b7096936673fa23f492c0815c4b5370fdced7eda16aeb2562a4b99c3a6dd36d",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:59.564Z"
+    },
+    {
+      "page": 11,
+      "state": "backup-preview",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p11-backup-preview-dark-390-top.png",
+      "appOriginalSHA256": "6780122dfac9f09113960c5b55569ad17adf65204b8658e276c68f9c7b4c5bc2",
+      "referenceOriginal": "references-fixed/reference-fixed-p11-dark-390.png",
+      "referenceOriginalSHA256": "eca74d90e5f54bef00a8853b91f11aa7a9a5b02462d9c170cd14e9c242b8bdd1",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p11-dark-390.png",
+      "plateSHA256": "7e3bebe1172e26ab9006102a3d25bc956c880bf114ff94f2f548d722bec465d0",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:59.711Z"
+    },
+    {
+      "page": 11,
+      "state": "backup-preview",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p11-backup-preview-light-390-top.png",
+      "appOriginalSHA256": "51028062c232ebd6e37f36261a7659f82e224a3781ab62942fbef25e92e72485",
+      "referenceOriginal": "references-fixed/reference-fixed-p11-light-390.png",
+      "referenceOriginalSHA256": "cc26f29faa378c519203dd37105240f004c4991667307d93ff31083960c0861a",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p11-light-390.png",
+      "plateSHA256": "ea39566ddaf5d9b5ee8d2fa63359c11d3b30200e0962ebebf148d6b7f3c0d245",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:08:59.825Z"
+    },
+    {
+      "page": 11,
+      "state": "backup-preview",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p11-backup-preview-dark-1280-top.png",
+      "appOriginalSHA256": "37e2cd01635057e66bbfab3b8fd766347136ceb25111d2981c9dd0d38186b0f8",
+      "referenceOriginal": "references-fixed/reference-fixed-p11-dark-1280.png",
+      "referenceOriginalSHA256": "fde811c5fbec06930a9270c059cc66d8bf16fbbb6bdb00ba4e98028bcfb8fd76",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p11-dark-1280.png",
+      "plateSHA256": "6eb9c5948d2b3e05f9fe835faf8e8cc4efd6d51109b033c4dd26c1f940094fb4",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:00.011Z"
+    },
+    {
+      "page": 11,
+      "state": "backup-preview",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p11-backup-preview-light-1280-top.png",
+      "appOriginalSHA256": "52fd1fd7df7335965e9db5b5e9b1e95f9c20ac59411d0607b9dafdd94b94d8aa",
+      "referenceOriginal": "references-fixed/reference-fixed-p11-light-1280.png",
+      "referenceOriginalSHA256": "65387675b9bd6549a2b31df4ae7208a779d5dbe4b2881a5c5d504fdb0e7caafb",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "plate": "pair-p11-light-1280.png",
+      "plateSHA256": "b3eb89780c1b8bcaf93794c22f58c4863bb99afe272ae09cc3bfa51256c5da98",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:00.210Z"
+    },
+    {
+      "page": 12,
+      "state": "child-badges",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p12-child-badges-dark-390-top.png",
+      "appOriginalSHA256": "aea4f903ae568a06378dde179b0cc31d202fe4afd5ed0f5a8d1b30f733c315f1",
+      "referenceOriginal": "references-fixed/reference-fixed-p12-dark-390.png",
+      "referenceOriginalSHA256": "73b03ba730ece2ff28e1720d63d53d6f0822039233a0984889bcf66cb2c431af",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p12-dark-390.png",
+      "plateSHA256": "83feda814b772639f5b0c364ab3658761a78a70eced579226002d8ac47a9a8d2",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:00.360Z"
+    },
+    {
+      "page": 12,
+      "state": "child-badges",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p12-child-badges-light-390-top.png",
+      "appOriginalSHA256": "9cf4d40d57436cd08ce56d7bf0eaa352fada8f97d564dc26581060213bf233fd",
+      "referenceOriginal": "references-fixed/reference-fixed-p12-light-390.png",
+      "referenceOriginalSHA256": "b47bb9cd3362e0af82d9110dac9078ccae6a7d488b16b9cb44b2b62e91585131",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p12-light-390.png",
+      "plateSHA256": "ba6ea253400a90772b9f9cfd935b468092242d25e8ef6de388b21d4a4c3ef384",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:00.469Z"
+    },
+    {
+      "page": 12,
+      "state": "child-badges",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p12-child-badges-dark-1280-top.png",
+      "appOriginalSHA256": "51ab8372ccd8ee3acaedd469cd193215db25b3d85dd21e7438e0ba1c24849365",
+      "referenceOriginal": "references-fixed/reference-fixed-p12-dark-1280.png",
+      "referenceOriginalSHA256": "f0a12fb28b10ec48515096a71f819dddc5c5d9fdcfa8be9bf758d9bb39ccb7dd",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 833
+      },
+      "plate": "pair-p12-dark-1280.png",
+      "plateSHA256": "b74b7c62792acce65cb03e90ef8807c4af80b4e1d6bf2f7abdab85cf6a97be6e",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:00.657Z"
+    },
+    {
+      "page": 12,
+      "state": "child-badges",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p12-child-badges-light-1280-top.png",
+      "appOriginalSHA256": "c437a9dc2f3ea172d84ae63f63148dea83385a8c707c2b066d6033f35a61880b",
+      "referenceOriginal": "references-fixed/reference-fixed-p12-light-1280.png",
+      "referenceOriginalSHA256": "ec23b51ed5950f2401576a085c2cb5751155c05f83d62c71a5f39f8671a580cb",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 833
+      },
+      "plate": "pair-p12-light-1280.png",
+      "plateSHA256": "fcceeebefeb46effbaf1990c166bc812fc631c251fd02c1ad329ac97faec56f7",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:00.841Z"
+    },
+    {
+      "page": 13,
+      "state": "child-home",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p13-child-home-dark-390-top.png",
+      "appOriginalSHA256": "e79d21e76406e7a054898a0e103bb5b61934de45578abf11e3f867cac246fd32",
+      "referenceOriginal": "references-fixed/reference-fixed-p13-dark-390.png",
+      "referenceOriginalSHA256": "5145129a3db89faf02a7d04dcc90790f4d5df82aa94d965c5c99bcbdac161928",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 394
+      },
+      "plate": "pair-p13-dark-390.png",
+      "plateSHA256": "f45b95a4c4b39f3b51b2bd82be3e32318071150914879059efc6c57c6c7df130",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:00.950Z"
+    },
+    {
+      "page": 13,
+      "state": "child-home",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p13-child-home-light-390-top.png",
+      "appOriginalSHA256": "9cf4d40d57436cd08ce56d7bf0eaa352fada8f97d564dc26581060213bf233fd",
+      "referenceOriginal": "references-fixed/reference-fixed-p13-light-390.png",
+      "referenceOriginalSHA256": "cf4585e7d5bc52af33955723bc1bcbedd4d7123bdc2246043f2245944ca557ae",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 394
+      },
+      "plate": "pair-p13-light-390.png",
+      "plateSHA256": "23173dc890bf595e7535896f0831c06303d3537dc18ea052d2eef1241cb479c6",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:01.052Z"
+    },
+    {
+      "page": 13,
+      "state": "child-home",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p13-child-home-dark-1280-top.png",
+      "appOriginalSHA256": "abe2a6454f9c361f6e8c75ac298889a20f928f2d8709e6eb8de467678e0f51b2",
+      "referenceOriginal": "references-fixed/reference-fixed-p13-dark-1280.png",
+      "referenceOriginalSHA256": "06bdcff7a526afc733d1b925e4363fd426e9148c62eb9909fa34e1cf65282d49",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 385
+      },
+      "plate": "pair-p13-dark-1280.png",
+      "plateSHA256": "3c345ecf8cd7fa673313dbbc849896312cd9d99c34cd9d2eb9fa5412d09f76c0",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:01.232Z"
+    },
+    {
+      "page": 13,
+      "state": "child-home",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p13-child-home-light-1280-top.png",
+      "appOriginalSHA256": "c437a9dc2f3ea172d84ae63f63148dea83385a8c707c2b066d6033f35a61880b",
+      "referenceOriginal": "references-fixed/reference-fixed-p13-light-1280.png",
+      "referenceOriginalSHA256": "597de05a4566f510036c7a59fbac7da21c1b74ec10c00742b5c0efc5ab3caaa5",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 385
+      },
+      "plate": "pair-p13-light-1280.png",
+      "plateSHA256": "a11245cbb60746dbf0a136fbebc91c6d87a6056010352177146cab83fb0938aa",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:01.382Z"
+    },
+    {
+      "page": 14,
+      "state": "practice-manual",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p14-practice-manual-dark-390-top.png",
+      "appOriginalSHA256": "18ae88fd7baafae0f5a2c60078a3b71d58163e0ca9258602d430f9440569dc1e",
+      "referenceOriginal": "references-fixed/reference-fixed-p14-dark-390.png",
+      "referenceOriginalSHA256": "5e9ec9b49f811b2d2e970a6de3b5ab042e67a40fdd72e961777b575f7607fad5",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p14-dark-390.png",
+      "plateSHA256": "88baa44335c5b9171d5d0b4deedb70d96609c9198c48d33a6649096db2827b02",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:01.506Z"
+    },
+    {
+      "page": 14,
+      "state": "practice-manual",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p14-practice-manual-light-390-top.png",
+      "appOriginalSHA256": "b117ca3bb6ae2d1c3f03eb3a4ab56281aacced98419f4efd1e8be691b08cc31e",
+      "referenceOriginal": "references-fixed/reference-fixed-p14-light-390.png",
+      "referenceOriginalSHA256": "e95551a0f3fbbd161f9d6a4b7ab1eccc74498f3e396f6fe5ee507967a5424311",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "plate": "pair-p14-light-390.png",
+      "plateSHA256": "d5d563b1e850f1b4cce46d1cde30ac01d9066e627acf170e6747a5ca05b5a514",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:01.606Z"
+    },
+    {
+      "page": 14,
+      "state": "practice-manual",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p14-practice-manual-dark-1280-top.png",
+      "appOriginalSHA256": "7fc7a72268bf16914ef1a033df180ee71aed65c34aea5fd37f98a35552bd41cb",
+      "referenceOriginal": "references-fixed/reference-fixed-p14-dark-1280.png",
+      "referenceOriginalSHA256": "d5ea08b543ce01de5698d3bed37832ec85c1616086813fb4a35f5b45dbd62c14",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p14-dark-1280.png",
+      "plateSHA256": "b392108d01290441691d0ee5d842203eeb94a9683b0647c51d567bf491ee1927",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:01.794Z"
+    },
+    {
+      "page": 14,
+      "state": "practice-manual",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p14-practice-manual-light-1280-top.png",
+      "appOriginalSHA256": "cd2b40b44757db6c95476ec73ad526cbdd6486e55ab670f1f0855d66de1f0223",
+      "referenceOriginal": "references-fixed/reference-fixed-p14-light-1280.png",
+      "referenceOriginalSHA256": "689b574b67ca97855e920341dafbd8e17fa6334b2b91ebe63bee1aa7a4efbe9c",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p14-light-1280.png",
+      "plateSHA256": "492387a5967c26c0ba421775ae7c686c8a660a91b2bcea1b1b19cc6ba6131f51",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:01.977Z"
+    },
+    {
+      "page": 15,
+      "state": "child-coming-up",
+      "mode": "dark",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p15-child-coming-up-dark-390-top.png",
+      "appOriginalSHA256": "848d602b494a48c82f0282ac7a35c249ebeba6d0a45721635fda50ec49d1d446",
+      "referenceOriginal": "references-fixed/reference-fixed-p15-dark-390.png",
+      "referenceOriginalSHA256": "c45554eaf626c9c2e7a1ca1917b5532c5bf079bf76700ff13739a5db96eef043",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p15-dark-390.png",
+      "plateSHA256": "a64a3e145d39fdb879cae4d95cf7eb9f1db93e77321f40cf105b8e453f308bff",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:02.081Z"
+    },
+    {
+      "page": 15,
+      "state": "child-coming-up",
+      "mode": "light",
+      "viewportWidth": 390,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p15-child-coming-up-light-390-top.png",
+      "appOriginalSHA256": "645f6a2f21b17734ceaf6821945f6456517b577edd51b64505637bbe9b4e835e",
+      "referenceOriginal": "references-fixed/reference-fixed-p15-light-390.png",
+      "referenceOriginalSHA256": "376b3f8d6331e37d301d59a6473cfe29b4b38d0ebc0dbcf1d266e36f9c89bf5d",
+      "appOriginalDimensions": {
+        "width": 390,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "plate": "pair-p15-light-390.png",
+      "plateSHA256": "e41ccbf4587d4f4c197e9302c63eac5d2fb099ae01b9e75c6f9f87dab41be1d4",
+      "plateDimensions": {
+        "width": 804,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:02.171Z"
+    },
+    {
+      "page": 15,
+      "state": "child-coming-up",
+      "mode": "dark",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p15-child-coming-up-dark-1280-top.png",
+      "appOriginalSHA256": "1be6605b6630cf94ab8e67a5acc6e1f7733acb2bf4b423baf52285d896f37b79",
+      "referenceOriginal": "references-fixed/reference-fixed-p15-dark-1280.png",
+      "referenceOriginalSHA256": "8ca4a314f5d61b94bf8d682b599125e04284d6a83977b1a46518c66957309e06",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p15-dark-1280.png",
+      "plateSHA256": "9c93ac99344f6caf7a147e65044d30fcb6f5aaefecb0ae723d4172aefe83fd66",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:02.404Z"
+    },
+    {
+      "page": 15,
+      "state": "child-coming-up",
+      "mode": "light",
+      "viewportWidth": 1280,
+      "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+      "kind": "Derived side-by-side evidence plate, not an original app capture",
+      "appOriginal": "images/synthetic-p15-child-coming-up-light-1280-top.png",
+      "appOriginalSHA256": "b86872f1ac14a1b907e1c13dc4cd0535dc3a0b5e7a4da41be3e9db9f4157a0ac",
+      "referenceOriginal": "references-fixed/reference-fixed-p15-light-1280.png",
+      "referenceOriginalSHA256": "3af9040d75c8e8a22c49bd939e39c627cdb327a9b1c8923eddd697aad2f6d0d5",
+      "appOriginalDimensions": {
+        "width": 1280,
+        "height": 900
+      },
+      "referenceOriginalDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "plate": "pair-p15-light-1280.png",
+      "plateSHA256": "794a678543bf92ffe8bdec7a88acd226f369fd414fe623a21fa0267f4a17614d",
+      "plateDimensions": {
+        "width": 2568,
+        "height": 1012
+      },
+      "generatedAt": "2026-12-03T11:09:02.606Z"
+    }
+  ]
+}

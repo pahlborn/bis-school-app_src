@@ -1,0 +1,1 @@
+Derived comparison plates of unchanged original app and canonical PNGs, not app captures. Original pixels are displayed at natural size without scaling or stitching; previews may scale. Manifest pins both original SHA256 values and the8b26 source. The historical7455 comparison package is retained separately.

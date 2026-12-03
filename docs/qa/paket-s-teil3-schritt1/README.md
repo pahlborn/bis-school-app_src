@@ -1,3 +1,5 @@
+Current correction checkpoint: [8b26 source/evidence](final/8b26c9e/README.md), [new paired gallery](final/8b26c9e/gallery.md), [owner dispositions](final/8b26c9e/visual-dispositions.md). Independent D7 outer help background remains in a narrowly targeted correction. This is not global acceptance.
+
 # Paket S · Teil 3 · Schritt 1 · 0.164.0-beta
 
 **Historical checkpoint, not accepted.** The [three actual visual reports](claude/README.md) retain their findings and observed runtime evidence; the author is correcting one consolidated batch. The [complete7455 CI totals](ci-7455/summary.json) are1382/1380pass/2fail, zero skipped/TODO/cancelled. [Independent raw-log SHA readback](ci-7455/independent-log-hashes.json) identifies the archived six logs.

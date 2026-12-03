@@ -1,0 +1,2890 @@
+{
+  "referenceCommit": "4e4996d",
+  "cssSha256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "browser": "141.0.7390.37",
+  "kind": "Unscaled original viewport clips of canonical synthetic styleguide, first visible fragment per page. Long full references remain separately linked, not no-hover evidence.",
+  "capture": "CDP Page.captureScreenshot captureBeyondViewport:false, scale1, actual element clip within viewport, no stitching",
+  "images": [
+    {
+      "page": 1,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.40625,
+        "width": 374,
+        "height": 2340.765625
+      },
+      "clip": {
+        "x": 8,
+        "y": 312.59375,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 313,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 313,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.027Z",
+      "path": "reference-fixed-p01-light-390.png",
+      "bytes": 75394,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "09046f30563f84223e3586c247ae9d54abddf2aa893b1ddc183b556e48ae74d3"
+    },
+    {
+      "page": 2,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.359375,
+        "width": 374,
+        "height": 10224.953125
+      },
+      "clip": {
+        "x": 8,
+        "y": 2709.359375,
+        "width": 374,
+        "height": 899.640625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 2709,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 2709,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.119Z",
+      "path": "reference-fixed-p02-light-390.png",
+      "bytes": 60331,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "ea4300e8bd2ff49e0f86770626e26dcbd37363de38cf67de42bef8d1dda4393d"
+    },
+    {
+      "page": 3,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.3125,
+        "width": 374,
+        "height": 2469.375
+      },
+      "clip": {
+        "x": 8,
+        "y": 12990.3125,
+        "width": 374,
+        "height": 899.6875,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 12990,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 12990,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.202Z",
+      "path": "reference-fixed-p03-light-390.png",
+      "bytes": 58735,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "7e27a3f2035ca00d95a12d890a49c3a72a74112479a3f7529cc4242c99ec9c34"
+    },
+    {
+      "page": 4,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.3125,
+        "width": 374,
+        "height": 6058.21875
+      },
+      "clip": {
+        "x": 8,
+        "y": 15515.6875,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 15516,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 15516,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.280Z",
+      "path": "reference-fixed-p04-light-390.png",
+      "bytes": 60457,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "191a871dfcd8b46f114f044e96953e7bd00c329ebf0513c72f8c2fb0baced8a4"
+    },
+    {
+      "page": 5,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.09375,
+        "width": 374,
+        "height": 3316.78125
+      },
+      "clip": {
+        "x": 8,
+        "y": 21629.90625,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 21630,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 21630,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.383Z",
+      "path": "reference-fixed-p05-light-390.png",
+      "bytes": 60007,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "5b4b6b004b91cf6c79e0c15d66024f54ee893a62de447959bb85f98fc4e212ac"
+    },
+    {
+      "page": 6,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.3125,
+        "width": 374,
+        "height": 1836.828125
+      },
+      "clip": {
+        "x": 8,
+        "y": 25002.6875,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25003,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25003,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.444Z",
+      "path": "reference-fixed-p06-light-390.png",
+      "bytes": 56364,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "52305ed104eab2165c9399d0c32c35cab09d8bcabc70f327eb31e5b83c66e109"
+    },
+    {
+      "page": 7,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.484375,
+        "width": 374,
+        "height": 3491.28125
+      },
+      "clip": {
+        "x": 8,
+        "y": 26895.515625,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 26896,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 26896,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.512Z",
+      "path": "reference-fixed-p07-light-390.png",
+      "bytes": 52735,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "820de7240599350020e7e9fe29e042ac5ffc694f2caba3d125ee72f5899511e5"
+    },
+    {
+      "page": 8,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.203125,
+        "width": 374,
+        "height": 2476.375
+      },
+      "clip": {
+        "x": 8,
+        "y": 30442.796875,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 30443,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 30443,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.584Z",
+      "path": "reference-fixed-p08-light-390.png",
+      "bytes": 52242,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "846ca7b320067d347919789d1253e37330adcf4a9045c5c9de076dab4c24b500"
+    },
+    {
+      "page": 9,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.171875,
+        "width": 374,
+        "height": 3750.265625
+      },
+      "clip": {
+        "x": 8,
+        "y": 32975.171875,
+        "width": 374,
+        "height": 899.828125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 32975,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 32975,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.672Z",
+      "path": "reference-fixed-p09-light-390.png",
+      "bytes": 46551,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "250e0709962071c5217fe49e82aba31b2707c6e549d2fea2be4848a75beb3c93"
+    },
+    {
+      "page": 10,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.4375,
+        "width": 374,
+        "height": 1963.828125
+      },
+      "clip": {
+        "x": 8,
+        "y": 36781.4375,
+        "width": 374,
+        "height": 899.5625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 36781,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 36781,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.767Z",
+      "path": "reference-fixed-p10-light-390.png",
+      "bytes": 48424,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "e1626480e1c6af45d60c892521b8ba1d9121c458d8820be6d66bd8b61d18ed3c"
+    },
+    {
+      "page": 11,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.265625,
+        "width": 374,
+        "height": 2034.3125
+      },
+      "clip": {
+        "x": 8,
+        "y": 38801.265625,
+        "width": 374,
+        "height": 899.734375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 38801,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 38801,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.848Z",
+      "path": "reference-fixed-p11-light-390.png",
+      "bytes": 58571,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "cc26f29faa378c519203dd37105240f004c4991667307d93ff31083960c0861a"
+    },
+    {
+      "page": 12,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.421875,
+        "width": 374,
+        "height": 1645.671875
+      },
+      "clip": {
+        "x": 8,
+        "y": 40891.578125,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 40892,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 40892,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.913Z",
+      "path": "reference-fixed-p12-light-390.png",
+      "bytes": 56335,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "b47bb9cd3362e0af82d9110dac9078ccae6a7d488b16b9cb44b2b62e91585131"
+    },
+    {
+      "page": 13,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.25,
+        "width": 374,
+        "height": 394.015625
+      },
+      "clip": {
+        "x": 8,
+        "y": 42593.25,
+        "width": 374,
+        "height": 394.015625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 42593,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 42593,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:38.971Z",
+      "path": "reference-fixed-p13-light-390.png",
+      "bytes": 28382,
+      "pngDimensions": {
+        "width": 374,
+        "height": 394
+      },
+      "sha256": "cf4585e7d5bc52af33955723bc1bcbedd4d7123bdc2246043f2245944ca557ae"
+    },
+    {
+      "page": 14,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.265625,
+        "width": 374,
+        "height": 2530.25
+      },
+      "clip": {
+        "x": 8,
+        "y": 43067.265625,
+        "width": 374,
+        "height": 899.734375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 43067,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 43067,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:39.052Z",
+      "path": "reference-fixed-p14-light-390.png",
+      "bytes": 59510,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "e95551a0f3fbbd161f9d6a4b7ab1eccc74498f3e396f6fe5ee507967a5424311"
+    },
+    {
+      "page": 15,
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.484375,
+        "width": 374,
+        "height": 1631.578125
+      },
+      "clip": {
+        "x": 8,
+        "y": 45653.515625,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 45654,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 45654,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:39.111Z",
+      "path": "reference-fixed-p15-light-390.png",
+      "bytes": 63788,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "376b3f8d6331e37d301d59a6473cfe29b4b38d0ebc0dbcf1d266e36f9c89bf5d"
+    },
+    {
+      "page": 1,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.40625,
+        "width": 1248,
+        "height": 1679.265625
+      },
+      "clip": {
+        "x": 16,
+        "y": 174.59375,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 175,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 175,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:39.599Z",
+      "path": "reference-fixed-p01-light-1280.png",
+      "bytes": 98700,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "c1f28dcae9c3879290b9bca3c5d5445e59160accdd18a6caeecdfa36fdf2df4f"
+    },
+    {
+      "page": 2,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.140625,
+        "width": 1248,
+        "height": 5688.671875
+      },
+      "clip": {
+        "x": 16,
+        "y": 1909.859375,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 1910,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 1910,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:39.712Z",
+      "path": "reference-fixed-p02-light-1280.png",
+      "bytes": 103218,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "616e543cac13f992a72a26388c82f9f037b70ad19410ff7345a67b3300c66ee5"
+    },
+    {
+      "page": 3,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.46875,
+        "width": 1248,
+        "height": 1475.6875
+      },
+      "clip": {
+        "x": 16,
+        "y": 7654.53125,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 7655,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 7655,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:39.794Z",
+      "path": "reference-fixed-p03-light-1280.png",
+      "bytes": 119799,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "676326d1d0f61c6f38a74c2d969a0877f37b806200f773092b3a459ed5590c23"
+    },
+    {
+      "page": 4,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.21875,
+        "width": 1248,
+        "height": 3481.890625
+      },
+      "clip": {
+        "x": 16,
+        "y": 9186.21875,
+        "width": 1248,
+        "height": 899.78125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 9186,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 9186,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:39.876Z",
+      "path": "reference-fixed-p04-light-1280.png",
+      "bytes": 105011,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "ff60c8b48fd8d3cebc7a1bbf355641ca830a0013f0a8be8636f7a22b97a21f87"
+    },
+    {
+      "page": 5,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.109375,
+        "width": 1248,
+        "height": 2129.40625
+      },
+      "clip": {
+        "x": 16,
+        "y": 12724.109375,
+        "width": 1248,
+        "height": 899.890625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 12724,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 12724,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:39.995Z",
+      "path": "reference-fixed-p05-light-1280.png",
+      "bytes": 95236,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "2e3e68bfc8940b45f5eb06902838996ed8ed08671c67e0aa8bb975e9bcac4044"
+    },
+    {
+      "page": 6,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.484375,
+        "width": 1248,
+        "height": 1408.78125
+      },
+      "clip": {
+        "x": 16,
+        "y": 14909.515625,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 14910,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 14910,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.092Z",
+      "path": "reference-fixed-p06-light-1280.png",
+      "bytes": 85549,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "2f53d4ef6db5c978362e4ffe0652a3097d9c73553ade5acde87b579e8bbe2f4f"
+    },
+    {
+      "page": 7,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.296875,
+        "width": 1248,
+        "height": 2471.859375
+      },
+      "clip": {
+        "x": 16,
+        "y": 16374.296875,
+        "width": 1248,
+        "height": 899.703125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 16374,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 16374,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.188Z",
+      "path": "reference-fixed-p07-light-1280.png",
+      "bytes": 65926,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "ccf3ffb8709a3ffa319ce2d7a28a14e56a94fb360387b37e335370e910f04495"
+    },
+    {
+      "page": 8,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.15625,
+        "width": 1248,
+        "height": 1794.390625
+      },
+      "clip": {
+        "x": 16,
+        "y": 18902.15625,
+        "width": 1248,
+        "height": 899.84375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 18902,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 18902,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.277Z",
+      "path": "reference-fixed-p08-light-1280.png",
+      "bytes": 68627,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "ddcafa38da8a419759177b213ad955653768cbbcabc7ce4e3556ac9565b60707"
+    },
+    {
+      "page": 9,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.453125,
+        "width": 1248,
+        "height": 2537.59375
+      },
+      "clip": {
+        "x": 16,
+        "y": 20752.546875,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 20753,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 20753,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.351Z",
+      "path": "reference-fixed-p09-light-1280.png",
+      "bytes": 74341,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "69b411206133a4dd8be13f49320c20aa0bb8d82e3109484f59bc1e96e2e55673"
+    },
+    {
+      "page": 10,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.140625,
+        "width": 1248,
+        "height": 1518.53125
+      },
+      "clip": {
+        "x": 16,
+        "y": 23346.140625,
+        "width": 1248,
+        "height": 899.859375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 23346,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 23346,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.425Z",
+      "path": "reference-fixed-p10-light-1280.png",
+      "bytes": 60815,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "0394f03c8a0dcc659f5a2500d408f0c754370cff49f09423f6a07532fe6c9cad"
+    },
+    {
+      "page": 11,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.328125,
+        "width": 1248,
+        "height": 1531.265625
+      },
+      "clip": {
+        "x": 16,
+        "y": 24920.671875,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 24921,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 24921,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.501Z",
+      "path": "reference-fixed-p11-light-1280.png",
+      "bytes": 82981,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "65387675b9bd6549a2b31df4ae7208a779d5dbe4b2881a5c5d504fdb0e7caafb"
+    },
+    {
+      "page": 12,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.0625,
+        "width": 1248,
+        "height": 833.328125
+      },
+      "clip": {
+        "x": 16,
+        "y": 26507.9375,
+        "width": 1248,
+        "height": 833.328125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 26508,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 26508,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.575Z",
+      "path": "reference-fixed-p12-light-1280.png",
+      "bytes": 86887,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 833
+      },
+      "sha256": "ec23b51ed5950f2401576a085c2cb5751155c05f83d62c71a5f39f8671a580cb"
+    },
+    {
+      "page": 13,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.265625,
+        "width": 1248,
+        "height": 385.90625
+      },
+      "clip": {
+        "x": 16,
+        "y": 27397.265625,
+        "width": 1248,
+        "height": 385.90625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27397,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27397,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.627Z",
+      "path": "reference-fixed-p13-light-1280.png",
+      "bytes": 34256,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 385
+      },
+      "sha256": "597de05a4566f510036c7a59fbac7da21c1b74ec10c00742b5c0efc5ab3caaa5"
+    },
+    {
+      "page": 14,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.171875,
+        "width": 1248,
+        "height": 1697.015625
+      },
+      "clip": {
+        "x": 16,
+        "y": 27839.171875,
+        "width": 1248,
+        "height": 899.828125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27839,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27839,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.705Z",
+      "path": "reference-fixed-p14-light-1280.png",
+      "bytes": 84302,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "689b574b67ca97855e920341dafbd8e17fa6334b2b91ebe63bee1aa7a4efbe9c"
+    },
+    {
+      "page": 15,
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.1875,
+        "width": 1248,
+        "height": 1284.96875
+      },
+      "clip": {
+        "x": 16,
+        "y": 29592.1875,
+        "width": 1248,
+        "height": 899.8125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 29592,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 29592,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:40.793Z",
+      "path": "reference-fixed-p15-light-1280.png",
+      "bytes": 81108,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "3af9040d75c8e8a22c49bd939e39c627cdb327a9b1c8923eddd697aad2f6d0d5"
+    },
+    {
+      "page": 1,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.40625,
+        "width": 374,
+        "height": 2340.765625
+      },
+      "clip": {
+        "x": 8,
+        "y": 312.59375,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 313,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 313,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.266Z",
+      "path": "reference-fixed-p01-dark-390.png",
+      "bytes": 77765,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "2383110df703ce7c91f770732b91676d0b95f321a69eb9e142c881231243f1f5"
+    },
+    {
+      "page": 2,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.359375,
+        "width": 374,
+        "height": 10224.953125
+      },
+      "clip": {
+        "x": 8,
+        "y": 2709.359375,
+        "width": 374,
+        "height": 899.640625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 2709,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 2709,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.336Z",
+      "path": "reference-fixed-p02-dark-390.png",
+      "bytes": 61806,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "9c8fa4bf565bd2b76225d462694cb0f64d6c8057226087783c86287e0c1c1190"
+    },
+    {
+      "page": 3,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.3125,
+        "width": 374,
+        "height": 2469.375
+      },
+      "clip": {
+        "x": 8,
+        "y": 12990.3125,
+        "width": 374,
+        "height": 899.6875,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 12990,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 12990,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.401Z",
+      "path": "reference-fixed-p03-dark-390.png",
+      "bytes": 60303,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "dea52fbef2fb9d52a86c1d5cbed1e3ff058c0f292a117cd3b641c8569c7cec46"
+    },
+    {
+      "page": 4,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.3125,
+        "width": 374,
+        "height": 6058.21875
+      },
+      "clip": {
+        "x": 8,
+        "y": 15515.6875,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 15516,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 15516,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.466Z",
+      "path": "reference-fixed-p04-dark-390.png",
+      "bytes": 62846,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "32430fc66445457153e8996ae3396c2b7cc4a9922b42eb457066e7ae78fdc45d"
+    },
+    {
+      "page": 5,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.09375,
+        "width": 374,
+        "height": 3316.78125
+      },
+      "clip": {
+        "x": 8,
+        "y": 21629.90625,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 21630,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 21630,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.545Z",
+      "path": "reference-fixed-p05-dark-390.png",
+      "bytes": 61725,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "589fd2cda8510dff821912055e6a06f3c65e828c399e13413ec3c1a9c3f98228"
+    },
+    {
+      "page": 6,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.3125,
+        "width": 374,
+        "height": 1836.828125
+      },
+      "clip": {
+        "x": 8,
+        "y": 25002.6875,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25003,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 25003,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.609Z",
+      "path": "reference-fixed-p06-dark-390.png",
+      "bytes": 58710,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "f3e70b4c33326f1c3ab7e792ad1dca67cc7d5386d43e087ddf61542ab887703a"
+    },
+    {
+      "page": 7,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.484375,
+        "width": 374,
+        "height": 3491.28125
+      },
+      "clip": {
+        "x": 8,
+        "y": 26895.515625,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 26896,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 26896,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.684Z",
+      "path": "reference-fixed-p07-dark-390.png",
+      "bytes": 54660,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "60606f53d700bac7b86f2caa8022cf94890baa8d5c83f4601ec6f83f5a495736"
+    },
+    {
+      "page": 8,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.203125,
+        "width": 374,
+        "height": 2476.375
+      },
+      "clip": {
+        "x": 8,
+        "y": 30442.796875,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 30443,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 30443,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.753Z",
+      "path": "reference-fixed-p08-dark-390.png",
+      "bytes": 54533,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "62b98e75fc18c6ded38ab823d18c9730149f426820d12d4e71c4203e563ef344"
+    },
+    {
+      "page": 9,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.171875,
+        "width": 374,
+        "height": 3750.265625
+      },
+      "clip": {
+        "x": 8,
+        "y": 32975.171875,
+        "width": 374,
+        "height": 899.828125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 32975,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 32975,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.811Z",
+      "path": "reference-fixed-p09-dark-390.png",
+      "bytes": 47977,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "a735a4ec4b981d18f2cd3db1960f820bc019c527cdb0625cde616657cc68ce9e"
+    },
+    {
+      "page": 10,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.4375,
+        "width": 374,
+        "height": 1963.828125
+      },
+      "clip": {
+        "x": 8,
+        "y": 36781.4375,
+        "width": 374,
+        "height": 899.5625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 36781,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 36781,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.898Z",
+      "path": "reference-fixed-p10-dark-390.png",
+      "bytes": 49858,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "4d1fcdd44b55987a05462c345197f13807d5b774c8bdb6d8d860c5be31ffcf34"
+    },
+    {
+      "page": 11,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.265625,
+        "width": 374,
+        "height": 2034.3125
+      },
+      "clip": {
+        "x": 8,
+        "y": 38801.265625,
+        "width": 374,
+        "height": 899.734375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 38801,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 38801,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:41.962Z",
+      "path": "reference-fixed-p11-dark-390.png",
+      "bytes": 59563,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "eca74d90e5f54bef00a8853b91f11aa7a9a5b02462d9c170cd14e9c242b8bdd1"
+    },
+    {
+      "page": 12,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.421875,
+        "width": 374,
+        "height": 1645.671875
+      },
+      "clip": {
+        "x": 8,
+        "y": 40891.578125,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 40892,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 40892,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:42.028Z",
+      "path": "reference-fixed-p12-dark-390.png",
+      "bytes": 58619,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "73b03ba730ece2ff28e1720d63d53d6f0822039233a0984889bcf66cb2c431af"
+    },
+    {
+      "page": 13,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.25,
+        "width": 374,
+        "height": 394.015625
+      },
+      "clip": {
+        "x": 8,
+        "y": 42593.25,
+        "width": 374,
+        "height": 394.015625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 42593,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 42593,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:42.107Z",
+      "path": "reference-fixed-p13-dark-390.png",
+      "bytes": 29218,
+      "pngDimensions": {
+        "width": 374,
+        "height": 394
+      },
+      "sha256": "5145129a3db89faf02a7d04dcc90790f4d5df82aa94d965c5c99bcbdac161928"
+    },
+    {
+      "page": 14,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": 0.265625,
+        "width": 374,
+        "height": 2530.25
+      },
+      "clip": {
+        "x": 8,
+        "y": 43067.265625,
+        "width": 374,
+        "height": 899.734375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 43067,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 43067,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:42.184Z",
+      "path": "reference-fixed-p14-dark-390.png",
+      "bytes": 61663,
+      "pngDimensions": {
+        "width": 374,
+        "height": 899
+      },
+      "sha256": "5e9ec9b49f811b2d2e970a6de3b5ab042e67a40fdd72e961777b575f7607fad5"
+    },
+    {
+      "page": 15,
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "box": {
+        "x": 8,
+        "y": -0.484375,
+        "width": 374,
+        "height": 1631.578125
+      },
+      "clip": {
+        "x": 8,
+        "y": 45653.515625,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 45654,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 45654,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "capturedAt": "2026-12-03T08:51:42.267Z",
+      "path": "reference-fixed-p15-dark-390.png",
+      "bytes": 65769,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "c45554eaf626c9c2e7a1ca1917b5532c5bf079bf76700ff13739a5db96eef043"
+    },
+    {
+      "page": 1,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.40625,
+        "width": 1248,
+        "height": 1679.265625
+      },
+      "clip": {
+        "x": 16,
+        "y": 174.59375,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 175,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 175,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:42.876Z",
+      "path": "reference-fixed-p01-dark-1280.png",
+      "bytes": 101049,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "b08f85cf6f0e1f894ec44e18c0df34a712a80d40c103935c04a664b52de9d55c"
+    },
+    {
+      "page": 2,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.140625,
+        "width": 1248,
+        "height": 5688.671875
+      },
+      "clip": {
+        "x": 16,
+        "y": 1909.859375,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 1910,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 1910,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:42.977Z",
+      "path": "reference-fixed-p02-dark-1280.png",
+      "bytes": 104981,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "12bfbd84b8b35db85b28768b3b09dd423ad53fe9b11db3c1592304b4d5a52d30"
+    },
+    {
+      "page": 3,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.46875,
+        "width": 1248,
+        "height": 1475.6875
+      },
+      "clip": {
+        "x": 16,
+        "y": 7654.53125,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 7655,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 7655,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.061Z",
+      "path": "reference-fixed-p03-dark-1280.png",
+      "bytes": 121971,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "8f24c0ec156f30af3d433e9a8d1fbb85a3dc1b02635eef6d3a3c4246ec027fdd"
+    },
+    {
+      "page": 4,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.21875,
+        "width": 1248,
+        "height": 3481.890625
+      },
+      "clip": {
+        "x": 16,
+        "y": 9186.21875,
+        "width": 1248,
+        "height": 899.78125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 9186,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 9186,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.165Z",
+      "path": "reference-fixed-p04-dark-1280.png",
+      "bytes": 107505,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "ccb476ca424f26b6c47d78f64699d3bf7c5ef7f3f1813ef39f3f9ce001392a55"
+    },
+    {
+      "page": 5,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.109375,
+        "width": 1248,
+        "height": 2129.40625
+      },
+      "clip": {
+        "x": 16,
+        "y": 12724.109375,
+        "width": 1248,
+        "height": 899.890625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 12724,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 12724,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.247Z",
+      "path": "reference-fixed-p05-dark-1280.png",
+      "bytes": 98109,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "5bb73753d7159424f314d16b3e678902ec3897ce4d2e912c442cdb3b02e70ebd"
+    },
+    {
+      "page": 6,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.484375,
+        "width": 1248,
+        "height": 1408.78125
+      },
+      "clip": {
+        "x": 16,
+        "y": 14909.515625,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 14910,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 14910,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.349Z",
+      "path": "reference-fixed-p06-dark-1280.png",
+      "bytes": 88885,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "95961e2765aa62244441a87da8a5c323e03c0f6112bd8ff7389eec8b1291df0c"
+    },
+    {
+      "page": 7,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.296875,
+        "width": 1248,
+        "height": 2471.859375
+      },
+      "clip": {
+        "x": 16,
+        "y": 16374.296875,
+        "width": 1248,
+        "height": 899.703125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 16374,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 16374,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.430Z",
+      "path": "reference-fixed-p07-dark-1280.png",
+      "bytes": 67915,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "aea8ba69de72aea3803204be860750900a4b7093e142facd6c014c3effc0e430"
+    },
+    {
+      "page": 8,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.15625,
+        "width": 1248,
+        "height": 1794.390625
+      },
+      "clip": {
+        "x": 16,
+        "y": 18902.15625,
+        "width": 1248,
+        "height": 899.84375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 18902,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 18902,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.508Z",
+      "path": "reference-fixed-p08-dark-1280.png",
+      "bytes": 70338,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "3d9877e607f22f5c75c40354e95329921a28f98ec699808d55353b277fd3e097"
+    },
+    {
+      "page": 9,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.453125,
+        "width": 1248,
+        "height": 2537.59375
+      },
+      "clip": {
+        "x": 16,
+        "y": 20752.546875,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 20753,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 20753,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.589Z",
+      "path": "reference-fixed-p09-dark-1280.png",
+      "bytes": 76061,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "0dcb9cb6d79fa6aac3066c5036b3feb042b5b9cbedfc2924b7d4d3f3e7a478be"
+    },
+    {
+      "page": 10,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.140625,
+        "width": 1248,
+        "height": 1518.53125
+      },
+      "clip": {
+        "x": 16,
+        "y": 23346.140625,
+        "width": 1248,
+        "height": 899.859375,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 23346,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 23346,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.658Z",
+      "path": "reference-fixed-p10-dark-1280.png",
+      "bytes": 62249,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "e3a005cded035697ef6b0f54baf4a5f58ad90ca5171bbed554ffcc6ff3b2d268"
+    },
+    {
+      "page": 11,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.328125,
+        "width": 1248,
+        "height": 1531.265625
+      },
+      "clip": {
+        "x": 16,
+        "y": 24920.671875,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 24921,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 24921,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.739Z",
+      "path": "reference-fixed-p11-dark-1280.png",
+      "bytes": 84407,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "fde811c5fbec06930a9270c059cc66d8bf16fbbb6bdb00ba4e98028bcfb8fd76"
+    },
+    {
+      "page": 12,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": -0.0625,
+        "width": 1248,
+        "height": 833.328125
+      },
+      "clip": {
+        "x": 16,
+        "y": 26507.9375,
+        "width": 1248,
+        "height": 833.328125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 26508,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 26508,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.821Z",
+      "path": "reference-fixed-p12-dark-1280.png",
+      "bytes": 88577,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 833
+      },
+      "sha256": "f0a12fb28b10ec48515096a71f819dddc5c5d9fdcfa8be9bf758d9bb39ccb7dd"
+    },
+    {
+      "page": 13,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.265625,
+        "width": 1248,
+        "height": 385.90625
+      },
+      "clip": {
+        "x": 16,
+        "y": 27397.265625,
+        "width": 1248,
+        "height": 385.90625,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27397,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27397,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.884Z",
+      "path": "reference-fixed-p13-dark-1280.png",
+      "bytes": 35331,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 385
+      },
+      "sha256": "06bdcff7a526afc733d1b925e4363fd426e9148c62eb9909fa34e1cf65282d49"
+    },
+    {
+      "page": 14,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.171875,
+        "width": 1248,
+        "height": 1697.015625
+      },
+      "clip": {
+        "x": 16,
+        "y": 27839.171875,
+        "width": 1248,
+        "height": 899.828125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27839,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 27839,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:43.968Z",
+      "path": "reference-fixed-p14-dark-1280.png",
+      "bytes": 86725,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "d5ea08b543ce01de5698d3bed37832ec85c1616086813fb4a35f5b45dbd62c14"
+    },
+    {
+      "page": 15,
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "box": {
+        "x": 16,
+        "y": 0.1875,
+        "width": 1248,
+        "height": 1284.96875
+      },
+      "clip": {
+        "x": 16,
+        "y": 29592.1875,
+        "width": 1248,
+        "height": 899.8125,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 29592,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 29592,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "capturedAt": "2026-12-03T08:51:44.064Z",
+      "path": "reference-fixed-p15-dark-1280.png",
+      "bytes": 83549,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 899
+      },
+      "sha256": "8ca4a314f5d61b94bf8d682b599125e04284d6a83977b1a46518c66957309e06"
+    }
+  ],
+  "pageErrors": []
+}

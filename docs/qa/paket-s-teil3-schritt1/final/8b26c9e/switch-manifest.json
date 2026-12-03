@@ -1,0 +1,5362 @@
+{
+  "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+  "workingTree": false,
+  "indexSHA256": "a6364d4195ac389bcfe632db139cb44584b1e6ea1104272fdabe69328dae053b",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "createdAt": "2026-12-03T11:02:41.939Z",
+  "synthetic": true,
+  "captures": [
+    {
+      "state": "practice-mixed",
+      "lang": "de",
+      "file": "images/a3-practice-mixed-de-light-390.png",
+      "sha256": "47c78bb6a9d295272f01f84802695b8bf251fc8cb99cb6f362ab0d6e46dd948a",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 37.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 31.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 55.875,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "teils",
+          "text": "teils",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 49.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 45.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-mixed",
+      "lang": "de",
+      "file": "images/a3-practice-mixed-de-dark-390.png",
+      "sha256": "41bd072ed287e465af3c57f0b91739d9be348eca26485e1c29586036373d02eb",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 37.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 31.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 55.875,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "teils",
+          "text": "teils",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 49.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 45.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "de",
+      "file": "images/a3-practice-on-de-light-390.png",
+      "sha256": "47c78bb6a9d295272f01f84802695b8bf251fc8cb99cb6f362ab0d6e46dd948a",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 37.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 31.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 55.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 49.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 45.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "de",
+      "file": "images/a3-practice-on-de-dark-390.png",
+      "sha256": "41bd072ed287e465af3c57f0b91739d9be348eca26485e1c29586036373d02eb",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 37.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 31.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 55.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 49.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 45.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2709,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "de",
+      "file": "images/a3-practice-off-de-light-390.png",
+      "sha256": "e431232b3612e6b3aa81a70061f22d732b0ad6f7865a6e1cd13fbbd438c588ac",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 37.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 31.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 55.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 49.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 45.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2367,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2367,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "de",
+      "file": "images/a3-practice-off-de-dark-390.png",
+      "sha256": "ca6f55115df10ba3b753275514951c72a64377e7fc4382cdf676264d34cb1a06",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 37.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 31.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 55.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 49.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 50.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 45.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 40.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2367,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2367,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "de",
+      "file": "images/a3-extras-on-de-light-390.png",
+      "sha256": "e23ee95fe1e5e241108eb030f1875fb2759ef26e972abf47701b81adf21ac0b1",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "de",
+      "file": "images/a3-extras-on-de-dark-390.png",
+      "sha256": "281978e99f676aa34ac89739558583aec8070c78989f94e3ee60ce6385a31bd9",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "de",
+      "file": "images/a3-extras-off-de-light-390.png",
+      "sha256": "0b6c2b627c51699df146a97f27c897399ebbe45ac124fe6e59f233b194c01785",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "de",
+      "file": "images/a3-extras-off-de-dark-390.png",
+      "sha256": "38b8d1a2faff86053e930cf329bfe9a746de9f7813ee5ecc8d5983360675be51",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "practice-mixed",
+      "lang": "en",
+      "file": "images/a3-practice-mixed-en-light-390.png",
+      "sha256": "f02fd5f7e3a88e2db0166b9d93d546e52486cafda079f9dc618477e52e356896",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 26.46875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 57.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 29.875,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 56,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 65.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 61.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 39.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2597,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2597,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-mixed",
+      "lang": "en",
+      "file": "images/a3-practice-mixed-en-dark-390.png",
+      "sha256": "dc7c447ffed63b341679e6398fca4d1040b07dac8f94071c8dcbd34fb50133c1",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 26.46875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 57.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 29.875,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 56,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 65.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 61.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 39.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2597,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2597,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "en",
+      "file": "images/a3-practice-on-en-light-390.png",
+      "sha256": "cf8777dc921fcf79f0831b78fbdfda35effa7bd45756fca2e618ec9f5a528db4",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 36.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 57.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 29.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 56.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 65.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 61.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 39.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2666,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2666,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "en",
+      "file": "images/a3-practice-on-en-dark-390.png",
+      "sha256": "cda10f23be88ea742e3a1b8a4387d2fd03e508c671eed0639edecf8e4202b232",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 36.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 57.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 29.875,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 56.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 65.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 61.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 39.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2666,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2666,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "en",
+      "file": "images/a3-practice-off-en-light-390.png",
+      "sha256": "84de48b782852865dd088ecf3ff19e3995b1befb6edde36b3026fceaff451ae5",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 36.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 57.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 29.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 65.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 61.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 39.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2323,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2323,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "en",
+      "file": "images/a3-practice-off-en-dark-390.png",
+      "sha256": "de8974046227d048b16dd9d0bc0b8e233c719290df80febb959da4b7a0efc3f8",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 36.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 57.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 79.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 29.875,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 65.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 66.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 61.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 39.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2323,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 2323,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/steuerung?kind=p_7SA6DF1NX2YN09NGRABSCVVX9H"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "en",
+      "file": "images/a3-extras-on-en-light-390.png",
+      "sha256": "2fef2e63c298258b190e5ab76f2d51ed229e34b6b890a92bcf0950bfe301f4a3",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "en",
+      "file": "images/a3-extras-on-en-dark-390.png",
+      "sha256": "31cc2a73f97e2e974e630e3730bb7c0012ebb4f1c275c0a1d236e3cf04563299",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "en",
+      "file": "images/a3-extras-off-en-light-390.png",
+      "sha256": "e1d0af3e4d53c65e8d6319cedf7666edd473c1fa1ccca7145394d2cd50653dad",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "light",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "en",
+      "file": "images/a3-extras-off-en-dark-390.png",
+      "sha256": "6b4966c7ad8d5ad693cc66ba76c5b8b77ee4ee07617d62fb5e80805eb4048748",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "scrollY": 464,
+        "theme": "dark",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "practice-mixed",
+      "lang": "de",
+      "file": "images/a3-practice-mixed-de-light-1280.png",
+      "sha256": "2ed73442431e9cb1a0c941769837a15cb242ebcefe9b7176e21e7dab0b07303b",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 356.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 467.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 332.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 339.40625,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "teils",
+          "text": "teils",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 489.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 411.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 409.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-mixed",
+      "lang": "de",
+      "file": "images/a3-practice-mixed-de-dark-1280.png",
+      "sha256": "181015cf6309bdf0ef5e4e223f0a312f8a4d7bf60e68e01752d7344fc73f9d4d",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 356.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 467.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 332.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 339.40625,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "teils",
+          "text": "teils",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 489.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 411.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 409.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "de",
+      "file": "images/a3-practice-on-de-light-1280.png",
+      "sha256": "c7a30664b35474218b4b61457566c92ffdb12c1b31d1d7a40aca0eedb80d4387",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 356.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 467.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 332.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 339.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 480.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 489.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 411.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 409.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "de",
+      "file": "images/a3-practice-on-de-dark-1280.png",
+      "sha256": "d2a0d4d4664583ca673f454aa1466266a4bab6a3cbbf8b42bf595c1c80ad7734",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 356.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 467.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 332.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 339.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 480.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 489.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 411.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 409.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "de",
+      "file": "images/a3-practice-off-de-light-1280.png",
+      "sha256": "f8d7765e9a685280f3486de419701d13d77174967a8c8d731f2964b718079851",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 356.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 467.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 332.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 339.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 489.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 411.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 409.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "de",
+      "file": "images/a3-practice-off-de-dark-1280.png",
+      "sha256": "103097c947dbcc7862d78b3637959a17b541d751063f96b9e0797aaeb70efa27",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 356.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 467.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 332.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 339.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 489.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 490.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 411.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 409.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "de",
+      "file": "images/a3-extras-on-de-light-1280.png",
+      "sha256": "e19563be1609c6fea22f729db72c08489b9772a1ecca9158f7de6ad5b60016af",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "de",
+      "file": "images/a3-extras-on-de-dark-1280.png",
+      "sha256": "5187c2e150ae94b022070c36b5dcf45520446cc681bd6ae17e62287d1d1fde8c",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "de",
+      "file": "images/a3-extras-off-de-light-1280.png",
+      "sha256": "59d0e1a503fff5491b91e903da2eb156772e985753a0771a3e72d86067f2af1e",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "de",
+      "file": "images/a3-extras-off-de-dark-1280.png",
+      "sha256": "68e0d4c46b3abe927fa47c24c66c8a40600a233ed828db604177da3646ce7c3a",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "aus",
+          "text": "aus",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "ein",
+          "text": "ein",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "practice-mixed",
+      "lang": "en",
+      "file": "images/a3-practice-mixed-en-light-1280.png",
+      "sha256": "068f77aa63e5c73ed5c704d8ef4addc8b27ce6070c1b7d5e98a6a56d53edf7ea",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 310,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 450.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 296.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 313.40625,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 453,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 462.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 384.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 382.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2389,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2389,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-mixed",
+      "lang": "en",
+      "file": "images/a3-practice-mixed-en-dark-1280.png",
+      "sha256": "58fd7d3474eb3dbfcb059ae2ec5113e03ba55024f120a2adcb82fc7eef5669be",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 310,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 450.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 296.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 313.40625,
+          "valid": true
+        },
+        {
+          "state": "mixed",
+          "expected": "partial",
+          "text": "partial",
+          "lines": 1,
+          "width": 93,
+          "height": 44,
+          "summaryGap": -12,
+          "summaryTextGap": 453,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 462.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 384.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 382.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2389,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2389,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "en",
+      "file": "images/a3-practice-on-en-light-1280.png",
+      "sha256": "852013c7e9f45f88b25bee6aaa72dd23ff313e722ee1b476c419c9a3bf786ecf",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 320.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 450.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 296.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 313.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 453.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 462.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 384.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 382.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-on",
+      "lang": "en",
+      "file": "images/a3-practice-on-en-dark-1280.png",
+      "sha256": "163ca7a0ab95e87ea4a317d292ae61500166ae058869581cb40c6a6931dd2585",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 320.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 450.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 296.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 313.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 453.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 462.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 384.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 382.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2457,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "en",
+      "file": "images/a3-practice-off-en-light-1280.png",
+      "sha256": "556e052e6e51369b52663f08b7cb5fe7560c64aa2429dd7606540908d9610d0e",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 320.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 450.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 296.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 313.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 462.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 384.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 382.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "practice-off",
+      "lang": "en",
+      "file": "images/a3-practice-off-en-dark-1280.png",
+      "sha256": "ac0a1ec3ecf65a24ccde80c1268f9a8188b5c7e2fff40ebc98965a1c47255d01",
+      "labels": [
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 320.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 450.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 296.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 313.40625,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 462.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 463.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 384.40625,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": -1.59375,
+          "summaryTextGap": 382.40625,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 2115,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/steuerung?kind=p_7GQY824Q8J5BBZA6G6EQY70K5M"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "en",
+      "file": "images/a3-extras-on-en-light-1280.png",
+      "sha256": "9793ac899f8cc63d77ea817b263c1ee9ade5e45f31a4c7f6ec572b9440b58bdf",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-on",
+      "lang": "en",
+      "file": "images/a3-extras-on-en-dark-1280.png",
+      "sha256": "3e24a20d4d690ad794e352cba282fa6a1973678eac0bab518e03d97d1f0eb6c3",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "en",
+      "file": "images/a3-extras-off-en-light-1280.png",
+      "sha256": "41d98c4d573975fd05d323aadd98e10ffd8f07778b86cb8e041b5c7cbe3b25a7",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "light",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    },
+    {
+      "state": "extras-off",
+      "lang": "en",
+      "file": "images/a3-extras-off-en-dark-1280.png",
+      "sha256": "5a2eddfeb54ff3490c4fdc5ea6f4c3ea69fa938adccd23e776fedc4b95859d36",
+      "labels": [
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "false",
+          "expected": "off",
+          "text": "off",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        },
+        {
+          "state": "true",
+          "expected": "on",
+          "text": "on",
+          "lines": 1,
+          "width": 82.59375,
+          "height": 44,
+          "summaryGap": null,
+          "summaryTextGap": null,
+          "valid": true
+        }
+      ],
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "scrollY": 448,
+        "theme": "dark",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "route": "#eltern/einstellungen/extras"
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+  "sourceIndexSHA256": "a6364d4195ac389bcfe632db139cb44584b1e6ea1104272fdabe69328dae053b",
+  "fullLocalSuiteRun": false,
+  "completeCI": "Atlas-owned; no final result inferred",
+  "logs": [
+    {
+      "log": "a3-consolidated-checks.tap",
+      "sha256": "bea9c8e387b2009efbd80f154ad1142108115385cc2bcc8aa4663ec4a6dac413",
+      "counts": {
+        "tests": "4",
+        "pass": "4",
+        "fail": "0"
+      },
+      "scope": "positive targeted execution on final runtime"
+    },
+    {
+      "log": "a3-roles-counters-final.tap",
+      "sha256": "b1e716826733237424efe08d79e6d3089376671a865afe7aa4a4cfbda075a9ed",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "positive targeted execution on final runtime"
+    },
+    {
+      "log": "a3-sheet-family-final.tap",
+      "sha256": "c17ad2cdaa1f0e7ef333cfc7f35010f2c1b051578a8db2294dcb466cd583409a",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "positive targeted execution on final runtime"
+    },
+    {
+      "log": "a3-affected-regression-final.tap",
+      "sha256": "5641d582371f1f4178c1242ace9db84fe94c26908cf3b30e87f31233d4e6913b",
+      "counts": {
+        "tests": "5",
+        "pass": "5",
+        "fail": "0"
+      },
+      "scope": "positive targeted execution on final runtime"
+    },
+    {
+      "log": "a3-provenance-final.tap",
+      "sha256": "5925a1d7f57d136d8506413741a261d93d4ec6e1aa92d3c740a4aa631383d045",
+      "counts": {
+        "tests": "3",
+        "pass": "3",
+        "fail": "0"
+      },
+      "scope": "positive targeted execution on final runtime"
+    },
+    {
+      "log": "a3-switch-first.tap",
+      "sha256": "6ed956be483f7c6af7094ff3be413c82686d87e508f7e7c1c1f4baff120b5f4f",
+      "counts": {
+        "tests": "1",
+        "pass": "0",
+        "fail": "1"
+      },
+      "scope": "preserved intermediate observer/selector failure; corrected final cases identified separately"
+    },
+    {
+      "log": "a3-flow.tap",
+      "sha256": "68cb6b46d19faf2c8fb22e714d5afe31c17aa4e4cda46f90719fd5ac615796b1",
+      "counts": {
+        "tests": "2",
+        "pass": "1",
+        "fail": "1"
+      },
+      "scope": "preserved intermediate observer/selector failure; corrected final cases identified separately"
+    }
+  ],
+  "frozenCaptureChecks": {
+    "contexts": 112,
+    "primaryPairs": 60,
+    "mainOriginals": 322,
+    "switchOriginals": 40,
+    "result": "PASS"
+  },
+  "disabledScope": "Existing native switch temporarily disabled in the label test; native activation blocked and rendering checked. No new teacher/grant acceptance claim."
+}

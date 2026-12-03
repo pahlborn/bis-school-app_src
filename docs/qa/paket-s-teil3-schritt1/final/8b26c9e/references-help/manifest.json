@@ -1,0 +1,180 @@
+{
+  "referenceCommit": "4e4996d",
+  "cssSha256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "browser": "141.0.7390.37",
+  "kind": "Unaltered fixed-viewport original fragment of existing canonical page2 help. No styling changes, no fullpage/stitch/downscale.",
+  "images": [
+    {
+      "page": 2,
+      "state": "actual firsthelp open, fixedviewport",
+      "mode": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "clip": {
+        "x": 8,
+        "y": 3781,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 3781,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 3781,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "path": "reference-p02-help-light-390.png",
+      "bytes": 57095,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "747065069b023e15f61e5f2eee980dd2dae91df834e1f401bf1b8bd6fd57583e"
+    },
+    {
+      "page": 2,
+      "state": "actual firsthelp open, fixedviewport",
+      "mode": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "clip": {
+        "x": 16,
+        "y": 2584,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 2584,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 2584,
+        "theme": "light",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "path": "reference-p02-help-light-1280.png",
+      "bytes": 105967,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "c5caf27e1fae235c33832a714eed0e4dc7694be2edbe654910fd0d6b426e461b"
+    },
+    {
+      "page": 2,
+      "state": "actual firsthelp open, fixedviewport",
+      "mode": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "clip": {
+        "x": 8,
+        "y": 3781,
+        "width": 374,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 3781,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "after": {
+        "innerWidth": 390,
+        "innerHeight": 900,
+        "scrollY": 3781,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1
+      },
+      "path": "reference-p02-help-dark-390.png",
+      "bytes": 58306,
+      "pngDimensions": {
+        "width": 374,
+        "height": 900
+      },
+      "sha256": "601162fabaf6352ae111cefeee6c73a10fd0d783379f4a9a04bf14e73ea02230"
+    },
+    {
+      "page": 2,
+      "state": "actual firsthelp open, fixedviewport",
+      "mode": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "clip": {
+        "x": 16,
+        "y": 2584,
+        "width": 1248,
+        "height": 900,
+        "scale": 1
+      },
+      "before": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 2584,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "after": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "scrollY": 2584,
+        "theme": "dark",
+        "preset": "peter",
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0
+      },
+      "path": "reference-p02-help-dark-1280.png",
+      "bytes": 107500,
+      "pngDimensions": {
+        "width": 1248,
+        "height": 900
+      },
+      "sha256": "e14eed310979a69e96df1d753a0c9a92a335d0a42495a59ad3c53c9d1813bc27"
+    }
+  ]
+}

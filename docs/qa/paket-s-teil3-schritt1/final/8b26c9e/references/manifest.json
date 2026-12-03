@@ -1,0 +1,1752 @@
+{
+  "referenceCommit": "4e4996d",
+  "checkoutCommit": "72b2eb46b467f696767042b2b73acb035662e153",
+  "cssSha256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "scope": "Canonical reference only, labelled synthetic Styleguide examples; no candidate app acceptance",
+  "browser": "141.0.7390.37",
+  "images": [
+    {
+      "page": 1,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:05.603Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 312.59375,
+        "width": 374,
+        "height": 2340.765625
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p01-light-390.png",
+      "sha256": "988d9a06526e6b499363601ae73dfebdf5503db2506acaaa30a2979c701e8b3d",
+      "bytes": 168371
+    },
+    {
+      "page": 2,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:06.251Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2507.359375,
+        "width": 374,
+        "height": 10224.953125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p02-light-390.png",
+      "sha256": "1eaa0e1289753bde60f33883824a74ee1cd4cf2fe0453c020d6391960e842a04",
+      "bytes": 699203
+    },
+    {
+      "page": 3,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:06.625Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 5721.3125,
+        "width": 374,
+        "height": 2469.375
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p03-light-390.png",
+      "sha256": "c4631740aaab918208b123d318eb76cc0961f79321a8ddba74c27c78244f5513",
+      "bytes": 158278
+    },
+    {
+      "page": 4,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:07.020Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1830.6875,
+        "width": 374,
+        "height": 6058.21875
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p04-light-390.png",
+      "sha256": "ff3ca5db892a4f87cacd10f3b1d267f4aa72aea745c69b45b7e2b1f586f7a739",
+      "bytes": 406065
+    },
+    {
+      "page": 5,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:07.439Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 3615.90625,
+        "width": 374,
+        "height": 3316.78125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p05-light-390.png",
+      "sha256": "8d8b48f0e37975d0ac074c6833a27a44140db880b92589c615daab9f7d4c70f8",
+      "bytes": 225865
+    },
+    {
+      "page": 6,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:07.863Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2235.6875,
+        "width": 374,
+        "height": 1836.828125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p06-light-390.png",
+      "sha256": "634780fd26448245445d6bd6b66f434b1ef91f8fff418922ec2fcaf1a8aa8603",
+      "bytes": 119583
+    },
+    {
+      "page": 7,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:08.178Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1490.515625,
+        "width": 374,
+        "height": 3489.28125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p07-light-390.png",
+      "sha256": "fced9bef8c4865702d9677830eb6ba163c2e655878885ebdee9a301906e359a8",
+      "bytes": 199140
+    },
+    {
+      "page": 8,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:08.463Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2311.796875,
+        "width": 374,
+        "height": 2476.375
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p08-light-390.png",
+      "sha256": "c0ad11b6b9da4709e2a07859cd9226efd730bca98227e9bc9b2705758b74cdb8",
+      "bytes": 132238
+    },
+    {
+      "page": 9,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:08.786Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1799.171875,
+        "width": 374,
+        "height": 3750.265625
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p09-light-390.png",
+      "sha256": "f5d69cee0faf26c807cf761201101f77f0d9ac3e91d95d657279c7724ab12594",
+      "bytes": 228052
+    },
+    {
+      "page": 10,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:09.053Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2429.4375,
+        "width": 374,
+        "height": 1963.828125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p10-light-390.png",
+      "sha256": "75b0fee8ae8275680db7bb6ee691ea6a076f09c395b57c43fad3b2cf28c14f3f",
+      "bytes": 110084
+    },
+    {
+      "page": 11,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:09.311Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1530.265625,
+        "width": 374,
+        "height": 2034.3125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p11-light-390.png",
+      "sha256": "9e0817baf7da8b16d1169e4b891c6c1060254beb92d371034c5ccfef1bc8ac74",
+      "bytes": 130055
+    },
+    {
+      "page": 12,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:09.569Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1561.578125,
+        "width": 374,
+        "height": 1645.671875
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p12-light-390.png",
+      "sha256": "2018fec143b50a97a6b2c5428e772cf5c49f530204102bf169b21c2f444e7a94",
+      "bytes": 96459
+    },
+    {
+      "page": 13,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:09.650Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1363.25,
+        "width": 374,
+        "height": 394.015625
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p13-light-390.png",
+      "sha256": "a96144b77255dd030d24af0b4e728fdc246adf5f6058671262506bedd392636c",
+      "bytes": 28394
+    },
+    {
+      "page": 14,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:09.920Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 727.265625,
+        "width": 374,
+        "height": 2530.25
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p14-light-390.png",
+      "sha256": "25c9bdf20bdba61c4c1cee8e37cd24a6a77b555066cf63fe1431910f1c3c6d47",
+      "bytes": 164626
+    },
+    {
+      "page": 15,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:10.203Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2617.515625,
+        "width": 374,
+        "height": 1631.578125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "light"
+      },
+      "path": "reference-p15-light-390.png",
+      "sha256": "eef88b2592efe6dba6a6bbdd979f3b7d2474250bf723c49d24e2d925a1cf9e16",
+      "bytes": 114106
+    },
+    {
+      "page": 1,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:10.975Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 174.59375,
+        "width": 1248,
+        "height": 1679.265625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p01-light-1280.png",
+      "sha256": "626ea9730487504f812a9110181f255a3573a6273bbe342f04234f119be41ba8",
+      "bytes": 172906
+    },
+    {
+      "page": 2,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:11.566Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1734.859375,
+        "width": 1248,
+        "height": 5688.671875
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p02-light-1280.png",
+      "sha256": "717626c486f2fab6ea69cccaa6a95e2728a85edea12da2a38c3fda20f7a9a0a4",
+      "bytes": 690043
+    },
+    {
+      "page": 3,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:11.855Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 3350.53125,
+        "width": 1248,
+        "height": 1475.6875
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p03-light-1280.png",
+      "sha256": "cfe98705395dd2529b514f176e2167f3c105de0024e2fa7497dac3e5a194c3f3",
+      "bytes": 157861
+    },
+    {
+      "page": 4,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:12.326Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1244.21875,
+        "width": 1248,
+        "height": 3481.890625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p04-light-1280.png",
+      "sha256": "352892f570afcf3b865f3ff00ff1ef289f5bd24b636f99269da75f00fa59a204",
+      "bytes": 404576
+    },
+    {
+      "page": 5,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:12.653Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 2247.109375,
+        "width": 1248,
+        "height": 2129.40625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p05-light-1280.png",
+      "sha256": "bad6c17378bec1deb5c8d9e63550254c02566b80a4e88221a1780408a1d61866",
+      "bytes": 228816
+    },
+    {
+      "page": 6,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:12.920Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1570.515625,
+        "width": 1248,
+        "height": 1408.78125
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p06-light-1280.png",
+      "sha256": "e73123d519fd9d6ebe711879005a3ab60c45302ddf767d345f76359ec434bde7",
+      "bytes": 126683
+    },
+    {
+      "page": 7,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:13.361Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1210.296875,
+        "width": 1248,
+        "height": 2469.859375
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p07-light-1280.png",
+      "sha256": "cbfa1b0911e822aea46479b1a79fe00f94192962fc42e8449dd489c00a4f9591",
+      "bytes": 201288
+    },
+    {
+      "page": 8,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:13.626Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1741.15625,
+        "width": 1248,
+        "height": 1794.390625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p08-light-1280.png",
+      "sha256": "995c8ccf2155e7b9d13ff331aac7f87899a1befb288053d7b4547ba416f540d2",
+      "bytes": 133845
+    },
+    {
+      "page": 9,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:13.961Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1403.546875,
+        "width": 1248,
+        "height": 2537.59375
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p09-light-1280.png",
+      "sha256": "cb38ec0473496e4a5addb45d3809cd1dcc0710ffee31df878abd76d48a0bcad4",
+      "bytes": 233853
+    },
+    {
+      "page": 10,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:14.217Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1775.140625,
+        "width": 1248,
+        "height": 1518.53125
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p10-light-1280.png",
+      "sha256": "3d059baa7bfcaf819de644a1fd38e5306fc055452411e8f3dbb4920597755531",
+      "bytes": 113656
+    },
+    {
+      "page": 11,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:14.516Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1265.671875,
+        "width": 1248,
+        "height": 1531.265625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p11-light-1280.png",
+      "sha256": "969b0221feb52a46f1e173cfb3769deeeb6c656a25df3bd467ce6bf7a32286e3",
+      "bytes": 130980
+    },
+    {
+      "page": 12,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:14.618Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1271.9375,
+        "width": 1248,
+        "height": 833.328125
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p12-light-1280.png",
+      "sha256": "066185f42063693882e07f95fefb452c08bc1b1aa2c3eccdee7fd5336fe68bdb",
+      "bytes": 86910
+    },
+    {
+      "page": 13,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:14.704Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 922.265625,
+        "width": 1248,
+        "height": 385.90625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p13-light-1280.png",
+      "sha256": "5db1d3b8c9117922e3796eea78b6b0b7d30d6079d3493fce27d870de14e4bffd",
+      "bytes": 34311
+    },
+    {
+      "page": 14,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:14.993Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 699.171875,
+        "width": 1248,
+        "height": 1697.015625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p14-light-1280.png",
+      "sha256": "273625922f713227087126291fb2d513de08144959ad0f12407bd295ed024109",
+      "bytes": 164996
+    },
+    {
+      "page": 15,
+      "theme": "light",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:15.272Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "light",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1753.1875,
+        "width": 1248,
+        "height": 1284.96875
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "light"
+      },
+      "path": "reference-p15-light-1280.png",
+      "sha256": "b955befa6233543f812c59a636e44a038ceca176a630bef22da0e91993f704b5",
+      "bytes": 116390
+    },
+    {
+      "page": 1,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:15.982Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 312.59375,
+        "width": 374,
+        "height": 2340.765625
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p01-dark-390.png",
+      "sha256": "b864a04514a4a9143e5480b7a4fe445bf0753498c9364af3e61b2a2ddd543dd8",
+      "bytes": 173019
+    },
+    {
+      "page": 2,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:16.446Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2507.359375,
+        "width": 374,
+        "height": 10224.953125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p02-dark-390.png",
+      "sha256": "ac658374c6864aea1481417796d2382814dff7c2f3d4cb906af21dd19534fd3a",
+      "bytes": 713565
+    },
+    {
+      "page": 3,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:16.733Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 5721.3125,
+        "width": 374,
+        "height": 2469.375
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p03-dark-390.png",
+      "sha256": "47ee4e7ca44de790c9e30e81e01242028b13685506a083c5ee7da0d86a9aa6e3",
+      "bytes": 161395
+    },
+    {
+      "page": 4,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:17.143Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1830.6875,
+        "width": 374,
+        "height": 6058.21875
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p04-dark-390.png",
+      "sha256": "d0ce2a63d9282b29bfcbfa79aa367925bd2697262c3e182c209eaef1ff86e6a9",
+      "bytes": 418373
+    },
+    {
+      "page": 5,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:17.480Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 3615.90625,
+        "width": 374,
+        "height": 3316.78125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p05-dark-390.png",
+      "sha256": "499012b62a2827aebe51a8b0e3a57c20463f18b99280d9013600179828d4b191",
+      "bytes": 233609
+    },
+    {
+      "page": 6,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:17.776Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2235.6875,
+        "width": 374,
+        "height": 1836.828125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p06-dark-390.png",
+      "sha256": "ca67611ae23a957ed4a55caca7bd940a2012d520700e444af25de6f530974e68",
+      "bytes": 123832
+    },
+    {
+      "page": 7,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:18.110Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1490.515625,
+        "width": 374,
+        "height": 3489.28125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p07-dark-390.png",
+      "sha256": "c4c588536ad5fb41e139fc288a01836ab7777f8ec0195efbeb686cc1574f4c4b",
+      "bytes": 204669
+    },
+    {
+      "page": 8,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:18.462Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2311.796875,
+        "width": 374,
+        "height": 2476.375
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p08-dark-390.png",
+      "sha256": "f4fd652625c28cfaeaaf1d099c9699d09af8e2a28e79c43795ccc2be417f3554",
+      "bytes": 137928
+    },
+    {
+      "page": 9,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:18.796Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1799.171875,
+        "width": 374,
+        "height": 3750.265625
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p09-dark-390.png",
+      "sha256": "e0a491ee50d6636d647f160f1cf5860f2bd99a05f20b850d91f0e21605550312",
+      "bytes": 236622
+    },
+    {
+      "page": 10,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:19.129Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2429.4375,
+        "width": 374,
+        "height": 1963.828125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p10-dark-390.png",
+      "sha256": "8b5eb506bb08d55f4de26ee6bc410c643be99a885d0f0d8d42d149b339a219ba",
+      "bytes": 112822
+    },
+    {
+      "page": 11,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:19.443Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1530.265625,
+        "width": 374,
+        "height": 2034.3125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p11-dark-390.png",
+      "sha256": "651d7ccb0d131861c4c9cf8a7415b43ad2314863e408a2f20e164129ddc193db",
+      "bytes": 133031
+    },
+    {
+      "page": 12,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:19.718Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1561.578125,
+        "width": 374,
+        "height": 1645.671875
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p12-dark-390.png",
+      "sha256": "502dc6ffedd9c2e24b1dc4f69431a3f777aad13db8092b0f82e79423d86e915e",
+      "bytes": 100223
+    },
+    {
+      "page": 13,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:19.798Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 1363.25,
+        "width": 374,
+        "height": 394.015625
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p13-dark-390.png",
+      "sha256": "7358262eb8aa3bbd1d47a9a97c5f4c4293bb73fb62140cb4b263588a87007e58",
+      "bytes": 29230
+    },
+    {
+      "page": 14,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:20.067Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 727.265625,
+        "width": 374,
+        "height": 2530.25
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p14-dark-390.png",
+      "sha256": "2040e436b3b50a2db6ffc7ee9f35bb0dac360ae39fd522a00f1110669c7c9585",
+      "bytes": 169507
+    },
+    {
+      "page": 15,
+      "theme": "dark",
+      "viewport": {
+        "width": 390,
+        "height": 900
+      },
+      "deviceEmulated": "touch mobile",
+      "capturedAt": "2026-12-03T08:09:20.360Z",
+      "before": {
+        "innerWidth": 390,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 8,
+        "y": 2617.515625,
+        "width": 374,
+        "height": 1631.578125
+      },
+      "after": {
+        "innerWidth": 390,
+        "theme": "dark"
+      },
+      "path": "reference-p15-dark-390.png",
+      "sha256": "e13b6c05683249b388ed8bafdf2f8e4166022027230279f368ca0d1aeece9a82",
+      "bytes": 117494
+    },
+    {
+      "page": 1,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:21.076Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 174.59375,
+        "width": 1248,
+        "height": 1679.265625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p01-dark-1280.png",
+      "sha256": "bea52519a3df6ac884b180c555951af0400a9b033e08ba8222055bc2b9f04c80",
+      "bytes": 176568
+    },
+    {
+      "page": 2,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:21.627Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1734.859375,
+        "width": 1248,
+        "height": 5688.671875
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p02-dark-1280.png",
+      "sha256": "dc80cf8374628ab07f7ce09b1e257191f538a83cde817e9d3fbbc2abca72b071",
+      "bytes": 705161
+    },
+    {
+      "page": 3,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:21.953Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 3350.53125,
+        "width": 1248,
+        "height": 1475.6875
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p03-dark-1280.png",
+      "sha256": "4a6fc17c841535ecb8b51f006110af84baa71db0cd480bef907cee2f66c1260e",
+      "bytes": 161019
+    },
+    {
+      "page": 4,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:22.372Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1244.21875,
+        "width": 1248,
+        "height": 3481.890625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p04-dark-1280.png",
+      "sha256": "cadc84d9514d94d8c6463bbbc3a93711b0f0863b7b603e48b7093eb70ac2c8c3",
+      "bytes": 413738
+    },
+    {
+      "page": 5,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:22.750Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 2247.109375,
+        "width": 1248,
+        "height": 2129.40625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p05-dark-1280.png",
+      "sha256": "74a172898f9de673d2acc58e7ef98976cef0f1839ec85ea5bfec763027a8d5c6",
+      "bytes": 237224
+    },
+    {
+      "page": 6,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:23.144Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1570.515625,
+        "width": 1248,
+        "height": 1408.78125
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p06-dark-1280.png",
+      "sha256": "8ffd3bedf5216c557496e7472b85ff5e9f7b81325880b40549cdba64a3fadb3f",
+      "bytes": 130970
+    },
+    {
+      "page": 7,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:23.478Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1210.296875,
+        "width": 1248,
+        "height": 2469.859375
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p07-dark-1280.png",
+      "sha256": "4abe6d7c375c89f5aaa88c41fbb8591237a2c9853165cb29ceab6c36182e931a",
+      "bytes": 206528
+    },
+    {
+      "page": 8,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:23.798Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1741.15625,
+        "width": 1248,
+        "height": 1794.390625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p08-dark-1280.png",
+      "sha256": "f348cc3edb0a70e7cb5abe3a2634bb6233ddf44a35accf9db0a3b451635be17e",
+      "bytes": 137091
+    },
+    {
+      "page": 9,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:24.113Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1403.546875,
+        "width": 1248,
+        "height": 2537.59375
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p09-dark-1280.png",
+      "sha256": "75ea68fe2b51b70ec50216d3966d4f6fd256c05065a4ecff4728568451749b62",
+      "bytes": 240081
+    },
+    {
+      "page": 10,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:24.453Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1775.140625,
+        "width": 1248,
+        "height": 1518.53125
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p10-dark-1280.png",
+      "sha256": "a1ee517d97e9eb2e1c3c4c7b41e98d88103095f42f1c874ba9fdca35785b2a63",
+      "bytes": 115901
+    },
+    {
+      "page": 11,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:24.742Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1265.671875,
+        "width": 1248,
+        "height": 1531.265625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p11-dark-1280.png",
+      "sha256": "23b2d09e9e57aeec87227a19627efb0ef56eb4cd71a9b82af0c6ae187a9f8571",
+      "bytes": 133687
+    },
+    {
+      "page": 12,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:24.856Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1271.9375,
+        "width": 1248,
+        "height": 833.328125
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p12-dark-1280.png",
+      "sha256": "6f09c651d0cddb5e7fb6e49bca14a3e654d4723abd9053f2606afc25a2dc6d7a",
+      "bytes": 88609
+    },
+    {
+      "page": 13,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:24.961Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 922.265625,
+        "width": 1248,
+        "height": 385.90625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p13-dark-1280.png",
+      "sha256": "f4b37dc8c8266bbbe154138368d3a7a27256769d7df951be705db9672946f002",
+      "bytes": 35368
+    },
+    {
+      "page": 14,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:25.261Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 699.171875,
+        "width": 1248,
+        "height": 1697.015625
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p14-dark-1280.png",
+      "sha256": "6a7c7adbdb3b7d1024080f2e99610afed6215a5d6d91b6fb31d6b37e640097a4",
+      "bytes": 169470
+    },
+    {
+      "page": 15,
+      "theme": "dark",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "deviceEmulated": "desktop",
+      "capturedAt": "2026-12-03T08:09:25.536Z",
+      "before": {
+        "innerWidth": 1280,
+        "theme": "dark",
+        "preset": "peter",
+        "themeChoice": "system"
+      },
+      "actualBox": {
+        "x": 16,
+        "y": 1753.1875,
+        "width": 1248,
+        "height": 1284.96875
+      },
+      "after": {
+        "innerWidth": 1280,
+        "theme": "dark"
+      },
+      "path": "reference-p15-dark-1280.png",
+      "sha256": "d07761f4b784609ad096deeec944a95451bd45f0350a249ffd309c34d30584e4",
+      "bytes": 119987
+    }
+  ],
+  "pageErrors": [],
+  "limitationAddedAt": "2026-12-03T08:36:29.733336+00:00",
+  "captureLimit": "Original locator full-height reference images verify viewport width/theme, canonical preset and source identity. hasTouch/isMobile are configured context facts ONLY: post-capture hover/touch media was not measured. Independent author/Sentinel observed Chromium141 full-capture hover reset; these originals do NOT prove touch/no-hover behavior. Retained as canonical visual references with this explicit limit; focused fixed-viewport originals will provide media-validated chunks when needed."
+}

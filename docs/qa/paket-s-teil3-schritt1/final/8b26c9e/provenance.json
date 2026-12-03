@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d",
+  "sourceHeadSHA256": "588bdd0d45a2674cda1eb08b215e5fae71ffcf901fe546695e6fe33a40f3ceb9",
+  "allFourStylesSHA256": "56e9bd12579187cb857a31914aaa14ef9431cc1736bcebb187863130dbc576ff",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "unchangedAdventCSSSHA256": "73e09f334ddb4bb1bef09d0090b0db1e7dde36e54dbe5ffc624b63b4f666e899",
+  "guard": "exact entire head + all4styles + canonical link/bytes; no excluded CSS region; original bank/art/privacy counterchecks retained"
+}
