@@ -350,7 +350,13 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   // Export: lesbare Seite und JSON
   P.einstellungen('familie');
   P.klick(`[data-kexport="${kind}"]`); await P.wartenAuf('#kExHtml');
-  P.klick('#kExHtml'); P.klick('#kExJson');
+  for(const [selector,count] of [['#kExHtml',0],['#kExJson',1]]){
+    P.klick(selector);await P.wartenAuf('[data-parent-exit-continue]');
+    assert.equal(P.geteilt.length,count,'no supported Share before Continue');
+    P.klick('[data-parent-exit-cancel]');assert.equal(P.geteilt.length,count,'Cancel shares no file');
+    P.klick(selector);await P.wartenAuf('[data-parent-exit-continue]');P.klick('[data-parent-exit-continue]');
+    await P.warten(()=>P.geteilt.length===count+1,'confirmed file');
+  }
   await P.warten(() => P.geteilt.length === 2, 'zwei Dateien');
   const [seite, datei] = P.geteilt;
   assert.match(seite.name, /^big-quest-kathie-\d{4}-\d\d-\d\d\.html$/); assert.match(datei.name, /\.json$/);
@@ -380,9 +386,11 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   assert.deepEqual([...K.S.ablage.keys()].filter((k) => k.includes(kind)), [], 'auf Kathies iPad nichts mehr von ihr');
   assert.ok(K.idb.geloescht.includes('bqf_audio__' + kind), 'Leseaufnahmen geloescht: ' + K.idb.geloescht.join(','));
 
-  // Ueber die App: Export und Loeschen in Alltagssprache, Anleitung zum endgueltigen Entfernen bei GitHub verlinkt
-  P.einstellungen('ueber');
-  const ueber = P.S.lauf(() => P.S.$('#aboutBody').querySelector('details[data-about="loeschen"]'));
+  // Backup & data: the unchanged export/delete explanation remains available even after the last child is deleted.
+  P.einstellungen('sicherung');
+  assert.equal(P.S.lauf(()=>P.S.holen('canBackup')()),false,'no child backup/restore privilege without a child');
+  assert.equal(P.da('[data-backup]'),false);assert.equal(P.da('#pRestoreFile'),false);
+  const ueber = P.S.lauf(() => P.S.$('#aboutBody').querySelector('#pDataExport'));
   assert.ok(ueber, 'Abschnitt "Daten exportieren und loeschen"');
   assert.match(P.S.lauf(() => ueber.innerHTML), /href="https:\/\/github\.com\/pahlborn\/bis-school-app_src\/blob\/main\/docs\/endgueltig-loeschen\.md"/);
   assert.ok(fs.existsSync(path.join(WURZEL, 'docs', 'endgueltig-loeschen.md')), 'die verlinkte Anleitung gibt es');
@@ -474,7 +482,7 @@ test('Kathies App (Live-Bau): nichts davon - kein Export/Loeschen, kein Abschnit
 });
 
 async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) {
-  const childLabel = P.S.lauf(() => P.S.holen('kidChipLabel')(P.S.holen('viewedKid')()));
+  const childUser=P.S.lauf(()=>P.S.holen('viewedKid')()),childLabel=P.S.lauf(()=>P.S.holen('fullName')())||childUser;
   const accountUser = P.liste().find(k => k.id === P.kennung).user;
   const childId = P.S.lauf(() => P.S.holen('schoolKid')());
   const expectedEvents = P.S.ablage.get('bqf_' + childId + '__events');
@@ -501,13 +509,13 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
     assert.equal(await page.locator('[data-psec="school"]').count(), 0, 'counterproof: no school section before account login');
     assert.equal(await page.locator('.pbackup-note').count(), 0, 'counterproof: no backup tip before account login');
     await elternMenueAktion(page,'#parentClose');
-    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.164\b/);
+    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.165\b/);
     await page.locator('#roleAdult').click();
     await page.locator('#loginUser').fill(accountUser);
     await page.locator('#loginPw').fill(P.pw);
     await page.locator('#loginGo').click();
     await page.waitForSelector('#pMenu');
-    await page.waitForFunction(label => document.querySelector('#pKid')?.textContent.includes(label), childLabel);
+    await page.waitForFunction(({user,label})=>{const e=document.querySelector('.phdr [data-selected-child]');return e?.dataset.selectedChild===user&&e.textContent.trim()===label;},{user:childUser,label:childLabel});
     assert.equal(await page.locator('.pnokid').count(), 0, 'normal account login provides the child');
     assert.equal(await page.evaluate(([id, events]) => localStorage.getItem('bqf_' + id + '__events') === events, [childId, expectedEvents]), true, 'same complete child event history after normal login');
     await elternSeite(page, 'home');

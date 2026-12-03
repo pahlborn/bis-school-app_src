@@ -162,7 +162,9 @@ test('child view has no grown-ups tab; "Grown-ups" opens the grown-ups login ope
   assert.match(await page.textContent('#setPwMsg'), /mindestens 12/);
   await passwortSetzen(page, 'langes-passwort');
   await page.waitForSelector('#pMenu');
-  assert.match(await page.textContent('.phdr'), /Elternbereich · papa/);
+  assert.equal((await page.locator('.phdr [data-selected-child]').textContent()).trim(),'mia');
+  assert.equal(await page.locator('.phdr [data-selected-child]').getAttribute('data-selected-child'),'mia');
+  assert.deepEqual(await lies(page,'adultSession'),{user:'papa',id:ID('papa')},'the actual authenticated parent remains papa; the visible title names the selected child');
   assert.equal(await page.locator('#aboutBody > p.small').count(), 0, 'no processing notes under the header');
   assert.ok(await page.locator('.psubject').count());
   assert.equal(await sichtbar(page, '#aboutBack'), false, 'no back arrow in the grown-ups area');
@@ -302,7 +304,9 @@ test('admin: try the test child and come back without a new login; log out retur
   assert.ok(await page.locator('#testBack').isVisible(), 'return to the grown-ups area still there');
   await page.locator('#testBack').click();
   await page.waitForSelector('#pMenu');
-  assert.match(await page.textContent('.phdr'), /chef/);
+  assert.equal((await page.locator('.phdr [data-selected-child]').textContent()).trim(),'probe');
+  assert.equal(await page.locator('.phdr [data-selected-child]').getAttribute('data-selected-child'),'probe');
+  assert.deepEqual(await lies(page,'adultSession'),{user:'chef',id:ID('chef')},'returning from the test child retains the actual admin authentication');
   assert.match(await page.textContent('.phdr-test'), /Testdaten/, 'clearly marked: test data');
   await page.locator('#pRealData').click();
   assert.equal(await page.locator('#pRealData').count(), 0, 'back to real data: the device has the real child again');

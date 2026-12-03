@@ -17,16 +17,16 @@ import { TEST_PW } from './hilfen.mjs';
 const questions = JSON.parse(await fs.readFile(new URL('./fixtures/advent-questions.json', import.meta.url)));
 const provenance = JSON.parse(await fs.readFile(new URL('../docs/lizenzen/advent-grafiken.json', import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-// STEP1 shared styling plus STEP2 retirement of the replaced parent-header CSS. Pin the complete new
+// STEP1 shared styling plus STEP2 retired parent-header CSS and the replaced About Info margin. Pin the complete new
 // baseline rather than excluding a CSS region; the actual Advent CSS remains byte-identical.
 const CANONICAL_LINK='<link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>';
 const canonicalCSS=await fs.readFile(new URL('../styleguide/bausteine.css',import.meta.url),'utf8');
 function protectNonAdventStyles(source, canonical=canonicalCSS){
   const head=source.slice(0,source.indexOf('</head>'));
   const styles=[...head.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)].map(m=>m[0]);
-  assert.equal(sha(head),'75e92a05b7bd4e9b4c100f025958ad522d88a07cb92bce485a8a4727171f1b86','entire source head pinned: no additional style or stylesheet can bypass the guard');
+  assert.equal(sha(head),'e2cd420cd41d9a9b9aa7cf63d5d97aa89cfa974cbe5650980c8d5e14196e6e00','entire source head pinned: no additional style or stylesheet can bypass the guard');
   assert.equal(styles.length,4,'all four complete source style blocks, including the font marker');
-  assert.equal(sha(styles.join('\n')),'0846ee47444a5fb2c4579c01e992fc41e7516de356874a5ee8fe18aa6cd3eb0a','exact complete STEP2 inline styles, no excluded region');
+  assert.equal(sha(styles.join('\n')),'c24d589d335a2077a45207a007134b7888db5d95e4a76c076d1ab41c15a3cfda','exact complete STEP2 inline styles, no excluded region');
   assert.equal(source.split(CANONICAL_LINK).length,2,'one exact canonical stylesheet link');
   assert.ok(head.indexOf(CANONICAL_LINK)>head.lastIndexOf('</style>'),'canonical components follow app placement constraints');
   assert.equal(sha(canonical),'2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d','exact canonical stylesheet bytes');

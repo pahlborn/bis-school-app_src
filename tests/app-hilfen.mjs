@@ -116,7 +116,7 @@ export async function elternAnsichtOeffnen(page, ziel) {
   await elternMenueAktion(page,ziel==='settings'?'#pSettings':'#pHelp');await page.waitForSelector(ziel==='settings'?'#pSetBack':'#pHelpBack');
 }
 /** Use the real header/menu before activating an action moved into that menu. */
-export async function elternMenueAktion(page,selector,{touch=false}={}){const control=page.locator(selector).first(),activate=e=>touch?e.tap():e.click();if(!await control.isVisible()&&await page.locator('#pMenu').count())await activate(page.locator('#pMenu'));await activate(control);}
+export async function elternMenueAktion(page,selector,{touch=false}={}){const control=page.locator(selector).first(),activate=e=>touch?e.tap():e.click();await control.waitFor({state:'attached'});if(!await control.isVisible()&&await page.locator('#pMenu').count())await activate(page.locator('#pMenu'));await activate(control);}
 /** Select an authorized child through the actual current popup; archived sources keep their native select. */
 export async function elternKindWaehlen(page,option){if(await page.locator('#pKidTrigger').count()){await page.locator('#pKidTrigger').click();const value=typeof option==='string'?option:option.value;if(value)await page.locator('[data-parent-child="'+value+'"]').click();else await page.locator('#pKidPopup').getByRole('button',{name:option.label,exact:true}).click();}else await page.locator('#pKidSel').selectOption(option);}
 /** Open existing native disclosures with actual keyboard-operable summary clicks. */
