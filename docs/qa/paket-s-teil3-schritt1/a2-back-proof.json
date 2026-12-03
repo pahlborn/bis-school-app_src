@@ -1,0 +1,102 @@
+{
+  "commit": "745515f4d389aec8e5aadd2970c0f26508cc7dbf",
+  "indexSHA256": "63546aba3dde34bff021d990e025d1e6aae1a1a837470399be59d14a92957441",
+  "rows": [
+    {
+      "requestedWidth": 390,
+      "requestedMode": "light",
+      "selector": "#pBack",
+      "actual": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "expected": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "targetWidth": 135,
+      "targetHeight": 44,
+      "viewportWidth": 390,
+      "viewportHeight": 900,
+      "theme": "light",
+      "classes": "bq-button btn small bq-back bq-button--secondary",
+      "headerSecondary": 0
+    },
+    {
+      "requestedWidth": 390,
+      "requestedMode": "dark",
+      "selector": "#pBack",
+      "actual": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "expected": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "targetWidth": 135,
+      "targetHeight": 44,
+      "viewportWidth": 390,
+      "viewportHeight": 900,
+      "theme": "dark",
+      "classes": "bq-button btn small bq-back bq-button--secondary",
+      "headerSecondary": 0
+    },
+    {
+      "requestedWidth": 1280,
+      "requestedMode": "light",
+      "selector": "#pBack",
+      "actual": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "expected": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "targetWidth": 135,
+      "targetHeight": 44,
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "theme": "light",
+      "classes": "bq-button btn small bq-back bq-button--secondary",
+      "headerSecondary": 0
+    },
+    {
+      "requestedWidth": 1280,
+      "requestedMode": "dark",
+      "selector": "#pBack",
+      "actual": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "expected": {
+        "fontFamily": "Nunito, sans-serif",
+        "fontSize": "16px",
+        "fontWeight": "700",
+        "lineHeight": "23.2px"
+      },
+      "targetWidth": 135,
+      "targetHeight": 44,
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "theme": "dark",
+      "classes": "bq-button btn small bq-back bq-button--secondary",
+      "headerSecondary": 0
+    }
+  ]
+}

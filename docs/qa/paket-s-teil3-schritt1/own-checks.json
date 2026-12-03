@@ -1,0 +1,142 @@
+{
+  "fullLocalSuiteRun": false,
+  "completeRequiredCI": "Atlas-owned; pending exact-commit result",
+  "logs": [
+    {
+      "log": "consolidated-complete-final.tap",
+      "sha256": "7b3dc9ad98599b26120bb64617387accff8098f599932d6cebd4f271748c5628",
+      "counts": {
+        "tests": "4",
+        "pass": "2",
+        "fail": "2"
+      },
+      "scope": "preserved historical observer failures; corrected individual cases follow",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "consolidated-role-exact-final.tap",
+      "sha256": "9ab8ca427d6008981a3fac1f0bd99b877fba4759e76966569bf483d5308ba799",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "consolidated-copy-exact-final.tap",
+      "sha256": "2f17fc2de14062c6f181d40359b33cb6c79c682b4154ecaa3b8ba80f7966f54d",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "consolidated-cards-final.tap",
+      "sha256": "bfe4602081076d6f0546d2ff38242add1dbb1fbc9690a6278d04f9ffd91b1e86",
+      "counts": {
+        "tests": "2",
+        "pass": "2",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "consolidated-legacy-final.tap",
+      "sha256": "666cf0e8e53f1d6a902f3dd295e2599117b0843c12a80ac8503e4fa78a42e202",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "consolidated-reading-exact-final.tap",
+      "sha256": "2c4dd935e08f9f87df1b373aa991c2abfda65b49a7ae1fe64df076567c3d86d8",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "consolidated-pins-exact-final.tap",
+      "sha256": "34031cc048d90bbb80cac700205ba9415b40c5a3a26ce13e6c5443ca048353f1",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "worksheet-spacing-final.tap",
+      "sha256": "98b2e78740a5f6a2c214e2f873bd130c74346f7d0b38c38b2ee56b63c8946407",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "preserved pre-A2 execution; do not infer a new run on current source"
+    },
+    {
+      "log": "a2-roles.tap",
+      "sha256": "64543be3cc69538de3caa03b3bc7ee8b65d7dc8b31a4acfd625f08a34d98b165",
+      "counts": {
+        "tests": "1",
+        "pass": "0",
+        "fail": "1"
+      },
+      "scope": "preserved initial missing-label failure",
+      "sourceScope": "intermediate A2 working tree"
+    },
+    {
+      "log": "a2-roles-scoped-final.tap",
+      "sha256": "47cbc84579d3d0b5c2d9ea79fa20082df12a5ee64b527049f72a34dd462a2762",
+      "counts": {
+        "tests": "1",
+        "pass": "1",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "745515f4d389aec8e5aadd2970c0f26508cc7dbf"
+    },
+    {
+      "log": "a2-reading-scoped-final.tap",
+      "sha256": "31b18ab03e5e9b653b0977f1738014488140e461fb1f16e81273d2298d71dc42",
+      "counts": {
+        "tests": "2",
+        "pass": "2",
+        "fail": "0"
+      },
+      "scope": "latest targeted PASS",
+      "sourceScope": "745515f4d389aec8e5aadd2970c0f26508cc7dbf"
+    }
+  ],
+  "previousSourceCommit": "cec792c8b62ece86410ed5cd1f52cfd86830af27",
+  "sourceCommit": "745515f4d389aec8e5aadd2970c0f26508cc7dbf",
+  "frozenCaptures": {
+    "sourceCommit": "745515f4d389aec8e5aadd2970c0f26508cc7dbf",
+    "contexts": 112,
+    "originals": 290,
+    "allChecks": "PASS"
+  },
+  "a2BackProof": {
+    "sourceCommit": "745515f4d389aec8e5aadd2970c0f26508cc7dbf",
+    "sha256": "01419dec7156714d7674a0bb9ef61d463c8abed156ce4812e2f1433dc6b32532",
+    "actualViewportModes": 4,
+    "canonicalMatch": "PASS",
+    "metadataCorrection": "Initial auxiliary proof reused width for target and viewport; retained in control as metadata-v1, then remeasured with distinct browser-observed viewport/target fields. Main290capture metadata was unaffected."
+  }
+}
