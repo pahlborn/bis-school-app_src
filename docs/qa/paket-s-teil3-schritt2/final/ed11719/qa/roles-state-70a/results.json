@@ -1,0 +1,80 @@
+{
+  "commit": "70a8cfdc0d554178097cffc87d856c5c6051f320",
+  "harnessSHA256": "b37d738bd92d276a4ed6683e65d7bf7ea7f35ba8fe3ebf7488fa0567bc6b03da",
+  "startedAt": "2026-12-03T14:49:22.166Z",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "390 actual teacher grant menu/keyboard/rights in both themes and languages",
+      "status": "passed",
+      "data": [
+        {
+          "theme": "light",
+          "lang": "de",
+          "words": "Evaluations & AufgabensteuerungSpracheDeutschEnglishÜber Big QuestAbmelden"
+        },
+        {
+          "theme": "light",
+          "lang": "en",
+          "words": "Evaluations & Practice SettingsLanguageDeutschEnglishAbout Big QuestLog out"
+        },
+        {
+          "theme": "dark",
+          "lang": "de",
+          "words": "Evaluations & AufgabensteuerungSpracheDeutschEnglishÜber Big QuestAbmelden"
+        },
+        {
+          "theme": "dark",
+          "lang": "en",
+          "words": "Evaluations & Practice SettingsLanguageDeutschEnglishAbout Big QuestLog out"
+        }
+      ]
+    },
+    {
+      "name": "390 teacher allowed practice/evaluations and Back remain read-only",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 0\n\n    at file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/roles-state-70a.mjs:9:150\n    at async check (file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/roles-state-70a.mjs:3:381)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/roles-state-70a.mjs:9:2"
+    },
+    {
+      "name": "1280 actual teacher grant menu/keyboard/rights in both themes and languages",
+      "status": "passed",
+      "data": [
+        {
+          "theme": "light",
+          "lang": "de",
+          "words": "Evaluations & AufgabensteuerungSpracheDeutschEnglishÜber Big QuestAbmelden"
+        },
+        {
+          "theme": "light",
+          "lang": "en",
+          "words": "Evaluations & Practice SettingsLanguageDeutschEnglishAbout Big QuestLog out"
+        },
+        {
+          "theme": "dark",
+          "lang": "de",
+          "words": "Evaluations & AufgabensteuerungSpracheDeutschEnglishÜber Big QuestAbmelden"
+        },
+        {
+          "theme": "dark",
+          "lang": "en",
+          "words": "Evaluations & Practice SettingsLanguageDeutschEnglishAbout Big QuestLog out"
+        }
+      ]
+    },
+    {
+      "name": "1280 teacher allowed practice/evaluations and Back remain read-only",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 0\n\n    at file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/roles-state-70a.mjs:9:150\n    at async check (file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/roles-state-70a.mjs:3:381)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/roles-state-70a.mjs:9:2"
+    },
+    {
+      "name": "390 actual confirmed evaluation removes hint and Manual persists in DE/EN",
+      "status": "passed"
+    },
+    {
+      "name": "1280 actual confirmed evaluation removes hint and Manual persists in DE/EN",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T14:49:46.028Z"
+}

@@ -1,0 +1,118 @@
+{
+  "checkedAt": "2026-12-03T15:49:03.832427+00:00",
+  "sourceCommit": "cf0ec00688739fc41512c2abd9861421db91b5e1",
+  "sourceIndexSHA256": "67026681794dd8fadc8b46536427fecef764d7fa0d326808eb7e6c82499f7688",
+  "trackedStatus": "",
+  "changedPathsVs70a": [
+    "index.html",
+    "tests/advent.test.mjs",
+    "tests/anmeldung.test.mjs",
+    "tests/app-hilfen.mjs",
+    "tests/app-sandbox.mjs",
+    "tests/familienfassung.test.mjs",
+    "tests/konto-anmeldung.test.mjs",
+    "tests/paket-s-teil3-schritt2-belege.mjs",
+    "tests/paket-s-teil3-schritt2-hilfen.mjs",
+    "tests/paket-s-teil3-schritt2.test.mjs"
+  ],
+  "protectedModuleIOSArtDiffVs70a": [],
+  "functionBlocks": [
+    {
+      "name": "canBackup",
+      "unchanged": true,
+      "oldSHA256": "958c99eb2e397ab5029b2f61cd91bc3bfce4ade77ab9d3f47bacd7282bf6022f",
+      "newSHA256": "958c99eb2e397ab5029b2f61cd91bc3bfce4ade77ab9d3f47bacd7282bf6022f"
+    },
+    {
+      "name": "makeBackup",
+      "unchanged": true,
+      "oldSHA256": "db638c7dc8f9c816383e12b94ccf4f4cb2a4dbdd1fc34f9be9c152f5d3cb258e",
+      "newSHA256": "db638c7dc8f9c816383e12b94ccf4f4cb2a4dbdd1fc34f9be9c152f5d3cb258e"
+    },
+    {
+      "name": "kontoLoeschenInfoHTML",
+      "unchanged": true,
+      "oldSHA256": "8fcc910ac88fe239dfcead1479db559362ad772f535297ab4f53b07e326074c3",
+      "newSHA256": "8fcc910ac88fe239dfcead1479db559362ad772f535297ab4f53b07e326074c3"
+    },
+    {
+      "name": "kontoExport",
+      "unchanged": true,
+      "oldSHA256": "dfc7dbe4fec998655b2993765ffdbf65a7c66e5f1d56b38b0b3cb6694683aafd",
+      "newSHA256": "dfc7dbe4fec998655b2993765ffdbf65a7c66e5f1d56b38b0b3cb6694683aafd"
+    },
+    {
+      "name": "kontoCodeTeilen",
+      "unchanged": true,
+      "oldSHA256": "9112c0a2c0aa178e885395264e12ade8bc9e02c7d280a1d6dc56ce9db69a89fb",
+      "newSHA256": "9112c0a2c0aa178e885395264e12ade8bc9e02c7d280a1d6dc56ce9db69a89fb"
+    },
+    {
+      "name": "kontoDateiSichern",
+      "unchanged": true,
+      "oldSHA256": "b67abef2661231e3c20eff8131a5302f39a4b4c8b0ec2fe1c0650abc830249af",
+      "newSHA256": "b67abef2661231e3c20eff8131a5302f39a4b4c8b0ec2fe1c0650abc830249af"
+    },
+    {
+      "name": "calendarText",
+      "unchanged": true,
+      "oldSHA256": "5230ee0531a4ac96a71e8a80852694fd72a2cb4a0366df3abb872222c12e86a4",
+      "newSHA256": "5230ee0531a4ac96a71e8a80852694fd72a2cb4a0366df3abb872222c12e86a4"
+    },
+    {
+      "name": "readRestoreFile",
+      "unchanged": true,
+      "oldSHA256": "ac1c5ee336039b031c74fb353657ffc1237a11a22f6ddbe362d4286741e4e981",
+      "newSHA256": "ac1c5ee336039b031c74fb353657ffc1237a11a22f6ddbe362d4286741e4e981"
+    },
+    {
+      "name": "restoreContext",
+      "unchanged": true,
+      "oldSHA256": "c07161b9e330f7715d7df3921fe983e6cb4469a1536c1dd346634b368cccde65",
+      "newSHA256": "c07161b9e330f7715d7df3921fe983e6cb4469a1536c1dd346634b368cccde65"
+    },
+    {
+      "name": "restoreWithAudio",
+      "unchanged": true,
+      "oldSHA256": "3ae0d5d0927e3de0e00181172887819bb705ea80d17e2819b53335ceaa79490d",
+      "newSHA256": "3ae0d5d0927e3de0e00181172887819bb705ea80d17e2819b53335ceaa79490d"
+    },
+    {
+      "name": "applyRestore",
+      "unchanged": true,
+      "oldSHA256": "2be1bfac1c4e78506043d10ca92ccddad6d1c1f24d51ce53bafb14eb43a834e1",
+      "newSHA256": "2be1bfac1c4e78506043d10ca92ccddad6d1c1f24d51ce53bafb14eb43a834e1"
+    },
+    {
+      "name": "undoRestore",
+      "unchanged": true,
+      "oldSHA256": "7397a7857c5fde33f7d6a30284ab0926ef00f3961213e23cc7887baeebd1c95f",
+      "newSHA256": "7397a7857c5fde33f7d6a30284ab0926ef00f3961213e23cc7887baeebd1c95f"
+    },
+    {
+      "name": "sharePdf",
+      "unchanged": true,
+      "oldSHA256": "92585f50d5e3ef1831c1b247519263d76e113b343226b6c450987215cfe5e0e2",
+      "newSHA256": "92585f50d5e3ef1831c1b247519263d76e113b343226b6c450987215cfe5e0e2"
+    },
+    {
+      "name": "closeParentExit",
+      "unchanged": true,
+      "oldSHA256": "a01614c4d6853f5a5a20267dd49208e4924b7007bd0d2d5a944832f953bf00fc",
+      "newSHA256": "a01614c4d6853f5a5a20267dd49208e4924b7007bd0d2d5a944832f953bf00fc"
+    },
+    {
+      "name": "askParentExit",
+      "unchanged": true,
+      "oldSHA256": "6f9142caa0080b185036b95a1860670144f501ece7bb6311cb56f686bc307b77",
+      "newSHA256": "6f9142caa0080b185036b95a1860670144f501ece7bb6311cb56f686bc307b77"
+    },
+    {
+      "name": "performParentExit",
+      "unchanged": true,
+      "oldSHA256": "551ac39808e1003421ce05d8c9b3f4a2313d732f51276caddefb091db01517be",
+      "newSHA256": "551ac39808e1003421ce05d8c9b3f4a2313d732f51276caddefb091db01517be"
+    }
+  ],
+  "carryforward": "70a browser results remain 70a. Only unchanged scopes supported by this exact source delta may be carried forward. The four original repairs are independently retested in cf0 files; zero-child root context is a new failed requirement."
+}

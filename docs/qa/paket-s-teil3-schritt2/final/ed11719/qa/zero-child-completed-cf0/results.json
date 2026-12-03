@@ -1,0 +1,229 @@
+{
+  "commit": "cf0ec00688739fc41512c2abd9861421db91b5e1",
+  "startedAt": "2026-12-03T15:43:07.584Z",
+  "synthetic": true,
+  "trace": [
+    {
+      "name": "after completed deletion and actual Family route",
+      "at": "2026-12-03T15:43:16.881Z",
+      "hash": "#eltern/einstellungen/familie",
+      "scrollY": 0,
+      "theme": "light",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 0,
+      "familyLinks": 0,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen👪 Familiegilt für alle Kinder und Geräte · nur mit Konto👪 Familie✓ Synthetic Child ist angemeldet und gehört zur Familie.✓ Synthetic Child ist gelöscht.Kinder ›Noch kein Kind angelegt.➕ Kind anlegen➕ Zweiten Elternteil einladenMein Konto löschen🗑️ Mein Konto löschen"
+    },
+    {
+      "name": "opened real info",
+      "at": "2026-12-03T15:43:16.998Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "light",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "after theme light",
+      "at": "2026-12-03T15:43:17.006Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "light",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "before screenshot light",
+      "at": "2026-12-03T15:43:17.050Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "light",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "after screenshot light",
+      "at": "2026-12-03T15:43:17.087Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "light",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "after theme dark",
+      "at": "2026-12-03T15:43:17.097Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "dark",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "before screenshot dark",
+      "at": "2026-12-03T15:43:17.134Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "dark",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "after screenshot dark",
+      "at": "2026-12-03T15:43:17.164Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "dark",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "before actual Family click",
+      "at": "2026-12-03T15:43:17.166Z",
+      "hash": "#eltern/einstellungen/sicherung/daten",
+      "scrollY": 0,
+      "theme": "dark",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 1,
+      "open": true,
+      "familyLinks": 1,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen💾 Sicherung & Daten💾 Sicherung & DatenDaten exportieren und löschenEltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin.Familie › Daten exportieren und löschen"
+    },
+    {
+      "name": "real Family destination",
+      "at": "2026-12-03T15:43:17.212Z",
+      "hash": "#eltern/einstellungen/familie",
+      "scrollY": 0,
+      "theme": "dark",
+      "children": 0,
+      "canBackup": false,
+      "role": "parent",
+      "loading": {
+        "state": {
+          "state": "ready",
+          "loaded": 1,
+          "total": 1
+        }
+      },
+      "view": "settings",
+      "infoCount": 0,
+      "familyLinks": 0,
+      "bodyText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ‹ Einstellungen👪 Familiegilt für alle Kinder und Geräte · nur mit Konto👪 Familie✓ Synthetic Child ist angemeldet und gehört zur Familie.✓ Synthetic Child ist gelöscht.Kinder ›Noch kein Kind angelegt.➕ Kind anlegen➕ Zweiten Elternteil einladenMein Konto löschen🗑️ Mein Konto löschen"
+    }
+  ],
+  "errors": [],
+  "pageErrors": [],
+  "status": "passed",
+  "finishedAt": "2026-12-03T15:43:17.252Z"
+}

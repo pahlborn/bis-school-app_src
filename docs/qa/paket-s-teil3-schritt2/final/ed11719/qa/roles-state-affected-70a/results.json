@@ -1,0 +1,18 @@
+{
+  "commit": "70a8cfdc0d554178097cffc87d856c5c6051f320",
+  "harnessSHA256": "b714e01ab70ca919c32a7b82e7284fb61f48d2f48d3875d56cba4bf921f903dd",
+  "startedAt": "2026-12-03T14:53:07.708Z",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "390 teacher allowed practice/evaluations and Back remain read-only",
+      "status": "passed"
+    },
+    {
+      "name": "1280 teacher allowed practice/evaluations and Back remain read-only",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T14:53:12.955Z"
+}

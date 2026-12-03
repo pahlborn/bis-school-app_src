@@ -1,0 +1,1216 @@
+{
+  "commit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "indexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+  "harnessSHA256": "2e11664588f5a4a73fd3575d88ecf92c4f64b29698d8a5c88190840e2c7d7534",
+  "startedAt": "2026-12-03T16:07:37.571Z",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "390 light de initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark de initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 light en initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark en initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 light de with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark de with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "390 light en with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark en with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "390 existing-child heading loss counterfault rejected",
+      "status": "passed"
+    },
+    {
+      "name": "390 light de completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark de completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 light en completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark en completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "390 zero-child stale-heading counterfault rejected",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light de initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark de initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light en initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark en initial-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light de with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark de with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light en with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark en with-child counterpart",
+      "status": "passed"
+    },
+    {
+      "name": "1280 existing-child heading loss counterfault rejected",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light de completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark de completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light en completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark en completed-zero-child root",
+      "status": "passed"
+    },
+    {
+      "name": "1280 zero-child stale-heading counterfault rejected",
+      "status": "passed"
+    }
+  ],
+  "rows": [
+    {
+      "width": 390,
+      "mode": "light",
+      "lang": "de",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "lang": "de",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "lang": "en",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "lang": "en",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "lang": "de",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_1T88YRMGT2W8HN1E0H7XZE6EA4",
+      "heading": [
+        "Einstellungen für Synthetic Child"
+      ],
+      "subtitle": [
+        "gilt nur für dieses Kind"
+      ],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Einstellungen für Synthetic Childgilt nur für dieses KindPersönliche EinstellungenProfil und SchuleProfil: Synthetic Child · Geburtstag: – · Emoji: –Schule und Klasse: –ÄndernNach der Jahrgangsstufe richten sich die Aufgaben.ExtrasExtrasWas Ihr Kind neben den Aufgaben bekommt, meist nach einer Runde mit Stern. Explain it to me steht für Sie auf der Übersicht.Pisolala-Geschichten ⓘeinGeschichten dürfen höchstens so spannend sein: 🌙 gemütlich⭐ ein bisschen spannend⚡ abenteuerlichDas Kind wählt selbst, wie spannend eine Geschichte sein soll – bis zu dieser Grenze. Jede Stufe bleibt freundlich: kein Grusel, niemand wird verletzt, alles geht gut aus.JokeseinWord of the DayeinMystery QuestioneinExplain it to meeinKalender-Erinnerung (freiwillig)Freiwillige Kalender-Erinnerung ⓘNur wenn Sie es möchten: Wochentage und Uhrzeit wählen, Kalenderdatei herunterladen und im Kalender öffnen. Big Quest selbst schickt keine Nachrichten.Tage Mo Di Mi Do Fr Sa SoUhrzeitErinnerungstextKalenderdatei herunterladen💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielenLetzte Sicherung: noch nie💾 Jetzt sichernZurückspielenSichert Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen als Datei.Mehr ›🔐 Zugriff & FreigabenEinblick für eine LehrkraftBisher hat niemand Einblick.Freigabe erteilenEine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar.",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "Persönliche EinstellungenProfil und Schule",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 322,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Kalender-Erinnerung (freiwillig)",
+          "width": 322,
+          "height": 74,
+          "center": true
+        },
+        {
+          "text": "💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielen",
+          "width": 322,
+          "height": 97.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Zugriff & FreigabenEinblick für eine Lehrkraft",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "lang": "de",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_1T88YRMGT2W8HN1E0H7XZE6EA4",
+      "heading": [
+        "Einstellungen für Synthetic Child"
+      ],
+      "subtitle": [
+        "gilt nur für dieses Kind"
+      ],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Einstellungen für Synthetic Childgilt nur für dieses KindPersönliche EinstellungenProfil und SchuleProfil: Synthetic Child · Geburtstag: – · Emoji: –Schule und Klasse: –ÄndernNach der Jahrgangsstufe richten sich die Aufgaben.ExtrasExtrasWas Ihr Kind neben den Aufgaben bekommt, meist nach einer Runde mit Stern. Explain it to me steht für Sie auf der Übersicht.Pisolala-Geschichten ⓘeinGeschichten dürfen höchstens so spannend sein: 🌙 gemütlich⭐ ein bisschen spannend⚡ abenteuerlichDas Kind wählt selbst, wie spannend eine Geschichte sein soll – bis zu dieser Grenze. Jede Stufe bleibt freundlich: kein Grusel, niemand wird verletzt, alles geht gut aus.JokeseinWord of the DayeinMystery QuestioneinExplain it to meeinKalender-Erinnerung (freiwillig)Freiwillige Kalender-Erinnerung ⓘNur wenn Sie es möchten: Wochentage und Uhrzeit wählen, Kalenderdatei herunterladen und im Kalender öffnen. Big Quest selbst schickt keine Nachrichten.Tage Mo Di Mi Do Fr Sa SoUhrzeitErinnerungstextKalenderdatei herunterladen💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielenLetzte Sicherung: noch nie💾 Jetzt sichernZurückspielenSichert Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen als Datei.Mehr ›🔐 Zugriff & FreigabenEinblick für eine LehrkraftBisher hat niemand Einblick.Freigabe erteilenEine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar.",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "Persönliche EinstellungenProfil und Schule",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 322,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Kalender-Erinnerung (freiwillig)",
+          "width": 322,
+          "height": 74,
+          "center": true
+        },
+        {
+          "text": "💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielen",
+          "width": 322,
+          "height": 97.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Zugriff & FreigabenEinblick für eine Lehrkraft",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "lang": "en",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_1T88YRMGT2W8HN1E0H7XZE6EA4",
+      "heading": [
+        "Settings for Synthetic Child"
+      ],
+      "subtitle": [
+        "applies only to this child"
+      ],
+      "familyHeading": "Family settings",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Settings for Synthetic Childapplies only to this childPersonal settingsProfile and schoolProfile: Synthetic Child · Birthday: – · Emoji: –School and class: –ChangeThe grade determines the tasks.ExtrasExtrasWhat your child can choose alongside tasks, usually after a round with a star. Explain it to me appears for you on the overview.Pisolala stories ⓘonStories may be at most: 🌙 cozy⭐ a bit exciting⚡ adventurousYour child picks how exciting a story is, up to this limit. Every level stays kind: nothing scary, nobody gets hurt, everything ends well.JokesonWord of the DayonMystery QuestiononExplain it to meonCalendar reminder (optional)Optional calendar reminder ⓘOnly if you want it: pick weekdays and a time, download the calendar file and open it in your calendar. Big Quest itself never sends messages.Days Mon Tue Wed Thu Fri Sat SunTimeReminder textDownload calendar file💾 Backup & data · never backed upBack up and restore the learning recordLast backup: never💾 Back up nowRestoreSaves answers, stars, badges, practice sheets, settings and recordings as a file.More ›🔐 Access & grantsAccess for a teacherNobody has access so far.Grant accessA teacher or the admin sees your child only with your grant, for a limited time, read-only, and you can end it any time.",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "Personal settingsProfile and school",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 322,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Calendar reminder (optional)",
+          "width": 322,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "💾 Backup & data · never backed upBack up and restore the learning record",
+          "width": 322,
+          "height": 97.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Access & grantsAccess for a teacher",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "lang": "en",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_1T88YRMGT2W8HN1E0H7XZE6EA4",
+      "heading": [
+        "Settings for Synthetic Child"
+      ],
+      "subtitle": [
+        "applies only to this child"
+      ],
+      "familyHeading": "Family settings",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Settings for Synthetic Childapplies only to this childPersonal settingsProfile and schoolProfile: Synthetic Child · Birthday: – · Emoji: –School and class: –ChangeThe grade determines the tasks.ExtrasExtrasWhat your child can choose alongside tasks, usually after a round with a star. Explain it to me appears for you on the overview.Pisolala stories ⓘonStories may be at most: 🌙 cozy⭐ a bit exciting⚡ adventurousYour child picks how exciting a story is, up to this limit. Every level stays kind: nothing scary, nobody gets hurt, everything ends well.JokesonWord of the DayonMystery QuestiononExplain it to meonCalendar reminder (optional)Optional calendar reminder ⓘOnly if you want it: pick weekdays and a time, download the calendar file and open it in your calendar. Big Quest itself never sends messages.Days Mon Tue Wed Thu Fri Sat SunTimeReminder textDownload calendar file💾 Backup & data · never backed upBack up and restore the learning recordLast backup: never💾 Back up nowRestoreSaves answers, stars, badges, practice sheets, settings and recordings as a file.More ›🔐 Access & grantsAccess for a teacherNobody has access so far.Grant accessA teacher or the admin sees your child only with your grant, for a limited time, read-only, and you can end it any time.",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "Personal settingsProfile and school",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 322,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Calendar reminder (optional)",
+          "width": 322,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "💾 Backup & data · never backed upBack up and restore the learning record",
+          "width": 322,
+          "height": 97.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Access & grantsAccess for a teacher",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "lang": "de",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "lang": "de",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "light",
+      "lang": "en",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "lang": "en",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 354
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 322,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "light",
+      "lang": "de",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "dark",
+      "lang": "de",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "light",
+      "lang": "en",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "dark",
+      "lang": "en",
+      "hasChild": false,
+      "phase": "initial",
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "light",
+      "lang": "de",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_62Q6DMRX2HQT4RMRVENKD0E34N",
+      "heading": [
+        "Einstellungen für Synthetic Child"
+      ],
+      "subtitle": [
+        "gilt nur für dieses Kind"
+      ],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Einstellungen für Synthetic Childgilt nur für dieses KindPersönliche EinstellungenProfil und SchuleProfil: Synthetic Child · Geburtstag: – · Emoji: –Schule und Klasse: –ÄndernNach der Jahrgangsstufe richten sich die Aufgaben.ExtrasExtrasWas Ihr Kind neben den Aufgaben bekommt, meist nach einer Runde mit Stern. Explain it to me steht für Sie auf der Übersicht.Pisolala-Geschichten ⓘeinGeschichten dürfen höchstens so spannend sein: 🌙 gemütlich⭐ ein bisschen spannend⚡ abenteuerlichDas Kind wählt selbst, wie spannend eine Geschichte sein soll – bis zu dieser Grenze. Jede Stufe bleibt freundlich: kein Grusel, niemand wird verletzt, alles geht gut aus.JokeseinWord of the DayeinMystery QuestioneinExplain it to meeinKalender-Erinnerung (freiwillig)Freiwillige Kalender-Erinnerung ⓘNur wenn Sie es möchten: Wochentage und Uhrzeit wählen, Kalenderdatei herunterladen und im Kalender öffnen. Big Quest selbst schickt keine Nachrichten.Tage Mo Di Mi Do Fr Sa SoUhrzeitErinnerungstextKalenderdatei herunterladen💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielenLetzte Sicherung: noch nie💾 Jetzt sichernZurückspielenSichert Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen als Datei.Mehr ›🔐 Zugriff & FreigabenEinblick für eine LehrkraftBisher hat niemand Einblick.Freigabe erteilenEine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar.",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "Persönliche EinstellungenProfil und Schule",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Kalender-Erinnerung (freiwillig)",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielen",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Zugriff & FreigabenEinblick für eine Lehrkraft",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "dark",
+      "lang": "de",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_62Q6DMRX2HQT4RMRVENKD0E34N",
+      "heading": [
+        "Einstellungen für Synthetic Child"
+      ],
+      "subtitle": [
+        "gilt nur für dieses Kind"
+      ],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Einstellungen für Synthetic Childgilt nur für dieses KindPersönliche EinstellungenProfil und SchuleProfil: Synthetic Child · Geburtstag: – · Emoji: –Schule und Klasse: –ÄndernNach der Jahrgangsstufe richten sich die Aufgaben.ExtrasExtrasWas Ihr Kind neben den Aufgaben bekommt, meist nach einer Runde mit Stern. Explain it to me steht für Sie auf der Übersicht.Pisolala-Geschichten ⓘeinGeschichten dürfen höchstens so spannend sein: 🌙 gemütlich⭐ ein bisschen spannend⚡ abenteuerlichDas Kind wählt selbst, wie spannend eine Geschichte sein soll – bis zu dieser Grenze. Jede Stufe bleibt freundlich: kein Grusel, niemand wird verletzt, alles geht gut aus.JokeseinWord of the DayeinMystery QuestioneinExplain it to meeinKalender-Erinnerung (freiwillig)Freiwillige Kalender-Erinnerung ⓘNur wenn Sie es möchten: Wochentage und Uhrzeit wählen, Kalenderdatei herunterladen und im Kalender öffnen. Big Quest selbst schickt keine Nachrichten.Tage Mo Di Mi Do Fr Sa SoUhrzeitErinnerungstextKalenderdatei herunterladen💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielenLetzte Sicherung: noch nie💾 Jetzt sichernZurückspielenSichert Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen als Datei.Mehr ›🔐 Zugriff & FreigabenEinblick für eine LehrkraftBisher hat niemand Einblick.Freigabe erteilenEine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar.",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "Persönliche EinstellungenProfil und Schule",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Kalender-Erinnerung (freiwillig)",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "💾 Sicherung & Daten · noch nie gesichertLernstand sichern und zurückspielen",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Zugriff & FreigabenEinblick für eine Lehrkraft",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "light",
+      "lang": "en",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_62Q6DMRX2HQT4RMRVENKD0E34N",
+      "heading": [
+        "Settings for Synthetic Child"
+      ],
+      "subtitle": [
+        "applies only to this child"
+      ],
+      "familyHeading": "Family settings",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Settings for Synthetic Childapplies only to this childPersonal settingsProfile and schoolProfile: Synthetic Child · Birthday: – · Emoji: –School and class: –ChangeThe grade determines the tasks.ExtrasExtrasWhat your child can choose alongside tasks, usually after a round with a star. Explain it to me appears for you on the overview.Pisolala stories ⓘonStories may be at most: 🌙 cozy⭐ a bit exciting⚡ adventurousYour child picks how exciting a story is, up to this limit. Every level stays kind: nothing scary, nobody gets hurt, everything ends well.JokesonWord of the DayonMystery QuestiononExplain it to meonCalendar reminder (optional)Optional calendar reminder ⓘOnly if you want it: pick weekdays and a time, download the calendar file and open it in your calendar. Big Quest itself never sends messages.Days Mon Tue Wed Thu Fri Sat SunTimeReminder textDownload calendar file💾 Backup & data · never backed upBack up and restore the learning recordLast backup: never💾 Back up nowRestoreSaves answers, stars, badges, practice sheets, settings and recordings as a file.More ›🔐 Access & grantsAccess for a teacherNobody has access so far.Grant accessA teacher or the admin sees your child only with your grant, for a limited time, read-only, and you can end it any time.",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "Personal settingsProfile and school",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Calendar reminder (optional)",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "💾 Backup & data · never backed upBack up and restore the learning record",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Access & grantsAccess for a teacher",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "dark",
+      "lang": "en",
+      "hasChild": true,
+      "children": 1,
+      "viewed": "synthetic-child",
+      "role": "parent",
+      "canBackup": true,
+      "hash": "#eltern/einstellungen?kind=p_62Q6DMRX2HQT4RMRVENKD0E34N",
+      "heading": [
+        "Settings for Synthetic Child"
+      ],
+      "subtitle": [
+        "applies only to this child"
+      ],
+      "familyHeading": "Family settings",
+      "infoActions": 2,
+      "backupOperations": 1,
+      "visibleText": "Settings for Synthetic Childapplies only to this childPersonal settingsProfile and schoolProfile: Synthetic Child · Birthday: – · Emoji: –School and class: –ChangeThe grade determines the tasks.ExtrasExtrasWhat your child can choose alongside tasks, usually after a round with a star. Explain it to me appears for you on the overview.Pisolala stories ⓘonStories may be at most: 🌙 cozy⭐ a bit exciting⚡ adventurousYour child picks how exciting a story is, up to this limit. Every level stays kind: nothing scary, nobody gets hurt, everything ends well.JokesonWord of the DayonMystery QuestiononExplain it to meonCalendar reminder (optional)Optional calendar reminder ⓘOnly if you want it: pick weekdays and a time, download the calendar file and open it in your calendar. Big Quest itself never sends messages.Days Mon Tue Wed Thu Fri Sat SunTimeReminder textDownload calendar file💾 Backup & data · never backed upBack up and restore the learning recordLast backup: never💾 Back up nowRestoreSaves answers, stars, badges, practice sheets, settings and recordings as a file.More ›🔐 Access & grantsAccess for a teacherNobody has access so far.Grant accessA teacher or the admin sees your child only with your grant, for a limited time, read-only, and you can end it any time.",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "Personal settingsProfile and school",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "Extras",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "Calendar reminder (optional)",
+          "width": 784,
+          "height": 45,
+          "center": true
+        },
+        {
+          "text": "💾 Backup & data · never backed upBack up and restore the learning record",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        },
+        {
+          "text": "🔐 Access & grantsAccess for a teacher",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "light",
+      "lang": "de",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "dark",
+      "lang": "de",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Einstellungen für die Familie",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschen",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Sicherung & DatenLernstand sichern und zurückspielen",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "light",
+      "lang": "en",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "mode": "dark",
+      "lang": "en",
+      "hasChild": false,
+      "children": 0,
+      "viewed": null,
+      "role": "parent",
+      "canBackup": false,
+      "hash": "#eltern/einstellungen",
+      "heading": [],
+      "subtitle": [],
+      "familyHeading": "Family settings",
+      "infoActions": 1,
+      "backupOperations": 0,
+      "visibleText": "💾 Backup & dataBack up and restore the learning recordExport and delete data",
+      "layout": {
+        "overflow": false,
+        "width": 824
+      },
+      "controls": [
+        {
+          "text": "💾 Backup & dataBack up and restore the learning record",
+          "width": 784,
+          "height": 68.296875,
+          "center": true
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "file": "with-child-390-light.png",
+      "sha256": "3ded99658dbba22b6f8c8ea763cf1c23fe1ea907fcc1a5ae99abae9b19dfdc0d",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "with-child-390-dark.png",
+      "sha256": "32ba70381c785b1365f79ff330f322b82ea896b44e8d0281f3a6456b70acee0f",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "zero-child-390-light.png",
+      "sha256": "54bedc7981d2964f7abfddc21130139e5a93886680026fe41c85757f1360edcd",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "zero-child-390-dark.png",
+      "sha256": "45c8b1503065056161b4d50920177d432aabba450acbf555ab4763c995ec1183",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "with-child-1280-light.png",
+      "sha256": "db7428c7a604d57a71105d1ab028e058ae843deb4568c6835c1d386c88790d94",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "with-child-1280-dark.png",
+      "sha256": "775b2aea5bdfaf97a0b2587aaa0fdf9e6a94ec2a9e0d18f990308d8735cb71a8",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "zero-child-1280-light.png",
+      "sha256": "5da518af2232b5c7ce699e23eaf000d14769bd9f64f35412f396fde264b97ca4",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "zero-child-1280-dark.png",
+      "sha256": "cada9bf7ecddc130cac5eeaeab86077d348503fbbedfcf49b634346ba9158f4a",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T16:08:00.544Z",
+  "trackedStatusAfter": ""
+}

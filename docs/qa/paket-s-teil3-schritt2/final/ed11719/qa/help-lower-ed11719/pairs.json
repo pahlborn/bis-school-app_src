@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-03T16:17:53.568369+00:00",
+  "sourceCommit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "referenceCommit": "4e4996d",
+  "referenceCSSAndJSMatchProtectedSource": true,
+  "pairs": [
+    {
+      "width": 390,
+      "mode": "light",
+      "app": "synthetic-help-lower-light-390.png",
+      "appSHA256": "7db0d020b0efdc0eee27968447af1114fbf9acd41d63df8eaa58f519c2239d00",
+      "reference": "/workspace/work/bq-paket-s3-step2-control-20261203/references-help-lower/reference-p03-help-lower-light-390.png",
+      "referenceSHA256": "e6c2e579a64342fed07ff1c2bc61c516a1a7c341a4710d10b64e14f5f57c3040",
+      "referenceActualPixelWidth": 374,
+      "canonicalPage": 3,
+      "scope": "Same lower Help counterpart, retained defaults. No exact screenshot pixel identity claim."
+    },
+    {
+      "width": 390,
+      "mode": "dark",
+      "app": "synthetic-help-lower-dark-390.png",
+      "appSHA256": "0ba73588609eae0b3d4fc0173cb5d0315a58b1f990783a7ce0d6a504845ccc73",
+      "reference": "/workspace/work/bq-paket-s3-step2-control-20261203/references-help-lower/reference-p03-help-lower-dark-390.png",
+      "referenceSHA256": "c4ec5f567825ffc572d15764047745a98f4559844391e5eda9b113425a415359",
+      "referenceActualPixelWidth": 374,
+      "canonicalPage": 3,
+      "scope": "Same lower Help counterpart, retained defaults. No exact screenshot pixel identity claim."
+    },
+    {
+      "width": 1280,
+      "mode": "light",
+      "app": "synthetic-help-lower-light-1280.png",
+      "appSHA256": "aef1a771e29d7d124c3142233b013aec4bab6479dfc7cd5179130d588f5773fa",
+      "reference": "/workspace/work/bq-paket-s3-step2-control-20261203/references-help-lower/reference-p03-help-lower-light-1280.png",
+      "referenceSHA256": "c773313ab1283425620a32843b4537e9cd2fc5ce9af578c3f9a94576dcd7ca49",
+      "referenceActualPixelWidth": 1248,
+      "canonicalPage": 3,
+      "scope": "Same lower Help counterpart, retained defaults. No exact screenshot pixel identity claim."
+    },
+    {
+      "width": 1280,
+      "mode": "dark",
+      "app": "synthetic-help-lower-dark-1280.png",
+      "appSHA256": "11f8b028a6e1a435efcec57231eb7fda08ea9d262e7df014fb55c43716f7b65f",
+      "reference": "/workspace/work/bq-paket-s3-step2-control-20261203/references-help-lower/reference-p03-help-lower-dark-1280.png",
+      "referenceSHA256": "5092da6b9ee44f7dd19c4b9afad770c2e30087028ca69087f9ea204bf96c4f90",
+      "referenceActualPixelWidth": 1248,
+      "canonicalPage": 3,
+      "scope": "Same lower Help counterpart, retained defaults. No exact screenshot pixel identity claim."
+    }
+  ]
+}

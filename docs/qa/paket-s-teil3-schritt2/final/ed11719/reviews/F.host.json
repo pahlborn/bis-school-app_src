@@ -1,0 +1,29 @@
+{
+  "run": 47146974592,
+  "task": "AG-BQ-STYLE-STEP2-VISUAL-20261203-F",
+  "sourcePrepare": "d032520113398e68b4e05f497cfed3ff2d6be9ad",
+  "productHead": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "session": "fe7086e7-0765-4297-8097-4b29f084b692",
+  "actualModels": [
+    "claude-sonnet-5-5"
+  ],
+  "phase": "result_ready",
+  "expectedImages": 32,
+  "successfulImageReadResults": 32,
+  "missing": [],
+  "reportSHA256": "8c17072e8a2a8139bdbe9768276784ef67484e9341409296fd825674945aaa5f",
+  "costUSD": 0.437861,
+  "changedPaths": [
+    "handoffs/bq-style-step2-visual-f-20261203/result.md"
+  ],
+  "mandatoryReadResults": {
+    "AGENTS.md": false,
+    "CLAUDE.md": false,
+    ".claude/agents/coding-agent.md": false,
+    "handoffs/bq-style-step2-visual-f-20261203/request.json": true,
+    "governance/ergebnisverantwortung-und-kosten-2026-11-16.md": false,
+    "handoffs/bq-style-step2-visual-f-20261203/approved-spec.md": true,
+    "handoffs/bq-style-step2-visual-f-20261203/context.md": true,
+    "handoffs/bq-style-step2-visual-f-20261203/photo-manifest.json": true
+  }
+}

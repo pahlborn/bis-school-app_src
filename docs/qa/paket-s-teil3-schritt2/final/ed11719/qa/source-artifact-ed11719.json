@@ -1,0 +1,176 @@
+{
+  "checkedAt": "2026-12-03T16:09:04.495653+00:00",
+  "sourceCommit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "indexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "trackedStatus": "",
+  "exactReverseOfOnlyRootConditionalRestoresCF0Index": true,
+  "protectedModuleIOSDocsBuildHelpersPackageDiffVsCF0": [],
+  "package": "/workspace/work/bq-paket-s3-step2-control-20261203/final-ed11719",
+  "artifactHashesMatched": 242,
+  "appOriginals": 152,
+  "newEdOriginals": 14,
+  "sourceBands": {
+    "70a8cfdc0d554178097cffc87d856c5c6051f320": 112,
+    "cf0ec00688739fc41512c2abd9861421db91b5e1": 26,
+    "ed11719a0d4f1811eba01f9526268df843de8a33": 14
+  },
+  "references": 76,
+  "allAppHashDimensionAndPrePostMediaMatched": true,
+  "allOriginalReferencesMatch": true,
+  "explicitMapping": [
+    [
+      "about",
+      16
+    ],
+    [
+      "about-links",
+      16
+    ],
+    [
+      "about-privacy",
+      16
+    ],
+    [
+      "backup-preview",
+      11
+    ],
+    [
+      "calendar-question",
+      3
+    ],
+    [
+      "child-popup",
+      1
+    ],
+    [
+      "data-export-open",
+      11
+    ],
+    [
+      "evaluation-confirmation",
+      9
+    ],
+    [
+      "evaluation-source",
+      9
+    ],
+    [
+      "evaluations-populated",
+      5
+    ],
+    [
+      "family",
+      7
+    ],
+    [
+      "family-form-error",
+      7
+    ],
+    [
+      "family-name",
+      7
+    ],
+    [
+      "family-username",
+      7
+    ],
+    [
+      "full-name-child-popup",
+      1
+    ],
+    [
+      "full-name-overview",
+      1
+    ],
+    [
+      "grants",
+      10
+    ],
+    [
+      "help",
+      3
+    ],
+    [
+      "invitation-question",
+      3
+    ],
+    [
+      "menu",
+      1
+    ],
+    [
+      "menu-zero-children",
+      1
+    ],
+    [
+      "native-toddle-question",
+      3
+    ],
+    [
+      "overview",
+      1
+    ],
+    [
+      "overview-zero-children",
+      1
+    ],
+    [
+      "practice",
+      4
+    ],
+    [
+      "practice-manual",
+      14
+    ],
+    [
+      "profile-school",
+      8
+    ],
+    [
+      "recovery-forgotten-question",
+      3
+    ],
+    [
+      "recovery-renewal-question",
+      3
+    ],
+    [
+      "recovery-share-question",
+      3
+    ],
+    [
+      "settings",
+      6
+    ],
+    [
+      "settings-extras",
+      6
+    ],
+    [
+      "subject-expanded",
+      2
+    ],
+    [
+      "teacher-menu",
+      1
+    ],
+    [
+      "teacher-overview",
+      1
+    ],
+    [
+      "version-info-open",
+      16
+    ],
+    [
+      "zero-child-data",
+      11
+    ],
+    [
+      "zero-child-settings-root",
+      6
+    ]
+  ],
+  "notClaimed": "Historical source bands are not new photographs. Author slot/geometry claims are not independent browser execution. No physical native/provider execution."
+}

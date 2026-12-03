@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-03T15:51:16.713494+00:00",
+  "sourceCommit": "cf0ec00688739fc41512c2abd9861421db91b5e1",
+  "checklistItems": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "checklistIncludesOlderRealBackupNotClaimedTested": true,
+  "releaseEnglishAndGerman": true,
+  "specVsApproved4fDiff": [],
+  "legacyPromiseMatchesInInspectedCurrentAppHandbookBacklog": [
+    {
+      "file": "index.html",
+      "line": 5295,
+      "text": "  mail:{de:['Meldung per E-Mail','Ihre E-Mail-App öffnet sich mit dem vorbereiteten Text. Sie können ihn vor dem Absenden ändern.'],en:['Report by email','Your email app opens with the prepared message. You can edit it before sending.']},"
+    }
+  ],
+  "scope": "Only active app and current handbook/backlog phrases searched; historical findings and protected styleguide remain unchanged. Handbook new STEP2 section and exact backlog/spec diff read."
+}

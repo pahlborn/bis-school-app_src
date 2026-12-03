@@ -1,0 +1,326 @@
+{
+  "checkedAt": "2026-12-03T15:50:49.516591+00:00",
+  "sourceCommit": "cf0ec00688739fc41512c2abd9861421db91b5e1",
+  "sourceIndexSHA256": "67026681794dd8fadc8b46536427fecef764d7fa0d326808eb7e6c82499f7688",
+  "trackedStatus": "",
+  "files": [
+    {
+      "file": "recovery-cf0.mjs",
+      "sha256": "6ef93434d3eda6780cb6117736fcfe2ff5872cc06986faae823e8ba72b04e01a",
+      "matchesExecutedHarness": true,
+      "result": "recovery-cf0/results.json",
+      "resultSHA256": "c8292047dad21dfe0d5f155291bb61e7164ab82f06abe017e963a5a7dda8502c"
+    },
+    {
+      "file": "info-name-zero-cf0.mjs",
+      "sha256": "5de52284e69654553d7bfd85ed153abc811aafe5cb227e7cfc87dbfd62e37d51",
+      "matchesExecutedHarness": true,
+      "result": "info-name-zero-cf0/results.json",
+      "resultSHA256": "0e75d8ef1447eaa4cb4e8b408a87014ee6d5315a31800316e7bb21d7a1df60dd"
+    },
+    {
+      "file": "zero-child-completed-cf0.mjs",
+      "sha256": "968fb5d64d731e6672115783a1b80da1759e88678a34a4a2f80d4e3bd53ab66b"
+    },
+    {
+      "file": "zero-child-trace-cf0.mjs",
+      "sha256": "6ba5f2525f024f7cd49582be0fa0299c7bd0b2ed3c38a83aef792d11456d9765"
+    },
+    {
+      "file": "strict-advent-cf0.mjs",
+      "sha256": "01b03fe01d3241303131caf8631a34bedf01a9c3db3f42a0ce94fe4a1c4506ab"
+    },
+    {
+      "file": "strict-advent-cf0.json",
+      "sha256": "af024cfdcb2b7324aa7d1ec88adc141c5a319b325dbbbd0f8b9af324fc839efc"
+    },
+    {
+      "file": "build-cf0.mjs",
+      "sha256": "3fd0c043d701141b345b4ae6ae047b3204228da9befed09b0815e40bcdaf6b00"
+    },
+    {
+      "file": "build-cf0.json",
+      "sha256": "82e66760a16f5e32d783cd6749dbd6aafeed52aeb2541d8743a137a5f84cda50"
+    },
+    {
+      "file": "source-delta-cf0.json",
+      "sha256": "e786aa155a4cbaa808a8a7997b70c71317ce71f78fe8e0691778531ac37fd254"
+    },
+    {
+      "file": "QA_REPORT-cf0-interim.md",
+      "sha256": "87bdae2f6968ecb30503977dcdee33fe2fa97ae2211bc2b21b5a4fbed686fc31"
+    },
+    {
+      "file": "docs-audit-cf0.json",
+      "sha256": "d86339b30f95a9b77d0a425c75ab20f1d87a4e9eb3d65384b513b04dbe6ef6b9"
+    }
+  ],
+  "photos": [
+    {
+      "file": "recovery-cf0/parent-renewal-390-light-en.png",
+      "sha256": "a414e2cb785ee49fc11a6437d09fe8b40fb2acac3d92888782ba30a43a4e7d67",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/parent-renewal-390-dark-de.png",
+      "sha256": "06d56f2d93eace1fcf89e3e3eb3dd3324cf896032000fdd82ad67b55f562d67b",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/parent-forgot-390-light-de.png",
+      "sha256": "d8c4a8b672b91f698fd12452c8bb643c7a2deae09c4927c6474896cd382ce79a",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/parent-forgot-390-dark-en.png",
+      "sha256": "015009d98e5504fb7fc4d545958188f12e6b680be07ac6cc18f17bc90fa1bdbe",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/teacher-forgot-390-light-en.png",
+      "sha256": "4450369826f446d4615c0cecdfc0cfc51a1ece134d7ffcf44ee8b6045821d519",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/teacher-forgot-390-dark-de.png",
+      "sha256": "945cb9d3175c9adecd998087534325b35b2a8bf27ff6a6fadc9fcb34f68e4b8c",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/parent-renewal-1280-light-en.png",
+      "sha256": "b2e2baf2196272305c4acb3d76f3ae8972eeecf3692efc9d1e89b539ea764103",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/parent-renewal-1280-dark-de.png",
+      "sha256": "ed53ba42ab9073dcb4474675b7e87b702de117a132aae57b94633c88f80ac7bf",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/parent-forgot-1280-light-de.png",
+      "sha256": "64663e932244d890fc76488e6eac729c3ea9519397335d010f333756a4094309",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/parent-forgot-1280-dark-en.png",
+      "sha256": "e8c2a35b33c041148e3e6dcf2c7c5002440e64c89d5dbb5dc30fbdd0c6eb4035",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/teacher-forgot-1280-light-en.png",
+      "sha256": "b9b9c4989e8ff08cdab57ca1bb34873e074bee2891001f3ebcb667e74aef038e",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "recovery-cf0/teacher-forgot-1280-dark-de.png",
+      "sha256": "d6e869913979a50f1d94d6a7dff36ccbe9406b6c285b3cbd65e3966b31249fce",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-390-light-de.png",
+      "sha256": "592f20e6f3d42c2b4b70ab000c914ed801a837c04744f9e110ff676b83cfbca2",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-390-light-en.png",
+      "sha256": "b42e798fde8668b6ed7a9ebe2315e1dfcda24c46f6e87e80af805f32acd7423d",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-390-dark-de.png",
+      "sha256": "87c0a7b7fd30cb319f0252633338ba43b704c4654efe2da0023138f2f400777b",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-390-dark-en.png",
+      "sha256": "6c43a556555fbd973c314f696791caf66821430c2ce2716186d606af59667427",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/zero-child-data-390-light.png",
+      "sha256": "be84e59560725906150a2bd3b44f2a07eff56ebb8795ceb8dc7126a1b1e645f6",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "invalid",
+      "reason": "Initial deletion handler was not finished; do not use as information-state image"
+    },
+    {
+      "file": "info-name-zero-cf0/zero-child-data-390-dark.png",
+      "sha256": "92850cf257487eeb50d2317883373b2865830432c0daec2ff3c2dbfdb6ebe150",
+      "width": 390,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "invalid",
+      "reason": "Initial deletion handler was not finished; do not use as information-state image"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-1280-light-de.png",
+      "sha256": "05fba6a3e0a5baa4bdd886894c70b14a9ac06ee09de48be210d65fba5d0a56f4",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-1280-light-en.png",
+      "sha256": "3401d3c0ac1d2f2bae78cf410ba3eb8560152884904409a025052530bfb826f9",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-1280-dark-de.png",
+      "sha256": "60f5eaeb5b617cf33c8ba992d6c9445b25880da7dccab558143bd67a172ba827",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/version-info-1280-dark-en.png",
+      "sha256": "dc58e63100d501971fff9fc0f0c52da43df8afd2aef16e1c5cca953bd77f2113",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/zero-child-data-1280-light.png",
+      "sha256": "c92dc68620d3716041c90cff2ffd62ae978a1891b871a81659c51596b56b4eaf",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "info-name-zero-cf0/zero-child-data-1280-dark.png",
+      "sha256": "501ba1aad113f53389e725a9735f0636cdf10c034b6ddbeb8b9627303ec138c2",
+      "width": 1280,
+      "height": 900,
+      "mediaBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "original fixed viewport; source and executed harness bound"
+    },
+    {
+      "file": "zero-child-completed-cf0/light.png",
+      "sha256": "be84e59560725906150a2bd3b44f2a07eff56ebb8795ceb8dc7126a1b1e645f6",
+      "width": 390,
+      "height": 900,
+      "stateBeforeAfterEqual": true,
+      "theme": "light",
+      "status": "passed",
+      "reason": "Completed deletion trace; actual info open and Family link retained. Native mobile media setup is in exact harness, not a separately recorded matchMedia fact."
+    },
+    {
+      "file": "zero-child-completed-cf0/dark.png",
+      "sha256": "74cd36c8c06cedbbfdb9a580bebe526db67c87e5ecacad0ebefffd0bdb81e4f6",
+      "width": 390,
+      "height": 900,
+      "stateBeforeAfterEqual": true,
+      "theme": "dark",
+      "status": "passed",
+      "reason": "Completed deletion trace; actual info open and Family link retained. Native mobile media setup is in exact harness, not a separately recorded matchMedia fact."
+    }
+  ],
+  "personallyViewed": [
+    "recovery-cf0/parent-renewal-390-dark-de.png",
+    "info-name-zero-cf0/version-info-390-light-de.png",
+    "zero-child-completed-cf0/dark.png"
+  ],
+  "allPhotosPersonallyViewed": false
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "result": "components-70a/results.json",
+    "recordedHarnessSHA256": "4b0ccfb84902ea78d8fd4a1a8c74528a1cd123cc0d9b41088f59c8a20fa62207",
+    "matchingHarnessFiles": [
+      "components-70a.mjs",
+      "components-70a.initial-executed.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  },
+  {
+    "result": "components-affected-70a/results.json",
+    "recordedHarnessSHA256": "0ca6542912b7289b361a5741ffa280474aeb573928c9da9524431d489cd750fa",
+    "matchingHarnessFiles": [
+      "components-affected-70a.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  },
+  {
+    "result": "structure-70a/results.json",
+    "recordedHarnessSHA256": "e04c024c237fc42e8d46e317a56d60b095dd3b9f8849bfa0a652ab23eca9ccd8",
+    "matchingHarnessFiles": [
+      "structure-70a.mjs",
+      "structure-70a.initial-executed.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  },
+  {
+    "result": "structure-affected-70a/results.json",
+    "recordedHarnessSHA256": "80ee6d9b32505f24398c2685a2e53a7508af8ba305f4e432c32631840ff51540",
+    "matchingHarnessFiles": [
+      "structure-affected-70a.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  },
+  {
+    "result": "exits-70a/results.json",
+    "recordedHarnessSHA256": "406f2e87c667dd30f69ce2b1bb15cbc229ee4bef7ce4177ff9d3e32952d785a8",
+    "matchingHarnessFiles": [
+      "exits-70a.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  },
+  {
+    "result": "roles-state-70a/results.json",
+    "recordedHarnessSHA256": "b37d738bd92d276a4ed6683e65d7bf7ea7f35ba8fe3ebf7488fa0567bc6b03da",
+    "matchingHarnessFiles": [
+      "roles-state-70a.mjs",
+      "roles-state-70a.initial-executed.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  },
+  {
+    "result": "roles-state-affected-70a/results.json",
+    "recordedHarnessSHA256": "b714e01ab70ca919c32a7b82e7284fb61f48d2f48d3875d56cba4bf921f903dd",
+    "matchingHarnessFiles": [
+      "roles-state-affected-70a.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  },
+  {
+    "result": "about-slots-70a/results.json",
+    "recordedHarnessSHA256": "6051e19c951c1365ebf3bb526881ac7e1c0d5d3e361f8a1b58aaa0524e1073ec",
+    "matchingHarnessFiles": [
+      "about-slots-70a.mjs"
+    ],
+    "recordedCommit": "70a8cfdc0d554178097cffc87d856c5c6051f320"
+  }
+]

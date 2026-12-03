@@ -1,0 +1,760 @@
+{
+  "baseline": "a4e59f21b408839805c91a66ad90c0059ce2180e",
+  "checkedAt": "2026-12-03T12:26:31.983320+00:00",
+  "source": "Actual assembled modern parent DOM snapshots; source attributes include closed disclosures. Presence is not a claim that every link was individually clicked.",
+  "externalURLCount": 62,
+  "links": [
+    {
+      "href": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback",
+      "texts": [
+        "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+      "texts": [
+        "https://ies.ed.gov/ncee/wwc/PracticeGuide/1"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.learningscientists.org/blog/2016/8/11-1",
+      "texts": [
+        "https://www.learningscientists.org/blog/2016/8/11-1"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+      "texts": [
+        "https://pubmed.ncbi.nlm.nih.gov/10589297/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.3102/0034654307313795",
+      "texts": [
+        "https://doi.org/10.3102/0034654307313795"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.3102/003465430298487",
+      "texts": [
+        "https://doi.org/10.3102/003465430298487"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.3102/0034654314564881",
+      "texts": [
+        "https://doi.org/10.3102/0034654314564881"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.3102/00346543073003277",
+      "texts": [
+        "https://doi.org/10.3102/00346543073003277"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1007/s10648-007-9049-0",
+      "texts": [
+        "https://doi.org/10.1007/s10648-007-9049-0"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1007/BF03395423",
+      "texts": [
+        "https://doi.org/10.1007/BF03395423"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1080/0950069880100204",
+      "texts": [
+        "https://doi.org/10.1080/0950069880100204"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1111/j.2044-8295.1975.tb01454.x",
+      "texts": [
+        "https://doi.org/10.1111/j.2044-8295.1975.tb01454.x"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1007/s10648-010-9127-6",
+      "texts": [
+        "https://doi.org/10.1007/s10648-010-9127-6"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.3102/00346543060002265",
+      "texts": [
+        "https://doi.org/10.3102/00346543060002265"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1207/S15326985EP3801_3",
+      "texts": [
+        "https://doi.org/10.1207/S15326985EP3801_3"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.3102/0034654308325185",
+      "texts": [
+        "https://doi.org/10.3102/0034654308325185"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1177/0956797615592630",
+      "texts": [
+        "https://doi.org/10.1177/0956797615592630"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1177/0956797617739704",
+      "texts": [
+        "https://doi.org/10.1177/0956797617739704"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.3758/MC.37.8.1077",
+      "texts": [
+        "https://doi.org/10.3758/MC.37.8.1077"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1016/j.compedu.2015.08.011",
+      "texts": [
+        "https://doi.org/10.1016/j.compedu.2015.08.011"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1037/a0028389",
+      "texts": [
+        "https://doi.org/10.1037/a0028389"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1016/j.jecp.2016.03.009",
+      "texts": [
+        "https://doi.org/10.1016/j.jecp.2016.03.009"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1080/00461520.2012.683559",
+      "texts": [
+        "https://doi.org/10.1080/00461520.2012.683559"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1016/j.tics.2010.09.003",
+      "texts": [
+        "https://doi.org/10.1016/j.tics.2010.09.003"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://doi.org/10.1037/0033-2909.119.2.254",
+      "texts": [
+        "https://doi.org/10.1037/0033-2909.119.2.254"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.ibo.org/programmes/primary-years-programme/curriculum/",
+      "texts": [
+        "https://www.ibo.org/programmes/primary-years-programme/curriculum/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/",
+      "texts": [
+        "https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.ibo.org/terms-and-conditions/intellectual-property/",
+      "texts": [
+        "https://www.ibo.org/terms-and-conditions/intellectual-property/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.bis-school.com/about/purpose",
+      "texts": [
+        "Website der Schule – Leitbild"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.bis-school.com/fs/pages/1629",
+      "texts": [
+        "Website der Schule – Lernprinzipien"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.bis-school.com/admissions/resources",
+      "texts": [
+        "Website der Schule – Elternmaterial"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.sfusd.edu/departments/mathematics",
+      "texts": [
+        "https://www.sfusd.edu/departments/mathematics"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.sfusd.edu/departments/mathematics-department-page/math-family-resources",
+      "texts": [
+        "https://www.sfusd.edu/departments/mathematics-department-page/math-family-resources"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.thecorestandards.org/Math/Content/3/",
+      "texts": [
+        "https://www.thecorestandards.org/Math/Content/3/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.thecorestandards.org/ELA-Literacy/",
+      "texts": [
+        "https://www.thecorestandards.org/ELA-Literacy/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.nextgenscience.org/overview-dci",
+      "texts": [
+        "https://www.nextgenscience.org/overview-dci"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutsch",
+      "texts": [
+        "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutsch"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculum",
+      "texts": [
+        "https://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculum"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/",
+      "texts": [
+        "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+      "texts": [
+        "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/",
+      "texts": [
+        "https://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://ies.ed.gov/ncee/wwc/PracticeGuide/21",
+      "texts": [
+        "https://ies.ed.gov/ncee/wwc/PracticeGuide/21"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://diagnosticquestions.com/",
+      "texts": [
+        "https://diagnosticquestions.com/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.youcubed.org/resource/parent-resources/",
+      "texts": [
+        "https://www.youcubed.org/resource/parent-resources/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/",
+      "texts": [
+        "https://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+      "texts": [
+        "https://blog.duolingo.com/how-duolingo-streak-builds-habit/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.sofatutor.com/",
+      "texts": [
+        "https://www.sofatutor.com/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://de.bettermarks.com/",
+      "texts": [
+        "https://de.bettermarks.com/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.prodigygame.com/main-en/parents/",
+      "texts": [
+        "https://www.prodigygame.com/main-en/parents/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.bbc.co.uk/bitesize/articles/z3c6tfr",
+      "texts": [
+        "https://www.bbc.co.uk/bitesize/articles/z3c6tfr"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.typingclub.com/",
+      "texts": [
+        "https://www.typingclub.com/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.typing.com/",
+      "texts": [
+        "https://www.typing.com/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://github.com/tunapanda/h5p-standalone",
+      "texts": [
+        "https://github.com/tunapanda/h5p-standalone"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://github.com/open-spaced-repetition/ts-fsrs",
+      "texts": [
+        "https://github.com/open-spaced-repetition/ts-fsrs"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://surveyjs.io/licensing",
+      "texts": [
+        "https://surveyjs.io/licensing"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/",
+      "texts": [
+        "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API",
+      "texts": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "texts": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://openfontlicense.org/",
+      "texts": [
+        "https://openfontlicense.org/"
+      ],
+      "observedIn": [
+        "overview-de",
+        "concept-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://github.com/pahlborn/bis-school-app_src/blob/main/docs/endgueltig-loeschen.md",
+      "texts": [
+        "Anleitung für den Admin"
+      ],
+      "observedIn": [
+        "aboutapp-de",
+        "calendar-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://github.com/cozmo/jsQR",
+      "texts": [
+        "https://github.com/cozmo/jsQR"
+      ],
+      "observedIn": [
+        "aboutapp-de",
+        "calendar-de"
+      ],
+      "observedVisible": false
+    },
+    {
+      "href": "https://www.apache.org/licenses/LICENSE-2.0",
+      "texts": [
+        "Apache License 2.0"
+      ],
+      "observedIn": [
+        "aboutapp-de",
+        "calendar-de"
+      ],
+      "observedVisible": false
+    }
+  ],
+  "dynamicCategories": [
+    {
+      "type": "support-mail",
+      "source": "index.html:data-support-mail / src/module/elternuebersicht.mjs",
+      "baseline": "BQ_SUPPORT_EMAIL empty, no real mail destination; preserve disabled/no-effect state and test explicit labelled configured fixture only if route owner supplies it."
+    },
+    {
+      "type": "invite-file/share",
+      "source": "index.html:#kQrMail",
+      "setup": "Real second-parent invitation route, no external send.",
+      "actualSourceBehavior": "Constructs invitation link plus HTML file; invokes kontoDateiSichern. Exact sink name corrected from the erroneous planning note kontoDateiTeilen; no product execution was inferred from that note."
+    },
+    {
+      "type": "calendar",
+      "source": "index.html:#reminderForm",
+      "setup": "Actual settings reminder days/time, local blob download."
+    },
+    {
+      "type": "Toddle/native",
+      "source": "index.html:schoolNativeBridge/schoolNativeImportControl",
+      "baseline": "Plain browser has no native bridge or Toddle-open control; confirm supported existing native fallback route with owner, no invented shell capability."
+    }
+  ],
+  "scope": "Parent accessible exits only, existing A5 access boundary; no child bypass.",
+  "correction": {
+    "checkedAt": "2026-12-03T12:42:16.301829+00:00",
+    "reason": "Backlog/nominal invite-draft category is not evidence of an actual mail-app launch. Read actual kQrMail function: constructs invitation HTML and calls kontoDateiSichern. Calendar creates and clicks .ics blob; it does not establish a calendar-app launch. Peter copy clarification remains pending via Atlas; no proposed copy treated as approved."
+  },
+  "shareSinkAudit": {
+    "checkedAt": "2026-12-03T12:59:52.709188+00:00",
+    "method": "Read actual baseline navigator.share call sites and helper call sites, no new browser execution or product-scope expansion.",
+    "classification": "Actual OS Web Share is an exit under explicit S2.6. Local File/Blob generation is not. A download does not prove a target app launch; explicit calendar confirmation remains required. S2.9 preserves underlying export/data behavior and does not create an exit exemption. Missing action-specific copy is an Atlas/Peter clarification.",
+    "sinks": [
+      {
+        "function": "sharePdf",
+        "line": 3906,
+        "trigger": "#sheetPdf",
+        "effect": "share application/pdf when supported; otherwise local download",
+        "reachability": "Existing worksheet UI; role-boundary classification pending."
+      },
+      {
+        "function": "makeBackup",
+        "line": 4559,
+        "trigger": "[data-backup]",
+        "effect": "share application/json when supported; otherwise local download",
+        "reachability": "Existing permitted parent backup action."
+      },
+      {
+        "function": "kontoCodeTeilen",
+        "line": 5939,
+        "trigger": "#recFile",
+        "effect": "share recovery text/plain when supported; otherwise local download",
+        "reachability": "Existing grown-up recovery-code screen; prior short label Datei/Export was imprecise and is corrected."
+      },
+      {
+        "function": "kontoDateiSichern",
+        "line": 6638,
+        "trigger": "#kQrMail, #kExHtml, #kExJson",
+        "effect": "share invitation/export file when supported; otherwise local download",
+        "reachability": "Existing parent invitation/export routes."
+      },
+      {
+        "function": "recShare",
+        "line": 8137,
+        "trigger": "[data-share] in #recList",
+        "effect": "share reading-recording file when supported; otherwise local download",
+        "reachability": "Existing recording-list UI; actual enabled role/route classification pending. No new child Sie UI or permission inferred."
+      }
+    ]
+  }
+}

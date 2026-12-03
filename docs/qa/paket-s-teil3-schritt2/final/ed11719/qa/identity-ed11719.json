@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-03T16:10:15.273090+00:00",
+  "sourceCommit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "indexSHA256": "d9f02fa74148fe7f05b0275c77321b79b6abec5db3251063951b93d0a6c6771e",
+  "harnessSHA256": "2e11664588f5a4a73fd3575d88ecf92c4f64b29698d8a5c88190840e2c7d7534",
+  "resultSHA256": "b7a137e775b900426175d4d90ecd691902fbd125f58944c0b760c32cd5036367",
+  "checks": 28,
+  "actualStateRows": 24,
+  "realDOMCounterfaults": 4,
+  "photos": 8,
+  "originalHashesDimensionsMediaMatched": true,
+  "personallyViewed": [
+    "zero-root-ed11719/zero-child-390-dark.png",
+    "zero-root-ed11719/with-child-1280-light.png",
+    "../final-ed11719/images/synthetic-about-light-390.png"
+  ],
+  "allPackageImagesPersonallyViewed": false,
+  "trackedClean": true
+}

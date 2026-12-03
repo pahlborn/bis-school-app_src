@@ -1,0 +1,271 @@
+{
+  "commit": "70a8cfdc0d554178097cffc87d856c5c6051f320",
+  "harnessSHA256": "80ee6d9b32505f24398c2685a2e53a7508af8ba305f4e432c32631840ff51540",
+  "startedAt": "2026-12-03T14:43:19.012Z",
+  "checks": [
+    {
+      "name": "390 complete unchanged About content, values and panels",
+      "status": "passed",
+      "data": {
+        "rows": [
+          {
+            "role": "description",
+            "actual": "Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle.",
+            "expected": "Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle."
+          },
+          {
+            "role": "tasks",
+            "actual": "Aufgaben für: Grade 3",
+            "expected": "Aufgaben für: Grade 3"
+          },
+          {
+            "role": "privacy",
+            "actual": "Vorläufige Fassung, noch nicht DSGVO-konform. Evaluation mit Claude (freiwillig): In der aktuellen iPad-Hülle können Eltern Evaluationstext an Claude (Anthropic, USA) schicken, um ihn Quests zuzuordnen. Big Quest ersetzt bekannte Vor- und Nachnamen aller Familienkinder und typische Lehrkraft-Namenmuster auf diesem Gerät durch [Name]. Erst nach Prüfung des bearbeitbaren Textes und einer ausdrücklichen Erlaubnis für genau diese Evaluation sendet die Hülle diesen Text an Anthropic. Fehlen Kinderprofile, bleibt der Versand gesperrt. Manuelle Eingabe bleibt lokal und benötigt keine Claude-Erlaubnis. Die Vorschau wird erst nach Bestätigung im Schulbereich gespeichert. Konten und Rechte: Jede Person hat ein eigenes Konto mit einer festen, zufälligen Kennung; Passwörter und Startcodes speichert Big Quest nur als Prüfwert, nie im Klartext. Eltern sehen nur ihre eigenen Kinder, eine Lehrkraft oder der Admin ein Kind nur mit Freigabe der Eltern (Einzelheiten im Elternbereich unter ⚙ → „🔐 Zugriff & Freigaben“). Die Anwendung läuft vollständig im Browser und ist nur verschlüsselt veröffentlicht. Name, Sterne und Übungsstand werden ausschließlich auf dem jeweiligen Gerät gespeichert, für jedes Kind getrennt, und nicht weitergegeben; es gibt keinen Server, keine Werbung und keine Auswertungsdienste. Eine Sicherungsdatei erzeugen nur die Eltern; sie bleibt bei der Familie. Eine optionale Kalenderdatei wird lokal erzeugt; erst der von den Eltern gewählte Kalender bestimmt Speicherung und Benachrichtigungen. Leseaufnahmen: Das Mikrofon wird nur nach einem Tipp auf „Aufnahme starten“ geöffnet und nach „Stopp“ wieder freigegeben. Die letzten drei Aufnahmen bleiben ausschließlich im Speicher dieses Geräts; Big Quest verschickt sie nicht. Weitergegeben werden sie nur, wenn jemand sie selbst über „Teilen / Sichern“ hochlädt oder speichert. Jede Aufnahme lässt sich löschen.",
+            "expected": "Vorläufige Fassung, noch nicht DSGVO-konform. Evaluation mit Claude (freiwillig): In der aktuellen iPad-Hülle können Eltern Evaluationstext an Claude (Anthropic, USA) schicken, um ihn Quests zuzuordnen. Big Quest ersetzt bekannte Vor- und Nachnamen aller Familienkinder und typische Lehrkraft-Namenmuster auf diesem Gerät durch [Name]. Erst nach Prüfung des bearbeitbaren Textes und einer ausdrücklichen Erlaubnis für genau diese Evaluation sendet die Hülle diesen Text an Anthropic. Fehlen Kinderprofile, bleibt der Versand gesperrt. Manuelle Eingabe bleibt lokal und benötigt keine Claude-Erlaubnis. Die Vorschau wird erst nach Bestätigung im Schulbereich gespeichert. Konten und Rechte: Jede Person hat ein eigenes Konto mit einer festen, zufälligen Kennung; Passwörter und Startcodes speichert Big Quest nur als Prüfwert, nie im Klartext. Eltern sehen nur ihre eigenen Kinder, eine Lehrkraft oder der Admin ein Kind nur mit Freigabe der Eltern (Einzelheiten im Elternbereich unter ⚙ → „🔐 Zugriff & Freigaben“). Die Anwendung läuft vollständig im Browser und ist nur verschlüsselt veröffentlicht. Name, Sterne und Übungsstand werden ausschließlich auf dem jeweiligen Gerät gespeichert, für jedes Kind getrennt, und nicht weitergegeben; es gibt keinen Server, keine Werbung und keine Auswertungsdienste. Eine Sicherungsdatei erzeugen nur die Eltern; sie bleibt bei der Familie. Eine optionale Kalenderdatei wird lokal erzeugt; erst der von den Eltern gewählte Kalender bestimmt Speicherung und Benachrichtigungen. Leseaufnahmen: Das Mikrofon wird nur nach einem Tipp auf „Aufnahme starten“ geöffnet und nach „Stopp“ wieder freigegeben. Die letzten drei Aufnahmen bleiben ausschließlich im Speicher dieses Geräts; Big Quest verschickt sie nicht. Weitergegeben werden sie nur, wenn jemand sie selbst über „Teilen / Sichern“ hochlädt oder speichert. Jede Aufnahme lässt sich löschen."
+          },
+          {
+            "role": "imprint",
+            "actual": "Wird ergänzt.",
+            "expected": "Wird ergänzt."
+          },
+          {
+            "role": "notice",
+            "actual": "Wichtiger Hinweis. Es handelt sich um eine Spaß- und Lernanwendung ohne pädagogische Herkunft und ohne fachliche Beratung. Big Quest ist ein unabhängiges, privat entwickeltes Angebot. Aufgaben und Programmierung sind mit Unterstützung von KI entstanden, Fehler sind möglich. Ein in Big Quest ermittelter Übungsstand ist keine Bewertung und lässt keine Rückschlüsse auf schulische Beurteilungen zu. Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Anzeigen in Big Quest sind lediglich Hinweise; die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen.",
+            "expected": "Wichtiger Hinweis. Es handelt sich um eine Spaß- und Lernanwendung ohne pädagogische Herkunft und ohne fachliche Beratung. Big Quest ist ein unabhängiges, privat entwickeltes Angebot. Aufgaben und Programmierung sind mit Unterstützung von KI entstanden, Fehler sind möglich. Ein in Big Quest ermittelter Übungsstand ist keine Bewertung und lässt keine Rückschlüsse auf schulische Beurteilungen zu. Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Anzeigen in Big Quest sind lediglich Hinweise; die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen."
+          },
+          {
+            "role": "licences",
+            "actual": "Den QR-Code beim Verbinden eines Geräts liest jsQR 1.4.0 (Cosmo Wolfe und Mitwirkende) – Apache License 2.0. Unverändert in Big Quest eingebettet; das Kamerabild bleibt auf dem Gerät, kein fremder Server. https://github.com/cozmo/jsQR · Apache License 2.0",
+            "expected": "Den QR-Code beim Verbinden eines Geräts liest jsQR 1.4.0 (Cosmo Wolfe und Mitwirkende) – Apache License 2.0. Unverändert in Big Quest eingebettet; das Kamerabild bleibt auf dem Gerät, kein fremder Server. https://github.com/cozmo/jsQR · Apache License 2.0"
+          },
+          {
+            "role": "beta/version hint",
+            "actual": "Betafassungen tragen sichtbar „(Betaversion)“. Finale Freigaben erscheinen später als „V 1.0.0“.",
+            "expected": "Betafassungen tragen sichtbar „(Betaversion)“. Finale Freigaben erscheinen später als „V 1.0.0“."
+          }
+        ],
+        "principles": "LeitgedankenBe curious. Be brave. Keep growing.Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.Leitgedanken lesen ›",
+        "version": "Version: V 0.165 (Betaversion) · gebaut 03.12.2026 15:43 · 70a8cfd · Nach neuer Version suchen",
+        "toggles": [
+          [
+            "privacy",
+            "Datenschutz"
+          ],
+          [
+            "imprint",
+            "Impressum"
+          ],
+          [
+            "notice",
+            "Hinweis zu Big Quest"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "390 About words/numbers counterexamples inside replaced component",
+      "status": "passed"
+    },
+    {
+      "name": "390 real DE/EN principles target, Back and open About panels retained",
+      "status": "passed"
+    },
+    {
+      "name": "390 G6 actual menu-access/language trace and retained route/disclosures",
+      "status": "passed"
+    },
+    {
+      "name": "1280 complete unchanged About content, values and panels",
+      "status": "passed",
+      "data": {
+        "rows": [
+          {
+            "role": "description",
+            "actual": "Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle.",
+            "expected": "Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle."
+          },
+          {
+            "role": "tasks",
+            "actual": "Aufgaben für: Grade 3",
+            "expected": "Aufgaben für: Grade 3"
+          },
+          {
+            "role": "privacy",
+            "actual": "Vorläufige Fassung, noch nicht DSGVO-konform. Evaluation mit Claude (freiwillig): In der aktuellen iPad-Hülle können Eltern Evaluationstext an Claude (Anthropic, USA) schicken, um ihn Quests zuzuordnen. Big Quest ersetzt bekannte Vor- und Nachnamen aller Familienkinder und typische Lehrkraft-Namenmuster auf diesem Gerät durch [Name]. Erst nach Prüfung des bearbeitbaren Textes und einer ausdrücklichen Erlaubnis für genau diese Evaluation sendet die Hülle diesen Text an Anthropic. Fehlen Kinderprofile, bleibt der Versand gesperrt. Manuelle Eingabe bleibt lokal und benötigt keine Claude-Erlaubnis. Die Vorschau wird erst nach Bestätigung im Schulbereich gespeichert. Konten und Rechte: Jede Person hat ein eigenes Konto mit einer festen, zufälligen Kennung; Passwörter und Startcodes speichert Big Quest nur als Prüfwert, nie im Klartext. Eltern sehen nur ihre eigenen Kinder, eine Lehrkraft oder der Admin ein Kind nur mit Freigabe der Eltern (Einzelheiten im Elternbereich unter ⚙ → „🔐 Zugriff & Freigaben“). Die Anwendung läuft vollständig im Browser und ist nur verschlüsselt veröffentlicht. Name, Sterne und Übungsstand werden ausschließlich auf dem jeweiligen Gerät gespeichert, für jedes Kind getrennt, und nicht weitergegeben; es gibt keinen Server, keine Werbung und keine Auswertungsdienste. Eine Sicherungsdatei erzeugen nur die Eltern; sie bleibt bei der Familie. Eine optionale Kalenderdatei wird lokal erzeugt; erst der von den Eltern gewählte Kalender bestimmt Speicherung und Benachrichtigungen. Leseaufnahmen: Das Mikrofon wird nur nach einem Tipp auf „Aufnahme starten“ geöffnet und nach „Stopp“ wieder freigegeben. Die letzten drei Aufnahmen bleiben ausschließlich im Speicher dieses Geräts; Big Quest verschickt sie nicht. Weitergegeben werden sie nur, wenn jemand sie selbst über „Teilen / Sichern“ hochlädt oder speichert. Jede Aufnahme lässt sich löschen.",
+            "expected": "Vorläufige Fassung, noch nicht DSGVO-konform. Evaluation mit Claude (freiwillig): In der aktuellen iPad-Hülle können Eltern Evaluationstext an Claude (Anthropic, USA) schicken, um ihn Quests zuzuordnen. Big Quest ersetzt bekannte Vor- und Nachnamen aller Familienkinder und typische Lehrkraft-Namenmuster auf diesem Gerät durch [Name]. Erst nach Prüfung des bearbeitbaren Textes und einer ausdrücklichen Erlaubnis für genau diese Evaluation sendet die Hülle diesen Text an Anthropic. Fehlen Kinderprofile, bleibt der Versand gesperrt. Manuelle Eingabe bleibt lokal und benötigt keine Claude-Erlaubnis. Die Vorschau wird erst nach Bestätigung im Schulbereich gespeichert. Konten und Rechte: Jede Person hat ein eigenes Konto mit einer festen, zufälligen Kennung; Passwörter und Startcodes speichert Big Quest nur als Prüfwert, nie im Klartext. Eltern sehen nur ihre eigenen Kinder, eine Lehrkraft oder der Admin ein Kind nur mit Freigabe der Eltern (Einzelheiten im Elternbereich unter ⚙ → „🔐 Zugriff & Freigaben“). Die Anwendung läuft vollständig im Browser und ist nur verschlüsselt veröffentlicht. Name, Sterne und Übungsstand werden ausschließlich auf dem jeweiligen Gerät gespeichert, für jedes Kind getrennt, und nicht weitergegeben; es gibt keinen Server, keine Werbung und keine Auswertungsdienste. Eine Sicherungsdatei erzeugen nur die Eltern; sie bleibt bei der Familie. Eine optionale Kalenderdatei wird lokal erzeugt; erst der von den Eltern gewählte Kalender bestimmt Speicherung und Benachrichtigungen. Leseaufnahmen: Das Mikrofon wird nur nach einem Tipp auf „Aufnahme starten“ geöffnet und nach „Stopp“ wieder freigegeben. Die letzten drei Aufnahmen bleiben ausschließlich im Speicher dieses Geräts; Big Quest verschickt sie nicht. Weitergegeben werden sie nur, wenn jemand sie selbst über „Teilen / Sichern“ hochlädt oder speichert. Jede Aufnahme lässt sich löschen."
+          },
+          {
+            "role": "imprint",
+            "actual": "Wird ergänzt.",
+            "expected": "Wird ergänzt."
+          },
+          {
+            "role": "notice",
+            "actual": "Wichtiger Hinweis. Es handelt sich um eine Spaß- und Lernanwendung ohne pädagogische Herkunft und ohne fachliche Beratung. Big Quest ist ein unabhängiges, privat entwickeltes Angebot. Aufgaben und Programmierung sind mit Unterstützung von KI entstanden, Fehler sind möglich. Ein in Big Quest ermittelter Übungsstand ist keine Bewertung und lässt keine Rückschlüsse auf schulische Beurteilungen zu. Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Anzeigen in Big Quest sind lediglich Hinweise; die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen.",
+            "expected": "Wichtiger Hinweis. Es handelt sich um eine Spaß- und Lernanwendung ohne pädagogische Herkunft und ohne fachliche Beratung. Big Quest ist ein unabhängiges, privat entwickeltes Angebot. Aufgaben und Programmierung sind mit Unterstützung von KI entstanden, Fehler sind möglich. Ein in Big Quest ermittelter Übungsstand ist keine Bewertung und lässt keine Rückschlüsse auf schulische Beurteilungen zu. Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Anzeigen in Big Quest sind lediglich Hinweise; die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen."
+          },
+          {
+            "role": "licences",
+            "actual": "Den QR-Code beim Verbinden eines Geräts liest jsQR 1.4.0 (Cosmo Wolfe und Mitwirkende) – Apache License 2.0. Unverändert in Big Quest eingebettet; das Kamerabild bleibt auf dem Gerät, kein fremder Server. https://github.com/cozmo/jsQR · Apache License 2.0",
+            "expected": "Den QR-Code beim Verbinden eines Geräts liest jsQR 1.4.0 (Cosmo Wolfe und Mitwirkende) – Apache License 2.0. Unverändert in Big Quest eingebettet; das Kamerabild bleibt auf dem Gerät, kein fremder Server. https://github.com/cozmo/jsQR · Apache License 2.0"
+          },
+          {
+            "role": "beta/version hint",
+            "actual": "Betafassungen tragen sichtbar „(Betaversion)“. Finale Freigaben erscheinen später als „V 1.0.0“.",
+            "expected": "Betafassungen tragen sichtbar „(Betaversion)“. Finale Freigaben erscheinen später als „V 1.0.0“."
+          }
+        ],
+        "principles": "LeitgedankenBe curious. Be brave. Keep growing.Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.Leitgedanken lesen ›",
+        "version": "Version: V 0.165 (Betaversion) · gebaut 03.12.2026 15:43 · 70a8cfd · Nach neuer Version suchen",
+        "toggles": [
+          [
+            "privacy",
+            "Datenschutz"
+          ],
+          [
+            "imprint",
+            "Impressum"
+          ],
+          [
+            "notice",
+            "Hinweis zu Big Quest"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "1280 About words/numbers counterexamples inside replaced component",
+      "status": "passed"
+    },
+    {
+      "name": "1280 real DE/EN principles target, Back and open About panels retained",
+      "status": "passed"
+    },
+    {
+      "name": "1280 G6 actual menu-access/language trace and retained route/disclosures",
+      "status": "passed"
+    }
+  ],
+  "traces": [
+    {
+      "device": {
+        "width": 390,
+        "mobile": true
+      },
+      "initial": {
+        "route": "#eltern/steuerung?kind=p_3ZFRZJM44X9PHEKG6VFCC6Q6GP",
+        "scrollY": 2607,
+        "questTop": 380.9375,
+        "questText": "Rounding RoadRounding to tens, hundreds and thousands – with the number line and the halfway point.New in Big Quest.on",
+        "headingTop": -2406.21875,
+        "heading": "Evaluations & Practice Settings ⓘ",
+        "open": [
+          "Maths · 5 of 10 quests available  ",
+          "Numbers & arithmetic · 4 of 4 quests available "
+        ]
+      },
+      "atMenuPointerdown": {
+        "scrollY": 0,
+        "headingTop": 200.78125
+      },
+      "opened": {
+        "route": "#eltern/steuerung?kind=p_3ZFRZJM44X9PHEKG6VFCC6Q6GP",
+        "scrollY": 0,
+        "questTop": 3292.234375,
+        "questText": "Rounding RoadRounding to tens, hundreds and thousands – with the number line and the halfway point.New in Big Quest.on",
+        "headingTop": 505.078125,
+        "heading": "Evaluations & Practice Settings ⓘ",
+        "open": [
+          "Maths · 5 of 10 quests available  ",
+          "Numbers & arithmetic · 4 of 4 quests available "
+        ]
+      },
+      "beforeLanguage": {
+        "route": "#eltern/steuerung?kind=p_3ZFRZJM44X9PHEKG6VFCC6Q6GP",
+        "scrollY": 0,
+        "questTop": 3292.234375,
+        "questText": "Rounding RoadRounding to tens, hundreds and thousands – with the number line and the halfway point.New in Big Quest.on",
+        "headingTop": 505.078125,
+        "heading": "Evaluations & Practice Settings ⓘ",
+        "open": [
+          "Maths · 5 of 10 quests available  ",
+          "Numbers & arithmetic · 4 of 4 quests available "
+        ]
+      },
+      "after": {
+        "route": "#eltern/steuerung?kind=p_3ZFRZJM44X9PHEKG6VFCC6Q6GP",
+        "scrollY": 0,
+        "questTop": 3008.234375,
+        "questText": "Rounding RoadAuf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte.Neu in Big Quest.ein",
+        "headingTop": 200.78125,
+        "heading": "Evaluations & Aufgabensteuerung ⓘ",
+        "open": [
+          "Maths · 5 von 10 Quests frei  ",
+          "Zahlen und Rechnen · 4 von 4 Quests frei "
+        ]
+      },
+      "oldOffscreenQuestMetricNotUsed": true
+    },
+    {
+      "device": {
+        "width": 1280,
+        "mobile": false
+      },
+      "initial": {
+        "route": "#eltern/steuerung?kind=p_52872CF40J6DAC8FT727YTG044",
+        "scrollY": 2309,
+        "questTop": 411.84375,
+        "questText": "Rounding RoadRounding to tens, hundreds and thousands – with the number line and the halfway point.New in Big Quest.on",
+        "headingTop": -2105,
+        "heading": "Evaluations & Practice Settings ⓘ",
+        "open": [
+          "Maths · 5 of 10 quests available  ",
+          "Numbers & arithmetic · 4 of 4 quests available "
+        ]
+      },
+      "atMenuPointerdown": {
+        "scrollY": 0,
+        "headingTop": 204
+      },
+      "opened": {
+        "route": "#eltern/steuerung?kind=p_52872CF40J6DAC8FT727YTG044",
+        "scrollY": 0,
+        "questTop": 3025.140625,
+        "questText": "Rounding RoadRounding to tens, hundreds and thousands – with the number line and the halfway point.New in Big Quest.on",
+        "headingTop": 508.296875,
+        "heading": "Evaluations & Practice Settings ⓘ",
+        "open": [
+          "Maths · 5 of 10 quests available  ",
+          "Numbers & arithmetic · 4 of 4 quests available "
+        ]
+      },
+      "beforeLanguage": {
+        "route": "#eltern/steuerung?kind=p_52872CF40J6DAC8FT727YTG044",
+        "scrollY": 0,
+        "questTop": 3025.140625,
+        "questText": "Rounding RoadRounding to tens, hundreds and thousands – with the number line and the halfway point.New in Big Quest.on",
+        "headingTop": 508.296875,
+        "heading": "Evaluations & Practice Settings ⓘ",
+        "open": [
+          "Maths · 5 of 10 quests available  ",
+          "Numbers & arithmetic · 4 of 4 quests available "
+        ]
+      },
+      "after": {
+        "route": "#eltern/steuerung?kind=p_52872CF40J6DAC8FT727YTG044",
+        "scrollY": 0,
+        "questTop": 2720.84375,
+        "questText": "Rounding RoadAuf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte.Neu in Big Quest.ein",
+        "headingTop": 204,
+        "heading": "Evaluations & Aufgabensteuerung ⓘ",
+        "open": [
+          "Maths · 5 von 10 Quests frei  ",
+          "Zahlen und Rechnen · 4 von 4 Quests frei "
+        ]
+      },
+      "oldOffscreenQuestMetricNotUsed": true
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T14:43:36.745Z"
+}

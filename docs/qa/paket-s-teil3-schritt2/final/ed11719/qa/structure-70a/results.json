@@ -1,0 +1,80 @@
+{
+  "commit": "70a8cfdc0d554178097cffc87d856c5c6051f320",
+  "harnessSHA256": "e04c024c237fc42e8d46e317a56d60b095dd3b9f8849bfa0a652ab23eca9ccd8",
+  "startedAt": "2026-12-03T14:41:30.232Z",
+  "checks": [
+    {
+      "name": "390 actual menu keyboard/focus/outside and exact full words",
+      "status": "passed"
+    },
+    {
+      "name": "390 exact Auto/no-evaluation and Help real import navigation",
+      "status": "passed"
+    },
+    {
+      "name": "390 complete unchanged About content, values and panels",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /0\\.165\\.0/. Input:\n\n'Version: V 0.165 (Betaversion) · gebaut 03.12.2026 15:41 · 70a8cfd · Nach neuer Version suchen'\n\n    at file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:8:1939\n    at async check (file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:4:45)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:8:2"
+    },
+    {
+      "name": "390 About words/numbers counterexamples inside replaced component",
+      "status": "passed"
+    },
+    {
+      "name": "390 real DE/EN principles target, Back and open About panels retained",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:10:736\n    at async check (file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:4:45)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:10:2"
+    },
+    {
+      "name": "390 moved data/permissions and Settings old-card absence",
+      "status": "passed"
+    },
+    {
+      "name": "390 real history practice→evaluation→Back→Back and direct-entry fallback",
+      "status": "passed"
+    },
+    {
+      "name": "390 G6 actual menu-access/language trace and retained route/disclosures",
+      "status": "failed",
+      "error": "locator.scrollIntoViewIfNeeded: Error: strict mode violation: locator('[data-practice-quest=\"round\"]') resolved to 2 elements:\n    1) <div class=\"pv-row bq-list-row\" data-practice-quest=\"round\">…</div> aka locator('div').filter({ hasText: /^Rounding Road$/ }).first()\n    2) <div class=\"pv-row bq-list-row\" data-practice-quest=\"round\">…</div> aka locator('.bq-switch-group > .ppractice-group > .bq-disclosure__body > div:nth-child(2)').first()\n\nCall log:\n\u001b[2m  - waiting for locator('[data-practice-quest=\"round\"]')\u001b[22m\n\n    at /workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:13:473\n    at async check (/workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:4:45)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:13:2"
+    },
+    {
+      "name": "1280 actual menu keyboard/focus/outside and exact full words",
+      "status": "passed"
+    },
+    {
+      "name": "1280 exact Auto/no-evaluation and Help real import navigation",
+      "status": "passed"
+    },
+    {
+      "name": "1280 complete unchanged About content, values and panels",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /0\\.165\\.0/. Input:\n\n'Version: V 0.165 (Betaversion) · gebaut 03.12.2026 15:41 · 70a8cfd · Nach neuer Version suchen'\n\n    at file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:8:1939\n    at async check (file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:4:45)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:8:2"
+    },
+    {
+      "name": "1280 About words/numbers counterexamples inside replaced component",
+      "status": "passed"
+    },
+    {
+      "name": "1280 real DE/EN principles target, Back and open About panels retained",
+      "status": "failed",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:10:736\n    at async check (file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:4:45)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:10:2"
+    },
+    {
+      "name": "1280 moved data/permissions and Settings old-card absence",
+      "status": "passed"
+    },
+    {
+      "name": "1280 real history practice→evaluation→Back→Back and direct-entry fallback",
+      "status": "passed"
+    },
+    {
+      "name": "1280 G6 actual menu-access/language trace and retained route/disclosures",
+      "status": "failed",
+      "error": "locator.scrollIntoViewIfNeeded: Error: strict mode violation: locator('[data-practice-quest=\"round\"]') resolved to 2 elements:\n    1) <div class=\"pv-row bq-list-row\" data-practice-quest=\"round\">…</div> aka locator('div').filter({ hasText: /^Rounding Road$/ }).first()\n    2) <div class=\"pv-row bq-list-row\" data-practice-quest=\"round\">…</div> aka locator('.bq-switch-group > .ppractice-group > .bq-disclosure__body > div:nth-child(2)').first()\n\nCall log:\n\u001b[2m  - waiting for locator('[data-practice-quest=\"round\"]')\u001b[22m\n\n    at /workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:13:473\n    at async check (/workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:4:45)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/structure-70a.mjs:13:2"
+    }
+  ],
+  "traces": [],
+  "errors": [],
+  "finishedAt": "2026-12-03T14:41:51.342Z"
+}

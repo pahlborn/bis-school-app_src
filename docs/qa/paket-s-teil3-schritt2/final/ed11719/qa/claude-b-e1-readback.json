@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-03T16:20:49.275834+00:00",
+  "finding": "Actual Claude B E1",
+  "baseline": "a4e59f21b408839805c91a66ad90c0059ce2180e",
+  "candidate": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "completeSingleLineRendererByteIdentical": true,
+  "region": "complete schoolEvaluationStepsHTML(de) function, including final closing brace",
+  "sha256": "e716686549d624008962c3f44b4bf8545fed4438d227228039aa0c648563fc4a",
+  "includesTrailingNewline": false,
+  "originalLeadingSeparatorParagraphs": 3,
+  "originalStep3TitleOnly": true,
+  "disposition": "Confirms no STEP2 content removal in this complete renderer. Do not invent replacement paragraphs under unchanged-content requirement. This source comparison does not overrule actual Claude B FAIL or independently settle every visual property; Atlas/G owns final visual classification."
+}

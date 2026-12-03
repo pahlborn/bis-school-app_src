@@ -1,0 +1,113 @@
+{
+  "checkedAt": "2026-12-03T16:21:33.126161+00:00",
+  "sourceCommit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "trackedClean": true,
+  "technicalVerdict": "PASS",
+  "externalClaudeOverallImageGate": "Separate Atlas gate, not certified by Sentinel",
+  "files": [
+    {
+      "file": "QA_REPORT-final-ed11719.md",
+      "sha256": "9c1e697113de6ee0b3cdb6d409421bcb8a789d779c20f8da81c8b0bfe11825ea"
+    },
+    {
+      "file": "ci-ed11719-readback.json",
+      "sha256": "0d9471e21ca95bf2aad8b121e360700b433c01da434f288f5dc3e2c72fc03a9c"
+    },
+    {
+      "file": "source-artifact-ed11719.json",
+      "sha256": "e0aafaf94914564c4aabcea48bb5aa822f284267b791fb9061cc2de11dbd1748"
+    },
+    {
+      "file": "identity-ed11719.json",
+      "sha256": "d2cf97417958ec9477dcc5cc9e1b9bbd0c78cbfff29f5e6e3d048e21a139d615"
+    },
+    {
+      "file": "build-ed11719.json",
+      "sha256": "52c8d83043507997dd1c5571b35d0d3a8aa0b0a88c6363f2793a07a88879feff"
+    },
+    {
+      "file": "build-author-readback-ed11719.json",
+      "sha256": "8d15919bb791595e974c386ee1658d822f340e034cc773bc4c49975f117c3f1c"
+    },
+    {
+      "file": "zero-root-final.mjs",
+      "sha256": "2e11664588f5a4a73fd3575d88ecf92c4f64b29698d8a5c88190840e2c7d7534"
+    },
+    {
+      "file": "zero-root-ed11719/results.json",
+      "sha256": "b7a137e775b900426175d4d90ecd691902fbd125f58944c0b760c32cd5036367"
+    },
+    {
+      "file": "help-lower-ed11719.mjs",
+      "sha256": "dc17f89d447b2a396c55e605e697bc24b8d009aed88f27c7f1bb89bc5caaa8f4"
+    },
+    {
+      "file": "help-lower-ed11719/manifest.json",
+      "sha256": "c496ca457a5dab3497bcce6643fec0acfde3f01c2e371dfc2edacab9a084088a"
+    },
+    {
+      "file": "help-lower-ed11719/pairs.json",
+      "sha256": "bcd91e4d6b59df0bbf0d4d60b29d07f31c2461d3d1cc0f3af753c75d1813818a"
+    },
+    {
+      "file": "claude-b-e1-readback.json",
+      "sha256": "739b58d0cc8ac8e498a8491ba5ad38941ecf7c0199d40d09bb51772c262cb617"
+    },
+    {
+      "file": "historical-harness-identity.json",
+      "sha256": "a8693c057f7e726a3f445da18fe6de3cc04079302886ad09b6daf10858c2ada9"
+    },
+    {
+      "file": "source-delta-cf0.json",
+      "sha256": "e786aa155a4cbaa808a8a7997b70c71317ce71f78fe8e0691778531ac37fd254"
+    },
+    {
+      "file": "docs-audit-cf0.json",
+      "sha256": "d86339b30f95a9b77d0a425c75ab20f1d87a4e9eb3d65384b513b04dbe6ef6b9"
+    },
+    {
+      "file": "identity-cf0.json",
+      "sha256": "ef3ed93e7662c3dc26ef5aa33da40cd8848a2cc612385b2a1432a99394285725"
+    },
+    {
+      "file": "recovery-cf0.mjs",
+      "sha256": "6ef93434d3eda6780cb6117736fcfe2ff5872cc06986faae823e8ba72b04e01a"
+    },
+    {
+      "file": "recovery-cf0/results.json",
+      "sha256": "c8292047dad21dfe0d5f155291bb61e7164ab82f06abe017e963a5a7dda8502c"
+    },
+    {
+      "file": "info-name-zero-cf0.mjs",
+      "sha256": "5de52284e69654553d7bfd85ed153abc811aafe5cb227e7cfc87dbfd62e37d51"
+    },
+    {
+      "file": "info-name-zero-cf0/results.json",
+      "sha256": "0e75d8ef1447eaa4cb4e8b408a87014ee6d5315a31800316e7bb21d7a1df60dd"
+    },
+    {
+      "file": "zero-child-completed-cf0.mjs",
+      "sha256": "968fb5d64d731e6672115783a1b80da1759e88678a34a4a2f80d4e3bd53ab66b"
+    },
+    {
+      "file": "zero-child-completed-cf0/results.json",
+      "sha256": "651806be61e419709810c355715b5299b959991b789bf3238318d1e9c70ad98e"
+    },
+    {
+      "file": "strict-advent-cf0.json",
+      "sha256": "af024cfdcb2b7324aa7d1ec88adc141c5a319b325dbbbd0f8b9af324fc839efc"
+    },
+    {
+      "file": "QA_REPORT-70a-interim.md",
+      "sha256": "22e9f282f45699e41c1abc10cf48490cfbf10d09f038797dbc9266e4f37737c8"
+    },
+    {
+      "file": "QA_REPORT-70a-addendum-zero-child.md",
+      "sha256": "2f361220b186c7ab1e261846fe507dd8e656dd6197f74205778781009f06c42f"
+    },
+    {
+      "file": "QA_REPORT-cf0-interim.md",
+      "sha256": "87bdae2f6968ecb30503977dcdee33fe2fa97ae2211bc2b21b5a4fbed686fc31"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-03T16:12:28.960154+00:00",
+  "sourceCommit": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "authorBuildPath": "/workspace/work/bq-paket-s3-step2-control-20261203/build-ed11719/index.html",
+  "authorBuildSHA256": "53598c39ba05769f1de877e2549d4c02cb657c0f1977ff5d28a6f8e31854a874",
+  "manifestSHA256": "2c28263f3da83883e5902695baf524fcb4a9721dd0594d8489e73c1fc722755e",
+  "version": {
+    "n": 353,
+    "major": 0,
+    "minor": 165,
+    "patch": 0,
+    "kanal": "beta",
+    "hash": "ed11719",
+    "date": "03.12.2026 16:59",
+    "draft": false
+  },
+  "canonicalExact": true,
+  "fontsExactlyOnce": true,
+  "independentBuildChecks": 18,
+  "independentBuildSHA256": "93097524b857a9ede82627a577a1617b0a5279805b51834b6044d99d834f8055",
+  "independentBuildDate": "03.12.2026 17:08",
+  "identicalExceptPreciselyVerifiedMetadataFields": [
+    "APP_VERSION.date",
+    "APP_RELEASES[0].date"
+  ],
+  "allOtherBundleBytesIdentical": true,
+  "validationHistory": "The first one-field-only date assumption was rejected: the unchanged release builder also stamps APP_RELEASES[0].date. A literal-count assumption also matched an existing regex string; anchored actual const declarations were then used. Both complete JSON structures have only the two exact date differences. No broad copy/number filter or product failure is inferred."
+}

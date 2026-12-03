@@ -1,0 +1,1601 @@
+{
+  "commit": "70a8cfdc0d554178097cffc87d856c5c6051f320",
+  "harnessSHA256": "406f2e87c667dd30f69ce2b1bb15cbc229ee4bef7ce4177ff9d3e32952d785a8",
+  "startedAt": "2026-12-03T14:45:23.602Z",
+  "platform": "Explicit OS capability/window/native-message spies; real existing controls and real generated files, no system dialog/provider claim.",
+  "checks": [
+    {
+      "name": "390 actual signup recovery share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "390 recovery visible German overrides changed/stale global language",
+      "status": "passed",
+      "data": {
+        "shares": 2,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      }
+    },
+    {
+      "name": "390 backup actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "390 HTML actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "390 JSON actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "390 worksheet PDF actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "390 ordinary unsupported-share fallback retains real download",
+      "status": "passed",
+      "data": {
+        "file": "big-quest-sicherung-synthetic-child-2026-12-03.json"
+      }
+    },
+    {
+      "name": "390 approved actual invitation and calendar files DE/EN",
+      "status": "passed"
+    },
+    {
+      "name": "390 native actual capability trigger preserves import boundary DE/EN",
+      "status": "passed"
+    },
+    {
+      "name": "390 every reachable parent source/school/licence URL stays gated",
+      "status": "passed",
+      "data": {
+        "uniqueURLs": 62
+      }
+    },
+    {
+      "name": "1280 actual signup recovery share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "1280 recovery visible German overrides changed/stale global language",
+      "status": "passed",
+      "data": {
+        "shares": 2,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      }
+    },
+    {
+      "name": "1280 backup actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "1280 HTML actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "1280 JSON actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "1280 worksheet PDF actual share Cancel/Escape/Abort/activation",
+      "status": "passed"
+    },
+    {
+      "name": "1280 ordinary unsupported-share fallback retains real download",
+      "status": "passed",
+      "data": {
+        "file": "big-quest-sicherung-synthetic-child-2026-12-03.json"
+      }
+    },
+    {
+      "name": "1280 approved actual invitation and calendar files DE/EN",
+      "status": "passed"
+    },
+    {
+      "name": "1280 native actual capability trigger preserves import boundary DE/EN",
+      "status": "passed"
+    },
+    {
+      "name": "1280 every reachable parent source/school/licence URL stays gated",
+      "status": "passed",
+      "data": {
+        "uniqueURLs": 62
+      }
+    },
+    {
+      "name": "actual a4 source fails the new pre-Continue share criterion",
+      "status": "passed",
+      "data": {
+        "source": "a4e59f2 actual assembly, same synthetic setup",
+        "observed": {
+          "shares": 1,
+          "downloads": 0,
+          "external": 0,
+          "native": 0
+        }
+      }
+    }
+  ],
+  "inventory": [
+    {
+      "device": 390,
+      "state": "aboutapp",
+      "url": "https://github.com/cozmo/jsQR",
+      "effect": {
+        "url": "https://github.com/cozmo/jsQR",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "aboutapp",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "effect": {
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback",
+      "effect": {
+        "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+      "effect": {
+        "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.learningscientists.org/blog/2016/8/11-1",
+      "effect": {
+        "url": "https://www.learningscientists.org/blog/2016/8/11-1",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+      "effect": {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/0034654307313795",
+      "effect": {
+        "url": "https://doi.org/10.3102/0034654307313795",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/003465430298487",
+      "effect": {
+        "url": "https://doi.org/10.3102/003465430298487",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/0034654314564881",
+      "effect": {
+        "url": "https://doi.org/10.3102/0034654314564881",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/00346543073003277",
+      "effect": {
+        "url": "https://doi.org/10.3102/00346543073003277",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1007/s10648-007-9049-0",
+      "effect": {
+        "url": "https://doi.org/10.1007/s10648-007-9049-0",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1007/BF03395423",
+      "effect": {
+        "url": "https://doi.org/10.1007/BF03395423",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1080/0950069880100204",
+      "effect": {
+        "url": "https://doi.org/10.1080/0950069880100204",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01454.x",
+      "effect": {
+        "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01454.x",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1007/s10648-010-9127-6",
+      "effect": {
+        "url": "https://doi.org/10.1007/s10648-010-9127-6",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/00346543060002265",
+      "effect": {
+        "url": "https://doi.org/10.3102/00346543060002265",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1207/S15326985EP3801_3",
+      "effect": {
+        "url": "https://doi.org/10.1207/S15326985EP3801_3",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/0034654308325185",
+      "effect": {
+        "url": "https://doi.org/10.3102/0034654308325185",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1177/0956797615592630",
+      "effect": {
+        "url": "https://doi.org/10.1177/0956797615592630",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1177/0956797617739704",
+      "effect": {
+        "url": "https://doi.org/10.1177/0956797617739704",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.3758/MC.37.8.1077",
+      "effect": {
+        "url": "https://doi.org/10.3758/MC.37.8.1077",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1016/j.compedu.2015.08.011",
+      "effect": {
+        "url": "https://doi.org/10.1016/j.compedu.2015.08.011",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1037/a0028389",
+      "effect": {
+        "url": "https://doi.org/10.1037/a0028389",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1016/j.jecp.2016.03.009",
+      "effect": {
+        "url": "https://doi.org/10.1016/j.jecp.2016.03.009",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1080/00461520.2012.683559",
+      "effect": {
+        "url": "https://doi.org/10.1080/00461520.2012.683559",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1016/j.tics.2010.09.003",
+      "effect": {
+        "url": "https://doi.org/10.1016/j.tics.2010.09.003",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+      "effect": {
+        "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/",
+      "effect": {
+        "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/",
+      "effect": {
+        "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.ibo.org/terms-and-conditions/intellectual-property/",
+      "effect": {
+        "url": "https://www.ibo.org/terms-and-conditions/intellectual-property/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.bis-school.com/about/purpose",
+      "effect": {
+        "url": "https://www.bis-school.com/about/purpose",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.bis-school.com/fs/pages/1629",
+      "effect": {
+        "url": "https://www.bis-school.com/fs/pages/1629",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.bis-school.com/admissions/resources",
+      "effect": {
+        "url": "https://www.bis-school.com/admissions/resources",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.sfusd.edu/departments/mathematics",
+      "effect": {
+        "url": "https://www.sfusd.edu/departments/mathematics",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.sfusd.edu/departments/mathematics-department-page/math-family-resources",
+      "effect": {
+        "url": "https://www.sfusd.edu/departments/mathematics-department-page/math-family-resources",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.thecorestandards.org/Math/Content/3/",
+      "effect": {
+        "url": "https://www.thecorestandards.org/Math/Content/3/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.thecorestandards.org/ELA-Literacy/",
+      "effect": {
+        "url": "https://www.thecorestandards.org/ELA-Literacy/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.nextgenscience.org/overview-dci",
+      "effect": {
+        "url": "https://www.nextgenscience.org/overview-dci",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutsch",
+      "effect": {
+        "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutsch",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculum",
+      "effect": {
+        "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculum",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/",
+      "effect": {
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+      "effect": {
+        "url": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/",
+      "effect": {
+        "url": "https://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/21",
+      "effect": {
+        "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/21",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://diagnosticquestions.com/",
+      "effect": {
+        "url": "https://diagnosticquestions.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.youcubed.org/resource/parent-resources/",
+      "effect": {
+        "url": "https://www.youcubed.org/resource/parent-resources/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/",
+      "effect": {
+        "url": "https://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+      "effect": {
+        "url": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.sofatutor.com/",
+      "effect": {
+        "url": "https://www.sofatutor.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://de.bettermarks.com/",
+      "effect": {
+        "url": "https://de.bettermarks.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.prodigygame.com/main-en/parents/",
+      "effect": {
+        "url": "https://www.prodigygame.com/main-en/parents/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z3c6tfr",
+      "effect": {
+        "url": "https://www.bbc.co.uk/bitesize/articles/z3c6tfr",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.typingclub.com/",
+      "effect": {
+        "url": "https://www.typingclub.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://www.typing.com/",
+      "effect": {
+        "url": "https://www.typing.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://github.com/tunapanda/h5p-standalone",
+      "effect": {
+        "url": "https://github.com/tunapanda/h5p-standalone",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+      "effect": {
+        "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://surveyjs.io/licensing",
+      "effect": {
+        "url": "https://surveyjs.io/licensing",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/",
+      "effect": {
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API",
+      "effect": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "effect": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "concept",
+      "url": "https://openfontlicense.org/",
+      "effect": {
+        "url": "https://openfontlicense.org/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 390,
+      "state": "backup",
+      "url": "https://github.com/pahlborn/bis-school-app_src/blob/main/docs/endgueltig-loeschen.md",
+      "effect": {
+        "url": "https://github.com/pahlborn/bis-school-app_src/blob/main/docs/endgueltig-loeschen.md",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "aboutapp",
+      "url": "https://github.com/cozmo/jsQR",
+      "effect": {
+        "url": "https://github.com/cozmo/jsQR",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "aboutapp",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "effect": {
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback",
+      "effect": {
+        "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedback",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+      "effect": {
+        "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.learningscientists.org/blog/2016/8/11-1",
+      "effect": {
+        "url": "https://www.learningscientists.org/blog/2016/8/11-1",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+      "effect": {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10589297/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/0034654307313795",
+      "effect": {
+        "url": "https://doi.org/10.3102/0034654307313795",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/003465430298487",
+      "effect": {
+        "url": "https://doi.org/10.3102/003465430298487",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/0034654314564881",
+      "effect": {
+        "url": "https://doi.org/10.3102/0034654314564881",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/00346543073003277",
+      "effect": {
+        "url": "https://doi.org/10.3102/00346543073003277",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1007/s10648-007-9049-0",
+      "effect": {
+        "url": "https://doi.org/10.1007/s10648-007-9049-0",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1007/BF03395423",
+      "effect": {
+        "url": "https://doi.org/10.1007/BF03395423",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1080/0950069880100204",
+      "effect": {
+        "url": "https://doi.org/10.1080/0950069880100204",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01454.x",
+      "effect": {
+        "url": "https://doi.org/10.1111/j.2044-8295.1975.tb01454.x",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1007/s10648-010-9127-6",
+      "effect": {
+        "url": "https://doi.org/10.1007/s10648-010-9127-6",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/00346543060002265",
+      "effect": {
+        "url": "https://doi.org/10.3102/00346543060002265",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1207/S15326985EP3801_3",
+      "effect": {
+        "url": "https://doi.org/10.1207/S15326985EP3801_3",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.3102/0034654308325185",
+      "effect": {
+        "url": "https://doi.org/10.3102/0034654308325185",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1177/0956797615592630",
+      "effect": {
+        "url": "https://doi.org/10.1177/0956797615592630",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1177/0956797617739704",
+      "effect": {
+        "url": "https://doi.org/10.1177/0956797617739704",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.3758/MC.37.8.1077",
+      "effect": {
+        "url": "https://doi.org/10.3758/MC.37.8.1077",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1016/j.compedu.2015.08.011",
+      "effect": {
+        "url": "https://doi.org/10.1016/j.compedu.2015.08.011",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1037/a0028389",
+      "effect": {
+        "url": "https://doi.org/10.1037/a0028389",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1016/j.jecp.2016.03.009",
+      "effect": {
+        "url": "https://doi.org/10.1016/j.jecp.2016.03.009",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1080/00461520.2012.683559",
+      "effect": {
+        "url": "https://doi.org/10.1080/00461520.2012.683559",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1016/j.tics.2010.09.003",
+      "effect": {
+        "url": "https://doi.org/10.1016/j.tics.2010.09.003",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+      "effect": {
+        "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/",
+      "effect": {
+        "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/",
+      "effect": {
+        "url": "https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.ibo.org/terms-and-conditions/intellectual-property/",
+      "effect": {
+        "url": "https://www.ibo.org/terms-and-conditions/intellectual-property/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.bis-school.com/about/purpose",
+      "effect": {
+        "url": "https://www.bis-school.com/about/purpose",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.bis-school.com/fs/pages/1629",
+      "effect": {
+        "url": "https://www.bis-school.com/fs/pages/1629",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.bis-school.com/admissions/resources",
+      "effect": {
+        "url": "https://www.bis-school.com/admissions/resources",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.sfusd.edu/departments/mathematics",
+      "effect": {
+        "url": "https://www.sfusd.edu/departments/mathematics",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.sfusd.edu/departments/mathematics-department-page/math-family-resources",
+      "effect": {
+        "url": "https://www.sfusd.edu/departments/mathematics-department-page/math-family-resources",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.thecorestandards.org/Math/Content/3/",
+      "effect": {
+        "url": "https://www.thecorestandards.org/Math/Content/3/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.thecorestandards.org/ELA-Literacy/",
+      "effect": {
+        "url": "https://www.thecorestandards.org/ELA-Literacy/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.nextgenscience.org/overview-dci",
+      "effect": {
+        "url": "https://www.nextgenscience.org/overview-dci",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutsch",
+      "effect": {
+        "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutsch",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculum",
+      "effect": {
+        "url": "https://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculum",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/",
+      "effect": {
+        "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+      "effect": {
+        "url": "https://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdf",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/",
+      "effect": {
+        "url": "https://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/21",
+      "effect": {
+        "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/21",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://diagnosticquestions.com/",
+      "effect": {
+        "url": "https://diagnosticquestions.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.youcubed.org/resource/parent-resources/",
+      "effect": {
+        "url": "https://www.youcubed.org/resource/parent-resources/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/",
+      "effect": {
+        "url": "https://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+      "effect": {
+        "url": "https://blog.duolingo.com/how-duolingo-streak-builds-habit/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.sofatutor.com/",
+      "effect": {
+        "url": "https://www.sofatutor.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://de.bettermarks.com/",
+      "effect": {
+        "url": "https://de.bettermarks.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.prodigygame.com/main-en/parents/",
+      "effect": {
+        "url": "https://www.prodigygame.com/main-en/parents/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.bbc.co.uk/bitesize/articles/z3c6tfr",
+      "effect": {
+        "url": "https://www.bbc.co.uk/bitesize/articles/z3c6tfr",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.typingclub.com/",
+      "effect": {
+        "url": "https://www.typingclub.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://www.typing.com/",
+      "effect": {
+        "url": "https://www.typing.com/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://github.com/tunapanda/h5p-standalone",
+      "effect": {
+        "url": "https://github.com/tunapanda/h5p-standalone",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+      "effect": {
+        "url": "https://github.com/open-spaced-repetition/ts-fsrs",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://surveyjs.io/licensing",
+      "effect": {
+        "url": "https://surveyjs.io/licensing",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/",
+      "effect": {
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API",
+      "effect": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_API",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "effect": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "concept",
+      "url": "https://openfontlicense.org/",
+      "effect": {
+        "url": "https://openfontlicense.org/",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    },
+    {
+      "device": 1280,
+      "state": "backup",
+      "url": "https://github.com/pahlborn/bis-school-app_src/blob/main/docs/endgueltig-loeschen.md",
+      "effect": {
+        "url": "https://github.com/pahlborn/bis-school-app_src/blob/main/docs/endgueltig-loeschen.md",
+        "target": "_blank",
+        "features": "noopener,noreferrer"
+      }
+    }
+  ],
+  "records": [
+    {
+      "label": "initial adult recovery",
+      "language": "de",
+      "selector": "#recFile",
+      "before": {
+        "shares": 0,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 2,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "Big-Quest-Wiederherstellungscode-synthetic-parent.txt",
+        "type": "text/plain",
+        "bytes": 408,
+        "active": true
+      }
+    },
+    {
+      "label": "parent backup",
+      "language": "de",
+      "selector": "[data-backup]",
+      "before": {
+        "shares": 2,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 4,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "big-quest-sicherung-synthetic-child-2026-12-03.json",
+        "type": "application/json",
+        "bytes": 396,
+        "active": true
+      }
+    },
+    {
+      "label": "family HTML",
+      "language": "de",
+      "selector": "#kExHtml",
+      "before": {
+        "shares": 4,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 6,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "big-quest-synthetic-child-2026-12-03.html",
+        "type": "text/html",
+        "bytes": 10653,
+        "active": true
+      }
+    },
+    {
+      "label": "family JSON",
+      "language": "de",
+      "selector": "#kExJson",
+      "before": {
+        "shares": 6,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 8,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "big-quest-synthetic-child-2026-12-03.json",
+        "type": "application/json",
+        "bytes": 10973,
+        "active": true
+      }
+    },
+    {
+      "label": "parent worksheet",
+      "language": "de",
+      "selector": "#sheetPdf",
+      "before": {
+        "shares": 8,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 10,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "Practice sheet 1 2026-12-03.pdf",
+        "type": "application/pdf",
+        "bytes": 36346,
+        "active": true
+      }
+    },
+    {
+      "label": "initial adult recovery",
+      "language": "de",
+      "selector": "#recFile",
+      "before": {
+        "shares": 0,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 2,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "Big-Quest-Wiederherstellungscode-synthetic-parent.txt",
+        "type": "text/plain",
+        "bytes": 408,
+        "active": true
+      }
+    },
+    {
+      "label": "parent backup",
+      "language": "de",
+      "selector": "[data-backup]",
+      "before": {
+        "shares": 2,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 4,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "big-quest-sicherung-synthetic-child-2026-12-03.json",
+        "type": "application/json",
+        "bytes": 396,
+        "active": true
+      }
+    },
+    {
+      "label": "family HTML",
+      "language": "de",
+      "selector": "#kExHtml",
+      "before": {
+        "shares": 4,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 6,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "big-quest-synthetic-child-2026-12-03.html",
+        "type": "text/html",
+        "bytes": 10653,
+        "active": true
+      }
+    },
+    {
+      "label": "family JSON",
+      "language": "de",
+      "selector": "#kExJson",
+      "before": {
+        "shares": 6,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 8,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "big-quest-synthetic-child-2026-12-03.json",
+        "type": "application/json",
+        "bytes": 10973,
+        "active": true
+      }
+    },
+    {
+      "label": "parent worksheet",
+      "language": "de",
+      "selector": "#sheetPdf",
+      "before": {
+        "shares": 8,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "after": {
+        "shares": 10,
+        "downloads": 0,
+        "external": 0,
+        "native": 0
+      },
+      "shared": {
+        "name": "Practice sheet 1 2026-12-03.pdf",
+        "type": "application/pdf",
+        "bytes": 66002,
+        "active": true
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T14:46:40.058Z"
+}

@@ -1,0 +1,187 @@
+{
+  "head": "ed11719a0d4f1811eba01f9526268df843de8a33",
+  "run": 47146633217,
+  "checkedAt": "2026-12-03T16:17:10.575308+00:00",
+  "totals": {
+    "tests": 1395,
+    "pass": 1395,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "jobs": [
+    {
+      "job": "build",
+      "sha256": "62adbd95e9fe5edd6139a3b7f40c096d75f51a944e6eff6adcf1f648d336bdec",
+      "totals": {
+        "tests": [],
+        "pass": [],
+        "fail": [],
+        "cancelled": [],
+        "skipped": [],
+        "todo": []
+      }
+    },
+    {
+      "job": "verify1",
+      "sha256": "d87b24fe48898b388ded3c01786ce1657e1c193f7e815dd88e3c0d91157c0218",
+      "totals": {
+        "tests": [
+          270
+        ],
+        "pass": [
+          270
+        ],
+        "fail": [
+          0
+        ],
+        "cancelled": [
+          0
+        ],
+        "skipped": [
+          0
+        ],
+        "todo": [
+          0
+        ]
+      }
+    },
+    {
+      "job": "verify2",
+      "sha256": "55d699f16e12bac903e32589034efd3b2d14f3152245debd2005cab34b3a86f4",
+      "totals": {
+        "tests": [
+          218
+        ],
+        "pass": [
+          218
+        ],
+        "fail": [
+          0
+        ],
+        "cancelled": [
+          0
+        ],
+        "skipped": [
+          0
+        ],
+        "todo": [
+          0
+        ]
+      }
+    },
+    {
+      "job": "verify3",
+      "sha256": "92631a5388ae382e6f2507719986b8eb7ff106913147bb3dd494f4f3fb826f9d",
+      "totals": {
+        "tests": [
+          231
+        ],
+        "pass": [
+          231
+        ],
+        "fail": [
+          0
+        ],
+        "cancelled": [
+          0
+        ],
+        "skipped": [
+          0
+        ],
+        "todo": [
+          0
+        ]
+      }
+    },
+    {
+      "job": "verify4",
+      "sha256": "e663909c8ee4397d6a152780db0ecd3b966747af54547c5bf47d2448236ebbc7",
+      "totals": {
+        "tests": [
+          204
+        ],
+        "pass": [
+          204
+        ],
+        "fail": [
+          0
+        ],
+        "cancelled": [
+          0
+        ],
+        "skipped": [
+          0
+        ],
+        "todo": [
+          0
+        ]
+      }
+    },
+    {
+      "job": "verify5",
+      "sha256": "ce10fb35edefcd4ce0763351a19754d91745cf9dad60509fffb8f00677e7234c",
+      "totals": {
+        "tests": [
+          197
+        ],
+        "pass": [
+          197
+        ],
+        "fail": [
+          0
+        ],
+        "cancelled": [
+          0
+        ],
+        "skipped": [
+          0
+        ],
+        "todo": [
+          0
+        ]
+      }
+    },
+    {
+      "job": "verify6",
+      "sha256": "6b8cdf66d258a13b4a12e3fa2cf01301b2f4f79f55e0586e12ef18a2d15f2570",
+      "totals": {
+        "tests": [
+          275
+        ],
+        "pass": [
+          275
+        ],
+        "fail": [
+          0
+        ],
+        "cancelled": [
+          0
+        ],
+        "skipped": [
+          0
+        ],
+        "todo": [
+          0
+        ]
+      }
+    }
+  ],
+  "exactCommittedStep2CasesExecutedPassed": [
+    "STEP2 critical real assembled header: zero/one/many children, actual menu routes, keyboard/Escape/focus and device geometry",
+    "STEP2 critical actual local-core teacher grant keeps read-only menu without Settings or writes",
+    "STEP2 actual overview, first steps, About/principles/data navigation and one-card child-name validation/recovery",
+    "STEP2 every actual parent source/licence/school link is anchored and has no external effect before Continue, Cancel or Escape",
+    "STEP2 supported native share is gated at its real adult trigger, with fresh Continue activation and ordinary download fallback",
+    "STEP2 actual adult signup, key renewal and forgotten-password recovery preserve authoritative roles at the Share boundary",
+    "STEP2 restored full selected-child name and original version explanation retain canonical roles, content and fault sensitivity",
+    "STEP2 complete canonical slots and full changed-menu text reject font, spacing and unauthorized-content faults",
+    "STEP2 approved invitation/calendar copy gates actual files and native Toddle import without effects on Cancel/Escape",
+    "STEP2 quiet overview follows real stored Automatic/Manual and confirmed evaluation presence in DE/EN",
+    "STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion"
+  ],
+  "localFullSuiteDuplicated": false,
+  "validationHistory": "The first readback script expected older per-job totals arrays; the provided final manifest uses scalar counts instead. Actual schema was read and raw TAP arrays were checked against those exact scalar values. No CI or product failure is inferred from that parser schema mismatch.",
+  "scope": "Technical QA gate only. Actual external Claude image approval remains Atlas separate gate."
+}

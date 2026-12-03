@@ -1,0 +1,454 @@
+{
+  "commit": "cf0ec00688739fc41512c2abd9861421db91b5e1",
+  "harnessSHA256": "5de52284e69654553d7bfd85ed153abc811aafe5cb227e7cfc87dbfd62e37d51",
+  "startedAt": "2026-12-03T15:36:18.119Z",
+  "synthetic": true,
+  "checks": [
+    {
+      "name": "390 actual full parent name retained in DE/EN",
+      "status": "passed"
+    },
+    {
+      "name": "390 light de original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "390 light en original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark de original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "390 dark en original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "390 original Version entry-loss counterfault is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "390 real post-last-child data information reachable, unchanged words, no new operations",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#pDataExport [data-parent-data]')\u001b[22m\n\n    at /workspace/work/bq-paket-s3-step2-control-20261203/qa/info-name-zero-cf0.mjs:12:1435\n    at async check (/workspace/work/bq-paket-s3-step2-control-20261203/qa/info-name-zero-cf0.mjs:5:45)\n    at async file:///workspace/work/bq-paket-s3-step2-control-20261203/qa/info-name-zero-cf0.mjs:12:2"
+    },
+    {
+      "name": "1280 actual full parent name retained in DE/EN",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light de original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "1280 light en original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark de original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "1280 dark en original Version explanation and actual hit/focus/dialog",
+      "status": "passed"
+    },
+    {
+      "name": "1280 original Version entry-loss counterfault is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "1280 real post-last-child data information reachable, unchanged words, no new operations",
+      "status": "passed"
+    }
+  ],
+  "captures": [
+    {
+      "file": "version-info-390-light-de.png",
+      "sha256": "592f20e6f3d42c2b4b70ab000c914ed801a837c04744f9e110ff676b83cfbca2",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "version-info-390-light-en.png",
+      "sha256": "b42e798fde8668b6ed7a9ebe2315e1dfcda24c46f6e87e80af805f32acd7423d",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 17
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 17
+      }
+    },
+    {
+      "file": "version-info-390-dark-de.png",
+      "sha256": "87c0a7b7fd30cb319f0252633338ba43b704c4654efe2da0023138f2f400777b",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "version-info-390-dark-en.png",
+      "sha256": "6c43a556555fbd973c314f696791caf66821430c2ce2716186d606af59667427",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 17
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 17
+      }
+    },
+    {
+      "file": "zero-child-data-390-light.png",
+      "sha256": "be84e59560725906150a2bd3b44f2a07eff56ebb8795ceb8dc7126a1b1e645f6",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "zero-child-data-390-dark.png",
+      "sha256": "92850cf257487eeb50d2317883373b2865830432c0daec2ff3c2dbfdb6ebe150",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "version-info-1280-light-de.png",
+      "sha256": "05fba6a3e0a5baa4bdd886894c70b14a9ac06ee09de48be210d65fba5d0a56f4",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "version-info-1280-light-en.png",
+      "sha256": "3401d3c0ac1d2f2bae78cf410ba3eb8560152884904409a025052530bfb826f9",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "version-info-1280-dark-de.png",
+      "sha256": "60f5eaeb5b617cf33c8ba992d6c9445b25880da7dccab558143bd67a172ba827",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "version-info-1280-dark-en.png",
+      "sha256": "dc58e63100d501971fff9fc0f0c52da43df8afd2aef16e1c5cca953bd77f2113",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "zero-child-data-1280-light.png",
+      "sha256": "c92dc68620d3716041c90cff2ffd62ae978a1891b871a81659c51596b56b4eaf",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "light",
+        "scrollY": 0
+      }
+    },
+    {
+      "file": "zero-child-data-1280-dark.png",
+      "sha256": "501ba1aad113f53389e725a9735f0636cdf10c034b6ddbeb8b9627303ec138c2",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "theme": "dark",
+        "scrollY": 0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "device": {
+        "width": 390,
+        "mobile": true
+      },
+      "mode": "light",
+      "lang": "de",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 390,
+        "mobile": true
+      },
+      "mode": "light",
+      "lang": "en",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 390,
+        "mobile": true
+      },
+      "mode": "dark",
+      "lang": "de",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 390,
+        "mobile": true
+      },
+      "mode": "dark",
+      "lang": "en",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 1280,
+        "mobile": false
+      },
+      "mode": "light",
+      "lang": "de",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 1280,
+        "mobile": false
+      },
+      "mode": "light",
+      "lang": "en",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 1280,
+        "mobile": false
+      },
+      "mode": "dark",
+      "lang": "de",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 1280,
+        "mobile": false
+      },
+      "mode": "dark",
+      "lang": "en",
+      "fullName": "Synthetic Surname",
+      "originalCompleteExplanation": true,
+      "box": {
+        "w": 44,
+        "h": 44,
+        "center": true,
+        "font": "Nunito, system-ui, sans-serif",
+        "margin": "0px"
+      }
+    },
+    {
+      "device": {
+        "width": 1280,
+        "mobile": false
+      },
+      "zeroChildSettingsText": "Elternbereich ·keine Daten Ihrer Kinder auf diesem GerätHilfe☰Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden🔄 Letzter Abgleich: gerade eben ⓘ← Zurück⚙️ EinstellungenEinstellungen für Ihr Kindgilt nur für dieses Kind💾 Sicherung & DatenLernstand sichern und zurückspielenDaten exportieren und löschenEinstellungen für die Familiegilt für alle Kinder und Geräte👪 FamilieKinder und ElternKind hinzufügen, zweiten Elternteil einladenÖffnen📱 Meine GeräteZugangsdaten und GeräteMeine Geräte📍 Linux (Chrome) (dieses Gerät)seit 03.12.2026 16:37 · zuletzt 03.12.2026 16:38📲 Weiteres Gerät verbindenZugang neu absichernBenutzen Sie das, wenn jemand Ihr Passwort kennen könnte. Sie setzen ein neues Passwort, sichern Ihren Zugang neu ab und bekommen einen neuen Wiederherstellungscode. Den sichern Sie danach bitte gleich. Auf anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an.🔑 Zugang neu absichern"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-03T15:38:06.265Z"
+}
