@@ -282,6 +282,7 @@ Entschieden (Peter 03.12.):
 
 - **Kopf auf Unterseiten:** Die Kopfzeile erscheint auf jeder Seite des Elternbereichs. Der große Titel „Big Quest“ mit Motto steht nur auf der Übersicht.
 - **Kopfzeile und Navigation:** Die Kopfzeile trennt nach Zweck. Links „Elternbereich · [Name] ▾“ (Kindauswahl als Teil des Titels), rechts „Hilfe“ (sichtbar) und „☰“ (Menü). Im Menü: Evaluations & Aufgabensteuerung, ⚙ Einstellungen, Sprache als Wort („Deutsch / English“, auch für Windows ohne Flaggen), ganz unten Abmelden. Kein eigener Knopf „Evaluations & Aufgabensteuerung“ in der Kopfzeile und keine Reiter: Eltern sollen nicht zum Eingreifen verleitet werden. Auf der Übersicht eine ruhige Zeile wie in der Fachansicht: „🎯 Aufgaben wählt Big Quest automatisch · Anpassen ›“. Damit „Evaluation übernehmen“ trotzdem gefunden wird: Verweis in „Erste Schritte“ der Hilfe und ein Hinweis auf der Übersicht, solange keine Evaluation eingetragen ist. Vor Teil 3 als Variante im Styleguide zeigen. Ersetzt die Anordnung der Kopfzeile aus Paket 3, Schritt 2, Punkt A1.
+- **Rückfrage beim Verlassen von Big Quest:** Die Überschrift nennt die Handlung (z. B. „Meldung per E-Mail“, „Toddle öffnen“, „Kalenderdatei sichern“, „Website der Schule“, „Einladung als E-Mail-Entwurf“), der erste Satz lautet immer „Sie verlassen Big Quest.“ (A5), danach was geschieht; Knöpfe Weiter / Abbrechen. Gleiches Muster an allen Stellen aus der Sammlung zu Seite 7. Im Styleguide erscheint die Rückfrage erst nach Tippen auf „✉️ Per E-Mail melden“, direkt darunter.
 
 Für V2:
 
