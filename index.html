@@ -6064,7 +6064,7 @@ function kontoCodeHinweisBinden(){
   const box=$('#kCodeHinweisBox');
   if(!box || !kontoCodeHinweis || !adultUser || adultUser.user!==kontoCodeHinweis.user) return;
   const de=PL()==='de';
-  renderKontoCode({user:kontoCodeHinweis.user}, kontoCodeHinweis.code, ()=>{ kontoCodeHinweis=null; renderSheets(); }, box,
+  renderKontoCode(adultUser, kontoCodeHinweis.code, ()=>{ kontoCodeHinweis=null; renderSheets(); }, box,
     `<p class="kverb">✓ ${de?'Passwort geändert. Sie sind jetzt angemeldet.':'Password changed. You are now logged in.'}</p><p class="small">${de?'Bitte sichern Sie jetzt den neuen Wiederherstellungscode oder tippen Sie auf „Später“.':'Please save the new recovery code now or tap “Later”.'}</p>`,
     {weiterText:de?'Später':'Later', focus:false});
 }
@@ -6835,7 +6835,7 @@ function kontoBinden(body){
   const cb=q('#kCodeBox');
   if(cb && kontoBlatt && kontoBlatt.art==='code'){
     const b=kontoBlatt;
-    renderKontoCode({user:adultUser.user}, b.code, ()=>kontoBlattZeigen(null), cb, `<p class="small">✓ ${de?'Neuer Schlüssel. Ihre Prüfwörter jetzt':'New key. Your check words now'}: <b id="kFpNeu">${esc(b.fp||'')}</b></p>`);
+    renderKontoCode(adultUser, b.code, ()=>kontoBlattZeigen(null), cb, `<p class="small">✓ ${de?'Neuer Schlüssel. Ihre Prüfwörter jetzt':'New key. Your check words now'}: <b id="kFpNeu">${esc(b.fp||'')}</b></p>`);
   }
 }
 /* Test account bar (for grown-ups, in their language): clearly marked, separate data, jump ahead one
