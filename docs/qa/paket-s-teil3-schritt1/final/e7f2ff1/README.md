@@ -1,3 +1,5 @@
+Exacte7 CI [1384/1384, zero skip/TODO/cancel](ci-summary.json) passed. [Actual A4 visual report](../../claude/a4/report.md) is qualifiedPASS_WITH_LIMITS/geprüft,inOrdnung; a [computed canonical-spacing classification](pending-spacing-classification.md) remains before final approval. Original visual estimates are preserved as estimates.
+
 # Current integration · 0.164.0-beta · e7f2ff1
 
 Exact source e7f2ff190c1d2e8b9cd8db4ee0ed5dddb95e1177. [60 paired originals for the integration](gallery.md), [16 new focused p2 originals](details-gallery.md), [new capture manifest](manifest.json), [exact standalone build](build-manifest.json), [whole-index carryforward proof](carryforward-provenance.json).

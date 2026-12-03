@@ -1,0 +1,5 @@
+# Remaining canonical-spacing classification
+
+Actual real A4 static report is PASS_WITH_LIMITS/geprüft,inOrdnung for pages1–5 and qualified combined integration, using currente7 p2 and honest8b other-page evidence. It estimated tile spacing6–12px visually. Independent Sentinel estimated about24px from original pixels and legacy margins, but explicitly corrected that this was **not a previously recorded DOM gap**. Both are visual estimates. Atlas's internal description of the24px estimate as a recorded DOM measurement was too strong and is corrected here; original reports/raw artifacts are preserved.
+
+The current bounded developer callback compares actual computed slots against the live canonical help recipe before any retirement. Only verified replaced legacy margins/type/list/outer-help rules may be removed; words/actions/learning and other pages remain outside the callback. Final exact-source CI and a narrow real visual recheck will follow only if a source change is warranted. No false failure or approval is inferred from either image estimate.
