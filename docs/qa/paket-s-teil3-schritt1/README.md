@@ -1,3 +1,5 @@
+Current integration: [ce48aa9 source/build/slot/provenance](final/ce48aa9/README.md) · [60 primary paired originals with truthful origin captions](final/ce48aa9/gallery.md) · [16 new help originals](final/ce48aa9/details-gallery.md). Final exactCI/independentQA/narrowrealvisualreview remain pending. Historical checkpoints below are preserved.
+
 Current integration: [e7f2ff1 source/build/provenance](final/e7f2ff1/README.md) · [all60 paired originals with truthful origin captions](final/e7f2ff1/gallery.md) · [16 newp2 originals](final/e7f2ff1/details-gallery.md). Full finalCI/independentQA/realClaude review are pending; no acceptance is inferred. Historical evidence below remains unchanged.
 
 Current correction checkpoint: [8b26 source/evidence](final/8b26c9e/README.md), [new paired gallery](final/8b26c9e/gallery.md), [owner dispositions](final/8b26c9e/visual-dispositions.md). Independent D7 outer help background remains in a narrowly targeted correction. This is not global acceptance.

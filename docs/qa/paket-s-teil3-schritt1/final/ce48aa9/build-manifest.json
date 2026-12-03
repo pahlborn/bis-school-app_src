@@ -1,0 +1,118 @@
+{
+  "createdAt": "2026-12-03T11:37:47.821Z",
+  "sourceCommit": "ce48aa9ea733780ca25e0302fd93dcb668f0edc0",
+  "version": {
+    "major": 0,
+    "minor": 164,
+    "patch": 0,
+    "kanal": "beta",
+    "n": 356,
+    "hash": "ce48aa9",
+    "date": "03.12.2026 12:37",
+    "draft": false
+  },
+  "indexSHA256": "d7a0c6aaff8b2ea72b3be8447903a34224a59ab69f8c6f84712bbd2bfd8c1fc9",
+  "canonicalCSSSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+  "buildSHA256": "96619239efe72b65962bcf023f9cdd56ac0edc67b90e8139be2c81c78291afbe",
+  "canonicalExact": true,
+  "fontsExactlyOnce": true,
+  "files": [
+    "index.html",
+    "manifest.webmanifest",
+    "icon-180.png",
+    "icon-192.png",
+    "icon-512.png"
+  ],
+  "checks": [
+    {
+      "name": "Schuldaten leer (SCHOOL_DATA=null)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "kein Text aus schuldaten.json (35 gesucht)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Konten leer (APP_ACCOUNTS ohne konten.json)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "keine Kennung und kein Startcode-Hash aus konten.json (12 gesucht)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "ohne Familienpasswort (kein Tresor, App im Klartext)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Salz des Familienpassworts fehlt",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "kein bq2_, bq_, Token der Werkstatt-Apps, bqUpdateTo",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "feste Speicherstellen nur mit bqt (13 gefunden)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Token-Eintrag bqt_gh",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Geraetedaten und Token geraeteweit (GLOBAL_KEYS)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "mit dem Test-Repo verbunden (pahlborn/bis-school-app-testdaten)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Schulbewertungen nur auf der Testinstanz",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Aktualisierung ohne Schluessel (Version aus der Seite im Klartext)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "keine verbotenen Woerter (17 gesucht, ganze App)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Schriften eingebettet, nichts von Google Fonts (Fredoka, Nunito)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Testbau (Module github, konto, geraeteabgleich)",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Version eingesetzt",
+      "ok": true,
+      "fund": ""
+    },
+    {
+      "name": "Name \"Test\" auf dem Home-Bildschirm",
+      "ok": true,
+      "fund": ""
+    }
+  ]
+}
