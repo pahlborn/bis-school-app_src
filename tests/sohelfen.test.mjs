@@ -5,6 +5,7 @@
 import { test, before, after } from 'node:test';
 import { appLesen } from '../werkzeug/module.mjs';
 import { schoolStandardsByQuest } from '../src/module/standardkatalog.mjs';
+import {helpRecipePaint} from './paket-s-teil3-schritt1-hilfen.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -48,16 +49,19 @@ test('help sits at the quest: closed initially, highlighted where support helps;
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
   assert.equal(await karte('units').locator('details.phelpq.need').evaluate((d) => d.open),false, 'needs support starts closed too');await karte('units').locator(':scope > summary').click();await karte('units').locator('details.phelpq > summary').click();
   assert.equal(await karte('forces').locator('details.phelpq').evaluate((d) => d.open), false, 'secure → closed');
-  const text = await karte('units').locator('.phelpq-body').innerText();
+  const text = await karte('units').locator('.phelpq-body').textContent();
   // E1: fixed parts in a fixed order (concept 5.11)
   for (const w of ['🎯 Ziel', '👀 Hilfreich ist oft', '💡 Ideen für zu Hause', 'Besser nicht', 'Grundlage']) assert.ok(text.includes(w), w);
   assert.ok(text.indexOf('Ziel') < text.indexOf('Hilfreich ist oft') && text.indexOf('Hilfreich ist oft') < text.indexOf('Ideen für zu Hause'), 'order of the parts');
   assert.ok(await karte('units').locator('.phelpq-body').isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'fits a phone');
   await page.locator('.phdr [data-plang="en"]').click();
-  const en = await karte('units').locator('.phelpq-body').innerText();
+  const en = await karte('units').locator('.phelpq-body').textContent();
   for (const w of ['🎯 Goal', '👀 What often helps', '💡 Ideas for home', 'Better not', 'Based on']) assert.ok(en.includes(w), w);
   assert.ok(!/[äöüß]/.test(en.replace(/Als Erstes|Als Nächstes|Danach|Zum Schluss/g, '')), 'English text');
+  const mini=karte('units').locator('.phpart > .ph');assert.deepEqual(await mini.evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await mini.count()).fill('uppercase'),'canonical mini-label paint is uppercase while exact source words remain');
+  await karte('forces').locator(':scope > summary').click();await karte('forces').locator('details.phelpq > summary').click();
+  for(const mode of['light','dark']){await page.emulateMedia({colorScheme:mode});await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);const paint=await helpRecipePaint(page);assert.equal(paint.length,2,'actual support and secure help are both open');assert.deepEqual(paint.filter(x=>!x.valid),[],mode+' retains surface outer and separate soft tiles, including need state');}
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

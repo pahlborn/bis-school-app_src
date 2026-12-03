@@ -1,6 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';
-import {styledFixture,surfaces,inspectPresentation,failures,root,completedWorksheet,decorativeOrdinals,presentationRoles,switchLabels} from './paket-s-teil3-schritt1-hilfen.mjs';
+import {styledFixture,surfaces,inspectPresentation,failures,root,completedWorksheet,decorativeOrdinals,presentationRoles,switchLabels,helpRecipePaint,expand} from './paket-s-teil3-schritt1-hilfen.mjs';
 const clean=m=>assert.deepEqual(failures(m),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});
 
 test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks',async t=>{
@@ -98,4 +98,14 @@ test('STEP1 switch labels retain real words, one line, independent disclosure hi
   await p.locator('#pSettings').click();await p.evaluate(()=>location.hash='#eltern/einstellungen/extras');await p.waitForSelector('[data-extra]');const extra=p.locator('[data-extra="word"]');const initial=await extra.getAttribute('aria-checked');await extra.focus();await extra.press('Space');assert.notEqual(await extra.getAttribute('aria-checked'),initial);assert.deepEqual((await switchLabels(p,lang)).filter(x=>!x.valid),[]);await extra.press('Enter');assert.equal(await extra.getAttribute('aria-checked'),initial);
  }
  assert.deepEqual(f.errors,[]);
+});
+
+
+test('STEP1 real quest help preserves surface backdrop and distinct soft tiles with original text, targets and disclosure state',async t=>{
+ const f=await styledFixture(t),p=f.page;await p.locator('.psubject').first().click();await expand(p,'.pquest >> nth=0');const help=p.locator('.phelpq').first();await help.locator(':scope > summary').click({position:{x:12,y:12}});const original=await help.textContent();const rows=[];
+ const oldSource=execFileSync('git',['show','8b26c9ea4cc98b80ceee9f0cc24b2dbed129b78d:index.html'],{cwd:root,encoding:'utf8',maxBuffer:12*1024*1024}),before=await styledFixture(t,{source:oldSource});await before.page.locator('.psubject').first().click();await expand(before.page,'.pquest >> nth=0');const oldHelp=before.page.locator('.phelpq').first();await oldHelp.locator(':scope > summary').click({position:{x:12,y:12}});assert.equal(original,await oldHelp.textContent(),'the actual source-specific help words equal8b26 exactly');assert.ok((await helpRecipePaint(before.page)).some(x=>!x.valid),'the exact old source fails the canonical surface/soft separation');
+ for(const width of[390,1280])for(const mode of['light','dark']){await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);const paint=await helpRecipePaint(p);assert.ok(paint.length>0);assert.deepEqual(paint.filter(x=>!x.valid),[]);rows.push({width,mode,paint});clean(await inspectPresentation(p));assert.equal(await help.textContent(),original);assert.equal(await help.evaluate(e=>e.open),true);}
+ const fault=await p.addStyleTag({content:'.phelpq{background:var(--bq-soft)!important}'});assert.ok((await helpRecipePaint(p)).some(x=>!x.valid),'countercheck catches the wrong actual composed backdrop');await fault.evaluate(e=>e.remove());assert.deepEqual((await helpRecipePaint(p)).filter(x=>!x.valid),[]);
+ await help.locator(':scope > summary').focus();await p.keyboard.press('Enter');assert.equal(await help.evaluate(e=>e.open),false);const compact=await help.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.height<=e.querySelector('summary').getBoundingClientRect().height+parseFloat(s.borderTopWidth)+parseFloat(s.borderBottomWidth)+1;});assert.equal(compact,true);await p.keyboard.press('Space');assert.equal(await help.evaluate(e=>e.open),true);assert.equal(await help.textContent(),original);assert.deepEqual(f.errors,[]);
+ if(process.env.BQ_S1_RESULTS){await mkdir(process.env.BQ_S1_RESULTS,{recursive:true});await writeFile(process.env.BQ_S1_RESULTS+'/help-paint.json',JSON.stringify({rows},null,2));}
 });
