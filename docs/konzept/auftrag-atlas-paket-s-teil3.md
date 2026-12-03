@@ -1,6 +1,6 @@
 # Auftrag an Atlas 1: Paket S, Teil 3 · App auf den Big Quest Styleguide umstellen
 
-**Status: Entwurf, wartet auf Peters Freigabe.**
+**Status: von Peter am 03.12.2026 zur Umsetzung freigegeben.**
 
 Zweck: Die App bekommt die Gestaltung, die Peter im Styleguide festgelegt hat, und den Aufbau des Elternbereichs aus seiner Durchsicht vom 03.12. Danach testet Peter Paket 3 und Teil 3 zusammen (Fahrplan, Paket 3, „Test“).
 
