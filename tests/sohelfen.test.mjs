@@ -5,6 +5,7 @@
 import { test, before, after } from 'node:test';
 import { appLesen } from '../werkzeug/module.mjs';
 import { schoolStandardsByQuest } from '../src/module/standardkatalog.mjs';
+import {helpRecipePaint,helpRecipeSlots,inspectPresentation,failures} from './paket-s-teil3-schritt1-hilfen.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -48,16 +49,19 @@ test('help sits at the quest: closed initially, highlighted where support helps;
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
   assert.equal(await karte('units').locator('details.phelpq.need').evaluate((d) => d.open),false, 'needs support starts closed too');await karte('units').locator(':scope > summary').click();await karte('units').locator('details.phelpq > summary').click();
   assert.equal(await karte('forces').locator('details.phelpq').evaluate((d) => d.open), false, 'secure → closed');
-  const text = await karte('units').locator('.phelpq-body').innerText();
+  const text = await karte('units').locator('.phelpq-body').textContent();
   // E1: fixed parts in a fixed order (concept 5.11)
   for (const w of ['🎯 Ziel', '👀 Hilfreich ist oft', '💡 Ideen für zu Hause', 'Besser nicht', 'Grundlage']) assert.ok(text.includes(w), w);
   assert.ok(text.indexOf('Ziel') < text.indexOf('Hilfreich ist oft') && text.indexOf('Hilfreich ist oft') < text.indexOf('Ideen für zu Hause'), 'order of the parts');
   assert.ok(await karte('units').locator('.phelpq-body').isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'fits a phone');
   await page.locator('.phdr [data-plang="en"]').click();
-  const en = await karte('units').locator('.phelpq-body').innerText();
+  const en = await karte('units').locator('.phelpq-body').textContent();
   for (const w of ['🎯 Goal', '👀 What often helps', '💡 Ideas for home', 'Better not', 'Based on']) assert.ok(en.includes(w), w);
   assert.ok(!/[äöüß]/.test(en.replace(/Als Erstes|Als Nächstes|Danach|Zum Schluss/g, '')), 'English text');
+  const mini=karte('units').locator('.phpart > strong.bq-mini-title');assert.ok(await mini.count()>0);assert.deepEqual(await mini.evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await mini.count()).fill('uppercase'),'canonical mini-label paint is uppercase while exact source words remain');
+  await karte('forces').locator(':scope > summary').click();await karte('forces').locator('details.phelpq > summary').click();
+  const slots=[];for(const lang of['de','en']){await page.locator('.phdr [data-plang="'+lang+'"]').click();for(const width of[390,1280])for(const mode of['light','dark']){await page.setViewportSize({width,height:844});await page.emulateMedia({colorScheme:mode});await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);const paint=await helpRecipePaint(page);assert.equal(paint.length,2,'actual support and secure help are both open');assert.deepEqual(paint.filter(x=>!x.valid),[],mode+' retains surface outer and separate soft tiles, including need state');const recipe=await helpRecipeSlots(page);assert.equal(recipe.rows.length,2);assert.deepEqual(recipe.differences,[]);assert.ok(recipe.valid);assert.ok(recipe.rows.some(r=>r.need)&&recipe.rows.some(r=>!r.need));assert.deepEqual(failures(await inspectPresentation(page)),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});slots.push({lang,width,mode,recipe});}}if(process.env.BQ_S1_RESULTS){await fs.mkdir(process.env.BQ_S1_RESULTS,{recursive:true});await fs.writeFile(process.env.BQ_S1_RESULTS+'/help-normal-need-slots.json',JSON.stringify(slots,null,2));}
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
@@ -114,7 +118,7 @@ test('basis line shows how much help was used: with help, of them with an exampl
   // E1: level 2 is one line, the details are in "ⓘ Worauf beruht das?"
   const k = page.locator('[data-parent-quest="round"]');
   await k.locator(':scope > summary').click();
-  assert.match(await k.locator('.pq2').innerText(), /Übungsstand in Big Quest[\s\S]*\d+ Aufgaben · 2 selbst gelöst/);
+  assert.match(await k.locator('.pq2').textContent(), /Übungsstand in Big Quest[\s\S]*\d+ Aufgaben · 2 selbst gelöst/);
   assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),false);await k.locator('details.pbasis > summary').click();
   const tab = await k.locator('details.pbasis table').innerText();
   assert.match(tab, /selbst gelöst\s+2/); assert.match(tab, /mit Hilfe\s+3 \(davon 1 mit Beispiel\)/);

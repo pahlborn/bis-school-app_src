@@ -46,9 +46,9 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kindDann(page, 'papa');
   // tile dots: the weakest current school rating of the subject
-  const punkt = async (key) => page.locator(`[data-psubj="${key}"] .pschooldot .pdots i`).getAttribute('class').catch(() => null);
-  assert.equal(await punkt('maths'), 'rs', 'maths: word problems need support');
-  assert.equal(await punkt('science'), 'c', 'science: forces consolidating');
+  const punkt = async (key) => page.locator(`[data-psubj="${key}"] .pschooldot .pdots i`).evaluate(e=>[...e.classList].sort()).catch(() => null);
+  assert.deepEqual(await punkt('maths'), ['rs','bq-quest-mark','bq-quest-mark--rs'].sort(), 'maths: word problems need support');
+  assert.deepEqual(await punkt('science'), ['c','bq-quest-mark','bq-quest-mark--c'].sort(), 'science: forces consolidating');
   assert.equal(await page.locator('[data-psubj="deutsch"] .pschooldot').count(), 0, 'no school rating for German');
   // every rated standard in exactly one subject
   const alle = [];
@@ -127,7 +127,8 @@ test('C/G original school terms in both parent languages preserve source data', 
     await fach(page, 'maths');
     const school = await page.locator('#pSchool').innerText();
     await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
-    assert.deepEqual(await page.locator('.pquest .pq2 > b').allInnerTexts(), Array(await page.locator('.pquest').count()).fill(lang==='de'?'Übungsstand in Big Quest':'Practice status in Big Quest'), 'practice source names Big Quest in either language');
+    assert.deepEqual(await page.locator('.pquest .pq2 > b').allTextContents(), Array(await page.locator('.pquest').count()).fill(lang==='de'?'Übungsstand in Big Quest':'Practice status in Big Quest'), 'practice source names Big Quest in either language');
+    assert.deepEqual(await page.locator('.pquest .pq2 > b').evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await page.locator('.pquest').count()).fill('uppercase'),'canonical mini-title renders uppercase without changing source words');
     assert.doesNotMatch(school, /\b(?:die App|the app)\b/i, 'visible explanatory text names Big Quest');
     for (const term of ['Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'Areas of Development', 'Learning goals', 'Evaluation']) assert.ok(school.includes(term), `${lang}: ${term}`);
     assert.ok(school.includes(SCHULE.kinder.mia.tasks[1].next[lang]), `${lang}: teacher text stays verbatim`);

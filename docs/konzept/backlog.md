@@ -290,6 +290,9 @@ Entschieden (Peter 03.12.):
 
 **Endgültige Auswahl im Styleguide (Peter 03.12., nach Lieferung 3, Stand `4e4996d`):** Voreinstellung „Auswahl Peter (02.12.)“ unverändert, ohne weitere Anmerkungen. Das ist die Festlegung für Paket S, Teil 3.
 
+**Funktionsstand Paket S, Teil 3, Schritt 1:** Kandidat **0.164.0-beta** übernimmt die kanonischen Bausteine und Peters Gestaltung für die vorhandenen Eltern- und Kinderansichten; Geräte-Farbmodus, Tippflächen, Fließtextlinks und Kontrast werden am gebauten Produkt geprüft. Texte, Inhalte und Bedienwege bleiben bei 0.163.0. Schritt 2 (Kopf/Menü, Hilfe- und Familienaufbau, „Über Big Quest“, Rückfragen-Texte) bleibt offen und beginnt erst nach Merge von Schritt 1. Noch keine Abnahme, kein Merge und keine Veröffentlichung.
+
+
 Hinweise aus Claudes Durchsicht von Lieferung 3 (PR #376) für Teil 3: (1) Der Knopf „Benutzername vergeben“ neben „Kind anlegen“ zeigt nur im Styleguide den Fehlerzustand und kommt nicht in die App. (2) Zugeklappte Karten der Hilfe (z. B. „Kurz beantwortet“) haben unten zu viel Leerraum. (3) Das Menü „☰“ klappt im Styleguide innerhalb der Kopfzeile auf und schiebt den Inhalt nach unten.
 
 Für V2:

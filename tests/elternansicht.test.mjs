@@ -38,7 +38,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   const kinderFaecher = await page.$$eval('#subjects button.subject .name', (n) => n.map((x) => x.textContent));
   await mitDaten(page, SERIEN);
   await elternOeffnen(page);
-  assert.deepEqual(await page.$$eval('#aboutBody .psubject .pname b', (n) => n.map((x) => x.textContent)), kinderFaecher);
+  assert.deepEqual(await page.$$eval('#aboutBody .psubject .pname > strong', (n) => n.map((x) => x.textContent)), kinderFaecher);
   const s = await page.textContent('#pSummary');
   // F6: on the overview "what works" is in "At a glance" only, not again in the summary
   assert.doesNotMatch(s, /Das gelingt schon gut/); assert.match(await page.locator('#pGlance').innerText(), /⭐ Das gelingt:[^\n]*Rounding Road/);

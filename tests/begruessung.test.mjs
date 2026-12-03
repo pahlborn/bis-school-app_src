@@ -25,7 +25,7 @@ const TAG1 = new Date('2026-11-02T09:00:00'), TAG2 = new Date('2026-11-03T09:00:
 let browser, server;
 before(async () => {
   browser = await browserStarten();
-  server = http.createServer((q, r) => { if (q.url.split('?')[0] !== '/') { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(app); });
+  server = http.createServer(async (q, r) => { if(q.url.split('?')[0]==='/styleguide/bausteine.css'){r.writeHead(200,{'content-type':'text/css; charset=utf-8'});return r.end(await fs.readFile(new URL('../styleguide/bausteine.css',import.meta.url)));} if (q.url.split('?')[0] !== '/') { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(app); });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   server.url = `http://127.0.0.1:${server.address().port}/`;
 });

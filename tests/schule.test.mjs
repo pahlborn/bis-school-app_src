@@ -66,10 +66,10 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.ok(!t.includes('Standards – zuletzt') && !t.includes('ES = mit Unterstützung'), 'standards table and learning skills moved to the subjects');
   assert.ok(!/BIS\b|3B/.test(t), 'neutral wording');
   // rubric: the teacher's rating and the child's own rating side by side (Peter 01.11.) - since 05.11. in the details row
-  const zeile = page.locator('#pEvaluations tr.psrow', { hasText: 'Milestone' });
+  const zeile = page.locator('#pEvaluations section.psrow', { hasText: 'Milestone' });
   const disclosure=zeile.locator('[data-psdet]');assert.equal(await disclosure.getAttribute('aria-expanded'),'false');const before=await disclosure.evaluate(el=>({marker:getComputedStyle(el,'::after').content,background:getComputedStyle(el,'::after').backgroundColor,transform:getComputedStyle(el,'::after').transform}));assert.equal(before.marker,'"›"');assert.equal(before.background,'rgba(0, 0, 0, 0)');
   await disclosure.click();assert.equal(await disclosure.getAttribute('aria-expanded'),'true');assert.notEqual(await disclosure.evaluate(el=>getComputedStyle(el,'::after').transform),before.transform,'table disclosure arrow follows the handler state');
-  const ms = page.locator(`#pEvaluations tr.psdet[data-psdetrow="${await zeile.getAttribute('data-psrow')}"]`);
+  const ms = page.locator(`#pEvaluations div.psdet[data-psdetrow="${await zeile.getAttribute('data-psrow')}"]`);
   assert.deepEqual(await ms.locator('table.psrub tbody tr', { hasText: 'Sticker combinations' }).locator('td').allInnerTexts(), ['Sticker combinations', 'Consolidating (C)', 'Extending (E)']);
   assert.match(t, /Stand der Daten: 01\.11\.2026 · neueste Evaluation: 27\.10\.2026\. Einstufungen der Lehrkraft/);
   assert.match(await ms.innerText(), /Daraus im automatischen Fokus: Word Problems/);

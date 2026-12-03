@@ -9,6 +9,18 @@ export const MARKE = '/*BQ_RELEASES*/null';
 
 export const RELEASE_NOTES = {
   current: {
+    epics: [],
+    stories: [{
+      en: 'The grown-ups and children’s areas now use consistent colors, fonts, cards and controls. Light and dark appearance follow the device, including changes while Big Quest is open.',
+      de: 'Eltern- und Kinderbereich verwenden jetzt einheitliche Farben, Schriften, Karten und Bedienelemente. Hell und Dunkel folgen dem Gerät, auch beim Wechsel in der geöffneten Ansicht.'
+    }],
+    bugfixes: [{
+      en: 'Controls and standalone links have at least 44 × 44 pixel targets; links within prose keep the normal line spacing. Closed help cards remain compact. Existing text, learning rules and navigation stay as in 0.163; the parent menu and page structure are a separate next step.',
+      de: 'Bedienelemente und eigenständige Links haben mindestens 44 × 44 Pixel große Tippflächen; Links im Fließtext behalten den normalen Zeilenabstand. Geschlossene Hilfekarten bleiben kompakt. Texte, Lernregeln und Navigation bleiben wie in 0.163; Elternmenü und Seitenaufbau folgen in einem getrennten Schritt.'
+    }]
+  },
+  history: [{
+    version: 'V 0.163 (Betaversion)',
     "epics": [],
     "stories": [
         {
@@ -34,8 +46,8 @@ export const RELEASE_NOTES = {
             "de": "Quest-Freigaben verwenden Schalter und die Anzahl freier Quests. Der Ladefortschritt folgt der gespeicherten Sprache, beim Sprachwechsel bleibt die Lesestelle erhalten und der aktive Fokusmodus ist sichtbar. Fachnamen entsprechen dem Kinderbereich; der Elternbereich beginnt mit seiner eigenen Kopfzeile. Die Lehrkraft-Ansicht zeigt den Lesezugriff mit Enddatum; die Rollenprüfung bleibt als eigener Sicherheitsauftrag offen. Das Finden neuer entfernter moderner Konten und die Zustellung bleiben eine bestehende Produktgrenze."
         }
     ]
-},
-  history: [{
+
+  }, {
     version: 'V 0.162.1 (Betaversion)',
 
     epics: [],

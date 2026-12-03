@@ -17,21 +17,24 @@ import { TEST_PW } from './hilfen.mjs';
 const questions = JSON.parse(await fs.readFile(new URL('./fixtures/advent-questions.json', import.meta.url)));
 const provenance = JSON.parse(await fs.readFile(new URL('../docs/lizenzen/advent-grafiken.json', import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-// Only the approved title and one exact Step-2 block normalize to the original calendar baseline.
-function originalNonAdventStyles(source){
-  // Exact G.3 reuse of the existing switch: no exemption for surrounding CSS.
-  {const approved=".psw[aria-pressed=true] i,.psw[aria-checked=true] i{background:#2DB37A}",original=".psw[aria-pressed=true] i{background:#2DB37A}";assert.equal(source.split(approved).length,2,'one exact approved G3 selector delta');source=source.replace(approved,original);}
-  {const approved=".pstuck li{margin:4px 0}.psw[aria-pressed=true] i::after,.psw[aria-checked=true] i::after{left:23px}.psw[aria-pressed=mixed] i::after{left:50%;transform:translateX(-50%)}",original=".pstuck li{margin:4px 0}.psw[aria-pressed=true] i::after{left:23px}";assert.equal(source.split(approved).length,2,'one exact approved G3 selector delta');source=source.replace(approved,original);}
-
-  const blocks=[...source.matchAll(/\n\/\* Paket 3 step 2, scoped parent\/Coming up layout\. \*\/[\s\S]*?(?=\/\* about page \*\/)/g)];
-  assert.equal(blocks.length,1,'one bounded approved Step-2 style block');
-  assert.equal(sha(blocks[0][0]),'ee612658fd2a5f40c07eaf5cb39f4b7754cab854c47be03ebaa6edac98efbce1','exact approved Step-2 CSS, no arbitrary exemption');
-  assert.equal(source.split('<title>Big Quest</title>').length,2,'one exact approved title');
-  const normalized=source.replace(blocks[0][0],'').replace('<title>Big Quest</title>','<title>Grade 3 – Big Quest</title>');
-  const after=normalized.indexOf('.bday{',normalized.indexOf('/* Christmas gifts:'));
-  return normalized.slice(0,normalized.indexOf('/* Christmas gifts:'))+normalized.slice(after,normalized.indexOf('</style>',after));
+// STEP1 authorizes replacement of all shared app styles. Pin the complete new
+// baseline rather than excluding a CSS region; the actual Advent CSS remains byte-identical.
+const CANONICAL_LINK='<link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>';
+const canonicalCSS=await fs.readFile(new URL('../styleguide/bausteine.css',import.meta.url),'utf8');
+function protectNonAdventStyles(source, canonical=canonicalCSS){
+  const head=source.slice(0,source.indexOf('</head>'));
+  const styles=[...head.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)].map(m=>m[0]);
+  assert.equal(sha(head),'4d206f45620d17a4b63bdc01dbd1f93562cb903948df199ac454e1f4d071b86a','entire source head pinned: no additional style or stylesheet can bypass the guard');
+  assert.equal(styles.length,4,'all four complete source style blocks, including the font marker');
+  assert.equal(sha(styles.join('\n')),'3ab85e3e40c54c8998b0232eb05fceeec7ef0129c41a140f3fe0014c1b9a771a','exact complete STEP1 inline styles, no excluded region');
+  assert.equal(source.split(CANONICAL_LINK).length,2,'one exact canonical stylesheet link');
+  assert.ok(head.indexOf(CANONICAL_LINK)>head.lastIndexOf('</style>'),'canonical components follow app placement constraints');
+  assert.equal(sha(canonical),'2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d','exact canonical stylesheet bytes');
+  assert.equal(source.split('<title>Big Quest</title>').length,2,'one unchanged product title');
+  const start=head.indexOf('#advent{'),end=head.indexOf('.bday{',start);
+  assert.ok(start>=0&&end>start,'complete original calendar style range');
+  assert.equal(sha(head.slice(start,end)),'73e09f334ddb4bb1bef09d0090b0db1e7dde36e54dbe5ffc624b63b4f666e899','actual Advent CSS byte-identical to72b2eb4');
 }
-const protectNonAdventStyles=source=>assert.equal(sha(originalNonAdventStyles(source)),'48d7bcbf93e1b28eedc7e7daaacdceff86a7707691ecfc0d06291a3b7621da25','original styles outside Advent unchanged except the exact approved Step-2 title/CSS');
 let browser, server;
 before(async () => { server = await appServer(); browser = await browserStarten(); });
 after(async () => { await browser?.close(); server?.close(); });
@@ -62,11 +65,15 @@ test('original question objects and approved artwork retain their exact provenan
   assert.equal(ADVENT_ART['custom-nicholas'].src.startsWith('data:image/png;base64,'), true);
 });
 
-test('Step-2 style/title allowance is exact and rejects changes to the block or any original neighbor',async()=>{
+test('STEP1 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance',async()=>{
  const source=await fs.readFile(new URL('../index.html',import.meta.url),'utf8');protectNonAdventStyles(source);
- for(const [a,b]of [['/* Paket 3 step 2, scoped parent/Coming up layout. */','/* Paket 3 step 2, scoped parent/Coming up layout. */\nbody{color:red}'],['<title>Big Quest</title>','<title>Other title</title>'],['/* about page */','/* about page */\nbody{color:red}'],['.bday{','.bday{color:red;'],['.psw[aria-checked=true] i{background:#2DB37A}', '.psw[aria-checked=true] i{background:red}'],['[aria-pressed=mixed] i::after{left:50%','[aria-pressed=mixed] i::after{left:51%']]){
-  assert.equal(source.split(a).length,2,'one real source mutation target');assert.throws(()=>protectNonAdventStyles(source.replace(a,b)),assert.AssertionError,'rejects changed approved block, title or original neighboring style');
+ for(const [a,b]of [['<title>Big Quest</title>','<title>Other title</title>'],['body.bq{padding:0;height:auto','body.bq{padding:0;height:100%'],['.bday{','.bday{color:red;'],['#advent{--ink:#193f38','#advent{color:red;--ink:#193f38'],[CANONICAL_LINK,CANONICAL_LINK.replace('bausteine.css','other.css')]]){
+  assert.equal(source.split(a).length,2,'one actual mutation target');assert.throws(()=>protectNonAdventStyles(source.replace(a,b)),assert.AssertionError,'rejects changed source style/title/link');
  }
+ assert.throws(()=>protectNonAdventStyles(source,canonicalCSS.replace('--bq-ink: #1b2333','--bq-ink: #ffffff')),assert.AssertionError,'rejects changed canonical component bytes');
+ const questionBank=s=>s.slice(s.indexOf('const MYSTERY=['),s.indexOf('const dayNo ='));
+ assert.equal(source.split('const MYSTERY=[').length,2);
+ assert.notEqual(sha(questionBank(source.replace('const MYSTERY=[',"const MYSTERY=[['changed question'],"))),'f4c53d81fe94dc7dc232662a63eb41939d42183c32c5db96c21039c708a0b7da','real question-bank mutation fails its original provenance hash');
 });
 
 test('privacy guard accepts only complete immutable originals and retains every adjacent text', () => {

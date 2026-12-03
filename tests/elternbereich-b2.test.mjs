@@ -33,7 +33,7 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   await kindDann(page, 'papa');
   assert.equal(await page.locator('#aboutBody details.psec[data-psec="app"]').count(), 0, 'no guide chapter on the overview');
   await hilfe(page);
-  assert.match(await page.textContent('#aboutBody h2.psubjtitle'), /Hilfe/);
+  assert.match(await page.textContent('#aboutBody h1.psubjtitle'), /Hilfe/);
   await page.locator('#pFirstSteps > summary').click();
   const t = await page.locator('.phelp-view').innerText();
   assert.ok(t.includes('Erste Schritte') && t.includes('Kind anlegen'), 'parents guide');

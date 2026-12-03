@@ -37,7 +37,7 @@ test('T17 supporting your child: our suggestion on top, link to the calendar rem
     const d = await kapitel(page);
     const body = d.locator('.psec-body');
     const erstes = body.locator('> *:nth-child(2)');
-    assert.equal(await erstes.getAttribute('class'), 'phow psuggest', `${lang}: the suggestion comes first, right under the title`);
+    assert.deepEqual(await erstes.evaluate(e=>[...e.classList].sort()), ['phow','psuggest','bq-notice'].sort(), `${lang}: the suggestion comes first, right under the title`);
     const v = await erstes.innerText();
     assert.match(v, lang === 'de' ? /Unser Vorschlag:.*2–3 Runden pro Woche, je etwa 10 Minuten.*Verteiltes Üben.*IES Practice Guide/s : /Our suggestion:.*2–3 rounds a week, about 10 minutes each.*Spaced practice.*IES Practice Guide/s);
     assert.equal(await body.locator('ol.steps > li').count(), 5, `${lang}: five rules`);

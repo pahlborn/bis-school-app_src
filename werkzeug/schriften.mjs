@@ -50,7 +50,7 @@ export function schriftenLesen(wurzel) {
 
 /** @font-face-Regeln, alle in EINER Zeile (die Marke steht in einer eigenen Zeile - Zeilenzahl bleibt gleich). */
 export function schriftenCss(schriften) {
-  return schriften.map((s) => `@font-face{font-family:'${s.familie}';font-style:normal;font-weight:${s.gewicht};font-display:swap;src:url(data:font/woff2;base64,${s.base64}) format('woff2')}`).join('');
+  return schriften.map((s) => `@font-face{font-family:'${s.familie}';font-style:normal;font-weight:${s.gewicht};font-display:swap;src:url(data:font/woff2;base64,${s.base64}) format('woff2')}`).join('\n');
 }
 
 /** Setzt die Schriften an der Marke ein. Die Marke muss genau einmal vorkommen, sonst Abbruch. app: Buffer oder Text. */

@@ -222,7 +222,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   await leaveRound(K.page);
 
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
-  await P.page.getByRole('row').filter({ hasText: TITLE }).waitFor();
+  await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const written = await evaluationEvents(P.page);
   assert.equal(written.length, 1);
   const { revision } = written[0].payload;
@@ -248,8 +248,8 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   assert.equal((await evaluationEvents(P.page)).length, 1);
   assert.equal((await evaluationEvents(K.page)).length, 1);
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
-  await P.page.getByRole('row').filter({ hasText: roundingTitle }).waitFor();
-  await P.page.getByRole('row').filter({ hasText: TITLE }).waitFor();
+  await P.page.locator('section.psrow').filter({ hasText: roundingTitle }).waitFor();
+  await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const writtenBoth = await evaluationEvents(P.page);
   assert.equal(writtenBoth.length, 2);
   const rounding = writtenBoth.find(({ payload }) => payload.standard === 'M-N3')?.payload;
@@ -294,7 +294,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   const runningLabel = await label.innerText();
   const runningRevision = await label.getAttribute('data-school-revision');
   await form.getByRole('button', { name: 'Korrektur bestätigen', exact: true }).click();
-  await P.page.getByRole('cell', { name: correctedTitle, exact: true }).waitFor();
+  await P.page.locator('.psrow > .psfield > h2').filter({ hasText: new RegExp('^'+correctedTitle+'$') }).waitFor();
   assert.equal(await label.innerText(), runningLabel);
   assert.equal(await label.getAttribute('data-school-revision'), runningRevision);
   await leaveRound(K.page);
@@ -526,7 +526,7 @@ test('integration A2: a stored 160-character assessment title wraps completely i
     await P.page.locator(`.phdr [data-plang="${lang}"]`).click();
     await elternSeite(P.page, 'school');
     await settledSchoolLayout(P.page);
-    const cell = P.page.locator('.psrow td').filter({ hasText: payload.title });
+    const cell = P.page.locator('.psrow > .psfield').filter({ hasText: payload.title });
     assert.equal(await cell.textContent(), payload.title, 'accepted title is preserved completely');
     const layout = await parentLayout(P.page);
     assert.ok(layout.document <= layout.viewport, `160-character title: ${JSON.stringify(layout)}`);
