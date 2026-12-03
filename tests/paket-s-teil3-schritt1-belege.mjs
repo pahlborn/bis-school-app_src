@@ -4,8 +4,8 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';import {createHash} fr
 const out=process.env.BQ_S1_EVIDENCE||path.join(root,'docs/qa/paket-s-teil3-schritt1'),images=path.join(out,'images');await mkdir(images,{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex'),cleanup=[],t={after:f=>cleanup.push(f),diagnostic:console.log};
 const primary={1:'overview',2:'subject-expanded',3:'help-expanded',4:'practice',5:'evaluations-populated',6:'settings',7:'family',8:'profile-school',9:'evaluation-confirmation',10:'grants',11:'backup-preview',12:'child-badges',13:'child-home',14:'practice-manual',15:'child-coming-up'};
-const focused={2:['.pquest[open]'],3:['#pMessages'],4:['.pfmode'],5:['.psrow'],12:['#badges'],14:['#pAllUnlocks']};
-const extra=new Set(['family-name','family-username','evaluation-source','evaluation-form','child-confirmation','child-requested','worksheet-completed']);
+const focused={2:['.pquest[open]','.phelpq','.ppreview','#aboutBody details.pcard:not(.ppreview)'],3:['#pMessages','#pFirstSteps li:first-child'],4:['.pfmode'],5:['.psrow'],9:['#pSchoolEvaluation button[type=submit]'],11:['#pRestorePreview'],12:['#badges'],14:['#pAllUnlocks','#pAllUnlocks .ppractice-group'],15:['.child-coming > h2']};
+const extra=new Set(['family-name','family-username','evaluation-source','evaluation-form','child-confirmation','child-requested','worksheet-completed','settings-extras']);
 const manifest={synthetic:true,physicalDevice:false,environment:'Desktop Chromium 141:390px mobile/touch emulation and1280px native desktop hover; original CSS pixels, no screenshot scaling/editing/stitching',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),sourceIndexSHA256:hash(await readFile(root+'index.html')),canonicalCSSSHA256:hash(await readFile(root+'styleguide/bausteine.css')),captureHarnessSHA256:hash(await readFile(new URL(import.meta.url))),createdAt:new Date().toISOString(),captures:[],checks:[]};
 try{
  for(const width of[390,1280]){
@@ -31,8 +31,8 @@ try{
     await capture('top');
     const extent=await p.evaluate(()=>({maxScroll:Math.max(0,document.documentElement.scrollHeight-innerHeight),sticky:Math.ceil(Math.max(0,...[...document.querySelectorAll('.phdr,.pseval-child')].filter(e=>getComputedStyle(e).position==='sticky'&&e.checkVisibility()).map(e=>e.getBoundingClientRect().height)))}));
     const step=Math.max(200,900-extent.sticky-60);let i=0;for(let y=step;y<extent.maxScroll;y+=step)await capture('scroll-'+String(++i).padStart(2,'0'),null,y);if(extent.maxScroll>0)await capture('bottom',null,extent.maxScroll);
-    for(const selector of focused[n]||[])if(await p.locator(selector).count())await capture('viewport',selector);
-   }else if(state==='worksheet-completed'){await capture('viewport','.psheet');await capture('status-help','.sres.help');await capture('status-end','.sheetrow:last-child');}else await capture('viewport',state==='child-confirmation'?'dialog[open]':null);
+    for(const [i,selector]of (focused[n]||[]).entries())if(await p.locator(selector).count())await capture(i?'viewport-'+i:'viewport',selector);
+   }else if(state==='worksheet-completed'){await capture('viewport','.psheet');await capture('status-help','.sres.help');await capture('status-end','.sheetrow:last-child');}else await capture('viewport',state==='child-confirmation'?'dialog[open]':state==='settings-extras'?'[data-extra]':null);
    await cdp.detach();
   }};
   await surfaces(f,visit);const worksheet=await completedWorksheet(t,{viewport:{width,height:900},hasTouch:mobile,isMobile:mobile});await worksheet.page.setViewportSize({width,height:900});await visit(4,'worksheet-completed',worksheet.page);assert.deepEqual(worksheet.errors,[]);

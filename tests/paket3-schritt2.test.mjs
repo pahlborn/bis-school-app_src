@@ -15,7 +15,7 @@ test('A: real route, data counts, separate focus picker, both confirmations and 
  assert.equal(await page.locator('[data-psec="school"],[data-psec="sheets"]').count(),0);
  const ids=await page.evaluate(()=>window.__step2.practiceData().filter(s=>!['learner','events'].includes(s.key)).flatMap(s=>s.items.filter(i=>i.kind==='quest').map(i=>i.id)));
  await expand(page,'#pAllUnlocks');const visible=await page.locator('#pAllUnlocks [data-practice-quest]').evaluateAll(xs=>xs.map(x=>x.dataset.practiceQuest));assert.deepEqual(visible,ids);
- assert.ok(await page.locator('#pAllUnlocks .ppractice-subject button[data-quest-bulk]').count()>0);
+ assert.ok(await page.locator('#pAllUnlocks .bq-switch-group > button[data-quest-bulk]').count()>0);
  assert.match(await confirmClick(page,'[data-fmode="manual"]',false),/Sind Sie sich sicher|Are you sure/);assert.equal(await page.locator('[data-fmode="auto"]').first().getAttribute('aria-pressed'),'true');
  await confirmClick(page,'[data-fmode="manual"]',true);assert.equal(await page.locator('[data-fmode="manual"]').getAttribute('aria-pressed'),'true');
  await confirmClick(page,'[data-fmode="auto"]',false);assert.equal(await page.locator('[data-fmode="manual"]').getAttribute('aria-pressed'),'true');
