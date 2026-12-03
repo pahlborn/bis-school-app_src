@@ -1,0 +1,34 @@
+{
+  "finding": "E optional row-label/order questions",
+  "facts": "Popup labels retain the existing kidChipLabel formatter (grant name/disambiguation when available, otherwise user name). kidChoices preserves its prior real-before-test ordering and input order within equal test status; no viewport branch. Each configuration uses a fresh synthetic fixture; the image set does not establish identical input insertion order across widths. No responsive ordering defect is demonstrated and no ordering change is made.",
+  "sourceComparison": [
+    {
+      "region": "function kidChoices(){",
+      "completeSingleLineFunctionHashes": [
+        {
+          "source": "a4e59f21b408839805c91a66ad90c0059ce2180e",
+          "sha256": "a564577235c937b8f069e407667e66d8a035454210b429f135f8464ca1e94e82"
+        },
+        {
+          "source": "ed11719a0d4f1811eba01f9526268df843de8a33",
+          "sha256": "a564577235c937b8f069e407667e66d8a035454210b429f135f8464ca1e94e82"
+        }
+      ],
+      "byteIdenticalToApprovedBaseline": true
+    },
+    {
+      "region": "const kidChipLabel",
+      "completeSingleLineFunctionHashes": [
+        {
+          "source": "a4e59f21b408839805c91a66ad90c0059ce2180e",
+          "sha256": "9e64fc9cf11611a15e9a828adaf6891d40c1128b0fb13dda22a9050ecbc842ab"
+        },
+        {
+          "source": "ed11719a0d4f1811eba01f9526268df843de8a33",
+          "sha256": "9e64fc9cf11611a15e9a828adaf6891d40c1128b0fb13dda22a9050ecbc842ab"
+        }
+      ],
+      "byteIdenticalToApprovedBaseline": true
+    }
+  ]
+}

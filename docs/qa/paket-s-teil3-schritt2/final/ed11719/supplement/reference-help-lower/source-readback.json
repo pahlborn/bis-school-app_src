@@ -1,0 +1,40 @@
+{
+  "reference": "4e4996d",
+  "actualAllStyleguideJSAndCSS": [
+    {
+      "path": "styleguide/bausteine.css",
+      "sha256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
+      "byteIdenticalToExact4e": true
+    },
+    {
+      "path": "styleguide/lieferung2-1213.js",
+      "sha256": "b35738f7ab0748ad442c295d01b3d4ca4ba0f2478f7cac48572b29892431ac02",
+      "byteIdenticalToExact4e": true
+    },
+    {
+      "path": "styleguide/lieferung2-15.js",
+      "sha256": "466ad9a391cd7e721533b4be4b66726dbab34fb0aa8a3a3230da2f033ffa69f2",
+      "byteIdenticalToExact4e": true
+    },
+    {
+      "path": "styleguide/lieferung2-23.js",
+      "sha256": "cb596d1d2774f569d3c98a04fec3558b0a6048c0d3617b92804a5f7d1a416b85",
+      "byteIdenticalToExact4e": true
+    },
+    {
+      "path": "styleguide/lieferung2-5614.js",
+      "sha256": "d4940feebcaadfdc30a5a7c49eb4c5cb67abcedbd0959159493bf567fe54b356",
+      "byteIdenticalToExact4e": true
+    },
+    {
+      "path": "styleguide/lieferung2-711.js",
+      "sha256": "fb076a29a38d78e77fbf81097b331503c6b9e87b4ada491417d907d5627ac3fb",
+      "byteIdenticalToExact4e": true
+    },
+    {
+      "path": "styleguide/styleguide.js",
+      "sha256": "236f5bdb81648f59c790050e45c38f378d66eae8e29fc400a78107311d411a37",
+      "byteIdenticalToExact4e": true
+    }
+  ]
+}
