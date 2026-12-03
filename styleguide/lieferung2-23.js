@@ -135,7 +135,7 @@ function page2(ui){
 const firstSteps=[
  ['Kind anlegen','','Legen Sie Ihr Kind an. Übt es auf einem eigenen Gerät, öffnen Sie dort den Start-QR-Code; übt es auf diesem Gerät, tippen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.','Familie ›',7],
  ['Profil und Schule','freiwillig','Das trägt Ihr Kind meist selbst ein (My profile, My school). Der Name erscheint in der Begrüßung, zum Geburtstag gibt es einen Gruß, und nach der Jahrgangsstufe richten sich die Aufgaben. Klasse und Schule sind freiwillig; eine Lehrkraft sieht diese Angaben nur mit Ihrer Freigabe.','Persönliche Einstellungen ›',8],
- ['Evaluation übernehmen','freiwillig','Ihr Kind kann sofort loslegen. Wenn Sie eine Evaluation aus Toddle übernehmen, richtet Big Quest Schwierigkeit und Fokus nach der Bewertung der Lehrkraft aus.','Evaluations ›',5],
+ ['Evaluation übernehmen','freiwillig','Ihr Kind kann sofort loslegen. Wenn Sie eine Evaluation aus Toddle übernehmen, richtet Big Quest Schwierigkeit und Fokus nach der Bewertung der Lehrkraft aus.','Evaluations ›',9],
  ['Fokus ansehen','freiwillig','Hier sehen Sie, woraus „Practice your skills“ die meisten Aufgaben nimmt. Sie können weitere Quests freigeben und den Fokus auch selbst wählen.','Aufgabensteuerung ›',4],
  ['Kalender-Erinnerung','freiwillig','Sie wählen Wochentage und Uhrzeit, Big Quest erstellt daraus eine Kalenderdatei. Die Erinnerung kommt dann aus Ihrem eigenen Kalender.','Kalender-Erinnerung ›',6],
  ['Lehrkraft freigeben','freiwillig','Wenn eine Lehrkraft mitschauen soll, geben Sie der Lehrkraft Einblick: befristet, nur lesend und jederzeit beendbar. Das geht mit einem Konto.','Zugriff & Freigaben ›',10],
@@ -170,20 +170,18 @@ const troubleshooting = [
  ['Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien. Big Quest hat ihn beim ersten Passwort als Datei angeboten.','Ist er nicht mehr da, wenden Sie sich an den Admin. Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.'],
  'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.']
 ];
-function trouble(ui){return '<p>Zeigt Big Quest eine Meldung mit Nummer (BQ-…), finden Sie hier, was sie bedeutet und was Sie tun können.</p>'+troubleshooting.map(([code,title,what,impact,impactList,todo,comment],i)=>detail(ui.badge(code,'focus-neutral')+' '+title,'<strong>Was ist passiert?</strong>'+paragraph(ui.esc(what))+'<strong>Was bedeutet das für Ihr Kind?</strong>'+paragraph(ui.esc(impact))+(impactList.length?list(impactList,ui):'')+'<strong>Was Sie tun können</strong>'+list(todo,ui)+actions((i===0?ui.btn('Erneut versuchen','secondary','data-demo-action'):'')+ui.btn('✉️ Per E-Mail melden','secondary','data-l2-report'))+muted(ui.esc(comment)))).join('');}
+function trouble(ui){return '<p>Zeigt Big Quest eine Meldung mit Nummer (BQ-…), finden Sie hier, was sie bedeutet und was Sie tun können.</p>'+troubleshooting.map(([code,title,what,impact,impactList,todo,comment],i)=>detail(ui.badge(code,'focus-neutral')+' '+title,'<strong>Was ist passiert?</strong>'+paragraph(ui.esc(what))+'<strong>Was bedeutet das für Ihr Kind?</strong>'+paragraph(ui.esc(impact))+(impactList.length?list(impactList,ui):'')+'<strong>Was Sie tun können</strong>'+list(todo,ui)+actions((i===0?ui.btn('Erneut versuchen','secondary','data-demo-action'):'')+ui.exitAction('✉️ Per E-Mail melden','mail'))+muted(ui.esc(comment)))).join('');}
 const handbook=[
  ['Steuerung ›','Fokus, Learning goals, Übungsstand'],['Belohnungen ›','Sterne, Titel, Abzeichen, Wissensbaum'],['Evaluations ›','übernehmen, was Big Quest daraus macht'],['Daten und Sicherheit ›','Abgleich, Sicherung, Freigaben']
 ];
 function handbookGrid(ui){return '<div class="bq-advice-grid">'+handbook.map(([title,desc])=>'<button type="button" class="bq-guide-tile" data-demo-action><strong>'+title+'</strong><span class="bq-muted">'+desc+'</span></button>').join('')+'</div>';}
-function mailQuestion(ui){return '<section class="bq-question bq-question--compact" aria-label="Sie verlassen Big Quest"><h3>Sie verlassen Big Quest</h3><p>Ihre E-Mail-App öffnet sich mit dem vorbereiteten Text. Sie können ihn vor dem Absenden ändern.</p>'+actions(ui.btn('Weiter','primary','data-l2-mail-dismiss')+ui.btn('Abbrechen','secondary','data-l2-mail-dismiss'))+'</section>';}
 function page3(ui){
  return '<div class="bq sg-preview bq-stack" data-bq-page="3">'+ui.parentHead(3)+navBack(ui)+'<h1>Hilfe</h1>'
- +ui.card('👋 Erste Schritte',stepRows(ui)+moreLink(ui,'Ausführlich im Handbuch ›'))
- +ui.card('Kurz beantwortet','<div class="bq-faq">'+faq(ui)+'</div>')
+ +'<details class="bq-card bq-card-disclosure" open><summary><h2>👋 Erste Schritte</h2></summary><div class="bq-stack">'+stepRows(ui)+moreLink(ui,'Ausführlich im Handbuch ›')+'</div></details>'
+ +'<details class="bq-card bq-card-disclosure"><summary><h2>Kurz beantwortet</h2></summary><div class="bq-faq">'+faq(ui)+'</div></details>'
  +'<details class="bq-card bq-card-disclosure"><summary><h2>🛠️ Meldungen und Lösungen</h2></summary><div class="bq-stack">'+trouble(ui)+'</div></details>'
  +ui.card('','<div class="bq-row bq-row--start"><h2>Mehr erfahren</h2><span class="bq-muted">Anwenderhandbuch</span></div>'+handbookGrid(ui))
- +'<button type="button" class="bq-card bq-guide-link" data-demo-action><div><h2>📖 Leitgedanken von Big Quest</h2>'+muted('Be curious. Be brave. Keep growing.')+muted('Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.')+'</div><span aria-hidden="true">›</span></button>'
- +'<p class="bq-muted"><strong>Nach „✉️ Per E-Mail melden“ · Rückfrage</strong></p>'+ui.card('',mailQuestion(ui),'bq-mail-demo')+'</div>';
+ +'</div>';
 }
 /* Shared components as independent catalog examples. */
 function catalog23(ui){
@@ -194,8 +192,7 @@ function catalog23(ui){
   +ex('Gesperrte Quest',lockedRow(lockedQuests[2],ui),'bq-locked-row')
   +ex('Nummerierte Schritte',stepRows(ui,firstSteps.slice(0,2)),'bq-step-list · bq-step-row')
   +ex('Aufklapper · inline',detail('Was bedeuten die Farben?','<p>Sie zeigen den Übungsstand in Big Quest.</p>',true)+detail('Was ist ein Learning goal?','<p>Ein von der Lehrkraft bewerteter Standard.</p>')+['focus','active','disabled'].map((state,i)=>'<details class="bq-inline-disclosure"><summary '+(state==='disabled'?'aria-disabled="true" tabindex="-1"':'data-state="'+state+'"')+'>'+['Fokus','Gedrückt','Deaktiviert'][i]+'</summary><div class="bq-inline-body">Beispiel</div></details>').join(''),'bq-inline-disclosure')
-  +ex('Handbuchkacheln',handbookGrid(ui)+'<div class="bq-advice-grid">'+['focus','active','disabled'].map((state,i)=>'<button type="button" class="bq-guide-tile" '+(state==='disabled'?'disabled':'data-state="'+state+'"')+'>'+['Fokus','Gedrückt','Deaktiviert'][i]+'</button>').join('')+'</div>','bq-guide-tile')
-  +ex('Rückfrage · externer Wechsel',mailQuestion(ui),'bq-question · bq-question--compact');
+  +ex('Handbuchkacheln',handbookGrid(ui)+'<div class="bq-advice-grid">'+['focus','active','disabled'].map((state,i)=>'<button type="button" class="bq-guide-tile" '+(state==='disabled'?'disabled':'data-state="'+state+'"')+'>'+['Fokus','Gedrückt','Deaktiviert'][i]+'</button>').join('')+'</div>','bq-guide-tile');
 }
 /* Purely local, reversible demonstration buttons; no external transitions or data.
  * Call in main click handler before generic actions; true => event consumed.
@@ -212,12 +209,6 @@ function handle23Click(event){
  if(t.hasAttribute('data-l2-unlock-undo')){
   const page=t.closest('[data-bq-page="2"]');page?.querySelectorAll('[data-l2-unlock]').forEach(x=>x.setAttribute('aria-pressed','false'));
   const message=page?.querySelector('[data-l2-unlock-message]');if(message)message.textContent='Time Passes';return true;
- }
- if(t.hasAttribute('data-l2-report')){
-  const sample=t.closest('[data-bq-page="3"]')?.querySelector('.bq-mail-demo');if(sample){sample.hidden=false;sample.scrollIntoView({block:'center'});sample.querySelector('button')?.focus();}return true;
- }
- if(t.hasAttribute('data-l2-mail-dismiss')){
-  const sample=t.closest('.bq-mail-demo');if(sample)sample.hidden=true;return true;
  }
  return false;
 }

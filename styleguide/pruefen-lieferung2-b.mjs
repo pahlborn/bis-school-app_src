@@ -69,7 +69,7 @@ try{
   for(const theme of ['light','dark']){
    const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:theme});
    const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
-   await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===15,'all 15 links');check(await page.locator('html').getAttribute('data-preset')==='dummy','fresh default');
+   await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===16,'all 16 links');check(await page.locator('html').getAttribute('data-preset')==='dummy','fresh default');
    for(const preset of ['dummy','peter']){
     await showPanel(page);await select(page,'preset',preset);
     if(preset==='dummy')await select(page,'theme',theme);
@@ -119,7 +119,7 @@ try{
     if(width===390)await go(page,'alle');
     const pageSelector=width===390?'.sg-gallery [data-bq-page="'+n+'"]':'.sg-pane--bq';
     const actual=page.locator(pageSelector);const m=await measure(page,pageSelector);proseResults.push(m);
-    check(m.inline>0&&!m.inlineErrors.length&&!m.small.length&&!m.contrast.length&&m.overflow<=1,'inline regression '+n+' '+JSON.stringify(m));
+    check((n===6||m.inline>0)&&!m.inlineErrors.length&&!m.small.length&&!m.contrast.length&&m.overflow<=1,'inline regression '+n+' '+JSON.stringify(m));
     if(n===6){
      const backup=actual.locator('summary').filter({hasText:'Sicherung & Daten'}).first();
      await backup.click();const expanded=await measure(page,pageSelector);proseResults.push(expanded);check(expanded.inline>m.inline&&!expanded.inlineErrors.length&&!expanded.small.length&&!expanded.contrast.length,'inline links in expanded backup');

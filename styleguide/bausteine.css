@@ -111,9 +111,7 @@
 .bq-input { width: 100%; }
 .bq-language .bq-button[aria-pressed="true"],.bq-segments .bq-button[aria-pressed="true"] { outline: 2px solid var(--bq-focus); outline-offset: -2px; }
 .bq-language .bq-button { padding: 6px 9px; min-width: 44px; }
-.bq-language--single { display: none; }
-:root[data-language="single"] .bq-language--flags { display: none; }
-:root[data-language="single"] .bq-language--single { display: inline-flex; }
+
 .bq-segments { gap: 0; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-button-line); border-radius: var(--bq-radius); padding: 2px; width: fit-content; max-width: 100%; }
 .bq-segments .bq-button { border: 0; font-size: 13px; padding: 7px 14px; flex: 1 0 auto; min-inline-size: min-content; max-width: 100%; overflow-wrap: normal; word-break: normal; hyphens: none; white-space: normal; }
 .bq-segments .bq-button[aria-pressed="true"] { background: var(--bq-accent); color: var(--bq-on-accent); outline: none; }
@@ -363,9 +361,8 @@
 :root { --bq-child-motto-ink: #5d6b80; }
 :root[data-theme="dark"] { --bq-child-motto-ink: #9da9be; }
 .bq-parent-head { display: grid; gap: 18px; min-width: 0; }
-.bq-parent-head-child,.bq-parent-head--detail { display: none; }
-:root[data-parent-head="child"] .bq-parent-head-child,
-:root[data-parent-head="child"] .bq-parent-head--detail { display: grid; }
+.bq-parent-head-child { display: none; }
+:root[data-parent-head="child"] .bq-parent-head-child { display: grid; }
 .bq-child-brand { display: grid; gap: 8px; min-width: 0; text-align: start; }
 .bq-child-brand-title { font-family: var(--bq-heading); font-weight: 600; font-size: 2.4rem; line-height: 1.15; }
 .bq-child-motto { font-family: var(--bq-heading); color: var(--bq-child-motto-ink); font-size: .85rem; letter-spacing: .04em; line-height: 1.45; }
@@ -694,3 +691,34 @@
   .bq-practice-play { font-size:1.1em; }
   .bq-practice-copy strong { font-size:1.125em; }
 }
+
+
+/* Lieferung 3 — entschieden 03.12.: compact parent navigation, popovers,
+   quiet information and reusable confirmation for leaving Big Quest. */
+.bq-parent-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
+.bq-parent-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.bq-parent-title h2 { font-size: 18px; }
+.bq-parent-child { padding-inline: 5px; border-color: transparent; text-align: start; font-size: 1rem; }
+.bq-parent-actions { display: flex; align-items: center; gap: 6px; }
+.bq-parent-popup { display: grid; gap: 6px; min-width: 0; padding-top: 8px; border-top: 1px solid var(--bq-line); }
+.bq-parent-item { width: 100%; justify-content: flex-start; text-align: start; }
+.bq-parent-item[aria-pressed="true"], .bq-parent-trigger[aria-expanded="true"] { outline: 2px solid var(--bq-focus); outline-offset: -2px; }
+.bq-parent-language { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 6px; }
+.bq-parent-language > span { grid-column: 1 / -1; }
+.bq-parent-language > button { justify-content: center; }
+.bq-parent-logout { border-top: 1px solid var(--bq-line); padding-top: 8px; margin-top: 4px; }
+.bq-quiet-lines { display: grid; gap: 5px; color: var(--bq-muted); font-size: .875em; }
+.bq-no-evaluation { display: none; }
+:root[data-overview-evaluation="without"] .bq-no-evaluation { display: block; }
+.bq-exit-action { display: grid; justify-items: start; gap: 8px; min-width: 0; max-width: 100%; }
+.bq-exit-action:has(> .bq-exit-question:not([hidden])) { flex: 1 1 100%; }
+.bq-exit-question { width: min(100%,550px); }
+.sg-reference-missing { min-height: 100px; align-content: center; }
+
+/* Lieferung 3: Kinderliste und einheitliches Anlegeformular (entschieden 03.12.). */
+.bq-family-list { border-block-start: 0; }
+.bq-family-list > summary { font-family: var(--bq-heading); font-size: var(--bq-h2-size); font-weight: var(--bq-heading-weight); }
+.bq-family-form .bq-input::placeholder { color: var(--bq-muted); opacity: 1; }
+.bq-family-form .bq-input[aria-invalid="true"] { border-color: var(--bq-danger); }
+.bq-family-form [data-family-taken][aria-pressed="true"] { color: var(--bq-danger); background: var(--bq-danger-bg); border-color: var(--bq-danger); }
+:root[data-button] .bq-parent-child { box-shadow: none; }

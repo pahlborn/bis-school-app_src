@@ -98,10 +98,10 @@ try{
   check(await page.locator('.bq-quest-highlight').count()===3,'three highlighted quest rows');
   check(await page.locator('summary .bq-badge').getByText('Meldung von [Name]',{exact:true}).count()===3,'message badges on summaries');
   check(JSON.stringify(await page.locator('.bq-sheet-progress progress').evaluateAll(es=>es.map(e=>[e.value,e.max])))==='[[0,6],[3,6],[6,6]]','sheet progress values');
-  await select(page,'subjects','tiles');await select(page,'language','single');await select(page,'dialog','browser');await select(page,'notice','card');await select(page,'button','shadow');await select(page,'spacing','generous');
+  await select(page,'subjects','tiles');await select(page,'overviewEvaluation','without');await select(page,'dialog','browser');await select(page,'notice','card');await select(page,'button','shadow');await select(page,'spacing','generous');
   await page.locator('[name="radius"]').fill('20');await go(page,'seite-1');
-  check(await page.locator('html').getAttribute('data-subjects')==='tiles','variant retained');check(await page.locator('.bq-language--single').first().isVisible(),'single language');
-  await showPanel(page);await page.locator('#sg-export').click();const exported=await page.locator('#sg-export-text').inputValue();for(const word of ['Voreinstellung','Rundung','Schatten','Knopfhöhe','Sprachwahl','Farbmodus','Breite','Questanzeige'])check(exported.includes(word),'export '+word);
+  check(await page.locator('html').getAttribute('data-subjects')==='tiles','variant retained');check(await page.locator('.bq-no-evaluation').first().isVisible(),'evaluation state');
+  await showPanel(page);await page.locator('#sg-export').click();const exported=await page.locator('#sg-export-text').inputValue();for(const word of ['Voreinstellung','Rundung','Schatten','Knopfhöhe','Übersicht: Evaluation','Farbmodus','Breite','Questanzeige'])check(exported.includes(word),'export '+word);
   await page.locator('#sg-reset').click();await page.locator('#sg-controls-close').click();
   await go(page,'katalog');
   const disabledDisclosure=page.locator('summary[aria-disabled="true"]').first();
@@ -155,14 +155,14 @@ try{
     for(const n of [1,4]){
       await go(page,'seite-'+n);await page.locator('[data-compare-view="bq"]').click();
       const preview=page.locator('.sg-pane--bq .sg-preview'), child=preview.locator('.bq-child-brand'), parent=preview.locator('.bq-parent-header');
-      check(await child.isVisible()===(head==='child'),'child header visibility');
-      check(await parent.isVisible()===(n===1||head==='child'),'parent controls on appropriate page');
+      check(await child.isVisible()===(n===1&&head==='child'),'child header visibility');
+      check(await parent.isVisible()===true,'parent controls on appropriate page');
       check(Math.abs((await preview.boundingBox()).width-820)<1,'header comparison 820');
-      if(head==='child'){
+      if(head==='child'&&n===1){
         check(await child.getByText('Big Quest',{exact:true}).count()===1,'child brand');
         check((await child.locator('.bq-child-motto').textContent()).includes('Be curious. Be brave. Keep growing.'),'motto');
         check(await child.evaluate(e=>e.children.length===2&&e.children[0].classList.contains('bq-child-brand-title')&&e.children[1].classList.contains('bq-child-motto')),'brand contains only title and motto');
-        check(await parent.locator('select').isVisible()&&await parent.locator('nav').isVisible(),'unchanged parent selection and navigation');
+        check(await parent.locator('[data-parent-trigger="children"]').isVisible()&&await parent.locator('[data-parent-trigger="menu"]').isVisible(),'new parent controls');
         check(await child.locator('.bq-child-brand-title').evaluate(e=>getComputedStyle(e).fontSize)==='38.4px','source brand size');
       }
       // Phone evidence is the actual responsive BQ view, not a cropped 820px pane.

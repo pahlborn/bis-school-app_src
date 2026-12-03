@@ -105,7 +105,7 @@ try{
     await go(page,'seite-2');await page.locator('[data-compare-view="bq"]').click();
     const unlock=page.locator('[data-l2-unlock]').first();await unlock.click();check(await unlock.getAttribute('aria-pressed')==='true','local quest demo');
     await page.locator('[data-l2-unlock-undo]').click();check(await unlock.getAttribute('aria-pressed')==='false','undo demo');
-    await go(page,'seite-3');const faq=page.locator('.bq-inline-disclosure > summary').nth(1);await faq.click();check(await faq.evaluate(e=>e.parentElement.open),'FAQ opens');
+    await go(page,'seite-3');await page.locator('summary').filter({hasText:'Kurz beantwortet'}).click();const faq=page.locator('.bq-inline-disclosure > summary').nth(1);await faq.click();check(await faq.evaluate(e=>e.parentElement.open),'FAQ opens');
     await go(page,'seite-5');await page.locator('[data-eval-filter="subject"]').selectOption('maths');check(await page.locator('[data-eval-subject="science"]').first().evaluate(e=>e.hidden),'evaluation filter');
     await go(page,'seite-6');const closed=page.locator('summary').filter({hasText:'Kalender-Erinnerung'}).first();await closed.click();check(await closed.evaluate(e=>e.parentElement.open),'settings details');
     for(const n of [7,8,9,10,11]){
