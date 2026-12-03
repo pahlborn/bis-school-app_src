@@ -1,6 +1,6 @@
 # Auftrag an Atlas 2: Big Quest Styleguide, Lieferung 3
 
-**Status: Entwurf, wartet auf Peters Freigabe.**
+**Status: von Peter am 03.12.2026 zur Umsetzung freigegeben.**
 
 Zweck: Peter hat den Styleguide am 03.12. durchgesehen und den Aufbau des Elternbereichs an mehreren Stellen neu entschieden. Lieferung 3 baut diese Entscheidungen in die Seiten des Styleguides ein. Danach hält Peter seine Auswahl endgültig fest, und die App wird umgestellt (Fahrplan, Paket S, Teil 3).
 
