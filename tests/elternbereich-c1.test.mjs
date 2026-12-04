@@ -1,4 +1,4 @@
-import {toggleEvaluations,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
+import {detailsOeffnen,toggleEvaluations,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 // Paket C1 (Konzept Elternbereich 5.3, 5.4, 5.9): Schule in der Fachansicht. Erfundene Schuldaten, keine echten.
 //  T13: „Aus der Schule“ zeigt nur die Standards des Fachs, jeder Standard steht in genau einem Fach;
 //       Lehrkraft ohne Umfang „Schuldaten“ sieht weder Block noch Schul-Punkt noch Verlauf; Fokus-Etikett passt zu den nächsten Schritten.
@@ -45,11 +45,13 @@ const standardZeilen = (page) => page.$$eval('#pSchool table tbody tr td:first-c
 test('T13 "From school" per subject: only its standards, each standard in exactly one subject; next steps and focus tag; learning skills; tile dot; history', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kindDann(page, 'papa');
-  // tile dots: the weakest current school rating of the subject
-  const punkt = async (key) => page.locator(`[data-psubj="${key}"] .pschooldot .pdots i`).evaluate(e=>[...e.classList].sort()).catch(() => null);
+  // Full school aggregate remains in the existing overview details; compact top buttons retain quest markers.
+  await detailsOeffnen(page,'#pWhere > .poverview-details');
+  const punkt = async (key) => page.locator(`a.psubject-retained[data-pmore="${key}"] .pschooldot .pdots i`).evaluate(e=>[...e.classList].sort()).catch(() => null);
   assert.deepEqual(await punkt('maths'), ['rs','bq-quest-mark','bq-quest-mark--rs'].sort(), 'maths: word problems need support');
   assert.deepEqual(await punkt('science'), ['c','bq-quest-mark','bq-quest-mark--c'].sort(), 'science: forces consolidating');
-  assert.equal(await page.locator('[data-psubj="deutsch"] .pschooldot').count(), 0, 'no school rating for German');
+  assert.equal(await page.locator('a.psubject-retained[data-pmore="deutsch"] .pschooldot').count(), 0, 'no school rating for German');
+  await page.locator('#pWhere > .poverview-details > summary').click();assert.equal(await page.locator('#pWhere > .poverview-details').evaluate(e=>e.open),false,'restore the actual compact overview before testing its navigation');
   // every rated standard in exactly one subject
   const alle = [];
   for (const key of ['maths', 'science', 'english', 'deutsch', 'reading', 'learner', 'events']) {

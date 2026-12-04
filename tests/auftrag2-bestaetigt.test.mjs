@@ -119,8 +119,8 @@ test('W1 real touch journey separates reached M and held, permits help, survives
    await elternSeite(page,'sheets');assert.ok(await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').evaluate(e=>e.getBoundingClientRect().height>=44));await mathe(page,lang);
    await journey.screenshot({path:process.env.BQ_HELD_SCREENSHOTS?process.env.BQ_HELD_SCREENSHOTS+'/'+lang+'-'+viewport.width+'.png':'/tmp/bq-held-'+lang+'-'+viewport.width+'.png'});
   }}
-  await elternSeite(page,'sheets');await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').tap();assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1);await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');assert.match(await journey.innerText(),/kept open by you/);
-  await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').tap();await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');assert.match(await journey.innerText(),/Closed by you/);
+  await elternSeite(page,'sheets');await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').tap();assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1);await mathe(page,'en');assert.ok(await journey.isVisible(),'existing authorized subject history stays actually reachable');assert.match(await journey.innerText(),/kept open by you/);await elternSeite(page,'sheets');
+  await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').tap();await mathe(page,'en');assert.ok(await journey.isVisible());assert.match(await journey.innerText(),/Closed by you/);
   await page.evaluate(()=>{for(let i=0;i<25;i++)window.__g.recordAnswer({world:'numbers',level:2},false);});
   t=await mathe(page,'en');assert.match(t,/Shaky lately/);assert.equal(await page.evaluate(()=>window.__g.openGaps().length),0);
   await page.clock.install({time:Date.now()});await page.clock.setFixedTime(new Date(Date.now()+31*864e5));await page.reload();await page.waitForSelector('#pMenu:visible,#home:not([hidden]),#login:not([hidden])');

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {styledFixture,expand,root} from './paket-s-teil3-schritt1-hilfen.mjs';
-import {elternSeite} from './app-hilfen.mjs';
+import {elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import {SCHOOL_STANDARD_CATALOG} from '../src/module/standardkatalog.mjs';
 
 const css=await readFile(root+'styleguide/bausteine.css','utf8');
@@ -76,7 +76,7 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  assert.equal(await p.locator('#parent-quest-numbers > .passessment > .bq-detail-content > .bq-row .bq-rating-outline').count(),1);
  assert.equal(await p.locator('#parent-quest-numbers .pstatus-row > *').count(),2);
  assert.equal(await p.locator('[data-ppreview=numbers]').evaluate(e=>getComputedStyle(e).fontSize),'16px');
- await capture(p,'p2-quest-source-open');
+ const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.equal((await quietStatus.innerText()).match(/🎯/g)?.length,1);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
  await elternSeite(p,'school');const summary=p.locator('[data-psdet]').first();
  assert.equal(await summary.evaluate(e=>e.tagName),'SUMMARY');await summary.focus();await summary.press('Enter');
  await p.locator('[data-psdetrow]').first().waitFor();
@@ -93,7 +93,7 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  for(const theme of['light','dark']){await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);const canonical=await reference(f,theme,'<details class="bq-card bq-card-disclosure" open><summary><h2>Quick answers</h2></summary><div>Content</div></details>');assert.deepEqual(await paint(helpCard,['paddingTop','paddingBottom','borderRadius','boxShadow']),await paint(canonical.locator('details'),['paddingTop','paddingBottom','borderRadius','boxShadow']));assert.deepEqual(await paint(helpCard.locator(':scope > summary'),['paddingTop','paddingBottom']),{paddingTop:'0px',paddingBottom:'0px'});await canonical.close();}
  await capture(p,'p3-mapping-open');
  assert.equal(await p.locator('#pLearnMore').evaluate(e=>e.tagName),'SECTION');assert.equal(await p.locator('#pLearnMore .bq-guide-tile').count(),4);await capture(p,'p3-more-topics');
- await elternSeite(p,'settings');assert.equal(await p.locator('#pSetBack').evaluate(e=>e.tagName),'A');await capture(p,'p6-settings');await expand(p,'.pprofile-edit');await capture(p,'p8-profile-open');
+ await elternMenueAktion(p,'#pSettings');await p.locator('#pSettingsChildGroup').waitFor();assert.ok(await p.locator('#pSettingsFamilyGroup').isVisible());assert.equal(await p.locator('[data-focused-setting]').count(),0);assert.equal(await p.locator('#pSetBack').evaluate(e=>e.tagName),'A');await capture(p,'p6-settings');await elternSeite(p,'settings');await expand(p,'.pprofile-edit');await capture(p,'p8-profile-open');
  await elternSeite(p,'backup');await p.locator('#pRestoreFile').setInputFiles({name:'synthetic-invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});await p.waitForFunction(()=>document.querySelector('#pBackupMsg')?.textContent.startsWith('BQ-5001'));assert.equal(await p.locator('#pBackupMsg').evaluate(e=>getComputedStyle(e).fontSize),'16px');await capture(p,'p11-invalid-restore');
  await elternSeite(p,'aboutapp');assert.equal(await p.locator('#pAboutBack').evaluate(e=>e.tagName),'BUTTON','exact About-back consumer remains a button');
  await elternSeite(p,'grants');const required=p.locator('[data-native-check=pGrantLearn]');assert.equal(await required.isDisabled(),true);assert.equal(await required.getAttribute('aria-checked'),'true');assert.equal((await paint(required)).boxShadow,'none');await capture(p,'p10-grants-disabled-check');

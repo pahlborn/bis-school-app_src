@@ -26,7 +26,22 @@ function pruefePdf(buf) {
   return { text: s, seiten: Number(s.match(/\/Type \/Pages \/Count (\d+)/)[1]), bilder: (s.match(/\/Subtype \/Image/g) || []).length };
 }
 
-test('practice sheet: dialog with PDF first; PDF has tasks, writing task and the answer page; nothing sent', async () => {
+// Bind the entire first prompt to its PDF text operators, in order. Unsupported
+// source glyphs are reported separately; a replacement is not correct Maths.
+function pdfPromptBinding(prompt, actual) {
+  const replacement={'→':'->','☐':'[ ]','✓':'v','✔':'v','≈':'~','×':'x'}, win='€‚„…‘’“”•–—';
+  const text=prompt.replace(/\bType\b/g,'Write').replace(/\btype\b/g,'write').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim();
+  const unsupported=[];let pattern='^1\\. ';
+  const escape=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  for(const c of text){if(replacement[c])pattern+=escape(replacement[c]);else if(c.codePointAt(0)<256||win.includes(c))pattern+=escape(c);else{unsupported.push({source:c,codepoint:'U+'+c.codePointAt(0).toString(16).toUpperCase()});pattern+='([^\\r\\n])';}}
+  const match=actual.match(new RegExp(pattern+'(?=$| )'));
+  return {matchesRepresentable:!!match,semanticComplete:unsupported.length===0,unsupported:unsupported.map((x,i)=>({...x,serialized:match?.[i+1]??null})),expectedSource:text,actual};
+}
+function pdfTextOperators(pdf) {
+  return [...pdf.matchAll(/\(((?:\\.|[^\\)])*)\) Tj/g)].map(m=>{const unescaped=m[1].replace(/\\([0-7]{1,3}|[()\\])/g,(_,x)=>/^[0-7]/.test(x)?String.fromCharCode(parseInt(x,8)):x);return new TextDecoder('windows-1252').decode(Uint8Array.from(unescaped,c=>c.charCodeAt(0)));});
+}
+
+test('practice sheet: dialog with PDF first; PDF has tasks, writing task and the answer page; nothing sent', async t => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { acceptDownloads: true, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const anfragen = []; page.on('request', (q) => { if (!q.url().startsWith(server.url)) anfragen.push(q.url()); });
   await ohneTeilen(page);
@@ -44,8 +59,12 @@ test('practice sheet: dialog with PDF first; PDF has tasks, writing task and the
   for (const t of ['My Practice Sheet', 'Answers', 'Show your work', 'Check it another way', 'proud of', 'Be curious. Be brave. Keep growing.']) assert.ok(pdf.text.includes(t), t);
   const blatt = await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_sheets')).slice(-1)[0]);
   assert.equal(blatt.items.length,6);assert.ok(blatt.items.some(i=>i.q.world==='numbers'),'non-vacuous Maths PDF fixture');assert.ok(blatt.items.some(i=>i.q.world==='sentences'),'actual language task alongside Maths');assert.ok(blatt.items.every(i=>selected.includes(i.q.world)),'PDF uses the actual Manual selection');
-  const ersteFrage = blatt.items[0].q.prompt.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 12).replace(/[^\x20-\x7e]/g, '');
-  assert.ok(pdf.text.replace(/\\\(|\\\)/g, '').includes(ersteFrage.replace(/[()\\]/g, '')) || ersteFrage.length < 4, 'first task in PDF: ' + ersteFrage);
+  const lines=pdfTextOperators(pdf.text),at=lines.findIndex(x=>x.startsWith('1. '));assert.ok(at>=0,'actual first task text operator exists');
+  const promptLines=[lines[at]];for(let i=at+1;i<lines.length&&!/^(?:A |Answer: |\[ \]|Show your work|2\. )/.test(lines[i]);i++)promptLines.push(lines[i]);
+  const binding=pdfPromptBinding(blatt.items[0].q.prompt,promptLines.join(' '));assert.equal(binding.matchesRepresentable,true,'full first task/order/operands/supported operators: '+JSON.stringify(binding));
+  for(const actual of['1. 999 + 120 = ?','1. 140 + 999 = ?','1. 140 - 120 = ?','2. 140 + 120 = ?','1. 140 + = ?'])assert.equal(pdfPromptBinding('<b>140 + 120</b> = ?',actual).matchesRepresentable,false,'countercheck rejects missing/wrong operand, supported operator or task order');
+  assert.equal(pdfPromptBinding('<b>140 × 120</b> = ?','1. 140 x 120 = ?').matchesRepresentable,true);assert.equal(pdfPromptBinding('<b>140 × 120</b> = ?','1. 140 + 120 = ?').matchesRepresentable,false,'multiplication mapping keeps its operator');
+  if(!binding.semanticComplete)t.diagnostic('UNRESOLVED PRE-EXISTING PDF GLYPH DEFECT; no semantic PDF PASS: '+JSON.stringify(binding));
   assert.match(await page.textContent('#sheetMsg'), /PDF gespeichert/);
   assert.deepEqual(anfragen, []);
   assert.deepEqual(fehler, []);
