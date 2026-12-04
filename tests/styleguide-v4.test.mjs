@@ -48,7 +48,9 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  await f.K.page.locator('[data-open-word]').click();await f.K.page.locator('#dailyWord [data-content-vote=up]').click();await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());await f.K.page.reload();await f.K.page.locator('#home:not([hidden])').waitFor();
  await elternSeite(p,'sheets');const noEvaluation=p.locator('[data-practice-panel]');assert.equal(await noEvaluation.locator(':scope > .bq-empty.bq-empty--compact').count(),1);assert.equal(await noEvaluation.locator('.bq-focus-row').count(),(await p.evaluate(()=>window.__step2.focusTopics())).length,'all actual no-evaluation focus rows stay inside their panel');
  await p.evaluate(()=>{const day=new Date().toISOString().slice(0,10);window.__step2.eventHook('school_import',{asOf:day,data:{asOf:day,tasks:[{day,area:'math',title:'Synthetic V4 checked source',std:{'M-N1':'C','M-N3':'RS'},quests:['numbers','round']},{day,area:'deutsch',title:'Synthetic pending evaluation',pending:true}]}});});
- await p.evaluate(()=>window.__step2.kontoAbgleich());await elternSeite(p,'sheets');
+ // Direct fixture events update the model; enter the view as the real import handler does after its save.
+ await p.evaluate(()=>window.__step2.kontoAbgleich());await elternSeite(p,'home');await elternSeite(p,'sheets');
+ assert.ok(await p.locator('[data-gapact=close]').count()>0,'eligible injected C/RS goals are actually rendered before paint checks');
  assert.equal(await p.locator('.pfmode [data-journey]').count(),0,'proved weak-goal history is not duplicated inside the compact row');
  const action=p.locator('[data-gapact=close]').first();
  for(const theme of['light','dark']){
