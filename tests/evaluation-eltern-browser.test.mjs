@@ -293,7 +293,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   const runningLabel = await label.innerText();
   const runningRevision = await label.getAttribute('data-school-revision');
   await form.getByRole('button', { name: 'Korrektur bestätigen', exact: true }).click();
-  await P.page.locator('.psrow > .psfield > h2').filter({ hasText: new RegExp('^'+correctedTitle+'$') }).waitFor();
+  await P.page.locator('.psrow > .bq-card-head h2').filter({ hasText: new RegExp('^'+correctedTitle+'$') }).waitFor();
   assert.equal(await label.innerText(), runningLabel);
   assert.equal(await label.getAttribute('data-school-revision'), runningRevision);
   await leaveRound(K.page);
@@ -525,7 +525,7 @@ test('integration A2: a stored 160-character assessment title wraps completely i
     await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(P.page, 'school');
     await settledSchoolLayout(P.page);
-    const cell = P.page.locator('.psrow > .psfield').filter({ hasText: payload.title });
+    const cell = P.page.locator('.psrow > .bq-card-head h2').filter({ hasText: payload.title });
     assert.equal(await cell.textContent(), payload.title, 'accepted title is preserved completely');
     const layout = await parentLayout(P.page);
     assert.ok(layout.document <= layout.viewport, `160-character title: ${JSON.stringify(layout)}`);
@@ -1352,7 +1352,7 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   await elternSeite(P.page, 'grants');
   const grant = P.page.locator('#pGrantForm');
   await grant.locator('#pGrantWho').fill(TEACHER);
-  await grant.locator('#pGrantSchool').check();
+  await grant.locator('[data-native-check="pGrantSchool"]').check();
   await grant.locator('button[type="submit"]').click();
   await P.page.locator('ul.pgrants li').filter({ hasText: TEACHER }).waitFor();
   const grants = await grantEvents(P.page);
@@ -1373,7 +1373,15 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   assert.deepEqual(await P.page.evaluate(() => window.__evaluationIntegration.adult()), { user: TEACHER, role: 'teacher' });
   await P.page.waitForSelector('#pMenu', { timeout: 60000 });
   assert.equal(await P.page.locator('#pSettings').count(),0,'teacher has no settings entry');assert.match(await P.page.locator('[data-teacher-banner]').innerText(),/Lehrkraft-Ansicht · nur lesend · Freigabe bis \d{2}\.\d{2}/);
-  await elternSeite(P.page,'home');await P.page.waitForSelector('#pGlance');await P.page.locator('[data-psubj="maths"]').click();await P.page.waitForSelector('#pBack');await P.page.locator('#pBack').click();await elternMenueAktion(P.page,'#pPractice');const controls=P.page.locator('[data-quest-available],[data-quest-bulk],[data-focus-quest]');assert.ok(await controls.count()>0);for(const c of await controls.all())assert.equal(await c.isDisabled(),true,'teacher controls are inspectable but disabled');const childEvents=()=>P.page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.endsWith('__events')).map(k=>[k,Storage.prototype.getItem.call(localStorage,k)]))),beforeControl=await childEvents();await P.page.locator('[data-quest-bulk]').first().dispatchEvent('click');assert.deepEqual(await childEvents(),beforeControl,'synthetic activation of a disabled teacher control still writes no event');
+  await elternSeite(P.page,'home');await P.page.waitForSelector('#pGlance');await P.page.locator('[data-psubj="maths"]').click();await P.page.waitForSelector('#pBack');
+  // The actual Back handler traverses browser history asynchronously. Await the
+  // same route/reading advance gate as the existing parent navigation helper
+  // before opening a menu whose old header will be replaced by popstate.
+  const subjectOrigin=await P.page.evaluate(()=>({href:location.href,entry:history.state?.bqReading||null}));
+  await P.page.locator('#pBack').click();
+  await P.page.waitForFunction(before=>location.href!==before.href||(history.state?.bqReading||null)!==before.entry,subjectOrigin);
+  await P.page.locator('#pGlance').waitFor();assert.equal(await P.page.locator('#pBack').count(),0,'actual Back reaches the overview before opening its menu');
+  await elternMenueAktion(P.page,'#pPractice');const controls=P.page.locator('[data-quest-available],[data-quest-bulk],[data-focus-quest]');assert.ok(await controls.count()>0);for(const c of await controls.all())assert.equal(await c.isDisabled(),true,'teacher controls are inspectable but disabled');const childEvents=()=>P.page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.endsWith('__events')).map(k=>[k,Storage.prototype.getItem.call(localStorage,k)]))),beforeControl=await childEvents();await P.page.locator('[data-quest-bulk]').first().dispatchEvent('click');assert.deepEqual(await childEvents(),beforeControl,'synthetic activation of a disabled teacher control still writes no event');
 
   await elternSeite(P.page, 'school');
   await P.page.waitForFunction(login => {

@@ -356,7 +356,7 @@ async function testBrowserBeenden(browser, ctx, server) {
 test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal eingeben, Kind meldet sich ueber das Test-Repo an, ein Fach oeffnet sich, nur bqt_-Eintraege gelesen und geschrieben', async (t) => {
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-test-kandidat');
   const candidate = await testinstanzBauen({ ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 165, 0, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 165, 1, 'beta']);
   assert.equal(candidate.pruefungen.length, 18);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate test build passes every existing search check');
   const server = http.createServer((req, res) => {
@@ -496,9 +496,9 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.equal(verboteneTreffer(await page.locator('body').innerText(), woerterLesen(lies(QUELLEN.woerter))).length, 0, 'built test surface contains no prohibited terms');
       assert.deepEqual(await records(), before, 'candidate test reading leaves every stored event unchanged');
       await toggleEvaluations(page);
-      const subjects = await page.locator('[data-psubj]').evaluateAll(buttons => buttons.map(button => button.dataset.psubj));
+      const subjects = await page.locator('[data-psubj]:visible').evaluateAll(buttons => buttons.map(button => button.dataset.psubj));
       for (const subject of subjects) {
-        await page.locator(`[data-psubj="${subject}"]`).click();
+        await page.locator(`[data-psubj="${subject}"]:visible`).click();
         const surface = await page.locator('#aboutBody').textContent() + '\n' + await page.locator('#aboutBody a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')).join('\n'));
         assert.equal(verboteneTreffer(surface, woerterLesen(lies(QUELLEN.woerter))).length, 0, 'generated test subject help and links contain no prohibited terms');
         await elternSeite(page, 'home');
@@ -512,7 +512,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.deepEqual(await records(), before, 'test help navigation preserves every stored child event');
     }
     assert.deepEqual(fehler, []);
-    t.diagnostic('C/G candidate test: 0.162.1-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+    t.diagnostic('C/G candidate test: 0.165.1-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
   } finally { await testBrowserBeenden(browser, ctx, server); }
 });
 

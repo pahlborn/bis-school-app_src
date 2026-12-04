@@ -59,8 +59,8 @@ test('Quelle: Marke genau einmal, keine Google-Adresse; Schriften geprueft; Lize
   assert.ok(QUELLTEXT.includes('und Nunito (© 2014 The Nunito Project Authors) – in Big Quest eingebettet, SIL Open Font License 1.1'));
   assert.ok(QUELLTEXT.includes('and Nunito (© 2014 The Nunito Project Authors) – embedded in Big Quest, SIL Open Font License 1.1'));
   assert.doesNotMatch(QUELLTEXT, /Google Fonts|an Google übermittelt|IP address to Google/);
-  assert.ok(QUELLTEXT.includes('<h3>Datenschutz</h3>\n<p><b>Vorläufige Fassung, noch nicht DSGVO-konform.</b></p>') || QUELLTEXT.includes('<h3>Datenschutz</h3>\r\n<p><b>Vorläufige Fassung, noch nicht DSGVO-konform.</b></p>'));
-  assert.ok(QUELLTEXT.includes('<h3>Privacy</h3>\n<p><b>Preliminary version, not yet GDPR-compliant.</b></p>') || QUELLTEXT.includes('<h3>Privacy</h3>\r\n<p><b>Preliminary version, not yet GDPR-compliant.</b></p>'));
+  assert.ok(QUELLTEXT.includes('<h3>Datenschutz</h3><span data-concept-anchor="data"></span>\n<p><b>Vorläufige Fassung, noch nicht DSGVO-konform.</b></p>') || QUELLTEXT.includes('<h3>Datenschutz</h3><span data-concept-anchor="data"></span>\r\n<p><b>Vorläufige Fassung, noch nicht DSGVO-konform.</b></p>'));
+  assert.ok(QUELLTEXT.includes('<h3>Privacy</h3><span data-concept-anchor="data"></span>\n<p><b>Preliminary version, not yet GDPR-compliant.</b></p>') || QUELLTEXT.includes('<h3>Privacy</h3><span data-concept-anchor="data"></span>\r\n<p><b>Preliminary version, not yet GDPR-compliant.</b></p>'));
 });
 
 test('Kathies App: Tresor traegt beide Schriften genau einmal, nichts von Google; Groesse vorher/nachher', async (t) => {

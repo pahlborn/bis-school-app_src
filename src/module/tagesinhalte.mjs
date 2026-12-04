@@ -28,7 +28,7 @@ export function createDailyContentUI({day,language,parentLanguage,canParentRead,
  function explainHTML(){
   if(!canParentRead())return '';
   const T=DAILY_TEXT[parentLanguage()],q=dailyContent(DAILY_EXPLAIN_DATA.items,day());
-  return `<section class="pcard" id="pDailyExplain"><h2>${T.explain}</h2><p lang="en">${esc(q.question)}</p><p class="small">${T.conversation}</p></section>`;
+  return `<section class="pcard" id="pDailyExplain"><h2>${T.explain}</h2><div class="bq-explain-box"><strong lang="en">${esc(q.question)}</strong><p class="small">${T.conversation}</p></div></section>`;
  }
  return{wordHTML,bindWord,explainHTML};
 }

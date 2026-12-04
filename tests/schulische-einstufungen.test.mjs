@@ -83,7 +83,7 @@ async function kapitelOeffnen(page) { if(!await page.locator('#pEvaluations').co
 const zeilen = (page) => page.$$eval('#pEvaluations section.psrow', (r) => r.map((x) => Number(x.dataset.psrow)));
 async function filtern(page, f) {
   for (const k of ['area', 'period', 'sort']) if (f[k] !== undefined) await kapitel(page).locator(`select[data-psf="${k}"]`).selectOption(f[k]);
-  if (f.weak !== undefined) await kapitel(page).locator('input[data-psf="weak"]').setChecked(f.weak);
+  if(f.weak!==undefined){const control=kapitel(page).locator('[data-native-check=pSchoolWeak]');if((await control.getAttribute('aria-checked'))!==String(f.weak))await control.click();assert.equal(await kapitel(page).locator('input[data-psf="weak"]').isChecked(),f.weak);}
 }
 const fmtDe = (d) => d.split('-').reverse().join('.');
 
@@ -184,8 +184,7 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   assert.deepEqual(await zeilen(page), erwartet({}, heute));
   assert.equal((await k.locator('.pscount').innerText()).trim(), '60 von 60 Aufgaben');
   const erste = AUFGABEN[(await zeilen(page))[0]];
-  const zelle = await k.locator('section.psrow').first().locator(':scope > .psfield').allInnerTexts();
-  assert.deepEqual(zelle.slice(0, 3), [fmtDe(erste.day), { math: 'Maths', english: 'English', science: 'Science', learner: 'Lernen', deutsch: 'Deutsch' }[erste.area], erste.title]);
+  const header=k.locator('section.psrow').first().locator(':scope > .bq-card-head');assert.equal(await header.locator('h2').innerText(),erste.title);assert.equal(await header.locator('p').innerText(),fmtDe(erste.day)+' · '+{math:'Maths',english:'English',science:'Science',learner:'Lernen',deutsch:'Deutsch'}[erste.area]);
   // ratings in words, weakest first, with the number of standards; never letter codes
   for (const i of [0, 1, 2, 4]) {
     const t = AUFGABEN[i], n = {};
@@ -239,8 +238,8 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
       assert.deepEqual(await detail.locator(`h4:has-text("${heading}") + ul > li`).allTextContents(), AUFGABEN[i][field].de ? [AUFGABEN[i][field].de] : [], 'each German source text stays complete');
   }
   assert.deepEqual(await d0.locator('h4:has-text("Areas of Development") + p').allInnerTexts(), ['keine Angabe'], 'empty next steps: the heading stays');
-  const std0 = await d0.locator('h4:has-text("Standards") + ul > li').allInnerTexts();
-  assert.equal(std0.length, Object.keys(AUFGABEN[0].std).length);
+  const std0 = await d0.locator('h4:has-text("Standards") + .bq-detail-table > strong:not(.bq-table-label)').allInnerTexts();
+  assert.equal(std0.length,Object.keys(AUFGABEN[0].std).length);assert.deepEqual(std0,Object.values(AUFGABEN[0].std).map(r=>WORT.de[LV[r]]),'each original standard rating remains in its corresponding canonical table row');
   // learner: learning skills in words
   await k.locator('section.psrow[data-psrow="3"] [data-psdet]').click();
   assert.deepEqual(await k.locator('div.psdet[data-psdetrow="3"] h4:has-text("Weitere Einschätzungen") + ul > li').allInnerTexts(), ['Thinkers: mit Unterstützung']);
@@ -295,9 +294,7 @@ test('T5 iPhone width: cards instead of the table, nothing sticks out', async ()
   assert.equal(await k.locator('.pstab > .pslabels').isVisible(), false, 'no table head');
   const karte = k.locator('section.psrow').first();
   assert.equal(await karte.evaluate((e) => getComputedStyle(e).display), 'grid');
-  const td = await karte.locator(':scope > .psfield').evaluateAll((t) => t.map((x) => [x.dataset.l || '', getComputedStyle(x).display, getComputedStyle(x, '::before').content]));
-  assert.deepEqual(td.slice(0, 4).map((x) => x[0]), ['Datum', 'Fach', 'Aufgabe', 'Einstufung'], 'every line of the card is labeled');
-  assert.ok(td.every((x) => x[1] === 'block') && /Datum/.test(td[0][2]), JSON.stringify(td[0]));
+  const first=AUFGABEN[Number(await karte.getAttribute('data-psrow'))];assert.equal(await karte.locator(':scope > .bq-card-head h2').innerText(),first.title);assert.equal(await karte.locator(':scope > .bq-card-head p').innerText(),fmtDe(first.day)+' · '+{math:'Maths',english:'English',science:'Science',learner:'Lernen',deutsch:'Deutsch'}[first.area]);assert.ok(await karte.locator('.pslv').isVisible(),'original rating remains visible in compact header');assert.ok(await karte.locator(':scope > .bq-card-head h2').evaluate(e=>e.scrollWidth<=e.clientWidth),'full title wraps within mobile header');
   await karte.locator('[data-psdet]').click();
   assert.ok(await k.locator('div.psdet[data-psdetrow="0"]').isVisible());
   const breit = await page.evaluate(() => ({ seite: document.documentElement.scrollWidth, fenster: window.innerWidth, zu: [...document.querySelectorAll('#pEvaluations *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1).map((e) => e.tagName + '.' + e.className).slice(0, 5) }));

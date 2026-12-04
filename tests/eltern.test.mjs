@@ -154,12 +154,12 @@ test('observation overview uses the school words only behind PIN and labels shar
 
 test('calendar download has valid recurrence, escaping, folding and reminder with no child identity',async()=>{
   const {ctx,page}=await open();await elternOeffnen(page);await elternSeite(page,'reminder');
-  await page.locator('#reminderForm input[value="MO"]').check();
-  await page.locator('#reminderForm input[value="TH"]').check();
+  await page.locator('[data-native-check="reminderDay-MO"]').check();
+  await page.locator('[data-native-check="reminderDay-TH"]').check();
   await page.fill('#reminderTime','17:30');
   await page.fill('#reminderText','Rätsel, Spaß; '+ 'Überraschung '.repeat(5));
   const downloaded=page.waitForEvent('download');
-  await page.locator('#reminderForm button').click();assert.equal(await page.locator('.bq-exit-question h3').textContent(),'Kalenderdatei sichern');await page.locator('[data-parent-exit-continue]').click();const download=await downloaded;
+  await page.locator('#reminderForm button[type="submit"]').click();assert.equal(await page.locator('.bq-exit-question h3').textContent(),'Kalenderdatei sichern');await page.locator('[data-parent-exit-continue]').click();const download=await downloaded;
   const stream=await download.createReadStream();let text='';for await(const chunk of stream)text+=chunk;
   const unfolded=text.replace(/\r\n /g,'');
   assert.ok(unfolded.includes('RRULE:FREQ=WEEKLY;BYDAY=MO,TH'));
@@ -173,7 +173,7 @@ test('calendar download has valid recurrence, escaping, folding and reminder wit
 
 test('calendar requires selected days instead of inventing a practice schedule',async()=>{
   const {ctx,page}=await open();await elternOeffnen(page);await elternSeite(page,'reminder');await page.fill('#reminderTime','17:30');
-  await page.locator('#reminderForm button').click();
+  await page.locator('#reminderForm button[type="submit"]').click();
   assert.ok((await page.textContent('#reminderMessage')).includes('mindestens einen Tag'));
   await ctx.close();
 });

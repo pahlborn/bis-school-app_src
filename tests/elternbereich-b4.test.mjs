@@ -46,8 +46,8 @@ test('T8 chapter order, no "how to read", colours in one line', async () => {
   assert.deepEqual(await page.$$eval('#aboutBody details.psec', (d) => d.map((x) => x.dataset.psec)), ['concept', 'support']);
   const t = await page.textContent('#aboutBody');
   assert.ok(!t.includes('So lesen Sie diese Seite') && !t.includes('Was bedeuten die Farben?'));
-  assert.equal(await page.locator('#aboutBody .pleg-line').count(), 1);
-  assert.equal(await page.locator('#aboutBody .pleg-line .pleg').count(), 5);
+  assert.equal(await page.locator('#aboutBody .bq-legend-items').count(), 1);
+  assert.equal(await page.locator('#aboutBody .bq-legend-items > .bq-legend-item').count(), 5);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

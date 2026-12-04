@@ -10,6 +10,21 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
   "epics": [],
+  "stories": [],
+  "bugfixes": [
+    {
+      "en": "Practice settings now group focus topics, extra Learning goals and completed goals with their subjects, sources and actions. Mode changes use a nearby confirmation. Evaluations use compact summaries and grouped details.",
+      "de": "Die Aufgabensteuerung gliedert Fokusthemen, zusätzliche und abgeschlossene Learning goals mit Fach, Herkunft und Aktionen. Moduswechsel nutzen eine zugeordnete Rückfrage. Evaluations haben kompakte Zusammenfassungen und gegliederte Details."
+    },
+    {
+      "en": "Learning journey steps now distinguish completed, current and future stages correctly. School starting points, the six-answer indicator, statistics, help topics, optional content and child quest lists use the shared design components. Learning rules and saved records stay the same.",
+      "de": "Der Lernverlauf unterscheidet erledigte, aktuelle und zukünftige Schritte korrekt. Schulische Ausgangspunkte, Sechseranzeige, Statistik, Hilfethemen, Zusatzinhalte und Kinder-Questlisten verwenden die gemeinsamen Bausteine. Lernregeln und gespeicherte Daten bleiben gleich."
+    }
+  ]
+},
+  history: [{
+  "version": "V 0.165 (Betaversion)",
+  "epics": [],
   "stories": [
     {
       "en": "The grown-ups area has a compact child selector, Help and a menu with language words. The overview shows who chooses the tasks and offers a direct evaluation entry when none has been added.",
@@ -21,8 +36,7 @@ export const RELEASE_NOTES = {
     }
   ],
   "bugfixes": []
-},
-  history: [{
+}, {
   "version": "V 0.164 (Betaversion)",
   "epics": [],
   "stories": [

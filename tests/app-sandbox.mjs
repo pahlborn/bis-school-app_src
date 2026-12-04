@@ -185,6 +185,7 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
       const previous=parent.childNodes[i]||null;for(const n of nodes)n.remove();
       const anchor=previous?parent.childNodes[parent.childNodes.indexOf(previous)+1]:parent.childNodes[0];for(const n of nodes)parent.insertBefore(n,anchor);
     }
+    after(...nodes) { const p=this.parentNode;if(!p)return;const next=this.nextSibling;for(const n of nodes)p.insertBefore(n,next); }
     removeChild(c) { this.childNodes = this.childNodes.filter((x) => x !== c); c.parentNode = null; return c; }
     replaceChildren(...cs) { this._leeren(); this.append(...cs); }
     remove() { if (this.parentNode) this.parentNode.removeChild(this); }
@@ -194,7 +195,7 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
     addEventListener(t, f) { (this._on[t] ||= []).push(f); }
     removeEventListener(t, f) { this._on[t] = (this._on[t] || []).filter((x) => x !== f); }
     dispatchEvent(e) { for (const f of [...(this._on[e.type] || [])]) f.call(this, e); return true; }
-    click() { if (this.disabled) return; this.dispatchEvent({ type: 'click', target: this, currentTarget: this, preventDefault() {}, stopPropagation() {} }); }
+    click() { if (this.disabled) return; const e={ type:'click',target:this,currentTarget:this,preventDefault(){},stopPropagation(){} };this.dispatchEvent(e);this.onclick?.(e); }
     focus() {} blur() {} select() {} scrollIntoView() {} showModal() { this.open = true; } show() { this.open = true; } close() { this.open = false; }
     reset() {} submit() {} requestSubmit() {} play() { return Promise.resolve(); } pause() {} animate() { return { finished: Promise.resolve(), cancel() {} }; }
     getBoundingClientRect() { return { top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0, x: 0, y: 0 }; }
@@ -289,6 +290,7 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
     crypto: webcrypto, TextEncoder, TextDecoder, URL, URLSearchParams, Blob, structuredClone, atob, btoa,
     fetch: () => Promise.reject(new Error('kein Netz in der Sandbox')),
     Event: class { constructor(type) { this.type = type; } }, CustomEvent: class { constructor(type, o) { this.type = type; this.detail = o?.detail; } },
+    MutationObserver: class {observe(){} disconnect(){}},
     HTMLElement: Knoten, Element: Knoten, Node: Knoten,
     AudioContext: function AudioContext() { return stumm; }                 // Ton: alles nimmt alles an, nichts klingt
   };

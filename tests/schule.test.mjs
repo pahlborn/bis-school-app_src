@@ -91,7 +91,7 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.match(round, /Areas of Development \(Lehrkraft\)/);
   // Me as a Learner: learning skills and learner profile
   await page.locator('#pBack').click();
-  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="learner"]').click();
+  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('.pother [data-psubj="learner"]').click();
   assert.match(await page.locator('#pSchool').innerText(), /Weitere Einschätzungen[\s\S]*ES = mit Unterstützung/);
   // English
   await page.locator('#pBack').click(); if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
