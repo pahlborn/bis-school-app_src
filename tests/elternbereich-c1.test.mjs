@@ -69,7 +69,7 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   assert.match(await page.locator('[data-parent-quest="wordprob"]').innerText(), /Areas of Development \(Lehrkraft\)/);
   assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true', 'focus tag matches the automatic focus');
-  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation \d\d\.\d\d\.\d{4}[\s\S]*Meeting expectations \(M\)/);assert.equal(await page.locator('[data-parent-quest="round"] .passessment > .bq-rating-outline').innerText(),'Meeting expectations (M)');
+  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation \d\d\.\d\d\.\d{4}[\s\S]*Meeting expectations \(M\)/);assert.equal(await page.locator('[data-parent-quest="round"] .passessment > .bq-detail-content > .bq-row > .bq-rating-outline').innerText(),'Meeting expectations (M)');
   // learner: learning skills
   await fach(page, 'learner');
   assert.match(await page.locator('#pSchool').innerText(), /Teacher <b>learning & reflection<\/b>[\s\S]*Thinker: Obs\./);

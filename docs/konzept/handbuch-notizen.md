@@ -5,6 +5,15 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Gestaltung 0.165.2-beta (04.12.2026)
+
+- Die Übersicht zeigt Titelfortschritt aus den vorhandenen Daten und die letzten tatsächlich gespeicherten Inhaltsdaumen. Die bisherigen zusätzlichen Fach- und Schulangaben bleiben im vorhandenen Abschnitt „Details zum Übungsstand“ erreichbar.
+- Learning goals mit C/RS stehen in der Aufgabensteuerung als kompakte Zeilen. Der vollständige Verlauf bleibt unter Fach → „Aus der Schule“; Herkunft, Datum und die vorhandenen Aktionen bleiben erhalten. Bei späterer M/E-Evaluation und früherem Schließen durch Eltern bleibt der bisherige zusätzliche Verlauf vorerst auch in der Aufgabensteuerung erhalten: Die Herkunftsangaben beider Stellen unterscheiden sich.
+- Die vollständige Zuordnung „Welche Quest übt welchen Standard?“ steht in Hilfe → „Kurz beantwortet“ → „Wie übernehme ich eine Evaluation?“. Der Verweis unter den Evaluations führt dorthin. Die vorhandenen Zuordnungen und Schulangaben bleiben vollständig.
+- Evaluations-Details verwenden den nativen Aufklapper; Tastatur, geöffneter Zustand beim Filtern und Fassungsverlauf bleiben erhalten. Ausstehende Evaluations stehen nach der bewerteten Liste. Beim Prüfen des bereinigten Textes stehen Senden und Abbrechen zusammen; Zurück bleibt separat.
+- Häkchen, Nebenaktionen und Quest-Schalter behalten ihre gemeinsame Gestaltung. Practise Today behält Text, Unterzeile und Sternsymbol. Familie und vorhandene Abzeichen nutzen die Zeilen- und Zählbausteine.
+- Weiter offen bleiben die ausdrücklichen Entscheidungen zu äußeren Quest-Karten und anfänglich offenen Unterkapiteln, manueller Auswahlhierarchie und widersprüchlicher Rückkehr-Aktion, einzigartigen Schul-/Zusammenfassungs-/Blatt-Ergebnissen sowie Kalender-, Geräte-, Profil-/Import- und Export-Abläufen. Diese Funktionen und bisherigen Zustände bleiben erhalten. Aus fehlenden Demonstrationsszenen entsteht keine neue Bedienfolge.
+
 ## Fokus (Seite 2 / Verwalten)
 - Practise Today nimmt die meisten Aufgaben aus den Quests im Fokus.
 - Automatisch kommt eine Quest in den Fokus, wenn

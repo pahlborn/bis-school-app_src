@@ -24,7 +24,7 @@ test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retain
  assert.deepEqual(await revealHit(),{size:true,hit:true});
  const stackingFault=await fresh.page.addStyleTag({content:'.pw-wrap input{position:relative!important;z-index:2!important}'});assert.equal((await revealHit()).hit,false,'countercheck catches the input covering the real reveal target');await stackingFault.evaluate(e=>e.remove());
  await reveal.click();assert.equal(await password.getAttribute('type'),'text');await reveal.click();assert.equal(await password.getAttribute('type'),'password');assert.equal(await password.inputValue(),'Synthetic-Reveal-Fixture-1');assert.deepEqual(fresh.errors,[]);
- const subjectLabel=()=>p.locator('.psubject .pname').first().evaluate(e=>{const title=e.querySelector('strong'),count=e.querySelector('small'),r=title.getBoundingClientRect(),c=count.getBoundingClientRect();return{sameFont:getComputedStyle(title).fontFamily===getComputedStyle(e.closest('.bq-subject-row')).fontFamily,separate:c.top>=r.bottom-.5};});
+ const subjectLabel=()=>p.locator('.psubject .pname').first().evaluate(e=>{const title=e.querySelector('strong'),count=e.querySelector('small,.bq-muted'),r=title.getBoundingClientRect(),c=count.getBoundingClientRect();return{sameFont:getComputedStyle(title).fontFamily===getComputedStyle(e.closest('.bq-subject-row')).fontFamily,separate:c.top>=r.bottom-.5};});
  assert.deepEqual(await subjectLabel(),{sameFont:true,separate:true},'canonical subject labels inherit body font and keep counts on the following line');
  const fontFault=await p.addStyleTag({content:'.pname{font-family:Fredoka!important}'});assert.equal((await subjectLabel()).sameFont,false);await fontFault.evaluate(e=>e.remove());
  const labelFault=await p.addStyleTag({content:'.pname strong{display:inline!important}'});assert.equal((await subjectLabel()).separate,false);await labelFault.evaluate(e=>e.remove());
@@ -57,8 +57,8 @@ test('STEP1 all matching real surfaces: 390/1280, both modes, composite text con
 
   assert.deepEqual(bad,{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},name+' '+width+' '+mode);
   targets+=m.targets.length;texts+=m.text.length;inline+=m.inline.length;minContrast=Math.min(minContrast,...m.text.map(x=>x.ratio));
-  const compact=await p.locator('details.bq-card-disclosure:not([open])').evaluateAll(xs=>xs.map(e=>({card:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height,border:parseFloat(getComputedStyle(e).borderTopWidth)+parseFloat(getComputedStyle(e).borderBottomWidth)})));
-  assert.ok(compact.every(x=>x.card<=x.summary+x.border+1),'closed cards end directly after their summary');
+  const compact=await p.locator('details.bq-card-disclosure:not([open])').evaluateAll(xs=>xs.map(e=>({paddingTop:parseFloat(getComputedStyle(e).paddingTop),paddingBottom:parseFloat(getComputedStyle(e).paddingBottom),card:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height,border:parseFloat(getComputedStyle(e).borderTopWidth)+parseFloat(getComputedStyle(e).borderBottomWidth)})));
+  assert.ok(compact.every(x=>x.paddingTop===(width<=460?14:18)&&x.paddingBottom===(width<=460?14:18)&&x.card<=x.summary+x.border+2*(width<=460?14:18)+1),'closed cards have only the exact canonical18px card padding (14px below460px) around their summary');
  }});
  assert.equal(new Set(rows.map(x=>x.page)).size,15);assert.ok(inline>0);assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
  t.diagnostic(JSON.stringify({contexts:rows.length,targets,texts,inline,minContrast,synthetic:true,browser:'Chromium '+f.page.context().browser().version()}));
