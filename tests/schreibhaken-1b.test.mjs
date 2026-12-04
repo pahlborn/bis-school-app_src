@@ -374,7 +374,7 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     await page.reload(); await page.waitForSelector('#pMenu');                    // viewed again the same day: logged once
     await erwachsen('papa');
     await kapitel('grants');
-    await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantSchool').check();
+    await page.locator('#pGrantWho').fill('frau'); await page.locator('[data-native-check="pGrantSchool"]').check();
     await page.locator('#pGrantForm button[type="submit"]').click();
     await page.waitForFunction(() => document.querySelectorAll('.pgrants li').length === 2);
     await page.locator('[data-grantrevoke]').click();

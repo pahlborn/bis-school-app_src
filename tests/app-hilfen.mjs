@@ -221,7 +221,13 @@ export async function frageBeantworten(page, q) {
 
 /** Approved moved focus controls. Accept only the explicit mode-change confirmation. */
 export async function focusOeffnen(page){await elternAnsichtOeffnen(page,'practice');await detailsOeffnen(page,'#pManualFocus');await page.locator('#pManualFocus details').evaluateAll(ds=>ds.forEach(d=>d.open=true));}
-export async function focusAktion(page,action){const dialog=d=>{if(!/^(Sind Sie sich sicher\?|Are you sure\?)/.test(d.message()))throw Error('Unexpected confirmation: '+d.message());d.accept();};page.on('dialog',dialog);try{return await action();}finally{page.off('dialog',dialog);}}
+export async function focusAktion(page,action){
+  const question=page.locator('[data-focus-question]'),answer=page.locator('[data-focus-confirm]');
+  const waiting=question.waitFor({state:'visible',timeout:5000}).then(()=>true).catch(()=>false),pending=Promise.resolve().then(action);
+  await Promise.race([pending.then(()=>false),waiting]);
+  if(await question.isVisible()){if(!/Sind Sie sich sicher|Are you sure/.test(await question.innerText()))throw Error('Unexpected focus confirmation');await answer.click();}
+  return await pending;
+}
 export async function focusModus(page,mode){await elternAnsichtOeffnen(page,'practice');await focusAktion(page,()=>page.locator(`[data-fmode="${mode}"]`).first().click());}
-export async function focusQuest(page,k){await focusOeffnen(page);await focusAktion(page,()=>page.locator(`[data-focus-quest="${k}"]`).click());}
+export async function focusQuest(page,k){await focusOeffnen(page);await focusAktion(page,()=>page.locator(`[data-native-check="focusQuest-${k}"]`).click());}
 export async function questFreigabe(page,k,on){await elternAnsichtOeffnen(page,'practice');await detailsOeffnen(page,'#pAllUnlocks');await page.locator('#pAllUnlocks details').evaluateAll(ds=>ds.forEach(d=>d.open=true));await page.locator(`[data-quest-available="${k}"]`).setChecked(on);}

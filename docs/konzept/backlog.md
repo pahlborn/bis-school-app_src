@@ -306,3 +306,7 @@ Für V2:
 - **Wechsel der Jahrgangsstufe:** Ändert das Kind seine Jahrgangsstufe, bleiben die Aufgaben der alten Stufe. Konzept für den Wechsel (Fortschritt, offene Quests, Learning goals, Hinweis an Eltern).
 - **Evaluation übernehmen, rechtliche Frage:** weitere Lösungsansätze prüfen, u. a. ein allgemeiner Weg, mit dem Eltern Angaben aus externen Programmen selbst in Big Quest eintragen und verwalten.
 - **Adventskalender abschaltbar:** Advent gibt es in vielen Kulturen nicht. Ein-/ausschaltbar machen, eingebettet in eine allgemeine Steuerung für Ereignisse und Jahreszeiten.
+
+## Styleguide-Nachbesserung 0.165.1-beta · Peter 04.12.2026
+
+Die Umsetzung der 28 UI-Befunde sowie der Klär-/Prüfpunkte K01–K03 ist beauftragt. Korrekturzweig: `fix/styleguide-ui-01651-20261204`. Freigegebene Vorlage bleibt `4e4996d`, „Auswahl Peter (02.12.)“. Nach Umsetzung folgt ein erneuter Abgleich aller 16 Vorlagenseiten und der übrigen Appoberflächen gegen die gemeinsamen Bausteine, mit passenden Zuständen und unteren Seitenbereichen. Funktionale Prüfungen, Bildvergleich, Merge und Testveröffentlichung werden getrennt belegt. Keine neue Lern-/Belohnungsregel, keine Vorwegnahme von Paket 4/5/A17. Peters Freigabe umfasst Codex-Vertretung sowie Merge/Testveröffentlichung nach den Prüfungen; Produktivsystem unberührt.

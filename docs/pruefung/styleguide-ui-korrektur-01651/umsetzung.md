@@ -1,0 +1,50 @@
+# UI-Nachbesserung · Umsetzungszuordnung 0.165.1-beta
+
+Vorlage: `4e4996d`, Auswahl Peter (02.12.); Ausgangs-App `0aa8c05`, Integrationsbasis `1cd366d`. Diese Liste beschreibt den Implementierungsstand, keine unabhängige Abnahme. Prüf-/Bildbelege zum fixierten Kandidaten werden separat ergänzt.
+
+| ID | Korrektur | Implementierung | Zugeordnete Eigenprüfung |
+|---|---|---|---|
+| UI-001 | Innenbereich und drei Gruppen | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-002 | Themenzeilen mit Herkunft und Aktionen | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-003 | Aktive, nachfolgende und abgeschlossene Ziele | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-004 | Rückfrage beim Moduswechsel | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-005 | Questleisten und Legende | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-006 | Kompakte Evaluations-Zusammenfassung | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-007 | Kontexthilfe und Gründe-Legende | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-008 | Hinweise bei Freigabezeilen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-009 | Übungsblatt-Zusammenfassungen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-010 | Zusammengehöriger Import-Einstieg | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-011 | Kartenkopf mit Titel, Metadaten und Stufen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-012 | Wirkung in Big Quest verständlich zeigen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-013 | Gegliederte Details und Zuordnungen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-014 | Kompakte Geburtstag-/Emoji-Felder | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-015 | Berechtigungen, Zusammenfassung und Protokoll | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-016 | Ersetzte Namen im Prüftext sichtbar machen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-017 | Zuordnungsvorschau räumlich verbinden | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-018 | Questliste und Symbol-/Statusplätze | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-019 | Play-Zeichen der Übungskachel | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-020 | Handzeiger bei unbeweglichen Chips | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-021 | Erledigt/Zukünftig/Aktuell korrekt unterscheiden | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-022 | Schulausgangspunkt als Outline kennzeichnen | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-023 | Sechs-Antworten-Anlaufleiste | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-024 | Statistik als Kennzahlkarten | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-025 | Explain-it-Innenbereich | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-026 | Themenkacheln mit Untertiteln | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-027 | Doppelte Extras-Überschrift | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
+| UI-028 | Ersten Schritt an vorhandenen Geräteweg anpassen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+
+K01: äußere Kategorien aufklappbar und zunächst offen, bisherige innere Kapitel weiterhin zunächst geschlossen; dies erhält den bisherigen Einstieg. K02: vorhandene Pisolala-Werte1/2/3 als kanonische Radioauswahl, unveränderte Speicherung/Höchstgrenze. K03: gefüllte Übersicht mit echten lokalen `content_vote`-Ereignissen geprüft; Zeilenformat angeglichen, keine neue Inhaltsbewertung.
+
+QA001: Vergleich muss dieselben Zustände zeigen (S4Auto/S14Manuell und passende offene Rückfrage), auch die unteren Bereiche. QA002: neue Integrationstests prüfen die sichtbare Zustands-/Quellunterscheidung, Breiten-/Listenanordnung und tatsächlich bestätigte Modusänderung zusätzlich zur bisherigen Funktionsprüfung.
+
+Eigene beobachtete Prüfbelege (synthetische, isolierte Konten; Chromium):
+
+- `tests/styleguide-ui-korrektur.test.mjs`: tatsächliche Auswertung und 0/1/2/5/6/12/18 Antworten; 4/6 halten nicht, neue 5/6-Gruppe hält. Aktuell/erledigt/zukünftig und Outline werden über berechnete Farben geprüft. Echter Kinderdaumen füllt die Elternübersicht über Abgleich.
+- `tests/ui-korrektur-erhalt.test.mjs`: aktuelle Basis 0.165 gegen Kandidat über 27 tatsächliche Ansichts-/Zustandsbesuche. Außerhalb der benannten Umbauten bleiben Wörter/Zahlen in gleicher Reihenfolge; umgebaute Bereiche behalten ihre bisherigen Fakten sowie Aktionen und logischen Felder. Echte Gegenproben verstecken einen Fachnamen, eine Hilfeaktion, ein Profilfeld und den sichtbaren Prüftext: die Prüfung schlägt jeweils an, obwohl Modelldaten unverändert bleiben. Zusätzlich 564 unveränderte gewöhnliche Funktionsdeklarationen, maßgebliche Konstanten, unveränderte Daten-/Einwilligungsmodule und der exakte Modus-Schreibteil.
+- Die bestehende historische Prüfung 0.164 → 0.165 bleibt gegen ihre exakten zwei damaligen Quellstände erhalten; sie wird nicht als Schutz der neuen Änderung ausgegeben. Details: [Testvertrag](testvertrag.md).
+- Bestehende Styleguide-Prüfung: 108 Kontexte (27 Zustände × 390/1280 × hell/dunkel), echte Zielgrößen/Kontrast/Überlauf/zugeklappte Karten. Die letzte-Kind-Löschung wird eigens bei beiden Breiten und Sprachen geprüft; danach erscheint keine erfundene kindbezogene Überschrift.
+- Neue Modusrückfrage: bestätigen, abbrechen, Escape, Tastatur-Häkchen, Rückgabe des ursprünglichen Zustands sowie Navigation/Abmelden/neuere Auswahl mit einer inzwischen abgetrennten alten Antwort. Kein verspäteter Schreibvorgang.
+- Sichtbarer Prüftext: echter Enter und eingefügter HTML-artiger Klartext bleiben exakt im benannten Textfeld und im erlaubten Prepare-Aufruf; keine aktive Bild-/Skriptmarkierung. Sichtbares Feld und Mindestgröße haben eigene Gegenproben. Während des Versands ist der Text nicht bearbeitbar. Verlassen widerruft eine zuvor nachweislich gültige Einmalerlaubnis; die noch ausstehende native Vorbereitung darf anschließend keinen Send-Aufruf auslösen.
+- Argus-Befunde aus `d1c30d7` korrigiert: abgeschlossene bzw. von Eltern offen gehaltene Ziele behalten diesen Status auch bei Manuell; eine manuelle Standardzuordnung wird nicht als Aussage der Lehrkraft zu Areas of Development ausgegeben. Die vorhandenen Zuordnungslinks bleiben erhalten.
+
+Die unabhängige Gesamtprüfung und der endgültige Bildvergleich liegen bei Atlas mit Argus/Nova/Sentinel. Diese Zuordnung behauptet weder physische Safari-/Tablet-Prüfung noch Veröffentlichung. Der heutige neutrale Freigabewortlaut bleibt erhalten; A17 sowie Paket 4/5 bleiben offen.

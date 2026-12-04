@@ -96,7 +96,9 @@ test('T14 gaps: which quests, one active, order, focus, reaching secure before t
   assert.ok(!l.offen.some((x) => x.startsWith('M-N4')), 'old quest record closes its standard'); assert.equal(l.aktiv, 'M-N2', 'old quest key for the active gap');
   // manual focus: untouched by gaps
   await setze(page, { gaps: null });
-  const manuell = await focusAktion(page,()=>page.evaluate(() => { const G = window.__g; G.setFocusMode('manual'); return G.focusTopics(); }));
+  // The confirmation is an app control: exercise it in the actual parent context, not a hidden child-screen test hook.
+  await page.locator('#adultBtn').click();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');await elternMenueAktion(page,'#pPractice');
+  const manuell = await focusAktion(page,()=>page.evaluate(async() => { const G = window.__g; await G.setFocusMode('manual'); return G.focusTopics(); }));
   await setze(page, { gaps: { closed: {}, active: 'M-N2' } });
   assert.deepEqual(await page.evaluate(() => window.__g.focusTopics()), manuell, 'manual focus stays as chosen');
   assert.deepEqual(fehler, []);

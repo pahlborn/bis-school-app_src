@@ -1,4 +1,4 @@
-import {elternSeite,focusOeffnen,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
+import {elternSeite,focusOeffnen,elternMenueAktion,browserStarten,detailsOeffnen} from './app-hilfen.mjs';
 // Paket D4 (Konzept Elternbereich 6.6, R10, R11): die Lücke für Eltern. Erfundene Schuldaten, keine echten.
 //  T19: „Jetzt angehen“, „Als geschlossen markieren“, „Weiter üben“ wirken und werden vermerkt; Lehrkraft sieht keine Knöpfe.
 //  T17: Fortschritt in Aufgaben, keine Zeitwörter; „Learning goal geschlossen ✓“ im Block „Aus der Schule“.
@@ -31,7 +31,8 @@ const versuche = (skill, n, tage) => Array.from({ length: n }, (_, i) => ({ day:
 const uebung = (skill, n, tage) => { const a = versuche(skill, n, tage); return { attempts: a, ev: { [skill]: a.map((x) => [x.day, x.level, 1]) } }; };
 const setze = (page, d) => page.evaluate(([id, daten]) => { for (const [k, v] of Object.entries(daten)) { if (v === null) localStorage.removeItem('bq2_' + id + '__' + k); else localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(v)); } }, [ID('mia'), d]);
 const lies = (page) => page.evaluate((id) => JSON.parse(localStorage.getItem('bq2_' + id + '__gaps') || 'null'), ID('mia'));
-const liste = (page) => page.locator('.pfmode').innerText();
+const liste = async page => {await detailsOeffnen(page,'.pfmode .bq-inline-disclosure');return (await page.locator('.pfmode').innerText()).replace(/\s+/g,' ');};
+const goalText=async(page,s)=>page.locator('.bq-focus-row').filter({has:page.locator('[data-gapstd="'+s+'"]')}).innerText();
 async function mathe(page) {
   await elternSeite(page,'home');
   await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');   // render again
@@ -49,8 +50,9 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.waitForSelector('#pMenu');
   await mathe(page);await focusOeffnen(page);
   let t = await liste(page);
-  assert.match(t, /🎯[^\n]*Stellenwert[\s\S]*noch 1 Aufgabe auf Klassenniveau richtig/, 'active gap needs one more relevant answer (five of six)');
-  assert.match(t, /Zahlen vergleichen[\s\S]*kommt danach dran/);
+  const development=page.locator('.bq-focus-row').filter({hasText:'Forces'});assert.match(await development.innerText(),/Areas of Development/,'configured teacher focusNext retains actual development provenance');
+  assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/noch 1 Aufgabe auf Klassenniveau richtig/,'the same active standard needs one more relevant answer (five of six)');
+  assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/kommt danach dran/);
   assert.equal(await page.locator('.pfmode .pgapbar').count(), 1, 'one bar: the active gap');
   for (const w of ['fällig', 'Rückstand', 'verpasst', 'Tage bis', 'noch 3 Tage']) assert.ok(!t.includes(w), 'no time words: ' + w);
   // "work on it now": Data Detective becomes active
@@ -62,7 +64,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
   await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
   t = await liste(page);
-  assert.match(t, /Learning goal geschlossen ✓[^\n]*Zahlen vergleichen[^\n]*von Ihnen geschlossen/);
+  assert.match(await goalText(page,'M-N2'),/Learning goal geschlossen ✓/);assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/von Ihnen geschlossen/);
   assert.equal((await lies(page)).closed['M-N2'].by, 'parents');
   // Paket 3 B8: parents can reopen their own closure with the existing hold action.
   assert.equal(await page.locator('[data-gapact="hold"][data-gapstd="M-N2"]').innerText(),'Wieder extra üben');
@@ -78,9 +80,9 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.evaluate(()=>{for(let i=0;i<6;i++)window.__gapRecord({world:'numbers',level:2},true);});
   await mathe(page);await focusOeffnen(page);
   t = await liste(page);
-  assert.match(t, /Learning goal geschlossen ✓[^\n]*Stellenwert[^\n]*laut den Antworten in Big Quest/);
+  assert.match(await goalText(page,'M-N1'),/Learning goal geschlossen ✓/);assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/laut den Antworten in Big Quest/);
   await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
-  await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('.pfmode')?.innerText || ''));
+  await liste(page);assert.match(await goalText(page,'M-N1'),/von Ihnen offen gehalten/);
   let g = await lies(page);
   assert.ok(!g.closed['M-N1'] && g.hold['M-N1'], 'kept open, noted');
   // stays open although the app would close it
@@ -88,7 +90,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   assert.match(await liste(page), /🎯[^\n]*Stellenwert[\s\S]*von Ihnen offen gehalten/, 'the app does not close a gap kept open');
   // the parents close it
   await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
-  await page.waitForFunction(() => /Stellenwert[^\n]*von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
+  await page.waitForSelector('[data-gapact="hold"][data-gapstd="M-N1"]');assert.match(await goalText(page,'M-N1'),/von Ihnen geschlossen/);
   g = await lies(page);
   assert.equal(g.closed['M-N1'].by, 'parents'); assert.ok(!g.hold['M-N1']);
   // ⓘ explains, honestly (R11), without time words

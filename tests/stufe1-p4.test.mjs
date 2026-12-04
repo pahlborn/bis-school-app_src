@@ -167,7 +167,7 @@ test('Freigabe mit echten Klicks: Einwilligungstext, vorhandene lokale Empfänge
   // a new grant with school ratings replaces the old one
   await erwachsen(page, 'papa');
   await kapitel(page, 'grants');
-  await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantSchool').check();
+  await page.locator('#pGrantWho').fill('frau'); await page.locator('[data-native-check="pGrantSchool"]').check();
   assert.match(await page.textContent('#pGrantConsent'), /Lernstand und Evaluations/);
   await page.locator('#pGrantForm button[type="submit"]').click();
   await page.waitForFunction(() => document.querySelectorAll('.pgrants li').length === 2);

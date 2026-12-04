@@ -1352,7 +1352,7 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   await elternSeite(P.page, 'grants');
   const grant = P.page.locator('#pGrantForm');
   await grant.locator('#pGrantWho').fill(TEACHER);
-  await grant.locator('#pGrantSchool').check();
+  await grant.locator('[data-native-check="pGrantSchool"]').check();
   await grant.locator('button[type="submit"]').click();
   await P.page.locator('ul.pgrants li').filter({ hasText: TEACHER }).waitFor();
   const grants = await grantEvents(P.page);
