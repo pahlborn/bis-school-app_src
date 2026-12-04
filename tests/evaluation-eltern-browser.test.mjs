@@ -293,7 +293,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   const runningLabel = await label.innerText();
   const runningRevision = await label.getAttribute('data-school-revision');
   await form.getByRole('button', { name: 'Korrektur bestätigen', exact: true }).click();
-  await P.page.locator('.psrow > .psfield > h2').filter({ hasText: new RegExp('^'+correctedTitle+'$') }).waitFor();
+  await P.page.locator('.psrow > .bq-card-head h2').filter({ hasText: new RegExp('^'+correctedTitle+'$') }).waitFor();
   assert.equal(await label.innerText(), runningLabel);
   assert.equal(await label.getAttribute('data-school-revision'), runningRevision);
   await leaveRound(K.page);
@@ -525,7 +525,7 @@ test('integration A2: a stored 160-character assessment title wraps completely i
     await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(P.page, 'school');
     await settledSchoolLayout(P.page);
-    const cell = P.page.locator('.psrow > .psfield').filter({ hasText: payload.title });
+    const cell = P.page.locator('.psrow > .bq-card-head h2').filter({ hasText: payload.title });
     assert.equal(await cell.textContent(), payload.title, 'accepted title is preserved completely');
     const layout = await parentLayout(P.page);
     assert.ok(layout.document <= layout.viewport, `160-character title: ${JSON.stringify(layout)}`);

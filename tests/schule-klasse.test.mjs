@@ -53,7 +53,7 @@ async function einstellungen(page) {
   if (!(await page.$('#pSetBack'))) { await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack'); }
   const d = page.locator('details.psec[data-psec="settings"]');
   if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click();
-  const focus=page.locator('[data-focus-setting="settings"]');if(await focus.count()){await focus.click();await page.waitForSelector('[data-focused-setting="settings"]');}
+  const focus=page.locator('[data-focus-setting="settings"][data-profile-target="school"]');if(await focus.count()){await focus.click();await page.waitForSelector('[data-focused-setting="settings"]');}
 }
 async function uebersicht(page) {
   if(await page.$('#pSetBack')){await elternSeite(page,'home');await page.waitForSelector('#pSetBack',{state:'detached'});}
@@ -184,7 +184,7 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   // "Angaben löschen" entfernt auch Schule und Klasse (Profilangaben), Lerndaten bleiben
   await setze(page, 'mia', 'total', 7);
   await einstellungen(page);
-  assert.equal(await page.locator('#profileDelete').count(),0);await page.locator('.pschool-edit summary').click();await page.fill('#psClass','');await page.fill('#psSchool','');await page.locator('#pSchoolForm button[type="submit"]').click();
+  assert.equal(await page.locator('#profileDelete').count(),0);if(!await page.locator('.pschool-edit').evaluate(d=>d.open))await page.locator('.pschool-edit > summary').click();await page.fill('#psClass','');await page.fill('#psSchool','');await page.locator('#pSchoolForm button[type="submit"]').click();
   assert.deepEqual(await lies(page,'mia','mySchool'),{grade:4,year:schuljahr()});
   assert.equal(await lies(page, 'mia', 'total'), 7);
   assert.deepEqual(fehler, []);

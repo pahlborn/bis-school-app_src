@@ -1,3 +1,4 @@
+import {detailsOeffnen} from './app-hilfen.mjs';
 import {questFreigabe,elternMenueAktion,focusOeffnen,focusModus,focusQuest,appServer,browserStarten,appOeffnen,zustand,klick,zurStart,elternOeffnen,elternSeite,alleKarten,karteOeffnen,frageBeantworten} from './app-hilfen.mjs';
 
 // Schreibhaken 3b-1b-1 (S12, Aufgabe 3b-1): Profil, Sprache des Kindes, Spannungsgrenze (storyCap), Tageshinweise
@@ -91,7 +92,7 @@ test('ohne Konten: Profil, Geburtstagsfeier, Checkliste, Raetsel, Spannungsgrenz
   // Eltern: Spannungsgrenze, dann Name/Geburtstag/Emoji loeschen
   await elternOeffnen(page);
   await elternSeite(page, 'extras');
-  await page.selectOption('#storyCap', '3');
+  await page.locator('[name=storyCapChoice][value="3"]').check();
   r = await vergleich(page);
   assert.equal(r.app.storyCap, 3); assert.equal(r.app.mysteryDone, '2026-11-02');
   // Eltern aendern Nachname und Geburtsjahr (Aufgabe "Name und Geburtsdatum", 04.11.)
@@ -106,7 +107,7 @@ test('ohne Konten: Profil, Geburtstagsfeier, Checkliste, Raetsel, Spannungsgrenz
   await page.locator('#pSchoolForm button[type="submit"]').click();
   r = await vergleich(page);
   assert.deepEqual(r.app.mySchool, { grade: 3, cls: 'Blue Owls', year: '2026/27' });
-  if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit summary').click();await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.selectOption('#ppEmoji','');await page.locator('#pProfileForm button[type="submit"]').click();
+  if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit summary').click();await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.locator('[data-select-field=ppEmoji][data-select-value=""]').click();await page.locator('#pProfileForm button[type="submit"]').click();
   await elternMenueAktion(page,'#parentClose');
   r = await vergleich(page);
   assert.equal(r.app.name,'');assert.deepEqual(r.app.mySchool,{grade:3,cls:'Blue Owls',year:'2026/27'});
@@ -272,12 +273,13 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N1'].by, 'app');
     await focusOeffnen(page);await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
+    await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');
     await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('.pfmode')?.innerText || ''));
     await mathe(page);                                                                // held: the app does not close it again
     r = await vergleich(page, mia);
     assert.ok(r.app.gaps.hold['M-N1'] && !r.app.gaps.closed['M-N1']);
     await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
-    await page.waitForFunction(() => /Stellenwert[^\n]*von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
+    await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');const closedRow=page.locator('.pfmode .bq-focus-row').filter({has:page.locator('[data-gapact="hold"][data-gapstd="M-N1"]')});assert.match(await closedRow.innerText(),/Stellenwert/);assert.match(await closedRow.innerText(),/von Ihnen geschlossen/);
     r = await vergleich(page, mia);
     const art = (e) => e.type + ':' + (e.payload.state || '') + ':' + (e.payload.by || '');
     assert.deepEqual(r.events.filter((e) => e.type.startsWith('gap')).map(art), ['gap_active::', 'gap_state:closed:parents', 'gap_state:closed:app', 'gap_state:hold:parents', 'gap_state:closed:parents']);

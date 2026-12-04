@@ -177,16 +177,16 @@ test('Messwert in der App: 5 000 Ereignisse im Speicher - Start, erste Seite und
   assert.ok(zeiten[4] < 250, 'eine Antwort bleibt fluessig: ' + zeiten[4].toFixed(1) + ' ms');
 });
 
-test('Fokus-Themen (Zwischenspeicher der Startseite) folgen den Ereignissen: Eltern waehlen ein Thema und nehmen es wieder heraus', (t) => {
+test('Fokus-Themen (Zwischenspeicher der Startseite) folgen den Ereignissen: Eltern waehlen ein Thema und nehmen es wieder heraus', async (t) => {
   const S = app(t);
   S.holen('parentAccess=true');
   const fokus = () => JSON.parse(JSON.stringify(S.lauf(() => S.holen('focusTopics')())));
   const vorher = fokus();
   const neu='graphs';assert.ok(vorher.includes(neu),'the full starter set includes graphs');
-  confirmedSandboxAction(S,()=>S.lauf(() => S.holen('toggleFocus')(neu)));
+  await confirmedSandboxAction(S,()=>S.lauf(() => S.holen('toggleFocus')(neu)));
   assert.deepEqual(fokus(),vorher.filter(k=>k!==neu),'the actual selection removes exactly this topic');
   assert.equal(wert(S, 'focusMode'), 'manual');
-  S.lauf(() => S.holen('toggleFocus')(neu));
+  await S.lauf(() => S.holen('toggleFocus')(neu));
   assert.deepEqual(fokus().slice().sort(),vorher.slice().sort(),'the second manual selection restores exactly the same topics, in list-event insertion order');
   assert.deepEqual(wert(S, 'focusManual'), fokus());
   assert.equal('focusMode' in roh(S) || 'focusManual' in roh(S), false, 'nicht im alten Speicher');

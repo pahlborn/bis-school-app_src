@@ -47,7 +47,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   assert.match(s, /Länger nicht geübt/); assert.match(s, /Number Combinations/);
   assert.match(s, /keine schulische Beurteilung/);
   assert.doesNotMatch(await page.textContent('#aboutBody'), /So lesen Sie diese Seite/, 'no self-explanation (B4)');
-  assert.deepEqual(await page.$$eval('#aboutBody .pleg-line .pleg', (l) => l.map((x) => x.textContent.trim())),
+  assert.deepEqual(await page.$$eval('#aboutBody .bq-legend-items > .bq-legend-item', (l) => l.map((x) => x.textContent.trim())),
     ['Extending (E)', 'Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'noch nicht geübt'], 'colours explained in one line');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
   assert.deepEqual(fehler, []);
@@ -63,7 +63,7 @@ test('subject page: status with school term, how sure, basis, trend, recency, ti
   assert.match(units, /Requires support \(RS\)/); assert.match(units,/erste Belege/);
   assert.match(units, /10 Aufgaben · 2 selbst gelöst/);   // E1: level 2
   assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),false);await page.locator('.pquest', {hasText:'Units & Measuring'}).locator(':scope > summary').click();await page.locator('.pquest', {hasText:'Units & Measuring'}).locator('details.pbasis > summary').click();
-  assert.match(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis table').innerText(), /10 Aufgaben an 3 Tagen[\s\S]*selbst gelöst\s+2/);
+  const stats=page.locator('.pquest',{hasText:'Units & Measuring'}).locator('details.pbasis .bq-stat');assert.equal(await stats.nth(0).locator('strong').innerText(),'10 Aufgaben an 3 Tagen');assert.equal(await stats.filter({has:page.locator('.bq-muted',{hasText:'selbst gelöst'})}).locator('strong').innerText(),'2');
   assert.match(units, /noch keine verlässliche Tendenz/);
   assert.match(units,/Breitere Belege ab etwa 20 ersten Versuchen; der Quest-Stand gilt schon vorher/);
   assert.match(units, /So können Sie/);

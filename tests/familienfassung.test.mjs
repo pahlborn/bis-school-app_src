@@ -545,9 +545,9 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
       assert.equal(verboteneTreffer(await page.locator('body').innerText(), WOERTER).length, 0, 'built family surface contains no prohibited terms');
       assert.deepEqual(await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)]))), records, 'reading text leaves stored events unchanged');
       await toggleEvaluations(page);
-      const subjects = await page.locator('[data-psubj]').evaluateAll(buttons => buttons.map(button => button.dataset.psubj));
+      const subjects = await page.locator('[data-psubj]:visible').evaluateAll(buttons => buttons.map(button => button.dataset.psubj));
       for (const subject of subjects) {
-        await page.locator(`[data-psubj="${subject}"]`).click();
+        await page.locator(`[data-psubj="${subject}"]:visible`).click();
         const surface = await page.locator('#aboutBody').textContent() + '\n' + await page.locator('#aboutBody a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')).join('\n'));
         assert.equal(verboteneTreffer(surface, WOERTER).length, 0, 'generated family subject help and links contain no prohibited terms');
         await elternSeite(page, 'home');

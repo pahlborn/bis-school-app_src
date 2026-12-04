@@ -165,7 +165,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
 
   // Konto loeschen: Passwortfeld hat denselben Schalter
   await elternSeite(P.page,'family');
-  await P.page.locator('#kKontoLoeschen').click();
+  await P.page.locator('#pDeleteMyAccount > summary').click();await P.page.locator('#kKontoLoeschen').click();
   await P.page.waitForSelector('#kKlForm');
   await togglePruefen(P.page, 'kKlPw', 'Werkzeug-Eltern-Passwort-1', 'current-password');
   await P.page.locator('#kBack').click();

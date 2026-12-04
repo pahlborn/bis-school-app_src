@@ -250,7 +250,7 @@ test('Elternbereich: Spannungsgrenze fuer Pisolala einstellbar (Voreinstellung: 
   await elternOeffnen(page);
   await elternSeite(page, 'extras');
   assert.equal(await page.inputValue('#storyCap'), '2');
-  await page.selectOption('#storyCap', '1');
+  await page.locator('[name="storyCapChoice"][value="1"]').check();
   assert.equal(await lies(page, 'storyCap'), 1);
   await ctx.close();
 });

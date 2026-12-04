@@ -1,0 +1,10 @@
+{
+  "baseline": "0aa8c05",
+  "scope": "Only the one rendered parent feedback wrapper; labels/visible literal sources are separately protected against true historical modules by current rendered-retention guard.",
+  "deltas": [
+    {
+      "original": "  return `<section class=\"pcard\" id=\"pContentFeedback\"><h2>${T.heading}</h2>${votes.length?`<ul>${votes.slice(-6).reverse().map(v=>`<li>${v.value==='up'?'👍':'👎'} ${T.kinds[v.kind]||''}: ${esc(label(v))}${v.kind==='joke'&&rejected().includes(v.item)?` · ${T.hidden}`:''}</li>`).join('')}</ul>`:`<p>${T.empty}</p>`}</section>`;\n",
+      "approved": "  return `<section class=\"pcard\" id=\"pContentFeedback\"><h2>${T.heading}</h2>${votes.length?`${votes.slice(-6).reverse().map(v=>`<p class=\"bq-interest\"><span>${v.value==='up'?'👍':'👎'} ${{story:'🌙',joke:'😄',word:'📖'}[v.kind]||''}</span> <span class=\"bq-interest-label\">${T.kinds[v.kind]||''}</span> ${esc(label(v))}${v.kind==='joke'&&rejected().includes(v.item)?` <span class=\"bq-muted\">· ${T.hidden}</span>`:''}</p>`).join('')}`:`<p>${T.empty}</p>`}</section>`;\n"
+    }
+  ]
+}

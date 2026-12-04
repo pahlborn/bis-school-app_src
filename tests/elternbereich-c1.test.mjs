@@ -39,7 +39,7 @@ async function kindDann(page, wer) {
   await anmelden(page, 'adult', wer, C[wer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#pMenu');
 }
-const fach = async (page, key) => { if (await page.$('#pBack')) await page.locator('#pBack').click(); await page.locator(`[data-psubj="${key}"]`).click(); await page.waitForSelector('#pBack'); };
+const fach = async (page, key) => { if (await page.$('#pBack')) await page.locator('#pBack').click(); await page.locator(`[data-psubj="${key}"]:visible`).click(); await page.waitForSelector('#pBack'); };
 const standardZeilen = (page) => page.$$eval('#pSchool table tbody tr td:first-child', (td) => td.map((x) => x.textContent.trim()));
 
 test('T13 "From school" per subject: only its standards, each standard in exactly one subject; next steps and focus tag; learning skills; tile dot; history', async () => {
@@ -69,7 +69,7 @@ test('T13 "From school" per subject: only its standards, each standard in exactl
   await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   assert.match(await page.locator('[data-parent-quest="wordprob"]').innerText(), /Areas of Development \(Lehrkraft\)/);
   assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true', 'focus tag matches the automatic focus');
-  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation \d\d\.\d\d\.\d{4}[\s\S]*Meeting expectations \(M\)/);
+  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation \d\d\.\d\d\.\d{4}[\s\S]*Meeting expectations \(M\)/);assert.equal(await page.locator('[data-parent-quest="round"] .passessment > .bq-rating-outline').innerText(),'Meeting expectations (M)');
   // learner: learning skills
   await fach(page, 'learner');
   assert.match(await page.locator('#pSchool').innerText(), /Teacher <b>learning & reflection<\/b>[\s\S]*Thinker: Obs\./);

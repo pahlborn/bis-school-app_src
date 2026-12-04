@@ -120,7 +120,7 @@ test('basis line shows how much help was used: with help, of them with an exampl
   await k.locator(':scope > summary').click();
   assert.match(await k.locator('.pq2').textContent(), /Übungsstand in Big Quest[\s\S]*\d+ Aufgaben · 2 selbst gelöst/);
   assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),false);await k.locator('details.pbasis > summary').click();
-  const tab = await k.locator('details.pbasis table').innerText();
-  assert.match(tab, /selbst gelöst\s+2/); assert.match(tab, /mit Hilfe\s+3 \(davon 1 mit Beispiel\)/);
+  const stat=label=>k.locator('details.pbasis .bq-stat').filter({has:page.locator('.bq-muted',{hasText:label})});
+  assert.equal(await stat('selbst gelöst').locator('strong').innerText(),'2');assert.equal(await stat('mit Hilfe').locator('strong').innerText(),'3 (davon 1 mit Beispiel)');
   await ctx.close();
 });

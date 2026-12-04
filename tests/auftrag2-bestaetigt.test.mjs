@@ -2,7 +2,7 @@
 // Synthetic school/account histories; actual app answers and parent touch rendering.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import {browserStarten,zustand,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
+import {browserStarten,zustand,elternSeite,elternMenueAktion,detailsOeffnen} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -119,8 +119,8 @@ test('W1 real touch journey separates reached M and held, permits help, survives
    await elternSeite(page,'sheets');assert.ok(await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').evaluate(e=>e.getBoundingClientRect().height>=44));await mathe(page,lang);
    await journey.screenshot({path:process.env.BQ_HELD_SCREENSHOTS?process.env.BQ_HELD_SCREENSHOTS+'/'+lang+'-'+viewport.width+'.png':'/tmp/bq-held-'+lang+'-'+viewport.width+'.png'});
   }}
-  await elternSeite(page,'sheets');await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').tap();assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1);assert.match(await journey.innerText(),/kept open by you/);
-  await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').tap();assert.match(await journey.innerText(),/Closed by you/);
+  await elternSeite(page,'sheets');await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').tap();assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1);await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');assert.match(await journey.innerText(),/kept open by you/);
+  await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').tap();await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');assert.match(await journey.innerText(),/Closed by you/);
   await page.evaluate(()=>{for(let i=0;i<25;i++)window.__g.recordAnswer({world:'numbers',level:2},false);});
   t=await mathe(page,'en');assert.match(t,/Shaky lately/);assert.equal(await page.evaluate(()=>window.__g.openGaps().length),0);
   await page.clock.install({time:Date.now()});await page.clock.setFixedTime(new Date(Date.now()+31*864e5));await page.reload();await page.waitForSelector('#pMenu:visible,#home:not([hidden]),#login:not([hidden])');
@@ -141,7 +141,7 @@ test('W1 parent shows the school M starting point with five wrong own answers an
   for(const lang of['de','en']){
    if(await page.locator('#pBack').count())await page.locator('#pBack').tap();await sprache(page,lang);await page.locator('[data-psubj="maths"]').tap();
    const card=page.locator('[data-parent-quest="numbers"]');
-   assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),false);await card.locator(':scope > summary').click();await card.locator('.pbasis > summary').click();assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/);
+   assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),false);await card.locator(':scope > summary').click();await card.locator('.pbasis > summary').click();assert.match(await card.locator('.pstatus-row .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
    assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt: Evaluation/:/Starting point: Evaluation/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
   }
   assert.deepEqual(fehler,[]);

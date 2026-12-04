@@ -230,7 +230,7 @@ test('grown-ups area: chapters open in place, no sub-pages', async () => {
   // the child's settings are in ⚙ (B1)
   await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await page.locator('#aboutBody details.psec[data-psec="extras"] > summary').click();
-  assert.ok(await page.locator('#storyCap').isVisible(), 'moved Extras content remains reachable');
+  assert.ok(await page.locator('[name="storyCapChoice"][value="2"]').isVisible(), 'moved Extras content remains reachable');
   assert.equal(await page.locator('#focusForm').count(), 0, 'focus only at the quest, not twice');
   assert.deepEqual(fehler, []);
   await ctx.close();

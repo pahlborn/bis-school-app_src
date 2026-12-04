@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import {execFileSync} from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { appServer, browserStarten, appOeffnen, klick, zurStart } from './app-hilfen.mjs';
 import { distBauen, testinstanzBauen, familieBauen } from '../werkzeug/bauen.mjs';
@@ -18,11 +19,14 @@ const questions = JSON.parse(await fs.readFile(new URL('./fixtures/advent-questi
 const provenance = JSON.parse(await fs.readFile(new URL('../docs/lizenzen/advent-grafiken.json', import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 // STEP1 shared styling plus STEP2 retired parent-header CSS and the replaced About Info margin. Pin the complete new
-// baseline rather than excluding a CSS region; the actual Advent CSS remains byte-identical.
+// historical baseline; the versioned 0.165.1 literal allowance is reversed before the SAME complete-head/style hashes.
+// No CSS region is excluded; every current allowed literal and all original neighbors remain pinned. Advent is byte-identical.
 const CANONICAL_LINK='<link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>';
 const canonicalCSS=await fs.readFile(new URL('../styleguide/bausteine.css',import.meta.url),'utf8');
-function protectNonAdventStyles(source, canonical=canonicalCSS){
-  const head=source.slice(0,source.indexOf('</head>'));
+const uiStyleAllowance=JSON.parse(await fs.readFile(new URL('./fixtures/ui-01651-style-allowance.json',import.meta.url),'utf8'));
+function protectNonAdventStyles(source, canonical=canonicalCSS,{historical=false}={}){
+  let head=source.slice(0,source.indexOf('</head>'));
+  if(!historical)for(const {approved,original}of uiStyleAllowance.deltas){assert.equal(head.split(approved).length,2,'one exact named 0.165.1 UI style delta');head=head.replace(approved,original);}
   const styles=[...head.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)].map(m=>m[0]);
   assert.equal(sha(head),'e2cd420cd41d9a9b9aa7cf63d5d97aa89cfa974cbe5650980c8d5e14196e6e00','entire source head pinned: no additional style or stylesheet can bypass the guard');
   assert.equal(styles.length,4,'all four complete source style blocks, including the font marker');
@@ -66,7 +70,8 @@ test('original question objects and approved artwork retain their exact provenan
 });
 
 test('STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance',async()=>{
- const source=await fs.readFile(new URL('../index.html',import.meta.url),'utf8');protectNonAdventStyles(source);
+ const source=await fs.readFile(new URL('../index.html',import.meta.url),'utf8');protectNonAdventStyles(source);protectNonAdventStyles(execFileSync('git',['show','0aa8c05:index.html'],{encoding:'utf8'}),canonicalCSS,{historical:true});
+ assert.throws(()=>protectNonAdventStyles(source.replace('.bq .sr.bq-input{width:1px','.bq .sr.bq-input{width:44px')),assert.AssertionError,'new authorized UI styles are pinned too, not excluded');
  for(const [a,b]of [['<title>Big Quest</title>','<title>Other title</title>'],['body.bq{padding:0;height:auto','body.bq{padding:0;height:100%'],['.bday{','.bday{color:red;'],['#advent{--ink:#193f38','#advent{color:red;--ink:#193f38'],[CANONICAL_LINK,CANONICAL_LINK.replace('bausteine.css','other.css')]]){
   assert.equal(source.split(a).length,2,'one actual mutation target');assert.throws(()=>protectNonAdventStyles(source.replace(a,b)),assert.AssertionError,'rejects changed source style/title/link');
  }
