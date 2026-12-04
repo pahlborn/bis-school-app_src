@@ -2555,6 +2555,7 @@ function focusTopics(){
   if(focusMemo.key!==key) focusMemo={key, val:cleanFocus(focusManualMode()?store.get('focusManual',[]):focusAuto())};
   return focusMemo.val.slice();
 }
+let focusQuestionCancel=null;
 function focusModeQuestion(mode){
   const de=PL()==='de',manual=mode==='manual',trigger=document.activeElement,epoch=parentEpoch,key=storeKey('x');
   const selector=trigger?.dataset.fmode?`[data-fmode="${trigger.dataset.fmode}"]`:trigger?.dataset.nativeCheck?`[data-native-check="${trigger.dataset.nativeCheck}"]`:trigger?.dataset.focusQuest?`[data-focus-quest="${trigger.dataset.focusQuest}"]`:trigger?.dataset.pfocus?`[data-pfocus="${trigger.dataset.pfocus}"]`:null;
@@ -2563,13 +2564,15 @@ function focusModeQuestion(mode){
     question.innerHTML=`<span class="bq-question__chrome">Big Quest · ${de?'Rückfrage':'Confirmation'}</span><h2>${de?'Sind Sie sich sicher?':'Are you sure?'}</h2><p>${manual?(de?'Mit Manuell wählen Sie die Fokusthemen selbst. Big Quest passt sie nicht mehr an und übt Learning goals nicht extra.':'In Manual mode, you choose the focus topics. Big Quest stops adjusting them and pauses extra Learning goal practice.'):(de?'Ihre Auswahl wird verworfen, Big Quest übernimmt die Aufgabenverwaltung und -steuerung.':'Your selection will be discarded, and Big Quest will manage practice settings and task selection.')}</p><div class="bq-actions"><button type="button" class="bq-button bq-button--primary" data-focus-confirm>${manual?(de?'Manuell wählen':'Choose Manual'):(de?'Automatisch wählen':'Choose Automatic')}</button><button type="button" class="bq-button bq-button--secondary" data-focus-cancel>${de?'Abbrechen':'Cancel'}</button></div>`;
     const anchor=trigger?.closest('.bq-row,.bq-list-row,.pv-row')||document.querySelector('.pfmode .bq-practice')||document.querySelector('#aboutBody');
     if(!anchor){resolve(false);return;}anchor.after(question);
-    let ended=false;const finish=ok=>{if(ended)return;ended=true;observer.disconnect();document.removeEventListener('keydown',escape);question.remove();const valid=parentAccess&&!isTeacher()&&epoch===parentEpoch&&key===storeKey('x');resolve(!!ok&&valid);setTimeout(()=>{if(!valid)return;const target=trigger?.isConnected?trigger:selector?document.querySelector(selector):null;target?.focus({preventScroll:true});},0);};
+    let ended=false;const finish=ok=>{if(ended)return;ended=true;if(focusQuestionCancel===cancel)focusQuestionCancel=null;observer.disconnect();document.removeEventListener('keydown',escape);question.remove();const valid=parentAccess&&!isTeacher()&&epoch===parentEpoch&&key===storeKey('x');resolve(!!ok&&valid);setTimeout(()=>{if(!valid)return;const target=trigger?.isConnected?trigger:selector?document.querySelector(selector):null;target?.focus({preventScroll:true});},0);};
+    const cancel=()=>finish(false);focusQuestionCancel=cancel;
     const escape=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish(false);}};
     const observer=new MutationObserver(()=>{if(!question.isConnected)finish(false);});observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('keydown',escape);
     question.querySelector('[data-focus-confirm]').onclick=()=>finish(true);question.querySelector('[data-focus-cancel]').onclick=()=>finish(false);question.scrollIntoView({block:'nearest'});question.querySelector('[data-focus-confirm]').focus({preventScroll:true});
   });
 }
 async function setFocusMode(mode){
+  focusQuestionCancel?.();
   const manual=mode==='manual';
   if(manual!==focusManualMode()&&!await focusModeQuestion(mode))return false;
   if(mode==='manual'){ if(!focusManualMode()){
@@ -7150,7 +7153,7 @@ function schoolStandardEffectHTML(code,rating,de,day){
   const info=schoolStandardInfo(code),keys=(info?.quests||Object.entries(STANDARDS).filter(([,stds])=>stds.includes(code)).map(([k])=>k)).filter(k=>WORLDS[k]);
   const current=stdRating(code),goal=openGaps().find(g=>g.s===code),active=activeGap(),closed=gapVisibleClosures(gapData())[code],weak=schoolEvaluationNeedsPractice(current?.st||rating),source=current&&day&&current.day!==day?`<span class="bq-muted">${de?'Aktuelle Evaluation':'Current evaluation'} ${fmtDay(current.day)} · ${schoolChip(SL[current.st]||'rs')}</span><br>`:'';
   return source+(keys.map(k=>{const main=info?.questRanks?.[k]===0||mainStd(k)===code;let reason;
-    if(weak&&main){const label=focusManualMode()?(de?'pausiert':'paused'):goal?(goal.held?(de?'von Ihnen offen gehalten':'kept open by you'):goal.s===active?.s?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')):closed?(de?'abgeschlossen':'completed'):(de?'Standard aus der Evaluation':'standard from the evaluation');reason=`Learning goal · ${label}`;}
+    if(weak&&main){const label=goal?(goal.held?(de?'von Ihnen offen gehalten':'kept open by you'):focusManualMode()?(de?'pausiert':'paused'):goal.s===active?.s?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')):closed?(de?'abgeschlossen':'completed'):(de?'Standard aus der Evaluation':'standard from the evaluation');reason=`Learning goal · ${label}`;}
     else reason=weak?(de?'Zuordnung · kein zusätzliches Learning goal':'Mapping · no additional Learning goal'):(de?'Kein Learning goal für zusätzliche Übung':'No learning goal for additional practice');
     return `${parentQuestLink(k)} <span class="bq-muted">· ${reason}${isLocked(k)?' · 🔒 '+(de?'erst nach der Freigabe berücksichtigt':'included only once turned on'):''}</span>`;
   }).join('<br>')||esc(schoolStandardNoQuest(de)));
@@ -7159,8 +7162,8 @@ function schoolTaskEffectHTML(t,de){
   if(t.manual?.withdrawn)return `<div class="pseval-effect"><strong>${de?'Wirkt in Big Quest':'Effect in Big Quest'}:</strong> ${de?'zurückgenommen':'withdrawn'}</div>`;
   const mapped=new Set(Object.keys(t.std||{}).flatMap(code=>schoolStandardInfo(code)?.quests||[]));
   const standards=Object.entries(t.std||{}).map(([code,rating])=>`<p>${schoolChip(SL[rating]||'rs')} ${schoolStandardEffectHTML(code,rating,de,t.day)}</p>`).join('');
-  const development=(t.focusNext||[]).filter(k=>WORLDS[k]).map(k=>`<p>${practiceBadge('Areas of Development','area')} ${parentQuestLink(k)}${isLocked(k)?' · 🔒 '+(de?'erst nach der Freigabe berücksichtigt':'included only once turned on'):''}</p>`).join('');
-  const other=(t.quests||[]).filter(k=>WORLDS[k]&&!mapped.has(k)&&!(t.focusNext||[]).includes(k)).map(k=>`<p>${parentQuestLink(k)}${isLocked(k)?' 🔒':''}</p>`).join('');
+  const developmentKeys=(t.manual?[]:t.focusNext||[]).filter(k=>WORLDS[k]),development=developmentKeys.map(k=>`<p>${practiceBadge('Areas of Development','area')} ${parentQuestLink(k)}${isLocked(k)?' · 🔒 '+(de?'erst nach der Freigabe berücksichtigt':'included only once turned on'):''}</p>`).join('');
+  const other=(t.quests||[]).filter(k=>WORLDS[k]&&!mapped.has(k)&&!developmentKeys.includes(k)).map(k=>`<p>${parentQuestLink(k)}${isLocked(k)?' 🔒':''}</p>`).join('');
   return `<div class="pseval-effect"><strong>${de?'Wirkt in Big Quest':'Effect in Big Quest'}:</strong>${standards+development+other||`<p>${de?'kein zusätzlicher Übungsfokus':'no additional practice focus'}</p>`}</div>`;
 }
 function schoolListHTML(d){
