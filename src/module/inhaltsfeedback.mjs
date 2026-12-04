@@ -32,7 +32,7 @@ export function createContentFeedbackUI({store,eventHook,canVote,language,parent
   const lang=parentLanguage(),T=FEEDBACK_TEXT[lang],votes=Object.values(store.get('contentFeedback',{})).filter(v=>visible(v.kind));
   for(const item of visible('joke')?rejected():[])if(!votes.some(v=>v.kind==='joke'&&v.item===item))votes.push({kind:'joke',item,value:'down'});
   const label=v=>v.kind==='joke'?(jokes.find(j=>j.id===v.item)?.q||v.item):v.kind==='story'?(stories.find(s=>s.id===v.item)?.title[lang]||v.item):(words.find(w=>String(w.day)===v.item)?.word||v.item);
-  return `<section class="pcard" id="pContentFeedback"><h2>${T.heading}</h2>${votes.length?`<ul>${votes.slice(-6).reverse().map(v=>`<li>${v.value==='up'?'👍':'👎'} ${T.kinds[v.kind]||''}: ${esc(label(v))}${v.kind==='joke'&&rejected().includes(v.item)?` · ${T.hidden}`:''}</li>`).join('')}</ul>`:`<p>${T.empty}</p>`}</section>`;
+  return `<section class="pcard" id="pContentFeedback"><h2>${T.heading}</h2>${votes.length?`${votes.slice(-6).reverse().map(v=>`<p class="bq-interest"><span>${v.value==='up'?'👍':'👎'} ${{story:'🌙',joke:'😄',word:'📖'}[v.kind]||''}</span> <span class="bq-interest-label">${T.kinds[v.kind]||''}</span> ${esc(label(v))}${v.kind==='joke'&&rejected().includes(v.item)?` <span class="bq-muted">· ${T.hidden}</span>`:''}</p>`).join('')}`:`<p>${T.empty}</p>`}</section>`;
  }
  return{html,bind,parentHTML};
 }
