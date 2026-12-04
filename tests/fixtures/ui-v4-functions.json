@@ -14,7 +14,11 @@
     "parentSubjectHTML": "b4331bc4d2ad90d221b331a95609a58ddce25848d0f22c537c251d0b9a25f941",
     "schoolHTML": "4cca4b91526e80297e7fe7792a8baf229c1c8413742faa2a66758e4352dcb986",
     "parentHeaderHTML": "3b0281deac46ce2144789e433462efdb48b8275c53a04a1f2f889ddcc7fdd579",
-    "renderSheets": "f1f9e3ce18db7773a5a887b1f99a65cca954ae284f5c9d3a160d9a923ea50730"
+    "renderSheets": "daba35d55359cf88b4fb1bad6ca8b8cbcb4900bd53cb9e212856691a4e334718",
+    "askParentExit": "72f6afccc962982d8003acb5b0cb747e8f3bacdfea278414b76eff628d607941",
+    "kontoElternStart": "44676088be822493c26f400aedf98c192fbc8ddbacfb48811e9d88e6088974b7",
+    "parentExitFocusState": "772a6235c6f00fb9d2be7a93e73210a1a2bfddca2f11176d7e72a6182fb5a8f9",
+    "restoreParentExitFocus": "c70dc21b6c42fd9a9f9935b89e1bed1722a76d625a617ce7a8a762f318abd4fe"
   },
   "r2_before_sha256": {
     "parentHomeHTML": "e4475d2122c6186a0a6bd83a60153ab4886e85babb73fbd130ca8d93d30afc23",
@@ -30,5 +34,13 @@
     "schoolHTML": "R2-01 restore prior authorized readonly role consumer only; no role-policy change",
     "parentHeaderHTML": "R2-04 exactly four canonical anchors; source styleguide.js25-31; CT05/R01-001",
     "renderSheets": "R2-04 same four consumers: modifier guard and preventDefault before existing one-route handler"
-  }
+  },
+  "exit_focus_before_sha256": {
+    "renderSheets": "f1f9e3ce18db7773a5a887b1f99a65cca954ae284f5c9d3a160d9a923ea50730",
+    "askParentExit": "cef45f0ea36284f58588528bbec923bc168ca9f76df6635978168d3f0473480b",
+    "kontoElternStart": "22cf137f8a863181e1e6669166f75f1eb9dc96e6d4ce2a85e1253fee77830373",
+    "parentExitFocusState": null,
+    "restoreParentExitFocus": null
+  },
+  "exit_focus_authority": "CODEX-R2-EXIT-FOCUS-03 actual normal+baseline/current redraw+sync proof; exact UI focus-state recovery and redundant ready-status redraw only. No permission/effect timing or module-body change."
 }

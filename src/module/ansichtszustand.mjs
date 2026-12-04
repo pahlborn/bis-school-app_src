@@ -1,6 +1,6 @@
 // Presentation state only. No account data, answers or form values are captured.
 const readingAttrs=['id','data-parent-quest','data-faq','data-issue','data-psec','data-concept-anchor','data-sheetid'];
-function readingPath(el,root){
+export function readingPath(el,root){
   const path=[];
   for(let n=el;n&&n!==root;n=n.parentElement){
     const attr=readingAttrs.find(a=>n.hasAttribute(a));
@@ -9,7 +9,7 @@ function readingPath(el,root){
   }
   return path;
 }
-function readingNode(root,path){
+export function readingNode(root,path){
   let n=root;
   for(const step of path||[]){
     n=step.attr?[...root.querySelectorAll('['+step.attr+']')].filter(x=>x.getAttribute(step.attr)===step.value)[step.index||0]:[...n.children].filter(x=>x.tagName===step.tag)[step.index];

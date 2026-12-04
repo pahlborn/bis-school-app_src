@@ -5043,6 +5043,7 @@ function helpViewHTML(){
    (overview), the rest under "For your child". Reading matter (guide, how the class supports,
    how Big Quest works, school website, version) is one chapter. */
 function renderSheets(){
+  const exitFocus=activeParentExit&&(activeParentExit.trigger===document.activeElement||activeParentExit.wrap.contains(document.activeElement))?activeParentExit.focusState:parentExitFocusNodes.get(document.activeElement);
   closeParentExit(false);
   if(!parentAccess){ renderParentGate(); return; }
   if(!parentRestoring)rememberParent();
@@ -5131,6 +5132,7 @@ function renderSheets(){
   bindParentSettings();
   if(KONTO_UI) kontoCodeHinweisBinden();
   if(KONTO_UI) kontoBinden(body);
+  if(exitFocus)restoreParentExitFocus(exitFocus);
 }
 
 
@@ -5371,7 +5373,19 @@ const PARENT_EXIT_MESSAGES={
   calendar:{de:['Kalenderdatei sichern','Sie erhalten eine Kalenderdatei, die Sie in Ihrer Kalender-App öffnen können.'],en:['Save calendar file','You will receive a calendar file that you can open in your calendar app.']},
   source:{de:['Quelle öffnen','Die Seite öffnet sich im Browser.'],en:['Open source','The page opens in your browser.']}
 };
-var activeParentExit=null,parentExitSerial=0;
+var activeParentExit=null,parentExitSerial=0,parentExitFocusNodes=new WeakMap();
+function parentExitFocusState(trigger){
+  const root=$('#aboutBody');if(!root?.contains(trigger))return null;
+  const focus={path:readingPath(trigger,root),tag:trigger.tagName,attributes:Object.fromEntries([...trigger.attributes].filter(a=>a.name==='id'||a.name==='href'||a.name.startsWith('data-')).map(a=>[a.name,a.value])),epoch:parentEpoch,key:storeKey('x'),hash:location.hash,actor:adultUser?.user||null,context:parentContextKey(parentContext())};
+  parentExitFocusNodes.set(trigger,focus);return focus;
+}
+function restoreParentExitFocus(focus){
+  if(!parentAccess||state.screen!=='about'||state.aboutTab!=='sheets'||focus.epoch!==parentEpoch||focus.key!==storeKey('x')||focus.hash!==location.hash||focus.actor!==(adultUser?.user||null)||focus.context!==parentContextKey(parentContext()))return;
+  const root=$('#aboutBody'),target=root&&readingNode(root,focus.path);
+  if(!target||target.tagName!==focus.tag||!Object.entries(focus.attributes).every(([name,value])=>target.getAttribute(name)===value)||!target.checkVisibility())return;
+  if(activeParentPopup||activeParentExit||document.activeElement!==document.body&&document.activeElement!==target)return;
+  parentExitFocusNodes.set(target,focus);target.focus({preventScroll:true});
+}
 function closeParentExit(proceed=false){
   if(!activeParentExit)return;const x=activeParentExit;activeParentExit=null;
   if(x.moveTrigger&&x.wrap.isConnected)x.wrap.before(x.trigger);x.wrap.remove();
@@ -5381,10 +5395,11 @@ function closeParentExit(proceed=false){
 function askParentExit(trigger,action,{allowed=()=>parentAccess,language=PL()}={}){
   closeParentPopup(false);closeParentExit(false);if(!allowed()||!trigger?.isConnected)return Promise.resolve(false);bindParentPopupDocument();
   const words=PARENT_EXIT_MESSAGES[action]?.[language];if(!words)return Promise.resolve(false);
+  const focusState=parentExitFocusState(trigger);
   return new Promise(resolve=>{const de=language==='de',id='pExit-'+(++parentExitSerial),wrap=document.createElement('div');wrap.className='bq-exit-action';const inline=trigger.matches('a.bq-inline-link'),context=inline?trigger.closest('p'):null,moveTrigger=!context;
     if(moveTrigger){trigger.before(wrap);wrap.append(trigger);}else context.after(wrap);
     const attributes=Object.fromEntries(['aria-expanded','aria-controls'].map(name=>[name,trigger.getAttribute(name)]));trigger.setAttribute('aria-expanded','true');trigger.setAttribute('aria-controls',id);
-    const question=document.createElement('section');question.className='bq-question bq-exit-question';question.id=id;question.setAttribute('aria-label',words[0]);question.innerHTML=`<h3>${words[0]}</h3><p>${de?'Sie verlassen Big Quest.':'You are leaving Big Quest.'} ${words[1]}</p><div class="bq-actions"><button type="button" class="bq-button bq-button--primary" data-parent-exit-continue>${de?'Weiter':'Continue'}</button><button type="button" class="bq-button bq-button--secondary" data-parent-exit-cancel>${de?'Abbrechen':'Cancel'}</button></div>`;wrap.append(question);activeParentExit={trigger,wrap,moveTrigger,attributes,resolve,allowed};question.querySelector('[data-parent-exit-continue]').addEventListener('click',()=>closeParentExit(true));question.querySelector('[data-parent-exit-cancel]').addEventListener('click',()=>closeParentExit(false));question.querySelector('button').focus({preventScroll:true});
+    const question=document.createElement('section');question.className='bq-question bq-exit-question';question.id=id;question.setAttribute('aria-label',words[0]);question.innerHTML=`<h3>${words[0]}</h3><p>${de?'Sie verlassen Big Quest.':'You are leaving Big Quest.'} ${words[1]}</p><div class="bq-actions"><button type="button" class="bq-button bq-button--primary" data-parent-exit-continue>${de?'Weiter':'Continue'}</button><button type="button" class="bq-button bq-button--secondary" data-parent-exit-cancel>${de?'Abbrechen':'Cancel'}</button></div>`;wrap.append(question);activeParentExit={trigger,wrap,moveTrigger,attributes,resolve,allowed,focusState};question.querySelector('[data-parent-exit-continue]').addEventListener('click',()=>closeParentExit(true));question.querySelector('[data-parent-exit-cancel]').addEventListener('click',()=>closeParentExit(false));question.querySelector('button').focus({preventScroll:true});
   });
 }
 function performParentExit(url,target='_blank'){if(target==='_self')location.href=url;else window.open(url,'_blank','noopener,noreferrer');}
@@ -6540,7 +6555,7 @@ function kontoElternStart(user,weiter){
     sync:async()=>{await kontoKeysReady;if(!current())return;await parentLoading?.refresh();const r=await kontoAbgleich();if(!current())return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},
     progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
     open:()=>{if(current())weiter();},
-    status:value=>{if(!current())return;parentLoadNotice=value.state==='ready'?null:value;if(state.screen==='about'&&state.aboutTab==='sheets')renderSheets();}
+    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')renderSheets();}
   });
   parentLoading.start();
 }
