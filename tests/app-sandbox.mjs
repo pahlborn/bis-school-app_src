@@ -206,6 +206,7 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
     contains(o) { for (let e = o; e; e = e.parentNode) if (e === this) return true; return false; }
     *_alle() { for (const c of this.childNodes) if (c.nodeType === 1) { yield c; yield* c._alle(); } }
     querySelectorAll(sel) {
+      const direct=/^:scope\s*>\s*(.+)$/.exec(sel);if(direct)return this.children.filter(e=>e.matches(direct[1]));
       const teile = sel.split(',').map((s) => s.trim().split(/\s+/));
       return [...this._alle()].filter((e) => teile.some((t) => passt(e, t)));
     }

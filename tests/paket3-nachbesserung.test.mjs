@@ -6,7 +6,7 @@ let browser,server;
 before(async()=>{browser=await browserStarten();server=await appServer({anpassen:h=>h.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__fixCheck={migrRetry,canRetry:migrCanRetry,lock:parentLock};})();</script>`)});});
 after(async()=>{await browser?.close();server?.close();});
 async function open(viewport={width:768,height:1024}){const a=await appOeffnen(browser,server.url,{viewport,hasTouch:true});await elternOeffnen(a.page);return a;}
-async function expand(page,selector){const d=page.locator(selector);if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();}
+async function expand(page,selector){const d=page.locator(selector);if(selector==='#pLearnMore'){assert.equal(await d.evaluate(e=>e.matches('section.bq-card')),true);return;}if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();}
 for(const lang of ['en','de'])test(`${lang}: actual concept route, browser back/forward and app back restore help reading and disclosures`,async()=>{
  const{ctx,page,fehler}=await open();try{
   await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);await page.locator('#pHelp').click();
@@ -15,7 +15,7 @@ for(const lang of ['en','de'])test(`${lang}: actual concept route, browser back/
   const link=page.locator('#pLearnMore [data-phelp-concept="rewardTopic"]');assert.equal(await link.evaluate(x=>x.tagName),'A');
   await link.scrollIntoViewIfNeeded();const y=await page.evaluate(()=>scrollY);await link.click();
   assert.match(page.url(),/konzept\/rewards$/);assert.equal(await page.locator('[data-concept-anchor="rewards"]').isVisible(),true);assert.ok(await page.locator('[data-concept-anchor="rewards"]').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.phdr').getBoundingClientRect().bottom),'passage is below the sticky header');
-  await page.goBack();await page.waitForSelector('#pLearnMore[open]');assert.equal(await page.locator('[data-faq="colors"]').evaluate(x=>x.open),true);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
+  await page.goBack();await page.waitForSelector('#pLearnMore.bq-card');assert.equal(await page.locator('[data-faq="colors"]').evaluate(x=>x.open),true);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
   await page.goForward();await page.waitForSelector('[data-psec="concept"][open]');await page.locator('#pHelp').click();await page.waitForSelector('#pHelpBack');await page.locator('#pHelpBack').click();await page.waitForSelector('[data-psec="concept"][open]');
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
@@ -49,7 +49,7 @@ test('touch layouts and native keyboard state at phone, portrait tablet and land
  for(const [width,height]of[[320,740],[768,1024],[1024,768]]){
   const{ctx,page,fehler}=await open({width,height});try{
    assert.equal(await page.locator('.pbrand').count(),0);assert.equal(await page.locator('#aboutBody .bq-child-brand-title').textContent(),'Big Quest');assert.match(await page.locator('.bq-parent-title h2').innerText(),/Elternbereich|Grown-ups area/);
-   await page.locator('#pHelp').click();const summary=page.locator('#pLearnMore > summary');await summary.focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#pLearnMore').evaluate(d=>d.open),true);
+   await page.locator('#pHelp').click();const summary=page.locator('#pQuickAnswers > summary');await summary.focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#pQuickAnswers').evaluate(d=>d.open),true);
    const ax=await ctx.newCDPSession(page),name=(await summary.textContent()).trim();const expanded=async()=>{const tree=await ax.send('Accessibility.getFullAXTree');const node=tree.nodes.find(n=>n.role?.value==='DisclosureTriangle'&&n.name?.value.startsWith(name));assert.ok(node,'native disclosure is exposed to assistive technology');return node.properties.find(p=>p.name==='expanded')?.value.value;};assert.equal(await expanded(),true);await page.keyboard.press('Space');assert.equal(await expanded(),false);await page.keyboard.press('Enter');assert.equal(await expanded(),true);await ax.detach();
    const marker=await summary.evaluate(s=>({before:getComputedStyle(s,'::before').content,after:getComputedStyle(s,'::after').content,bg:getComputedStyle(s,'::after').backgroundColor,style:getComputedStyle(s).listStyleType}));assert.equal(marker.after,'"›"');assert.equal(marker.bg,'rgba(0, 0, 0, 0)');assert.equal(marker.style,'none');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

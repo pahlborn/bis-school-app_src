@@ -273,13 +273,14 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N1'].by, 'app');
     await focusOeffnen(page);await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
-    await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');
-    await page.waitForFunction(() => /von Ihnen offen gehalten/.test(document.querySelector('.pfmode')?.innerText || ''));
+    await mathe(page);const heldGoal=page.locator('#pSchool .pgap').filter({has:page.locator('[data-journey="M-N1"]')});
+    assert.ok(await heldGoal.isVisible(),'full held-goal facts remain reachable in existing Aus der Schule');assert.match(await heldGoal.innerText(),/von Ihnen offen gehalten/);
     await mathe(page);                                                                // held: the app does not close it again
     r = await vergleich(page, mia);
     assert.ok(r.app.gaps.hold['M-N1'] && !r.app.gaps.closed['M-N1']);
     await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
-    await detailsOeffnen(page,'.pfmode details:has([data-journey="M-N1"])');const closedRow=page.locator('.pfmode .bq-focus-row').filter({has:page.locator('[data-gapact="hold"][data-gapstd="M-N1"]')});assert.match(await closedRow.innerText(),/Stellenwert/);assert.match(await closedRow.innerText(),/von Ihnen geschlossen/);
+    const closedRow=page.locator('.pfmode .bq-focus-row').filter({has:page.locator('[data-gapact="hold"][data-gapstd="M-N1"]')});assert.match(await closedRow.innerText(),/Time & Numbers/);assert.match(await closedRow.innerText(),/von Ihnen geschlossen/);
+    await mathe(page);const closedHistory=page.locator('#pSchool .pgap').filter({has:page.locator('[data-journey="M-N1"]')});assert.ok(await closedHistory.isVisible());assert.match(await closedHistory.innerText(),/Stellenwert/);assert.match(await closedHistory.innerText(),/von Ihnen geschlossen/);
     r = await vergleich(page, mia);
     const art = (e) => e.type + ':' + (e.payload.state || '') + ':' + (e.payload.by || '');
     assert.deepEqual(r.events.filter((e) => e.type.startsWith('gap')).map(art), ['gap_active::', 'gap_state:closed:parents', 'gap_state:closed:app', 'gap_state:hold:parents', 'gap_state:closed:parents']);

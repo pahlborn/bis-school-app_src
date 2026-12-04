@@ -1,0 +1,14 @@
+{
+  "scope": "Exact current V4 presentation/deep-link/native-detail functions newly differing from pinned historical baseline; other function byte guards remain. Author-accounted, independent review pending.",
+  "sha256": {
+    "renderFun": "0cd092070941cd71a17e72865236da72dacf29fe38f297d505b00ecb1798fc12",
+    "glanceHTML": "40694a2542e2c8cbb8a7e0f2981a81ea06d673550def1947ee3e10dbda34ae6b",
+    "parentRouteCore": "6d7bf2dece199748dd6ba7c892193095f391d0cf8a9977a3ac8406c5dd87df1d",
+    "scrollToRouteSec": "72c471dc63c1f2c1fc0b2147f6e148365abc8804403bc08f007093a0fabce212",
+    "helpGoHash": "f90ed4086457745fdae2f4577c05e8b2700bc7d4ab2a19766fddd8a4622c940e",
+    "helpViewHTML": "b3efb5e208c1c3171a78da96649ce1ae9b3636b44b8b04a0551ac6ea9f4a8dc5",
+    "schoolStandardCatalogHTML": "87b3985872c433426279487dfc990e586fedd2188ca2560553a8fb24673c2343",
+    "bindSchoolList": "21337a22e20d20f5746d92f5b3a93cb50059e30a8f68ea09f170b7a376bd4f47",
+    "evaluationsViewHTML": "f0e6c0027befed0dec05719b15fa314febb20b527a96376aea5e59949045eaf9"
+  }
+}

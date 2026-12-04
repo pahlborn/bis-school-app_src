@@ -24,8 +24,10 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const CANONICAL_LINK='<link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>';
 const canonicalCSS=await fs.readFile(new URL('../styleguide/bausteine.css',import.meta.url),'utf8');
 const uiStyleAllowance=JSON.parse(await fs.readFile(new URL('./fixtures/ui-01651-style-allowance.json',import.meta.url),'utf8'));
+const v4StyleAllowance=JSON.parse(await fs.readFile(new URL('./fixtures/ui-v4-style-allowance.json',import.meta.url),'utf8'));
 function protectNonAdventStyles(source, canonical=canonicalCSS,{historical=false}={}){
   let head=source.slice(0,source.indexOf('</head>'));
+  if(!historical){for(const {approved,original}of v4StyleAllowance.deltas){assert.equal(head.split(approved).length,2,'one exact named V4 local-style delta');head=head.replace(approved,original);}}
   if(!historical)for(const {approved,original}of uiStyleAllowance.deltas){assert.equal(head.split(approved).length,2,'one exact named 0.165.1 UI style delta');head=head.replace(approved,original);}
   const styles=[...head.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>/g)].map(m=>m[0]);
   assert.equal(sha(head),'e2cd420cd41d9a9b9aa7cf63d5d97aa89cfa974cbe5650980c8d5e14196e6e00','entire source head pinned: no additional style or stylesheet can bypass the guard');

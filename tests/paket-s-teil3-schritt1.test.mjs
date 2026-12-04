@@ -58,7 +58,7 @@ test('STEP1 all matching real surfaces: 390/1280, both modes, composite text con
   assert.deepEqual(bad,{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},name+' '+width+' '+mode);
   targets+=m.targets.length;texts+=m.text.length;inline+=m.inline.length;minContrast=Math.min(minContrast,...m.text.map(x=>x.ratio));
   const compact=await p.locator('details.bq-card-disclosure:not([open])').evaluateAll(xs=>xs.map(e=>({paddingTop:parseFloat(getComputedStyle(e).paddingTop),paddingBottom:parseFloat(getComputedStyle(e).paddingBottom),card:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height,border:parseFloat(getComputedStyle(e).borderTopWidth)+parseFloat(getComputedStyle(e).borderBottomWidth)})));
-  assert.ok(compact.every(x=>x.paddingTop===(width<=460?14:18)&&x.paddingBottom===(width<=460?14:18)&&x.card<=x.summary+x.border+2*(width<=460?14:18)+1),'closed cards have only the exact canonical18px card padding (14px below460px) around their summary');
+  assert.ok(compact.every(x=>x.paddingTop===(width<=460?14:18)&&x.paddingBottom===(width<=460?14:18)&&x.card<=x.summary+x.border+2*(width<=460?14:18)+1),'closed cards have only canonical padding and no surplus whitespace '+JSON.stringify({name,width,mode,compact}));
  }});
  assert.equal(new Set(rows.map(x=>x.page)).size,15);assert.ok(inline>0);assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
  t.diagnostic(JSON.stringify({contexts:rows.length,targets,texts,inline,minContrast,synthetic:true,browser:'Chromium '+f.page.context().browser().version()}));
