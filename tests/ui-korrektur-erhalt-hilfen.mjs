@@ -1,22 +1,38 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtemp,mkdir,writeFile,symlink,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join,dirname} from 'node:path';
+
+// Pin ALL historical module bytes, not just index.html. Shared static daily/story
+// datasets are verified unchanged before being read through the temporary root.
+export async function historicalModuleRoot(t,commit,root){
+ const base=await mkdtemp(join(tmpdir(),'bq-ui-old-modules-'));t.after(()=>rm(base,{recursive:true,force:true}));
+ const paths=execFileSync('git',['ls-tree','-r','--name-only',commit,'--','src/module/'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean);
+ for(const path of paths){const file=join(base,path);await mkdir(dirname(file),{recursive:true});await writeFile(file,execFileSync('git',['show',commit+':'+path],{cwd:root,maxBuffer:12*1024*1024}));}
+ assert.equal(execFileSync('git',['diff',commit,'--name-only','--','docs/inhalte/','docs/lizenzen/advent-nussknacker.json'],{cwd:root,encoding:'utf8'}).trim(),'','shared daily/story data must be byte-identical to the pinned baseline');await symlink(join(root,'docs'),join(base,'docs'),'dir');return join(base,'src/module');
+}
 
 // A versioned semantic projection for exactly the approved UI corrections.
 // Unaffected rendered words retain order; reshaped sections retain every old
 // fact token and existing logical field/action, with explicit control adapters.
 export async function correctionSnapshot(page,{baseline=false}={}){return page.evaluate(({baseline})=>{
  const norm=s=>String(s||'').replace(/\s+/g,' ').trim(),grade={RS:'Requires support (RS)',C:'Consolidating (C)',M:'Meeting expectations (M)',E:'Extending (E)'},regions=new Map(),add=(name,e)=>{if(e)regions.set(e,name);};
+ add('UI025-daily',document.querySelector('#pDailyExplain'));add('K03-feedback',document.querySelector('#pContentFeedback'));
  add('UI005-overview',document.querySelector('#pWhere'));add('UI001-004-007-practice',document.querySelector('.pfmode'));add('UI006-evaluation-summary',document.querySelector('.pfmode')?.previousElementSibling);add('UI009-sheets',document.querySelector('#pPracticeSheets'));add('UI010-013-016-017-evaluations',document.querySelector('#pEvaluations'));add('UI014-profile',document.querySelector('#pProfileForm'));add('K01-personal-summary',document.querySelector('[data-psec="settings"]'));add('UI027-K02-extras',document.querySelector('[data-psec="extras"]'));add('UI015-grants',document.querySelector('#pGrantForm'));
  document.querySelectorAll('[data-parent-quest]').forEach(e=>add('UI021-024-quest-'+e.dataset.parentQuest,e));document.querySelectorAll('[data-psrow]').forEach(e=>add('UI011-013-evaluation-'+e.dataset.psrow,e));
  const region=e=>{for(let p=e;p;p=p.parentElement)if(regions.has(p))return regions.get(p);return 'untouched';};
  const reachable=e=>{for(let p=e;p&&p!==document.body;p=p.parentElement){if(p.hasAttribute('hidden')){if(!p.matches('[data-psdetrow]'))return false;if(!document.querySelector('[data-psdet="'+p.dataset.psdetrow+'"]'))return false;continue;}if(getComputedStyle(p).display==='none'||getComputedStyle(p).visibility==='hidden')return false;}return true;};
- const issues=[],facts={},outside=[],seen=new Set();
+ const issues=[],facts={},outside=[],seen=new Set(),deviceFields=[...document.querySelectorAll('.kgeraete > li > span.small')],deviceTimes=window.__uiDeviceTimes?.()||[];
+ if(document.querySelector('[data-psec="devices"]')&&deviceFields.length!==deviceTimes.length)issues.push('complete real device timestamp fields');
+ for(let i=0;i<deviceFields.length;i++)if(!reachable(deviceFields[i])||norm(deviceFields[i].textContent)!==norm(deviceTimes[i]?.text))issues.push('exact real device timestamp field '+i);
  const first=document.querySelector('#pFirstSteps li:first-child p');
  if(first&&reachable(first)){const old='Legen Sie Ihr Kind an. Erstellen Sie den Start-QR-Code und scannen Sie ihn mit dem Gerät Ihres Kindes – oder geben Sie dort Benutzername und Startcode ein. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.',current='Legen Sie Ihr Kind an. Übt es auf einem eigenen Gerät, scannen Sie dort den Start-QR-Code – oder geben Sie Benutzername und Startcode ein. Übt es auf diesem Gerät, tippen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.';if(norm(first.textContent)!==(baseline?old:current))issues.push('UI028 exact approved first-step copy');}
  const walker=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){const n=walker.currentNode,e=n.parentElement;if(!norm(n.textContent)||!reachable(e)||e.closest('script,style,option,svg,.sr,.sr-only,.pslabels,[aria-hidden="true"],[data-bq-ordinal]'))continue;
   if(first?.contains(e)){if(!seen.has(first)){outside.push('APPROVED_UI028_FIRST_STEP');seen.add(first);}continue;}
   if(e.matches('h2')&&e.closest('[data-psec="extras"]')&&norm(e.textContent)==='Extras'){if(!baseline)issues.push('UI027 duplicate embedded Extras');continue;}
-  let value=norm(n.textContent);if(baseline&&e.closest('[data-locked-quest]'))value=value.replace(/^🔒\s*/,'');
+  let value=norm(n.textContent);if(deviceFields.includes(e))value=deviceTimes[deviceFields.indexOf(e)]?.stable||value;if(baseline&&e.closest('[data-locked-quest]'))value=value.replace(/^🔒\s*/,'');
   // UI007 merges the old duplicate active Learning-goal label into the source badge.
   if(baseline&&e.closest('.pfmode > .pv-row')&&/^Learning goal(?: ·|$)/.test(value)&&!value.includes('Evaluation'))value=value.replace(/^Learning goal(?: · )?/,'');
   const code=value.match(/^(\d+\s*×\s*)?(RS|C|M|E)$/);if(code&&e.matches('.bq-rating-outline,.bq-badge--assessment'))value=(code[1]||'')+grade[code[2]];
@@ -35,7 +51,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   fields.push({key,type:e.type,label,value:e.type==='password'?'PASSWORD':e.value,checked:e.type==='checkbox'?e.checked:null,disabled:e.disabled,required:e.required,options:e.tagName==='SELECT'?[...e.options].map(x=>[x.value,x.textContent,x.disabled]):null,visible:view.checkVisibility()});
  }
  const actions=[];
- for(const e of document.querySelectorAll('#app button,#app a[href]')){if(!reachable(e)||e.matches('[data-native-check],[data-select-field]')||e.closest('[aria-hidden="true"]'))continue;const attrs=[...e.attributes].filter(a=>a.name==='id'||a.name==='href'||a.name.startsWith('data-')&&!['data-check-bound','data-select-bound','data-pressed','data-exit-bound','data-profile-target'].includes(a.name)).map(a=>[a.name,a.name==='data-pseval'||a.name==='data-pseval-choice'||a.name==='data-eval-history'?'DYNAMIC_ID':a.value.replace(/([?&]kind=)[^&]+/,'$1CHILD').replace(/^p_[A-Z0-9]+$/,'SYNTHETIC_ACCOUNT')]).sort();const key=region(e)+'|'+JSON.stringify(attrs.length?attrs:[['text',norm(e.textContent)]]);const copy=e.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove());actions.push({key,label:norm(e.getAttribute('aria-label')||copy.textContent),disabled:!!e.disabled,visible:e.checkVisibility()});}
+ for(const e of document.querySelectorAll('#app button,#app a[href]')){if(!reachable(e)||e.matches('[data-native-check],[data-select-field]')||e.closest('[aria-hidden="true"]'))continue;const attrs=[...e.attributes].filter(a=>a.name==='id'||a.name==='href'||a.name.startsWith('data-')&&!['data-check-bound','data-select-bound','data-pressed','data-exit-bound','data-profile-target'].includes(a.name)).map(a=>[a.name,a.name==='data-pseval'||a.name==='data-pseval-choice'||a.name==='data-eval-history'?'DYNAMIC_ID':a.name==='data-kweg'?deviceTimes.find(d=>d.key===a.value)?.stableKey||a.value:a.value.replace(/([?&]kind=)[^&]+/,'$1CHILD').replace(/^p_[A-Z0-9]+$/,'SYNTHETIC_ACCOUNT')]).sort();const key=region(e)+'|'+JSON.stringify(attrs.length?attrs:[['text',norm(e.textContent)]]);const copy=e.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove());actions.push({key,label:norm(e.getAttribute('aria-label')||copy.textContent),disabled:!!e.disabled,visible:e.checkVisibility()});}
  return {issues,untouched:norm(outside.join(' ')),facts,fields,actions};
  },{baseline});}
 
@@ -44,5 +60,5 @@ export function assertCorrectionRetention(before,after,state){
  for(const [region,bag]of Object.entries(before.facts)){assert.ok(after.facts[region],state+' retained component '+region);for(const[token,count]of Object.entries(bag))assert.ok((after.facts[region][token]||0)>=count,state+' retained rendered fact '+region+': '+token+' ('+(after.facts[region][token]||0)+'/'+count+')');}
  const indexed=xs=>{const out=new Map();for(const x of xs){const a=out.get(x.key)||[];a.push(x);out.set(x.key,a);}return out;},fields=indexed(after.fields);
  for(const old of before.fields){const candidates=fields.get(old.key)||[];assert.ok(candidates.length,state+' retained logical field '+old.key);const actual=candidates.find(x=>JSON.stringify({...x,visible:undefined})===JSON.stringify({...old,visible:undefined}));assert.ok(actual,state+' exact existing logical field '+old.key);if(old.visible)assert.equal(actual.visible,true,state+' existing visible field '+old.key);}
- const actions=indexed(after.actions);for(const old of before.actions){const candidates=actions.get(old.key)||[];assert.ok(candidates.some(x=>x.label===old.label&&x.disabled===old.disabled&&(!old.visible||x.visible)),state+' retained rendered action '+old.key+' '+old.label);}
+ const actions=indexed(after.actions);for(const old of before.actions){const candidates=actions.get(old.key)||[];const found=candidates.findIndex(x=>x.label===old.label&&x.disabled===old.disabled&&(!old.visible||x.visible));assert.ok(found>=0,state+' retained rendered action '+old.key+' '+old.label);candidates.splice(found,1);}
 }

@@ -2564,7 +2564,7 @@ function focusModeQuestion(mode){
     question.innerHTML=`<span class="bq-question__chrome">Big Quest · ${de?'Rückfrage':'Confirmation'}</span><h2>${de?'Sind Sie sich sicher?':'Are you sure?'}</h2><p>${manual?(de?'Mit Manuell wählen Sie die Fokusthemen selbst. Big Quest passt sie nicht mehr an und übt Learning goals nicht extra.':'In Manual mode, you choose the focus topics. Big Quest stops adjusting them and pauses extra Learning goal practice.'):(de?'Ihre Auswahl wird verworfen, Big Quest übernimmt die Aufgabenverwaltung und -steuerung.':'Your selection will be discarded, and Big Quest will manage practice settings and task selection.')}</p><div class="bq-actions"><button type="button" class="bq-button bq-button--primary" data-focus-confirm>${manual?(de?'Manuell wählen':'Choose Manual'):(de?'Automatisch wählen':'Choose Automatic')}</button><button type="button" class="bq-button bq-button--secondary" data-focus-cancel>${de?'Abbrechen':'Cancel'}</button></div>`;
     const anchor=trigger?.closest('.bq-row,.bq-list-row,.pv-row')||document.querySelector('.pfmode .bq-practice')||document.querySelector('#aboutBody');
     if(!anchor){resolve(false);return;}anchor.after(question);
-    let ended=false;const finish=ok=>{if(ended)return;ended=true;if(focusQuestionCancel===cancel)focusQuestionCancel=null;observer.disconnect();document.removeEventListener('keydown',escape);question.remove();const valid=parentAccess&&!isTeacher()&&epoch===parentEpoch&&key===storeKey('x');resolve(!!ok&&valid);setTimeout(()=>{if(!valid)return;const target=trigger?.isConnected?trigger:selector?document.querySelector(selector):null;target?.focus({preventScroll:true});},0);};
+    let ended=false;const finish=ok=>{if(ended)return;ended=true;if(focusQuestionCancel===cancel)focusQuestionCancel=null;observer.disconnect();document.removeEventListener('keydown',escape);question.remove();const valid=parentAccess&&!isTeacher()&&epoch===parentEpoch&&key===storeKey('x');resolve(!!ok&&valid);setTimeout(()=>{if(!valid||focusQuestionCancel)return;const target=trigger?.isConnected?trigger:selector?document.querySelector(selector):null;target?.focus({preventScroll:true});},0);};
     const cancel=()=>finish(false);focusQuestionCancel=cancel;
     const escape=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();finish(false);}};
     const observer=new MutationObserver(()=>{if(!question.isConnected)finish(false);});observer.observe(document.body,{childList:true,subtree:true});document.addEventListener('keydown',escape);
@@ -2590,6 +2590,7 @@ async function toggleFocus(k){
   const list=focusTopics(); if(!await setFocusMode('manual'))return false;
   const old=store.get('focusManual',[]), nu=list.includes(k)?list.filter(x=>x!==k):list.concat([k]);
   store.set('focusManual', nu); listEvents('focusManual',old,nu).forEach(p=>eventHook('list_set',p));
+  return true;
 }
 const todayISO=new Date().toISOString().slice(0,10);
 const isArchived = d => !!d && (d.archived===true || (!!d.until && todayISO>d.until));
@@ -5078,7 +5079,7 @@ function renderSheets(){
   const play=$('#pPlayTest'); if(play) play.addEventListener('click',playTest);
   body.querySelectorAll('[data-psubj],[data-pmore],[data-pquest]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault(); navigateParent('#eltern/fach/'+(b.dataset.psubj||b.dataset.pmore||b.dataset.pquestSubject)+(b.dataset.pquest?'/'+b.dataset.pquest:'')); }));
   const back=$('#pBack'); if(back) back.addEventListener('click',closeParentView);
-  body.querySelectorAll('[data-pfocus]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; await toggleFocus(b.dataset.pfocus); renderHome(); renderSheets(); }));
+  body.querySelectorAll('[data-pfocus]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; if(await toggleFocus(b.dataset.pfocus)){renderHome();renderSheets();} }));
   body.querySelectorAll('[data-ppreview]').forEach(b=>b.addEventListener('click',()=>startParentPreview(b.dataset.ppreview)));
   body.querySelectorAll('[data-pevaluation]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();navigateParent(b.getAttribute('href'));}));
   body.querySelectorAll('[data-punlock],[data-punlock-undo]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess||isTeacher())return;const undo=!!b.dataset.punlockUndo,k=b.dataset.punlock||b.dataset.punlockUndo;setQuestAvailable(k,undo?false:true);parentUnlockUndo=undo?null:k;renderHome();renderSheets();}));
@@ -5200,7 +5201,7 @@ function bindPracticeSettings(body){
   body.querySelectorAll('[data-practice-link],[data-request-view],[data-parent-load-help]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateParent(a.getAttribute('href'));}));
   body.querySelectorAll('[data-evaluation-new]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(!parentAccess||isTeacher()||!schoolEvaluationTarget())return;navigateParent('#eltern/evaluations');$('#aboutBody [data-eval-action="open"]')?.click();}));
   body.querySelectorAll('[data-quest-available]').forEach(c=>c.addEventListener('click',()=>{setQuestAvailable(c.dataset.questAvailable,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();}));
-  body.querySelectorAll('[data-focus-quest]').forEach(c=>c.addEventListener('change',async()=>{if(!parentAccess||isTeacher()||isLocked(c.dataset.focusQuest))return;if(!await setFocusMode('manual')){renderSheets();return;}const k=c.dataset.focusQuest,old=store.get('focusManual',[]),nu=c.checked?uniq(old.concat([k])):old.filter(x=>x!==k);store.set('focusManual',nu);listEvents('focusManual',old,nu).forEach(p=>eventHook('list_set',p));renderHome();renderSheets();}));
+  body.querySelectorAll('[data-focus-quest]').forEach(c=>c.addEventListener('change',async()=>{if(!parentAccess||isTeacher()||isLocked(c.dataset.focusQuest))return;if(!await setFocusMode('manual')){if(c.isConnected&&!focusQuestionCancel)renderSheets();return;}const k=c.dataset.focusQuest,old=store.get('focusManual',[]),nu=c.checked?uniq(old.concat([k])):old.filter(x=>x!==k);store.set('focusManual',nu);listEvents('focusManual',old,nu).forEach(p=>eventHook('list_set',p));renderHome();renderSheets();}));
   body.querySelectorAll('[data-quest-bulk]').forEach(c=>{c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const [key,group]=c.dataset.questBulk.split(':'),s=practiceData().find(s=>s.key===key);for(const i of s.items.filter(i=>!group||i.group===group))setQuestAvailable(i.id,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();});});
   body.querySelectorAll('[data-request-resolve]').forEach(b=>b.addEventListener('click',()=>{resolveTopicRequest(b.dataset.requestResolve,b.hasAttribute('data-request-enable'));renderHome();renderSheets();}));
 }
@@ -7151,7 +7152,7 @@ function schoolEvaluationHistory(t, de, synced){
 }
 function schoolStandardEffectHTML(code,rating,de,day){
   const info=schoolStandardInfo(code),keys=(info?.quests||Object.entries(STANDARDS).filter(([,stds])=>stds.includes(code)).map(([k])=>k)).filter(k=>WORLDS[k]);
-  const current=stdRating(code),goal=openGaps().find(g=>g.s===code),active=activeGap(),closed=gapVisibleClosures(gapData())[code],weak=schoolEvaluationNeedsPractice(current?.st||rating),source=current&&day&&current.day!==day?`<span class="bq-muted">${de?'Aktuelle Evaluation':'Current evaluation'} ${fmtDay(current.day)} · ${schoolChip(SL[current.st]||'rs')}</span><br>`:'';
+  const current=stdRating(code),goal=openGaps().find(g=>g.s===code),active=activeGap(),closed=gapVisibleClosures(gapData())[code],weak=schoolEvaluationNeedsPractice(current?.st||rating),source=current&&day&&(current.day!==day||current.st!==rating)?`<span class="bq-muted">${de?'Aktuelle Evaluation':'Current evaluation'} ${fmtDay(current.day)} · ${schoolChip(SL[current.st]||'rs')}</span><br>`:'';
   return source+(keys.map(k=>{const main=info?.questRanks?.[k]===0||mainStd(k)===code;let reason;
     if(weak&&main){const label=goal?(goal.held?(de?'von Ihnen offen gehalten':'kept open by you'):focusManualMode()?(de?'pausiert':'paused'):goal.s===active?.s?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')):closed?(de?'abgeschlossen':'completed'):(de?'Standard aus der Evaluation':'standard from the evaluation');reason=`Learning goal · ${label}`;}
     else reason=weak?(de?'Zuordnung · kein zusätzliches Learning goal':'Mapping · no additional Learning goal'):(de?'Kein Learning goal für zusätzliche Übung':'No learning goal for additional practice');
