@@ -2778,5 +2778,21 @@
       ],
       "meaning": "Exception preserved in current source; not a broad present-DOM waiver or visual acceptance."
     }
-  ]
+  ],
+  "historical_review_correction": {
+    "status": "FAILED intermediate; not accepted",
+    "commit": "5e6c6036d9651831f777ca72129bdf070c0cd833",
+    "suite": {
+      "tests": 1427,
+      "pass": 1426,
+      "fail": 1
+    },
+    "incomplete_claims": [
+      "AR2-3-10/11 and AR2-5-09: catalogue role reachability",
+      "AR2-2-18: footer composition",
+      "AR2-1-09: legacy arrow properties",
+      "CT-05/R01-001: four header/menu native consumers"
+    ],
+    "current_corrections": "../styleguide-v4-runde2/corrections.md"
+  }
 }

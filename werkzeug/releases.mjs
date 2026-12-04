@@ -13,12 +13,16 @@ export const RELEASE_NOTES = {
   "stories": [],
   "bugfixes": [
     {
+      "en": "Help and the three menu destinations use real links for the selected child and identify the current page. Compact subject arrows and the inner quest action row follow their original shared components.",
+      "de": "Hilfe und die drei Menüziele sind echte Links für das ausgewählte Kind und kennzeichnen die aktuelle Seite. Kompakte Fachpfeile und die innere Aktionszeile der Quest-Details folgen ihren ursprünglichen gemeinsamen Bausteinen."
+    },
+    {
       "en": "Secondary actions, checkboxes, quest switches and the existing Practise Today tile now retain their shared styles after updates. Quest source and practice rows align their labels, ratings and progress.",
       "de": "Nebenaktionen, Häkchen, Quest-Schalter und die bestehende Kachel Practise Today behalten nach Aktualisierungen ihre gemeinsame Gestaltung. In Quest-Details stehen Herkunft, Übungsstand und Fortschritt in den vorgesehenen Zeilen."
     },
     {
-      "en": "Help groups its answers and the complete standard-to-quest catalogue. Evaluation details use keyboard-accessible native disclosures; pending evaluations follow the evaluated list. Review text has adjacent Send and Cancel actions.",
-      "de": "Die Hilfe gliedert ihre Antworten und die vollständige Zuordnung von Standards zu Quests. Evaluations-Details lassen sich mit der Tastatur aufklappen; ausstehende Evaluations folgen der bewerteten Liste. Beim Prüfen des Textes stehen Senden und Abbrechen nebeneinander."
+      "en": "Help groups its answers and the complete standard-to-quest catalogue for parents; teachers and admins with school access retain the catalogue below evaluations. Evaluation details use keyboard-accessible native disclosures; pending evaluations follow the evaluated list. Review text has adjacent Send and Cancel actions.",
+      "de": "Die Hilfe gliedert ihre Antworten und die vollständige Zuordnung von Standards zu Quests für Eltern; Lehrkräfte und Admins mit Schulfreigabe finden die Zuordnung weiter unter den Evaluations. Evaluations-Details lassen sich mit der Tastatur aufklappen; ausstehende Evaluations folgen der bewerteten Liste. Beim Prüfen des Textes stehen Senden und Abbrechen nebeneinander."
     },
     {
       "en": "The overview shows actual title progress and recent content choices. Compact Learning-goal rows retain the detailed history in the existing subject view. Family and badge rows use the shared components.",

@@ -15,7 +15,7 @@ async function menuKeyboard(p){
  const trigger=p.locator('#pMenu');await trigger.focus();await p.keyboard.press('Enter');assert.equal(await trigger.getAttribute('aria-expanded'),'true');assert.equal(await p.locator('#pPractice').evaluate(e=>e===document.activeElement),true);
  await p.keyboard.press('Escape');assert.equal(await trigger.getAttribute('aria-expanded'),'false');assert.equal(await trigger.evaluate(e=>e===document.activeElement),true);
  await trigger.click();await p.locator('#aboutBody .bq-child-brand-title').click();assert.equal(await trigger.getAttribute('aria-expanded'),'false');assert.equal(await trigger.evaluate(e=>e===document.activeElement),true);
- await trigger.click();assert.deepEqual(await p.locator('#pMenuPopup > button,#pMenuPopup > div > button').allTextContents(),['Evaluations & Aufgabensteuerung','⚙ Einstellungen','Deutsch','English','Über Big Quest','Abmelden']);await p.keyboard.press('Escape');
+ await trigger.click();assert.deepEqual(await p.locator('#pMenuPopup > a,#pMenuPopup > button,#pMenuPopup > div > button').allTextContents(),['Evaluations & Aufgabensteuerung','⚙ Einstellungen','Deutsch','English','Über Big Quest','Abmelden']);await p.keyboard.press('Escape');
  assert.equal((await step2MenuWords(p)).valid,true,'the full menu words, order and language states match exactly, including hidden text');
 }
 test('STEP2 critical real assembled header: zero/one/many children, actual menu routes, keyboard/Escape/focus and device geometry',async t=>{

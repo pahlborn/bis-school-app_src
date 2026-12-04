@@ -9,6 +9,26 @@
     "helpViewHTML": "b3efb5e208c1c3171a78da96649ce1ae9b3636b44b8b04a0551ac6ea9f4a8dc5",
     "schoolStandardCatalogHTML": "87b3985872c433426279487dfc990e586fedd2188ca2560553a8fb24673c2343",
     "bindSchoolList": "21337a22e20d20f5746d92f5b3a93cb50059e30a8f68ea09f170b7a376bd4f47",
-    "evaluationsViewHTML": "f0e6c0027befed0dec05719b15fa314febb20b527a96376aea5e59949045eaf9"
+    "evaluationsViewHTML": "f0e6c0027befed0dec05719b15fa314febb20b527a96376aea5e59949045eaf9",
+    "parentHomeHTML": "67fbe5e324765ee0ad91b4642b30871e03337f63f11b5315be8e6c222b7be314",
+    "parentSubjectHTML": "b4331bc4d2ad90d221b331a95609a58ddce25848d0f22c537c251d0b9a25f941",
+    "schoolHTML": "4cca4b91526e80297e7fe7792a8baf229c1c8413742faa2a66758e4352dcb986",
+    "parentHeaderHTML": "3b0281deac46ce2144789e433462efdb48b8275c53a04a1f2f889ddcc7fdd579",
+    "renderSheets": "f1f9e3ce18db7773a5a887b1f99a65cca954ae284f5c9d3a160d9a923ea50730"
+  },
+  "r2_before_sha256": {
+    "parentHomeHTML": "e4475d2122c6186a0a6bd83a60153ab4886e85babb73fbd130ca8d93d30afc23",
+    "parentSubjectHTML": "4abeb799147b29050bffa22db395bbc4f70dc315bfacd5ac118b439439da88db",
+    "schoolHTML": "bee8451626cecced08a8e3a922658016b499106af1560be290d17b8df65d66bb",
+    "parentHeaderHTML": "e0b46a8cf9bf6a56fc9b8588bc543f706ed8d6279e82fa681b0d7430a0b7fa74",
+    "renderSheets": "a16ad08218f1ff6bb062faac5d43830b1f709f3562f9741705e0c9fb89a0c4c4"
+  },
+  "r2_authority": {
+    "baseline": "5e6c603",
+    "parentHomeHTML": "R2-03 compact arrow legacy class only; AR2-1-09/source styleguide.js73",
+    "parentSubjectHTML": "R2-02 exact footer/inner actions nesting; lieferung2-23.js113-117",
+    "schoolHTML": "R2-01 restore prior authorized readonly role consumer only; no role-policy change",
+    "parentHeaderHTML": "R2-04 exactly four canonical anchors; source styleguide.js25-31; CT05/R01-001",
+    "renderSheets": "R2-04 same four consumers: modifier guard and preventDefault before existing one-route handler"
   }
 }

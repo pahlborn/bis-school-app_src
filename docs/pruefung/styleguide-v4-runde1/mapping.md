@@ -1,5 +1,7 @@
 # V4 · Runde1 · Zuordnung der Umsetzung
 
+**Historischer R1-Zwischenstand, nicht abgenommen.** Der Gesamtlauf von `5e6c603` endete mit 1427 Prüfungen / 1426 bestanden / einer Update-Zeitüberschreitung. Die tatsächlichen Team- und unabhängigen Prüfungen fanden außerdem den verlorenen Katalogzugriff für lesende Rollen, falsche Footer-Verschachtelung, alte Fachpfeil-Eigenschaften sowie vier falsche native Kopf-/Menüverbraucher. Frühere `implemented`-Angaben sind in genau diesen Punkten unvollständig; die [R2-Korrekturen](../styleguide-v4-runde2/corrections.md) grenzen die Umsetzung und verbleibende Holds ab. Die ursprünglichen Zeilen und Rohbelege bleiben erhalten.
+
 Maßgeblich sind ausschließlich die aktuellen V4-Zielfelder. Dies ist die begrenzte Abrechnung des Autors, keine unabhängige Abnahme. Die vollständigen Primärbelege stehen in [mapping.json](mapping.json).
 
 | ID | Stand | Aktueller Verbraucher | Umsetzung / verbleibende Sperre |
