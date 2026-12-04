@@ -30,7 +30,11 @@ test('Quelltext: nichts liest, schreibt oder wandelt die alte Fokus-Form; parent
   assert.ok(a > 0 && e > a, 'dropOldKeys found');
   assert.match(quelltext.slice(a, e), /const old=\['focus','focusOn','focusOff'\]/);
   const rest = quelltext.slice(0, a) + quelltext.slice(e);
-  for (const k of ['focusOn', 'focusOff', "'focus'"]) assert.ok(!rest.includes(k), k + ' only in dropOldKeys');
+  const oldIdentifier=(text,k)=>new RegExp('(^|[^\\w$])'+k+'(?![\\w$])').test(text);
+  for(const k of ['focusOn','focusOff'])assert.ok(!oldIdentifier(rest,k),k+' only in dropOldKeys');
+  assert.ok(!rest.includes("'focus'"),"'focus' only in dropOldKeys");
+  assert.equal(oldIdentifier('selection.focusOffset; const focusOffset=selection.focusOffset;','focusOff'),false,'standard Selection offsets are distinct complete identifiers');
+  for(const text of ["store.get('focusOff', [])",'store.set("focusOff", [])','const value=focusOff;'])assert.throws(()=>assert.ok(!oldIdentifier(text,'focusOff')),'an actual old key/read/name remains rejected');
   // backup: old keys are neither saved nor restored
   const B = new Function('return ' + quelltext.match(/const BACKUP_KEYS=(\{[^;]*\});/)[1])();
   for (const k of ALT) assert.ok(!B.exact.includes(k), 'backup: ' + k);
