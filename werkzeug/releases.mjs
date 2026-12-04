@@ -13,6 +13,10 @@ export const RELEASE_NOTES = {
   "stories": [],
   "bugfixes": [
     {
+      "en": "Completed background checks no longer unnecessarily replace open confirmations. If refreshing a view cancels a confirmation, focus returns to its current trigger.",
+      "de": "Abgeschlossene Hintergrundprüfungen ersetzen geöffnete Rückfragen nicht mehr unnötig. Wird eine Rückfrage beim Aktualisieren der Ansicht geschlossen, kehrt der Fokus zu ihrem aktuellen Auslöser zurück."
+    },
+    {
       "en": "Help and the three menu destinations use real links for the selected child and identify the current page. Compact subject arrows and the inner quest action row follow their original shared components.",
       "de": "Hilfe und die drei Menüziele sind echte Links für das ausgewählte Kind und kennzeichnen die aktuelle Seite. Kompakte Fachpfeile und die innere Aktionszeile der Quest-Details folgen ihren ursprünglichen gemeinsamen Bausteinen."
     },

@@ -7,6 +7,7 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
 ## Gestaltung 0.165.2-beta (04.12.2026)
 
+- Vor dem Öffnen externer Quellen bleibt die Rückfrage erhalten, wenn ein abgeschlossener Hintergrundabgleich keine neue Ansicht erfordert. Schließt eine tatsächliche Aktualisierung die Rückfrage, öffnet sie nichts und führt zum aktuellen Auslöser zurück. Auch Abbrechen und Escape öffnen nichts. Für ein späteres Öffnen ist eine frische Bestätigung nötig; ein Wechsel von Kind, Konto oder Seite übernimmt keinen alten Fokus oder eine alte Zustimmung.
 - Hilfe und die drei Menüziele sind Links zum jeweils ausgewählten Kind. Das aktuelle Ziel ist als aktuelle Seite gekennzeichnet. Menü, Kindauswahl, Sprachwahl und Abmelden bleiben Knöpfe. Zurück und Browser-Zurück behalten ihre bisherigen Ziele.
 
 - Die Übersicht zeigt Titelfortschritt aus den vorhandenen Daten und die letzten tatsächlich gespeicherten Inhaltsdaumen. Die bisherigen zusätzlichen Fach- und Schulangaben bleiben im vorhandenen Abschnitt „Details zum Übungsstand“ erreichbar.
