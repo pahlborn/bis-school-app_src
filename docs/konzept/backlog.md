@@ -310,3 +310,12 @@ Für V2:
 ## Styleguide-Nachbesserung 0.165.1-beta · Peter 04.12.2026
 
 Die Umsetzung der 28 UI-Befunde sowie der Klär-/Prüfpunkte K01–K03 ist beauftragt. Korrekturzweig: `fix/styleguide-ui-01651-20261204`. Freigegebene Vorlage bleibt `4e4996d`, „Auswahl Peter (02.12.)“. Nach Umsetzung folgt ein erneuter Abgleich aller 16 Vorlagenseiten und der übrigen Appoberflächen gegen die gemeinsamen Bausteine, mit passenden Zuständen und unteren Seitenbereichen. Funktionale Prüfungen, Bildvergleich, Merge und Testveröffentlichung werden getrennt belegt. Keine neue Lern-/Belohnungsregel, keine Vorwegnahme von Paket 4/5/A17. Peters Freigabe umfasst Codex-Vertretung sowie Merge/Testveröffentlichung nach den Prüfungen; Produktivsystem unberührt.
+
+
+### Abschluss Styleguide-Nachbesserung · 04.12.2026
+
+Die oben beauftragten UI-001–028 und K01–K03 sind umgesetzt und technisch unabhängig geprüft (PR #385). **0.165.1-beta** ist auf https://big-quest-test.github.io/ veröffentlicht: Quelle `fa488ab`, Auslieferung `63adc66`, Live-Vergleich gleich. Der erneute Gesamtabgleich umfasst 75 Fälle in vier Konfigurationen, mit ausdrücklich qualifiziertem Erhalt unveränderter früherer Prüfergebnisse; kein behaupteter kompletter Wiederholungslauf auf dem letzten Commit. Die tatsächliche Claude-Prüfung ist abgeschlossen. [Abnahme, Quellen und offene Grenzen](../pruefung/styleguide-ui-korrektur-01651/abnahme.md). Peters Test sowie die Probe mit einer echten älteren Sicherung bleiben offen.
+
+### PDF-Lesbarkeit · bestehender Befund aus dem Abgleich, kein neuer Umsetzungsauftrag
+
+Beim geprüften 155-Aufgabentyp sind Achsen/Zahlen im aus dunklem Modus erzeugten PDF zu blass. Für genau diesen Fall ist die vollständige PDF-Datei gegenüber dem tatsächlichen bisherigen Quellstand `0aa8c05` bytegleich; der Befund wurde durch die UI-Nachbesserung nicht neu eingeführt. Älterer Ursprung, andere Schrift-/Tabellenbesonderheiten und physischer Ausdruck sind nicht geklärt. Gesonderte Prüfung der PDF-Lesbarkeit vormerken; keine neue Papiergestaltung oder Behebung in PR #385 behaupten.
