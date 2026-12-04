@@ -1,37 +1,37 @@
 # UI-Nachbesserung · Umsetzungszuordnung 0.165.1-beta
 
-Vorlage: `4e4996d`, Auswahl Peter (02.12.); Ausgangs-App `0aa8c05`, Integrationsbasis `1cd366d`. Diese Liste beschreibt den Implementierungsstand, keine unabhängige Abnahme. Prüf-/Bildbelege zum fixierten Kandidaten werden separat ergänzt.
+Vorlage: `4e4996d`, Auswahl Peter (02.12.); Ausgangs-App `0aa8c05`, Integrationsbasis `1cd366d`. Implementierung und unabhängige technische Abnahme sind abgeschlossen; 0.165.1-beta wurde am 04.12.2026 auf dem Testsystem veröffentlicht. [Abnahme mit Quellen, Bildvergleich und Grenzen](abnahme.md); Peters manueller Test bleibt separat.
 
 | ID | Korrektur | Implementierung | Zugeordnete Eigenprüfung |
 |---|---|---|---|
-| UI-001 | Innenbereich und drei Gruppen | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-002 | Themenzeilen mit Herkunft und Aktionen | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-003 | Aktive, nachfolgende und abgeschlossene Ziele | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-004 | Rückfrage beim Moduswechsel | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-005 | Questleisten und Legende | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-006 | Kompakte Evaluations-Zusammenfassung | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-007 | Kontexthilfe und Gründe-Legende | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-008 | Hinweise bei Freigabezeilen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-009 | Übungsblatt-Zusammenfassungen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-010 | Zusammengehöriger Import-Einstieg | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-011 | Kartenkopf mit Titel, Metadaten und Stufen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-012 | Wirkung in Big Quest verständlich zeigen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-013 | Gegliederte Details und Zuordnungen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-014 | Kompakte Geburtstag-/Emoji-Felder | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-015 | Berechtigungen, Zusammenfassung und Protokoll | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-016 | Ersetzte Namen im Prüftext sichtbar machen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-017 | Zuordnungsvorschau räumlich verbinden | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-018 | Questliste und Symbol-/Statusplätze | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-019 | Play-Zeichen der Übungskachel | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-020 | Handzeiger bei unbeweglichen Chips | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-021 | Erledigt/Zukünftig/Aktuell korrekt unterscheiden | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-022 | Schulausgangspunkt als Outline kennzeichnen | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-023 | Sechs-Antworten-Anlaufleiste | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-024 | Statistik als Kennzahlkarten | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-025 | Explain-it-Innenbereich | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
-| UI-026 | Themenkacheln mit Untertiteln | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-027 | Doppelte Extras-Überschrift | umgesetzt; unabhängige Abnahme ausstehend | tests/styleguide-ui-korrektur.test.mjs |
-| UI-028 | Ersten Schritt an vorhandenen Geräteweg anpassen | umgesetzt; unabhängige Abnahme ausstehend | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-001 | Innenbereich und drei Gruppen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-002 | Themenzeilen mit Herkunft und Aktionen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-003 | Aktive, nachfolgende und abgeschlossene Ziele | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-004 | Rückfrage beim Moduswechsel | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-005 | Questleisten und Legende | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-006 | Kompakte Evaluations-Zusammenfassung | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-007 | Kontexthilfe und Gründe-Legende | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-008 | Hinweise bei Freigabezeilen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-009 | Übungsblatt-Zusammenfassungen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-010 | Zusammengehöriger Import-Einstieg | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-011 | Kartenkopf mit Titel, Metadaten und Stufen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-012 | Wirkung in Big Quest verständlich zeigen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-013 | Gegliederte Details und Zuordnungen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-014 | Kompakte Geburtstag-/Emoji-Felder | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-015 | Berechtigungen, Zusammenfassung und Protokoll | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-016 | Ersetzte Namen im Prüftext sichtbar machen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-017 | Zuordnungsvorschau räumlich verbinden | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-018 | Questliste und Symbol-/Statusplätze | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-019 | Play-Zeichen der Übungskachel | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-020 | Handzeiger bei unbeweglichen Chips | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-021 | Erledigt/Zukünftig/Aktuell korrekt unterscheiden | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-022 | Schulausgangspunkt als Outline kennzeichnen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-023 | Sechs-Antworten-Anlaufleiste | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-024 | Statistik als Kennzahlkarten | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-025 | Explain-it-Innenbereich | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
+| UI-026 | Themenkacheln mit Untertiteln | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-027 | Doppelte Extras-Überschrift | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | tests/styleguide-ui-korrektur.test.mjs |
+| UI-028 | Ersten Schritt an vorhandenen Geräteweg anpassen | umgesetzt; technisch unabhängig geprüft, siehe [Abnahme](abnahme.md) | bestehende betroffene Tests und unabhängiger Vorlagenabgleich |
 
 K01: äußere Kategorien aufklappbar und zunächst offen, bisherige innere Kapitel weiterhin zunächst geschlossen; dies erhält den bisherigen Einstieg. K02: vorhandene Pisolala-Werte1/2/3 als kanonische Radioauswahl, unveränderte Speicherung/Höchstgrenze. K03: gefüllte Übersicht mit echten lokalen `content_vote`-Ereignissen geprüft; Zeilenformat angeglichen, keine neue Inhaltsbewertung.
 
