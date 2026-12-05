@@ -149,6 +149,29 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
     get nextSibling() { const l = this.parentNode?.childNodes || []; return l[l.indexOf(this) + 1] || null; }
     get nextElementSibling() { const l = this.parentNode?.children || []; return l[l.indexOf(this) + 1] || null; }
     get previousElementSibling() { const l = this.parentNode?.children || []; return l[l.indexOf(this) - 1] || null; }
+    /* Live attribute view used by native DOM consumers (NamedNodeMap contract). */
+    get attributes() {
+      if (!this._attributeMap) {
+        const el = this, nodes = new Map();
+        const attr = name => {
+          if (!el.hasAttribute(name)) { nodes.delete(name); return null; }
+          if (!nodes.has(name)) nodes.set(name, { name, get value() { return el.getAttribute(name); }, set value(v) { el.setAttribute(name, v); }, get ownerElement() { return el.hasAttribute(name) ? el : null; } });
+          return nodes.get(name);
+        };
+        const map = {
+          get length() { return Object.keys(el._alleAttr()).length; },
+          item(index) { const name = Object.keys(el._alleAttr())[index]; return name === undefined ? null : attr(name); },
+          getNamedItem(name) { return attr(String(name).toLowerCase()); },
+          *[Symbol.iterator]() { for (const name of Object.keys(el._alleAttr())) yield attr(name); }
+        };
+        this._attributeMap = new Proxy(map, { get(target, name, receiver) {
+          if (typeof name === 'string' && /^\d+$/.test(name)) return target.item(Number(name)) || undefined;
+          if (typeof name === 'string' && !(name in target)) return target.getNamedItem(name) || undefined;
+          return Reflect.get(target, name, receiver);
+        } });
+      }
+      return this._attributeMap;
+    }
     /* Attribute */
     _alleAttr() {
       const a = { ...this._attr };
@@ -206,6 +229,7 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
     contains(o) { for (let e = o; e; e = e.parentNode) if (e === this) return true; return false; }
     *_alle() { for (const c of this.childNodes) if (c.nodeType === 1) { yield c; yield* c._alle(); } }
     querySelectorAll(sel) {
+      const direct=/^:scope\s*>\s*(.+)$/.exec(sel);if(direct)return this.children.filter(e=>e.matches(direct[1]));
       const teile = sel.split(',').map((s) => s.trim().split(/\s+/));
       return [...this._alle()].filter((e) => teile.some((t) => passt(e, t)));
     }

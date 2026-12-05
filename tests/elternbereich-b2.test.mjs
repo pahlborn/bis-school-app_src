@@ -38,7 +38,7 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   const t = await page.locator('.phelp-view').innerText();
   assert.ok(t.includes('Erste Schritte') && t.includes('Kind anlegen'), 'parents guide');
   assert.equal(await page.locator('.psubject, details.psec').count(), 0, 'nothing else in the help view');
-  assert.equal(await page.getAttribute('#pHelp', 'aria-pressed'), 'true');
+  assert.equal(await page.getAttribute('#pHelp', 'aria-current'), 'page');
   await page.locator('#pMenu').click();assert.ok(await page.locator('.phdr #parentClose').isVisible(), 'log out in actual menu');await page.locator('#pMenu').press('Escape');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.waitForFunction(() => document.querySelector('.phelp-view')?.innerText.includes('First steps'));

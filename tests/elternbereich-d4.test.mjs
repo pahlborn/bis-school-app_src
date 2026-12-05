@@ -31,8 +31,15 @@ const versuche = (skill, n, tage) => Array.from({ length: n }, (_, i) => ({ day:
 const uebung = (skill, n, tage) => { const a = versuche(skill, n, tage); return { attempts: a, ev: { [skill]: a.map((x) => [x.day, x.level, 1]) } }; };
 const setze = (page, d) => page.evaluate(([id, daten]) => { for (const [k, v] of Object.entries(daten)) { if (v === null) localStorage.removeItem('bq2_' + id + '__' + k); else localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(v)); } }, [ID('mia'), d]);
 const lies = (page) => page.evaluate((id) => JSON.parse(localStorage.getItem('bq2_' + id + '__gaps') || 'null'), ID('mia'));
-const liste = async page => {await detailsOeffnen(page,'.pfmode .bq-inline-disclosure');return (await page.locator('.pfmode').innerText()).replace(/\s+/g,' ');};
-const goalText=async(page,s)=>page.locator('.bq-focus-row').filter({has:page.locator('[data-gapstd="'+s+'"]')}).innerText();
+// V4 compact fields and their preserved, actually reachable source history are checked together.
+async function retainedHistory(page,standard){
+ await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();
+ const destination=standard?page.locator('#pSchool .pgap').filter({has:page.locator('[data-journey="'+standard+'"]')}):page.locator('#pSchool');
+ assert.ok(await destination.isVisible(),'existing subject history stays visibly reachable');const text=await destination.innerText();
+ await focusOeffnen(page);return text;
+}
+const liste=async page=>{await detailsOeffnen(page,'.pfmode .bq-inline-disclosure');const compact=await page.locator('.pfmode').innerText();return(compact+' '+await retainedHistory(page)).replace(/\s+/g,' ');};
+const goalText=async(page,s)=>{const compact=await page.locator('.bq-focus-row').filter({has:page.locator('[data-gapstd="'+s+'"]')}).innerText();return compact+'\n'+await retainedHistory(page,s);};
 async function mathe(page) {
   await elternSeite(page,'home');
   await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');   // render again
@@ -53,7 +60,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   const development=page.locator('.bq-focus-row').filter({hasText:'Forces'});assert.match(await development.innerText(),/Areas of Development/,'configured teacher focusNext retains actual development provenance');
   assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/noch 1 Aufgabe auf Klassenniveau richtig/,'the same active standard needs one more relevant answer (five of six)');
   assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/kommt danach dran/);
-  assert.equal(await page.locator('.pfmode .pgapbar').count(), 1, 'one bar: the active gap');
+  assert.equal(await page.locator('.pfmode .pgapbar').count(),0,'compact rows do not duplicate the detailed bar');await mathe(page);assert.equal(await page.locator('#pSchool .pgapbar').count(),1,'one retained bar: the active gap');await focusOeffnen(page);
   for (const w of ['fällig', 'Rückstand', 'verpasst', 'Tage bis', 'noch 3 Tage']) assert.ok(!t.includes(w), 'no time words: ' + w);
   // "work on it now": Data Detective becomes active
   await page.locator('[data-gapact="go"][data-gapstd="M-N2"]').click();

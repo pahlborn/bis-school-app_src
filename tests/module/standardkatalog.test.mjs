@@ -81,7 +81,7 @@ test('EV3: beide Sprachsichten, Fachzuordnung und Leseliste verwenden den Katalo
     assert.equal([...html.matchAll(/data-standard-code=/g)].length, Object.keys(SCHOOL_STANDARD_CATALOG).length);
     assert.match(html, /data-standard-subject="reading"/);
     assert.match(html, lang === 'de' ? /wird angezeigt, keine Übung in Big Quest/ : /shown here, no exercise in Big Quest/);
-    assert.ok(get('schoolHTML')().includes('id="pStandardCatalog"'), 'Liste auch ohne Schulbewertungen sichtbar');
+    assert.ok(get('parentHelpBody')().includes('id="pStandardCatalog"'),'vollständige Liste im bestehenden Import-FAQ auch ohne Schulbewertungen');assert.ok(get('schoolHTML')().includes('#eltern/hilfe/zuordnung'),'Evaluations-Verweis führt zum vollständigen Hilfe-Katalog');
   }
   assert.equal(get('stdSubject')('M-ALT'), 'maths', 'unbekannte Altdaten behalten ihren Fallback');
 });

@@ -28,9 +28,9 @@ const appQuelle = await appLesen();
 
 test('version comes from package.json plus git metadata', () => {
   const v = versionErmitteln(WURZEL, new Date('2026-10-30T13:05:00Z'));
-  assert.deepEqual({ major: v.major, minor: v.minor, patch: v.patch, kanal: v.kanal }, { major: 0, minor: 165, patch: 1, kanal: 'beta' });
+  assert.deepEqual({ major: v.major, minor: v.minor, patch: v.patch, kanal: v.kanal }, { major: 0, minor: 165, patch: 2, kanal: 'beta' });
   assert.equal(v.n, Number(git(WURZEL, 'rev-list', '--count', '--first-parent', 'HEAD')));
-  assert.equal(versionRoh(v), '0.165.1-beta');
+  assert.equal(versionRoh(v), '0.165.2-beta');
   assert.equal(v.hash, git(WURZEL, 'rev-parse', 'HEAD').slice(0, 7));
   assert.match(v.hash, /^[0-9a-f]{7}$/);
   assert.equal(v.date, '30.10.2026 14:05');
@@ -159,7 +159,7 @@ test('published shell: "check for new version" says current, then reports a newe
   await ctx.close();
 });
 
-async function huelleOeffnen(pfad, version) {
+async function huelleOeffnen(pfad, version, { configurePage } = {}) {
   const ziel = await tmp();
   const r = await distBauen(TEST_PW, { ziel, version, konten: null });
   inhalt[pfad] = await fs.readFile(path.join(ziel, 'index.html'), 'utf8');
@@ -167,6 +167,7 @@ async function huelleOeffnen(pfad, version) {
   await ctx.route('**/*', (rt) => (rt.request().url().startsWith(server.url) ? rt.continue() : rt.abort()));
   await ctx.addInitScript((k) => localStorage.setItem('bq_schluessel', k), Buffer.from(r.schluesselRoh).toString('base64'));
   const page = await ctx.newPage(); const fehler = []; page.on('pageerror', (e) => fehler.push(e.message));
+  if(configurePage)await configurePage(page);
   await page.goto(server.url + pfad); await page.waitForSelector('#home h1');
   return { ctx, page, fehler };
 }
@@ -188,9 +189,18 @@ test('automatic update: a newer published version is loaded by itself (no manual
 });
 
 test('automatic update waits while the child is in a round and updates back on the start page', async () => {
-  const { ctx, page } = await huelleOeffnen('/auto2/', V);
+  // The actual automatic startup request must see the newly published fixture.
+  // Register before navigation: under parallel crypto load the build may finish
+  // after the 3s check, whose unchanged product throttle then lasts 5 minutes.
+  let published,requested;
+  const publication=new Promise(resolve=>published=resolve),checkRequest=new Promise(resolve=>requested=resolve);
+  const { ctx, page } = await huelleOeffnen('/auto2/', V,{configurePage:page=>page.route(url=>url.pathname==='/auto2/'&&url.searchParams.has('t'),async route=>{
+    const request=route.request();if(request.isNavigationRequest())return route.continue();
+    requested(request);await publication;await route.continue();
+  })});
   await page.locator('#todayBtn').click();
-  await neuBauen('/auto2/', V15);
+  try{await neuBauen('/auto2/', V15);}finally{published();}
+  let deadline;try{await Promise.race([(async()=>{const request=await checkRequest,response=await request.response();assert.ok(response?.ok(),'actual automatic update response arrives');assert.equal(await response.text(),inhalt['/auto2/'],'startup check receives the real newly published fixture');})(),new Promise((_,reject)=>{deadline=setTimeout(()=>reject(new Error('automatic startup-check fixture response missing')),10000);})]);}finally{clearTimeout(deadline);}
   await page.waitForTimeout(4500);
   assert.ok(await page.isVisible('#play'), 'no reload in the middle of a round');
   assert.ok(!page.url().includes('?v='));
