@@ -2463,7 +2463,7 @@ function gapProgressHTML(g){
 function gapJourneyHTML(s,r,c){
   const T=GAP_TEXT[PL()],d=gapData(),trace=d.journey?.[s],same=trace?.schoolDay===r.day;
   const v=gapJourneyBest(same?trace:c?trace:null),schoolClosed=['M','E'].includes(r.st),closed=schoolClosed||!!(c&&c.schoolDay>=r.day);
-  const source=c?.by==='parents'?T.parentClosed:schoolClosed?T.schoolClosed:gapIsHeld(v)?'':T.oldClosed;
+  const source=c?.by==='parents'?T.parentClosed:schoolClosed?T.schoolClosed(PSTAND[PL()][SL[r.st]]||r.st):gapIsHeld(v)?'':T.oldClosed;
   const count=a=>T.right(a.filter(x=>x.ok).length,a.length);
   const selected=v?.k||gapQuests(s)[0],currentSecure=selected&&['M','E'].includes(standOf(selected));
   const recent=(store.get('attempts',[])||[]).filter(a=>a.skill===selected&&a.day>=r.day&&a.attempt===1&&!a.hintShown&&!a.exampleShown&&!a.solutionShown).slice(-6);
@@ -2519,7 +2519,7 @@ function gapsSubjectHTML(key,readonly=false){
   for(const [s,c] of Object.entries(gapVisibleClosures(d))){
     const r=stdRating(s); if(!r || stdSubject(s)!==key || c.schoolDay<r.day || !GAP_WEAK.includes(r.st)) continue;
     rows.push(`<li class="pgap done"><b>${de?'Learning goal geschlossen':'Learning goal closed'} ✓</b> ${name(s)} <span class="small">(${fmtDay(c.at)} · ${c.by==='parents'?(de?'von Ihnen geschlossen':'closed by you'):(de?'laut den Antworten in Big Quest':'according to the answers in Big Quest')})</span>`
-      +btn('hold',s,de?'Wieder extra üben':'Practice it again')+gapJourneyHTML(s,r,c)+`</li>`);
+      +btn('hold',s,de?'Wieder extra üben':'Resume extra practice')+gapJourneyHTML(s,r,c)+`</li>`);
   }
   for(const s of Object.keys(d.journey||{})){const r=stdRating(s);if(r&&stdSubject(s)===key&&['M','E'].includes(r.st))rows.push(`<li class="pgap done"><b>${de?'Learning goal geschlossen':'Learning goal closed'} ✓</b> ${name(s)}${gapJourneyHTML(s,r,d.closed[s])}</li>`);}
   if(!rows.length) return '';
@@ -5190,8 +5190,8 @@ function practiceGoalHTML(g,paused=false){
   const label=paused?(de?'pausiert':'paused'):active?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line');
   return practiceRow(title,practiceSubjects(keys),practiceBadge('Learning goal · '+label,active&&!paused?'learning':'neutral')+practiceEvaluation(g.day,g.st),practiceGoalActions(g,paused));
 }
-// Weak-goal history is retained in the existing subject view. M/E keeps its
-// prior full explanation until the parent/school closure-epoch wording is resolved.
+// Weak-goal history stays in the existing subject view. Retained M/E keeps its
+// full explanation; H04 changes text only, not closure precedence or saved history.
 function practiceClosedGoalsHTML(){
   const de=PL()==='de',d=gapData(),rows=[];
   const row=(s,r,c)=>{const keys=practiceGoalKeys({s}),title=keys.length?keys.map(k=>esc(WORLDS[k].name)).join(' · '):esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s),reason=c?(c.by==='parents'?(de?'von Ihnen geschlossen':'closed by you'):(de?'laut den Antworten in Big Quest':'according to the answers in Big Quest')):(de?'laut Evaluation abgeschlossen':'completed according to the evaluation');
@@ -7305,7 +7305,7 @@ function schoolSourceHTML(d,de){
 }
 function schoolEvaluationEffects(d,de,{actions=false}={}){
   const ratings=d.assessment?schoolEvaluationStandards(d.assessment.criteria,{standardOverrides:d.standardOverrides||{}}):{[d.standard]:d.rating},keys=uniq(Object.keys(ratings).filter(s=>schoolEvaluationNeedsPractice(ratings[s])).flatMap(s=>schoolStandardInfo(s)?.quests||[]));
-  return `<section data-eval-effects><h4 class="bq-mini-title">${de?'Wirkt in Big Quest':'Effect in Big Quest'}</h4>${keys.map(k=>`<p>${esc(WORLDS[k]?.name||k)} · ${isLocked(k)?(de?'gesperrt · erst nach der Freigabe berücksichtigt':'locked · included only once turned on'):Object.keys(ratings).some(s=>schoolEvaluationNeedsPractice(ratings[s])&&schoolStandardInfo(s)?.questRanks[k]===0)?'Learning goal':(de?'Zuordnung · kein zusätzliches Learning goal':'Mapping · no additional Learning goal')}${isLocked(k)&&actions?` <button type="button" class="bq-button btn small" data-eval-unlock="${k}">${de?'Freigeben':'Turn on'}</button>`:''}</p>`).join('')||`<p>${de?'Kein zusätzlicher Übungsfokus.':'No additional practice focus.'}</p>`}${focusManualMode()?`<p>${de?'Der Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.':'Focus is set to Manual. This evaluation does not change it.'}${actions?` <button type="button" class="bq-button btn small" data-eval-action="automatic">${de?'Zu Automatisch wechseln':'Switch to Automatic'}</button>`:''}</p>`:''}</section>`;
+  return `<section data-eval-effects><h4 class="bq-mini-title">${de?'Wirkt in Big Quest':'Effect in Big Quest'}</h4>${keys.map(k=>`<p>${esc(WORLDS[k]?.name||k)} · ${isLocked(k)?(de?'gesperrt · erst nach der Freigabe berücksichtigt':'locked · included only once turned on'):Object.keys(ratings).some(s=>schoolEvaluationNeedsPractice(ratings[s])&&schoolStandardInfo(s)?.questRanks[k]===0)?'Learning goal':(de?'Zuordnung · kein zusätzliches Learning goal':'Mapping · no additional Learning goal')}${isLocked(k)&&actions?` <button type="button" class="bq-button btn small" data-eval-unlock="${k}">${de?'Freigeben':'Turn on'}</button>`:''}</p>`).join('')||`<p>${de?'Kein zusätzlicher Übungsfokus.':'No additional practice focus.'}</p>`}${focusManualMode()?`<p>${de?'Der Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.':'Focus is set to Manual. This evaluation does not change it.'}${actions?` <button type="button" class="bq-button bq-button--primary" data-eval-action="automatic">${de?'Zu Automatisch wechseln':'Switch to Automatic'}</button>`:''}</p>`:''}</section>`;
 }
 function schoolDocumentHTML(d,target){
   const de=PL()==='de', lang=de?'de':'en', doc=d.assessment, area=schoolArea(doc.area,schoolTexts(de));

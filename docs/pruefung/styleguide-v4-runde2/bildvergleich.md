@@ -1,5 +1,7 @@
 # Bildvergleich · Styleguide V4, Runde 2
 
+**Historischer Bildstand `43c14bc` / Dokumentationsstand `f61022e`.** Die später bestätigte [H01–H04-Ergänzung](h0104.md) hat eigene aktuelle Nachweise. Frühere Hold-Beschriftungen und diese Originalbilder bleiben an ihren damaligen Stand gebunden.
+
 **72 zugeordnete Konfigurationen · 144 Hauptpanels. Kein pauschales visuelles PASS.**
 
 Aktuelle App-Aufnahmen: `43c14bc` (Produktcode byteidentisch zu `5e557b7`), Chromium 141.0.7390.37, synthetische lokale Daten, 390×900 mit Touch/coarse/kein Hover und 1280×900 mit Maus/Hover, jeweils hell/dunkel. Elternsprache Deutsch, HTML-/Kindersprache Englisch. Die 390-Medien sind vor **und** nach jeder Aufnahme protokolliert; dies ist Browseremulation, kein physisches Telefon-/Safari-/iPad-Ergebnis.

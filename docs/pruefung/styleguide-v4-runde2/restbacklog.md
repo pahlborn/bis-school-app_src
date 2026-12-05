@@ -15,14 +15,14 @@ Arbeitsfassung am 04.12.2026. Geprüfte Quelle wird je Bericht genau gebunden; d
 
 Die erste Runde enthält weitere Gestaltungskorrekturen nach der V4-Zuordnung. Ihre 64 überlappenden Zielzeilen sind kein Versprechen, dass alle App-Zustände identisch oder vollständig abgenommen seien. Teilumsetzungen und Sperren bleiben einzeln dokumentiert.
 
-## Keine eigenmächtige Umsetzung
+## Bestätigte Entscheidungen und weiterhin offene Grenzen
 
 | ID / Bereich | Was konkret offen bleibt | Nächster benötigter Schritt |
 | --- | --- | --- |
-| H01 · Fachansicht/Quest-Karten | Die Vorlage zeigt eine sichtbare Artikelkarte mit inneren Klappbereichen; Peters frühere Entscheidung verlangt die ganze Karte auf-/zuklappbar und zunächst geschlossen. | Bereits gestellte konkrete Peter-Frage beantworten. Bis dahin äußere Struktur und Startzustände erhalten. |
-| H02 · manuelle Quest-Auswahl | Bisherige ausdrücklich beauftragte Fach→Gruppe→Quest-Hierarchie mit Zählungen steht der flacheren Demo gegenüber. | Genaue Vorrangentscheidung; keine selbst erfundene Vereinfachung. Checkbox-/Schaltergestaltung kann davon getrennt korrekt sein. |
-| H03 · automatische Rückkehr | Seite 4 und Seite 14 verwenden verschiedene primäre/sekundäre Varianten für dieselbe Rückkehraktion. | Quelleneigentümer/Peter legt den tatsächlich geltenden Verbraucher fest. |
-| H04 · M/E und frühere Eltern-Abschlüsse | Schulabschluss und vorheriger Elternabschluss haben unterschiedliche Herkunfts-/Zeittexte. Kein einzigartiger verlorener Datenwert nachgewiesen; Bedeutungs-/Epochenfrage offen. | Fachliche Festlegung vor Textnormalisierung oder weiterer Verdichtung. Bestehende vollständige M/E-Historie bleibt erreichbar. |
+| H01 · Fachansicht/Quest-Karten | **Entschieden Peter 05.12., H01:** Ganze Karte zunächst geschlossen; innere offene Gestaltung nach Vorlage. | Bestehendes Anfangs- und Rückkehr-Leseverhalten erhalten und gezielt geprüft; kein neues Zurücksetzen. |
+| H02 · manuelle Quest-Auswahl | **Entschieden Peter 05.12., H02:** Fach › Gruppe › Quest mit tatsächlichen Fokuszählungen bleibt. | Bestehende Werte/Hierarchie und kanonische Checks/Schalter erhalten; gezielte Gegenprüfung. |
+| H03 · automatische Rückkehr | **Entschieden Peter 05.12., H03:** Gefüllter Hauptknopf in allen drei benannten Kontexten. | Bestätigtes Importergebnis angeglichen; manuelle Aufgabensteuerung mit/ohne Evaluation erhalten. Segmentierte Moduswahl unverändert. |
+| H04 · M/E und frühere Eltern-Abschlüsse | **Entschieden Peter 05.12., H04:** Wörtliche EN-/DE-Abschlusstexte, tatsächliche M- oder E-Stufe, überall „Resume extra practice“. | Benannte Texte umgesetzt; Herkunftsvorrang, Datum, Historie und Wiederöffnungslogik erhalten. Eine zusätzliche Konzeptformulierung ist gesondert zur wörtlichen Klärung gemeldet; H05 bleibt offen. |
 | H05 · vorhandene Zusatzinformationen | Übersichtdetails, Schul-/Standardhistorie, Zusammenfassung, einzelne Blattergebnisse und Sortierung enthalten heute echte Informationen/Funktionen ohne vollständig freigegebenes Gegenstück. | Exakten Zielort oder ausdrückliche Entfernung entscheiden; bis dahin erhalten. Keine zusätzlichen Kapitel als Ersatz erfinden. |
 | H06 · Kalender | Geöffnetes Kalenderformular und native Datums-/Dateiübergabe sind nicht vollständig als Szene vorgegeben (AR2-6-04/CT-18). | Exakte fehlende Szene bzw. Native-Widget-Grenze festlegen; bestehendes Sichern erhalten. |
 | H07 · Geräte | Entfernen/Absichern und weitere Geräteverwaltung sind nicht vollständig vorgegeben (AR2-6-08). | Genaue Quellenszene ergänzen; keine neue Sicherheits-/Geräteregel. |
@@ -46,3 +46,6 @@ Die erste Runde enthält weitere Gestaltungskorrekturen nach der V4-Zuordnung. I
 
 
 Die [43 einzeln abgegrenzten Controlfamilien](controlfamilien.md) trennen die tatsächlich untersuchten Verbraucher von fehlenden Szenen und unverändertem Bestand. Frühere Zieltabellen enthalten außerdem alle 64 Strukturzeilen und 40 Controltypen; deren historische Standangaben werden nicht als neue Einzelabnahme ausgegeben.
+
+
+Nachtrag 05.12.2026: Die [H01–H04-Ergänzung](h0104.md) setzt die gemergte Auftrags-Ergänzung aus PR #388 im selben PR #387 und ohne Versionssprung um. Der frühere f610-Bild-/Teststand bleibt historisch; die Ergänzung bekommt eigene gezielte Nachweise und reguläre vollständige CI. Eine technische Gegenprüfung ist keine Claude-Abnahme; eine solche wird hier nicht behauptet.

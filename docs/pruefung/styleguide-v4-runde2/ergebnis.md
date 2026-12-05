@@ -41,3 +41,8 @@ Der Restbacklog unterscheidet echte verbleibende Entscheide, fehlende Rezepte un
 Diese Änderung umfasst Tests/Testmodell und die Prüfnotiz. Produktdateien einschließlich der Release-Daten und alle kanonischen Dateien bleiben byteidentisch zum geprüften `5e557b7`. Die vollständige Schlussprüfung verwendet den bestehenden Repository-CI-Workflow, dessen sechs Shards alle unveränderten deklarierten Tests und Grenzen ausführen. Die frühere interne Reihenfolge „erst lokales Grün, dann Bilder“ war keine Peter-Vorgabe; es wurde keine Produkt- oder Prüfanforderung gelockert.
 
 Der abschließende Test-/Dokumentationsstand `43c14bc` ergänzt nur die drei belegten Testvoraussetzungen, eine neue sinnvolle DOM-Regression und deren Prüfnotiz. Produktdateien, Release-Daten, Paket-/Workflowdateien und geschützte Quellen entsprechen `5e557b7`. Die anschließende öffentliche Dokumentation ändert ausschließlich diesen Prüfpfad; Aufnahmen und Build behalten ausdrücklich ihren Capture-/Build-Commit `43c14bc`.
+
+
+## Ergänzung 05.12.2026 · Peters Entscheidungen H01–H04
+
+Die nachfolgende [begrenzte Umsetzung und Prüfung](h0104.md) gehört weiterhin zu PR #387 und Version 0.165.2-beta. H01/H02 bestätigen den erhaltenen Aufbau und die Anfangs-/Rückkehrzustände. H03 legt drei gefüllte Rückkehr-Hauptknöpfe fest; H04 liefert wörtliche EN-/DE-Texte mit tatsächlicher M-/E-Stufe. Der frühere Stand dieses Dokuments, seine Bilder und Läufe bleiben an die damals angegebenen Commits gebunden. Die Ergänzung übernimmt keinen alten grünen CI-Lauf als neuen Nachweis. H05/H09 bleiben offen; Claude-Abnahme und Peters Merge-Ja werden nicht aus technischen Prüfungen abgeleitet.

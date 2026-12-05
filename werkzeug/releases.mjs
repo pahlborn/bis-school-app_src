@@ -13,6 +13,10 @@ export const RELEASE_NOTES = {
   "stories": [],
   "bugfixes": [
     {
+      "en": "Closed Learning goals explain your choice or the actual evaluation grade. The three “Switch to Automatic” return buttons use the primary style; existing quest disclosure state, manual groups and practice rules stay the same.",
+      "de": "Geschlossene Learning goals nennen Ihre Wahl oder die tatsächliche Evaluationsstufe. Die drei Knöpfe „Zu Automatisch wechseln“ verwenden den Hauptknopf; bestehende Quest-Klappzustände, manuelle Gruppen und Übungsregeln bleiben gleich."
+    },
+    {
       "en": "Completed background checks no longer unnecessarily replace open confirmations. If refreshing a view cancels a confirmation, focus returns to its current trigger.",
       "de": "Abgeschlossene Hintergrundprüfungen ersetzen geöffnete Rückfragen nicht mehr unnötig. Wird eine Rückfrage beim Aktualisieren der Ansicht geschlossen, kehrt der Fokus zu ihrem aktuellen Auslöser zurück."
     },
