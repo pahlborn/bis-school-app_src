@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -64,7 +64,7 @@ async function showPanel(page){if(!await page.locator('#sg-controls').isVisible(
 async function go(page,r){await page.goto(base+'#'+r);await page.locator('#sg-main h1').first().waitFor();await page.evaluate(()=>document.fonts.ready);}
 
 
-const pages=Array.from({length:16},(_,i)=>i+1),parents=pages.filter(n=>![12,13,15].includes(n));
+const pages=Array.from({length:17},(_,i)=>i+1),parents=pages.filter(n=>![12,13,15].includes(n));
 let specialPhotos=0;
 async function actualPage(page,n,width){
  await go(page,'seite-'+n);await page.locator('[data-compare-view="bq"]').click();
@@ -78,7 +78,7 @@ async function capture(page,actual,name,width){
 }
 async function interactions(page,width,theme){
  const proof=width===390&&theme==='light';
- let actual=await actualPage(page,1,width);const header=actual.locator('.bq-parent-header'),menu=header.locator('[data-parent-trigger="menu"]'),kids=header.locator('[data-parent-trigger="children"]');
+ let actual=await actualPage(page,1,width);const header=actual.locator(':scope > .bq-parent-head .bq-parent-header'),menu=header.locator('[data-parent-trigger="menu"]'),kids=header.locator('[data-parent-trigger="children"]');
  const nav=header.locator('.bq-parent-menu'),list=header.locator('.bq-parent-children');
  check(!await nav.isVisible()&&!await list.isVisible(),'headers initially closed');
  await menu.focus();await menu.press('Enter');check(await nav.isVisible()&&await menu.getAttribute('aria-expanded')==='true','menu Enter');
@@ -120,29 +120,29 @@ async function interactions(page,width,theme){
  await taken.click();check(await error.isVisible()&&await username.getAttribute('aria-invalid')==='true','taken demo');
  if(proof){await capture(page,actual,'kind-anlegen-vergeben-390-light',width);specialPhotos++;}
  await taken.click();check(!await error.isVisible(),'taken state reversible');
- const invitation=actual.locator('[data-exit-open]').first();await invitation.click();const inviteQ=actual.locator('.bq-exit-question').first();check(await inviteQ.getByText('Einladung als E-Mail-Entwurf',{exact:true}).isVisible(),'invitation confirmation');
+ const invitation=actual.locator('[data-exit-open]').first();await invitation.click();const inviteQ=actual.locator('.bq-exit-question').first();check(await inviteQ.getByText('Einladung sichern',{exact:true}).isVisible(),'invitation confirmation');
  await inviteQ.getByRole('button',{name:'Weiter',exact:true}).click();check(!await inviteQ.isVisible(),'invite demo closes');
  // Menu page 16 and back use actual route (not the gallery).
  await go(page,'seite-1');await page.locator('[data-compare-view="bq"]').click();
- await page.locator('[data-parent-trigger="menu"]').click();await page.locator('.bq-parent-menu a[href="#seite-16"]').click();
+ await page.locator('.sg-preview > .bq-parent-head [data-parent-trigger="menu"]').click();await page.locator('.sg-preview > .bq-parent-head .bq-parent-menu a[href="#seite-16"]').click();
  await page.waitForURL('**/#seite-16');check(await page.locator('.sg-reference-missing').count()===1,'S16 no dummy counterpart');
  await page.locator('[data-styleguide-back]').click();await page.waitForURL('**/#seite-1');
 }
 try{
  for(const width of [390,1280])for(const theme of ['light','dark']){
   const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:theme});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
-  await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===16,'all sixteen home routes');
+  await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===17,'all seventeen normal home routes');
   for(const preset of ['dummy','peter']){
    await showPanel(page);await select(page,'preset',preset);if(preset==='dummy')await select(page,'theme',theme);else check(await page.locator('html').getAttribute('data-theme')===theme,'Peter follows device');
    await select(page,'device',width===390?'phone':'desktop');await page.locator('#sg-controls-close').click();
    for(const n of pages){
     await go(page,'seite-'+n);await page.locator('[data-compare-view="both"]').click();
-    const ref=page.locator(n===16?'.sg-reference-missing':'.sg-reference'),preview=page.locator('.sg-pane--bq .sg-preview');
-    if(n!==16){await ref.evaluate(e=>e.decode());check(await ref.evaluate(e=>e.naturalWidth)===820,'source 820');}
-    else check((await ref.textContent()).includes('Kein Gegenstück im Klickdummy (entschieden 03.12.)'),'S16 placeholder');
+    const ref=page.locator(n>=16?'.sg-reference-missing':'.sg-reference'),preview=page.locator('.sg-pane--bq .sg-preview');
+    if(n<16){await ref.evaluate(e=>e.decode());check(await ref.evaluate(e=>e.naturalWidth)===820,'source 820');}
+    else check((await ref.textContent()).includes(n===16?'Kein Gegenstück im Klickdummy (entschieden 03.12.)':'Kein Gegenstück im Klickdummy (Inhaltsabgleich 05.12.)'),'S'+n+' placeholder');
     check(Math.abs((await ref.boundingBox()).width-820)<1&&Math.abs((await preview.boundingBox()).width-820)<1,'equal measure '+n);
     await page.locator('[data-compare-view="bq"]').click();check(!await ref.isVisible(),'BQ only');
-    const parent=preview.locator('.bq-parent-header'),brand=preview.locator('.bq-child-brand');
+    const parent=preview.locator(':scope > .bq-parent-head .bq-parent-header'),brand=preview.locator(':scope > .bq-parent-head .bq-child-brand');
     check(await parent.isVisible()===parents.includes(n),'parent header '+n);
     check(await brand.isVisible()===(preset==='peter'&&n===1),'brand only overview '+n);
     if(parents.includes(n))check(await parent.locator('[data-parent-trigger]').count()===2&&!await parent.locator('.bq-parent-menu').isVisible(),'compact header '+n);

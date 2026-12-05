@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -103,7 +103,9 @@ try{
    }
    if(width===1280&&theme==='light'){
     await go(page,'seite-2');await page.locator('[data-compare-view="bq"]').click();
-    const unlock=page.locator('[data-l2-unlock]').first();await unlock.click();check(await unlock.getAttribute('aria-pressed')==='true','local quest demo');
+    const unlock=page.locator('[data-l2-unlock]').first();
+    const closedCards=page.locator('details.bq-quest-disclosure');check(await closedCards.count()>0&&await closedCards.evaluateAll(es=>es.every(e=>!e.open)),'quest cards closed by default');
+    await closedCards.first().locator('summary').first().click();check(await closedCards.first().evaluate(e=>e.open),'quest card opens');await closedCards.first().locator('summary').first().click();check(!await closedCards.first().evaluate(e=>e.open),'quest card closes');await unlock.click();check(await unlock.getAttribute('aria-pressed')==='true','local quest demo');
     await page.locator('[data-l2-unlock-undo]').click();check(await unlock.getAttribute('aria-pressed')==='false','undo demo');
     await go(page,'seite-3');await page.locator('summary').filter({hasText:'Kurz beantwortet'}).click();const faq=page.locator('.bq-inline-disclosure > summary').nth(1);await faq.click();check(await faq.evaluate(e=>e.parentElement.open),'FAQ opens');
     await go(page,'seite-5');await page.locator('[data-eval-filter="subject"]').selectOption('maths');check(await page.locator('[data-eval-subject="science"]').first().evaluate(e=>e.hidden),'evaluation filter');
