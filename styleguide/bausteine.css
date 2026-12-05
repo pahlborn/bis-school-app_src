@@ -722,3 +722,16 @@
 .bq-family-form .bq-input[aria-invalid="true"] { border-color: var(--bq-danger); }
 .bq-family-form [data-family-taken][aria-pressed="true"] { color: var(--bq-danger); background: var(--bq-danger-bg); border-color: var(--bq-danger); }
 :root[data-button] .bq-parent-child { box-shadow: none; }
+
+/* Lieferung 4 · Themenkachel: gleicher Baustein als echter Link. */
+a.bq-guide-tile { color: var(--bq-ink); text-decoration: none; min-width: 44px; min-height: 44px; }
+a.bq-guide-tile:focus-visible { outline: 3px solid var(--bq-focus); outline-offset: 2px; }
+[data-viewer-role="teacher"] [data-parent-edit-only] { display: none !important; }
+.bq-data-table { width: 100%; border-collapse: collapse; text-align: start; table-layout: fixed; }
+.bq-data-table th,.bq-data-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }
+/* L4 · shared child-quest details, concept and handbook link recipe */
+.bq-quest-disclosure > summary > .bq-card-head { flex: 1 1 0; min-width: 0; }
+.bq-journey-stages { list-style: none; margin: 0; padding: 0; }
+.bq-concept-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
+.bq-concept-table th, .bq-concept-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }
+.bq-sheet-number-line { display: block; width: 100%; max-width: 400px; height: auto; fill: none; stroke: var(--bq-muted); }

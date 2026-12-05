@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -94,7 +94,7 @@ try{
   await showPanel(page);await page.locator('#sg-reset').click();check(await page.locator('html').getAttribute('data-quest-display')==='bars','dummy reset bars');
   await select(page,'preset','app');check(await page.locator('html').getAttribute('data-quest-display')==='dots','app dots default');
   await select(page,'preset','dummy');
-  await go(page,'seite-4');check(await page.locator('.bq-focus-row').count()===7,'seven focus rows');
+  await go(page,'seite-4');check(await page.locator('[data-mode-auto] .bq-focus-row').count()===8,'eight focus rows including H04 closed-example states');
   check(await page.locator('.bq-quest-highlight').count()===3,'three highlighted quest rows');
   check(await page.locator('summary .bq-badge').getByText('Meldung von [Name]',{exact:true}).count()===3,'message badges on summaries');
   check(JSON.stringify(await page.locator('.bq-sheet-progress progress').evaluateAll(es=>es.map(e=>[e.value,e.max])))==='[[0,6],[3,6],[6,6]]','sheet progress values');
@@ -154,7 +154,7 @@ try{
     await page.locator('#sg-controls-close').click();
     for(const n of [1,4]){
       await go(page,'seite-'+n);await page.locator('[data-compare-view="bq"]').click();
-      const preview=page.locator('.sg-pane--bq .sg-preview'), child=preview.locator('.bq-child-brand'), parent=preview.locator('.bq-parent-header');
+      const preview=page.locator('.sg-pane--bq .sg-preview'), child=preview.locator(':scope > .bq-parent-head .bq-child-brand'), parent=preview.locator(':scope > .bq-parent-head .bq-parent-header');
       check(await child.isVisible()===(n===1&&head==='child'),'child header visibility');
       check(await parent.isVisible()===true,'parent controls on appropriate page');
       check(Math.abs((await preview.boundingBox()).width-820)<1,'header comparison 820');
