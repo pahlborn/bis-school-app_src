@@ -1,6 +1,6 @@
 # Auftrag an Atlas 2: Big Quest Styleguide, Lieferung 4 · Vollständigkeit des Elternbereichs
 
-**Status: Entwurf, wartet auf Peters Freigabe.**
+**Status: von Peter am 05.12.2026 zur Umsetzung freigegeben.**
 
 Zweck: Peter hat am 05.12.2026 festgelegt: **Der Styleguide enthält alle relevanten Inhalte der App. Was nicht im Styleguide steht, wird nicht gebaut.** Claude hat dafür den Elternbereich der App vollständig mit dem Styleguide abgeglichen. Lieferung 4 ergänzt alles, was fehlt, und passt an, was hinter Peters Entscheidungen zurückliegt. Danach stimmt Peter die geänderten Seiten nacheinander ab; erst dann gleicht Atlas 1 die App an.
 
