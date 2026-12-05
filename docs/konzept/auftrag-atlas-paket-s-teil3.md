@@ -46,6 +46,22 @@ Aufbau wie im Styleguide (Seiten 1, 3, 6, 7, 11, 16 und Katalog) und im Backlog 
 10. **Neue Seite „Über Big Quest“** (aus dem Menü): Beschreibung · Leitgedanken (Motto, „Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.“, „Leitgedanken lesen ›“ zum bisherigen Ziel der Leitgedanken-Karte) · „Aufgaben für“ und Version mit „Nach neuer Version suchen“ · Datenschutz, Impressum, Hinweis zu Big Quest, „Daten exportieren und löschen ›“. Inhalte und Funktionen wie heute, nur am neuen Ort.
 11. Version **0.165.0-beta**.
 
+## Ergänzung 05.12.2026: Peters Entscheidungen zu den Rückfragen aus PR #387
+
+*(Mit Peters Ja vom 05.12.2026, auf die Rückfragen von Atlas 1 im Restbacklog `docs/pruefung/styleguide-v4-runde2/restbacklog.md`. Umsetzung im selben PR #387, Version bleibt 0.165.2-beta.)*
+
+1. **H01 · Quest-Karten in der Fachansicht:** Die ganze Karte bleibt auf- und zuklappbar und ist beim Öffnen geschlossen (Entscheidung Peter 01.12., 0.161.1). Geöffnet sieht sie aus wie im Styleguide, mit den inneren Klappbereichen.
+2. **H02 · Quests manuell auswählen:** Der Aufbau Fach › Gruppe › Quest mit „x im Fokus“ je Ebene bleibt (Paket 3, Schritt 2, Punkt 6). Haken, Schalter und Zeilen wie im Styleguide.
+3. **H03 · „Zu Automatisch wechseln“:** überall als gefüllter Hauptknopf (`primary`), wie auf Seite 4 des Styleguides: Aufgabensteuerung bei Manuell, Aufgabensteuerung ohne Evaluation und Evaluation übernehmen, Schritt „Bestätigt“.
+4. **H04 · Texte zu geschlossenen Learning goals** (`src/module/lueckentexte.mjs` und `index.html`). Nur Texte, kein geändertes Verhalten. EN ist Leitsprache (Textleitlinie, Regel 10).
+   1. Statt „Closed by you; by your decision.“ / „Von Ihnen geschlossen; auf Ihre Entscheidung hin.“: **“You chose “Stop extra practice.””** / **„Sie haben „Nicht mehr extra üben“ gewählt.“**
+   2. Statt „Newer evaluation: Meeting expectations (M) or Extending (E).“ / „Neuere Evaluation: Meeting expectations (M) oder Extending (E).“: **“Evaluation: [Stufe].”** / **„Laut Evaluation: [Stufe].“** Dabei steht die tatsächliche Stufe der Evaluation, also „Meeting expectations (M)“ oder „Extending (E)“.
+   3. Kurze Erklärung „Geschlossen“: Der letzte Satz „A newer evaluation M/E or your decision also closes it.“ / „Auch eine neuere Evaluation M/E oder Ihre Entscheidung schließt es.“ wird ersetzt durch **“You can also end extra practice yourself: “Stop extra practice.” It is also closed if the evaluation shows Meeting expectations (M) or Extending (E).”** / **„Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen.“**
+   4. Hilfe „Learning goals“: Der Absatz, der mit „A newer evaluation M/E or your decision also closes the learning goal.“ / „Auch eine neuere Evaluation M/E oder Ihre Entscheidung schließt das Learning goal.“ beginnt, wird ersetzt durch **“You can also end extra practice yourself: “Stop extra practice.” It is also closed if the evaluation shows Meeting expectations (M) or Extending (E). With “Resume extra practice,” Big Quest practices it extra again until you choose “Stop extra practice.” Later mistakes produce a note; the learning goal stays closed.”** / **„Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen.“**
+   5. Der englische Knopf zu „Wieder extra üben“ heißt überall **“Resume extra practice”** (heute an einer Stelle „Practice it again“).
+   6. Hintergrund (Peter 05.12.): Die Schule bewertet denselben Standard nicht noch einmal. Texte sprechen deshalb nicht von einer „neueren Evaluation“. Die Regel im Code, dass eine spätere Evaluation mit C oder RS ein Learning goal wieder öffnet, bleibt unverändert.
+   7. Tests, die diese Texte wörtlich prüfen, werden angepasst, ohne Prüfungen zu schwächen.
+
 ## Nicht in diesem Teil
 
 - Umbenennungen und englische Textdurchsicht: Paket 5. Quest-Karte und Belohnungen: Paket 4.
