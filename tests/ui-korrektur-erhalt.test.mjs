@@ -21,11 +21,15 @@ test('UI current 0.165 to 0.165.1: retained rendered facts, actions and logical 
  const oldFunctions=await before.page.evaluate(()=>window.__uiFunctionBytes),newFunctions=await after.page.evaluate(()=>window.__uiFunctionBytes);
  // H03/H04: invert only the three exact approved literals/formatter calls.
  // Whole function/module hashes then retain every other behavior byte.
+ let h04Index=current;
  for(const[name,pin]of Object.entries(exactV4.h0104.functions)){
   const current=newFunctions[name];assert.equal(createHash('sha256').update(current).digest('hex'),pin.afterSHA256,name+' exact H03/H04 bytes');
   assert.equal(current.split(pin.afterLiteral).length,2,name+' one literal consumer');
-  const inverted=current.replace(pin.afterLiteral,pin.beforeLiteral);assert.equal(createHash('sha256').update(inverted).digest('hex'),pin.beforeSHA256,name+' all other f610 behavior bytes');newFunctions[name]=inverted;
+  const inverted=current.replace(pin.afterLiteral,pin.beforeLiteral);assert.equal(createHash('sha256').update(inverted).digest('hex'),pin.beforeSHA256,name+' all other f610 behavior bytes');newFunctions[name]=inverted;assert.equal(h04Index.split(current).length,2,'one exact index function');h04Index=h04Index.replace(current,inverted);
  }
+ for(const{before:old,after:copy}of exactV4.h0104.conceptLiteralChanges){assert.equal(h04Index.split(copy).length,2,'one exact concept sentence');h04Index=h04Index.replace(copy,old);}
+ h04Index=h04Index.replace('// Weak-goal history stays in the existing subject view. Retained M/E keeps its\n// full explanation; H04 changes text only, not closure precedence or saved history.','// Weak-goal history is retained in the existing subject view. M/E keeps its\n// prior full explanation until the parent/school closure-epoch wording is resolved.');
+ assert.equal(h04Index,execFileSync('git',['show',exactV4.h0104.baseline+':index.html'],{cwd:root,encoding:'utf8',maxBuffer:12*1024*1024}),'entire index equals f610 after only exact authorized H03/H04 inverses');
  let textModule=await readFile(root+exactV4.h0104.module,'utf8');
  for(const{before:old,after:current}of exactV4.h0104.moduleLiteralChanges){assert.equal(textModule.split(current).length,2,'one exact H04 text consumer');textModule=textModule.replace(current,old);}
  assert.equal(textModule,execFileSync('git',['show',exactV4.h0104.baseline+':'+exactV4.h0104.module],{cwd:root,encoding:'utf8'}),'all other text-module bytes equal f610');

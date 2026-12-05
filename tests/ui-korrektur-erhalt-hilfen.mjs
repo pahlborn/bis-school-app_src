@@ -7,6 +7,8 @@ import {readFileSync} from 'node:fs';
 const h04About=JSON.parse(readFileSync(new URL('./fixtures/ui-v4-functions.json',import.meta.url),'utf8')).h0104.moduleLiteralChanges.filter(x=>x.before.startsWith('aboutClosed:')).map(x=>Object.fromEntries(['before','after'].map(k=>[k,x[k].slice(13,-1).replace(/<[^>]*>/g,'')])));
 
 
+const h04Concept=JSON.parse(readFileSync(new URL('./fixtures/ui-v4-functions.json',import.meta.url),'utf8')).h0104.conceptLiteralChanges.map(x=>Object.fromEntries(['before','after'].map(k=>[k,x[k].replace(/<[^>]*>/g,'')])));
+
 // Pin ALL historical module bytes, not just index.html. Shared static daily/story
 // datasets are verified unchanged before being read through the temporary root.
 export async function historicalModuleRoot(t,commit,root){
@@ -19,7 +21,7 @@ export async function historicalModuleRoot(t,commit,root){
 // A versioned semantic projection for exactly the approved UI corrections.
 // Unaffected rendered words retain order; reshaped sections retain every old
 // fact token and existing logical field/action, with explicit control adapters.
-export async function correctionSnapshot(page,{baseline=false}={}){return page.evaluate(({baseline,h04About})=>{
+export async function correctionSnapshot(page,{baseline=false}={}){return page.evaluate(({baseline,h04About,h04Concept})=>{
  const norm=s=>String(s||'').replace(/\s+/g,' ').trim(),grade={RS:'Requires support (RS)',C:'Consolidating (C)',M:'Meeting expectations (M)',E:'Extending (E)'},regions=new Map(),add=(name,e)=>{if(e)regions.set(e,name);};
  for(const id of['pManualFocus','pAllUnlocks'])add('UI004-hierarchy-'+id,document.getElementById(id));
  add('UI025-daily',document.querySelector('#pDailyExplain'));add('K03-feedback',document.querySelector('#pContentFeedback'));
@@ -34,6 +36,8 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
  if(first&&reachable(first)){const old='Legen Sie Ihr Kind an. Erstellen Sie den Start-QR-Code und scannen Sie ihn mit dem Gerät Ihres Kindes – oder geben Sie dort Benutzername und Startcode ein. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.',current='Legen Sie Ihr Kind an. Übt es auf einem eigenen Gerät, scannen Sie dort den Start-QR-Code – oder geben Sie Benutzername und Startcode ein. Übt es auf diesem Gerät, tippen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.';if(norm(first.textContent)!==(baseline?old:current))issues.push('UI028 exact approved first-step copy');}
  const walker=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){const n=walker.currentNode,e=n.parentElement;if(!norm(n.textContent)||!reachable(e)||e.closest('script,style,option,svg,.sr,.sr-only,.pslabels,[aria-hidden="true"],[data-bq-ordinal]'))continue;
+  const closedRule=e.closest('[data-concept-anchor="goals"] + p + ul > li:nth-child(4)');
+  if(closedRule){if(!seen.has(closedRule)){const text=norm(closedRule.textContent);if(!h04Concept.some(x=>text===norm(x[baseline?'before':'after'])))issues.push('H04 exact entire Peter-approved concept line including no-time sentence');outside.push('APPROVED_H04_CONCEPT_CLOSED');seen.add(closedRule);}continue;}
   const closedInfo=e.closest('[data-concept-anchor="goals"] + p + ul > li:nth-child(3)');
   if(closedInfo){if(!seen.has(closedInfo)){const text=norm(closedInfo.textContent),expected=h04About.find(x=>text===norm(x[baseline?'before':'after']));if(!expected)issues.push('H04 exact entire approved aboutClosed paragraph');outside.push('APPROVED_H04_ABOUT_CLOSED');seen.add(closedInfo);}continue;}
   const colorParagraph=e.closest('[data-faq="colors"] > p');if(colorParagraph){if(!seen.has(colorParagraph)){const w=document.createTreeWalker(colorParagraph,NodeFilter.SHOW_TEXT),parts=[];while(w.nextNode())if(reachable(w.currentNode.parentElement))parts.push(w.currentNode.textContent);outside.push(norm(parts.join('')));seen.add(colorParagraph);}continue;}
@@ -62,7 +66,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
  const actions=[];
  for(const e of document.querySelectorAll('#app button,#app a[href],#app summary[data-psdet]')){if(!reachable(e)||e.matches('[data-native-check],[data-select-field]')||e.closest('[aria-hidden="true"]'))continue;const attrs=[...e.attributes].filter(a=>a.name==='id'||a.name==='href'&&!e.hasAttribute('data-focus-setting')&&!e.matches('#pHelp,#pPractice,#pSettings,#pAbout,#pBack,#pHelpBack,#pSetBack,#pPracticeBack,#pEvaluations > [data-practice-go],[data-evaluation-new]')||a.name.startsWith('data-')&&!['data-check-bound','data-select-bound','data-pressed','data-exit-bound','data-profile-target'].includes(a.name)).map(a=>[a.name==='data-pmore'&&e.matches('a.psubject-retained')?'data-psubj':a.name,a.name==='data-pseval'||a.name==='data-pseval-choice'||a.name==='data-eval-history'?'DYNAMIC_ID':a.name==='data-kweg'?deviceTimes.find(d=>d.key===a.value)?.stableKey||a.value:(a.name==='href'&&e.matches('[data-help-go="catalog"]')?'APPROVED_MAPPING_CATALOGUE_DESTINATION':a.value).replace(/([?&]kind=)[^&]+/,'$1CHILD').replace(/^p_[A-Z0-9]+$/,'SYNTHETIC_ACCOUNT')]).sort();const subject=e.dataset.psubj||(e.matches('a.psubject-retained')?e.dataset.pmore:null),subjectName=subject?(e.querySelector('.pname strong')?.textContent||e.textContent):null;const key=subject?region(e)+'|SUBJECT:'+subject:region(e)+'|'+JSON.stringify(attrs.length?attrs:[['text',norm(e.textContent)]]);if(e.matches('a[data-focus-setting]')){const paths={backup:'sicherung',family:'familie',grants:'freigaben',settings:'kind'};if(e.getAttribute('href').split('?')[0]!=='#eltern/einstellungen/'+paths[e.dataset.focusSetting])issues.push('NV10 actual existing settings destination');}const copy=e.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove());const firstStep=e.matches('#pFirstSteps .pfirststeps > li > a')?(e.querySelector('b')?.textContent||e.textContent):null;const otherSubject=['learner','events'].includes(e.dataset.psubj)?e.querySelector('.pname strong')?.textContent||e.textContent:null;actions.push({key,label:subject?norm(subjectName):e.hasAttribute('data-psdet')?'APPROVED_NATIVE_DETAILS':norm(firstStep||otherSubject||e.getAttribute('aria-label')||copy.textContent),disabled:!!e.disabled,visible:e.checkVisibility()||!!(e.id==='kKontoLoeschen'&&e.closest('details#pDeleteMyAccount.bq-plain-disclosure')?.querySelector(':scope > summary'))});}
  return {issues,untouched:norm(outside.join(' ')),facts,fields,actions};
- },{baseline,h04About});}
+ },{baseline,h04About,h04Concept});}
 
 export function assertCorrectionRetention(before,after,state){
  assert.deepEqual(before.issues,[],state+' baseline component preconditions');assert.deepEqual(after.issues,[],state+' current logical field/control checks');assert.equal(after.untouched,before.untouched,state+' untouched words and numbers stay ordered');
