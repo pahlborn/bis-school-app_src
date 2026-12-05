@@ -1,0 +1,3408 @@
+{
+  "task": "CODEX-PR387-H0104-01",
+  "sourceCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+  "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+  "version": "0.165.2-beta",
+  "referenceCommit": "4e4996d73fa3da544a77ce160732b78ffe80bc8d",
+  "preset": "Peter02.12",
+  "sourceRecipe": "SG04 manual-alternate primary return action; H03 Peter decision applies that variant to all3 named consumers. The P9 impact parent .875em belongs to computed canonical reference.",
+  "wordingAuthority": "Merged PR388 plus actual Peter concept reply05.12: Diesen Ersatz verwenden (empfohlen). Exact approved H04 EN/DE, no domain change.",
+  "synthetic": true,
+  "physicalDevice": false,
+  "visualPassCount": 0,
+  "counts": {
+    "appOriginalPNGs": 64,
+    "sourceOriginalPNGs": 4,
+    "rawOriginals": 68,
+    "inlineAppPNGs": 10,
+    "states": 8,
+    "configurationsPerState": 8,
+    "actual390TouchOriginals": 32
+  },
+  "captures": [
+    {
+      "file": "about-closed-de-1280-dark.png",
+      "sha256": "5e4eee3e07d8d0fb60fed99e433c0e51be780df078bbab3ce6867193b2229a67",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1957,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1957,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:23.936Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "about-closed-de-1280-light.png",
+      "sha256": "57a0b9adfd7072b8484ced5411c18c2a2a16c7bab3c5c0a661eac96f82e8beca",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1957,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1957,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:23.775Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "about-closed-de-390-dark.png",
+      "sha256": "e8cf0d97d8595172f9c158f0e752ea3427d1663a658022c6993292d2869df26d",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3097,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3097,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:19.045Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "about-closed-de-390-light.png",
+      "sha256": "5a870ad70be097cb438daaa23b62019b75f64a3a4a3e3460ce9450897d3d4800",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3097,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3097,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:18.904Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "about-closed-en-1280-dark.png",
+      "sha256": "11e3018b38eaaa5289ce162a1fb13d085457772d8e310bbdb67a3c4e3fa62159",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1951,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1951,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:22.013Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "about-closed-en-1280-light.png",
+      "sha256": "3ec880dfb379fe1a3ce76c2faaa676ad50ff4b50fc486377c560b75c7e213ee4",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1951,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1951,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:21.839Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "about-closed-en-390-dark.png",
+      "sha256": "a44ca320de8c137c18e18a74f41f14c0b22248f1fe62770f337b62e45be96c45",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2983,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2983,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:17.334Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "about-closed-en-390-light.png",
+      "sha256": "c30d2db615498578e384014e09e4b545f1bbcab875451f5590751846245762e5",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2983,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2983,
+        "hash": "#eltern/konzept/practice-focus?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:17.195Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-de-1280-dark.png",
+      "sha256": "07e16b032eb939ae3d65623bd4cf15adebbb6885d044344baf53d29cfcfb05ca",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:13.908Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-de-1280-light.png",
+      "sha256": "b6ab8d7e80e14fc3d6e65b778108cf4dc8a40128ee1887fec649edd802ee37a2",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:13.678Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-de-390-dark.png",
+      "sha256": "58a7d197f4a5be2802793a2ed366df7abdee547d5003e1b27ae2047f24467ca6",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:01.109Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-de-390-light.png",
+      "sha256": "0f3df9e393014ddd02afac432c98d295238a5f07de77257752a3dcadfd58c4c8",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:00.892Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-en-1280-dark.png",
+      "sha256": "6df245e1606ecd505d9d849f3773c131f5dd5ede31d989a4a81fe0ff15c92599",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:13.331Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-en-1280-light.png",
+      "sha256": "bf18778f54dc1034f99fd8afd080d0e85b3e28f1c7f3319a362d9913c8458f11",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:13.095Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-en-390-dark.png",
+      "sha256": "cbba2a8248c513c77d70fa065bf60970eaabb98ddfb4b0b4e276c73e43179b41",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:00.592Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "confirmed-import-en-390-light.png",
+      "sha256": "18a05043fa77f124e54e19dcc67e5404892992f1be9c461fb31700708365c945",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 0,
+        "hash": "#eltern/evaluations?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:00.382Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-de-1280-dark.png",
+      "sha256": "e623b00dc7e93670f84b2d8b33995d4c71a719185f4deda5a2a1a59b5f72b359",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 756,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 756,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:23.445Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-de-1280-light.png",
+      "sha256": "2fe2b5cbd19ef2849f2a9d72d2af7346589d7f4a529a6c6d852c1f686d6f833a",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 756,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 756,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:23.291Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-de-390-dark.png",
+      "sha256": "e59238405204df7dc67e75fb9da9303c92990110f5b9082bd070f5634cbf1072",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1101,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1101,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:18.503Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-de-390-light.png",
+      "sha256": "1cd3e58f2417b9fcc201994a7ce8b9089e7ee03941c251f1859000a05dda58f4",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1101,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1101,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:18.352Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-en-1280-dark.png",
+      "sha256": "aa08147cff45068f390c8975c17f6d77229cad1250fe9767b0fea930ddf2c2e8",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 742,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 742,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:21.479Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-en-1280-light.png",
+      "sha256": "7022d617817caf3d742dd81a5bbd88957b0c709011ff50590d0d2bd82ce8b6f9",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 742,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 742,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:21.310Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-en-390-dark.png",
+      "sha256": "39e55254771722bdc99ee93c0b64aa05f2ac2bfb263f5915046e18a43fb17711",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1161,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1161,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:16.863Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "learning-goals-help-en-390-light.png",
+      "sha256": "25bfa689f3374e97a63aa1c63f059e21fabfb9652a8235c3c96edab6e6b77e3f",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1161,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1161,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:16.715Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-de-1280-dark.png",
+      "sha256": "9cc857343dfd6b40d8be8194581a3e5465b721ac2e9d40e9341a46c92d2194ee",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:10.828Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-de-1280-light.png",
+      "sha256": "97ab562d08b9808b4625baaf0a2d111ab64c935868a7800729d454dfe3906820",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:10.530Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-de-390-dark.png",
+      "sha256": "445af84ec9bde6c003bd6c9ff08e3cdc6166c7969f9cc7b68dcfa3c50c912ae1",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2446,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2446,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:58.285Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-de-390-light.png",
+      "sha256": "dc9bb2dcba9016137c7329ad041b300297567ffe2f3b4e8eb3c85f2429e85e57",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2446,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2446,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:58.059Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-en-1280-dark.png",
+      "sha256": "89a914291e6886d9d67d282357146843d0ef2310feceb1d3e0b98e2715d727a8",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:10.145Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-en-1280-light.png",
+      "sha256": "4359f2ae57116e0403092a6b972c4113a735830ab4e8e40e191e358ee7ef2909",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1574,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:09.834Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-en-390-dark.png",
+      "sha256": "ba4ced974b79ac27d49fe5e4736c6b2dfc075b752d590b61b0bb7ee3355dae46",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2384,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2384,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:57.742Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-no-evaluation-en-390-light.png",
+      "sha256": "a8ebbda8b2926666d1b9703abe69780669679047d98b6fb6f1845468ddfef5f0",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2384,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2384,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:57.512Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-de-1280-dark.png",
+      "sha256": "f020a45f47ec468ab38e76b20ec95f3b65c95f60bed76e93c6ad77a378c6a8f5",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:12.380Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-de-1280-light.png",
+      "sha256": "ae38a5d0d44431a3134fc695ac56116968c693af208ffab30691fbe73c842cc9",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:12.132Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-de-390-dark.png",
+      "sha256": "c912b4fc716a9d2b9a787a20939decbdf34c11f57cb00afc576deb3b7321ff63",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2680,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2680,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:59.715Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-de-390-light.png",
+      "sha256": "95620ac9ef4b9f52d0a0fafdcb72b389d5b966381be06e32312c56299d7f4c09",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2680,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2680,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:59.492Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-en-1280-dark.png",
+      "sha256": "5454f774980be49e9bf2019d45a2260a5720b05b2a9e264a161902d54e5e6889",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:11.760Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-en-1280-light.png",
+      "sha256": "b135394e42c9ff95453808d2940f46b7030e548d59bf9301e5559a134b9aff35",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1667,
+        "hash": "#eltern/steuerung?kind=p_1PXXPXHWAZ87WNGP90AYDNX3AV",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:11.537Z",
+      "servedFixtureSHA256": "22b95154a4f1b8abb3f716c0e85369ac36c9c42445dcd93afd40412cf0641d31",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-en-390-dark.png",
+      "sha256": "9d2bf9233aeee773f2a99b5dd4ddf36069349c359add5b6062b4971125305232",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2617,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2617,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:59.192Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "manual-with-evaluation-en-390-light.png",
+      "sha256": "88fdd552993777c89baad5d5aabbdf1316744a51b00059427923207f107fb436",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2617,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2617,
+        "hash": "#eltern/steuerung?kind=p_5GJRVJZAZ0C4CREMRZ2NK5GT15",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:50:58.963Z",
+      "servedFixtureSHA256": "0991526c9282e8dd350d01bc58c6e70d46405073b081340bd99a745ab73bd1f1",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-de-1280-dark.png",
+      "sha256": "e3e6933b6cb5c37b858b4d0a2d6a51a0f467b8cefdbe50e0248e9fd31d3ce589",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1962,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1962,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:22.984Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-de-1280-light.png",
+      "sha256": "5c1a8bec80257941b33aca3df6e2a90bc1f096ac1a6fc9a481dfa7dad2589ffb",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1962,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1962,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:22.565Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-de-390-dark.png",
+      "sha256": "5a790b9e11721b9b60e99bcaff4e3b5f8741ba6dcd260e16eb055e83e776d93b",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2862,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2862,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:18.177Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-de-390-light.png",
+      "sha256": "6732970520ff22bdc8a17fba05a685cb8a1e4aa3d2c3c592221df1e67f292614",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2862,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2862,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:17.826Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-en-1280-dark.png",
+      "sha256": "b00b5ea8926f74ca8d3d2a293db74320bc077ec8f047510d657b886f091eaabb",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1941,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1941,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:21.098Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-en-1280-light.png",
+      "sha256": "007dd6c49a787833089d31638f6323b5476fa29cdb5831216029c6655386c7d5",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1941,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1941,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:20.597Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-en-390-dark.png",
+      "sha256": "1951b03ee12d4d17938f47a4b9b3b61050a4382ed99e9d2ca28bb8d9f7a1df3b",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2790,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2790,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:16.542Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "parent-closed-en-390-light.png",
+      "sha256": "75b3ac7c3d9183c5b22f6980b33e3311e87fb3df8b8269050cda8c6adaf1f1cc",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2790,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 2790,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:16.194Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-de-1280-dark.png",
+      "sha256": "8e6ef15ef72fef9d3b054558c1a77b6f006be877f9dd3b3eec700be6ae078341",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2135,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2135,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:22.846Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-de-1280-light.png",
+      "sha256": "df89be3d80a16da0fc6ca32ec7bb4bbcf3260655991f50cb09116948c6bc0381",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2135,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2135,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:22.445Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-de-390-dark.png",
+      "sha256": "c22d3f445123061fafcbe9e29d7e92cc6c5625e78b82fb8b1c6c86d6c3c99fbc",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3810,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3810,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:18.077Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-de-390-light.png",
+      "sha256": "43789a7f29ff7e9f980b393b0935f3246d3f68ad751352dfb4b4728f260f32ac",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3810,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3810,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:17.727Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-en-1280-dark.png",
+      "sha256": "e27e45a58ab8d84219886fbb01090c431641e3959879c75bcc49b6e7d96e40d6",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2113,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2113,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:20.887Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-en-1280-light.png",
+      "sha256": "7061178c9a2a837d7cd1f041d85056f9526cf185f8c5f1b8235dcb6e3c45f822",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2113,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 2113,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:20.472Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-en-390-dark.png",
+      "sha256": "9529ca24dd17e09ab52413f4045e53dc69ce18daea5816242df3d5d6cfef1f7e",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3648,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3648,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:16.438Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-E-en-390-light.png",
+      "sha256": "b2d87428e84239f018c8f5e0ed7980b57bc0b77587f9d46a2e84629b08ee686b",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3648,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 3648,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:16.093Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-de-1280-dark.png",
+      "sha256": "abc81e41645a879b7337ef00d64a96090513d24df4007cb59915acaa3ed6fe2f",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1118,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1118,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:22.704Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-de-1280-light.png",
+      "sha256": "b9fb3dc338576afc47e3f5438f27157edb9f4e3851c2970ec58717f6d59050ea",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1118,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1118,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:22.320Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-de-390-dark.png",
+      "sha256": "e838f570dbd12cf62315f1786ca1731978c510629a4b8475514e57b046627d48",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1923,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1923,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:17.966Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-de-390-light.png",
+      "sha256": "1a6624c8df91eb14cc5803aea58f247db91ae0af99b1494043eb837d0c6727fb",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1923,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1923,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "de"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:17.648Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-en-1280-dark.png",
+      "sha256": "1e826fa96d9bdeecd573ccb8d9f17b067d7415131a5d502fc81db033629d6272",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1100,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "dark",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1100,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:20.729Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-en-1280-light.png",
+      "sha256": "71bfd9102a41a50aee0ae61c2de9508b943c92ad5155bb7024d3bf3cbed47a90",
+      "before": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1100,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 1280,
+        "height": 900,
+        "theme": "light",
+        "coarse": false,
+        "hoverNone": false,
+        "touchPoints": 0,
+        "scrollY": 1100,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:20.352Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-en-390-dark.png",
+      "sha256": "0f69113f27785274e44459f2590b360758b2a9648a3b4383df93fe19fef163e8",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1922,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "dark",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1922,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:16.315Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    },
+    {
+      "file": "school-M-en-390-light.png",
+      "sha256": "f71b9129b9d59a354bdead23af9c691a97ccf2375b7a594a4c9af712c957e2db",
+      "before": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1922,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "after": {
+        "width": 390,
+        "height": 900,
+        "theme": "light",
+        "coarse": true,
+        "hoverNone": true,
+        "touchPoints": 1,
+        "scrollY": 1922,
+        "hash": "#eltern/fach/maths?kind=p_3ZHBYPYJHNFWEPYJG6QGV77SZA",
+        "parentLanguage": "en"
+      },
+      "sourceIndexSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
+      "captureCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+      "capturedUTC": "2026-12-05T11:51:15.984Z",
+      "servedFixtureSHA256": "17e7cf1aebca4d88664b118d6751aa42118f757c045e6bbe2c935933430f2141",
+      "physicalDevice": false,
+      "synthetic": true,
+      "fullPage": false
+    }
+  ],
+  "sourceEntries": [
+    {
+      "id": "SG-04-manual-alternate-390-light",
+      "page": 4,
+      "label": "Evaluations & Aufgabensteuerung",
+      "anchor": "manual-alternate",
+      "selector": "[data-bq-page=\"4\"] .bq-practice",
+      "nth": 0,
+      "configuration": "390-light",
+      "captureKind": "new-original-fixed-viewport-CDP-ranges-no-resize-no-stitch",
+      "capturedAt": "2026-12-04T06:29:31.025Z",
+      "file": "images/04-manual-alternate-light-390-part001.png",
+      "fragments": [
+        {
+          "file": "images/04-manual-alternate-light-390-part001.png",
+          "sha256": "df487f374feab1e6062bca8af5f521f00be1d637cdd70c7f8c605d4e4f1bced5",
+          "bytes": 52842,
+          "pngDimensions": {
+            "width": 308,
+            "height": 814
+          },
+          "clip": {
+            "x": 41,
+            "y": 22065.53125,
+            "width": 308,
+            "height": 814.3125,
+            "scale": 1
+          },
+          "elementRange": {
+            "start": 0,
+            "end": 814.3125,
+            "total": 814.3125
+          },
+          "before": {
+            "viewport": {
+              "width": 390,
+              "height": 900
+            },
+            "theme": "light",
+            "preset": "peter",
+            "device": "phone",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "light",
+              "themeChoice": "system",
+              "device": "phone",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": true,
+            "pointerCoarse": true,
+            "maxTouchPoints": 1,
+            "scrollY": 22066,
+            "route": "#alle"
+          },
+          "after": {
+            "viewport": {
+              "width": 390,
+              "height": 900
+            },
+            "theme": "light",
+            "preset": "peter",
+            "device": "phone",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "light",
+              "themeChoice": "system",
+              "device": "phone",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": true,
+            "pointerCoarse": true,
+            "maxTouchPoints": 1,
+            "scrollY": 22066,
+            "route": "#alle"
+          },
+          "capturedAt": "2026-12-04T06:29:31.025Z"
+        }
+      ],
+      "completeElementRange": true,
+      "box": {
+        "x": 41,
+        "y": 341.53125,
+        "width": 308,
+        "height": 814.3125
+      },
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "light",
+        "preset": "peter",
+        "device": "phone",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "phone",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1,
+        "scrollY": 22066,
+        "route": "#alle"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "light",
+        "preset": "peter",
+        "device": "phone",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "phone",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1,
+        "scrollY": 22066,
+        "route": "#alle"
+      },
+      "observed": {
+        "heading": "Practice your skills",
+        "textSample": "Practice your skills\n\n8 Aufgaben je Runde · eine Einstellung für alle Fächer\n\nAutomatisch\nManuell\n1 · FOKUSTHEMEN · VON IHNEN GEWÄHLT\nWord Problems · Maths\nvon Ihnen gewählt\nNumber Combinations · Maths\nvon Ihnen gewählt\nOpinion Writing · English\nvon Ihnen gewählt\n\nÄndern unter „Quests manuell auswählen“.\n\n2 · LEARNING GOALS\n\nWord Problems · Maths · Learning goal · pausiert\n\nTime & Numbers · Maths · Learning goal · pausiert\n\nBei Manuell übt Big Quest Learning goals nicht extra. Ihr Stand bleibt gespeichert und läuft weiter, wenn Sie zurück auf Automatisch stellen.\n\nZu Automatisch wechseln",
+        "selected": [
+          {
+            "label": "Manuell",
+            "segment": "manual",
+            "box": null
+          }
+        ],
+        "openDetails": [],
+        "state14Current": null,
+        "state14Box": null,
+        "pending": null,
+        "questionFor": null,
+        "questionHidden": false,
+        "statesShown": [],
+        "demoStateAttributes": []
+      },
+      "pairing": "Alternate p4 manual composition; primary final Manual counterpart is p14 box last (framed groups)."
+    },
+    {
+      "id": "SG-04-manual-alternate-390-dark",
+      "page": 4,
+      "label": "Evaluations & Aufgabensteuerung",
+      "anchor": "manual-alternate",
+      "selector": "[data-bq-page=\"4\"] .bq-practice",
+      "nth": 0,
+      "configuration": "390-dark",
+      "captureKind": "new-original-fixed-viewport-CDP-ranges-no-resize-no-stitch",
+      "capturedAt": "2026-12-04T06:30:42.131Z",
+      "file": "images/04-manual-alternate-dark-390-part001.png",
+      "fragments": [
+        {
+          "file": "images/04-manual-alternate-dark-390-part001.png",
+          "sha256": "727c945fb9095ed774bde76536d3b27223fc681b54141fd4204e595d35473e03",
+          "bytes": 53695,
+          "pngDimensions": {
+            "width": 308,
+            "height": 814
+          },
+          "clip": {
+            "x": 41,
+            "y": 22065.53125,
+            "width": 308,
+            "height": 814.3125,
+            "scale": 1
+          },
+          "elementRange": {
+            "start": 0,
+            "end": 814.3125,
+            "total": 814.3125
+          },
+          "before": {
+            "viewport": {
+              "width": 390,
+              "height": 900
+            },
+            "theme": "dark",
+            "preset": "peter",
+            "device": "phone",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "dark",
+              "themeChoice": "system",
+              "device": "phone",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": true,
+            "pointerCoarse": true,
+            "maxTouchPoints": 1,
+            "scrollY": 22066,
+            "route": "#alle"
+          },
+          "after": {
+            "viewport": {
+              "width": 390,
+              "height": 900
+            },
+            "theme": "dark",
+            "preset": "peter",
+            "device": "phone",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "dark",
+              "themeChoice": "system",
+              "device": "phone",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": true,
+            "pointerCoarse": true,
+            "maxTouchPoints": 1,
+            "scrollY": 22066,
+            "route": "#alle"
+          },
+          "capturedAt": "2026-12-04T06:30:42.131Z"
+        }
+      ],
+      "completeElementRange": true,
+      "box": {
+        "x": 41,
+        "y": 341.53125,
+        "width": 308,
+        "height": 814.3125
+      },
+      "before": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "dark",
+        "preset": "peter",
+        "device": "phone",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "phone",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1,
+        "scrollY": 22066,
+        "route": "#alle"
+      },
+      "after": {
+        "viewport": {
+          "width": 390,
+          "height": 900
+        },
+        "theme": "dark",
+        "preset": "peter",
+        "device": "phone",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "phone",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": true,
+        "pointerCoarse": true,
+        "maxTouchPoints": 1,
+        "scrollY": 22066,
+        "route": "#alle"
+      },
+      "observed": {
+        "heading": "Practice your skills",
+        "textSample": "Practice your skills\n\n8 Aufgaben je Runde · eine Einstellung für alle Fächer\n\nAutomatisch\nManuell\n1 · FOKUSTHEMEN · VON IHNEN GEWÄHLT\nWord Problems · Maths\nvon Ihnen gewählt\nNumber Combinations · Maths\nvon Ihnen gewählt\nOpinion Writing · English\nvon Ihnen gewählt\n\nÄndern unter „Quests manuell auswählen“.\n\n2 · LEARNING GOALS\n\nWord Problems · Maths · Learning goal · pausiert\n\nTime & Numbers · Maths · Learning goal · pausiert\n\nBei Manuell übt Big Quest Learning goals nicht extra. Ihr Stand bleibt gespeichert und läuft weiter, wenn Sie zurück auf Automatisch stellen.\n\nZu Automatisch wechseln",
+        "selected": [
+          {
+            "label": "Manuell",
+            "segment": "manual",
+            "box": null
+          }
+        ],
+        "openDetails": [],
+        "state14Current": null,
+        "state14Box": null,
+        "pending": null,
+        "questionFor": null,
+        "questionHidden": false,
+        "statesShown": [],
+        "demoStateAttributes": []
+      },
+      "pairing": "Alternate p4 manual composition; primary final Manual counterpart is p14 box last (framed groups)."
+    },
+    {
+      "id": "SG-04-manual-alternate-1280-light",
+      "page": 4,
+      "label": "Evaluations & Aufgabensteuerung",
+      "anchor": "manual-alternate",
+      "selector": "[data-bq-page=\"4\"] .bq-practice",
+      "nth": 0,
+      "configuration": "1280-light",
+      "captureKind": "new-original-fixed-viewport-CDP-ranges-no-resize-no-stitch",
+      "capturedAt": "2026-12-04T06:31:00.074Z",
+      "file": "images/04-manual-alternate-light-1280-part001.png",
+      "fragments": [
+        {
+          "file": "images/04-manual-alternate-light-1280-part001.png",
+          "sha256": "4aa995fdd07b96ad60ef12921de63337ca8459e84ed59edeaf2207202f939b2e",
+          "bytes": 54263,
+          "pngDimensions": {
+            "width": 1174,
+            "height": 492
+          },
+          "clip": {
+            "x": 53,
+            "y": 12873.484375,
+            "width": 1174,
+            "height": 492.65625,
+            "scale": 1
+          },
+          "elementRange": {
+            "start": 0,
+            "end": 492.65625,
+            "total": 492.65625
+          },
+          "before": {
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "theme": "light",
+            "preset": "peter",
+            "device": "desktop",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "light",
+              "themeChoice": "system",
+              "device": "desktop",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": false,
+            "pointerCoarse": false,
+            "maxTouchPoints": 0,
+            "scrollY": 12873,
+            "route": "#alle"
+          },
+          "after": {
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "theme": "light",
+            "preset": "peter",
+            "device": "desktop",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "light",
+              "themeChoice": "system",
+              "device": "desktop",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": false,
+            "pointerCoarse": false,
+            "maxTouchPoints": 0,
+            "scrollY": 12873,
+            "route": "#alle"
+          },
+          "capturedAt": "2026-12-04T06:31:00.074Z"
+        }
+      ],
+      "completeElementRange": true,
+      "box": {
+        "x": 53,
+        "y": 411.484375,
+        "width": 1174,
+        "height": 492.65625
+      },
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "light",
+        "preset": "peter",
+        "device": "desktop",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0,
+        "scrollY": 12873,
+        "route": "#alle"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "light",
+        "preset": "peter",
+        "device": "desktop",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0,
+        "scrollY": 12873,
+        "route": "#alle"
+      },
+      "observed": {
+        "heading": "Practice your skills",
+        "textSample": "Practice your skills\n\n8 Aufgaben je Runde · eine Einstellung für alle Fächer\n\nAutomatisch\nManuell\n1 · FOKUSTHEMEN · VON IHNEN GEWÄHLT\nWord Problems · Maths\nvon Ihnen gewählt\nNumber Combinations · Maths\nvon Ihnen gewählt\nOpinion Writing · English\nvon Ihnen gewählt\n\nÄndern unter „Quests manuell auswählen“.\n\n2 · LEARNING GOALS\n\nWord Problems · Maths · Learning goal · pausiert\n\nTime & Numbers · Maths · Learning goal · pausiert\n\nBei Manuell übt Big Quest Learning goals nicht extra. Ihr Stand bleibt gespeichert und läuft weiter, wenn Sie zurück auf Automatisch stellen.\n\nZu Automatisch wechseln",
+        "selected": [
+          {
+            "label": "Manuell",
+            "segment": "manual",
+            "box": null
+          }
+        ],
+        "openDetails": [],
+        "state14Current": null,
+        "state14Box": null,
+        "pending": null,
+        "questionFor": null,
+        "questionHidden": false,
+        "statesShown": [],
+        "demoStateAttributes": []
+      },
+      "pairing": "Alternate p4 manual composition; primary final Manual counterpart is p14 box last (framed groups)."
+    },
+    {
+      "id": "SG-04-manual-alternate-1280-dark",
+      "page": 4,
+      "label": "Evaluations & Aufgabensteuerung",
+      "anchor": "manual-alternate",
+      "selector": "[data-bq-page=\"4\"] .bq-practice",
+      "nth": 0,
+      "configuration": "1280-dark",
+      "captureKind": "new-original-fixed-viewport-CDP-ranges-no-resize-no-stitch",
+      "capturedAt": "2026-12-04T06:31:23.814Z",
+      "file": "images/04-manual-alternate-dark-1280-part001.png",
+      "fragments": [
+        {
+          "file": "images/04-manual-alternate-dark-1280-part001.png",
+          "sha256": "4b413db83f034979720385b9a8aabc7ebd3406194ca2002d84f8f0ce14144f90",
+          "bytes": 55254,
+          "pngDimensions": {
+            "width": 1174,
+            "height": 492
+          },
+          "clip": {
+            "x": 53,
+            "y": 12873.484375,
+            "width": 1174,
+            "height": 492.65625,
+            "scale": 1
+          },
+          "elementRange": {
+            "start": 0,
+            "end": 492.65625,
+            "total": 492.65625
+          },
+          "before": {
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "theme": "dark",
+            "preset": "peter",
+            "device": "desktop",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "dark",
+              "themeChoice": "system",
+              "device": "desktop",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": false,
+            "pointerCoarse": false,
+            "maxTouchPoints": 0,
+            "scrollY": 12873,
+            "route": "#alle"
+          },
+          "after": {
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "theme": "dark",
+            "preset": "peter",
+            "device": "desktop",
+            "questDisplay": "bars",
+            "choices": {
+              "preset": "peter",
+              "theme": "dark",
+              "themeChoice": "system",
+              "device": "desktop",
+              "button": "shadow",
+              "overviewEvaluation": "with",
+              "dialog": "surface",
+              "subjects": "tiles",
+              "questDisplay": "bars",
+              "parentHead": "child",
+              "notice": "strip",
+              "shadow": "subtle"
+            },
+            "hoverNone": false,
+            "pointerCoarse": false,
+            "maxTouchPoints": 0,
+            "scrollY": 12873,
+            "route": "#alle"
+          },
+          "capturedAt": "2026-12-04T06:31:23.814Z"
+        }
+      ],
+      "completeElementRange": true,
+      "box": {
+        "x": 53,
+        "y": 411.484375,
+        "width": 1174,
+        "height": 492.65625
+      },
+      "before": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "dark",
+        "preset": "peter",
+        "device": "desktop",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0,
+        "scrollY": 12873,
+        "route": "#alle"
+      },
+      "after": {
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "theme": "dark",
+        "preset": "peter",
+        "device": "desktop",
+        "questDisplay": "bars",
+        "choices": {
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "shadow": "subtle"
+        },
+        "hoverNone": false,
+        "pointerCoarse": false,
+        "maxTouchPoints": 0,
+        "scrollY": 12873,
+        "route": "#alle"
+      },
+      "observed": {
+        "heading": "Practice your skills",
+        "textSample": "Practice your skills\n\n8 Aufgaben je Runde · eine Einstellung für alle Fächer\n\nAutomatisch\nManuell\n1 · FOKUSTHEMEN · VON IHNEN GEWÄHLT\nWord Problems · Maths\nvon Ihnen gewählt\nNumber Combinations · Maths\nvon Ihnen gewählt\nOpinion Writing · English\nvon Ihnen gewählt\n\nÄndern unter „Quests manuell auswählen“.\n\n2 · LEARNING GOALS\n\nWord Problems · Maths · Learning goal · pausiert\n\nTime & Numbers · Maths · Learning goal · pausiert\n\nBei Manuell übt Big Quest Learning goals nicht extra. Ihr Stand bleibt gespeichert und läuft weiter, wenn Sie zurück auf Automatisch stellen.\n\nZu Automatisch wechseln",
+        "selected": [
+          {
+            "label": "Manuell",
+            "segment": "manual",
+            "box": null
+          }
+        ],
+        "openDetails": [],
+        "state14Current": null,
+        "state14Box": null,
+        "pending": null,
+        "questionFor": null,
+        "questionHidden": false,
+        "statesShown": [],
+        "demoStateAttributes": []
+      },
+      "pairing": "Alternate p4 manual composition; primary final Manual counterpart is p14 box last (framed groups)."
+    }
+  ],
+  "sources": [
+    {
+      "file": "04-manual-alternate-light-390-part001.png",
+      "sha256": "df487f374feab1e6062bca8af5f521f00be1d637cdd70c7f8c605d4e4f1bced5",
+      "originalPath": "/workspace/work/bq-ui-fix-control-20261204/visual-pre/images/04-manual-alternate-light-390-part001.png",
+      "metadata": {
+        "file": "images/04-manual-alternate-light-390-part001.png",
+        "sha256": "df487f374feab1e6062bca8af5f521f00be1d637cdd70c7f8c605d4e4f1bced5",
+        "bytes": 52842,
+        "pngDimensions": {
+          "width": 308,
+          "height": 814
+        },
+        "clip": {
+          "x": 41,
+          "y": 22065.53125,
+          "width": 308,
+          "height": 814.3125,
+          "scale": 1
+        },
+        "elementRange": {
+          "start": 0,
+          "end": 814.3125,
+          "total": 814.3125
+        },
+        "before": {
+          "viewport": {
+            "width": 390,
+            "height": 900
+          },
+          "theme": "light",
+          "preset": "peter",
+          "device": "phone",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "light",
+            "themeChoice": "system",
+            "device": "phone",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": true,
+          "pointerCoarse": true,
+          "maxTouchPoints": 1,
+          "scrollY": 22066,
+          "route": "#alle"
+        },
+        "after": {
+          "viewport": {
+            "width": 390,
+            "height": 900
+          },
+          "theme": "light",
+          "preset": "peter",
+          "device": "phone",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "light",
+            "themeChoice": "system",
+            "device": "phone",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": true,
+          "pointerCoarse": true,
+          "maxTouchPoints": 1,
+          "scrollY": 22066,
+          "route": "#alle"
+        },
+        "capturedAt": "2026-12-04T06:29:31.025Z"
+      }
+    },
+    {
+      "file": "04-manual-alternate-dark-390-part001.png",
+      "sha256": "727c945fb9095ed774bde76536d3b27223fc681b54141fd4204e595d35473e03",
+      "originalPath": "/workspace/work/bq-ui-fix-control-20261204/visual-pre/images/04-manual-alternate-dark-390-part001.png",
+      "metadata": {
+        "file": "images/04-manual-alternate-dark-390-part001.png",
+        "sha256": "727c945fb9095ed774bde76536d3b27223fc681b54141fd4204e595d35473e03",
+        "bytes": 53695,
+        "pngDimensions": {
+          "width": 308,
+          "height": 814
+        },
+        "clip": {
+          "x": 41,
+          "y": 22065.53125,
+          "width": 308,
+          "height": 814.3125,
+          "scale": 1
+        },
+        "elementRange": {
+          "start": 0,
+          "end": 814.3125,
+          "total": 814.3125
+        },
+        "before": {
+          "viewport": {
+            "width": 390,
+            "height": 900
+          },
+          "theme": "dark",
+          "preset": "peter",
+          "device": "phone",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "dark",
+            "themeChoice": "system",
+            "device": "phone",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": true,
+          "pointerCoarse": true,
+          "maxTouchPoints": 1,
+          "scrollY": 22066,
+          "route": "#alle"
+        },
+        "after": {
+          "viewport": {
+            "width": 390,
+            "height": 900
+          },
+          "theme": "dark",
+          "preset": "peter",
+          "device": "phone",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "dark",
+            "themeChoice": "system",
+            "device": "phone",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": true,
+          "pointerCoarse": true,
+          "maxTouchPoints": 1,
+          "scrollY": 22066,
+          "route": "#alle"
+        },
+        "capturedAt": "2026-12-04T06:30:42.131Z"
+      }
+    },
+    {
+      "file": "04-manual-alternate-light-1280-part001.png",
+      "sha256": "4aa995fdd07b96ad60ef12921de63337ca8459e84ed59edeaf2207202f939b2e",
+      "originalPath": "/workspace/work/bq-ui-fix-control-20261204/visual-pre/images/04-manual-alternate-light-1280-part001.png",
+      "metadata": {
+        "file": "images/04-manual-alternate-light-1280-part001.png",
+        "sha256": "4aa995fdd07b96ad60ef12921de63337ca8459e84ed59edeaf2207202f939b2e",
+        "bytes": 54263,
+        "pngDimensions": {
+          "width": 1174,
+          "height": 492
+        },
+        "clip": {
+          "x": 53,
+          "y": 12873.484375,
+          "width": 1174,
+          "height": 492.65625,
+          "scale": 1
+        },
+        "elementRange": {
+          "start": 0,
+          "end": 492.65625,
+          "total": 492.65625
+        },
+        "before": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "theme": "light",
+          "preset": "peter",
+          "device": "desktop",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "light",
+            "themeChoice": "system",
+            "device": "desktop",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": false,
+          "pointerCoarse": false,
+          "maxTouchPoints": 0,
+          "scrollY": 12873,
+          "route": "#alle"
+        },
+        "after": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "theme": "light",
+          "preset": "peter",
+          "device": "desktop",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "light",
+            "themeChoice": "system",
+            "device": "desktop",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": false,
+          "pointerCoarse": false,
+          "maxTouchPoints": 0,
+          "scrollY": 12873,
+          "route": "#alle"
+        },
+        "capturedAt": "2026-12-04T06:31:00.074Z"
+      }
+    },
+    {
+      "file": "04-manual-alternate-dark-1280-part001.png",
+      "sha256": "4b413db83f034979720385b9a8aabc7ebd3406194ca2002d84f8f0ce14144f90",
+      "originalPath": "/workspace/work/bq-ui-fix-control-20261204/visual-pre/images/04-manual-alternate-dark-1280-part001.png",
+      "metadata": {
+        "file": "images/04-manual-alternate-dark-1280-part001.png",
+        "sha256": "4b413db83f034979720385b9a8aabc7ebd3406194ca2002d84f8f0ce14144f90",
+        "bytes": 55254,
+        "pngDimensions": {
+          "width": 1174,
+          "height": 492
+        },
+        "clip": {
+          "x": 53,
+          "y": 12873.484375,
+          "width": 1174,
+          "height": 492.65625,
+          "scale": 1
+        },
+        "elementRange": {
+          "start": 0,
+          "end": 492.65625,
+          "total": 492.65625
+        },
+        "before": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "theme": "dark",
+          "preset": "peter",
+          "device": "desktop",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "dark",
+            "themeChoice": "system",
+            "device": "desktop",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": false,
+          "pointerCoarse": false,
+          "maxTouchPoints": 0,
+          "scrollY": 12873,
+          "route": "#alle"
+        },
+        "after": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "theme": "dark",
+          "preset": "peter",
+          "device": "desktop",
+          "questDisplay": "bars",
+          "choices": {
+            "preset": "peter",
+            "theme": "dark",
+            "themeChoice": "system",
+            "device": "desktop",
+            "button": "shadow",
+            "overviewEvaluation": "with",
+            "dialog": "surface",
+            "subjects": "tiles",
+            "questDisplay": "bars",
+            "parentHead": "child",
+            "notice": "strip",
+            "shadow": "subtle"
+          },
+          "hoverNone": false,
+          "pointerCoarse": false,
+          "maxTouchPoints": 0,
+          "scrollY": 12873,
+          "route": "#alle"
+        },
+        "capturedAt": "2026-12-04T06:31:23.814Z"
+      }
+    }
+  ],
+  "publicSelected": [
+    "manual-no-evaluation-en-390-light.png",
+    "manual-with-evaluation-de-390-dark.png",
+    "confirmed-import-en-390-light.png",
+    "confirmed-import-de-390-dark.png",
+    "confirmed-import-en-1280-dark.png",
+    "confirmed-import-de-1280-light.png",
+    "school-M-en-390-light.png",
+    "school-E-de-390-dark.png",
+    "parent-closed-en-1280-dark.png",
+    "about-closed-de-390-light.png"
+  ],
+  "build": {
+    "sourceCommit": "46d338e4fb31ec4fc1121c668a0e4c847936b14a",
+    "synthetic": true,
+    "publication": false,
+    "realAccounts": false,
+    "realSchoolData": false,
+    "node": "v22.23.4",
+    "test": {
+      "ziel": "/workspace/work/bq-ui-h0104-20261205/codex/build/test",
+      "dateien": [
+        "index.html",
+        "manifest.webmanifest",
+        "icon-180.png",
+        "icon-192.png",
+        "icon-512.png"
+      ],
+      "appBytes": 7118977,
+      "version": {
+        "major": 0,
+        "minor": 165,
+        "patch": 2,
+        "kanal": "beta",
+        "n": 365,
+        "hash": "46d338e",
+        "date": "05.12.2026 12:50",
+        "draft": false
+      },
+      "pruefungen": [
+        {
+          "name": "Schuldaten leer (SCHOOL_DATA=null)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "kein Text aus schuldaten.json (35 gesucht)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Konten leer (APP_ACCOUNTS ohne konten.json)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "keine Kennung und kein Startcode-Hash aus konten.json (12 gesucht)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "ohne Familienpasswort (kein Tresor, App im Klartext)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Salz des Familienpassworts fehlt",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "kein bq2_, bq_, Token der Werkstatt-Apps, bqUpdateTo",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "feste Speicherstellen nur mit bqt (13 gefunden)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Token-Eintrag bqt_gh",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Geraetedaten und Token geraeteweit (GLOBAL_KEYS)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "mit dem Test-Repo verbunden (pahlborn/bis-school-app-testdaten)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Schulbewertungen nur auf der Testinstanz",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Aktualisierung ohne Schluessel (Version aus der Seite im Klartext)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "keine verbotenen Woerter (17 gesucht, ganze App)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Schriften eingebettet, nichts von Google Fonts (Fredoka, Nunito)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Testbau (Module github, konto, geraeteabgleich)",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Version eingesetzt",
+          "ok": true,
+          "fund": ""
+        },
+        {
+          "name": "Name \"Test\" auf dem Home-Bildschirm",
+          "ok": true,
+          "fund": ""
+        }
+      ]
+    },
+    "dist": {
+      "ziel": "/workspace/work/bq-ui-h0104-20261205/codex/build/encrypted",
+      "dateien": [
+        "index.html",
+        "manifest.webmanifest",
+        "icon-180.png",
+        "icon-192.png",
+        "icon-512.png"
+      ],
+      "appBytes": 6441598,
+      "version": {
+        "major": 0,
+        "minor": 165,
+        "patch": 2,
+        "kanal": "beta",
+        "n": 365,
+        "hash": "46d338e",
+        "date": "05.12.2026 12:50",
+        "draft": false
+      },
+      "konten": 0,
+      "huelleBytes": 8595912
+    },
+    "hashes": {
+      "test/icon-180.png": "3c63f5f3182aa21558d379836eee4e42b391e59ce417f48eff175c08efe29ee6",
+      "test/icon-192.png": "a7978e221d0a4644f99ddde5a687178677fcad59787ac52f2400dc736ef81add",
+      "test/icon-512.png": "0f812cebfc6dfe6c9199d51537d847a193dcf0c304ed0bf7d37a40a7c5ff6988",
+      "test/index.html": "796df39c46f84ff74cf9aaa5b681e80c5c358eef38361d7bb0f6f7c5118ca3c9",
+      "test/manifest.webmanifest": "3fd8fd91f56de3813d2c7135afd4b15959bf567b4662b4ac29d5a73ba807d689",
+      "encrypted/icon-180.png": "3c63f5f3182aa21558d379836eee4e42b391e59ce417f48eff175c08efe29ee6",
+      "encrypted/icon-192.png": "a7978e221d0a4644f99ddde5a687178677fcad59787ac52f2400dc736ef81add",
+      "encrypted/icon-512.png": "0f812cebfc6dfe6c9199d51537d847a193dcf0c304ed0bf7d37a40a7c5ff6988",
+      "encrypted/index.html": "b1e0d4302252e1305b5ac658c70dcbc7a669a75a450982d88aa01bd2edaa6c47",
+      "encrypted/manifest.webmanifest": "580226b404638f147e7cae9c3dd742d06d4e91f3298c45381a0d8534a5421872"
+    }
+  },
+  "testStatus": {
+    "finalCore": {
+      "tests": 35,
+      "pass": 35,
+      "fail": 0,
+      "binding": "cac85bf; module unchanged at46d, H03/H01/H02 unchanged by literal concept delta"
+    },
+    "postConcept": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "binding": "46d338e4fb31ec4fc1121c668a0e4c847936b14a"
+    },
+    "originalConcept": {
+      "tests": 1,
+      "pass": 1,
+      "deChars": 6757,
+      "enChars": 6266,
+      "limit": 7000
+    },
+    "affectedOriginals": {
+      "tests": 4,
+      "pass": 4,
+      "binding": "same unaffected behavior bytes, exact inverses preserve full index except approved presentation/copy"
+    },
+    "expectedDeclaredDefault": 1436,
+    "completeStandardCI": "PENDING Root PR update; no long local full retry",
+    "ClaudeApproval": "PENDING actual Peter Claude-chat report only"
+  },
+  "limits": [
+    "All screenshots are original fullPage:false viewport captures, with targeted component/paragraph scrolled into view. They are not complete-page/range coverage.",
+    "Source catalogue component width and app viewport are different geometry. No equal-width pixel PASS; actual computed recipe compared in same canonical parent contexts by tests.",
+    "H04 M/E and parent images use explicitly synthetic retained historical closure records with matching schoolDay, not a claim that a new modern import preserves a removed trace.",
+    "Fixture source includes test hooks/synthetic account transport; sourceIndexSHA256 and servedFixtureSHA256 are distinct, both recorded.",
+    "True coarse/nohover/touch1 Chromium emulation before/after390 capture is not physical Safari/iPad evidence.",
+    "Prior 518-image archive remains unchanged at its historical source; no relabelling or image editing."
+  ],
+  "archive": {
+    "file": "h0104-originale.zip",
+    "sha256": "8d1a855d45358ef2e78e842063bd975c03d6762bd8b90c7f56c82569a64c6711",
+    "bytes": 5154664,
+    "rawPNGs": 68,
+    "offlineGallery": "galerie.html"
+  }
+}

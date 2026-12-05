@@ -46,3 +46,5 @@ Der abschließende Test-/Dokumentationsstand `43c14bc` ergänzt nur die drei bel
 ## Ergänzung 05.12.2026 · Peters Entscheidungen H01–H04
 
 Die nachfolgende [begrenzte Umsetzung und Prüfung](h0104.md) gehört weiterhin zu PR #387 und Version 0.165.2-beta. H01/H02 bestätigen den erhaltenen Aufbau und die Anfangs-/Rückkehrzustände. H03 legt drei gefüllte Rückkehr-Hauptknöpfe fest; H04 liefert wörtliche EN-/DE-Texte mit tatsächlicher M-/E-Stufe. Der frühere Stand dieses Dokuments, seine Bilder und Läufe bleiben an die damals angegebenen Commits gebunden. Die Ergänzung übernimmt keinen alten grünen CI-Lauf als neuen Nachweis. H05/H09 bleiben offen; Claude-Abnahme und Peters Merge-Ja werden nicht aus technischen Prüfungen abgeleitet.
+
+Endgültiger Ergänzungsstand: `46d338e` mit tatsächlichem Originalbuild 18/18 und verschlüsseltem Bytevergleich; [64 aktuelle ergänzende App-Originale](h0104.md#kompakte-endgültige-originalbilder), separat gehasht und nach Sprache/Medien gebunden. Die zusätzliche Konzeptwortlautfrage ist durch Peters tatsächliche Antwort geschlossen. Vollständige reguläre CI und menschliche Abnahme des neuen PR-Stands bleiben offen.
