@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-preset="dummy" data-theme="light" data-theme-choice="light" data-device="desktop" data-button="flat" data-overview-evaluation="with" data-dialog="surface" data-subjects="list" data-quest-display="bars" data-parent-head="parent" data-notice="strip">
+<html lang="de" data-preset="dummy" data-theme="light" data-theme-choice="light" data-device="desktop" data-button="flat" data-overview-evaluation="with" data-dialog="surface" data-subjects="list" data-quest-display="bars" data-parent-head="parent" data-notice="strip" data-viewer-role="parent" data-load-state="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
   <script src="lieferung2-711.js" defer></script>
   <script src="lieferung2-1213.js" defer></script>
   <script src="lieferung2-15.js" defer></script>
+  <script src="lieferung4-global.js" defer></script>
+  <script src="lieferung4-admin.js" defer></script>
   <script src="styleguide.js" defer></script>
 </head>
 <body class="sg">
@@ -54,6 +56,8 @@
           <label class="sg-field">Hinweisleiste<select name="notice" data-choice="notice"><option value="strip">Leiste</option><option value="card">Karte</option></select></label>
         </fieldset>
         <fieldset><legend>Ansicht</legend>
+          <label class="sg-field">Ansicht<select name="viewerRole" data-choice="viewerRole"><option value="parent">Eltern</option><option value="teacher">Lehrkraft</option><option value="admin">Admin</option></select></label>
+          <label class="sg-field">Zustand<select name="loadState" data-choice="loadState"><option value="normal">Normal</option><option value="loading">Laden</option><option value="error">Fehler</option></select></label>
           <label class="sg-field">Farbmodus<select name="theme" data-choice="themeChoice"><option value="light">Hell</option><option value="dark">Dunkel</option><option value="system">Folgt dem Gerät</option></select></label>
           <label class="sg-field">Breite<select name="device" data-choice="device"><option value="phone">Handy (390 px)</option><option value="desktop">Desktop (1280 px)</option></select></label>
         </fieldset>
@@ -66,7 +70,7 @@
       </form>
     </aside>
   </div>
-  <footer class="sg-footer">Lieferungen 1–3 · Gestaltung zum Ausprobieren · ausschließlich Beispieldaten</footer>
+  <footer class="sg-footer">Lieferungen 1–4 · Gestaltung zum Ausprobieren · ausschließlich Beispieldaten</footer>
   <noscript>Bitte JavaScript aktivieren, um den Styleguide auszuprobieren.</noscript>
 </body>
 </html>

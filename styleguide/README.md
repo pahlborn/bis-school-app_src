@@ -71,3 +71,7 @@ Die Entscheidungen aus dem freigegebenen Auftrag `docs/konzept/auftrag-atlas-sty
 - Hilfe, Familienformular, gemeinsame Verlassen-Rückfragen und „Über Big Quest“ nach Auftrag. Die Rückfragen haben keinerlei externe Wirkung, Daten bleiben Beispieldaten.
 
 Prüfung: `CHROMIUM_PATH=/usr/bin/chromium node styleguide/pruefen-lieferung3.mjs --bilder`; [Bildmatrix/Abweichungen](../docs/styleguide/lieferung3-abgleich.md). Kein Deployment.
+
+## Lieferung 4 (05.12.2026)
+
+Der Inhaltsabgleich aus `docs/konzept/inhaltsabgleich-styleguide.md` ist die Grundlage; die tatsächlichen App-Texte stammen aus `f61022e` (PR #387), H01–H04 und die bestätigte Einladung haben Vorrang. Die unveränderten Sollbilder bleiben der Vergleich. Neue Seiten 17 und 18 ohne Klickdummy-Gegenstück. Im Bedienfeld: Eltern, Lehrkraft oder Admin sowie Normal, Laden oder Fehler. Administration ist nur in Admin sichtbar. Alle Daten und Abläufe sind Anschauungsbeispiele (keine Anmeldung, keine externen Datenaktionen).
