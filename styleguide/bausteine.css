@@ -739,3 +739,5 @@ a.bq-guide-tile:focus-visible { outline: 3px solid var(--bq-focus); outline-offs
 .bq-concept-table th, .bq-concept-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }
 .bq-sheet-number-line { display: block; width: 100%; max-width: 400px; height: auto; fill: none; stroke: var(--bq-muted); }
 .bq-parent-bar + .bq-parent-menu { border-top: 0; padding-top: 0; padding-bottom: 10px; border-bottom: 2px solid var(--bq-line); }
+/* Zeilen mit Symbol: Umbruch eingerückt unter dem Text, nicht unter dem Symbol (Peter, 07.12.2026). */
+.bq-icon-line { display: grid; grid-template-columns: 1.5em minmax(0,1fr); column-gap: .6em; align-items: baseline; }
