@@ -85,8 +85,12 @@ async function interactions(page,width,theme){
  if(proof){await capture(page,actual,'menue-offen-390-light',width);specialPhotos++;}
  await page.keyboard.press('Escape');check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'Escape menu restores focus');
  await menu.press('Space');check(await nav.isVisible(),'menu Space');
- await nav.getByRole('button',{name:'English',exact:true}).click();check(await nav.getByRole('button',{name:'English',exact:true}).getAttribute('aria-pressed')==='true','language word selection');
- await nav.getByRole('button',{name:'Deutsch',exact:true}).click();
+ await page.keyboard.press('Escape');
+ const flag=header.locator('[data-language-toggle]');check(await flag.count()===1&&await flag.getAttribute('aria-label')==='English'&&await flag.locator('svg.bq-flag').count()===1,'language flag shows other language');
+ await flag.click();check(await header.locator('[data-language-toggle]').getAttribute('aria-label')==='Deutsch'&&await header.locator('[data-language-toggle]').evaluate(e=>document.activeElement===e),'language flag toggles and keeps focus');
+ await header.locator('[data-language-toggle]').click();check(await header.locator('[data-language-toggle]').getAttribute('aria-label')==='English','language flag back');
+ check(await header.locator('.bq-parent-bar [data-parent-logout]').isVisible()&&!await nav.locator('[data-parent-logout]').count(),'logout visible in bar');
+ await menu.press('Space');
  await actual.locator('.bq-title-large').first().click();check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'outside click menu and focus');
  await kids.focus();await kids.press('Space');check(await list.isVisible()&&await kids.getAttribute('aria-expanded')==='true','child list Space');
  if(proof){await capture(page,actual,'kinderliste-offen-390-light',width);specialPhotos++;}

@@ -697,18 +697,19 @@
 
 /* Lieferung 3 — entschieden 03.12.: compact parent navigation, popovers,
    quiet information and reusable confirmation for leaving Big Quest. */
-.bq-parent-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
-.bq-parent-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
+/* Kopfzeile Variante A (Peter, 07.12.2026): Bedienleiste oben, Elternzeile darunter. */
+.bq-parent-bar { display: flex; align-items: center; gap: 8px; min-width: 0; padding-bottom: 10px; border-bottom: 2px solid var(--bq-line); }
+.bq-parent-spacer { flex: 1 1 auto; }
+.bq-parent-flag { width: 44px; padding: 0; justify-content: center; flex: none; }
+.bq-flag { display: block; width: 28px; height: 17px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+.bq-parent-kid { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.bq-parent-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.bq-parent-title h2 { white-space: nowrap; }
 .bq-parent-title h2 { font-size: 18px; }
 .bq-parent-child { padding-inline: 5px; border-color: transparent; text-align: start; font-size: 1rem; }
-.bq-parent-actions { display: flex; align-items: center; gap: 6px; }
 .bq-parent-popup { display: grid; gap: 6px; min-width: 0; padding-top: 8px; border-top: 1px solid var(--bq-line); }
 .bq-parent-item { width: 100%; justify-content: flex-start; text-align: start; }
 .bq-parent-item[aria-pressed="true"], .bq-parent-trigger[aria-expanded="true"] { outline: 2px solid var(--bq-focus); outline-offset: -2px; }
-.bq-parent-language { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: 6px; }
-.bq-parent-language > span { grid-column: 1 / -1; }
-.bq-parent-language > button { justify-content: center; }
-.bq-parent-logout { border-top: 1px solid var(--bq-line); padding-top: 8px; margin-top: 4px; }
 .bq-quiet-lines { display: grid; gap: 5px; color: var(--bq-muted); font-size: .875em; }
 .bq-no-evaluation { display: none; }
 :root[data-overview-evaluation="without"] .bq-no-evaluation { display: block; }
@@ -737,3 +738,4 @@ a.bq-guide-tile:focus-visible { outline: 3px solid var(--bq-focus); outline-offs
 .bq-concept-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }
 .bq-concept-table th, .bq-concept-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }
 .bq-sheet-number-line { display: block; width: 100%; max-width: 400px; height: auto; fill: none; stroke: var(--bq-muted); }
+.bq-parent-bar + .bq-parent-menu { border-top: 0; padding-top: 0; padding-bottom: 10px; border-bottom: 2px solid var(--bq-line); }
