@@ -1,6 +1,6 @@
 /* Eine Quelle für den Styleguide-Rahmen. Keine App-Inhalte. */
 window.bqStyleguideStand=(()=>{
-  const delivery=5;
+  const delivery=6;
   const date='07.12.2026';
   const appVersion='0.165.2';
   const types=Object.freeze({
