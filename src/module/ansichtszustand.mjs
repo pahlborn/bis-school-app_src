@@ -65,3 +65,24 @@ export function syncRejectionDetails(storage, allowedAreas=new Set()) {
     id:safe(v.id,/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i)
   }));
 }
+
+// A device-local reading receipt, scoped to the current grown-up. It contains
+// only the stored record's identity fields, never an event, payload or credential.
+// Time/ID/reason are part of the identity: a new rejection at a full history cap
+// must reappear even when the number of saved records has not changed.
+function syncRejectionIdentity(v){return JSON.stringify(['bereich','kennung','id','grund','typ','am'].map(k=>typeof v[k]==='string'?v[k]:null));}
+function syncRejectionReceipts(storage,actor){
+  if(!actor)return [];
+  try{const v=JSON.parse(storage.getItem('bq2_'+actor+'__syncRejectionsRead')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[];}catch(e){return [];}
+}
+export function unreadSyncRejections(storage,actor,list){
+  const remaining=new Map();for(const id of syncRejectionReceipts(storage,actor))remaining.set(id,(remaining.get(id)||0)+1);
+  return list.filter(v=>{const id=syncRejectionIdentity(v),n=remaining.get(id)||0;if(!n)return true;remaining.set(id,n-1);return false;});
+}
+export function acknowledgeSyncRejections(storage,actor,list){
+  if(!actor)return false;
+  const old=syncRejectionReceipts(storage,actor),counts=new Map();for(const id of old)counts.set(id,(counts.get(id)||0)+1);
+  const current=new Map();for(const v of list){const id=syncRejectionIdentity(v);current.set(id,(current.get(id)||0)+1);}
+  for(const[id,n]of current)counts.set(id,Math.max(n,counts.get(id)||0));
+  try{storage.setItem('bq2_'+actor+'__syncRejectionsRead',JSON.stringify([...counts].flatMap(([id,n])=>Array(n).fill(id))));return true;}catch(e){return false;}
+}

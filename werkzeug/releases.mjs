@@ -10,6 +10,26 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
   "epics": [],
+  "stories": [
+    {
+      "en": "The grown-ups header keeps Menu, one other-language SVG flag, Help, and Log out visible. Child selection, sync status, and the authorized chapters keep their existing actions.",
+      "de": "Die Kopfzeile im Elternbereich zeigt Menü, eine SVG-Flagge für die andere Sprache, Hilfe und Abmelden. Kindauswahl, Abgleichzeile und berechtigte Kapitel behalten ihre bisherigen Aktionen."
+    },
+    {
+      "en": "Light mode uses the Honig colors for parents and children. Named notices and settings scopes follow Styleguide delivery 6; the overview keeps two subject tiles per row.",
+      "de": "Der helle Modus nutzt die Honig-Farben für Eltern und Kinder. Hinweise mit Namen und die Geltungsbereiche der Einstellungen folgen Styleguide Lieferung 6; die Übersicht behält zwei Fachkacheln pro Zeile."
+    }
+  ],
+  "bugfixes": [
+    {
+      "en": "Done under saved sync rejection details hides the message on this device until another rejection arrives. The diagnostic history stays available. The actual reason for the reported device rejection still needs its recorded time and reason.",
+      "de": "Erledigt unter den Details gespeicherter Abgleichzurückweisungen blendet die Meldung auf diesem Gerät aus, bis eine weitere Zurückweisung eintrifft. Der Diagnoseverlauf bleibt erreichbar. Für den tatsächlichen Grund der gemeldeten Geräte-Zurückweisung fehlen noch gespeicherter Zeitpunkt und Grund."
+    }
+  ]
+},
+  history: [{
+  "version": "V 0.165.2 (Betaversion)",
+  "epics": [],
   "stories": [],
   "bugfixes": [
     {
@@ -37,8 +57,7 @@ export const RELEASE_NOTES = {
       "de": "Die Übersicht zeigt den tatsächlichen Titelfortschritt und die letzten Inhaltsdaumen. Bei kompakten Learning-goal-Zeilen bleibt der ausführliche Verlauf in der bestehenden Fachansicht erreichbar. Familie und Abzeichen nutzen die gemeinsamen Bausteine."
     }
   ]
-},
-  history: [{
+},{
   "version": "V 0.165.1 (Betaversion)",
   "epics": [],
   "stories": [],

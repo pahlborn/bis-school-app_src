@@ -340,11 +340,11 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   await familyCopyBrowser(P, W);
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-familie-kandidat');
   const candidate = await familieBauen(TEST_PW, { ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 165, 2, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 0, 'beta']);
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
-  t.diagnostic('C/G candidate family: 0.165.1-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+  t.diagnostic('C/G candidate family: 0.166.0-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
 
 
   // Export: lesbare Seite und JSON
@@ -509,7 +509,7 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
     assert.equal(await page.locator('[data-psec="school"]').count(), 0, 'counterproof: no school section before account login');
     assert.equal(await page.locator('.pbackup-note').count(), 0, 'counterproof: no backup tip before account login');
     await elternMenueAktion(page,'#parentClose');
-    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.165\b/);
+    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.166\b/);
     await page.locator('#roleAdult').click();
     await page.locator('#loginUser').fill(accountUser);
     await page.locator('#loginPw').fill(P.pw);

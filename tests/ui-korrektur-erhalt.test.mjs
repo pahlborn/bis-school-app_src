@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile,writeFile} from 'node:fs/promises';
 import {styledFixture,surfaces,root} from './paket-s-teil3-schritt1-hilfen.mjs';
 import {elternSeite} from './app-hilfen.mjs';
+import {invertLieferung6Source,invertLieferung6Functions,l6Pins} from './lieferung6-hilfen.mjs';
 import {correctionSnapshot,assertCorrectionRetention,historicalModuleRoot} from './ui-korrektur-erhalt-hilfen.mjs';
 
 test('UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections',async t=>{
@@ -15,13 +16,13 @@ test('UI current 0.165 to 0.165.1: retained rendered facts, actions and logical 
  const moduleRoot=await historicalModuleRoot(t,'0aa8c05',root);
  const before=await styledFixture(t,{source:instrument(source),moduleRoot}),after=await styledFixture(t,{source:instrument(current)}),a=[],b=[];
  assert.deepEqual(await after.page.evaluate(()=>window.__uiConstants),await before.page.evaluate(()=>window.__uiConstants),'critical existing assessment, retry, growth, difficulty and mapping constants');
- const changedModules=execFileSync('git',['diff','0aa8c05','--name-only','--','src/module/'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean);assert.deepEqual(changedModules,['src/module/ansichtszustand.mjs','src/module/inhaltsfeedback.mjs','src/module/lueckentexte.mjs','src/module/tagesinhalte.mjs'],'only two presentation wrappers, exact reading-helper exports and literal approved H04 texts differ');const readingModule=await readFile(root+'src/module/ansichtszustand.mjs','utf8'),oldReadingModule=execFileSync('git',['show','0aa8c05:src/module/ansichtszustand.mjs'],{cwd:root,encoding:'utf8'});assert.equal(readingModule.replace(/^export function readingPath/m,'function readingPath').replace(/^export function readingNode/m,'function readingNode'),oldReadingModule,'only expose two existing UI path helpers; every module body stays exact');
- assert.equal(execFileSync('git',['diff','1cd366d','--name-only','--','styleguide/','docs/styleguide/'],{cwd:root,encoding:'utf8'}).trim(),'','protected canonical sources stay unchanged');
+ const changedModules=execFileSync('git',['diff','0aa8c05','--name-only','--','src/module/'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean);assert.deepEqual(changedModules,['src/module/ansichtszustand.mjs','src/module/inhaltsfeedback.mjs','src/module/lueckentexte.mjs','src/module/tagesinhalte.mjs'],'only two presentation wrappers, exact reading-helper exports and literal approved H04 texts differ');const actualReadingModule=await readFile(root+'src/module/ansichtszustand.mjs','utf8');assert.equal(actualReadingModule,l6Pins.module.after,'exact L6 receipt helpers only');const readingModule=l6Pins.module.before,oldReadingModule=execFileSync('git',['show','0aa8c05:src/module/ansichtszustand.mjs'],{cwd:root,encoding:'utf8'});assert.equal(readingModule.replace(/^export function readingPath/m,'function readingPath').replace(/^export function readingNode/m,'function readingNode'),oldReadingModule,'only expose two existing UI path helpers; every module body stays exact');
+ assert.equal(execFileSync('git',['diff','e7e6b16fa75702c983b3b2d52375b0c13c70573b','--name-only','--','styleguide/','docs/styleguide/'],{cwd:root,encoding:'utf8'}).trim(),'','protected canonical sources stay unchanged');
  const exactV4=JSON.parse(await readFile(new URL('./fixtures/ui-v4-functions.json',import.meta.url),'utf8'));
- const oldFunctions=await before.page.evaluate(()=>window.__uiFunctionBytes),newFunctions=await after.page.evaluate(()=>window.__uiFunctionBytes);
+ const oldFunctions=await before.page.evaluate(()=>window.__uiFunctionBytes),newFunctions=invertLieferung6Functions(await after.page.evaluate(()=>window.__uiFunctionBytes));
  // H03/H04: invert only the three exact approved literals/formatter calls.
  // Whole function/module hashes then retain every other behavior byte.
- let h04Index=current;
+ let h04Index=invertLieferung6Source(current);
  for(const[name,pin]of Object.entries(exactV4.h0104.functions)){
   const current=newFunctions[name];assert.equal(createHash('sha256').update(current).digest('hex'),pin.afterSHA256,name+' exact H03/H04 bytes');
   assert.equal(current.split(pin.afterLiteral).length,2,name+' one literal consumer');

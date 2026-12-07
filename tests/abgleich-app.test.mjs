@@ -460,7 +460,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   P.klick(`[data-kweg="${K.kennung}|${K2.geraetId()}"]`);
   await P.wartenAuf('#kWegJa'); P.klick('#kWegJa'); await P.wartenAuf('#kNeuSpaeter'); P.klick('#kNeuSpaeter');
   await runde(K2, W, 0); await K2.sync(); await P.sync();
-  assert.match(P.zeile(), /BQ-3002 · \d+ gespeicherte Zurückweisungen? Details und Lösung ⓘ$/, P.zeile());
+  assert.match(P.zeile(), /BQ-3002 · \d+ gespeicherte Zurückweisungen? Details und Lösung › ⓘ$/, P.zeile());
   // ⓘ (im Browser oeffnet ein Klick darauf die Hilfe ueber den Klick-Waechter am Dokument)
   assert.equal(P.S.lauf(() => P.S.$('#aboutBody').querySelector('#kSync .info-btn').dataset.help), 'abgleich');
   P.S.lauf(() => P.S.holen('openHelp')('abgleich'));
