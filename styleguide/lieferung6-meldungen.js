@@ -61,7 +61,9 @@ function page19(ui){
    head(ui,{sync:[lastSync,'<span>BQ-3002 · 1 gespeicherte Zurückweisung '+ui.inlineLink('Details und Lösung','#seite-3')+'</span>']})),
   entry(13,'Neues Schuljahr','Übersicht oben · wenn ein neues Schuljahr begonnen hat und die Jahrgangsstufe noch aus dem alten stammt',
    head(ui,{overview:true})+appNotice('','📅 Neues Schuljahr 2027/28: Ist [Name] jetzt in Jahrgangsstufe 4? '+small(ui,'Ja, Jahrgangsstufe 4')+' '+small(ui,'Nein, bleibt 3'))+
-   '<h3 class="bq-step-label" data-l6-variant>In der höchsten Jahrgangsstufe</h3>'+appNotice('','📅 Neues Schuljahr 2027/28: Bleibt [Name] in Jahrgangsstufe 6? '+small(ui,'Ja')))
+   '<h3 class="bq-step-label" data-l6-variant>In der höchsten Jahrgangsstufe</h3>'+appNotice('','📅 Neues Schuljahr 2027/28: Bleibt [Name] in Jahrgangsstufe 6? '+small(ui,'Ja'))),
+  entry(14,'Zugang verloren','Anmeldeseite · nach „Passwort vergessen?“',
+   window.bqL4Global.globalStates(ui))
  ];
  return '<div class="bq sg-preview bq-stack" data-bq-page="19">'+e.join('')+'</div>';
 }
