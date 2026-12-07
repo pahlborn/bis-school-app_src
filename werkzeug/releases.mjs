@@ -13,6 +13,37 @@ export const RELEASE_NOTES = {
   "stories": [],
   "bugfixes": [
     {
+      "en": "Closed Learning goals explain your choice or the actual evaluation grade. The three “Switch to Automatic” return buttons use the primary style; existing quest disclosure state, manual groups and practice rules stay the same.",
+      "de": "Geschlossene Learning goals nennen Ihre Wahl oder die tatsächliche Evaluationsstufe. Die drei Knöpfe „Zu Automatisch wechseln“ verwenden den Hauptknopf; bestehende Quest-Klappzustände, manuelle Gruppen und Übungsregeln bleiben gleich."
+    },
+    {
+      "en": "Completed background checks no longer unnecessarily replace open confirmations. If refreshing a view cancels a confirmation, focus returns to its current trigger.",
+      "de": "Abgeschlossene Hintergrundprüfungen ersetzen geöffnete Rückfragen nicht mehr unnötig. Wird eine Rückfrage beim Aktualisieren der Ansicht geschlossen, kehrt der Fokus zu ihrem aktuellen Auslöser zurück."
+    },
+    {
+      "en": "Help and the three menu destinations use real links for the selected child and identify the current page. Compact subject arrows and the inner quest action row follow their original shared components.",
+      "de": "Hilfe und die drei Menüziele sind echte Links für das ausgewählte Kind und kennzeichnen die aktuelle Seite. Kompakte Fachpfeile und die innere Aktionszeile der Quest-Details folgen ihren ursprünglichen gemeinsamen Bausteinen."
+    },
+    {
+      "en": "Secondary actions, checkboxes, quest switches and the existing Practise Today tile now retain their shared styles after updates. Quest source and practice rows align their labels, ratings and progress.",
+      "de": "Nebenaktionen, Häkchen, Quest-Schalter und die bestehende Kachel Practise Today behalten nach Aktualisierungen ihre gemeinsame Gestaltung. In Quest-Details stehen Herkunft, Übungsstand und Fortschritt in den vorgesehenen Zeilen."
+    },
+    {
+      "en": "Help groups its answers and the complete standard-to-quest catalogue for parents; teachers and admins with school access retain the catalogue below evaluations. Evaluation details use keyboard-accessible native disclosures; pending evaluations follow the evaluated list. Review text has adjacent Send and Cancel actions.",
+      "de": "Die Hilfe gliedert ihre Antworten und die vollständige Zuordnung von Standards zu Quests für Eltern; Lehrkräfte und Admins mit Schulfreigabe finden die Zuordnung weiter unter den Evaluations. Evaluations-Details lassen sich mit der Tastatur aufklappen; ausstehende Evaluations folgen der bewerteten Liste. Beim Prüfen des Textes stehen Senden und Abbrechen nebeneinander."
+    },
+    {
+      "en": "The overview shows actual title progress and recent content choices. Compact Learning-goal rows retain the detailed history in the existing subject view. Family and badge rows use the shared components.",
+      "de": "Die Übersicht zeigt den tatsächlichen Titelfortschritt und die letzten Inhaltsdaumen. Bei kompakten Learning-goal-Zeilen bleibt der ausführliche Verlauf in der bestehenden Fachansicht erreichbar. Familie und Abzeichen nutzen die gemeinsamen Bausteine."
+    }
+  ]
+},
+  history: [{
+  "version": "V 0.165.1 (Betaversion)",
+  "epics": [],
+  "stories": [],
+  "bugfixes": [
+    {
       "en": "Practice settings now group focus topics, extra Learning goals and completed goals with their subjects, sources and actions. Mode changes use a nearby confirmation. Evaluations use compact summaries and grouped details.",
       "de": "Die Aufgabensteuerung gliedert Fokusthemen, zusätzliche und abgeschlossene Learning goals mit Fach, Herkunft und Aktionen. Moduswechsel nutzen eine zugeordnete Rückfrage. Evaluations haben kompakte Zusammenfassungen und gegliederte Details."
     },
@@ -21,8 +52,7 @@ export const RELEASE_NOTES = {
       "de": "Der Lernverlauf unterscheidet erledigte, aktuelle und zukünftige Schritte korrekt. Schulische Ausgangspunkte, Sechseranzeige, Statistik, Hilfethemen, Zusatzinhalte und Kinder-Questlisten verwenden die gemeinsamen Bausteine. Lernregeln und gespeicherte Daten bleiben gleich."
     }
   ]
-},
-  history: [{
+}, {
   "version": "V 0.165 (Betaversion)",
   "epics": [],
   "stories": [

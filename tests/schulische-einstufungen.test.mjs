@@ -138,7 +138,8 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
   for (const lang of ['de', 'en']) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await kapitelOeffnen(page);
-    const catalog = page.locator('#pStandardCatalog');
+    await page.locator('#pEvaluations [data-help-go="catalog"]').click();
+    const catalog = page.locator('#pQuickAnswers [data-faq="evaluation"] > #pStandardCatalog');
     if(await catalog.evaluate(d=>d.open)){await catalog.locator('summary').focus();await page.keyboard.press('Enter');assert.equal(await catalog.evaluate(d=>d.open),false,'native keyboard closes the preserved state');}
     await catalog.locator('summary').focus();
     await page.keyboard.press('Enter');
@@ -158,6 +159,7 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
       await new Promise(resolve => requestAnimationFrame(resolve));
       await new Promise(resolve => requestAnimationFrame(resolve));
     });
+    await page.goBack();await page.locator('select[data-psf="sort"]').waitFor();
     await checkSchoolFilterLayout(page);
     const width = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     assert.ok(width[0] <= width[1], `320 px ohne Überlauf: ${JSON.stringify(await parentLayout(page))}`);

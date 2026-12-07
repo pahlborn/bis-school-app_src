@@ -351,8 +351,9 @@ test('test child: the way back stays when the iPad sleeps and when the app is re
 });
 
 test('grown-up stays logged in: no timer, not when the iPad sleeps, not when the app is reopened; only "Abmelden" ends it', async () => {
-  const { ctx, page } = await oeffnen();
-  await page.clock.install();
+  const { ctx, page } = await oeffnen({timezoneId:'UTC'});
+  // Cross midnight deliberately: reopening the logged-out child legitimately greets on the new day.
+  await page.clock.install({time:new Date('2026-12-04T23:30:00Z')});
   await anmelden(page, 'student', 'mia', CODES.mia); await passwortSetzen(page, 'Tiger-Lamp-River-4271');
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', CODES.papa); await passwortSetzen(page, 'langes-passwort');
@@ -367,6 +368,9 @@ test('grown-up stays logged in: no timer, not when the iPad sleeps, not when the
   assert.equal(await page.evaluate(() => localStorage.getItem('bq2_adultSession')), null);
   await page.reload(); await page.waitForSelector('#home:not([hidden])');
   assert.equal(await page.locator('#parentClose').count(), 0, 'after log-out the child is there again');
+  // Finish the real new-day greeting before opening Grown-ups; no login/session rule changes.
+  await page.locator('#greetDlg[open]').waitFor();await page.locator('#greetSkip').click();await page.locator('#greetDlg').waitFor({state:'hidden'});
+  assert.ok(await page.locator('#home:not([hidden])').isVisible());
   // "Grown-ups" asks for the login again
   await page.locator('#adultBtn').click();
   assert.ok(await page.locator('#loginUser').isVisible());

@@ -68,7 +68,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary .psection-title')).trim(), '💾 Sicherung & Daten · noch nie gesichert');
   assert.equal(await p.page.locator('.psubject').count(), 0, 'no overview inside ⚙');
   assert.equal(await p.page.locator('[data-psec="aboutapp"],#versionInfo').count(),0,'About/version moved to own menu destination');
-  assert.ok(await p.page.locator('#pSettings[aria-pressed="true"]').count(), '⚙ marked as open');
+  assert.ok(await p.page.locator('#pSettings[aria-current="page"]').count(), '⚙ marked as open');
   // English
   await elternMenueAktion(p.page,'.phdr [data-plang="en"]');
   assert.ok(await p.page.locator('#pSetBack').count(), 'stays in ⚙ when switching language');

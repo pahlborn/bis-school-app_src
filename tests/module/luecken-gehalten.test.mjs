@@ -6,6 +6,7 @@ import {committedApp} from './ep01-rest-fixtures.mjs';
 import {ausV1,kontenEinsetzen} from '../../werkzeug/konten.mjs';import {schuleEinsetzen} from '../../werkzeug/schule.mjs';
 import {derive} from '../../src/module/ableitung.mjs';import {newEvent,checkEvent} from '../../src/module/ereignisse.mjs';
 import {makeSnapshot,stateFrom} from '../../src/module/schnappschuss.mjs';
+import {GAP_TEXT} from '../../src/module/lueckentexte.mjs';
 const DAY='2026-11-19',NOW=Date.parse(DAY+'T12:00:00Z'),plain=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
 const users=[{user:'mia',role:'student',start:{salt:Array(16).fill(1),hash:'00'.repeat(32)}},{user:'papa',role:'parent',kinder:['mia'],start:{salt:Array(16).fill(2),hash:'11'.repeat(32)}}],accounts=ausV1({users});
 const school=(day='2026-11-18',rating='RS')=>({asOf:day,tasks:[{day,area:'math',title:'Synthetic held regression',std:{'M-N1':rating},quests:['numbers'],focusNext:[],good:{de:'',en:''},next:{de:'',en:''}}]});
@@ -105,6 +106,31 @@ test('the actual child writer uses unchanged wire fields and reload preserves th
 test('parent closure before M records later errors as later, never as a new opening',()=>{
  const v=events();v.answer();v.add('gap_state',{standard:'M-N1',state:'closed',by:'parents',schoolDay:'2026-11-18',day:DAY});v.answer(false);
  const st=derive(v.list,{now:NOW+1e4});assert.equal(st.gaps.closed['M-N1'].by,'parents');assert.equal(st.gaps.journey['M-N1'].quests.numbers.later.length,1);assert.equal(st.gaps.journey['M-N1'].quests.numbers.later[0].ok,false);
+});
+
+test('H04 exact bilingual closure copy shows actual M or E and preserves parent precedence without render writes',()=>{
+ const expected={
+  en:{parent:'You chose “Stop extra practice.”',school:grade=>`Evaluation: ${grade}.`,end:'You can also end extra practice yourself: “Stop extra practice.” It is also closed if the evaluation shows Meeting expectations (M) or Extending (E).',resume:'With “Resume extra practice,” Big Quest practices it extra again until you choose “Stop extra practice.” Later mistakes produce a note; the learning goal stays closed.'},
+  de:{parent:'Sie haben „Nicht mehr extra üben“ gewählt.',school:grade=>`Laut Evaluation: ${grade}.`,end:'Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen.',resume:'Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen.'}
+ };
+ for(const lang of['en','de']){
+  const T=GAP_TEXT[lang],e=expected[lang];assert.equal(T.parentClosed,e.parent);assert.ok(T.aboutClosed.endsWith(e.end));
+  assert.ok(T.help.text.includes('<p>'+e.end+' '+e.resume+'</p>'),'entire authorized help paragraph, not a shortened substitute');
+  for(const [rating,grade]of[['M','Meeting expectations (M)'],['E','Extending (E)']]){
+   const S=fixture({data:school(DAY,rating)}),store=S.holen('store');store.set(S.holen('langKey')(),lang);S.holen('gapData')();
+   const saved=plain(Object.fromEntries(S.ablage));
+   const ordinary=S.holen('gapJourneyHTML')('M-N1',{st:rating,day:DAY});
+   assert.ok(ordinary.includes(e.school(grade)),'actual school grade in closure reason');
+   assert.ok(!ordinary.includes(e.school(rating==='M'?'Extending (E)':'Meeting expectations (M)')),'other grade cannot replace actual grade');
+   assert.ok(ordinary.includes('data-stage="1"')&&ordinary.includes('data-stage="4"'),'all four journey stations remain');
+   const previous={by:'parents',at:'2026-11-18',schoolDay:'2026-11-18'};
+   const parent=S.holen('gapJourneyHTML')('M-N1',{st:rating,day:DAY},previous);
+   assert.ok(parent.includes(e.parent),'earlier explicit parent closure retains source priority over later M/E');
+   assert.ok(!parent.includes(e.school(grade)),'no source normalization into school closure');
+   assert.ok(parent.includes(grade),'actual school starting grade remains separately visible');
+   assert.deepEqual(plain(Object.fromEntries(S.ablage)),saved,'reading/rendering changes no saved state');
+  }
+ }
 });
 test('assisted correct original L1 is described as help and counts as one following task',()=>{
  const S=fixture();for(let i=0;i<6;i++)answer(S);answer(S,true,{level:1,assisted:true});assert.equal(proof(S).checks.length,1);assert.equal(proof(S).checks[0].help,true);

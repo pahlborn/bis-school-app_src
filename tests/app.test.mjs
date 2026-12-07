@@ -6,6 +6,7 @@
 // "Ã¼ben" statt "üben", "donâ€™t" statt "don’t", "âˆ’" statt "−".
 
 import { test } from 'node:test';
+import { appSandbox } from './app-sandbox.mjs';
 import { appLesen } from '../werkzeug/module.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -38,4 +39,17 @@ test('index.html enthaelt keine Noten', () => {
   const noten = ['Bad marks', 'Good marks', 'Schlechte Noten', 'Gute Noten', 'ES (lowest)', 'needed help', 'misread numbers',
     'rubric 2 of 4', 'M (best)', 'M (rounding)', 'M (comparing)', "mark:'", 'Marks and tasks'];
   assert.deepEqual(noten.filter((n) => text.includes(n)), []);
+});
+
+test('Sandbox attributes retain a live iterable NamedNodeMap with native Attr access', () => {
+  const S=appSandbox({}),e=S.holen('document').createElement('button');
+  e.setAttribute('id','one');e.setAttribute('data-probe','before');e.setAttribute('aria-expanded','false');
+  const map=e.attributes,values=()=>[...map].map(a=>[a.name,a.value]).sort();
+  assert.equal(typeof map[Symbol.iterator],'function');assert.equal(e.attributes,map);
+  assert.deepEqual(values(),[['aria-expanded','false'],['data-probe','before'],['id','one']]);
+  e.setAttribute('data-probe','after');e.setAttribute('title','later');
+  assert.equal(map.length,4);assert.equal(map.getNamedItem('data-probe').value,'after');
+  assert.deepEqual(values(),[['aria-expanded','false'],['data-probe','after'],['id','one'],['title','later']]);
+  const named=map.getNamedItem('data-probe');named.value='through-attr';assert.equal(e.getAttribute('data-probe'),'through-attr');assert.equal(named.ownerElement,e);
+  e.removeAttribute('title');assert.equal(map.length,3);assert.equal(map.getNamedItem('title'),null);assert.equal(map.getNamedItem('missing'),null);assert.equal(map.item(99),null);assert.equal(map[99],undefined);assert.equal(map.item(0),map[0]);assert.equal(map.id.value,'one');
 });

@@ -1,0 +1,116 @@
+{
+  "scope": "Exact current V4 presentation/deep-link/native-detail functions newly differing from pinned historical baseline; other function byte guards remain. Author-accounted, independent review pending.",
+  "sha256": {
+    "renderFun": "0cd092070941cd71a17e72865236da72dacf29fe38f297d505b00ecb1798fc12",
+    "glanceHTML": "40694a2542e2c8cbb8a7e0f2981a81ea06d673550def1947ee3e10dbda34ae6b",
+    "parentRouteCore": "6d7bf2dece199748dd6ba7c892193095f391d0cf8a9977a3ac8406c5dd87df1d",
+    "scrollToRouteSec": "72c471dc63c1f2c1fc0b2147f6e148365abc8804403bc08f007093a0fabce212",
+    "helpGoHash": "f90ed4086457745fdae2f4577c05e8b2700bc7d4ab2a19766fddd8a4622c940e",
+    "helpViewHTML": "b3efb5e208c1c3171a78da96649ce1ae9b3636b44b8b04a0551ac6ea9f4a8dc5",
+    "schoolStandardCatalogHTML": "87b3985872c433426279487dfc990e586fedd2188ca2560553a8fb24673c2343",
+    "bindSchoolList": "21337a22e20d20f5746d92f5b3a93cb50059e30a8f68ea09f170b7a376bd4f47",
+    "evaluationsViewHTML": "f0e6c0027befed0dec05719b15fa314febb20b527a96376aea5e59949045eaf9",
+    "parentHomeHTML": "67fbe5e324765ee0ad91b4642b30871e03337f63f11b5315be8e6c222b7be314",
+    "parentSubjectHTML": "b4331bc4d2ad90d221b331a95609a58ddce25848d0f22c537c251d0b9a25f941",
+    "schoolHTML": "4cca4b91526e80297e7fe7792a8baf229c1c8413742faa2a66758e4352dcb986",
+    "parentHeaderHTML": "3b0281deac46ce2144789e433462efdb48b8275c53a04a1f2f889ddcc7fdd579",
+    "renderSheets": "daba35d55359cf88b4fb1bad6ca8b8cbcb4900bd53cb9e212856691a4e334718",
+    "askParentExit": "72f6afccc962982d8003acb5b0cb747e8f3bacdfea278414b76eff628d607941",
+    "kontoElternStart": "44676088be822493c26f400aedf98c192fbc8ddbacfb48811e9d88e6088974b7",
+    "parentExitFocusState": "772a6235c6f00fb9d2be7a93e73210a1a2bfddca2f11176d7e72a6182fb5a8f9",
+    "restoreParentExitFocus": "c70dc21b6c42fd9a9f9935b89e1bed1722a76d625a617ce7a8a762f318abd4fe"
+  },
+  "r2_before_sha256": {
+    "parentHomeHTML": "e4475d2122c6186a0a6bd83a60153ab4886e85babb73fbd130ca8d93d30afc23",
+    "parentSubjectHTML": "4abeb799147b29050bffa22db395bbc4f70dc315bfacd5ac118b439439da88db",
+    "schoolHTML": "bee8451626cecced08a8e3a922658016b499106af1560be290d17b8df65d66bb",
+    "parentHeaderHTML": "e0b46a8cf9bf6a56fc9b8588bc543f706ed8d6279e82fa681b0d7430a0b7fa74",
+    "renderSheets": "a16ad08218f1ff6bb062faac5d43830b1f709f3562f9741705e0c9fb89a0c4c4"
+  },
+  "r2_authority": {
+    "baseline": "5e6c603",
+    "parentHomeHTML": "R2-03 compact arrow legacy class only; AR2-1-09/source styleguide.js73",
+    "parentSubjectHTML": "R2-02 exact footer/inner actions nesting; lieferung2-23.js113-117",
+    "schoolHTML": "R2-01 restore prior authorized readonly role consumer only; no role-policy change",
+    "parentHeaderHTML": "R2-04 exactly four canonical anchors; source styleguide.js25-31; CT05/R01-001",
+    "renderSheets": "R2-04 same four consumers: modifier guard and preventDefault before existing one-route handler"
+  },
+  "exit_focus_before_sha256": {
+    "renderSheets": "f1f9e3ce18db7773a5a887b1f99a65cca954ae284f5c9d3a160d9a923ea50730",
+    "askParentExit": "cef45f0ea36284f58588528bbec923bc168ca9f76df6635978168d3f0473480b",
+    "kontoElternStart": "22cf137f8a863181e1e6669166f75f1eb9dc96e6d4ce2a85e1253fee77830373",
+    "parentExitFocusState": null,
+    "restoreParentExitFocus": null
+  },
+  "exit_focus_authority": "CODEX-R2-EXIT-FOCUS-03 actual normal+baseline/current redraw+sync proof; exact UI focus-state recovery and redundant ready-status redraw only. No permission/effect timing or module-body change.",
+  "h0104": {
+    "baseline": "f61022e1fe40939875c26be594b581d9f392a234",
+    "authority": "Merged PR388, Auftrag Ergänzung05.12.2026 H03/H04; literal/presentation only.",
+    "functions": {
+      "gapJourneyHTML": {
+        "beforeSHA256": "2efb2d44d66afd74d35289493809e336bb5e305e30697ee93294cd68743be1a0",
+        "afterSHA256": "a7a45b79705410b7b93d1cb5068453d2f85df7eada0f865d953bf4b339f0579c",
+        "beforeLiteral": "schoolClosed?T.schoolClosed:gapIsHeld(v)",
+        "afterLiteral": "schoolClosed?T.schoolClosed(PSTAND[PL()][SL[r.st]]||r.st):gapIsHeld(v)"
+      },
+      "gapsSubjectHTML": {
+        "beforeSHA256": "a646e20e3d4163457192dc30ee8bd72a7abeef0dd113d7e7ddeaad7e0c1856e7",
+        "afterSHA256": "ea9ee2f6abb35541b48632a789bfc19c7f409f117386f67710e3636cf88e12c4",
+        "beforeLiteral": "de?'Wieder extra üben':'Practice it again'",
+        "afterLiteral": "de?'Wieder extra üben':'Resume extra practice'"
+      },
+      "schoolEvaluationEffects": {
+        "beforeSHA256": "7a9ff50381d44df1c8cbba63b9a470ac0fa09fe862d22ba076626d6e47b6a180",
+        "afterSHA256": "df455bd739d1917def1a481e634b37e0754995014e72e362e9bf160b26d01be2",
+        "beforeLiteral": "class=\"bq-button btn small\" data-eval-action=\"automatic\"",
+        "afterLiteral": "class=\"bq-button bq-button--primary\" data-eval-action=\"automatic\""
+      }
+    },
+    "module": "src/module/lueckentexte.mjs",
+    "moduleLiteralChanges": [
+      {
+        "before": "aboutClosed:'<b>Geschlossen</b> ist ein Learning goal nach dem Übungsstand in Big Quest „Meeting expectations (M)“ oder höher und mindestens 5 selbstständigen richtigen Erstlösungen in den nächsten 6 Aufgaben zum Thema. Die auslösende Antwort zählt noch nicht dazu; Hilfe bleibt erlaubt. Auch eine neuere Evaluation M/E oder Ihre Entscheidung schließt es.'",
+        "after": "aboutClosed:'<b>Geschlossen</b> ist ein Learning goal nach dem Übungsstand in Big Quest „Meeting expectations (M)“ oder höher und mindestens 5 selbstständigen richtigen Erstlösungen in den nächsten 6 Aufgaben zum Thema. Die auslösende Antwort zählt noch nicht dazu; Hilfe bleibt erlaubt. Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen.'"
+      },
+      {
+        "before": "aboutClosed:'<b>A learning goal is closed</b> after Big Quest shows “Meeting expectations (M)” or higher and at least 5 independent correct first answers in the next 6 tasks on the topic. The answer reaching that level is excluded; help is allowed. A newer evaluation M/E or your decision also closes it.'",
+        "after": "aboutClosed:'<b>A learning goal is closed</b> after Big Quest shows “Meeting expectations (M)” or higher and at least 5 independent correct first answers in the next 6 tasks on the topic. The answer reaching that level is excluded; help is allowed. You can also end extra practice yourself: “Stop extra practice.” It is also closed if the evaluation shows Meeting expectations (M) or Extending (E).'"
+      },
+      {
+        "before": "parentClosed:'Von Ihnen geschlossen; auf Ihre Entscheidung hin.'",
+        "after": "parentClosed:'Sie haben „Nicht mehr extra üben“ gewählt.'"
+      },
+      {
+        "before": "parentClosed:'Closed by you; by your decision.'",
+        "after": "parentClosed:'You chose “Stop extra practice.”'"
+      },
+      {
+        "before": "schoolClosed:'Neuere Evaluation: Meeting expectations (M) oder Extending (E).'",
+        "after": "schoolClosed:stage=>`Laut Evaluation: ${stage}.`"
+      },
+      {
+        "before": "schoolClosed:'Newer evaluation: Meeting expectations (M) or Extending (E).'",
+        "after": "schoolClosed:stage=>`Evaluation: ${stage}.`"
+      },
+      {
+        "before": "help:{title:'Learning goals',text:'<p>Learning goals mit Consolidating (C) oder Requires support (RS) werden geübt: immer eines aktiv, höchstens 2 von 8 Aufgaben pro Runde.</p><p>Zeigt Big Quest „Meeting expectations (M)“, ist der nächste Schritt erreicht. Das Learning goal bleibt offen, bis die <b>nächsten 6 Aufgaben zum Thema</b> mindestens 5 selbstständige richtige Erstlösungen enthalten. Ein Erfolg zählt nur ohne Tipp, Beispiel, zweiten Versuch, Hilfe-Brücke oder gezeigte Lösung. Die Antwort, die „Meeting expectations (M)“ erreicht, zählt noch nicht dazu. Hilfe ist erlaubt; Tipp- und Beispielaufrufe sowie Zweitversuche sind keine zusätzlichen Aufgaben. Es gibt keine Tages- oder Pausenhürde. Reicht eine Gruppe nicht, bilden die nächsten sechs Aufgaben automatisch eine neue getrennte Gruppe – ohne Wartezeit oder erneut „Meeting expectations (M)“ erreichen zu müssen. Die vorherige Gruppe bleibt im Verlauf; keine Antwort zählt doppelt.</p><p>Auch eine neuere Evaluation M/E oder Ihre Entscheidung schließt das Learning goal. Spätere Fehler geben einen Hinweis; nur eine neuere Evaluation mit Consolidating (C) oder Requires support (RS) öffnet es wieder. „Weiter üben“ hält es auf Ihren Wunsch offen.</p><p>Vergleiche zeigen Anzahl und Richtigkeit gespeicherter Antworten, keine schulische Bewertung und keinen Nachweis, wer selbst geantwortet hat. Fehlende frühere Belege bleiben sichtbar.</p>'}",
+        "after": "help:{title:'Learning goals',text:'<p>Learning goals mit Consolidating (C) oder Requires support (RS) werden geübt: immer eines aktiv, höchstens 2 von 8 Aufgaben pro Runde.</p><p>Zeigt Big Quest „Meeting expectations (M)“, ist der nächste Schritt erreicht. Das Learning goal bleibt offen, bis die <b>nächsten 6 Aufgaben zum Thema</b> mindestens 5 selbstständige richtige Erstlösungen enthalten. Ein Erfolg zählt nur ohne Tipp, Beispiel, zweiten Versuch, Hilfe-Brücke oder gezeigte Lösung. Die Antwort, die „Meeting expectations (M)“ erreicht, zählt noch nicht dazu. Hilfe ist erlaubt; Tipp- und Beispielaufrufe sowie Zweitversuche sind keine zusätzlichen Aufgaben. Es gibt keine Tages- oder Pausenhürde. Reicht eine Gruppe nicht, bilden die nächsten sechs Aufgaben automatisch eine neue getrennte Gruppe – ohne Wartezeit oder erneut „Meeting expectations (M)“ erreichen zu müssen. Die vorherige Gruppe bleibt im Verlauf; keine Antwort zählt doppelt.</p><p>Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen.</p><p>Vergleiche zeigen Anzahl und Richtigkeit gespeicherter Antworten, keine schulische Bewertung und keinen Nachweis, wer selbst geantwortet hat. Fehlende frühere Belege bleiben sichtbar.</p>'}"
+      },
+      {
+        "before": "help:{title:'Learning goals',text:'<p>Learning goals rated Consolidating (C) or Requires support (RS) are practiced: one active at a time, at most 2 of 8 tasks per round.</p><p>When Big Quest shows “Meeting expectations (M),” the next step has been reached. The learning goal stays open until the <b>next 6 tasks on the topic</b> include at least 5 independent correct first answers. Success requires no hint, example, second try, support bridge, or revealed solution. The answer that reaches “Meeting expectations (M)” is excluded. Help is allowed; hints, examples, and second tries are not extra tasks. There is no practice-day or break requirement. If a group falls short, the next six tasks automatically form a new separate group, without waiting or having to reach “Meeting expectations (M)” again. The previous group stays in the history; no answer counts twice.</p><p>A newer evaluation M/E or your decision also closes the learning goal. Later mistakes produce a note; only a newer evaluation rated Consolidating (C) or Requires support (RS) reopens it. “Keep practicing” keeps it open at your request.</p><p>Comparisons show saved answer counts and correctness, not a school grade or proof of who answered independently. Missing earlier evidence stays visible.</p>'}",
+        "after": "help:{title:'Learning goals',text:'<p>Learning goals rated Consolidating (C) or Requires support (RS) are practiced: one active at a time, at most 2 of 8 tasks per round.</p><p>When Big Quest shows “Meeting expectations (M),” the next step has been reached. The learning goal stays open until the <b>next 6 tasks on the topic</b> include at least 5 independent correct first answers. Success requires no hint, example, second try, support bridge, or revealed solution. The answer that reaches “Meeting expectations (M)” is excluded. Help is allowed; hints, examples, and second tries are not extra tasks. There is no practice-day or break requirement. If a group falls short, the next six tasks automatically form a new separate group, without waiting or having to reach “Meeting expectations (M)” again. The previous group stays in the history; no answer counts twice.</p><p>You can also end extra practice yourself: “Stop extra practice.” It is also closed if the evaluation shows Meeting expectations (M) or Extending (E). With “Resume extra practice,” Big Quest practices it extra again until you choose “Stop extra practice.” Later mistakes produce a note; the learning goal stays closed.</p><p>Comparisons show saved answer counts and correctness, not a school grade or proof of who answered independently. Missing earlier evidence stays visible.</p>'}"
+      }
+    ],
+    "conceptLiteralChanges": [
+      {
+        "before": "<li><b>Geschlossen bleibt geschlossen.</b> Nur eine neuere Einstufung mit Consolidating (C) oder Requires support (RS) öffnet es wieder. Ein Learning goal endet nie durch Zeit.</li>",
+        "after": "<li><b>Geschlossen bleibt geschlossen.</b> Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen. Ein Learning goal endet nie durch Zeit.</li>"
+      },
+      {
+        "before": "<li><b>Closed stays closed.</b> Only a newer evaluation rated Consolidating (C) or Requires support (RS) reopens it. A learning goal never ends because time has passed.</li>",
+        "after": "<li><b>Closed stays closed.</b> With “Resume extra practice,” Big Quest practices it extra again until you choose “Stop extra practice.” Later mistakes produce a note; the learning goal stays closed. A learning goal never ends because time has passed.</li>"
+      }
+    ],
+    "conceptAuthority": "Actual Peter answer05.12: Diesen Ersatz verwenden (empfohlen), relayed by Root; headings and following no-time sentences retained."
+  }
+}

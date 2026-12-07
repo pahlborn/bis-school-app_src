@@ -5,6 +5,18 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Gestaltung 0.165.2-beta (04.12.2026)
+
+- Vor dem Öffnen externer Quellen bleibt die Rückfrage erhalten, wenn ein abgeschlossener Hintergrundabgleich keine neue Ansicht erfordert. Schließt eine tatsächliche Aktualisierung die Rückfrage, öffnet sie nichts und führt zum aktuellen Auslöser zurück. Auch Abbrechen und Escape öffnen nichts. Für ein späteres Öffnen ist eine frische Bestätigung nötig; ein Wechsel von Kind, Konto oder Seite übernimmt keinen alten Fokus oder eine alte Zustimmung.
+- Hilfe und die drei Menüziele sind Links zum jeweils ausgewählten Kind. Das aktuelle Ziel ist als aktuelle Seite gekennzeichnet. Menü, Kindauswahl, Sprachwahl und Abmelden bleiben Knöpfe. Zurück und Browser-Zurück behalten ihre bisherigen Ziele.
+
+- Die Übersicht zeigt Titelfortschritt aus den vorhandenen Daten und die letzten tatsächlich gespeicherten Inhaltsdaumen. Die bisherigen zusätzlichen Fach- und Schulangaben bleiben im vorhandenen Abschnitt „Details zum Übungsstand“ erreichbar.
+- Learning goals mit C/RS stehen in der Aufgabensteuerung als kompakte Zeilen. Der vollständige Verlauf bleibt unter Fach → „Aus der Schule“; Herkunft, Datum und die vorhandenen Aktionen bleiben erhalten. Bei späterer M/E-Evaluation und früherem Schließen durch Eltern bleibt der bisherige zusätzliche Verlauf vorerst auch in der Aufgabensteuerung erhalten: Die Herkunftsangaben beider Stellen unterscheiden sich.
+- Die vollständige Zuordnung „Welche Quest übt welchen Standard?“ steht in Hilfe → „Kurz beantwortet“ → „Wie übernehme ich eine Evaluation?“. Der Verweis unter den Evaluations führt für Eltern dorthin. Lehrkräfte und lesende Admins mit Schulfreigabe finden denselben vollständigen Katalog weiter unter den Evaluations; eine reine Lernfreigabe zeigt ihn weiterhin nicht. Die vorhandenen Zuordnungen und Schulangaben bleiben vollständig.
+- Evaluations-Details verwenden den nativen Aufklapper; Tastatur, geöffneter Zustand beim Filtern und Fassungsverlauf bleiben erhalten. Ausstehende Evaluations stehen nach der bewerteten Liste. Beim Prüfen des bereinigten Textes stehen Senden und Abbrechen zusammen; Zurück bleibt separat.
+- Häkchen, Nebenaktionen und Quest-Schalter behalten ihre gemeinsame Gestaltung. Practise Today behält Text, Unterzeile und Sternsymbol. Familie und vorhandene Abzeichen nutzen die Zeilen- und Zählbausteine.
+- Weiter offen bleiben die ausdrücklichen Entscheidungen zu äußeren Quest-Karten und anfänglich offenen Unterkapiteln, manueller Auswahlhierarchie und widersprüchlicher Rückkehr-Aktion, einzigartigen Schul-/Zusammenfassungs-/Blatt-Ergebnissen sowie Kalender-, Geräte-, Profil-/Import- und Export-Abläufen. Diese Funktionen und bisherigen Zustände bleiben erhalten. Aus fehlenden Demonstrationsszenen entsteht keine neue Bedienfolge.
+
 ## Fokus (Seite 2 / Verwalten)
 - Practise Today nimmt die meisten Aufgaben aus den Quests im Fokus.
 - Automatisch kommt eine Quest in den Fokus, wenn
@@ -177,3 +189,11 @@ Paket 3, Schritt 2 und die Nussknacker-Erweiterung sind gemeinsam auf **https://
 - Folgeabgleich: Der Wechsel zurück zu Automatisch bleibt ein inhaltsbreiter Knopf. Vollständige Schul-Ausgangspunkte bleiben am Handy links und kompakt; schulische Tabellen verwenden ruhige farbige Stufentexte. Die beiden Unterkapitel der Aufgabensteuerung haben den gemeinsamen umrandeten Aufklapp-Baustein. Eigenständige Questverweise in Tabellen behalten die44px-Tippfläche ohne Knopfrahmen.
 
 - Abschluss am 04.12.2026: Die 28 UI-Nachbesserungen und K01–K03 sind mit unabhängiger technischer Abnahme und tatsächlichem Claude-Vergleich als **0.165.1-beta** auf dem Testsystem veröffentlicht (PR #385, Quelle `fa488ab`, Auslieferung `63adc66`). Im manuellen Test besonders Auto/Manuell mit Rückfrage, Zielgruppen, Schul-/Übungsstand, Rücknavigation und die aufgeklappten Details durchgehen. [Vollständiger Abnahmenachweis und Grenzen](../pruefung/styleguide-ui-korrektur-01651/abnahme.md). Die Freigabe für die Kinder ersetzt dies nicht; Peters Test und die echte ältere Sicherung bleiben offen.
+
+
+## Bestätigte Nachträge H01–H04 · 05.12.2026 · gleicher Kandidat 0.165.2-beta
+
+- Quest-Karten bleiben als ganze Karte zunächst geschlossen; bereits gelesene offene Zustände bleiben beim Zurückkehren erhalten. Die geöffneten inneren Bereiche folgen dem bestehenden Styleguide.
+- Manuelle Auswahl behält Fach › Gruppe › Quest mit den tatsächlichen Fokuszählungen und gespeicherten Werten. „Zu Automatisch wechseln“ ist in der manuellen Aufgabensteuerung, ohne Evaluation und nach bestätigter Übernahme ein gefüllter Hauptknopf. Die segmentierte Moduswahl und ihre Rückfrage bleiben erhalten.
+- Geschlossene Learning goals nennen die Wahl „Nicht mehr extra üben“ oder die tatsächliche Stufe Meeting expectations (M) bzw. Extending (E). „Wieder extra üben“ heißt durchgehend „Resume extra practice“. Erklärung und Hilfe verwenden Peters wörtlich bestätigte EN-/DE-Texte. Schul-/Elternvorrang, Verlauf, Daten, Rechte und spätere C-/RS-Wiederöffnung bleiben unverändert.
+- Die [begrenzte Ergänzungsprüfung](../pruefung/styleguide-v4-runde2/h0104.md) trennt gespeicherte historische Abschlüsse von einem neuen modernen Import. Ältere Bilder und Testergebnisse bleiben an ihren jeweiligen Stand gebunden; aktuelle vollständige CI und menschliche Abnahme werden getrennt geführt. H05 und H09 bleiben offen. Keine Veröffentlichung.

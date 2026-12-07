@@ -308,7 +308,7 @@ function elternbereich(S) {
     S.holen('state').pview = 'evaluations'; S.holen('renderSheets')();
     const h = S.holen;
     return {
-      verlauf: h('schoolHTML')(),
+      verlauf: h('schoolHTML')(),schoolPresent:!!h('schoolData')(),
       faecher: Object.fromEntries(h('SUBJECTS').map((s) => [s.key, h('schoolSubjectHTML')(s.key)])),
       luecken: JSON.parse(JSON.stringify(h('openGaps')())),
       fokus: h('classTopics')().slice(),
@@ -328,7 +328,7 @@ test('Testbau: nach der Uebernahme zeigt der Elternbereich dieselben Einstufunge
     return appSandbox({ bauart: 'test', seite: true, seed: 4711, speicher, anpassen: (h) => einsetzen(h, konten, schule) });
   };
   const ohne = elternbereich(app(AUS_PROTOKOLL));                  // Gegenprobe: vor der Uebernahme nichts
-  assert.match(ohne.verlauf, /Noch keine|No school|keine/i, 'vor der Uebernahme: keine Schuldaten');
+  assert.equal(ohne.schoolPresent,false,'vor der Übernahme: keine Schuldaten');assert.ok(Object.values(ohne.faecher).every(x=>x===''),'kein Fach zeigt Schulangaben vor der Übernahme');
   assert.deepEqual(ohne.luecken, []);
 
   await uebernehmen(W);
