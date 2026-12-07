@@ -131,8 +131,8 @@ async function g5Overview(page,actual,width,preset,theme,role,proof){
  const s19=await actualPage(page,19,width),nine=s19.locator('[data-l6-entry="9"]'),ten=s19.locator('[data-l6-entry="10"]');
  check(await nine.isVisible()&&await ten.isVisible(),'S19 G5 entries visible '+role);
  const texts=(await nine.locator('.bq-notice').allTextContents()).map(t=>t.trim());
- check(texts.length===2&&texts[0]==='👧 Ihnen ist noch kein Kind zugeordnet.'&&texts[1]==='👧 Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald seine Eltern Ihnen Einblick geben – auf dem Gerät, auf dem das Kind übt.','S19 G5 exact messages '+role);
- check(await ten.getByRole('heading',{name:'Meine Kinder',exact:true}).count()===1&&(await ten.locator('.bq-card:not(.bq-parent-header) p').textContent()).trim()==='👧 [benutzername] – Daten auf dem Gerät des Kindes. Sie sehen sie dort.','S19 G5 children card '+role);
+ check(texts.length===2&&texts[0]==='👧 Ihnen ist noch kein Kind zugeordnet.'&&texts[1]==='👧 Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald die Eltern Ihnen Einblick geben. Das tun sie auf dem Gerät, auf dem ihr Kind übt.','S19 G5 exact messages '+role);
+ check(await ten.getByRole('heading',{name:'Meine Kinder',exact:true}).count()===1&&(await ten.locator('.bq-card:not(.bq-parent-header) p').textContent()).trim()==='👧 [Name] übt auf einem eigenen Gerät. Den Lernstand sehen Sie dort.','S19 G5 children card '+role);
  await visibleMetrics(page,s19,width,preset,theme,19,role+'-meldungen');
  const prefix=role==='teacher'?'lehrkraft':role==='parent'?'eltern':'admin';
  if(proof){await capture(page,nine,prefix+'-ohne-kind-390-light',width,true);await capture(page,ten,prefix+'-meine-kinder-390-light',width,true);}
