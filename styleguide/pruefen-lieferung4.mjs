@@ -19,7 +19,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:global|admin|concept)\.js|lieferung4-(?:admin|global|concept)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|stand\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:global|admin|concept)\.js|lieferung4-(?:admin|global|concept)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
