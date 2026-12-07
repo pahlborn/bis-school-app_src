@@ -741,3 +741,10 @@ a.bq-guide-tile:focus-visible { outline: 3px solid var(--bq-focus); outline-offs
 .bq-parent-bar + .bq-parent-menu { border-top: 0; padding-top: 0; padding-bottom: 10px; border-bottom: 2px solid var(--bq-line); }
 /* Zeilen mit Symbol: Umbruch eingerückt unter dem Text, nicht unter dem Symbol (Peter, 07.12.2026). */
 .bq-icon-line { display: grid; grid-template-columns: 1.5em minmax(0,1fr); column-gap: .6em; align-items: baseline; }
+
+/* Farbschema für Hintergrund und Kacheln, Eltern- und Kindersicht (Peter, 07.12.2026: Honig gewählt,
+ * Creme, Sand und Pfirsich bleiben als Alternativen). Nur im hellen Modus; „Kühl“ ist der bisherige Stand. */
+:root[data-palette="honig"]:not([data-theme="dark"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; }
+:root[data-palette="creme"]:not([data-theme="dark"]) { --bq-bg: #fff9ef; --bq-child-bg: #fff9ef; --bq-surface: #ffffff; --bq-soft: #fff4e3; --bq-line: #ede1cc; --bq-button-line: #e2d3b8; }
+:root[data-palette="sand"]:not([data-theme="dark"]) { --bq-bg: #f4eee3; --bq-child-bg: #f4eee3; --bq-surface: #fffcf6; --bq-soft: #faf5ec; --bq-line: #e3d8c6; --bq-button-line: #d9ccb6; }
+:root[data-palette="pfirsich"]:not([data-theme="dark"]) { --bq-bg: #fbede3; --bq-child-bg: #fbede3; --bq-surface: #fff9f4; --bq-soft: #fef3ea; --bq-line: #eed7c7; --bq-button-line: #e4c8b4; }

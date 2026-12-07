@@ -332,3 +332,5 @@ Entscheidungen im Styleguide (Zweig `claude/styleguide-meldungen-20261207`), die
 - **Neues Schuljahr:** Frage nach der Jahrgangsstufe gemäß Styleguide Seite 19, Nr. 13.
 - **Auf einen Blick:** Zeilen mit Symbol brechen eingerückt unter dem Text um (Baustein `.bq-icon-line`).
 - **Hinweis „[Name] meldet: We did this at school!“:** „Ansehen ›“ als kleiner Knopf wie „Jetzt sichern“, nicht als Textlink.
+- **Farbschema Honig (hell):** Hintergrund #FAF1D9 für Eltern- und Kindersicht, Kacheln #FFFCF1, Linien #E8DBB3 (Styleguide: Bedienfeld „Farbschema“; Creme, Sand und Pfirsich bleiben dort als Alternativen). Dunkler Modus unverändert.
+- **Fächer als zwei Kacheln nebeneinander** (Übersicht „Wo steht [Name]?“) beibehalten, nicht wieder einzeilig machen.
