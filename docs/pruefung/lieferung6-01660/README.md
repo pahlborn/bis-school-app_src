@@ -101,3 +101,7 @@ Die abschließenden sichtbaren Textmessungen umfassen **3.568 Textläufe**, Mini
 - ZIP: 12.581.407 Byte, SHA-256 `15c187d358222db85ca6e377ea7cf0df995e0ae925dbb2011cb60c8c40250609`.
 
 Der ausführbare Harness bleibt im eingefrorenen Repository unter `tests/lieferung6-nachweis.mjs`; die Belegkopie dokumentiert seine tatsächlichen Bytes. Nach dem Capture wurden nur Originaldateien kopiert und anhand ihrer Hashes geprüft sowie diese Galerien und das ZIP erstellt. Capture-Metadaten wurden nicht nachträglich auf einen anderen Harness umgebunden. Frühere Zwischenaufnahmen bleiben getrennt im lokalen Kontrollbereich und gehören nicht zu diesem endgültigen Paket.
+
+### Nachtrag zur ersten vollständigen CI
+
+Der Standardlauf `47907781118` auf `db7584a` blieb mit zwölf Fällen rot. Die begrenzte [CI-Korrektur 02](ci-korrektur-02.md) dokumentiert jeden tatsächlichen Fehler, seine Ursache, die genaue Testanpassung und die lokalen Ergebnisse (50/50 vollständige betroffene Fälle plus 2/2 ausgewählte Native-Fälle). Produkt und Originalbilder bleiben bytegleich; die frühere Aufnahmebindung bleibt unverändert. Ein neuer vollständiger Standardlauf und die unabhängige Delta-Prüfung folgen durch Root. E1 und C2 bleiben offen.

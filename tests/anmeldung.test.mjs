@@ -180,10 +180,10 @@ test('child view has no grown-ups tab; "Grown-ups" opens the grown-ups login ope
   await ctx.close();
 });
 
-test('grown-ups header: child/Help/menu and exact word-language/settings/logout actions; info pages preserve login', async () => {
+test('grown-ups header: child, other-language SVG, Help, visible logout and authorized menu; info pages preserve login', async () => {
   const { ctx, page, fehler } = await oeffnen({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await kindDann(page, 'papa', 'langes-passwort');
-  for (const sel of ['#pKid','#pHelp','#pMenu']) assert.ok(await sichtbar(page, sel), sel);assert.equal(await page.locator('.phdr .flags,.phdr .flagsvg').count(),0);await page.locator('#pMenu').click();for(const sel of ['[data-plang="de"]','[data-plang="en"]','#pSettings','#parentClose'])assert.ok(await sichtbar(page,sel),'real open menu: '+sel);assert.deepEqual(await page.locator('.phdr [data-plang]').allTextContents(),['Deutsch','English']);await page.locator('#pMenu').press('Escape');
+  for (const sel of ['#pKid','#pHelp','#pMenu','.bq-parent-bar #parentClose','.bq-parent-bar [data-plang]'])assert.ok(await sichtbar(page,sel),sel);assert.equal(await page.locator('.phdr .flags,.phdr .flagsvg').count(),0);const flag=page.locator('.phdr [data-plang]');assert.equal(await flag.count(),1);assert.equal(await flag.getAttribute('aria-label'),'English');assert.equal(await flag.locator('svg.bq-flag').count(),1);await flag.click();assert.equal(await flag.getAttribute('aria-label'),'Deutsch');await flag.click();assert.equal(await flag.getAttribute('aria-label'),'English');await page.locator('#pMenu').click();assert.ok(await sichtbar(page,'#pSettings'));assert.deepEqual(await page.locator('#pMenuPopup > a').allTextContents(),['Evaluations & Aufgabensteuerung','⚙ Einstellungen','Über Big Quest']);assert.equal(await page.locator('#pMenuPopup [data-plang],#pMenuPopup #parentClose').count(),0);await page.locator('#pMenu').press('Escape');
   assert.equal(await page.locator('.phdr #pVersion, .phdr #pPlayTest').count(), 0, 'no version and no test child button in the header (B1)');
   assert.equal(await sichtbar(page, '#aboutBack'), false, 'no back arrow that leaves the area');
   assert.equal(await sichtbar(page, '#aboutTabs'), false, 'no tab row');
@@ -422,7 +422,7 @@ test('whose data: grown-ups see only their own children; without their data on t
   await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('#pKid'), /keine Daten Ihrer Kinder auf diesem Gerät/);
   assert.match(await page.textContent('.pnokid'), /Meine Kinder/);
-  assert.match(await page.textContent('.pnokid'), /mia[\s\S]*Daten auf dem Gerät des Kindes/);
+  assert.match(await page.textContent('.pnokid'), /mia[\s\S]*übt auf einem eigenen Gerät\. Den Lernstand sehen Sie dort\./);
   assert.equal(await page.locator('.psubject').count(), 0, 'no overview of data that are not the child’s');
   assert.equal(await page.locator('details.psec[data-psec="sheets"]').count(), 0, 'no child chapters without the child’s data');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');

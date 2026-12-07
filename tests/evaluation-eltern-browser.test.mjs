@@ -1545,23 +1545,26 @@ test('EV5.4 native label: the import button text comes from the runtime native c
   const { P } = await evaluationFamily(t);
   await elternSeite(P.page, 'school');
   const form = P.page.locator('#pSchoolEvaluation');
+  // The runtime capability is changed behind the UI in this test. Refresh it
+  // through actual L6 flag actions even when the desired language is current.
+  const renderWithLanguage=async lang=>{if(!await P.page.locator('.phdr [data-plang="'+lang+'"]').count())await elternMenueAktion(P.page,'.phdr [data-plang="'+(lang==='de'?'en':'de')+'"]');await elternMenueAktion(P.page,'.phdr [data-plang="'+lang+'"]');};
   await installNativeMock(P.page, NATIVE_DOCUMENT, { label: false });
   await form.locator('[data-eval-action="open"]').click();
   await form.locator('[name="title"]').waitFor({ state: 'visible' });
   assert.equal(await form.locator('[data-eval-action="import"]').count(), 0, 'a bridge without the label capability shows no import control');
   for (const bad of [null, 7, {}, { de: '', en: '' }, { de: 'x'.repeat(41), en: 'x'.repeat(41) }, { de: 7, en: 7 }]) {
     await P.page.evaluate(label => Object.defineProperty(window, 'bigQuestNativeImport', { configurable: true, value: { label } }), bad);
-    await elternMenueAktion(P.page,'.phdr [data-plang="de"]');
+    await renderWithLanguage('de');
     assert.equal(await form.locator('[data-eval-action="import"]').count(), 0, 'an invalid label shows no control: ' + JSON.stringify(bad));
   }
   await P.page.evaluate(() => Object.defineProperty(window, 'bigQuestNativeImport', { configurable: true, value: { label: { de: 'Invented <b>runtime</b> label', en: 'Invented runtime label' } } }));
-  await elternMenueAktion(P.page,'.phdr [data-plang="en"]');
+  await renderWithLanguage('en');
   assert.equal(await form.locator('[data-eval-action="import"]').innerText(), 'Invented runtime label', 'the wording is exactly the runtime value');
-  await elternMenueAktion(P.page,'.phdr [data-plang="de"]');
+  await renderWithLanguage('de');
   assert.equal(await form.locator('[data-eval-action="import"] b').count(), 0, 'the label is text, not markup');
   await installNativeMock(P.page, NATIVE_DOCUMENT);
   for (const [lang, text] of [['de', 'Aus Toddle'], ['en', 'From Toddle']]) {
-    await elternMenueAktion(P.page,`.phdr [data-plang="${lang}"]`);
+    await renderWithLanguage(lang);
     assert.equal(await form.locator('[data-eval-action="import"]').innerText(), text);
   }
   await form.locator('[data-eval-action="import"]').click();await P.page.locator('[data-parent-exit-continue]').click();

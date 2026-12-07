@@ -203,10 +203,10 @@ for (const [antwort, erwartet, knopf] of [['Ja', { grade: 4, school: 'Sunny Hill
     await kindWaehlen(page, 'mia');
     const frage = page.locator('#aboutBody .pyear-note');
     assert.equal(await frage.count(), 1, 'Frage zum neuen Schuljahr');
-    assert.equal((await frage.textContent()).trim().replace(/\s+/g, ' '), `📅 Neues Schuljahr ${schuljahr()}: Ist Ihr Kind jetzt in Jahrgangsstufe 4? Ja, Jahrgangsstufe 4 Nein, bleibt 3`);
+    assert.equal((await frage.textContent()).trim().replace(/\s+/g, ' '), `📅 Neues Schuljahr ${schuljahr()}: Ist mia jetzt in Jahrgangsstufe 4? Ja, Jahrgangsstufe 4 Nein, bleibt 3`);
     await elternMenueAktion(page,'.phdr [data-plang="en"]');
     await page.waitForFunction(() => /New school year/.test(document.querySelector('#aboutBody')?.textContent || ''));
-    assert.equal((await frage.textContent()).trim().replace(/\s+/g, ' '), `📅 New school year ${schuljahr()}: Is your child in grade 4 now? Yes, grade 4 No, stays in 3`);
+    assert.equal((await frage.textContent()).trim().replace(/\s+/g, ' '), `📅 New school year ${schuljahr()}: Is mia in grade 4 now? Yes, grade 4 No, stays in 3`);
     await elternMenueAktion(page,'.phdr [data-plang="de"]');
     await page.waitForFunction(() => /Neues Schuljahr/.test(document.querySelector('#aboutBody')?.textContent || ''));
     await page.locator('#aboutBody [data-pyear]', { hasText: knopf }).click();

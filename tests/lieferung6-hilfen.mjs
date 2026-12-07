@@ -13,3 +13,13 @@ export function invertLieferung6Source(source){
 export function invertLieferung6Functions(actual){
  const prior={...actual};for(const[name,pin]of Object.entries(l6Pins.functions)){assert.equal(actual[name],pin.after,name+' exact L6 bytes');prior[name]=pin.before;}return prior;
 }
+
+// The approved primary guide already changed upstream before the app alignment.
+// Reverse only its exact four pinned changes before the original Advent whole-
+// stylesheet guard; every neighbor and every negative mutation still fails.
+const l6CanonicalStylePins=JSON.parse(readFileSync(new URL('./fixtures/lieferung6-canonical-style-allowance.json',import.meta.url),'utf8'));
+export function invertLieferung6CanonicalCSS(source){
+ assert.equal(sha(source),l6CanonicalStylePins.approvedSHA256,'exact primary e7e6b16 canonical CSS, all bytes');
+ for(const edit of l6CanonicalStylePins.deltas){assert.equal(source.split(edit.approved).length,2,'one exact primary guide CSS delta');source=source.replace(edit.approved,()=>edit.original);}
+ assert.equal(sha(source),l6CanonicalStylePins.originalSHA256,'every prior canonical CSS byte retained after the approved inverse');return source;
+}
