@@ -1,6 +1,6 @@
 # Auftrag an Atlas 2: Big Quest Styleguide, Lieferung 5 · Stand und Umsetzungsstatus
 
-**Status: Entwurf, wartet auf Peters Freigabe.**
+**Status: von Peter am 07.12.2026 zur Umsetzung freigegeben.**
 
 Zweck: Der Styleguide zeigt den geplanten Stand und ist der App damit absichtlich voraus. Heute steht nirgends, auf welchem Stand er ist und welche Seiten die App schon so umsetzt. Lieferung 5 macht beides sichtbar. Peter hat das am 07.12.2026 beschlossen.
 
