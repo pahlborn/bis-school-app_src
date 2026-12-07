@@ -10,7 +10,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | erledigt durch Entscheidung: Knopf entfällt (Peter 29.11.), Umsetzung in Paket 3 |
 | F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
 | F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
-| F-007 | Peter, 07.12.2026 | 0.165.2-beta | Kopfzeile zeigt dauerhaft „BQ-3002 · 1 gespeicherte Ablehnung“; die Ursache der Ablehnung ist nicht untersucht, und Eltern können die gelesene Meldung nicht quittieren | offen, siehe Abschnitt F-007 |
+| F-007 | Peter, 07.12.2026 | 0.165.2-beta | Kopfzeile zeigt dauerhaft „BQ-3002 · 1 gespeicherte Ablehnung“; die Ursache der Ablehnung ist nicht untersucht, und Eltern können die gelesene Meldung nicht quittieren | teilweise umgesetzt: Quittung vorhanden; tatsächlicher Geräte-Grund offen, siehe F-007 |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -88,3 +88,10 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 - **Offen:** (1) Ursache der einen Ablehnung auf Peters Gerät klären (Grund und Zeitpunkt aus „Details und Lösung“, ohne Zugangscodes). (2) Wie die gelesene Meldung aus der Kopfzeile verschwindet, legt Peter in der Seitenabstimmung fest; der Eintrag bleibt für die Admin-Diagnose erhalten.
 - **Entscheidung (Peter, 07.12.2026):** Knopf „Erledigt“ unter „Details und Lösung“; danach verschwindet die Meldung aus der Abgleichzeile, bis eine neue Zurückweisung dazukommt. Ursache und Umsetzung: `docs/konzept/auftrag-atlas-app-angleich-lieferung6.md`, Teil E.
 
+
+### Umsetzung 0.166.0-beta · 07.12.2026
+
+- **E2 umgesetzt:** „Erledigt“ (EN „Done“) unter Hilfe → Meldungen und Lösungen → BQ-3002 blendet die gelesene Meldung auf diesem Gerät für die angemeldete Person aus. Neue Zurückweisungen erscheinen wieder, auch bei unveränderter Zahl und beim Verlaufslimit von 1.000 Einträgen. Der Diagnoseverlauf wird nicht gelöscht. Gründe-/Berechtigungsfilter und Sicherheitsprüfungen bleiben erhalten.
+- **Ursache der dauerhaften Anzeige:** Der bisherige Kopfzeilen-Zähler erfasste den gespeicherten Verlauf ohne Lesebestätigung (`scopedRejectionCount` / `anmVerworfen`). Die neue Bestätigung verändert nur den lokalen Lesestand, keinen Abgleich- oder Lerneintrag.
+- **E1 weiter offen:** Der tatsächlich gespeicherte Grund und Zeitpunkt von Peters einer Zurückweisung liegen noch nicht vor. Die angefragten Metadaten fehlen; allgemeines BQ-3002-Wissen oder synthetische Signatur-/Entschlüsselungsfälle belegen den Grund auf diesem Gerät nicht. Deshalb ist F-007 **noch nicht insgesamt „umgesetzt“**. Nach Eingang folgt die konkrete Diagnose und, falls nötig, eine enge Korrektur mit Gegenprüfung.
+- Nachweis und genaue Abgrenzung: [Lieferung 6](pruefung/lieferung6-01660/README.md).

@@ -5,6 +5,14 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Lieferung 6 · 0.166.0-beta (07.12.2026)
+
+- Oben im Elternbereich: Menü, eine grafische Flagge für die andere Sprache, Hilfe und sichtbar Abmelden; ohne Konten Sperren. Darunter stehen Elternbereich, Kind und die bisherige Auswahl einschließlich Testkindern. Das Menü enthält nur die berechtigten Kapitel; Administration bleibt Admins vorbehalten. Die Abgleichzeile bleibt auf allen Elternseiten. Testdaten- und Lehrkraft-Hinweise behalten ihren bisherigen Platz.
+- Evaluations & Aufgabensteuerung nennt „Gilt nur für [Name].“ Einstellungen, Profil und Schule sowie Sicherung & Daten nennen „Einstellungen für [Name]“. Die Meldung zu einem auf diesem Gerät fehlenden Lernstand enthält den Namen und einen Textlink zu Meldungen und Lösungen; dafür gibt es keine zusätzliche Karte. „Meine Kinder“ bei getrennten Geräten bleibt eine eigene Karte.
+- „Ansehen ›“ bei der Schulmeldung eines Kindes ist ein kleiner Knopf. Symbolzeilen unter Auf einen Blick setzen umgebrochene Zeilen unter dem Text fort. Die Fächer bleiben auch auf dem Handy zwei Kacheln nebeneinander.
+- Honig gilt nur im hellen Modus für Eltern und Kinder. Die bisherigen dunklen Werte bleiben gleich. Die AA-Prüfung der Texte ist dokumentiert; die schwachen Konturen aktiver Eingabefelder und ungecheckter Kästchen im vorgeschriebenen gemeinsamen Baustein benötigen noch eine Gestaltungsentscheidung. Es gibt deshalb noch kein vollständiges AA-Urteil.
+- Hilfe → Meldungen und Lösungen → BQ-3002: Erledigt bestätigt nur das Lesen auf diesem Gerät für die angemeldete Person. Die Kopfzeilenmeldung verschwindet bis zur nächsten Zurückweisung; der gespeicherte Verlauf und die technische Diagnose bleiben erhalten. Daraus folgt keine Aussage, dass der betroffene Abgleicheintrag inzwischen angekommen ist. Der tatsächliche Grund der von Peter gemeldeten Zurückweisung ist noch offen.
+
 ## Gestaltung 0.165.2-beta (04.12.2026)
 
 - Vor dem Öffnen externer Quellen bleibt die Rückfrage erhalten, wenn ein abgeschlossener Hintergrundabgleich keine neue Ansicht erfordert. Schließt eine tatsächliche Aktualisierung die Rückfrage, öffnet sie nichts und führt zum aktuellen Auslöser zurück. Auch Abbrechen und Escape öffnen nichts. Für ein späteres Öffnen ist eine frische Bestätigung nötig; ein Wechsel von Kind, Konto oder Seite übernimmt keinen alten Fokus oder eine alte Zustimmung.
