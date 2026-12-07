@@ -40,8 +40,6 @@ function lostAccess(ui){
 }
 function globalStates(ui){
  return '<div class="bq-stack" data-l4-global>'+
-  example('G3',ui.parentHeader('children'),'children')+
-  example('G7',ui.parentHeader('lock'),'lock')+
   example('G9',lostAccess(ui),'lost-access')+
  '</div>';
 }

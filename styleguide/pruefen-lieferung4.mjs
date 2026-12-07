@@ -228,8 +228,8 @@ async function sectionStates(page,width,preset,theme,proof){
  for(const summary of await actual.locator('summary').all()){
   if((await summary.textContent()).match(/Weitere Zustände der Übersicht|Seitenübergreifende Zustände/)&&!await summary.evaluate(e=>e.parentElement.open))await summary.click();
  }
- for(const id of ['G3','G7','G9'])check(await actual.locator('[data-l4-id="'+id+'"]:visible').count()>0,'S1 new state '+id);
- for(const id of ['1.1','1.2','1.3','1.4','1.5','G1','G2','G4','G8'])check(!await actual.locator('[data-l4-id="'+id+'"]').count(),'S1 moved to S19 '+id);
+ check(await actual.locator('[data-l4-id="G9"]:visible').count()>0,'S1 new state G9');
+ for(const id of ['1.1','1.2','1.3','1.4','1.5','G1','G2','G3','G4','G7','G8'])check(!await actual.locator('[data-l4-id="'+id+'"]').count(),'S1 moved to S19 '+id);
  await visibleMetrics(page,actual,width,preset,theme,1,'overview-examples');
  const kids=actual.locator('.bq-parent-head').first().locator('[data-parent-trigger="children"]');
  await kids.press('Space');const list=actual.locator('.bq-parent-head').first().locator('.bq-parent-children');
@@ -237,7 +237,8 @@ async function sectionStates(page,width,preset,theme,proof){
  await list.locator('[data-parent-child="[Testkind]"]').click();
  const real=actual.locator('[data-real-data]');check(await real.isVisible(),'G4 Testdata warning');
  await real.click();check(!await real.isVisible(),'G4 return real-data demo');
- await go(page,'katalog');for(const id of ['G3','G7','G9'])check(await page.locator('[data-l4-id="'+id+'"]:visible').count()>0,'catalog state '+id);
+ const s20=await actualPage(page,20,width);check(await s20.locator('[data-l4-id="G7"] .bq-parent-bar [data-parent-logout]').textContent()==='Sperren','S20 G7 Sperren in bar');
+ await go(page,'katalog');check(await page.locator('[data-l4-id="G9"]:visible').count()>0,'catalog state G9');check(await page.getByRole('button',{name:'Sperren',exact:true}).first().isVisible(),'catalog lock header');
  if(!proof)return;
  // Use the actual disclosure controls, not hidden-state injection. Individual
  // proof captures are section crops at the same responsive width, 390px viewport.
