@@ -69,7 +69,7 @@ try{
   for(const theme of ['light','dark']){
    const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:theme});
    const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
-   await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===17,'all 17 normal links');check(await page.locator('html').getAttribute('data-preset')==='dummy','fresh default');
+   await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===18,'all 18 normal links');check(await page.locator('html').getAttribute('data-preset')==='dummy','fresh default');
    for(const preset of ['dummy','peter']){
     await showPanel(page);await select(page,'preset',preset);
     if(preset==='dummy')await select(page,'theme',theme);

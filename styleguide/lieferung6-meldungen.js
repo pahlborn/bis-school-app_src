@@ -21,27 +21,26 @@ function head(ui,o={}){
  h=h.replace(/<\/section>$/,inside+'</section>');
  return '<div class="bq-parent-head">'+(o.overview?'<div class="bq-parent-head-child">'+ui.childBrandHeader()+'</div>':'')+h+'</div>';
 }
-const quiet=ui=>'<div class="bq-quiet-lines"><p>🎯 Aufgaben wählt Big Quest automatisch · '+ui.inlineLink('Anpassen ›','#seite-4')+'</p></div>';
 const entry=(n,label,place,content)=>'<section class="bq-stack" data-l6-entry="'+n+'"><h2 class="bq-step-label"><span>'+n+'</span> '+label+' · '+place+'</h2>'+content+'</section>';
 function page19(ui){
  const e=[
   entry(1,'Datenumzug nicht abgeschlossen','Übersicht oben · wenn ältere Daten auf diesem Gerät nicht vollständig umgezogen sind',
-   head(ui,{overview:true})+appNotice('','⚠️ Datenumzug nicht abgeschlossen '+ui.link('Ansehen','#seite-11','secondary bq-button--small'))+quiet(ui)),
+   head(ui,{overview:true})+appNotice('','⚠️ Datenumzug nicht abgeschlossen '+ui.link('Ansehen','#seite-11','secondary bq-button--small'))),
   entry(2,'Neu hier?','Übersicht oben · bis ein Elternteil auf diesem Gerät „Das Konzept von Big Quest“ einmal geöffnet hat',
-   head(ui,{overview:true})+appNotice('','👋 Neu hier? '+ui.link('Erste Schritte','#seite-3','secondary bq-button--small'))+quiet(ui)),
+   head(ui,{overview:true})+appNotice('','👋 Neu hier? '+ui.link('Erste Schritte','#seite-3','secondary bq-button--small'))),
   entry(3,'Übungsblatt offen','Übersicht oben · wenn ein Übungsblatt noch nicht fertig eingetragen ist',
-   head(ui,{overview:true})+appNotice('','📄 Blatt 3 · 22.11. ist noch offen. Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“. '+ui.link('Stand ansehen','#seite-4','secondary bq-button--small'))+quiet(ui)+
+   head(ui,{overview:true})+appNotice('','📄 Blatt 3 · 22.11. ist noch offen. Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“. '+ui.link('Stand ansehen','#seite-4','secondary bq-button--small'))+
    '<h3 class="bq-step-label" data-l6-variant>Bei mehreren offenen Blättern</h3>'+appNotice('','📄 3 Übungsblätter sind noch offen. Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“. '+ui.link('Stand ansehen','#seite-4','secondary bq-button--small'))),
   entry(4,'Lernstand wird geladen','alle Elternseiten, unter der Kopfzeile · solange der Lernstand noch nicht da ist',
-   head(ui,{overview:true})+appNotice('','⏳ Der Lernstand Ihrer Kinder wird noch geladen … '+small(ui,'Erneut versuchen'),'div',' role="status"')+quiet(ui)),
+   head(ui,{overview:true})+appNotice('','⏳ Der Lernstand Ihrer Kinder wird noch geladen … '+small(ui,'Erneut versuchen'),'div',' role="status"')),
   entry(5,'Lernstand konnte nicht geladen werden','alle Elternseiten, unter der Kopfzeile · wenn das Laden fehlschlägt',
-   head(ui,{overview:true})+appNotice('error','BQ-3001 · Lernstand konnte nicht geladen werden '+small(ui,'Erneut versuchen')+' <span>'+ui.inlineLink('Meldungen und Lösungen ›','#seite-3')+'</span>','p',' role="status"')+quiet(ui)),
+   head(ui,{overview:true})+appNotice('error','BQ-3001 · Lernstand konnte nicht geladen werden '+small(ui,'Erneut versuchen')+' <span>'+ui.inlineLink('Meldungen und Lösungen ›','#seite-3')+'</span>','p',' role="status"')),
   entry(6,'Kind in dieser Ansicht nicht verfügbar','statt der Seite · wenn ein Link zu einem Kind führt, auf das kein Zugriff besteht',
    head(ui)+appNotice('','Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.','p',' role="status"')),
   entry(7,'Lernstand nicht auf diesem Gerät','statt der Übersicht · wenn der Lernstand des gewählten Kindes auf diesem Gerät fehlt',
    head(ui,{overview:true})+appNotice('','Der Lernstand von [Name] ist auf diesem Gerät nicht verfügbar. Sie können Meldungen und Lösungen prüfen.','p',' role="status"')+'<a class="bq-guide-link" href="#seite-3"><div><strong>Meldungen und Lösungen</strong></div><span aria-hidden="true">›</span></a>'),
   entry(8,'Testdaten','Kopfzeile · wenn ein Testkind ausgewählt ist',
-   head(ui,{overview:true,child:'[Testkind]',test:appNotice('warning','🧪 <strong>Hier stehen Testdaten.</strong>'+ui.btn('▶ Als Testkind spielen','primary','data-demo-action')+ui.btn('Zurück zu echten Daten','secondary','data-demo-action'),'div')})+quiet(ui)),
+   head(ui,{overview:true,child:'[Testkind]',test:appNotice('warning','🧪 <strong>Hier stehen Testdaten.</strong>'+ui.btn('▶ Als Testkind spielen','primary','data-demo-action')+ui.btn('Zurück zu echten Daten','secondary','data-demo-action'),'div')})),
   entry(9,'Kein Kind zugeordnet','statt der Übersicht · Elternteil ohne Kind',
    head(ui,{overview:true,nodata:true})+appNotice('','👧 Ihnen ist noch kein Kind zugeordnet.')+
    '<h3 class="bq-step-label" data-l6-variant>Lehrkraft oder Admin ohne Freigabe</h3>'+head(ui,{overview:true,nodata:true})+appNotice('','👧 Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald die Eltern Ihnen Einblick geben. Das tun sie auf dem Gerät, auf dem ihr Kind übt.')),
@@ -61,7 +60,7 @@ function page19(ui){
    head(ui,{sync:['⚠️ [Name]: Aufnahme fehlgeschlagen. Bitte Elternteil fragen.',lastSync]})+
    head(ui,{sync:[lastSync,'<span>BQ-3002 · 1 gespeicherte Zurückweisung '+ui.inlineLink('Details und Lösung','#seite-3')+'</span>']})),
   entry(13,'Neues Schuljahr','Übersicht oben · wenn ein neues Schuljahr begonnen hat und die Jahrgangsstufe noch aus dem alten stammt',
-   head(ui,{overview:true})+appNotice('','📅 Neues Schuljahr 2027/28: Ist [Name] jetzt in Jahrgangsstufe 4? '+small(ui,'Ja, Jahrgangsstufe 4')+' '+small(ui,'Nein, bleibt 3'))+quiet(ui)+
+   head(ui,{overview:true})+appNotice('','📅 Neues Schuljahr 2027/28: Ist [Name] jetzt in Jahrgangsstufe 4? '+small(ui,'Ja, Jahrgangsstufe 4')+' '+small(ui,'Nein, bleibt 3'))+
    '<h3 class="bq-step-label" data-l6-variant>In der höchsten Jahrgangsstufe</h3>'+appNotice('','📅 Neues Schuljahr 2027/28: Bleibt [Name] in Jahrgangsstufe 6? '+small(ui,'Ja')))
  ];
  return '<div class="bq sg-preview bq-stack" data-bq-page="19">'+e.join('')+'</div>';

@@ -228,8 +228,8 @@ async function sectionStates(page,width,preset,theme,proof){
  for(const summary of await actual.locator('summary').all()){
   if((await summary.textContent()).match(/Weitere Zustände der Übersicht|Seitenübergreifende Zustände/)&&!await summary.evaluate(e=>e.parentElement.open))await summary.click();
  }
- for(const id of ['1.4','1.5','G3','G7','G9'])check(await actual.locator('[data-l4-id="'+id+'"]:visible').count()>0,'S1 new state '+id);
- for(const id of ['1.1','1.2','1.3','G1','G2','G4','G8'])check(!await actual.locator('[data-l4-id="'+id+'"]').count(),'S1 moved to S19 '+id);
+ for(const id of ['1.5','G3','G7','G9'])check(await actual.locator('[data-l4-id="'+id+'"]:visible').count()>0,'S1 new state '+id);
+ for(const id of ['1.1','1.2','1.3','1.4','G1','G2','G4','G8'])check(!await actual.locator('[data-l4-id="'+id+'"]').count(),'S1 moved to S19 '+id);
  await visibleMetrics(page,actual,width,preset,theme,1,'overview-examples');
  const kids=actual.locator('.bq-parent-head').first().locator('[data-parent-trigger="children"]');
  await kids.press('Space');const list=actual.locator('.bq-parent-head').first().locator('.bq-parent-children');

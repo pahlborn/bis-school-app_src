@@ -53,7 +53,6 @@ function glance(ui,first){
 }
 function overviewStates(ui){
  return '<div class="bq-stack" data-l4-overview>'+
-  example('1.4','<div class="bq-quiet-lines"><p>🎯 Aufgaben wählen Sie selbst · '+ui.inlineLink('Anpassen ›','#seite-4')+'</p></div>')+
   example('1.5',glance(ui,true),'first-visit')+
   example('1.5',glance(ui,false),'no-practice')+
  '</div>';

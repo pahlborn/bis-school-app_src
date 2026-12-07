@@ -87,11 +87,11 @@ async function interactions(page,width,theme){
  await menu.press('Space');check(await nav.isVisible(),'menu Space');
  await nav.getByRole('button',{name:'English',exact:true}).click();check(await nav.getByRole('button',{name:'English',exact:true}).getAttribute('aria-pressed')==='true','language word selection');
  await nav.getByRole('button',{name:'Deutsch',exact:true}).click();
- await actual.locator('.bq-quiet-lines p').first().click();check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'outside click menu and focus');
+ await actual.locator('.bq-title-large').first().click();check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'outside click menu and focus');
  await kids.focus();await kids.press('Space');check(await list.isVisible()&&await kids.getAttribute('aria-expanded')==='true','child list Space');
  if(proof){await capture(page,actual,'kinderliste-offen-390-light',width);specialPhotos++;}
  await page.keyboard.press('Escape');check(!await list.isVisible()&&await kids.evaluate(e=>document.activeElement===e),'Escape kids restores focus');
- await kids.press('Enter');check(await list.isVisible(),'kids Enter');await actual.locator('.bq-quiet-lines p').first().click();check(!await list.isVisible()&&await kids.evaluate(e=>document.activeElement===e),'outside click kids');
+ await kids.press('Enter');check(await list.isVisible(),'kids Enter');await actual.locator('.bq-title-large').first().click();check(!await list.isVisible()&&await kids.evaluate(e=>document.activeElement===e),'outside click kids');
  await kids.press('Enter');await list.getByRole('button',{name:'[Name 2]',exact:true}).click();check((await kids.textContent()).includes('[Name 2]')&&!await list.isVisible(),'select child');
  await kids.click();await list.getByRole('button',{name:'[Name]',exact:true}).click();
  await showPanel(page);await select(page,'overviewEvaluation','without');await page.locator('#sg-controls-close').click();
@@ -131,7 +131,7 @@ async function interactions(page,width,theme){
 try{
  for(const width of [390,1280])for(const theme of ['light','dark']){
   const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:theme});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
-  await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===17,'all seventeen normal home routes');
+  await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===18,'all eighteen normal home routes');
   for(const preset of ['dummy','peter']){
    await showPanel(page);await select(page,'preset',preset);if(preset==='dummy')await select(page,'theme',theme);else check(await page.locator('html').getAttribute('data-theme')===theme,'Peter follows device');
    await select(page,'device',width===390?'phone':'desktop');await page.locator('#sg-controls-close').click();
