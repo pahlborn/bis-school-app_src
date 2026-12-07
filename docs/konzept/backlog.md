@@ -330,3 +330,4 @@ Entscheidungen im Styleguide (Zweig `claude/styleguide-meldungen-20261207`), die
 - **Sprache:** eine Flagge als Grafik (SVG, auch unter Windows sichtbar); sie zeigt die andere Sprache und schaltet darauf um.
 - **„gilt nur für dieses Kind“ entfällt:** Seite 4 „Gilt nur für [Name].“; Einstellungen, Profil und Schule, Sicherung & Daten nur noch „Einstellungen für [Name]“.
 - **Neues Schuljahr:** Frage nach der Jahrgangsstufe gemäß Styleguide Seite 19, Nr. 13.
+- **Auf einen Blick:** Zeilen mit Symbol brechen eingerückt unter dem Text um (Baustein `.bq-icon-line`).
