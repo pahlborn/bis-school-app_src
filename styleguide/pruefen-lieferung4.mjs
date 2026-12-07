@@ -65,7 +65,20 @@ async function measure(page,selector="body"){
 }
 async function select(page,name,value){await page.locator('#sg-form [name="'+name+'"]').selectOption(value);}
 async function showPanel(page){if(!await page.locator('#sg-controls').isVisible())await page.locator('#sg-controls-toggle').click();}
-async function go(page,r){await page.goto(base+'#'+r);await page.locator('#sg-main h1').first().waitFor();await page.evaluate(()=>document.fonts.ready);}
+async function go(page,r){
+ await page.goto(base+'#'+r);await page.locator('#sg-main h1').first().waitFor();
+ // Hash URL can update before render(); require the requested view, not an
+ // identically named S17 preview still visible in the previous gallery.
+ if(r==='home')await page.locator('.sg-home').waitFor({state:'attached'});
+ else if(r==='alle')await page.locator('.sg-gallery').waitFor({state:'attached'});
+ else if(r==='katalog')await page.locator('.sg-catalog-grid').waitFor({state:'attached'});
+ else if(r.startsWith('seite-')){
+  const n=r.slice(6).split('?')[0],role=await page.locator('html').getAttribute('data-viewer-role');
+  if(n==='18'&&role!=='admin')await page.locator('.sg-home').waitFor({state:'attached'});
+  else await page.locator('.sg-compare [data-bq-page="'+n+'"]').waitFor({state:'attached'});
+ }
+ await page.evaluate(()=>document.fonts.ready);
+}
 
 
 const pages=Array.from({length:17},(_,i)=>i+1),parents=pages.filter(n=>![12,13,15].includes(n)),rolePages=[1,2,5];
@@ -107,33 +120,76 @@ async function compare(page,n,preset){
  const parent=preview.locator('.bq-parent-head').first(),brand=preview.locator('.bq-child-brand').first();
  check(await parent.isVisible()===allParents.includes(n),'parent header '+n);
  check(await brand.isVisible()===(preset==='peter'&&n===1),'brand only overview '+n);
+ check(await preview.locator('[data-teacher-banner]').count()===0,'G5 banner absent in normal parent/admin page '+n);
  return preview;
+}
+// G5 correction 07.12.: test the role-specific no-child fixtures independently
+// from the child-list fixture and verify the one shared teacher banner globally.
+async function g5Overview(page,actual,width,preset,theme,role,proof){
+ const noChild=actual.locator('[data-l4-id="G5-no-child"]'),myKids=actual.locator('[data-l4-id="G5-my-kids"]');
+ check(await noChild.count()===1&&await myKids.count()===1,'G5 separate fixtures '+role);
+ const noDetail=noChild.locator('xpath=ancestor::details[1]'),kidsDetail=myKids.locator('xpath=ancestor::details[1]');
+ const noSummary=noDetail.locator(':scope > summary'),kidsSummary=kidsDetail.locator(':scope > summary');
+ const noGrant=role!=='parent',expected=noGrant?'👧 Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald seine Eltern Ihnen Einblick geben – auf dem Gerät, auf dem das Kind übt.':'👧 Ihnen ist noch kein Kind zugeordnet.';
+ check((await noSummary.textContent()).trim()===(noGrant?'Ohne Freigabe':'Ohne zugeordnetes Kind'),'G5 neutral no-child summary '+role);
+ check((await kidsSummary.textContent()).trim()==='Kinder ohne Lernstand auf diesem Gerät','G5 neutral children summary '+role);
+ check(!await noChild.isVisible()&&!await myKids.isVisible(),'G5 details initially closed '+role);
+ await noSummary.click();
+ check(await noChild.isVisible()&&!await myKids.isVisible(),'G5 no child isolated '+role);
+ check(await noChild.locator('p').count()===1&&(await noChild.locator('p').textContent()).trim()===expected,'G5 exact single role-specific message '+role);
+ check(!await noChild.getByRole('heading',{name:'Meine Kinder',exact:true,includeHidden:true}).count(),'G5 child list not nested in no child '+role);
+ check(!await noChild.locator('[data-teacher-banner]').count(),'G5 no duplicate nested teacher banner in no-child '+role);
+ await visibleMetrics(page,actual,width,preset,theme,1,role+'-unassigned');
+ const prefix=role==='teacher'?'lehrkraft':role==='parent'?'eltern':'admin';
+ if(proof)await capture(page,noDetail,prefix+'-ohne-kind-390-light',width,true);
+ await noSummary.click();await kidsSummary.click();
+ check(await myKids.isVisible()&&!await noChild.isVisible(),'G5 children fixture isolated '+role);
+ check(await myKids.getByRole('heading',{name:'Meine Kinder',exact:true}).count()===1,'G5 children card heading '+role);
+ check(await myKids.locator('p').count()===1&&(await myKids.locator('p').textContent()).trim()==='👧 [benutzername] – Daten auf dem Gerät des Kindes. Sie sehen sie dort.','G5 identical children card sample '+role);
+ check(!await myKids.locator('[data-teacher-banner]').count(),'G5 no duplicate nested teacher banner in child list '+role);
+ check(!(await myKids.textContent()).includes('Noch keine Freigabe')&&!(await myKids.textContent()).includes('Ihnen ist noch kein Kind zugeordnet'),'G5 child list separated from absence message '+role);
+ await visibleMetrics(page,actual,width,preset,theme,1,role+'-my-kids');
+ if(proof)await capture(page,kidsDetail,prefix+'-meine-kinder-390-light',width,true);
+ await kidsSummary.click();
+}
+async function assertGalleryTeacherBanners(page,role){
+ await go(page,'alle');
+ for(const n of pages){
+  const a=scope(page,n),banner=a.locator('[data-teacher-banner]'),expected=role==='teacher'&&parents.includes(n)?1:0;
+  check(await banner.count()===expected,'G5 unique role banner '+role+' '+n);
+  if(expected){
+   check(await banner.isVisible()&&await a.locator('.bq-parent-head [data-teacher-banner]').count()===1,'G5 visible centralized role banner '+n);
+   check((await banner.textContent()).trim()==='Lehrkraft-Ansicht · nur lesend · Freigabe bis 31.12.','G5 exact role banner '+n);
+  }
+ }
+ if(role==='admin')check(!await scope(page,18).locator('[data-teacher-banner]').count(),'G5 banner absent admin S18');
+ else check(!await scope(page,18).count(),'G5 no admin page in '+role);
 }
 async function teacherChecks(page,width,preset,theme,proof){
  await setting(page,'viewerRole','teacher');
+ await assertGalleryTeacherBanners(page,'teacher');
+ // All parent pages get the shared teacher banner, even though the earlier
+ // mutation-button acceptance scope remains 1, 2, 5 and 4.
+ for(const n of parents){
+  const actual=scope(page,n);
+  await visibleMetrics(page,actual,width,preset,theme,n,'teacher-banner');
+  if(proof)await capture(page,actual,'lehrkraft-seite-'+n+'-390-light',width);
+ }
  for(const n of rolePages){
   const actual=await actualPage(page,n,width);const header=actual.locator('.bq-parent-head').first(),menu=header.locator('[data-parent-trigger="menu"]');
-  check(await actual.locator('[data-teacher-banner]').isVisible(),'teacher banner '+n);
-  check((await actual.locator('[data-teacher-banner]').textContent()).includes('Lehrkraft-Ansicht · nur lesend · Freigabe bis'),'teacher banner message '+n);
+  check(await actual.locator('[data-teacher-banner]').count()===1&&await header.locator('[data-teacher-banner]').isVisible(),'teacher banner '+n);
   await menu.focus();await menu.press('Enter');const nav=header.locator('.bq-parent-menu');
   check(await nav.isVisible()&&await nav.locator('a[href="#seite-6"],a[href="#seite-18"]').count()===0,'teacher menu no settings/admin');
   check(!await actual.locator('[data-parent-edit-only]:visible').count(),'teacher edit targets absent '+n);
   check(!await actual.getByRole('button',{name:/Freigeben|Sichern|Korrigieren|Zurücknehmen|Zurückziehen|Evaluation übernehmen|Learning goal abschließen|Zu Automatisch wechseln|Nicht jetzt/}).count(),'teacher writable button '+n);
-  await visibleMetrics(page,actual,width,preset,theme,n,'teacher');
-  if(proof)await capture(page,actual,'lehrkraft-seite-'+n+'-390-light',width);
+  await visibleMetrics(page,actual,width,preset,theme,n,'teacher-menu');
+  if(proof&&n===1)await capture(page,actual,'lehrkraft-menue-390-light',width);
   await page.keyboard.press('Escape');check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'teacher menu escape');
-  if(n===1){
-   const noChild=actual.locator('summary').filter({hasText:'Ihnen ist noch kein Kind zugeordnet'}).first();
-   check(await noChild.count()===1,'teacher unassigned state');await noChild.click();
-   for(const text of ['Noch keine Freigabe','Meine Kinder'])check(await actual.getByText(text,{exact:false}).first().isVisible(),'unassigned '+text);
-   await visibleMetrics(page,actual,width,preset,theme,n,'teacher-unassigned');
-   if(proof)await capture(page,noChild.locator('..'),'lehrkraft-ohne-kind-390-light',width,true);
-  }
+  if(n===1)await g5Overview(page,actual,width,preset,theme,'teacher',proof);
  }
  const s4=await actualPage(page,4,width);
  check(!await s4.locator('button:not(.bq-parent-header button):visible').count()&&!await s4.locator('a[href="#seite-9"]:visible').count(),'teacher S4 no mutation buttons');
  await visibleMetrics(page,s4,width,preset,theme,4,'teacher');
- if(proof)await capture(page,s4,'lehrkraft-seite-4-390-light',width);
  await go(page,'home');check(!await page.locator('.sg-home-list a[href="#seite-18"]').count(),'teacher admin home blocked');
  await go(page,'alle');check(!await scope(page,18).count(),'teacher admin gallery blocked');
  await go(page,'seite-18');check(!await scope(page,18).count(),'teacher direct admin route blocked');
@@ -142,13 +198,15 @@ async function teacherChecks(page,width,preset,theme,proof){
 async function roleAndLoading(page,width,preset,theme,proof){
  await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===17,'parent home routes17');
  const parentActual=await actualPage(page,1,width),parentMenu=parentActual.locator('.bq-parent-head').first().locator('[data-parent-trigger="menu"]');await parentMenu.press('Enter');check(!await parentActual.locator('.bq-parent-head').first().locator('.bq-parent-menu a[href="#seite-18"]').count(),'parent menu admin blocked');await page.keyboard.press('Escape');
- await go(page,'alle');check(!await scope(page,18).count(),'parent admin gallery blocked');
+ await g5Overview(page,parentActual,width,preset,theme,'parent',proof);
+ await assertGalleryTeacherBanners(page,'parent');check(!await scope(page,18).count(),'parent admin gallery blocked');
  await go(page,'seite-18');check(!await scope(page,18).count(),'parent direct admin route blocked');
  await teacherChecks(page,width,preset,theme,proof);
  await go(page,'home');await setting(page,'viewerRole','admin');
  check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===18,'admin home routes18');
- await go(page,'alle');check(await scope(page,18).count()===1,'admin gallery allowed');
+ await assertGalleryTeacherBanners(page,'admin');check(await scope(page,18).count()===1,'admin gallery allowed');
  const admin=await actualPage(page,1,width),menu=admin.locator('.bq-parent-head').first().locator('[data-parent-trigger="menu"]');
+ await g5Overview(page,admin,width,preset,theme,'admin',proof);
  await menu.press('Enter');const nav=admin.locator('.bq-parent-head').first().locator('.bq-parent-menu');check(await nav.locator('a[href="#seite-18"]').isVisible(),'admin menu item');
  if(proof)await capture(page,admin,'admin-menue-390-light',width);
  await nav.locator('a[href="#seite-18"]').click();await page.waitForURL('**/#seite-18');
@@ -239,13 +297,13 @@ async function concepts(page,width,preset,theme,proof){
  }
  for(let i=0;i<hrefs.length;i++){
   const currentHelp=await actualPage(page,3,width),tile=currentHelp.locator('a.bq-guide-tile').nth(i),href=hrefs[i];
-  await tile.click();await page.waitForURL(url=>url.hash===href);await scope(page,17).waitFor({state:'visible'});check(await scope(page,17).isVisible(),'S3 concept navigates '+href);
+  await tile.click();await page.waitForURL(url=>url.hash===href);await page.locator('.sg-compare .sg-pane--bq [data-bq-page="17"]').waitFor({state:'visible'});check(await scope(page,17).isVisible(),'S3 concept navigates '+href);
   const id=new URLSearchParams(href.split('?')[1]).get('kapitel');const chapter=page.locator('#'+id);check(await chapter.count()===1,'S17 target exists '+id);
   const open=await chapter.evaluate(e=>e.matches('details')?e.open:e.closest('details')?.open);check(open,'concept chapter open '+id);
   if(proof)await capture(page,scope(page,17),'konzept-kapitel-'+(i+1)+'-390-light',width,true);
-  await page.locator('[data-styleguide-back]').click();await page.waitForURL('**/#'+(width===390?'alle':'seite-3'));
+  await page.locator('[data-styleguide-back]').click();await page.waitForURL('**/#'+(width===390?'alle':'seite-3'));await page.locator(width===390?'.sg-gallery':'.sg-compare [data-bq-page="3"]').waitFor({state:'attached'});
  }
- const about=await actualPage(page,16,width);const principal=about.getByText('Leitgedanken lesen ›',{exact:true});const h=await principal.getAttribute('href');check(h==='#seite-17'||h.startsWith('#seite-17?'),'S16 concept link');await principal.click();await page.waitForURL(url=>url.hash.startsWith('#seite-17'));await scope(page,17).waitFor({state:'visible'});check(await scope(page,17).isVisible(),'S16 concept actually navigates');
+ const about=await actualPage(page,16,width);const principal=about.getByText('Leitgedanken lesen ›',{exact:true});const h=await principal.getAttribute('href');check(h==='#seite-17'||h.startsWith('#seite-17?'),'S16 concept link');await principal.click();await page.waitForURL(url=>url.hash.startsWith('#seite-17'));await page.locator('.sg-compare .sg-pane--bq [data-bq-page="17"]').waitFor({state:'visible'});check(await scope(page,17).isVisible(),'S16 concept actually navigates');
 }
 async function extraStates(page,width,preset,theme,proof){
  // Local sample only. No print/export/sending or account data side effect.

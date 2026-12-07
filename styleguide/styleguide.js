@@ -35,7 +35,7 @@ function parentHeader(state='closed'){
 }
 // Source: child home in App 0.163.0-beta, #home .hero.
 function childBrandHeader(){return '<div class="bq-child-brand"><span class="bq-child-brand-title">Big Quest</span><p class="bq-child-motto">Be curious. Be brave. Keep growing. <span aria-hidden="true">🕯️</span></p></div>';}
-function parentHead(page){return '<div class="bq-parent-head">'+(page===1?'<div class="bq-parent-head-child">'+childBrandHeader()+'</div>':'')+parentHeader()+(!isTeacher()&&selectedChild==='[Testkind]'?notice('warning','🧪 <strong>Hier stehen Testdaten.</strong>','<div class="bq-actions">'+btn('▶ Als Testkind spielen','primary','data-demo-action')+btn('Zurück zu echten Daten','secondary','data-real-data')+'</div>'):'')+'</div>';}
+function parentHead(page){return '<div class="bq-parent-head">'+(page===1?'<div class="bq-parent-head-child">'+childBrandHeader()+'</div>':'')+parentHeader()+teacherNotice()+(!isTeacher()&&selectedChild==='[Testkind]'?notice('warning','🧪 <strong>Hier stehen Testdaten.</strong>','<div class="bq-actions">'+btn('▶ Als Testkind spielen','primary','data-demo-action')+btn('Zurück zu echten Daten','secondary','data-real-data')+'</div>'):'')+'</div>';}
 function closeParentPopup(restore=true){
  if(!activeParentPopup)return;const {trigger,popup}=activeParentPopup;activeParentPopup=null;
  popup.hidden=true;trigger.setAttribute('aria-expanded','false');if(restore&&trigger.isConnected)trigger.focus({preventScroll:true});
@@ -76,8 +76,15 @@ const explainBox=()=>'<div class="bq-explain-box"><strong>Explain why cows eat g
 const subjects=[['Maths','5 von 10 Quests frei',['rs','c','e','c-outline','na']],['Science','3 von 3 Quests frei',['na','na','na']],['English','4 von 4 Quests frei',['m-outline','na','na','na']],['Deutsch','2 von 2 Quests frei',['na','na']],['Library &amp; Reading','2 von 2 Quests frei',['na','na']]];
 function subjectRow(n,s,d,attrs=''){return '<button class="bq-subject-row" type="button" data-subject-name="'+esc(n)+'" data-demo-action '+attrs+'><span><strong>'+n+'</strong><span class="bq-muted">'+s+'</span></span>'+questMeter(d)+'<span aria-hidden="true">›</span></button>';}
 function subjectRows(){return '<div class="bq-subjects">'+subjects.map(([n,s,d])=>subjectRow(n,s,d)).join('')+'</div>';}
+// G5 · myKidsNote() in App f61022e: separate states, depending on role and available children.
+function myKidsStates(){
+ const noGrant=isTeacher()||isAdmin();
+ const noChild='<div class="bq-stack" data-l4-id="G5-no-child">'+parentHeader('nodata')+'<p>👧 '+(noGrant?'Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald seine Eltern Ihnen Einblick geben – auf dem Gerät, auf dem das Kind übt.':'Ihnen ist noch kein Kind zugeordnet.')+'</p></div>';
+ const children='<div class="bq-stack" data-l4-id="G5-my-kids">'+parentHeader('nodata')+card('Meine Kinder','<p>👧 <b>[benutzername]</b> – Daten auf dem Gerät des Kindes. Sie sehen sie dort.</p>')+'</div>';
+ return disclosure(noGrant?'Ohne Freigabe':'Ohne zugeordnetes Kind',noChild)+disclosure('Kinder ohne Lernstand auf diesem Gerät',children);
+}
 function page1(){
- if(isTeacher())return '<div class="bq sg-preview bq-stack" data-bq-page="1">'+parentHead(1)+teacherNotice()+card('Auf einen Blick · [Name]','<p>⭐ Das gelingt: '+inlineLink('Rounding Road ›','#seite-2')+'</p><p>🎯 Daran arbeiten wir: '+inlineLink('Word Problems ›','#seite-2')+'</p>')+card('Wo steht [Name]?',subjectRows()+link('Evaluations','#seite-5'))+disclosure('Ihnen ist noch kein Kind zugeordnet','<div data-l4-id="G5-no-child">'+parentHeader('nodata')+'<p>Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald seine Eltern Ihnen Einblick geben – auf dem Gerät, auf dem das Kind übt.</p>'+card('Meine Kinder','<p>👧 [Name] – Daten auf dem Gerät des Kindes. Sie sehen sie dort.</p>')+'</div>')+'</div>';
+ if(isTeacher())return '<div class="bq sg-preview bq-stack" data-bq-page="1">'+parentHead(1)+card('Auf einen Blick · [Name]','<p>⭐ Das gelingt: '+inlineLink('Rounding Road ›','#seite-2')+'</p><p>🎯 Daran arbeiten wir: '+inlineLink('Word Problems ›','#seite-2')+'</p>')+card('Wo steht [Name]?',subjectRows()+link('Evaluations','#seite-5'))+myKidsStates()+'</div>';
  return '<div class="bq sg-preview bq-stack" data-bq-page="1">'+parentHead(1)+
  notice('success','📣 [Name] meldet: „We did this at school!“ · <strong>Time Passes</strong>',textButton('Ansehen ›'))+
  notice('warning','Tipp: Sichern Sie den Lernstand von [Name] – so bleiben alle Erfolge erhalten.',btn('Jetzt sichern','secondary bq-button--small','data-demo-action'))+
@@ -85,7 +92,7 @@ function page1(){
  card('','<div class="bq-row"><h2 class="bq-title-large">1 · Auf einen Blick · [Name]</h2><span class="bq-muted">Ihr letzter Besuch: Mo, 23.11.2026</span></div><p>🌱 &nbsp; <strong>Seit Ihrem letzten Besuch</strong> hat [Name] 24 Aufgaben gelöst, 2 neue Abzeichen bekommen und den Titel Investigator erreicht.</p><p>🔍 &nbsp; <strong>Titel:</strong> Investigator · Nächstes Ziel: Scientist – noch 3 sichere Quests aus mindestens 2 Fächern (25 % der Quests von Grade 3) '+dots(['m','m','m','na','na','na'])+'</p><p class="bq-glance-line">⭐ &nbsp; <strong>Das gelingt:</strong> '+inlineLink('Rounding Road ›','#seite-2')+', '+inlineLink('Units &amp; Measuring ›')+'</p><p class="bq-glance-line">🎯 &nbsp; <strong>Daran arbeiten wir:</strong> '+inlineLink('Word Problems ›','#seite-2')+' <span class="bq-muted">(Learning goal · Requires support (RS))</span></p><p>💡 &nbsp; <strong>Idee für zu Hause:</strong> Lassen Sie [Name] selbst den Weg finden und fragen Sie: „Was weißt du schon, was fehlt?“</p>')+
  card('2 · Wo steht [Name]?','<h3>Fächer</h3>'+subjectRows()+'<p class="bq-muted">Weitere: '+inlineLink('Me as a Learner')+' · '+inlineLink('Events')+'</p>'+legend()+'<p class="bq-muted">Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.</p>')+
  card('','<div class="bq-row"><h2>3 · Was [Name] gefällt</h2><span class="bq-muted">die letzten Daumen</span></div>'+interest('👍 🌙','Pisolala','Herzblitz und der Schneerennwagen')+interest('👍 😄','Joke','Why did the math book look sad? It had too many problems.')+interest('👍 📖','Word of the Day','curious')+interest('👎 😄','Joke','What do you call a sleeping bull? A bulldozer.','kommt nicht wieder')+interest('👍 🔍','Mystery Question','Which planet spins on its side?'))+
- card('4 · Explain it to me',explainBox())+disclosure('Weitere Zustände der Übersicht',window.bqL4Global.overviewStates(l2ui))+disclosure('Seitenübergreifende Zustände',window.bqL4Global.globalStates(l2ui))+'</div>';
+ card('4 · Explain it to me',explainBox())+disclosure('Weitere Zustände der Übersicht',window.bqL4Global.overviewStates(l2ui))+disclosure('Seitenübergreifende Zustände',window.bqL4Global.globalStates(l2ui))+myKidsStates()+'</div>';
 }
 const focusBadge=(t,kind='neutral')=>badge(t,'focus-'+kind);
 const messageBadge=()=>focusBadge('Meldung von [Name]','learning');

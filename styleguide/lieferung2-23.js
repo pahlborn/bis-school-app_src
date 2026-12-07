@@ -162,7 +162,7 @@ function previewAndSheet(q,ui,teacher){
 }
 
 function page2(ui){
- return '<div class="bq sg-preview bq-stack" data-bq-page="2">'+ui.parentHead(2)+ui.teacherNotice()+navBack(ui,'[Name]')+'<h1>Maths · 5 von 10 Quests frei</h1>'
+ return '<div class="bq sg-preview bq-stack" data-bq-page="2">'+ui.parentHead(2)+navBack(ui,'[Name]')+'<h1>Maths · 5 von 10 Quests frei</h1>'
   +quests.map(q=>questCard(q,ui)).join('')
   +'<details class="bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted">· 5 Quests noch nicht freigegeben</span></summary><div class="bq-stack"><p>So sieht [Name] diese Quests: gesperrt, in derselben Reihenfolge. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.</p>'+lockedQuests.map(q=>lockedRow(q,ui)).join('')+(ui.isTeacher()?'':ui.link('Alle Fächer: Evaluations &amp; Aufgabensteuerung › Quests freigeben ›','#seite-4','text'))+'</div></details>'
   +(ui.isTeacher()?'':'<p class="bq-muted"><strong>Nach „Freigeben“</strong></p>'+ui.notice('success','✓ <span data-l2-unlock-message>Time Passes</span> ist freigegeben und steht jetzt bei den offenen Quests von [Name].',ui.btn('Rückgängig','secondary bq-button--small','data-l2-unlock-undo')))

@@ -10,7 +10,7 @@ Basis der Integration: main `2229ce604185be60997195357ef892bd26bd14d3`, PR #389;
 | G2 | 1, Katalog | Kind nicht verfügbar / kein Inhalt auf Gerät |
 | G3 | Elternkopf, 1, Katalog | Kinderliste mit Testkindern; Beispiel ohne Daten |
 | G4 | Elternkopf, 1, Katalog | Testkind wählen → Testdaten-Zeile; Beispiel und Zurück |
-| G5 | 1, 2, 5 | Lehrkraft im Bedienfeld, Leseansicht; S1 Zustand ohne Kind / Meine Kinder |
+| G5 | 1–11, 14, 16, 17 | Lehrkraft-Hinweis in gemeinsamer Elternkopfzeile jeder gezeigten Elternseite; S1 getrennt: Lehrkraft/Admin ohne Freigabe, Elternteil ohne Kind, Meine Kinder nur bei vorhandenen Kindern |
 | G6 | 18 | Nur Admin: Elternteil einladen; Kontenübersicht; Zugangsdaten und Geräte; Daten exportieren und löschen; Versions- und Releaseinformationen |
 | G7 | 1, Katalog | Kopf im Sperren-Zustand, Menü |
 | G8 | 1, Katalog | Passwort geändert, Wiederherstellungscode sichern / Später |
@@ -77,6 +77,12 @@ Basis der Integration: main `2229ce604185be60997195357ef892bd26bd14d3`, PR #389;
 - 5.5: Zuordnungen prüfen führt zuerst zur vorgeschlagenen Zuordnungsvorschau; erst Bearbeiten öffnet die Korrektur.
 - Die S16-Versionsanzeige ist an den Referenzstand 0.165.2 (Betaversion) angepasst; keinesfalls eine neue Version der App.
 
+## Korrekturen aus Claudes Durchsicht · 07.12.2026 (nur G5)
+
+- App-Referenz `myKidsNote()`: [Eltern ohne Kind](lieferung4-bilder/eltern-ohne-kind-390-light.jpg) zeigen ausschließlich „👧 Ihnen ist noch kein Kind zugeordnet.“; [Lehrkraft ohne Freigabe](lieferung4-bilder/lehrkraft-ohne-kind-390-light.jpg) und [Admin ohne Freigabe](lieferung4-bilder/admin-ohne-kind-390-light.jpg) ausschließlich „👧 Noch keine Freigabe: Den Lernstand eines Kindes sehen Sie, sobald seine Eltern Ihnen Einblick geben – auf dem Gerät, auf dem das Kind übt.“. [Meine Kinder](lieferung4-bilder/eltern-meine-kinder-390-light.jpg) ist ein getrennter Zustand mit vorhandenem Kind; keine vermischten Meldungen.
+- Der Hinweis „Lehrkraft-Ansicht · nur lesend · Freigabe bis …“ wird genau einmal in der gemeinsamen Elternkopfzeile gerendert, auch auf [Seite 4](lieferung4-bilder/lehrkraft-seite-4-390-light.jpg). Er erscheint auf allen 14 Elternseiten, die in der Lehrkraft-Ansicht gezeigt werden, nicht im Kinderbereich oder bei Eltern/Admin. Keine Änderung der übrigen Rollen- oder Seiteninhalte.
+- Nur G5-Implementierung, zugehörige Nachweise und Prüfungen angepasst. Keine App- oder CSS-Änderung. PR bleibt zur erneuten Prüfung durch Claude offen.
+
 ## Prüfungen
 
 Vier fortgeführte Regressionstests, beauftragte Änderungen in ihren Erwartungen berücksichtigt: Lieferung 1 (64 Kontexte, 10.336 Bedienelement-Vorkommen), Lieferung 2 A (80 / 1.960), Lieferung 2 B (24 / 96 plus 20 Fließtextfälle / 52 Links), Lieferung 3 (136 / 2.792 plus 120 Inline-Links). Alle ohne Browserfehler bestanden. Unabhängiger statischer Abgleich hat auf Quellenkonflikt 16.2 und Korrekturen von 2.5, 4.1/H02, G5, G10, 5.5 hingewiesen; diese sind berücksichtigt. Nicht als Claudes Durchsicht zu verstehen.
@@ -84,9 +90,17 @@ Vier fortgeführte Regressionstests, beauftragte Änderungen in ihren Erwartunge
 - Sentinel Browser-Hauptprüfung: PASS 251 Kontexte, 7.249 Bedienelement-Vorkommen (309 Inline-Ausnahmen). Ergänzender aufgeklappter Zustandslauf: PASS 15 Kontexte, 680 Vorkommen (85 Inline-Ausnahmen). Nach der Korrektur der beiden Fließtextlinks in S5: PASS 8 Kontexte, 240 Vorkommen (56 Inline-Ausnahmen). Zusammen 274 gemessene Kontexte, 8.169 Vorkommen, davon 7.719 reguläre Tippflächen mindestens 44 × 44 px und 450 Inline-Ausnahmen; Textkontrast ≥ 4,5 : 1; keine JS-/HTTP-Fehler und keine horizontale Seitenüberbreite. Enthält H02 Bestätigen/Abbrechen/Fokus, H01, H03, H04, Lehrer-/Admin-Rolle, alle Eltern-Lade- und Fehlerzustände, S17 Sprungziele, Einladungs- und Kalender-Rückfragen, S2 Aufgaben-/Druckvorschau, S5 Zuordnungsvorschau. Nicht Claudes Prüfung.
 - Reproduzierbar mit `node styleguide/pruefen-lieferung4.mjs --bilder`, `--zustandsbilder` und `--s5-erweitert` (Playwright; optional `CHROMIUM_PATH`). Die zwei S5-Links stehen jetzt in einem Absatz; die Standardbilder zeigen geschlossene Details und sind durch die Korrektur unverändert.
 
+### Wiederholungsprüfung nach G5-Korrektur (07.12.2026)
+
+- Vier bisherige Regressionen: Lieferung 1 PASS 64 / 10.448 Bedienelement-Vorkommen; Lieferung 2 A PASS 80 / 1.960; Lieferung 2 B PASS 24 / 96 plus 20 Fließtextfälle / 52 Links; Lieferung 3 PASS 136 / 2.808 plus 120 Inline-Links. Beide Race-Conditions beim Prüfen der Hash-Routen (S16/S17) in den Prüfskripten durch Abwarten des tatsächlich gerenderten Ziels synchronisiert; keine Anforderung abgeschwächt.
+- Unabhängige Sentinel-Nachprüfung vollständig PASS: Hauptsuite 403 Kontexte / 10.596 Bedienelemente / 651 Inline-Ausnahmen; aufgeklappte Zustände 15 / 688 / 85; S5 geöffnet 8 / 240 / 56. Zusammen 426 Kontexte, 11.524 Vorkommen, 792 Inline-Ausnahmen, 10.732 reguläre Tippflächen mindestens 44 × 44 px; Kontrast ≥ 4,5 : 1; keine Überbreite, Browser- oder HTTP-Fehler.
+- G5: alle drei Rollen mit exakt getrennten Meldungen und separater Kinderliste geprüft; auf allen 14 gezeigten Elternseiten in der Lehrkraft-Ansicht genau ein Hinweis in der Kopfzeile. Abwesenheit des Hinweises bei Eltern/Admin und auf Kinderseiten geprüft. Nur betroffene Bilder aktualisiert, weitere 18 Zustandsnachweise ergänzt (209 Bilder insgesamt).
+- Diese interne Prüfung ersetzt nicht Claudes Durchsicht.
+
+
 ## Bildschirmfotos
 
-60 Standardbilder: Auswahl Peter, Ganzseite, 390 px (responsive BQ-Ansicht) bzw. 1280 px (BQ-Fläche 820 px, Originalmaßstab), jeweils hell und dunkel. S18 nur Admin. Weitere 131 Zustandsbilder im 390px-Hellmodus. Ausschließlich Platzhalter und synthetische Daten.
+60 Standardbilder: Auswahl Peter, Ganzseite, 390 px (responsive BQ-Ansicht) bzw. 1280 px (BQ-Fläche 820 px, Originalmaßstab), jeweils hell und dunkel. S18 nur Admin. Weitere 149 Zustandsbilder im 390px-Hellmodus. Ausschließlich Platzhalter und synthetische Daten.
 
 | Seite | 390 hell | 390 dunkel | 1280 hell | 1280 dunkel |
 |---|---|---|---|---|
@@ -110,18 +124,34 @@ Vier fortgeführte Regressionstests, beauftragte Änderungen in ihren Erwartunge
 
 - [admin-g1-error-390-light](lieferung4-bilder/admin-g1-error-390-light.jpg)
 - [admin-g1-loading-390-light](lieferung4-bilder/admin-g1-loading-390-light.jpg)
+- [admin-meine-kinder-390-light](lieferung4-bilder/admin-meine-kinder-390-light.jpg)
 - [admin-menue-390-light](lieferung4-bilder/admin-menue-390-light.jpg)
+- [admin-ohne-kind-390-light](lieferung4-bilder/admin-ohne-kind-390-light.jpg)
+- [eltern-meine-kinder-390-light](lieferung4-bilder/eltern-meine-kinder-390-light.jpg)
+- [eltern-ohne-kind-390-light](lieferung4-bilder/eltern-ohne-kind-390-light.jpg)
 - [g1-error-390-light](lieferung4-bilder/g1-error-390-light.jpg)
 - [g1-loading-390-light](lieferung4-bilder/g1-loading-390-light.jpg)
 - [konzept-kapitel-1-390-light](lieferung4-bilder/konzept-kapitel-1-390-light.jpg)
 - [konzept-kapitel-2-390-light](lieferung4-bilder/konzept-kapitel-2-390-light.jpg)
 - [konzept-kapitel-3-390-light](lieferung4-bilder/konzept-kapitel-3-390-light.jpg)
 - [konzept-kapitel-4-390-light](lieferung4-bilder/konzept-kapitel-4-390-light.jpg)
+- [lehrkraft-meine-kinder-390-light](lieferung4-bilder/lehrkraft-meine-kinder-390-light.jpg)
+- [lehrkraft-menue-390-light](lieferung4-bilder/lehrkraft-menue-390-light.jpg)
 - [lehrkraft-ohne-kind-390-light](lieferung4-bilder/lehrkraft-ohne-kind-390-light.jpg)
 - [lehrkraft-seite-1-390-light](lieferung4-bilder/lehrkraft-seite-1-390-light.jpg)
+- [lehrkraft-seite-10-390-light](lieferung4-bilder/lehrkraft-seite-10-390-light.jpg)
+- [lehrkraft-seite-11-390-light](lieferung4-bilder/lehrkraft-seite-11-390-light.jpg)
+- [lehrkraft-seite-14-390-light](lieferung4-bilder/lehrkraft-seite-14-390-light.jpg)
+- [lehrkraft-seite-16-390-light](lieferung4-bilder/lehrkraft-seite-16-390-light.jpg)
+- [lehrkraft-seite-17-390-light](lieferung4-bilder/lehrkraft-seite-17-390-light.jpg)
 - [lehrkraft-seite-2-390-light](lieferung4-bilder/lehrkraft-seite-2-390-light.jpg)
+- [lehrkraft-seite-3-390-light](lieferung4-bilder/lehrkraft-seite-3-390-light.jpg)
 - [lehrkraft-seite-4-390-light](lieferung4-bilder/lehrkraft-seite-4-390-light.jpg)
 - [lehrkraft-seite-5-390-light](lieferung4-bilder/lehrkraft-seite-5-390-light.jpg)
+- [lehrkraft-seite-6-390-light](lieferung4-bilder/lehrkraft-seite-6-390-light.jpg)
+- [lehrkraft-seite-7-390-light](lieferung4-bilder/lehrkraft-seite-7-390-light.jpg)
+- [lehrkraft-seite-8-390-light](lieferung4-bilder/lehrkraft-seite-8-390-light.jpg)
+- [lehrkraft-seite-9-390-light](lieferung4-bilder/lehrkraft-seite-9-390-light.jpg)
 - [zusaetzliche-bereiche-s11-390-light](lieferung4-bilder/zusaetzliche-bereiche-s11-390-light.jpg)
 - [zusaetzliche-bereiche-s14-390-light](lieferung4-bilder/zusaetzliche-bereiche-s14-390-light.jpg)
 - [zusaetzliche-bereiche-s16-390-light](lieferung4-bilder/zusaetzliche-bereiche-s16-390-light.jpg)
@@ -147,6 +177,8 @@ Vier fortgeführte Regressionstests, beauftragte Änderungen in ihren Erwartunge
 - [zustand-s1-g3-children-1-390-light](lieferung4-bilder/zustand-s1-g3-children-1-390-light.jpg)
 - [zustand-s1-g3-nodata-1-390-light](lieferung4-bilder/zustand-s1-g3-nodata-1-390-light.jpg)
 - [zustand-s1-g4-testdata-1-390-light](lieferung4-bilder/zustand-s1-g4-testdata-1-390-light.jpg)
+- [zustand-s1-g5-my-kids-1-390-light](lieferung4-bilder/zustand-s1-g5-my-kids-1-390-light.jpg)
+- [zustand-s1-g5-no-child-1-390-light](lieferung4-bilder/zustand-s1-g5-no-child-1-390-light.jpg)
 - [zustand-s1-g7-lock-1-390-light](lieferung4-bilder/zustand-s1-g7-lock-1-390-light.jpg)
 - [zustand-s1-g8-password-changed-1-390-light](lieferung4-bilder/zustand-s1-g8-password-changed-1-390-light.jpg)
 - [zustand-s1-g9-lost-access-1-390-light](lieferung4-bilder/zustand-s1-g9-lost-access-1-390-light.jpg)

@@ -125,7 +125,7 @@ async function interactions(page,width,theme){
  // Menu page 16 and back use actual route (not the gallery).
  await go(page,'seite-1');await page.locator('[data-compare-view="bq"]').click();
  await page.locator('.sg-preview > .bq-parent-head [data-parent-trigger="menu"]').click();await page.locator('.sg-preview > .bq-parent-head .bq-parent-menu a[href="#seite-16"]').click();
- await page.waitForURL('**/#seite-16');check(await page.locator('.sg-reference-missing').count()===1,'S16 no dummy counterpart');
+ await page.waitForURL('**/#seite-16');await page.locator('.sg-reference-missing').waitFor({state:'attached'});check(await page.locator('.sg-reference-missing').count()===1,'S16 no dummy counterpart');
  await page.locator('[data-styleguide-back]').click();await page.waitForURL('**/#seite-1');
 }
 try{
