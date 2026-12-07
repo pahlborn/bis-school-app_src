@@ -80,3 +80,24 @@ Alle alten Dateien und Flags in `package.scripts.test` bleiben erhalten. `tests/
 Die historischen Byteprüfungen verwenden einen exakt hashgebundenen, reversiblen Adapter ausschließlich für die benannten L6-Änderungen. Danach muss weiterhin der vollständige frühere Quelltext herauskommen; es gibt keine pauschale Funktions-/Modulausnahme. Alte Erwartungstexte wurden nur für die beauftragten Änderungen angepasst. Der V4-Footer-Vergleich öffnet die kanonische Quest jetzt tatsächlich wie die App-Quest und misst sichtbare Bedienelemente; die beiden ursprünglichen Aktionen und beide zusätzlich im Guide vorhandenen, geschlossenen Demo-Panels werden ausdrücklich gezählt. Die 0,15-px-Grenzen, Fehler-Gegenproben und Wiederherstellung bleiben erhalten. Der Produkt-Footer wurde nicht erweitert. Das erste Fehlerergebnis bleibt im lokalen Handback erhalten; vollständige HTML-Assertion-Dumps aus einem älteren Zwischenlauf wurden wegen möglicher Fixture-Zugangswerte auf Fehlerstatus/-ort und Hash reduziert.
 
 Die endgültigen Aufnahmen werden im getrennten Evidenz-Commit ergänzt. Jede betroffene Ansicht bei 820 und 390 px, hell/dunkel, ist als direkt sichtbares App-/Guide-Paar verlinkt; Original-PNGs, aktuelle Capture-Metadaten und der unveränderte tatsächlich benutzte Harness bleiben zusätzlich im kompakten Archiv. Es werden ausschließlich synthetische lokale Konten und Einträge verwendet. Wiederherstellungs-/Anmeldungszustände mit Codes oder Passwörtern wurden ausgeschlossen. Aufnahmen sind unbearbeitet und nicht zusammengefügt. Viewport, Touch-/No-hover-Medien, Browser, Quell- und Harness-Hashes sind beobachtete Metadaten; sie belegen kein physisches iPad/Safari oder Windows-Gerät.
+
+### Endgültige Originale
+
+- [820 px · hell](vergleich-820-hell.md)
+- [820 px · dunkel](vergleich-820-dunkel.md)
+- [390 px · hell](vergleich-390-hell.md)
+- [390 px · dunkel](vergleich-390-dunkel.md)
+
+**76 direkt sichtbare App-/Guide-Paare** und vier ergänzende Kinder-Startseiten, insgesamt **156 unveränderte PNGs**. Coming up im Kinderbereich ist mit Guide-Seite 15 gepaart; für die vollständige Kinder-Startseite besitzt der Guide kein Gegenstück. Die BQ-3002-Hilfe des Guides zeigt den allgemeinen leeren Diagnosezustand; der ausdrücklich bezeichnete synthetische App-Fall enthält einen gespeicherten Eintrag und die beauftragte neue Erledigt-Aktion. Diese Zustandsunterschiede werden nicht als Pixelgleichheit ausgegeben.
+
+Die abschließenden sichtbaren Textmessungen umfassen **3.568 Textläufe**, Minimum **4,806:1**. Die beiden wesentlichen Konturkonflikte wurden an tatsächlich sichtbaren, leeren App- und Guide-Feldern bzw. ungecheckten Kästchen bestätigt. Der zusätzliche App-Schalter-CSS-Probewert wurde unter einer geschlossenen Untergruppe ermittelt (`visible=false`) und zählt ausdrücklich **nicht** als Nachweis eines sichtbar bestandenen Schalterzustands.
+
+[Metadaten](metadata.json) · [Quell-/Harnessbindung](source-bindings.json) · [Konturmessungen](non-text-contrast.json) · [tatsächlich benutzter Harness, unveränderte Belegkopie](capture-harness.mjs) · [Originale und Metadaten als ZIP](originale-und-metadaten.zip)
+
+- Produkt/Test-Freeze: `8316a06e719aba3dfb5ffe40cd6ec2281fc85473`.
+- Capture-Commit: `e933a69ad764da624ffe46618baf9d044d0a279c`; gegenüber dem Freeze ausschließlich drei Dokumentationsdateien geändert. Produkt-, Test- und Harness-Bytes sind gleich.
+- Capture-Harness SHA-256: `ac5abbe8aea2a2552358f2173cd63ac046f17ce6cf1df9fa8ff8897b1158ee48`.
+- Index SHA-256: `9b5248c84e692febecf54238e47bbd1f0b03af7db7b09a12f6c38b2f9b0b13bb`.
+- ZIP: 12.581.407 Byte, SHA-256 `15c187d358222db85ca6e377ea7cf0df995e0ae925dbb2011cb60c8c40250609`.
+
+Der ausführbare Harness bleibt im eingefrorenen Repository unter `tests/lieferung6-nachweis.mjs`; die Belegkopie dokumentiert seine tatsächlichen Bytes. Nach dem Capture wurden nur Originaldateien kopiert und anhand ihrer Hashes geprüft sowie diese Galerien und das ZIP erstellt. Capture-Metadaten wurden nicht nachträglich auf einen anderen Harness umgebunden. Frühere Zwischenaufnahmen bleiben getrennt im lokalen Kontrollbereich und gehören nicht zu diesem endgültigen Paket.
