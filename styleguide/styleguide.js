@@ -92,7 +92,7 @@ function page20(){const step=(n,t)=>'<h2 class="bq-step-label"><span>'+n+'</span
 function page1(){
  if(isTeacher())return '<div class="bq sg-preview bq-stack" data-bq-page="1">'+parentHead(1)+card('Auf einen Blick · [Name]','<p class="bq-icon-line"><span aria-hidden="true">⭐</span><span>Das gelingt: '+inlineLink('Rounding Road ›','#seite-2')+'</span></p><p class="bq-icon-line"><span aria-hidden="true">🎯</span><span>Daran arbeiten wir: '+inlineLink('Word Problems ›','#seite-2')+'</span></p>')+card('Wo steht [Name]?',subjectRows()+link('Evaluations','#seite-5'))+'</div>';
  return '<div class="bq sg-preview bq-stack" data-bq-page="1">'+parentHead(1)+
- notice('success','📣 [Name] meldet: „We did this at school!“ · <strong>Time Passes</strong>',textButton('Ansehen ›'))+
+ notice('success','📣 [Name] meldet: „We did this at school!“ · <strong>Time Passes</strong>',btn('Ansehen ›','secondary bq-button--small','data-demo-action'))+
  notice('warning','Tipp: Sichern Sie den Lernstand von [Name] – so bleiben alle Erfolge erhalten.',btn('Jetzt sichern','secondary bq-button--small','data-demo-action'))+
  '<div class="bq-quiet-lines"><p class="bq-no-evaluation">Noch keine Evaluation eingetragen. '+inlineLink('Evaluation übernehmen ›','#seite-9')+'</p></div>'+
  glanceCard()+
