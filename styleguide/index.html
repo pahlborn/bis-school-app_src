@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-preset="dummy" data-theme="light" data-theme-choice="light" data-device="desktop" data-button="flat" data-overview-evaluation="with" data-dialog="surface" data-subjects="list" data-quest-display="bars" data-parent-head="parent" data-notice="strip" data-viewer-role="parent" data-load-state="normal">
+<html lang="de" data-palette="kuehl" data-preset="dummy" data-theme="light" data-theme-choice="light" data-device="desktop" data-button="flat" data-overview-evaluation="with" data-dialog="surface" data-subjects="list" data-quest-display="bars" data-parent-head="parent" data-notice="strip" data-viewer-role="parent" data-load-state="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,6 +13,7 @@
   <script src="lieferung2-15.js" defer></script>
   <script src="lieferung4-global.js" defer></script>
   <script src="lieferung4-admin.js" defer></script>
+  <script src="lieferung6-meldungen.js" defer></script>
   <script src="stand.js" defer></script>
   <script src="styleguide.js" defer></script>
 </head>
@@ -48,6 +49,7 @@
           <label class="sg-field">Knopfhöhe (px)<output for="button-height" id="button-height-value"></output><input id="button-height" type="range" min="44" max="64" step="1" name="buttonHeight" data-token="--bq-button-height"></label>
         </fieldset>
         <fieldset><legend>Varianten</legend>
+          <label class="sg-field">Farbschema<select name="palette" data-choice="palette"><option value="kuehl">Kühl (bisher)</option><option value="honig">Honig</option><option value="creme">Creme</option><option value="sand">Sand</option><option value="pfirsich">Pfirsich</option></select></label>
           <label class="sg-field">Knopf<select name="button" data-choice="button"><option value="flat">Flach</option><option value="shadow">Mit Schatten</option></select></label>
           <label class="sg-field">Übersicht: Evaluation<select name="overviewEvaluation" data-choice="overviewEvaluation"><option value="with">Mit Evaluation</option><option value="without">Ohne Evaluation</option></select></label>
           <label class="sg-field">Rückfrage<select name="dialog" data-choice="dialog"><option value="surface">Eigene Fläche</option><option value="browser">Browserfenster (angedeutet)</option></select></label>

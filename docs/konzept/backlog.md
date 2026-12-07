@@ -321,3 +321,16 @@ Die oben beauftragten UI-001–028 und K01–K03 sind umgesetzt und technisch un
 ### PDF-Lesbarkeit · bestehender Befund aus dem Abgleich, kein neuer Umsetzungsauftrag
 
 Beim geprüften 155-Aufgabentyp sind Achsen/Zahlen im aus dunklem Modus erzeugten PDF zu blass. Für genau diesen Fall ist die vollständige PDF-Datei gegenüber dem tatsächlichen bisherigen Quellstand `0aa8c05` bytegleich; der Befund wurde durch die UI-Nachbesserung nicht neu eingeführt. Älterer Ursprung, andere Schrift-/Tabellenbesonderheiten und physischer Ausdruck sind nicht geklärt. Gesonderte Prüfung der PDF-Lesbarkeit vormerken; keine neue Papiergestaltung oder Behebung in PR #385 behaupten.
+
+## App an Styleguide Lieferung 6 angleichen · Peter 07.12.2026
+
+Entscheidungen im Styleguide (Zweig `claude/styleguide-meldungen-20261207`), die die App 0.165.2 noch nicht hat. Umsetzung nur mit Auftrag:
+
+- **Kopfzeile Elternbereich, Variante A:** oben die Bedienleiste ☰ · eine Flagge · Hilfe … Abmelden (ohne Konten „Sperren“), darunter „👪 Elternbereich … Kind [Name] ▾“, darunter die Abgleichzeile. Das Menü ☰ klappt zwischen Leiste und Elternzeile auf und enthält nur die Kapitel (Evaluations & Aufgabensteuerung, ⚙ Einstellungen, Über Big Quest, für Admins 🛠 Administration).
+- **Sprache:** eine Flagge als Grafik (SVG, auch unter Windows sichtbar); sie zeigt die andere Sprache und schaltet darauf um.
+- **„gilt nur für dieses Kind“ entfällt:** Seite 4 „Gilt nur für [Name].“; Einstellungen, Profil und Schule, Sicherung & Daten nur noch „Einstellungen für [Name]“.
+- **Neues Schuljahr:** Frage nach der Jahrgangsstufe gemäß Styleguide Seite 19, Nr. 13.
+- **Auf einen Blick:** Zeilen mit Symbol brechen eingerückt unter dem Text um (Baustein `.bq-icon-line`).
+- **Hinweis „[Name] meldet: We did this at school!“:** „Ansehen ›“ als kleiner Knopf wie „Jetzt sichern“, nicht als Textlink.
+- **Farbschema Honig (hell):** Hintergrund #FAF1D9 für Eltern- und Kindersicht, Kacheln #FFFCF1, Linien #E8DBB3 (Styleguide: Bedienfeld „Farbschema“; Creme, Sand und Pfirsich bleiben dort als Alternativen). Dunkler Modus unverändert.
+- **Fächer als zwei Kacheln nebeneinander** (Übersicht „Wo steht [Name]?“) beibehalten, nicht wieder einzeilig machen.

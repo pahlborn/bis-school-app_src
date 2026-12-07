@@ -1,6 +1,6 @@
 /* Eine Quelle für den Styleguide-Rahmen. Keine App-Inhalte. */
 window.bqStyleguideStand=(()=>{
-  const delivery=5;
+  const delivery=6;
   const date='07.12.2026';
   const appVersion='0.165.2';
   const types=Object.freeze({
@@ -28,7 +28,9 @@ window.bqStyleguideStand=(()=>{
     15:unreviewed,
     16:planned,
     17:planned,
-    18:planned
+    18:planned,
+    19:planned,
+    20:planned
   });
   function pageStatus(n){
     const page=pages[n],type=types[page.state];

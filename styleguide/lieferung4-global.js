@@ -1,6 +1,6 @@
 window.bqL4Global=(()=>{
 "use strict";
-/* Lieferung 4 · Inhaltsabgleich G1–4, G7–9 und 1.1–1.5.
+/* Lieferung 4 · Inhaltsabgleich G1–4, G7–9 (Meldungen seit Lieferung 6 auf Seite 19, 1.5 auf Seite 20).
  * Texte: App f61022e, index.html 4271–4319, 4406, 4568, 4905–4923,
  * 5058–5066, 5437–5450, 5487–5495, 5650ff, 6067ff, 6086ff, 6159, 6564.
  * Ausschließlich statische Anschauung: keine Anmeldung, kein Passwortspeicher, keine Codes.
@@ -40,32 +40,8 @@ function lostAccess(ui){
 }
 function globalStates(ui){
  return '<div class="bq-stack" data-l4-global>'+
-  loadState(ui,'loading')+loadState(ui,'error')+
-  example('G2',status(ui.notice('warning','Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.')),'unavailable')+
-  example('G2',status(ui.notice('warning','Der Lernstand dieses Kindes ist auf diesem Gerät nicht verfügbar. Sie können Meldungen und Lösungen prüfen.',ui.link('Meldungen und Lösungen','#seite-3','text'))),'no-content')+
-  example('G3',ui.parentHeader('children'),'children')+
-  example('G3',ui.parentHeader('nodata'),'nodata')+
-  example('G4',ui.notice('warning','🧪 <strong>Hier stehen Testdaten.</strong>',actions(inert(ui,'▶ Als Testkind spielen','primary'),inert(ui,'Zurück zu echten Daten'))),'testdata')+
-  example('G7',ui.parentHeader('lock'),'lock')+
-  example('G8',recoveryCode(ui),'password-changed')+
   example('G9',lostAccess(ui),'lost-access')+
  '</div>';
 }
-function glance(ui,first){
- const date=first?'erster Besuch':'Mo, 23.11.2026';
- return ui.card('','<div class="bq-row"><h2 class="bq-title-large">Auf einen Blick · [Name]</h2><small class="bq-muted">Ihr letzter Besuch: '+date+'</small></div>'+
-  (first?'':'<p>🌱 Seit Ihrem letzten Besuch wurde nicht geübt.</p>')+
-  '<p>🧭 <strong>Titel: Explorer</strong> · Nächstes Ziel: Investigator · Noch 3 sichere Quests '+ui.dots(['na','na','na'])+'</p>');
-}
-function overviewStates(ui){
- return '<div class="bq-stack" data-l4-overview>'+
-  example('1.1',ui.notice('warning','⚠️ Datenumzug nicht abgeschlossen',ui.link('Ansehen','#seite-11','secondary bq-button--small')))+
-  example('1.2',ui.notice('info','👋 Neu hier?',ui.link('Erste Schritte','#seite-3','secondary bq-button--small')))+
-  example('1.3',ui.notice('info','📄 Blatt 3 · 22.11.2026 ist noch offen. Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“.',ui.link('Stand ansehen','#seite-4','secondary bq-button--small')))+
-  example('1.4','<div class="bq-quiet-lines"><p>🎯 Aufgaben wählen Sie selbst · '+ui.inlineLink('Anpassen ›','#seite-4')+'</p></div>')+
-  example('1.5',glance(ui,true),'first-visit')+
-  example('1.5',glance(ui,false),'no-practice')+
- '</div>';
-}
-return {globalStates,overviewStates,loadState};
+return {globalStates,loadState,recoveryCode};
 })();

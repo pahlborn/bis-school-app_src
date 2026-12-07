@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|stand\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|stand\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js|lieferung6-meldungen\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -85,13 +85,17 @@ async function interactions(page,width,theme){
  if(proof){await capture(page,actual,'menue-offen-390-light',width);specialPhotos++;}
  await page.keyboard.press('Escape');check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'Escape menu restores focus');
  await menu.press('Space');check(await nav.isVisible(),'menu Space');
- await nav.getByRole('button',{name:'English',exact:true}).click();check(await nav.getByRole('button',{name:'English',exact:true}).getAttribute('aria-pressed')==='true','language word selection');
- await nav.getByRole('button',{name:'Deutsch',exact:true}).click();
- await actual.locator('.bq-quiet-lines p').first().click();check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'outside click menu and focus');
+ await page.keyboard.press('Escape');
+ const flag=header.locator('[data-language-toggle]');check(await flag.count()===1&&await flag.getAttribute('aria-label')==='English'&&await flag.locator('svg.bq-flag').count()===1,'language flag shows other language');
+ await flag.click();check(await header.locator('[data-language-toggle]').getAttribute('aria-label')==='Deutsch'&&await header.locator('[data-language-toggle]').evaluate(e=>document.activeElement===e),'language flag toggles and keeps focus');
+ await header.locator('[data-language-toggle]').click();check(await header.locator('[data-language-toggle]').getAttribute('aria-label')==='English','language flag back');
+ check(await header.locator('.bq-parent-bar [data-parent-logout]').isVisible()&&!await nav.locator('[data-parent-logout]').count(),'logout visible in bar');
+ await menu.press('Space');
+ await actual.locator('.bq-title-large').first().click();check(!await nav.isVisible()&&await menu.evaluate(e=>document.activeElement===e),'outside click menu and focus');
  await kids.focus();await kids.press('Space');check(await list.isVisible()&&await kids.getAttribute('aria-expanded')==='true','child list Space');
  if(proof){await capture(page,actual,'kinderliste-offen-390-light',width);specialPhotos++;}
  await page.keyboard.press('Escape');check(!await list.isVisible()&&await kids.evaluate(e=>document.activeElement===e),'Escape kids restores focus');
- await kids.press('Enter');check(await list.isVisible(),'kids Enter');await actual.locator('.bq-quiet-lines p').first().click();check(!await list.isVisible()&&await kids.evaluate(e=>document.activeElement===e),'outside click kids');
+ await kids.press('Enter');check(await list.isVisible(),'kids Enter');await actual.locator('.bq-title-large').first().click();check(!await list.isVisible()&&await kids.evaluate(e=>document.activeElement===e),'outside click kids');
  await kids.press('Enter');await list.getByRole('button',{name:'[Name 2]',exact:true}).click();check((await kids.textContent()).includes('[Name 2]')&&!await list.isVisible(),'select child');
  await kids.click();await list.getByRole('button',{name:'[Name]',exact:true}).click();
  await showPanel(page);await select(page,'overviewEvaluation','without');await page.locator('#sg-controls-close').click();
@@ -131,7 +135,7 @@ async function interactions(page,width,theme){
 try{
  for(const width of [390,1280])for(const theme of ['light','dark']){
   const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:theme});const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
-  await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===17,'all seventeen normal home routes');
+  await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===19,'all nineteen normal home routes');
   for(const preset of ['dummy','peter']){
    await showPanel(page);await select(page,'preset',preset);if(preset==='dummy')await select(page,'theme',theme);else check(await page.locator('html').getAttribute('data-theme')===theme,'Peter follows device');
    await select(page,'device',width===390?'phone':'desktop');await page.locator('#sg-controls-close').click();

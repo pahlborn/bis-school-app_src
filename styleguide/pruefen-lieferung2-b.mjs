@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
-    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|stand\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
+    if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|stand\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js|lieferung6-meldungen\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
     const bytes=await readFile(resolve(repo,relative));res.writeHead(200,{'Content-Type':mime[extname(relative)]});res.end(bytes);
   }catch{res.writeHead(404);res.end();}
 });
@@ -69,7 +69,7 @@ try{
   for(const theme of ['light','dark']){
    const ctx=await browser.newContext({viewport:{width,height:900},colorScheme:theme});
    const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
-   await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===17,'all 17 normal links');check(await page.locator('html').getAttribute('data-preset')==='dummy','fresh default');
+   await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===19,'all 19 normal links');check(await page.locator('html').getAttribute('data-preset')==='dummy','fresh default');
    for(const preset of ['dummy','peter']){
     await showPanel(page);await select(page,'preset',preset);
     if(preset==='dummy')await select(page,'theme',theme);
