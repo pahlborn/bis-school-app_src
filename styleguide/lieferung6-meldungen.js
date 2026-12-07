@@ -38,7 +38,7 @@ function page19(ui){
   entry(6,'Kind in dieser Ansicht nicht verfügbar','statt der Seite · wenn ein Link zu einem Kind führt, auf das kein Zugriff besteht',
    head(ui)+appNotice('','Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.','p',' role="status"')),
   entry(7,'Lernstand nicht auf diesem Gerät','statt der Übersicht · wenn der Lernstand des gewählten Kindes auf diesem Gerät fehlt',
-   head(ui,{overview:true})+appNotice('','Der Lernstand von [Name] ist auf diesem Gerät nicht verfügbar. Sie können Meldungen und Lösungen prüfen.','p',' role="status"')+'<a class="bq-guide-link" href="#seite-3"><div><strong>Meldungen und Lösungen</strong></div><span aria-hidden="true">›</span></a>'),
+   head(ui,{overview:true})+appNotice('','Der Lernstand von [Name] ist auf diesem Gerät nicht verfügbar. <span>'+ui.inlineLink('Meldungen und Lösungen ›','#seite-3')+'</span>','p',' role="status"')),
   entry(8,'Testdaten','Kopfzeile · wenn ein Testkind ausgewählt ist',
    head(ui,{overview:true,child:'[Testkind]',test:appNotice('warning','🧪 <strong>Hier stehen Testdaten.</strong>'+ui.btn('▶ Als Testkind spielen','primary','data-demo-action')+ui.btn('Zurück zu echten Daten','secondary','data-demo-action'),'div')})),
   entry(9,'Kein Kind zugeordnet','statt der Übersicht · Elternteil ohne Kind',
@@ -58,7 +58,7 @@ function page19(ui){
    head(ui,{sync:['⚠️ [Name]: Aufnahme fehlgeschlagen. '+small(ui,'Familie öffnen'),lastSync]})+
    head(ui,{sync:['⏳ [Name]: Ein Elternteil muss die Aufnahme fertigstellen.',lastSync]})+
    head(ui,{sync:['⚠️ [Name]: Aufnahme fehlgeschlagen. Bitte Elternteil fragen.',lastSync]})+
-   head(ui,{sync:[lastSync,'<span>BQ-3002 · 1 gespeicherte Zurückweisung '+ui.inlineLink('Details und Lösung','#seite-3')+'</span>']})),
+   head(ui,{sync:[lastSync,'<span>BQ-3002 · 1 gespeicherte Zurückweisung '+ui.inlineLink('Details und Lösung ›','#seite-3')+'</span>']})),
   entry(13,'Neues Schuljahr','Übersicht oben · wenn ein neues Schuljahr begonnen hat und die Jahrgangsstufe noch aus dem alten stammt',
    head(ui,{overview:true})+appNotice('','📅 Neues Schuljahr 2027/28: Ist [Name] jetzt in Jahrgangsstufe 4? '+small(ui,'Ja, Jahrgangsstufe 4')+' '+small(ui,'Nein, bleibt 3'))+
    '<h3 class="bq-step-label" data-l6-variant>In der höchsten Jahrgangsstufe</h3>'+appNotice('','📅 Neues Schuljahr 2027/28: Bleibt [Name] in Jahrgangsstufe 6? '+small(ui,'Ja'))),
