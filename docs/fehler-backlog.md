@@ -10,6 +10,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | erledigt durch Entscheidung: Knopf entfällt (Peter 29.11.), Umsetzung in Paket 3 |
 | F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
 | F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
+| F-007 | Peter, 07.12.2026 | 0.165.2-beta | Kopfzeile zeigt dauerhaft „BQ-3002 · 1 gespeicherte Ablehnung“; die Ursache der Ablehnung ist nicht untersucht, und Eltern können die gelesene Meldung nicht quittieren | offen, siehe Abschnitt F-007 |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -79,3 +80,10 @@ Gefunden am 07.12.2026 beim zusätzlichen Veröffentlichungs-Gesamtlauf auf main
 Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen Fall dokumentiert. Nach Ende dieses Laufs bestand die gesamte betroffene Original-Testdatei ohne Änderung isoliert 9/9. Die tatsächliche unabhängige Argus-Diagnose hält die ausdrücklich dokumentierte selektive Retry-Abstimmung unter diesen Bedingungen für vertretbar; daraus wird kein grüner vollständiger Main-Lauf. [Nachweis](https://github.com/pahlborn/bis-school-app_src/pull/387#issuecomment-7476934864).
 
 **Stand: offen, Testaufbau.** Kleinste künftige Korrektur: vor Aufheben der simulierten Netzsperre und dem zweiten Klick das tatsächliche Ende des fehlgeschlagenen Versuchs feststellen. Bestehende Aussagen, Zeitgrenzen, Abbrechen-/Fehler-/Wiederherstellungsprüfungen bleiben erhalten. In dieser Veröffentlichung keine App- oder Teständerung; kein Auftrag zur Änderung der Pflege-Beta.
+
+## F-007 · Dauerhafte Meldung „BQ-3002 · 1 gespeicherte Ablehnung“
+
+- **Fund (Peter, 07.12.2026, 0.165.2-beta, Testsystem):** In der Kopfzeile steht unter dem Menü dauerhaft „Letzter Abgleich: gerade eben · BQ-3002 · 1 gespeicherte Ablehnung · Details und Lösung“.
+- **Code (main `051585f`):** Abgelehnte Abgleicheinträge liegen mit Grund in `bq_abgleichVerworfen` (`src/module/geraeteabgleich.mjs`). Entfernt werden sie nur beim Löschen einer Person oder Familie (`index.html`, `kontoOhneEintraege`). Eine Quittung durch die Eltern gibt es nicht, deshalb bleibt die Meldung für immer stehen.
+- **Offen:** (1) Ursache der einen Ablehnung auf Peters Gerät klären (Grund und Zeitpunkt aus „Details und Lösung“, ohne Zugangscodes). (2) Wie die gelesene Meldung aus der Kopfzeile verschwindet, legt Peter in der Seitenabstimmung fest; der Eintrag bleibt für die Admin-Diagnose erhalten.
+

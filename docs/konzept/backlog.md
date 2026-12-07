@@ -210,6 +210,8 @@ Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel �
 
 ## v2 · später
 
+- **Hinweismeldungen der Übersicht (Peter 07.12.):** Eltern nicht ständig mit Hinweisen behelligen (z. B. „Tipp: Sichern Sie den Lernstand“, „Neu hier?“, „Blatt … ist noch offen“). Je Meldung „Später erinnern“ und/oder dauerhaft ausschalten. **Gehört zu v2.**
+
 - **Testkind-Auswahl prüfen und entscheiden (Peter 01.12.):** Eine Auswahl künstlicher Testkinder mit „Als Testkind spielen“ ist wünschenswert. Für v2 prüfen und dann entscheiden, **ob und für wen** diese Funktion unterstützt werden soll. Die ältere Kontenfassung konnte Testkinder kennzeichnen; die aktuelle Kontenübernahme reicht dieses Merkmal nicht weiter, sodass die besondere Auswahl dort fehlt. Den Hintergrund dieser Lücke bei der V2-Entscheidung klären; eine bewusste Abschaffungsentscheidung ist bislang nicht belegt. **Entscheidung über die Unterstützung offen, kein aktueller Umsetzungsauftrag.**
 
 - **Automatische Fehlermeldung an den Admin mit Diagnoseprotokoll (Peter 01.12.):** Für Fälle wie „1 Eintrag nicht übernommen“ eine Fehlernachricht automatisch erstellen und den Admin damit benachrichtigen, damit er die Ursache untersuchen kann. Dafür Protokollierung und eine Logdatei vorsehen, datensparsam und möglichst anonymisiert; technische Angaben wie BQ-Fehlernummer, App-Version, Zeitpunkt und Ablehnungsgrund genügen als Ausgangspunkt, keine Lernantworten, Klarnamen oder Zugangsdaten protokollieren. Übermittlung und Anonymisierung vor der Umsetzung konkret festlegen. **Gehört zu v2.** Die Nachbesserung 0.161.1-beta (PR #340) enthält BQ-3002, verständliche Details und einen passenden Lösungsweg; automatischer Adminversand und das neue Protokoll-/Logdateisystem folgen erst in v2.
