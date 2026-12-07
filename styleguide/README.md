@@ -75,3 +75,15 @@ Prüfung: `CHROMIUM_PATH=/usr/bin/chromium node styleguide/pruefen-lieferung3.mj
 ## Lieferung 4 (05.12.2026)
 
 Der Inhaltsabgleich aus `docs/konzept/inhaltsabgleich-styleguide.md` ist die Grundlage; die tatsächlichen App-Texte stammen aus `f61022e` (PR #387), H01–H04 und die bestätigte Einladung haben Vorrang. Die unveränderten Sollbilder bleiben der Vergleich. Neue Seiten 17 und 18 ohne Klickdummy-Gegenstück. Im Bedienfeld: Eltern, Lehrkraft oder Admin sowie Normal, Laden oder Fehler. Administration ist nur in Admin sichtbar. Alle Daten und Abläufe sind Anschauungsbeispiele (keine Anmeldung, keine externen Datenaktionen).
+
+## Stand und Umsetzungsstatus
+
+`stand.js` ist die einzige Quelle für die Stand-Zeile (letzte gemergte Lieferung, Lieferdatum, zuletzt abgeglichene App-Version) und den Status jeder Seite. Hauptseite, Seitenkopf und „Alle BQ-Seiten“ lesen daraus; keine dieser Angaben gehört zur BQ-Vorschau oder in die App.
+
+Die drei Schilder verwenden vorhandene Schild-Bausteine aus `bausteine.css`:
+
+- **Geplant · noch nicht vollständig in der App:** Die App zeigt die Styleguide-Seite noch nicht oder erst teilweise. Anfangswert für 1–11, 14, 16–18.
+- **Noch nicht mit der App abgeglichen:** Kein Inhaltsabgleich vorhanden; Anfangswert für 12, 13, 15.
+- **In der App umgesetzt · V [Version]:** Erst wenn Claude die konkrete Seite in der App bestätigt hat. Atlas 2 setzt dann die tatsächliche Version in einem eigenen kleinen PR in `stand.js` (Seitenwert `{state:'implemented',version:'…'}`); Atlas 1 ändert keine Styleguide-Dateien.
+
+Bei einer neuen Lieferung werden Standnummer und Lieferdatum in derselben Datei aktualisiert; die Grundlage App nur nach einem neuen Inhaltsabgleich. Die Auslieferung und die Statusbestätigung je Seite sind getrennte Entscheidungen.
