@@ -1,6 +1,6 @@
 window.bqL4Global=(()=>{
 "use strict";
-/* Lieferung 4 · Inhaltsabgleich G1–4, G7–9 und 1.1–1.5.
+/* Lieferung 4 · Inhaltsabgleich G1–4, G7–9 (Meldungen seit Lieferung 6 auf Seite 19, 1.5 auf Seite 20).
  * Texte: App f61022e, index.html 4271–4319, 4406, 4568, 4905–4923,
  * 5058–5066, 5437–5450, 5487–5495, 5650ff, 6067ff, 6086ff, 6159, 6564.
  * Ausschließlich statische Anschauung: keine Anmeldung, kein Passwortspeicher, keine Codes.
@@ -45,17 +45,5 @@ function globalStates(ui){
   example('G9',lostAccess(ui),'lost-access')+
  '</div>';
 }
-function glance(ui,first){
- const date=first?'erster Besuch':'Mo, 23.11.2026';
- return ui.card('','<div class="bq-row"><h2 class="bq-title-large">Auf einen Blick · [Name]</h2><small class="bq-muted">Ihr letzter Besuch: '+date+'</small></div>'+
-  (first?'':'<p>🌱 Seit Ihrem letzten Besuch wurde nicht geübt.</p>')+
-  '<p>🧭 <strong>Titel: Explorer</strong> · Nächstes Ziel: Investigator · Noch 3 sichere Quests '+ui.dots(['na','na','na'])+'</p>');
-}
-function overviewStates(ui){
- return '<div class="bq-stack" data-l4-overview>'+
-  example('1.5',glance(ui,true),'first-visit')+
-  example('1.5',glance(ui,false),'no-practice')+
- '</div>';
-}
-return {globalStates,overviewStates,loadState,recoveryCode};
+return {globalStates,loadState,recoveryCode};
 })();

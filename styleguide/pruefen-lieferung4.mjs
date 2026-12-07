@@ -182,14 +182,14 @@ async function teacherChecks(page,width,preset,theme,proof){
  await setting(page,'viewerRole','parent');
 }
 async function roleAndLoading(page,width,preset,theme,proof){
- await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===18,'parent home routes18');
+ await go(page,'home');check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===19,'parent home routes19');
  const parentActual=await actualPage(page,1,width),parentMenu=parentActual.locator('.bq-parent-head').first().locator('[data-parent-trigger="menu"]');await parentMenu.press('Enter');check(!await parentActual.locator('.bq-parent-head').first().locator('.bq-parent-menu a[href="#seite-18"]').count(),'parent menu admin blocked');await page.keyboard.press('Escape');
  await g5Overview(page,parentActual,width,preset,theme,'parent',proof);
  await assertGalleryTeacherBanners(page,'parent');check(!await scope(page,18).count(),'parent admin gallery blocked');
  await go(page,'seite-18');check(!await scope(page,18).count(),'parent direct admin route blocked');
  await teacherChecks(page,width,preset,theme,proof);
  await go(page,'home');await setting(page,'viewerRole','admin');
- check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===19,'admin home routes19');
+ check(await page.locator('.sg-home-list a[href^="#seite-"]').count()===20,'admin home routes20');
  await assertGalleryTeacherBanners(page,'admin');check(await scope(page,18).count()===1,'admin gallery allowed');
  const admin=await actualPage(page,1,width),menu=admin.locator('.bq-parent-head').first().locator('[data-parent-trigger="menu"]');
  await g5Overview(page,admin,width,preset,theme,'admin',proof);
@@ -228,8 +228,8 @@ async function sectionStates(page,width,preset,theme,proof){
  for(const summary of await actual.locator('summary').all()){
   if((await summary.textContent()).match(/Weitere Zustände der Übersicht|Seitenübergreifende Zustände/)&&!await summary.evaluate(e=>e.parentElement.open))await summary.click();
  }
- for(const id of ['1.5','G3','G7','G9'])check(await actual.locator('[data-l4-id="'+id+'"]:visible').count()>0,'S1 new state '+id);
- for(const id of ['1.1','1.2','1.3','1.4','G1','G2','G4','G8'])check(!await actual.locator('[data-l4-id="'+id+'"]').count(),'S1 moved to S19 '+id);
+ for(const id of ['G3','G7','G9'])check(await actual.locator('[data-l4-id="'+id+'"]:visible').count()>0,'S1 new state '+id);
+ for(const id of ['1.1','1.2','1.3','1.4','1.5','G1','G2','G4','G8'])check(!await actual.locator('[data-l4-id="'+id+'"]').count(),'S1 moved to S19 '+id);
  await visibleMetrics(page,actual,width,preset,theme,1,'overview-examples');
  const kids=actual.locator('.bq-parent-head').first().locator('[data-parent-trigger="children"]');
  await kids.press('Space');const list=actual.locator('.bq-parent-head').first().locator('.bq-parent-children');
