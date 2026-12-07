@@ -28,7 +28,8 @@ window.bqStyleguideStand=(()=>{
     15:unreviewed,
     16:planned,
     17:planned,
-    18:planned
+    18:planned,
+    19:planned
   });
   function pageStatus(n){
     const page=pages[n],type=types[page.state];

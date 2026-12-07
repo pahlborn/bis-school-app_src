@@ -91,6 +91,8 @@
 .bq-button--icon { width: max(44px,var(--bq-button-height)); padding: 5px; flex: none; font-size: 1.1em; }
 .bq-button--secondary { font-weight: 700; }
 .bq-button--small { font-size: .875em; }
+/* ⓘ wie in der App (.info-btn): Symbol- und Textknopf, ragt nicht über die Zeilenhöhe hinaus; Tippfläche bleibt 44 px. */
+.bq-button--info { margin: -10px -6px -10px 2px; vertical-align: middle; text-transform: none; }
 :root[data-button="shadow"] .bq-button:not(.bq-button--text) { box-shadow: var(--bq-shadow-strong); }
 .bq-button:active,.bq-button[data-state="active"] { transform: translateY(2px); box-shadow: none; }
 .bq-button:disabled,.bq-button[aria-disabled="true"],.bq-input:disabled,.bq-select:disabled,.bq-control:disabled {
@@ -431,7 +433,7 @@
 /* Dialogabfolgen: wiederverwendbare Schritt-, Formular- und Prüfbausteine. */
 .bq-dialog-step { display: grid; gap: var(--bq-gap); min-width: 0; scroll-margin-block-start: 12px; }
 .bq .bq-step-label { display: flex; align-items: baseline; gap: 8px; font: 800 .875em/1.3 var(--bq-body); color: var(--bq-muted); margin-block-start: 12px; }
-.bq-step-label > span { color: var(--bq-link); font-family: var(--bq-heading); font-size: 1.4em; font-weight: 600; }
+.bq-step-label > span { flex: none; white-space: nowrap; color: var(--bq-link); font-family: var(--bq-heading); font-size: 1.4em; font-weight: 600; }
 .bq-flow-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px; }
 .bq-dialog-field > strong { font-size: .875em; }
 .bq-dialog-field > small { font-size: .8125em; }
