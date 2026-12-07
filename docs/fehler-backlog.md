@@ -86,4 +86,5 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 - **Fund (Peter, 07.12.2026, 0.165.2-beta, Testsystem):** In der Kopfzeile steht unter dem Menü dauerhaft „Letzter Abgleich: gerade eben · BQ-3002 · 1 gespeicherte Ablehnung · Details und Lösung“.
 - **Code (main `051585f`):** Abgelehnte Abgleicheinträge liegen mit Grund in `bq_abgleichVerworfen` (`src/module/geraeteabgleich.mjs`). Entfernt werden sie nur beim Löschen einer Person oder Familie (`index.html`, `kontoOhneEintraege`). Eine Quittung durch die Eltern gibt es nicht, deshalb bleibt die Meldung für immer stehen.
 - **Offen:** (1) Ursache der einen Ablehnung auf Peters Gerät klären (Grund und Zeitpunkt aus „Details und Lösung“, ohne Zugangscodes). (2) Wie die gelesene Meldung aus der Kopfzeile verschwindet, legt Peter in der Seitenabstimmung fest; der Eintrag bleibt für die Admin-Diagnose erhalten.
+- **Entscheidung (Peter, 07.12.2026):** Knopf „Erledigt“ unter „Details und Lösung“; danach verschwindet die Meldung aus der Abgleichzeile, bis eine neue Zurückweisung dazukommt. Ursache und Umsetzung: `docs/konzept/auftrag-atlas-app-angleich-lieferung6.md`, Teil E.
 
