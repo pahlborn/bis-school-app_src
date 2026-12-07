@@ -4,7 +4,7 @@ window.bqL6Meldungen=(()=>{
  * Texte und Orte: App 0.165.2 (main bd0d137), index.html
  * parentHeaderHTML 5436ff, kontoZeileHTML 6346ff, parentLoadingHTML 6562ff,
  * migrLine 4402ff, newHereLine 4565ff, Übungsblatt-Hinweis 4314, myKidsNote 5315ff,
- * Kind nicht verfügbar 5058/5066, kontoCodeHinweisBinden 6154ff.
+ * Kind nicht verfügbar 5058/5066, kontoCodeHinweisBinden 6154ff., schoolYearLine 3761ff.
  * Jede Meldung erscheint dort, wo die App sie zeigt: Kopfzeile, darunter die Seite.
  */
 /* Wie in der App: Text und Knopf als direkte Teile der Hinweiszeile (p.phow → .bq-notice). */
@@ -59,7 +59,10 @@ function page19(ui){
    head(ui,{sync:['⚠️ [Name]: Aufnahme fehlgeschlagen. '+small(ui,'Familie öffnen'),lastSync]})+
    head(ui,{sync:['⏳ [Name]: Ein Elternteil muss die Aufnahme fertigstellen.',lastSync]})+
    head(ui,{sync:['⚠️ [Name]: Aufnahme fehlgeschlagen. Bitte Elternteil fragen.',lastSync]})+
-   head(ui,{sync:[lastSync,'<span>BQ-3002 · 1 gespeicherte Zurückweisung '+ui.inlineLink('Details und Lösung','#seite-3')+'</span>']}))
+   head(ui,{sync:[lastSync,'<span>BQ-3002 · 1 gespeicherte Zurückweisung '+ui.inlineLink('Details und Lösung','#seite-3')+'</span>']})),
+  entry(13,'Neues Schuljahr','Übersicht oben · wenn ein neues Schuljahr begonnen hat und die Jahrgangsstufe noch aus dem alten stammt',
+   head(ui,{overview:true})+appNotice('','📅 Neues Schuljahr 2027/28: Ist [Name] jetzt in Jahrgangsstufe 4? '+small(ui,'Ja, Jahrgangsstufe 4')+' '+small(ui,'Nein, bleibt 3'))+quiet(ui)+
+   '<h3 class="bq-step-label" data-l6-variant>In der höchsten Jahrgangsstufe</h3>'+appNotice('','📅 Neues Schuljahr 2027/28: Bleibt [Name] in Jahrgangsstufe 6? '+small(ui,'Ja')))
  ];
  return '<div class="bq sg-preview bq-stack" data-bq-page="19">'+e.join('')+'</div>';
 }
