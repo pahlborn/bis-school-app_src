@@ -152,7 +152,7 @@ async function gabBereich(o, area, ziel, anker, stand) {
     const leser = reihe.find((pid) => gabObj(eintraege) && Object.prototype.hasOwnProperty.call(eintraege, pid));
     if (leser) {
       const h = await bereichHolen(stand, { zugang, ich: leser, ...schl(leser), anker, now });
-      gelesen=h.schluessel.lesbar.size>0;wartend=h.wartend.length>0;
+      gelesen=!!(h.schluessel.aktuell&&h.schluessel.keys.has(h.schluessel.aktuell));wartend=h.wartend.length>0;
       bericht.neu = h.neu;
       bericht.verworfen = h.verworfen.map((v) => ({ bereich: area, ...v }));
     }

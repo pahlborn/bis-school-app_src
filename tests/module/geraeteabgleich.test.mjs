@@ -194,3 +194,14 @@ test('E1 completion fact requires an actual readable complete area, never missin
  const z=world.geraet('d_E1');z.offline();const offline=await geraetAbgleichen({ablage:E.a,zugang:z,personen:{p_e1:P.p_e1},kinder:[KIND()],verzeichnis:VZ(),now:T0+300000,heute:HEUTE});assert.ok(Object.values(offline.bereiche).every(b=>b.vollstaendig!==true));z.online();
  await world.geraet('d_SyntheticPending').put('kind:lern:p_k1','d_SyntheticPending',{nr:1,inhalt:{v:1,kv:999,eintraege:[]}});const pending=await E.sync();assert.equal(pending.bereiche['kind:lern:p_k1'].ok,true);assert.equal(pending.bereiche['kind:lern:p_k1'].vollstaendig,false,'pending transport is not a complete observation');
 });
+
+test('E1 an older readable version without the current version cannot attest completion, even with no pending bundle',async()=>{
+ const world=lokalerSpeicher({now:()=>T0}),E=geraet(world,'d_E1',['p_e1']),K=geraet(world,'d_K1',['p_k1']);await E.sync();await K.sync();await E.sync();
+ const {zulassungAus,aktiveMitglieder}=await import('../../src/module/zulassung.mjs'),{schluesselVerteilen,schluesselLesen}=await import('../../src/module/bereiche.mjs');const area='kind:lern:p_k1';
+ const state=JSON.parse(E.a.getItem(GERAETEABGLEICH_SPEICHER.staende))[area],members=aktiveMitglieder(await zulassungAus(state.log,{area,anker:KIND().anker,now:T0+300000}));
+ // A legitimate distribution step produces a newer version before any new
+ // bundle is published. Existing signed entries are never altered by this test.
+ await schluesselVerteilen(E.z,area,{soll:[{id:'p_e1',pub:P.p_e1.pub}],ich:'p_e1',meineSchluessel:P.p_e1.keys,mitglieder:members});
+ const read=await schluesselLesen(K.z,area,{ich:'p_k1',meineSchluessel:P.p_k1.keys,mitglieder:members});assert.equal(read.aktuell,2);assert.deepEqual([...read.keys.keys()],[1]);assert.ok(read.lesbar.size>0);
+ const result=await K.sync();assert.equal(result.bereiche[area].ok,true);assert.equal(result.bereiche[area].verworfen.length,0);assert.equal(JSON.parse(K.a.getItem(GERAETEABGLEICH_SPEICHER.staende))[area].wartend.length,0);assert.equal(result.bereiche[area].vollstaendig,false,'older readable data alone cannot resolve an alert');
+});
