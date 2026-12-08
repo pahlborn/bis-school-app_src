@@ -9,11 +9,26 @@ const BADGES = [
  { name:"Curiosity Champion", count:3, metal:"bronze", key:"curiosity-champion" },
  { name:"Mission Finisher", metal:"bronze", key:"mission-finisher" }
 ];
-const details = [
- { key:"curiosity-champion", text:"You finished your first round in a new quest.", times:"3 times", value:3, max:5, next:"2 more for Silver" },
- { key:"brave-spark", text:"You took on a challenge – even when it was tricky.", times:"7 times", value:7, max:15, next:"8 more for Gold" },
- { key:"problem-solver", text:"You solved a challenge question.", times:"16 times", next:"Gold! You keep showing it." }
+/* Wofür jedes Abzeichen zählt (Peter 08.12.2026); entspricht den Auslösern der App. */
+const REASONS = [
+ { name:"Problem Solver", key:"problem-solver", text:"You solved one of the hardest questions." },
+ { name:"Brave Spark", key:"brave-spark", text:"You took on a challenge – even when it was tricky." },
+ { name:"Creative Cookie", key:"creative-cookie", text:"You found another way to make a number." },
+ { name:"Amazing Attitude", key:"amazing-attitude", text:"You thought about what went well – your Glow." },
+ { name:"Mission Finisher", key:"mission-finisher", text:"You finished every task on a practice sheet." },
+ { name:"Unplugged Hero", key:"unplugged-hero", text:"You did something fun without a screen." },
+ { name:"Curiosity Champion", key:"curiosity-champion", text:"You finished your first round in a new quest." },
+ { name:"Practice Pro", key:"practice-pro", text:"You practiced on 10 different days." }
 ];
+const reason = key => REASONS.find(r=>r.key===key).text;
+const details = [
+ { key:"curiosity-champion", text:reason("curiosity-champion"), times:"3 times", value:3, max:5, next:"2 more for Silver" },
+ { key:"brave-spark", text:reason("brave-spark"), times:"7 times", value:7, max:15, next:"8 more for Gold" },
+ { key:"problem-solver", text:reason("problem-solver"), times:"16 times", next:"Gold! You keep showing it." }
+];
+function reasonList(){
+ return '<div class="bq-stack bq-badge-reasons">'+REASONS.map(r=>'<p class="bq-badge-reason" data-l2-badge-reason="'+r.key+'">'+badgeChip({name:r.name,metal:'bronze',key:r.key})+'<span>'+r.text+'</span></p>').join('')+'</div>';
+}
 function badgeChip(b,{interactive=false,count=false,state=""}={}){
  const content='<span>'+b.name+'</span>'+(count&&b.count?'<span class="bq-achievement-count">×'+b.count+'</span>':'');
  const cls='bq-achievement-chip bq-achievement-chip--'+b.metal;
@@ -43,7 +58,8 @@ function page12(ui){
    +'</section><section class="bq-badge-stage">'+stepLabel(2,'Antippen: wofür und wie weit')+'<div class="bq-achievement-grid">'+details.map(d=>detailBadge(d,ui)).join('')+'</div></section>'
    +'<section class="bq-badge-stage">'+stepLabel(3,'Nach der Runde: neues Abzeichen oder neue Stufe')
    +'<div class="bq-award-grid">'+awardCard('New badge – Bronze!',{...BADGES[3],count:0},'You finished your first round in a new quest.',ui)
-   +awardCard('Silver!',{...BADGES[1],count:5},'You took on a challenge 5 times.',ui)+'</div></section></div>';
+   +awardCard('Silver!',{...BADGES[1],count:5},'You took on a challenge 5 times.',ui)+'</div></section>'
+   +'<section class="bq-badge-stage">'+stepLabel(4,'Wofür: alle acht Abzeichen')+ui.card('',reasonList())+'</section></div>';
 }
 function practiceTile(withName=true,state=''){
  let title='Practice your skills – jump in'+(withName?', [Name]':'')+'!';
@@ -64,6 +80,7 @@ function catalog1213(ui){
    +badgeChip(BADGES[3],{interactive:true,state:'disabled'});
  return ex('Abzeichen · Stufen und Zustände','.bq-achievement-chip · .bq-achievement-chip--bronze / --silver / --gold','<div class="bq-achievement-list" role="group" aria-label="Abzeichen">'+badgeExamples+'</div>')
    +ex('Abzeichen · Beschreibung und Fortschritt','.bq-achievement-detail · .bq-achievement-progress',details.map(d=>detailBadge(d,ui)).join(''))
+   +ex('Abzeichen · wofür (alle acht)','.bq-badge-reason',reasonList())
    +ex('Abzeichen · neue Stufe','.bq-award-card',awardCard('New badge – Bronze!',{...BADGES[3],count:0},'You finished your first round in a new quest.',ui)+awardCard('Silver!',{...BADGES[1],count:5},'You took on a challenge 5 times.',ui))
    +ex('Practice your skills · Kachel','.bq-practice-tile',practiceTile(true)+practiceTile(false)+practiceTile(false,'focus')+practiceTile(false,'active')+practiceTile(false,'disabled'));
 }
