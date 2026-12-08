@@ -36,10 +36,14 @@ export function restoreReading(root, win, saved, translate=false) {
   else win.scrollTo(0,saved.y||0);
 }
 // Deliberately allowlist technical identifiers. Never echo server text, names, credentials or raw payloads.
-export function syncRejectionDetails(storage, allowedAreas=new Set()) {
-  let list;try{list=JSON.parse(storage.getItem('bq_abgleichVerworfen')||'[]');}catch(e){return [];}
+export function syncRejectionDetails(storage, allowedAreas=new Set(), records) {
+  let list=records;if(list===undefined)try{list=JSON.parse(storage.getItem('bq_abgleichVerworfen')||'[]');}catch(e){return [];}
   if(!Array.isArray(list))return [];
   const reasons={
+    format:['The entry format was not accepted.','Das Format des Eintrags wurde nicht übernommen.'],
+    'autor-unbekannt':['The author of the entry was not known.','Der Verfasser des Eintrags war nicht bekannt.'],
+    'stand-alt':['The entry refers to an earlier account state.','Der Eintrag bezieht sich auf einen früheren Kontostand.'],
+    'grund-fehlt':['The sync reported a rejection without a reason. The admin can check this diagnostic.','Der Abgleich meldete eine Ablehnung ohne Grund. Der Admin kann diese Diagnose prüfen.'],
     unterschrift:['The signature could not be verified.','Die Signatur konnte nicht geprüft werden.'],
     'eintrag-passt-nicht':['The entry did not match the expected content or assignment.','Der Eintrag passt nicht zum erwarteten Inhalt oder zur Zuordnung.'],
     entschluesseln:['The entry could not be decrypted.','Der Eintrag konnte nicht entschlüsselt werden.'],
@@ -70,7 +74,7 @@ export function syncRejectionDetails(storage, allowedAreas=new Set()) {
 // only the stored record's identity fields, never an event, payload or credential.
 // Time/ID/reason are part of the identity: a new rejection at a full history cap
 // must reappear even when the number of saved records has not changed.
-function syncRejectionIdentity(v){return JSON.stringify(['bereich','kennung','id','grund','typ','am'].map(k=>typeof v[k]==='string'?v[k]:null));}
+function syncRejectionIdentity(v){return JSON.stringify(['bereich','kennung','id','grund','typ','am','beobachtung'].map(k=>typeof v[k]==='string'?v[k]:null));}
 function syncRejectionReceipts(storage,actor){
   if(!actor)return [];
   try{const v=JSON.parse(storage.getItem('bq2_'+actor+'__syncRejectionsRead')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[];}catch(e){return [];}
@@ -85,4 +89,36 @@ export function acknowledgeSyncRejections(storage,actor,list){
   const current=new Map();for(const v of list){const id=syncRejectionIdentity(v);current.set(id,(current.get(id)||0)+1);}
   for(const[id,n]of current)counts.set(id,Math.max(n,counts.get(id)||0));
   try{storage.setItem('bq2_'+actor+'__syncRejectionsRead',JSON.stringify([...counts].flatMap(([id,n])=>Array(n).fill(id))));return true;}catch(e){return false;}
+}
+
+// Device-local observations, separate from the retained rejection history. A
+// report boundary is an actual completed producer call, never a date cutoff.
+const syncObservationKey='bq_abgleichBeobachtung';
+function syncObservationRead(storage){
+  try{const x=JSON.parse(storage.getItem(syncObservationKey)||'null');return x&&x.v===1&&Number.isSafeInteger(x.folge)&&Array.isArray(x.aktuell)&&x.bereiche&&typeof x.bereiche==='object'?x:null;}catch(e){return null;}
+}
+export function observeSyncRejections(storage,report,now){
+  if(!report||!report.bereiche||!Array.isArray(report.verworfen)||!Number.isFinite(now))return null;
+  const old=syncObservationRead(storage),folge=(old?.folge||0)+1,am=new Date(now).toISOString();
+  const aktuell=report.verworfen.map(v=>({...v,grund:typeof v.grund==='string'&&v.grund.trim()&&v.grund!=='unknown'?v.grund:'grund-fehlt',am,beobachtung:String(folge)}));
+  const bereiche={...(old?.bereiche||{})};
+  for(const [area,b]of Object.entries(report.bereiche)){
+    const previous=bereiche[area]||{};
+    bereiche[area]={...previous,beobachtet:folge};
+    // Only the producer can attest that it actually completed this area. An
+    // unrelated, failed, skipped or incomplete result cannot resolve a record.
+    if(b?.vollstaendig===true&&b.ok===true&&!b.fehler&&!b.ausgelassen&&Array.isArray(b.verworfen)&&!b.verworfen.length)bereiche[area].erledigt=folge;
+  }
+  if(aktuell.length){let history;try{history=JSON.parse(storage.getItem('bq_abgleichVerworfen')||'[]');}catch(e){history=[];}
+    storage.setItem('bq_abgleichVerworfen',JSON.stringify((Array.isArray(history)?history:[]).concat(aktuell).slice(-1000)));
+  }
+  const next={v:1,folge,am,aktuell,bereiche};storage.setItem(syncObservationKey,JSON.stringify(next));return next;
+}
+export function currentSyncRejections(storage,allowedAreas=new Set()){
+  const observed=syncObservationRead(storage);return observed?observed.aktuell.filter(v=>v&&typeof v==='object'&&allowedAreas.has(v.bereich)):[];
+}
+export function syncRejectionResolved(storage,record){
+  const observed=syncObservationRead(storage),sequence=Number(record?.beobachtung);
+  // Legacy history has no observed ordering; its former outcome stays unknown.
+  return Number.isSafeInteger(sequence)&&sequence>0&&Number.isSafeInteger(observed?.bereiche[record.bereich]?.erledigt)&&observed.bereiche[record.bereich].erledigt>sequence;
 }

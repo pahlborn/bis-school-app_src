@@ -172,7 +172,7 @@ test('Eingaben: ablage, zugang, personen (mit role, keys, pub), kinder, now, heu
 test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen gab/GAB_; nur im Testbau, nach lesen', () => {
   const src = fs.readFileSync(new URL('../../src/module/geraeteabgleich.mjs', import.meta.url), 'utf8');
   for (const w of ['fetch(', 'XMLHttpRequest', 'localStorage', 'indexedDB', 'Math.random', 'Date.now', 'new Date()', 'setTimeout', 'setInterval', 'document.', 'window.']) assert.equal(src.includes(w), false, w);
-  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./ereignisse.mjs', './annahme.mjs', './bereiche.mjs', './abgleich.mjs', './zulassung.mjs']);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./ansichtszustand.mjs', './ereignisse.mjs', './annahme.mjs', './bereiche.mjs', './abgleich.mjs', './zulassung.mjs']);
   for (const m of src.matchAll(/^(?:export\s+)?(?:async\s+)?(?:function\s+([\w$]+)|(?:const|let|class)\s+([\w$]+))/gm)) {
     const name = m[1] || m[2];
     assert.ok(m[0].startsWith('export') || /^(gab|GAB_)/.test(name), name);
@@ -183,4 +183,14 @@ test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Zufall; Import
   assert.ok(liste.indexOf(mod) > liste.findIndex((x) => x.name === 'lesen'), 'nach lesen');
   assert.equal(appLesen('utf8', { bauart: 'live' }).includes('geraetAbgleichen'), false, 'nicht im Live-Bau');
   assert.equal(appLesen('utf8', { bauart: 'test' }).includes('async function geraetAbgleichen('), true, 'im Testbau');
+});
+
+test('E1 completion fact requires an actual readable complete area, never missing reader, withheld, offline or pending',async()=>{
+ const world=lokalerSpeicher({now:()=>T0}),E=geraet(world,'d_E1',['p_e1']),K=geraet(world,'d_K1',['p_k1']);
+ const first=await E.sync();assert.equal(first.bereiche['kind:lern:p_k1'].vollstaendig,false,'creating an area without reading it is not a completed observation');
+ const clean=await E.sync();assert.equal(clean.bereiche['kind:lern:p_k1'].vollstaendig,true);
+ const child=await K.sync();assert.equal(child.bereiche['eltern:allg:p_k1'].vollstaendig,false,'no reader is not a clean read');
+ const withheld=await E.sync({inDieApp:false});assert.equal(withheld.bereiche['kind:lern:p_k1'].vollstaendig,false);
+ const z=world.geraet('d_E1');z.offline();const offline=await geraetAbgleichen({ablage:E.a,zugang:z,personen:{p_e1:P.p_e1},kinder:[KIND()],verzeichnis:VZ(),now:T0+300000,heute:HEUTE});assert.ok(Object.values(offline.bereiche).every(b=>b.vollstaendig!==true));z.online();
+ await world.geraet('d_SyntheticPending').put('kind:lern:p_k1','d_SyntheticPending',{nr:1,inhalt:{v:1,kv:999,eintraege:[]}});const pending=await E.sync();assert.equal(pending.bereiche['kind:lern:p_k1'].ok,true);assert.equal(pending.bereiche['kind:lern:p_k1'].vollstaendig,false,'pending transport is not a complete observation');
 });

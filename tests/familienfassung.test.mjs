@@ -457,7 +457,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   }
 });
 
-test('Sandbox: "nicht uebernommen" zaehlt nur Gefaelschtes und Eintraege ohne Berechtigung', async (t) => {
+test('Sandbox: current rejection count uses one observed dataset, retained legacy history stays silent', async (t) => {
   const W = await welt();
   const P = geraet(t, W, { name: 'Peters Laptop', hash: await W.startlink('peter') });
   await registrieren(P);
@@ -466,11 +466,13 @@ test('Sandbox: "nicht uebernommen" zaehlt nur Gefaelschtes und Eintraege ohne Be
   const zeile = () => P.S.lauf(() => P.S.holen('kontoZeileHTML')());
   const setze = (l) => P.S.ablage.set('bqf_abgleichVerworfen', JSON.stringify(l));
   setze([{ bereich: 'familie:x', grund: 'autor-unbekannt' }, { grund: 'geraet-nicht-angemeldet' }, { grund: 'stand-alt' }, { grund: 'format' }]);
-  assert.doesNotMatch(zeile(), /nicht übernommen/, 'harmlos: keine Zahl');
+  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy records alone are silent');
   const area='person:'+P.liste()[0].id;
   setze([{ grund: 'autor-unbekannt' }, ...['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund})), {bereich:'person:p_foreign',grund:'unterschrift'}]);
-  assert.match(zeile(), /BQ-3002[\s\S]*3 gespeicherte Zurückweisungen/);
-  assert.doesNotMatch(zeile(), /4 gespeicherte/, 'foreign rejection does not count for this parent');
+  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy storage alone is not a current observation');
+  const records=['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund}));P.S.lauf(()=>P.S.holen('observeSyncRejections')(P.S.holen('localStorage'),{bereiche:{[area]:{ok:true,vollstaendig:true,verworfen:records}},verworfen:records},Date.now()));
+  assert.match(zeile(), /BQ-3002[\s\S]*3 aktuelle Zurückweisungen/);
+  assert.doesNotMatch(zeile(), /4 aktuelle/, 'foreign rejection does not count for this parent');
 });
 
 test('Kathies App (Live-Bau): nichts davon - kein Export/Loeschen, kein Abschnitt dazu, Schuldaten weiter aus dem Bau', () => {

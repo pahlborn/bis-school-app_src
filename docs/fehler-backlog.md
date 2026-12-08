@@ -10,7 +10,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | erledigt durch Entscheidung: Knopf entfällt (Peter 29.11.), Umsetzung in Paket 3 |
 | F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
 | F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
-| F-007 | Peter, 07.12.2026 | 0.165.2-beta | Kopfzeile zeigt dauerhaft „BQ-3002 · 1 gespeicherte Ablehnung“; die Ursache der Ablehnung ist nicht untersucht, und Eltern können die gelesene Meldung nicht quittieren | teilweise umgesetzt: Quittung vorhanden; tatsächlicher Geräte-Grund offen, siehe F-007 |
+| F-007 | Peter, 07.12.2026 | 0.165.2-beta | Kopfzeile zeigt dauerhaft „BQ-3002 · 1 gespeicherte Ablehnung“; die Ursache der Ablehnung ist nicht untersucht, und Eltern können die gelesene Meldung nicht quittieren | umgesetzt im Kandidaten 0.166.0-beta nach Peters ersetzendem E1-Auftrag vom 08.12.; vollständige CI/Abnahme separat, siehe F-007 |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -82,6 +82,14 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 **Stand: offen, Testaufbau.** Kleinste künftige Korrektur: vor Aufheben der simulierten Netzsperre und dem zweiten Klick das tatsächliche Ende des fehlgeschlagenen Versuchs feststellen. Bestehende Aussagen, Zeitgrenzen, Abbrechen-/Fehler-/Wiederherstellungsprüfungen bleiben erhalten. In dieser Veröffentlichung keine App- oder Teständerung; kein Auftrag zur Änderung der Pflege-Beta.
 
 ## F-007 · Dauerhafte Meldung „BQ-3002 · 1 gespeicherte Ablehnung“
+
+### Aktueller Stand · E1-Auftrag Peter 08.12.2026
+
+**Im Kandidaten umgesetzt; vollständige CI und Abnahme folgen separat.** Peter verzichtet auf die Untersuchung der ursprünglichen Geräteursache. Die Einordnung als ältere Einträge vom 23./25.11. ist von Peter berichtet, nicht durch eine Geräteanalyse dieser Umsetzung festgestellt. Es werden keine weiteren Gerätekennungen, Schlüssel oder Ursachenangaben angefordert.
+
+Elternzählung und Elternliste stammen ausschließlich aus derselben ungelesenen Menge des zuletzt tatsächlich beobachteten Abgleichs. Alter Verlauf allein erzeugt keine Elternmeldung und bleibt unverändert nur in der berechtigten Admin-Diagnose zugänglich. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt die Meldung; andere, fehlgeschlagene, ausgelassene oder unvollständige Versuche tun dies nicht. Das ist keine Aussage über eine nachträgliche Übernahme des alten Inhalts. Jede neue Ablehnung besitzt einen tatsächlich erfassten Grund; ein fehlender Grund ist eine technische Diagnose. Erledigt/Done und die bestehenden Sicherheits-/Berechtigungsgrenzen bleiben erhalten. Kein V2-Speicherwechsel und keine Verlaufslöschung. [Sechs Regeln](konzept/auftrag-atlas-app-angleich-lieferung6.md#e--f-007-bq-3002--gespeicherte-zurückweisung), [aktueller Nachweis](pruefung/lieferung6-01660/e1-20261208/README.md).
+
+Die folgenden Angaben dokumentieren den früheren Auftrag und damaligen Stand; dessen offene Ursachenanforderung ist durch den 08.12.-Auftrag ersetzt:
 
 - **Fund (Peter, 07.12.2026, 0.165.2-beta, Testsystem):** In der Kopfzeile steht unter dem Menü dauerhaft „Letzter Abgleich: gerade eben · BQ-3002 · 1 gespeicherte Ablehnung · Details und Lösung“.
 - **Code (main `051585f`):** Abgelehnte Abgleicheinträge liegen mit Grund in `bq_abgleichVerworfen` (`src/module/geraeteabgleich.mjs`). Entfernt werden sie nur beim Löschen einer Person oder Familie (`index.html`, `kontoOhneEintraege`). Eine Quittung durch die Eltern gibt es nicht, deshalb bleibt die Meldung für immer stehen.

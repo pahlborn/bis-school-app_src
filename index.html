@@ -4951,13 +4951,9 @@ function syncDiagnosticAreas(){
   return allowed;
 }
 function scopedSyncRejections(){
-  const areas=syncDiagnosticAreas();
-  try{const v=JSON.parse(localStorage.getItem('bq_abgleichVerworfen')||'[]');return Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&areas.has(x.bereich)):[];}catch(e){return [];}
+  return unreadSyncRejections(localStorage,kontoIch()?.kennung,currentSyncRejections(localStorage,syncDiagnosticAreas()));
 }
-function scopedRejectionCount(unread=false){
-  let list=scopedSyncRejections();if(unread)list=unreadSyncRejections(localStorage,kontoIch()?.kennung,list);
-  return anmVerworfen({getItem:key=>key==='bq_abgleichVerworfen'?JSON.stringify(list):localStorage.getItem(key)});
-}
+function scopedRejectionCount(){return scopedSyncRejections().length;}
 function bindSyncRejectionAck(issue){
   const actor=KONTO_UI&&parentAccess?kontoIch()?.kennung:null,epoch=parentEpoch,shown=scopedSyncRejections();
   issue?.querySelector('[data-sync-ack]')?.addEventListener('click',()=>{
@@ -4968,19 +4964,23 @@ function bindSyncRejectionAck(issue){
     }
   });
 }
-// Permanent help codes: loading (BQ-3001) and rejected sync entries (BQ-3002).
+// Current parent rows and their header count use exactly the same unread report.
+// Retained history and technical fields are rendered only for an admitted admin.
 function syncRejectionsHTML(){
-  const de=PL()==='de',list=KONTO_UI&&parentAccess?syncRejectionDetails(localStorage,syncDiagnosticAreas()):[];
-  const explanation=!list.length?(de?'Dieser Hinweis erklärt Abgleicheinträge, die Big Quest nicht übernimmt. Für die Bereiche, auf die Sie aktuell Zugriff haben, sind keine Ablehnungseinträge vorhanden.':'This message explains sync entries that Big Quest does not accept. No rejection entries are available for the areas you can currently access.'):(de?'Big Quest hat einen oder mehrere Abgleicheinträge zurückgewiesen. Die gespeicherten Einträge sind ein Verlauf, kein Zähler nur des letzten Abgleichs.':'Big Quest rejected one or more sync entries. The saved entries are a history, not a count only of the last sync.');
-  const effect=de?'Zurückgewiesene Einträge wurden nicht in den Lernstand übernommen. Aus dem Ablehnungsprotokoll allein lässt sich nicht erkennen, ob der betreffende Inhalt später erfolgreich angekommen ist. Der übrige vorhandene Lernstand bleibt erhalten.':'Rejected entries were not added to the learning record. The rejection history alone does not show whether the same content arrived successfully later. The other existing learning records stay.';
-  const action=de?'Prüfen Sie Grund und Zeitpunkt unten. Bitten Sie den Admin, den vorhandenen Ablehnungseintrag und die Zugangs- und Gerätezuordnung zu prüfen. Nennen Sie BQ-3002, Zeitpunkt und Grund. Schicken Sie keine Zugangscodes, Schlüssel oder Inhalte Ihres Kindes. Eine erneute Übernahme lässt sich aus dieser Meldung nicht sicher auslösen.':'Check the reason and time below. Ask the admin to inspect the existing rejection record and the access and device assignment. Include BQ-3002, the time, and the reason. Do not send access codes, keys, or your child’s content. This message cannot safely trigger another attempt to accept the entry.';
+  const de=PL()==='de',areas=syncDiagnosticAreas(),current=scopedSyncRejections(),list=syncRejectionDetails(localStorage,areas,current);
+  const admin=KONTO_UI&&parentAccess&&adultUser?.admin&&kontoIch()?.art==='admin';
+  const history=admin?syncRejectionDetails(localStorage,areas):[];
+  const explanation=list.length?(de?'Beim zuletzt beobachteten Abgleich wurden Einträge nicht übernommen.':'Entries were not accepted during the last observed sync.'):(de?'Beim zuletzt beobachteten Abgleich liegen für Ihre zugänglichen Bereiche keine ungelesenen Ablehnungen vor.':'There are no unread rejections from the last observed sync for the areas you can access.');
+  const effect=de?'Der übrige Lernstand bleibt erhalten. Ein späterer vollständiger, erfolgreicher Abgleich desselben Bereichs erledigt die dortige Ablehnung.':'The other learning records stay. A later complete, successful sync of the same area resolves its rejection.';
+  const action=de?'Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Erledigt“ bestätigen Sie nur das Lesen auf diesem Gerät.':'Check the current message. Ask the admin for help if needed. Done only acknowledges reading on this device.';
   const labels=de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'];
-  return `<details class="pissue" data-issue="BQ-3002"><summary>${issueSummary('BQ-3002',de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted')}</summary>${[explanation,effect,action].map((t,i)=>`<h4>${labels[i]}</h4><p>${t}</p>`).join('')}${KONTO_UI&&parentAccess&&scopedRejectionCount(true)?`<div class="bq-actions"><button type="button" class="bq-button bq-button--secondary bq-button--small" data-sync-ack>${de?'Erledigt':'Done'}</button></div>`:''}`
-    +(!list.length?`<p>${de?'Für Ihre aktuell zugänglichen Bereiche sind keine Ablehnungseinträge vorhanden.':'No rejection entries are available for the areas you can currently access.'}</p>`:list.map((v,i)=>{
-      const current=kontoStatus.rejectionSince&&v.at&&Date.parse(v.at)>=kontoStatus.rejectionSince;
-      const status=current?(de?'Beim letzten beobachteten Abgleich zurückgewiesen. Ob inzwischen behoben, ist unbekannt.':'Rejected during the last observed sync. Whether it has since been resolved is unknown.'):(de?'Gespeicherter Verlauf. Ob noch offen oder bereits behoben, ist unbekannt.':'Saved history. Whether it is still open or already resolved is unknown.');
-      return `<article class="pdiag"><h4>${de?'Eintrag':'Entry'} ${list.length-i}</h4><p>${v.at?esc(new Date(v.at).toLocaleString(de?'de-DE':'en-US')):(de?'Zeitpunkt nicht gespeichert.':'Time not recorded.')} · ${status}</p><p><b>${de?'Grund':'Reason'}:</b> ${esc(v.explanation[de?1:0])}</p><p>${esc(v.action[de?1:0])}</p><p>${de?'Auswirkung: Dieser Eintrag wurde bei diesem Versuch nicht übernommen.':'Effect: this entry was not accepted in that attempt.'}</p><details><summary>${de?'Technische Diagnose für den Admin':'Technical diagnosis for the admin'}</summary><dl><dt>${de?'Grundkennung':'Reason code'}</dt><dd>${esc(v.reason)}</dd><dt>UTC</dt><dd>${esc(v.at||'—')}</dd>${v.area?`<dt>${de?'Bereich':'Area'}</dt><dd>${esc(v.area)}</dd>`:''}${v.type?`<dt>${de?'Eintragstyp':'Entry type'}</dt><dd>${esc(v.type)}</dd>`:''}${v.id?`<dt>ID</dt><dd>${esc(v.id)}</dd>`:''}</dl></details></article>`;
-    }).join(''))+`</details>`;
+  const rows=(entries,historical=false)=>entries.map((v,i)=>{
+    const original=historical?scopedHistory[i]:null,resolved=original&&syncRejectionResolved(localStorage,original);
+    const status=historical?(resolved?(de?'Derselbe Bereich wurde danach vollständig erfolgreich abgeglichen.':'The same area was completely synced successfully afterwards.'):(de?'Gespeicherter Verlauf. Ob noch offen oder bereits behoben, ist unbekannt.':'Saved history. Whether it is still open or already resolved is unknown.')):(de?'Beim zuletzt beobachteten Abgleich zurückgewiesen.':'Rejected during the last observed sync.');
+    return `<article class="pdiag"${historical?' data-sync-historical':' data-sync-current'}><h4>${de?'Eintrag':'Entry'} ${entries.length-i}</h4><p>${v.at?esc(new Date(v.at).toLocaleString(de?'de-DE':'en-US')):(de?'Zeitpunkt nicht gespeichert.':'Time not recorded.')} · ${status}</p><p><b>${de?'Grund':'Reason'}:</b> ${esc(v.explanation[de?1:0])}</p>${admin?`<details><summary>${de?'Technische Diagnose für den Admin':'Technical diagnosis for the admin'}</summary><dl><dt>${de?'Grundkennung':'Reason code'}</dt><dd>${esc(v.reason)}</dd><dt>UTC</dt><dd>${esc(v.at||'—')}</dd>${v.area?`<dt>${de?'Bereich':'Area'}</dt><dd>${esc(v.area)}</dd>`:''}${v.type?`<dt>${de?'Eintragstyp':'Entry type'}</dt><dd>${esc(v.type)}</dd>`:''}${v.id?`<dt>ID</dt><dd>${esc(v.id)}</dd>`:''}</dl></details>`:''}</article>`;
+  }).join('');
+  let scopedHistory=[];if(admin)try{const stored=JSON.parse(localStorage.getItem('bq_abgleichVerworfen')||'[]');if(Array.isArray(stored))scopedHistory=stored.filter(v=>v&&typeof v==='object'&&areas.has(v.bereich)).slice().reverse();}catch(e){}
+  return `<details class="pissue" data-issue="BQ-3002"><summary>${issueSummary('BQ-3002',de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted')}</summary>${[explanation,effect,action].map((t,i)=>`<h4>${labels[i]}</h4><p>${t}</p>`).join('')}${list.length?`<div class="bq-actions"><button type="button" class="bq-button bq-button--secondary bq-button--small" data-sync-ack>${de?'Erledigt':'Done'}</button></div>`:''}${rows(list)}${admin?`<details data-sync-history><summary>${de?'Gespeicherter Verlauf · Admin':'Saved history · Admin'}</summary>${rows(history,true)}</details>`:''}</details>`;
 }
 function issueSummary(code,title){return `<span class="bq-badge bq-badge--focus-neutral">${esc(code)}</span> <span>${esc(title)}</span>`;}
 function parentHelpBody(){
@@ -6234,7 +6234,7 @@ async function kontoAbgleichLauf(){
       const codes=Object.values((r.bericht&&r.bericht.bereiche)||{}).map(b=>b.fehler);
       fehler=r.limit!==undefined?'limit':codes.includes('zugang')?'zugang':codes.includes('offline')?'offline':null;
       if(fehler==='limit') warten=r.limit;
-      if(r.bericht){kontoStatus.rejectionSince=r.bericht.verworfen?.length?kontoStatus.versuch:null;kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
+      if(r.bericht){kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
       kontoNachAbgleich(r, vorher);
       if(!fehler) await kontoKindPendingNachAbgleich();
     }catch(err){
@@ -6381,7 +6381,7 @@ function kontoZeileHTML(){
   else if(s.fehler==='limit') teile.push(de?`⏳ Gerade zu viele Abgleiche – ab ${kontoUhrzeit(s.wartenBis)} geht es weiter.`:`⏳ Too many syncs just now – it goes on from ${kontoUhrzeit(s.wartenBis)}.`);
   teile.push(`🔄 ${de?'Letzter Abgleich':'Last sync'}: ${s.letzter?kontoVor(jetzt-s.letzter, de):(de?'noch keiner':'none yet')}`);
   const v=scopedRejectionCount(true);
-  if(v) teile.push(`BQ-3002 · ${de?`${v} gespeicherte ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} saved ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
+  if(v) teile.push(`BQ-3002 · ${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
   return teile.join(' · ')+` <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button>`;
 }
 const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };

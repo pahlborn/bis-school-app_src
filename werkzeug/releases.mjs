@@ -30,8 +30,8 @@ export const RELEASE_NOTES = {
       "de": "Eingabefelder und Kästchen nutzen die freigegebenen gemeinsamen Feldrahmen in beiden Modi. Browser ohne Container Queries erhalten die schmalen gemeinsamen Ansichten; Info-Knöpfe behalten ihre vorhandene quadratische Tippfläche."
     },
     {
-      "en": "Done under saved sync rejection details hides the message on this device until another rejection arrives. The diagnostic history stays available. The actual reason for the reported device rejection still needs its recorded time and reason.",
-      "de": "Erledigt unter den Details gespeicherter Abgleichzurückweisungen blendet die Meldung auf diesem Gerät aus, bis eine weitere Zurückweisung eintrifft. Der Diagnoseverlauf bleibt erreichbar. Für den tatsächlichen Grund der gemeldeten Geräte-Zurückweisung fehlen noch gespeicherter Zeitpunkt und Grund."
+      "en": "Parents see matching counts and lists only for unread rejections from the last observed sync. A later complete successful sync of the same area resolves its alert; Done remains a local reading receipt. Older history and technical details are available only in the authorized Admin diagnosis. Security checks stay unchanged.",
+      "de": "Eltern sehen übereinstimmende Zahlen und Listen nur für ungelesene Ablehnungen des zuletzt beobachteten Abgleichs. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt dessen Meldung; Erledigt bleibt eine lokale Lesebestätigung. Älterer Verlauf und technische Angaben stehen ausschließlich in der berechtigten Admin-Diagnose. Die Sicherheitsprüfung bleibt unverändert."
     }
   ]
 },

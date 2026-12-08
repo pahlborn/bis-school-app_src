@@ -452,6 +452,9 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.ok(P.seit(p0).puts.length >= 1, 'danach von selbst weiter (und gesendet)');
   assert.match(P.zeile(), /^🔄 Letzter Abgleich: gerade eben/, P.zeile());
   // nicht Uebernommenes: ein entferntes Geraet von Kathie schreibt weiter -> Zahl mit ⓘ
+  // Observe the actual positive DOM at its report boundary. The fixture may
+  // perform another clean sync before this larger lifecycle scenario returns.
+  P.S.lauf(()=>P.S.holen("(()=>{const refresh=kontoZeileAuffrischen;kontoZeileAuffrischen=function(){refresh();if(scopedRejectionCount())globalThis.__e1ObservedHeader=document.querySelector('#kSync')?.textContent;};})()"));
   const K2 = geraet(t, W, { name: 'Familien-iPhone', ua: UA.iphone });
   await anmelden(K2, 'student', 'kathie', K.pw);
   await K2.warten(() => K2.sitzung(), 'Kathie auf dem iPhone');
@@ -460,7 +463,8 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   P.klick(`[data-kweg="${K.kennung}|${K2.geraetId()}"]`);
   await P.wartenAuf('#kWegJa'); P.klick('#kWegJa'); await P.wartenAuf('#kNeuSpaeter'); P.klick('#kNeuSpaeter');
   await runde(K2, W, 0); await K2.sync(); await P.sync();
-  assert.match(P.zeile(), /BQ-3002 · \d+ gespeicherte Zurückweisungen? Details und Lösung › ⓘ$/, P.zeile());
+  assert.match(P.S.lauf(()=>P.S.holen('globalThis.__e1ObservedHeader')), /BQ-3002 · \d+ aktuelle Zurückweisungen? Details und Lösung › ⓘ$/, 'actual positive DOM was observed before any subsequent report');
+  const latest=P.S.lauf(()=>P.S.holen('scopedRejectionCount')());assert.equal(/BQ-3002/.test(P.zeile()),latest>0,'final header matches the actual latest report, not retained history');
   // ⓘ (im Browser oeffnet ein Klick darauf die Hilfe ueber den Klick-Waechter am Dokument)
   assert.equal(P.S.lauf(() => P.S.$('#aboutBody').querySelector('#kSync .info-btn').dataset.help), 'abgleich');
   P.S.lauf(() => P.S.holen('openHelp')('abgleich'));
@@ -468,7 +472,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.match(P.S.lauf(() => P.S.$('#helpText').textContent), /Nicht übernommen:.*entfernten Gerät/);
   // Englisch
   P.S.lauf(() => P.S.holen('setLang')('en'));
-  assert.match(P.zeile(), /🔄 Last sync: (just now|\d+ min ago) · BQ-3002 · \d+ saved rejections?/, P.zeile());
+  assert.match(P.zeile(), /🔄 Last sync: (just now|\d+ min ago)/);const englishCount=P.S.lauf(()=>P.S.holen('scopedRejectionCount')());if(englishCount)assert.match(P.zeile(),new RegExp('BQ-3002 · '+englishCount+' current rejections?'));else assert.doesNotMatch(P.zeile(),/BQ-3002/);
   // das Kind: auch bei Problemen nichts vom Abgleich (offline, Zugang)
   K.S.sichtbarkeit(true); K.netz = false; await W.uhr.vor(MIN);
   K.S.ablage.set('bqt_gh', FALSCH); K.S.lauf(() => K.S.holen('kontoZug=null')); K.netz = true;
