@@ -1,0 +1,64 @@
+{
+  "status": "FAIL/OPEN",
+  "required": 3,
+  "head": "23a5084b5411ae8684f2d0398f556820d4a12b47",
+  "source": {
+    "before": {
+      "indexSHA256": "59c414c36bec7e1d051bad5239b414e21043e88080a289545a2f58c9539d70a4",
+      "cssSHA256": "9882f1149c48db7b2cf3104b5b99742f74811c9297f0c0200a9565f6126503d3",
+      "servedSHA256": "3cddb2a0d4d1d079ca481964064d41f7edca828ceecc859b1788356d2cb8fffb"
+    },
+    "after": {
+      "indexSHA256": "41c969ef3e0d32ab4bb63ad9803ba375bcadbc270784a5376a781bc3d552ea83",
+      "cssSHA256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "servedSHA256": "9991bcec2669bdd2e92a95acc19fd697b17ebd1caf8589eff9366d2ba14fbbd7"
+    }
+  },
+  "browser": "141.0.7390.37",
+  "synthetic": true,
+  "physicalDevice": false,
+  "measurements": {
+    "before": {
+      "selector": "textarea[name=\"source\"]",
+      "visible": true,
+      "width": 234,
+      "height": 88,
+      "border": "rgb(156, 134, 80)",
+      "borderWidth": "1px",
+      "borderStyle": "solid",
+      "inside": "rgb(255, 252, 241)",
+      "outside": "rgb(243, 246, 252)",
+      "parentClass": "bq-field bq-dialog-field",
+      "panel": true,
+      "insideRatio": 3.4424569435901655,
+      "outsideRatio": 3.266104721502682
+    },
+    "after": {
+      "selector": "textarea[name=\"source\"]",
+      "visible": true,
+      "width": 234,
+      "height": 88,
+      "border": "rgb(156, 134, 80)",
+      "borderWidth": "1px",
+      "borderStyle": "solid",
+      "inside": "rgb(255, 252, 241)",
+      "outside": "rgb(239, 229, 207)",
+      "parentClass": "bq-field bq-dialog-field",
+      "panel": true,
+      "insideRatio": 3.4424569435901655,
+      "outsideRatio": 2.8249819249679335
+    }
+  },
+  "endUTC": "2026-12-08T09:39:28.940Z",
+  "attribution": "Independent actual before/after verification; after measurement also reproduced by the technical author. Original PNG bytes copied without editing.",
+  "originals": {
+    "evaluation-text-before.png": {
+      "sha256": "d9e0ec6af7b61392e8b899a8b7031877f381da6e98d6c73a689bc191d8a6f269",
+      "bytes": 59235
+    },
+    "evaluation-text-after.png": {
+      "sha256": "e5d2e064e63b9afadf71f367c6539f76476c6ed40e233ad46901b99e57a9bf0f",
+      "bytes": 59335
+    }
+  }
+}

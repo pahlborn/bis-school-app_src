@@ -1,0 +1,29 @@
+{
+  "baseline": "9d60ca3c5dcd1cbe04ec6d1fc9005f0526f72294",
+  "canonicalMain": "6bad1bc1bf2ac7bdf72c4543c5db57720d61a6a5",
+  "normalMerge": {
+    "commit": "125c9e471c2bdd80231f7dd5c09f01d34f8cc5b9",
+    "parents": [
+      "9d60ca3c5dcd1cbe04ec6d1fc9005f0526f72294",
+      "6bad1bc1bf2ac7bdf72c4543c5db57720d61a6a5"
+    ]
+  },
+  "protected": {
+    "trackedFiles": 520,
+    "differencesFromExactMain": []
+  },
+  "productFreeze": "23a5084b5411ae8684f2d0398f556820d4a12b47",
+  "subjectHarnessFreeze": "aade861c42c996e681ff5d6eb057f6f85872fbff",
+  "unchangedProductBetweenFreezes": true,
+  "indexSHA256": "41c969ef3e0d32ab4bb63ad9803ba375bcadbc270784a5376a781bc3d552ea83",
+  "canonicalCSSSHA256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+  "priorAddendumChangedPaths": [],
+  "reviewPairs": 24,
+  "originalPNGs": 58,
+  "limits": [
+    "Pending canonical foreground scope",
+    "Actual C2 outside-border failure",
+    "Conservative analytic color-pixel proof incomplete",
+    "Full standard CI pending integration"
+  ]
+}

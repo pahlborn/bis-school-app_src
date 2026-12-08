@@ -1,0 +1,39 @@
+{
+  "status": "Original failures retained; no capture metadata relabelled.",
+  "events": [
+    {
+      "stage": "preparation",
+      "finding": "zustand() is unavailable in this assembled modern fixture; used its existing __step2.roundState() hook instead."
+    },
+    {
+      "stage": "preparation",
+      "finding": "Correct actual preview selector is data-ppreview, not data-preview."
+    },
+    {
+      "stage": "round setup",
+      "finding": "The actual round contains eight questions, not six; helper now reads the actual length and completes it, bounded to at most30."
+    },
+    {
+      "stage": "notice state",
+      "finding": "Original parentNoticeOrder shows at most two optional notices. Actual First steps action marks New here as seen; backup appears on return without resolving the child request."
+    },
+    {
+      "stage": "first capture",
+      "commit": "23a5084b5411ae8684f2d0398f556820d4a12b47",
+      "finding": "Four subject pairs had equal layout but different random counts of class-level questions (4 versus3). Original48PNG and metadata remain unchanged. Only the four affected pairs were replaced for review by a separately bound supplement."
+    },
+    {
+      "stage": "subject supplement",
+      "commit": "aade861c42c996e681ff5d6eb057f6f85872fbff",
+      "finding": "Actual generator seeded16608 for both real child rounds; crypto unchanged; before/after subject visible text equal before capture."
+    },
+    {
+      "stage": "pixel analysis",
+      "finding": "First reconstruction recursed at an ID-root path; bounded parent lookup corrected. A conservative1-level blend model and subsequent two-stage8-bit rounding model do not fully model Chromium text rasterization. Final remaining1212 changed pixels are explicitly unclassified, not masked or accepted as a full pixel-color proof."
+    },
+    {
+      "stage": "actual field contour",
+      "finding": "Changed canonical Info background causes visible Evaluation textarea outside-border contrast to fall from3.26610472 to2.82498192497. Required3:1 fails and remainsOPEN; no unauthorized palette fix."
+    }
+  ]
+}

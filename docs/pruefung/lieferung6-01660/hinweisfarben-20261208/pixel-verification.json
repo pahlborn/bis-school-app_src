@@ -1,0 +1,1316 @@
+{
+  "pairs": [
+    {
+      "scene": "overview-single",
+      "width": 390,
+      "theme": "light",
+      "before": "overview-single-390-light-before.png",
+      "after": "overview-single-390-light-after.png",
+      "changedPixels": 42078,
+      "unacceptedPixels": 98,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [
+        {
+          "x": 121,
+          "y": 299,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 183,
+          "y": 301,
+          "before": [
+            149,
+            155,
+            163
+          ],
+          "after": [
+            162,
+            156,
+            139
+          ]
+        },
+        {
+          "x": 184,
+          "y": 301,
+          "before": [
+            87,
+            99,
+            119
+          ],
+          "after": [
+            108,
+            99,
+            80
+          ]
+        },
+        {
+          "x": 187,
+          "y": 301,
+          "before": [
+            116,
+            125,
+            140
+          ],
+          "after": [
+            134,
+            126,
+            108
+          ]
+        },
+        {
+          "x": 123,
+          "y": 302,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 182,
+          "y": 302,
+          "before": [
+            111,
+            120,
+            136
+          ],
+          "after": [
+            130,
+            121,
+            104
+          ]
+        },
+        {
+          "x": 186,
+          "y": 302,
+          "before": [
+            110,
+            119,
+            135
+          ],
+          "after": [
+            128,
+            120,
+            102
+          ]
+        },
+        {
+          "x": 199,
+          "y": 302,
+          "before": [
+            118,
+            126,
+            141
+          ],
+          "after": [
+            135,
+            127,
+            109
+          ]
+        },
+        {
+          "x": 211,
+          "y": 302,
+          "before": [
+            107,
+            116,
+            133
+          ],
+          "after": [
+            126,
+            117,
+            99
+          ]
+        },
+        {
+          "x": 70,
+          "y": 303,
+          "before": [
+            155,
+            163,
+            179
+          ],
+          "after": [
+            165,
+            155,
+            132
+          ]
+        },
+        {
+          "x": 83,
+          "y": 303,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 84,
+          "y": 303,
+          "before": [
+            119,
+            129,
+            149
+          ],
+          "after": [
+            134,
+            124,
+            102
+          ]
+        }
+      ],
+      "models": 7
+    },
+    {
+      "scene": "overview-single",
+      "width": 390,
+      "theme": "dark",
+      "before": "overview-single-390-dark-before.png",
+      "after": "overview-single-390-dark-after.png",
+      "changedPixels": 25515,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "overview-single",
+      "width": 820,
+      "theme": "light",
+      "before": "overview-single-820-light-before.png",
+      "after": "overview-single-820-light-after.png",
+      "changedPixels": 66387,
+      "unacceptedPixels": 98,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [
+        {
+          "x": 251,
+          "y": 307,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 313,
+          "y": 309,
+          "before": [
+            149,
+            155,
+            163
+          ],
+          "after": [
+            162,
+            156,
+            139
+          ]
+        },
+        {
+          "x": 314,
+          "y": 309,
+          "before": [
+            87,
+            99,
+            119
+          ],
+          "after": [
+            108,
+            99,
+            80
+          ]
+        },
+        {
+          "x": 317,
+          "y": 309,
+          "before": [
+            116,
+            125,
+            140
+          ],
+          "after": [
+            134,
+            126,
+            108
+          ]
+        },
+        {
+          "x": 253,
+          "y": 310,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 312,
+          "y": 310,
+          "before": [
+            111,
+            120,
+            136
+          ],
+          "after": [
+            130,
+            121,
+            104
+          ]
+        },
+        {
+          "x": 316,
+          "y": 310,
+          "before": [
+            110,
+            119,
+            135
+          ],
+          "after": [
+            128,
+            120,
+            102
+          ]
+        },
+        {
+          "x": 329,
+          "y": 310,
+          "before": [
+            118,
+            126,
+            141
+          ],
+          "after": [
+            135,
+            127,
+            109
+          ]
+        },
+        {
+          "x": 341,
+          "y": 310,
+          "before": [
+            107,
+            116,
+            133
+          ],
+          "after": [
+            126,
+            117,
+            99
+          ]
+        },
+        {
+          "x": 200,
+          "y": 311,
+          "before": [
+            155,
+            163,
+            179
+          ],
+          "after": [
+            165,
+            155,
+            132
+          ]
+        },
+        {
+          "x": 213,
+          "y": 311,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 214,
+          "y": 311,
+          "before": [
+            119,
+            129,
+            149
+          ],
+          "after": [
+            134,
+            124,
+            102
+          ]
+        }
+      ],
+      "models": 7
+    },
+    {
+      "scene": "overview-single",
+      "width": 820,
+      "theme": "dark",
+      "before": "overview-single-820-dark-before.png",
+      "after": "overview-single-820-dark-after.png",
+      "changedPixels": 39625,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "overview-backup",
+      "width": 390,
+      "theme": "light",
+      "before": "overview-backup-390-light-before.png",
+      "after": "overview-backup-390-light-after.png",
+      "changedPixels": 25500,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 5
+    },
+    {
+      "scene": "overview-explain",
+      "width": 390,
+      "theme": "light",
+      "before": "overview-explain-390-light-before.png",
+      "after": "overview-explain-390-light-after.png",
+      "changedPixels": 29694,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 5
+    },
+    {
+      "scene": "settings-info",
+      "width": 390,
+      "theme": "light",
+      "before": "settings-info-390-light-before.png",
+      "after": "settings-info-390-light-after.png",
+      "changedPixels": 125981,
+      "unacceptedPixels": 488,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [
+        {
+          "x": 55,
+          "y": 357,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 84,
+          "y": 357,
+          "before": [
+            104,
+            115,
+            135
+          ],
+          "after": [
+            121,
+            111,
+            89
+          ]
+        },
+        {
+          "x": 223,
+          "y": 357,
+          "before": [
+            104,
+            115,
+            135
+          ],
+          "after": [
+            121,
+            111,
+            89
+          ]
+        },
+        {
+          "x": 49,
+          "y": 358,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 221,
+          "y": 358,
+          "before": [
+            148,
+            156,
+            172
+          ],
+          "after": [
+            159,
+            148,
+            126
+          ]
+        },
+        {
+          "x": 49,
+          "y": 359,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 143,
+          "y": 359,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 300,
+          "y": 359,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 49,
+          "y": 360,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 61,
+          "y": 360,
+          "before": [
+            113,
+            123,
+            144
+          ],
+          "after": [
+            130,
+            118,
+            97
+          ]
+        },
+        {
+          "x": 63,
+          "y": 360,
+          "before": [
+            147,
+            155,
+            172
+          ],
+          "after": [
+            158,
+            148,
+            125
+          ]
+        },
+        {
+          "x": 71,
+          "y": 360,
+          "before": [
+            155,
+            163,
+            179
+          ],
+          "after": [
+            165,
+            155,
+            132
+          ]
+        }
+      ],
+      "models": 2
+    },
+    {
+      "scene": "overview-backup",
+      "width": 390,
+      "theme": "dark",
+      "before": "overview-backup-390-dark-before.png",
+      "after": "overview-backup-390-dark-after.png",
+      "changedPixels": 25515,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "overview-explain",
+      "width": 390,
+      "theme": "dark",
+      "before": "overview-explain-390-dark-before.png",
+      "after": "overview-explain-390-dark-after.png",
+      "changedPixels": 0,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "settings-info",
+      "width": 390,
+      "theme": "dark",
+      "before": "settings-info-390-dark-before.png",
+      "after": "settings-info-390-dark-after.png",
+      "changedPixels": 0,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 0
+    },
+    {
+      "scene": "overview-backup",
+      "width": 820,
+      "theme": "light",
+      "before": "overview-backup-820-light-before.png",
+      "after": "overview-backup-820-light-after.png",
+      "changedPixels": 39609,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 5
+    },
+    {
+      "scene": "overview-explain",
+      "width": 820,
+      "theme": "light",
+      "before": "overview-explain-820-light-before.png",
+      "after": "overview-explain-820-light-after.png",
+      "changedPixels": 35040,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 5
+    },
+    {
+      "scene": "settings-info",
+      "width": 820,
+      "theme": "light",
+      "before": "settings-info-820-light-before.png",
+      "after": "settings-info-820-light-after.png",
+      "changedPixels": 133109,
+      "unacceptedPixels": 488,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [
+        {
+          "x": 189,
+          "y": 369,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 218,
+          "y": 369,
+          "before": [
+            104,
+            115,
+            135
+          ],
+          "after": [
+            121,
+            111,
+            89
+          ]
+        },
+        {
+          "x": 357,
+          "y": 369,
+          "before": [
+            104,
+            115,
+            135
+          ],
+          "after": [
+            121,
+            111,
+            89
+          ]
+        },
+        {
+          "x": 476,
+          "y": 369,
+          "before": [
+            104,
+            115,
+            135
+          ],
+          "after": [
+            121,
+            111,
+            89
+          ]
+        },
+        {
+          "x": 183,
+          "y": 370,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 355,
+          "y": 370,
+          "before": [
+            148,
+            156,
+            172
+          ],
+          "after": [
+            159,
+            148,
+            126
+          ]
+        },
+        {
+          "x": 183,
+          "y": 371,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 277,
+          "y": 371,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 434,
+          "y": 371,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 516,
+          "y": 371,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 183,
+          "y": 372,
+          "before": [
+            111,
+            121,
+            142
+          ],
+          "after": [
+            128,
+            117,
+            95
+          ]
+        },
+        {
+          "x": 195,
+          "y": 372,
+          "before": [
+            113,
+            123,
+            144
+          ],
+          "after": [
+            130,
+            118,
+            97
+          ]
+        }
+      ],
+      "models": 2
+    },
+    {
+      "scene": "overview-backup",
+      "width": 820,
+      "theme": "dark",
+      "before": "overview-backup-820-dark-before.png",
+      "after": "overview-backup-820-dark-after.png",
+      "changedPixels": 39625,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "overview-explain",
+      "width": 820,
+      "theme": "dark",
+      "before": "overview-explain-820-dark-before.png",
+      "after": "overview-explain-820-dark-after.png",
+      "changedPixels": 0,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "settings-info",
+      "width": 820,
+      "theme": "dark",
+      "before": "settings-info-820-dark-before.png",
+      "after": "settings-info-820-dark-after.png",
+      "changedPixels": 0,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 0
+    },
+    {
+      "scene": "overview-multiple",
+      "width": 390,
+      "theme": "light",
+      "before": "overview-multiple-390-light-before.png",
+      "after": "overview-multiple-390-light-after.png",
+      "changedPixels": 33648,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 5
+    },
+    {
+      "scene": "overview-multiple",
+      "width": 390,
+      "theme": "dark",
+      "before": "overview-multiple-390-dark-before.png",
+      "after": "overview-multiple-390-dark-after.png",
+      "changedPixels": 33659,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "overview-multiple",
+      "width": 820,
+      "theme": "light",
+      "before": "overview-multiple-820-light-before.png",
+      "after": "overview-multiple-820-light-after.png",
+      "changedPixels": 39610,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 5
+    },
+    {
+      "scene": "overview-multiple",
+      "width": 820,
+      "theme": "dark",
+      "before": "overview-multiple-820-dark-before.png",
+      "after": "overview-multiple-820-dark-after.png",
+      "changedPixels": 39625,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 2
+    },
+    {
+      "scene": "subject",
+      "width": 390,
+      "theme": "light",
+      "before": "subject-supplement/subject-390-light-before.png",
+      "after": "subject-supplement/subject-390-light-after.png",
+      "changedPixels": 1887,
+      "unacceptedPixels": 20,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [
+        {
+          "x": 314,
+          "y": 430,
+          "before": [
+            114,
+            124,
+            144
+          ],
+          "after": [
+            130,
+            119,
+            98
+          ]
+        },
+        {
+          "x": 289,
+          "y": 432,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 307,
+          "y": 432,
+          "before": [
+            153,
+            162,
+            177
+          ],
+          "after": [
+            163,
+            153,
+            132
+          ]
+        },
+        {
+          "x": 331,
+          "y": 432,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 305,
+          "y": 433,
+          "before": [
+            119,
+            129,
+            149
+          ],
+          "after": [
+            134,
+            124,
+            102
+          ]
+        },
+        {
+          "x": 321,
+          "y": 433,
+          "before": [
+            111,
+            122,
+            142
+          ],
+          "after": [
+            128,
+            118,
+            96
+          ]
+        },
+        {
+          "x": 285,
+          "y": 434,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 314,
+          "y": 434,
+          "before": [
+            103,
+            114,
+            135
+          ],
+          "after": [
+            121,
+            110,
+            89
+          ]
+        },
+        {
+          "x": 317,
+          "y": 434,
+          "before": [
+            104,
+            115,
+            136
+          ],
+          "after": [
+            122,
+            111,
+            89
+          ]
+        },
+        {
+          "x": 321,
+          "y": 434,
+          "before": [
+            108,
+            118,
+            139
+          ],
+          "after": [
+            125,
+            114,
+            93
+          ]
+        },
+        {
+          "x": 329,
+          "y": 434,
+          "before": [
+            149,
+            157,
+            173
+          ],
+          "after": [
+            160,
+            149,
+            128
+          ]
+        },
+        {
+          "x": 321,
+          "y": 435,
+          "before": [
+            108,
+            118,
+            139
+          ],
+          "after": [
+            125,
+            114,
+            93
+          ]
+        }
+      ],
+      "models": 1
+    },
+    {
+      "scene": "subject",
+      "width": 390,
+      "theme": "dark",
+      "before": "subject-supplement/subject-390-dark-before.png",
+      "after": "subject-supplement/subject-390-dark-after.png",
+      "changedPixels": 0,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 0
+    },
+    {
+      "scene": "subject",
+      "width": 820,
+      "theme": "light",
+      "before": "subject-supplement/subject-820-light-before.png",
+      "after": "subject-supplement/subject-820-light-after.png",
+      "changedPixels": 1888,
+      "unacceptedPixels": 20,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [
+        {
+          "x": 610,
+          "y": 430,
+          "before": [
+            114,
+            124,
+            144
+          ],
+          "after": [
+            130,
+            119,
+            98
+          ]
+        },
+        {
+          "x": 585,
+          "y": 432,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 603,
+          "y": 432,
+          "before": [
+            153,
+            162,
+            177
+          ],
+          "after": [
+            163,
+            153,
+            132
+          ]
+        },
+        {
+          "x": 627,
+          "y": 432,
+          "before": [
+            158,
+            166,
+            181
+          ],
+          "after": [
+            168,
+            157,
+            136
+          ]
+        },
+        {
+          "x": 601,
+          "y": 433,
+          "before": [
+            119,
+            129,
+            149
+          ],
+          "after": [
+            134,
+            124,
+            102
+          ]
+        },
+        {
+          "x": 617,
+          "y": 433,
+          "before": [
+            111,
+            122,
+            142
+          ],
+          "after": [
+            128,
+            118,
+            96
+          ]
+        },
+        {
+          "x": 581,
+          "y": 434,
+          "before": [
+            162,
+            170,
+            184
+          ],
+          "after": [
+            170,
+            161,
+            139
+          ]
+        },
+        {
+          "x": 610,
+          "y": 434,
+          "before": [
+            103,
+            114,
+            135
+          ],
+          "after": [
+            121,
+            110,
+            89
+          ]
+        },
+        {
+          "x": 613,
+          "y": 434,
+          "before": [
+            104,
+            115,
+            136
+          ],
+          "after": [
+            122,
+            111,
+            89
+          ]
+        },
+        {
+          "x": 617,
+          "y": 434,
+          "before": [
+            108,
+            118,
+            139
+          ],
+          "after": [
+            125,
+            114,
+            93
+          ]
+        },
+        {
+          "x": 625,
+          "y": 434,
+          "before": [
+            149,
+            157,
+            173
+          ],
+          "after": [
+            160,
+            149,
+            128
+          ]
+        },
+        {
+          "x": 617,
+          "y": 435,
+          "before": [
+            108,
+            118,
+            139
+          ],
+          "after": [
+            125,
+            114,
+            93
+          ]
+        }
+      ],
+      "models": 1
+    },
+    {
+      "scene": "subject",
+      "width": 820,
+      "theme": "dark",
+      "before": "subject-supplement/subject-820-dark-before.png",
+      "after": "subject-supplement/subject-820-dark-after.png",
+      "changedPixels": 0,
+      "unacceptedPixels": 0,
+      "geometryTextDifferences": [],
+      "firstUnaccepted": [],
+      "models": 0
+    }
+  ],
+  "counterexamples": {
+    "inBoxWrongHueRejected": true,
+    "outsideBoxApprovedColorsRejected": true
+  },
+  "summary": {
+    "pairs": 24,
+    "changedPixels": 777995,
+    "unacceptedPixels": 1212,
+    "geometryTextDifferences": 0
+  }
+}
