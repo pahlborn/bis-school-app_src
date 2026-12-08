@@ -5,11 +5,12 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {noticeFixture,reportTopic,practiceForBackup,infoSubject,noticePaint,root,beforeRoot} from './lieferung6-hinweisfarben-hilfen.mjs';
 import {elternSeite,elternMenueAktion} from './app-hilfen.mjs';
+const subjectOnly=process.env.BQ_INFO_SCENES==='subject';
 const out=process.env.BQ_INFO_EVIDENCE;if(!out)throw Error('Explicit BQ_INFO_EVIDENCE required');
 await mkdir(out,{recursive:true});const clean=[],t={after:f=>clean.push(f),diagnostic:()=>{}},sha=x=>createHash('sha256').update(x).digest('hex');
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
 const files=['index.html','styleguide/bausteine.css','package.json','src/module/ansichtszustand.mjs','src/module/tagesinhalte.mjs','tests/lieferung6-hinweisfarben-hilfen.mjs','tests/lieferung6-hinweisfarben-nachweis.mjs','tests/paket-s-teil3-schritt1-hilfen.mjs','tests/paket3-schritt2-hilfen.mjs','tests/app-hilfen.mjs','tests/testbau-leser.mjs','werkzeug/bauen.mjs','werkzeug/module.mjs','werkzeug/version.mjs','werkzeug/releases.mjs'];
-const metadata={synthetic:true,physicalDevice:false,credentials:'No credential-bearing states captured; no raw storage, HTML or HAR retained.',captureCommit:git('rev-parse','HEAD'),captureTree:git('rev-parse','HEAD^{tree}'),beforeCommit:'9d60ca3c5dcd1cbe04ec6d1fc9005f0526f72294',canonicalMain:'6bad1bc1bf2ac7bdf72c4543c5db57720d61a6a5',startedUTC:new Date().toISOString(),sourceFiles:{},pairs:[]};
+const metadata={synthetic:true,physicalDevice:false,credentials:'No credential-bearing states captured; no raw storage, HTML or HAR retained.',captureCommit:git('rev-parse','HEAD'),captureTree:git('rev-parse','HEAD^{tree}'),beforeCommit:'9d60ca3c5dcd1cbe04ec6d1fc9005f0526f72294',canonicalMain:'6bad1bc1bf2ac7bdf72c4543c5db57720d61a6a5',captureScope:subjectOnly?'subject supplement only; actual question generator seeded16608; crypto unchanged':'six initial scenes',startedUTC:new Date().toISOString(),sourceFiles:{},pairs:[]};
 for(const file of files){const b=await readFile(root+file);metadata.sourceFiles[file]={sha256:sha(b),bytes:b.length};}
 metadata.beforeSourceFiles={};for(const file of['index.html','styleguide/bausteine.css']){const b=await readFile(beforeRoot+file);metadata.beforeSourceFiles[file]={sha256:sha(b),bytes:b.length};}
 async function snapshot(p){return p.evaluate(()=>{
@@ -33,6 +34,7 @@ try{
   }
   metadata.pairs.push(record);
  }
+ if(subjectOnly){for(const width of[390,820])for(const theme of['light','dark']){for(const f of Object.values(fixtures)){await f.page.setViewportSize({width,height:1100});await f.page.emulateMedia({colorScheme:theme});await f.page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);await infoSubject(f.page);}await pair('subject',width,theme,null,'Same actual generator and original 8-question child round, Math.random seed16608 only; actual subject tile and Rounding disclosure.');}}else{
  for(const width of[390,820])for(const theme of['light','dark']){
   for(const f of Object.values(fixtures)){await f.page.setViewportSize({width,height:1100});await f.page.emulateMedia({colorScheme:theme});await f.page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);await elternSeite(f.page,'home');}
   await pair('overview-single',width,theme,null,'Actual Times Tables school-report → confirmation → local encrypted sync. Neu hier? + request occupy the original two optional notice slots.');
@@ -51,6 +53,7 @@ try{
  for(const width of[390,820])for(const theme of['light','dark']){
   for(const f of Object.values(fixtures)){await f.page.setViewportSize({width,height:1100});await f.page.emulateMedia({colorScheme:theme});await f.page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);await elternSeite(f.page,'home');}
   await pair('overview-multiple',width,theme,null,'Second actual child school-report for Fractions → confirmation → local encrypted sync; both requests retained.');
+ }
  }
  for(const f of Object.values(fixtures)){assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);}
  metadata.endedUTC=new Date().toISOString();await writeFile(out+'/metadata.json',JSON.stringify(metadata,null,2)+'\n');console.log(JSON.stringify({pairs:metadata.pairs.length,captureCommit:metadata.captureCommit,endedUTC:metadata.endedUTC}));

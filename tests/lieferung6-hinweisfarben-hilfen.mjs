@@ -33,9 +33,10 @@ export function assertInfoPaint(rows,theme){
 }
 export async function practiceForBackup(f){
  const {frageBeantworten}=await import('./app-hilfen.mjs');const k=f.K.page;
- await k.evaluate(()=>window.__step2.startRound('round'));
+ // Same actual question generator for both captures; keep crypto randomness untouched.
+ await k.evaluate(()=>{window.__l6OriginalRandom=Math.random;let seed=16608;Math.random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};window.__step2.startRound('round');});
  const total=await k.evaluate(()=>window.__step2.roundState().round.length);assert.ok(total>0&&total<=30);
  for(let i=0;i<total;i++){const st=await k.evaluate(()=>window.__step2.roundState());await frageBeantworten(k,st.round[st.idx]);await k.locator('#nextBtn').click();}
- await k.locator('#homeBtn').click();await k.evaluate(()=>window.__step2.kontoAbgleich());await f.page.evaluate(()=>window.__step2.kontoAbgleich());
+ await k.locator('#homeBtn').click();await k.evaluate(()=>{Math.random=window.__l6OriginalRandom;delete window.__l6OriginalRandom;return window.__step2.kontoAbgleich();});await f.page.evaluate(()=>window.__step2.kontoAbgleich());
  await elternSeite(f.page,'home');assert.ok(await f.page.evaluate(()=>window.__p3.canBackup()&&window.__step2.read('attempts',[]).some(a=>a.day)),'actual practice and backup permission');
 }
