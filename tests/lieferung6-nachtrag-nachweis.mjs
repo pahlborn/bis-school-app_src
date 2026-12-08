@@ -7,6 +7,7 @@ import {elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import {expand} from './paket-s-teil3-schritt1-hilfen.mjs';
 const out=process.env.BQ_L6_ADDENDUM_EVIDENCE;if(!out)throw Error('Explicit BQ_L6_ADDENDUM_EVIDENCE directory required');await mkdir(out,{recursive:true});
 const head=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
+if(process.env.BQ_L6_ADDENDUM_SUPPLEMENT){await tableSupplement(process.env.BQ_L6_ADDENDUM_SUPPLEMENT);process.exit(0);}
 const files=['index.html','package.json','styleguide/bausteine.css','tests/lieferung6-nachtrag-hilfen.mjs','tests/lieferung6-nachtrag.test.mjs','tests/lieferung6-nachtrag-nachweis.mjs','tests/paket-s-teil3-schritt1-hilfen.mjs','tests/paket3-schritt2-hilfen.mjs','tests/app-hilfen.mjs','tests/testbau-leser.mjs','werkzeug/bauen.mjs','werkzeug/gestaltung.mjs','werkzeug/module.mjs','werkzeug/version.mjs','werkzeug/releases.mjs'];
 const report={createdUTC:new Date().toISOString(),captureCommit:head,synthetic:true,physicalDevice:false,model:'Desktop Chromium with touch/no-hover emulation. Test copy models absence of container queries only, not all older-browser CSS support.',normalization:{pageClock:'2026-12-08T06:00:00.000Z after fixture setup',build:'Both source fixtures assembled with the same current build/version metadata; this is a source comparison, not a claim of an old released build.',previewRandom:'same seeded Math.random sequence before the actual View tasks action'},files:Object.fromEntries(await Promise.all(files.map(async f=>[f,sha(await readFile(root+f))]))),runs:[],captures:[],contrast:[],native:[],modernComparisons:[]};
 const buffers=new Map();
@@ -68,3 +69,37 @@ try{
  assert.ok(report.contrast.flatMap(x=>x.controls).every(x=>x.outerRatio>=3&&x.innerRatio>=3));assert.ok(report.native.every(x=>x.outerRatio>=3&&x.innerRatio>=3));
  console.log(JSON.stringify({captures:report.captures.length,native:report.native.length,pairs:report.modernComparisons.length,changedOutsideFieldRects:report.modernComparisons.reduce((n,x)=>n+x.changedOutsideFieldRects,0)}));
 }catch(error){await writeFile(out+'/failure-status.json',JSON.stringify({UTC:new Date().toISOString(),name:error.name,message:error.message,stack:String(error.stack).split('\n').slice(0,4)},null,2)+'\n');throw error;}
+
+// Recheck only the later table correction. Preserve every original6b capture binding.
+async function tableSupplement(baseline){
+ const priorBytes=await readFile(baseline+'/metadata.json'),prior=JSON.parse(priorBytes);
+ const result={createdUTC:new Date().toISOString(),captureCommit:head,synthetic:true,physicalDevice:false,baselineMetadataSHA256:sha(priorBytes),baselineCaptureCommit:prior.captureCommit,normalization:{pageClock:'2026-12-08T06:00:00.000Z',build:'Each capture uses its real current commit metadata. These Subject target frames have no visible build/version timestamp; the fresh modern PNG must equal its exact6b original bytes.'},sourceFiles:Object.fromEntries(await Promise.all(['index.html','styleguide/bausteine.css','tests/lieferung6-nachtrag-hilfen.mjs','tests/lieferung6-nachtrag.test.mjs','tests/lieferung6-nachtrag-nachweis.mjs','tests/fixtures/lieferung6-functions.json','tests/ui-korrektur-erhalt.test.mjs'].map(async file=>[file,sha(await readFile(root+file))]))),captures:[],geometry:[],modernChecks:[]};
+ const snap=async(p,mode,scene,width,theme,target)=>{
+  await p.evaluate(selector=>{document.activeElement?.blur();document.querySelector(selector).scrollIntoView({block:'start'});},target);await p.evaluate(()=>document.fonts.ready);
+  const png=await p.screenshot(),hash=sha(png),old=prior.captures.find(x=>x.mode===mode&&x.scene===scene&&x.width===width&&x.theme===theme);
+  let file;if(old&&old.sha256===hash){assert.deepEqual(png,await readFile(baseline+'/'+old.file));file=old.file;}else{file='tablefix-'+mode+'-'+scene+'-'+width+'-'+theme+'.png';await writeFile(out+'/'+file,png);}
+  const row={mode,scene,width,theme,target,file,sha256:hash,bytes:png.length,capturedUTC:new Date().toISOString(),media:await media(p),reusesIdentical6bOriginal:!!old&&old.sha256===hash};result.captures.push(row);return row;
+ };
+ for(const noContainer of[false,true]){
+  const cleanup=[],t={after:f=>cleanup.push(f),diagnostic:()=>{}};
+  try{
+   const f=await addendumFixture(t,{noContainer}),p=f.page,k=f.K.page;for(const page of[p,k])await page.clock.install({time:new Date(result.normalization.pageClock)});await seedEvaluation(p);
+   if(noContainer)result.queryState=await queryState(p);
+   for(const width of[390,820])for(const theme of['light','dark']){
+    for(const page of[p,k]){await page.setViewportSize({width,height:1100});await page.emulateMedia({colorScheme:theme});await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);}
+    if(!noContainer){
+     await subject(p);const image=await snap(p,'modern-after','subject',width,theme,'#parent-quest-round');assert.equal(image.reusesIdentical6bOriginal,true,'current modern Subject exact original PNG bytes');
+     result.modernChecks.push({width,theme,file:image.file,pixelIdenticalTo6b:true,tableBeforeContent:await p.locator('#pSchool td').evaluateAll(es=>es.map(e=>getComputedStyle(e,'::before').content)),tableDisplay:await p.locator('#pSchool table').evaluate(e=>getComputedStyle(e).display)});continue;
+    }
+    for(const scene of['first-steps','subject','forms','locked','child-practice']){
+     if(scene==='first-steps')await firstSteps(p);if(scene==='subject')await subject(p);if(scene==='forms')await profileForms(p);if(scene==='locked'){await subject(p);await expand(p,'.ppreview');}
+     const page=scene==='child-practice'?k:p,g=await geometry(page,scene);assert.deepEqual(geometryFailures(g),{columns:[],buttons:[],overflow:false});result.geometry.push({scene,width,theme,...g});
+     const target={'first-steps':'#pFirstSteps',subject:'#parent-quest-round',forms:'#pProfileForm',locked:'.ppreview','child-practice':'#todayBtn'}[scene];await snap(page,'no-container',scene,width,theme,target);
+     if(scene==='subject'){await snap(p,'no-container','school-table',width,theme,'#pSchool');result.geometry.push({scene:'school-table',width,theme,...await geometry(p,'subject'),tableSemantics:await p.locator('#pSchool table').ariaSnapshot(),headers:await p.locator('#pSchool th').allTextContents(),labels:await p.locator('#pSchool td').evaluateAll(es=>es.map(e=>e.dataset.bqTableLabel))});}
+    }
+   }
+   assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
+  }finally{for(const cleanupFunction of cleanup.reverse())await cleanupFunction();}
+ }
+ await writeFile(out+'/table-supplement.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({currentCommit:head,modernIdentical:result.modernChecks.length,forcedSceneStates:result.geometry.filter(x=>x.scene!=='school-table').length,newPNGs:result.captures.filter(x=>!x.reusesIdentical6bOriginal).length}));
+}

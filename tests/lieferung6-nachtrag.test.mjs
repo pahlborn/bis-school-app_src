@@ -12,6 +12,7 @@ test('L6 addendum exact approved inverses and no-container transforms retain fau
  invertLieferung6Source(source);invertLieferung6CanonicalCSS(css);
  for(const mutant of[css.replace('#9c8650','#dccb98'),css.replace('@supports not (container-type: inline-size)','@supports (display: block)'),css.replace('gap: 5px 8px','gap: 1px 8px')])assert.throws(()=>invertLieferung6CanonicalCSS(mutant),assert.AssertionError);
  assert.throws(()=>invertLieferung6Source(source.replace('.bq .info-btn{line-height:1}', '.bq .info-btn{line-height:2}')),assert.AssertionError);
+ assert.throws(()=>invertLieferung6Source(source.replace('content:attr(data-bq-table-label)','content:none')),assert.AssertionError);
  assert.throws(()=>withoutContainers(css.replace('@supports not (container-type: inline-size)','@supports (display: block)')),assert.AssertionError);
 });
 
@@ -43,6 +44,9 @@ test('L6 addendum real five scenes without container support at390/820 light/dar
    if(scene==='subject'){
     assert.equal(await p.locator('#parent-quest-round .pjourney-mini > span:visible').count(),4);assert.equal(await p.locator('#parent-quest-round [data-pevaluation]:visible').count(),1);
     assert.equal(await p.locator('#parent-quest-round .pjourney-mini').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
+    const table=p.locator('#pSchool table'),headers=await table.locator('th').allTextContents();assert.equal(headers.length,3);assert.equal(await table.locator('td').count(),3);
+    assert.deepEqual(await table.locator('td').evaluateAll(es=>es.map(e=>e.dataset.bqTableLabel)),headers);assert.ok((await table.locator('td').evaluateAll(es=>es.map(e=>getComputedStyle(e,'::before').content))).every(x=>x!=='none'));
+    const unchangedTable=await table.ariaSnapshot(),fault=await p.addStyleTag({content:'.bq .pschool .dt{display:table!important}.bq .pschool .dt thead{display:table-header-group!important}.bq .pschool .dt tbody{display:table-row-group!important}.bq .pschool .dt tr{display:table-row!important}.bq .pschool .dt th,.bq .pschool .dt td{display:table-cell!important}'});assert.ok(geometryFailures(await geometry(p,'subject')).columns.some(x=>x.selector.startsWith('#pSchool .dt')),'the original narrow substantive table is detected');assert.equal(await table.ariaSnapshot(),unchangedTable,'table/row/cell semantics remain unchanged');await fault.evaluate(e=>e.remove());assert.deepEqual(geometryFailures(await geometry(p,'subject')),{columns:[],buttons:[],overflow:false});
     await p.locator('[data-ppreview="round"]').click();await p.locator('#play:not([hidden])').waitFor();
     const preview=await geometry(p,'subject-preview');assert.ok(preview.columns.length===2);assert.deepEqual(geometryFailures(preview),{columns:[],buttons:[],overflow:false});
     await p.locator('#quitBtn').click();await p.locator('#parent-quest-round').waitFor();
