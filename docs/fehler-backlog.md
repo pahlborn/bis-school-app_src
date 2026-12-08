@@ -88,3 +88,24 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 - **Offen:** (1) Ursache der einen Ablehnung auf Peters Gerät klären (Grund und Zeitpunkt aus „Details und Lösung“, ohne Zugangscodes). (2) Wie die gelesene Meldung aus der Kopfzeile verschwindet, legt Peter in der Seitenabstimmung fest; der Eintrag bleibt für die Admin-Diagnose erhalten.
 - **Entscheidung (Peter, 07.12.2026):** Knopf „Erledigt“ unter „Details und Lösung“; danach verschwindet die Meldung aus der Abgleichzeile, bis eine neue Zurückweisung dazukommt. Ursache und Umsetzung: `docs/konzept/auftrag-atlas-app-angleich-lieferung6.md`, Teil E.
 
+
+## F-008 · Sterne: 7 von 8 richtig, aber 6 Sterne, ohne Erklärung
+
+- **Fund (Peter, 07.12.2026, Testsystem, Practise Today):** Ergebnis „7 / 8 · 6 stars earned“, darüber acht Sternplätze, sechs davon gefüllt.
+- **Code (main `4375d53`):** Richtige Antworten zählt `score()` in `state.stars`, Sterne nur über `state.starOffer.stars` (`src/module/sterne.mjs`, `offer`). Eine richtige Antwort hatte also das Angebot 0. Das ist die Regel EP04 (`docs/konzept/inhalt-motivation-entscheidungen.md`, Abschnitt 6): leichte oder normale Aufgaben einer sicheren Quest (M/E) bringen keinen Stern, auch in Practise Today, außer Neuland, Lücke, fällige Wiederholung oder Herausforderung.
+- **Fehler in der Anzeige, nicht in der Zählung:**
+  1. In Practise Today steht bei so einer Aufgabe „⭐ 0 here · try Practise Today or a challenge for stars“, also ein Verweis auf die Runde, in der das Kind gerade ist.
+  2. Der Ergebnisbildschirm zeigt so viele Sternplätze wie Aufgaben (`showResults`, `#bigStars`). Bei 7 richtigen Antworten wirken zwei graue Plätze wie ein verlorener Stern.
+  3. Kein Satz erklärt den Unterschied zwischen richtigen Antworten und Sternen. Das widerspricht EP04 „Keine überraschende Kürzung nach dem Lösen“.
+- **Nebenbefund:** `state.stars` zählt richtige Antworten, nicht Sterne. Der Name führt in die Irre.
+- **Stand:** offen, Entscheidung Peter.
+
+## F-009 · Hilfe bei „Wie viele fehlen noch?“ für Kinder unverständlich
+
+- **Fund (Peter, 07.12.2026, Testsystem, Word Problems, Frage 2):** „There are 515 stickers altogether. 185 and 200 are already counted. How many are left?“ Das leichtere Beispiel zeigt „20 = 20. Start at 20. 20 → 30: +10; 30 → 50: +20. The jumps add up to 30.“ Peter: „Damit kann kein Kind etwas anfangen.“
+- **Code (main `4375d53`, `index.html`, `guidance`, Familie `missing-part`):**
+  1. „20 = 20“: Der Text rechnet immer zuerst die bekannten Teile zusammen, auch wenn es nur einen gibt.
+  2. Kurzschrift für Erwachsene („20 → 30: +10; …“) statt Sätzen. Der Text spricht von Sprüngen, das Bild zeigt aber nur „20 + 30 = 50“, keinen Zahlenstrahl.
+  3. Das Beispiel hat einen bekannten Teil, die Aufgabe zwei. Der Schritt, den das Kind braucht (185 + 200 zuerst zusammenrechnen), kommt im Beispiel nicht vor.
+  4. Der Tipp davor („Keep the whole (515) separate from the known parts (185 + 200). Mark them on a number line. …“) ist abstrakt.
+- **Stand:** offen. Andere Aufgabenfamilien noch nicht geprüft.
