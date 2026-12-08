@@ -2,7 +2,7 @@
   "base": "8feee34eff071988706a019e6eda03354a639a71",
   "index": {
     "beforeSHA256": "c8e5ff75cd68c4a01ddb2c7b26fbe10a11ba09052ae7ded3181d1abac4c92608",
-    "afterSHA256": "9b5248c84e692febecf54238e47bbd1f0b03af7db7b09a12f6c38b2f9b0b13bb",
+    "afterSHA256": "af9ead848c5055ea49d0ac1cc6d05b4f65debde1ddf3c8f469f9a0ea690093ca",
     "edits": [
       {
         "before": "<!doctype html>\n<html lang=\"en\" data-preset=\"peter\" data-shadow=\"subtle\" data-button=\"shadow\" data-subjects=\"tiles\" data-quest-display=\"bars\" data-parent-head=\"child\" data-notice=\"strip\" data-dialog=\"surface\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n",
@@ -63,6 +63,10 @@
       {
         "before": "  if(!KONTO_UI || !parentAccess) return;\n  const body=$('#aboutBody'), z=body.querySelector('#kSync');\n  if(z){ z.innerHTML=kontoZeileHTML(); kontoZeileBinden(z); }\n  const issue=body.querySelector('[data-issue=\"BQ-3002\"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();restoreReading(body,window,reading);}\n  const labels=body.querySelectorAll('[data-eval-sync]');\n  if(!labels.length) return;\n  const synced=anmSchuleAbgeglicheneRevisionen(localStorage, schoolKid()), de=PL()==='de';\n",
         "after": "  if(!KONTO_UI || !parentAccess) return;\n  const body=$('#aboutBody'), z=body.querySelector('#kSync');\n  if(z){ z.innerHTML=kontoZeileHTML(); kontoZeileBinden(z); }\n  const issue=body.querySelector('[data-issue=\"BQ-3002\"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();bindSyncRejectionAck(body.querySelector('[data-issue=\"BQ-3002\"]'));restoreReading(body,window,reading);}\n  const labels=body.querySelectorAll('[data-eval-sync]');\n  if(!labels.length) return;\n  const synced=anmSchuleAbgeglicheneRevisionen(localStorage, schoolKid()), de=PL()==='de';\n"
+      },
+      {
+        "before": "",
+        "after": "/* No-container fallback: heading inheritance must not stretch the existing square Info target. */\n@supports not (container-type: inline-size){.bq .info-btn{line-height:1}}\n"
       }
     ]
   },

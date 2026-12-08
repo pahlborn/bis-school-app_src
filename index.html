@@ -602,6 +602,8 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .bq .psrub .pst{display:inline;padding:0;border:0;border-radius:0;background:transparent;font:inherit;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:520px){.bq .ppreview .bq-locked-row{display:grid;grid-template-columns:34px minmax(0,1fr)}.bq .ppreview .bq-locked-row > .bq-button{grid-column:1 / -1;justify-self:start}}
 @media(max-width:520px){.bq .pstatus-row > .pqchips{align-items:flex-start}#pProfileForm .pf-names{flex-direction:column}.bq .bq-preview-mapping-row{grid-template-columns:minmax(0,1fr)}}
+/* No-container fallback: heading inheritance must not stretch the existing square Info target. */
+@supports not (container-type: inline-size){.bq .info-btn{line-height:1}}
 @media print{body.bq{background:white;color:black}}
 </style>
 <link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>

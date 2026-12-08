@@ -3,8 +3,52 @@
   "primary_commit": "e7e6b16fa75702c983b3b2d52375b0c13c70573b",
   "scope": "Exact upstream-approved primary guide changes, reversed before the original entire canonical CSS provenance guard; protected sources unchanged.",
   "originalSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
-  "approvedSHA256": "3a515ca5546fa8a4549569721c53f3e4415eaa0a35c403edcaaf127114f11d2b",
+  "approvedSHA256": "9882f1149c48db7b2cf3104b5b99742f74811c9297f0c0200a9565f6126503d3",
   "deltas": [
+    {
+      "approved": "  --bq-soft: #f7f9fd; --bq-line: #d5dfee; --bq-button-line: #c9d5e8;\n  /* Rand von Eingabefeldern und Kästchen: mindestens 3:1 zur Fläche (WCAG 1.4.11; Peter, 08.12.2026). */\n  --bq-field-line: #7d8aa0;\n",
+      "original": "  --bq-soft: #f7f9fd; --bq-line: #d5dfee; --bq-button-line: #c9d5e8;\n"
+    },
+    {
+      "approved": "  --bq-line: #52627a; --bq-button-line: #52627a; --bq-soft: #27344e; --bq-field-line: #7a889e;\n",
+      "original": "  --bq-line: #52627a; --bq-button-line: #52627a; --bq-soft: #27344e;\n"
+    },
+    {
+      "approved": ".bq-input,.bq-select { max-width: 100%; padding: 6px 10px; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-field-line); border-radius: var(--bq-radius); }\n",
+      "original": ".bq-input,.bq-select { max-width: 100%; padding: 6px 10px; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-button-line); border-radius: var(--bq-radius); }\n"
+    },
+    {
+      "approved": ".bq-check__box { width: 22px; height: 22px; border: 2px solid var(--bq-field-line); border-radius: 5px; background: var(--bq-surface); display: grid; place-items: center; font-weight: 800; }\n",
+      "original": ".bq-check__box { width: 22px; height: 22px; border: 2px solid var(--bq-button-line); border-radius: 5px; background: var(--bq-surface); display: grid; place-items: center; font-weight: 800; }\n"
+    },
+    {
+      "approved": ".bq-pane-title { display: grid; gap: 4px; }\n/* Schmal ist der Normalfall: Browser ohne Container-Regeln (z. B. Safari vor iOS 16)\n   bekommen jeweils den folgenden @supports-Block, also immer die schmale Darstellung. */\n",
+      "original": ".bq-pane-title { display: grid; gap: 4px; }\n"
+    },
+    {
+      "approved": "@container (max-width: 460px) {\n  .bq { padding: 10px; }\n  .bq-row { align-items: flex-start; }\n  .bq-list-row { align-items: flex-start; }\n  .bq-card { padding: min(var(--bq-pad), 14px); }\n  .bq-parent-header .bq-navigation { align-items: stretch; }\n}\n@supports not (container-type: inline-size) {\n",
+      "original": "@container (max-width: 460px) {\n"
+    },
+    {
+      "approved": "}\n@supports not (container-type: inline-size) {\n  .bq-form-grid { grid-template-columns: 1fr; }\n  .bq-eval-mapping-row > div:first-child { flex-basis: 100%; }\n}\n",
+      "original": "}\n"
+    },
+    {
+      "approved": "}\n@supports not (container-type: inline-size) {\n  .bq-labeled-detail { grid-template-columns: minmax(0,1fr); gap: 6px; }\n  .bq-learning-track { grid-template-columns: repeat(2,minmax(0,1fr)); }\n  .bq-advice-grid { grid-template-columns: minmax(0,1fr); }\n  .bq-step-row { grid-template-columns: 22px minmax(0,1fr); gap: 5px 8px; }\n  .bq-step-row > a { grid-column: 2; justify-self: start; }\n  .bq-locked-row { flex-wrap: wrap; }\n}\n",
+      "original": "}\n"
+    },
+    {
+      "approved": "@container (max-width: 460px) {\n .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }\n .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }\n}\n@supports not (container-type: inline-size) {\n",
+      "original": "@container (max-width: 460px) {\n"
+    },
+    {
+      "approved": "}\n@supports not (container-type: inline-size) {\n  .bq-practice-tile { gap:8px; padding:12px 10px; }\n  .bq-practice-icon { width:36px; height:36px; border-radius:10px; font-size:1.35em; }\n  .bq-practice-play { font-size:1.1em; }\n  .bq-practice-copy strong { font-size:1.125em; }\n}\n",
+      "original": "}\n"
+    },
+    {
+      "approved": ":root[data-palette=\"honig\"]:not([data-theme=\"dark\"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; --bq-field-line: #9c8650; }\n:root[data-palette=\"creme\"]:not([data-theme=\"dark\"]) { --bq-bg: #fff9ef; --bq-child-bg: #fff9ef; --bq-surface: #ffffff; --bq-soft: #fff4e3; --bq-line: #ede1cc; --bq-button-line: #e2d3b8; --bq-field-line: #9a8662; }\n:root[data-palette=\"sand\"]:not([data-theme=\"dark\"]) { --bq-bg: #f4eee3; --bq-child-bg: #f4eee3; --bq-surface: #fffcf6; --bq-soft: #faf5ec; --bq-line: #e3d8c6; --bq-button-line: #d9ccb6; --bq-field-line: #8f7d62; }\n:root[data-palette=\"pfirsich\"]:not([data-theme=\"dark\"]) { --bq-bg: #fbede3; --bq-child-bg: #fbede3; --bq-surface: #fff9f4; --bq-soft: #fef3ea; --bq-line: #eed7c7; --bq-button-line: #e4c8b4; --bq-field-line: #9a7b64; }\n",
+      "original": ":root[data-palette=\"honig\"]:not([data-theme=\"dark\"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; }\n:root[data-palette=\"creme\"]:not([data-theme=\"dark\"]) { --bq-bg: #fff9ef; --bq-child-bg: #fff9ef; --bq-surface: #ffffff; --bq-soft: #fff4e3; --bq-line: #ede1cc; --bq-button-line: #e2d3b8; }\n:root[data-palette=\"sand\"]:not([data-theme=\"dark\"]) { --bq-bg: #f4eee3; --bq-child-bg: #f4eee3; --bq-surface: #fffcf6; --bq-soft: #faf5ec; --bq-line: #e3d8c6; --bq-button-line: #d9ccb6; }\n:root[data-palette=\"pfirsich\"]:not([data-theme=\"dark\"]) { --bq-bg: #fbede3; --bq-child-bg: #fbede3; --bq-surface: #fff9f4; --bq-soft: #fef3ea; --bq-line: #eed7c7; --bq-button-line: #e4c8b4; }\n"
+    },
     {
       "original": ".bq-button--icon { width: max(44px,var(--bq-button-height)); padding: 5px; flex: none; font-size: 1.1em; }\n.bq-button--secondary { font-weight: 700; }\n.bq-button--small { font-size: .875em; }\n:root[data-button=\"shadow\"] .bq-button:not(.bq-button--text) { box-shadow: var(--bq-shadow-strong); }\n.bq-button:active,.bq-button[data-state=\"active\"] { transform: translateY(2px); box-shadow: none; }\n.bq-button:disabled,.bq-button[aria-disabled=\"true\"],.bq-input:disabled,.bq-select:disabled,.bq-control:disabled {\n",
       "approved": ".bq-button--icon { width: max(44px,var(--bq-button-height)); padding: 5px; flex: none; font-size: 1.1em; }\n.bq-button--secondary { font-weight: 700; }\n.bq-button--small { font-size: .875em; }\n/* ⓘ wie in der App (.info-btn): Symbol- und Textknopf, ragt nicht über die Zeilenhöhe hinaus; Tippfläche bleibt 44 px. */\n.bq-button--info { margin: -10px -6px -10px 2px; vertical-align: middle; text-transform: none; }\n:root[data-button=\"shadow\"] .bq-button:not(.bq-button--text) { box-shadow: var(--bq-shadow-strong); }\n.bq-button:active,.bq-button[data-state=\"active\"] { transform: translateY(2px); box-shadow: none; }\n.bq-button:disabled,.bq-button[aria-disabled=\"true\"],.bq-input:disabled,.bq-select:disabled,.bq-control:disabled {\n"
@@ -21,5 +65,6 @@
       "original": ".bq-family-form .bq-input[aria-invalid=\"true\"] { border-color: var(--bq-danger); }\n.bq-family-form [data-family-taken][aria-pressed=\"true\"] { color: var(--bq-danger); background: var(--bq-danger-bg); border-color: var(--bq-danger); }\n:root[data-button] .bq-parent-child { box-shadow: none; }\n",
       "approved": ".bq-family-form .bq-input[aria-invalid=\"true\"] { border-color: var(--bq-danger); }\n.bq-family-form [data-family-taken][aria-pressed=\"true\"] { color: var(--bq-danger); background: var(--bq-danger-bg); border-color: var(--bq-danger); }\n:root[data-button] .bq-parent-child { box-shadow: none; }\n\n/* Lieferung 4 · Themenkachel: gleicher Baustein als echter Link. */\na.bq-guide-tile { color: var(--bq-ink); text-decoration: none; min-width: 44px; min-height: 44px; }\na.bq-guide-tile:focus-visible { outline: 3px solid var(--bq-focus); outline-offset: 2px; }\n[data-viewer-role=\"teacher\"] [data-parent-edit-only] { display: none !important; }\n.bq-data-table { width: 100%; border-collapse: collapse; text-align: start; table-layout: fixed; }\n.bq-data-table th,.bq-data-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }\n/* L4 · shared child-quest details, concept and handbook link recipe */\n.bq-quest-disclosure > summary > .bq-card-head { flex: 1 1 0; min-width: 0; }\n.bq-journey-stages { list-style: none; margin: 0; padding: 0; }\n.bq-concept-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: start; }\n.bq-concept-table th, .bq-concept-table td { padding: 8px; border-bottom: 1px solid var(--bq-line); overflow-wrap: anywhere; text-align: start; }\n.bq-sheet-number-line { display: block; width: 100%; max-width: 400px; height: auto; fill: none; stroke: var(--bq-muted); }\n.bq-parent-bar + .bq-parent-menu { border-top: 0; padding-top: 0; padding-bottom: 10px; border-bottom: 2px solid var(--bq-line); }\n/* Zeilen mit Symbol: Umbruch eingerückt unter dem Text, nicht unter dem Symbol (Peter, 07.12.2026). */\n.bq-icon-line { display: grid; grid-template-columns: 1.5em minmax(0,1fr); column-gap: .6em; align-items: baseline; }\n\n/* Farbschema für Hintergrund und Kacheln, Eltern- und Kindersicht (Peter, 07.12.2026: Honig gewählt,\n * Creme, Sand und Pfirsich bleiben als Alternativen). Nur im hellen Modus; „Kühl“ ist der bisherige Stand. */\n:root[data-palette=\"honig\"]:not([data-theme=\"dark\"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; }\n:root[data-palette=\"creme\"]:not([data-theme=\"dark\"]) { --bq-bg: #fff9ef; --bq-child-bg: #fff9ef; --bq-surface: #ffffff; --bq-soft: #fff4e3; --bq-line: #ede1cc; --bq-button-line: #e2d3b8; }\n:root[data-palette=\"sand\"]:not([data-theme=\"dark\"]) { --bq-bg: #f4eee3; --bq-child-bg: #f4eee3; --bq-surface: #fffcf6; --bq-soft: #faf5ec; --bq-line: #e3d8c6; --bq-button-line: #d9ccb6; }\n:root[data-palette=\"pfirsich\"]:not([data-theme=\"dark\"]) { --bq-bg: #fbede3; --bq-child-bg: #fbede3; --bq-surface: #fff9f4; --bq-soft: #fef3ea; --bq-line: #eed7c7; --bq-button-line: #e4c8b4; }\n"
     }
-  ]
+  ],
+  "approvedSource": "main ead8dbcf2849c57ea7a76dcd07e45524e1569653 (PR397/398), then exact e7e6b16 inverse"
 }

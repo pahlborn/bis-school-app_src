@@ -22,6 +22,10 @@ export const RELEASE_NOTES = {
   ],
   "bugfixes": [
     {
+      "en": "Input fields and checkboxes use the approved shared field borders in both themes. Browsers without container queries receive the narrow shared layouts; Info buttons retain their existing square touch target.",
+      "de": "Eingabefelder und Kästchen nutzen die freigegebenen gemeinsamen Feldrahmen in beiden Modi. Browser ohne Container Queries erhalten die schmalen gemeinsamen Ansichten; Info-Knöpfe behalten ihre vorhandene quadratische Tippfläche."
+    },
+    {
       "en": "Done under saved sync rejection details hides the message on this device until another rejection arrives. The diagnostic history stays available. The actual reason for the reported device rejection still needs its recorded time and reason.",
       "de": "Erledigt unter den Details gespeicherter Abgleichzurückweisungen blendet die Meldung auf diesem Gerät aus, bis eine weitere Zurückweisung eintrifft. Der Diagnoseverlauf bleibt erreichbar. Für den tatsächlichen Grund der gemeldeten Geräte-Zurückweisung fehlen noch gespeicherter Zeitpunkt und Grund."
     }
