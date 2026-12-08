@@ -334,3 +334,10 @@ Entscheidungen im Styleguide (Zweig `claude/styleguide-meldungen-20261207`), die
 - **Hinweis „[Name] meldet: We did this at school!“:** „Ansehen ›“ als kleiner Knopf wie „Jetzt sichern“, nicht als Textlink.
 - **Farbschema Honig (hell):** Hintergrund #FAF1D9 für Eltern- und Kindersicht, Kacheln #FFFCF1, Linien #E8DBB3 (Styleguide: Bedienfeld „Farbschema“; Creme, Sand und Pfirsich bleiben dort als Alternativen). Dunkler Modus unverändert.
 - **Fächer als zwei Kacheln nebeneinander** (Übersicht „Wo steht [Name]?“) beibehalten, nicht wieder einzeilig machen.
+
+## Hinweisfarben im Elternbereich · Peter 08.12.2026
+
+Styleguide-Entscheidung, die die App 0.166.0-beta noch nicht hat. Umsetzung nur mit Auftrag:
+
+- **Info im Farbschema Honig (hell) warm:** Schrift #4A3F2A, Fläche #EFE5CF (Variante B). Gilt für alle Info-Flächen, also Hinweise wie „Neu hier?“, neutrale Kennzeichen und Infokästen. Dunkel bleibt unverändert.
+- **„[Name] meldet: We did this at school!“** als Erfolgshinweis in Grün wie im Styleguide (Seite 1); die App zeigt ihn bisher im Infoton.
