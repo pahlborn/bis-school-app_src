@@ -109,3 +109,12 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
   3. Das Beispiel hat einen bekannten Teil, die Aufgabe zwei. Der Schritt, den das Kind braucht (185 + 200 zuerst zusammenrechnen), kommt im Beispiel nicht vor.
   4. Der Tipp davor („Keep the whole (515) separate from the known parts (185 + 200). Mark them on a number line. …“) ist abstrakt.
 - **Stand:** offen. Andere Aufgabenfamilien noch nicht geprüft.
+
+## F-010 · Glow-Frage zeigt nur die ersten drei Themen der Runde
+
+- **Fund (Peter, 07.12.2026, Testsystem, Practise Today):** „What was your Glow today?“ bietet drei Themen an. Practise Today kann mehr Themen enthalten. Peter war einmal nicht klar, ob alle drei angebotenen Themen in der Runde vorkamen.
+- **Code (main `4375d53`, `index.html`, `renderAfterRound`):** Die Knöpfe kommen aus den Fragen der Runde (`state.round`), doppelte Themen entfernt, dann `.slice(0,3)`. Alle angebotenen Themen waren also in der Runde.
+- **Fehler:**
+  1. Es erscheinen nur die ersten drei Themen in der Reihenfolge der Runde. Bei vier oder mehr Themen fehlen die übrigen, das Kind kann sein eigentliches Glow dann nicht wählen.
+  2. Die Knöpfe zeigen den Quest-Namen (`WORLDS[…].name`), die Fragen oben den Fragenamen (`q.label`). Bei zwei Quests weichen sie ab: „Music & Pantastic“ in der Frage, „Music & Stage Show“ als Knopf; „Anleitung-Werkstatt“ und „Anleitung schreiben“. Das Kind erkennt das Thema dann womöglich nicht wieder.
+- **Stand:** offen.
