@@ -341,3 +341,13 @@ Styleguide-Entscheidung, die die App 0.166.0-beta noch nicht hat. Umsetzung nur 
 
 - **Info im Farbschema Honig (hell) warm:** Schrift #4A3F2A, Fläche #EFE5CF (Variante B). Gilt für alle Info-Flächen, also Hinweise wie „Neu hier?“, neutrale Kennzeichen und Infokästen. Dunkel bleibt unverändert.
 - **„[Name] meldet: We did this at school!“** als Erfolgshinweis in Grün wie im Styleguide (Seite 1); die App zeigt ihn bisher im Infoton.
+
+## V2 · Weg zur App Store-App · Peter 08.12.2026
+
+Erst nach den laufenden UI-Umbauten (Entwurf #396). V2 soll die App Store-App werden. Grundlage: iOS-Hülle `ios/BigQuestMVP` (SwiftUI mit WKWebView).
+
+- **Meldungsregel nach Apple (Human Interface Guidelines):** Jede Meldung heilt sich selbst oder nennt einen Schritt, den Eltern selbst gehen können. Keine Fehlercodes und keine technischen Angaben für Eltern; Diagnose und Protokoll nur für den Admin. Nie „neu installieren“ empfehlen, nie „Bitten Sie den Admin“; letzter Ausweg „Problem melden“ mit vorbereitetem Bericht. Danach alle Meldungen auf Styleguide-Seite 19 prüfen.
+- **Daten überleben Löschen und Neuinstallation:** Abgleich über CloudKit statt GitHub, als dritte Umsetzung der Speicher-Schnittstelle (`src/module/speicher.mjs`), mit Brücke zwischen Hülle und Web-App. Verschlüsselte Pakete bleiben.
+- **Familie mit mehreren Apple-IDs:** Familienbereich im privaten CloudKit-Speicher eines Elternteils, geteilt mit Kind und zweitem Elternteil (CKShare). Vorher Probelauf in der Hülle: Wessen iCloud-Speicher wird belastet?
+- **Speichergrenze:** localStorage ist auf etwa 5 MB je Website begrenzt. Belegung je Kind und Wachstum je Übungstag messen, in der Admin-Diagnose zeigen, ab 70 % warnen. Ereignisverlauf nach IndexedDB umziehen (auch in WKWebView verfügbar), alte Ereignisse über den Schnappschuss zusammenfassen.
+- **Übergang bis V2 (Web-App):** Abgleich über GitHub bleibt; dauerhaften Speicher anfordern (`navigator.storage.persist()`); Anleitung „Zum Home-Bildschirm“, damit Safaris 7-Tage-Löschung nicht greift; Sicherungserinnerung bleibt.
