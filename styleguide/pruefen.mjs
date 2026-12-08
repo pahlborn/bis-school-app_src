@@ -13,6 +13,12 @@ if(photos)await mkdir(out,{recursive:true});
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg'};
 const server=createServer(async(req,res)=>{
   try{
+ {const css=await readFile(resolve(repo,'styleguide/bausteine.css'),'utf8');
+  const narrow=[...css.matchAll(/@container \(max-width: ?\d+px\) \{([\s\S]*?\n)\}\n@supports not \(container-type: inline-size\) \{([\s\S]*?\n)\}/g)];
+  const all=(css.match(/@container \(max-width/g)||[]).length;
+  check(all>0&&narrow.length===all,'Jeder schmale @container-Block hat direkt danach denselben @supports-Ersatz ('+narrow.length+'/'+all+')');
+  narrow.forEach((m,i)=>check(m[1]===m[2],'Ersatzblock '+(i+1)+' gleicht dem @container-Block'));
+  results.push('Schmal als Normalfall ohne Container-Regeln: '+all+' Blöcke');}
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
     if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|stand\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js|lieferung6-meldungen\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}

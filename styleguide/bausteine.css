@@ -6,6 +6,8 @@
 :root {
   --bq-ink: #1b2333; --bq-muted: #4a5568; --bq-bg: #eef2fb; --bq-surface: #ffffff;
   --bq-soft: #f7f9fd; --bq-line: #d5dfee; --bq-button-line: #c9d5e8;
+  /* Rand von Eingabefeldern und Kästchen: mindestens 3:1 zur Fläche (WCAG 1.4.11; Peter, 08.12.2026). */
+  --bq-field-line: #7d8aa0;
   --bq-accent: #3b5bdb; --bq-on-accent: #ffffff; --bq-link: #3b5bdb;
   --bq-success: #17663a; --bq-success-bg: #eef7ef;
   --bq-warning: #7a4a00; --bq-warning-bg: #fff4e5;
@@ -40,7 +42,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bq-bg: #0f1626; --bq-surface: #1a2338; --bq-ink: #eef3fa; --bq-muted: #aebbd0;
-  --bq-line: #52627a; --bq-button-line: #52627a; --bq-soft: #27344e;
+  --bq-line: #52627a; --bq-button-line: #52627a; --bq-soft: #27344e; --bq-field-line: #7a889e;
   --bq-accent: #9db0ff; --bq-on-accent: #0f1626; --bq-link: #b0c0ff; --bq-focus: #b0c0ff;
   --bq-success: #b3f5cb; --bq-success-bg: #173929; --bq-warning: #ffe0a5; --bq-warning-bg: #463219;
   --bq-danger: #ffc8cc; --bq-danger-bg: #4b252b; --bq-info: #d5e0ff; --bq-info-bg: #2a395a;
@@ -108,7 +110,7 @@
 .bq-parent-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .bq-parent-title h2 { font-size: 20px; }
 .bq-field { display: grid; gap: 5px; min-width: 0; }
-.bq-input,.bq-select { max-width: 100%; padding: 6px 10px; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-button-line); border-radius: var(--bq-radius); }
+.bq-input,.bq-select { max-width: 100%; padding: 6px 10px; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-field-line); border-radius: var(--bq-radius); }
 .bq-select { font-size: .875em; font-weight: 700; }
 .bq-input { width: 100%; }
 .bq-language .bq-button[aria-pressed="true"],.bq-segments .bq-button[aria-pressed="true"] { outline: 2px solid var(--bq-focus); outline-offset: -2px; }
@@ -127,7 +129,7 @@
 .bq-switch--quest .bq-switch__track::before { width: 12px; height: 12px; }
 .bq-switch__label { min-width: 2.2em; font-size: .8125em; font-weight: 800; text-align: end; }
 .bq-switch:disabled,.bq-check:disabled { color: var(--bq-disabled-ink); cursor: not-allowed; background: var(--bq-disabled-bg); border-radius: var(--bq-radius); }
-.bq-check__box { width: 22px; height: 22px; border: 2px solid var(--bq-button-line); border-radius: 5px; background: var(--bq-surface); display: grid; place-items: center; font-weight: 800; }
+.bq-check__box { width: 22px; height: 22px; border: 2px solid var(--bq-field-line); border-radius: 5px; background: var(--bq-surface); display: grid; place-items: center; font-weight: 800; }
 .bq-check[aria-checked="true"] .bq-check__box,.bq-check[aria-checked="mixed"] .bq-check__box { background: var(--bq-accent); color: var(--bq-on-accent); border-color: var(--bq-accent); }
 .bq-check[aria-checked="true"] .bq-check__box::before { content: "✓"; }
 .bq-check[aria-checked="mixed"] .bq-check__box::before { content: "−"; }
@@ -184,7 +186,16 @@
 /* Glance lines are ordinary paragraphs; punctuation follows inline links directly. */
 .bq-back { justify-self: start; }
 .bq-pane-title { display: grid; gap: 4px; }
+/* Schmal ist der Normalfall: Browser ohne Container-Regeln (z. B. Safari vor iOS 16)
+   bekommen jeweils den folgenden @supports-Block, also immer die schmale Darstellung. */
 @container (max-width: 460px) {
+  .bq { padding: 10px; }
+  .bq-row { align-items: flex-start; }
+  .bq-list-row { align-items: flex-start; }
+  .bq-card { padding: min(var(--bq-pad), 14px); }
+  .bq-parent-header .bq-navigation { align-items: stretch; }
+}
+@supports not (container-type: inline-size) {
   .bq { padding: 10px; }
   .bq-row { align-items: flex-start; }
   .bq-list-row { align-items: flex-start; }
@@ -474,6 +485,10 @@
   .bq-form-grid { grid-template-columns: 1fr; }
   .bq-eval-mapping-row > div:first-child { flex-basis: 100%; }
 }
+@supports not (container-type: inline-size) {
+  .bq-form-grid { grid-template-columns: 1fr; }
+  .bq-eval-mapping-row > div:first-child { flex-basis: 100%; }
+}
 
 /* Shared detail, learning-path and help components · Lieferung 2. */
 .bq-card-head { align-items: start; }
@@ -564,6 +579,14 @@
   .bq-step-row > a { grid-column: 2; justify-self: start; }
   .bq-locked-row { flex-wrap: wrap; }
 }
+@supports not (container-type: inline-size) {
+  .bq-labeled-detail { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .bq-learning-track { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bq-advice-grid { grid-template-columns: minmax(0,1fr); }
+  .bq-step-row { grid-template-columns: 22px minmax(0,1fr); gap: 5px 8px; }
+  .bq-step-row > a { grid-column: 2; justify-self: start; }
+  .bq-locked-row { flex-wrap: wrap; }
+}
 
 /* Text links outside horizontal action rows start where their reference
    content begins; adjacent inset panels align along the same row. */
@@ -611,6 +634,10 @@
 .bq-school-confirmation { max-width: 514px; min-width: 0; }
 .bq .bq-school-confirmation > h2 { font: 800 1.125em/1.3 var(--bq-body); }
 @container (max-width: 460px) {
+ .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }
+ .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }
+}
+@supports not (container-type: inline-size) {
  .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }
  .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }
 }
@@ -693,6 +720,12 @@
   .bq-practice-play { font-size:1.1em; }
   .bq-practice-copy strong { font-size:1.125em; }
 }
+@supports not (container-type: inline-size) {
+  .bq-practice-tile { gap:8px; padding:12px 10px; }
+  .bq-practice-icon { width:36px; height:36px; border-radius:10px; font-size:1.35em; }
+  .bq-practice-play { font-size:1.1em; }
+  .bq-practice-copy strong { font-size:1.125em; }
+}
 
 
 /* Lieferung 3 — entschieden 03.12.: compact parent navigation, popovers,
@@ -744,7 +777,7 @@ a.bq-guide-tile:focus-visible { outline: 3px solid var(--bq-focus); outline-offs
 
 /* Farbschema für Hintergrund und Kacheln, Eltern- und Kindersicht (Peter, 07.12.2026: Honig gewählt,
  * Creme, Sand und Pfirsich bleiben als Alternativen). Nur im hellen Modus; „Kühl“ ist der bisherige Stand. */
-:root[data-palette="honig"]:not([data-theme="dark"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; }
-:root[data-palette="creme"]:not([data-theme="dark"]) { --bq-bg: #fff9ef; --bq-child-bg: #fff9ef; --bq-surface: #ffffff; --bq-soft: #fff4e3; --bq-line: #ede1cc; --bq-button-line: #e2d3b8; }
-:root[data-palette="sand"]:not([data-theme="dark"]) { --bq-bg: #f4eee3; --bq-child-bg: #f4eee3; --bq-surface: #fffcf6; --bq-soft: #faf5ec; --bq-line: #e3d8c6; --bq-button-line: #d9ccb6; }
-:root[data-palette="pfirsich"]:not([data-theme="dark"]) { --bq-bg: #fbede3; --bq-child-bg: #fbede3; --bq-surface: #fff9f4; --bq-soft: #fef3ea; --bq-line: #eed7c7; --bq-button-line: #e4c8b4; }
+:root[data-palette="honig"]:not([data-theme="dark"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; --bq-field-line: #9c8650; }
+:root[data-palette="creme"]:not([data-theme="dark"]) { --bq-bg: #fff9ef; --bq-child-bg: #fff9ef; --bq-surface: #ffffff; --bq-soft: #fff4e3; --bq-line: #ede1cc; --bq-button-line: #e2d3b8; --bq-field-line: #9a8662; }
+:root[data-palette="sand"]:not([data-theme="dark"]) { --bq-bg: #f4eee3; --bq-child-bg: #f4eee3; --bq-surface: #fffcf6; --bq-soft: #faf5ec; --bq-line: #e3d8c6; --bq-button-line: #d9ccb6; --bq-field-line: #8f7d62; }
+:root[data-palette="pfirsich"]:not([data-theme="dark"]) { --bq-bg: #fbede3; --bq-child-bg: #fbede3; --bq-surface: #fff9f4; --bq-soft: #fef3ea; --bq-line: #eed7c7; --bq-button-line: #e4c8b4; --bq-field-line: #9a7b64; }
