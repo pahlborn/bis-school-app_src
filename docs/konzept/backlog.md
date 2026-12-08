@@ -341,6 +341,8 @@ Styleguide-Entscheidung, die die App 0.166.0-beta noch nicht hat. Umsetzung nur 
 
 - **Info im Farbschema Honig (hell) warm:** Schrift #4A3F2A, Fläche #EFE5CF (Variante B). Gilt für alle Info-Flächen, also Hinweise wie „Neu hier?“, neutrale Kennzeichen und Infokästen. Dunkel bleibt unverändert.
 - **„[Name] meldet: We did this at school!“** als Erfolgshinweis in Grün wie im Styleguide (Seite 1); die App zeigt ihn bisher im Infoton.
+- **Feldrand in Honig dunkler (Peter 08.12.):** #927D4B statt #9C8650. Grund: Felder im Info-Kasten (z. B. „Text holen“ in der Evaluation) hatten gegen die warme Info-Fläche nur 2,82:1; jetzt 3,19:1, auf der Karte 3,89:1. Gilt auch für das Kästchen zum Ankreuzen.
+- **Klarstellung Info-Schrift:** Die Info-Schrift #4A3F2A gilt für Hinweise und neutrale Kennzeichen. Erklär- und Formularkästen auf Info-Fläche (`.bq-explain-box`, `.bq-inset--panel`) behalten die dunkle Schrift (`--bq-ink`), weil sie Inhalt tragen, keine Hinweise.
 
 ## V2 · Weg zur App Store-App · Peter 08.12.2026
 
