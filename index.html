@@ -5186,7 +5186,7 @@ function parentTopicRequestNotice(){
   const de=PL()==='de',requests=Object.keys(store.get('topicRequests',{})).filter(k=>WORLDS[k]&&isLocked(k)&&!isArchived(WORLDS[k]));if(!requests.length)return '';
   const k=requests[0],subject=SUBJECTS.find(s=>s.items.includes(k)),name=esc(playerName()||viewedKid()||(de?'Ihr Kind':'Your child'));
   const text=requests.length===1?(de?`${name} meldet: „We did this at school!“ · ${esc(WORLDS[k].name)}`:`${name} says: “We did this at school!” · ${esc(WORLDS[k].name)}`):(de?`${name} hat ${requests.length} Themen gemeldet, die schon in der Schule dran waren.`:`${name} reported ${requests.length} topics already covered at school.`);
-  return `<p class="phow" data-child-request-notice>📣 ${text} <a class="bq-button bq-button--secondary bq-button--small" href="#eltern/fach/${subject.key}" data-request-view>${de?'Ansehen ›':'View ›'}</a></p>`;
+  return `<p class="phow bq-notice--success" data-child-request-notice>📣 ${text} <a class="bq-button bq-button--secondary bq-button--small" href="#eltern/fach/${subject.key}" data-request-view>${de?'Ansehen ›':'View ›'}</a></p>`;
 }
 function appendChildComingUp(body,s){
   const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));if(!locked.length)return;

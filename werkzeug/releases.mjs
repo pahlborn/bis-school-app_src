@@ -12,6 +12,10 @@ export const RELEASE_NOTES = {
   "epics": [],
   "stories": [
     {
+      "en": "Honig light mode uses warm Info notices and neutral Info badges. A child’s school-topic report appears as a green success notice in both themes; View keeps its existing action.",
+      "de": "Honig im hellen Modus nutzt warme Info-Hinweise und neutrale Info-Kennzeichen. Die Schulmeldung eines Kindes erscheint in beiden Modi als grüner Erfolgshinweis; Ansehen behält seine bisherige Aktion."
+    },
+    {
       "en": "The grown-ups header keeps Menu, one other-language SVG flag, Help, and Log out visible. Child selection, sync status, and the authorized chapters keep their existing actions.",
       "de": "Die Kopfzeile im Elternbereich zeigt Menü, eine SVG-Flagge für die andere Sprache, Hilfe und Abmelden. Kindauswahl, Abgleichzeile und berechtigte Kapitel behalten ihre bisherigen Aktionen."
     },

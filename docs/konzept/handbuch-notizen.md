@@ -7,6 +7,8 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
 ## Lieferung 6 · 0.166.0-beta (07.12.2026)
 
+- Zweiter Nachtrag 08.12.: Info-Hinweise und neutrale Info-Kennzeichen nutzen Honig hell mit warmer Schrift und Fläche. Die Schulmeldung des Kindes ist in beiden Modi ein grüner Erfolgshinweis; Wortlaut, kleiner Knopf „Ansehen ›“ und sein Weg ins Fach bleiben gleich. Warnungen (etwa der Sicherungstipp), Fehler und der Status „Noch nicht einschätzbar“ behalten ihre jeweilige gemeinsame Semantik. Die Abgrenzung der kanonischen Explain-it- und Formular-/Einwilligungskästen wird im [Nachweis](../pruefung/lieferung6-01660/hinweisfarben-20261208/README.md) ausdrücklich ausgewiesen.
+
 - Oben im Elternbereich: Menü, eine grafische Flagge für die andere Sprache, Hilfe und sichtbar Abmelden; ohne Konten Sperren. Darunter stehen Elternbereich, Kind und die bisherige Auswahl einschließlich Testkindern. Das Menü enthält nur die berechtigten Kapitel; Administration bleibt Admins vorbehalten. Die Abgleichzeile bleibt auf allen Elternseiten. Testdaten- und Lehrkraft-Hinweise behalten ihren bisherigen Platz.
 - Evaluations & Aufgabensteuerung nennt „Gilt nur für [Name].“ Einstellungen, Profil und Schule sowie Sicherung & Daten nennen „Einstellungen für [Name]“. Die Meldung zu einem auf diesem Gerät fehlenden Lernstand enthält den Namen und einen Textlink zu Meldungen und Lösungen; dafür gibt es keine zusätzliche Karte. „Meine Kinder“ bei getrennten Geräten bleibt eine eigene Karte.
 - „Ansehen ›“ bei der Schulmeldung eines Kindes ist ein kleiner Knopf. Symbolzeilen unter Auf einen Blick setzen umgebrochene Zeilen unter dem Text fort. Die Fächer bleiben auch auf dem Handy zwei Kacheln nebeneinander.
