@@ -60,7 +60,7 @@ try{
   assert.deepEqual(before.fieldRects.map(({borderColor,...x})=>x),after.fieldRects.map(({borderColor,...x})=>x),'modern geometry and computed field paint, except authorized border color');
   const a=pngPixels(buffers.get(before.file)),b=pngPixels(buffers.get(after.file));assert.equal(a.width,b.width);assert.equal(a.height,b.height);
   let changed=0,outside=0,minX=a.width,minY=a.height,maxX=-1,maxY=-1;
-  for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++){if(a.rgb(x,y).some((v,i)=>v!==b.rgb(x,y)[i])){changed++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);if(!after.fieldRects.some(r=>x>=Math.floor(r.x)&&x<Math.ceil(r.x+r.width)&&y>=Math.floor(r.y)&&y<Math.ceil(r.y+r.height)))outside++;}}
+  for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++){const aa=a.rgb(x,y),bb=b.rgb(x,y);if(aa.some((v,i)=>v!==bb[i])){changed++;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y);if(!after.fieldRects.some(r=>x>=Math.floor(r.x)&&x<Math.ceil(r.x+r.width)&&y>=Math.floor(r.y)&&y<Math.ceil(r.y+r.height)))outside++;}}
   report.modernComparisons.push({scene:before.scene,width:before.width,theme:before.theme,before:before.file,after:after.file,changedPixels:changed,changedOutsideFieldRects:outside,bounds:changed?{minX,minY,maxX,maxY}:null,fieldStylesEqualExceptBorderColor:true});
  }
  await writeFile(out+'/metadata.json',JSON.stringify(report,null,2)+'\n');
