@@ -1,0 +1,33 @@
+{
+  "originalHistory": "All prior delivery6 evidence remains immutable.",
+  "events": [
+    {
+      "stage": "focused-01",
+      "actual": "17/19 passed",
+      "failure": "Reload still had a sync in flight before insertion of the next actual input. The fixture now awaits the actual prior sync; no timer/timeout change."
+    },
+    {
+      "stage": "focused-01",
+      "failure": "Exact import inventory did not yet include the observation-state dependency. The inventory now names exactly this added dependency; no broader allowance."
+    },
+    {
+      "stage": "focused-02",
+      "actual": "28/29 passed",
+      "failure": "Prior UI retention correctly rejected the changed authorized BQ-3002 static help copy. Exact old/new complete schemas plus a hidden-paragraph counterfault now cover this one approved text change;9/9 follow-up passed."
+    },
+    {
+      "stage": "selected old lifecycle",
+      "actual": "1/2 passed",
+      "failure": "A larger existing flow had already observed a later clean report. Its fixture now records the actual positive DOM when that report is observed, then checks the final header against the later actual report. Selected follow-up1/1 passed."
+    },
+    {
+      "stage": "completion counterexample",
+      "actual": "0/1 expected prefault failure",
+      "failure": "A specific incomplete current observation was wrongly marked complete. Only completeness metadata was tightened, preserving security and learning data. The real countercase now passes; whole affected bridge/E1 groups18/18."
+    }
+  ],
+  "captureAttempts": 1,
+  "captureOriginals": 8,
+  "captureCommit": "d3430d3eaacd93644c494640825291c5724f82ad",
+  "captureMetadataUnchanged": true
+}

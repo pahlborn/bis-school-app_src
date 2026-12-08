@@ -1,0 +1,51 @@
+{
+  "captureCommit": "d3430d3eaacd93644c494640825291c5724f82ad",
+  "laterTechnicalFreeze": "a03afa209e4cc122a46991fcf309b0dc4a27f435",
+  "captureMetadataSHA256": "eea20cf4eab2bbb9c5be22fbbd3f262fb7fb5943af7864f2344928a03963f952",
+  "changedProductPath": "src/module/geraeteabgleich.mjs",
+  "scope": "Tightened completion metadata for an incomplete current read; no rendering, copy, colors, history deletion, security validation or permission changes.",
+  "actualNormalCaseRechecked": "18/18 affected bridge/E1 cases, including the same real old0/new1/later-success0 product flow. No new pixel identity or recapture claim.",
+  "originalsRemainBoundToCaptureCommit": true,
+  "files": {
+    "index.html": {
+      "captureSHA256": "92f2d5727bdcfbf1319bd402b6bcefbc2001349f773eb72cdd26e17041511a90",
+      "currentSHA256": "92f2d5727bdcfbf1319bd402b6bcefbc2001349f773eb72cdd26e17041511a90",
+      "sameBytes": true
+    },
+    "src/module/ansichtszustand.mjs": {
+      "captureSHA256": "97cc640f87d780dc11483a085e04b2eae5b63e0c64dac5bf77684cb1169b148c",
+      "currentSHA256": "97cc640f87d780dc11483a085e04b2eae5b63e0c64dac5bf77684cb1169b148c",
+      "sameBytes": true
+    },
+    "src/module/geraeteabgleich.mjs": {
+      "captureSHA256": "bf088dbc764ec281375320a16944171cf65f2265e02eebea8a92c7f7525b9a38",
+      "currentSHA256": "ad1191b73625f62616e869fa6b488a7154db61f674e6a9c34fde0d07ee4049b1",
+      "sameBytes": false
+    },
+    "styleguide/bausteine.css": {
+      "captureSHA256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "currentSHA256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "sameBytes": true
+    },
+    "tests/lieferung6-e1-nachweis.mjs": {
+      "captureSHA256": "f3e6df0a3af7093b78acdf3abeaf332b9b05ed90601b9cfa4cfbfd0f5c3d3160",
+      "currentSHA256": "f3e6df0a3af7093b78acdf3abeaf332b9b05ed90601b9cfa4cfbfd0f5c3d3160",
+      "sameBytes": true
+    },
+    "tests/lieferung6-e1-hilfen.mjs": {
+      "captureSHA256": "beae48df142e235807d29a290501b2cfd986ce8d1273087b723249185c0da723",
+      "currentSHA256": "beae48df142e235807d29a290501b2cfd986ce8d1273087b723249185c0da723",
+      "sameBytes": true
+    },
+    "package.json": {
+      "captureSHA256": "26cdf3cc7d6b1a60bb438594bacdd3727d82a50d70d30de58ed78bc4a5b54de4",
+      "currentSHA256": "26cdf3cc7d6b1a60bb438594bacdd3727d82a50d70d30de58ed78bc4a5b54de4",
+      "sameBytes": true
+    },
+    "werkzeug/releases.mjs": {
+      "captureSHA256": "02970c3e06ae4bda0b7be939b475fd72c32f17e030adb0718dddc84e2dc7def0",
+      "currentSHA256": "02970c3e06ae4bda0b7be939b475fd72c32f17e030adb0718dddc84e2dc7def0",
+      "sameBytes": true
+    }
+  }
+}

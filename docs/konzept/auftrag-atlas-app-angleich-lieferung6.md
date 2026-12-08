@@ -67,7 +67,7 @@ Abgabe mit tatsächlichen Tests und altem Verlauf → keine Elternmeldung, neuer
 
 - Alle bestehenden Tests grün, keiner abgeschwächt. Neue Tests mindestens für: Kopfzeile A (Leiste, Flaggenwechsel, Menüinhalt, „Sperren“), Abgleichzeile auf allen Elternseiten, Fächer als zwei Kacheln, F-007 „Erledigt“.
 - Bildschirmfotos der geänderten Seiten in iPad-Breite (820 px) und Handybreite (390 px), jeweils neben derselben Styleguide-Seite mit „Auswahl Peter“.
-- `docs/fehler-backlog.md`: F-007 auf „umgesetzt“, mit der gefundenen Ursache.
+- `docs/fehler-backlog.md`: F-007 gemäß ersetzendem Auftrag vom 08.12. auf „umgesetzt“; Peter verzichtet auf die Ursachenuntersuchung. Keine gefundene Geräteursache behaupten.
 - Version **0.166.0-beta**, Release-Hinweis EN und DE, Eintrag in `docs/konzept/handbuch-notizen.md`, Prüfliste für Peters Test (höchstens 10 Punkte).
 - Eigener Zweig, PR gegen `main`. Merge erst nach Vergleich durch Claude und Peters Ja. Veröffentlichung nur auf dem Testsystem und nur mit Peters Ja. Vor der Freigabe für die Kinder kommen Peters Test und die Probe mit einer echten Sicherung.
 - Bei Unklarheiten nicht raten, sondern nachfragen.

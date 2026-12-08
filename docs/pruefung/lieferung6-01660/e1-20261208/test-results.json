@@ -1,0 +1,120 @@
+{
+  "scope": "Bounded affected checks only; no full standard suite repeated locally. Full standard CI belongs on the final integration head.",
+  "distinctPassingCases": 52,
+  "groups": {
+    "E1 module": 5,
+    "E1 browser": 3,
+    "bridge": 10,
+    "diagnostic reader": 4,
+    "L6 browser": 7,
+    "strict UI retention": 1,
+    "prior modern diagnosis": 5,
+    "receipt module": 3,
+    "version": 12,
+    "selected sync lifecycle": 1,
+    "selected family-prefix lifecycle": 1
+  },
+  "latestAffectedRun": {
+    "technicalFreeze": "a03afa209e4cc122a46991fcf309b0dc4a27f435",
+    "passed": 18,
+    "failed": 0
+  },
+  "runs": [
+    {
+      "label": "focused-01",
+      "command": "node --test --test-concurrency=2 tests/module/lieferung6-e1.test.mjs tests/lieferung6-e1.test.mjs tests/module/geraeteabgleich.test.mjs tests/module/syncdiagnose.test.mjs",
+      "tests": 19,
+      "pass": 17,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 28212.683288
+    },
+    {
+      "label": "focused-02",
+      "command": "node --test --test-concurrency=2 tests/module/lieferung6-e1.test.mjs tests/lieferung6-e1.test.mjs tests/module/geraeteabgleich.test.mjs tests/module/syncdiagnose.test.mjs tests/lieferung6.test.mjs tests/ui-korrektur-erhalt.test.mjs",
+      "tests": 29,
+      "pass": 28,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 65058.999328
+    },
+    {
+      "label": "focused-03",
+      "command": "node --test --test-concurrency=2 tests/ui-korrektur-erhalt.test.mjs tests/lieferung6-e1.test.mjs tests/paket3-nachbesserung-modern.test.mjs",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 61343.5727
+    },
+    {
+      "label": "compatibility-01",
+      "command": "node --test --test-concurrency=2 tests/version.test.mjs tests/module/lieferung6.test.mjs",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 25277.466024
+    },
+    {
+      "label": "lifecycle-01",
+      "command": "node --test --test-name-pattern='^5 Erwachsene|^Sandbox: current rejection' tests/abgleich-app.test.mjs tests/familienfassung.test.mjs",
+      "tests": 2,
+      "pass": 1,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 5897.356822
+    },
+    {
+      "label": "lifecycle-02",
+      "command": "node --test --test-name-pattern='^5 Erwachsene' tests/abgleich-app.test.mjs",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 5961.534289
+    },
+    {
+      "label": "english-receipt-01",
+      "command": "node --test --test-name-pattern='^E1 Done' tests/lieferung6-e1.test.mjs",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 10223.353308
+    },
+    {
+      "label": "current-version-prefault",
+      "command": "node --test --test-name-pattern='^E1 an older readable' tests/module/geraeteabgleich.test.mjs",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 341.092973
+    },
+    {
+      "label": "current-version-final",
+      "command": "node --test --test-concurrency=2 tests/module/geraeteabgleich.test.mjs tests/module/lieferung6-e1.test.mjs tests/lieferung6-e1.test.mjs",
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 28758.587252
+    }
+  ],
+  "limits": [
+    "No diagnosis of the original customer device",
+    "No physical-device claim",
+    "C2 and canonical foreground scope remain separately open",
+    "Full standard CI pending integration"
+  ]
+}
