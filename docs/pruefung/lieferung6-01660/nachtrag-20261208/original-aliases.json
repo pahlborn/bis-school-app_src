@@ -1,0 +1,86 @@
+{
+  "baselineMetadataSHA256": "f42d90637dcb1d6be711e1b37598d1a441b98df8e55e5a96a723be20cdd708d9",
+  "originalsRetained": "All original filenames and bytes remain in the capture archive; these byte-identical public aliases preserve both original capture bindings.",
+  "aliases": {
+    "modern-before-first-steps-390-light.png": {
+      "file": "modern-after-first-steps-390-light.png",
+      "sha256": "c9d3ac74df3c8c4cdc3720a44c07b1a79b306bc03ced2ae42d444d7a6636dc54"
+    },
+    "modern-before-subject-390-light.png": {
+      "file": "modern-after-subject-390-light.png",
+      "sha256": "ad1a81e31f7b976d58f0b888fdf83a05609d0080c8cef4647094a0b7908e68e3"
+    },
+    "modern-before-subject-preview-390-light.png": {
+      "file": "modern-after-subject-preview-390-light.png",
+      "sha256": "1095da63b4605e5c66526918bcd7389122a8c3c6864e0c7475fad9a214ae5fb3"
+    },
+    "modern-before-locked-390-light.png": {
+      "file": "modern-after-locked-390-light.png",
+      "sha256": "f2cda2e0ae47f2dffd5723c266e2658abddb7230c68bc681f24e737b14b5e31f"
+    },
+    "modern-before-child-practice-390-light.png": {
+      "file": "modern-after-child-practice-390-light.png",
+      "sha256": "5143b1b2816fcdc4dca659ea933bf9370f9a5701a3e241e1ecc99f42cc8a05ca"
+    },
+    "modern-before-first-steps-390-dark.png": {
+      "file": "modern-after-first-steps-390-dark.png",
+      "sha256": "b1b7639737587893dd09b8bc0465611ac3713b54ef271aca05d6a134bbb25b07"
+    },
+    "modern-before-subject-390-dark.png": {
+      "file": "modern-after-subject-390-dark.png",
+      "sha256": "de711f8cc6fd548627fb34245924ce2366c486b690be70581bebf13caf423845"
+    },
+    "modern-before-subject-preview-390-dark.png": {
+      "file": "modern-after-subject-preview-390-dark.png",
+      "sha256": "d025939c4d73f67b2d8a1b347d58c1cb56a728561c14d8782bbafa5292696cdb"
+    },
+    "modern-before-locked-390-dark.png": {
+      "file": "modern-after-locked-390-dark.png",
+      "sha256": "f90dea052fb0d58cfbd3f535cec4d5cc02231c10ea8efa7cbb6ae4a918269a59"
+    },
+    "modern-before-child-practice-390-dark.png": {
+      "file": "modern-after-child-practice-390-dark.png",
+      "sha256": "aab80c6f4150e6f49530a9d5da40b72acc89ee48e85c6a0ef51fd4410d3ee647"
+    },
+    "modern-before-first-steps-820-light.png": {
+      "file": "modern-after-first-steps-820-light.png",
+      "sha256": "2fcfb1e76e5cd7eeceafc988f7408199fa6893e7656a8a23f72660c53905e32d"
+    },
+    "modern-before-subject-820-light.png": {
+      "file": "modern-after-subject-820-light.png",
+      "sha256": "66a5b0f463e279c88a6f93612991a17bf8630ce97ed8d8b6c128da8bd4479188"
+    },
+    "modern-before-subject-preview-820-light.png": {
+      "file": "modern-after-subject-preview-820-light.png",
+      "sha256": "9638cc121f3bc7cf89f50ce184957c4df456bcc0c004b20d74799bb2a8a1f2fd"
+    },
+    "modern-before-locked-820-light.png": {
+      "file": "modern-after-locked-820-light.png",
+      "sha256": "35279ead69bb27344ac1432e44dd615625afe98835d6d5540c703be2a93092a5"
+    },
+    "modern-before-child-practice-820-light.png": {
+      "file": "modern-after-child-practice-820-light.png",
+      "sha256": "0e8adc39ff7494dac6e580f9c4c62b9f51450b3c225529d73fbf41bacbbe99f3"
+    },
+    "modern-before-first-steps-820-dark.png": {
+      "file": "modern-after-first-steps-820-dark.png",
+      "sha256": "eeb9ef4156e02ed40f6b4b9ad6f5c36a35a49900216c7734a2c5a561bff50a2d"
+    },
+    "modern-before-subject-820-dark.png": {
+      "file": "modern-after-subject-820-dark.png",
+      "sha256": "476afb5a494a0c2e44b8fa36d41269ed0aaf079370825a91bcfd9a2b9a52ba52"
+    },
+    "modern-before-subject-preview-820-dark.png": {
+      "file": "modern-after-subject-preview-820-dark.png",
+      "sha256": "10112ed0daeddd83ea2235451f3efc3b5193590d54a6090416068f65d77372a0"
+    },
+    "modern-before-locked-820-dark.png": {
+      "file": "modern-after-locked-820-dark.png",
+      "sha256": "695162cc011b4c86818742ca568d7e8ff457eafe4afdc84c6a3eea8ca734c663"
+    },
+    "modern-before-child-practice-820-dark.png": {
+      "file": "modern-after-child-practice-820-dark.png",
+      "sha256": "5ef373e52e397ee4aa0866508d01d9bb13681da3685bfe5315d1f89b026e6848"
+    }
+  }
+}

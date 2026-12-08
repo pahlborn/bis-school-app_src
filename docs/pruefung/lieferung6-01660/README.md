@@ -1,8 +1,14 @@
-# Lieferung 6 · 0.166.0-beta · 07.12.2026
+# Lieferung 6 · 0.166.0-beta
+
+**Aktuell, 08.12.2026:** [Nachtrag A–D mit Messungen und frischen Originalen](nachtrag-20261208/README.md). Der freigegebene Main `ead8dbc` ist normal gemergt; C2 ist nach sichtbaren Kontur- und nativen Pixelmessungen geschlossen. 35 gezielte Fälle bestanden auf `6b0f59b`. Nach der zusätzlich gefundenen und behobenen schmalen Schultabelle bestehen weitere 12 gezielte Fälle auf dem aktuellen Produkt-/Test-Freeze `d05273e`; vier frische moderne Fachbilder bleiben bytegleich. Die vollständige neue Standard-CI folgt in der Integration. **E1 / F-007: tatsächlich gespeicherter Zeitpunkt und Grund bleiben ausdrücklich offen.** Keine Veröffentlichung oder eigene Abnahme.
+
+## Historischer Ausgangsbericht vom 07.12.2026
+
+Die folgenden damaligen Befunde, Messungen und Aufnahmebindungen bleiben als Historie erhalten. Frühere Aussagen „C2 offen“ beschreiben diesen früheren Stand; die aktuelle Entscheidung und Messung stehen im verlinkten Nachtrag.
 
 Codex-Implementierung von A, B, C1, D und E2 aus dem [vollständigen Auftrag](../../konzept/auftrag-atlas-app-angleich-lieferung6.md). Ausgangsstand: `8feee34eff071988706a019e6eda03354a639a71` / 0.165.2-beta. Maßgebliche Ansicht: Styleguide `e7e6b16fa75702c983b3b2d52375b0c13c70573b`, **Auswahl Peter (02.12.)**, `headerVariantA`, Seite 19 und Seite 20. `styleguide/` und `docs/styleguide/` bleiben unverändert; die 520 geschützten Dateien sind einzeln hashgebunden.
 
-**Noch offen:** E1 benötigt den tatsächlich gespeicherten Zeitpunkt und Grund von Peters Zurückweisung. C2 benötigt eine Entscheidung zu den nachgewiesenen schwachen Konturen aktiver Eingabefelder und ungecheckter Kästchen im vorgeschriebenen gemeinsamen Baustein. Es gibt weder eine behauptete Geräteursache noch ein vollständiges WCAG-AA-Urteil. Kein Merge, keine Veröffentlichung und keine eigene Claude-/Peter-Abnahme.
+**Damals noch offen (07.12.):** E1 benötigt den tatsächlich gespeicherten Zeitpunkt und Grund von Peters Zurückweisung. C2 benötigt eine Entscheidung zu den nachgewiesenen schwachen Konturen aktiver Eingabefelder und ungecheckter Kästchen im vorgeschriebenen gemeinsamen Baustein. Es gibt weder eine behauptete Geräteursache noch ein vollständiges WCAG-AA-Urteil. Kein Merge, keine Veröffentlichung und keine eigene Claude-/Peter-Abnahme.
 
 ## Umsetzung und Quellenbindung
 
@@ -52,13 +58,13 @@ Dynamische Namen, Zahlen, Zeiten, Schuljahre und Stufen sind Daten, keine aus de
 
 English/Deutsch, Log out/Lock, Help, View › und die bestehenden Ja-/Nein-/Yes-/No-Texte werden weiterverwendet. Die EN/DE-Releasehinweise stehen in `werkzeug/releases.mjs`; die bisherigen 0.165.2-Hinweise bleiben in der Historie.
 
-## Kontrast und Grenzen
+## Historischer Kontrastbefund und Grenzen (07.12.)
 
 Die Honig-Werte stammen vollständig aus der geschützten CSS-Quelle: Hintergrund und Kinderhintergrund `#FAF1D9`, Karten `#FFFCF1`, weiche Flächen `#FDF6E2`, Linien `#E8DBB3`, Knopfrahmen `#DCCB98`. Das Datenattribut besitzt ausdrücklich keinen dunklen Override.
 
 Textkontrast wurde mit sRGB-Linearisierung und relativer Leuchtdichte `(Lhell+0,05)/(Ldunkel+0,05)` gemessen. 4,5:1 gilt für normalen Text, 3:1 für großen Text; die automatischen Textprüfungen verwenden durchgehend den strengeren Wert 4,5:1. Repräsentative Honig-Paare: Text/Hintergrund **13,97:1**, Nebentext/Hintergrund **6,68:1**, Link/Karte **5,52:1**, Fokus/Hintergrund **5,03:1**. Die betroffenen bestehenden 108 Darstellungszustände erreichten als Zwischenstand mindestens **4,55:1**; exakte finale Messungen stehen im Nachweisarchiv.
 
-**C2-Konflikt, keine Freigabe:** Aktive, selbst gestaltete Eingabefelder (`#ppLast`, vor dem abschließenden Lauf zusätzlich `#ppFirst`) und ungecheckte Kalenderkästchen (`[data-native-check="reminderDay-MO"] .bq-check__box`) haben dieselbe Füllung wie ihre Umgebung. Ihr vorgeschriebener Rahmen erreicht nur **1,568:1** hell bzw. **2,525:1** dunkel. Dieselben Werte sind am kanonischen Guide nachgewiesen. Es gibt bei diesen ungecheckten/leeren Zuständen keinen anderweitigen erforderlichen 3:1-Indikator und keine Ausnahme für unveränderte Browsergestaltung; sie sind authored controls. Die niedrigen Werte werden nicht als dekorativ umgedeutet. Der Schalter hat zusätzlich eine Knopfkontur und eine sichtbare Ein-/Aus-Beschriftung; diese Indikatoren werden getrennt aufgeführt. Die Entscheidung über eine zentrale Bausteinkorrektur oder die konkret benannte Abweichung liegt bei Peter/Styleguide-Verantwortung. Sie ist noch ausstehend.
+**Historischer C2-Konflikt vom 07.12., am 08.12. durch zentrale Freigabe und Nachtragsmessungen geschlossen:** Aktive, selbst gestaltete Eingabefelder (`#ppLast`, vor dem abschließenden Lauf zusätzlich `#ppFirst`) und ungecheckte Kalenderkästchen (`[data-native-check="reminderDay-MO"] .bq-check__box`) haben dieselbe Füllung wie ihre Umgebung. Ihr vorgeschriebener Rahmen erreicht nur **1,568:1** hell bzw. **2,525:1** dunkel. Dieselben Werte sind am kanonischen Guide nachgewiesen. Es gibt bei diesen ungecheckten/leeren Zuständen keinen anderweitigen erforderlichen 3:1-Indikator und keine Ausnahme für unveränderte Browsergestaltung; sie sind authored controls. Die niedrigen Werte werden nicht als dekorativ umgedeutet. Der Schalter hat zusätzlich eine Knopfkontur und eine sichtbare Ein-/Aus-Beschriftung; diese Indikatoren werden getrennt aufgeführt. Die Entscheidung über eine zentrale Bausteinkorrektur oder die konkret benannte Abweichung liegt bei Peter/Styleguide-Verantwortung. Sie ist noch ausstehend.
 
 ## Peters Prüfliste (8 Punkte)
 
@@ -69,7 +75,7 @@ Textkontrast wurde mit sRGB-Linearisierung und relativer Leuchtdichte `(Lhell+0,
 5. Schulmeldung Ansehen als kleinen Knopf prüfen; umgebrochene Symbolzeilen unter dem Text; Fächer jeweils zwei nebeneinander.
 6. Neues Schuljahr mit Ja, Nein und höchster Stufe prüfen: bestehende Speicherung und Klassenbehandlung bleiben richtig.
 7. BQ-3002 öffnen, Erledigt wählen, neu laden: Kopfzeilenmeldung bleibt ausgeblendet und Diagnose erhalten. Eine neue Zurückweisung muss erneut erscheinen. Tatsächlichen Zeitpunkt/Grund des ursprünglichen Eintrags noch nachreichen.
-8. Honig hell und unveränderte dunkle Farben vergleichen; die dokumentierten Konturen benötigen vor einem vollständigen AA-Urteil die ausstehende Gestaltungsentscheidung. Danach folgen unabhängiger Claude-Vergleich und Peters Ja; Veröffentlichung ist eine eigene Freigabe.
+8. Honig hell und dunkel vergleichen: Nur die am 08.12. zentral freigegebenen Feldkonturen sind zusätzlich geändert. Die tatsächlichen Konturmessungen stehen im Nachtrag. Danach folgen unabhängiger Vergleich und Peters Ja; Veröffentlichung ist eine eigene Freigabe.
 
 ## Prüfung und sichtbare Originalvergleiche
 
