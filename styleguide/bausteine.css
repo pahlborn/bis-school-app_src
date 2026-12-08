@@ -186,7 +186,16 @@
 /* Glance lines are ordinary paragraphs; punctuation follows inline links directly. */
 .bq-back { justify-self: start; }
 .bq-pane-title { display: grid; gap: 4px; }
+/* Schmal ist der Normalfall: Browser ohne Container-Regeln (z. B. Safari vor iOS 16)
+   bekommen jeweils den folgenden @supports-Block, also immer die schmale Darstellung. */
 @container (max-width: 460px) {
+  .bq { padding: 10px; }
+  .bq-row { align-items: flex-start; }
+  .bq-list-row { align-items: flex-start; }
+  .bq-card { padding: min(var(--bq-pad), 14px); }
+  .bq-parent-header .bq-navigation { align-items: stretch; }
+}
+@supports not (container-type: inline-size) {
   .bq { padding: 10px; }
   .bq-row { align-items: flex-start; }
   .bq-list-row { align-items: flex-start; }
@@ -476,6 +485,10 @@
   .bq-form-grid { grid-template-columns: 1fr; }
   .bq-eval-mapping-row > div:first-child { flex-basis: 100%; }
 }
+@supports not (container-type: inline-size) {
+  .bq-form-grid { grid-template-columns: 1fr; }
+  .bq-eval-mapping-row > div:first-child { flex-basis: 100%; }
+}
 
 /* Shared detail, learning-path and help components · Lieferung 2. */
 .bq-card-head { align-items: start; }
@@ -566,6 +579,14 @@
   .bq-step-row > a { grid-column: 2; justify-self: start; }
   .bq-locked-row { flex-wrap: wrap; }
 }
+@supports not (container-type: inline-size) {
+  .bq-labeled-detail { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .bq-learning-track { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bq-advice-grid { grid-template-columns: minmax(0,1fr); }
+  .bq-step-row { grid-template-columns: 22px minmax(0,1fr); gap: 5px 8px; }
+  .bq-step-row > a { grid-column: 2; justify-self: start; }
+  .bq-locked-row { flex-wrap: wrap; }
+}
 
 /* Text links outside horizontal action rows start where their reference
    content begins; adjacent inset panels align along the same row. */
@@ -613,6 +634,10 @@
 .bq-school-confirmation { max-width: 514px; min-width: 0; }
 .bq .bq-school-confirmation > h2 { font: 800 1.125em/1.3 var(--bq-body); }
 @container (max-width: 460px) {
+ .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }
+ .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }
+}
+@supports not (container-type: inline-size) {
  .bq-child-quest--locked .bq-child-quest__status { flex-basis: 100%; }
  .bq-child-quest--locked .bq-child-quest__status:has(.bq-school-asked) { flex-basis: auto; }
 }
@@ -690,6 +715,12 @@
 .bq-practice-tile:disabled { box-shadow:none; }
 .bq-practice-tile:active,.bq-practice-tile[data-state="active"] { box-shadow:none; }
 @container (max-width:450px) {
+  .bq-practice-tile { gap:8px; padding:12px 10px; }
+  .bq-practice-icon { width:36px; height:36px; border-radius:10px; font-size:1.35em; }
+  .bq-practice-play { font-size:1.1em; }
+  .bq-practice-copy strong { font-size:1.125em; }
+}
+@supports not (container-type: inline-size) {
   .bq-practice-tile { gap:8px; padding:12px 10px; }
   .bq-practice-icon { width:36px; height:36px; border-radius:10px; font-size:1.35em; }
   .bq-practice-play { font-size:1.1em; }
