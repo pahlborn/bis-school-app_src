@@ -17,9 +17,12 @@ Zweck: Die Quellen, aus denen sich das Jahrespensum von Grade 3 ablesen lässt, 
 - Seite 10, Number: „Students work with numbers up to 1,000“. Das widerspricht `src/module/standardkatalog.mjs`, wo M-N1 „to 9,999“ sagt.
 - Seite 10, Number: Einmaleins × 2, × 5, × 10 mit Umkehraufgaben.
 - Financial Literacy: Wechselgeld mit ganzen Euro-Beträgen.
-- Englisch: Workshop-Modell mit je 4 Reading- und 4 Writing-Units.
+- Englisch, Seiten 7–8: Workshop-Modell nach dem Teachers College Reading and Writing Project mit je 4 Reading- und 4 Writing-Units of Study.
+  - Writing: persönliche Erzählung, Sachtext, Märchen, Meinungstext.
+  - Reading: Leseleben aufbauen, Wichtiges erkennen, Figuren, Krimis.
+  - Dazu 15 Conceptual Understandings (Reading 5, Writing 6, Speaking & Listening 4) und UFLI-Phonics (Rechtschreibung, Handschrift).
 - Deutsch: Language & Literature oder Language Acquisition, in Phasen.
-- Sechs Units of Inquiry zu etwa 6 Wochen.
+- Sechs Units of Inquiry zu etwa 6 Wochen. Sie tragen „all content within Science and Social Studies“. Science-Schwerpunkt hat die Unit zu „How the world works“ (Veränderungen der Erde).
 - Zählbare Einzelziele enthält der Guide nicht.
 
 ## 2. Ontario Mathematics Curriculum 2020 (Bezugsquelle der Schule für Mathe)
@@ -89,6 +92,11 @@ Zweck: Die Quellen, aus denen sich das Jahrespensum von Grade 3 ablesen lässt, 
 | Fläche | E2.7–E2.9 |
 | Wechselgeld (Euro statt Dollar) | F1.1 |
 | Modellieren (Gemüsegarten) | C4 |
+
+## 2a. Weitere Ontario-Fächer (von der Schule nicht genutzt)
+
+- Language 2023, Grade 1–8: 4 Stränge (A Literacy Connections, B Foundations of Language, C Comprehension, D Composition). Die Grade-3-Ziele sind noch nicht gezählt; das PDF lässt sich auf der Ministeriumsseite herunterladen.
+- Science and Technology 2022, Grade 3, unter anderem: Life Systems (Pflanzen), Matter and Energy: Forces and Motion, Earth and Space: Soils. Der Strang Forces and Motion passt zur Friction-Quest der App. Noch nicht gezählt.
 
 ## 3. USA, Kalifornien: IB-PYP-Grundschule in Pasadena
 
