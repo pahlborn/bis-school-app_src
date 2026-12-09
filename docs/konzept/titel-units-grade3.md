@@ -69,18 +69,13 @@ Begründungen und Unsicherheiten:
 | anleitung | Deutsch | Deutsch hat keine Units im Guide |
 | finish, team, school, music, trip | Learner, Events | kein Schulfach |
 
-## Ergebnis
+## Entwicklungsstand 09.12.2026
 
-| Fach | Erreichbare Units |
+| Fach | Units mit Quest |
 |---|---|
 | Mathe | 4 von 10 |
 | Englisch | 3 von 8 |
 | Units of Inquiry | 0 von 6 |
 | **Summe** | **7 von 24** |
 
-Damit ist heute höchstens Professor erreichbar (6 Units, davon 2 auf E). Legend braucht 12 Units aus allen 3 Fächern. Dafür müssen neue Quests entstehen, vor allem zu den Units of Inquiry.
-
-Naheliegende neue Quests:
-- Geld und Wechselgeld in Euro: F1, passt auch zur Unit „How we organize ourselves“.
-- Muster: C1.
-- eine Quest zur Unit, die gerade in den Units of Inquiry läuft.
+Die Liste wächst mit der App. Jede neue Quest bekommt bei ihrer Einführung genau eine Unit, und diese Tabelle wird nachgezogen.
