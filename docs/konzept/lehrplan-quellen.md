@@ -24,9 +24,63 @@ Zweck: Die Quellen, aus denen sich das Jahrespensum von Grade 3 ablesen lässt, 
 
 ## 2. Ontario Mathematics Curriculum 2020 (Bezugsquelle der Schule für Mathe)
 
-- Offizielle Seite: https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics. Die Seite ist eine JavaScript-Anwendung, und die Inhalte konnten noch nicht automatisch gelesen werden.
-- Sammel-PDF aller Erwartungen: https://ecampusontario.pressbooks.pub/app/uploads/sites/2156/2021/11/Ontario-Math-Curriculum-2020_Expectations_All.pdf. Der Download wurde abgewiesen (403); nicht umgangen.
-- **Offen:** die Grade-3-Erwartungen von Ontario zählen. Dafür muss jemand das PDF von Hand herunterladen.
+- Offizielle Seite: https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics. Die Seite ist eine JavaScript-Anwendung und lässt sich nicht automatisch lesen.
+- Sammel-PDF „Ontario Mathematics Curriculum Expectations, Grades 1 to 8, 2020“ (27 Seiten, © Queen's Printer for Ontario): https://ecampusontario.pressbooks.pub/app/uploads/sites/2156/2021/11/Ontario-Math-Curriculum-2020_Expectations_All.pdf. Peter hat es am 09.12.2026 hochgeladen; es liegt nicht im Repo.
+- Grade 3, gezählt am PDF (Spalte Grade 3):
+
+| Strang | Overall Expectations | Specific Expectations |
+|---|---|---|
+| B Number | B1 Zahlbegriff, B2 Operationen | 7 + 9 = **16** |
+| C Algebra | C1 Muster, C2 Gleichungen und Ungleichungen, C3 Coding, C4 Modellieren (ohne Einzelziele) | 4 + 3 + 2 + 0 = **9** |
+| D Data | D1 Daten, D2 Wahrscheinlichkeit | 5 + 2 = **7** |
+| E Spatial Sense | E1 Geometrie und Raum, E2 Messen | 4 + 9 = **13** |
+| F Financial Literacy | F1 Geld | **1** |
+| **Summe B–F** | 11 | **46** |
+
+- Strang A (Social-emotional Learning und mathematische Prozesse) gilt für alle Klassen gleich: 1 Overall Expectation, 6 SEL-Fähigkeiten und 7 Prozesse. Er hat keinen Grade-3-Stoff.
+- Grade-3-Einzelziele (Kurzform):
+  - B1.1–B1.2 Zahlen bis 1000 lesen, zerlegen, vergleichen
+  - B1.3 runden auf Zehner oder Hunderter
+  - B1.4 zählen bis 1000, auch in 50er-, 100er- und 200er-Schritten
+  - B1.5 Stellenwert
+  - B1.6–B1.7 faires Teilen, gleichwertige Brüche (Halbe, Viertel, Achtel)
+  - B2.1 Rechengesetze, Zusammenhang von Mal und Geteilt
+  - B2.2 Einmaleins 2, 5, 10 mit Umkehraufgaben
+  - B2.3–B2.5 Plus und Minus bis 1000, im Kopf und schriftlich
+  - B2.6–B2.7 Mal bis 10 × 10, Geteilt bis 100 ÷ 10, Sachaufgaben (auch mit halben, viertel und drittel Gruppen)
+  - B2.8 Zähler als wiederholte Addition des Stammbruchs
+  - B2.9 Verhältnisse 1:2, 1:5, 1:10
+  - C1.1–C1.4 wiederholende Muster
+  - C2.1 Variablen
+  - C2.2–C2.3 Gleichwertigkeit von Termen
+  - C3.1–C3.2 Code schreiben und verändern
+  - D1.1–D1.3 Daten sortieren, erheben, darstellen (Bilddiagramm und Balkendiagramm mit Maßstab)
+  - D1.4 Mittelwert und Modus
+  - D1.5 Daten analysieren
+  - D2.1–D2.2 Wahrscheinlichkeitssprache, Vorhersagen
+  - E1.1–E1.3 3D-Körper, Zusammensetzen, Kongruenz
+  - E1.4 Wegbeschreibungen mit halben und Vierteldrehungen
+  - E2.1 Umfang
+  - E2.2 mm, cm, m, km
+  - E2.3 Volumen (nicht standardisierte Einheiten)
+  - E2.4 Masse mit Balkenwaage
+  - E2.5 unterschiedlich große Einheiten
+  - E2.6 Uhrzeit analog und digital in Stunden, Minuten und Sekunden
+  - E2.7–E2.9 Fläche, auch in cm² und m²
+  - F1.1 Wechselgeld
+- Die Angaben im Schul-Guide decken sich mit Ontario Grade 3. Das bestätigt die Ontario-Grundlage auch inhaltlich:
+
+| Schul-Guide | Ontario |
+|---|---|
+| Zahlen bis 1.000 | B1.1 |
+| Einmaleins 2, 5, 10 | B2.2 |
+| Mittelwerte | D1.4 |
+| Programmieren | C3.1 |
+| Uhr analog und digital | E2.6 |
+| Gewicht und Volumen | E2.3, E2.4 |
+| Fläche | E2.7–E2.9 |
+| Wechselgeld (Euro statt Dollar) | F1.1 |
+| Modellieren (Gemüsegarten) | C4 |
 
 ## 3. USA, Kalifornien: IB-PYP-Grundschule in Pasadena
 
@@ -83,5 +137,6 @@ Zweck: Die Quellen, aus denen sich das Jahrespensum von Grade 3 ablesen lässt, 
 
 ## Was die Zählweise ausmacht
 
-- Kalifornien kommt in Mathe auf 25 Ziele, Istanbul auf 74. Der Unterschied liegt in der Zählweise, nicht im Stoff.
+- Für Grade-3-Mathe kommt Kalifornien auf 25 Ziele, Ontario auf 46, Istanbul auf 74. Der Unterschied liegt in der Zählweise, nicht im Stoff.
+- Ontario ist die Grundlage, die die Schule des Kindes tatsächlich nutzt.
 - Welche Quelle der Nenner wird, ist noch nicht entschieden.
