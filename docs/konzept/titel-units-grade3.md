@@ -6,6 +6,7 @@ Stand 09.12.2026 · Entwurf zur Entscheidung · Grundlage: Karriereplan Version 
 
 1. Jede Quest gehört zu **genau einer** Unit, und zwar nach ihrem Hauptinhalt. So zählt keine Quest doppelt, und eine Quest mit Nebeninhalt (zum Beispiel Uhr lesen in „Time & Numbers“) macht keine zweite Unit „bestanden“.
 2. Eine Unit ist bestanden, wenn **alle freigegebenen** Quests der Unit auf M oder E stehen.
+   Sie steht auf E, wenn alle freigegebenen Quests der Unit auf E stehen (entschieden 09.12.2026). Grundlage ist der Stand je Quest aus `standOf`.
 3. Eine Unit ohne Quest ist nicht erreichbar.
 4. Gesperrte Vorschau-Quests (\*) zählen erst, wenn die Eltern sie freigeben. Danach gehören sie zur Bedingung „alle Quests“.
 5. Quests ohne Unit zählen nicht für den Titel. Für Stand, Sterne, Abzeichen und Baum zählen sie weiter.
