@@ -38,6 +38,8 @@ Zweck: Die Quellen, aus denen sich das Jahrespensum von Grade 3 ablesen lässt, 
 | **Summe B–F** | 11 | **46** |
 
 - Strang A (Social-emotional Learning und mathematische Prozesse) gilt für alle Klassen gleich: 1 Overall Expectation, 6 SEL-Fähigkeiten und 7 Prozesse. Er hat keinen Grade-3-Stoff.
+- Gegenprobe: Das offizielle Ministeriums-Extrakt „The Ontario Curriculum Grades 1–8: Mathematics, 2020“ für **Grade 4** (24 Seiten, Stand Februar 2024, © King's Printer for Ontario, hochgeladen am 09.12.2026, nicht im Repo) hat 48 Einzelziele: B 17, C 9, D 8, E 9, F 5. Dasselbe Zählverfahren liefert für die Grade-4-Spalte des Sammel-PDFs ebenfalls 48. Damit ist auch die Grade-3-Zählung von 46 abgesichert.
+- Laut Versionsliste wurden seit 2020 nur Beispiele, Musteraufgaben, Glossar und kleine Korrekturen ergänzt, keine neuen Ziele.
 - Grade-3-Einzelziele (Kurzform):
   - B1.1–B1.2 Zahlen bis 1000 lesen, zerlegen, vergleichen
   - B1.3 runden auf Zehner oder Hunderter
