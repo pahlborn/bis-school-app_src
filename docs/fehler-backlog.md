@@ -118,3 +118,6 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
   1. Es erscheinen nur die ersten drei Themen in der Reihenfolge der Runde. Bei vier oder mehr Themen fehlen die übrigen, das Kind kann sein eigentliches Glow dann nicht wählen.
   2. Die Knöpfe zeigen den Quest-Namen (`WORLDS[…].name`), die Fragen oben den Fragenamen (`q.label`). Bei zwei Quests weichen sie ab: „Music & Pantastic“ in der Frage, „Music & Stage Show“ als Knopf; „Anleitung-Werkstatt“ und „Anleitung schreiben“. Das Kind erkennt das Thema dann womöglich nicht wieder.
 - **Stand:** offen.
+- **Entscheidung zu 1 (Peter, Karriereplan Version 4, 09.12.2026):** Das Kind wählt sein Glow aus allen Themen der Runde, ohne Begrenzung auf drei.
+- **Entscheidung zu 2 (Peter, 09.12.2026):** Jede Quest trägt überall genau einen Namen (Fragen, Glow-Knopf, Quest-Karte, Elternbereich): **„Anleitung schreiben“** (Fragename bisher „Anleitung-Werkstatt“, `index.html` `ANL`) und **„Music & Pantastic“** (Quest-Name bisher „Music & Stage Show“, `WORLDS.music`). Abgleich aller Quests am 09.12.: nur diese beiden weichen ab; „Explain Your Rounding“, „Friction Champion“ und „Sticker Maths“ werden in ihre Quests Rounding Road, Forces & Friction und Word Problems umgetaggt und erscheinen nicht als eigener Name.
+- **Stand 09.12.2026:** entschieden, Umsetzung mit Auftrag.
