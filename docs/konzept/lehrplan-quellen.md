@@ -39,6 +39,12 @@ Zweck: Die Quellen, aus denen sich das Jahrespensum von Grade 3 ablesen lässt, 
 
 - Strang A (Social-emotional Learning und mathematische Prozesse) gilt für alle Klassen gleich: 1 Overall Expectation, 6 SEL-Fähigkeiten und 7 Prozesse. Er hat keinen Grade-3-Stoff.
 - Gegenprobe: Das offizielle Ministeriums-Extrakt „The Ontario Curriculum Grades 1–8: Mathematics, 2020“ für **Grade 4** (24 Seiten, Stand Februar 2024, © King's Printer for Ontario, hochgeladen am 09.12.2026, nicht im Repo) hat 48 Einzelziele: B 17, C 9, D 8, E 9, F 5. Dasselbe Zählverfahren liefert für die Grade-4-Spalte des Sammel-PDFs ebenfalls 48. Damit ist auch die Grade-3-Zählung von 46 abgesichert.
+- Offizielles Ministeriums-Extrakt **Grade 3** komplett (291 Seiten, © King's Printer for Ontario, hochgeladen am 09.12.2026, nicht im Repo):
+  - S. 7–63: allgemeiner Teil (Planung, Förderung, fächerübergreifendes Lernen, Bewertung).
+  - S. 64–197: Grade-3-Ziele nach Strängen. Zu jedem Einzelziel gibt es Beispiele, Key Concepts, Hinweise und Musteraufgaben.
+  - S. 198 ff.: Glossar.
+  - Es sind dieselben 46 Einzelziele wie oben, die Zählung ist damit bestätigt.
+- Bewertung in Ontario: 4 Leistungsstufen. Level 3 ist der Landesstandard („considerable effectiveness“). Level 4 liegt darüber, „does not mean that the student has achieved expectations beyond those specified for the grade“.
 - Laut Versionsliste wurden seit 2020 nur Beispiele, Musteraufgaben, Glossar und kleine Korrekturen ergänzt, keine neuen Ziele.
 - Grade-3-Einzelziele (Kurzform):
   - B1.1–B1.2 Zahlen bis 1000 lesen, zerlegen, vergleichen
