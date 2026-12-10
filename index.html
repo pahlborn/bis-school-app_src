@@ -6156,8 +6156,8 @@ async function kontoSchluesselLaden(signal){
     return true;
   }catch(e){if(signal)throw e;kontoFehlerListe.push('laden: '+String(e&&e.message||e));return false;}
 }
-function kontoAbmelden(id){ if(!id) return; kontoOffen.delete(id); kontoAlt.delete(id); kontoIdbTun('readwrite', s=>s.delete(id)).catch(e=>kontoFehlerListe.push('loeschen: '+String(e&&e.message||e))); }
-function kontoAlleAbmelden(){ kontoOffen.clear(); kontoAlt.clear(); kontoBlatt=null; kontoIdbTun('readwrite', s=>s.clear()).catch(e=>kontoFehlerListe.push('loeschen: '+String(e&&e.message||e))); }
+function kontoAbmelden(id){ if(!id)return Promise.resolve(true);kontoKeyAttempt++;kontoOffen.delete(id);kontoAlt.delete(id);return kontoIdbTun('readwrite',s=>s.delete(id)).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
+function kontoAlleAbmelden(){ kontoKeyAttempt++;kontoOffen.clear();kontoAlt.clear();kontoBlatt=null;return kontoIdbTun('readwrite',s=>s.clear()).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
 /* ---------- task "Einladungen - Oberflaeche" (05.11.; concept 10.2-10.4, US9.5-US9.7) ----------
    Test build with accounts only (KONTO_UI). Grown-ups area, ⚙: "👪 Familie" (parents: add a child with a start QR code,
    invite the second parent, a child's new password, withdraw open invitations) and "📱 Meine Geräte" (devices of the
@@ -6669,12 +6669,13 @@ function adultHideOnChildDevice(){
 }
 /* "Log out" of a grown-up: his session and his key copy leave this device; a child logged in here stays */
 function parentAbmelden(){
+  let removed=Promise.resolve(true);
   schoolEvaluationCancel();
   schoolEvaluationNotice=null;
   pendingRoute=null;
   store.del('adultUnlock');
-  if(accountsOn()){ if(KONTO_UI){ kontoBlatt=null; if(adultUser) kontoAbmelden((accByRef({user:adultUser.user})||{}).id); } store.del('adultSession'); restoreRealChild(); }
-  parentLock(); renderParentGate();
+  if(accountsOn()){ if(KONTO_UI){ kontoBlatt=null; if(adultUser) removed=kontoAbmelden((accByRef({user:adultUser.user})||{}).id); } store.del('adultSession'); restoreRealChild(); }
+  parentLock(); renderParentGate();return removed;
 }
 /* ---------- ⚙ sections ---------- */
 const kontoZeit = iso => { if(!iso) return '–'; const d=new Date(iso); return fmtDay(dayKey(d))+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
@@ -6931,7 +6932,7 @@ function kontoBinden(body){
   form('#kKindForm',()=>{const b=kontoBlatt,anzeige=first.value.trim(),login=anmName(loginField.value);b.anzeige=anzeige;b.login=loginField.value;if(!anzeige)return;if(!login){q('#kMsg').hidden=false;q('#kMsg').textContent=kontoHinweisNamen(de);return;}kontoSchritt('#kKindGo',()=>kontoEinladen((z,me)=>anmKindAnlegen({zugang:z,ablage:localStorage,konto:me,anmeldename:login,anzeigename:anzeige,now:Date.now()}),{zweck:'kind',name:anzeige}),err=>{if(err?.code!=='name-vergeben')return false;b.loginTaken=true;const field=q('#kKindLogin');field.setAttribute('aria-invalid','true');const error=q('#kKindLoginErr');error.hidden=false;error.textContent=de?'Dieser Benutzername ist schon vergeben. Bitte wählen Sie einen anderen.':'This user name is already taken. Please choose another one.';field.focus();return true;});});
   form('#kElternForm',()=>{ const login=anmName(q('#kElternLogin').value); if(!login){ q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kElternGo', ()=>kontoEinladen((z,me)=>anmElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, now:Date.now()}), {zweck:'eltern', name:login})); });
   form('#kAdminForm',()=>{ const login=anmName(q('#kAdminLogin').value), display=q('#kAdminDisplay').value.trim().slice(0,40), sprache=q('#kAdminLang').value==='en'?'en':'de'; if(!login){ q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kAdminGo', ()=>kontoEinladen((z,me)=>anmAdminElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'adminEltern', name:display||login, display, sprache})); });
-  an('#kKindHier',()=>{const b=kontoBlatt;if(!parentAccess||!b||b.art!=='qr'||b.zweck!=='kind'||b.fertig)return;const start={anmeldename:b.login,code:b.code,fingerabdruck:b.fp};parentAbmelden();kontoLinkOeffnen({start,zugang:null});});
+  an('#kKindHier',async()=>{const b=kontoBlatt;if(!parentAccess||!b||b.art!=='qr'||b.zweck!=='kind'||b.fertig)return;const start={anmeldename:b.login,code:b.code,fingerabdruck:b.fp},T=loginTxt(true),removed=parentAbmelden(),epoch=parentEpoch;const ok=await removed;if(parentEpoch!==epoch)return;if(!ok){showLogin('adult',{meldung:T.noStore});return;}kontoLinkOeffnen({start,zugang:null});});
   an('#kQrFertig',()=>kontoBlattZeigen(null));
   // Parent invitation file: an HTML file with QR code and link, saved or shared by the grown-up.
   an('#kQrMail',async e=>{ const b=kontoBlatt,trigger=e.currentTarget; if(!b || b.art!=='qr') return; const link=anmEinladungslink(location.href, {zugang:anmZugangscode(KONTO_SPEICHER, localStorage), anmeldename:b.login, code:b.code, fingerabdruck:b.fp}); const m=anmEinladungMail({link, qr:anmQr(link, b.zweck==='adminEltern'?'Invitation for parent':'Invitation'), anmeldename:b.login, bis:b.bis, sprache:b.zweck==='adminEltern'?(b.sprache||'de'):(de?'de':'en')}); if(!await askParentExit(trigger,'invitation'))return; kontoDateiSichern(m.html, m.dateiname, 'text/html', de, q('#kMsg'),trigger,true); });
