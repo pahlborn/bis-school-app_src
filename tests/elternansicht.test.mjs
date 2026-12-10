@@ -41,7 +41,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   assert.deepEqual(await page.$$eval('#aboutBody .psubject .pname > strong', (n) => n.map((x) => x.textContent)), kinderFaecher);
   const s = await page.textContent('#pSummary');
   // F6: on the overview "what works" is in "At a glance" only, not again in the summary
-  assert.doesNotMatch(s, /Das gelingt schon gut/); assert.match(await page.locator('#pGlance').innerText(), /⭐ Das gelingt:[^\n]*Rounding Road/);
+  assert.doesNotMatch(s, /Das gelingt schon gut/); assert.match(await page.locator('#pGlance').innerText(), /⭐\s+Das gelingt:[^\n]*Rounding Road/);
   assert.match(s, /Hier hilft Unterstützung/); assert.match(s, /Units & Measuring:.*wiegen/);
   assert.match(s, /Noch nicht einschätzbar/); assert.match(s, /Bar Graphs/);
   assert.match(s, /Länger nicht geübt/); assert.match(s, /Number Combinations/);

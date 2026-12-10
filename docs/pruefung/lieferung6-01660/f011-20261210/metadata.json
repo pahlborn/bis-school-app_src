@@ -1,0 +1,359 @@
+{
+  "startUTC": "2026-12-10T10:44:22.514Z",
+  "endUTC": "2026-12-10T10:44:32.497Z",
+  "captureCommit": "f50ad94e310fe881eedb86f555664c7fa2551c40",
+  "captureTree": "8bd6ffd28f03205faa082974bf62dd97844855e7",
+  "runtimeVersion": {
+    "n": 391,
+    "major": 0,
+    "minor": 166,
+    "patch": 0,
+    "kanal": "beta",
+    "hash": "f50ad94",
+    "date": "10.12.2026 11:44",
+    "draft": false
+  },
+  "assembledSHA256": "fa5bfd0a013f3871cf198a58569a4501e49d75e9bbb83388fb884031bd18b34f",
+  "source": {
+    "index.html": {
+      "sha256": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+      "bytes": 893965
+    },
+    "src/module/parent-loading.mjs": {
+      "sha256": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+      "bytes": 3495
+    },
+    "src/module/github.mjs": {
+      "sha256": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+      "bytes": 27284
+    },
+    "src/module/anmeldung.mjs": {
+      "sha256": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+      "bytes": 36535
+    },
+    "src/module/geraeteabgleich.mjs": {
+      "sha256": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+      "bytes": 34005
+    },
+    "styleguide/bausteine.css": {
+      "sha256": "4e4abf3073bfdc1c86fb4b2f3108e9d68020c46566d5b39f5346dd61416588d6",
+      "bytes": 156262
+    },
+    "tests/paket3-schritt2-hilfen.mjs": {
+      "sha256": "5bddc4e70f8e3d52f809e8bb0e8663cd62efd4786495b3c72cf754d417f775cc",
+      "bytes": 6845
+    },
+    "tests/app-hilfen.mjs": {
+      "sha256": "aba8088cb363701d40093e8a0914a73ede05ddb6435ec0d50b64118ce4861cee",
+      "bytes": 15743
+    }
+  },
+  "harness": {
+    "sha256": "1c565962014f9ac6f315afb684ebe916a75279dccc3338bb8c646c1cf32f614e",
+    "bytes": 7735
+  },
+  "browser": "Chromium 141.0.7390.37",
+  "renderer": "actual appLesen(test) + appZusammensetzen; synthetic local encrypted transport, standard account/child registration",
+  "failure": "actual native parent opening with never-settling fetch; controlled clock advances the existing 15000 ms total deadline; actual BQ-3001 and help navigation; no fake DOM or observation injection",
+  "realDevices": "NOT_RUN",
+  "network": {
+    "requests": 1,
+    "aborts": 1
+  },
+  "panelChecks": [
+    {
+      "place": "actual parent daily explanation",
+      "theme": "light-reference",
+      "facts": [
+        {
+          "class": "bq-explain-box",
+          "color": "rgb(27, 35, 51)",
+          "ink": "#1b2333",
+          "inkRGB": "rgb(27, 35, 51)",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "place": "actual parent daily explanation",
+      "theme": "dark",
+      "facts": [
+        {
+          "class": "bq-explain-box",
+          "color": "rgb(238, 243, 250)",
+          "ink": "#eef3fa",
+          "inkRGB": "rgb(238, 243, 250)",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "place": "actual parent daily explanation",
+      "theme": "honey",
+      "facts": [
+        {
+          "class": "bq-explain-box",
+          "color": "rgb(27, 35, 51)",
+          "ink": "#1b2333",
+          "inkRGB": "rgb(27, 35, 51)",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "place": "actual evaluation source form",
+      "theme": "light-reference",
+      "facts": [
+        {
+          "class": "bq-inset--panel",
+          "color": "rgb(27, 35, 51)",
+          "ink": "#1b2333",
+          "inkRGB": "rgb(27, 35, 51)",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "place": "actual evaluation source form",
+      "theme": "dark",
+      "facts": [
+        {
+          "class": "bq-inset--panel",
+          "color": "rgb(238, 243, 250)",
+          "ink": "#eef3fa",
+          "inkRGB": "rgb(238, 243, 250)",
+          "equal": true
+        }
+      ]
+    },
+    {
+      "place": "actual evaluation source form",
+      "theme": "honey",
+      "facts": [
+        {
+          "class": "bq-inset--panel",
+          "color": "rgb(27, 35, 51)",
+          "ink": "#1b2333",
+          "inkRGB": "rgb(27, 35, 51)",
+          "equal": true
+        }
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "language": "en",
+      "presentation": "light-reference",
+      "width": 390,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Try again",
+      "theme": "light",
+      "palette": "kuehl"
+    },
+    {
+      "language": "en",
+      "presentation": "light-reference",
+      "width": 820,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Try again",
+      "theme": "light",
+      "palette": "kuehl"
+    },
+    {
+      "language": "en",
+      "presentation": "dark",
+      "width": 390,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Try again",
+      "theme": "dark",
+      "palette": "honig"
+    },
+    {
+      "language": "en",
+      "presentation": "dark",
+      "width": 820,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Try again",
+      "theme": "dark",
+      "palette": "honig"
+    },
+    {
+      "language": "en",
+      "presentation": "honey",
+      "width": 390,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Try again",
+      "theme": "light",
+      "palette": "honig"
+    },
+    {
+      "language": "en",
+      "presentation": "honey",
+      "width": 820,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Try again",
+      "theme": "light",
+      "palette": "honig"
+    },
+    {
+      "language": "de",
+      "presentation": "light-reference",
+      "width": 390,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Erneut versuchen",
+      "theme": "light",
+      "palette": "kuehl"
+    },
+    {
+      "language": "de",
+      "presentation": "light-reference",
+      "width": 820,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Erneut versuchen",
+      "theme": "light",
+      "palette": "kuehl"
+    },
+    {
+      "language": "de",
+      "presentation": "dark",
+      "width": 390,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Erneut versuchen",
+      "theme": "dark",
+      "palette": "honig"
+    },
+    {
+      "language": "de",
+      "presentation": "dark",
+      "width": 820,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Erneut versuchen",
+      "theme": "dark",
+      "palette": "honig"
+    },
+    {
+      "language": "de",
+      "presentation": "honey",
+      "width": 390,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Erneut versuchen",
+      "theme": "light",
+      "palette": "honig"
+    },
+    {
+      "language": "de",
+      "presentation": "honey",
+      "width": 820,
+      "overflow": false,
+      "noticeBelowHeader": true,
+      "helpOpen": true,
+      "action": "Erneut versuchen",
+      "theme": "light",
+      "palette": "honig"
+    }
+  ],
+  "screens": [
+    {
+      "file": "bq3001-en-light-reference-390.png",
+      "language": "en",
+      "presentation": "light-reference",
+      "label": "Canonical plain light CSS reference selected by the harness; no product palette control",
+      "width": 390,
+      "viewportHeight": 844,
+      "captureUTC": "2026-12-10T10:44:31.624Z",
+      "sha256": "610c274594e44a28b4ba1c4fe60be34b5d5cbe012450ab7a3cef0ab85e98df70",
+      "bytes": 123448,
+      "imageWidth": 354,
+      "imageHeight": 1894
+    },
+    {
+      "file": "bq3001-en-dark-390.png",
+      "language": "en",
+      "presentation": "dark",
+      "label": "Current product dark theme from system colour scheme",
+      "width": 390,
+      "viewportHeight": 844,
+      "captureUTC": "2026-12-10T10:44:31.781Z",
+      "sha256": "0e5865ae1f0a9e287396eb8801fb4eeb27e6544855655f792f8a74d6ceecd73e",
+      "bytes": 126348,
+      "imageWidth": 354,
+      "imageHeight": 1894
+    },
+    {
+      "file": "bq3001-en-honey-390.png",
+      "language": "en",
+      "presentation": "honey",
+      "label": "Current product default Honey light",
+      "width": 390,
+      "viewportHeight": 844,
+      "captureUTC": "2026-12-10T10:44:31.918Z",
+      "sha256": "fe1fcee8ef1c26c8922dd92ba03b354e42a235ac8ed73cb41478e670a433c0b3",
+      "bytes": 125583,
+      "imageWidth": 354,
+      "imageHeight": 1894
+    },
+    {
+      "file": "bq3001-de-light-reference-390.png",
+      "language": "de",
+      "presentation": "light-reference",
+      "label": "Canonical plain light CSS reference selected by the harness; no product palette control",
+      "width": 390,
+      "viewportHeight": 844,
+      "captureUTC": "2026-12-10T10:44:32.102Z",
+      "sha256": "4ad3fd2eb80d8d1766dd1dbe20fe113c879d6cfa737d2ff706a30c25603c13a0",
+      "bytes": 134165,
+      "imageWidth": 354,
+      "imageHeight": 2023
+    },
+    {
+      "file": "bq3001-de-dark-390.png",
+      "language": "de",
+      "presentation": "dark",
+      "label": "Current product dark theme from system colour scheme",
+      "width": 390,
+      "viewportHeight": 844,
+      "captureUTC": "2026-12-10T10:44:32.264Z",
+      "sha256": "3d6b167f0bb05e445bb34c896a922902849ac353fdc5e69708b0e1913db205e9",
+      "bytes": 136909,
+      "imageWidth": 354,
+      "imageHeight": 2023
+    },
+    {
+      "file": "bq3001-de-honey-390.png",
+      "language": "de",
+      "presentation": "honey",
+      "label": "Current product default Honey light",
+      "width": 390,
+      "viewportHeight": 844,
+      "captureUTC": "2026-12-10T10:44:32.401Z",
+      "sha256": "f4eeb291ef78b23ecd7c4662ca65374f198de3ec792ab1f56d14b8f99d413d66",
+      "bytes": 135888,
+      "imageWidth": 354,
+      "imageHeight": 2023
+    }
+  ],
+  "captureTarget": "#aboutBody (actual complete parent help body); screen width fields are browser viewport widths",
+  "originalCaptureMetadataSHA256": "5dda6b25318899d64de89545b32da071374fdab095aaaa58df5f5c276d77f483"
+}

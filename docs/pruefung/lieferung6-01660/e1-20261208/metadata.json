@@ -1,0 +1,232 @@
+{
+  "synthetic": true,
+  "physicalDevice": false,
+  "head": "d3430d3eaacd93644c494640825291c5724f82ad",
+  "tree": "fbc270d1dd50c9c1f8f4ef2695e5625622ff68f3",
+  "startedUTC": "2026-12-08T10:51:08.438Z",
+  "source": {
+    "index.html": {
+      "sha256": "92f2d5727bdcfbf1319bd402b6bcefbc2001349f773eb72cdd26e17041511a90",
+      "bytes": 889682
+    },
+    "package.json": {
+      "sha256": "26cdf3cc7d6b1a60bb438594bacdd3727d82a50d70d30de58ed78bc4a5b54de4",
+      "bytes": 3918
+    },
+    "src/module/ansichtszustand.mjs": {
+      "sha256": "97cc640f87d780dc11483a085e04b2eae5b63e0c64dac5bf77684cb1169b148c",
+      "bytes": 11076
+    },
+    "src/module/geraeteabgleich.mjs": {
+      "sha256": "bf088dbc764ec281375320a16944171cf65f2265e02eebea8a92c7f7525b9a38",
+      "bytes": 33655
+    },
+    "src/module/annahme.mjs": {
+      "sha256": "fe831d206f1819a9f342f0d0f36f8a1ae2dbf778bd8f83b0d295ad7f9b2fd493",
+      "bytes": 15478
+    },
+    "src/module/zulassung.mjs": {
+      "sha256": "4ecabb9e9b82b563e5eac41e0a1f02313d0754da2494b1c6d8abf49c0bb1f35f",
+      "bytes": 10699
+    },
+    "src/module/abgleich.mjs": {
+      "sha256": "75a790a834e6eb18a3014cd02648c13a56c3f331581f2289dfb59df40d0953cd",
+      "bytes": 17908
+    },
+    "src/module/krypto.mjs": {
+      "sha256": "38a7ef98e9504c67e87d557db5549072131d1d2e72261dd3300084bb11aa2e23",
+      "bytes": 10658
+    },
+    "styleguide/bausteine.css": {
+      "sha256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "bytes": 155999
+    },
+    "tests/lieferung6-e1-nachweis.mjs": {
+      "sha256": "f3e6df0a3af7093b78acdf3abeaf332b9b05ed90601b9cfa4cfbfd0f5c3d3160",
+      "bytes": 4674
+    },
+    "tests/lieferung6-e1-hilfen.mjs": {
+      "sha256": "beae48df142e235807d29a290501b2cfd986ce8d1273087b723249185c0da723",
+      "bytes": 2295
+    },
+    "tests/paket-s-teil3-schritt1-hilfen.mjs": {
+      "sha256": "a12bdfb1f0191de7e6d9230102d112c6253756dc0a197e9b1f46f01473645a32",
+      "bytes": 28561
+    },
+    "tests/paket3-schritt2-hilfen.mjs": {
+      "sha256": "5bddc4e70f8e3d52f809e8bb0e8663cd62efd4786495b3c72cf754d417f775cc",
+      "bytes": 6845
+    },
+    "tests/app-hilfen.mjs": {
+      "sha256": "aba8088cb363701d40093e8a0914a73ede05ddb6435ec0d50b64118ce4861cee",
+      "bytes": 15743
+    },
+    "werkzeug/bauen.mjs": {
+      "sha256": "a70729a905362efb2503e5271d01d44142e54cdd04d8d25bfa08aeea05ba522f",
+      "bytes": 14640
+    },
+    "werkzeug/module.mjs": {
+      "sha256": "0054730e6488b8d406f2205b23dc659bd311694750a46c3a601b4961db70b58b",
+      "bytes": 5594
+    },
+    "werkzeug/version.mjs": {
+      "sha256": "234bc4308e3db0591aae362fe3a40400da33085f45070546418ff21bf19b178f",
+      "bytes": 5836
+    },
+    "werkzeug/releases.mjs": {
+      "sha256": "02970c3e06ae4bda0b7be939b475fd72c32f17e030adb0718dddc84e2dc7def0",
+      "bytes": 27295
+    }
+  },
+  "states": [
+    {
+      "name": "old-history-only",
+      "historyCount": 12,
+      "currentReportCount": 0,
+      "currentReasons": [],
+      "headerHasWarning": 0,
+      "parentRows": 0,
+      "adminHistoryDOM": 0,
+      "observedUTC": "2026-12-08T10:51:17.098Z"
+    },
+    {
+      "name": "actual-new-rejection",
+      "historyCount": 13,
+      "currentReportCount": 1,
+      "currentReasons": [
+        "format"
+      ],
+      "headerHasWarning": 1,
+      "parentRows": 1,
+      "adminHistoryDOM": 0,
+      "observedUTC": "2026-12-08T10:51:17.590Z"
+    },
+    {
+      "name": "later-complete-same-area-success",
+      "historyCount": 13,
+      "currentReportCount": 0,
+      "currentReasons": [],
+      "headerHasWarning": 0,
+      "parentRows": 0,
+      "adminHistoryDOM": 0,
+      "observedUTC": "2026-12-08T10:51:18.055Z"
+    }
+  ],
+  "originals": [
+    {
+      "scene": "old-history-header",
+      "file": "old-history-header-390.png",
+      "sha256": "ac56f2d471758e7108d9807db5eb749b84464bdb68f9c847e8444b33ff988e34",
+      "bytes": 12928,
+      "capturedUTC": "2026-12-08T10:51:17.300Z",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": ".bq-parent-header",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    },
+    {
+      "scene": "old-history-header",
+      "file": "old-history-header-820.png",
+      "sha256": "fe8eb31b48ad4651578ef171670c28081893116792989f47b86b529d68e137f0",
+      "bytes": 13357,
+      "capturedUTC": "2026-12-08T10:51:17.399Z",
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": ".bq-parent-header",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    },
+    {
+      "scene": "new-rejection-header",
+      "file": "new-rejection-header-390.png",
+      "sha256": "9a6ba35ac37fd52553a01189f37bc4a07f0034baed19481ecadf934ff2e2026b",
+      "bytes": 17224,
+      "capturedUTC": "2026-12-08T10:51:17.684Z",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": ".bq-parent-header",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    },
+    {
+      "scene": "new-rejection-header",
+      "file": "new-rejection-header-820.png",
+      "sha256": "1692d547a7c00792734226a360acb3f47dc4d3cfe5a086468e3fef8712b1a1a2",
+      "bytes": 17322,
+      "capturedUTC": "2026-12-08T10:51:17.782Z",
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": ".bq-parent-header",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    },
+    {
+      "scene": "new-rejection-details",
+      "file": "new-rejection-details-390.png",
+      "sha256": "4f098c02f1a3231a8639f33cf61185a6375b092d589a7129d0c1b0fb744fd960",
+      "bytes": 43747,
+      "capturedUTC": "2026-12-08T10:51:17.872Z",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": "[data-issue=\"BQ-3002\"]",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    },
+    {
+      "scene": "new-rejection-details",
+      "file": "new-rejection-details-820.png",
+      "sha256": "f8c00cac658ca6acd64b0519c5565ad9f989b85fbf7983ec80c7857de154de4b",
+      "bytes": 47529,
+      "capturedUTC": "2026-12-08T10:51:17.974Z",
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": "[data-issue=\"BQ-3002\"]",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    },
+    {
+      "scene": "later-success-header",
+      "file": "later-success-header-390.png",
+      "sha256": "ac56f2d471758e7108d9807db5eb749b84464bdb68f9c847e8444b33ff988e34",
+      "bytes": 12928,
+      "capturedUTC": "2026-12-08T10:51:18.148Z",
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": ".bq-parent-header",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    },
+    {
+      "scene": "later-success-header",
+      "file": "later-success-header-820.png",
+      "sha256": "fe8eb31b48ad4651578ef171670c28081893116792989f47b86b529d68e137f0",
+      "bytes": 13357,
+      "capturedUTC": "2026-12-08T10:51:18.234Z",
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "light",
+      "selector": ".bq-parent-header",
+      "original": "Unmodified browser element screenshot; no masking or editing."
+    }
+  ],
+  "browser": "141.0.7390.37",
+  "servedFixtureSHA256": "493b778cea1eece3fb23b9f892690354d7caa1d95acf534bf6fa3dec9bf53163",
+  "endedUTC": "2026-12-08T10:51:18.235Z"
+}

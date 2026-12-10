@@ -32,6 +32,7 @@
 //
 // Names: every helper starts with "gab"/"GAB_" because all modules and index.html share one scope in the app.
 
+import { observeSyncRejections } from './ansichtszustand.mjs';
 import { newEvent, mergeLog, lastWins, effectiveTime } from './ereignisse.mjs';
 import { signEvent, acceptEvent } from './annahme.mjs';
 import { BEREICH_AUCH, bereichName, bereichVonEreignis, passtZumBereich, halter, schluesselLesen, schluesselVerteilen } from './bereiche.mjs';
@@ -126,6 +127,7 @@ function gabZiel(ablage, ziel) {
 async function gabBereich(o, area, ziel, anker, stand) {
   const { zugang, personen, geraet, now, heute, verzeichnis } = o;
   const bericht = { ok: true, fehler: null, aktion: null, gesendet: 0, neu: 0, verworfen: [], ohneSchluessel: 0, inDieApp: 0 };
+  let gelesen=false,wartend=false;
   let t = now;                                                          // own new events: one millisecond apart, in order
   const zeit = (ab) => { t = Math.max(t, ab || 0); return new Date(t++).toISOString(); };
   // task "Neuer Schluessel": while the admission of this area still has a person's old keys (offen), he signs with them
@@ -150,6 +152,7 @@ async function gabBereich(o, area, ziel, anker, stand) {
     const leser = reihe.find((pid) => gabObj(eintraege) && Object.prototype.hasOwnProperty.call(eintraege, pid));
     if (leser) {
       const h = await bereichHolen(stand, { zugang, ich: leser, ...schl(leser), anker, now });
+      gelesen=!!(h.schluessel.aktuell&&h.schluessel.keys.has(h.schluessel.aktuell));wartend=h.wartend.length>0;
       bericht.neu = h.neu;
       bericht.verworfen = h.verworfen.map((v) => ({ bereich: area, ...v }));
     }
@@ -316,6 +319,8 @@ async function gabBereich(o, area, ziel, anker, stand) {
   // read) - the app must keep alt
   const angekuendigt = (pid) => !stand.ausgang.some((x) => x.event.type === 'member_added' && x.event.author === pid && x.event.payload.person === pid);
   if (Object.keys(personen).some((pid) => personen[pid].alt && (offen(pid) || !angekuendigt(pid) || (!bericht.ok && zul === null)))) bericht.erneuerungOffen = true;
+  bericht.leer=!!((gelesen||bericht.aktion==='angelegt')&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!bericht.verworfen.length&&!stand.ausgang.length&&!stand.unterwegs&&!stand.log.some(x=>bereichVonEreignis(x.event)!=='*'));
+  bericht.vollstaendig=!!(gelesen&&!wartend&&o.inDieApp&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!stand.ausgang.length&&!stand.unterwegs);
   return bericht;
 }
 
@@ -398,9 +403,6 @@ export async function geraetAbgleichen({ ablage, zugang, personen, kinder = [], 
     if (b.zurueckgehalten) out.zurueckgehalten = (out.zurueckgehalten || 0) + b.zurueckgehalten;
     if (b.veraltet) (out.veraltet || (out.veraltet = [])).push(b.veraltet);
   }
-  if (out.verworfen.length) {
-    const alt = gabListe(gabJson(ablage, GERAETEABGLEICH_SPEICHER.verworfen, []));
-    ablage.setItem(GERAETEABGLEICH_SPEICHER.verworfen, JSON.stringify(alt.concat(out.verworfen.map((v) => ({ ...v, am: new Date(now).toISOString() }))).slice(-GERAETEABGLEICH_VERWORFEN_MAX)));
-  }
+  observeSyncRejections(ablage,out,now);
   return out;
 }

@@ -10,7 +10,7 @@ Fehler, die Tester auf der Testinstanz finden. Behoben wird auf dem Pflegezweig 
 | F-004 | Abgleich, 29.11.2026 | 0.152.9-beta | „Angaben löschen“ (Profil) löscht auch Schule und Klasse, die Rückfrage nennt das nicht | erledigt durch Entscheidung: Knopf entfällt (Peter 29.11.), Umsetzung in Paket 3 |
 | F-005 | Abgleich, 29.11.2026 | 0.152.9-beta | Link in der Kalender-Erinnerung (.ics) zeigt auf die alte Produktivadresse (Altstand v148) statt auf die laufende Instanz | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
 | F-006 | Abgleich, 29.11.2026 | 0.152.9-beta | Testinstanz: „Sicherung zurückspielen“ ist sichtbar, bricht aber mit „In dieser Fassung lässt sich eine Sicherung noch nicht zurückspielen.“ ab | umgesetzt im Kandidaten 0.163.0-beta (Paket 3, Schritt 3); Abnahme/Veröffentlichung separat |
-| F-007 | Peter, 07.12.2026 | 0.165.2-beta | Kopfzeile zeigt dauerhaft „BQ-3002 · 1 gespeicherte Ablehnung“; die Ursache der Ablehnung ist nicht untersucht, und Eltern können die gelesene Meldung nicht quittieren | offen, siehe Abschnitt F-007 |
+| F-007 | Peter, 07.12.2026 | 0.165.2-beta | Kopfzeile zeigt dauerhaft „BQ-3002 · 1 gespeicherte Ablehnung“; die Ursache der Ablehnung ist nicht untersucht, und Eltern können die gelesene Meldung nicht quittieren | umgesetzt im Kandidaten 0.166.0-beta nach Peters ersetzendem E1-Auftrag vom 08.12.; vollständige CI/Abnahme separat, siehe F-007 |
 
 ## F-001 · Daumen ohne sichtbare Rückmeldung
 
@@ -83,12 +83,29 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 
 ## F-007 · Dauerhafte Meldung „BQ-3002 · 1 gespeicherte Ablehnung“
 
+### Aktueller Stand · E1-Auftrag 08.12. und Wortlautentscheid 10.12.2026
+
+**Im Kandidaten umgesetzt; vollständige CI und Abnahme folgen separat.** Peter verzichtete im E1-Auftrag vom 08.12. auf die Untersuchung der ursprünglichen Geräteursache. Der Nachtrag vom 10.12. ordnet die Ursachenanalyse dem nächsten Auftrag zu; sie ist hier nicht durchgeführt. Die Einordnung als ältere Einträge vom 23./25.11. ist von Peter berichtet, nicht durch eine Geräteanalyse dieser Umsetzung festgestellt. Es werden keine weiteren Gerätekennungen, Schlüssel oder Ursachenangaben angefordert.
+
+Elternzählung und Elternliste stammen ausschließlich aus derselben ungelesenen Menge des zuletzt tatsächlich beobachteten Abgleichs. Alter Verlauf allein erzeugt keine Elternmeldung und bleibt unverändert nur in der berechtigten Admin-Diagnose zugänglich. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt die Meldung; andere, fehlgeschlagene, ausgelassene oder unvollständige Versuche tun dies nicht. Das ist keine Aussage über eine nachträgliche Übernahme des alten Inhalts. Jede neue Ablehnung besitzt einen tatsächlich erfassten Grund; ein fehlender Grund ist eine technische Diagnose. Die lokale Lesebestätigung und die bestehenden Sicherheits-/Berechtigungsgrenzen bleiben erhalten; ihr Knopf heißt nach dem Entscheid vom 10.12. Ausblenden/Hide. Kein V2-Speicherwechsel und keine Verlaufslöschung. [Sechs Regeln](konzept/auftrag-atlas-app-angleich-lieferung6.md#e--f-007-bq-3002--gespeicherte-zurückweisung), [aktueller Nachweis](pruefung/lieferung6-01660/e1-20261208/README.md).
+
+- **Nachtrag (Peter, 10.12.2026), Knopftext:** Der Knopf heißt **„Ausblenden“ / „Hide“** statt „Erledigt“ / „Done“, weil er nichts behebt, sondern die Meldung nur auf diesem Gerät aus der Abgleichzeile nimmt. Knopf und Erklärung stehen im Hilfe-Eintrag BQ-3002 unter „Meldungen und Lösungen“ (Link „Details und Lösung ›“ aus der Abgleichzeile). Dort ersetzt unter „Was Sie tun können“ der Satz „Mit ‚Ausblenden‘ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.“ den bisherigen Satz „Mit ‚Erledigt‘ bestätigen Sie nur das Lesen auf diesem Gerät.“ Betrifft den Stand in PR #396 (0.166.0-beta).
+- **Nachtrag (Peter, 10.12.2026), Ursache:** Die Ursache der Ablehnung analysiert Atlas (Teil des nächsten Auftrags). F-001 bis F-006: Prüfliste für Peter erst, wenn Atlas komplett durch ist.
+
+Die folgenden Angaben dokumentieren den früheren Auftrag und damaligen Stand; dessen offene Ursachenanforderung ist durch den 08.12.-Auftrag ersetzt:
+
 - **Fund (Peter, 07.12.2026, 0.165.2-beta, Testsystem):** In der Kopfzeile steht unter dem Menü dauerhaft „Letzter Abgleich: gerade eben · BQ-3002 · 1 gespeicherte Ablehnung · Details und Lösung“.
 - **Code (main `051585f`):** Abgelehnte Abgleicheinträge liegen mit Grund in `bq_abgleichVerworfen` (`src/module/geraeteabgleich.mjs`). Entfernt werden sie nur beim Löschen einer Person oder Familie (`index.html`, `kontoOhneEintraege`). Eine Quittung durch die Eltern gibt es nicht, deshalb bleibt die Meldung für immer stehen.
 - **Offen:** (1) Ursache der einen Ablehnung auf Peters Gerät klären (Grund und Zeitpunkt aus „Details und Lösung“, ohne Zugangscodes). (2) Wie die gelesene Meldung aus der Kopfzeile verschwindet, legt Peter in der Seitenabstimmung fest; der Eintrag bleibt für die Admin-Diagnose erhalten.
 - **Entscheidung (Peter, 07.12.2026):** Knopf „Erledigt“ unter „Details und Lösung“; danach verschwindet die Meldung aus der Abgleichzeile, bis eine neue Zurückweisung dazukommt. Ursache und Umsetzung: `docs/konzept/auftrag-atlas-app-angleich-lieferung6.md`, Teil E.
-- **Nachtrag (Peter, 10.12.2026), Knopftext:** Der Knopf heißt **„Ausblenden“ / „Hide“** statt „Erledigt“ / „Done“, weil er nichts behebt, sondern die Meldung nur auf diesem Gerät aus der Abgleichzeile nimmt. Knopf und Erklärung stehen im Hilfe-Eintrag BQ-3002 unter „Meldungen und Lösungen“ (Link „Details und Lösung ›“ aus der Abgleichzeile). Dort ersetzt unter „Was Sie tun können“ der Satz „Mit ‚Ausblenden‘ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.“ den bisherigen Satz „Mit ‚Erledigt‘ bestätigen Sie nur das Lesen auf diesem Gerät.“ Betrifft den Stand in PR #396 (0.166.0-beta).
-- **Nachtrag (Peter, 10.12.2026), Ursache:** Die Ursache der Ablehnung analysiert Atlas (Teil des nächsten Auftrags). F-001 bis F-006: Prüfliste für Peter erst, wenn Atlas komplett durch ist.
+
+
+### Umsetzung 0.166.0-beta · 07.12.2026
+
+- **E2 umgesetzt:** „Erledigt“ (EN „Done“) unter Hilfe → Meldungen und Lösungen → BQ-3002 blendet die gelesene Meldung auf diesem Gerät für die angemeldete Person aus. Neue Zurückweisungen erscheinen wieder, auch bei unveränderter Zahl und beim Verlaufslimit von 1.000 Einträgen. Der Diagnoseverlauf wird nicht gelöscht. Gründe-/Berechtigungsfilter und Sicherheitsprüfungen bleiben erhalten.
+- **Ursache der dauerhaften Anzeige:** Der bisherige Kopfzeilen-Zähler erfasste den gespeicherten Verlauf ohne Lesebestätigung (`scopedRejectionCount` / `anmVerworfen`). Die neue Bestätigung verändert nur den lokalen Lesestand, keinen Abgleich- oder Lerneintrag.
+- **E1 weiter offen:** Der tatsächlich gespeicherte Grund und Zeitpunkt von Peters einer Zurückweisung liegen noch nicht vor. Die angefragten Metadaten fehlen; allgemeines BQ-3002-Wissen oder synthetische Signatur-/Entschlüsselungsfälle belegen den Grund auf diesem Gerät nicht. Deshalb ist F-007 **noch nicht insgesamt „umgesetzt“**. Nach Eingang folgt die konkrete Diagnose und, falls nötig, eine enge Korrektur mit Gegenprüfung.
+- Nachweis und genaue Abgrenzung: [Lieferung 6](pruefung/lieferung6-01660/README.md).
 
 ## F-008 · Sterne: 7 von 8 richtig, aber 6 Sterne, ohne Erklärung
 
@@ -143,6 +160,16 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 - **Kleinste Korrektur (Vorschlag):** Zeitgrenze für den Abgleich beim Öffnen des Elternbereichs; danach BQ-3001 mit Erklärung statt „wird noch geladen“. „Erneut versuchen“ bricht einen hängenden Lauf ab und startet neu. Ein Kind ohne Daten gilt als geladen („noch keine Übungen“).
 - **Ursache auf Peters Gerät:** nicht bestimmt; Analyse durch Atlas.
 - **Stand:** offen.
+
+### Nachtrag 2 · Korrektur im Kandidaten 0.166.0-beta · 10.12.2026
+
+Die bisherige 15-Sekunden-Grenze öffnete nur den dauerhaften Ladehinweis; sie brach weder Schlüsselwarten noch Abgleich ab. Der unveränderte native Ladepfad mit kontrolliert nie endender Anfrage reproduziert das. Im Kandidaten gilt jetzt eine gemeinsame Gesamtfrist für Schlüssel, Abgleich und Bereitschaft. Nach Ablauf erscheinen BQ-3001 und der bestehende Hilfe-/Wiederholenweg. Wiederholen wartet den Abbruch samt altem Beobachtungsabschluss ab und startet tatsächlich neu. Späte alte Ergebnisse erhalten keine Schreibberechtigung auf den neuen Versuch. Die aktuelle Einstellungsansicht bleibt erhalten.
+
+Ein ausdrückliches tatsächliches Leerdaten-Ergebnis darf nur die Elternanzeige freigeben. Es entsteht nicht aus „keine neuen Einträge“; fehlender Zugang, fehlender Schlüssel, unlesbarer Cache oder unvollständige Berichte bleiben geschützt. Die Sicherheitsannahme und die Abgleich-Vollständigkeitsregeln bleiben unverändert.
+
+Peter berichtet die anhaltende Anzeige nach jedem Neuladen und bereits sichtbare Kinder. Eine Kinderliste aus dem lokalen Konto-/Familienbestand belegt noch keinen geladenen Lernstand. Der aktuelle öffentliche Teststand und die betroffenen Ladefunktionen zeigen denselben zuvor fehlerhaften Codepfad; das bindet den Produktbefund an die Auslieferung, beweist aber weder den tatsächlich im Browser geladenen Cache noch eine bestimmte hängende Geräteanfrage. Es wurde kein Geräte-/Netzwerktrace erhoben. Die Einstellungen verwenden denselben Eltern-Tab; ein eigenständiger Settings-Statusfehler ist nicht belegt.
+
+**Stand:** im unveröffentlichten Kandidaten korrigiert; gezielte Prüfungen und sechs Sprach-/Farbnachweise im [F-011-Bericht](pruefung/lieferung6-01660/f011-20261210/README.md). Vollständige Schluss-CI und unabhängige Abnahme folgen; noch keine Veröffentlichung.
 
 ## F-012 · Pfeile „›“ in Listen stehen direkt hinter dem Text
 

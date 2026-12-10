@@ -41,6 +41,19 @@ Auf der Übersicht unter „Wo steht [Name]?“ stehen die Fächer als zwei Kach
 
 ## E · F-007 „BQ-3002 · gespeicherte Zurückweisung“
 
+**Ersetzender Auftrag · Peter 08.12.2026:** Auf die Ursachenklärung wird verzichtet. Peters Einordnung der älteren Einträge ist eine Kundenangabe, keine beobachtete Geräteanalyse. Die folgenden sechs Regeln ersetzen die frühere E1-Metadatenanforderung und jede informelle Löschidee; V2 wird hier nicht umgesetzt:
+
+1. Eltern sehen in Abgleichzeile und Kopfzeile nur Ablehnungen aus dem zuletzt beobachteten Abgleich. Gespeicherter Verlauf erscheint ausschließlich in der berechtigten Admin-Diagnose.
+2. Eine Ablehnungsmeldung gilt als erledigt, sobald derselbe Bereich danach vollständig erfolgreich abgeglichen wurde. Dies behauptet keine nachträgliche Übernahme des zurückgewiesenen Inhalts.
+3. Zählung und Liste verwenden dieselbe ungelesene aktuelle Menge, auch nach „Erledigt“.
+4. Jede künftige Ablehnung speichert ihren tatsächlichen Grund. Ein fehlender Grund wird als technische Diagnose bezeichnet; keine erfundene Sicherheitsursache.
+5. Die Sicherheitsprüfung bleibt unverändert. Nichts lockern, nichts überspringen, keine zusätzlichen Bereichsrechte.
+6. „Erledigt“ aus Teil E bleibt eine lokale Lesebestätigung. Verlauf und Lernstand werden nicht gelöscht.
+
+Abgabe mit tatsächlichen Tests und altem Verlauf → keine Elternmeldung, neuer Ablehnung → passender Meldung und späterem vollständigem Bereichserfolg → erledigter Meldung. Keine echten Kennungen oder Sicherheitsverfahrensdetails in öffentlichen Nachweisen. Version nach bestehenden Regeln; kein Merge und keine Veröffentlichung. [Umsetzung und Grenzen](../pruefung/lieferung6-01660/e1-20261208/README.md). Die frühere Abnahmeforderung „mit der gefundenen Ursache“ entfällt; es wird keine Geräteursache behauptet.
+
+**Historischer Wortlaut vom 07.12., durch den vorstehenden Auftrag ersetzt:**
+
 1. **Ursache klären:** Warum wurde der Eintrag auf Peters Gerät zurückgewiesen? Grund und Zeitpunkt stehen unter „Details und Lösung“; ohne Zugangscodes. Ist es ein Fehler in der App, behebst du ihn mit Test. Ergebnis im PR.
 2. **Gelesene Meldung quittieren:** Unter „Details und Lösung“ gibt es den Knopf „Erledigt“. Danach verschwindet die Meldung aus der Abgleichzeile, bis eine neue Zurückweisung dazukommt. Der Eintrag selbst bleibt für die Diagnose im Admin-Bereich erhalten. Test dazu.
 
@@ -54,7 +67,7 @@ Auf der Übersicht unter „Wo steht [Name]?“ stehen die Fächer als zwei Kach
 
 - Alle bestehenden Tests grün, keiner abgeschwächt. Neue Tests mindestens für: Kopfzeile A (Leiste, Flaggenwechsel, Menüinhalt, „Sperren“), Abgleichzeile auf allen Elternseiten, Fächer als zwei Kacheln, F-007 „Erledigt“.
 - Bildschirmfotos der geänderten Seiten in iPad-Breite (820 px) und Handybreite (390 px), jeweils neben derselben Styleguide-Seite mit „Auswahl Peter“.
-- `docs/fehler-backlog.md`: F-007 auf „umgesetzt“, mit der gefundenen Ursache.
+- `docs/fehler-backlog.md`: F-007 gemäß ersetzendem Auftrag vom 08.12. auf „umgesetzt“; Peter verzichtet auf die Ursachenuntersuchung. Keine gefundene Geräteursache behaupten.
 - Version **0.166.0-beta**, Release-Hinweis EN und DE, Eintrag in `docs/konzept/handbuch-notizen.md`, Prüfliste für Peters Test (höchstens 10 Punkte).
 - Eigener Zweig, PR gegen `main`. Merge erst nach Vergleich durch Claude und Peters Ja. Veröffentlichung nur auf dem Testsystem und nur mit Peters Ja. Vor der Freigabe für die Kinder kommen Peters Test und die Probe mit einer echten Sicherung.
 - Bei Unklarheiten nicht raten, sondern nachfragen.

@@ -33,13 +33,15 @@ const abschnitte = (page) => page.$$eval('#aboutBody details.psec', (d) => d.map
 async function einstellungen(page) { await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack'); }
 const sichtbarImBild = (page, sel) => page.locator(sel).evaluate((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.left >= 0 && r.right <= window.innerWidth + 1; });
 
-test('T1 header on 320 px: child, Help and menu in view; language/settings/logout reachable in menu; no version and no test child button in the header', async () => {
+test('T1 header on 320 px: child, one SVG language flag, Help and visible logout; authorized menu; no version or test child button in the header', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
   await kindDann(page, 'papa');
   for (const sel of ['#pKid', '#pHelp', '#pMenu']) assert.ok(await sichtbarImBild(page, sel), 'in view: ' + sel);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'no horizontal scrolling');
   assert.equal(await page.locator('.phdr #pVersion, .phdr #pPlayTest, .phdr .phdr-ver').count(), 0);
-  await page.locator('#pMenu').click();for(const sel of ['[data-plang="de"]','[data-plang="en"]','#pSettings','#parentClose'])assert.ok(await sichtbarImBild(page,sel),'real open menu: '+sel);assert.equal(await page.locator('[data-plang="de"]').textContent(),'Deutsch');assert.equal(await page.locator('[data-plang="en"]').textContent(),'English');assert.equal(await page.locator('.phdr .flags').count(),0);await page.locator('#pMenu').press('Escape');
+  const flag=page.locator('.bq-parent-bar [data-plang]');assert.equal(await flag.count(),1);assert.equal(await flag.getAttribute('aria-label'),'English');assert.equal(await flag.locator('svg.bq-flag').count(),1);for(const sel of ['.bq-parent-bar [data-plang]','.bq-parent-bar #parentClose'])assert.ok(await sichtbarImBild(page,sel),'visible topbar action: '+sel);
+  await flag.click();assert.equal(await flag.getAttribute('aria-label'),'Deutsch');assert.equal(await flag.getAttribute('data-plang'),'de');await flag.click();assert.equal(await flag.getAttribute('data-plang'),'en');
+  await page.locator('#pMenu').click();assert.ok(await sichtbarImBild(page,'#pSettings'));assert.deepEqual(await page.locator('#pMenuPopup > a').allTextContents(),['Evaluations & Aufgabensteuerung','⚙ Einstellungen','Über Big Quest']);assert.equal(await page.locator('#pMenuPopup [data-plang],#pMenuPopup #parentClose').count(),0);assert.equal(await page.locator('.phdr .flags').count(),0);await page.locator('#pMenu').press('Escape');
   assert.equal(await page.locator('#pHelp').textContent(), 'Hilfe');
   // the admin: no test child button in the header either (it is only in the test data row since B5)
   const b = await oeffnen(browser, server, { viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });

@@ -14,18 +14,22 @@ import { adventGrafikenPruefen, ohneAdventGrafiken, adventGrafikenSchuetzen } fr
 import { entschluesseln, tresorAusHuelle, ohneTresor } from '../werkzeug/kern.mjs';
 import { ADVENT_ART, ADVENT_PICTURES } from '../src/module/adventgrafik.mjs';
 import { TEST_PW } from './hilfen.mjs';
+import {invertLieferung6Source,invertLieferung6CanonicalCSS} from './lieferung6-hilfen.mjs';
 
 const questions = JSON.parse(await fs.readFile(new URL('./fixtures/advent-questions.json', import.meta.url)));
 const provenance = JSON.parse(await fs.readFile(new URL('../docs/lizenzen/advent-grafiken.json', import.meta.url)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 // STEP1 shared styling plus STEP2 retired parent-header CSS and the replaced About Info margin. Pin the complete new
 // historical baseline; the versioned 0.165.1 literal allowance is reversed before the SAME complete-head/style hashes.
+// L6 reverses its exact whole-source delta and the upstream-approved primary guide delta first.
 // No CSS region is excluded; every current allowed literal and all original neighbors remain pinned. Advent is byte-identical.
 const CANONICAL_LINK='<link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>';
 const canonicalCSS=await fs.readFile(new URL('../styleguide/bausteine.css',import.meta.url),'utf8');
 const uiStyleAllowance=JSON.parse(await fs.readFile(new URL('./fixtures/ui-01651-style-allowance.json',import.meta.url),'utf8'));
 const v4StyleAllowance=JSON.parse(await fs.readFile(new URL('./fixtures/ui-v4-style-allowance.json',import.meta.url),'utf8'));
 function protectNonAdventStyles(source, canonical=canonicalCSS,{historical=false}={}){
+  if(!historical)source=invertLieferung6Source(source);
+  canonical=invertLieferung6CanonicalCSS(canonical);
   let head=source.slice(0,source.indexOf('</head>'));
   if(!historical){for(const {approved,original}of v4StyleAllowance.deltas){assert.equal(head.split(approved).length,2,'one exact named V4 local-style delta');head=head.replace(approved,original);}}
   if(!historical)for(const {approved,original}of uiStyleAllowance.deltas){assert.equal(head.split(approved).length,2,'one exact named 0.165.1 UI style delta');head=head.replace(approved,original);}

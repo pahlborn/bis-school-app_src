@@ -1,3 +1,4 @@
+import { forgetSyncRejectionAreas } from './ansichtszustand.mjs';
 // Module einladung - invitations and connections without a screen (stage 3b, task "Einladungen"; US9.5, US9.6, US8.3,
 // US6.5; concept 4, 5.1, 8.2, 8.3). Test build only (module.json: bau "test", after konto). No screen, no timer, no clock,
 // no network of its own: device storage, storage access, opened accounts and time are passed in.
@@ -140,6 +141,7 @@ export function kindLokalEntfernen({ ablage, kind } = {}) {
   }
   const bereiche = ['kind:lern', 'kind:privat', 'schule', 'eltern:allg', 'person'].map((a) => bereichName(a, kind));
   for (const g of grants) { try { bereiche.push(bereichName('freigabe', g)); } catch (e) { /* not a grant id */ } }
+  forgetSyncRejectionAreas(ablage,bereiche);
   const weg = bereiche.filter((a) => Object.prototype.hasOwnProperty.call(st, a));
   for (const a of weg) delete st[a];
   if (weg.length) ablage.setItem(GERAETEABGLEICH_SPEICHER.staende, JSON.stringify(st));
@@ -192,6 +194,7 @@ export function elternLokalEntfernen({ ablage, konto, now, behalten = {} } = {})
   }
   const alle = [bereichName('person', konto.kennung)];
   if (v.familie && !bleibenF.has(v.familie)) { out.familie = v.familie; alle.push(bereichName('familie', v.familie)); }
+  forgetSyncRejectionAreas(ablage,alle);
   const st = eldJson(ablage, GERAETEABGLEICH_SPEICHER.staende, {});
   if (eldObj(st)) {
     const weg = alle.filter((a) => Object.prototype.hasOwnProperty.call(st, a));

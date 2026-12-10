@@ -188,7 +188,7 @@ export function testinstanzPruefen(app, manifest, { woerter = [], auchVerboten =
   pruef(`feste Speicherstellen nur mit bqt (${literal.length} gefunden)`, fremd.length ? fremd.join(', ') : literal.length ? '' : 'keine gefunden');
   pruef('Token-Eintrag bqt_gh', /const GITHUB_TOKEN_SCHLUESSEL = 'bqt_gh';/.test(app) ? '' : 'GITHUB_TOKEN_SCHLUESSEL ist nicht bqt_gh');
   const gk = /const GLOBAL_KEYS=\/\^\(([^)]*)\)\$\//.exec(app);
-  const fehlendGlobal = ['gh', 'abgleich', 'abgleichVerworfen'].filter((n) => !gk || !gk[1].split('|').includes(n));
+  const fehlendGlobal = ['gh', 'abgleich', 'abgleichBeobachtung', 'abgleichVerworfen'].filter((n) => !gk || !gk[1].split('|').includes(n));
   pruef('Geraetedaten und Token geraeteweit (GLOBAL_KEYS)', fehlendGlobal.length ? 'fehlt: ' + fehlendGlobal.join(', ') : '');
 
   // mit dem Test-Repo verbunden (Befund #134): Marke ersetzt, genau eine Stelle, genau dieser Speicher (echtes GitHub)

@@ -31,7 +31,7 @@ function fixture(){let timer,active=true,done,fail;const opened=[],states=[],pro
  return{loading,opened,states,progress,tick:()=>timer?.(),resolve:()=>done(),reject:()=>fail(Error('synthetic offline')),cancel:()=>active=false};}
 test('actual loading progress before/after 15 seconds, error and stale callbacks',async()=>{
  assert.equal(PARENT_LOAD_TIMEOUT_MS,15000);
- const f=fixture(),run=f.loading.start();await flush();assert.equal(f.progress.at(-1).loaded,2);assert.equal(f.opened.length,0);f.tick();assert.equal(f.opened[0].state,'pending');f.resolve();await run;assert.equal(f.states.at(-1).state,'pending');
+ const f=fixture(),run=f.loading.start();await flush();assert.equal(f.progress.at(-1).loaded,2);assert.equal(f.opened.length,0);f.tick();assert.equal(f.opened[0].state,'error');assert.equal(f.opened[0].code,'BQ-3001');f.resolve();await run;assert.equal(f.states.at(-1).state,'error');
  const g=fixture(),failed=g.loading.start();g.reject();await failed;assert.equal(g.opened[0].code,'BQ-3001');
  const h=fixture(),late=h.loading.start();h.loading.cancel();h.resolve();await late;assert.equal(h.opened.length,0);
  const i=fixture(),other=i.loading.start();i.cancel();i.resolve();await other;i.tick();assert.equal(i.opened.length,0);

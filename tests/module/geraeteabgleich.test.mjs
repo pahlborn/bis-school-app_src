@@ -37,7 +37,7 @@ test('Zwei Geraete ohne App: Eltern richten ein, Kind meldet sich an; Antworten 
   const welt = lokalerSpeicher({ now: () => T0 });
   const E = geraet(welt, 'd_E1', ['p_e1']), K = geraet(welt, 'd_K1', ['p_k1']);
   const r0 = await E.sync();
-  assert.equal(r0.bereiche['kind:lern:p_k1'].aktion, 'angelegt');
+  assert.equal(r0.bereiche['kind:lern:p_k1'].aktion, 'angelegt');assert.equal(r0.bereiche['kind:lern:p_k1'].leer,true,'authorized new empty area is an empty-data fact, not a completion claim');assert.equal(r0.bereiche['kind:lern:p_k1'].vollstaendig,false);const{anmKindDatenGeladen}=await import('../../src/module/anmeldung.mjs');assert.equal(anmKindDatenGeladen({ablage:{getItem:()=>JSON.stringify({})},kind:KIND().id,bericht:r0,allowEmpty:true}),true,'actual authorized successful empty creation loads an absent parent presentation cache');
   assert.deepEqual(Object.keys(r0.bereiche), ['kind:lern:p_k1', 'kind:privat:p_k1', 'schule:p_k1', 'eltern:allg:p_k1', 'person:p_e1']);
   await K.sync();
   const a1 = K.schreibt('p_k1', 'answer', antwort('a'), 10), a2 = K.schreibt('p_k1', 'answer', antwort('b'), 11);
@@ -55,7 +55,7 @@ test('Zwei Geraete ohne App: Eltern richten ein, Kind meldet sich an; Antworten 
   assert.deepEqual([...rk.verworfen, ...re.verworfen, ...rk2.verworfen], []);
   // noch einmal: nichts Neues, nichts doppelt
   const r = await E.sync();
-  assert.equal(r.inDieApp, 0); assert.equal(E.log().length, 3);
+  assert.equal(r.inDieApp, 0); assert.equal(E.log().length, 3);assert.equal(r.bereiche['kind:lern:p_k1'].neu,0);assert.equal(r.bereiche['kind:lern:p_k1'].leer,false,'known full area with zero new entries is never empty');
   // das Kind hat keinen Schluessel zu eltern:allg - es nimmt dort nichts teil
   assert.equal(rk.bereiche['eltern:allg:p_k1'].gesendet, 0);
   assert.ok(JSON.parse(K.a.getItem(GERAETEABGLEICH_SPEICHER.staende))['eltern:allg:p_k1'].log.length === 0);
@@ -172,7 +172,7 @@ test('Eingaben: ablage, zugang, personen (mit role, keys, pub), kinder, now, heu
 test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen gab/GAB_; nur im Testbau, nach lesen', () => {
   const src = fs.readFileSync(new URL('../../src/module/geraeteabgleich.mjs', import.meta.url), 'utf8');
   for (const w of ['fetch(', 'XMLHttpRequest', 'localStorage', 'indexedDB', 'Math.random', 'Date.now', 'new Date()', 'setTimeout', 'setInterval', 'document.', 'window.']) assert.equal(src.includes(w), false, w);
-  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./ereignisse.mjs', './annahme.mjs', './bereiche.mjs', './abgleich.mjs', './zulassung.mjs']);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./ansichtszustand.mjs', './ereignisse.mjs', './annahme.mjs', './bereiche.mjs', './abgleich.mjs', './zulassung.mjs']);
   for (const m of src.matchAll(/^(?:export\s+)?(?:async\s+)?(?:function\s+([\w$]+)|(?:const|let|class)\s+([\w$]+))/gm)) {
     const name = m[1] || m[2];
     assert.ok(m[0].startsWith('export') || /^(gab|GAB_)/.test(name), name);
@@ -183,4 +183,25 @@ test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Zufall; Import
   assert.ok(liste.indexOf(mod) > liste.findIndex((x) => x.name === 'lesen'), 'nach lesen');
   assert.equal(appLesen('utf8', { bauart: 'live' }).includes('geraetAbgleichen'), false, 'nicht im Live-Bau');
   assert.equal(appLesen('utf8', { bauart: 'test' }).includes('async function geraetAbgleichen('), true, 'im Testbau');
+});
+
+test('E1 completion fact requires an actual readable complete area, never missing reader, withheld, offline or pending',async()=>{
+ const world=lokalerSpeicher({now:()=>T0}),E=geraet(world,'d_E1',['p_e1']),K=geraet(world,'d_K1',['p_k1']);
+ const first=await E.sync();assert.equal(first.bereiche['kind:lern:p_k1'].vollstaendig,false,'creating an area without reading it is not a completed observation');
+ const clean=await E.sync();assert.equal(clean.bereiche['kind:lern:p_k1'].vollstaendig,true);
+ const child=await K.sync();assert.equal(child.bereiche['eltern:allg:p_k1'].vollstaendig,false,'no reader is not a clean read');assert.equal(child.bereiche['eltern:allg:p_k1'].leer,false);
+ const withheld=await E.sync({inDieApp:false});assert.equal(withheld.bereiche['kind:lern:p_k1'].vollstaendig,false);
+ const z=world.geraet('d_E1');z.offline();const offline=await geraetAbgleichen({ablage:E.a,zugang:z,personen:{p_e1:P.p_e1},kinder:[KIND()],verzeichnis:VZ(),now:T0+300000,heute:HEUTE});assert.ok(Object.values(offline.bereiche).every(b=>b.vollstaendig!==true));assert.ok(Object.values(offline.bereiche).every(b=>b.leer!==true));z.online();
+ await world.geraet('d_SyntheticPending').put('kind:lern:p_k1','d_SyntheticPending',{nr:1,inhalt:{v:1,kv:999,eintraege:[]}});const pending=await E.sync();assert.equal(pending.bereiche['kind:lern:p_k1'].ok,true);assert.equal(pending.bereiche['kind:lern:p_k1'].vollstaendig,false,'pending transport is not a complete observation');
+});
+
+test('E1 an older readable version without the current version cannot attest completion, even with no pending bundle',async()=>{
+ const world=lokalerSpeicher({now:()=>T0}),E=geraet(world,'d_E1',['p_e1']),K=geraet(world,'d_K1',['p_k1']);await E.sync();await K.sync();await E.sync();
+ const {zulassungAus,aktiveMitglieder}=await import('../../src/module/zulassung.mjs'),{schluesselVerteilen,schluesselLesen}=await import('../../src/module/bereiche.mjs');const area='kind:lern:p_k1';
+ const state=JSON.parse(E.a.getItem(GERAETEABGLEICH_SPEICHER.staende))[area],members=aktiveMitglieder(await zulassungAus(state.log,{area,anker:KIND().anker,now:T0+300000}));
+ // A legitimate distribution step produces a newer version before any new
+ // bundle is published. Existing signed entries are never altered by this test.
+ await schluesselVerteilen(E.z,area,{soll:[{id:'p_e1',pub:P.p_e1.pub}],ich:'p_e1',meineSchluessel:P.p_e1.keys,mitglieder:members});
+ const read=await schluesselLesen(K.z,area,{ich:'p_k1',meineSchluessel:P.p_k1.keys,mitglieder:members});assert.equal(read.aktuell,2);assert.deepEqual([...read.keys.keys()],[1]);assert.ok(read.lesbar.size>0);
+ const result=await K.sync();assert.equal(result.bereiche[area].ok,true);assert.equal(result.bereiche[area].verworfen.length,0);assert.equal(JSON.parse(K.a.getItem(GERAETEABGLEICH_SPEICHER.staende))[area].wartend.length,0);assert.equal(result.bereiche[area].vollstaendig,false,'older readable data alone cannot resolve an alert');assert.equal(result.bereiche[area].leer,false);
 });

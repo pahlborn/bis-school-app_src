@@ -142,7 +142,7 @@ export function familiePruefen(volleApp, html, manifest, { woerter = [], schule 
   pruef(`feste Speicherstellen nur mit bqf_ (${literal.length} gefunden)`, fremd.length ? fremd.join(', ') : literal.length ? '' : 'keine gefunden');
   pruef('Token-Eintrag bqf_gh', app.includes(TOKEN_ZEILE_FAMILIE) && zaehle(app, /const GITHUB_TOKEN_SCHLUESSEL = /g) === 1 ? '' : 'GITHUB_TOKEN_SCHLUESSEL ist nicht bqf_gh');
   const gk = /const GLOBAL_KEYS=\/\^\(([^)]*)\)\$\//.exec(app);
-  const fehlendGlobal = ['gh', 'abgleich', 'abgleichVerworfen', 'geraetEntfernen'].filter((n) => !gk || !gk[1].split('|').includes(n));
+  const fehlendGlobal = ['gh', 'abgleich', 'abgleichBeobachtung', 'abgleichVerworfen', 'geraetEntfernen'].filter((n) => !gk || !gk[1].split('|').includes(n));
   pruef('Geraetedaten und Token geraeteweit (GLOBAL_KEYS)', fehlendGlobal.length ? 'fehlt: ' + fehlendGlobal.join(', ') : '');
 
   // mit dem Familien-Repo verbunden: Marke ersetzt, genau eine Stelle, genau dieser Speicher (echtes GitHub)

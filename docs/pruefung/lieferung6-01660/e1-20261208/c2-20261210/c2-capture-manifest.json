@@ -1,0 +1,42 @@
+{
+  "product": "Big Quest",
+  "version": "0.166.0-beta",
+  "files": {
+    "info-field-after758-390-light.png": {
+      "bytes": 962,
+      "sha256": "129ff9732d71ed31ce3474145757e1d7aef5504fb9ad126f9b84a5539670094e"
+    },
+    "info-field-after758-390-dark.png": {
+      "bytes": 948,
+      "sha256": "11927858122864334a3f5b6e972f239adb673bbd8090e0bf0d1672a530b55038"
+    },
+    "info-field-after758-820-light.png": {
+      "bytes": 1041,
+      "sha256": "4f466fdab89203e8e6a0d546a27c8b1314a4a9850ce4b7c987778a8d398677d8"
+    },
+    "info-field-after758-820-dark.png": {
+      "bytes": 1023,
+      "sha256": "eea5cc393d2672918a66a23f7369e3b49dd56c2f6a06d427c2c2a33af1d7ab33"
+    },
+    "info-field-before546-390-light.png": {
+      "bytes": 968,
+      "sha256": "edc9a5f5b0f819b8144326eb11b3f2c48dbed8398ea899e94832b4ecb81f85bf"
+    },
+    "info-field-before546-390-dark.png": {
+      "bytes": 948,
+      "sha256": "11927858122864334a3f5b6e972f239adb673bbd8090e0bf0d1672a530b55038"
+    },
+    "info-field-before546-820-light.png": {
+      "bytes": 1044,
+      "sha256": "e20113badae3bbcc8b98a7582797894d983d2c97e1183d7248204a06a3d3784d"
+    },
+    "info-field-before546-820-dark.png": {
+      "bytes": 1023,
+      "sha256": "eea5cc393d2672918a66a23f7369e3b49dd56c2f6a06d427c2c2a33af1d7ab33"
+    },
+    "c2-product-measurements.json": {
+      "bytes": 11883,
+      "sha256": "18ffe8f10d4ff1f45e740fb249ffd1d9d1c8501a850867e80e4c9e4c56f403b1"
+    }
+  }
+}

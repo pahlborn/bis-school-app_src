@@ -10,6 +10,38 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
   "epics": [],
+  "stories": [
+    {
+      "en": "Honig light mode uses warm Info notices and neutral Info badges. A child’s school-topic report appears as a green success notice in both themes; View keeps its existing action.",
+      "de": "Honig im hellen Modus nutzt warme Info-Hinweise und neutrale Info-Kennzeichen. Die Schulmeldung eines Kindes erscheint in beiden Modi als grüner Erfolgshinweis; Ansehen behält seine bisherige Aktion."
+    },
+    {
+      "en": "The grown-ups header keeps Menu, one other-language SVG flag, Help, and Log out visible. Child selection, sync status, and the authorized chapters keep their existing actions.",
+      "de": "Die Kopfzeile im Elternbereich zeigt Menü, eine SVG-Flagge für die andere Sprache, Hilfe und Abmelden. Kindauswahl, Abgleichzeile und berechtigte Kapitel behalten ihre bisherigen Aktionen."
+    },
+    {
+      "en": "Light mode uses the Honig colors for parents and children. Named notices and settings scopes follow Styleguide delivery 6; the overview keeps two subject tiles per row.",
+      "de": "Der helle Modus nutzt die Honig-Farben für Eltern und Kinder. Hinweise mit Namen und die Geltungsbereiche der Einstellungen folgen Styleguide Lieferung 6; die Übersicht behält zwei Fachkacheln pro Zeile."
+    }
+  ],
+  "bugfixes": [
+    {
+      "en": "Opening the grown-ups area has a 15-second deadline. If loading cannot finish, BQ-3001 explains the next step. Try again cancels the old attempt and starts a fresh one without losing your current settings view. A successfully checked empty child record no longer stays loading.",
+      "de": "Das Öffnen des Elternbereichs hat eine Zeitgrenze von 15 Sekunden. Kann das Laden nicht abgeschlossen werden, erklärt BQ-3001 das weitere Vorgehen. Erneut versuchen beendet den alten Versuch und startet neu, ohne die aktuelle Einstellungsansicht zu verlieren. Ein erfolgreich geprüfter leerer Lernstand bleibt nicht mehr im Laden hängen."
+    },
+    {
+      "en": "Input fields and checkboxes use the approved shared field borders in both themes. Browsers without container queries receive the narrow shared layouts; Info buttons retain their existing square touch target.",
+      "de": "Eingabefelder und Kästchen nutzen die freigegebenen gemeinsamen Feldrahmen in beiden Modi. Browser ohne Container Queries erhalten die schmalen gemeinsamen Ansichten; Info-Knöpfe behalten ihre vorhandene quadratische Tippfläche."
+    },
+    {
+      "en": "Parents see matching counts and lists only for unread rejections from the last observed sync. A later complete successful sync of the same area resolves its alert; Hide only hides the alert on this device; the entry remains saved for the admin. Older history and technical details are available only in the authorized Admin diagnosis. Security checks stay unchanged.",
+      "de": "Eltern sehen übereinstimmende Zahlen und Listen nur für ungelesene Ablehnungen des zuletzt beobachteten Abgleichs. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt dessen Meldung; Ausblenden bleibt eine lokale Lesebestätigung und behebt nichts; der Eintrag bleibt für den Admin gespeichert. Älterer Verlauf und technische Angaben stehen ausschließlich in der berechtigten Admin-Diagnose. Die Sicherheitsprüfung bleibt unverändert."
+    }
+  ]
+},
+  history: [{
+  "version": "V 0.165.2 (Betaversion)",
+  "epics": [],
   "stories": [],
   "bugfixes": [
     {
@@ -37,8 +69,7 @@ export const RELEASE_NOTES = {
       "de": "Die Übersicht zeigt den tatsächlichen Titelfortschritt und die letzten Inhaltsdaumen. Bei kompakten Learning-goal-Zeilen bleibt der ausführliche Verlauf in der bestehenden Fachansicht erreichbar. Familie und Abzeichen nutzen die gemeinsamen Bausteine."
     }
   ]
-},
-  history: [{
+},{
   "version": "V 0.165.1 (Betaversion)",
   "epics": [],
   "stories": [],

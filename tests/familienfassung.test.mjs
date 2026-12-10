@@ -81,7 +81,7 @@ test('Bau: Suchlauf bestanden, fuenf Dateien, Huelle mit Tresor, im Tresor der u
   assert.ok(APP.includes(TOKEN_ZEILE_FAMILIE));
   assert.ok(APP.includes('const APP_VERSION={"major":0,"minor":998,"patch":0,"kanal":"beta","hash":"fam1234"'), 'Version eingesetzt');
   assert.ok(APP.includes("localStorage.getItem('bq_schluessel')") && APP.split('bq_schluessel').length === 2, 'Familienschluessel genau einmal (Selbst-Aktualisierung)');
-  assert.match(APP, /const GLOBAL_KEYS=\/\^\(abgleich\|abgleichVerworfen\|geraetEntfernen\|gh\|session\|/);
+  assert.match(APP, /const GLOBAL_KEYS=\/\^\(abgleich\|abgleichBeobachtung\|abgleichVerworfen\|geraetEntfernen\|gh\|session\|/);
   for (const k of ["'bqf_session'", "'bqf_kontoListe'", "'bqf_abgleich'", "'bqf_evDevice'", "'bqf_gh'", "'bqUpdateTo'"]) assert.ok(APP.includes(k), k);
   assert.ok(!/bq2_|\bbqt_/.test(APP), 'kein bq2_ und kein bqt_');
   assert.match(APP, /<title>[^<]*Big Quest<\/title>/, 'Titel wie Kathies App');
@@ -127,7 +127,8 @@ test('Gegenproben Suchlauf: jede Abweichung wird gefunden', () => {
   nurFund(APP.replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito"></head>'), 'Schriften eingebettet');
   nurFund(APP.replace(/url\(data:font\/woff2;base64,[A-Za-z0-9+/]+={0,2}\)/, 'url(x.woff2)'), 'Schriften eingebettet');
   nurFund(APP.replace(TOKEN_ZEILE_FAMILIE, "const GITHUB_TOKEN_SCHLUESSEL = 'bqf_token';"), 'Token-Eintrag');
-  nurFund(APP.replace('const GLOBAL_KEYS=/^(abgleich|abgleichVerworfen|geraetEntfernen|gh|', 'const GLOBAL_KEYS=/^(abgleich|abgleichVerworfen|geraetEntfernen|'), 'Geraetedaten und Token');
+  nurFund(APP.replace('const GLOBAL_KEYS=/^(abgleich|abgleichBeobachtung|abgleichVerworfen|geraetEntfernen|gh|', 'const GLOBAL_KEYS=/^(abgleich|abgleichBeobachtung|abgleichVerworfen|geraetEntfernen|'), 'Geraetedaten und Token');
+  nurFund(APP.replace('const GLOBAL_KEYS=/^(abgleich|abgleichBeobachtung|','const GLOBAL_KEYS=/^(abgleich|'), 'Geraetedaten und Token');
   // Speicher: Marke, null, anderes Repo (Kathies App, Test-Repo), Nachbau-Adresse, Unterordner, zweimal
   const mitSpeicher = (s) => APP.replace(SPEICHER_ZEILE, () => 'const KONTO_SPEICHER=' + s + ';');
   for (const s of [SPEICHER_MARKE, 'null', JSON.stringify({ ...SPEICHER_FAMILIE, repo: 'pahlborn/bis-school-app' }), JSON.stringify({ ...SPEICHER_FAMILIE, repo: 'pahlborn/bis-school-app-familie2' }),
@@ -340,11 +341,11 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   await familyCopyBrowser(P, W);
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-familie-kandidat');
   const candidate = await familieBauen(TEST_PW, { ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 165, 2, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 0, 'beta']);
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
-  t.diagnostic('C/G candidate family: 0.165.1-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+  t.diagnostic('C/G candidate family: 0.166.0-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
 
 
   // Export: lesbare Seite und JSON
@@ -457,7 +458,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   }
 });
 
-test('Sandbox: "nicht uebernommen" zaehlt nur Gefaelschtes und Eintraege ohne Berechtigung', async (t) => {
+test('Sandbox: current rejection count uses one observed dataset, retained legacy history stays silent', async (t) => {
   const W = await welt();
   const P = geraet(t, W, { name: 'Peters Laptop', hash: await W.startlink('peter') });
   await registrieren(P);
@@ -466,11 +467,13 @@ test('Sandbox: "nicht uebernommen" zaehlt nur Gefaelschtes und Eintraege ohne Be
   const zeile = () => P.S.lauf(() => P.S.holen('kontoZeileHTML')());
   const setze = (l) => P.S.ablage.set('bqf_abgleichVerworfen', JSON.stringify(l));
   setze([{ bereich: 'familie:x', grund: 'autor-unbekannt' }, { grund: 'geraet-nicht-angemeldet' }, { grund: 'stand-alt' }, { grund: 'format' }]);
-  assert.doesNotMatch(zeile(), /nicht übernommen/, 'harmlos: keine Zahl');
+  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy records alone are silent');
   const area='person:'+P.liste()[0].id;
   setze([{ grund: 'autor-unbekannt' }, ...['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund})), {bereich:'person:p_foreign',grund:'unterschrift'}]);
-  assert.match(zeile(), /BQ-3002[\s\S]*3 gespeicherte Zurückweisungen/);
-  assert.doesNotMatch(zeile(), /4 gespeicherte/, 'foreign rejection does not count for this parent');
+  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy storage alone is not a current observation');
+  const records=['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund}));P.S.lauf(()=>P.S.holen('observeSyncRejections')(P.S.holen('localStorage'),{bereiche:{[area]:{ok:true,vollstaendig:true,verworfen:records}},verworfen:records},Date.now()));
+  assert.match(zeile(), /BQ-3002[\s\S]*3 aktuelle Zurückweisungen/);
+  assert.doesNotMatch(zeile(), /4 aktuelle/, 'foreign rejection does not count for this parent');
 });
 
 test('Kathies App (Live-Bau): nichts davon - kein Export/Loeschen, kein Abschnitt dazu, Schuldaten weiter aus dem Bau', () => {
@@ -509,7 +512,7 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
     assert.equal(await page.locator('[data-psec="school"]').count(), 0, 'counterproof: no school section before account login');
     assert.equal(await page.locator('.pbackup-note').count(), 0, 'counterproof: no backup tip before account login');
     await elternMenueAktion(page,'#parentClose');
-    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.165\b/);
+    if (candidate) assert.match(await page.locator('#loginVersion').innerText(), /0\.166\b/);
     await page.locator('#roleAdult').click();
     await page.locator('#loginUser').fill(accountUser);
     await page.locator('#loginPw').fill(P.pw);

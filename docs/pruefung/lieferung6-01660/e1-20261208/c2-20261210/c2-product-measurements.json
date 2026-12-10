@@ -1,0 +1,440 @@
+{
+  "product": "Big Quest",
+  "version": "0.166.0-beta",
+  "evidence": "Actual local Chromium 141.0.7390.37 app rendering with synthetic data; unchanged source stylesheet; original cropped PNGs, no image editing",
+  "measurement": "WCAG sRGB relative-luminance contrast; computed painted backgrounds verified by exact RGB hits in each original PNG",
+  "captures": [
+    {
+      "file": "info-field-after758-390-light.png",
+      "sha256": "129ff9732d71ed31ce3474145757e1d7aef5504fb9ad126f9b84a5539670094e",
+      "source_head": "75862d3d58ef4955d4b19e928cd4ff132b4ec8ea",
+      "source_index_sha256": "77efce97a9ce841c5865346b8bc4840285e7867785f27ab972000f7ffa887f8d",
+      "canonical_stylesheet_sha256": "4e4abf3073bfdc1c86fb4b2f3108e9d68020c46566d5b39f5346dd61416588d6",
+      "viewport_css_px": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "light",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 234,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 248,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 71,
+        "y": 519.109375,
+        "width": 248,
+        "height": 102
+      },
+      "border_rgb": [
+        146,
+        125,
+        75
+      ],
+      "inner_rgb": [
+        255,
+        252,
+        241
+      ],
+      "outer_rgb": [
+        239,
+        229,
+        207
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 3.8891734122692005,
+      "contrast_to_outer": 3.1915706638492,
+      "meets_3_to_1": true,
+      "exact_original_pixel_hits": {
+        "border": 564,
+        "inner": 19852,
+        "outer": 4770
+      }
+    },
+    {
+      "file": "info-field-after758-390-dark.png",
+      "sha256": "11927858122864334a3f5b6e972f239adb673bbd8090e0bf0d1672a530b55038",
+      "source_head": "75862d3d58ef4955d4b19e928cd4ff132b4ec8ea",
+      "source_index_sha256": "77efce97a9ce841c5865346b8bc4840285e7867785f27ab972000f7ffa887f8d",
+      "canonical_stylesheet_sha256": "4e4abf3073bfdc1c86fb4b2f3108e9d68020c46566d5b39f5346dd61416588d6",
+      "viewport_css_px": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "dark",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 234,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 248,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 71,
+        "y": 519.109375,
+        "width": 248,
+        "height": 102
+      },
+      "border_rgb": [
+        122,
+        136,
+        158
+      ],
+      "inner_rgb": [
+        26,
+        35,
+        56
+      ],
+      "outer_rgb": [
+        42,
+        57,
+        90
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 4.355695201065772,
+      "contrast_to_outer": 3.190513775997578,
+      "meets_3_to_1": true,
+      "exact_original_pixel_hits": {
+        "border": 564,
+        "inner": 19852,
+        "outer": 4770
+      }
+    },
+    {
+      "file": "info-field-after758-820-light.png",
+      "sha256": "4f466fdab89203e8e6a0d546a27c8b1314a4a9850ce4b7c987778a8d398677d8",
+      "source_head": "75862d3d58ef4955d4b19e928cd4ff132b4ec8ea",
+      "source_index_sha256": "77efce97a9ce841c5865346b8bc4840285e7867785f27ab972000f7ffa887f8d",
+      "canonical_stylesheet_sha256": "4e4abf3073bfdc1c86fb4b2f3108e9d68020c46566d5b39f5346dd61416588d6",
+      "viewport_css_px": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "light",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 380,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 394,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 213,
+        "y": 539.109375,
+        "width": 394,
+        "height": 102
+      },
+      "border_rgb": [
+        146,
+        125,
+        75
+      ],
+      "inner_rgb": [
+        255,
+        252,
+        241
+      ],
+      "outer_rgb": [
+        239,
+        229,
+        207
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 3.8891734122692005,
+      "contrast_to_outer": 3.1915706638492,
+      "meets_3_to_1": true,
+      "exact_original_pixel_hits": {
+        "border": 856,
+        "inner": 32408,
+        "outer": 6814
+      }
+    },
+    {
+      "file": "info-field-after758-820-dark.png",
+      "sha256": "eea5cc393d2672918a66a23f7369e3b49dd56c2f6a06d427c2c2a33af1d7ab33",
+      "source_head": "75862d3d58ef4955d4b19e928cd4ff132b4ec8ea",
+      "source_index_sha256": "77efce97a9ce841c5865346b8bc4840285e7867785f27ab972000f7ffa887f8d",
+      "canonical_stylesheet_sha256": "4e4abf3073bfdc1c86fb4b2f3108e9d68020c46566d5b39f5346dd61416588d6",
+      "viewport_css_px": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "dark",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 380,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 394,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 213,
+        "y": 539.109375,
+        "width": 394,
+        "height": 102
+      },
+      "border_rgb": [
+        122,
+        136,
+        158
+      ],
+      "inner_rgb": [
+        26,
+        35,
+        56
+      ],
+      "outer_rgb": [
+        42,
+        57,
+        90
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 4.355695201065772,
+      "contrast_to_outer": 3.190513775997578,
+      "meets_3_to_1": true,
+      "exact_original_pixel_hits": {
+        "border": 856,
+        "inner": 32408,
+        "outer": 6814
+      }
+    },
+    {
+      "file": "info-field-before546-390-light.png",
+      "sha256": "edc9a5f5b0f819b8144326eb11b3f2c48dbed8398ea899e94832b4ecb81f85bf",
+      "source_head": "546ec571a7c9434dfcf40f56d3f5bf7136275125",
+      "source_index_sha256": "9e16b58a3a88a307e3e34295a7313f8f7b43caf799e6e3c859af94c50ff8d7e9",
+      "canonical_stylesheet_sha256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "viewport_css_px": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "light",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 234,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 248,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 71,
+        "y": 519.109375,
+        "width": 248,
+        "height": 102
+      },
+      "border_rgb": [
+        156,
+        134,
+        80
+      ],
+      "inner_rgb": [
+        255,
+        252,
+        241
+      ],
+      "outer_rgb": [
+        239,
+        229,
+        207
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 3.4424569435901655,
+      "contrast_to_outer": 2.8249819249679335,
+      "meets_3_to_1": false,
+      "exact_original_pixel_hits": {
+        "border": 564,
+        "inner": 19852,
+        "outer": 4770
+      }
+    },
+    {
+      "file": "info-field-before546-390-dark.png",
+      "sha256": "11927858122864334a3f5b6e972f239adb673bbd8090e0bf0d1672a530b55038",
+      "source_head": "546ec571a7c9434dfcf40f56d3f5bf7136275125",
+      "source_index_sha256": "9e16b58a3a88a307e3e34295a7313f8f7b43caf799e6e3c859af94c50ff8d7e9",
+      "canonical_stylesheet_sha256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "viewport_css_px": {
+        "width": 390,
+        "height": 1100
+      },
+      "theme": "dark",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 234,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 248,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 71,
+        "y": 519.109375,
+        "width": 248,
+        "height": 102
+      },
+      "border_rgb": [
+        122,
+        136,
+        158
+      ],
+      "inner_rgb": [
+        26,
+        35,
+        56
+      ],
+      "outer_rgb": [
+        42,
+        57,
+        90
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 4.355695201065772,
+      "contrast_to_outer": 3.190513775997578,
+      "meets_3_to_1": true,
+      "exact_original_pixel_hits": {
+        "border": 564,
+        "inner": 19852,
+        "outer": 4770
+      }
+    },
+    {
+      "file": "info-field-before546-820-light.png",
+      "sha256": "e20113badae3bbcc8b98a7582797894d983d2c97e1183d7248204a06a3d3784d",
+      "source_head": "546ec571a7c9434dfcf40f56d3f5bf7136275125",
+      "source_index_sha256": "9e16b58a3a88a307e3e34295a7313f8f7b43caf799e6e3c859af94c50ff8d7e9",
+      "canonical_stylesheet_sha256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "viewport_css_px": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "light",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 380,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 394,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 213,
+        "y": 539.109375,
+        "width": 394,
+        "height": 102
+      },
+      "border_rgb": [
+        156,
+        134,
+        80
+      ],
+      "inner_rgb": [
+        255,
+        252,
+        241
+      ],
+      "outer_rgb": [
+        239,
+        229,
+        207
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 3.4424569435901655,
+      "contrast_to_outer": 2.8249819249679335,
+      "meets_3_to_1": false,
+      "exact_original_pixel_hits": {
+        "border": 856,
+        "inner": 32408,
+        "outer": 6814
+      }
+    },
+    {
+      "file": "info-field-before546-820-dark.png",
+      "sha256": "eea5cc393d2672918a66a23f7369e3b49dd56c2f6a06d427c2c2a33af1d7ab33",
+      "source_head": "546ec571a7c9434dfcf40f56d3f5bf7136275125",
+      "source_index_sha256": "9e16b58a3a88a307e3e34295a7313f8f7b43caf799e6e3c859af94c50ff8d7e9",
+      "canonical_stylesheet_sha256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+      "viewport_css_px": {
+        "width": 820,
+        "height": 1100
+      },
+      "theme": "dark",
+      "palette": "honig",
+      "selector": "textarea[name=\"source\"]",
+      "context": "Evaluation text input in Info panel; blank and enabled",
+      "control_css_px": {
+        "width": 380,
+        "height": 88
+      },
+      "capture_px": {
+        "width": 394,
+        "height": 102
+      },
+      "clip_css_px": {
+        "x": 213,
+        "y": 539.109375,
+        "width": 394,
+        "height": 102
+      },
+      "border_rgb": [
+        122,
+        136,
+        158
+      ],
+      "inner_rgb": [
+        26,
+        35,
+        56
+      ],
+      "outer_rgb": [
+        42,
+        57,
+        90
+      ],
+      "border_css_width": "1px",
+      "border_style": "solid",
+      "contrast_to_inner": 4.355695201065772,
+      "contrast_to_outer": 3.190513775997578,
+      "meets_3_to_1": true,
+      "exact_original_pixel_hits": {
+        "border": 856,
+        "inner": 32408,
+        "outer": 6814
+      }
+    }
+  ]
+}

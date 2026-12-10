@@ -1,0 +1,3554 @@
+{
+  "metadataSHA256": "f42d90637dcb1d6be711e1b37598d1a441b98df8e55e5a96a723be20cdd708d9",
+  "analysisScriptSHA256": "c030de1290d6c070d526bbe2ca5be785d718400dd48701750a51059202edf797",
+  "method": "Each changed pixel square must intersect the physical-pixel-snapped outer rounded CSS rectangle (bounds derived from all four original straight-edge paint locations, independently equal nearest CSS-edge rounding at DPR1), and must not lie wholly within its inner rounded rectangle (actual border width/radius). Its RGB delta must fit the old/new border-color delta with one 8-bit quantization unit per channel. No whole-field or content mask. Images remain original.",
+  "negativeCases": [
+    {
+      "case": "center-interior",
+      "x": 195,
+      "y": 48,
+      "beforePixel": [
+        220,
+        203,
+        152
+      ],
+      "afterPixel": [
+        156,
+        134,
+        80
+      ],
+      "borderColorDeltaAloneAccepts": true,
+      "roundedBorderGeometryRejects": true,
+      "imagesMutatedOnlyInMemory": true,
+      "originalsUnchanged": true
+    },
+    {
+      "case": "outside-fields",
+      "x": 0,
+      "y": 0,
+      "beforePixel": [
+        220,
+        203,
+        152
+      ],
+      "afterPixel": [
+        156,
+        134,
+        80
+      ],
+      "borderColorDeltaAloneAccepts": true,
+      "roundedBorderGeometryRejects": true,
+      "imagesMutatedOnlyInMemory": true,
+      "originalsUnchanged": true
+    }
+  ],
+  "pairs": [
+    {
+      "scene": "first-steps",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-first-steps-390-light.png",
+      "after": "modern-after-first-steps-390-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-subject-390-light.png",
+      "after": "modern-after-subject-390-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject-preview",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-subject-preview-390-light.png",
+      "after": "modern-after-subject-preview-390-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "forms",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-forms-390-light.png",
+      "after": "modern-after-forms-390-light.png",
+      "changedPixels": 4394,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 25.5625,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 26,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 26,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 69,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 47,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 47,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 102.859375,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 103,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 103,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 146,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 124,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 124,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 44,
+            "y": 236.234375,
+            "width": 58,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 44,
+            "y": 236,
+            "width": 58,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 73,
+              "y": 236,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 73,
+              "y": 279,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 44,
+              "y": 258,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 101,
+              "y": 258,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 108,
+            "y": 236.234375,
+            "width": 113,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 108,
+            "y": 236,
+            "width": 113,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 164,
+              "y": 236,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 164,
+              "y": 279,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 108,
+              "y": 258,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 220,
+              "y": 258,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 834.875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 835,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 835,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 878,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 856,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 856,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 916.171875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 916,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 916,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 959,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 938,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 938,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 997.46875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 997,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 997,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 1040,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 1019,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 1019,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "locked",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-locked-390-light.png",
+      "after": "modern-after-locked-390-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "child-practice",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-child-practice-390-light.png",
+      "after": "modern-after-child-practice-390-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "child-profile",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-child-profile-390-light.png",
+      "after": "modern-after-child-profile-390-light.png",
+      "changedPixels": 1418,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 38,
+            "y": 400.3125,
+            "width": 153,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 38,
+            "y": 400,
+            "width": 153,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 114,
+              "y": 400,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 114,
+              "y": 443,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 38,
+              "y": 422,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 190,
+              "y": 422,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 199,
+            "y": 400.3125,
+            "width": 153,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 199,
+            "y": 400,
+            "width": 153,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 275,
+              "y": 400,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 275,
+              "y": 443,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 199,
+              "y": 422,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 351,
+              "y": 422,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 38,
+            "y": 496.6875,
+            "width": 58,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 38,
+            "y": 497,
+            "width": 58,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 67,
+              "y": 497,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 67,
+              "y": 540,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 38,
+              "y": 518,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 95,
+              "y": 518,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 102,
+            "y": 496.6875,
+            "width": 113,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 102,
+            "y": 497,
+            "width": 113,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 158,
+              "y": 497,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 158,
+              "y": 540,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 102,
+              "y": 518,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 214,
+              "y": 518,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "first-steps",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-first-steps-390-dark.png",
+      "after": "modern-after-first-steps-390-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-subject-390-dark.png",
+      "after": "modern-after-subject-390-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject-preview",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-subject-preview-390-dark.png",
+      "after": "modern-after-subject-preview-390-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "forms",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-forms-390-dark.png",
+      "after": "modern-after-forms-390-dark.png",
+      "changedPixels": 4394,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 25.5625,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 26,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 26,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 69,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 47,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 47,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 102.859375,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 103,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 103,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 146,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 124,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 124,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 44,
+            "y": 236.234375,
+            "width": 58,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 44,
+            "y": 236,
+            "width": 58,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 73,
+              "y": 236,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 73,
+              "y": 279,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 44,
+              "y": 258,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 101,
+              "y": 258,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 108,
+            "y": 236.234375,
+            "width": 113,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 108,
+            "y": 236,
+            "width": 113,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 164,
+              "y": 236,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 164,
+              "y": 279,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 108,
+              "y": 258,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 220,
+              "y": 258,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 834.875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 835,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 835,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 878,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 856,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 856,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 916.171875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 916,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 916,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 959,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 938,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 938,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 997.46875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 997,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 997,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 1040,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 1019,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 1019,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "locked",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-locked-390-dark.png",
+      "after": "modern-after-locked-390-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "child-practice",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-child-practice-390-dark.png",
+      "after": "modern-after-child-practice-390-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "child-profile",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-child-profile-390-dark.png",
+      "after": "modern-after-child-profile-390-dark.png",
+      "changedPixels": 1418,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 38,
+            "y": 400.3125,
+            "width": 153,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 38,
+            "y": 400,
+            "width": 153,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 114,
+              "y": 400,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 114,
+              "y": 443,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 38,
+              "y": 422,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 190,
+              "y": 422,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 199,
+            "y": 400.3125,
+            "width": 153,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 199,
+            "y": 400,
+            "width": 153,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 275,
+              "y": 400,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 275,
+              "y": 443,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 199,
+              "y": 422,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 351,
+              "y": 422,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 38,
+            "y": 496.6875,
+            "width": 58,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 38,
+            "y": 497,
+            "width": 58,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 67,
+              "y": 497,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 67,
+              "y": 540,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 38,
+              "y": 518,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 95,
+              "y": 518,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 102,
+            "y": 496.6875,
+            "width": 113,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 102,
+            "y": 497,
+            "width": 113,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 158,
+              "y": 497,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 158,
+              "y": 540,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 102,
+              "y": 518,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 214,
+              "y": 518,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "first-steps",
+      "width": 820,
+      "theme": "light",
+      "before": "modern-before-first-steps-820-light.png",
+      "after": "modern-after-first-steps-820-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject",
+      "width": 820,
+      "theme": "light",
+      "before": "modern-before-subject-820-light.png",
+      "after": "modern-after-subject-820-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject-preview",
+      "width": 820,
+      "theme": "light",
+      "before": "modern-before-subject-preview-820-light.png",
+      "after": "modern-after-subject-preview-820-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "forms",
+      "width": 820,
+      "theme": "light",
+      "before": "modern-before-forms-820-light.png",
+      "after": "modern-after-forms-820-light.png",
+      "changedPixels": 4030,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 167,
+            "y": 156.5625,
+            "width": 239,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 167,
+            "y": 157,
+            "width": 239,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 286,
+              "y": 157,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 286,
+              "y": 200,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 167,
+              "y": 178,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 405,
+              "y": 178,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 414,
+            "y": 156.5625,
+            "width": 239,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 414,
+            "y": 157,
+            "width": 239,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 533,
+              "y": 157,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 533,
+              "y": 200,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 414,
+              "y": 178,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 652,
+              "y": 178,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 178,
+            "y": 289.9375,
+            "width": 58,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 178,
+            "y": 290,
+            "width": 58,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 207,
+              "y": 290,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 207,
+              "y": 333,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 178,
+              "y": 311,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 235,
+              "y": 311,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 242,
+            "y": 289.9375,
+            "width": 113,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 242,
+            "y": 290,
+            "width": 113,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 298,
+              "y": 290,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 298,
+              "y": 333,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 242,
+              "y": 311,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 354,
+              "y": 311,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 167,
+            "y": 827.6875,
+            "width": 486,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 167,
+            "y": 828,
+            "width": 486,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 410,
+              "y": 828,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 410,
+              "y": 871,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 167,
+              "y": 849,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 652,
+              "y": 849,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 167,
+            "y": 908.984375,
+            "width": 237,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 167,
+            "y": 909,
+            "width": 237,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 285,
+              "y": 909,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 285,
+              "y": 952,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 167,
+              "y": 930,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 403,
+              "y": 930,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 416,
+            "y": 908.984375,
+            "width": 237,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 416,
+            "y": 909,
+            "width": 237,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 534,
+              "y": 909,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 534,
+              "y": 952,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 416,
+              "y": 930,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 652,
+              "y": 930,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "locked",
+      "width": 820,
+      "theme": "light",
+      "before": "modern-before-locked-820-light.png",
+      "after": "modern-after-locked-820-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "child-practice",
+      "width": 820,
+      "theme": "light",
+      "before": "modern-before-child-practice-820-light.png",
+      "after": "modern-after-child-practice-820-light.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "first-steps",
+      "width": 820,
+      "theme": "dark",
+      "before": "modern-before-first-steps-820-dark.png",
+      "after": "modern-after-first-steps-820-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject",
+      "width": 820,
+      "theme": "dark",
+      "before": "modern-before-subject-820-dark.png",
+      "after": "modern-after-subject-820-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "subject-preview",
+      "width": 820,
+      "theme": "dark",
+      "before": "modern-before-subject-preview-820-dark.png",
+      "after": "modern-after-subject-preview-820-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "forms",
+      "width": 820,
+      "theme": "dark",
+      "before": "modern-before-forms-820-dark.png",
+      "after": "modern-after-forms-820-dark.png",
+      "changedPixels": 4030,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 167,
+            "y": 156.5625,
+            "width": 239,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 167,
+            "y": 157,
+            "width": 239,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 286,
+              "y": 157,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 286,
+              "y": 200,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 167,
+              "y": 178,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 405,
+              "y": 178,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 414,
+            "y": 156.5625,
+            "width": 239,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 414,
+            "y": 157,
+            "width": 239,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 533,
+              "y": 157,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 533,
+              "y": 200,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 414,
+              "y": 178,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 652,
+              "y": 178,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 178,
+            "y": 289.9375,
+            "width": 58,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 178,
+            "y": 290,
+            "width": 58,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 207,
+              "y": 290,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 207,
+              "y": 333,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 178,
+              "y": 311,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 235,
+              "y": 311,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 242,
+            "y": 289.9375,
+            "width": 113,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 242,
+            "y": 290,
+            "width": 113,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 298,
+              "y": 290,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 298,
+              "y": 333,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 242,
+              "y": 311,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 354,
+              "y": 311,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 167,
+            "y": 827.6875,
+            "width": 486,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 167,
+            "y": 828,
+            "width": 486,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 410,
+              "y": 828,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 410,
+              "y": 871,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 167,
+              "y": 849,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 652,
+              "y": 849,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 167,
+            "y": 908.984375,
+            "width": 237,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 167,
+            "y": 909,
+            "width": 237,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 285,
+              "y": 909,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 285,
+              "y": 952,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 167,
+              "y": 930,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 403,
+              "y": 930,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 416,
+            "y": 908.984375,
+            "width": 237,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 416,
+            "y": 909,
+            "width": 237,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 534,
+              "y": 909,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 534,
+              "y": 952,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 416,
+              "y": 930,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 652,
+              "y": 930,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "locked",
+      "width": 820,
+      "theme": "dark",
+      "before": "modern-before-locked-820-dark.png",
+      "after": "modern-after-locked-820-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "child-practice",
+      "width": 820,
+      "theme": "dark",
+      "before": "modern-before-child-practice-820-dark.png",
+      "after": "modern-after-child-practice-820-dark.png",
+      "changedPixels": 0,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": []
+    },
+    {
+      "scene": "login",
+      "width": 390,
+      "theme": "light",
+      "before": "modern-before-login-390-light.png",
+      "after": "modern-after-login-390-light.png",
+      "changedPixels": 1528,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 150.78125,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 151,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 151,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 194,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 172,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 172,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 234.96875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 235,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 235,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 278,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 256,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 256,
+              "before": [
+                220,
+                203,
+                152
+              ],
+              "after": [
+                156,
+                134,
+                80
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "login",
+      "width": 390,
+      "theme": "dark",
+      "before": "modern-before-login-390-dark.png",
+      "after": "modern-after-login-390-dark.png",
+      "changedPixels": 1528,
+      "changedOutsideRoundedBorderBand": 0,
+      "changedWithWrongBorderPaintDelta": 0,
+      "failures": [],
+      "rasterBorderProofs": [
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 150.78125,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 151,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 151,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 194,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 172,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 172,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        },
+        {
+          "cssRect": {
+            "x": 33,
+            "y": 234.96875,
+            "width": 324,
+            "height": 44
+          },
+          "rasterRect": {
+            "x": 33,
+            "y": 235,
+            "width": 324,
+            "height": 44
+          },
+          "boundsDerivedFromAllFourOriginalEdges": true,
+          "borderWidth": "1px",
+          "borderRadius": "10px",
+          "verifiedStraightEdges": [
+            {
+              "edge": "top",
+              "x": 195,
+              "y": 235,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "bottom",
+              "x": 195,
+              "y": 278,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "left",
+              "x": 33,
+              "y": 256,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            },
+            {
+              "edge": "right",
+              "x": 356,
+              "y": 256,
+              "before": [
+                82,
+                98,
+                122
+              ],
+              "after": [
+                122,
+                136,
+                158
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "changedPixels": 22740,
+  "outsideRoundedBorderBand": 0,
+  "wrongBorderPaintDelta": 0
+}

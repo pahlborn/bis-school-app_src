@@ -1,0 +1,58 @@
+{
+  "before": [
+    [
+      "H4",
+      "Was ist passiert?"
+    ],
+    [
+      "P",
+      "Dieser Hinweis erklärt Abgleicheinträge, die Big Quest nicht übernimmt. Für die Bereiche, auf die Sie aktuell Zugriff haben, sind keine Ablehnungseinträge vorhanden."
+    ],
+    [
+      "H4",
+      "Was bedeutet das für Ihr Kind?"
+    ],
+    [
+      "P",
+      "Zurückgewiesene Einträge wurden nicht in den Lernstand übernommen. Aus dem Ablehnungsprotokoll allein lässt sich nicht erkennen, ob der betreffende Inhalt später erfolgreich angekommen ist. Der übrige vorhandene Lernstand bleibt erhalten."
+    ],
+    [
+      "H4",
+      "Was Sie tun können"
+    ],
+    [
+      "P",
+      "Prüfen Sie Grund und Zeitpunkt unten. Bitten Sie den Admin, den vorhandenen Ablehnungseintrag und die Zugangs- und Gerätezuordnung zu prüfen. Nennen Sie BQ-3002, Zeitpunkt und Grund. Schicken Sie keine Zugangscodes, Schlüssel oder Inhalte Ihres Kindes. Eine erneute Übernahme lässt sich aus dieser Meldung nicht sicher auslösen."
+    ],
+    [
+      "P",
+      "Für Ihre aktuell zugänglichen Bereiche sind keine Ablehnungseinträge vorhanden."
+    ]
+  ],
+  "after": [
+    [
+      "H4",
+      "Was ist passiert?"
+    ],
+    [
+      "P",
+      "Beim zuletzt beobachteten Abgleich liegen für Ihre zugänglichen Bereiche keine ungelesenen Ablehnungen vor."
+    ],
+    [
+      "H4",
+      "Was bedeutet das für Ihr Kind?"
+    ],
+    [
+      "P",
+      "Der übrige Lernstand bleibt erhalten. Ein späterer vollständiger, erfolgreicher Abgleich desselben Bereichs erledigt die dortige Ablehnung."
+    ],
+    [
+      "H4",
+      "Was Sie tun können"
+    ],
+    [
+      "P",
+      "Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Ausblenden“ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert."
+    ]
+  ]
+}

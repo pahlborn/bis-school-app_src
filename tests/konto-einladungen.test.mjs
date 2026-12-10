@@ -101,6 +101,7 @@ async function erwachsenStart(G) {
   const rc = G.im('#recCode').textContent;
   G.klick('#recGo'); await G.wartenAuf('#welcomeGo'); G.klick('#welcomeGo');
   await G.sync();
+  await G.wartenAuf('#parentClose'); // sync may finish before the parent-opening key/readiness phases
   return { pw, rc };
 }
 const link = (l) => l.slice(l.indexOf('#'));

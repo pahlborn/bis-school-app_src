@@ -1,0 +1,58 @@
+{
+  "productIndexSHA256": "41c969ef3e0d32ab4bb63ad9803ba375bcadbc270784a5376a781bc3d552ea83",
+  "canonicalCSSSHA256": "a0d07f12f50956e920adcb49453ba6f75bb36ceae239368ee19d20d8d4015d0b",
+  "scope": "Bounded affected checks only; these results do not resolve the actual C2 failure or pending foreground scope. Full standard six-shard CI is an integration step.",
+  "runs": [
+    {
+      "label": "first focused run",
+      "command": "node --test --test-concurrency=2 tests/lieferung6-hinweisfarben.test.mjs tests/lieferung6-nachtrag.test.mjs",
+      "passed": 5,
+      "failed": 1,
+      "duration_ms": 51388.868951,
+      "failure": "Fixture stopped after six of the actual eight round questions; result Home button was not yet visible."
+    },
+    {
+      "label": "second focused run",
+      "command": "node --test --test-concurrency=2 tests/lieferung6-hinweisfarben.test.mjs tests/lieferung6-nachtrag.test.mjs",
+      "passed": 5,
+      "failed": 1,
+      "duration_ms": 51518.225605,
+      "failure": "Original two-optional-notice limit deferred backup behind New here and child request; no product predicate changed."
+    },
+    {
+      "label": "correct actual states",
+      "command": "node --test tests/lieferung6-hinweisfarben.test.mjs",
+      "passed": 3,
+      "failed": 0,
+      "duration_ms": 25347.410381
+    },
+    {
+      "label": "original affected checks",
+      "command": "node --test --test-concurrency=2 tests/lieferung6.test.mjs tests/module/lieferung6.test.mjs tests/version.test.mjs tests/advent-nussknacker.test.mjs tests/ui-korrektur-erhalt.test.mjs",
+      "passed": 30,
+      "failed": 0,
+      "duration_ms": 80879.480813,
+      "groups": {
+        "Advent": 7,
+        "L6 browser": 7,
+        "L6 module": 3,
+        "UI retention": 1,
+        "Version": 12
+      }
+    },
+    {
+      "label": "after deterministic actual generator change",
+      "command": "node --test tests/lieferung6-hinweisfarben.test.mjs",
+      "passed": 3,
+      "failed": 0,
+      "duration_ms": 25370.407164
+    }
+  ],
+  "distinctAffectedCasesPassing": 36,
+  "distinctCasesBreakdown": {
+    "originalAffected": 30,
+    "priorAddendum": 3,
+    "newHinweisfarben": 3
+  },
+  "oldCriteria": "Preserved all prior inverse and negative checks; canonical allowance adds one exact approved Honig line inverse and remains whole-file SHA bound. Standard test command appended exactly one new test file."
+}

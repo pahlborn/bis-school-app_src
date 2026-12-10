@@ -1,0 +1,12 @@
+{
+  "capturedAfterSource": "75862d3d58ef4955d4b19e928cd4ff132b4ec8ea",
+  "currentAppSource": "2acb9d8603e22a677ef49234d019b331bbf8a23c",
+  "canonicalStyleguideMain": "43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb",
+  "checks": {
+    "allCanonicalStylesUnchanged": true,
+    "allInlineStyleTagsUnchanged": true,
+    "actualEvaluationSourceFormBytesUnchanged": true
+  },
+  "evaluationFormSHA256": "aa36a6ce547c5012860fd68c083b802bc9e7015b1eae1384f80ae91aa15b369b",
+  "limit": "The later change groups sync observations. These remain original758 field captures, not recaptured final-page screenshots."
+}

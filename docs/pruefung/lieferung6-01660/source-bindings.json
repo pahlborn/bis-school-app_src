@@ -1,0 +1,37 @@
+{
+  "product_test_commit": "8316a06e719aba3dfb5ffe40cd6ec2281fc85473",
+  "capture_commit": "e933a69ad764da624ffe46618baf9d044d0a279c",
+  "capture_commit_delta_from_product": [
+    "docs/fehler-backlog.md",
+    "docs/konzept/handbuch-notizen.md",
+    "docs/pruefung/lieferung6-01660/README.md"
+  ],
+  "source_index_sha256": "9b5248c84e692febecf54238e47bbd1f0b03af7db7b09a12f6c38b2f9b0b13bb",
+  "source_module_sha256": "a3da5238d26616411910598ff65cefdc5d63a8c559e69bb64a99622172e99746",
+  "source_package_sha256": "a27384efb12e3f14900bc1c2ee80eed72e8cef79c71f444ceefef820c134c893",
+  "canonical_css_sha256": "3a515ca5546fa8a4549569721c53f3e4415eaa0a35c403edcaaf127114f11d2b",
+  "harness_sha256": "ac5abbe8aea2a2552358f2173cd63ac046f17ce6cf1df9fa8ff8897b1158ee48",
+  "served_fixture_sha256": "e5dcd30fd4efae82cbdd279c246cb1df16cda8ad2f25ced4d28ebe1d58c36e8f",
+  "harness_files": {
+    "tests/lieferung6-nachweis.mjs": "ac5abbe8aea2a2552358f2173cd63ac046f17ce6cf1df9fa8ff8897b1158ee48",
+    "tests/paket3-schritt2-hilfen.mjs": "5bddc4e70f8e3d52f809e8bb0e8663cd62efd4786495b3c72cf754d417f775cc",
+    "tests/paket-s-teil3-schritt1-hilfen.mjs": "a12bdfb1f0191de7e6d9230102d112c6253756dc0a197e9b1f46f01473645a32",
+    "tests/app-hilfen.mjs": "aba8088cb363701d40093e8a0914a73ede05ddb6435ec0d50b64118ce4861cee",
+    "tests/testbau-leser.mjs": "981ff96256e6bb5d6b7647e567fee11ab83f6296de1c8a245653a173d15aba6b",
+    "werkzeug/bauen.mjs": "a70729a905362efb2503e5271d01d44142e54cdd04d8d25bfa08aeea05ba522f",
+    "werkzeug/module.mjs": "0054730e6488b8d406f2205b23dc659bd311694750a46c3a601b4961db70b58b",
+    "werkzeug/version.mjs": "234bc4308e3db0591aae362fe3a40400da33085f45070546418ff21bf19b178f"
+  },
+  "pngs": 156,
+  "direct_comparison_pairs": 76,
+  "supplemental_child_home_originals": 4,
+  "image_edits": false,
+  "packaging": "OriginalPNG bytes copied and hash-checked. Capture metadata not rewritten; Markdown/ZIP added afterward. No pixel manipulation or stitching.",
+  "synthetic": true,
+  "physical_device": false,
+  "pending": [
+    "E1 actual Peter reason/time",
+    "C2 essential control contour decision"
+  ],
+  "nontext_limit": "Input and unchecked checkbox probes are actually visible/empty in both app and guide; off-switch CSS probe in app was nested under a closed group, visible=false, and is not an accessibility pass."
+}

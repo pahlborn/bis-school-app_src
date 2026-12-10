@@ -1,0 +1,885 @@
+{
+  "candidate": "0.166.0-beta (same unpublished draft)",
+  "captureCommit": "f50ad94e310fe881eedb86f555664c7fa2551c40",
+  "captureTree": "8bd6ffd28f03205faa082974bf62dd97844855e7",
+  "coverage": "82 distinct cases across the recorded source stages, including one renamed/enhanced native key case counted once; not a single 82-case run and not full final CI. Exact current product source is covered by cache-isolation-final, takt-corrected, native-freeze, retention-freeze and version-freeze. Earlier browser/bridge/E1 coverage predates only the final two shared key-cache references.",
+  "uniqueCases": 82,
+  "sameCaseTitleAliases": {
+    "F011 native key-load hang: deadline and a genuinely new key attempt recover; late open cannot read or commit keys": "F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion"
+  },
+  "greenRuns": [
+    {
+      "receipt": "affected-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "tests/module/f011.test.mjs",
+        "tests/module/paket3-schritt2.test.mjs",
+        "tests/module/geraeteabgleich.test.mjs",
+        "tests/module/github.test.mjs",
+        "tests/module/lieferung6-e1.test.mjs"
+      ],
+      "startUTC": "2026-12-10T10:26:25.299781+00:00",
+      "endUTC": "2026-12-10T10:26:28.544938+00:00",
+      "counts": {
+        "tests": 62,
+        "pass": 62,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchanged": true,
+      "node": "v22.23.4",
+      "chromium": "Chromium 141.0.7390.37",
+      "logSHA256": "63e21a999095f5e6e41d2b23dc9bc09f4acbcca0d2ae305167783127e37e703c",
+      "sourceSHA256": {
+        "index.html": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+        "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+        "src/module/github.mjs": "1ea169e57ef3089da7773445a05104123f7dc9bbfc6a5335bbb155962bd7bdd7",
+        "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+        "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+        "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+      },
+      "testNames": [
+        "F011 the named total deadline aborts an uncooperative sync and retry owns fresh work; stale callbacks cannot open",
+        "F011 signal wait settles never-ending work and ignores late success; pre-aborted work never starts",
+        "F011 GitHub headers cancellation settles and a fresh scoped access keeps shared ETag caches",
+        "F011 GitHub body cancellation settles and a fresh scoped access keeps shared ETag caches",
+        "F011 parent-only empty readiness requires the actual producer empty fact; normal privacy/admission readers stay strict",
+        "F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",
+        "Zwei Geraete ohne App: Eltern richten ein, Kind meldet sich an; Antworten und Einstellungen gehen in beide Richtungen, keine Zulassungs-Ereignisse in der App",
+        "Offline: nichts geht verloren - die Ereignisse bleiben in der App und gehen beim naechsten Abgleich raus",
+        "Abgleich in der App: inDieApp false haelt Neues zurueck (kommt beim naechsten Mal); limit - die uebrigen Bereiche werden ausgelassen, Wartezeit im Bericht",
+        "Ohne Schluessel der Person: ein Ereignis einer Person, deren Schluessel nicht auf dem Geraet liegen, wird nicht gesendet (gezaehlt); niemand mit aktuellem Schluessel -> kein-schluessel",
+        "Anmeldung des Geraets: nach der Aufnahme, auch wenn die Uhr des Kindergeraets nachgeht; ein entferntes Geraet meldet sich nicht selbst wieder an",
+        "Verworfenes wird auf dem Geraet festgehalten (hoechstens GERAETEABGLEICH_VERWORFEN_MAX, die neuesten)",
+        "Eingaben: ablage, zugang, personen (mit role, keys, pub), kinder, now, heute und die Geraete-Kennung sind Pflicht",
+        "Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen gab/GAB_; nur im Testbau, nach lesen",
+        "E1 completion fact requires an actual readable complete area, never missing reader, withheld, offline or pending",
+        "E1 an older readable version without the current version cannot attest completion, even with no pending bundle",
+        "GitHub (Nachbau): Schnittstelle vollstaendig, alle Aufrufe asynchron (auch Fehler)",
+        "GitHub (Nachbau): put/get - Kennung = Geraet/Nummer, genau der abgelegte Inhalt, Kopien",
+        "GitHub (Nachbau): ein Geraet schreibt nur eigene Buendel",
+        "GitHub (Nachbau): gleiche Nummer zweimal -> Fehler, nie ueberschreiben (auch gleichzeitig)",
+        "GitHub (Nachbau): laufende Nummer ohne Luecke; kaputte Eingaben -> ungueltig, nichts abgelegt",
+        "GitHub (Nachbau): list - stabile Reihenfolge, Merker liefert nur Neues, Bereiche getrennt",
+        "GitHub (Nachbau): keys/putKey - ersetzt nur den Eintrag dieses Halters",
+        "GitHub (Nachbau): directory/putDirectory - zweites Anlegen desselben Hash -> Fehler",
+        "GitHub (Nachbau): Einladungen - 7 Tage gueltig (stellbare Uhr; Peter 04.11.: nicht 10 Minuten), einmal nutzbar, zurueckziehen (delete)",
+        "GitHub (Nachbau): Einladung mit eigener Gueltigkeit (Startcode, Stufe 3b) - bis 7 Tage, danach abgelaufen; falsche Angaben -> ungueltig",
+        "GitHub (Nachbau): exportFile/importFile - festes Format, nur Fehlendes, doppelt einlesen aendert nichts",
+        "GitHub (Nachbau): removeArea/removeDirectory (Export und Loeschen, E8) - Bereich ganz weg, andere Bereiche und Verzeichnis unberuehrt, zweimal loeschen schadet nicht",
+        "GitHub (Nachbau): drei Geraete schreiben abwechselnd - jedes sieht jedes fremde Buendel genau einmal",
+        "GitHub (Nachbau): undurchsichtig - abgelegt werden nur verschluesselte Buendel aus krypto, kein Klartext",
+        "GitHub: Ablage im Repo nach Konzept 12 - events/, keys/, directory/, invites/ unter dem Unterordner",
+        "GitHub: vorhandene Datei wird nie ueberschrieben - weder Buendel noch Verzeichnis noch Einladung",
+        "GitHub: 409/422 beim Anlegen -> vorhanden; 409 ohne Datei (anderer Commit kam zuerst) -> wiederholen, dann offline",
+        "GitHub: Fehler-Abbildung - Netz weg, 5xx, 401, 403, 404, Limit mit Wartezeit",
+        "GitHub: offline bei jeder Funktion - nichts geschrieben, Einladung nicht verbraucht",
+        "GitHub: removeArea loescht genau die Dateien des Bereichs (je Datei ein DELETE); bricht es ab, holt ein zweiter Aufruf den Rest nach",
+        "GitHub: ETag - unveraenderter Ordner kostet nichts (304), Baum nur bei Aenderung im eigenen Bereich",
+        "GitHub (Aufgabe \"Abgleich in der App\"): Schluessel mit ETag (unveraendert: eine 304, keine Datei); Sitzung fragt je Abgleich einmal; verbunden",
+        "GitHub: Token-Schutz - nie in Meldungen, Fehlern, Ergebnissen, Adressen oder Inhalten; nur im Authorization-Kopf",
+        "Token nur aus bqt_gh - nie gh_token der Werkstatt-Apps (Ablage und Suchlauf ueber den App-Quelltext)",
+        "Reinheit: kein Browser-Speicher, kein Zufall, keine Ausgabe; Netz nur ueber das uebergebene fetch; Hilfsnamen mit ghs/GHS_",
+        "Abgleich ueber GitHub: Kind- und Eltern-Geraet, mal ohne Netz - gleiches Protokoll; Anfragen je Abgleich gemessen",
+        "githubSpeicher: Eingaben werden geprueft (ohne den Token zu nennen)",
+        "E1 latest actual observation is distinct from retained legacy history; no date heuristic",
+        "E1 unrelated, failed, offline, skipped or incomplete reports never resolve the prior area",
+        "E1 concrete producer reasons remain readable; a missing reason is a truthful diagnostic",
+        "E1 Done preserves history and applies to exactly one observation, including the same event/time again",
+        "E1 exact inverse rejects role/count/completion counterfaults; admission and validation sources stay byte-identical",
+        "E1 authorized area removal prunes only matching current rows/status, preserving unrelated observations and history",
+        "E1 a later explicit deleted-area report cannot recreate pruned metadata; unrelated current warning remains",
+        "E1 outer observation retains an actual rejection across internal clean reads; only the next separate complete operation resolves it",
+        "E1 outer observation keeps distinct identities and occurrence counts, storage isolation and exact per-area completion facts",
+        "E1 explicit removal excludes buffered and delayed rows/status; terminal reports and stale batch tokens cannot recreate removed areas",
+        "E1 an aborted outer operation cannot turn an earlier complete inner read into resolution; empty batches fabricate no report",
+        "canonical hierarchy/counts preserve actual order, studio capability and present content grade",
+        "no fixed focus list: unlocked RS before C, otherwise entire data start package before answers",
+        "actual loading progress before/after 15 seconds, error and stale callbacks",
+        "zero children opens after checked sync immediately; all-child completion and refresh remove pending",
+        "school topic requests replay/sync once, resolve persistently and never confer unlock rights",
+        "legacy own-answer evidence participates in the existing RS/C fallback without a new evidence rule",
+        "later readiness exceptions surface BQ-3001; recovery, superseding scans and logout retain ownership",
+        "actual saved child-cache reader distinguishes absent/new data from malformed or inaccessible storage"
+      ]
+    },
+    {
+      "receipt": "cache-isolation-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "tests/module/github.test.mjs",
+        "tests/module/f011.test.mjs"
+      ],
+      "startUTC": "2026-12-10T10:30:46.138602+00:00",
+      "endUTC": "2026-12-10T10:30:47.187222+00:00",
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchanged": true,
+      "node": "v22.23.4",
+      "chromium": "Chromium 141.0.7390.37",
+      "logSHA256": "7ae58a80efe035e0cc326acded55ccc8a05b671db70cb3c314d4df1d5827149d",
+      "sourceSHA256": {
+        "index.html": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+        "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+        "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+        "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+        "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+        "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+      },
+      "testNames": [
+        "F011 the named total deadline aborts an uncooperative sync and retry owns fresh work; stale callbacks cannot open",
+        "F011 signal wait settles never-ending work and ignores late success; pre-aborted work never starts",
+        "F011 GitHub headers cancellation settles and a fresh scoped access keeps shared ETag caches",
+        "F011 GitHub body cancellation settles and a fresh scoped access keeps shared ETag caches",
+        "F011 late cancelled key-cache results cannot replace a retry cache; other areas and independent credentials have separate caches",
+        "F011 parent-only empty readiness requires the actual producer empty fact; normal privacy/admission readers stay strict",
+        "F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",
+        "GitHub (Nachbau): Schnittstelle vollstaendig, alle Aufrufe asynchron (auch Fehler)",
+        "GitHub (Nachbau): put/get - Kennung = Geraet/Nummer, genau der abgelegte Inhalt, Kopien",
+        "GitHub (Nachbau): ein Geraet schreibt nur eigene Buendel",
+        "GitHub (Nachbau): gleiche Nummer zweimal -> Fehler, nie ueberschreiben (auch gleichzeitig)",
+        "GitHub (Nachbau): laufende Nummer ohne Luecke; kaputte Eingaben -> ungueltig, nichts abgelegt",
+        "GitHub (Nachbau): list - stabile Reihenfolge, Merker liefert nur Neues, Bereiche getrennt",
+        "GitHub (Nachbau): keys/putKey - ersetzt nur den Eintrag dieses Halters",
+        "GitHub (Nachbau): directory/putDirectory - zweites Anlegen desselben Hash -> Fehler",
+        "GitHub (Nachbau): Einladungen - 7 Tage gueltig (stellbare Uhr; Peter 04.11.: nicht 10 Minuten), einmal nutzbar, zurueckziehen (delete)",
+        "GitHub (Nachbau): Einladung mit eigener Gueltigkeit (Startcode, Stufe 3b) - bis 7 Tage, danach abgelaufen; falsche Angaben -> ungueltig",
+        "GitHub (Nachbau): exportFile/importFile - festes Format, nur Fehlendes, doppelt einlesen aendert nichts",
+        "GitHub (Nachbau): removeArea/removeDirectory (Export und Loeschen, E8) - Bereich ganz weg, andere Bereiche und Verzeichnis unberuehrt, zweimal loeschen schadet nicht",
+        "GitHub (Nachbau): drei Geraete schreiben abwechselnd - jedes sieht jedes fremde Buendel genau einmal",
+        "GitHub (Nachbau): undurchsichtig - abgelegt werden nur verschluesselte Buendel aus krypto, kein Klartext",
+        "GitHub: Ablage im Repo nach Konzept 12 - events/, keys/, directory/, invites/ unter dem Unterordner",
+        "GitHub: vorhandene Datei wird nie ueberschrieben - weder Buendel noch Verzeichnis noch Einladung",
+        "GitHub: 409/422 beim Anlegen -> vorhanden; 409 ohne Datei (anderer Commit kam zuerst) -> wiederholen, dann offline",
+        "GitHub: Fehler-Abbildung - Netz weg, 5xx, 401, 403, 404, Limit mit Wartezeit",
+        "GitHub: offline bei jeder Funktion - nichts geschrieben, Einladung nicht verbraucht",
+        "GitHub: removeArea loescht genau die Dateien des Bereichs (je Datei ein DELETE); bricht es ab, holt ein zweiter Aufruf den Rest nach",
+        "GitHub: ETag - unveraenderter Ordner kostet nichts (304), Baum nur bei Aenderung im eigenen Bereich",
+        "GitHub (Aufgabe \"Abgleich in der App\"): Schluessel mit ETag (unveraendert: eine 304, keine Datei); Sitzung fragt je Abgleich einmal; verbunden",
+        "GitHub: Token-Schutz - nie in Meldungen, Fehlern, Ergebnissen, Adressen oder Inhalten; nur im Authorization-Kopf",
+        "Token nur aus bqt_gh - nie gh_token der Werkstatt-Apps (Ablage und Suchlauf ueber den App-Quelltext)",
+        "Reinheit: kein Browser-Speicher, kein Zufall, keine Ausgabe; Netz nur ueber das uebergebene fetch; Hilfsnamen mit ghs/GHS_",
+        "Abgleich ueber GitHub: Kind- und Eltern-Geraet, mal ohne Netz - gleiches Protokoll; Anfragen je Abgleich gemessen",
+        "githubSpeicher: Eingaben werden geprueft (ohne den Token zu nennen)"
+      ]
+    },
+    {
+      "receipt": "browser-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-name-pattern=^(F011 |E: actual |C: full app siblings|E1 |5 Erwachsene sehen den Abgleich:)",
+        "tests/f011.test.mjs",
+        "tests/paket3-schritt2.test.mjs",
+        "tests/lieferung6-e1.test.mjs",
+        "tests/abgleich-app.test.mjs"
+      ],
+      "startUTC": "2026-12-10T10:26:25.344966+00:00",
+      "endUTC": "2026-12-10T10:27:47.256710+00:00",
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchanged": true,
+      "node": "v22.23.4",
+      "chromium": "Chromium 141.0.7390.37",
+      "logSHA256": "9f4d219a7c433b2718ee9ceb02875966326ea0eeb9b7d51e671b7e2b9f94f85c",
+      "sourceSHA256": {
+        "index.html": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+        "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+        "src/module/github.mjs": "1ea169e57ef3089da7773445a05104123f7dc9bbfc6a5335bbb155962bd7bdd7",
+        "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+        "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+        "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+      },
+      "testNames": [
+        "5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten), nicht Uebernommenes mit ⓘ - ohne Token und Codes; das Kind sieht nichts",
+        "F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+        "F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+        "F011 native key-load hang: deadline and a genuinely new key attempt recover; late open cannot read or commit keys",
+        "E1 real producer: old mixed Nov history0 → fresh rejection1 → later same-area success0; history intact",
+        "E1 Done hides matching parent header/list, reload keeps receipt, fresh report returns, stale session cannot acknowledge",
+        "E1 historical/technical DOM is Admin-only with unchanged area permissions, including direct routes and role change",
+        "C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm",
+        "E: actual parent login waits for sync, real loaded count, 15s deadline, BQ-3001 recovery and stale logout",
+        "E: actual post-login malformed child cache produces BQ-3001 and recovers without cross-session callbacks"
+      ]
+    },
+    {
+      "receipt": "native-freeze",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/f011.test.mjs"
+      ],
+      "startUTC": "2026-12-10T10:41:59.954738+00:00",
+      "endUTC": "2026-12-10T10:42:31.090156+00:00",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchanged": true,
+      "node": "v22.23.4",
+      "chromium": "Chromium 141.0.7390.37",
+      "logSHA256": "cf13206557b041cda5c277c1992461e62f85b10087298cb6cd5ab3a8bf3ae181",
+      "sourceSHA256": {
+        "index.html": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+        "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+        "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+        "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+        "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+        "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+      },
+      "testNames": [
+        "F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+        "F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+        "F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion",
+        "F011 native cancellation finishes the old E1 batch with real rejection metadata, not success; the next separate clean retry resolves it"
+      ]
+    },
+    {
+      "receipt": "retention-freeze",
+      "command": [
+        "node",
+        "--test",
+        "tests/ui-korrektur-erhalt.test.mjs"
+      ],
+      "startUTC": "2026-12-10T10:43:08.473959+00:00",
+      "endUTC": "2026-12-10T10:43:39.259219+00:00",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchanged": true,
+      "node": "v22.23.4",
+      "chromium": "Chromium 141.0.7390.37",
+      "logSHA256": "dd81f92f8108bdfc4929d8fda3e8e6c6051da26873c50172fa4de7b0bcd825b6",
+      "sourceSHA256": {
+        "index.html": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+        "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+        "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+        "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+        "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+        "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+      },
+      "testNames": [
+        "UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections"
+      ]
+    },
+    {
+      "receipt": "takt-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(1 Takt:|2 eigene Eintraege:)",
+        "tests/abgleich-app.test.mjs"
+      ],
+      "startUTC": "2026-12-10T10:28:32.439219+00:00",
+      "endUTC": "2026-12-10T10:28:44.318758+00:00",
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchanged": true,
+      "node": "v22.23.4",
+      "chromium": "Chromium 141.0.7390.37",
+      "logSHA256": "7c5f85ab75739f5219f9be72490d8ed419b461272bf19598eff2e5fc6d98252f",
+      "sourceSHA256": {
+        "index.html": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+        "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+        "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+        "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+        "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+        "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+      },
+      "testNames": [
+        "1 Takt: Start, Zurueckkehren, alle 30 s solange sichtbar - ohne Neues nur 304; versteckt kein Abgleich",
+        "2 eigene Eintraege: hoechstens alle 30 s gebuendelt gesendet; beim Verlassen der App sofort"
+      ]
+    },
+    {
+      "receipt": "version-freeze",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(version comes|same commit|version text|the app contains)",
+        "tests/version.test.mjs"
+      ],
+      "startUTC": "2026-12-10T10:42:46.598466+00:00",
+      "endUTC": "2026-12-10T10:42:47.835730+00:00",
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchanged": true,
+      "node": "v22.23.4",
+      "chromium": "Chromium 141.0.7390.37",
+      "logSHA256": "967b667ad3aeb2bef99f0dea81c7b1e9421add6791f33cffec53e2333c6b4bb8",
+      "sourceSHA256": {
+        "index.html": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+        "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+        "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+        "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+        "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+        "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+      },
+      "testNames": [
+        "version comes from package.json plus git metadata",
+        "same commit gives the same release and hash; uncommitted changes mark the version as draft",
+        "version text formats beta and final releases for the UI",
+        "the app contains the version marker exactly once; inserting and reading back works",
+        "the app contains the release marker exactly once; inserting the current release works"
+      ]
+    }
+  ],
+  "retainedRedRuns": [
+    {
+      "receipt": "prefault",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "53b4f727ca73e68847d11f6cf929dc1c4dba98cfbeceef96adb70c757bd02e37",
+      "note": "Actual baseline native parent load still pending after the deadline; the before-fix proof was red."
+    },
+    {
+      "receipt": "retention-final",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "2a4ffb27dcb2e85b957a3bb6860da8c8e07f57cd5a2c4ad4b025f1efccd103af",
+      "note": "First exact F011 inverse omitted the existing bootstrap callback. It was added as an exact before/after pin; old guards were retained."
+    },
+    {
+      "receipt": "browser-final",
+      "counts": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "0fed5030a64e124d5914a54e61020db8f59733527cc781f2d763c117b6af61ff",
+      "note": "An already-created rejected promise could remain unadopted on pre-abort; parentLoadAwait now adopts it immediately."
+    },
+    {
+      "receipt": "native-takt",
+      "counts": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "ff32af645e62d92d0b20407203ab15a840fd79151551e92e19ebe885611f0ce9",
+      "note": "Signal scopes initially omitted the existing key-directory/text caches. Both private same-config caches are now shared; original request counts remain exact."
+    },
+    {
+      "receipt": "browser-cache-final",
+      "counts": {
+        "tests": 10,
+        "pass": 9,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "8660a410ad61583cc244f4460a4ab65e6fa05e5155fde19e3e49c51a45a652a5",
+      "note": "After cache preservation, a conditional 304 correctly has no JSON body. The body-hang fixture now explicitly uses a cold connection with a real 200 JSON response."
+    }
+  ],
+  "finalCI": "Pending on final head, with independent review. No skipped/cancelled tests in these receipts.",
+  "ciCorrection": {
+    "firstCI": {
+      "head": "1ea065bc0f8b912be5ffd080274ecc88d0ca9350",
+      "run": 48530139093,
+      "tests": 1480,
+      "pass": 1478,
+      "fail": 2,
+      "skipped": 0,
+      "note": "Historical first CI remains red; the two exact original failures are corrected below."
+    },
+    "sourceCommit": "9bc52f40ffc28a3fcc422a2e1dc8cc662ed3194e",
+    "uniqueCases": 14,
+    "greenRuns": [
+      {
+        "receipt": "originals-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "--test-name-pattern=^(1 Familie:|UI repair actual backup warning)",
+          "tests/konto-einladungen.test.mjs",
+          "tests/styleguide-ui-reparatur.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:08:49.898024+00:00",
+        "endUTC": "2026-12-10T11:09:01.151585+00:00",
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "084d65d69b3e14250be597951b08bd45aae1710a38754bfbf63fd8c746255840",
+        "sourceSHA256": {
+          "index.html": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+          "tests/fixtures/f011-allowance.json": "74786a76697ae337221beeb8499fd898af55b1adab49730b8b96e8fcf8ff9223",
+          "tests/konto-einladungen.test.mjs": "ace7f40449a5e97f9decb950cbf51758b717a6a6ae392a140dc48a5abd10c14d",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+          "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+          "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter Elternteil mit Fingerabdruck; zurueckziehen; neues Passwort ohne Datenverlust; Schluessel erneuern",
+          "UI repair actual backup warning and failed post-login sync keep canonical semantic notice colors in all media"
+        ]
+      },
+      {
+        "receipt": "native-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/f011.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:09:08.061472+00:00",
+        "endUTC": "2026-12-10T11:09:40.375609+00:00",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "1786d234b8f30cfad1adca8323b4754c0dc89320db0702dbc12f2ed9d351f725",
+        "sourceSHA256": {
+          "index.html": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+          "tests/fixtures/f011-allowance.json": "74786a76697ae337221beeb8499fd898af55b1adab49730b8b96e8fcf8ff9223",
+          "tests/konto-einladungen.test.mjs": "ace7f40449a5e97f9decb950cbf51758b717a6a6ae392a140dc48a5abd10c14d",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+          "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+          "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion",
+          "F011 native cancellation finishes the old E1 batch with real rejection metadata, not success; the next separate clean retry resolves it"
+        ]
+      },
+      {
+        "receipt": "retention-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "tests/module/f011.test.mjs",
+          "tests/ui-korrektur-erhalt.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:09:09.316644+00:00",
+        "endUTC": "2026-12-10T11:09:42.238041+00:00",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "0110424c0de0ae7dcb72f1291322a5732ce562564a75db465ddc22596000e15e",
+        "sourceSHA256": {
+          "index.html": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+          "tests/fixtures/f011-allowance.json": "74786a76697ae337221beeb8499fd898af55b1adab49730b8b96e8fcf8ff9223",
+          "tests/konto-einladungen.test.mjs": "ace7f40449a5e97f9decb950cbf51758b717a6a6ae392a140dc48a5abd10c14d",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+          "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+          "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 the named total deadline aborts an uncooperative sync and retry owns fresh work; stale callbacks cannot open",
+          "F011 signal wait settles never-ending work and ignores late success; pre-aborted work never starts",
+          "F011 GitHub headers cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 GitHub body cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 late cancelled key-cache results cannot replace a retry cache; other areas and independent credentials have separate caches",
+          "F011 parent-only empty readiness requires the actual producer empty fact; normal privacy/admission readers stay strict",
+          "F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",
+          "UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections"
+        ]
+      }
+    ],
+    "retainedRedDiagnostics": [
+      {
+        "receipt": "original-prefault",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "591213439a7e31df4d30b3a10ede5107f67d0e6ed81a1ff1d90b2f2c735ecec1"
+      },
+      {
+        "receipt": "recovery-trace",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "bdc384779ff1c152c3664044d1bbf0f149aea19f92228a70bbd1169e102b465b"
+      },
+      {
+        "receipt": "recovery-phases",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "5a46221764c4ba4dc1fb9eced5733c71087805a7cd9fe720e8b03cea70920f53"
+      }
+    ],
+    "causes": [
+      "The sandbox family helper awaited one native sync rather than the full parent-opening key/sync/readiness chain; it now waits for the real parent header using its original bounded helper. All original assertions/timeouts remain.",
+      "The notice updater required screen=about during renderSheets, but initial openAbout renders before show(about). The actual initial Retry was unbound. Only the redundant screen guard is removed; parentAccess/sheets and the status caller guard remain. No readiness/report/security rule changes."
+    ],
+    "negativeProof": "The original populated-child/media/retry case failed on unchanged 1ea. An observational private one-guard counterprobe passed that complete original case. The unchanged actual original case then passed on corrected tracked source.",
+    "finalCI": "Still pending on final corrected head, with independent review. Historical 1ea red results and previous focused receipts remain unchanged."
+  },
+  "keyCorrection": {
+    "priorFullCI": {
+      "head": "7439877f9b3f6f65b6f205c312b37ee7c5935f47",
+      "run": 48533201308,
+      "tests": 1480,
+      "pass": 1479,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "buildSearchChecks": 18,
+      "iPad": "pass",
+      "note": "Historical corrected CI remains red: actual local-first-child-login parent-key absence case."
+    },
+    "sourceCommit": "836cf0df71e8f74887b8a09b5a1793274e502e3d",
+    "uniqueCases": 20,
+    "greenRuns": [
+      {
+        "receipt": "original-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^B actual local first login",
+          "tests/paket3-schritt3.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:42.055260+00:00",
+        "endUTC": "2026-12-10T11:28:53.917401+00:00",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "c66331b8e58febc19442e000d19c5c963be8323298abfc0b750f0682bc11be7d",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "B actual local first login logs parent out and preserves existing sibling in Who’s here"
+        ]
+      },
+      {
+        "receipt": "native-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/f011.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:50.064397+00:00",
+        "endUTC": "2026-12-10T11:29:56.122409+00:00",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "ea703901b1251553cc6d31de640306a4e00ada73365e414d09da569209df9f5e",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion",
+          "F011 native cancellation finishes the old E1 batch with real rejection metadata, not success; the next separate clean retry resolves it",
+          "F011 held key read cannot restore removed keys after parent logout",
+          "F011 held key read cannot restore removed keys after all logout",
+          "F011 local child handoff waits for actual key deletion commit and preserves the existing sibling",
+          "F011 local child handoff waits for actual key deletion failure and preserves the existing sibling"
+        ]
+      },
+      {
+        "receipt": "retention-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "tests/module/f011.test.mjs",
+          "tests/ui-korrektur-erhalt.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:51.381779+00:00",
+        "endUTC": "2026-12-10T11:29:24.970553+00:00",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "42ace019f2e7b4eb06826211c2b93e18507bf521ce4607c302af48583d22ba12",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 the named total deadline aborts an uncooperative sync and retry owns fresh work; stale callbacks cannot open",
+          "F011 signal wait settles never-ending work and ignores late success; pre-aborted work never starts",
+          "F011 GitHub headers cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 GitHub body cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 late cancelled key-cache results cannot replace a retry cache; other areas and independent credentials have separate caches",
+          "F011 parent-only empty readiness requires the actual producer empty fact; normal privacy/admission readers stay strict",
+          "F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",
+          "UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections"
+        ]
+      },
+      {
+        "receipt": "stale-logout-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^E: actual parent login",
+          "tests/paket3-schritt2.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:52.901788+00:00",
+        "endUTC": "2026-12-10T11:29:20.252700+00:00",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "d27b2ddf60e79cf7e525214179b63f4ac78b67d2f5ea37c3e4d48418b319473e",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "E: actual parent login waits for sync, real loaded count, 15s deadline, BQ-3001 recovery and stale logout"
+        ]
+      },
+      {
+        "receipt": "earlier-originals-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "--test-name-pattern=^(1 Familie:|UI repair actual backup warning)",
+          "tests/konto-einladungen.test.mjs",
+          "tests/styleguide-ui-reparatur.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:30:18.059552+00:00",
+        "endUTC": "2026-12-10T11:30:28.893729+00:00",
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "d53c50808353e1d7687d5988af1891c28332bb3d103e7eaa67be434059b46f5b",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter Elternteil mit Fingerabdruck; zurueckziehen; neues Passwort ohne Datenverlust; Schluessel erneuern",
+          "UI repair actual backup warning and failed post-login sync keep canonical semantic notice colors in all media"
+        ]
+      }
+    ],
+    "retainedRedDiagnostics": [
+      {
+        "receipt": "original-prefault",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "cbbd025aaa5c01fd63669c60df92942947cad794b68525566b5aa653afb24f62"
+      },
+      {
+        "receipt": "delete-boundary",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "dbd6b96f3abb422e98a4ca22beb44643a7cf2b81ed64b8a0081736583ab57e4b"
+      },
+      {
+        "receipt": "delete-writer-trace",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "3e5de8b01cb94c424f63467337eb26eaf52c9887167e901c6af2fe5072bf3046"
+      },
+      {
+        "receipt": "late-read-prefault",
+        "counts": {
+          "tests": 2,
+          "pass": 0,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "205e98d457dcb23010a2f53208f7c0c794ad3024ba59298f745c4b80f6b87f1b"
+      }
+    ],
+    "observationalTrace": {
+      "receipt": "key-trace",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "77281decf7aa70590f15bb52de9ada51ccdd0cf7a1d08db1780fcb6fa296aa4d",
+      "note": "The observational trace passed under altered timing; it is not counted as a repair. It showed reload requested before delete transaction/commit. The controlled held-delete trace then identified new-document bootstrap as the actual parent-key writer."
+    },
+    "cause": "The local child handoff could reload before the asynchronous parent key delete committed; new-document bootstrap read the undeleted persisted key. Independent held pre-logout read snapshots also retained mutation authority after individual/all-key removal.",
+    "correction": "Key removal immediately invalidates older read attempts and returns true/false actual persistence completion. Parent logout locks/removes memory/session immediately; local child handoff awaits successful durable deletion, blocks on failure using existing safe storage-unavailable copy, and checks session epoch before navigation. No other key-delete-to-immediate-reload caller was found.",
+    "finalCI": "Pending on final key-corrected head, with independent review. Previous CI reds and focused results remain historical."
+  }
+}
