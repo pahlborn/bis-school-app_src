@@ -367,6 +367,7 @@ Entschieden nach Klick-Mock „Schmierblatt Word Problems“ (Artefakt, intern).
 - **Technik:** Web-Canvas mit Pointer Events, `touch-action: none` auf der Fläche und `touchmove` mit `preventDefault` (gegen verschluckte Eingaben durch Scribble). PencilKit erst in V2 (App Store-App).
 - **iPhone:** Schreibfläche fast bildschirmhoch, Aufgabe als schmaler Streifen darüber.
 - **Offen für den Auftrag:** in welchen Quests der Knopf erscheint (im Mock: Word Problems).
+- **Entschieden (Peter 10.12.2026):** „✏️ Paper“ erscheint in **allen Quests**, an derselben Stelle der Knopfreihe. Auf dem leeren Blatt steht „Work it out here. Then type or tap your answer.“, damit das Kind die Antwort nicht nur aufs Blatt schreibt.
 
 ## V2 · Weg zur App Store-App · Peter 08.12.2026
 
