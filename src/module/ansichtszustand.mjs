@@ -94,11 +94,44 @@ export function acknowledgeSyncRejections(storage,actor,list){
 // Device-local observations, separate from the retained rejection history. A
 // report boundary is an actual completed producer call, never a date cutoff.
 const syncObservationKey='bq_abgleichBeobachtung';
+// App orchestration may perform several real reader passes for one operation.
+// Observe their combined outcome once; direct producer calls keep their boundary.
+const syncObservationBatches=new WeakMap();
+export function beginSyncRejectionObservation(storage){
+  if(syncObservationBatches.has(storage))throw new Error('sync observation already running');
+  const batch={reports:[],removed:new Set()};syncObservationBatches.set(storage,batch);return batch;
+}
+export function finishSyncRejectionObservation(storage,batch,now,complete=true){
+  if(syncObservationBatches.get(storage)!==batch)throw new Error('stale sync observation');
+  syncObservationBatches.delete(storage);
+  if(!batch.reports.length)return null;
+  const bereiche={},verworfen=[],counts=new Map();
+  for(const report of batch.reports){
+    Object.assign(bereiche,report.bereiche);
+    const seen=new Map();
+    for(const record of report.verworfen){
+      const id=syncRejectionIdentity(record),n=(seen.get(id)||0)+1;seen.set(id,n);
+      if(n>(counts.get(id)||0)){verworfen.push(record);counts.set(id,n);}
+    }
+    for(const[area,result]of Object.entries(report.bereiche))if(result?.fehler==='geloescht')batch.removed.add(area);
+  }
+  const current=verworfen.filter(v=>!batch.removed.has(v?.bereich));
+  for(const[area,result]of Object.entries(bereiche)){
+    if(batch.removed.has(area)){delete bereiche[area];continue;}
+    bereiche[area]={...result,verworfen:current.filter(v=>v.bereich===area)};
+    if(!complete)bereiche[area].vollstaendig=false;
+  }
+  const report={...batch.reports.at(-1),bereiche,verworfen:current};
+  forgetSyncRejectionAreas(storage,batch.removed);
+  observeSyncRejections(storage,report,now);return report;
+}
 function syncObservationRead(storage){
   try{const x=JSON.parse(storage.getItem(syncObservationKey)||'null');return x&&x.v===1&&Number.isSafeInteger(x.folge)&&Array.isArray(x.aktuell)&&x.bereiche&&typeof x.bereiche==='object'?x:null;}catch(e){return null;}
 }
 export function observeSyncRejections(storage,report,now){
   if(!report||!report.bereiche||!Array.isArray(report.verworfen)||!Number.isFinite(now))return null;
+  const batch=syncObservationBatches.get(storage);
+  if(batch){batch.reports.push({...report,bereiche:{...report.bereiche},verworfen:report.verworfen.map(v=>({...v}))});return null;}
   const old=syncObservationRead(storage),folge=(old?.folge||0)+1,am=new Date(now).toISOString();
   const aktuell=report.verworfen.map(v=>({...v,grund:typeof v.grund==='string'&&v.grund.trim()&&v.grund!=='unknown'?v.grund:'grund-fehlt',am,beobachtung:String(folge)}));
   const bereiche={...(old?.bereiche||{})};
@@ -127,8 +160,10 @@ export function syncRejectionResolved(storage,record){
 // Called only by existing authorized local-removal paths. Preserve unrelated
 // accounts, current rows, resolution facts and the observation sequence.
 export function forgetSyncRejectionAreas(storage,areas){
+  const removed=new Set(areas),batch=syncObservationBatches.get(storage);
+  if(batch)for(const area of removed)batch.removed.add(area);
   const previous=syncObservationRead(storage);if(!previous)return false;
-  const removed=new Set(areas),aktuell=previous.aktuell.filter(v=>!removed.has(v?.bereich));
+  const aktuell=previous.aktuell.filter(v=>!removed.has(v?.bereich));
   const bereiche=Object.fromEntries(Object.entries(previous.bereiche).filter(([area])=>!removed.has(area)));
   if(aktuell.length===previous.aktuell.length&&Object.keys(bereiche).length===Object.keys(previous.bereiche).length)return false;
   storage.setItem(syncObservationKey,JSON.stringify({...previous,aktuell,bereiche}));return true;

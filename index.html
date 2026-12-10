@@ -6220,7 +6220,9 @@ const kontoInRunde = () => state.screen==='play';
 const kontoAblage={getItem:k=>localStorage.getItem(k), setItem:(k,v)=>{ localStorage.setItem(k,v); if(/events$/i.test(String(k))) evNeuLaden(); }};
 const KONTO_SPEICHERFEHLER=['offline','zugang','limit'];
 async function kontoAbgleichLauf(){
-  let r=null;
+  let r=null,complete=false;
+  const observation=beginSyncRejectionObservation(kontoAblage);
+  try{
   do{
     kontoNochmal=false;
     const z=kontoZugang(), ids=[...kontoOffen.keys()];
@@ -6252,6 +6254,14 @@ async function kontoAbgleichLauf(){
     kontoZeileAuffrischen();
     if(pendingGeaendert) kontoNeuZeichnen(true);
   }while(kontoNochmal);
+  complete=true;
+  }finally{
+    try{
+      const report=finishSyncRejectionObservation(kontoAblage,observation,Date.now(),complete&&r!==null);
+      if(report&&r)r.bericht=report;
+    }catch(err){r=null;kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));}
+    kontoZeileAuffrischen();
+  }
   return r;
 }
 /* own entries (eventHook): send them soon - at most every KONTO_SENDEN_MS, bundled */
@@ -6830,7 +6840,7 @@ function kontoLokalWeg(id, familie){
   kontoOhne('bq2_personEvents', o=>{ delete o[id]; });
   kontoOhne('bq_abgleich', o=>{ delete o['person:'+id]; });
   kontoOhneEintraege('bq_abgleichVerworfen', v=>v.bereich==='person:'+id);
-  forgetSyncRejectionAreas(localStorage,['person:'+id]);
+  forgetSyncRejectionAreas(kontoAblage,['person:'+id]);
   if(familie) kontoFamilieWeg(familie);
   if(typeof indexedDB!=='undefined') try{ indexedDB.deleteDatabase('bq2_audio__'+id); }catch(e){}
 }
@@ -6839,7 +6849,7 @@ function kontoFamilieWeg(f){
   kontoOhne('bq_abgleich', o=>{ delete o['familie:'+f]; });
   kontoOhne('bq2_familyEvents', o=>{ delete o[f]; });
   kontoOhneEintraege('bq_abgleichVerworfen', v=>v.bereich==='familie:'+f);
-  forgetSyncRejectionAreas(localStorage,['familie:'+f]);
+  forgetSyncRejectionAreas(kontoAblage,['familie:'+f]);
 }
 /* device storage helpers: an object without some keys / a list without some entries (written only if something went) */
 function kontoOhne(lk, f){ try{ const o=JSON.parse(localStorage.getItem(lk)||'null'); if(o && typeof o==='object' && !Array.isArray(o)){ const n=Object.keys(o).length; f(o); if(Object.keys(o).length!==n) localStorage.setItem(lk, JSON.stringify(o)); } }catch(e){} }
