@@ -100,6 +100,7 @@ export const EINSTELLUNGEN = ['settings', 'extras','reminder', 'backup', 'grants
 
 /** Which view of the grown-ups area is open: 'settings' (⚙), 'help' (?) or null (overview / subject). */
 export async function elternAnsicht(page) {
+  if(await page.$('[data-parent-concept]'))return 'concept';
   if(await page.$('[data-parent-about]'))return 'aboutapp';
   if (await page.$('#pEvaluations')) return 'evaluations';
   if (await page.$('#pPracticeBack')) return 'practice';
@@ -110,7 +111,7 @@ export async function elternAnsicht(page) {
 /** Open a view of the grown-ups area with real clicks: 'settings', 'help' or null (overview). */
 export async function elternAnsichtOeffnen(page, ziel) {
   const jetzt=await elternAnsicht(page);if(jetzt===ziel)return;
-  if(!ziel){const seen=new Set();while(true){const back=page.locator('#pSetBack,#pHelpBack,#pPracticeBack,#pBack,#pAboutBack,#kBack,#pEvaluations > [data-practice-go]').first();if(!await back.count())break;const before=await page.evaluate(()=>({href:location.href,entry:history.state?.bqReading||null})),key=JSON.stringify(before);if(seen.has(key))throw Error('parent Back did not advance to its actual origin');seen.add(key);await back.click();await page.waitForFunction(before=>location.href!==before.href||(history.state?.bqReading||null)!==before.entry,before);}await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
+  if(!ziel){const seen=new Set();while(true){const back=page.locator('#pSetBack,#pHelpBack,#pPracticeBack,#pBack,#pAboutBack,#pConceptBack,#kBack,#pEvaluations > [data-practice-go]').first();if(!await back.count())break;const before=await page.evaluate(()=>({href:location.href,entry:history.state?.bqReading||null})),key=JSON.stringify(before);if(seen.has(key))throw Error('parent Back did not advance to its actual origin');seen.add(key);await back.click();await page.waitForFunction(before=>location.href!==before.href||(history.state?.bqReading||null)!==before.entry,before);}await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
   if(ziel==='evaluations'){await elternAnsichtOeffnen(page,'practice');await page.locator('[data-practice-link]').click();await page.waitForSelector('#pEvaluations');return;}
   if(ziel==='practice'){await elternMenueAktion(page,'#pPractice');await page.waitForSelector('#pPracticeBack');return;}
   await elternMenueAktion(page,ziel==='settings'?'#pSettings':'#pHelp');await page.waitForSelector(ziel==='settings'?'#pSetBack':'#pHelpBack');
@@ -143,6 +144,16 @@ export async function elternSeite(page, seite) {
     return;
   }
   if (seite === 'app') { await elternAnsichtOeffnen(page, 'help'); return; }
+  if(['concept','support'].includes(seite)){
+    if(seite==='concept'&&await page.locator('[data-parent-concept]').count())return;
+    await elternAnsichtOeffnen(page,null);
+    const old=page.locator('#aboutBody details.psec[data-psec="'+seite+'"]');
+    if(await old.count()){if(!await old.evaluate(e=>e.open))await old.locator(':scope > summary').click();return;}
+    await elternAnsichtOeffnen(page,'help');
+    if(seite==='concept'){if(await page.locator('#pLearnMore [data-phelp-concept="control"]').count())await page.locator('#pLearnMore [data-phelp-concept="control"]').click();else{await elternMenueAktion(page,'#pAbout');await page.locator('[data-phelp-concept="principles"]').click();}await page.locator('[data-parent-concept]').waitFor();}
+    else{await detailsOeffnen(page,'#pQuickAnswers');await detailsOeffnen(page,'[data-faq="support"]');}
+    return;
+  }
   await elternAnsichtOeffnen(page, EINSTELLUNGEN.includes(seite) ? 'settings' : null);
   if(!await page.locator(`#aboutBody details.psec[data-psec="${seite}"]`).count()&&await page.locator('[data-settings-back]').count()){await page.locator('[data-settings-back]').click();await page.waitForSelector(`#aboutBody details.psec[data-psec="${seite}"]`);}
   const d = page.locator(`#aboutBody details.psec[data-psec="${seite}"]`);

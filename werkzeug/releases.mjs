@@ -9,6 +9,17 @@ export const MARKE = '/*BQ_RELEASES*/null';
 
 export const RELEASE_NOTES = {
   current: {
+    epics: [],
+    stories: [
+      {en: "The grown-ups overview, subjects, Help, and Big Quest concept follow the shared Styleguide. The concept has its own page, and the complete support advice is in Help.", de: "Übersicht, Fächer, Hilfe und das Konzept von Big Quest folgen den gemeinsamen Styleguide-Bausteinen. Das Konzept hat eine eigene Seite; die vollständigen Hinweise zur Unterstützung stehen in der Hilfe."},
+      {en: "Opened Quest cards show the complete learning journey, including six-answer evidence and earlier groups. Ratings, the teacher’s next steps, and further assessments remain available in Evaluation details.", de: "Geöffnete Quest-Karten zeigen den vollständigen Lernverlauf mit Sechsernachweis und früheren Gruppen. Bewertungen, nächste Schritte der Lehrkraft und weitere Einschätzungen bleiben in den Details der Evaluation erreichbar."}
+    ],
+    bugfixes: [
+      {en: "Help message codes stay on one line. Shared components respond to the available parent content width, and back links name their destination.", de: "Meldungsnummern in der Hilfe bleiben in einer Zeile. Gemeinsame Bausteine reagieren auf die verfügbare Inhaltsbreite im Elternbereich; Zurück-Links benennen ihr Ziel."}
+    ]
+  },
+  history: [{
+  "version": "V 0.166 (Betaversion)",
   "epics": [],
   "stories": [
     {
@@ -38,8 +49,8 @@ export const RELEASE_NOTES = {
       "de": "Eltern sehen übereinstimmende Zahlen und Listen nur für ungelesene Ablehnungen des zuletzt beobachteten Abgleichs. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt dessen Meldung; Ausblenden bleibt eine lokale Lesebestätigung und behebt nichts; der Eintrag bleibt für den Admin gespeichert. Älterer Verlauf und technische Angaben stehen ausschließlich in der berechtigten Admin-Diagnose. Die Sicherheitsprüfung bleibt unverändert."
     }
   ]
-},
-  history: [{
+
+}, {
   "version": "V 0.165.2 (Betaversion)",
   "epics": [],
   "stories": [],

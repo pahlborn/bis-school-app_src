@@ -5,6 +5,14 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Elternbereich · Styleguide Teil 1 · 0.166.1-beta (10.12.2026, Entwurf)
+
+- Das Konzept ist eine eigene Seite. Bestehende Kapitelverweise und „Mehr dazu“ führen weiterhin zum passenden Abschnitt; Zurück und Browser-Zurück erhalten die Leseposition.
+- „Wie kann ich mein Kind unterstützen?“ in der Hilfe enthält den vollständigen Vorschlag mit Kalender-Verweis und fünf Hinweisen. Der doppelte Übersichtstext entfällt.
+- Jede geöffnete Quest enthält den vollständigen Lernverlauf mit sechs Antwortmarken, früheren Gruppen, Legende und dem Hinweis bei späteren unsicheren Antworten. Bewertung, nächste Schritte und weitere Einschätzungen stehen in den Details der jeweiligen Evaluation.
+- Die beschlossenen Doppelblöcke auf Übersicht und Fachseite entfallen nach geprüftem Migrations-Zwischenstand. Kinderbereich, Aufgaben-/Datenlogik und Styleguide-Quelldateien bleiben außerhalb dieses Teils.
+- Help-Codes bleiben auch bei 530 px ungeteilt; vorhandene responsive Bausteine verwenden die tatsächliche Inhaltsbreite. Die App-Breite bleibt.
+
 ## Lieferung 6 · 0.166.0-beta (07.12.2026)
 
 - Veröffentlichung am 10.12.: Lieferung 6 einschließlich der Abgleichmeldungen und F-011 ist als 0.166.0-beta auf dem Testsystem verfügbar (PR #396, Quelle `de7ef7e`). Beim Wechsel zum Kind auf demselben Gerät wartet die App auf die gespeicherte Elternabmeldung; bei einem Speicherfehler wird der Wechsel nicht fortgesetzt. [Prüf- und Veröffentlichungsnachweis](../pruefung/lieferung6-01660/veroeffentlichung-20261210.md).
