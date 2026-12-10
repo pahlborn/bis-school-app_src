@@ -11,6 +11,7 @@ export async function evidenceFixture(t,width=530){
  const server=await kontenServer({users},{schule:school});t.after(()=>server.close());const browser=await browserStarten();t.after(()=>browser.close());
  const f=await oeffnen(browser,server,{viewport:{width,height:1000},hasTouch:true,isMobile:true}),p=f.page;t.after(()=>f.ctx.close());
  await anmelden(p,'student','synthetic-proof-kid',codes[0]);await passwortSetzen(p,password);await p.locator('#home:not([hidden])').waitFor();
+ await p.locator('#profileBtn').click();await p.locator('#pfName').fill('Synthetic Child');await p.locator('#pfSave').click();
  const key=server.konten.users.find(x=>x.user==='synthetic-proof-kid').id;
  // Existing test fixture exposes the current child's storage key internally; never print it.
  await p.evaluate(({day,key})=>{

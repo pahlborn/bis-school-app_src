@@ -44,9 +44,7 @@ test('L6 addendum real five scenes without container support at390/820 light/dar
    if(scene==='subject'){
     assert.equal(await p.locator('#parent-quest-round .pjourney-mini > span:visible').count(),4);assert.equal(await p.locator('#parent-quest-round [data-pevaluation]:visible').count(),1);
     assert.equal(await p.locator('#parent-quest-round .pjourney-mini').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
-    const table=p.locator('#pSchool table'),headers=await table.locator('th').allTextContents();assert.equal(headers.length,3);assert.equal(await table.locator('td').count(),3);
-    assert.deepEqual(await table.locator('td').evaluateAll(es=>es.map(e=>e.dataset.bqTableLabel)),headers);assert.ok((await table.locator('td').evaluateAll(es=>es.map(e=>getComputedStyle(e,'::before').content))).every(x=>x!=='none'));
-    const unchangedTable=await table.ariaSnapshot(),fault=await p.addStyleTag({content:'.bq .pschool .dt{display:table!important}.bq .pschool .dt thead{display:table-header-group!important}.bq .pschool .dt tbody{display:table-row-group!important}.bq .pschool .dt tr{display:table-row!important}.bq .pschool .dt th,.bq .pschool .dt td{display:table-cell!important}'});assert.ok(geometryFailures(await geometry(p,'subject')).columns.some(x=>x.selector.startsWith('#pSchool .dt')),'the original narrow substantive table is detected');assert.equal(await table.ariaSnapshot(),unchangedTable,'table/row/cell semantics remain unchanged');await fault.evaluate(e=>e.remove());assert.deepEqual(geometryFailures(await geometry(p,'subject')),{columns:[],buttons:[],overflow:false});
+    assert.equal(await p.locator('#pSchool').count(),0,'Teil1 removes the duplicate school table after migration; actual Evaluation reachability is tested separately');
     await p.locator('[data-ppreview="round"]').click();await p.locator('#play:not([hidden])').waitFor();
     const preview=await geometry(p,'subject-preview');assert.ok(preview.columns.length===2);assert.deepEqual(geometryFailures(preview),{columns:[],buttons:[],overflow:false});
     await p.locator('#quitBtn').click();await p.locator('#parent-quest-round').waitFor();
@@ -55,4 +53,14 @@ test('L6 addendum real five scenes without container support at390/820 light/dar
  }
  await firstSteps(p);const fault=await p.addStyleTag({content:'#pFirstSteps .bq-step-row{grid-template-columns:22px 100px!important}#pFirstSteps .bq-step-row>a{width:44px!important;height:90px!important}body{min-width:1000px!important}'});const bad=geometryFailures(await geometry(p,'first-steps'));assert.ok(bad.columns.length>0);assert.ok(bad.buttons.length>0);assert.equal(bad.overflow,true);await fault.evaluate(e=>e.remove());assert.deepEqual(geometryFailures(await geometry(p,'first-steps')),{columns:[],buttons:[],overflow:false});
  assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
+});
+
+// Teil1 expressly removes this duplicate. Preserve the historical fallback regression on its frozen source,
+// while the current-source scene above exercises the new Quest and actual Evaluation destination tests.
+test('historical L6 school-table fallback still detects original narrow-table fault with unchanged semantics',async t=>{
+ const f=await addendumFixture(t,{noContainer:true,historical:true}),p=f.page;await seedEvaluation(p);await subject(p);
+ const table=p.locator('#pSchool table'),headers=await table.locator('th').allTextContents();assert.equal(headers.length,3);assert.equal(await table.locator('td').count(),3);
+ assert.deepEqual(await table.locator('td').evaluateAll(es=>es.map(e=>e.dataset.bqTableLabel)),headers);assert.ok((await table.locator('td').evaluateAll(es=>es.map(e=>getComputedStyle(e,'::before').content))).every(x=>x!=='none'));
+ const unchangedTable=await table.ariaSnapshot(),fault=await p.addStyleTag({content:'.bq .pschool .dt{display:table!important}.bq .pschool .dt thead{display:table-header-group!important}.bq .pschool .dt tbody{display:table-row-group!important}.bq .pschool .dt tr{display:table-row!important}.bq .pschool .dt th,.bq .pschool .dt td{display:table-cell!important}'});assert.ok(geometryFailures(await geometry(p,'subject')).columns.some(x=>x.selector.startsWith('#pSchool .dt')),'the original narrow substantive table is detected');assert.equal(await table.ariaSnapshot(),unchangedTable,'table/row/cell semantics remain unchanged');await fault.evaluate(e=>e.remove());assert.deepEqual(geometryFailures(await geometry(p,'subject')),{columns:[],buttons:[],overflow:false});
+ assert.deepEqual(f.errors,[]);
 });

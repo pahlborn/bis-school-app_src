@@ -171,7 +171,7 @@ test('3b-1b-2 Listen: Advent-Tuerchen (Kind), Freischalten und Fokus je Quest, F
   // grown-ups: unlock a preview quest, switch its focus on and off, automatic, manual, lock it again
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
-  await page.locator('.ppreview > summary').click();await page.locator('.ppreview [data-punlock="fractions"]').click();
+  if(!await page.locator('.ppreview').evaluate(d=>d.open))await page.locator('.ppreview > summary').click();await page.locator('.ppreview [data-punlock="fractions"]').click();
   const zweite = (await page.locator('.ppreview [data-punlock]').evaluateAll((b) => b.map((x) => x.dataset.punlock))).find((k) => k !== 'fractions');
   await page.locator(`.ppreview [data-punlock="${zweite}"]`).click();
   r = await vergleich(page);
@@ -239,7 +239,7 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     async function mathe(page) {
       await elternSeite(page,'home');
       await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');   // render again
-      await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
+      await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#parent-quest-numbers');
     }
     const { ctx, page, fehler } = await oeffnen(browser, ks);
     await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, 'Tiger-Lamp-River-4271');
@@ -273,14 +273,14 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     r = await vergleich(page, mia);
     assert.equal(r.app.gaps.closed['M-N1'].by, 'app');
     await focusOeffnen(page);await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
-    await mathe(page);const heldGoal=page.locator('#pSchool .pgap').filter({has:page.locator('[data-journey="M-N1"]')});
-    assert.ok(await heldGoal.isVisible(),'full held-goal facts remain reachable in existing Aus der Schule');assert.match(await heldGoal.innerText(),/von Ihnen offen gehalten/);
+    await mathe(page);await page.locator('#parent-quest-numbers > summary').click();await page.locator('#parent-quest-numbers [data-quest-journey] > summary').click();const heldGoal=page.locator('#parent-quest-numbers');
+    assert.ok(await heldGoal.isVisible(),'full held-goal facts remain reachable in the correct opened Quest');assert.match(await heldGoal.innerText(),/von Ihnen offen gehalten/);
     await mathe(page);                                                                // held: the app does not close it again
     r = await vergleich(page, mia);
     assert.ok(r.app.gaps.hold['M-N1'] && !r.app.gaps.closed['M-N1']);
     await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
     const closedRow=page.locator('.pfmode .bq-focus-row').filter({has:page.locator('[data-gapact="hold"][data-gapstd="M-N1"]')});assert.match(await closedRow.innerText(),/Time & Numbers/);assert.match(await closedRow.innerText(),/von Ihnen geschlossen/);
-    await mathe(page);const closedHistory=page.locator('#pSchool .pgap').filter({has:page.locator('[data-journey="M-N1"]')});assert.ok(await closedHistory.isVisible());assert.match(await closedHistory.innerText(),/Stellenwert/);assert.match(await closedHistory.innerText(),/von Ihnen geschlossen/);
+    await mathe(page);await page.locator('#parent-quest-numbers > summary').click();await page.locator('#parent-quest-numbers [data-quest-journey] > summary').click();const closedHistory=page.locator('#parent-quest-numbers');assert.ok(await closedHistory.isVisible());assert.match(await closedHistory.innerText(),/Stellenwert/);assert.match(await closedHistory.innerText(),/Sie haben „Nicht mehr extra üben“ gewählt/);
     r = await vergleich(page, mia);
     const art = (e) => e.type + ':' + (e.payload.state || '') + ':' + (e.payload.by || '');
     assert.deepEqual(r.events.filter((e) => e.type.startsWith('gap')).map(art), ['gap_active::', 'gap_state:closed:parents', 'gap_state:closed:app', 'gap_state:hold:parents', 'gap_state:closed:parents']);
@@ -366,7 +366,7 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     // papa: the overview (glance), the language of the grown-ups' area, "How Big Quest works"
     await erwachsen('papa');
     await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');
-    await page.locator('details.psec[data-psec="concept"] > summary').click();
+    await elternSeite(page,'concept');
     // grant to the teacher, she looks, a new grant with school ratings replaces it, then papa ends it
     await kapitel('grants');
     await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantDays').fill('10');
@@ -426,7 +426,7 @@ test('3b-1c ohne Konten: Sprache, "So funktioniert", Blick der Eltern -> Protoko
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { zeit: '2026-11-04T09:00:00' });
   await elternOeffnen(page);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  await page.locator('details.psec[data-psec="concept"] > summary').click();
+  await elternSeite(page,'concept');
   await elternMenueAktion(page,'#parentClose');
   await elternOeffnen(page);                                                         // a second visit: a new glance
   const r = await vergleich(page);

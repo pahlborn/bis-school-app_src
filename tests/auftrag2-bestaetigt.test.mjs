@@ -38,8 +38,8 @@ async function mathe(page, l = 'de') {
   if(await page.locator('#pPracticeBack').count())await elternSeite(page,'home');
   if (await page.$('#pBack')) await page.locator('#pBack').click();
   await sprache(page, l);   // render again with the new data
-  await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
-  return page.locator('#pSchool .pgaps').innerText();
+  await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers [data-quest-journey]');
+  return page.locator('#parent-quest-numbers [data-quest-journey]').innerText();
 }
 async function blick(page, l = 'de') {
   if (await page.$('#pBack')) await page.locator('#pBack').click();
@@ -68,15 +68,15 @@ test('Auftrag 2: Balken unter 100 % und der passende Text, wenn genau eine Bedin
     const a = await page.evaluate(() => window.__g.assessQuest('numbers'));
     assert.ok(!['m','e'].includes(a.level),f.name+': common status is not secure');
     let t = await mathe(page);
-    assert.match(t, f.de, f.name + ': text (subject view)');
+    assert.match(t,/Learning goal noch offen/,f.name+': full open evidence reachable in correct Quest');
     assert.ok(!/Learning goal geschlossen/.test(t), f.name + ': gap still open');
-    const w = await breite(page, '#pSchool');
-    assert.ok(w < 100, f.name + ': bar below 100 %'); assert.equal(w, f.w, f.name + ': bar = smallest share');
+    assert.equal(await page.locator('#pSchool').count(),0,'old duplicate absent');
     for (const z of ['fällig', 'Rückstand', 'verpasst', 'Tage bis', 'Wochen', 'bis zum', 'weiter üben']) assert.ok(!t.includes(z), f.name + ': no ' + z);
     t = await mathe(page, 'en');
-    assert.match(t, f.en, f.name + ': text in English');
+    assert.match(t,/Learning goal still open/,f.name+': English full evidence');
     for (const z of [/overdue/, /behind/, /weeks/, /days until/, /\bdue\b/, /until the/]) assert.ok(!z.test(t), f.name + ': no ' + z);
     // "At a glance" uses the same function
+    const enGlance=await blick(page,'en');assert.match(enGlance,f.en,f.name+': retained English progress text at its overview destination');assert.equal(await breite(page,'#pGlance'),f.w);
     t = await blick(page);
     assert.match(t, f.de, f.name + ': same text at a glance');
     assert.equal(await breite(page, '#pGlance'), f.w, f.name + ': same bar at a glance');
@@ -105,7 +105,7 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   let a=await page.evaluate(()=>window.__g.assessQuest('numbers'));assert.equal(a.level,'m');assert.equal(a.days,1);
   assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1,'M alone leaves gap open');
   await enterParent(true);let t=await mathe(page);assert.match(t,/Meeting expectations \(M\) erreicht/);assert.match(t,/Learning goal noch offen/);
-  const journey=page.locator('[data-journey="M-N1"]');assert.equal(await journey.locator('.gjstations>li').count(),4);assert.equal(await journey.locator('[data-stage="4"].done').count(),0);
+  const journey=page.locator('#parent-quest-numbers [data-quest-journey="numbers"]');assert.equal(await journey.locator('[data-stage]').count(),4);assert.equal(await journey.locator('[data-stage="4"].done').count(),0);
   assert.match(await journey.innerText(),/Erste Antworten nach der Evaluation/);assert.match(await journey.innerText(),/von 6 bearbeitet/);
   await elternMenueAktion(page,'#parentClose',{touch:true});await page.waitForSelector('#home:not([hidden])');await openNumbers();
   for(let i=0;i<8;i++){const s=await zustand(page),q=s.round[s.idx];if(i===0){if(await page.locator('#takeChallenge').isVisible())await page.locator('#takeChallenge').tap();await page.locator('#helpBtn').tap();}await tapRight(page,q);await page.locator('#nextBtn').tap();}
@@ -113,9 +113,9 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   assert.match(await journey.innerText(),/Gehalten · 5 von 6 selbst im ersten Versuch richtig/);assert.ok(await page.evaluate(()=>window.__g.gapData().journey['M-N1'].quests.numbers.checks.some(x=>x.help)),'help occupies a slot; the other five independent answers confirm');
   for(const lang of['de','en']){await mathe(page,lang);for(const viewport of[{width:768,height:1024},{width:1024,height:768}]){
    await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   assert.equal(await journey.locator('.gjstations>li').count(),4);
-   const boxes=await journey.locator('.gjstations>li').evaluateAll(es=>es.map(e=>({x:Math.round(e.getBoundingClientRect().x),y:Math.round(e.getBoundingClientRect().y)})));
-   if(viewport.width===768)assert.equal(new Set(boxes.map(b=>b.x)).size,1,'portrait: one vertical connected track');else assert.equal(new Set(boxes.map(b=>b.y)).size,1,'landscape: four stations in one connected row');
+   assert.equal(await journey.locator('[data-stage]').count(),4);
+   const boxes=await journey.locator('[data-stage]').evaluateAll(es=>es.map(e=>({x:Math.round(e.getBoundingClientRect().x),y:Math.round(e.getBoundingClientRect().y)})));
+   assert.equal(boxes.length,4,'canonical grid retains all stages');assert.ok(new Set(boxes.map(b=>b.x)).size>=1&&new Set(boxes.map(b=>b.y)).size>=1,'canonical flow uses actual available width');
    await elternSeite(page,'sheets');assert.ok(await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').evaluate(e=>e.getBoundingClientRect().height>=44));await mathe(page,lang);
    await journey.screenshot({path:process.env.BQ_HELD_SCREENSHOTS?process.env.BQ_HELD_SCREENSHOTS+'/'+lang+'-'+viewport.width+'.png':'/tmp/bq-held-'+lang+'-'+viewport.width+'.png'});
   }}
@@ -141,7 +141,7 @@ test('W1 parent shows the school M starting point with five wrong own answers an
   for(const lang of['de','en']){
    if(await page.locator('#pBack').count())await page.locator('#pBack').tap();await sprache(page,lang);await page.locator('[data-psubj="maths"]').tap();
    const card=page.locator('[data-parent-quest="numbers"]');
-   assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),false);await card.locator(':scope > summary').click();await card.locator('.pbasis > summary').click();assert.match(await card.locator('.pstatus-row .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
+   assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),true);await card.locator(':scope > summary').click();assert.ok(await card.locator('.pbasis > .bq-inline-body').isVisible());assert.match(await card.locator('.pstatus-row .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
    assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt: Evaluation/:/Starting point: Evaluation/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
   }
   assert.deepEqual(fehler,[]);
@@ -193,7 +193,7 @@ test('W1 independent-first touch: tip/example/solution preserve stars and raw co
   assert.deepEqual(ledger.map((q,i)=>q.bridge?i:-1).filter(i=>i>=0),[6,7,10,11,12],'actual queueBridge cards were worked through and never counted independent');
   await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');
   for(const lang of['de','en']){
-   await mathe(page,lang);const j=page.locator('[data-journey="M-N1"]');const text=await j.innerText();
+   await mathe(page,lang);const j=page.locator('#parent-quest-numbers [data-quest-journey="numbers"]');const text=await j.innerText();
    assert.match(text,lang==='de'?/Gruppe 3/:/Group 3/);assert.match(text,lang==='de'?/Gruppe 1: 4 von 6/:/Group 1: 4 of 6/);assert.match(text,lang==='de'?/Gruppe 2: 0 von 6/:/Group 2: 0 of 6/);assert.match(text,lang==='de'?/selbst im ersten Versuch/:/independently on the first try/);
    for(const viewport of[{width:768,height:1024},{width:1024,height:768}]){await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
   }

@@ -262,7 +262,7 @@ test('Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eind
   // verschiedene Nachnamen: Vor- und Nachname reichen, kein Geburtsdatum
   assert.deepEqual(kopf(C), ['Kathie Becker (kathie)', 'Kathie Schmidt (kathie.b)'], 'mit Nachnamen eindeutig');
   waehlen(C, 'kathie');
-  assert.equal(blick(C), 'Auf einen Blick · Kathie Becker');
+  assert.equal(blick(C), '1 · Auf einen Blick · Kathie Becker');
   assert.equal(liest(C, 'kathie', 'birthday', null), '05-14', 'die Lehrkraft sieht nur Tag und Monat');
 
   // Familie 2: die Eltern aendern den Nachnamen auf den gleichen und tragen das Jahr nach -> gleicher Name, Geburtsdatum dazu
@@ -273,7 +273,7 @@ test('Aufgabe "Name und Geburtsdatum": zwei Kinder "Kathie" - mit Nachnamen eind
   assert.equal(A2.wert('birthday'), '09-04', 'beim Kind angekommen');
   assert.deepEqual(kopf(C), ['Kathie Becker, 14.05. (kathie)', 'Kathie Becker, 04.09. (kathie.b)'], 'gleicher Name: mit Geburtsdatum');
   waehlen(C, 'kathie.b');
-  assert.equal(blick(C), 'Auf einen Blick · Kathie Becker, 04.09.');
+  assert.equal(blick(C), '1 · Auf einen Blick · Kathie Becker, 04.09.');
   assert.equal(C.S.lauf(() => C.S.holen('fmtBirthday')('09-04', false)), 'September 4', 'englisch: amerikanische Schreibweise');
   // Eltern sehen weiterhin nur ihr eigenes Kind mit vorhandenem vollständigen Namen; die Kinderanzeige bleibt unverändert.
   assert.deepEqual(kopf(B1), ['Kathie Becker']);

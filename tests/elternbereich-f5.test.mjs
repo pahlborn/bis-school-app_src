@@ -6,7 +6,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2' };
@@ -20,8 +20,7 @@ after(async () => { await browser?.close(); server?.close(); });
 
 const ZEITWOERTER = ['fällig', 'Rückstand', 'verpasst', 'täglich', 'jeden Tag', 'overdue', 'behind', 'missed', 'every day', 'daily'];
 async function kapitel(page) {
-  const d = page.locator('#aboutBody details.psec[data-psec="support"]');
-  if (!(await d.evaluate((x) => x.open))) await d.locator(':scope > summary').click();
+  await elternSeite(page,'support');const d = page.locator('[data-faq="support"]');
   return d;
 }
 
@@ -35,13 +34,13 @@ test('T17 supporting your child: our suggestion on top, link to the calendar rem
   for (const lang of ['de', 'en']) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     const d = await kapitel(page);
-    const body = d.locator('.psec-body');
+    const body = d.locator('.bq-inline-body');
     const erstes = body.locator('> *:nth-child(2)');
     assert.deepEqual(await erstes.evaluate(e=>[...e.classList].sort()), ['phow','psuggest','bq-notice'].sort(), `${lang}: the suggestion comes first, right under the title`);
     const v = await erstes.innerText();
     assert.match(v, lang === 'de' ? /Unser Vorschlag:.*2–3 Runden pro Woche, je etwa 10 Minuten.*Verteiltes Üben.*IES Practice Guide/s : /Our suggestion:.*2–3 rounds a week, about 10 minutes each.*Spaced practice.*IES Practice Guide/s);
-    assert.equal(await body.locator('ol.steps > li').count(), 5, `${lang}: five rules`);
-    assert.match(await body.locator('ol.steps > li').last().innerText(), lang === 'de' ? /💡 So helfen Sie/ : /💡 How you can help/);
+    assert.equal(await body.locator('ol.bq-bullets > li').count(), 5, `${lang}: five rules`);
+    assert.match(await body.locator('ol.bq-bullets > li').last().innerText(), lang === 'de' ? /💡 So helfen Sie/ : /💡 How you can help/);
     const t = await d.innerText();
     for (const w of ZEITWOERTER) assert.ok(!t.toLowerCase().includes(w.toLowerCase()), `${lang}: no time word: ${w}`);
     assert.ok(!t.includes(lang === 'de' ? 'keinen zweiten Weg' : 'don’t add a second method'), `${lang}: the core sentence stays in "Helping the way school does" only (T6)`);
@@ -51,8 +50,8 @@ test('T17 supporting your child: our suggestion on top, link to the calendar rem
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // the link opens ⚙ "For <child>" with the calendar reminder
   const d = await kapitel(page);
-  const link = d.locator('a.pgo[data-pgoto="kalender"]');
-  assert.match(await link.innerText(), /⚙️ → „Kalender-Erinnerung \(freiwillig\)“/);
+  const link = d.locator('a[data-pgoto="kalender"]');
+  assert.match(await link.innerText(), /Kalender-Erinnerung \(freiwillig\)/);
   await link.click(); await page.waitForSelector('#pSetBack');
   assert.equal(await page.locator('#aboutBody details.psec[data-psec="reminder"][open]').count(), 1);
   assert.match(await page.locator('#aboutBody details.psec[data-psec="reminder"]').innerText(), /Freiwillige Kalender-Erinnerung/);
@@ -71,7 +70,7 @@ test('a teacher with a grant sees the chapter without the link into ⚙', async 
   await page.waitForSelector('#pMenu');
   const d = await kapitel(page);
   assert.match(await d.innerText(), /Unser Vorschlag/);
-  assert.equal(await d.locator('a.pgo').count(), 0, 'no link into ⚙ for the teacher');
+  assert.equal(await d.locator('a[data-pgoto="kalender"]').count(), 0, 'no link into ⚙ for the teacher');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

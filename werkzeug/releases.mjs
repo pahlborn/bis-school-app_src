@@ -15,6 +15,7 @@ export const RELEASE_NOTES = {
       {en: "Opened Quest cards show the complete learning journey, including six-answer evidence and earlier groups. Ratings, the teacher’s next steps, and further assessments remain available in Evaluation details.", de: "Geöffnete Quest-Karten zeigen den vollständigen Lernverlauf mit Sechsernachweis und früheren Gruppen. Bewertungen, nächste Schritte der Lehrkraft und weitere Einschätzungen bleiben in den Details der Evaluation erreichbar."}
     ],
     bugfixes: [
+      {en: "Opened parent Quest cards start with practice details and advice open. Parent worksheets use inline help and the shared action recipe; child worksheets and learning data keep their existing behavior.", de: "Geöffnete Quest-Karten im Elternbereich zeigen Übungsdetails und Hilfe zunächst offen. Übungsblätter nutzen dort Inline-Hilfe und gemeinsame Aktionen; Kinderblätter und Lerndaten behalten ihr bisheriges Verhalten."},
       {en: "Help message codes stay on one line. Shared components respond to the available parent content width, and back links name their destination.", de: "Meldungsnummern in der Hilfe bleiben in einer Zeile. Gemeinsame Bausteine reagieren auf die verfügbare Inhaltsbreite im Elternbereich; Zurück-Links benennen ihr Ziel."}
     ]
   },

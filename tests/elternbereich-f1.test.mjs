@@ -42,7 +42,7 @@ async function pruefen(page, rolle, links, oeffnen = links) {
     const t = await text(page);
     // Paket 3 replaces the short guide with seven steps and thirteen accordion answers.
     // Each individual step/answer stays short; the unchanged teacher guide retains its bound.
-    if(rolle==='teacher') assert.ok(t.length<=2000,`${rolle} ${lang}: ${t.length} characters`);
+    if(rolle==='teacher'){const base=await page.locator('.phelp-view').evaluate(e=>{const c=e.cloneNode(true);c.querySelector('[data-faq="support"]')?.remove();return c.textContent;});assert.ok(base.length<=2000,`${rolle} ${lang}: original teacher guidance bound without newly relocated support`);assert.equal(await page.locator('[data-faq="support"] ol > li').count(),5);assert.ok((await page.locator('[data-faq="support"]').textContent()).length<=2000,'each relocated support answer keeps its own existing item bound');}
     else for(const length of await page.locator('#pFirstSteps li, .pfaq').evaluateAll(xs=>xs.map(x=>x.textContent.length)))assert.ok(length<=2000,'each help item is short');
     for (const w of STREICHEN) assert.ok(!t.includes(w), `${rolle} ${lang}: struck out: ${w}`);
     const routes=await page.locator('.phelp-view a.pgo, #pFirstSteps [data-help-go]').evaluateAll(xs=>xs.map(x=>x.dataset.pgoto||({backup:'sicherung',grants:'freigaben'}[x.dataset.helpGo])).filter(Boolean));

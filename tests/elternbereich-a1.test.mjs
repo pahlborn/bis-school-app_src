@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const CODES = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -52,8 +52,7 @@ test('A1: the welcome names an existing chapter, the concept describes the focus
   assert.ok(!de.includes('📖 Anleitung & Hintergrund'));
 
   // "So funktioniert Big Quest": focus chosen by the app, grown-ups can switch to manual; no pointer to "the grown-ups area"
-  const konzept = page.locator('#aboutBody details.psec[data-psec="concept"]');
-  await konzept.locator(':scope > summary').click();
+  await elternSeite(page,'concept');const konzept = page.locator('[data-parent-concept]');
   await konzept.evaluate((d) => d.querySelectorAll('details').forEach((x) => { x.open = true; }));
   const deText = await konzept.innerText();
   assert.ok(!deText.includes('die Eltern legen fest, welche Themen'), 'old focus sentence gone');
@@ -71,8 +70,8 @@ test('A1: the welcome names an existing chapter, the concept describes the focus
   });
   assert.ok(welcomeEn && welcomeEn.length, 'English welcome found');
   await ziele(welcomeEn);
-  const konzeptEn = page.locator('#aboutBody details.psec[data-psec="concept"]');
-  await konzeptEn.evaluate((d) => { d.open = true; d.querySelectorAll('details').forEach((x) => { x.open = true; }); });
+  await elternSeite(page,'concept');const konzeptEn = page.locator('[data-parent-concept]');
+  await konzeptEn.evaluate((d) => { d.querySelectorAll('details').forEach((x) => { x.open = true; }); });
   assert.ok(!(await konzeptEn.innerText()).includes('Details are in the parent area'), 'no pointer to the page the reader is on (EN)');
 
   assert.deepEqual(fehler, []);

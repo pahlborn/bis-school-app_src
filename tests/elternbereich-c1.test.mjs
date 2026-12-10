@@ -1,4 +1,4 @@
-import {detailsOeffnen,toggleEvaluations,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
+import {detailsOeffnen,toggleEvaluations,elternMenueAktion,browserStarten,elternSeite} from './app-hilfen.mjs';
 // Paket C1 (Konzept Elternbereich 5.3, 5.4, 5.9): Schule in der Fachansicht. Erfundene Schuldaten, keine echten.
 //  T13: „Aus der Schule“ zeigt nur die Standards des Fachs, jeder Standard steht in genau einem Fach;
 //       Lehrkraft ohne Umfang „Schuldaten“ sieht weder Block noch Schul-Punkt noch Verlauf; Fokus-Etikett passt zu den nächsten Schritten.
@@ -42,54 +42,19 @@ async function kindDann(page, wer) {
 const fach = async (page, key) => { if (await page.$('#pBack')) await page.locator('#pBack').click(); await page.locator(`[data-psubj="${key}"]:visible`).click(); await page.waitForSelector('#pBack'); };
 const standardZeilen = (page) => page.$$eval('#pSchool table tbody tr td:first-child', (td) => td.map((x) => x.textContent.trim()));
 
-test('T13 "From school" per subject: only its standards, each standard in exactly one subject; next steps and focus tag; learning skills; tile dot; history', async () => {
-  const { ctx, page, fehler } = await oeffnen(browser, server);
-  await kindDann(page, 'papa');
-  // Full school aggregate remains in the existing overview details; compact top buttons retain quest markers.
-  await detailsOeffnen(page,'#pWhere > .poverview-details');
-  const punkt = async (key) => page.locator(`a.psubject-retained[data-pmore="${key}"] .pschooldot .pdots i`).evaluate(e=>[...e.classList].sort()).catch(() => null);
-  assert.deepEqual(await punkt('maths'), ['rs','bq-quest-mark','bq-quest-mark--rs'].sort(), 'maths: word problems need support');
-  assert.deepEqual(await punkt('science'), ['c','bq-quest-mark','bq-quest-mark--c'].sort(), 'science: forces consolidating');
-  assert.equal(await page.locator('a.psubject-retained[data-pmore="deutsch"] .pschooldot').count(), 0, 'no school rating for German');
-  await page.locator('#pWhere > .poverview-details > summary').click();assert.equal(await page.locator('#pWhere > .poverview-details').evaluate(e=>e.open),false,'restore the actual compact overview before testing its navigation');
-  // every rated standard in exactly one subject
-  const alle = [];
-  for (const key of ['maths', 'science', 'english', 'deutsch', 'reading', 'learner', 'events']) {
-    await fach(page, key);
-    alle.push(...(await standardZeilen(page)).map((s) => key + ': ' + s));
-  }
-  const namen = alle.map((s) => s.split(': ').slice(1).join(': '));
-  assert.equal(new Set(namen).size, namen.length, 'no standard twice: ' + alle.join(' | '));
-  assert.equal(namen.length, 4, 'all four rated standards shown: ' + alle.join(' | '));
-  assert.ok(alle.some((s) => s.startsWith('science: ') && /Messen|Einheiten|measur/i.test(s)), 'measuring (practised only in science) is shown in science: ' + alle.join(' | '));
-  // maths: rounding with its earlier rating, next steps with the focus that follows from them
-  await fach(page, 'maths');
-  const b = await page.locator('#pSchool').innerText();
-  assert.match(b, /Meeting expectations \(M\)[\s\S]*vorher: Consolidating \(C\)/);
-  assert.match(b, /Sachaufgaben in zwei Schritten üben\.[\s\S]*Daraus im automatischen Fokus: Word Problems/);
-  assert.ok(!b.includes('Begründen, warum etwas rutscht'), 'science next step not in maths');
-  await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
-  assert.match(await page.locator('[data-parent-quest="wordprob"]').innerText(), /Areas of Development \(Lehrkraft\)/);
-  assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true', 'focus tag matches the automatic focus');
-  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation \d\d\.\d\d\.\d{4}[\s\S]*Meeting expectations \(M\)/);assert.equal(await page.locator('[data-parent-quest="round"] .passessment > .bq-detail-content > .bq-row > .bq-rating-outline').innerText(),'Meeting expectations (M)');
-  // learner: learning skills
-  await fach(page, 'learner');
-  assert.match(await page.locator('#pSchool').innerText(), /Teacher <b>learning & reflection<\/b>[\s\S]*Thinker: Obs\./);
-  assert.deepEqual(await page.locator('#pSchool h4.psub').allTextContents(), ['Teacher <b>learning & reflection</b>']);
-  assert.equal(await page.locator('#pSchool h4 b, #pSchool h4 script').count(), 0, 'source heading is escaped');
-  await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.deepEqual(await page.locator('#pSchool h4.psub').allTextContents(), ['Teacher <b>learning & reflection</b>'], 'source heading stays verbatim in English');
-  await elternMenueAktion(page,'.phdr [data-plang="de"]');
-  // history: only the assignments, the waiting one included; no standards table
-  await page.locator('#pBack').click();
-  await toggleEvaluations(page);
-  const h = await page.locator('#pEvaluations').innerText();
-  for (const w of ['Evaluations', 'Rounding check B', 'Forces lab', 'Awaiting evaluation', 'Persuasive letter']) assert.ok(h.includes(w), w);
-  // since 05.11. one table of the assignments (and rubrics in the details), still no standards table
-  assert.equal(await page.locator('#pEvaluations table:not(.pstab):not(.psrub)').count(), 0, 'no standards table in the history');
-  assert.ok(!h.includes('Standards – zuletzt'));
-  assert.deepEqual(fehler, []);
-  await ctx.close();
+async function sourceDetails(page){
+ await elternSeite(page,'school');for(const action of await page.locator('[data-psdet]').all())if(await action.getAttribute('aria-expanded')==='false')await action.click();return page.locator('#pEvaluations');
+}
+
+test('T13 school facts retain exact Evaluation destinations after removing subject/overview duplicates',async()=>{
+ const {ctx,page,fehler}=await oeffnen(browser,server);await kindDann(page,'papa');
+ assert.equal(await page.locator('.poverview-details,#pSchool').count(),0);
+ for(const [subject,quest,grade]of[['maths','Word Problems','rs'],['science','Forces & Friction','c']]){const dot=page.locator('[data-psubj="'+subject+'"] .pdots i[title="'+quest+'"]');assert.ok(await dot.evaluate((e,grade)=>e.classList.contains(grade)&&e.classList.contains('school-base'),grade),'actual per-Quest school starting point');}
+ await fach(page,'maths');await detailsOeffnen(page,'#parent-quest-round');const round=page.locator('#parent-quest-round');assert.match(await round.innerText(),/Evaluation[\s\S]*Meeting expectations \(M\)/);assert.equal(await round.locator('.passessment .bq-rating-outline').innerText(),'Meeting expectations (M)');assert.equal(await page.locator('#parent-quest-wordprob .ptag.focus').count(),1);
+ await round.locator('[data-pevaluation]').click();await page.locator('[data-psdetrow]:not([hidden])').waitFor();assert.match(await page.locator('[data-psdetrow]:not([hidden])').innerText(),/Sachaufgaben in zwei Schritten üben\.[\s\S]*Daraus im automatischen Fokus: Word Problems/);
+ const source=await sourceDetails(page),text=await source.innerText();for(const word of['Rounding check A','Rounding check B','Forces lab','Persuasive letter','Awaiting evaluation','Consolidating (C)','Meeting expectations (M)','Requires support (RS)'])assert.ok(text.includes(word),word+' retained at source');
+ const heading=source.locator('.bq-detail-box > h4').filter({hasText:'Teacher <b>learning & reflection</b>'});assert.equal(await heading.count(),1);assert.equal(await heading.locator('b,script').count(),0,'source heading stays escaped');assert.match(await heading.locator('..').innerText(),/Thinker: beobachtet/);
+ await elternMenueAktion(page,'.phdr [data-plang="en"]');assert.equal(await heading.innerText(),'Teacher <b>learning & reflection</b>','quoted heading unchanged in English');assert.deepEqual(fehler,[]);await ctx.close();
 });
 
 test('T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history', async () => {
@@ -109,10 +74,10 @@ test('T13 teacher: with "learning" only no school data anywhere; with "school da
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'frau', 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#pMenu');
-  assert.ok(await page.locator('.pschooldot').count(), 'school data: dot');
+  assert.ok(await page.locator('.psubject .pdots i.school-base').count(),'school data: actual per-Quest source markers');
   await toggleEvaluations(page);assert.equal(await page.locator('#pEvaluations .pstab').count(),1,'school grant: actual evaluations route contains history');await toggleEvaluations(page);
   await fach(page, 'maths');
-  assert.equal(await page.locator('#pSchool').count(), 1, 'school data: block');
+  assert.equal(await page.locator('#pSchool').count(),0,'approved duplicate removed even with school access');await detailsOeffnen(page,'#parent-quest-round');await page.locator('#parent-quest-round [data-pevaluation]').click();assert.ok(await page.locator('[data-psdetrow]:not([hidden])').isVisible(),'authorized source details remain reachable');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
@@ -127,24 +92,22 @@ test('C/G original school terms in both parent languages preserve source data', 
   for (const lang of ['de', 'en']) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await fach(page, 'maths');
-    const school = await page.locator('#pSchool').innerText();
+    const school = await page.locator('.pquests').textContent();
     await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
     assert.deepEqual(await page.locator('.pquest .pq2 > b').allTextContents(), Array(await page.locator('.pquest').count()).fill(lang==='de'?'Übungsstand in Big Quest':'Practice status in Big Quest'), 'practice source names Big Quest in either language');
     assert.deepEqual(await page.locator('.pquest .pq2 > b').evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await page.locator('.pquest').count()).fill('uppercase'),'canonical mini-title renders uppercase without changing source words');
     assert.doesNotMatch(school, /\b(?:die App|the app)\b/i, 'visible explanatory text names Big Quest');
-    for (const term of ['Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'Areas of Development', 'Learning goals', 'Evaluation']) assert.ok(school.includes(term), `${lang}: ${term}`);
-    assert.ok(school.includes(SCHULE.kinder.mia.tasks[1].next[lang]), `${lang}: teacher text stays verbatim`);
-    const nextRow = page.locator('#pSchool .psteps li').filter({ hasText: source.tasks[1].title });
-    const nextText = nextRow.locator('.pssource-text');
+    const allSource=await sourceDetails(page),full=await allSource.innerText();for(const term of ['Meeting expectations (M)','Consolidating (C)','Requires support (RS)','Areas of Development','Learning goal','Evaluation'])assert.ok(full.includes(term),`${lang}: ${term}`);
+    assert.ok(full.includes(SCHULE.kinder.mia.tasks[1].next[lang]), `${lang}: teacher text stays verbatim`);
+    const nextRow=page.locator('[data-psrow]').filter({has:page.locator('h2',{hasText:source.tasks[1].title})});const nextText=nextRow.locator('.bq-detail-box').filter({has:page.locator('h4',{hasText:'Areas of Development'})}).locator('.pssource-text');
     assert.equal(await nextText.isVisible(), true, `${lang}: the original next text is visible in the subject`);
     assert.equal(await nextText.innerText(), source.tasks[1].next[lang], `${lang}: visible next text keeps every character and line break`);
     assert.equal(await nextText.evaluate(element => getComputedStyle(element).whiteSpace), 'pre-wrap');
     assert.equal(await nextText.locator('b, script').count(), 0, `${lang}: teacher markup stays literal text`);
     assert.doesNotMatch(school, /Lücke|\b[Gg]aps?\b/);
-    await page.locator('#pBack').click();
-    await toggleEvaluations(page);
+    await sourceDetails(page);
     assert.match(await page.locator('#pEvaluations').innerText(), /Evaluations[\s\S]*Awaiting evaluation/);
-    await page.locator('[data-psdet]').first().click();
+    assert.equal(await page.locator('[data-psdet]').first().getAttribute('aria-expanded'),'true');
     assert.match(await page.locator('.psdet').first().innerText(), /Strengths[\s\S]*Areas of Development/);
     assert.deepEqual(await page.evaluate(() => window.__cgSource()), source, `${lang}: original source records unchanged`);
     assert.deepEqual(await snapshot(), before, `${lang}: school data and revisions unchanged`);

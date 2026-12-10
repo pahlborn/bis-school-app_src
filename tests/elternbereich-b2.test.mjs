@@ -42,7 +42,7 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   await page.locator('#pMenu').click();assert.ok(await page.locator('.phdr #parentClose').isVisible(), 'log out in actual menu');await page.locator('#pMenu').press('Escape');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.waitForFunction(() => document.querySelector('.phelp-view')?.innerText.includes('First steps'));
-  assert.match(await page.textContent('#pHelpBack'), /← Back/);
+  assert.match(await page.textContent('#pHelpBack'), /‹ Overview/);
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // teacher: own guide
   const l = await oeffnen(browser, server);

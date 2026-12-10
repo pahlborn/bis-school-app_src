@@ -234,7 +234,7 @@ test('Live-Bau (3b-1): dieselben Klicks schreiben keine Ereignisse und keine Ger
     // 3b-1c: the grown-ups' area (glance, language, "How it works") writes no person log either
     await elternOeffnen(page);
     await elternMenueAktion(page,'.phdr [data-plang="en"]');
-    await page.locator('details.psec[data-psec="concept"] > summary').click();
+    await elternSeite(page,'concept');
     await page.waitForFunction(() => localStorage.getItem('bq2_conceptSeen') !== null);   // the toggle event comes a moment later
     const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('bq2_')).sort());
     assert.ok(keys.includes('bq2_attempts') && keys.includes('bq2_sheets') && keys.includes('bq2_due'), 'the app stored as usual: ' + keys);

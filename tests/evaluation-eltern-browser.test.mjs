@@ -583,9 +583,7 @@ test('EV4/EV7 manual: confirmed criteria activate the visible gap, automatic foc
   assert.equal(derived.manual.focus, 'none', 'criterion evaluations keep revision metadata without pilot cards');
   t.diagnostic('Setup reached: real form preview wrote zero events; double confirmation stored one validated three-criterion evaluation and derived M-N1=C / M-N3=M.');
   if(await P.page.locator('#pEvaluations').count())await toggleEvaluations(P.page);await P.page.locator('[data-psubj="maths"]').click();
-  assert.equal(await P.page.locator('.pgap.on').count(), 1, 'confirmed M-N1=C is visibly the active school gap');
-  assert.match(await P.page.locator('.pgap.on').innerText(), /Stellenwert.*Time & Numbers/s);
-  assert.equal(await P.page.locator('.pgap.wait').count(), 0, 'M-N3=M does not create another gap');
+  await P.page.locator('#parent-quest-numbers > summary').click();assert.match(await P.page.locator('#parent-quest-numbers .passessment').innerText(),/Stellenwert[\s\S]*Learning goal · wird extra geübt/);assert.equal(await P.page.locator('#parent-quest-round .passessment [data-quest-journey]').count(),0,'M-N3=M creates no new goal');assert.equal(await P.page.locator('#pSchool').count(),0,'approved duplicate removed');
   await waitForRevision(K.page, events[0].payload.revision);
   const effect = await K.page.evaluate(() => {
     const app = window.__evaluationIntegration;

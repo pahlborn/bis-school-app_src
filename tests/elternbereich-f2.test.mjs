@@ -13,7 +13,7 @@ before(async () => { server = await appServer(); browser = await browserStarten(
 after(async () => { await browser?.close(); server?.close(); });
 
 const zaehle = (t, w) => t.split(w).length - 1;
-const abschnitt = (page, titel) => page.locator('#aboutBody details.psec[data-psec="concept"] details.about-sec').filter({ has: page.locator('summary', { hasText: titel }) }).first().locator('.about-sec-body').textContent();
+const abschnitt = (page, titel) => page.locator('[data-parent-concept] details.about-sec').filter({ has: page.locator('summary', { hasText: titel }) }).first().locator(':scope > .bq-stack').textContent();
 
 test('T6 core sentences once per language in the grown-ups area; parts 1–3 in order, correct and short', async () => {
   const { ctx, page } = await appOeffnen(browser, server.url);
@@ -22,7 +22,7 @@ test('T6 core sentences once per language in the grown-ups area; parts 1–3 in 
                            ['en', { titel: ['Core idea', 'Structure', 'How your child learns'], kern: ['after 1, 3 and 7 days'], luecke: /learning goals/, falsch: ['the parents decide', 'details are in the', 'Side note', 'after three and seven days'] }]]) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(page, 'concept');
-    const titel = await page.locator('#aboutBody details.psec[data-psec="concept"] details.about-sec > summary').allInnerTexts();
+    const titel = await page.locator('[data-parent-concept] details.about-sec > summary').allInnerTexts();
     assert.deepEqual(titel.slice(0, 3), S.titel, lang + ': parts 1–3 in this order');
     const alles = await page.locator('#aboutBody').textContent();
     for (const k of S.kern) assert.equal(zaehle(alles, k), 1, `${lang}: „${k}“ exactly once`);

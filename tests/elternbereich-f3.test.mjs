@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
@@ -24,7 +24,7 @@ before(async () => {
 after(async () => { await browser?.close(); server?.close(); });
 
 const zaehle = (t, w) => t.split(w).length - 1;
-const sec = (page, titel) => page.locator('#aboutBody details.psec[data-psec="concept"] details.about-sec').filter({ has: page.locator('summary', { hasText: titel }) }).first();
+const sec = (page, titel) => page.locator('[data-parent-concept] details.about-sec').filter({ has: page.locator('summary', { hasText: titel }) }).first();
 
 test('T6/T7 part 2: short, gaps explained honestly, exact thresholds folded away, no school terms; focus ⓘ and "From school" name the gap', async (t) => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
@@ -42,37 +42,35 @@ test('T6/T7 part 2: short, gaps explained honestly, exact thresholds folded away
   for (const lang of ['de', 'en']) {
     const L = S[lang];
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
-    const konzept = page.locator('#aboutBody details.psec[data-psec="concept"]');
-    if (!(await konzept.evaluate((d) => d.open))) await konzept.locator(':scope > summary').click();
+    await elternSeite(page,'concept');const konzept = page.locator('[data-parent-concept]');
     const alles = await page.locator('#aboutBody').textContent();
     assert.equal(zaehle(alles, L.kern), 1, `${lang}: „${L.kern}“ exactly once`);
     // T7: the chapter without the sources
-    const kapitel = (await konzept.locator('.psec-body').textContent()).replace(/\s+/g, ' ');
+    const kapitel = (await konzept.textContent()).replace(/\s+/g, ' ');
     const quellen = (await sec(page, L.quellen).textContent()).replace(/\s+/g, ' ');
     // the folded "exact thresholds" keep today's content (concept 7.2) and are not counted: T7 measures what is shown
-    const genauText = (await sec(page, L.ein).locator('details.about-sub').textContent()).replace(/\s+/g, ' ');
-    const n = kapitel.length - quellen.length - genauText.length;
+    const genauText = (await sec(page, L.genau).textContent()).replace(/\s+/g, ' ');
+    const privacy=(await sec(page,lang==='de'?'Datenschutz':'Privacy').textContent()).replace(/\s+/g,' ');const n = kapitel.length - quellen.length - genauText.length-privacy.length;
     assert.ok(n <= 7000, `${lang}: ${n} characters without sources and folded thresholds`);
     t.diagnostic(`C/G concept text ${lang}: ${n}/7000 characters`);
     // helping the way school does: the why in at most 3 sentences
-    const helfen = (await sec(page, L.helfen).locator('.about-sec-body').textContent()).trim();
+    const helfen = (await sec(page, L.helfen).locator(':scope > .bq-stack').textContent()).trim();
     assert.ok(helfen.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ„“])/).length <= 3, `${lang}: at most 3 sentences: ${helfen}`);
     assert.match(helfen, /Patall et al\. 2008/); assert.match(helfen, /Maloney et al\. 2015/);
     // how the app judges: summary, closing gaps with the honest sentence, exact thresholds folded away
     const ein = sec(page, L.ein);
-    assert.equal(await ein.locator('.about-sec-body > ul').first().locator('> li').count(), 5, `${lang}: summary in 5 lines`);
-    const et = await ein.textContent();
+    assert.equal(await ein.locator(':scope > .bq-stack > ul').first().locator('> li').count(), 5, `${lang}: summary in 5 lines`);
+    const et = (await ein.textContent())+(await sec(page,L.luecken).textContent())+(await sec(page,L.genau).textContent());
     assert.ok(et.includes(L.luecken) && et.includes(L.ehrlich), `${lang}: closing gaps with the honest sentence`);
     for (const k of L.knoepfe) assert.ok(et.includes(k), `${lang}: names the button ${k}`);
-    const genau = ein.locator('details.about-sub');
+    const genau = sec(page,L.genau);
     assert.equal((await genau.locator('summary').textContent()).trim(), L.genau);
     assert.equal(await genau.evaluate((d) => d.open), false, `${lang}: exact thresholds folded away`);
     for (const term of ['Requires support (RS)', 'Consolidating (C)', 'Meeting expectations (M)', 'Extending (E)']) assert.ok(et.includes(term), `${lang}: original level ${term}`);
   }
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // focus ⓘ and the introduction "From school" name the gap
-  await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
-  assert.match(await page.locator('#pSchool > p.small').first().innerText(), /Learning goals mit Consolidating \(C\) oder Requires support \(RS\) übt Big Quest, bis sie geschlossen sind\./);
+  await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();await page.locator('#parent-quest-numbers > summary').click();await page.locator('#parent-quest-numbers [data-quest-journey] > summary').click();assert.match(await page.locator('#parent-quest-numbers [data-quest-journey]').innerText(),/Learning goal noch offen/);assert.equal(await page.locator('#pSchool').count(),0);
   const fokus = await page.evaluate(() => { const b = document.createElement('button'); b.className = 'info-btn'; b.dataset.help = 'focus'; document.body.append(b); b.click(); const t = document.querySelector('#helpText').innerText; b.remove(); return t; });
   assert.match(fokus, /aktive Learning goal/);
   assert.deepEqual(fehler, []);

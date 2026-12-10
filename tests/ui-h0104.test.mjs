@@ -78,7 +78,7 @@ test('H04 actual retained legacy M/E/parent history and help are reachable in bo
   const saved=await p.evaluate(id=>localStorage.getItem('bq2_'+id+'__gaps'),id);
   for(const lang of['en','de']){
    await language(p,lang);await elternSeite(p,'home');await p.locator('[data-psubj="maths"]').click();
-   const school=p.locator('#pSchool');
+   const school=p.locator('.pquests');await expand(p,'#parent-quest-numbers');await expand(p,'#parent-quest-detective');await expand(p,'#parent-quest-round');for(const j of await school.locator('[data-quest-journey]').all())if(!await j.evaluate(e=>e.open))await j.locator(':scope > summary').click();
    for(const [standard,grade]of[['M-N1','Meeting expectations (M)'],['M-N3','Extending (E)']]){
     const journey=school.locator('[data-journey="'+standard+'"]');assert.ok(await journey.isVisible(),'existing reachable retained history '+standard);assert.equal(await journey.locator('[data-stage]').count(),4);assert.ok((await journey.locator('[data-stage="4"]').innerText()).includes((lang==='en'?'Evaluation: ':'Laut Evaluation: ')+grade+'.'));
    }
@@ -87,9 +87,9 @@ test('H04 actual retained legacy M/E/parent history and help are reachable in bo
     await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
     for(const [standard,label]of[['M-N1','school-M'],['M-N3','school-E'],['M-N2','parent-closed']]){await school.locator('[data-journey="'+standard+'"] [data-stage="4"]').scrollIntoViewIfNeeded();await capture(p,label+'-'+lang,width);}
    }
-   await school.locator('[data-help="gaps"]').click();assert.ok((await p.locator('#helpText > p').nth(2).innerText()).includes(lang==='en'?'With “Resume extra practice,”':'Mit „Wieder extra üben“'));
+   await elternSeite(p,'sheets');await p.locator('[data-help="gaps"]').first().click();assert.ok((await p.locator('#helpText > p').nth(2).innerText()).includes(lang==='en'?'With “Resume extra practice,”':'Mit „Wieder extra üben“'));
    for(const theme of['light','dark']){await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);await p.locator('#helpText > p').nth(2).scrollIntoViewIfNeeded();await capture(p,'learning-goals-help-'+lang,width);}await p.locator('#helpClose').click();
-   await p.locator('#pHelp').click();await p.locator('#pLearnMore [data-phelp-concept="control"]').click();await aboutAbschnitt(p,lang==='en'?'How Big Quest judges':'Wie Big Quest einstuft');
+   await p.locator('#pHelp').click();await p.locator('#pLearnMore [data-phelp-concept="control"]').click();await aboutAbschnitt(p,lang==='en'?'Reaching learning goals':'Learning goals erreichen');
    const closed=p.locator('[data-concept-anchor="goals"] + p + ul > li:nth-child(3)');assert.ok((await closed.innerText()).includes(lang==='en'?'You can also end extra practice yourself:':'Sie können das Extra-Üben auch selbst beenden:'));
    assert.equal(await p.locator('[data-concept-anchor="goals"] + p + ul > li:nth-child(4)').innerText(),lang==='en'?'Closed stays closed. With “Resume extra practice,” Big Quest practices it extra again until you choose “Stop extra practice.” Later mistakes produce a note; the learning goal stays closed. A learning goal never ends because time has passed.':'Geschlossen bleibt geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen. Ein Learning goal endet nie durch Zeit.');
    for(const theme of['light','dark']){await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);await closed.scrollIntoViewIfNeeded();await capture(p,'about-closed-'+lang,width);}

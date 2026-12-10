@@ -11,6 +11,8 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 - „Wie kann ich mein Kind unterstützen?“ in der Hilfe enthält den vollständigen Vorschlag mit Kalender-Verweis und fünf Hinweisen. Der doppelte Übersichtstext entfällt.
 - Jede geöffnete Quest enthält den vollständigen Lernverlauf mit sechs Antwortmarken, früheren Gruppen, Legende und dem Hinweis bei späteren unsicheren Antworten. Bewertung, nächste Schritte und weitere Einschätzungen stehen in den Details der jeweiligen Evaluation.
 - Die beschlossenen Doppelblöcke auf Übersicht und Fachseite entfallen nach geprüftem Migrations-Zwischenstand. Kinderbereich, Aufgaben-/Datenlogik und Styleguide-Quelldateien bleiben außerhalb dieses Teils.
+- Die äußeren Quest-Karten beginnen geschlossen. In einer geöffneten Karte stehen Übungsdetails und Hilfe zunächst offen; „Coming up“ beginnt ebenfalls offen. Eigene zugeklappte Zustände und Lesepositionen bleiben bei der Rückkehr erhalten.
+- Der Übungsblattdialog im Elternbereich nutzt die vorhandene Inline-Hilfe und kanonischen Aktionen. Der gemeinsame Kinderdialog, erzeugte Blätter und Antworten bleiben unverändert. Die Mathematik-Hilfen verwenden die konkreten Hilfeschritte des Guides; zusätzliche App-Hinweise bleiben erhalten.
 - Help-Codes bleiben auch bei 530 px ungeteilt; vorhandene responsive Bausteine verwenden die tatsächliche Inhaltsbreite. Die App-Breite bleibt.
 
 ## Lieferung 6 · 0.166.0-beta (07.12.2026)

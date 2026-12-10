@@ -139,7 +139,7 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await kapitelOeffnen(page);
     await page.locator('#pEvaluations [data-help-go="catalog"]').click();
-    const catalog = page.locator('#pQuickAnswers [data-faq="evaluation"] > #pStandardCatalog');
+    const catalog = page.locator('#pQuickAnswers [data-faq="evaluation"] > .bq-inline-body > #pStandardCatalog');
     if(await catalog.evaluate(d=>d.open)){await catalog.locator('summary').focus();await page.keyboard.press('Enter');assert.equal(await catalog.evaluate(d=>d.open),false,'native keyboard closes the preserved state');}
     await catalog.locator('summary').focus();
     await page.keyboard.press('Enter');

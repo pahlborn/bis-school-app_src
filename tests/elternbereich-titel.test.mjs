@@ -43,27 +43,24 @@ async function elternbereich(page) {
 const kapitel = (page) => page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
 async function info(page, psec) {
   if(psec==='school'){await elternSeite(page,'school');await page.locator('#pEvaluations > h1 .info-btn').click();await page.waitForSelector('#helpDlg[open]');const title=(await page.textContent('#helpTitle')).trim();await page.locator('#helpClose').click();await elternSeite(page,'home');return title;}
-  const d = page.locator(`details.psec[data-psec="${psec}"]`);
-  if (!(await d.evaluate((e) => e.open))) await d.locator('> summary').click();
-  await d.locator('h2 .info-btn').first().click();
-  await page.waitForSelector('#helpDlg[open]');
-  const t = (await page.textContent('#helpTitle')).trim();
-  await page.locator('#helpClose').click();
-  return t;
+  assert.equal(psec,'support');await elternSeite(page,'support');
+  const title=(await page.locator('[data-faq="support"] h3').innerText()).trim();
+  assert.equal(await page.locator('[data-faq="support"] ol > li').count(),5,'full support answer at the new location');
+  await elternSeite(page,'home');return title;
 }
 
 test('T1–T3 new titles in the grown-ups area, German and English, with the ⓘ help', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await elternbereich(page);
-  assert.deepEqual(await kapitel(page), NEU.de);
   assert.equal((await page.textContent('[data-pfirststeps]')).trim(), 'Erste Schritte', '"Neu hier?" names first steps');
+  assert.deepEqual(await kapitel(page), [],'Concept/support no longer duplicate overview chapters');await elternSeite(page,'concept');assert.equal(await page.locator('#aboutBody > h1').innerText(),NEU.de[0]);await elternSeite(page,'home');
   assert.equal((await page.textContent('#aboutChip')).trim(), NEU.de[0]);
   assert.equal((await page.textContent('#tabInfo')).trim(), NEU.de[0]);
   assert.equal(await info(page, 'support'), 'So unterstützen Sie Ihr Kind');
   assert.equal(await info(page, 'school'), 'Evaluations');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.deepEqual(await kapitel(page), NEU.en);
-  assert.equal((await page.textContent('[data-pfirststeps]')).trim(), 'First steps');
+  assert.deepEqual(await kapitel(page), []);await elternSeite(page,'concept');assert.equal(await page.locator('#aboutBody > h1').innerText(),NEU.en[0]);await elternSeite(page,'home');
+  assert.equal(await page.locator('[data-pfirststeps]').count(),0,'Concept seen marker still removes New here');await elternSeite(page,'app');assert.equal(await page.locator('#pFirstSteps > summary h2').innerText(),'👋 First steps');await elternSeite(page,'home');
   assert.equal(await info(page, 'support'), 'How to support your child');
   assert.equal(await info(page, 'school'), 'Evaluations');
   const body = await page.locator('#aboutBody').innerText();

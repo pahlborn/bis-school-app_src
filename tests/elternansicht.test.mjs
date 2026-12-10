@@ -38,14 +38,11 @@ test('overview: same subjects as the child, summary in words, colours explained,
   const kinderFaecher = await page.$$eval('#subjects button.subject .name', (n) => n.map((x) => x.textContent));
   await mitDaten(page, SERIEN);
   await elternOeffnen(page);
-  assert.deepEqual(await page.$$eval('#aboutBody .psubject .pname > strong', (n) => n.map((x) => x.textContent)), kinderFaecher);
-  const s = await page.textContent('#pSummary');
-  // F6: on the overview "what works" is in "At a glance" only, not again in the summary
-  assert.doesNotMatch(s, /Das gelingt schon gut/); assert.match(await page.locator('#pGlance').innerText(), /⭐\s+Das gelingt:[^\n]*Rounding Road/);
-  assert.match(s, /Hier hilft Unterstützung/); assert.match(s, /Units & Measuring:.*wiegen/);
-  assert.match(s, /Noch nicht einschätzbar/); assert.match(s, /Bar Graphs/);
-  assert.match(s, /Länger nicht geübt/); assert.match(s, /Number Combinations/);
-  assert.match(s, /keine schulische Beurteilung/);
+  assert.deepEqual(await page.$$eval('#aboutBody [data-psubj]', (n) => n.map((x) => x.querySelector('strong')?.textContent||x.textContent)), kinderFaecher);
+  assert.equal(await page.locator('#pSummary').count(),0,'approved duplicate removed');
+  assert.match(await page.locator('#pGlance').innerText(),/⭐\s+Das gelingt:[^\n]*Rounding Road/);
+  await page.locator('[data-psubj="science"]').click();await page.locator('[data-parent-quest="units"] > summary').click();assert.match(await page.locator('[data-parent-quest="units"]').innerText(),/Requires support \(RS\)|Consolidating \(C\)/);assert.ok((await page.locator('[data-parent-quest="units"]').textContent()).includes('Zwei 500-g-Packungen ergeben 1 kg'));await page.locator('#pBack').click();
+  await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('[data-parent-quest="combos"] .pbasis').textContent());assert.equal(await page.locator('[data-parent-quest="graphs"] .pstatus-row').count(),0,'Bar Graphs belongs to Science, not Maths');assert.match(await page.locator('[data-parent-quest="combos"] .pbasis').textContent(),/Ältere Belege/);await page.locator('#pBack').click();
   assert.doesNotMatch(await page.textContent('#aboutBody'), /So lesen Sie diese Seite/, 'no self-explanation (B4)');
   assert.deepEqual(await page.$$eval('#aboutBody .bq-legend-items > .bq-legend-item', (l) => l.map((x) => x.textContent.trim())),
     ['Extending (E)', 'Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'noch nicht geübt'], 'colours explained in one line');
@@ -62,7 +59,7 @@ test('subject page: status with school term, how sure, basis, trend, recency, ti
   const units = await page.locator('.pquest', { hasText: 'Units & Measuring' }).textContent();
   assert.match(units, /Requires support \(RS\)/); assert.match(units,/erste Belege/);
   assert.match(units, /10 Aufgaben · 2 selbst gelöst/);   // E1: level 2
-  assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),false);await page.locator('.pquest', {hasText:'Units & Measuring'}).locator(':scope > summary').click();await page.locator('.pquest', {hasText:'Units & Measuring'}).locator('details.pbasis > summary').click();
+  assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),true);assert.equal(await page.locator('.pquest',{hasText:'Units & Measuring'}).locator('.bq-stat-grid').isVisible(),false,'H01 outer Quest hides its initially open statistics');await page.locator('.pquest', {hasText:'Units & Measuring'}).locator(':scope > summary').click();
   const stats=page.locator('.pquest',{hasText:'Units & Measuring'}).locator('details.pbasis .bq-stat');assert.equal(await stats.nth(0).locator('strong').innerText(),'10 Aufgaben an 3 Tagen');assert.equal(await stats.filter({has:page.locator('.bq-muted',{hasText:'selbst gelöst'})}).locator('strong').innerText(),'2');
   assert.match(units, /noch keine verlässliche Tendenz/);
   assert.match(units,/Breitere Belege ab etwa 20 ersten Versuchen; der Quest-Stand gilt schon vorher/);
@@ -128,7 +125,7 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   await elternOeffnen(page);
   await elternMenueAktion(page,'[data-plang="en"]');
   const s = await page.textContent('#aboutBody');
-  assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Going well/); assert.match(s, /not a school assessment/);
+  assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Going well/); assert.equal(await page.locator('#pSummary').count(),0);assert.match(s,/Practice status in Big Quest/);
   await page.locator('[data-psubj="science"]').click();
   assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Practice status details/s);
   await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#pMenu');
@@ -139,8 +136,6 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
 test('without any practice the summary says so and every quest is "not yet possible to judge"', async () => {
   const { ctx, page } = await appOeffnen(browser, server.url);
   await elternOeffnen(page);
-  assert.match(await page.textContent('#pSummary'), /noch nicht geübt/);
-  const chips = await page.$$eval('.psubject .pst', (c) => c.map((x) => x.textContent));
-  assert.ok(chips.every((c) => c.startsWith('Noch nicht einschätzbar')));
+  assert.equal(await page.locator('#pSummary').count(),0);await page.locator('[data-psubj="maths"]').click();const cards=page.locator('[data-parent-quest]');assert.ok(await cards.count()>0);for(const card of await cards.all()){await card.locator(':scope > summary').click();assert.match(await card.locator('.pstatus-row').innerText(),/Noch nicht geübt/);}
   await ctx.close();
 });
