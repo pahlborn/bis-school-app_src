@@ -37,6 +37,7 @@
 // Names: every helper starts with "ghs"/"GHS_" because all modules and index.html share one scope in the app.
 
 import { SPEICHER_EINLADUNG_MS, SPEICHER_DATEI_FORMAT, speicherEinladungGueltig } from './speicher.mjs';
+import { createParentLoadOperation } from './parent-loading.mjs';
 
 /* storage entry for the token of the test instance (never the token of the workshop apps) */
 export const GITHUB_TOKEN_SCHLUESSEL = 'bqt_gh';
@@ -106,7 +107,8 @@ export function githubTokenSpeichern(ablage, token) {
 }
 
 /* ---------- the storage ---------- */
-export function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () => Date.now(), basis = GITHUB_API, zweig = 'main', wurzel = '' } = {}) {
+export function githubSpeicher(options={}){return ghsSpeicher(options,{bekannt:new Set(),baeume:new Map(),schluesselOrdner:new Map(),schluesselTexte:new Map(),ordner:{etag:null,bereiche:new Map()},zaehler:{gesamt:0,unveraendert:0,je:{GET:0,PUT:0,DELETE:0}}});}
+function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () => Date.now(), basis = GITHUB_API, zweig = 'main', wurzel = '', signal } = {},cache) {
   if (typeof repo !== 'string' || !GHS_REPO.test(repo) || repo.includes('..')) throw ghsFehler('ungueltig');
   if (typeof token !== 'string' || !GHS_TOKEN.test(token)) throw ghsFehler('ungueltig');
   if (typeof holer !== 'function' || typeof now !== 'function') throw ghsFehler('ungueltig');
@@ -114,7 +116,7 @@ export function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, n
   if (typeof zweig !== 'string' || !GHS_ZWEIG.test(zweig) || zweig.includes('..')) throw ghsFehler('ungueltig');
   if (typeof wurzel !== 'string' || !GHS_WURZEL.test(wurzel)) throw ghsFehler('ungueltig');
   const api = basis.replace(/\/+$/, '') + '/repos/' + repo;
-  const zaehler = { gesamt: 0, unveraendert: 0, je: { GET: 0, PUT: 0, DELETE: 0 } };
+  const zaehler = cache.zaehler;
 
   /* repo path -> URL part (every segment encoded: area names contain ":") */
   const pfad = (...teile) => (wurzel ? wurzel + '/' : '') + teile.join('/');
@@ -138,24 +140,20 @@ export function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, n
     if (etag) headers['If-None-Match'] = etag;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     zaehler.gesamt++; zaehler.je[methode]++;
-    let r;
-    try {
-      r = await holer(url, { method: methode, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' });
-    } catch {
-      throw ghsFehler('offline');
-    }
-    const status = r.status;
-    if (status === 304) { zaehler.unveraendert++; return { status, daten: null, etag }; }
-    let daten = null;
-    try { daten = await r.json(); } catch { daten = null; }
-    if (status === 429 || status === 403) {
-      const w = ghsWartezeit(r);
-      if (status === 429 || w !== null) throw ghsFehler('limit', { wartezeit: w === null ? GHS_LIMIT_MS : w });
-      throw ghsFehler('zugang');
-    }
-    if (status === 401) throw ghsFehler('zugang');
-    if (status >= 500 || status === 0) throw ghsFehler('offline');
-    return { status, daten, etag: r.headers.get('etag') };
+    const request=createParentLoadOperation({signal});
+    try{
+      let r;
+      try { r=await request.wait(()=>holer(url,{method:methode,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:request.signal})); }
+      catch { throw ghsFehler('offline'); }
+      request.check();const status=r.status;
+      if(status===304){zaehler.unveraendert++;return{status,daten:null,etag};}
+      let daten=null;try{daten=await request.wait(()=>r.json());}catch{request.check();}
+      request.check();
+      if(status===429||status===403){const w=ghsWartezeit(r);if(status===429||w!==null)throw ghsFehler('limit',{wartezeit:w===null?GHS_LIMIT_MS:w});throw ghsFehler('zugang');}
+      if(status===401)throw ghsFehler('zugang');
+      if(status>=500||status===0)throw ghsFehler('offline');
+      return{status,daten,etag:r.headers.get('etag')};
+    }finally{request.close();}
   }
 
   /* file -> null | { text, sha } */
@@ -210,16 +208,16 @@ export function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, n
 
   /* ---------- bundles ---------- */
   const bpfad = (bereich, g, nr) => pfad('events', bereich, g, nr + '.json');
-  const bekannt = new Set();                // "area/device/nr" known to exist (files are deleted only with the whole area: removeArea)
-  const baeume = new Map();                 // tree sha -> Map(device -> count); a tree never changes
-  let ordner = { etag: null, bereiche: new Map() };   // folder events: area -> tree sha
+  const bekannt = cache.bekannt;                // "area/device/nr" known to exist (files are deleted only with the whole area: removeArea)
+  const baeume = cache.baeume;                 // tree sha -> Map(device -> count); a tree never changes
+  const ordner = cache.ordner;   // folder events: area -> tree sha
 
   /* bundles per device in an area: Map(device -> count of 1..n without gap). ohneNachfrage (a sitzung, see below): the
      folder events was asked a moment ago - its list is taken as it is */
   async function standVon(bereich, ohneNachfrage = false) {
     if (!ohneNachfrage || !ordner.etag) {
       const r = await ordnerHolen(pfad('events'), ordner.etag);
-      if (!r.unveraendert) ordner = { etag: r.etag, bereiche: new Map(r.eintraege.filter((e) => e.type === 'dir').map((e) => [e.name, e.sha])) };
+      if (!r.unveraendert) Object.assign(ordner,{ etag: r.etag, bereiche: new Map(r.eintraege.filter((e) => e.type === 'dir').map((e) => [e.name, e.sha])) });
     }
     const sha = ordner.bereiche.get(bereich);
     if (!sha) return new Map();
@@ -290,8 +288,8 @@ export function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, n
   // task "Abgleich in der App": the folder of an area's keys is asked with its ETag (unchanged -> 304, free), and a key
   // file is fetched only when its sha is new (a file with the same sha has the same content) - so a sync without news
   // costs no request against the hourly limit here either
-  const schluesselOrdner = new Map();       // area -> { etag, eintraege }
-  const schluesselTexte = new Map();        // blob sha -> text
+  const schluesselOrdner = cache.schluesselOrdner;       // area -> { etag, eintraege }
+  const schluesselTexte = cache.schluesselTexte;        // blob sha -> text
   async function keys(bereich) {
     ghsId(bereich);
     const alt = schluesselOrdner.get(bereich);
@@ -449,7 +447,7 @@ export function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, n
       }
       // what this access knew about the area is gone with it
       for (const k of [...bekannt]) if (k.startsWith(bereich + '/')) bekannt.delete(k);
-      ordner = { etag: null, bereiche: new Map() };
+      Object.assign(ordner,{ etag: null, bereiche: new Map() });
       schluesselOrdner.delete(bereich);
       if (!offen) return out;
       if (v === GITHUB_VERSUCHE - 1) throw ghsFehler('offline');
@@ -471,6 +469,7 @@ export function githubSpeicher({ repo, token, fetch: holer = globalThis.fetch, n
     ghsId(name);
     const zugang = {
       geraet: name,
+      mitSignal: signal=>ghsSpeicher({repo,token,fetch:holer,now,basis,zweig,wurzel,signal},cache).geraet(name),
       put: (bereich, g, b) => put(name, bereich, g, b),
       list: (bereich, seit) => list(bereich, seit),
       get, keys, putKey, directory, putDirectory,

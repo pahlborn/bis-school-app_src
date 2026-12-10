@@ -26,6 +26,10 @@ export const RELEASE_NOTES = {
   ],
   "bugfixes": [
     {
+      "en": "Opening the grown-ups area has a 15-second deadline. If loading cannot finish, BQ-3001 explains the next step. Try again cancels the old attempt and starts a fresh one without losing your current settings view. A successfully checked empty child record no longer stays loading.",
+      "de": "Das Öffnen des Elternbereichs hat eine Zeitgrenze von 15 Sekunden. Kann das Laden nicht abgeschlossen werden, erklärt BQ-3001 das weitere Vorgehen. Erneut versuchen beendet den alten Versuch und startet neu, ohne die aktuelle Einstellungsansicht zu verlieren. Ein erfolgreich geprüfter leerer Lernstand bleibt nicht mehr im Laden hängen."
+    },
+    {
       "en": "Input fields and checkboxes use the approved shared field borders in both themes. Browsers without container queries receive the narrow shared layouts; Info buttons retain their existing square touch target.",
       "de": "Eingabefelder und Kästchen nutzen die freigegebenen gemeinsamen Feldrahmen in beiden Modi. Browser ohne Container Queries erhalten die schmalen gemeinsamen Ansichten; Info-Knöpfe behalten ihre vorhandene quadratische Tippfläche."
     },

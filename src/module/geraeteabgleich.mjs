@@ -319,6 +319,7 @@ async function gabBereich(o, area, ziel, anker, stand) {
   // read) - the app must keep alt
   const angekuendigt = (pid) => !stand.ausgang.some((x) => x.event.type === 'member_added' && x.event.author === pid && x.event.payload.person === pid);
   if (Object.keys(personen).some((pid) => personen[pid].alt && (offen(pid) || !angekuendigt(pid) || (!bericht.ok && zul === null)))) bericht.erneuerungOffen = true;
+  bericht.leer=!!((gelesen||bericht.aktion==='angelegt')&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!bericht.verworfen.length&&!stand.ausgang.length&&!stand.unterwegs&&!stand.log.some(x=>bereichVonEreignis(x.event)!=='*'));
   bericht.vollstaendig=!!(gelesen&&!wartend&&o.inDieApp&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!stand.ausgang.length&&!stand.unterwegs);
   return bericht;
 }

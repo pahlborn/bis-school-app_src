@@ -311,7 +311,7 @@ export function appSandbox({ anpassen, seed = Number(process.env.BQ_SEED) || Dat
     innerWidth: 1024, innerHeight: 768, devicePixelRatio: 1, scrollY: 0, pageYOffset: 0,
     ...zg, requestAnimationFrame: nichtAusfuehren, cancelAnimationFrame() {}, queueMicrotask,
     performance: { now: () => performance.now() },
-    crypto: webcrypto, TextEncoder, TextDecoder, URL, URLSearchParams, Blob, structuredClone, atob, btoa,
+    crypto: webcrypto, TextEncoder, TextDecoder, URL, URLSearchParams, Blob, structuredClone, atob, btoa, AbortController, AbortSignal,
     fetch: () => Promise.reject(new Error('kein Netz in der Sandbox')),
     Event: class { constructor(type) { this.type = type; } }, CustomEvent: class { constructor(type, o) { this.type = type; this.detail = o?.detail; } },
     MutationObserver: class {observe(){} disconnect(){}},

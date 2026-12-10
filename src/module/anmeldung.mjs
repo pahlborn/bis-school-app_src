@@ -407,8 +407,8 @@ export async function anmKindBereit({ ablage, zugang, konto, now }) {
   }
 }
 
-/* Parent loading: an absent/new area is pending; an unreadable saved cache is a real load failure. */
-export function anmKindDatenGeladen({ ablage, kind, bericht }) {
+/* Parent readiness is presentation state, not child admission or a producer completion claim. */
+export function anmKindDatenGeladen({ ablage, kind, bericht, allowEmpty=false }) {
   const unreadable = () => { const error = new Error('Progress cache could not be read.'); error.code = 'BQ-3001'; return error; };
   let states;
   try { const raw=ablage.getItem(GERAETEABGLEICH_SPEICHER.staende);states=JSON.parse(raw==null?'{}':raw); }
@@ -418,9 +418,10 @@ export function anmKindDatenGeladen({ ablage, kind, bericht }) {
   for(const type of ['kind:lern','kind:privat','schule','eltern:allg']){
     const area=type+':'+kind,st=states[area],report=bericht?.bereiche?.[area];
     if(report && report.fehler && report.fehler!=='geloescht')throw unreadable();
-    if(st===undefined){ready=false;continue;}
+    const empty=allowEmpty&&report?.leer===true&&report.ok===true&&!report.fehler&&!report.ausgelassen&&report.ohneSchluessel===0;
+    if(st===undefined){if(!empty)ready=false;continue;}
     if(!st || typeof st!=='object' || st.bereich!==area || !Array.isArray(st.log))throw unreadable();
-    if(st.merker===null || st.merker===undefined || report&&report.ok!==true)ready=false;
+    if((st.merker===null||st.merker===undefined)&&!empty || report&&report.ok!==true || report?.fehler==='geloescht')ready=false;
   }
   return ready;
 }

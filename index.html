@@ -5100,7 +5100,7 @@ function renderSheets(){
     if(onOverview) html+=secHTML(secs);
   }
   body.innerHTML=html;const loading=parentLoadingHTML();if(loading){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',loading);else body.insertAdjacentHTML('afterbegin',loading);}bqPresent(body);qualifyParentLinks(body);
-  body.querySelector('[data-parent-load-retry]')?.addEventListener('click',()=>parentLoading?.start());
+  parentLoadingAuffrischen();
   if(!parentEntry){if(!parentRoute())history.replaceState(null,'','#eltern');startParentEntry();}
   if(previousReading)restoreReading(body,window,previousReading);
   parentRendered=parentContext();if(parentEntry){parentEntry.context=parentRendered;parentEntry.ready=!state.routeKidUnavailable;}
@@ -5253,7 +5253,7 @@ function practiceSettingsHTML(){
 function schoolEvaluationStepsHTML(de){return `<ol class="steps bq-step-cards bq-step-list"><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">1 · </span>${de?'Text holen':'Get the text'}</strong><p> · ${schoolNativeImportLabel(de)?(de?'Einfügen oder Aus Toddle':'Paste or From Toddle'):(de?'Text einfügen':'Paste text')}</p></li><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">2 · </span>${de?'Vor dem Senden prüfen':'Check before sending'}</strong><p> · ${de?'Big Quest ersetzt Namen auf diesem Gerät. Sie erlauben den Versand je Evaluation.':'Big Quest replaces names on this device. You give permission for each evaluation.'}</p></li><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">3 · </span>${de?'Vorschau prüfen':'Check preview'}</strong></li><li class="bq-step-card"><strong><span data-bq-ordinal aria-hidden="true">4 · </span>${de?'Bestätigen':'Confirm'}</strong><p> · ${de?'erst dann wird gespeichert':'only then is it saved'}</p></li></ol>`;}
 function evaluationsViewHTML(){const de=PL()==='de';return `<section id="pEvaluations"><a class="bq-button bq-button--secondary bq-back" href="#eltern/steuerung" data-practice-go>${de?'‹ Evaluations & Aufgabensteuerung':'‹ Evaluations & Practice Settings'}</a>${viewerGrant()&&!viewerGrant().scope.includes('school')?`<p>${de?'Für diese Ansicht liegt keine Freigabe vor.':'This view is not included in your grant.'}</p>`:`${schoolHTML(true)}`}</section>`;}
 function bindPracticeSettings(body){
-  body.querySelectorAll('[data-practice-link],[data-request-view],[data-parent-load-help]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateParent(a.getAttribute('href'));}));
+  body.querySelectorAll('[data-practice-link],[data-request-view]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateParent(a.getAttribute('href'));}));
   body.querySelectorAll('[data-evaluation-new]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(!parentAccess||isTeacher()||!schoolEvaluationTarget())return;navigateParent('#eltern/evaluations');$('#aboutBody [data-eval-action="open"]')?.click();}));
   body.querySelectorAll('[data-quest-available]').forEach(c=>c.addEventListener('click',()=>{setQuestAvailable(c.dataset.questAvailable,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();}));
   body.querySelectorAll('[data-focus-quest]').forEach(c=>c.addEventListener('change',async()=>{if(!parentAccess||isTeacher()||isLocked(c.dataset.focusQuest))return;if(!await setFocusMode('manual')){if(c.isConnected&&!focusQuestionCancel)renderSheets();return;}const k=c.dataset.focusQuest,old=store.get('focusManual',[]),nu=c.checked?uniq(old.concat([k])):old.filter(x=>x!==k);store.set('focusManual',nu);listEvents('focusManual',old,nu).forEach(p=>eventHook('list_set',p));renderHome();renderSheets();}));
@@ -5715,7 +5715,7 @@ function loginDone(u, welcomed){
    of account - no password, no key) and a copy of the person keys that cannot be exported (IndexedDB bq2_konto) until
    "Log out". Children, partners and grants come with task "Einladungen"; syncing with the storage is a task of its own. */
 const kontoOffen=new Map(), kontoFehlerListe=[], kontoAlt=new Map();
-let kontoKeysReady=Promise.resolve();
+let kontoKeysReady=Promise.resolve(),kontoKeyAttempt=0;
 let kontoZug=null, kontoLinkFp=null, kontoBlatt=null;
 let kontoNativeGeraet=null, kontoNativeSpeicherfehler=false;
 function kontoNativeBruecke(){
@@ -6139,20 +6139,22 @@ async function kontoWiederPasswort(u, pw){
 }
 /* copies of the person keys on this device (not exportable; concept 8.2, 10.4) - IndexedDB, since a key that cannot be
    exported cannot be written as text. Without IndexedDB (tests without a browser) they stay in memory only. */
-function kontoIdb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('bq2_konto',1); r.onupgradeneeded=()=>r.result.createObjectStore('schluessel',{keyPath:'kennung'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-async function kontoIdbTun(modus, tun){
-  if(typeof indexedDB==='undefined') return null;
-  const db=await kontoIdb();
-  try{ return await new Promise((res,rej)=>{ const t=db.transaction('schluessel',modus), r=tun(t.objectStore('schluessel')); t.oncomplete=()=>res(r?r.result:null); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error); }); }
-  finally{ db.close(); }
+function kontoIdb(signal){ return new Promise((res,rej)=>{if(signal?.aborted){rej(parentLoadAbortError());return;}const r=indexedDB.open('bq2_konto',1);const abort=()=>rej(parentLoadAbortError()),clean=()=>signal?.removeEventListener('abort',abort);if(signal?.aborted)return abort();signal?.addEventListener('abort',abort,{once:true});r.onupgradeneeded=()=>r.result.createObjectStore('schluessel',{keyPath:'kennung'});r.onsuccess=()=>{clean();if(signal?.aborted){r.result.close();return abort();}res(r.result);};r.onerror=()=>{clean();rej(r.error);};}); }
+async function kontoIdbTun(modus,tun,signal){
+  if(typeof indexedDB==='undefined')return null;
+  const db=await kontoIdb(signal);let transaction;
+  const abort=()=>{try{transaction?.abort();}catch(e){}};signal?.addEventListener('abort',abort,{once:true});
+  try{return await parentLoadAwait(()=>new Promise((res,rej)=>{transaction=db.transaction('schluessel',modus);const r=tun(transaction.objectStore('schluessel'));transaction.oncomplete=()=>res(r?r.result:null);transaction.onerror=()=>rej(transaction.error);transaction.onabort=()=>rej(parentLoadAbortError());}),signal);}
+  finally{signal?.removeEventListener('abort',abort);db.close();}
 }
-async function kontoSchluesselLaden(){
+async function kontoSchluesselLaden(signal){
+  const attempt=++kontoKeyAttempt;
   try{
-    for(const x of (await kontoIdbTun('readonly', s=>s.getAll()))||[]) if(x && x.kennung && !kontoOffen.has(x.kennung)){
-      const {kennung, ...o}=x; kontoOffen.set(kennung, o);
-    }
-  }
-  catch(e){ kontoFehlerListe.push('laden: '+String(e&&e.message||e)); }
+    const entries=await kontoIdbTun('readonly',store=>store.getAll(),signal);
+    if(signal?.aborted||attempt!==kontoKeyAttempt)return false;
+    for(const x of entries||[])if(x&&x.kennung&&!kontoOffen.has(x.kennung)){const{kennung,...o}=x;kontoOffen.set(kennung,o);}
+    return true;
+  }catch(e){if(signal)throw e;kontoFehlerListe.push('laden: '+String(e&&e.message||e));return false;}
 }
 function kontoAbmelden(id){ if(!id) return; kontoOffen.delete(id); kontoAlt.delete(id); kontoIdbTun('readwrite', s=>s.delete(id)).catch(e=>kontoFehlerListe.push('loeschen: '+String(e&&e.message||e))); }
 function kontoAlleAbmelden(){ kontoOffen.clear(); kontoAlt.clear(); kontoBlatt=null; kontoIdbTun('readwrite', s=>s.clear()).catch(e=>kontoFehlerListe.push('loeschen: '+String(e&&e.message||e))); }
@@ -6184,7 +6186,7 @@ function kontoCodeHinweisBinden(){
     `<p class="kverb">✓ ${de?'Passwort geändert. Sie sind jetzt angemeldet.':'Password changed. You are now logged in.'}</p><p class="small">${de?'Bitte sichern Sie jetzt den neuen Wiederherstellungscode oder tippen Sie auf „Später“.':'Please save the new recovery code now or tap “Later”.'}</p>`,
     {weiterText:de?'Später':'Later', focus:false});
 }
-let kontoLauf=null, kontoNochmal=false, kontoBericht=null, kontoTaktAn=false;
+let kontoLauf=null, kontoOperation=null, kontoNochmal=false, kontoBericht=null, kontoTaktAn=false;
 /* an opened account as the modules want it (user name, stand, ursprung; after the first login where it belongs; alt) */
 function kontoKonto(id){
   const o=kontoOffen.get(id); if(!o) return null;
@@ -6204,13 +6206,25 @@ function kontoGeraetName(){
   return anmGeraetName({ua:(navigator && navigator.userAgent)||'', touch:(navigator && navigator.maxTouchPoints)>1, standalone:isStandalone()});
 }
 /* one sync at a time; a call during a running one asks for one more round and gets the running one */
-function kontoAbgleich(){
-  if(!KONTO_UI || !kontoOffen.size || !kontoZugang()) return Promise.resolve(null);
-  if(kontoLoeschtGerade) return Promise.resolve(null);                                   // a deletion is running (it syncs itself)
-  if(Date.now()<kontoStatus.wartenBis){ kontoPlanen(); return Promise.resolve(null); }   // hourly limit: wait, do not ask again
-  if(kontoLauf){ kontoNochmal=true; return kontoLauf; }
-  const p=kontoAbgleichLauf(); kontoLauf=p;
-  p.then(()=>{ if(kontoLauf===p) kontoLauf=null; kontoPlanen(); });
+function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
+  if(abbrechen||frisch&&kontoLauf){
+    const old=kontoLauf;kontoOperation?.abort();
+    return parentLoadAwait(Promise.resolve(old).catch(()=>null),signal).then(()=>abbrechen?null:kontoAbgleich({signal}));
+  }
+  if(signal?.aborted)return Promise.reject(parentLoadAbortError());
+  if(!KONTO_UI||!kontoOffen.size||!kontoZugang())return Promise.resolve(null);
+  if(kontoLoeschtGerade)return Promise.resolve(null);
+  if(Date.now()<kontoStatus.wartenBis){kontoPlanen();return Promise.resolve(null);}
+  if(kontoLauf){kontoNochmal=true;return kontoLauf;}
+  const operation=createParentLoadOperation({signal,timeout:null}),base=kontoZugang();
+  operation.closed=false;operation.finishing=false;
+  operation.ablage={getItem:key=>{if(operation.closed)throw parentLoadAbortError();return localStorage.getItem(key);},setItem:(key,value)=>{
+    if(operation.closed||operation.signal.aborted&&(!operation.finishing||!['bq_abgleichBeobachtung','bq_abgleichVerworfen'].includes(key)))throw parentLoadAbortError();
+    localStorage.setItem(key,value);if(/events$/i.test(String(key)))evNeuLaden();
+  }};
+  operation.zugang=base?.mitSignal?base.mitSignal(operation.signal):base;
+  kontoOperation=operation;const p=kontoAbgleichLauf(operation);kontoLauf=p;
+  const done=()=>{if(kontoLauf===p){kontoLauf=null;if(kontoOperation===operation)kontoOperation=null;}kontoPlanen();};p.then(done,done);
   return p;
 }
 /* a child in the middle of a round: nothing new goes into the app now (values never change under its hands) */
@@ -6219,32 +6233,33 @@ const kontoInRunde = () => state.screen==='play';
    own entry written while the sync is still running then never overwrites what the sync just brought in */
 const kontoAblage={getItem:k=>localStorage.getItem(k), setItem:(k,v)=>{ localStorage.setItem(k,v); if(/events$/i.test(String(k))) evNeuLaden(); }};
 const KONTO_SPEICHERFEHLER=['offline','zugang','limit'];
-async function kontoAbgleichLauf(){
-  let r=null,complete=false;
-  const observation=beginSyncRejectionObservation(kontoAblage);
+async function kontoAbgleichLauf(operation){
+  let r=null,complete=false;const lastSuccessful=kontoStatus.letzter;
+  const observation=beginSyncRejectionObservation(operation.ablage);
   try{
   do{
     kontoNochmal=false;
-    const z=kontoZugang(), ids=[...kontoOffen.keys()];
+    operation.check();const z=operation.zugang, ids=[...kontoOffen.keys()];
     if(!z || !ids.length) break;
     if(Date.now()<kontoStatus.wartenBis) break;
     const offen=kontoStatus.neu; kontoStatus.neu=false; kontoStatus.versuch=Date.now();
     let fehler=null, warten=0;
     try{
       const vorher=kontoEinladungen(), runde=kontoInRunde();
-      r=await anmAbgleich({ablage:kontoAblage, zugang:z, konten:ids.map(kontoKonto), now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName(), inDieApp:!runde});
+      r=await operation.wait(()=>anmAbgleich({ablage:operation.ablage, zugang:z, konten:ids.map(kontoKonto), now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName(), inDieApp:!runde}));operation.check();
       const codes=Object.values((r.bericht&&r.bericht.bereiche)||{}).map(b=>b.fehler);
       fehler=r.limit!==undefined?'limit':codes.includes('zugang')?'zugang':codes.includes('offline')?'offline':null;
       if(fehler==='limit') warten=r.limit;
       if(r.bericht){kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
       kontoNachAbgleich(r, vorher);
-      if(!fehler) await kontoKindPendingNachAbgleich();
+      if(!fehler) await operation.wait(()=>kontoKindPendingNachAbgleich(operation.signal));
     }catch(err){
       r=null;
       if(err && KONTO_SPEICHERFEHLER.includes(err.code)){ fehler=err.code; if(fehler==='limit') warten=Number.isFinite(err.wartezeit)?err.wartezeit:60000; }
       else kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));
     }
-    const pendingGeaendert=await kontoKindPendingPruefen();
+    if(operation.signal.aborted)break;
+    const pendingGeaendert=await operation.wait(()=>kontoKindPendingPruefen(operation.signal));operation.check();
     kontoStatus.fehler=fehler;
     if(fehler==='limit') kontoStatus.wartenBis=Date.now()+Math.max(1000, warten||0);
     if(!fehler) kontoStatus.letzter=Date.now();
@@ -6256,11 +6271,13 @@ async function kontoAbgleichLauf(){
   }while(kontoNochmal);
   complete=true;
   }finally{
+    if(operation.signal.aborted){r=null;kontoStatus.fehler='offline';kontoStatus.neu=true;kontoStatus.letzter=lastSuccessful;}
+    operation.finishing=true;
     try{
-      const report=finishSyncRejectionObservation(kontoAblage,observation,Date.now(),complete&&r!==null);
+      const report=finishSyncRejectionObservation(operation.ablage,observation,Date.now(),complete&&r!==null&&!operation.signal.aborted);
       if(report&&r)r.bericht=report;
     }catch(err){r=null;kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));}
-    kontoZeileAuffrischen();
+    operation.closed=true;operation.close();kontoZeileAuffrischen();
   }
   return r;
 }
@@ -6493,7 +6510,7 @@ function kontoKindPendingHinweise(){
     return {id, name, status:s.status, selbst};
   }).filter(Boolean);
 }
-async function kontoKindPendingPruefen(){
+async function kontoKindPendingPruefen(signal){
   const ids=Object.keys(kontoKindPending());
   let geaendert=false;
   for(const id of ids){
@@ -6503,7 +6520,9 @@ async function kontoKindPendingPruefen(){
       geaendert=true;
       continue;
     }
-    if(kind && await kontoKindIstBereit(id)){
+    if(signal?.aborted)throw parentLoadAbortError();
+    if(kind && await kontoKindIstBereit(id,{signal})){
+      if(signal?.aborted)throw parentLoadAbortError();
       const hatte=!!kontoKindPendingStand(id);
       kontoKindPendingUebernehmen(id);
       if(hatte) geaendert=true;
@@ -6561,23 +6580,25 @@ function kontoKindPendingUebernehmen(id){
   kontoNeuEintrag(); kontoNochmal=true;
   return liste.length;
 }
-async function kontoKindPendingNachAbgleich(){
+async function kontoKindPendingNachAbgleich(signal){
   for(const id of [...kontoOffen.keys()]){
+    if(signal?.aborted)throw parentLoadAbortError();
     const k=kontoOffen.get(id); if(!k || k.art!=='child') continue;
     const s=kontoKindPendingStand(id); if(!s) continue;
     if(s.kopiert){ kontoKindPendingUebernehmen(id); continue; }
-    if(await kontoKindIstBereit(id)) kontoKindPendingUebernehmen(id);
+    if(await kontoKindIstBereit(id,{signal})){if(signal?.aborted)throw parentLoadAbortError();kontoKindPendingUebernehmen(id);}
   }
 }
 /* ---------- a child after its login: practise only once a parent's device took it in ---------- */
-async function kontoKindIstBereit(id){
+async function kontoKindIstBereit(id,{signal,allowEmpty=false}={}){
+  if(signal?.aborted)throw parentLoadAbortError();
   const parent=kontoIch();
   if(parentAccess&&parent?.art==='parent'&&kontoVerb(parent).kinder.some(c=>c.id===id)){
-    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:kontoBericht?.bericht});
+    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:kontoBericht?.bericht,allowEmpty});
   }
   const z=kontoZugang(), k=kontoKonto(id); if(!z || !k) return false;
-  try{ return await anmKindBereit({ablage:localStorage, zugang:z, konto:k, now:Date.now()}); }
-  catch(e){ kontoFehlerListe.push('bereit: '+String(e&&e.message||e)); return false; }
+  try{ return await parentLoadAwait(()=>anmKindBereit({ablage:localStorage, zugang:z.mitSignal?z.mitSignal(signal):z, konto:k, now:Date.now()}),signal); }
+  catch(e){if(signal?.aborted)throw e; kontoFehlerListe.push('bereit: '+String(e&&e.message||e)); return false; }
 }
 function kontoElternStart(user,weiter){
   parentLoading?.cancel();const epoch=parentEpoch,id=user.id;
@@ -6586,13 +6607,22 @@ function kontoElternStart(user,weiter){
   $('#loginBody').innerHTML=`<h2>Welcome to Big Quest</h2><p>One moment … Getting your things ready.</p><p id="parentLoadProgress" class="small" role="status"></p>`;
   show('login',{waitingForParent:true});
   parentLoading=createParentLoading({
-    isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:kontoKindIstBereit,
-    sync:async()=>{await kontoKeysReady;if(!current())return;await parentLoading?.refresh();const r=await kontoAbgleich();if(!current())return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},
+    isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:(id,options)=>kontoKindIstBereit(id,{...options,allowEmpty:true}),
+    sync:async({signal})=>{await kontoAbgleich({signal,abbrechen:true});await kontoSchluesselLaden(signal);if(!current()||signal.aborted)return;kontoKontenAuffrischen();kontoTaktStarten();await parentLoading?.refresh();const r=await kontoAbgleich({signal,frisch:true});if(!current()||signal.aborted)return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},
     progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
-    open:()=>{if(current())weiter();},
-    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')renderSheets();}
+    open:()=>{if(current()&&!(state.screen==='about'&&state.aboutTab==='sheets'))weiter();},
+    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();}
   });
   parentLoading.start();
+}
+function parentLoadingAuffrischen(){
+  if(!parentAccess||state.screen!=='about'||state.aboutTab!=='sheets')return;
+  const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
+  if(old){if(html)old.outerHTML=html;else old.remove();}
+  else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
+  body.querySelector('[data-parent-load-retry]')?.addEventListener('click',()=>parentLoading?.start());
+  body.querySelector('[data-parent-load-help]')?.addEventListener('click',event=>{event.preventDefault();navigateParent('#eltern/hilfe/BQ-3001');});
+  bqPresent(body);restoreReading(body,window,reading);
 }
 function parentLoadingHTML(){
   if(!parentAccess||!parentLoadNotice)return '';const de=PL()==='de',error=parentLoadNotice.state==='error';
@@ -6840,7 +6870,7 @@ function kontoLokalWeg(id, familie){
   kontoOhne('bq2_personEvents', o=>{ delete o[id]; });
   kontoOhne('bq_abgleich', o=>{ delete o['person:'+id]; });
   kontoOhneEintraege('bq_abgleichVerworfen', v=>v.bereich==='person:'+id);
-  forgetSyncRejectionAreas(kontoAblage,['person:'+id]);
+  forgetSyncRejectionAreas(kontoOperation?.ablage||kontoAblage,['person:'+id]);
   if(familie) kontoFamilieWeg(familie);
   if(typeof indexedDB!=='undefined') try{ indexedDB.deleteDatabase('bq2_audio__'+id); }catch(e){}
 }
@@ -6849,7 +6879,7 @@ function kontoFamilieWeg(f){
   kontoOhne('bq_abgleich', o=>{ delete o['familie:'+f]; });
   kontoOhne('bq2_familyEvents', o=>{ delete o[f]; });
   kontoOhneEintraege('bq_abgleichVerworfen', v=>v.bereich==='familie:'+f);
-  forgetSyncRejectionAreas(kontoAblage,['familie:'+f]);
+  forgetSyncRejectionAreas(kontoOperation?.ablage||kontoAblage,['familie:'+f]);
 }
 /* device storage helpers: an object without some keys / a list without some entries (written only if something went) */
 function kontoOhne(lk, f){ try{ const o=JSON.parse(localStorage.getItem(lk)||'null'); if(o && typeof o==='object' && !Array.isArray(o)){ const n=Object.keys(o).length; f(o); if(Object.keys(o).length!==n) localStorage.setItem(lk, JSON.stringify(o)); } }catch(e){} }
@@ -8521,7 +8551,7 @@ function boot(data){
   renderLoginHero();
   // the person keys kept on this device (IndexedDB) back into memory; then the children of the parents here, a sync and
   // one every minute (task "Einladungen - Oberflaeche")
-  if(KONTO_UI) kontoKeysReady=kontoSchluesselLaden().then(()=>{ const vor=kontoKinderText(); kontoKontenAuffrischen(); kontoNeuZeichnen(vor!==kontoKinderText()); kontoAbgleich(); kontoTaktStarten(); });
+  if(KONTO_UI) kontoKeysReady=kontoSchluesselLaden().then(loaded=>{if(!loaded)return; const vor=kontoKinderText(); kontoKontenAuffrischen(); kontoNeuZeichnen(vor!==kontoKinderText()); kontoAbgleich(); kontoTaktStarten(); });
   renderHome();
   if(data && data.screen==='play' && Array.isArray(data.round) && data.round.length && WORLDS[data.world]){
     Object.assign(state, data); state.answered=false; state.typed=''; state.picked=[];
