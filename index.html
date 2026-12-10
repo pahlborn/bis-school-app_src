@@ -922,6 +922,7 @@ function bqPresent(root) {
   e.classList.toggle('bq-button--secondary',!special&&!e.closest('.phdr')&&!e.matches('.bq-button--primary,.bq-button--text,.bq-button--danger,.danger')&&(e.classList.contains('bq-button--secondary')||back||e.matches('#aboutBody .btn,#aboutBody .pfmode [data-fmode]')));
   if(!special)wrapAction(e);
  });
+ each('[data-preview-answer="mc"]',e=>{const value=e.classList.contains('correct')?'✓':e.classList.contains('wrong')?'×':'';let mark=e.querySelector('[data-preview-result]');if(value&&!mark){mark=document.createElement('span');mark.dataset.previewResult='';e.append(mark);}if(mark){const cls='bq-badge '+(value==='✓'?'bq-badge--secure':'bq-badge--assessment bq-badge--rs');if(mark.className!==cls)mark.className=cls;if(mark.textContent!==value)mark.textContent=value;}});
  each('input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),textarea',e=>e.classList.add('bq-input'));
  each('input[type="file"],input[type="checkbox"],input[type="radio"]',e=>e.classList.add('bq-control'));
  each('select',e=>e.classList.add('bq-select'));
@@ -2837,7 +2838,7 @@ function startParentPreview(k,push=true){
   if(!parentAccess || !WORLDS[k] || isLocked(k))return;
   const nm=playerName()||viewedKid()||(PL()==='de'?'Ihr Kind':'your child');
   rememberParent();const reading=readingState($('#aboutBody'),window);
-  parentPreview={reading,saved:JSON.parse(JSON.stringify(state)),childWorld:$('#worldChip').textContent,childStars:$('#roundStars').textContent,notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
+  parentPreview={reading,saved:JSON.parse(JSON.stringify(state)),childWorld:$('#worldChip').textContent,childStars:$('#roundStars').textContent,childStyle:play.getAttribute('style'),notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
   if(push)history.pushState({bqPreview:true,bqPreviewReturn:true,bqOrigin:parentEntry?.id},'',parentHref('#eltern/vorschau/'+k));
   else if(!history.state?.bqPreview)history.replaceState({bqPreview:true,bqPreviewReturn:false,bqOrigin:parentEntry?.id},'',location.href);
   startRound(k);
@@ -2896,6 +2897,7 @@ function sheetDecide(ok){
 }
 function renderDots(){
   const d=$('#dots'); d.innerHTML='';
+  if(parentPreview){d.setAttribute('aria-label','Question '+(state.idx+1)+' of '+state.round.length);d.innerHTML=state.round.map((_,i)=>'<i class="bq-dot'+(state.results[i]===true?' bq-dot--m':state.results[i]===false?' bq-dot--rs':state.results[i]==='seen'?' bq-dot--c':i===state.idx?' bq-dot--outline':'')+'"></i>').join('');return;}
   state.round.forEach((_,i)=>{ const s=document.createElement('span'); s.className='dot'+(state.results[i]===true?' good':state.results[i]===false?' bad':state.results[i]==='seen'?' seen':i===state.idx?' cur':''); d.appendChild(s); });
 }
 /* Parent-only page 2.5 composition. Keep the child's actual nodes and listeners
@@ -2904,25 +2906,27 @@ function restoreParentPreviewSurface(){
   if(parentPreview?.playChildren){
     play.replaceChildren(parentPreview.playChildren);
     $('#worldChip').textContent=parentPreview.childWorld;$('#roundStars').textContent=parentPreview.childStars;
+    if(parentPreview.childStyle===null)play.removeAttribute('style');else play.setAttribute('style',parentPreview.childStyle);
   }
 }
-function renderParentPreviewQuestion(q){
-  if(!parentPreview.playChildren){
-    parentPreview.playChildren=document.createDocumentFragment();
-    parentPreview.playChildren.append(...play.childNodes);
-  }
-  const button=(text,variant='secondary',attrs='')=>`<button type="button" class="bq-button bq-button--${variant}" ${attrs} disabled>${text}</button>`;
-  const progress='Question '+(state.idx+1)+' of '+state.round.length;
-  const options=q.kind==='mc'?q.options.map((o,i)=>button(q.htmlOptions?o:esc(o),'secondary',`data-i="${i}"`)).join('')
-    :q.kind==='type'?'<output class="bq-soft-card" id="typedOut" aria-label="Answer">—</output><div class="bq-actions">'+['1','2','3','4','5','6','7','8','9','⌫','0','Check'].map(k=>button(k,k==='Check'?'primary':'secondary',k==='⌫'?'aria-label="Delete"':'')).join('')+'</div>'
-    :'<p>'+esc(q.slots?q.slots.join(' · '):q.hint||'Tap the steps in order')+'</p>'+q.items.map((item,i)=>button(esc(item),'secondary',`data-i="${i}"`)).join('')+button('Check my order','primary');
-  play.innerHTML=`<section class="bq-card" data-parent-task-preview><div class="bq-row"><button type="button" class="bq-button bq-button--secondary" id="quitBtn" aria-label="Back to home">‹</button><strong>Big Quest</strong><span id="worldChip" class="bq-badge bq-badge--focus-neutral">${esc(WORLDS[state.world].name)}</span><span>⭐ <span id="roundStars">0</span></span>${button('ⓘ','secondary','data-help="play" aria-label="Help"')}</div><div id="dots" class="bq-dots" aria-label="${progress}">${state.round.map((_,i)=>'<i class="bq-dot'+(i===state.idx?' bq-dot--outline':'')+'"></i>').join('')}</div><section class="bq-soft-card bq-stack"><div id="parentPreviewNote" class="bq-notice bq-notice--info" role="status">${esc(parentPreview.notice)}</div><p id="qLabel" class="bq-mini-title">${q.neuland?'🆕 New! · ':''}${esc(q.label)} · ${progress}</p><h3 id="qPrompt">${q.prompt}</h3><div id="qVisual" class="visual" style="--world:${(WORLDS[q.world]||WORLDS[state.world]).color}"${q.visual?'':' hidden'}>${q.visual||''}</div><div id="qAnswers" class="bq-stack">${options}</div><div id="helpRow" class="bq-actions">${button(esc(helpLabels(q)[0]),'text','id="helpBtn"')}</div></section></section>`;
+function prepareParentPreviewSurface(){
+  if(parentPreview.playChildren)return;
+  parentPreview.playChildren=document.createDocumentFragment();
+  parentPreview.playChildren.append(...play.childNodes);
+  play.innerHTML=`<section class="bq-card" data-parent-task-preview><div class="bq-row"><button type="button" class="bq-button bq-button--secondary" id="quitBtn" aria-label="Back to home">‹</button><strong>Big Quest</strong><span id="worldChip" class="bq-badge bq-badge--focus-neutral">${esc(WORLDS[state.world].name)}</span><span>⭐ <span id="roundStars">0</span></span><button type="button" class="bq-button bq-button--secondary" data-help="play" aria-label="Help">ⓘ</button></div><div id="dots" class="bq-dots"></div><section class="bq-soft-card bq-stack"><div id="parentPreviewNote" class="bq-notice bq-notice--info" role="status"></div><div id="playNote" class="note-banner" hidden></div><p id="qLabel" class="bq-mini-title"></p><p id="roundStarRule" hidden></p><h3 id="qPrompt"></h3><div id="qVisual" class="visual" hidden></div><div id="qAnswers" class="bq-stack"></div><div id="feedback" class="bq-notice" hidden aria-live="polite"></div><div id="helpRow" class="bq-actions"><button type="button" class="bq-button bq-button--text" id="helpBtn"></button><button type="button" class="bq-button bq-button--text" id="answerBtn" hidden></button></div><div class="bq-actions"><button type="button" class="bq-button bq-button--primary" id="nextBtn" hidden></button></div></section></section>`;
   $('#quitBtn').addEventListener('click',endParentPreview);
-  window.scrollTo(0,0);
+  play.querySelector('[data-help="play"]').addEventListener('click',()=>openHelp('play'));
+  $('#nextBtn').addEventListener('click',next);
+  $('#helpBtn').addEventListener('click',()=>{if(state.answered)return;if(!state.hinted)showHint();else showExample();});
+  $('#answerBtn').addEventListener('click',showWorked);
 }
+/* Only the parent presentation uses data hooks; the existing child classes,
+   answer handlers, state transitions and persistence guards stay in place. */
+function questionButtons(kind){return document.querySelectorAll(parentPreview?'#qAnswers [data-preview-answer="'+kind+'"]':'#qAnswers .'+({mc:'opt',type:'key',order:'ord'}[kind]));}
+function questionFeedbackClass(kind){return parentPreview?'bq-notice bq-notice--'+({good:'success',bad:'error',hint:'info'}[kind]):'feedback '+kind;}
 function renderQuestion(){
   const q=state.round[state.idx];
-  if(parentPreview){renderParentPreviewQuestion(q);return;}
+  if(parentPreview)prepareParentPreviewSurface();
   if(!state.starRound)beginStarRound();
   state.starOffer=parentPreview?{stars:0,bonus:false}:starRewards.offer(q,state.world==='today');
   $('#roundStarRule').textContent=(state.starOffer.stars?STAR_TEXT[contentLanguage()].one:STAR_TEXT[contentLanguage()].zero)+(state.starOffer.bonus?' '+STAR_TEXT[contentLanguage()].bonus:'');
@@ -2943,48 +2947,48 @@ function renderQuestion(){
     : (q.neuland?'🆕 New! · ':'')+q.label+' · Question '+(state.idx+1)+' of '+state.round.length;
   $('#qPrompt').innerHTML=q.prompt;
   const vis=$('#qVisual'); vis.innerHTML=q.visual||''; vis.hidden=!q.visual;
-  const A=$('#qAnswers'); A.innerHTML=''; A.className='answers'+(q.grid?' grid':'')+(q.grid3?' grid3':'');
-  const fb=$('#feedback'); fb.hidden=true; fb.innerHTML=''; fb.className='feedback';
+  const A=$('#qAnswers'); A.innerHTML=''; A.className=parentPreview?'bq-stack':'answers'+(q.grid?' grid':'')+(q.grid3?' grid3':'');
+  const fb=$('#feedback'); fb.hidden=true; fb.innerHTML=''; fb.className=parentPreview?'bq-notice':'feedback';
   const nb=$('#nextBtn'); nb.hidden=true; nb.textContent=state.idx===state.round.length-1?(parentPreview?'Back to the subject':'See my stars'):'Next question';
   $('#helpRow').hidden=false; $('#helpBtn').hidden=false; $('#helpBtn').textContent=helpLabels(q)[0]; $('#answerBtn').textContent=helpLabels(q)[1]; $('#answerBtn').hidden=true;   // the answer only after the tip (Peter, 01.11.)
   if(q.kind==='mc'){
     q.options.forEach((o,i)=>{
-      const b=document.createElement('button'); b.type='button'; b.className='opt'+(q.vis?' vis':'');
+      const b=document.createElement('button'); b.type='button'; b.className=parentPreview?'bq-button bq-button--secondary':'opt'+(q.vis?' vis':'');if(parentPreview)b.dataset.previewAnswer='mc';
       b.innerHTML=(state.sheet?`<b class="optletter">${LETTERS[i]}</b> `:'')+(q.htmlOptions?o:esc(o)); b.dataset.i=i;   // on a sheet: the letter from the paper
       b.addEventListener('click',()=>answerMC(i)); A.appendChild(b);
     });
   } else if(q.kind==='type'){
-    const out=document.createElement('div'); out.className='typed'; out.id='typedOut'; out.setAttribute('aria-live','polite'); A.appendChild(out);
-    const np=document.createElement('div'); np.className='numpad';
+    const out=document.createElement(parentPreview?'output':'div'); out.className=parentPreview?'bq-soft-card':'typed';if(parentPreview){out.textContent='—';out.setAttribute('aria-label','Answer');} out.id='typedOut'; out.setAttribute('aria-live','polite'); A.appendChild(out);
+    const np=document.createElement('div'); np.className=parentPreview?'bq-actions':'numpad';
     ['1','2','3','4','5','6','7','8','9','⌫','0','Check'].forEach(k=>{
-      const b=document.createElement('button'); b.type='button'; b.className='key'+(k==='Check'?' go':''); b.textContent=k;
+      const b=document.createElement('button'); b.type='button'; b.className=parentPreview?'bq-button bq-button--'+(k==='Check'?'primary':'secondary'):'key'+(k==='Check'?' go':'');if(parentPreview)b.dataset.previewAnswer='type'; b.textContent=k;
       b.setAttribute('aria-label', k==='⌫'?'Delete':k);
       b.addEventListener('click',()=>{
         if(state.answered) return;
         if(k==='⌫') state.typed=state.typed.slice(0,-1);
         else if(k==='Check'){ if(state.typed) answerTyped(); return; }
         else if(state.typed.length<4) state.typed+=k;
-        out.textContent=state.typed;
+        out.textContent=state.typed||(parentPreview?'—':'');
       });
       np.appendChild(b);
     });
     A.appendChild(np);
   } else if(q.kind==='order'){
-    const sl=document.createElement('div'); sl.className='slots';
+    const sl=document.createElement('div'); sl.className=parentPreview?'bq-soft-card':'slots';
     sl.innerHTML=q.slots?q.slots.map((s,i)=>`<span class="slot"><i>${i+1}</i>${esc(s)}</span>`).join(''):`<span class="slot"><i>1 → ${q.items.length}</i>${esc(q.hint||'Tap the steps in order')}</span>`;
     A.appendChild(sl);
     q.items.forEach((t,i)=>{
-      const b=document.createElement('button'); b.type='button'; b.className='opt ord'; b.dataset.i=i;
-      b.innerHTML=`<span class="badge">·</span><span>${esc(t)}</span>`;
+      const b=document.createElement('button'); b.type='button'; b.className=parentPreview?'bq-button bq-button--secondary':'opt ord';if(parentPreview)b.dataset.previewAnswer='order';b.dataset.i=i;
+      b.innerHTML=`<span class="${parentPreview?'bq-badge':'badge'}"${parentPreview?' data-order-mark':''}>·</span><span>${esc(t)}</span>`;
       b.addEventListener('click',()=>toggleOrder(i)); A.appendChild(b);
     });
-    const cb=document.createElement('button'); cb.type='button'; cb.className='btn primary'; cb.id='checkOrder'; cb.textContent='Check my order'; cb.disabled=true;
+    const cb=document.createElement('button'); cb.type='button'; cb.className=parentPreview?'bq-button bq-button--primary':'btn primary'; cb.id='checkOrder'; cb.textContent='Check my order'; cb.disabled=true;
     cb.addEventListener('click',checkOrder); A.appendChild(cb);
   }
   renderDots(); snapshot();
 }
 function feedback(ok, q, wrongText){
-  const fb=$('#feedback'); fb.className='feedback '+(ok?'good':'bad'); fb.hidden=false;
+  const fb=$('#feedback'); fb.className=questionFeedbackClass(ok?'good':'bad'); fb.hidden=false;
   const yay=pick(['Yes!','Brilliant!','Super!','Exactly right!','You got it!','Fantastic!']);
   const streakNote=(ok&&state.streak>=3)?' That is '+state.streak+' in a row!':'';
   fb.innerHTML=ok
@@ -3039,7 +3043,7 @@ function logAttempt(row){
 }
 function hintFeedback(q, response){
   const h=guidance(q,response,false), fb=$('#feedback');
-  fb.className='feedback hint'; fb.hidden=false;
+  fb.className=questionFeedbackClass('hint'); fb.hidden=false;
   fb.innerHTML=`<span class="mark">${q.world==='anleitung'?'Noch ein Versuch':'Try one more time'}</span><p>${esc(h.text)}</p>${h.visual?`<div class="visual">${h.visual}</div>`:''}`;
   $('#nextBtn').hidden=true;
   state.hinted=true; afterTip(q);   // the tip was given: now an easier example or the answer
@@ -3229,7 +3233,7 @@ function showExample(){
   state.exampled=true;
   if(!state.sheet) logAttempt({day:dayKey(),skill:q.world,level:levelOf(q),attempt:state.attempts,ok:false,help:true,exampleShown:true,qid:q.dueId||qId(q)});
   const answer=ex.kind==='mc'?esc(strip(ex.options[ex.answer])):esc(ex.answer);
-  fb.className='feedback hint'; fb.hidden=false;
+  fb.className=questionFeedbackClass('hint'); fb.hidden=false;
   fb.innerHTML=`<span class="mark">${levelOf(q)===1?(de?'Ein Beispiel':'An example'):(de?'Ein leichteres Beispiel':'An easier example')}</span><div class="worked"><p>${ex.prompt}</p>${h.visual?`<div class="visual">${h.visual}</div>`:''}<p>${esc(h.text)}</p><p><b>${de?'Lösung':'Answer'}: ${answer}</b></p></div><p><b>${de?'Jetzt du – deine Aufgabe oben.':'Now you – your question above.'}</b></p>`;
   $('#helpBtn').hidden=true; $('#answerBtn').hidden=false;
   fb.scrollIntoView({block:'nearest',behavior:'auto'});
@@ -3239,7 +3243,7 @@ function showHint(){
   const q=state.round[state.idx], de=q.world==='anleitung', h=guidance(q,null,false), fb=$('#feedback');
   if(!state.hinted && !state.sheet) logAttempt({day:dayKey(),skill:q.world,level:levelOf(q),attempt:state.attempts,ok:false,help:true,hintShown:true,qid:q.dueId||qId(q)});
   state.hinted=true; afterTip(q);
-  fb.className='feedback hint'; fb.hidden=false;
+  fb.className=questionFeedbackClass('hint'); fb.hidden=false;
   fb.innerHTML=`<span class="mark">${de?'So kannst du vorgehen':'Here’s a way to do it'}</span><p>${esc(h.text)}</p>${h.visual?`<div class="visual">${h.visual}</div>`:''}`;
   fb.scrollIntoView({block:'nearest',behavior:'auto'});
   snapshot();
@@ -3260,13 +3264,13 @@ function showWorked(){
     state.answered=true; state.results[state.idx]='seen'; if(!state.sheet) queueBridge(q);
     $('#roundStars').textContent=earnedRound(); renderDots();
   } else score(false);
-  if(q.kind==='mc') document.querySelectorAll('#qAnswers .opt').forEach(b=>{ b.disabled=true; b.classList.toggle('correct',+b.dataset.i===q.answer); });
-  else if(q.kind==='type') document.querySelectorAll('#qAnswers .key').forEach(b=>b.disabled=true);
-  else { document.querySelectorAll('#qAnswers .ord').forEach(b=>b.disabled=true); $('#checkOrder').hidden=true; }
+  if(q.kind==='mc') questionButtons('mc').forEach(b=>{ b.disabled=true; b.classList.toggle('correct',+b.dataset.i===q.answer); });
+  else if(q.kind==='type') questionButtons('type').forEach(b=>b.disabled=true);
+  else { questionButtons('order').forEach(b=>b.disabled=true); $('#checkOrder').hidden=true; }
   const h=guidance(q,null,true);
   const answer=q.kind==='mc'?(q.htmlOptions?(de?'die markierte Antwort':'the highlighted answer'):esc(q.options[q.answer])):q.kind==='type'?esc(q.answer):q.correct.map(i=>esc(q.items[i])).join(' → ');
   // the explanation once, then the answer (Peter, 01.11.: no repetition)
-  const fb=$('#feedback'); fb.className='feedback '+(beforeTry?'hint':'bad'); fb.hidden=false;
+  const fb=$('#feedback'); fb.className=questionFeedbackClass(beforeTry?'hint':'bad'); fb.hidden=false;
   fb.innerHTML=`<span class="mark">${beforeTry?(de?'Das ist die Lösung':'Here’s the answer'):(de?'Noch nicht ganz.':'Not quite.')}</span><div class="worked">${h.visual?`<div class="visual">${h.visual}</div>`:''}<p>${esc(h.text)}</p><p><b>${de?'Lösung':'Answer'}: ${answer}</b></p></div>`;
   if(state.noteNow){ fb.insertAdjacentHTML('beforeend','<p class="note-banner" style="margin-top:8px">'+esc(state.noteNow)+'</p>'); state.noteNow=null; }
   $('#nextBtn').hidden=false; $('#helpRow').hidden=true; $('#nextBtn').focus({preventScroll:true}); revealNext();
@@ -3279,7 +3283,7 @@ function answerMC(i){
   observeAttempt(q,ok,q.options[i]);
   if(!ok && state.attempts===1 && q.options.length>2 && !state.hinted){
     state.rejected.push(i);
-    const selected=$(`#qAnswers .opt[data-i="${i}"]`); selected.disabled=true; selected.classList.add('wrong');
+    const selected=[...questionButtons('mc')].find(b=>+b.dataset.i===i); selected.disabled=true; selected.classList.add('wrong');
     let brave=null;
     if(ok)knowledgeTree.correct(q,firstTreeSolution);else knowledgeTree.observe();
   if(q.challenge && !state.challengeRewarded){ addBadge('riskTaker'); state.challengeRewarded=true; brave=maybeNote('brave',1); }
@@ -3289,7 +3293,7 @@ function answerMC(i){
   }
   if(!ok){ showWorked(); return; }
   score(ok);
-  document.querySelectorAll('#qAnswers .opt').forEach(b=>{
+  questionButtons('mc').forEach(b=>{
     const k=+b.dataset.i; b.disabled=true;
     if(k===q.answer) b.classList.add('correct'); else if(k===i) b.classList.add('wrong');
   });
@@ -3304,8 +3308,8 @@ function answerTyped(){
   if(!ok && state.attempts===1 && !state.hinted){ hintFeedback(q,state.typed); return; }
   if(!ok){ showWorked(); return; }
   score(ok);
-  const out=$('#typedOut'); out.style.borderStyle='solid'; out.style.borderColor=ok?'var(--good)':'var(--bad)';
-  document.querySelectorAll('#qAnswers .key').forEach(b=>b.disabled=true);
+  const out=$('#typedOut');if(!parentPreview){out.style.borderStyle='solid';out.style.borderColor=ok?'var(--good)':'var(--bad)';}
+  questionButtons('type').forEach(b=>b.disabled=true);
   feedback(ok, q, 'The answer is <b>'+q.answer+'</b>. ');
   snapshot();
 }
@@ -3314,9 +3318,9 @@ function toggleOrder(i){
   if(state.locked.includes(i)) return;
   const at=state.picked.indexOf(i);
   if(at>=0) state.picked=state.picked.slice(0,at); else state.picked.push(i);
-  document.querySelectorAll('#qAnswers .ord').forEach(b=>{
+  questionButtons('order').forEach(b=>{
     const k=+b.dataset.i, p=state.picked.indexOf(k);
-    b.classList.toggle('picked',p>=0); b.querySelector('.badge').textContent=p>=0?p+1:'·';
+    b.classList.toggle('picked',p>=0); b.querySelector(parentPreview?'[data-order-mark]':'.badge').textContent=p>=0?p+1:'·';
   });
   $('#checkOrder').disabled=state.picked.length!==state.round[state.idx].items.length;
 }
@@ -3331,13 +3335,13 @@ function checkOrder(){
     const before=state.picked.slice(); let prefix=0;
     while(prefix<before.length && before[prefix]===q.correct[prefix]) prefix++;
     state.picked=before.slice(0,prefix); state.locked=state.picked.slice();
-    document.querySelectorAll('#qAnswers .ord').forEach(b=>{ const i=+b.dataset.i, pos=before.indexOf(i); b.classList.toggle('correct',q.correct[pos]===i); b.classList.toggle('picked',state.locked.includes(i)); b.disabled=state.locked.includes(i); b.querySelector('.badge').textContent=state.locked.includes(i)?state.picked.indexOf(i)+1:'·'; });
+    questionButtons('order').forEach(b=>{ const i=+b.dataset.i, pos=before.indexOf(i); b.classList.toggle('correct',q.correct[pos]===i); b.classList.toggle('picked',state.locked.includes(i)); b.disabled=state.locked.includes(i); b.querySelector(parentPreview?'[data-order-mark]':'.badge').textContent=state.locked.includes(i)?state.picked.indexOf(i)+1:'·'; });
     $('#checkOrder').disabled=true;
     hintFeedback(q,null); return;
   }
   if(!ok){ showWorked(); return; }
   score(ok);
-  document.querySelectorAll('#qAnswers .ord').forEach(b=>{
+  questionButtons('order').forEach(b=>{
     const k=+b.dataset.i, p=state.picked.indexOf(k); b.disabled=true;
     b.classList.add(q.correct[p]===k?'correct':'wrong');
   });
@@ -3826,7 +3830,7 @@ function renderChallengeOffer(){
   $('#qPrompt').textContent='Ready for a challenge? You choose!';
   $('#qVisual').hidden=true; $('#feedback').hidden=true; $('#nextBtn').hidden=true;
   $('#helpRow').hidden=true;
-  const A=$('#qAnswers'); A.className='answers';
+  const A=$('#qAnswers'); A.className=parentPreview?'bq-stack':'answers';
   A.innerHTML='<button class="bq-button btn primary" id="takeChallenge" type="button">⚡ Take the challenge</button><button class="bq-button btn" id="skipChallenge" type="button">Not today</button>';
   $('#takeChallenge').addEventListener('click',()=>{ state.round[state.idx].accepted=true; renderQuestion(); });
   $('#skipChallenge').addEventListener('click',()=>{ state.round=state.round.slice(0,state.idx); state.results=state.results.slice(0,state.idx); showResults(); });
