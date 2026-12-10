@@ -11,5 +11,7 @@
   "independentFAQReceiptSHA256": "8899ab0ab7ba82cf68fdc51a73e1e35c21594001941060bb405b63ca4a36f793",
   "independentFAQHarnessSHA256Verified": true,
   "textRecordsPrivacyScanned": 25,
-  "privateIdentifierFindings": 0
+  "privateIdentifierFindings": 0,
+  "newPathsBaseline": "7d49410810f6a120a5858a54d2bcd042a96ba3c1",
+  "newPathCount": 793
 }

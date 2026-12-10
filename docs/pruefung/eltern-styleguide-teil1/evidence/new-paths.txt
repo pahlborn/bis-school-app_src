@@ -785,3 +785,9 @@ docs/pruefung/eltern-styleguide-teil1/logs/order-and-original-guards-4.log
 docs/pruefung/eltern-styleguide-teil1/logs/order-next-and-geometry-2.log
 docs/pruefung/eltern-styleguide-teil1/texte-de-en.md
 docs/pruefung/eltern-styleguide-teil1/vorher-nachher.md
+tests/eltern-styleguide-preview-hilfen.mjs
+tests/eltern-styleguide-teil1-hilfen.mjs
+tests/eltern-styleguide-teil1-inversen.mjs
+tests/eltern-styleguide-teil1.test.mjs
+tests/fixtures/eltern-styleguide-teil1-allowance.json
+tests/module/eltern-styleguide-teil1-guard.test.mjs
