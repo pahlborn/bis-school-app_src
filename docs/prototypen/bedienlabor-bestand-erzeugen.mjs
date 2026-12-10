@@ -5,6 +5,7 @@ import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {buildAlternatives} from './bedienlabor-alternativen.mjs';
 import {comparisonMarkup} from './bedienlabor-digital.mjs';
+import {validateImplementationSources} from './lernlabor-umsetzungsstand.mjs';
 import {appSandbox,text} from '../../tests/app-sandbox.mjs';
 const SOURCE='b738edb93371f70ea4d9bda86b20c0a4a1b50f48';
 const OUTPUT='docs/prototypen/lernaufgaben-ui-agnostisch.html';
@@ -108,7 +109,9 @@ assert.equal([...new Set(families.map(f=>f.world))].sort().join('|'),inventory.q
 assert.equal(inventory.quests.length,25);assert.equal(inventory.subjects.length,7);assert.equal(inventory.studios.length,3);
 const alternatives=buildAlternatives(inventory);
 const sourceReview=JSON.parse(fs.readFileSync('docs/konzept/lernlabor-ontario-oxford-abgleich-2026-12-10.json','utf8'));
-const html=comparisonMarkup(inventory,alternatives,helpModels,sourceReview);
+const implementationData=JSON.parse(fs.readFileSync('docs/konzept/lernlabor-umsetzungsstand-2026-12-10.json','utf8'));
+validateImplementationSources(implementationData,(ref,path)=>execFileSync('git',['show',ref+':'+path],{encoding:'utf8'}),'43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb');
+const html=comparisonMarkup(inventory,alternatives,helpModels,sourceReview,implementationData);
 for(const word of protectedTerms)assert(!html.toLocaleLowerCase().includes(word.toLocaleLowerCase()),'Protected wording remains in standalone HTML');
 fs.writeFileSync(OUTPUT,html);
 console.log(JSON.stringify({families:families.length,samples:families.reduce((n,f)=>n+f.samples.length,0),quests:25,subjects:7,studios:3,status:Object.fromEntries(['present','preview','archive'].map(k=>[k,families.filter(f=>f.status===k).length])),edited:families.flatMap(f=>f.samples).filter(q=>q.edited).length,htmlBytes:Buffer.byteLength(html)}));

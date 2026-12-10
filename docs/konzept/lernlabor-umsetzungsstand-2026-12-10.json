@@ -1,0 +1,1734 @@
+{
+  "schema": "lernlabor.umsetzungsstand.v1",
+  "checked": "2026-12-10",
+  "references": {
+    "main": {
+      "ref": "43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb",
+      "version": "0.165.2-beta"
+    },
+    "snapshot": {
+      "ref": "b738edb93371f70ea4d9bda86b20c0a4a1b50f48",
+      "version": "0.152.9-beta",
+      "date": "2026-11-29"
+    },
+    "lab": {
+      "ref": "34d0a047b5ff098d3a25578d30838abc1726540f",
+      "version": "V11"
+    }
+  },
+  "limits": [
+    "Datierter Codeabgleich der Aufgaben- und Studiowege; Veröffentlichung und installierte Fassungen wurden nicht geprüft.",
+    "Dated code audit of task and studio flows; publication and installed versions were not checked."
+  ],
+  "evidence": {
+    "mc": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 2909,
+      "to": 2914,
+      "contains": "if(q.kind==='mc'){"
+    },
+    "type": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 2915,
+      "to": 2930,
+      "contains": "} else if(q.kind==='type'){"
+    },
+    "order": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 2931,
+      "to": 2945,
+      "contains": "} else if(q.kind==='order'){"
+    },
+    "worlds": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 2304,
+      "to": 2339,
+      "contains": "const WORLDS={"
+    },
+    "studios": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 2624,
+      "to": 2646,
+      "contains": "const STUDIOS={"
+    },
+    "studio-flow": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 8226,
+      "to": 8267,
+      "contains": "function openStudio(k){"
+    },
+    "guidance": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1971,
+      "to": 2010,
+      "contains": "function guidance(q, wrong, solved){"
+    },
+    "help-flow": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 3017,
+      "to": 3020,
+      "contains": "const helpLabels = q =>"
+    },
+    "hint-handler": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 3197,
+      "to": 3206,
+      "contains": "function showHint(){"
+    },
+    "changed-bank": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 205,
+      "to": 205,
+      "contains": "Which of these is a <b>learning skill</b>?"
+    },
+    "lab-cards": {
+      "reference": "lab",
+      "path": "docs/prototypen/bedienlabor-digital.mjs",
+      "from": 143,
+      "to": 143,
+      "contains": "function stockFrame(){"
+    },
+    "lab-help": {
+      "reference": "lab",
+      "path": "docs/prototypen/bedienlabor-digital.mjs",
+      "from": 162,
+      "to": 162,
+      "contains": "function helpPanel(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::clockRead": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 32,
+      "to": 32,
+      "contains": "function clockRead(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::clockPick": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 45,
+      "to": 45,
+      "contains": "function clockPick(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::ampm": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 57,
+      "to": 57,
+      "contains": "function ampm(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::numberLine": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 65,
+      "to": 65,
+      "contains": "function numberLine(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::placeValue": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 76,
+      "to": 76,
+      "contains": "function placeValue(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::expandedZeroQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 107,
+      "to": 107,
+      "contains": "function expandedZeroQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::oddEven": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 122,
+      "to": 122,
+      "contains": "function oddEven(){"
+    },
+    "symbol:index.html::numberParts": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1476,
+      "to": 1476,
+      "contains": "function numberParts(){ return missingPartQuestion('numbers', 2); }"
+    },
+    "symbol:src/module/zahlenfragen.mjs::mental": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 130,
+      "to": 130,
+      "contains": "function mental(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::roundThousandQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 58,
+      "to": 58,
+      "contains": "function roundThousandQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::nearestHundredQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 37,
+      "to": 37,
+      "contains": "function nearestHundredQ(tag){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::benchmarkQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 43,
+      "to": 43,
+      "contains": "function benchmarkQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::roundWordQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 50,
+      "to": 50,
+      "contains": "function roundWordQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::roundTenQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 117,
+      "to": 117,
+      "contains": "function roundTenQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::estimateQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 74,
+      "to": 74,
+      "contains": "function estimateQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::threeAddendsQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 81,
+      "to": 81,
+      "contains": "function threeAddendsQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::distanceExplainQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 96,
+      "to": 96,
+      "contains": "function distanceExplainQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::halfwayQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 101,
+      "to": 101,
+      "contains": "function halfwayQ(){"
+    },
+    "symbol:src/module/rundungsfragen.mjs::tenVsHundredQ": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 108,
+      "to": 108,
+      "contains": "function tenVsHundredQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::combosQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 224,
+      "to": 224,
+      "contains": "function combosQ(){"
+    },
+    "symbol:index.html::missingAddendQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1610,
+      "to": 1610,
+      "contains": "function missingAddendQ(tag){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::anotherWayQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 235,
+      "to": 235,
+      "contains": "function anotherWayQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::reasonableQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 241,
+      "to": 241,
+      "contains": "function reasonableQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::findTotalQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 302,
+      "to": 302,
+      "contains": "function findTotalQ(){"
+    },
+    "symbol:index.html::subtract4Q": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1675,
+      "to": 1675,
+      "contains": "function subtract4Q(){"
+    },
+    "symbol:index.html::twoStepQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1663,
+      "to": 1663,
+      "contains": "function twoStepQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::operationQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 307,
+      "to": 307,
+      "contains": "function operationQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::calcCheckQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 314,
+      "to": 314,
+      "contains": "function calcCheckQ(){"
+    },
+    "symbol:index.html::partQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1668,
+      "to": 1668,
+      "contains": "function partQ(){"
+    },
+    "symbol:index.html::stickerMissingQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1644,
+      "to": 1644,
+      "contains": "function stickerMissingQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::stickerComboQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 285,
+      "to": 285,
+      "contains": "function stickerComboQ(){"
+    },
+    "symbol:index.html::funnyFaceQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1649,
+      "to": 1649,
+      "contains": "function funnyFaceQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::roundTenAddQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 291,
+      "to": 291,
+      "contains": "function roundTenAddQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::travelTableQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 257,
+      "to": 257,
+      "contains": "function travelTableQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::estimateTotalQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 262,
+      "to": 262,
+      "contains": "function estimateTotalQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::betweenHundredsQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 267,
+      "to": 267,
+      "contains": "function betweenHundredsQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::splitQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 272,
+      "to": 272,
+      "contains": "function splitQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::compareQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 278,
+      "to": 278,
+      "contains": "function compareQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::frictionTableQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 250,
+      "to": 250,
+      "contains": "function frictionTableQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::unitPickQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 138,
+      "to": 138,
+      "contains": "function unitPickQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::convertQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 152,
+      "to": 152,
+      "contains": "function convertQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::rulerQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 166,
+      "to": 166,
+      "contains": "function rulerQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::massRecordQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 219,
+      "to": 219,
+      "contains": "function massRecordQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::barReadQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 174,
+      "to": 174,
+      "contains": "function barReadQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::scaleStepQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 201,
+      "to": 201,
+      "contains": "function scaleStepQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::lineGraphQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 209,
+      "to": 209,
+      "contains": "function lineGraphQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::barMissingQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 183,
+      "to": 183,
+      "contains": "function barMissingQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::tableConclusionQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 192,
+      "to": 192,
+      "contains": "function tableConclusionQ(){"
+    },
+    "symbol:index.html::groupsQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1867,
+      "to": 1867,
+      "contains": "function groupsQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::arrayQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 325,
+      "to": 325,
+      "contains": "function arrayQ(){"
+    },
+    "symbol:index.html::factQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1878,
+      "to": 1878,
+      "contains": "function factQ(){"
+    },
+    "symbol:index.html::skipQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1882,
+      "to": 1882,
+      "contains": "function skipQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::shadedQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 331,
+      "to": 331,
+      "contains": "function shadedQ(){"
+    },
+    "symbol:index.html::ofSetQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1894,
+      "to": 1894,
+      "contains": "function ofSetQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::unitCompareQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 341,
+      "to": 341,
+      "contains": "function unitCompareQ(){"
+    },
+    "symbol:index.html::areaQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1909,
+      "to": 1909,
+      "contains": "function areaQ(){"
+    },
+    "symbol:index.html::perimQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1913,
+      "to": 1913,
+      "contains": "function perimQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::areaWhichQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 347,
+      "to": 347,
+      "contains": "function areaWhichQ(){"
+    },
+    "symbol:index.html::elapsedQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1921,
+      "to": 1921,
+      "contains": "function elapsedQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::laterQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 352,
+      "to": 352,
+      "contains": "function laterQ(){"
+    },
+    "symbol:index.html::timeFactQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1927,
+      "to": 1927,
+      "contains": "function timeFactQ(){ const r=pick(TIME_FACTS); return typed(r[0]+\" Type your answer.\", r[1], \"Remem"
+    },
+    "symbol:src/module/zahlenfragen.mjs::massUnitQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 358,
+      "to": 358,
+      "contains": "function massUnitQ(){"
+    },
+    "symbol:index.html::kgQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1932,
+      "to": 1932,
+      "contains": "function kgQ(){"
+    },
+    "symbol:src/module/zahlenfragen.mjs::kitchenScaleQ": {
+      "reference": "main",
+      "path": "src/module/zahlenfragen.mjs",
+      "from": 363,
+      "to": 363,
+      "contains": "function kitchenScaleQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::varCtrlQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 82,
+      "to": 82,
+      "contains": "function varCtrlQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::VARCTRL": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 3,
+      "to": 3,
+      "contains": "export const VARCTRL=["
+    },
+    "symbol:src/module/rundungsfragen.mjs::ROUND_MC": {
+      "reference": "main",
+      "path": "src/module/rundungsfragen.mjs",
+      "from": 88,
+      "to": 88,
+      "contains": "const ROUND_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::WPR_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 172,
+      "to": 172,
+      "contains": "export const WPR_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::STK_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 163,
+      "to": 163,
+      "contains": "export const STK_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::SCI": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 4,
+      "to": 4,
+      "contains": "export const SCI=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::CHAMP_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 132,
+      "to": 132,
+      "contains": "export const CHAMP_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::COMPLETE_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 114,
+      "to": 114,
+      "contains": "export const COMPLETE_MC=["
+    },
+    "symbol:src/module/textfragen.mjs::OPINION_MC": {
+      "reference": "main",
+      "path": "src/module/textfragen.mjs",
+      "from": 61,
+      "to": 61,
+      "contains": "export const OPINION_MC=["
+    },
+    "symbol:src/module/textfragen.mjs::HYPO": {
+      "reference": "main",
+      "path": "src/module/textfragen.mjs",
+      "from": 18,
+      "to": 18,
+      "contains": "export const HYPO=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::ANL_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 179,
+      "to": 179,
+      "contains": "export const ANL_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::LIB_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 70,
+      "to": 70,
+      "contains": "export const LIB_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::POE_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 212,
+      "to": 212,
+      "contains": "export const POE_MC=NOW_MC.slice(0,7).concat([[\"Which Roald Dahl book has a girl with magic powers w"
+    },
+    "symbol:src/module/aufgabenbanken.mjs::RESP_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 123,
+      "to": 123,
+      "contains": "export const RESP_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::COOP_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 156,
+      "to": 156,
+      "contains": "export const COOP_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::TEAM_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 148,
+      "to": 148,
+      "contains": "export const TEAM_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::SCH_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 213,
+      "to": 213,
+      "contains": "export const SCH_MC=NOW_MC.slice(7);"
+    },
+    "symbol:src/module/aufgabenbanken.mjs::MUS_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 97,
+      "to": 97,
+      "contains": "export const MUS_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::TRIP_MC": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 88,
+      "to": 88,
+      "contains": "export const TRIP_MC=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::SCI_READ": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 33,
+      "to": 33,
+      "contains": "export const SCI_READ=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::INFER": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 60,
+      "to": 60,
+      "contains": "export const INFER=["
+    },
+    "symbol:index.html::SCI_ORDER": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1443,
+      "to": 1443,
+      "contains": "const SCI_ORDER=["
+    },
+    "symbol:index.html::OREO_SETS": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1491,
+      "to": 1491,
+      "contains": "const OREO_SETS=["
+    },
+    "symbol:index.html::SEQ_SETS": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1590,
+      "to": 1590,
+      "contains": "const SEQ_SETS=["
+    },
+    "symbol:index.html::ANL_ORDER": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1686,
+      "to": 1686,
+      "contains": "const ANL_ORDER=["
+    },
+    "symbol:src/module/sprachfragen.mjs::sentenceType": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 97,
+      "to": 97,
+      "contains": "function sentenceType(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::SENT": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 14,
+      "to": 14,
+      "contains": "export const SENT=["
+    },
+    "symbol:src/module/sprachfragen.mjs::oreoMC": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 88,
+      "to": 88,
+      "contains": "function oreoMC(){ return bankMC(OREO_MC,WRD)(pick(OREO_MC)); }"
+    },
+    "symbol:src/module/textfragen.mjs::OREO_MC": {
+      "reference": "main",
+      "path": "src/module/textfragen.mjs",
+      "from": 80,
+      "to": 80,
+      "contains": "export const OREO_MC=["
+    },
+    "symbol:src/module/sprachfragen.mjs::opinionFact": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 90,
+      "to": 90,
+      "contains": "function opinionFact(){"
+    },
+    "symbol:src/module/textfragen.mjs::OPFACT": {
+      "reference": "main",
+      "path": "src/module/textfragen.mjs",
+      "from": 105,
+      "to": 105,
+      "contains": "export const OPFACT=["
+    },
+    "symbol:src/module/sprachfragen.mjs::capitalFixQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 116,
+      "to": 116,
+      "contains": "function capitalFixQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::SENTS": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 44,
+      "to": 44,
+      "contains": "export const SENTS=["
+    },
+    "symbol:src/module/sprachfragen.mjs::properNounQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 127,
+      "to": 127,
+      "contains": "function properNounQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::endMarkQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 137,
+      "to": 137,
+      "contains": "function endMarkQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::ENDS": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 59,
+      "to": 59,
+      "contains": "export const ENDS=[[\"What time does school start\",\"?\"],[\"Watch out for the crocodile\",\"!\"],[\"The par"
+    },
+    "symbol:index.html::countCapsQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1597,
+      "to": 1597,
+      "contains": "function countCapsQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::specificExampleQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 143,
+      "to": 143,
+      "contains": "function specificExampleQ(r=pick(SPECIFIC)){"
+    },
+    "symbol:src/module/textfragen.mjs::SPECIFIC": {
+      "reference": "main",
+      "path": "src/module/textfragen.mjs",
+      "from": 39,
+      "to": 39,
+      "contains": "export const SPECIFIC=["
+    },
+    "symbol:src/module/sprachfragen.mjs::affixQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 103,
+      "to": 103,
+      "contains": "function affixQ(bank){ const r=bank.shift(); return mc(r[0], r[1], r[2], r[3], WRD); }"
+    },
+    "symbol:src/module/aufgabenbanken.mjs::PREFIX": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 40,
+      "to": 40,
+      "contains": "export const PREFIX=["
+    },
+    "symbol:src/module/aufgabenbanken.mjs::SUFFIX": {
+      "reference": "main",
+      "path": "src/module/aufgabenbanken.mjs",
+      "from": 50,
+      "to": 50,
+      "contains": "export const SUFFIX=["
+    },
+    "symbol:src/module/sprachfragen.mjs::trennbarQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 152,
+      "to": 152,
+      "contains": "function trennbarQ(){ const r=pick(TRENNBAR); return mc(\"Welcher Satz verwendet das trennbare Verb <"
+    },
+    "symbol:src/module/sprachfragen.mjs::TRENNBAR": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 61,
+      "to": 61,
+      "contains": "export const TRENNBAR=["
+    },
+    "symbol:src/module/sprachfragen.mjs::zusammenQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 154,
+      "to": 154,
+      "contains": "function zusammenQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::ZUSAMMEN": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 70,
+      "to": 70,
+      "contains": "export const ZUSAMMEN=[[\"Dreh\",\"Kurbel\",\"Drehkurbel\"],[\"Geschenk\",\"Papier\",\"Geschenkpapier\"],[\"Buch\""
+    },
+    "symbol:src/module/sprachfragen.mjs::sourceQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 107,
+      "to": 107,
+      "contains": "function sourceQ(){"
+    },
+    "symbol:src/module/sprachfragen.mjs::SOURCES": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 20,
+      "to": 20,
+      "contains": "export const SOURCES=["
+    },
+    "symbol:src/module/sprachfragen.mjs::packQ": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 112,
+      "to": 112,
+      "contains": "function packQ(r){"
+    },
+    "symbol:src/module/sprachfragen.mjs::PACK": {
+      "reference": "main",
+      "path": "src/module/sprachfragen.mjs",
+      "from": 29,
+      "to": 29,
+      "contains": "export const PACK=["
+    },
+    "symbol:index.html::numbersBaseQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1729,
+      "to": 1729,
+      "contains": "function numbersBaseQ(k=rnd(6), example){"
+    },
+    "symbol:index.html::combosBaseQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1759,
+      "to": 1759,
+      "contains": "function combosBaseQ(k=rnd(5), example){"
+    },
+    "symbol:index.html::wordprobBaseQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1784,
+      "to": 1784,
+      "contains": "function wordprobBaseQ(k=rnd(4), example){"
+    },
+    "symbol:index.html::unitsBaseQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1806,
+      "to": 1806,
+      "contains": "function unitsBaseQ(k=rnd(4), example){"
+    },
+    "symbol:index.html::graphsBaseQ": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1836,
+      "to": 1836,
+      "contains": "function graphsBaseQ(k=rnd(3), example){"
+    },
+    "symbol:src/module/grundlage.mjs::GRUNDLAGE": {
+      "reference": "main",
+      "path": "src/module/grundlage.mjs",
+      "from": 13,
+      "to": 13,
+      "contains": "export const GRUNDLAGE = {"
+    },
+    "symbol:src/module/neuland-grundlage.mjs::NEULAND_GRUNDLAGE": {
+      "reference": "main",
+      "path": "src/module/neuland-grundlage.mjs",
+      "from": 3,
+      "to": 3,
+      "contains": "export const NEULAND_GRUNDLAGE={"
+    },
+    "builder:numbers": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1478,
+      "to": 1478,
+      "contains": "function buildNumbers("
+    },
+    "builder:round": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1857,
+      "to": 1857,
+      "contains": "function buildRoundingAll("
+    },
+    "builder:combos": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1617,
+      "to": 1617,
+      "contains": "function buildCombos("
+    },
+    "builder:wordprob": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1858,
+      "to": 1858,
+      "contains": "function buildWordProblems("
+    },
+    "builder:detective": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1638,
+      "to": 1638,
+      "contains": "function buildDetective("
+    },
+    "builder:forces": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1859,
+      "to": 1859,
+      "contains": "function buildForcesAll("
+    },
+    "builder:units": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1575,
+      "to": 1575,
+      "contains": "function buildUnits("
+    },
+    "builder:graphs": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1576,
+      "to": 1576,
+      "contains": "function buildGraphs("
+    },
+    "builder:times": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1886,
+      "to": 1886,
+      "contains": "function buildTimes("
+    },
+    "builder:fractions": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1899,
+      "to": 1899,
+      "contains": "function buildFractions("
+    },
+    "builder:area": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1919,
+      "to": 1919,
+      "contains": "function buildArea("
+    },
+    "builder:elapsed": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1928,
+      "to": 1928,
+      "contains": "function buildElapsed("
+    },
+    "builder:mass": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1939,
+      "to": 1939,
+      "contains": "function buildMass("
+    },
+    "builder:opinion": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1639,
+      "to": 1639,
+      "contains": "function buildOpinion("
+    },
+    "builder:examples": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1604,
+      "to": 1604,
+      "contains": "function buildExamples("
+    },
+    "builder:anleitung": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1696,
+      "to": 1696,
+      "contains": "function buildAnleitung("
+    },
+    "builder:library": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1522,
+      "to": 1522,
+      "contains": "function buildLibrary("
+    },
+    "builder:poetry": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1703,
+      "to": 1703,
+      "contains": "function buildPoetry("
+    },
+    "builder:finish": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1577,
+      "to": 1577,
+      "contains": "function buildFinish("
+    },
+    "builder:team": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1640,
+      "to": 1640,
+      "contains": "function buildTeam("
+    },
+    "builder:school": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1704,
+      "to": 1704,
+      "contains": "function buildSchool("
+    },
+    "builder:music": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1534,
+      "to": 1534,
+      "contains": "function buildMusic("
+    },
+    "builder:trip": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1529,
+      "to": 1529,
+      "contains": "function buildTrip("
+    },
+    "builder:words": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1515,
+      "to": 1515,
+      "contains": "function buildWords("
+    },
+    "builder:sentences": {
+      "reference": "main",
+      "path": "index.html",
+      "from": 1603,
+      "to": 1603,
+      "contains": "function buildSentences("
+    }
+  },
+  "symbolProof": {
+    "src/module/zahlenfragen.mjs::clockRead": "symbol:src/module/zahlenfragen.mjs::clockRead",
+    "src/module/zahlenfragen.mjs::clockPick": "symbol:src/module/zahlenfragen.mjs::clockPick",
+    "src/module/zahlenfragen.mjs::ampm": "symbol:src/module/zahlenfragen.mjs::ampm",
+    "src/module/zahlenfragen.mjs::numberLine": "symbol:src/module/zahlenfragen.mjs::numberLine",
+    "src/module/zahlenfragen.mjs::placeValue": "symbol:src/module/zahlenfragen.mjs::placeValue",
+    "src/module/zahlenfragen.mjs::expandedZeroQ": "symbol:src/module/zahlenfragen.mjs::expandedZeroQ",
+    "src/module/zahlenfragen.mjs::oddEven": "symbol:src/module/zahlenfragen.mjs::oddEven",
+    "index.html::numberParts": "symbol:index.html::numberParts",
+    "src/module/zahlenfragen.mjs::mental": "symbol:src/module/zahlenfragen.mjs::mental",
+    "src/module/rundungsfragen.mjs::roundThousandQ": "symbol:src/module/rundungsfragen.mjs::roundThousandQ",
+    "src/module/rundungsfragen.mjs::nearestHundredQ": "symbol:src/module/rundungsfragen.mjs::nearestHundredQ",
+    "src/module/rundungsfragen.mjs::benchmarkQ": "symbol:src/module/rundungsfragen.mjs::benchmarkQ",
+    "src/module/rundungsfragen.mjs::roundWordQ": "symbol:src/module/rundungsfragen.mjs::roundWordQ",
+    "src/module/rundungsfragen.mjs::roundTenQ": "symbol:src/module/rundungsfragen.mjs::roundTenQ",
+    "src/module/rundungsfragen.mjs::estimateQ": "symbol:src/module/rundungsfragen.mjs::estimateQ",
+    "src/module/rundungsfragen.mjs::threeAddendsQ": "symbol:src/module/rundungsfragen.mjs::threeAddendsQ",
+    "src/module/rundungsfragen.mjs::distanceExplainQ": "symbol:src/module/rundungsfragen.mjs::distanceExplainQ",
+    "src/module/rundungsfragen.mjs::halfwayQ": "symbol:src/module/rundungsfragen.mjs::halfwayQ",
+    "src/module/rundungsfragen.mjs::tenVsHundredQ": "symbol:src/module/rundungsfragen.mjs::tenVsHundredQ",
+    "src/module/zahlenfragen.mjs::combosQ": "symbol:src/module/zahlenfragen.mjs::combosQ",
+    "index.html::missingAddendQ": "symbol:index.html::missingAddendQ",
+    "src/module/zahlenfragen.mjs::anotherWayQ": "symbol:src/module/zahlenfragen.mjs::anotherWayQ",
+    "src/module/zahlenfragen.mjs::reasonableQ": "symbol:src/module/zahlenfragen.mjs::reasonableQ",
+    "src/module/zahlenfragen.mjs::findTotalQ": "symbol:src/module/zahlenfragen.mjs::findTotalQ",
+    "index.html::subtract4Q": "symbol:index.html::subtract4Q",
+    "index.html::twoStepQ": "symbol:index.html::twoStepQ",
+    "src/module/zahlenfragen.mjs::operationQ": "symbol:src/module/zahlenfragen.mjs::operationQ",
+    "src/module/zahlenfragen.mjs::calcCheckQ": "symbol:src/module/zahlenfragen.mjs::calcCheckQ",
+    "index.html::partQ": "symbol:index.html::partQ",
+    "index.html::stickerMissingQ": "symbol:index.html::stickerMissingQ",
+    "src/module/zahlenfragen.mjs::stickerComboQ": "symbol:src/module/zahlenfragen.mjs::stickerComboQ",
+    "index.html::funnyFaceQ": "symbol:index.html::funnyFaceQ",
+    "src/module/zahlenfragen.mjs::roundTenAddQ": "symbol:src/module/zahlenfragen.mjs::roundTenAddQ",
+    "src/module/zahlenfragen.mjs::travelTableQ": "symbol:src/module/zahlenfragen.mjs::travelTableQ",
+    "src/module/zahlenfragen.mjs::estimateTotalQ": "symbol:src/module/zahlenfragen.mjs::estimateTotalQ",
+    "src/module/zahlenfragen.mjs::betweenHundredsQ": "symbol:src/module/zahlenfragen.mjs::betweenHundredsQ",
+    "src/module/zahlenfragen.mjs::splitQ": "symbol:src/module/zahlenfragen.mjs::splitQ",
+    "src/module/zahlenfragen.mjs::compareQ": "symbol:src/module/zahlenfragen.mjs::compareQ",
+    "src/module/zahlenfragen.mjs::frictionTableQ": "symbol:src/module/zahlenfragen.mjs::frictionTableQ",
+    "src/module/zahlenfragen.mjs::unitPickQ": "symbol:src/module/zahlenfragen.mjs::unitPickQ",
+    "src/module/zahlenfragen.mjs::convertQ": "symbol:src/module/zahlenfragen.mjs::convertQ",
+    "src/module/zahlenfragen.mjs::rulerQ": "symbol:src/module/zahlenfragen.mjs::rulerQ",
+    "src/module/zahlenfragen.mjs::massRecordQ": "symbol:src/module/zahlenfragen.mjs::massRecordQ",
+    "src/module/zahlenfragen.mjs::barReadQ": "symbol:src/module/zahlenfragen.mjs::barReadQ",
+    "src/module/zahlenfragen.mjs::scaleStepQ": "symbol:src/module/zahlenfragen.mjs::scaleStepQ",
+    "src/module/zahlenfragen.mjs::lineGraphQ": "symbol:src/module/zahlenfragen.mjs::lineGraphQ",
+    "src/module/zahlenfragen.mjs::barMissingQ": "symbol:src/module/zahlenfragen.mjs::barMissingQ",
+    "src/module/zahlenfragen.mjs::tableConclusionQ": "symbol:src/module/zahlenfragen.mjs::tableConclusionQ",
+    "index.html::groupsQ": "symbol:index.html::groupsQ",
+    "src/module/zahlenfragen.mjs::arrayQ": "symbol:src/module/zahlenfragen.mjs::arrayQ",
+    "index.html::factQ": "symbol:index.html::factQ",
+    "index.html::skipQ": "symbol:index.html::skipQ",
+    "src/module/zahlenfragen.mjs::shadedQ": "symbol:src/module/zahlenfragen.mjs::shadedQ",
+    "index.html::ofSetQ": "symbol:index.html::ofSetQ",
+    "src/module/zahlenfragen.mjs::unitCompareQ": "symbol:src/module/zahlenfragen.mjs::unitCompareQ",
+    "index.html::areaQ": "symbol:index.html::areaQ",
+    "index.html::perimQ": "symbol:index.html::perimQ",
+    "src/module/zahlenfragen.mjs::areaWhichQ": "symbol:src/module/zahlenfragen.mjs::areaWhichQ",
+    "index.html::elapsedQ": "symbol:index.html::elapsedQ",
+    "src/module/zahlenfragen.mjs::laterQ": "symbol:src/module/zahlenfragen.mjs::laterQ",
+    "index.html::timeFactQ": "symbol:index.html::timeFactQ",
+    "src/module/zahlenfragen.mjs::massUnitQ": "symbol:src/module/zahlenfragen.mjs::massUnitQ",
+    "index.html::kgQ": "symbol:index.html::kgQ",
+    "src/module/zahlenfragen.mjs::kitchenScaleQ": "symbol:src/module/zahlenfragen.mjs::kitchenScaleQ",
+    "src/module/sprachfragen.mjs::varCtrlQ": "symbol:src/module/sprachfragen.mjs::varCtrlQ",
+    "src/module/sprachfragen.mjs::VARCTRL": "symbol:src/module/sprachfragen.mjs::VARCTRL",
+    "src/module/rundungsfragen.mjs::ROUND_MC": "symbol:src/module/rundungsfragen.mjs::ROUND_MC",
+    "src/module/aufgabenbanken.mjs::WPR_MC": "symbol:src/module/aufgabenbanken.mjs::WPR_MC",
+    "src/module/aufgabenbanken.mjs::STK_MC": "symbol:src/module/aufgabenbanken.mjs::STK_MC",
+    "src/module/aufgabenbanken.mjs::SCI": "symbol:src/module/aufgabenbanken.mjs::SCI",
+    "src/module/aufgabenbanken.mjs::CHAMP_MC": "symbol:src/module/aufgabenbanken.mjs::CHAMP_MC",
+    "src/module/aufgabenbanken.mjs::COMPLETE_MC": "symbol:src/module/aufgabenbanken.mjs::COMPLETE_MC",
+    "src/module/textfragen.mjs::OPINION_MC": "symbol:src/module/textfragen.mjs::OPINION_MC",
+    "src/module/textfragen.mjs::HYPO": "symbol:src/module/textfragen.mjs::HYPO",
+    "src/module/aufgabenbanken.mjs::ANL_MC": "symbol:src/module/aufgabenbanken.mjs::ANL_MC",
+    "src/module/aufgabenbanken.mjs::LIB_MC": "symbol:src/module/aufgabenbanken.mjs::LIB_MC",
+    "src/module/aufgabenbanken.mjs::POE_MC": "symbol:src/module/aufgabenbanken.mjs::POE_MC",
+    "src/module/aufgabenbanken.mjs::RESP_MC": "symbol:src/module/aufgabenbanken.mjs::RESP_MC",
+    "src/module/aufgabenbanken.mjs::COOP_MC": "symbol:src/module/aufgabenbanken.mjs::COOP_MC",
+    "src/module/aufgabenbanken.mjs::TEAM_MC": "symbol:src/module/aufgabenbanken.mjs::TEAM_MC",
+    "src/module/aufgabenbanken.mjs::SCH_MC": "symbol:src/module/aufgabenbanken.mjs::SCH_MC",
+    "src/module/aufgabenbanken.mjs::MUS_MC": "symbol:src/module/aufgabenbanken.mjs::MUS_MC",
+    "src/module/aufgabenbanken.mjs::TRIP_MC": "symbol:src/module/aufgabenbanken.mjs::TRIP_MC",
+    "src/module/aufgabenbanken.mjs::SCI_READ": "symbol:src/module/aufgabenbanken.mjs::SCI_READ",
+    "src/module/aufgabenbanken.mjs::INFER": "symbol:src/module/aufgabenbanken.mjs::INFER",
+    "index.html::SCI_ORDER": "symbol:index.html::SCI_ORDER",
+    "index.html::OREO_SETS": "symbol:index.html::OREO_SETS",
+    "index.html::SEQ_SETS": "symbol:index.html::SEQ_SETS",
+    "index.html::ANL_ORDER": "symbol:index.html::ANL_ORDER",
+    "src/module/sprachfragen.mjs::sentenceType": "symbol:src/module/sprachfragen.mjs::sentenceType",
+    "src/module/sprachfragen.mjs::SENT": "symbol:src/module/sprachfragen.mjs::SENT",
+    "src/module/sprachfragen.mjs::oreoMC": "symbol:src/module/sprachfragen.mjs::oreoMC",
+    "src/module/textfragen.mjs::OREO_MC": "symbol:src/module/textfragen.mjs::OREO_MC",
+    "src/module/sprachfragen.mjs::opinionFact": "symbol:src/module/sprachfragen.mjs::opinionFact",
+    "src/module/textfragen.mjs::OPFACT": "symbol:src/module/textfragen.mjs::OPFACT",
+    "src/module/sprachfragen.mjs::capitalFixQ": "symbol:src/module/sprachfragen.mjs::capitalFixQ",
+    "src/module/sprachfragen.mjs::SENTS": "symbol:src/module/sprachfragen.mjs::SENTS",
+    "src/module/sprachfragen.mjs::properNounQ": "symbol:src/module/sprachfragen.mjs::properNounQ",
+    "src/module/sprachfragen.mjs::endMarkQ": "symbol:src/module/sprachfragen.mjs::endMarkQ",
+    "src/module/sprachfragen.mjs::ENDS": "symbol:src/module/sprachfragen.mjs::ENDS",
+    "index.html::countCapsQ": "symbol:index.html::countCapsQ",
+    "src/module/sprachfragen.mjs::specificExampleQ": "symbol:src/module/sprachfragen.mjs::specificExampleQ",
+    "src/module/textfragen.mjs::SPECIFIC": "symbol:src/module/textfragen.mjs::SPECIFIC",
+    "src/module/sprachfragen.mjs::affixQ": "symbol:src/module/sprachfragen.mjs::affixQ",
+    "src/module/aufgabenbanken.mjs::PREFIX": "symbol:src/module/aufgabenbanken.mjs::PREFIX",
+    "src/module/aufgabenbanken.mjs::SUFFIX": "symbol:src/module/aufgabenbanken.mjs::SUFFIX",
+    "src/module/sprachfragen.mjs::trennbarQ": "symbol:src/module/sprachfragen.mjs::trennbarQ",
+    "src/module/sprachfragen.mjs::TRENNBAR": "symbol:src/module/sprachfragen.mjs::TRENNBAR",
+    "src/module/sprachfragen.mjs::zusammenQ": "symbol:src/module/sprachfragen.mjs::zusammenQ",
+    "src/module/sprachfragen.mjs::ZUSAMMEN": "symbol:src/module/sprachfragen.mjs::ZUSAMMEN",
+    "src/module/sprachfragen.mjs::sourceQ": "symbol:src/module/sprachfragen.mjs::sourceQ",
+    "src/module/sprachfragen.mjs::SOURCES": "symbol:src/module/sprachfragen.mjs::SOURCES",
+    "src/module/sprachfragen.mjs::packQ": "symbol:src/module/sprachfragen.mjs::packQ",
+    "src/module/sprachfragen.mjs::PACK": "symbol:src/module/sprachfragen.mjs::PACK",
+    "index.html::numbersBaseQ": "symbol:index.html::numbersBaseQ",
+    "index.html::combosBaseQ": "symbol:index.html::combosBaseQ",
+    "index.html::wordprobBaseQ": "symbol:index.html::wordprobBaseQ",
+    "index.html::unitsBaseQ": "symbol:index.html::unitsBaseQ",
+    "index.html::graphsBaseQ": "symbol:index.html::graphsBaseQ",
+    "src/module/grundlage.mjs::GRUNDLAGE": "symbol:src/module/grundlage.mjs::GRUNDLAGE",
+    "src/module/neuland-grundlage.mjs::NEULAND_GRUNDLAGE": "symbol:src/module/neuland-grundlage.mjs::NEULAND_GRUNDLAGE"
+  },
+  "worldProof": {
+    "numbers": "builder:numbers",
+    "round": "builder:round",
+    "combos": "builder:combos",
+    "wordprob": "builder:wordprob",
+    "detective": "builder:detective",
+    "forces": "builder:forces",
+    "units": "builder:units",
+    "graphs": "builder:graphs",
+    "times": "builder:times",
+    "fractions": "builder:fractions",
+    "area": "builder:area",
+    "elapsed": "builder:elapsed",
+    "mass": "builder:mass",
+    "opinion": "builder:opinion",
+    "examples": "builder:examples",
+    "anleitung": "builder:anleitung",
+    "library": "builder:library",
+    "poetry": "builder:poetry",
+    "finish": "builder:finish",
+    "team": "builder:team",
+    "school": "builder:school",
+    "music": "builder:music",
+    "trip": "builder:trip",
+    "words": "builder:words",
+    "sentences": "builder:sentences"
+  },
+  "modules": {
+    "src/module/zahlenfragen.mjs": {
+      "unchanged": true
+    },
+    "index.html": {
+      "unchanged": false
+    },
+    "src/module/rundungsfragen.mjs": {
+      "unchanged": true
+    },
+    "src/module/sprachfragen.mjs": {
+      "unchanged": true
+    },
+    "src/module/aufgabenbanken.mjs": {
+      "unchanged": false
+    },
+    "src/module/textfragen.mjs": {
+      "unchanged": true
+    },
+    "src/module/grundlage.mjs": {
+      "unchanged": true
+    },
+    "src/module/neuland-grundlage.mjs": {
+      "unchanged": true
+    }
+  },
+  "comparisons": {
+    "place-value": {
+      "a": {
+        "state": "principle",
+        "summary": [
+          "Zahlenantworten sind in BQ vorhanden. Diese 243-Aufgabe und ihre konkrete Laboransicht sind ein kuratiertes Vergleichsbeispiel.",
+          "BQ supports numeric responses. This 243 task and its exact lab screen are a curated comparison example."
+        ],
+        "refs": [
+          "type",
+          "worlds"
+        ],
+        "responseKinds": [
+          "type"
+        ]
+      },
+      "b": {
+        "state": "lab",
+        "summary": [
+          "Hunderterflächen, Zehnerstangen, Einer und der sichtbare Tausch sind hier im Lernlabor umgesetzt. Im geprüften BQ-Aufgabenpfad gibt es diese Bedienung nicht.",
+          "Hundred flats, tens rods, ones and visible exchanges are implemented here in the lab. This interaction is absent from the audited BQ task flow."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "order",
+          "worlds",
+          "studios",
+          "studio-flow",
+          "guidance"
+        ],
+        "responseKinds": []
+      }
+    },
+    "clock": {
+      "a": {
+        "state": "principle",
+        "summary": [
+          "Bildantworten auswählen ist in BQ vorhanden, etwa bei Uhren. Diese gemeinsame Zielzeit und Ansicht gehören zum Laborvergleich.",
+          "BQ supports choosing picture answers, including clocks. This shared target time and screen belong to the lab comparison."
+        ],
+        "refs": [
+          "mc",
+          "worlds"
+        ],
+        "responseKinds": [
+          "mc"
+        ]
+      },
+      "b": {
+        "state": "lab",
+        "summary": [
+          "Die gekoppelt verstellbaren Zeiger sind eine konkrete Laborentwicklung. BQ bietet im geprüften Aufgabenpfad statische Uhrbilder zum Ablesen oder Auswählen.",
+          "The linked adjustable hands are a lab implementation. The audited BQ task flow provides static clock pictures for reading or selecting."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "order",
+          "worlds",
+          "studios",
+          "studio-flow"
+        ],
+        "responseKinds": []
+      }
+    },
+    "calculation": {
+      "a": {
+        "state": "principle",
+        "summary": [
+          "Ein Zahlenergebnis eingeben ist in BQ vorhanden. Die konkrete gemeinsame Rechnung und diese Ansicht sind für den Laborvergleich gestaltet.",
+          "BQ supports entering a numeric result. This shared calculation and screen were designed for the lab comparison."
+        ],
+        "refs": [
+          "type",
+          "worlds"
+        ],
+        "responseKinds": [
+          "type"
+        ]
+      },
+      "b": {
+        "state": "lab",
+        "summary": [
+          "Eigene positive Sprünge bauen, zurücknehmen und zusammen prüfen ist hier im Labor umgesetzt. BQ zeigt im geprüften Aufgabenpfad vorgegebene Sprünge.",
+          "Building, undoing and checking your own positive jumps is implemented in the lab. The audited BQ task flow shows predefined jumps."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "order",
+          "worlds",
+          "studios",
+          "studio-flow"
+        ],
+        "responseKinds": []
+      }
+    },
+    "word-builder": {
+      "a": {
+        "state": "principle",
+        "summary": [
+          "Wortantworten auswählen ist in BQ vorhanden. Dieses begrenzte Wortset und die gemeinsame Vergleichsaufgabe sind Laborbeispiele.",
+          "BQ supports selecting word answers. This limited word set and shared comparison task are lab examples."
+        ],
+        "refs": [
+          "mc",
+          "worlds"
+        ],
+        "responseKinds": [
+          "mc"
+        ]
+      },
+      "b": {
+        "state": "lab",
+        "summary": [
+          "Vorsilbe und Nachsilbe selbst verbinden und die Bedeutungsänderung prüfen ist hier im Labor umgesetzt. Der geprüfte BQ-Wortaufbau verwendet Auswahlantworten.",
+          "Combining a prefix and suffix and checking the meaning change is implemented in the lab. Audited BQ word-building tasks use answer choices."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "order",
+          "worlds",
+          "studios",
+          "studio-flow"
+        ],
+        "responseKinds": []
+      }
+    },
+    "evidence": {
+      "a": {
+        "state": "principle",
+        "summary": [
+          "Eine gestützte Aussage auswählen entspricht einem vorhandenen BQ-Antwortprinzip. Der konkrete Vergleichstext und diese Ansicht sind Laborbeispiele.",
+          "Selecting a supported statement matches an existing BQ response principle. This comparison text and screen are lab examples."
+        ],
+        "refs": [
+          "mc",
+          "worlds"
+        ],
+        "responseKinds": [
+          "mc"
+        ]
+      },
+      "b": {
+        "state": "lab",
+        "summary": [
+          "Zwei tragende Textstellen direkt markieren ist diese Laborvariante. Der geprüfte BQ-Aufgabenpfad bietet Auswahl- und Reihenfolgeantworten, nicht diese Belegmarkierung.",
+          "Marking two supporting passages directly is this lab variant. The audited BQ task flow offers choices and ordered responses, not this evidence-marking interaction."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "order",
+          "worlds",
+          "studios",
+          "studio-flow"
+        ],
+        "responseKinds": []
+      }
+    },
+    "chart-scale": {
+      "a": {
+        "state": "lab",
+        "summary": [
+          "Diese Kombination aus Kategorieauswahl und Zahlensumme ist nur im Labor umgesetzt. BQ hat einzelne Auswahl- und Zahlenantworten; das belegt nicht diese gemeinsame Zweifeld-Aufgabe.",
+          "This combination of category selection and numeric total is implemented only in the lab. BQ has individual choice and numeric responses; that does not establish this combined two-field task."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "worlds",
+          "builder:graphs"
+        ],
+        "responseKinds": [
+          "mc",
+          "type"
+        ]
+      },
+      "b": {
+        "state": "lab",
+        "summary": [
+          "Skala selbst ändern und zwei Darstellungen festhalten ist hier im Labor umgesetzt. Die geprüften BQ-Diagrammaufgaben zeigen feste Darstellungen.",
+          "Changing a scale and keeping two displays is implemented in the lab. Audited BQ graph tasks show fixed representations."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "order",
+          "worlds",
+          "studios",
+          "studio-flow"
+        ],
+        "responseKinds": []
+      }
+    },
+    "fair-test": {
+      "a": {
+        "state": "principle",
+        "summary": [
+          "Eine vorgegebene Antwort auswählen ist in BQ vorhanden. Das qualitative Modell glatt/rau und diese Ansicht sind eigens erstellte Laborbeispiele.",
+          "BQ supports selecting a supplied answer. This smooth/rough qualitative model and screen are purpose-built lab examples."
+        ],
+        "refs": [
+          "mc",
+          "worlds"
+        ],
+        "responseKinds": [
+          "mc"
+        ]
+      },
+      "b": {
+        "state": "lab",
+        "summary": [
+          "Vorhersage, veränderte Oberfläche und synthetischen Modelllauf selbst zusammenführen ist hier im Labor umgesetzt. Ein echter Versuch bleibt eine reale Tätigkeit.",
+          "Connecting a prediction, changed surface and synthetic model run is implemented in the lab. An actual experiment remains a real-world activity."
+        ],
+        "refs": [
+          "mc",
+          "type",
+          "order",
+          "worlds",
+          "studios",
+          "studio-flow"
+        ],
+        "responseKinds": []
+      }
+    }
+  },
+  "legacy": [
+    {
+      "state": "principle",
+      "summary": [
+        "Bildantworten auswählen ist als Prinzip in BQ vorhanden. Dieses Bruchbild-Beispiel und seine Ansicht sind im Labor gestaltet.",
+        "BQ supports picture selection as a response principle. This fraction-picture example and screen were designed in the lab."
+      ],
+      "refs": [
+        "mc",
+        "worlds"
+      ],
+      "responseKinds": [
+        "mc"
+      ]
+    },
+    {
+      "state": "principle",
+      "summary": [
+        "Zahlen eingeben ist als Antwortprinzip in BQ vorhanden. Diese konkrete 24 + 18-Maske ist ein Laborbeispiel.",
+        "BQ supports numeric input as a response principle. This exact 24 + 18 screen is a lab example."
+      ],
+      "refs": [
+        "type",
+        "worlds"
+      ],
+      "responseKinds": [
+        "type"
+      ]
+    },
+    {
+      "state": "lab",
+      "summary": [
+        "Einen Bruchpunkt selbst auf dem Zahlenstrahl setzen ist hier im Labor umgesetzt. Der geprüfte BQ-Aufgabenpfad zeigt vorgegebene Zahlenstrahlen.",
+        "Placing a fraction point on the number line is implemented here in the lab. Audited BQ tasks show predefined number lines."
+      ],
+      "refs": [
+        "mc",
+        "type",
+        "order",
+        "worlds",
+        "studios",
+        "studio-flow"
+      ],
+      "responseKinds": []
+    },
+    {
+      "state": "lab",
+      "summary": [
+        "Mehrere Zahlen selbst in Gerade/Ungerade-Felder zuordnen ist hier im Labor umgesetzt. BQ fragt den Lerngegenstand mit einzelnen Auswahlantworten ab.",
+        "Sorting several numbers into even/odd fields is implemented in the lab. BQ addresses this topic through individual choice responses."
+      ],
+      "refs": [
+        "mc",
+        "type",
+        "order",
+        "worlds",
+        "studios",
+        "studio-flow"
+      ],
+      "responseKinds": []
+    },
+    {
+      "state": "lab",
+      "summary": [
+        "Bruchfelder selbst färben ist hier im Labor umgesetzt. Der geprüfte BQ-Aufgabenpfad zeigt statische Bruchbilder mit Auswahlantworten.",
+        "Shading fraction cells is implemented in the lab. Audited BQ tasks show static fraction pictures with answer choices."
+      ],
+      "refs": [
+        "mc",
+        "type",
+        "order",
+        "worlds",
+        "studios",
+        "studio-flow"
+      ],
+      "responseKinds": []
+    },
+    {
+      "state": "lab",
+      "summary": [
+        "Balken selbst aufbauen ist hier im Labor umgesetzt. Der geprüfte BQ-Aufgabenpfad lässt Diagramme ablesen oder beurteilen.",
+        "Building bars is implemented in the lab. Audited BQ tasks ask the learner to read or assess charts."
+      ],
+      "refs": [
+        "mc",
+        "type",
+        "order",
+        "worlds",
+        "studios",
+        "studio-flow"
+      ],
+      "responseKinds": []
+    },
+    {
+      "state": "lab",
+      "summary": [
+        "Die freie Zeichenfläche ist eine Laborentwicklung. Die geprüften BQ-Studios bieten Checklisten, Aufnahme oder Stoppuhr; keine solche Zeichenfläche.",
+        "The free drawing canvas is a lab implementation. Audited BQ studios provide checklists, recording or a stopwatch, not this drawing canvas."
+      ],
+      "refs": [
+        "mc",
+        "type",
+        "order",
+        "worlds",
+        "studios",
+        "studio-flow"
+      ],
+      "responseKinds": []
+    },
+    {
+      "state": "lab",
+      "summary": [
+        "Diese Eingabemaske für reale Länge, Messweg und Bestätigung ist eine Laborentwicklung. BQ hat Messaufgaben und Arbeitschecklisten, aber nicht diese geprüfte Kombination.",
+        "This form for actual length, measurement method and confirmation is a lab implementation. BQ has measuring tasks and work checklists, but not this audited combination."
+      ],
+      "refs": [
+        "mc",
+        "type",
+        "order",
+        "worlds",
+        "studios",
+        "studio-flow"
+      ],
+      "responseKinds": []
+    },
+    {
+      "state": "principle",
+      "summary": [
+        "Eine Rundungsantwort auswählen ist in BQ vorhanden. Das konkrete 647-Beispiel bleibt ein kuratiertes Laborbeispiel.",
+        "BQ supports selecting a rounding answer. This exact 647 example remains a curated lab example."
+      ],
+      "refs": [
+        "mc",
+        "worlds"
+      ],
+      "responseKinds": [
+        "mc"
+      ]
+    },
+    {
+      "state": "principle",
+      "summary": [
+        "Schritte in eine Reihenfolge bringen ist als Antwortprinzip in BQ vorhanden. Die konkrete Faltaufgabe und Ansicht gehören zum Labor.",
+        "BQ supports ordering steps as a response principle. This particular folding task and screen belong to the lab."
+      ],
+      "refs": [
+        "order",
+        "worlds"
+      ],
+      "responseKinds": [
+        "order"
+      ]
+    }
+  ],
+  "help": {
+    "state": "lab",
+    "summary": [
+      "Der Name „Show me how“, Hinweise und Beispiele sind bereits in BQ vorhanden. Diese familienbezogene Schrittanzeige mit Vor/Zurück/Wiederholen und eigener Hilfsbeurteilung ist im Lernlabor umgesetzt.",
+      "BQ already has the “Show me how” name, hints and examples. This family-specific step display with Back/Next/Replay and its own help review is implemented in the lab."
+    ],
+    "refs": [
+      "guidance",
+      "help-flow",
+      "hint-handler",
+      "lab-help"
+    ],
+    "responseKinds": []
+  },
+  "proposal": {
+    "state": "proposal",
+    "summary": [
+      "Dieser Literatur- oder Optimierungshinweis ist ein Vorschlag. Das Anzeigen einer Arbeitskarte baut noch keinen zusätzlichen Bedienweg ein; den tatsächlichen Stand zeigt der Vermerk am jeweiligen Werkzeug.",
+      "This literature or improvement note is a proposal. Displaying an activity card does not implement an additional interaction; the note beside each actual tool shows its implementation status."
+    ],
+    "refs": [
+      "lab-cards"
+    ],
+    "responseKinds": []
+  },
+  "changedFamilies": {
+    "school:bank:SCH_MC": {
+      "variants": [
+        5
+      ],
+      "refs": [
+        "changed-bank"
+      ],
+      "summary": [
+        "Diese Fragenbankgruppe wurde seit dem eingefrorenen Stand teilweise überarbeitet. Hier bleibt das historische Laborbeispiel erhalten.",
+        "This question-bank group has been partly revised since the frozen snapshot. The historical lab example remains here."
+      ],
+      "specific": [
+        "Die zugrunde liegende Lernfähigkeiten-Frage wurde in BQ geändert; dieses neutralisierte Beispiel ist historisch.",
+        "The underlying learning-skills question was changed in BQ; this neutralized example is historical."
+      ]
+    }
+  }
+}
