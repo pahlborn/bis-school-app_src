@@ -1,0 +1,540 @@
+{
+  "task": "SENTINEL-BQ-SG-V2-TEIL1-FINAL-20261210-01",
+  "head": "231b33567114acf745ceea2b926f17f6332fb42a",
+  "tree": "edce6f0f1da1720fea3e7f6bf0b0f6be99718cb8",
+  "indexSHA256": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017",
+  "harnessSHA256": "54e8b41bc8b3239f229893a0b3b2b9e5fcf6bed86b82f3d9d652b3bacf2bdb61",
+  "synthetic": true,
+  "started": "2026-12-10T22:38:30.708Z",
+  "checks": [
+    {
+      "id": "FAQ-390-light-de",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Aufgabensteuerung › „Evaluation übernehmen“"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Welche Quest übt welchen Standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-390-light-en",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Evaluations & Practice Settings › Import an evaluation: paste text from Toddle, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Practice Settings › Import an evaluation"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Which quest practices which standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-390-dark-de",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Aufgabensteuerung › „Evaluation übernehmen“"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Welche Quest übt welchen Standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-390-dark-en",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Evaluations & Practice Settings › Import an evaluation: paste text from Toddle, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Practice Settings › Import an evaluation"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Which quest practices which standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-530-light-de",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Aufgabensteuerung › „Evaluation übernehmen“"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Welche Quest übt welchen Standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-530-light-en",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Evaluations & Practice Settings › Import an evaluation: paste text from Toddle, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Practice Settings › Import an evaluation"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Which quest practices which standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-530-dark-de",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Aufgabensteuerung › „Evaluation übernehmen“"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Welche Quest übt welchen Standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-530-dark-en",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Evaluations & Practice Settings › Import an evaluation: paste text from Toddle, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Practice Settings › Import an evaluation"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Which quest practices which standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-820-light-de",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Aufgabensteuerung › „Evaluation übernehmen“"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Welche Quest übt welchen Standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-820-light-en",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Evaluations & Practice Settings › Import an evaluation: paste text from Toddle, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Practice Settings › Import an evaluation"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Which quest practices which standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-820-dark-de",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Aufgabensteuerung › „Evaluation übernehmen“"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Welche Quest übt welchen Standard?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FAQ-820-dark-en",
+      "status": "passed",
+      "evidence": {
+        "paragraph": "Evaluations & Practice Settings › Import an evaluation: paste text from Toddle, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details.",
+        "guideDE": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.",
+        "allowedCapabilityDifference": "native-only Toddle clause absent on actual web fixture; retained catalog and existing EN are separate",
+        "targets": [
+          {
+            "action": "school",
+            "path": "#eltern/evaluations",
+            "text": "Evaluations & Practice Settings › Import an evaluation"
+          },
+          {
+            "action": "catalog",
+            "path": "#eltern/hilfe/zuordnung",
+            "text": "Which quest practices which standard?"
+          }
+        ]
+      }
+    }
+  ],
+  "captures": [
+    {
+      "file": "faq-231-screens/Guide-Help-390-light.png",
+      "sha256": "c103b23aa5140b35ccf72db23acb509ecb61c50aeee8d551dd327f515a30131c",
+      "frame": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "x": 8,
+        "right": 382,
+        "width": 374,
+        "scrollWidth": 374,
+        "clientWidth": 374
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-390-light-de.png",
+      "sha256": "eba3dadd0a3581aa22b630c23f9f246665f76685691ac3d14f08a7d8a6dcec2e",
+      "frame": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 354,
+        "clientWidth": 354
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-390-light-en.png",
+      "sha256": "a2cef14dbf9b9dd94e9791d0ca48ca58e26974292f978e4de766d6a354312468",
+      "frame": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 354,
+        "clientWidth": 354
+      }
+    },
+    {
+      "file": "faq-231-screens/Guide-Help-390-dark.png",
+      "sha256": "d5fcc962b9c72e94d45b66281a6ea0164ae1721d00df0093818b999a651e7236",
+      "frame": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "x": 8,
+        "right": 382,
+        "width": 374,
+        "scrollWidth": 374,
+        "clientWidth": 374
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-390-dark-de.png",
+      "sha256": "fc46994857637cddf60efb886a479cb3d850891e6861f57fa29d2e21dcb355d4",
+      "frame": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 354,
+        "clientWidth": 354
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-390-dark-en.png",
+      "sha256": "cec7b95efbbb80ad892f2e7b3cc8a7311ed8bd8aed036544e679ec53ee4dc8f4",
+      "frame": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 354,
+        "clientWidth": 354
+      }
+    },
+    {
+      "file": "faq-231-screens/Guide-Help-530-light.png",
+      "sha256": "3cba5d32b418bcc444b64abb859fdf5e26332c512e74b9168a241ec9b54a2918",
+      "frame": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "x": 8,
+        "right": 522,
+        "width": 514,
+        "scrollWidth": 514,
+        "clientWidth": 514
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-530-light-de.png",
+      "sha256": "567a1e2dc4d622c35789b30f2757d205a931542526fd7321e8d2d6c18cc16333",
+      "frame": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 494,
+        "clientWidth": 494
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-530-light-en.png",
+      "sha256": "8e86e9971deacc1421960d6332915ac89340373725cf2559d3717b5143b33858",
+      "frame": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 494,
+        "clientWidth": 494
+      }
+    },
+    {
+      "file": "faq-231-screens/Guide-Help-530-dark.png",
+      "sha256": "b74060f2816f5d26e655a458ad9793cb26458acdbdf902ce9d9ac766a1f9b99c",
+      "frame": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "x": 8,
+        "right": 522,
+        "width": 514,
+        "scrollWidth": 514,
+        "clientWidth": 514
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-530-dark-de.png",
+      "sha256": "65bbcc9c5881903baa9241600536a0f3335c8ec669aed49ef10ef1e2a7033ce1",
+      "frame": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 494,
+        "clientWidth": 494
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-530-dark-en.png",
+      "sha256": "6c43c8bcb3ff5c65415fa349079942cc21968472898f6898afd0bebbb2cef157",
+      "frame": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 494,
+        "clientWidth": 494
+      }
+    },
+    {
+      "file": "faq-231-screens/Guide-Help-820-light.png",
+      "sha256": "f5bb04d2ebc8404aff1f97eccafec738cf88289989b6b6931f09152ea8e738eb",
+      "frame": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "x": 16,
+        "right": 804,
+        "width": 788,
+        "scrollWidth": 788,
+        "clientWidth": 788
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-820-light-de.png",
+      "sha256": "e98e17d3d39055cc3faabbaa303e062c9f49a2e7d209fe2b1776c2b4a4f0c483",
+      "frame": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 524,
+        "clientWidth": 524
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-820-light-en.png",
+      "sha256": "e90a35c370611cf13553a1db698893eaf350f990bb3bbfe8cc8df06353dc5052",
+      "frame": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 524,
+        "clientWidth": 524
+      }
+    },
+    {
+      "file": "faq-231-screens/Guide-Help-820-dark.png",
+      "sha256": "37d0905f11732dd0719d4000e6bddfc67831d3b0365a99ab056084e6e7deaa83",
+      "frame": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "x": 16,
+        "right": 804,
+        "width": 788,
+        "scrollWidth": 788,
+        "clientWidth": 788
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-820-dark-de.png",
+      "sha256": "4ccedbb6873dc53bee644f8ce9c7a9d4886555fe907b83cb97bb7a576ef69739",
+      "frame": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 524,
+        "clientWidth": 524
+      }
+    },
+    {
+      "file": "faq-231-screens/App-Help-820-dark-en.png",
+      "sha256": "f6cb654136f5af99e7ea52a5e7bd31cbb8c465407d112cc6e8a388f2eb7e3863",
+      "frame": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 524,
+        "clientWidth": 524
+      }
+    }
+  ],
+  "referenceRule": "Unchanged canonical native Gallery, Peter parentHead=child, same screen width; original content/query widths may differ.",
+  "helpErrors": [],
+  "finished": "2026-12-10T22:38:45.998Z",
+  "headAfter": "231b33567114acf745ceea2b926f17f6332fb42a",
+  "statusAfter": ""
+}

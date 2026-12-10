@@ -9,7 +9,7 @@ Index-SHA256: `1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017`
 - [Vollständige Vorher-/Nachher-Liste](vorher-nachher.md)
 - [Neue/geänderte DE-/EN-Ausgaben](texte-de-en.md)
 - [Erhaltene App-Zusätze und Grenzen](beibehalten.md)
-- [390 App-/Guide-Bildpaare](bilder.md), [Quellen-/Hashmanifest](evidence/manifest.json)
+- [396 App-/Guide-Bildpaare](bilder.md), [Quellen-/Hashmanifest](evidence/manifest.json)
 - [Testläufe, genaue Kommandos und Bindungen](evidence/author-checks.json)
 - [Buildbeleg mit fünf Artefakt-Hashes](evidence/build.json)
 
@@ -42,11 +42,12 @@ Argus meldete für den unveränderlichen Produkt-/Teststand231b335 **PASS_WITH_N
 
 ## Bildnachweise und Quellenübernahme
 
-Die390 Paare decken33 benannte Zustände über12 Konfigurationen ab:390/530/820px × Honig hell/dunkel × App DE/EN; Guide immer originales DE. Sie referenzieren570 unterschiedliche Komponentenoriginale. Insgesamt672 Komponentenoriginale einschließlich ausdrücklich überholter früherer Bilder bleiben mit Herkunft erhalten. Zusätzliche damalige Viewport-Kontexte sind vorhanden, sofern im Originalreceipt benannt. Alle final verwendeten Bilder wurden erneut gegen ihre SHA256 geprüft und enthalten keinen horizontalen Beschnitt.
+Die396 Paare decken33 benannte Zustände vollständig in jeweils12 Konfigurationen ab:390/530/820px × Honig hell/dunkel × App DE/EN; Guide immer originales DE. Sie referenzieren576 unterschiedliche Komponentenoriginale. Insgesamt690 Komponentenoriginale einschließlich ausdrücklich überholter früherer Bilder bleiben mit Herkunft erhalten. Zusätzliche damalige Viewport-Kontexte sind vorhanden, sofern im Originalreceipt benannt. Alle final verwendeten Bilder wurden erneut gegen ihre SHA256 geprüft und enthalten keinen horizontalen Beschnitt.
 
 - Quelle058: ursprüngliche492 Komponentenoriginale. Nicht betroffene Zustände werden durch die genau begrenzte Quellendifferenz übernommen; ihre damaligen Zeitstempel und Quellen bleiben stehen. Die alte Vorschau, die drei offenen vollen Lernverläufe und DE-Hilfe-all-open werden als Finalpaare ersetzt.
 - Quelleaba: DE-Evaluation-FAQ und DE-Hilfe-all-open wurden nach der genau einen deutschen Satzkorrektur erneut aufgenommen; spätere Vorschau-Hooks und Lernverlauf-Selektoren sind dort nicht aktiv.
 - Quelle787:36 neue Verlaufspaare nach Ausschluss der alten Listenpadding-Regel. Die Klasse wird nur vom Elternzweig `gapJourneyHTML(...,quest)` erzeugt; der einzige übergebende Aufrufer ist `parentQuestJourney`. Im tatsächlichen Kinder-DOM ergab die Probe vorher und nachher0 Vorkommen. Spätere Vorschau-Hooks berühren diese Szenen nicht.
+- Independent Sentinel231: Die tatsächlich frische FAQ-Prüfung liefert12/12 Konfigurationen auf exakt committed231, einschließlich der sechs zusätzlichen EN-FAQ-Paare. Ihre18 Originale und unveränderte Receipt sind gesondert mit der tatsächlichen Sentinel-Identität aufgenommen; dies ist kein Autor-Neulauf. Die älteren ABA-FAQ-Bilder bleiben historisch erhalten; ABA-Hilfe-all-open wird weiter durch Quellengleichheit übernommen.
 - Quelle231:72 neue Paare für echte MC-/Numerik-Anfangs-, Hilfe- und Fehler-/Lösung-/Next-Zustände, dazu12 neue Order-Paare. Die MC-/Numerik-Originale entstanden beobachtet auf HEADfe70fc8 plus uncommitted Index1076a509; genau dieser ganze Index wurde anschließend in231b335 committed. **1076a509 ist ein Datei-Hash, kein Commit.** Die unveränderten ursprünglichen Receipts dokumentieren diese Herkunft. Order entstand auf committed231.
 
 Die inerte Guide-Demo hat keine lebendige Hilfe-/Fehler-/Next- oder Order-Entsprechung. Diese tatsächlichen App-Zusätze bleiben nach Regel3/5 erhalten und sind als solche beschriftet. Es wurden keine passenden Guide-Szenen erfunden. Die vorherige vollständig deaktivierte Zwischenfassung ist verworfen und wird nicht als Finalnachweis gezählt. Ebenfalls bleiben die früheren ungültigen Vergleichscanvas-Versuche außerhalb dieser finalen Matrix erhalten; kein bearbeitetes Bild ersetzt ein Original.

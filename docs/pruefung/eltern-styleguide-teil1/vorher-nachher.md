@@ -28,4 +28,4 @@ Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; Produkt `231b33567114ac
 |17 / Quellen/Schule | Bestehende Rückfrage vor externem Verlassen | Beibehalten und an den neuen tatsächlichen Links geprüft: Abbrechen, Escape, Weiter sowie Lesestand/Fokus. Keine externen Nachrichten versendet. |
 |19 / Hinweise | Bestehende bedingte Hinweise und Meldungswege | Gemeinsame kanonische Semantik verwendet; tatsächliche leere, Fehler-, Lade-, Testdaten-, Kind-/Zugangs- und Abgleichzustände bleiben, keine neue Berechtigung. |
 
-Die Bilder stehen als [390 vollständige App/Guide-Paare](bilder.md) mit Herkunft und genauer Quellenübernahme im [Manifest](evidence/manifest.json). Die frühere inerte Zwischenfassung wurde verworfen; ihre Historie und Originalaufnahmen bleiben im privaten Arbeitsnachweis erhalten und werden nicht als Finalnachweis geführt.
+Die Bilder stehen als [396 vollständige App/Guide-Paare](bilder.md) mit Herkunft und genauer Quellenübernahme im [Manifest](evidence/manifest.json). Die frühere inerte Zwischenfassung wurde verworfen; ihre Historie und Originalaufnahmen bleiben im privaten Arbeitsnachweis erhalten und werden nicht als Finalnachweis geführt.
