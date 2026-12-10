@@ -159,7 +159,7 @@ Die folgenden Angaben dokumentieren den früheren Auftrag und damaligen Stand; d
   4. Zweiter Weg zum selben Hinweis: Ein Kind ohne angelegte Bereiche (`anmKindDatenGeladen`, „an absent/new area is pending“), etwa ein neues Kind, das noch nie geübt hat, bleibt auch nach erfolgreichem Abgleich dauerhaft „wird noch geladen“.
 - **Kleinste Korrektur (Vorschlag):** Zeitgrenze für den Abgleich beim Öffnen des Elternbereichs; danach BQ-3001 mit Erklärung statt „wird noch geladen“. „Erneut versuchen“ bricht einen hängenden Lauf ab und startet neu. Ein Kind ohne Daten gilt als geladen („noch keine Übungen“).
 - **Ursache auf Peters Gerät:** nicht bestimmt; Analyse durch Atlas.
-- **Stand:** offen.
+- **Stand:** am 10.12.2026 mit PR #396 als 0.166.0-beta auf dem Testsystem veröffentlicht; [abschließender Prüf- und Veröffentlichungsnachweis](pruefung/lieferung6-01660/veroeffentlichung-20261210.md). Die nachfolgenden Befunde und Kandidatennotizen bleiben ihrem damaligen Stand zugeordnet.
 
 ### Nachtrag 2 · Korrektur im Kandidaten 0.166.0-beta · 10.12.2026
 
