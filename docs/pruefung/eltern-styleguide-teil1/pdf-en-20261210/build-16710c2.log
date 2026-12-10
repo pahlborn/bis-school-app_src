@@ -1,0 +1,30 @@
+Big Quest - Testinstanz bauen (ohne Schuldaten, ohne konten.json, ohne Familienpasswort)
+
+Suchlauf bestanden:
+  ok  Schuldaten leer (SCHOOL_DATA=null)
+  ok  kein Text aus schuldaten.json (35 gesucht)
+  ok  Konten leer (APP_ACCOUNTS ohne konten.json)
+  ok  keine Kennung und kein Startcode-Hash aus konten.json (12 gesucht)
+  ok  ohne Familienpasswort (kein Tresor, App im Klartext)
+  ok  Salz des Familienpassworts fehlt
+  ok  kein bq2_, bq_, Token der Werkstatt-Apps, bqUpdateTo
+  ok  feste Speicherstellen nur mit bqt (14 gefunden)
+  ok  Token-Eintrag bqt_gh
+  ok  Geraetedaten und Token geraeteweit (GLOBAL_KEYS)
+  ok  mit dem Test-Repo verbunden (pahlborn/bis-school-app-testdaten)
+  ok  Schulbewertungen nur auf der Testinstanz
+  ok  Aktualisierung ohne Schluessel (Version aus der Seite im Klartext)
+  ok  keine verbotenen Woerter (17 gesucht, ganze App)
+  ok  Schriften eingebettet, nichts von Google Fonts (Fredoka, Nunito)
+  ok  Testbau (Module github, konto, geraeteabgleich)
+  ok  Version eingesetzt
+  ok  Name "Test" auf dem Home-Bildschirm
+
+Ordner: /workspace/work/bq-parent-styleguide-teil1-20261210/codex/build-16710c2
+  index.html
+  manifest.webmanifest
+  icon-180.png
+  icon-192.png
+  icon-512.png
+
+App 7160096 Bytes (Klartext). Version V 0.166.1 (Betaversion) - 16710c2 - 10.12.2026 23:58

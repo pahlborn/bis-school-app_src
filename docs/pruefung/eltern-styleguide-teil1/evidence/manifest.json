@@ -1,12 +1,12 @@
 {
-  "task": "CODEX-BQ-PARENT-SG-V2-TEIL1-20261210-02",
-  "productCommit": "231b33567114acf745ceea2b926f17f6332fb42a",
-  "productTree": "edce6f0f1da1720fea3e7f6bf0b0f6be99718cb8",
-  "finalIndexSHA256": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017",
+  "task": "CODEX-BQ-TEIL1-PDF-EN-20261210-03",
+  "productCommit": "16710c2de1d54e4b6eedcfb59753d0cbc296be7d",
+  "productTree": "9a09fb4ba6d361a42d76a46bf0145d89c1d7eb68",
+  "finalIndexSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
   "version": "0.166.1-beta",
   "synthetic": true,
   "physicalDevice": false,
-  "created_at": "2026-12-10T22:36:04.958837+00:00",
+  "created_at": "2026-12-10T23:01:58.517383+00:00",
   "receipts": [
     {
       "group": "058",
@@ -57,6 +57,16 @@
       "freshFinalIndex": true,
       "capturedBy": "Sentinel independent QA",
       "harnessSHA256": "54e8b41bc8b3239f229893a0b3b2b9e5fcf6bed86b82f3d9d652b3bacf2bdb61"
+    },
+    {
+      "group": "pdf-en167",
+      "file": "pdf-en-20261210/receipt.json",
+      "sha256": "20ee80e05063ab1be44a9e86d9dd9e66019fbb308b197e87d61e92a291524c4d",
+      "observedIndexSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "observedCommit": "8034d78348e9925826461c21af53e0945b4839f7",
+      "freshFinalIndex": true,
+      "harnessSHA256": "8727726a7a9e3093e09186ea6c0a372ca6f23e985e1f49ea5f4fa97a44d17aac",
+      "observedDirtyIndexLaterCommit": "16710c2de1d54e4b6eedcfb59753d0cbc296be7d"
     }
   ],
   "pairs": [
@@ -4415,6 +4425,138 @@
       "sourceGroup": "sentinel231",
       "sourceBinding": "Fresh independent Sentinel QA on exact committed231/index1076, task SENTINEL-BQ-SG-V2-TEIL1-FINAL-20261210-01. Original receipt/harness identity retained; reused as independent captures, never an author execution claim. DE and EN App versus original DE Guide.",
       "note": "Independent Sentinel original captures on exact231; actual Evaluation FAQ prose/control targets and capability-specific Toddle clause. Original Guide remains DE."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-de-light.png",
+      "guide": "pdf-en-20261210/bilder/390-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-en-light.png",
+      "guide": "pdf-en-20261210/bilder/390-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-de-dark.png",
+      "guide": "pdf-en-20261210/bilder/390-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-en-dark.png",
+      "guide": "pdf-en-20261210/bilder/390-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-de-light.png",
+      "guide": "pdf-en-20261210/bilder/530-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-en-light.png",
+      "guide": "pdf-en-20261210/bilder/530-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-de-dark.png",
+      "guide": "pdf-en-20261210/bilder/530-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-en-dark.png",
+      "guide": "pdf-en-20261210/bilder/530-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-de-light.png",
+      "guide": "pdf-en-20261210/bilder/820-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-en-light.png",
+      "guide": "pdf-en-20261210/bilder/820-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-de-dark.png",
+      "guide": "pdf-en-20261210/bilder/820-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-en-dark.png",
+      "guide": "pdf-en-20261210/bilder/820-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented.",
+      "sourceGroup": "pdf-en167",
+      "sourceBinding": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
     }
   ],
   "captures": [
@@ -36121,6 +36263,348 @@
       "capturedBy": "Sentinel independent QA",
       "horizontalValid": true,
       "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-de-light.png",
+      "sha256": "9247f208615306b8c06e6832bb41d83495a6fce9fc43577041869443989a6e77",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:38.588Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/390-worksheet-PDF-error-guide-DE-light.png",
+      "sha256": "9450975dde7a2d20a5c64249a1d6b17b1d36fa389f214154a4b37f49b34a2e56",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:38.706Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-en-light.png",
+      "sha256": "9d7c90412e5073a19fd9cc20ef497a1853db39743c6b57e9717e541ce78ceca8",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:39.293Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-de-dark.png",
+      "sha256": "68e5d9b8c95c7dd9d36d8517d505c5437036bdcf0bb5d3960a2fc4633cdb855e",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:39.877Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/390-worksheet-PDF-error-guide-DE-dark.png",
+      "sha256": "5c0ef04736837cf028fa917299012f512141914288edc75ceb2f2ffe36c19042",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:39.997Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/390-worksheet-PDF-error-app-en-dark.png",
+      "sha256": "53bf724480d3db49234af4a67e31da1befaf96a5f605b2aab3b561ce81e4083f",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:40.560Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-de-light.png",
+      "sha256": "9cce54a21c23c896dcaa51d6cf670f802acc246e9a73af6af9678fa2939c3e9c",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:49.309Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/530-worksheet-PDF-error-guide-DE-light.png",
+      "sha256": "be0c41ea62deab2562930d46df3ba3380a9c2b6ad219732b3af147ffde9e2731",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:49.413Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-en-light.png",
+      "sha256": "92601cd808d1ce68bc3cf8dc63e03ed74f4e0644c3af28c5e4b189125bdbd74b",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:49.975Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-de-dark.png",
+      "sha256": "e240eb62e4f244fe8808ee97da9d90307e0f9e278df273d16d34bfc5ef51df04",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:50.526Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/530-worksheet-PDF-error-guide-DE-dark.png",
+      "sha256": "200966f094c635713a40f8a3b285e44ec9c05bc19bc4d4139d4a8c96c8a26ec2",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:50.644Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/530-worksheet-PDF-error-app-en-dark.png",
+      "sha256": "3b20aaf66dd0bc0c098469fa8d7de6ad5a2ed75d920c93d4920b59d4996d3152",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:51.194Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-de-light.png",
+      "sha256": "2102e576079da20a6cad5f66726f63ff0a2cde3f8e603530f9efe8f05a7bb145",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:59.426Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/820-worksheet-PDF-error-guide-DE-light.png",
+      "sha256": "a13ab157846252e7ba3a9ab42f7237d219cdd39ee7f55a191c5122bd277d31ca",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:59.529Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-en-light.png",
+      "sha256": "4a969dd61c79f14398d4766d7e9f70897a32fcca1400c205db7f074a4b4dd375",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:58:00.094Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-de-dark.png",
+      "sha256": "fe2d6d7ca090f569d79cf486b656a9ce45f41ebd9f5ac64fe7d91d609f22cf22",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:58:00.642Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/820-worksheet-PDF-error-guide-DE-dark.png",
+      "sha256": "697d3c9569fae8d1ef35bf8d2ff766dc71507624450e8a9114f1429f48808f3c",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:58:00.771Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
+    },
+    {
+      "file": "pdf-en-20261210/bilder/820-worksheet-PDF-error-app-en-dark.png",
+      "sha256": "2f5f43e944f36333cd704ca6de32907433a82c6f6689dbbb1cfd09a0ff8f5152",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:58:01.311Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true,
+      "group": "pdf-en167",
+      "captureSourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+      "usedInFinalPairs": true
     }
   ],
   "sourceEquivalence": {
@@ -36129,12 +36613,13 @@
     "787": "Historical source787/indexe4cbeb5e: three full journey states recaptured with exact padding0 recipe. Later changes enter only parentPreview and its data hooks, absent from these states.",
     "231": "Observed capture HEADfe70fc8 plus dirty index1076a509; this is NOT a commit named1076. The complete captured index equals committed231 index byte for byte. Receipt original fields are preserved.",
     "231-order": "Captured committed231 index1076; subsequent changes are test/documentation only. No Guide order/feedback state was invented.",
-    "sentinel231": "Fresh independent Sentinel QA on exact committed231/index1076, task SENTINEL-BQ-SG-V2-TEIL1-FINAL-20261210-01. Original receipt/harness identity retained; reused as independent captures, never an author execution claim. DE and EN App versus original DE Guide."
+    "sentinel231": "Fresh independent Sentinel QA on exact committed231/index1076, task SENTINEL-BQ-SG-V2-TEIL1-FINAL-20261210-01. Original receipt/harness identity retained; reused as independent captures, never an author execution claim. DE and EN App versus original DE Guide.",
+    "pdf-en167": "Observed author PDF capture HEAD8034 with dirty whole-indexac76; exactly that index was committed167. Twelve actual synthetic PDF failure states across3widths/2themes/2languages. Guide2.6 has no failure example; its unmodified ready-sheet state is the canonical frame counterpart. Original receipt/harness identity preserved."
   },
-  "pairCount": 396,
-  "originalComponentCount": 690,
-  "finalPairedComponentCount": 576,
-  "stateCount": 33,
+  "pairCount": 408,
+  "originalComponentCount": 708,
+  "finalPairedComponentCount": 594,
+  "stateCount": 34,
   "configurations": 12,
   "guideFilesSHA256": {
     "styleguide/index.html": "b4c432f1d9a7565a0411ee3003735f429426fc9d68ec1583aa9eab3b88654454",
@@ -36142,5 +36627,9 @@
     "styleguide/styleguide.js": "2d725ca5a0a9562b5c047a183df3992e731835782116e25c1b160f7073432002",
     "styleguide/lieferung2-23.js": "486f57550a4b97dec243e22c138f2f66ab452bfe9f26b1ae0a4b293f3500cd2e",
     "styleguide/lieferung6-meldungen.js": "21757e6be3124f41c988ee4b60930846ed52051481a04821cb36a4109bdc81ac"
-  }
+  },
+  "priorReportCommit": "8034d78348e9925826461c21af53e0945b4839f7",
+  "priorProductCommit": "231b33567114acf745ceea2b926f17f6332fb42a",
+  "priorManifestSHA256": "e6c6388d96603c2529d1b31b45a527f879bf5c3dd7831115c210eb4dfb26078e",
+  "pdfFollowupEquivalence": "Whole index1076 from prior8034 becomes ac76 through exactly two source-line changes: the parent-only English PDF exception sentence and canonical sheetMsg error recognition for that sentence. Existing396 paired states never display that PDF-error sentence, including ordinary blank-status worksheet/dialog/help/print states, so their text/paint/behavior remains equivalent. Guide/source modules/generators are unchanged. Prior8034 report, manifest and logs retain their original binding; none of its CI claims is carried as a current run."
 }

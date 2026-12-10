@@ -1,6 +1,6 @@
 # Teil 1 · Vorher / Nachher
 
-Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; Produkt `231b33567114acf745ceea2b926f17f6332fb42a`. Die Änderungen betreffen Darstellung, Wortlaut und Fundort. Daten, Aufgabenbau, Abgleich und Zulassung bleiben geschützt.
+Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; voriger Produktstand `231b33567114acf745ceea2b926f17f6332fb42a`, aktueller begrenzter PDF-Nachtrag `16710c2de1d54e4b6eedcfb59753d0cbc296be7d`. Die Änderungen betreffen Darstellung, Wortlaut und Fundort. Daten, Aufgabenbau, Abgleich und Zulassung bleiben geschützt.
 
 | Seite / Stelle | Vorher | Nachher / Grundlage |
 |---|---|---|
@@ -21,6 +21,7 @@ Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; Produkt `231b33567114ac
 |2.5 / lebendige Vorschau | Eltern konnten antworten, Hilfe/Beispiel/Lösung nutzen und die Runde ohne gespeicherte Antworten abschließen | Genau diese bestehende Fähigkeit bleibt nach Regel3/5 erhalten. Die Guide-Quelle beschreibt ein „inert fixed example“; ihre deaktivierten Demo-Knöpfe sind keine Entscheidung zum Entfernen der lebendigen App-Funktion. Normale Handler werden mit kanonischen Eltern-Hooks weiterbenutzt; Info-/Fehler-/Erfolgshinweise und Next verwenden vorhandene Komponenten. |
 |2.5 / Rückkehr | Gemeinsame Kinderknoten | Originale Kinderknoten und Listener werden für die Vorschau unverändert gehalten und anschließend samt Ausgabe und World-Stil zurückgesetzt. Explizit Zurück, Browser-Zurück, Abschluss und anderer Elternweg geprüft. |
 |2.6 / Übungsblatt | Eltern nutzten alte volle Zeilenknöpfe und Hilfe-Popup | Kanonische intrinsische Aktionen und vorhandene Inline-Hilfe nur bei Eltern. Nativer Kinderdialog, erzeugte Fragen, Antworten und Druckdaten bleiben. |
+|2.6 / PDF-Fehler im englischen Elternbereich | Bestehende Fehlerausgabe blieb deutsch | Nur im englischen Elternbereich „The PDF could not be created.“; DE und Kinder-Meldung bytegleich, vorhandene kanonische Fehlerklasse erkennt beide Sätze. Echter Fehler/Reopen und echte unveränderte Kinder-PDF-Bytes geprüft. |
 |3 / erste Schritte | Einzelne QR-Formulierung und Import-Linkwortlaut abweichend | Guide-DE einschließlich „öffnen“; manueller Login bleibt. Tatsächlicher Importweg Seite9 bleibt, vorhandenes EN „Bring in an evaluation“ bleibt. |
 |3 / FAQ | Unvollständige Learning-goal-Erklärung, manuelle/gesperrte Ausnahmen fehlten; DE Evaluation-Satz abweichend | Vollständige Guide-Antworten und vorhandene Funktionslinks/Katalog; native Toddle-Klausel bleibt an echte Fähigkeit gebunden. Letzter DE-Satz „Unter …“/Zitatzeichen korrigiert, EN unverändert. |
 |3 / Meldungscodes | BQ-Nummern konnten bei mittlerer Inhaltsbreite umbrechen | Semantisch ungeteilte Badge-Texte, alle sieben Codes in DE/EN, hell/dunkel bei390/530/820 und Grenzbreiten geprüft. |
@@ -28,4 +29,4 @@ Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; Produkt `231b33567114ac
 |17 / Quellen/Schule | Bestehende Rückfrage vor externem Verlassen | Beibehalten und an den neuen tatsächlichen Links geprüft: Abbrechen, Escape, Weiter sowie Lesestand/Fokus. Keine externen Nachrichten versendet. |
 |19 / Hinweise | Bestehende bedingte Hinweise und Meldungswege | Gemeinsame kanonische Semantik verwendet; tatsächliche leere, Fehler-, Lade-, Testdaten-, Kind-/Zugangs- und Abgleichzustände bleiben, keine neue Berechtigung. |
 
-Die Bilder stehen als [396 vollständige App/Guide-Paare](bilder.md) mit Herkunft und genauer Quellenübernahme im [Manifest](evidence/manifest.json). Die frühere inerte Zwischenfassung wurde verworfen; ihre Historie und Originalaufnahmen bleiben im privaten Arbeitsnachweis erhalten und werden nicht als Finalnachweis geführt.
+Die Bilder stehen als [408 vollständige App/Guide-Paare](bilder.md) mit Herkunft und genauer Quellenübernahme im [Manifest](evidence/manifest.json). Die frühere inerte Zwischenfassung wurde verworfen; ihre Historie und Originalaufnahmen bleiben im privaten Arbeitsnachweis erhalten und werden nicht als Finalnachweis geführt.

@@ -1,0 +1,560 @@
+{
+  "task": "CODEX-BQ-TEIL1-PDF-EN-20261210-03",
+  "started_at": "2026-12-10T22:57:29.398Z",
+  "commit": "8034d78348e9925826461c21af53e0945b4839f7",
+  "sourceSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
+  "harnessSHA256": "8727726a7a9e3093e09186ea6c0a372ca6f23e985e1f49ea5f4fa97a44d17aac",
+  "synthetic": true,
+  "physicalDevice": false,
+  "node": "v22.23.4",
+  "captures": [
+    {
+      "file": "390-worksheet-PDF-error-app-de-light.png",
+      "sha256": "9247f208615306b8c06e6832bb41d83495a6fce9fc43577041869443989a6e77",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:38.588Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-error-guide-DE-light.png",
+      "sha256": "9450975dde7a2d20a5c64249a1d6b17b1d36fa389f214154a4b37f49b34a2e56",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:38.706Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-error-app-en-light.png",
+      "sha256": "9d7c90412e5073a19fd9cc20ef497a1853db39743c6b57e9717e541ce78ceca8",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:39.293Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-error-app-de-dark.png",
+      "sha256": "68e5d9b8c95c7dd9d36d8517d505c5437036bdcf0bb5d3960a2fc4633cdb855e",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:39.877Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-error-guide-DE-dark.png",
+      "sha256": "5c0ef04736837cf028fa917299012f512141914288edc75ceb2f2ffe36c19042",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:39.997Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-error-app-en-dark.png",
+      "sha256": "53bf724480d3db49234af4a67e31da1befaf96a5f605b2aab3b561ce81e4083f",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:40.560Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-error-app-de-light.png",
+      "sha256": "9cce54a21c23c896dcaa51d6cf670f802acc246e9a73af6af9678fa2939c3e9c",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:49.309Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-error-guide-DE-light.png",
+      "sha256": "be0c41ea62deab2562930d46df3ba3380a9c2b6ad219732b3af147ffde9e2731",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:49.413Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-error-app-en-light.png",
+      "sha256": "92601cd808d1ce68bc3cf8dc63e03ed74f4e0644c3af28c5e4b189125bdbd74b",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:49.975Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-error-app-de-dark.png",
+      "sha256": "e240eb62e4f244fe8808ee97da9d90307e0f9e278df273d16d34bfc5ef51df04",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:50.526Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-error-guide-DE-dark.png",
+      "sha256": "200966f094c635713a40f8a3b285e44ec9c05bc19bc4d4139d4a8c96c8a26ec2",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:50.644Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-error-app-en-dark.png",
+      "sha256": "3b20aaf66dd0bc0c098469fa8d7de6ad5a2ed75d920c93d4920b59d4996d3152",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:57:51.194Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-error-app-de-light.png",
+      "sha256": "2102e576079da20a6cad5f66726f63ff0a2cde3f8e603530f9efe8f05a7bb145",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:57:59.426Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-error-guide-DE-light.png",
+      "sha256": "a13ab157846252e7ba3a9ab42f7237d219cdd39ee7f55a191c5122bd277d31ca",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:57:59.529Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-error-app-en-light.png",
+      "sha256": "4a969dd61c79f14398d4766d7e9f70897a32fcca1400c205db7f074a4b4dd375",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:58:00.094Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-error-app-de-dark.png",
+      "sha256": "fe2d6d7ca090f569d79cf486b656a9ce45f41ebd9f5ac64fe7d91d609f22cf22",
+      "domSHA256": "433e9afe5b7d8db9e44e8c1e27e7924cb679b6b339f42f70bd39b3ff1ea6494a",
+      "observed_at": "2026-12-10T22:58:00.642Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-error-guide-DE-dark.png",
+      "sha256": "697d3c9569fae8d1ef35bf8d2ff766dc71507624450e8a9114f1429f48808f3c",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T22:58:00.771Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-error-app-en-dark.png",
+      "sha256": "2f5f43e944f36333cd704ca6de32907433a82c6f6689dbbb1cfd09a0ff8f5152",
+      "domSHA256": "84a72874610b8016456572b0348bf7a31679a4179fe80aa70704a272cd15855c",
+      "observed_at": "2026-12-10T22:58:01.311Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    }
+  ],
+  "pairs": [
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-worksheet-PDF-error-app-de-light.png",
+      "guide": "390-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-worksheet-PDF-error-app-en-light.png",
+      "guide": "390-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-error-app-de-dark.png",
+      "guide": "390-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-error-app-en-dark.png",
+      "guide": "390-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-worksheet-PDF-error-app-de-light.png",
+      "guide": "530-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-worksheet-PDF-error-app-en-light.png",
+      "guide": "530-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-error-app-de-dark.png",
+      "guide": "530-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-error-app-en-dark.png",
+      "guide": "530-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-worksheet-PDF-error-app-de-light.png",
+      "guide": "820-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-worksheet-PDF-error-app-en-light.png",
+      "guide": "820-worksheet-PDF-error-guide-DE-light.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-error-app-de-dark.png",
+      "guide": "820-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    },
+    {
+      "state": "worksheet-PDF-error",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-error-app-en-dark.png",
+      "guide": "820-worksheet-PDF-error-guide-DE-dark.png",
+      "note": "Actual existing PDF exception path with synthetic local throw. Parent EN now translated, DE preserved. Original Guide2.6 ready-sheet reference has no PDF-failure state; no error mock is invented."
+    }
+  ],
+  "checks": [
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "text": "Das PDF ließ sich nicht erstellen.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(163, 44, 50)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "text": "The PDF could not be created.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(163, 44, 50)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "text": "Das PDF ließ sich nicht erstellen.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(255, 200, 204)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "text": "The PDF could not be created.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(255, 200, 204)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "text": "Das PDF ließ sich nicht erstellen.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(163, 44, 50)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "text": "The PDF could not be created.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(163, 44, 50)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "text": "Das PDF ließ sich nicht erstellen.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(255, 200, 204)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "text": "The PDF could not be created.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(255, 200, 204)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "text": "Das PDF ließ sich nicht erstellen.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(163, 44, 50)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "text": "The PDF could not be created.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(163, 44, 50)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "text": "Das PDF ließ sich nicht erstellen.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(255, 200, 204)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "text": "The PDF could not be created.",
+      "role": "status",
+      "class": "small bq-muted bq-error-text",
+      "color": "rgb(255, 200, 204)",
+      "printVisible": true,
+      "generatedSheetAndPrintUnchanged": true,
+      "reopenClearsStatus": true
+    }
+  ],
+  "hostPolicy": "Unchanged #app and native original Guide #alle Gallery. Equal viewport per pair, natural host widths. No CSS resizing, image editing, fixed/clipped820 comparison or substituted questions.",
+  "chromium": "141.0.7390.37",
+  "finished_at": "2026-12-10T22:58:01.567Z",
+  "sourceSHA256After": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529"
+}

@@ -1,0 +1,17 @@
+{
+  "productCommit": "231b33567114acf745ceea2b926f17f6332fb42a",
+  "indexSHA256": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017",
+  "componentHashesVerified": 690,
+  "pairs": 396,
+  "finalPairedComponents": 576,
+  "linksBroken": 0,
+  "productAndInverseEqual231": true,
+  "testDeltaAfter231": "Only actual Next click plus no-write and conditional Back in existing generated-order test; targeted run2/2 with W1 geometry. Explicit in git diff and author handback.",
+  "all33StatesHave12Configurations": true,
+  "independentFAQReceiptSHA256": "8899ab0ab7ba82cf68fdc51a73e1e35c21594001941060bb405b63ca4a36f793",
+  "independentFAQHarnessSHA256Verified": true,
+  "textRecordsPrivacyScanned": 25,
+  "privateIdentifierFindings": 0,
+  "newPathsBaseline": "7d49410810f6a120a5858a54d2bcd042a96ba3c1",
+  "newPathCount": 793
+}
