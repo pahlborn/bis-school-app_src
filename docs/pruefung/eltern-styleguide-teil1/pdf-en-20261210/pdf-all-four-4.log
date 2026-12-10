@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: Teil1 parent PDF exception uses exact DE/EN error and canonical paint at390/530/820 in both themes, then clears normally
+ok 1 - Teil1 parent PDF exception uses exact DE/EN error and canonical paint at390/530/820 in both themes, then clears normally
+  ---
+  duration_ms: 12381.204956
+  type: 'test'
+  ...
+# Subtest: Teil1 PDF translation preserves all four German child statuses in either parent language and actual PDF bytes
+ok 2 - Teil1 PDF translation preserves all four German child statuses in either parent language and actual PDF bytes
+  ---
+  duration_ms: 2046.403589
+  type: 'test'
+  ...
+# Subtest: Teil1 PDF EN delta has an exact parent-only literal inverse and rejects translation/style/child-gate mutations
+ok 3 - Teil1 PDF EN delta has an exact parent-only literal inverse and rejects translation/style/child-gate mutations
+  ---
+  duration_ms: 23.465823
+  type: 'test'
+  ...
+# Subtest: Teil1 parent PDF busy, saved and shared statuses follow DE/EN through real PDF/download and existing exit confirmation, with abort and no-write checks
+ok 4 - Teil1 parent PDF busy, saved and shared statuses follow DE/EN through real PDF/download and existing exit confirmation, with abort and no-write checks
+  ---
+  duration_ms: 9250.88213
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24219.320336

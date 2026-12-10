@@ -61,6 +61,10 @@ Quelle: [bilinguale öffentliche UI-Ausgaben](evidence/bilingual-copy.json), Bas
 | Release-Hinweis 5 | Meldungsnummern in der Hilfe bleiben in einer Zeile. Gemeinsame Bausteine reagieren auf die verfügbare Inhaltsbreite im Elternbereich; Zurück-Links benennen ihr Ziel. | Help message codes stay on one line. Shared components respond to the available parent content width, and back links name their destination. | Neu / geändert oder vollständige verlegte Ausgabe |
 
 |Nachtrag2.6 · tatsächlicher PDF-Fehler im Elternbereich (bestehende App-Meldung, Guide ohne Fehlerdemo)|Das PDF ließ sich nicht erstellen.|The PDF could not be created.|DE exakt erhalten; neue fehlende EN-Ausgabe, nur Elternbereich|
-|Release-Nachtrag · PDF-Fehler|Fehler beim Erstellen eines PDFs im Elternbereich erscheinen jetzt in der gewählten Sprache.|PDF creation errors in the grown-ups area now use the selected language.|Neu; Version bleibt0.166.1-beta|
+|Release-Nachtrag · PDF-Fehler|Meldungen zum Erstellen, Teilen und Speichern eines PDFs sowie PDF-Fehler im Elternbereich erscheinen jetzt in der gewählten Sprache.|PDF creation, sharing, saving, and error messages in the grown-ups area now use the selected language.|Neu; Version bleibt0.166.1-beta|
+
+|Nachtrag2.6 · PDF wird erstellt (nur Eltern)|PDF wird erstellt …|Creating PDF …|DE und alle Kindertexte exakt erhalten|
+|Nachtrag2.6 · PDF wurde geteilt (nur Eltern)|PDF geteilt.|PDF shared.|Vorhandene Teilen-Rückfrage und Abbruch bleiben|
+|Nachtrag2.6 · PDF wurde gespeichert (nur Eltern)|PDF gespeichert.|PDF saved.|Vorhandener echter PDF-Download bleibt|
 
 Unverändert verlegte Konzeptkapitel und Lernnachweise erhalten ihre bisherigen DE-/EN-Texte. Der [Guide-Textvergleich](evidence/guide-text-comparison-aba.json) enthält alle zehn Konzeptkapitel, FAQ und fünf Mathematik-Hilfen: neun Konzeptkörper sind wörtlich gleich; „Aufbau“ verwendet den ausdrücklich beibehaltenen Produktnamen der Übungsrunde. Nicht passende Demo-Namen, feste Beispieldaten und überholte Rollen-/Handbuchzusagen wurden nicht übernommen. Vorschau-Question, Help, Check, Show me how, Beispiel, Lösung und Next verwenden weiterhin die vorhandenen aufgabenabhängigen Texte.

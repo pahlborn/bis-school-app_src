@@ -1,22 +1,22 @@
 {
   "task": "CODEX-BQ-TEIL1-PDF-EN-20261210-03",
   "baseline": "8034d78348e9925826461c21af53e0945b4839f7",
-  "productCommit": "16710c2de1d54e4b6eedcfb59753d0cbc296be7d",
-  "productTree": "9a09fb4ba6d361a42d76a46bf0145d89c1d7eb68",
-  "indexSHA256": "ac76d36fc012a0b78e8a8c941bf0d9c074d7ca838ead42f337921f36fcb68529",
-  "inverseSHA256": "6f6924e3203314e1faff7af190bf6b1b7dd08b986e6795bd75d5c1164c4d4a6c",
+  "productCommit": "bff48b94d11057b1bdad3a49c189565cb481bbd8",
+  "productTree": "ef6ad5fa9f6352b26064b8c39816ca98a6cbe6a9",
+  "indexSHA256": "9da7c1317b280ff1bceb2b4626e25faef09b0f14581035292b181a991f03f014",
+  "inverseSHA256": "e54d55984580c941880372d2b93187b4ac461acdc59e37fd2fc4a2a52ce14f0c",
   "node": "v22.23.4",
   "chromium": "141.0.7390.37",
-  "currentAffectedUniqueCases": 12,
-  "currentAffectedExecutions": 17,
+  "currentAffectedUniqueCases": 13,
+  "currentAffectedExecutions": 13,
   "runs": [
     {
-      "command": "node --test --test-concurrency=2 --test-name-pattern='PDF|E2' tests/eltern-styleguide-teil1.test.mjs tests/elternbereich-e2.test.mjs",
-      "tests": 8,
-      "pass": 8,
+      "command": "node --test --test-name-pattern='PDF' tests/eltern-styleguide-teil1.test.mjs",
+      "tests": 4,
+      "pass": 4,
       "fail": 0,
       "skipped": 0,
-      "log": "pdf-and-e2-8.log"
+      "log": "pdf-all-four-4.log"
     },
     {
       "command": "node --test tests/module/eltern-styleguide-teil1-guard.test.mjs",
@@ -24,7 +24,7 @@
       "pass": 3,
       "fail": 0,
       "skipped": 0,
-      "log": "exact-module-3.log"
+      "log": "pdf-all-four-module-3.log"
     },
     {
       "command": "node --test --test-concurrency=2 tests/elternbereich-e1.test.mjs tests/elternbereich-e2.test.mjs",
@@ -32,36 +32,58 @@
       "pass": 6,
       "fail": 0,
       "skipped": 0,
-      "log": "e1-and-e2-6.log"
+      "log": "t16-e2-current-6.log"
     }
   ],
   "logsSHA256": {
-    "pdf-and-e2-8.log": "6661371e1b3f759038eb4a579fea8db230cea7af8c58e84f324578dc93a19b6b",
-    "exact-module-3.log": "fdff6a28ad4cd3533e27a84f5c2565155d3cd7efa6c51a02b6ab10ce1f8fa280",
-    "e1-and-e2-6.log": "fec63525d0c017614fa6557047b326071012d4247e9bb0972a20e1d32c97b39c",
-    "build-16710c2.log": "90ef55203688b639c6111c4ee6d587d84cd390ef96b10c8c8839f7a8fbb2e18b"
+    "pdf-all-four-4.log": "9c085aeda0cd082819d517814fec4aef401f330cc5e5cf0aa04bc90201987193",
+    "pdf-all-four-module-3.log": "955aab14a4119453d42523656ef977d76a0213915a074ae1bca9b7adeda91479",
+    "t16-e2-current-6.log": "5c4c4660756f5debc9e1a268655e9683b6e080329087760e6a024c8703fcacb8",
+    "build-bff48b9.log": "360f62e72fc52b68a4d9f0b1978c10bcd6eabef6213245493f9bd9e744419f31"
   },
-  "prior8034CI": "Reported by Atlas: exactlyT16 andE2a failed; prior8034 CI is not a current-source PASS. Current head requires actual new full PR CI.",
-  "fullCurrentCI": "pending Atlas exact PR CI; no carry from8034",
+  "prior8034CI": {
+    "reportedBy": "Atlas actual full CI observation",
+    "tests": 1501,
+    "pass": 1499,
+    "fail": 2,
+    "skipped": 0,
+    "onlyFailures": [
+      "E2a old1-2negativepoint oracle",
+      "T16 oldinnerclosed oracle"
+    ]
+  },
+  "fullCurrentCI": "pending actual new exact PR CI; no prior8034 pass carry",
   "build": {
-    "command": "node werkzeug/testinstanz.mjs --ziel ../codex/build-16710c2",
+    "command": "node werkzeug/testinstanz.mjs --ziel ../codex/build-bff48b9",
     "exit": 0,
     "version": "0.166.1-beta",
     "artifacts": {
       "icon-192.png": "a7978e221d0a4644f99ddde5a687178677fcad59787ac52f2400dc736ef81add",
       "manifest.webmanifest": "3fd8fd91f56de3813d2c7135afd4b15959bf567b4662b4ac29d5a73ba807d689",
-      "index.html": "8f2e726be4cba86f39b86fdb9e283c5c4c949330eb4dcc5797648065d93ccca0",
+      "index.html": "38f899cfd957a7bbcd647bc94210cd4bb78f128fcb5b420e31fb6f863f30d970",
       "icon-512.png": "0f812cebfc6dfe6c9199d51537d847a193dcf0c304ed0bf7d37a40a7c5ff6988",
       "icon-180.png": "3c63f5f3182aa21558d379836eee4e42b391e59ce417f48eff175c08efe29ee6"
     }
   },
-  "pdfCaptureReceiptSHA256": "20ee80e05063ab1be44a9e86d9dd9e66019fbb308b197e87d61e92a291524c4d",
-  "priorREADME8034SHA256": "cc46147ddb20e5c0965f39b3d3b57ee833b4480c15578784fb2ace0560c09053",
-  "priorManifest8034SHA256": "e6c6388d96603c2529d1b31b45a527f879bf5c3dd7831115c210eb4dfb26078e",
+  "error167BranchAndPredicateByteIdentical": true,
+  "statusCaptureReceiptSHA256": "64c05e3bbfeec44397c6353e686954a31260f6b7189f329119610efb12d7b56e",
+  "previous167ChecksSHA256": "063060d38251dea87b690bbfee1da0bac146ccc89f3534788cc85aece8839c5a",
   "currentTestsSHA256": {
-    "tests/eltern-styleguide-teil1.test.mjs": "e2fab1afdf1c0e60df06ab098a2092b980bba06596b2f85840e480bf054a8e13",
-    "tests/eltern-pdf-error-hilfen.mjs": "c87f8b8a0e09aac50fbfaa7404b4d592111ab7a57f3f806265509ba0c8c326fe",
+    "tests/eltern-styleguide-teil1.test.mjs": "9bb1ab403427f840efc1bd3292b26967d5f8f7f6141def064ef31be1c93fbf54",
+    "tests/eltern-pdf-error-hilfen.mjs": "070a428b7e7378b17e86c55fb68d832a3e9453d746c204b722470f4293b5c1b9",
     "tests/elternbereich-e1.test.mjs": "ce8adcce4336d9a8a0891696ae95fdc1b444ff7a75ff0559930979149054ce0d",
     "tests/elternbereich-e2.test.mjs": "2eca2c46b3a7de93e475805f8b41a6dd6d2934832f7c20a3a1b4fe27f5ff33e2"
+  },
+  "independentStatusQA": {
+    "reviewedCommit": "bff48b94d11057b1bdad3a49c189565cb481bbd8",
+    "reportedBy": "Sentinel, read and hash-verified by Atlas",
+    "result": "PASS",
+    "checks": 14,
+    "parentConfigurations": 12,
+    "childContexts": 2,
+    "originalPNGs": 42,
+    "reportSHA256": "9c25f47c7ee21145ea6c7c2c83a894bc26074029875473c8157080acc9004f15",
+    "carriedErrorQA": "167 errorbranch/predicate exact,14 prior errorchecks; not a new full error run",
+    "fullCI": "not claimed"
   }
 }

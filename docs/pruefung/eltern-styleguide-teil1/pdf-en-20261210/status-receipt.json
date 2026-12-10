@@ -1,0 +1,1136 @@
+{
+  "task": "CODEX-BQ-TEIL1-PDF-EN-20261210-03",
+  "started_at": "2026-12-10T23:08:55.227Z",
+  "commit": "9f50069b233082ebe8977a751fad509d33d3b005",
+  "sourceSHA256": "9da7c1317b280ff1bceb2b4626e25faef09b0f14581035292b181a991f03f014",
+  "harnessSHA256": "c1eb9d7803ab7471b29669d5813de63037f36aa6ee3a6e2a259942d9381c14ec",
+  "synthetic": true,
+  "physicalDevice": false,
+  "node": "v22.23.4",
+  "captures": [
+    {
+      "file": "390-worksheet-PDF-status-guide-DE-light.png",
+      "sha256": "9450975dde7a2d20a5c64249a1d6b17b1d36fa389f214154a4b37f49b34a2e56",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T23:09:04.337Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-busy-app-de-light.png",
+      "sha256": "3f800cc50616f47130f5452c8a1ffff30ba5d4cc19e4d5f20930c2228eb95f42",
+      "domSHA256": "75792d0eae958a99c43e052a21234fcaa911039ac8ec9608c76ac14a18704260",
+      "observed_at": "2026-12-10T23:09:04.451Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-saved-app-de-light.png",
+      "sha256": "d3a04a45dfc9150ee9198c0e848190d28827fa7d366e022634af358a8df2f755",
+      "domSHA256": "e3063d82daf196c3c88d5e4ffd6b508d79d4946fdf32aad5dd03f4d57b4c6cf8",
+      "observed_at": "2026-12-10T23:09:04.566Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-shared-app-de-light.png",
+      "sha256": "a698d457077da44559bcd5fa7ee007af10602babd877c59f570579188d6a632f",
+      "domSHA256": "13daa93f53eb43e9731704b268b8460a7a1cc7c4d954ec1c128ad4e4276cef46",
+      "observed_at": "2026-12-10T23:09:04.751Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-busy-app-en-light.png",
+      "sha256": "4d6fcd88f907bbd54554eb7af624fa3b20cb659d7245333e464252987c08f31f",
+      "domSHA256": "156209ba45e30fa523f0e79ccdf83cc45aeeabb2dc989aa4e7da4691dbbfc7f1",
+      "observed_at": "2026-12-10T23:09:05.236Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-saved-app-en-light.png",
+      "sha256": "6f8474519b77d81f4972115ecdc6fc6290e0c9f64bb2a039f18ccdccbcc4aeb2",
+      "domSHA256": "3d45335de10b33d19e01fe7e8c4cb928404180d729b3a20fdbd3e8432e0f352b",
+      "observed_at": "2026-12-10T23:09:05.365Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-shared-app-en-light.png",
+      "sha256": "826766da3a6ef90d16dfb4b3c02c67f1ad4f935586b2b755c694473d2f74bbbf",
+      "domSHA256": "dee7f12cab7e0c25f4893255a8b71a2b4aa7881a968ba2098182a64835562f55",
+      "observed_at": "2026-12-10T23:09:05.599Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-status-guide-DE-dark.png",
+      "sha256": "5c0ef04736837cf028fa917299012f512141914288edc75ceb2f2ffe36c19042",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T23:09:06.078Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-busy-app-de-dark.png",
+      "sha256": "b622cbc80398b5ecf394443aa4d7c0938bf66ba3bfb608c9be058704398c99d3",
+      "domSHA256": "75792d0eae958a99c43e052a21234fcaa911039ac8ec9608c76ac14a18704260",
+      "observed_at": "2026-12-10T23:09:06.182Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-saved-app-de-dark.png",
+      "sha256": "90494b49ea117002967fda1dc98c9dc58f48b5d255eedf50799eb0901733b09c",
+      "domSHA256": "e3063d82daf196c3c88d5e4ffd6b508d79d4946fdf32aad5dd03f4d57b4c6cf8",
+      "observed_at": "2026-12-10T23:09:06.332Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-shared-app-de-dark.png",
+      "sha256": "ea8b0f414298d410be93f637eb7c87c5cb20d479dfd8d3267a5b93c14234e8bc",
+      "domSHA256": "13daa93f53eb43e9731704b268b8460a7a1cc7c4d954ec1c128ad4e4276cef46",
+      "observed_at": "2026-12-10T23:09:06.531Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-busy-app-en-dark.png",
+      "sha256": "90b492f2d2a2f0e919f345eb2bbb4b1c5da8625dc6deba29675c18619bf0f715",
+      "domSHA256": "156209ba45e30fa523f0e79ccdf83cc45aeeabb2dc989aa4e7da4691dbbfc7f1",
+      "observed_at": "2026-12-10T23:09:06.983Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-saved-app-en-dark.png",
+      "sha256": "904c8a0738a571a3028d1678a6d584fd2d613d2dd741e9d034c66325c06f959d",
+      "domSHA256": "3d45335de10b33d19e01fe7e8c4cb928404180d729b3a20fdbd3e8432e0f352b",
+      "observed_at": "2026-12-10T23:09:07.098Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-worksheet-PDF-shared-app-en-dark.png",
+      "sha256": "fc942092b1877bc024159901259f2d2bc7055a224e618d14b7b869691bdac1fc",
+      "domSHA256": "dee7f12cab7e0c25f4893255a8b71a2b4aa7881a968ba2098182a64835562f55",
+      "observed_at": "2026-12-10T23:09:07.299Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 40,
+        "right": 350,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-status-guide-DE-light.png",
+      "sha256": "be0c41ea62deab2562930d46df3ba3380a9c2b6ad219732b3af147ffde9e2731",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T23:09:15.546Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-busy-app-de-light.png",
+      "sha256": "8835764c20dfc5ca3c33a1aae5a9f7cdcf8a6a78d79bae4590a31696ad1e42b0",
+      "domSHA256": "75792d0eae958a99c43e052a21234fcaa911039ac8ec9608c76ac14a18704260",
+      "observed_at": "2026-12-10T23:09:15.652Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-saved-app-de-light.png",
+      "sha256": "9a211292c5e4976b992e6bfced4c6a7ae8bd252452fc7986fb5e0ed6ea5ad808",
+      "domSHA256": "e3063d82daf196c3c88d5e4ffd6b508d79d4946fdf32aad5dd03f4d57b4c6cf8",
+      "observed_at": "2026-12-10T23:09:15.764Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-shared-app-de-light.png",
+      "sha256": "ab52bf4b0c56e765d4462714afb7c7ad638a3c08f69a8a31f318caea67e39a0d",
+      "domSHA256": "13daa93f53eb43e9731704b268b8460a7a1cc7c4d954ec1c128ad4e4276cef46",
+      "observed_at": "2026-12-10T23:09:15.960Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-busy-app-en-light.png",
+      "sha256": "4aa374edc952a7322435c60875d0d96c7ce171b9f1b525efdfe6f12a66a1fbc3",
+      "domSHA256": "156209ba45e30fa523f0e79ccdf83cc45aeeabb2dc989aa4e7da4691dbbfc7f1",
+      "observed_at": "2026-12-10T23:09:16.418Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-saved-app-en-light.png",
+      "sha256": "2ec591e40c9226d3d31766db376eb13f40d3793f6325a6e00e7ab2c651269e4c",
+      "domSHA256": "3d45335de10b33d19e01fe7e8c4cb928404180d729b3a20fdbd3e8432e0f352b",
+      "observed_at": "2026-12-10T23:09:16.573Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-shared-app-en-light.png",
+      "sha256": "3a9a295fc57acb34356350e12e7fde787c2fbba329593d75a698e17e30df00e2",
+      "domSHA256": "dee7f12cab7e0c25f4893255a8b71a2b4aa7881a968ba2098182a64835562f55",
+      "observed_at": "2026-12-10T23:09:16.800Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-status-guide-DE-dark.png",
+      "sha256": "200966f094c635713a40f8a3b285e44ec9c05bc19bc4d4139d4a8c96c8a26ec2",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T23:09:17.276Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-busy-app-de-dark.png",
+      "sha256": "368121cb798d857f37e996708d98b4ec4912d373e60cba7aa833c93f53aec95a",
+      "domSHA256": "75792d0eae958a99c43e052a21234fcaa911039ac8ec9608c76ac14a18704260",
+      "observed_at": "2026-12-10T23:09:17.384Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-saved-app-de-dark.png",
+      "sha256": "320e446d4dcd29209a0cb9cf2fed24fa8abb3bb4fd3abf81b7acad0966bba261",
+      "domSHA256": "e3063d82daf196c3c88d5e4ffd6b508d79d4946fdf32aad5dd03f4d57b4c6cf8",
+      "observed_at": "2026-12-10T23:09:17.514Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-shared-app-de-dark.png",
+      "sha256": "28c6577d3f9f9b9d8a99c0d56712d91b7369c4450611f3ef7312bdd3c5d5ed94",
+      "domSHA256": "13daa93f53eb43e9731704b268b8460a7a1cc7c4d954ec1c128ad4e4276cef46",
+      "observed_at": "2026-12-10T23:09:17.696Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-busy-app-en-dark.png",
+      "sha256": "826000c6f0d89e0abb5aa07294ac8b4f0cdfc7bc3285870871889222e90860af",
+      "domSHA256": "156209ba45e30fa523f0e79ccdf83cc45aeeabb2dc989aa4e7da4691dbbfc7f1",
+      "observed_at": "2026-12-10T23:09:18.131Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-saved-app-en-dark.png",
+      "sha256": "c0ff2026ac054c6735f5cec6bfedb409ddf13854804e056289f24b006ddac110",
+      "domSHA256": "3d45335de10b33d19e01fe7e8c4cb928404180d729b3a20fdbd3e8432e0f352b",
+      "observed_at": "2026-12-10T23:09:18.231Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-worksheet-PDF-shared-app-en-dark.png",
+      "sha256": "b65338c4ad5a20ff91648d54279f2a0dee14af343b86e9265e3fc49b49e6d69f",
+      "domSHA256": "dee7f12cab7e0c25f4893255a8b71a2b4aa7881a968ba2098182a64835562f55",
+      "observed_at": "2026-12-10T23:09:18.414Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 110,
+        "right": 420,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-status-guide-DE-light.png",
+      "sha256": "a13ab157846252e7ba3a9ab42f7237d219cdd39ee7f55a191c5122bd277d31ca",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T23:09:26.380Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-busy-app-de-light.png",
+      "sha256": "e8249f8c7ede1b3b31ea519aa56051e3c4c6e374e0b22d4f10c5199212cc3f00",
+      "domSHA256": "75792d0eae958a99c43e052a21234fcaa911039ac8ec9608c76ac14a18704260",
+      "observed_at": "2026-12-10T23:09:26.483Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-saved-app-de-light.png",
+      "sha256": "2c37c90106e591946d8b892e13a53a7cf0a42c7da84e7ea3cb1067cdefb27d2a",
+      "domSHA256": "e3063d82daf196c3c88d5e4ffd6b508d79d4946fdf32aad5dd03f4d57b4c6cf8",
+      "observed_at": "2026-12-10T23:09:26.599Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-shared-app-de-light.png",
+      "sha256": "2c829f7e4e7709d55fd711f355e788caf74bbd64811b558cc1f6e099e66c6d05",
+      "domSHA256": "13daa93f53eb43e9731704b268b8460a7a1cc7c4d954ec1c128ad4e4276cef46",
+      "observed_at": "2026-12-10T23:09:26.799Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-busy-app-en-light.png",
+      "sha256": "5923c8dbd42d7f40c224f66cc5dd941824f2180dfe81a1f5279ce305f87460fb",
+      "domSHA256": "156209ba45e30fa523f0e79ccdf83cc45aeeabb2dc989aa4e7da4691dbbfc7f1",
+      "observed_at": "2026-12-10T23:09:27.250Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-saved-app-en-light.png",
+      "sha256": "bef205f78d977047397274d7a1f82a89a383653485cc2512d66cf84022e0644b",
+      "domSHA256": "3d45335de10b33d19e01fe7e8c4cb928404180d729b3a20fdbd3e8432e0f352b",
+      "observed_at": "2026-12-10T23:09:27.364Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-shared-app-en-light.png",
+      "sha256": "45f8cbc36a74aac4c589a52924bc797cf38a386d244abff73a1badd513bd0158",
+      "domSHA256": "dee7f12cab7e0c25f4893255a8b71a2b4aa7881a968ba2098182a64835562f55",
+      "observed_at": "2026-12-10T23:09:27.547Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-status-guide-DE-dark.png",
+      "sha256": "697d3c9569fae8d1ef35bf8d2ff766dc71507624450e8a9114f1429f48808f3c",
+      "domSHA256": "a1b627076ad0c7f123b611aeb5484c1c0f061d7e80c1769cedf696eb1106b5c2",
+      "observed_at": "2026-12-10T23:09:27.990Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-busy-app-de-dark.png",
+      "sha256": "1e0c76c8c0e88f6ea38cdb3e3bca12e75488de0f2b43cb28ebe3a28ce0a41dc2",
+      "domSHA256": "75792d0eae958a99c43e052a21234fcaa911039ac8ec9608c76ac14a18704260",
+      "observed_at": "2026-12-10T23:09:28.097Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-saved-app-de-dark.png",
+      "sha256": "cd11b1a2ce67a6d1a3a0065fd9f464c4697ca2f348e13aae2b29e8d8283dbfe8",
+      "domSHA256": "e3063d82daf196c3c88d5e4ffd6b508d79d4946fdf32aad5dd03f4d57b4c6cf8",
+      "observed_at": "2026-12-10T23:09:28.236Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-shared-app-de-dark.png",
+      "sha256": "595d69fc620b0dfbc4a932891b29ec274bde10460321661ea0ccb63b6b9b2ddb",
+      "domSHA256": "13daa93f53eb43e9731704b268b8460a7a1cc7c4d954ec1c128ad4e4276cef46",
+      "observed_at": "2026-12-10T23:09:28.430Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-busy-app-en-dark.png",
+      "sha256": "d4ba5c28a962b9f805bb2489d50e2fc32f61364e18b74700abd13dbc67f95b2c",
+      "domSHA256": "156209ba45e30fa523f0e79ccdf83cc45aeeabb2dc989aa4e7da4691dbbfc7f1",
+      "observed_at": "2026-12-10T23:09:28.915Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-saved-app-en-dark.png",
+      "sha256": "65d2d5e90f203a8d2078aff816fdc74e41263fae2513af76cdfed5f57e195776",
+      "domSHA256": "3d45335de10b33d19e01fe7e8c4cb928404180d729b3a20fdbd3e8432e0f352b",
+      "observed_at": "2026-12-10T23:09:29.031Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-worksheet-PDF-shared-app-en-dark.png",
+      "sha256": "60a234345c08fb3f8a5102354bd250a13e8ff6273d1cfb45bc3e508470413e3c",
+      "domSHA256": "dee7f12cab7e0c25f4893255a8b71a2b4aa7881a968ba2098182a64835562f55",
+      "observed_at": "2026-12-10T23:09:29.213Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 255,
+        "right": 565,
+        "width": 310,
+        "scrollWidth": 308,
+        "clientWidth": 308,
+        "clips": []
+      },
+      "horizontalValid": true
+    }
+  ],
+  "pairs": [
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-worksheet-PDF-busy-app-de-light.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-worksheet-PDF-saved-app-de-light.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-worksheet-PDF-shared-app-de-light.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-worksheet-PDF-busy-app-en-light.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-worksheet-PDF-saved-app-en-light.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-worksheet-PDF-shared-app-en-light.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-busy-app-de-dark.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-saved-app-de-dark.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-shared-app-de-dark.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-busy-app-en-dark.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-saved-app-en-dark.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-worksheet-PDF-shared-app-en-dark.png",
+      "guide": "390-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-worksheet-PDF-busy-app-de-light.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-worksheet-PDF-saved-app-de-light.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-worksheet-PDF-shared-app-de-light.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-worksheet-PDF-busy-app-en-light.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-worksheet-PDF-saved-app-en-light.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-worksheet-PDF-shared-app-en-light.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-busy-app-de-dark.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-saved-app-de-dark.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-shared-app-de-dark.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-busy-app-en-dark.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-saved-app-en-dark.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-worksheet-PDF-shared-app-en-dark.png",
+      "guide": "530-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-worksheet-PDF-busy-app-de-light.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-worksheet-PDF-saved-app-de-light.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-worksheet-PDF-shared-app-de-light.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-worksheet-PDF-busy-app-en-light.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-worksheet-PDF-saved-app-en-light.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-worksheet-PDF-shared-app-en-light.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-light.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-busy-app-de-dark.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-saved-app-de-dark.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-shared-app-de-dark.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-busy",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-busy-app-en-dark.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF busy path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-saved",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-saved-app-en-dark.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF saved path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    },
+    {
+      "state": "worksheet-PDF-shared",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-worksheet-PDF-shared-app-en-dark.png",
+      "guide": "820-worksheet-PDF-status-guide-DE-dark.png",
+      "note": "Actual existing PDF shared path with original PDF bytes, local download/share spy and real parent exit confirmation. Guide2.6 has no live status counterpart; its ready-sheet reference is unchanged."
+    }
+  ],
+  "checks": [
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "busyObserved": true,
+      "actualDownload": true,
+      "parentConfirmationGatesLocalShare": true,
+      "sharedAndSavedBytesEqual": true,
+      "generatedSheetAndPrintUnchanged": true
+    }
+  ],
+  "hostPolicy": "Unchanged #app and native original Guide #alle Gallery. Equal viewport per pair, natural host widths. No CSS resizing, image editing, fixed/clipped820 comparison or substituted questions.",
+  "chromium": "141.0.7390.37",
+  "finished_at": "2026-12-10T23:09:29.360Z",
+  "sourceSHA256After": "9da7c1317b280ff1bceb2b4626e25faef09b0f14581035292b181a991f03f014"
+}
