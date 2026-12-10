@@ -2468,12 +2468,12 @@ function gapProgressHTML(g){
   const txt=p.right>0 ? (de?`noch ${p.right} ${p.right===1?'Aufgabe':'Aufgaben'} auf Klassenniveau richtig`:`${p.right} more grade-level ${p.right===1?'task':'tasks'} right`) : T.stages[2];
   return `<span class="pgapbar" role="img" aria-label="${txt}"><i style="width:${Math.floor(p.frac*100+1e-9)}%"></i></span> <span class="small">${txt}${p.right===0?' · '+T.open:''}</span>`;
 }
-function gapJourneyHTML(s,r,c){
+function gapJourneyHTML(s,r,c,quest=null){
   const T=GAP_TEXT[PL()],d=gapData(),trace=d.journey?.[s],same=trace?.schoolDay===r.day;
-  const v=gapJourneyBest(same?trace:c?trace:null),schoolClosed=['M','E'].includes(r.st),closed=schoolClosed||!!(c&&c.schoolDay>=r.day);
+  const eligible=same?trace:c?trace:null,v=quest?(eligible?.quests?.[quest]?{k:quest,...eligible.quests[quest]}:null):gapJourneyBest(eligible),schoolClosed=['M','E'].includes(r.st),closed=schoolClosed||!!(c&&c.schoolDay>=r.day);
   const source=c?.by==='parents'?T.parentClosed:schoolClosed?T.schoolClosed(PSTAND[PL()][SL[r.st]]||r.st):gapIsHeld(v)?'':T.oldClosed;
   const count=a=>T.right(a.filter(x=>x.ok).length,a.length);
-  const selected=v?.k||gapQuests(s)[0],currentSecure=selected&&['M','E'].includes(standOf(selected));
+  const selected=quest||v?.k||gapQuests(s)[0],currentSecure=selected&&['M','E'].includes(standOf(selected));
   const recent=(store.get('attempts',[])||[]).filter(a=>a.skill===selected&&a.day>=r.day&&a.attempt===1&&!a.hintShown&&!a.exampleShown&&!a.solutionShown).slice(-6);
   const practice=v?`${v.complete?T.before:T.missing+'<br>'+T.observed}<br><b>${count(v.first)}</b><br>${T.now}: <b>${count(v.recent)}</b>`:recent.length?`${T.missing}<br>${T.now}: <b>${count(recent)}</b>`:T.noPractice;
   const reach=v?.reached?`${v.reached.kind==='observed'?T.legacy:T.reached+' '+fmtDay(v.reached.day)}`:currentSecure?T.currentSecure:T.notReached;
@@ -2485,6 +2485,7 @@ function gapJourneyHTML(s,r,c){
   const content=[`${esc(PSTAND[PL()][SL[r.st]]||r.st)}<br>Evaluation ${fmtDay(r.day)}`,practice,reach,block+proof+(prior?'<br>'+prior:'')];
   const dots=Array.from({length:6},(_,i)=>{const a=checks[i],mark=!a?'○':typeof a.independent!=='boolean'?'?':a.independent?'✓':'×';return `<span class="gjdot ${a?(a.independent===true?'yes':'no'):''}" aria-label="${i+1}: ${mark}">${mark}</span>`;}).join('');
   const shaky=closed&&(v?.later||[]).some(x=>!x.ok);
+  if(quest)return `<details class="bq-inline-disclosure" data-quest-journey="${esc(quest)}"><summary>${T.title}</summary><div class="bq-inline-body"><h3>${T.title} · ${esc(WORLDS[quest]?.name||quest)}</h3><p class="gjstate">${closed?T.closed:T.open}${d.hold[s]?.schoolDay>=r.day?' · '+(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'):''}</p><ol class="bq-step-cards bq-journey-stages" data-journey="${esc(s)}">${T.stages.map((title,i)=>`<li class="bq-step-card" data-stage="${i+1}"><strong>${done[i]?'✓':i+1} ${title}</strong><div><p>${content[i]}</p>${i===3?`<div class="bq-actions" aria-label="${PL()==='de'?'Gehalten-Nachweis':'Held evidence'}">${dots}</div><p class="bq-muted">${T.legend}</p>`:''}</div></li>`).join('')}</ol><p class="bq-muted">${T.sample}</p>${v?.uncertain?`<p class="bq-muted">${T.uncertain}</p>`:''}${shaky?`<div class="bq-notice bq-notice--warning">${T.shaky}</div>`:''}</div></details>`;
   return `<section class="pgapjourney" data-journey="${esc(s)}" aria-label="${T.title}"><h5>${T.title}${selected?` · ${esc(WORLDS[selected]?.name||selected)}`:''}</h5><p class="gjstate">${closed?T.closed:T.open}${d.hold[s]?.schoolDay>=r.day?' · '+(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'):''}</p><ol class="gjstations">${T.stages.map((title,i)=>`<li class="${done[i]?'done':''}" data-stage="${i+1}"><b><span class="gjnumber">${done[i]?'✓':i+1}</span> ${title}</b><p>${content[i]}</p>${i===3?`<div class="gjchecks">${dots}</div><p class="small">${T.legend}</p>`:''}</li>`).join('')}</ol><p class="small">${T.sample}</p>${v?.uncertain?`<p class="small">${T.uncertain}</p>`:''}${shaky?`<p class="gjshaky">${T.shaky}</p>`:''}</section>`;
 }
 /* A grant renders the same proven closure without persisting it or moving the
@@ -4340,7 +4341,7 @@ function parentQuestJourney(k){
   if(!r||(!GAP_WEAK.includes(r.st)&&!v))return '';
   const de=PL()==='de',held=gapIsHeld(v)&&!v?.uncertain,practiced=!!v?.first?.length,reached=!!v?.reached||['M','E'].includes(standOf(k)),done=[true,practiced,reached,held];
   const labels=[de?'Evaluation':'Evaluation',de?'Übt':'Practicing',reached?(de?'M erreicht':'Reached M'):(de?'M erreichen':'Reach M'),de?'Gehalten':'Held'];
-  return `<div class="pjourney-mini" aria-label="${de?'Lernverlauf':'Learning journey'}">${labels.map((t,i)=>`<span class="bq-learning-step bq-learning-step--${done[i]?'done':practiced&&i===done.findIndex(x=>!x)?'current':'future'}${done[i]?' done':''}">${t}</span>`).join('')}</div>${held?`<p class="small">${de?`Gehalten: ${gapIndependentCount(v.checks)} von 6 beim ersten Versuch richtig`:`Held: ${gapIndependentCount(v.checks)} of 6 correct on the first try`}</p>`:''}`;
+  return `<div class="pjourney-mini" aria-label="${de?'Lernverlauf':'Learning journey'}">${labels.map((t,i)=>`<span class="bq-learning-step bq-learning-step--${done[i]?'done':practiced&&i===done.findIndex(x=>!x)?'current':'future'}${done[i]?' done':''}">${t}</span>`).join('')}</div>${held?`<p class="small">${de?`Gehalten: ${gapIndependentCount(v.checks)} von 6 beim ersten Versuch richtig`:`Held: ${gapIndependentCount(v.checks)} of 6 correct on the first try`}</p>`:''}${gapJourneyHTML(s,r,d.closed[s],k)}`;
 }
 function parentPracticeStatus(a){
   const de=PL()==='de',rows=yearLevelEv(a.k),right=rows.reduce((n,r)=>n+r[2],0),pct=rows.length?Math.round(right/rows.length*100):0;
