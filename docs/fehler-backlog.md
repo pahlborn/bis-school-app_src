@@ -131,3 +131,21 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 - **Entscheidung zu 1 (Peter, Karriereplan Version 4, 09.12.2026):** Das Kind wählt sein Glow aus allen Themen der Runde, ohne Begrenzung auf drei.
 - **Entscheidung zu 2 (Peter, 09.12.2026):** Jede Quest trägt überall genau einen Namen (Fragen, Glow-Knopf, Quest-Karte, Elternbereich): **„Anleitung schreiben“** (Fragename bisher „Anleitung-Werkstatt“, `index.html` `ANL`) und **„Music & Pantastic“** (Quest-Name bisher „Music & Stage Show“, `WORLDS.music`). Abgleich aller Quests am 09.12.: nur diese beiden weichen ab; „Explain Your Rounding“, „Friction Champion“ und „Sticker Maths“ werden in ihre Quests Rounding Road, Forces & Friction und Word Problems umgetaggt und erscheinen nicht als eigener Name.
 - **Stand 09.12.2026:** entschieden, Umsetzung mit Auftrag.
+
+## F-011 · „Der Lernstand Ihrer Kinder wird noch geladen …“ bleibt stehen
+
+- **Fund (Peter, 10.12.2026, Testsystem, Elternbereich › Einstellungen):** Hinweis „⏳ Der Lernstand Ihrer Kinder wird noch geladen …“ mit „Erneut versuchen“; in der Abgleichzeile gleichzeitig „Letzter Abgleich: noch keiner“.
+- **Code (main `ab27907`, `index.html` `kontoElternStart`, `kontoAbgleich`; `src/module/parent-loading.mjs`):**
+  1. Diese Kombination entsteht nur, solange der Abgleich noch läuft: Ein erfolgreicher Abgleich setzt „Letzter Abgleich: gerade eben“, ein fehlgeschlagener zeigt BQ-3001 „Lernstand konnte nicht geladen werden“. Nach 15 Sekunden (`PARENT_LOAD_TIMEOUT_MS`) öffnet sich der Elternbereich mit dem Hinweis, der Abgleich selbst läuft weiter.
+  2. Keine Netzwerkanfrage des Abgleichs hat eine Zeitgrenze (kein `AbortController` oder Timeout in `src/module`). Hängt eine Anfrage oder das Laden der Schlüssel (`kontoKeysReady`), bleibt der Hinweis unbegrenzt stehen.
+  3. „Erneut versuchen“ startet das Laden neu, hängt sich aber an den noch laufenden Abgleich (`kontoAbgleich` gibt `kontoLauf` zurück). Der Knopf wirkt dann nicht.
+  4. Zweiter Weg zum selben Hinweis: Ein Kind ohne angelegte Bereiche (`anmKindDatenGeladen`, „an absent/new area is pending“), etwa ein neues Kind, das noch nie geübt hat, bleibt auch nach erfolgreichem Abgleich dauerhaft „wird noch geladen“.
+- **Kleinste Korrektur (Vorschlag):** Zeitgrenze für den Abgleich beim Öffnen des Elternbereichs; danach BQ-3001 mit Erklärung statt „wird noch geladen“. „Erneut versuchen“ bricht einen hängenden Lauf ab und startet neu. Ein Kind ohne Daten gilt als geladen („noch keine Übungen“).
+- **Ursache auf Peters Gerät:** nicht bestimmt; Analyse durch Atlas.
+- **Stand:** offen.
+
+## F-012 · Pfeile „›“ in Listen stehen direkt hinter dem Text
+
+- **Fund (Peter, 10.12.2026, Testsystem, Elternbereich › Einstellungen):** Die Pfeile der Listeneinträge (z. B. „Extras ›“, „Kalender-Erinnerung (freiwillig) ›“) stehen direkt hinter dem Text statt an einer festen Stelle.
+- **Entscheidung (Peter, 10.12.2026):** Prüfen, sobald Atlas 1 mit der UI-Umsetzung komplett durch ist. Pfeil rechts außen; erlaubt der Styleguide das nicht, ganz links. In jedem Fall einheitlich in der gesamten App.
+- **Stand:** offen, Prüfung nach Abschluss der UI-Umsetzung.
