@@ -161,6 +161,16 @@ Die folgenden Angaben dokumentieren den früheren Auftrag und damaligen Stand; d
 - **Ursache auf Peters Gerät:** nicht bestimmt; Analyse durch Atlas.
 - **Stand:** offen.
 
+### Nachtrag 2 · Korrektur im Kandidaten 0.166.0-beta · 10.12.2026
+
+Die bisherige 15-Sekunden-Grenze öffnete nur den dauerhaften Ladehinweis; sie brach weder Schlüsselwarten noch Abgleich ab. Der unveränderte native Ladepfad mit kontrolliert nie endender Anfrage reproduziert das. Im Kandidaten gilt jetzt eine gemeinsame Gesamtfrist für Schlüssel, Abgleich und Bereitschaft. Nach Ablauf erscheinen BQ-3001 und der bestehende Hilfe-/Wiederholenweg. Wiederholen wartet den Abbruch samt altem Beobachtungsabschluss ab und startet tatsächlich neu. Späte alte Ergebnisse erhalten keine Schreibberechtigung auf den neuen Versuch. Die aktuelle Einstellungsansicht bleibt erhalten.
+
+Ein ausdrückliches tatsächliches Leerdaten-Ergebnis darf nur die Elternanzeige freigeben. Es entsteht nicht aus „keine neuen Einträge“; fehlender Zugang, fehlender Schlüssel, unlesbarer Cache oder unvollständige Berichte bleiben geschützt. Die Sicherheitsannahme und die Abgleich-Vollständigkeitsregeln bleiben unverändert.
+
+Peter berichtet die anhaltende Anzeige nach jedem Neuladen und bereits sichtbare Kinder. Eine Kinderliste aus dem lokalen Konto-/Familienbestand belegt noch keinen geladenen Lernstand. Der aktuelle öffentliche Teststand und die betroffenen Ladefunktionen zeigen denselben zuvor fehlerhaften Codepfad; das bindet den Produktbefund an die Auslieferung, beweist aber weder den tatsächlich im Browser geladenen Cache noch eine bestimmte hängende Geräteanfrage. Es wurde kein Geräte-/Netzwerktrace erhoben. Die Einstellungen verwenden denselben Eltern-Tab; ein eigenständiger Settings-Statusfehler ist nicht belegt.
+
+**Stand:** im unveröffentlichten Kandidaten korrigiert; gezielte Prüfungen und sechs Sprach-/Farbnachweise im [F-011-Bericht](pruefung/lieferung6-01660/f011-20261210/README.md). Vollständige Schluss-CI und unabhängige Abnahme folgen; noch keine Veröffentlichung.
+
 ## F-012 · Pfeile „›“ in Listen stehen direkt hinter dem Text
 
 - **Fund (Peter, 10.12.2026, Testsystem, Elternbereich › Einstellungen):** Die Pfeile der Listeneinträge (z. B. „Extras ›“, „Kalender-Erinnerung (freiwillig) ›“) stehen direkt hinter dem Text statt an einer festen Stelle.
