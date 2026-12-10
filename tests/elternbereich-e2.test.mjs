@@ -1,11 +1,17 @@
 // Pakete E2a–e (Konzept Elternbereich 5.11, 7.0): „So helfen Sie“ je Fach umsortiert und gekürzt (freigegeben von Peter).
-//  E2a Mathe: Ziel ein kurzer Satz, Stolperstein 1–2 Stichpunkte + „Besser nicht“, höchstens 2 Ideen; Word Problems ohne die
+//  E2a Mathe: aktueller Guide mit positiven Hilfeschritten + unverändertem „Besser nicht“, höchstens 2 Ideen; Word Problems ohne die
 //  doppelte Idee (Peter 02.11.: „2“); die alten langen Sätze fehlen; DE und EN.
 //  E2b English: dieselben Regeln; Opinion Writing ohne die Idee, die „Fragen statt erklären“ wiederholt.
 //   node --test tests/elternbereich-e2.test.mjs
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';import {runInNewContext} from 'node:vm';
+const guide=readFileSync(new URL('../styleguide/lieferung2-23.js',import.meta.url),'utf8'),start=guide.indexOf('const quests = ['),end=guide.indexOf('\n];',start);assert.ok(start>=0&&end>start);
+const guideQuests=JSON.parse(JSON.stringify(runInNewContext(guide.slice(start+'const quests = '.length,end+2))));
+const approvedCopy=JSON.parse(readFileSync(new URL('../docs/pruefung/eltern-styleguide-teil1/evidence/bilingual-copy.json',import.meta.url),'utf8')).versions.after.langs;
+const mathsKeys=['numbers','round','combos','wordprob','detective'];
+function mathsReference(q,lang){const k=q.k,g=guideQuests[mathsKeys.indexOf(k)],copy=approvedCopy[lang],helpful=lang==='de'?g.helpful.map(x=>x.replaceAll('[Name]','Ihr Kind')):Object.keys(copy).filter(x=>x.startsWith('Quest '+k+' helpful ')).map(x=>copy[x].replaceAll('[Name]','your child'));return{helpful,school:copy['Quest '+k+' school method']||'',guide:g};}
 import {appServer,browserStarten,appOeffnen,elternOeffnen,elternMenueAktion} from './app-hilfen.mjs';
 
 let browser, server;
@@ -17,11 +23,16 @@ async function teile(page, fach) {
   if (await page.$('#pBack')) await page.locator('#pBack').click();
   await page.locator(`[data-psubj="${fach}"]`).first().click(); await page.waitForSelector('#pBack');
   await page.$$eval('.pquest, details.phelpq', (d) => d.forEach((x) => { x.open = true; }));
-  return page.$$eval('.pquest', (qs) => qs.filter((q) => q.querySelector('details.phelpq')).map((q) => {
+  return helpSnapshot(page);
+}
+async function helpSnapshot(page){return page.$$eval('.pquest', (qs) => qs.filter((q) => q.querySelector('details.phelpq')).map((q) => {
     const p = (c) => q.querySelector(`.phpart.${c}`);
     return {
       k: q.dataset.parentQuest,
       ziel: p('goal')?.querySelector('p:not(.ph)')?.innerText || '',
+      tripTitel:p('trip')?.querySelector('strong')?.textContent||'',
+      tripCanonical:!!p('trip')?.matches('.bq-soft-card')&&!!p('trip')?.querySelector('ul.bq-bullets'),
+      source:q.querySelector('.pfoot')?.innerText||'',
       stolper: [...(p('trip')?.querySelectorAll('li') || [])].map((x) => x.innerText),
       ideen: [...(p('home')?.querySelectorAll('li') || [])].map((x) => x.innerText),
       schule: p('way')?.querySelector('p:not(.ph)')?.innerText || '',
@@ -29,13 +40,14 @@ async function teile(page, fach) {
     };
   }));
 }
-function regeln(q, besser) {
+function regeln(q, besser, reference=null) {
   assert.ok(woerter(q.ziel) <= 20, 'goal: one short sentence: ' + q.ziel);
   const nicht = q.stolper.filter((s) => s.startsWith(besser));
   assert.equal(nicht.length, 1, '"better not" once: ' + q.k);
-  assert.ok(q.stolper.length - 1 >= 1 && q.stolper.length - 1 <= 2, 'stumbling block 1–2 points: ' + q.k + ' ' + q.stolper.join(' | '));
+  if(reference){assert.equal(q.tripTitel,besser==='Besser nicht:'?'👀 Hilfreich ist oft':'👀 What often helps');assert.equal(q.tripCanonical,true,'positive help uses canonical section/list');assert.deepEqual(q.stolper.slice(0,-1),reference.helpful,'every approved positive step in order, no old stumbling-block replacement');assert.ok(q.stolper.at(-1).startsWith(besser),'retained Better not follows the positive list');assert.equal(q.schule,reference.school,'retained approved school-method text');}
+  else assert.ok(q.stolper.length - 1 >= 1 && q.stolper.length - 1 <= 2, 'stumbling block 1–2 points: ' + q.k + ' ' + q.stolper.join(' | '));
   assert.ok(q.ideen.length >= 1 && q.ideen.length <= 2, 'at most 2 ideas: ' + q.k);
-  for (const s of [q.ziel, ...q.stolper, ...q.ideen, q.schule].filter(Boolean)) assert.ok(woerter(s) <= 24, 'short: ' + s);
+  for (const s of [q.ziel, ...(reference?nicht:q.stolper), ...q.ideen, ...(reference?[]:[q.schule])].filter(Boolean)) assert.ok(woerter(s) <= 24, 'short: ' + s);
 }
 
 test('E2a maths: shortened "How to help" in the parts of 5.11, German and English', async () => {
@@ -43,7 +55,10 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   await elternOeffnen(page);
   const de = await teile(page, 'maths');
   assert.deepEqual(de.map((q) => q.k).sort(), ['combos', 'detective', 'numbers', 'round', 'wordprob']);
-  for (const q of de) regeln(q, 'Besser nicht:');
+  for(const q of de){const r=mathsReference(q,'de');regeln(q,'Besser nicht:',r);assert.deepEqual(q.ideen,r.guide.home,'actual DE home ideas equal primary Guide');assert.equal(q.source,'Quelle: '+r.guide.source,'actual DE source equals primary Guide');if(r.guide.school)assert.equal(q.schule,r.guide.school,'actual DE school method equals primary Guide');}
+  // Real rendered counterexample: restoring a negative stumbling-block line
+  // must fail even though section, item count and all other data stay present.
+  const item=page.locator('#parent-quest-numbers .phpart.trip li').first(),original=await item.innerHTML();await item.evaluate(e=>e.textContent='Die Null als Platzhalter fehlt.');const changed=(await helpSnapshot(page)).find(q=>q.k==='numbers');assert.throws(()=>regeln(changed,'Besser nicht:',mathsReference(changed,'de')),assert.AssertionError);await item.evaluate((e,html)=>e.innerHTML=html,original);const restored=(await helpSnapshot(page)).find(q=>q.k==='numbers');regeln(restored,'Besser nicht:',mathsReference(restored,'de'));
   const W = de.find((q) => q.k === 'wordprob');
   assert.equal(W.ideen.length, 1, 'word problems: the doubled idea is gone');
   assert.ok(!W.ideen.join(' ').includes('278'), 'no repeat of the school example in the ideas');
@@ -52,7 +67,7 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   for (const s of alt) assert.ok(!de.some((q) => q.alles.includes(s)), 'old long text gone: ' + s);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const en = await teile(page, 'maths');
-  for (const q of en) regeln(q, 'Better not:');
+  for(const q of en)regeln(q,'Better not:',mathsReference(q,'en'));
   assert.equal(en.find((q) => q.k === 'wordprob').ideen.length, 1);
   assert.ok(!en.some((q) => /[äöüß]|„/.test(q.alles)), 'English only');
   assert.ok(!en.some((q) => /practis(ed|ing)|colour/.test(q.alles)), 'American English');

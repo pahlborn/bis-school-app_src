@@ -927,7 +927,7 @@ function bqPresent(root) {
  each('input[type="file"],input[type="checkbox"],input[type="radio"]',e=>e.classList.add('bq-control'));
  each('select',e=>e.classList.add('bq-select'));
  each('#loginMsg',e=>e.classList.toggle('bq-error-text',e.textContent===LOGIN_TXT.wrong||e.textContent===LOGIN_DE.wrong));
- each('#sheetMsg',e=>e.classList.toggle('bq-error-text',e.textContent==='Das PDF ließ sich nicht erstellen.'));
+ each('#sheetMsg',e=>e.classList.toggle('bq-error-text',['Das PDF ließ sich nicht erstellen.','The PDF could not be created.'].includes(e.textContent)));
  each('#pProfileMsg',e=>e.classList.toggle('bq-error-text',!!e.textContent.trim()));
  each('#forgotMsg',e=>e.classList.toggle('bq-error-text',['Benutzername oder Wiederherstellungscode stimmt nicht.','User name or recovery code is not right.'].includes(e.textContent)));
  each('#pBackupMsg',e=>{const error=/^BQ-500[123]/.test(e.textContent),saved=/^(Gesichert: |Saved: )/.test(e.textContent);e.classList.toggle('bq-notice',error||saved);e.classList.toggle('bq-notice--error',error);e.classList.toggle('bq-notice--success',saved);e.classList.toggle('small',!error);e.classList.toggle('bq-muted',!error);});
@@ -3997,7 +3997,7 @@ async function sharePdf(event){
     }
     const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
     msg.textContent='PDF gespeichert.';
-  }catch(e){ msg.textContent='Das PDF ließ sich nicht erstellen.'; console.error('pdf',e); }
+  }catch(e){ msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'The PDF could not be created.':'Das PDF ließ sich nicht erstellen.'; console.error('pdf',e); }
 }
 
 /* ---------- minimal PDF writer (no library): A4, Helvetica, text, lines, boxes, JPEG images ---------- */
