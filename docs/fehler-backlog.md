@@ -88,7 +88,7 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 - **Offen:** (1) Ursache der einen Ablehnung auf Peters Gerät klären (Grund und Zeitpunkt aus „Details und Lösung“, ohne Zugangscodes). (2) Wie die gelesene Meldung aus der Kopfzeile verschwindet, legt Peter in der Seitenabstimmung fest; der Eintrag bleibt für die Admin-Diagnose erhalten.
 - **Entscheidung (Peter, 07.12.2026):** Knopf „Erledigt“ unter „Details und Lösung“; danach verschwindet die Meldung aus der Abgleichzeile, bis eine neue Zurückweisung dazukommt. Ursache und Umsetzung: `docs/konzept/auftrag-atlas-app-angleich-lieferung6.md`, Teil E.
 - **Nachtrag (Peter, 10.12.2026), Knopftext:** Der Knopf heißt **„Ausblenden“ / „Hide“** statt „Erledigt“ / „Done“, weil er nichts behebt, sondern die Meldung nur auf diesem Gerät aus der Abgleichzeile nimmt. Knopf und Erklärung stehen im Hilfe-Eintrag BQ-3002 unter „Meldungen und Lösungen“ (Link „Details und Lösung ›“ aus der Abgleichzeile). Dort ersetzt unter „Was Sie tun können“ der Satz „Mit ‚Ausblenden‘ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.“ den bisherigen Satz „Mit ‚Erledigt‘ bestätigen Sie nur das Lesen auf diesem Gerät.“ Betrifft den Stand in PR #396 (0.166.0-beta).
-
+- **Nachtrag (Peter, 10.12.2026), Ursache:** Die Ursache der Ablehnung analysiert Atlas (Teil des nächsten Auftrags). F-001 bis F-006: Prüfliste für Peter erst, wenn Atlas komplett durch ist.
 
 ## F-008 · Sterne: 7 von 8 richtig, aber 6 Sterne, ohne Erklärung
 
