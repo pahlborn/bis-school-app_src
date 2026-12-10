@@ -1,6 +1,6 @@
 # Lernlabor: Aufgaben, Erklärhilfen und Programmvertrag
 
-Stand: 30.11.2026 · Dokumentrevision V10 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
+Stand: 10.12.2026 · Dokumentrevision V11 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
 
 ## 1. Status und Geltung
 
@@ -13,7 +13,7 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 | Sieben Vergleichsbeispiele D1–D7 | Je eine gemeinsame erfundene Aufgabe mit unterschiedlichen Bedienvarianten; keine laufenden Kinderkonten. |
 | 177 Bestandsgruppen / 708 Beispiele | Eingefrorener technischer Quellenbestand im selben Auswahlbereich. Er wird nicht als durch sieben Vergleichswerkzeuge abgedeckt ausgegeben. |
 | Zehn weitere Bedienbeispiele | Vorhandene eigenständige Beispiele bleiben erreichbar. Ein Wechsel wird ausdrücklich als anderer ausgewählter Inhalt erkennbar. |
-| Big-Quest-Quellenstand | Der Bestand bleibt auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` eingefroren. Bei der V8-Abgabe war er gegen `main@5333740f90729459437d146018b3c1abb2cebbcc` geprüft. V10 prüft `main@72632924f81d441ef5e608a6a34448ad18631eea`: Dort wurden inzwischen Produkttexte geändert; diese kleine Laborkorrektur übernimmt sie nicht automatisch in den eingefrorenen Bestand. |
+| Big-Quest-Quellenstand | Der Bestand bleibt auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` eingefroren. V11 beginnt auf Produkt-`main@43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb`. Zwischenzeitliche Produktänderungen werden nicht automatisch in diese ausdrücklich getrennte Laborfassung übernommen. Der aktuelle Auftrag ändert ausschließlich das Lernlabor und dessen Dokumentation. |
 | Arbeitslieferung | [PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252), Zweig `mock/lernaufgaben-ui-20261128`. Exakte geprüfte HTML-Bytes und Laufgrenzen stehen im [Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md). |
 | Produktintegration | Offen. Dieses Dokument ändert weder Aufgabensteuerung noch Evaluationen, Fokus, Einstufungen, Belohnungen, Konten oder Speicherung. |
 
@@ -43,15 +43,15 @@ Die frühere doppelte Rechenwegmaske ist kein Vergleich unterschiedlicher Bedien
 
 Die Zahlen **dürfen nicht als „177 vorhanden plus 17 neu“ addiert werden**. Inhalte und Lernhandlungen können sich überschneiden. „Familie“ bleibt ein fachlicher Begriff; im Bestandsauswahlfeld heißt die technische Einheit deshalb ausdrücklich **Aufgabengruppe**.
 
-### Grade 3 und Oxford: Was ist abgedeckt?
+### Grade 3, Ontario und Oxford: Was ist abgedeckt?
 
-**Teilweise berücksichtigt, nicht vollständig umgesetzt oder zugeordnet.** Das bereitgestellte *Oxford Mathematics Primary Years Programme 3* (2019, ISBN 9780190312220) behandelt **Mathematik**. Es ist kein Katalog sämtlicher Aufgaben aller Fächer für Grade 3. Das Inhaltsverzeichnis (PDF-Seite 4) enthält 32 Themen in zehn Units; ein Buchthema ist weder automatisch eine Quest noch eine einzelne Aufgabenfamilie. Aus dem Buch allein folgt auch kein erschöpfender Katalog aller denkbaren mathematischen Aufgabenstellungen.
+**Die bestehenden Aufgaben sind gezielt abgeglichen; ein vollständiger Jahreskatalog ist das nicht.** Das bereitgestellte *Oxford Mathematics Primary Years Programme 3* (2019, ISBN 9780190312220) behandelt **Mathematik**. Der ergänzend bereitgestellte Ontario-Auszug enthält den allgemeinen Rahmen, Grade-3-Erwartungen mit Lehrerhilfen und ein Glossar. Diese Quellen bilden keinen Katalog sämtlicher Aufgaben aller Fächer für Grade 3. Das Oxford-Inhaltsverzeichnis (PDF-Seite 4) enthält 32 Themen in zehn Units; ein Buchthema ist weder automatisch eine Quest noch eine einzelne Aufgabenfamilie.
 
-Gezielt als fachliche Anregung herangezogen wurden bisher Stellenwert (gedruckte S. 2–5), mentale Addition (10–13), Zeit (82–85) und Diagramme (114–117); siehe Q-OXFORD. Passende Bestandsgruppen und eigene Laborbeispiele sind erreichbar. Das belegt **keine vollständige Abdeckung dieser Buchkapitel**, ihrer Schwierigkeitsstufen oder aller dort verlangten Lernhandlungen.
+V11 erweitert die frühere Auswahl einzelner Oxford-Stellen um einen gezielten **Ontario-/Oxford-Abgleich der 725 vorhandenen Aufgabenkontexte**. Die tatsächlichen Fragen, Antwortformen und Erkläranforderungen wurden zugeordnet, auch innerhalb gemischter Fragenbanken. Die 58 wiederverwendeten Vermerke und ihre vollständigen Bindungen stehen in [lernlabor-ontario-oxford-abgleich-2026-12-10.json](lernlabor-ontario-oxford-abgleich-2026-12-10.json). Dort dokumentiert `coverage.sourceCoverage` die tatsächlich gelesenen Seiten und offenen Bereiche. Das ist keine neue vollständige Richtigkeitsprüfung aller Antworten und **keine vollständige Abdeckung aller Buchkapitel**.
 
 Ein vollständiger Abgleich aller Buchthemen mit BQ-Familien, konkreten Aufgabenanforderungen, digitalen Werkzeugen und analogen Wegen liegt noch nicht vor. Beispiele für noch nicht vollständig zugeordnete Bereiche sind Geld (S. 56–59), 2D-/3D-Formen (86–93), Winkel (94–97), Symmetrie/Karten (98–109) sowie Zufall (126–133). Diese Einordnung sagt nicht, dass jeder Teilaspekt im BQ-Quellbestand fehlt. Das Vorhandensein eines Zeichenwerkzeugs oder Zahlenstrahls allein beweist keine fachliche Themenabdeckung.
 
-Der aktuelle Auftrag verbessert die Orientierung und kennzeichnet diese Grenze. Er baut weder neue Buchfamilien noch weitere Aufgaben in Big Quest ein und nimmt keinen vollständigen Jahreslehrplan vorweg. Die Inhaltsverzeichnisprüfung ersetzt keine vertiefte Analyse der hier noch offenen Kapitel. Im Lernlabor steht die Antwort unter „Grade 3: Oxford bisher teilweise berücksichtigt“ direkt auf derselben Arbeitsfläche.
+Der aktuelle Auftrag ändert die Stellenwertdarstellung und ergänzt den Quellenvermerk beim jeweils ausgewählten Inhalt. Andere Optimierungen bleiben ausdrücklich Vorschläge. Er baut weder neue Buchfamilien noch weitere Aufgaben in Big Quest ein und nimmt keinen vollständigen Jahreslehrplan vorweg. Im Lernlabor steht die Einordnung unter „Grade 3: Was decken Ontario und Oxford ab?“ auf derselben Arbeitsfläche.
 
 ## 3. Welche Variante wird empfohlen?
 
@@ -74,6 +74,24 @@ Diese Varianten sind **keine automatisch gleichwertigen Kompetenzmessungen**. Re
 Die sieben Vergleiche sind kuratierte Eigenbeispiele. Ihre Antwortwerkzeuge ersetzen nicht die 177 vorhandenen Aufgabenfamilien. Die zusätzlichen Erklärhilfen werden dagegen für jeden der 725 Aufgabenkontexte erzeugt. Bei einer Bestandsfamilie bleiben deren Originalfrage, Antwortart und Bestandsstatus maßgeblich. Eine andere Beispielaufgabe darf nicht als bloßer Variantenwechsel untergeschoben werden.
 
 Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantierte Wirkung. Die Programmlogik darf aus einer passenden Bedienung keinen Schulstand oder allgemeinen Kompetenznachweis ableiten.
+
+### Quellenvermerk zur ausgewählten Aufgabe
+
+Ein kurzer Bereich **„Ontario & Oxford“** steht beim aktuellen Aufgabenrahmen. Thema und Zusammenfassung bleiben sichtbar. „Einordnung und Fundstellen“ öffnet auf derselben Arbeitsfläche die fachlich gestützten Aspekte, das Optimierungspotenzial, die Grenze sowie Quelle, bereitgestellte Datei, Abschnitt und genaue PDF-Seiten. Gedruckte Seiten werden zusätzlich unterschieden. Der Vermerk ist von der persönlichen Einschätzung für A/B und von „Show me how“ getrennt.
+
+| Einordnung | Bedeutung | Kontexte in V11 |
+|---|---|---:|
+| Lernprinzip fachlich gestützt | Die gelesenen Stellen stützen das betreffende Prinzip oder die Lernhandlung. | 321 |
+| Teilweise fachlich gestützt | Beispielsweise passen Grundprinzipien, während Zahlenraum, konkreter Inhalt oder Beurteilungsform über die Quelle hinausgehen. | 60 |
+| Außerhalb dieser Mathematikquellen | Für das fachliche Lernziel wurde in diesen Quellen kein entsprechender Beleg zugeordnet. Das ist keine negative Bewertung des Wegs; bisherige Fachquellen bleiben maßgeblich. | 344 |
+
+Diese Zahlen zählen **Aufgabenkontexte**, keine Familien, Quests oder pädagogischen Abnahmen. Es gibt sieben Vergleichsaufgaben, 708 eingefrorene Bestandsbeispiele und zehn weitere Werkzeuge. Die 58 Vermerke bündeln tatsächlich gemeinsame Lernanforderungen; unterschiedliche Fragen derselben Bank können verschiedene Vermerke erhalten.
+
+Konkrete Ergebnisse: Proportionales Stellenwertmaterial, Zahlenstrahl-/Ganzes-Teile-Modelle, passende Kopfrechenstrategien und der Vergleich gleicher Daten bei anderer Skala sind gestützt. Als sinnvolle Weiterentwicklung werden etwa Vorhersagen vor einer Handlung, eigene Konstruktionen anstelle bloßer Auswahl und reales Messen mit nachfolgender Besprechung genannt. **Diese weiteren Vorschläge sind noch nicht umgesetzt.**
+
+Unterschiede werden ausdrücklich benannt: Ontario arbeitet bei den formalen Grade-3-Zahlenerwartungen bis 1000 und rundet auf Zehner/Hunderter. Oxford erweitert andere Zahlenräume und behandelt ausdrücklich Zeitdauern sowie g/kg und mL/L. Daraus entsteht kein pauschales Urteil über unsere Klassenstufenpassung. Sprachdidaktik, Musik und naturwissenschaftliche Ursachen werden nicht durch bloße Ähnlichkeit einer Bedienung von Mathematikquellen bestätigt. Allgemeine Lernprozesse wie Erklären und Reflektieren erhalten allenfalls eine begrenzte Prozessstütze; eine richtige Quizantwort belegt kein tatsächliches Verhalten.
+
+**Beleggrenze:** Lehrplan und Lehrbuch sind keine Vergleichsstudie zur Wirksamkeit dieser Oberfläche. Die Vermerke sind ein nachvollziehbarer Quellenabgleich und eine begründete Einschätzung. Ob ein Kind die konkrete Hilfe versteht, bleibt gemeinsam zu erproben. Ein konkretes Ontario-Quellenerratum ist in `coverage.sourceErrata` erhalten: PDF-Seite 101 in Teil 1 nennt beim Rückwärtszählen für 692 − 687 fälschlich 4 statt 5. Dieses Zahlenbeispiel wird nicht als Lehrmuster übernommen.
 
 ### „Show me how“ für alle Aufgaben
 
@@ -108,7 +126,11 @@ Die Erprobung unterscheidet daher: **technisch vollständig zugeordnet**, **fach
 - Beispielziel: 243 in üblicher H/Z/E-Schreibweise. Eine Tauschvorlage enthält `[2,3,13]` in der Reihenfolge H/Z/E.
 - Wertfunktion: `100 × H + 10 × Z + E`. Zählwerte sind ganze Zahlen und niemals negativ.
 - Bündeln tauscht zehn Einheiten gegen eine der nächsthöheren Stelle; Entbündeln ist die Umkehrung. **Jeder Tausch erhält den Wert.** Hinzufügen/Entfernen ändert ihn entsprechend der Stelle.
-- Nicht ausführbare Aktionen dürfen die Zahlen nicht still verändern. Der Wertebereich ist **0–999**; Hinzufügen oberhalb dieser Grenze ist nicht ausführbar. Jede Stelle zeigt höchstens 13 einzelne Bausteine und danach die zusätzliche Anzahl. Die beschrifteten Symbole behaupten keine maßstäblichen Materialgrößen.
+- Nicht ausführbare Aktionen dürfen die Zahlen nicht still verändern. Der Wertebereich ist **0–999**; Hinzufügen oberhalb dieser Grenze und ungültige Stellenindizes sind nicht ausführbar.
+- **Material statt gleich großer Wertkästchen:** Eine Hunderterfläche besteht aus 10 × 10 Feldern, eine Zehnerstange aus zehn Feldern, ein Einer aus einem Feld. Alle verwenden dieselbe Einheitsgröße; die Mengen sind proportional 100:10:1 dargestellt. Die tatsächliche Ausführung verwendet 80 × 80, 8 × 80 und 8 × 8 Pixel große SVG-Darstellungen. Das ist eine Materialdarstellung, keine maßstäbliche Abbildung eines realen Gegenstands.
+- Die Anfangsdarstellung zeigt alle 13 Einer. Übersteigt eine Stelle 13 gezeichnete Materialien, nennt ein ausdrücklicher Hinweis die tatsächlich gezeigte Anzahl, die Gesamtanzahl und die zusätzlich gezählten, nicht gezeichneten Materialien. Die Darstellung darf keine Vollständigkeit der gezeichneten Stücke vortäuschen.
+- **Sichtbarer Tausch:** Nach Bündeln oder Entbündeln stehen die tatsächlich getauschten Ausgangs- und Zielmaterialien nebeneinander, mit Vorher-/Nachher-Zerlegung und derselben Gesamtmenge. Beim Entbündeln wird der umgekehrte Tausch gezeigt. Eine kurze Markierung hebt das neue Material hervor. Bei reduzierter Bewegung bleibt dieselbe Information ohne Animation erhalten. Kein verzögerter Eingriff verändert den Modellzustand nachträglich.
+- Bei einem Tausch hält `last` Aktion, gültigen Stellenindex, tatsächliche Vorher-/Nachher-Zählwerte und Gesamtwerte fest. Ein Rückweg darf keine fremde oder veraltete Tauschmarkierung auslösen. Ungültige Aktionen erzeugen keinen erfundenen neuen Tausch. Bedienung bleibt über Tastatur und Antippen möglich, ohne Hover oder Ziehpflicht.
 - Automatische Rückmeldung für B: Ist 243 in die übliche H/Z/E-Schreibweise mit weniger als zehn Einheiten pro Stelle gebündelt? Sie behauptet weder eine begründete Erklärung noch Beherrschung neuer Zahlen. Eine mögliche Erklärung wird menschlich besprochen.
 
 ### D2 `clock` · Uhr
@@ -182,7 +204,11 @@ Der lesbare Inspektionszugang `window.BQ_LAB_COMPARISON` dient der Prüfung des 
 
 Je Kontext wird zusätzlich `help = {open, step, used, review, note}` geführt. Diese Felder gehören nur zur Erprobung der Erklärung. Sprach-, Auswahl- und Papierwechsel erhalten sie. Ein Aufgabenreset erhält persönliche Hilfe-/Alternativnotizen und Einschätzungen. Es gibt keine produktiven Lernstandsereignisse.
 
+Der Quellenabgleich liegt getrennt davon im Schema `lernlabor.quellenabgleich.v1`: Quellenregister, zweisprachige Vermerke und explizite Bindungen für `compare`, jede tatsächliche `stock`-Beispielvariante und `legacy`. Der Erzeuger prüft vollständig passende IDs und Beispielzahlen, Statuswerte, zweisprachige Texte, Quellenkennungen und gültige Seiten. Ein fehlender Beleg wird nicht durch einen erfundenen Standardvermerk ersetzt. Das eigenständige HTML enthält dafür `source-review-data`; `sourceReviewTools` liest und rendert es ohne Netzwerkzugriff. Bei einer erfolglosen Suche erscheint kein alter Vermerk.
+
 Ein Export muss Demo-ID, Beispiel, Empfehlung, Grenzen, Quellen und eigene Einschätzungen sowie verwendete Hilfsstrategie, erreichten Schritt und die persönliche Beurteilung der Erklärung nachvollziehbar enthalten. Bei Vergleichsbeispielen nennt er **A und B mit der jeweiligen Bedienbezeichnung, Einschätzung und Notiz einzeln**; es gibt keine unzugeordnete gemeinsame Bewertung. Gemeinsame Vergleichsnotizen sind als solche gekennzeichnet. Exportierte Nutzereingaben sind keine Literaturbelege und werden nicht ins Repo übernommen. Antworten und Markierungen früherer Bearbeitung dürfen nicht auf dem leeren Übungsblatt erscheinen.
+
+Der TXT-Export ergänzt den Quellenvermerk ausdrücklich als Quellenabgleich, getrennt von persönlichen Bewertungen und Notizen. Auf dem leeren Papierauftrag erscheinen weder dieser Vermerk noch frühere persönliche Beurteilungen.
 
 ## 6. Quellen, Belege und Grenzen
 
@@ -194,7 +220,9 @@ Quellenprüfung: 30.11.2026. Quellen aus V5 sind zusätzlich mit ihren Laufzeit-
 |---|---|---|
 | Q-NCETM / `ncetm` | [Five Big Ideas](https://www.ncetm.org.uk/teaching-for-mastery/mastery-explained/five-big-ideas-in-teaching-for-mastery/), Representation and Structure, Mathematical Thinking, Variation. | Zweckgebundene Darstellung und das Besprechen mathematischer Beziehungen. |
 | Q-MATH / `eefMath` | [EEF, Improving Mathematics KS2/3](https://d2tic4wvo1iusb.cloudfront.net/production/eef-guidance-reports/maths-ks-2-3/EEF-Improving-Mathematics-in-Key-Stages-2-and-3-2022-Update.pdf), 2017 / Layout 2022, S. 10–15, insbesondere S. 14–15 zum Strategie-/Beispielvergleich. | Darstellungen mit Ideen verbinden und Strategien vergleichen; kein Nachweis unserer einzelnen Demo. |
-| Q-OXFORD / `oxford2019` | Annie Facchinetti, *Oxford Mathematics Primary Years Programme 3*, Oxford University Press 2019, ISBN 9780190312220. Bereitgestelltes Buch gezielt nachgelesen: S. 2–5 Stellenwert, 10–13 mentale Addition, 82–85 Zeit, 114–117 Diagramme. In der bereitgestellten PDF entsprechen diese Abschnitte den PDF-Seiten 5–8, 13–16, 85–88 und 117–120. | Fachliche Handlungen wie Umbenennen, Strategien verbinden, Uhrdarstellungen und Diagramme vergleichen. Eigene Beispiele statt übernommener Buchaufgaben oder Grafiken. Das Buch ist keine digitale UI-Vorlage und kein Wirksamkeitsversuch. |
+| Q-OXFORD / `oxford2019` / `oxford` | Annie Facchinetti, *Oxford Mathematics Primary Years Programme 3*, Oxford University Press 2019, ISBN 9780190312220. Frühere Basis u. a. gedruckte S. 2–5, 10–13, 82–85, 114–117. V11 ergänzt gezielt weitere Stellen zu den vorhandenen Aufgaben; die tatsächlich gelesenen Seiten stehen im Quellenabgleich unter `coverage.sourceCoverage`. In dieser PDF gilt: gedruckte Seite + 3 = PDF-Seite. | Fachliche Handlungen wie Umbenennen, Strategien verbinden, Uhrdarstellungen und Diagramme vergleichen. Eigene Beispiele statt übernommener Buchaufgaben oder Grafiken. Das Buch ist keine digitale UI-Vorlage und kein Wirksamkeitsversuch. |
+| `ontario1` | *The Ontario Curriculum, Grades 1–8: Mathematics*, 2020; bereitgestellter Grade-3-Auszug, Teil 1, 148 PDF-Seiten. Seine Versionshistorie nennt u. a. ergänzte B-Beispiele vom Februar 2024. Quelldatei `Mathematics-Grade3-Teil1-S1-148.pdf`; relevante B1-/B2-Stellen und allgemeine Lernprozesse im Quellenabgleich einzeln nachgewiesen. | Lehrplanerwartungen und Lehrerhilfen; keine Studie zur Wirksamkeit des Lernlabors. Ein einzelnes fehlerhaftes Zahlenbeispiel bleibt als Quellenerratum erhalten und wird nicht übernommen. |
+| `ontario2` | Derselbe bereitgestellte Auszug, Teil 2, 143 PDF-Seiten, Datei `Mathematics-Grade3-Teil2-S149-291.pdf`. Enthält u. a. Daten, Maße, Zeit, Fläche und Glossar. Angaben im Vermerk beziehen sich auf die einbasierte Seite in diesem Teil; die ursprüngliche Gesamt-PDF-Seite ist um 148 größer. | Genaue Erwartung und Beispiel werden von bloßer Glossarerklärung unterschieden. Das Glossar enthält Begriffe über Grade 3 hinaus; seine Definition allein begründet keine Klassenstufenerwartung. |
 
 Für Sprache, Textbelege und Untersuchungen gelten die bereits gelesenen IES/WWC-, EEF-Literacy-, AASL-, EEF-Primary-Science- und DfE-Quellen mit den konkreten V5-Fundstellen weiter. Daraus werden keine neuen Bewertungsraster abgeleitet.
 
@@ -248,6 +276,9 @@ Für Sprache, Textbelege und Untersuchungen gelten die bereits gelesenen IES/WWC
 | ALL-A | Alle sieben sind mit Tastatur und Touch bedienbar; neue Texte DE/EN, Sprache und Rückwege erhalten den Stand. Originaldaten bleiben erhalten. |
 | ALL-B | Notizen/Entscheidungen getrennt, Export nachvollziehbar, neues Dokument ohne Vorzustand. Leere Papierausgabe enthält keine vorherigen Antworten oder Reviews. |
 | ALL-C | Keine automatischen Requests, Konten oder dauerhafte Speicherung. Lokale HTML-Erzeugung reproduzierbar; aktive Wörterliste und begrenzter Dateiumfang geprüft. |
+| SRC-A | Jeder der 725 vorhandenen Kontexte hat genau den gebundenen Quellenvermerk für seine Gruppe, ID, Beispielvariante und Sprache. Eine Suche ohne Treffer zeigt keinen alten Vermerk. Fehlende oder ungültige Bindungen scheitern bei der Erzeugung. |
+| SRC-B | Quellenprinzip, mögliche Optimierung und Beleggrenze bleiben unterscheidbar. Nichtmathematische Inhalte erhalten keine fachfremde Bestätigung. Exakte bereitgestellte Datei, Abschnitt und PDF-Seiten sind erreichbar, ohne automatische externe Abfrage. |
+| SRC-C | Quellenvermerk und eigene A/B-/Hilfsbeurteilungen bleiben getrennt. Export ist eindeutig, Papier enthält keine vorherigen Bewertungen oder Quellenvermerke, die Aufgabenbearbeitung bleibt erhalten. |
 
 Tatsächliche Ergebnisse, genaue Prüfrevisionen und verbleibende Grenzen stehen im [fortgeschriebenen Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md). Eine beschriebene Anforderung ist erst mit einem dort genannten Nachweis geprüft. Browserprüfung ersetzt weder echten iPad-/Safari-Test noch Screenreader-Abnahme oder Lernwirksamkeitsstudie.
 
@@ -257,6 +288,9 @@ Tatsächliche Ergebnisse, genaue Prüfrevisionen und verbleibende Grenzen stehen
 |---|---|
 | [Dieses Dokument](bedienlabor-digitale-lernaufgaben.md) | Fachlicher Vertrag, Empfehlung, Quelleninterpretation, Status und Abnahmekriterien. |
 | [bedienlabor-digital.mjs](../prototypen/bedienlabor-digital.mjs) | Erhaltene Antwortmodelle und gemeinsame Oberfläche, Hilfsbedienung/-zustand, Notizen, Export und Papierweg. |
+| [lernlabor-stellenwertmaterial.mjs](../prototypen/lernlabor-stellenwertmaterial.mjs) | Proportionale Mengenformen und sichtbarer Vorher-/Nachher-Tausch im bestehenden Stellenwertmodell. |
+| [lernlabor-quellenvermerke.mjs](../prototypen/lernlabor-quellenvermerke.mjs) | Reine Validierung, Auswahl, Darstellung und Export des tatsächlich gelieferten Quellenabgleichs; keine erfundenen Standardvermerke. |
+| [lernlabor-ontario-oxford-abgleich-2026-12-10.json](lernlabor-ontario-oxford-abgleich-2026-12-10.json) | Kanonisches Quellenregister mit 58 eigenen zweisprachigen Vermerken, 725 expliziten Bindungen, geprüftem Lesebereich und Quellenerratum. Keine Buchkopie oder Runtime. |
 | [lernlabor-hilfen.mjs](../prototypen/lernlabor-hilfen.mjs) | Parameterisierte Lernanforderungen/Erklärpläne, mathematische Modelle und der Renderer ihrer sichtbaren Schritte; vollständiger Hilfskatalog. |
 | [lernlabor-fachhilfen.mjs](../prototypen/lernlabor-fachhilfen.mjs) | Fachbezogene Sprach-, Sach-, Recherche-, Musik- und Handlungshilfen; Begriffserklärungen und Schutz vor bekannten Fehlern alter Quellbegründungen. |
 | [bedienlabor-alternativen.mjs](../prototypen/bedienlabor-alternativen.mjs) | V5-Quellen-/Profilinventar und Zuordnungen zum vorhandenen Bestand. |
