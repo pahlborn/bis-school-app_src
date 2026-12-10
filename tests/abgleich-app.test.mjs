@@ -452,9 +452,6 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.ok(P.seit(p0).puts.length >= 1, 'danach von selbst weiter (und gesendet)');
   assert.match(P.zeile(), /^🔄 Letzter Abgleich: gerade eben/, P.zeile());
   // nicht Uebernommenes: ein entferntes Geraet von Kathie schreibt weiter -> Zahl mit ⓘ
-  // Observe the actual positive DOM at its report boundary. The fixture may
-  // perform another clean sync before this larger lifecycle scenario returns.
-  P.S.lauf(()=>P.S.holen("(()=>{const refresh=kontoZeileAuffrischen;kontoZeileAuffrischen=function(){refresh();if(scopedRejectionCount())globalThis.__e1ObservedHeader=document.querySelector('#kSync')?.textContent;};})()"));
   const K2 = geraet(t, W, { name: 'Familien-iPhone', ua: UA.iphone });
   await anmelden(K2, 'student', 'kathie', K.pw);
   await K2.warten(() => K2.sitzung(), 'Kathie auf dem iPhone');
@@ -463,8 +460,14 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   P.klick(`[data-kweg="${K.kennung}|${K2.geraetId()}"]`);
   await P.wartenAuf('#kWegJa'); P.klick('#kWegJa'); await P.wartenAuf('#kNeuSpaeter'); P.klick('#kNeuSpaeter');
   await runde(K2, W, 0); await K2.sync(); await P.sync();
-  assert.match(P.S.lauf(()=>P.S.holen('globalThis.__e1ObservedHeader')), /BQ-3002 · \d+ aktuelle Zurückweisungen? Details und Lösung › ⓘ$/, 'actual positive DOM was observed before any subsequent report');
-  const latest=P.S.lauf(()=>P.S.holen('scopedRejectionCount')());assert.equal(/BQ-3002/.test(P.zeile()),latest>0,'final header matches the actual latest report, not retained history');
+  const rejected=JSON.parse(P.S.ablage.get('bq_abgleichVerworfen')||'[]');assert.ok(rejected.some(r=>typeof r.kennung==='string'&&r.kennung.startsWith(K2.geraetId()+'/')&&['nach-entfernung','geraet-nicht-angemeldet'].includes(r.grund)),'the actual removed-device rejection remains in history');
+  // Settle all prior real sync rounds before one fresh reader input. The older
+  // complex flow can legitimately finish with a later successful report.
+  await P.sync();const fresh=githubSpeicher({repo:REPO,token:TOKEN,basis:W.N.basis}).geraet('d_SyntheticCurrentReport');await fresh.put('person:'+P.kennung,'d_SyntheticCurrentReport',{nr:1,inhalt:{v:0}});await P.sync();
+  const countPattern=/BQ-3002 · \d+ aktuelle Zurückweisung(?:en)? Details und Lösung › ⓘ$/;
+  for(const sample of['BQ-3002 · 1 aktuelle Zurückweisung Details und Lösung › ⓘ','BQ-3002 · 2 aktuelle Zurückweisungen Details und Lösung › ⓘ'])assert.match(sample,countPattern);assert.doesNotMatch('BQ-3002 · 1 aktuelle Zurückweisunge Details und Lösung › ⓘ',countPattern);
+  assert.match(P.zeile(),countPattern);assert.equal(P.S.lauf(()=>P.S.holen('scopedRejectionCount')()),1,'one actual fresh report, one displayed rejection');
+
   // ⓘ (im Browser oeffnet ein Klick darauf die Hilfe ueber den Klick-Waechter am Dokument)
   assert.equal(P.S.lauf(() => P.S.$('#aboutBody').querySelector('#kSync .info-btn').dataset.help), 'abgleich');
   P.S.lauf(() => P.S.holen('openHelp')('abgleich'));
@@ -472,7 +475,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.match(P.S.lauf(() => P.S.$('#helpText').textContent), /Nicht übernommen:.*entfernten Gerät/);
   // Englisch
   P.S.lauf(() => P.S.holen('setLang')('en'));
-  assert.match(P.zeile(), /🔄 Last sync: (just now|\d+ min ago)/);const englishCount=P.S.lauf(()=>P.S.holen('scopedRejectionCount')());if(englishCount)assert.match(P.zeile(),new RegExp('BQ-3002 · '+englishCount+' current rejections?'));else assert.doesNotMatch(P.zeile(),/BQ-3002/);
+  assert.match(P.zeile(), /🔄 Last sync: (just now|\d+ min ago) · BQ-3002 · 1 current rejection/,P.zeile());
   // das Kind: auch bei Problemen nichts vom Abgleich (offline, Zugang)
   K.S.sichtbarkeit(true); K.netz = false; await W.uhr.vor(MIN);
   K.S.ablage.set('bqt_gh', FALSCH); K.S.lauf(() => K.S.holen('kontoZug=null')); K.netz = true;

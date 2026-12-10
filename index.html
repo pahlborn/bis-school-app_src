@@ -6830,6 +6830,7 @@ function kontoLokalWeg(id, familie){
   kontoOhne('bq2_personEvents', o=>{ delete o[id]; });
   kontoOhne('bq_abgleich', o=>{ delete o['person:'+id]; });
   kontoOhneEintraege('bq_abgleichVerworfen', v=>v.bereich==='person:'+id);
+  forgetSyncRejectionAreas(localStorage,['person:'+id]);
   if(familie) kontoFamilieWeg(familie);
   if(typeof indexedDB!=='undefined') try{ indexedDB.deleteDatabase('bq2_audio__'+id); }catch(e){}
 }
@@ -6838,6 +6839,7 @@ function kontoFamilieWeg(f){
   kontoOhne('bq_abgleich', o=>{ delete o['familie:'+f]; });
   kontoOhne('bq2_familyEvents', o=>{ delete o[f]; });
   kontoOhneEintraege('bq_abgleichVerworfen', v=>v.bereich==='familie:'+f);
+  forgetSyncRejectionAreas(localStorage,['familie:'+f]);
 }
 /* device storage helpers: an object without some keys / a list without some entries (written only if something went) */
 function kontoOhne(lk, f){ try{ const o=JSON.parse(localStorage.getItem(lk)||'null'); if(o && typeof o==='object' && !Array.isArray(o)){ const n=Object.keys(o).length; f(o); if(Object.keys(o).length!==n) localStorage.setItem(lk, JSON.stringify(o)); } }catch(e){} }

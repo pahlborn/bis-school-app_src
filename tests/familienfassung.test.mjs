@@ -81,7 +81,7 @@ test('Bau: Suchlauf bestanden, fuenf Dateien, Huelle mit Tresor, im Tresor der u
   assert.ok(APP.includes(TOKEN_ZEILE_FAMILIE));
   assert.ok(APP.includes('const APP_VERSION={"major":0,"minor":998,"patch":0,"kanal":"beta","hash":"fam1234"'), 'Version eingesetzt');
   assert.ok(APP.includes("localStorage.getItem('bq_schluessel')") && APP.split('bq_schluessel').length === 2, 'Familienschluessel genau einmal (Selbst-Aktualisierung)');
-  assert.match(APP, /const GLOBAL_KEYS=\/\^\(abgleich\|abgleichVerworfen\|geraetEntfernen\|gh\|session\|/);
+  assert.match(APP, /const GLOBAL_KEYS=\/\^\(abgleich\|abgleichBeobachtung\|abgleichVerworfen\|geraetEntfernen\|gh\|session\|/);
   for (const k of ["'bqf_session'", "'bqf_kontoListe'", "'bqf_abgleich'", "'bqf_evDevice'", "'bqf_gh'", "'bqUpdateTo'"]) assert.ok(APP.includes(k), k);
   assert.ok(!/bq2_|\bbqt_/.test(APP), 'kein bq2_ und kein bqt_');
   assert.match(APP, /<title>[^<]*Big Quest<\/title>/, 'Titel wie Kathies App');
@@ -127,7 +127,8 @@ test('Gegenproben Suchlauf: jede Abweichung wird gefunden', () => {
   nurFund(APP.replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito"></head>'), 'Schriften eingebettet');
   nurFund(APP.replace(/url\(data:font\/woff2;base64,[A-Za-z0-9+/]+={0,2}\)/, 'url(x.woff2)'), 'Schriften eingebettet');
   nurFund(APP.replace(TOKEN_ZEILE_FAMILIE, "const GITHUB_TOKEN_SCHLUESSEL = 'bqf_token';"), 'Token-Eintrag');
-  nurFund(APP.replace('const GLOBAL_KEYS=/^(abgleich|abgleichVerworfen|geraetEntfernen|gh|', 'const GLOBAL_KEYS=/^(abgleich|abgleichVerworfen|geraetEntfernen|'), 'Geraetedaten und Token');
+  nurFund(APP.replace('const GLOBAL_KEYS=/^(abgleich|abgleichBeobachtung|abgleichVerworfen|geraetEntfernen|gh|', 'const GLOBAL_KEYS=/^(abgleich|abgleichBeobachtung|abgleichVerworfen|geraetEntfernen|'), 'Geraetedaten und Token');
+  nurFund(APP.replace('const GLOBAL_KEYS=/^(abgleich|abgleichBeobachtung|','const GLOBAL_KEYS=/^(abgleich|'), 'Geraetedaten und Token');
   // Speicher: Marke, null, anderes Repo (Kathies App, Test-Repo), Nachbau-Adresse, Unterordner, zweimal
   const mitSpeicher = (s) => APP.replace(SPEICHER_ZEILE, () => 'const KONTO_SPEICHER=' + s + ';');
   for (const s of [SPEICHER_MARKE, 'null', JSON.stringify({ ...SPEICHER_FAMILIE, repo: 'pahlborn/bis-school-app' }), JSON.stringify({ ...SPEICHER_FAMILIE, repo: 'pahlborn/bis-school-app-familie2' }),

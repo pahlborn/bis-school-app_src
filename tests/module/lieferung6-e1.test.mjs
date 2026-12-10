@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {observeSyncRejections,currentSyncRejections,syncRejectionResolved,syncRejectionDetails,unreadSyncRejections,acknowledgeSyncRejections} from '../../src/module/ansichtszustand.mjs';
+import {observeSyncRejections,forgetSyncRejectionAreas,currentSyncRejections,syncRejectionResolved,syncRejectionDetails,unreadSyncRejections,acknowledgeSyncRejections} from '../../src/module/ansichtszustand.mjs';
 import {ANNAHME_GRUENDE} from '../../src/module/annahme.mjs';
 const storage=()=>{const m=new Map();return{getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)}};
 const area='person:synthetic',other='person:other',allowed=new Set([area]);
@@ -36,4 +36,16 @@ test('E1 exact inverse rejects role/count/completion counterfaults; admission an
  for(const source of[index.replace("kontoIch()?.art==='admin'",'true'),index.replace('return scopedSyncRejections().length','return 0')])assert.throws(()=>invertE1File('index.html',source),assert.AssertionError);
  assert.throws(()=>invertE1File('src/module/geraeteabgleich.mjs',bridge.replace('gelesen&&!wartend','true')),assert.AssertionError);
  for(const file of['annahme','zulassung','abgleich','krypto'])assert.equal(await readFile(root+'src/module/'+file+'.mjs','utf8'),execFileSync('git',['show','d3c0703:src/module/'+file+'.mjs'],{cwd:root,encoding:'utf8'}),file+' unchanged');
+});
+
+
+test('E1 authorized area removal prunes only matching current rows/status, preserving unrelated observations and history',()=>{
+ const s=storage(),keep={bereich:other,grund:'format',id:'synthetic-remaining'},records=[rejected,keep];observeSyncRejections(s,report(records,{[area]:{ok:true,verworfen:[rejected]},[other]:{ok:true,verworfen:[keep]}}),1);
+ const before=JSON.parse(s.getItem('bq_abgleichBeobachtung')),history=s.getItem('bq_abgleichVerworfen');assert.equal(forgetSyncRejectionAreas(s,[area]),true);const after=JSON.parse(s.getItem('bq_abgleichBeobachtung'));
+ assert.deepEqual(after.aktuell,[before.aktuell[1]]);assert.deepEqual(after.bereiche,{[other]:before.bereiche[other]});assert.equal(after.folge,before.folge);assert.equal(currentSyncRejections(s,new Set([other])).length,1);assert.equal(s.getItem('bq_abgleichVerworfen'),history,'history retention belongs to the existing deletion caller');assert.equal(forgetSyncRejectionAreas(s,[area]),false,'idempotent');
+});
+
+test('E1 a later explicit deleted-area report cannot recreate pruned metadata; unrelated current warning remains',()=>{
+ const s=storage(),keep={bereich:other,grund:'format',id:'synthetic-remaining'};observeSyncRejections(s,report([rejected,keep],{[area]:{ok:true,verworfen:[rejected]},[other]:{ok:true,verworfen:[keep]}}),1);forgetSyncRejectionAreas(s,[area]);
+ for(const now of[2,3]){observeSyncRejections(s,report([keep],{[area]:{ok:false,fehler:'geloescht',verworfen:[]},[other]:{ok:true,verworfen:[keep]}}),now);const state=JSON.parse(s.getItem('bq_abgleichBeobachtung'));assert.equal(Object.hasOwn(state.bereiche,area),false,'terminal deletion signal must not recreate area metadata');assert.equal(currentSyncRejections(s,new Set([other])).length,1);assert.deepEqual(Object.keys(state.bereiche),[other]);}
 });

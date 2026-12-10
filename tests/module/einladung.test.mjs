@@ -383,7 +383,7 @@ jedeWelt('Anmeldename-Vorschlag, Rechte, Eingaben: Kind und Admin laden hier nic
 test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Math.random; Hilfsnamen eld/ELD_; nur im Testbau, nach konto', () => {
   const src = fs.readFileSync(new URL('../../src/module/einladung.mjs', import.meta.url), 'utf8');
   for (const w of ['fetch(', 'XMLHttpRequest', 'localStorage', 'sessionStorage', 'indexedDB', 'Math.random', 'Date.now', 'setTimeout', 'setInterval', 'document.', 'window.']) assert.equal(src.includes(w), false, w);
-  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./ereignisse.mjs', './bereiche.mjs', './geraeteabgleich.mjs', './konto.mjs']);
+  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./ansichtszustand.mjs', './ereignisse.mjs', './bereiche.mjs', './geraeteabgleich.mjs', './konto.mjs']);
   for (const m of src.matchAll(/^(?:export\s+)?(?:async\s+)?(?:function\s+([\w$]+)|(?:const|let|class)\s+([\w$]+))/gm)) {
     const name = m[1] || m[2];
     assert.ok(m[0].startsWith('export') || /^(eld|ELD_)/.test(name), name);

@@ -472,23 +472,28 @@ test('elternAusgetreten: nur der eigene Eintrag eines anderen Geraets zaehlt; el
   const a = mit(eintrag(pk, 'd_P3', pk));
   a.setItem('bq2_p_FREMD__events', '[1]');
   const st = JSON.parse(a.getItem(GERAETEABGLEICH_SPEICHER.staende)); st['kind:lern:p_FREMD'] = { log: [] }; a.setItem(GERAETEABGLEICH_SPEICHER.staende, JSON.stringify(st));
+  const observation={v:1,folge:9,am:'2026-12-08T00:00:00Z',aktuell:['person:'+pk,'familie:'+pk,'kind:lern:'+kk,'kind:lern:p_FREMD'].map(bereich=>({bereich,grund:'format',beobachtung:'9'})),bereiche:Object.fromEntries(['person:'+pk,'familie:'+pk,'kind:lern:'+kk,'kind:lern:p_FREMD'].map(area=>[area,{beobachtet:9}]))};a.setItem('bq_abgleichBeobachtung',JSON.stringify(observation));a.setItem('bq_abgleichVerworfen',JSON.stringify(observation.aktuell));
   const r = elternLokalEntfernen({ ablage: a, konto: P1.konto, now: now + 10000 });
   assert.deepEqual(r.kinder, [kk]);
   assert.equal(a.getItem('bq2_p_FREMD__events'), '[1]');
   assert.ok(Object.keys(JSON.parse(a.getItem(GERAETEABGLEICH_SPEICHER.staende))).includes('kind:lern:p_FREMD'), 'fremdes Kind: Bereichsstand bleibt');
-  const b = mit(eintrag(pk, 'd_P3', pk));
+  const remaining=JSON.parse(a.getItem('bq_abgleichBeobachtung'));assert.deepEqual(remaining.aktuell,[observation.aktuell.at(-1)]);assert.deepEqual(remaining.bereiche,{'kind:lern:p_FREMD':observation.bereiche['kind:lern:p_FREMD']});assert.deepEqual(JSON.parse(a.getItem('bq_abgleichVerworfen')),[observation.aktuell.at(-1)],'unrelated historical rejection remains');
+  const b = mit(eintrag(pk, 'd_P3', pk));b.setItem('bq_abgleichBeobachtung',JSON.stringify(observation));
   assert.deepEqual(elternLokalEntfernen({ ablage: b, konto: P1.konto, now: now + 10000, behalten: { kinder: [kk], familien: [pk] } }).kinder, [], 'behalten: Kind bleibt');
   assert.ok(b.getItem('bq2_' + kk + '__events') !== null);
+  const kept=JSON.parse(b.getItem('bq_abgleichBeobachtung'));assert.deepEqual(kept.aktuell,observation.aktuell.slice(1));assert.deepEqual(Object.keys(kept.bereiche),Object.keys(observation.bereiche).slice(1),'shared child/family metadata stays for the remaining actor');
 });
 test('kindLokalEntfernen: nur das Kind, auch ohne key/removeItem (dann wird sein Protokoll geleert)', () => {
   const m = new Map([['bq2_p_K1__events', '[1]'], ['bq2_p_K1__total', '3'], ['bq2_p_K2__events', '[2]'],
     [GERAETEABGLEICH_SPEICHER.staende, JSON.stringify({ 'kind:lern:p_K1': { log: [] }, 'kind:lern:p_K2': { log: [] }, 'person:p_K1': {} })]]);
   const a = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+  const observation={v:1,folge:7,am:'2026-12-08T00:00:00Z',aktuell:[{bereich:'kind:lern:p_K1',grund:'format'},{bereich:'person:p_K1',grund:'format'},{bereich:'kind:lern:p_K2',grund:'format'}],bereiche:{'kind:lern:p_K1':{beobachtet:7},'person:p_K1':{erledigt:6},'kind:lern:p_K2':{beobachtet:7}}};a.setItem('bq_abgleichBeobachtung',JSON.stringify(observation));
   const r = kindLokalEntfernen({ ablage: a, kind: 'p_K1' });
   assert.deepEqual(r, { bereiche: ['kind:lern:p_K1', 'person:p_K1'], schluessel: 1 });
   assert.deepEqual(Object.keys(JSON.parse(m.get(GERAETEABGLEICH_SPEICHER.staende))), ['kind:lern:p_K2']);
   assert.equal(m.get('bq2_p_K1__events'), '[]');
   assert.equal(m.get('bq2_p_K2__events'), '[2]', 'anderes Kind unberuehrt');
+  const kept=JSON.parse(a.getItem('bq_abgleichBeobachtung'));assert.deepEqual(kept.aktuell,[observation.aktuell[2]]);assert.deepEqual(kept.bereiche,{'kind:lern:p_K2':observation.bereiche['kind:lern:p_K2']});
 });
 
 test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Math.random; Hilfsnamen kdt/KDT_; nur im Testbau, nach geraete; keine Speicherstelle vergessen', () => {
@@ -507,4 +512,11 @@ test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Math.random; H
   assert.equal(testbau.includes('async function kindDatenExport('), true, 'im Testbau');
   assert.equal(testbau.includes('</script><b>'), false);
   assert.deepEqual(KINDDATEN_STELLEN.map((s) => s.key).length, new Set(KINDDATEN_STELLEN.map((s) => s.key)).size, 'keine doppelte Stelle');
+});
+
+
+test('E1 child removal prunes discovered grant observation only, leaving another grant current and historical',()=>{
+ const a=ablage(),own='freigabe:g_Synthetic',other='freigabe:g_Remaining';a.setItem('bq2_p_K1__events',JSON.stringify([{type:'grant_set',payload:{grant:'g_Synthetic'}}]));
+ const records=[{bereich:own,grund:'format'},{bereich:other,grund:'format'}];a.setItem('bq_abgleichBeobachtung',JSON.stringify({v:1,folge:4,aktuell:records,bereiche:{[own]:{beobachtet:4},[other]:{beobachtet:4}}}));a.setItem('bq_abgleichVerworfen',JSON.stringify(records));kindLokalEntfernen({ablage:a,kind:'p_K1'});
+ const retained=JSON.parse(a.getItem('bq_abgleichBeobachtung'));assert.deepEqual(retained.aktuell,[records[1]]);assert.deepEqual(retained.bereiche,{[other]:{beobachtet:4}});assert.deepEqual(JSON.parse(a.getItem('bq_abgleichVerworfen')),[records[1]]);
 });

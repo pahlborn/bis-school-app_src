@@ -103,6 +103,7 @@ export function observeSyncRejections(storage,report,now){
   const aktuell=report.verworfen.map(v=>({...v,grund:typeof v.grund==='string'&&v.grund.trim()&&v.grund!=='unknown'?v.grund:'grund-fehlt',am,beobachtung:String(folge)}));
   const bereiche={...(old?.bereiche||{})};
   for(const [area,b]of Object.entries(report.bereiche)){
+    if(b?.fehler==='geloescht'){delete bereiche[area];continue;}
     const previous=bereiche[area]||{};
     bereiche[area]={...previous,beobachtet:folge};
     // Only the producer can attest that it actually completed this area. An
@@ -121,4 +122,14 @@ export function syncRejectionResolved(storage,record){
   const observed=syncObservationRead(storage),sequence=Number(record?.beobachtung);
   // Legacy history has no observed ordering; its former outcome stays unknown.
   return Number.isSafeInteger(sequence)&&sequence>0&&Number.isSafeInteger(observed?.bereiche[record.bereich]?.erledigt)&&observed.bereiche[record.bereich].erledigt>sequence;
+}
+
+// Called only by existing authorized local-removal paths. Preserve unrelated
+// accounts, current rows, resolution facts and the observation sequence.
+export function forgetSyncRejectionAreas(storage,areas){
+  const previous=syncObservationRead(storage);if(!previous)return false;
+  const removed=new Set(areas),aktuell=previous.aktuell.filter(v=>!removed.has(v?.bereich));
+  const bereiche=Object.fromEntries(Object.entries(previous.bereiche).filter(([area])=>!removed.has(area)));
+  if(aktuell.length===previous.aktuell.length&&Object.keys(bereiche).length===Object.keys(previous.bereiche).length)return false;
+  storage.setItem(syncObservationKey,JSON.stringify({...previous,aktuell,bereiche}));return true;
 }
