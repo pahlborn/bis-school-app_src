@@ -99,6 +99,8 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
   3. Kein Satz erklärt den Unterschied zwischen richtigen Antworten und Sternen. Das widerspricht EP04 „Keine überraschende Kürzung nach dem Lösen“.
 - **Nebenbefund:** `state.stars` zählt richtige Antworten, nicht Sterne. Der Name führt in die Irre.
 - **Stand:** offen, Entscheidung Peter.
+- **Entscheidung (Peter, Karriereplan Version 4, 09.12.2026):** Jede gelöste Aufgabe gibt einen Stern, in jeder Quest, auch nach Tipp, Beispiel oder zweitem Versuch; nach „Show me the answer“ keiner. Kein Stern wird vor der Aufgabe angekündigt (Hinweis „⭐ 0 here …“ entfällt). Die Ergebniskarte zeigt nur die verdienten Sterne und einen Satz zum Tun, ohne Plätze, ohne „von 8“, nie „0“. Ein Extra-Stern nur mit Problem Solver, getrennt ausgewiesen. Der Nebenbefund (`state.stars` zählt richtige Antworten) ist bei der Umsetzung mitzubereinigen.
+- **Stand 10.12.2026:** entschieden, Umsetzung mit Auftrag.
 
 ## F-009 · Hilfe bei „Wie viele fehlen noch?“ für Kinder unverständlich
 
