@@ -3988,15 +3988,15 @@ function printSheet(only){
 function closeSheetDlg(){ const d=$('#sheetDlg'); if(d.close) d.close(); else d.removeAttribute('open'); }
 async function sharePdf(event){
   if(!currentSheet) return;
-  const msg=$('#sheetMsg'); msg.textContent='PDF wird erstellt …';
+  const msg=$('#sheetMsg'); msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'Creating PDF …':'PDF wird erstellt …';
   try{
     const bytes=await sheetPdf(currentSheet), name='Practice sheet '+(currentSheet.no?currentSheet.no+' ':'')+currentSheet.day+'.pdf', file=new File([bytes],name,{type:'application/pdf'});
     if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
       if(parentAccess&&state.screen==='about'&&!await askParentExit(event?.currentTarget||$('#sheetPdf'),'share')){msg.textContent='';return;}
-      try{ await navigator.share({files:[file], title:'Practice sheet'}); msg.textContent='PDF geteilt.'; return; }catch(e){ if(e && e.name==='AbortError'){ msg.textContent=''; return; } }
+      try{ await navigator.share({files:[file], title:'Practice sheet'}); msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'PDF shared.':'PDF geteilt.'; return; }catch(e){ if(e && e.name==='AbortError'){ msg.textContent=''; return; } }
     }
     const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-    msg.textContent='PDF gespeichert.';
+    msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'PDF saved.':'PDF gespeichert.';
   }catch(e){ msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'The PDF could not be created.':'Das PDF ließ sich nicht erstellen.'; console.error('pdf',e); }
 }
 

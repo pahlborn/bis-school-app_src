@@ -14,7 +14,7 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 - Die äußeren Quest-Karten beginnen geschlossen. In einer geöffneten Karte stehen Übungsdetails und Hilfe zunächst offen; „Coming up“ beginnt ebenfalls offen. Eigene zugeklappte Zustände und Lesepositionen bleiben bei der Rückkehr erhalten.
 - Der Übungsblattdialog im Elternbereich nutzt die vorhandene Inline-Hilfe und kanonischen Aktionen. Der gemeinsame Kinderdialog, erzeugte Blätter und Antworten bleiben unverändert. Die Mathematik-Hilfen verwenden die konkreten Hilfeschritte des Guides; zusätzliche App-Hinweise bleiben erhalten.
 - Die Aufgabenvorschau zeigt die tatsächlich erzeugten Fragen mit gemeinsamen Karten und Fragepunkten. Hilfe, Antworten und Rundenabschluss bleiben wie bisher bedienbar; die Antworten werden nicht gespeichert. Zurück bleibt bedienbar und führt zur geöffneten Quest. Die Kinderansicht wird beim Verlassen vollständig wiederhergestellt.
-- Lässt sich ein PDF im Elternbereich nicht erstellen, erscheint die Fehlermeldung in der gewählten Sprache. Die Meldung im Kinderbereich bleibt unverändert.
+- Meldungen beim Erstellen, Teilen und Speichern eines PDFs sowie die PDF-Fehlermeldung erscheinen im Elternbereich in der gewählten Sprache. Alle bisherigen Meldungen und Aktionen im Kinderbereich bleiben unverändert.
 - Help-Codes bleiben auch bei 530 px ungeteilt; vorhandene responsive Bausteine verwenden die tatsächliche Inhaltsbreite. Die App-Breite bleibt.
 
 ## Lieferung 6 · 0.166.0-beta (07.12.2026)
