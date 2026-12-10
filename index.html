@@ -6616,7 +6616,7 @@ function kontoElternStart(user,weiter){
   parentLoading.start();
 }
 function parentLoadingAuffrischen(){
-  if(!parentAccess||state.screen!=='about'||state.aboutTab!=='sheets')return;
+  if(!parentAccess||state.aboutTab!=='sheets')return;
   const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
   if(old){if(html)old.outerHTML=html;else old.remove();}
   else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
