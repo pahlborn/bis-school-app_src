@@ -111,6 +111,13 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
   3. Das Beispiel hat einen bekannten Teil, die Aufgabe zwei. Der Schritt, den das Kind braucht (185 + 200 zuerst zusammenrechnen), kommt im Beispiel nicht vor.
   4. Der Tipp davor („Keep the whole (515) separate from the known parts (185 + 200). Mark them on a number line. …“) ist abstrakt.
 - **Stand:** offen. Andere Aufgabenfamilien noch nicht geprüft.
+- **Entscheidung (Peter, 10.12.2026, nach Klick-Mock „Hilfe fehlende Teile“):** Familie `missing-part` wird so umgesetzt:
+  1. **Tipp („Show me how“), mit den Zahlen der Aufgabe:** „First add the stickers that are already counted: 185 + 200. Then count up from that number to 515.“ Bei nur einem gezählten Teil entfällt der erste Satz („Count up from 20 to 50.“).
+  2. **Erklärung nach dem Lösen, ganze Sätze statt Pfeile:** „First add the counted stickers: 185 + 200 = 385.“ (nur bei zwei oder mehr Teilen) · „Now count up from 385 to 515.“ · je Sprung „Jump 100: 385 + 100 = 485.“ · „100 + 30 = 130. So 130 stickers are left.“ (bei einem Sprung nur „So 40 stickers are left.“) · „Check: 385 + 130 = 515 ✓“. Sprünge in der Reihenfolge Hunderter, Zehner, Einer vom bekannten Teil aus (385 → 485 → 515), nicht über die nächste runde Zahl wie bisher (`numberHops`: +5, +10, +115).
+  3. **Bild:** Zahlenstrahl vom bekannten Teil bis zum Ganzen mit einem Bogen und „+100“, „+30“ je Sprung, statt der Karte „385 + 130 = 515“.
+  4. **Leichteres Beispiel („Show me an example“) und Brücke:** gleich viele gezählte Teile wie die Aufgabe des Kindes, z. B. „70 stickers altogether. 20 and 10 are already counted.“ (heute immer ein Teil, `bridgeFor`: `total:50, parts:[20]`).
+  - Andere Aufgabenfamilien bleiben ungeprüft (eigener Schritt).
+- **Stand 10.12.2026:** entschieden, Umsetzung im nächsten Atlas-Auftrag.
 
 ## F-010 · Glow-Frage zeigt nur die ersten drei Themen der Runde
 
