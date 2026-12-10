@@ -1,0 +1,18 @@
+// Labelled synthetic fixture: select only real generated questions in the current
+// round. This hook never supplies a prompt, an answer, or a replacement renderer.
+import {readFile} from 'node:fs/promises';
+import {styledFixture} from './paket-s-teil3-schritt1-hilfen.mjs';
+export function previewInstrument(raw){
+ return raw.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__parentPreviewFixture={
+  markChild(){this.nodes=[...play.childNodes];this.html=play.innerHTML;},
+  childRestored(){return this.nodes.length===play.childNodes.length&&this.nodes.every((n,i)=>n===play.childNodes[i])&&this.html===play.innerHTML;},
+  select(kind,visual=false){const i=state.round.findIndex(q=>q.kind===kind&&(!visual||q.visual));if(i<0)return null;state.idx=i;renderQuestion();return this.current();},
+  current(){const q=state.round[state.idx];return{kind:q.kind,prompt:q.prompt,visual:q.visual||'',options:q.options||null,htmlOptions:!!q.htmlOptions,label:q.label,index:state.idx,count:state.round.length};},
+  learning(){return JSON.stringify(Object.fromEntries(['attempts','log','sheets','gaps','stars','badges','tried','bridgeNext','best_numbers','best_round'].map(k=>[k,store.get(k,null)])));},
+  ephemeral(){return JSON.stringify({typed:state.typed,attempts:state.attempts,results:state.results});}
+ };})();</script>`);
+}
+export async function parentPreviewFixture(t,contextOptions={}){
+ const source=previewInstrument(await readFile(new URL('../index.html',import.meta.url),'utf8'));
+ return styledFixture(t,{source,contextOptions});
+}

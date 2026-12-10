@@ -13,6 +13,7 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 - Die beschlossenen Doppelblöcke auf Übersicht und Fachseite entfallen nach geprüftem Migrations-Zwischenstand. Kinderbereich, Aufgaben-/Datenlogik und Styleguide-Quelldateien bleiben außerhalb dieses Teils.
 - Die äußeren Quest-Karten beginnen geschlossen. In einer geöffneten Karte stehen Übungsdetails und Hilfe zunächst offen; „Coming up“ beginnt ebenfalls offen. Eigene zugeklappte Zustände und Lesepositionen bleiben bei der Rückkehr erhalten.
 - Der Übungsblattdialog im Elternbereich nutzt die vorhandene Inline-Hilfe und kanonischen Aktionen. Der gemeinsame Kinderdialog, erzeugte Blätter und Antworten bleiben unverändert. Die Mathematik-Hilfen verwenden die konkreten Hilfeschritte des Guides; zusätzliche App-Hinweise bleiben erhalten.
+- Die Aufgabenvorschau zeigt die tatsächlich erzeugten Fragen mit gemeinsamen Karten, Fragepunkten und deaktivierten Hilfe-/Antwortknöpfen. Zurück bleibt bedienbar und führt zur geöffneten Quest. Die Kinderansicht wird beim Verlassen vollständig wiederhergestellt.
 - Help-Codes bleiben auch bei 530 px ungeteilt; vorhandene responsive Bausteine verwenden die tatsächliche Inhaltsbreite. Die App-Breite bleibt.
 
 ## Lieferung 6 · 0.166.0-beta (07.12.2026)

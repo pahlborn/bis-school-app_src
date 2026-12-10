@@ -5,6 +5,19 @@ import assert from 'node:assert/strict';
 import {browserStarten,zustand,elternSeite,elternMenueAktion,detailsOeffnen} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
+// Primary recipe: bausteine.css .bq-step-cards auto-fit/minmax(145px), gap8.
+async function journeyGeometry(journey){return journey.evaluate(e=>{const grid=e.querySelector('.bq-journey-stages'),s=getComputedStyle(grid),box=x=>{const r=x.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};return{grid:box(grid),outer:box(e),display:s.display,gap:parseFloat(s.columnGap),scroll:grid.scrollWidth,client:grid.clientWidth,cards:[...grid.querySelectorAll(':scope > [data-stage]')].map(box)};});}
+function assertJourneyGeometry(m){
+ const near=(a,b,label)=>assert.ok(Math.abs(a-b)<1,label+': '+a+' vs '+b);
+ assert.equal(m.display,'grid','canonical stages are a grid');assert.equal(m.gap,8,'canonical gap');assert.equal(m.cards.length,4);
+ assert.ok(m.scroll<=m.client+1,'stage grid has no horizontal overflow');
+ const columns=Math.min(4,Math.max(1,Math.floor((m.grid.width+8)/153))),width=(m.grid.width-(columns-1)*8)/columns;
+ for(let i=0;i<4;i++){
+  const c=m.cards[i],column=i%columns;assert.ok(c.width>0&&c.height>0,'stage is painted');near(c.width,width,'equal canonical track width');near(c.x,m.grid.x+column*(width+8),'auto-fit column');
+  assert.ok(c.x>=m.outer.x-1&&c.right<=m.outer.right+1&&c.y>=m.grid.y-1&&c.bottom<=m.grid.bottom+1,'every full stage remains inside the actual disclosure and grid');
+  if(column)near(c.y,m.cards[i-column].y,'same row');else if(i)near(c.y,Math.max(...m.cards.slice(i-columns,i).map(x=>x.bottom))+8,'next row with canonical gap');
+ }
+}
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
 const tag = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
 const txt = (de, en) => ({ de, en });
@@ -111,11 +124,14 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   for(let i=0;i<8;i++){const s=await zustand(page),q=s.round[s.idx];if(i===0){if(await page.locator('#takeChallenge').isVisible())await page.locator('#takeChallenge').tap();await page.locator('#helpBtn').tap();}await tapRight(page,q);await page.locator('#nextBtn').tap();}
   await home();await enterParent();t=await mathe(page);assert.match(t,/Learning goal geschlossen/);assert.equal(await journey.locator('[data-stage="4"].done').count(),1);
   assert.match(await journey.innerText(),/Gehalten · 5 von 6 selbst im ersten Versuch richtig/);assert.ok(await page.evaluate(()=>window.__g.gapData().journey['M-N1'].quests.numbers.checks.some(x=>x.help)),'help occupies a slot; the other five independent answers confirm');
-  for(const lang of['de','en']){await mathe(page,lang);for(const viewport of[{width:768,height:1024},{width:1024,height:768}]){
+  for(const lang of['de','en']){await mathe(page,lang);for(const viewport of[{width:390,height:1100},{width:530,height:1100},{width:768,height:1024},{width:820,height:1100},{width:1024,height:768}]){
    await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    assert.equal(await journey.locator('[data-stage]').count(),4);
-   const boxes=await journey.locator('[data-stage]').evaluateAll(es=>es.map(e=>({x:Math.round(e.getBoundingClientRect().x),y:Math.round(e.getBoundingClientRect().y)})));
-   assert.equal(boxes.length,4,'canonical grid retains all stages');assert.ok(new Set(boxes.map(b=>b.x)).size>=1&&new Set(boxes.map(b=>b.y)).size>=1,'canonical flow uses actual available width');
+   assertJourneyGeometry(await journeyGeometry(journey));
+   // Counterexample: all four stages still exist, but an overflowing first
+   // stage must fail. Restore the exact style before continuing real actions.
+   const stage=journey.locator('[data-stage]').first(),style=await stage.getAttribute('style');await stage.evaluate(e=>e.style.width='200%');
+   const broken=await journeyGeometry(journey);assert.throws(()=>assertJourneyGeometry(broken),assert.AssertionError,'geometry guard rejects a real overflowing canonical stage despite unchanged count');await stage.evaluate((e,style)=>style===null?e.removeAttribute('style'):e.setAttribute('style',style),style);assertJourneyGeometry(await journeyGeometry(journey));
    await elternSeite(page,'sheets');assert.ok(await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').evaluate(e=>e.getBoundingClientRect().height>=44));await mathe(page,lang);
    await journey.screenshot({path:process.env.BQ_HELD_SCREENSHOTS?process.env.BQ_HELD_SCREENSHOTS+'/'+lang+'-'+viewport.width+'.png':'/tmp/bq-held-'+lang+'-'+viewport.width+'.png'});
   }}
@@ -195,7 +211,7 @@ test('W1 independent-first touch: tip/example/solution preserve stars and raw co
   for(const lang of['de','en']){
    await mathe(page,lang);const j=page.locator('#parent-quest-numbers [data-quest-journey="numbers"]');const text=await j.innerText();
    assert.match(text,lang==='de'?/Gruppe 3/:/Group 3/);assert.match(text,lang==='de'?/Gruppe 1: 4 von 6/:/Group 1: 4 of 6/);assert.match(text,lang==='de'?/Gruppe 2: 0 von 6/:/Group 2: 0 of 6/);assert.match(text,lang==='de'?/selbst im ersten Versuch/:/independently on the first try/);
-   for(const viewport of[{width:768,height:1024},{width:1024,height:768}]){await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
+   for(const viewport of[{width:390,height:1100},{width:530,height:1100},{width:768,height:1024},{width:820,height:1100},{width:1024,height:768}]){await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
   }
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}

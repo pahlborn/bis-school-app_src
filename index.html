@@ -513,7 +513,7 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 .about h2{margin:18px 0 6px}.about h2:first-child{margin-top:0}
 .about h3{margin:14px 0 4px}
 
-.about ul:not(.klist):not(.bq-step-list):not(.bq-bullets),.about ol:not(.bq-step-list){padding-left:22px;margin:6px 0}
+.about ul:not(.klist):not(.bq-step-list):not(.bq-bullets),.about ol:not(.bq-step-list):not(.bq-journey-stages){padding-left:22px;margin:6px 0}
 .about .note{background:var(--soft);border-left:5px solid var(--sun);border-radius:12px;padding:10px 14px;margin:10px 0}
 .about a{word-break:break-word}
 
@@ -2746,7 +2746,7 @@ function applyChildRoute(){
 function childBack(){if(childEntry?.previous&&childReadings.has(childEntry.previous)){rememberChild();history.back();return true;}return false;}
 document.addEventListener('click',()=>{rememberChild();rememberParent();},true);
 function show(name,{waitingForParent=false}={}){
-  if(parentPreview && name!=='play')parentPreview=null;
+  if(parentPreview && name!=='play'){restoreParentPreviewSurface();parentPreview=null;}
   if(name!=='about'&&!parentPreview&&!(name==='login'&&waitingForParent&&parentAccess&&adultUser?.role==='parent'))parentLock();
   // With accounts, every screen needs a login: children their own, grown-ups only the grown-ups area.
   if(accountsOn() && name!=='login' && !(parentPreview && parentAccess) && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
@@ -2837,14 +2837,14 @@ function startParentPreview(k,push=true){
   if(!parentAccess || !WORLDS[k] || isLocked(k))return;
   const nm=playerName()||viewedKid()||(PL()==='de'?'Ihr Kind':'your child');
   rememberParent();const reading=readingState($('#aboutBody'),window);
-  parentPreview={reading,saved:JSON.parse(JSON.stringify(state)),notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
+  parentPreview={reading,saved:JSON.parse(JSON.stringify(state)),childWorld:$('#worldChip').textContent,childStars:$('#roundStars').textContent,notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
   if(push)history.pushState({bqPreview:true,bqPreviewReturn:true,bqOrigin:parentEntry?.id},'',parentHref('#eltern/vorschau/'+k));
   else if(!history.state?.bqPreview)history.replaceState({bqPreview:true,bqPreviewReturn:false,bqOrigin:parentEntry?.id},'',location.href);
   startRound(k);
 }
 function endParentPreview(){
   if(!parentPreview)return;
-  const saved=parentPreview.saved,reading=parentPreview.reading;parentPreview=null;
+  const saved=parentPreview.saved,reading=parentPreview.reading;restoreParentPreviewSurface();parentPreview=null;
   for(const key of Object.keys(state))if(!Object.hasOwn(saved,key))delete state[key];
   Object.assign(state,saved);renderSheets();show('about');restoreReading($('#aboutBody'),window,reading);if(history.state?.bqPreview){if(history.state.bqPreviewReturn)history.back();else{const hash=parentHref('#eltern/fach/'+state.psubj);if(parentEntry)parentEntry.hash=hash;history.replaceState({bqReading:parentEntry?.id},'',hash);}}snapshot();
 }
@@ -2898,8 +2898,31 @@ function renderDots(){
   const d=$('#dots'); d.innerHTML='';
   state.round.forEach((_,i)=>{ const s=document.createElement('span'); s.className='dot'+(state.results[i]===true?' good':state.results[i]===false?' bad':state.results[i]==='seen'?' seen':i===state.idx?' cur':''); d.appendChild(s); });
 }
+/* Parent-only page 2.5 composition. Keep the child's actual nodes and listeners
+   intact while presenting the generated question with the canonical recipes. */
+function restoreParentPreviewSurface(){
+  if(parentPreview?.playChildren){
+    play.replaceChildren(parentPreview.playChildren);
+    $('#worldChip').textContent=parentPreview.childWorld;$('#roundStars').textContent=parentPreview.childStars;
+  }
+}
+function renderParentPreviewQuestion(q){
+  if(!parentPreview.playChildren){
+    parentPreview.playChildren=document.createDocumentFragment();
+    parentPreview.playChildren.append(...play.childNodes);
+  }
+  const button=(text,variant='secondary',attrs='')=>`<button type="button" class="bq-button bq-button--${variant}" ${attrs} disabled>${text}</button>`;
+  const progress='Question '+(state.idx+1)+' of '+state.round.length;
+  const options=q.kind==='mc'?q.options.map((o,i)=>button(q.htmlOptions?o:esc(o),'secondary',`data-i="${i}"`)).join('')
+    :q.kind==='type'?'<output class="bq-soft-card" id="typedOut" aria-label="Answer">—</output><div class="bq-actions">'+['1','2','3','4','5','6','7','8','9','⌫','0','Check'].map(k=>button(k,k==='Check'?'primary':'secondary',k==='⌫'?'aria-label="Delete"':'')).join('')+'</div>'
+    :'<p>'+esc(q.slots?q.slots.join(' · '):q.hint||'Tap the steps in order')+'</p>'+q.items.map((item,i)=>button(esc(item),'secondary',`data-i="${i}"`)).join('')+button('Check my order','primary');
+  play.innerHTML=`<section class="bq-card" data-parent-task-preview><div class="bq-row"><button type="button" class="bq-button bq-button--secondary" id="quitBtn" aria-label="Back to home">‹</button><strong>Big Quest</strong><span id="worldChip" class="bq-badge bq-badge--focus-neutral">${esc(WORLDS[state.world].name)}</span><span>⭐ <span id="roundStars">0</span></span>${button('ⓘ','secondary','data-help="play" aria-label="Help"')}</div><div id="dots" class="bq-dots" aria-label="${progress}">${state.round.map((_,i)=>'<i class="bq-dot'+(i===state.idx?' bq-dot--outline':'')+'"></i>').join('')}</div><section class="bq-soft-card bq-stack"><div id="parentPreviewNote" class="bq-notice bq-notice--info" role="status">${esc(parentPreview.notice)}</div><p id="qLabel" class="bq-mini-title">${q.neuland?'🆕 New! · ':''}${esc(q.label)} · ${progress}</p><h3 id="qPrompt">${q.prompt}</h3><div id="qVisual" class="visual" style="--world:${(WORLDS[q.world]||WORLDS[state.world]).color}"${q.visual?'':' hidden'}>${q.visual||''}</div><div id="qAnswers" class="bq-stack">${options}</div><div id="helpRow" class="bq-actions">${button(esc(helpLabels(q)[0]),'text','id="helpBtn"')}</div></section></section>`;
+  $('#quitBtn').addEventListener('click',endParentPreview);
+  window.scrollTo(0,0);
+}
 function renderQuestion(){
   const q=state.round[state.idx];
+  if(parentPreview){renderParentPreviewQuestion(q);return;}
   if(!state.starRound)beginStarRound();
   state.starOffer=parentPreview?{stars:0,bonus:false}:starRewards.offer(q,state.world==='today');
   $('#roundStarRule').textContent=(state.starOffer.stars?STAR_TEXT[contentLanguage()].one:STAR_TEXT[contentLanguage()].zero)+(state.starOffer.bonus?' '+STAR_TEXT[contentLanguage()].bonus:'');
