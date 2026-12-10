@@ -1,0 +1,1241 @@
+{
+  "task": "CODEX-BQ-PARENT-SG-V2-TEIL1-20261210-01",
+  "purpose": "Affected final German Evaluation FAQ prose and open Help states only; prior058 unaffected pairs carried by exact one-line source equivalence.",
+  "synthetic": true,
+  "physicalDevice": false,
+  "started_at": "2026-12-10T21:35:00.523Z",
+  "commit": "aba32b89967b1c93e8fff9ac2f3565a5b9ced519",
+  "sourceSHA256": "82771d37aeda84f282f96be1b77be3888ee7f781f8756fc21b25c65cbbaf1c71",
+  "captures": [
+    {
+      "name": "help-evaluation-open-app-de-light",
+      "width": 390,
+      "file": "390-help-evaluation-open-app-de-light.png",
+      "sha256": "4f718ac3311fd910db5f368b2ee9e023a1b5c32ac18a06b38f86d280c9ad4806",
+      "observed_at": "2026-12-10T21:35:14.573Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "light"
+        },
+        "rect": {
+          "x": 18,
+          "width": 354,
+          "right": 372,
+          "height": 3296.78125,
+          "contentWidth": 354,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 354,
+        "clientWidth": 354,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 390,
+          "right": 390,
+          "height": 3362.78125,
+          "contentWidth": 354,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-guide-DE-light",
+      "width": 390,
+      "file": "390-help-evaluation-open-guide-DE-light.png",
+      "sha256": "9b29fc84229a898cff0e1ad4a0228e7369d959e0e45903492be0d0785d080d6c",
+      "observed_at": "2026-12-10T21:35:15.217Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 374,
+          "right": 382,
+          "height": 3519.640625,
+          "contentWidth": 338,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 374,
+        "clientWidth": 374,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-app-de-light",
+      "width": 390,
+      "file": "390-help-all-open-app-de-light.png",
+      "sha256": "ad11dd25ab379fcbcbe864749e287c329a770a9b10903806baa391ed1190b7a1",
+      "observed_at": "2026-12-10T21:35:17.883Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "light"
+        },
+        "rect": {
+          "x": 18,
+          "width": 354,
+          "right": 372,
+          "height": 12053.40625,
+          "contentWidth": 354,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 354,
+        "clientWidth": 354,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 390,
+          "right": 390,
+          "height": 12119.40625,
+          "contentWidth": 354,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-guide-DE-light",
+      "width": 390,
+      "file": "390-help-all-open-guide-DE-light.png",
+      "sha256": "4d7263554ef429270f0ff3ffc8c5a65a0fbdefc233bde3cc97cc8fcb522f700f",
+      "observed_at": "2026-12-10T21:35:18.734Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 374,
+          "right": 382,
+          "height": 11900.703125,
+          "contentWidth": 338,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 374,
+        "clientWidth": 374,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-app-de-dark",
+      "width": 390,
+      "file": "390-help-evaluation-open-app-de-dark.png",
+      "sha256": "a72428c2040da715270863bb4857a47adff88d63653af8802fe4a91f7acd2821",
+      "observed_at": "2026-12-10T21:35:21.731Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "dark"
+        },
+        "rect": {
+          "x": 18,
+          "width": 354,
+          "right": 372,
+          "height": 3296.78125,
+          "contentWidth": 354,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 354,
+        "clientWidth": 354,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 390,
+          "right": 390,
+          "height": 3362.78125,
+          "contentWidth": 354,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-guide-DE-dark",
+      "width": 390,
+      "file": "390-help-evaluation-open-guide-DE-dark.png",
+      "sha256": "45c02206d6d6896de816ada98e90ee1ad04be857d314bbbd04d40134d759f4b5",
+      "observed_at": "2026-12-10T21:35:22.174Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 374,
+          "right": 382,
+          "height": 3519.640625,
+          "contentWidth": 338,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 374,
+        "clientWidth": 374,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-app-de-dark",
+      "width": 390,
+      "file": "390-help-all-open-app-de-dark.png",
+      "sha256": "c9b26216c7603f4ecbb48bcfe90833f451590eecbcd4a3ae10963abc0c4d298f",
+      "observed_at": "2026-12-10T21:35:24.896Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "dark"
+        },
+        "rect": {
+          "x": 18,
+          "width": 354,
+          "right": 372,
+          "height": 12053.40625,
+          "contentWidth": 354,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 354,
+        "clientWidth": 354,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 390,
+          "right": 390,
+          "height": 12119.40625,
+          "contentWidth": 354,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-guide-DE-dark",
+      "width": 390,
+      "file": "390-help-all-open-guide-DE-dark.png",
+      "sha256": "ef885dc70445b08180619e014dffe978e89f724e5084600f858d2589653ba276",
+      "observed_at": "2026-12-10T21:35:25.591Z",
+      "geometry": {
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 374,
+          "right": 382,
+          "height": 11900.703125,
+          "contentWidth": 338,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 374,
+        "clientWidth": 374,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-app-de-light",
+      "width": 530,
+      "file": "530-help-evaluation-open-app-de-light.png",
+      "sha256": "ac162b1a37d782e84375cac1db7520a74ace1b51aa71fc0101bc560d305fd9e9",
+      "observed_at": "2026-12-10T21:35:38.097Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "light"
+        },
+        "rect": {
+          "x": 18,
+          "width": 494,
+          "right": 512,
+          "height": 2969.84375,
+          "contentWidth": 494,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 494,
+        "clientWidth": 494,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 530,
+          "right": 530,
+          "height": 3035.84375,
+          "contentWidth": 494,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-guide-DE-light",
+      "width": 530,
+      "file": "530-help-evaluation-open-guide-DE-light.png",
+      "sha256": "015f62bc690aa900de52ac11c05a7b1761a45341c5bc3596759bb73c2f90255c",
+      "observed_at": "2026-12-10T21:35:38.667Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 514,
+          "right": 522,
+          "height": 3156.03125,
+          "contentWidth": 478,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 514,
+        "clientWidth": 514,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-app-de-light",
+      "width": 530,
+      "file": "530-help-all-open-app-de-light.png",
+      "sha256": "7eb7ea5c129115c1166b02b30463efaffbb20c87f0252eeb38d971d46d07bcba",
+      "observed_at": "2026-12-10T21:35:41.385Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "light"
+        },
+        "rect": {
+          "x": 18,
+          "width": 494,
+          "right": 512,
+          "height": 9975.609375,
+          "contentWidth": 494,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 494,
+        "clientWidth": 494,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 530,
+          "right": 530,
+          "height": 10041.609375,
+          "contentWidth": 494,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-guide-DE-light",
+      "width": 530,
+      "file": "530-help-all-open-guide-DE-light.png",
+      "sha256": "3d3750378a8090fb819f4868cb023e8d6ea222886cebe05935353ec86071e6a9",
+      "observed_at": "2026-12-10T21:35:42.105Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 514,
+          "right": 522,
+          "height": 9860.328125,
+          "contentWidth": 478,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 514,
+        "clientWidth": 514,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-app-de-dark",
+      "width": 530,
+      "file": "530-help-evaluation-open-app-de-dark.png",
+      "sha256": "c4e668929976f8cb6b3c5e3e073ecd93e1dbdab601eacc36a7f368f1facb6bd3",
+      "observed_at": "2026-12-10T21:35:45.388Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "dark"
+        },
+        "rect": {
+          "x": 18,
+          "width": 494,
+          "right": 512,
+          "height": 2969.84375,
+          "contentWidth": 494,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 494,
+        "clientWidth": 494,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 530,
+          "right": 530,
+          "height": 3035.84375,
+          "contentWidth": 494,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-guide-DE-dark",
+      "width": 530,
+      "file": "530-help-evaluation-open-guide-DE-dark.png",
+      "sha256": "76f3d188759b2d58c968ace16762c92c5d4186eece17898307565bc6e0982c43",
+      "observed_at": "2026-12-10T21:35:45.916Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 514,
+          "right": 522,
+          "height": 3156.03125,
+          "contentWidth": 478,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 514,
+        "clientWidth": 514,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-app-de-dark",
+      "width": 530,
+      "file": "530-help-all-open-app-de-dark.png",
+      "sha256": "56bdf819762bbc5bf950dd7841bdec7bcaeb02f58c9e06d232febb73e1282f7b",
+      "observed_at": "2026-12-10T21:35:48.585Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "dark"
+        },
+        "rect": {
+          "x": 18,
+          "width": 494,
+          "right": 512,
+          "height": 9975.609375,
+          "contentWidth": 494,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 494,
+        "clientWidth": 494,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 0,
+          "width": 530,
+          "right": 530,
+          "height": 10041.609375,
+          "contentWidth": 494,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-guide-DE-dark",
+      "width": 530,
+      "file": "530-help-all-open-guide-DE-dark.png",
+      "sha256": "aec208b4bd5ba2e51b7575fa2e5bcf15e2fc3001d52d16f21816fffbeec0eaf1",
+      "observed_at": "2026-12-10T21:35:49.430Z",
+      "geometry": {
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 8,
+          "width": 514,
+          "right": 522,
+          "height": 9860.328125,
+          "contentWidth": 478,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 514,
+        "clientWidth": 514,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-app-de-light",
+      "width": 820,
+      "file": "820-help-evaluation-open-app-de-light.png",
+      "sha256": "61fe02670388636ce4834bd9eac1f4673ef193c6a2e40042f588f2128a500174",
+      "observed_at": "2026-12-10T21:36:02.384Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "light"
+        },
+        "rect": {
+          "x": 148,
+          "width": 524,
+          "right": 672,
+          "height": 2837.09375,
+          "contentWidth": 524,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 524,
+        "clientWidth": 524,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 130,
+          "width": 560,
+          "right": 690,
+          "height": 2903.09375,
+          "contentWidth": 524,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-guide-DE-light",
+      "width": 820,
+      "file": "820-help-evaluation-open-guide-DE-light.png",
+      "sha256": "aff4ad2a07c915d0c1a44849dbac3c14dca9c5de5ee5681611de8c6cd284ed60",
+      "observed_at": "2026-12-10T21:36:03.281Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 16,
+          "width": 788,
+          "right": 804,
+          "height": 2548.9375,
+          "contentWidth": 752,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 788,
+        "clientWidth": 788,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-app-de-light",
+      "width": 820,
+      "file": "820-help-all-open-app-de-light.png",
+      "sha256": "9dbd12ebcb34b8cfd9dc2c749e75c1a810da515dff808edc0f592ca72ceea9f9",
+      "observed_at": "2026-12-10T21:36:06.384Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "light"
+        },
+        "rect": {
+          "x": 148,
+          "width": 524,
+          "right": 672,
+          "height": 9610.984375,
+          "contentWidth": 524,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 524,
+        "clientWidth": 524,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 130,
+          "width": 560,
+          "right": 690,
+          "height": 9676.984375,
+          "contentWidth": 524,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-guide-DE-light",
+      "width": 820,
+      "file": "820-help-all-open-guide-DE-light.png",
+      "sha256": "7309b49b31787d8ef4ca53be6df1a4cd24c7d572d1a3adc310a91ec65f2f9876",
+      "observed_at": "2026-12-10T21:36:07.218Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "light",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 16,
+          "width": 788,
+          "right": 804,
+          "height": 7581.8125,
+          "contentWidth": 752,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 788,
+        "clientWidth": 788,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-app-de-dark",
+      "width": 820,
+      "file": "820-help-evaluation-open-app-de-dark.png",
+      "sha256": "97d37dcd3cd7b2ac16a769134c30a1a626cd63f43d87e66d8bfbcf0c4191fb3f",
+      "observed_at": "2026-12-10T21:36:10.814Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "dark"
+        },
+        "rect": {
+          "x": 148,
+          "width": 524,
+          "right": 672,
+          "height": 2837.09375,
+          "contentWidth": 524,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 524,
+        "clientWidth": 524,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 130,
+          "width": 560,
+          "right": 690,
+          "height": 2903.09375,
+          "contentWidth": 524,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-evaluation-open-guide-DE-dark",
+      "width": 820,
+      "file": "820-help-evaluation-open-guide-DE-dark.png",
+      "sha256": "2bcdbdcc7786ab2eb4133081d0b2556dd7035982fd1ec356d5b60d1806da6545",
+      "observed_at": "2026-12-10T21:36:11.441Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 16,
+          "width": 788,
+          "right": 804,
+          "height": 2548.9375,
+          "contentWidth": 752,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 788,
+        "clientWidth": 788,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-app-de-dark",
+      "width": 820,
+      "file": "820-help-all-open-app-de-dark.png",
+      "sha256": "6be3deb51ed58b65d37987dbe7ad8376bff4ef32330f6193d4d746ee7a32d94a",
+      "observed_at": "2026-12-10T21:36:14.615Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "preset": "peter",
+          "palette": "honig",
+          "shadow": "subtle",
+          "button": "shadow",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "dialog": "surface",
+          "theme": "dark"
+        },
+        "rect": {
+          "x": 148,
+          "width": 524,
+          "right": 672,
+          "height": 9610.984375,
+          "contentWidth": 524,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 524,
+        "clientWidth": 524,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": {
+          "x": 130,
+          "width": 560,
+          "right": 690,
+          "height": 9676.984375,
+          "contentWidth": 524,
+          "containerType": "normal",
+          "overflowX": "visible"
+        }
+      },
+      "horizontalValid": true
+    },
+    {
+      "name": "help-all-open-guide-DE-dark",
+      "width": 820,
+      "file": "820-help-all-open-guide-DE-dark.png",
+      "sha256": "660dd41e6aef72d71a62250701be5f5aca6e9a95f144b3ea0e1a7a422c1fb153",
+      "observed_at": "2026-12-10T21:36:15.351Z",
+      "geometry": {
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "rootData": {
+          "palette": "honig",
+          "preset": "peter",
+          "theme": "dark",
+          "themeChoice": "system",
+          "device": "desktop",
+          "button": "shadow",
+          "overviewEvaluation": "with",
+          "dialog": "surface",
+          "subjects": "tiles",
+          "questDisplay": "bars",
+          "parentHead": "child",
+          "notice": "strip",
+          "viewerRole": "parent",
+          "loadState": "normal",
+          "shadow": "subtle"
+        },
+        "rect": {
+          "x": 16,
+          "width": 788,
+          "right": 804,
+          "height": 7581.8125,
+          "contentWidth": 752,
+          "containerType": "inline-size",
+          "overflowX": "visible"
+        },
+        "scrollWidth": 788,
+        "clientWidth": 788,
+        "withinViewport": true,
+        "horizontalAncestorClips": [],
+        "app": null
+      },
+      "horizontalValid": true
+    }
+  ],
+  "pairs": [
+    {
+      "state": "help-evaluation-open",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-help-evaluation-open-app-de-light.png",
+      "guide": "390-help-evaluation-open-guide-DE-light.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-all-open",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-help-all-open-app-de-light.png",
+      "guide": "390-help-all-open-guide-DE-light.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-evaluation-open",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-help-evaluation-open-app-de-dark.png",
+      "guide": "390-help-evaluation-open-guide-DE-dark.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-all-open",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-help-all-open-app-de-dark.png",
+      "guide": "390-help-all-open-guide-DE-dark.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-evaluation-open",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-help-evaluation-open-app-de-light.png",
+      "guide": "530-help-evaluation-open-guide-DE-light.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-all-open",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-help-all-open-app-de-light.png",
+      "guide": "530-help-all-open-guide-DE-light.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-evaluation-open",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-help-evaluation-open-app-de-dark.png",
+      "guide": "530-help-evaluation-open-guide-DE-dark.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-all-open",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-help-all-open-app-de-dark.png",
+      "guide": "530-help-all-open-guide-DE-dark.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-evaluation-open",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-help-evaluation-open-app-de-light.png",
+      "guide": "820-help-evaluation-open-guide-DE-light.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-all-open",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-help-all-open-app-de-light.png",
+      "guide": "820-help-all-open-guide-DE-light.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-evaluation-open",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-help-evaluation-open-app-de-dark.png",
+      "guide": "820-help-evaluation-open-guide-DE-dark.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    },
+    {
+      "state": "help-all-open",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-help-all-open-app-de-dark.png",
+      "guide": "820-help-all-open-guide-DE-dark.png",
+      "note": "Final DE surrounding prose aligned. Existing live import/catalog controls explicitly retained under rule3; full catalog versus isolated Guide sample; native-only FAQ/clause baseline predicate retained under rule5."
+    }
+  ],
+  "node": "v22.23.4",
+  "chromium": "141.0.7390.37",
+  "finished_at": "2026-12-10T21:36:15.380Z",
+  "sourceSHA256After": "82771d37aeda84f282f96be1b77be3888ee7f781f8756fc21b25c65cbbaf1c71"
+}

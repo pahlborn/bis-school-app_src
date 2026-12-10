@@ -1,0 +1,560 @@
+{
+  "task": "CODEX-BQ-PARENT-SG-V2-TEIL1-20261210-02",
+  "started_at": "2026-12-10T22:34:59.303Z",
+  "commit": "231b33567114acf745ceea2b926f17f6332fb42a",
+  "sourceSHA256": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017",
+  "harnessSHA256": "a7ac50bd21ae150e0af60f854ae9d905e748bca2b81829b3fff59cf568113623",
+  "synthetic": true,
+  "physicalDevice": false,
+  "node": "v22.23.4",
+  "captures": [
+    {
+      "file": "390-preview-order-app-de-light.png",
+      "sha256": "f408a3a1c61ce49335c0b846c965387e7600fb1dacd5a7647d08b78818f4f2e4",
+      "domSHA256": "b71f3ac1ca29f1958c3e04435d952a9da722de66e79b12b666f75ead368ea395",
+      "observed_at": "2026-12-10T22:35:08.112Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-order-guide-DE-light.png",
+      "sha256": "9b75b46ae90cde42e6a07b238604cd3f4769f1a8531cf8428cb0a275ced7af8c",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:35:08.228Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-order-app-en-light.png",
+      "sha256": "654ea9a5267ae2ac0f9be4a354f5d5fe4c43da7ae8c798bb706a322ee96b1005",
+      "domSHA256": "41a199032cbc0b5a34bbeb3e25b6e1e3c68b8cab01bcfff28a3ae4e797795f07",
+      "observed_at": "2026-12-10T22:35:08.698Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-order-app-de-dark.png",
+      "sha256": "d709eb24203a4eff92fc5f2f4e44923e8a6fe848d5df63bd0211ff91e3fa0fa5",
+      "domSHA256": "340dde2be731a083d14b9ff6291c9e1ae0edbc74ebd8b6c54f2483593f3a4b62",
+      "observed_at": "2026-12-10T22:35:09.158Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-order-guide-DE-dark.png",
+      "sha256": "6968627d88862f9a3f708d4e072e06155d90a639f5cd0bba5830d0f6244dc969",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:35:09.273Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-order-app-en-dark.png",
+      "sha256": "81b5e5410f9d74b96b7a8ab5aafecd6fadcd8b605a16f7b389c1194e2ca9414f",
+      "domSHA256": "e1e5384a876fb2f7c4275eba26b929c8f6f0813f5ad4381430f196f6daaa75b1",
+      "observed_at": "2026-12-10T22:35:09.739Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-order-app-de-light.png",
+      "sha256": "30bfb2ff523c8d2d0fb9e939b034d9a3c18b481bc670f0ec44e69f02f1d0f0ca",
+      "domSHA256": "12df07c9e0e90a5573a2fb7fb777ab61e83b67fa5c13e21cf2fba8f81b8e93d1",
+      "observed_at": "2026-12-10T22:35:17.592Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-order-guide-DE-light.png",
+      "sha256": "736cabef0cec0edaaff75385eb43ff25e74e31a97b0745c8037a7b6b1dc666f3",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:35:17.709Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-order-app-en-light.png",
+      "sha256": "bcea1b44f0a28decc945a281e7fa89abbab315a38997f59e6aed43b42e9e2321",
+      "domSHA256": "74698e02269da73959af02124a620278bb9e0b262707f9eb43718f85ee06b1cd",
+      "observed_at": "2026-12-10T22:35:18.157Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-order-app-de-dark.png",
+      "sha256": "6ab5f3779b38339055da07447b626f0661b46e4f6080bf22960949af4b657769",
+      "domSHA256": "9309b6c06827940e183b0c90cd4b4b6a5d1af8fb6d4fad83363253d401814cff",
+      "observed_at": "2026-12-10T22:35:18.623Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-order-guide-DE-dark.png",
+      "sha256": "3406d93029bcecf792efabe8d3569cd9f07c03a1f27c08376166a1336a86126c",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:35:18.725Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-order-app-en-dark.png",
+      "sha256": "d456fc0654f1cfe505ee533a78b115c21e493a0044f521bdcaa202dbf4d097dc",
+      "domSHA256": "5a8ac8a2fee8ed7c85ebc288dd93812bab3187529e99b1ccdfba6076b30870cc",
+      "observed_at": "2026-12-10T22:35:19.155Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-order-app-de-light.png",
+      "sha256": "8fa8c832d766a8e9b9a00db052eda50df148bb0790e33f8a8fde8ad3db133457",
+      "domSHA256": "56955dd59ea8a554c7f2c81556647d69298a1e1ab2f78349697fd22cb532ac8c",
+      "observed_at": "2026-12-10T22:35:27.175Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-order-guide-DE-light.png",
+      "sha256": "6ae20e2bbb69108cc51fb0718c1a57f43868114ca7ff21acbd6d3ec99c4392f5",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:35:27.295Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-order-app-en-light.png",
+      "sha256": "40b387a813094090698b19ea09199c8dd3fe807753ac33fe090b97513c7f78d6",
+      "domSHA256": "0bf8bc23941e73697eb374eabfec02c8c9dab2b7827416c75236962adfdeca18",
+      "observed_at": "2026-12-10T22:35:27.783Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-order-app-de-dark.png",
+      "sha256": "601a9d6c71c03369fb46e1e0b834da6d2e6f6eb7d9228407132280335648f115",
+      "domSHA256": "448e0840c47d56688a584ba4996a9e47ec65f081b3e521003f659224e2205a88",
+      "observed_at": "2026-12-10T22:35:28.432Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-order-guide-DE-dark.png",
+      "sha256": "a5f7534babb9a8e8d62ab08bde843d16449faad42f9876d43702f929f1864aa2",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:35:28.554Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-order-app-en-dark.png",
+      "sha256": "da404ceec179e995f357f99c6f7a36aa55cc396668adb00125a869170371b5b1",
+      "domSHA256": "4becc1e82953a8a5520e247a4701d09d31fda3edaf7462f163027660cb3e4219",
+      "observed_at": "2026-12-10T22:35:29.044Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    }
+  ],
+  "pairs": [
+    {
+      "state": "task-preview-order",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-preview-order-app-de-light.png",
+      "guide": "390-preview-order-guide-DE-light.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-preview-order-app-en-light.png",
+      "guide": "390-preview-order-guide-DE-light.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-preview-order-app-de-dark.png",
+      "guide": "390-preview-order-guide-DE-dark.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-preview-order-app-en-dark.png",
+      "guide": "390-preview-order-guide-DE-dark.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-preview-order-app-de-light.png",
+      "guide": "530-preview-order-guide-DE-light.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-preview-order-app-en-light.png",
+      "guide": "530-preview-order-guide-DE-light.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-preview-order-app-de-dark.png",
+      "guide": "530-preview-order-guide-DE-dark.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-preview-order-app-en-dark.png",
+      "guide": "530-preview-order-guide-DE-dark.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-preview-order-app-de-light.png",
+      "guide": "820-preview-order-guide-DE-light.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-preview-order-app-en-light.png",
+      "guide": "820-preview-order-guide-DE-light.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-preview-order-app-de-dark.png",
+      "guide": "820-preview-order-guide-DE-dark.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    },
+    {
+      "state": "task-preview-order",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-preview-order-app-en-dark.png",
+      "guide": "820-preview-order-guide-DE-dark.png",
+      "note": "Retained app-only generated order question under rules3/5; original page2.5 Guide has an inert MC example and no order-state counterpart. Original Guide remains unmodified; no matching mock question is invented."
+    }
+  ],
+  "checks": [
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "b55c2e9f44aff77c2b7c4d7fd1e2fc9fa2b1a8d09a9a391dad72ddf5eadd5d5e",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5abec3a62c097257401f98aabd9a5b184efdc0b51c71391fbb0793c24f8cdce7",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5abec3a62c097257401f98aabd9a5b184efdc0b51c71391fbb0793c24f8cdce7",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5f051ef47c193a6f0608350d503db07c77e35735495a05993eea7d79b1002126",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5abec3a62c097257401f98aabd9a5b184efdc0b51c71391fbb0793c24f8cdce7",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5abec3a62c097257401f98aabd9a5b184efdc0b51c71391fbb0793c24f8cdce7",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5abec3a62c097257401f98aabd9a5b184efdc0b51c71391fbb0793c24f8cdce7",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5f051ef47c193a6f0608350d503db07c77e35735495a05993eea7d79b1002126",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5f051ef47c193a6f0608350d503db07c77e35735495a05993eea7d79b1002126",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5f051ef47c193a6f0608350d503db07c77e35735495a05993eea7d79b1002126",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "5f051ef47c193a6f0608350d503db07c77e35735495a05993eea7d79b1002126",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "order",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": false,
+      "promptSHA256": "b55c2e9f44aff77c2b7c4d7fd1e2fc9fa2b1a8d09a9a391dad72ddf5eadd5d5e",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true
+    }
+  ],
+  "hostPolicy": "Unchanged #app and native original Guide #alle Gallery. Equal viewport per pair, natural host widths. No CSS resizing, image editing, fixed/clipped820 comparison or substituted questions.",
+  "chromium": "141.0.7390.37",
+  "finished_at": "2026-12-10T22:35:29.268Z",
+  "sourceSHA256After": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017"
+}

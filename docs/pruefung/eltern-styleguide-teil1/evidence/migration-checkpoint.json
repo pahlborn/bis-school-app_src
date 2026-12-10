@@ -1,0 +1,25 @@
+{
+  "task": "CODEX-BQ-PARENT-SG-V2-TEIL1-20261210-01",
+  "kind": "migration-only checkpoint before removal",
+  "recordedUTC": "2026-12-10T19:56:47.746801+00:00",
+  "commit": "1d7731586a4c127e85ab586bc114a3b17d1d5cae",
+  "tree": "6575fd29204345ad6ad744e333f0de680a1c6811",
+  "command": "BQ_MIGRATION_ONLY=1 node --test --test-concurrency=1 tests/eltern-styleguide-teil1.test.mjs",
+  "result": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0
+  },
+  "evidence": [
+    "legacy retained open/reached/held/later-uncertain proof, groups, unknown independence",
+    "modern signed-in parent, child answers and encrypted local sync; two quests share standard but distinct evidence",
+    "actual UI Evaluation link opens ratings, next steps, ATL and automatic-focus explanation"
+  ],
+  "removedBlocksStillPresent": true,
+  "files": {
+    "index.html": "d4059bed1e020929ac21b531530d694ccdfac62219deee2e754389211f983ffc",
+    "tests/eltern-styleguide-teil1.test.mjs": "702c56225c9008764079bf3639af0ad57b9e36c4c85e31dd46def7131061a8c7",
+    "../codex/migration-tests.log": "a924d0b675bc4c81de95922c861e842eac34dab0916830960ee5e54aaf1ba8dc"
+  }
+}

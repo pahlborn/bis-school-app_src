@@ -1,0 +1,2324 @@
+{
+  "task": "CODEX-BQ-PARENT-SG-V2-TEIL1-20261210-02",
+  "started_at": "2026-12-10T22:31:57.300Z",
+  "commit": "fe70fc8578adc264b63ec2a1ab2536d6b06fe1ac",
+  "sourceSHA256": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017",
+  "harnessSHA256": "dcf688c873523fb005b19ab2c4b8a5293f00fa666541ab836fd15abb35b546b1",
+  "synthetic": true,
+  "physicalDevice": false,
+  "node": "v22.23.4",
+  "captures": [
+    {
+      "file": "390-preview-mc-app-de-light.png",
+      "sha256": "c54def96dfb7472d9014363356196542583f3f75df8442ea9539726f29f62f62",
+      "domSHA256": "cd622b62b52fd3049687d6b5270306b248b026f6c574336f1737d25dd7ec1f60",
+      "observed_at": "2026-12-10T22:32:05.813Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-mc-guide-DE-light.png",
+      "sha256": "9b75b46ae90cde42e6a07b238604cd3f4769f1a8531cf8428cb0a275ced7af8c",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:32:05.930Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-mc-app-de-light.png",
+      "sha256": "7845870b2faae44e1910282fda6d53ef9a1bdf10910a8a9657c9c2a0718a8542",
+      "domSHA256": "1dd6f09fb9d835868289fa5adccd8b8fd512868a65fa54b0e5f525ccdf251de7",
+      "observed_at": "2026-12-10T22:32:06.050Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-mc-app-de-light.png",
+      "sha256": "c4c3c3837870b8e3682c63752869d712850c0b6db61a91917aa1a893bd38e92d",
+      "domSHA256": "eacf8f6600a9b9f35e2c94e6a542633f0614297db8dab9e2ebd38058c09de18d",
+      "observed_at": "2026-12-10T22:32:06.196Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-type-app-de-light.png",
+      "sha256": "77526f4431edd13cbfef6d53ef0660fc3266eba0eb39d11f46ad1012fcb922e1",
+      "domSHA256": "d9d09e765bdc5ffcfab426688bcb63868a4b591de6ca75db18774f96d838531c",
+      "observed_at": "2026-12-10T22:32:06.630Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-type-guide-DE-light.png",
+      "sha256": "9343c68faccaf2dcec54c2e7bb64781b9ff5d9098a6a048ad187b5d7f34735a5",
+      "domSHA256": "1caea11385d932b490ee7e0416ddeda3b6a513bf4e4c3b93c284b21e74e7966c",
+      "observed_at": "2026-12-10T22:32:06.743Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-type-app-de-light.png",
+      "sha256": "bcf8a089cce8ae9169b0a431cc2225a4ad81fc0055f765b2aebd31bebe6b3ac0",
+      "domSHA256": "5521db4521fd8be8e0ba23bd16a67d82f3985f72f9fcc23171be9bfed7d714c9",
+      "observed_at": "2026-12-10T22:32:06.863Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-type-app-de-light.png",
+      "sha256": "ac28aa44c831316051a9887f3c01e049cb0d5a70cb09b55877afde0dd8acbf02",
+      "domSHA256": "64a318d30179f5047f9cdfb492f37ca4974e9f46dd9e0f0f0d3d420bd528e5a2",
+      "observed_at": "2026-12-10T22:32:07.218Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-mc-app-en-light.png",
+      "sha256": "0108cc8f91171e5aef43ca8504e01df938abf5dd2e0ef45834b6647dbc9769ce",
+      "domSHA256": "ed0a0ba468e6a02b7602f36a629c1c451faa9aa32cce8bdd6d4e2c21b9c53850",
+      "observed_at": "2026-12-10T22:32:07.796Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-mc-app-en-light.png",
+      "sha256": "9f40f66375b5c4f8ada9ce7ea89e4d4b3deae5241d83e5b3fbbfcc68046a67b0",
+      "domSHA256": "9528c4bf8c0d36cf9627779690c5d96c3f05a708eff1a0ccd02672628384f5e1",
+      "observed_at": "2026-12-10T22:32:07.932Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-mc-app-en-light.png",
+      "sha256": "17c0ba9d4dd38ed3b0d067e5072f11d9a65ce8f3ee69a93255e4cdac4b8c076c",
+      "domSHA256": "c4c637a15157986de3485addbab172736b2206e7375a5b4931dca3945006354e",
+      "observed_at": "2026-12-10T22:32:08.067Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-type-app-en-light.png",
+      "sha256": "140f4604300629912c74fa423e0271d35ab96df5b96a5db22f911e113a369f58",
+      "domSHA256": "858cd9c86684230885796bc664221b86382980c5913e60f3f289f45bdc1e8fef",
+      "observed_at": "2026-12-10T22:32:08.434Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-type-app-en-light.png",
+      "sha256": "e969792f3580d7658ca8b745f4b3d869ce899abae1c2097c4374cb88d5ac17b0",
+      "domSHA256": "87b0e22f0beebd72e67b40d6448bf6d139c075dbba25d7b0def9ed0bbc92d3be",
+      "observed_at": "2026-12-10T22:32:08.574Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-type-app-en-light.png",
+      "sha256": "92de7472e046b690a719961f0e9dc767b8d083311769c34f9f9a6d61c04fd886",
+      "domSHA256": "e677087b940a2f381ed82bf61d1f4a26cec6d859108b16a126ac0860d3f07226",
+      "observed_at": "2026-12-10T22:32:08.847Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-mc-app-de-dark.png",
+      "sha256": "313c356876265d6081d4d84eccef53e477ae21e95d7db0e1d6789d7d20194cd8",
+      "domSHA256": "3b9dd5081db3cda2200ff8ca7a3d621bde79209306249456927de3cfe3e3d12e",
+      "observed_at": "2026-12-10T22:32:09.450Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-mc-guide-DE-dark.png",
+      "sha256": "6968627d88862f9a3f708d4e072e06155d90a639f5cd0bba5830d0f6244dc969",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:32:09.567Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-mc-app-de-dark.png",
+      "sha256": "3144dbfa16f5662998a5354d498f0b5d463ef6ef660344c07edb852205c65375",
+      "domSHA256": "38b27371cd2b6114f2e9f6d578853caf013e65aa76aa54d938065121a1385a07",
+      "observed_at": "2026-12-10T22:32:09.683Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-mc-app-de-dark.png",
+      "sha256": "0a165323c970fb1bf1c30b1f9a27644205f7bfe0166cbb333cee39b6db2c7092",
+      "domSHA256": "afeac56c002ed7d98a66adab9235bdd33c65982063f93cd3a2c1e8757c44d8eb",
+      "observed_at": "2026-12-10T22:32:09.815Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-type-app-de-dark.png",
+      "sha256": "0e3eb00b39fb1de097c1ab28e22548e0f95b1a8e793e221e5b8426fd4cd19613",
+      "domSHA256": "602ea6917cb02ef5f46be367f17a40222c47d6acc6185f2af1d3ce0a51c09d21",
+      "observed_at": "2026-12-10T22:32:10.196Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-type-guide-DE-dark.png",
+      "sha256": "3b6d0fcecf6867fe1ca0c9d4cdb278b44afaf0f5a794e655d8d1acf3c42eeee6",
+      "domSHA256": "1caea11385d932b490ee7e0416ddeda3b6a513bf4e4c3b93c284b21e74e7966c",
+      "observed_at": "2026-12-10T22:32:10.316Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 41,
+        "right": 349,
+        "width": 308,
+        "scrollWidth": 306,
+        "clientWidth": 306,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-type-app-de-dark.png",
+      "sha256": "ba2628de9d79d7a45cf5e5a6d98cd6dba16c4e088e2e73a1a5a9b7d12c210dd8",
+      "domSHA256": "37bb854a0b35099cc200ae31c3bf5a9c1de8dc2eab79aad23dad6345db0f8318",
+      "observed_at": "2026-12-10T22:32:10.430Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-type-app-de-dark.png",
+      "sha256": "db37835e64aa2b7e31fadfef4bec63484158d3c219be8c92bf1f5da16edef1fb",
+      "domSHA256": "529639ee2da4bdd276000383ddd6bebaa5e30ff201e5012a8edb1726af5ba555",
+      "observed_at": "2026-12-10T22:32:10.698Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-mc-app-en-dark.png",
+      "sha256": "7db2ed661f1d548674dd50949f19c20df0ea511aaabbaeb9b86231567411df1f",
+      "domSHA256": "5c7270c5b6acfc4568934930b2a1ec9e6b9b6fcab1d7213f181754648c3d5d18",
+      "observed_at": "2026-12-10T22:32:11.281Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-mc-app-en-dark.png",
+      "sha256": "ca8114aca1e19517d3443634c9288ee0f7920e20f8a38223381490e0d3990d41",
+      "domSHA256": "09f374eaae106a69405e104269f062b3191832e48ded7c0d79ff36dd9d53695a",
+      "observed_at": "2026-12-10T22:32:11.414Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-mc-app-en-dark.png",
+      "sha256": "bec0ee808d5241b0f15a873046f1ad6391db5dbdca33675bbae0597d2b13cb53",
+      "domSHA256": "6aef34e33979e4227839e92b83ae026e71b6812b7f5110b77be18791b8a4ad07",
+      "observed_at": "2026-12-10T22:32:11.554Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-type-app-en-dark.png",
+      "sha256": "1dbc26b5c7150c02f7e6aac89d53ff42bf16e083ba97383431f1c9a7392dc224",
+      "domSHA256": "7f08e42532a90200b17ced057662dca83ea9aef6534f806dd1bdc74471968300",
+      "observed_at": "2026-12-10T22:32:11.908Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-help-type-app-en-dark.png",
+      "sha256": "8ede4fd7d159b0fea281c20ef8920815f567ae7ddec91fac57091acca858de1e",
+      "domSHA256": "7cf2310a08c8835ccdc6db1c88b9d28b902fe546d531a68962f8ff6be574149b",
+      "observed_at": "2026-12-10T22:32:12.053Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-preview-feedback-type-app-en-dark.png",
+      "sha256": "0c3e00acc154d11c2cdeaaf76b1f4376c05a35a6825ff150a4b708239fd4ff95",
+      "domSHA256": "f7b471e15e509c73c50b2276bd65fd8fd170a8748905d6807bbec02cee5de759",
+      "observed_at": "2026-12-10T22:32:12.314Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-mc-app-de-light.png",
+      "sha256": "dcc682ead551354c65e568537a5286f8299243f455d0c6a298484db07e5c375d",
+      "domSHA256": "2092dc2671ccb8689f6ba56ee723f1a244ea3ee41f5abdbcf724b0648749cafa",
+      "observed_at": "2026-12-10T22:32:20.728Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-mc-guide-DE-light.png",
+      "sha256": "736cabef0cec0edaaff75385eb43ff25e74e31a97b0745c8037a7b6b1dc666f3",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:32:20.851Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-mc-app-de-light.png",
+      "sha256": "72c7d51364c24443a1685c45d2721d672f73e5ed2338d9aab7124d44eb7af8af",
+      "domSHA256": "f24bb61951eb299718f3d8a726ae495767d96e75bff94b6a51cbf051ba1077a1",
+      "observed_at": "2026-12-10T22:32:20.961Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-mc-app-de-light.png",
+      "sha256": "8eba547adeea28057c38de2fbc2b6985e6ef84d4cd9dd83dbeac5405ea36008a",
+      "domSHA256": "f0bd20b588293d97a4237520ec264e014f594303c4d699329fb4dcd0f727d15a",
+      "observed_at": "2026-12-10T22:32:21.129Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-type-app-de-light.png",
+      "sha256": "300b64d134fa03937d6a1a806278f29a32bd93c32ec86915635b76d087312a2d",
+      "domSHA256": "375941cbd50ed0acd9263e564c77b4fdf6ab74d1b81a9dd01c05fa958b3a062a",
+      "observed_at": "2026-12-10T22:32:21.716Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-type-guide-DE-light.png",
+      "sha256": "c8b2702a7d0258f033064b659cc32e889dc405aafe40f7d955f9aa74607f57d3",
+      "domSHA256": "1caea11385d932b490ee7e0416ddeda3b6a513bf4e4c3b93c284b21e74e7966c",
+      "observed_at": "2026-12-10T22:32:21.843Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-type-app-de-light.png",
+      "sha256": "ea2886d9c211b0b30a65979010be7ad7b50eba6cfa02456244532e3554c6f5dd",
+      "domSHA256": "e6b17593e597d6fd1b3bdc62566693b2298cf35a83b1cf5424fdef36a81ad5f4",
+      "observed_at": "2026-12-10T22:32:21.965Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-type-app-de-light.png",
+      "sha256": "b4b54d0dafa2b5dd1d3d0bfd3718f18b49d1439ef1419e356710d8f34f0a8e29",
+      "domSHA256": "9a931beeabd80375ef4326c30f2651705a0c0eac348e5d2c3a06ecde196bb724",
+      "observed_at": "2026-12-10T22:32:22.237Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-mc-app-en-light.png",
+      "sha256": "6d7e0bfa67341705cdf0c109951f557f7413cda777068d4b4765bbea1728247c",
+      "domSHA256": "bf77fc3d166e58e697f6642ac0ecb12ea62caa51b71100579f7fb648db338301",
+      "observed_at": "2026-12-10T22:32:22.881Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-mc-app-en-light.png",
+      "sha256": "4b745d78014aad84d4ad5e9e9f512608a2825deac99ad1d9c9e9fe533a5afb78",
+      "domSHA256": "7973aec9096de3071608eafc27464642ac68a17d604c58c7b08e3986879fa416",
+      "observed_at": "2026-12-10T22:32:23.013Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-mc-app-en-light.png",
+      "sha256": "324b6e375366645e7ec9693fe6da2bcce85fe6f4a90263feef29ac8e0b2130c4",
+      "domSHA256": "ac048940abc2ce6252dbd736aabf48aa2e61e2501cc0a6c90143e6eb318a640c",
+      "observed_at": "2026-12-10T22:32:23.145Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-type-app-en-light.png",
+      "sha256": "2b6a604cd680d7613bf7d629749fb79257622da7c23a1652f87f69dab79cd97f",
+      "domSHA256": "dc4af7eded9d7125462654b406beb76fda6d2ca129a65b0e91635008115c3719",
+      "observed_at": "2026-12-10T22:32:23.615Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-type-app-en-light.png",
+      "sha256": "3d69dd12703e885a8467c3f57720aade5341204e6ba0f9271b68c0927145507f",
+      "domSHA256": "d3a16c9ab77f5cfbfb3ba7216ae169918571c2fbf1eab4d46770cc6655f1b2dc",
+      "observed_at": "2026-12-10T22:32:23.747Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-type-app-en-light.png",
+      "sha256": "f005e911bd14b919a79d0fc63b2bdde8e837d9be0ee14add986c83c9ccae97d2",
+      "domSHA256": "c25ba33b6c3297462d224a0771a3b8c52939b9fc7f686552e6e4ba3775e93071",
+      "observed_at": "2026-12-10T22:32:24.018Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-mc-app-de-dark.png",
+      "sha256": "a62cc137bfc6c3b72854315287f79724ce78060c810796e1bca84e7fa84a18f9",
+      "domSHA256": "b61a3d63d712cbc14a1048b1db829c8aedbbc47dcd77e7b99438f3de7bde5905",
+      "observed_at": "2026-12-10T22:32:24.581Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-mc-guide-DE-dark.png",
+      "sha256": "3406d93029bcecf792efabe8d3569cd9f07c03a1f27c08376166a1336a86126c",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:32:24.701Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-mc-app-de-dark.png",
+      "sha256": "72fa604d3c17156dfea0016bc7d927b56335e387e3e94e6602980d58a36b6df0",
+      "domSHA256": "ded9dcf49f37933c36e82711eaa606a904972becdfaab4a0d1d21f7b2a1baa8a",
+      "observed_at": "2026-12-10T22:32:24.815Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-mc-app-de-dark.png",
+      "sha256": "77d045ae28d6cfd84ed07bc3f532156aa93ca5238705b1dd9073cf6fb75fccdc",
+      "domSHA256": "1bde9f01ca0e8f80a580f8eccc9fced51379675704d6d333d6b36453d2afcd1a",
+      "observed_at": "2026-12-10T22:32:24.952Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-type-app-de-dark.png",
+      "sha256": "cd7541d44979c06d246670a82d370371265356a56a1a53fa31e2c439b31a9e46",
+      "domSHA256": "4bb2d903e25743568055e45d9c27f5520bdb2d184a7e635bbd4ac3e07593547c",
+      "observed_at": "2026-12-10T22:32:25.371Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-type-guide-DE-dark.png",
+      "sha256": "a0144a5e40a9cdbf68ac1548b5277a7f18e1e2bd2a81bacf6c82027403d3fa58",
+      "domSHA256": "1caea11385d932b490ee7e0416ddeda3b6a513bf4e4c3b93c284b21e74e7966c",
+      "observed_at": "2026-12-10T22:32:25.503Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 45,
+        "right": 485,
+        "width": 440,
+        "scrollWidth": 438,
+        "clientWidth": 438,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-type-app-de-dark.png",
+      "sha256": "4b6aed6e590bd833f4ac1caa7c0b0eb17fcbaf5d08a018d8113d385bb5132f1f",
+      "domSHA256": "797dd5c9e56b7e334e85c48fd234ff36b6f2eda36b2a3fe52e4338e8c414e1a6",
+      "observed_at": "2026-12-10T22:32:25.630Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-type-app-de-dark.png",
+      "sha256": "79d3b07f3125e17cfe608d59ab676dbfdab414387e1edc6d5ac42bdc2e98ebb5",
+      "domSHA256": "70c1a50d185173d74b24abbf9feb4de166baadfb06578130a88c202e1140b737",
+      "observed_at": "2026-12-10T22:32:25.899Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-mc-app-en-dark.png",
+      "sha256": "985e005166afab68963f1baf4e58abd197160b0a26945dae2e4daf3ba4dcffa3",
+      "domSHA256": "b36a4bb1a5f12f015797858e0b67eb340ab23417731db953ed601d6e7762e678",
+      "observed_at": "2026-12-10T22:32:26.547Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-mc-app-en-dark.png",
+      "sha256": "ae7eaf2461e0a8e8ecc8214debba6d2c93b3ff95c94b3e326e7fc66066ae280a",
+      "domSHA256": "ea1f36a7b051b458c534fd5bcfe6d30e2550e1e051d7087d22dd2cbba284f96a",
+      "observed_at": "2026-12-10T22:32:26.756Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-mc-app-en-dark.png",
+      "sha256": "d7cb07304f3ef33c2b8fbea2389821bf621637c0832165501e907eb0610156f7",
+      "domSHA256": "ef54c12b1bf15acec409aebe54334beed4d501c1cfa0978ec4a9820953432d63",
+      "observed_at": "2026-12-10T22:32:26.970Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-type-app-en-dark.png",
+      "sha256": "d490c728ccf4ecf1026247936699c5f5cafda4569d0c3f80934ca4e9494bf583",
+      "domSHA256": "3ac5b8759415eff481ab65f50d25693ce943d7c98736bdcba82f02c59dfcb93f",
+      "observed_at": "2026-12-10T22:32:27.422Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-help-type-app-en-dark.png",
+      "sha256": "5dde1301ffe8d78fe2ae51fb6cb419eda910e21aeee2ff76bc7e56a9c189d76b",
+      "domSHA256": "eed90efacc7d35f2ee5217e1e5189e6be930dd0b5ab4e30a18eac297841ab51f",
+      "observed_at": "2026-12-10T22:32:27.564Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-preview-feedback-type-app-en-dark.png",
+      "sha256": "4c9e92902532592c22db8368db1680fa14151f9450eac1f5d6a32caf89893f4f",
+      "domSHA256": "53934d3847aef5dc16631f6c7d3a05c6f9d130a227ee54063ace81189bfd3203",
+      "observed_at": "2026-12-10T22:32:27.837Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-mc-app-de-light.png",
+      "sha256": "9db40fe7b65a159b0d822815cf324d7d7f246d555bb427c045738d8520c7a7e9",
+      "domSHA256": "cadaa13d30d8159ad0954528df6d6b53b152303105a37efff0ca6153bb967ed5",
+      "observed_at": "2026-12-10T22:32:37.147Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-mc-guide-DE-light.png",
+      "sha256": "6ae20e2bbb69108cc51fb0718c1a57f43868114ca7ff21acbd6d3ec99c4392f5",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:32:37.273Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-mc-app-de-light.png",
+      "sha256": "327a05564a5c88d8ad7b5e470d7afdc6f39a6c69f2547fa14cf0afa10f833242",
+      "domSHA256": "b1cf92a684d41f3c919487863cab9845d46cf8de924795aaca0705c09d6b954e",
+      "observed_at": "2026-12-10T22:32:37.395Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-mc-app-de-light.png",
+      "sha256": "1c614c2d390aabcd393c70c92d43ae03c9cd2cd8f5bbdf3099a255afc295c600",
+      "domSHA256": "ba6a2f1fdd6bc9c4b792aae6569b5e816bd729753ff3897d604ce7c1e0a6924d",
+      "observed_at": "2026-12-10T22:32:37.550Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-type-app-de-light.png",
+      "sha256": "798bfe4bedd2fd6e8a20921dc520737cb8cddb02156a9295739990df87988cb7",
+      "domSHA256": "ff79c1cbbaa924f00f55b13be18200f62fc31b1fd8782636ff85f51c97182db2",
+      "observed_at": "2026-12-10T22:32:38.025Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-type-guide-DE-light.png",
+      "sha256": "92fc01d64624f2d29e5b0a4aa6b94b58b33f626295040b9d1aa42f4b3f7d2eda",
+      "domSHA256": "1caea11385d932b490ee7e0416ddeda3b6a513bf4e4c3b93c284b21e74e7966c",
+      "observed_at": "2026-12-10T22:32:38.147Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-type-app-de-light.png",
+      "sha256": "7f13750e34319a4d138d3bfff373a2dae7d41e97b43c164ea9873116b0e54f46",
+      "domSHA256": "0da05b767357b247a528f25c90f81d452d18c44ea2901451b4200a526c485dff",
+      "observed_at": "2026-12-10T22:32:38.385Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-type-app-de-light.png",
+      "sha256": "75f33db8fafae3643e552f89cd7d210a6471b9feba2eb6a9b5a12509b5537d05",
+      "domSHA256": "288dcbe47aeebec3af6a9a76a880626e55cd775b5a885967041da50850c046ac",
+      "observed_at": "2026-12-10T22:32:38.650Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-mc-app-en-light.png",
+      "sha256": "6c5f651bfccfefef199605504dcbd962c28eec889421c42156c5592c1ceb638f",
+      "domSHA256": "3a3827e0a521d464b1baae56d85b9fa8d291ec67181143e30033a64b2091a0fb",
+      "observed_at": "2026-12-10T22:32:39.336Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-mc-app-en-light.png",
+      "sha256": "9f55de23a075189f5092c0d87608f186240c07c55bcc5447d67a80e9fef72eb3",
+      "domSHA256": "147a16ce97d31a22fd317a3a5044397407785413d8d871e9243d00e8e8feca6b",
+      "observed_at": "2026-12-10T22:32:39.468Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-mc-app-en-light.png",
+      "sha256": "9b4d844bdabbf35f105abd30daf960479910fa4e07ec9e0de4daaef4ac742c16",
+      "domSHA256": "5510f4907a9b13b5d65b383a00947b837717c8035e95878ccd3665b4ee59ecf1",
+      "observed_at": "2026-12-10T22:32:39.600Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-type-app-en-light.png",
+      "sha256": "8d9449818b9dbfbfffb92c15769edb86dbf761ad4db0f9dfc43c539583e47da6",
+      "domSHA256": "5d89e01a66c7d6fb81fd9bc18fb73983cf0cde1644c3ae99873881ebdf646091",
+      "observed_at": "2026-12-10T22:32:39.996Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-type-app-en-light.png",
+      "sha256": "d7fadd4d3011a63c2438004df8f58532a59187b701ab868f7bd22e1250b42bb1",
+      "domSHA256": "0f219e5b93333f6ce1168db607e7dd620fff0444e15bbb8766233aa7fa5bc6f8",
+      "observed_at": "2026-12-10T22:32:40.129Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-type-app-en-light.png",
+      "sha256": "582392eeb73ec43aa3a79a64a4dd787e0dc345038c08172cefb22ac30203cd03",
+      "domSHA256": "6215eff412b6e8b2ee644c6e2f71466b91c8f857177871daf4923b84ac7dbe0a",
+      "observed_at": "2026-12-10T22:32:40.445Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-mc-app-de-dark.png",
+      "sha256": "c2e4f0193f73776fd48dfcd7fca418f2e49bf86cf06978a539eb8f5bb9159670",
+      "domSHA256": "939198c2d30f293b94d1e60a98b987b07fc1764e6aaf71bf84a619e34dd7c6e9",
+      "observed_at": "2026-12-10T22:32:41.064Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-mc-guide-DE-dark.png",
+      "sha256": "a5f7534babb9a8e8d62ab08bde843d16449faad42f9876d43702f929f1864aa2",
+      "domSHA256": "64d6864f4a9159b505ef7e951f2426a8a741bcf04e0186ba732437b31705405c",
+      "observed_at": "2026-12-10T22:32:41.166Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-mc-app-de-dark.png",
+      "sha256": "71e325b39b72f58abcf60780bb03ed6778ab5c9b4ca23e3d5d1b9488d2f3aeba",
+      "domSHA256": "2cf6543cd1695364c7f05e2569c724d4d99d4f32f92c323fd1aa8fa2fe2e5e5a",
+      "observed_at": "2026-12-10T22:32:41.283Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-mc-app-de-dark.png",
+      "sha256": "a12a006476f677a2b8b1667ade01d78ee7a5bd1a3a571f0bdce3969fa9daf1b0",
+      "domSHA256": "caa4648f6a01cd3acbe09a9bda66de5ff79bc4b4209afddfd5956e1588673be5",
+      "observed_at": "2026-12-10T22:32:41.419Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-type-app-de-dark.png",
+      "sha256": "565c45a608b1099d87af2c6fef17185a20319e670d2faf32229195bf0b677b62",
+      "domSHA256": "7408f08aa53a129082f007235937d49531bf518fc679223ecd66df2a4b0f4a4b",
+      "observed_at": "2026-12-10T22:32:41.776Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-type-guide-DE-dark.png",
+      "sha256": "2980694cfbf05e4f3c24dda266f8736248067acbddc287ccff3877289969fc24",
+      "domSHA256": "1caea11385d932b490ee7e0416ddeda3b6a513bf4e4c3b93c284b21e74e7966c",
+      "observed_at": "2026-12-10T22:32:41.880Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 53,
+        "right": 767,
+        "width": 714,
+        "scrollWidth": 712,
+        "clientWidth": 712,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-type-app-de-dark.png",
+      "sha256": "1f7c3302cfd8be13fc9614c1572bba007aaf09bd558169f77aac4c0d66fb8ab6",
+      "domSHA256": "631bb4c3ea17bf8736731cde3e6120ae62a6ccdfa3ded0c5eeb4a7223d24100a",
+      "observed_at": "2026-12-10T22:32:41.995Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-type-app-de-dark.png",
+      "sha256": "7d14fe418741524cb7261bb405e03f4be51d48c08c740ed5243c354d2d2c25ed",
+      "domSHA256": "7590275b55877a8afe68aa511edc09e34481c3cfa9346a562fcb73f8e2b24219",
+      "observed_at": "2026-12-10T22:32:42.262Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-mc-app-en-dark.png",
+      "sha256": "a09c275b916472be16f03e31577e95ab4f2c86fdeb9d984c18ccc3cd04704f77",
+      "domSHA256": "a4c31a724703a9e75419fa6264e884ce87b4ab7b593468c477bd26d5e03d8afc",
+      "observed_at": "2026-12-10T22:32:42.814Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-mc-app-en-dark.png",
+      "sha256": "5ca6db82e020dcb976572fabada1cc287d740da321553f57cf4eb30ecf9c282d",
+      "domSHA256": "e1e165917c725a79ddfcbcad161a048542352ac27328059642824942dc048240",
+      "observed_at": "2026-12-10T22:32:42.947Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-mc-app-en-dark.png",
+      "sha256": "003d3437c5044944989eb9d584f1fca22800082efef579f12b4763a2020aa622",
+      "domSHA256": "08905fd4bb6d67345410523a2de57b719ae5bd86da7e83f2d50e631a918db084",
+      "observed_at": "2026-12-10T22:32:43.084Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-type-app-en-dark.png",
+      "sha256": "e0b832a8308e6f1a0d09498d29bf5f375a742c9c929ba85e6080ef54fb17f580",
+      "domSHA256": "c52a7786f235313f22f880f38021d77ee01a9ca6c58f04b8a670027cb8ffcb89",
+      "observed_at": "2026-12-10T22:32:43.496Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-help-type-app-en-dark.png",
+      "sha256": "aa91c3308925078f7853237eb2bc4d8be6cc11c4bd0b8e6f7ab0327d41f77fcf",
+      "domSHA256": "ca929f4d1aa314452d62d4e8fba0c39c3e107786c07192c26f07bbb59f75b30a",
+      "observed_at": "2026-12-10T22:32:43.629Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-preview-feedback-type-app-en-dark.png",
+      "sha256": "a7d059ada9c245b879e8e7a890d0936c70908bdb0db9cf6576c31a885aaced6d",
+      "domSHA256": "1e24ccfaf4bd7224d846e0b4aff30a9771de085a650fa6e1d7f4a5aa4bc26de8",
+      "observed_at": "2026-12-10T22:32:43.906Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    }
+  ],
+  "pairs": [
+    {
+      "state": "task-preview-mc",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-preview-mc-app-de-light.png",
+      "guide": "390-preview-mc-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-preview-help-mc-app-de-light.png",
+      "guide": "390-preview-mc-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-preview-feedback-mc-app-de-light.png",
+      "guide": "390-preview-mc-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-preview-type-app-de-light.png",
+      "guide": "390-preview-type-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-preview-help-type-app-de-light.png",
+      "guide": "390-preview-type-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-preview-feedback-type-app-de-light.png",
+      "guide": "390-preview-type-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-preview-mc-app-en-light.png",
+      "guide": "390-preview-mc-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-preview-help-mc-app-en-light.png",
+      "guide": "390-preview-mc-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-preview-feedback-mc-app-en-light.png",
+      "guide": "390-preview-mc-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-preview-type-app-en-light.png",
+      "guide": "390-preview-type-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-preview-help-type-app-en-light.png",
+      "guide": "390-preview-type-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-preview-feedback-type-app-en-light.png",
+      "guide": "390-preview-type-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-preview-mc-app-de-dark.png",
+      "guide": "390-preview-mc-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-preview-help-mc-app-de-dark.png",
+      "guide": "390-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-preview-feedback-mc-app-de-dark.png",
+      "guide": "390-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-preview-type-app-de-dark.png",
+      "guide": "390-preview-type-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-preview-help-type-app-de-dark.png",
+      "guide": "390-preview-type-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-preview-feedback-type-app-de-dark.png",
+      "guide": "390-preview-type-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-preview-mc-app-en-dark.png",
+      "guide": "390-preview-mc-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-preview-help-mc-app-en-dark.png",
+      "guide": "390-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-preview-feedback-mc-app-en-dark.png",
+      "guide": "390-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-preview-type-app-en-dark.png",
+      "guide": "390-preview-type-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-preview-help-type-app-en-dark.png",
+      "guide": "390-preview-type-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-preview-feedback-type-app-en-dark.png",
+      "guide": "390-preview-type-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-preview-mc-app-de-light.png",
+      "guide": "530-preview-mc-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-preview-help-mc-app-de-light.png",
+      "guide": "530-preview-mc-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-preview-feedback-mc-app-de-light.png",
+      "guide": "530-preview-mc-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-preview-type-app-de-light.png",
+      "guide": "530-preview-type-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-preview-help-type-app-de-light.png",
+      "guide": "530-preview-type-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-preview-feedback-type-app-de-light.png",
+      "guide": "530-preview-type-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-preview-mc-app-en-light.png",
+      "guide": "530-preview-mc-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-preview-help-mc-app-en-light.png",
+      "guide": "530-preview-mc-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-preview-feedback-mc-app-en-light.png",
+      "guide": "530-preview-mc-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-preview-type-app-en-light.png",
+      "guide": "530-preview-type-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-preview-help-type-app-en-light.png",
+      "guide": "530-preview-type-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-preview-feedback-type-app-en-light.png",
+      "guide": "530-preview-type-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-preview-mc-app-de-dark.png",
+      "guide": "530-preview-mc-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-preview-help-mc-app-de-dark.png",
+      "guide": "530-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-preview-feedback-mc-app-de-dark.png",
+      "guide": "530-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-preview-type-app-de-dark.png",
+      "guide": "530-preview-type-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-preview-help-type-app-de-dark.png",
+      "guide": "530-preview-type-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-preview-feedback-type-app-de-dark.png",
+      "guide": "530-preview-type-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-preview-mc-app-en-dark.png",
+      "guide": "530-preview-mc-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-preview-help-mc-app-en-dark.png",
+      "guide": "530-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-preview-feedback-mc-app-en-dark.png",
+      "guide": "530-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-preview-type-app-en-dark.png",
+      "guide": "530-preview-type-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-preview-help-type-app-en-dark.png",
+      "guide": "530-preview-type-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-preview-feedback-type-app-en-dark.png",
+      "guide": "530-preview-type-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-preview-mc-app-de-light.png",
+      "guide": "820-preview-mc-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-preview-help-mc-app-de-light.png",
+      "guide": "820-preview-mc-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-preview-feedback-mc-app-de-light.png",
+      "guide": "820-preview-mc-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-preview-type-app-de-light.png",
+      "guide": "820-preview-type-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-preview-help-type-app-de-light.png",
+      "guide": "820-preview-type-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-preview-feedback-type-app-de-light.png",
+      "guide": "820-preview-type-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-preview-mc-app-en-light.png",
+      "guide": "820-preview-mc-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-preview-help-mc-app-en-light.png",
+      "guide": "820-preview-mc-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-preview-feedback-mc-app-en-light.png",
+      "guide": "820-preview-mc-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-preview-type-app-en-light.png",
+      "guide": "820-preview-type-guide-DE-light.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-preview-help-type-app-en-light.png",
+      "guide": "820-preview-type-guide-DE-light.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-preview-feedback-type-app-en-light.png",
+      "guide": "820-preview-type-guide-DE-light.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-preview-mc-app-de-dark.png",
+      "guide": "820-preview-mc-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-preview-help-mc-app-de-dark.png",
+      "guide": "820-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-preview-feedback-mc-app-de-dark.png",
+      "guide": "820-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-preview-type-app-de-dark.png",
+      "guide": "820-preview-type-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-preview-help-type-app-de-dark.png",
+      "guide": "820-preview-type-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-preview-feedback-type-app-de-dark.png",
+      "guide": "820-preview-type-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-mc",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-preview-mc-app-en-dark.png",
+      "guide": "820-preview-mc-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-mc",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-preview-help-mc-app-en-dark.png",
+      "guide": "820-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-mc",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-preview-feedback-mc-app-en-dark.png",
+      "guide": "820-preview-mc-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    },
+    {
+      "state": "task-preview-type",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-preview-type-app-en-dark.png",
+      "guide": "820-preview-type-guide-DE-dark.png",
+      "note": "Canonical page2.5 surface; App actual generated question/type/count/options/visual versus original isolated Guide sample. Existing interactive answer/help/Next capability retained under Fassung2 rule5; the original Guide explicitly uses an inert fixed example."
+    },
+    {
+      "state": "task-preview-help-type",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-preview-help-type-app-en-dark.png",
+      "guide": "820-preview-type-guide-DE-dark.png",
+      "note": "Retained actual Help state under rules3/5. Original fixed Guide example has no interactive feedback state; no matching mock state was invented."
+    },
+    {
+      "state": "task-preview-feedback-type",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-preview-feedback-type-app-en-dark.png",
+      "guide": "820-preview-type-guide-DE-dark.png",
+      "note": "Retained actual wrong-answer/solution and Next state under rules3/5, using canonical error notice/actions. Original fixed Guide example has no feedback/Next counterpart."
+    }
+  ],
+  "checks": [
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "63aff2d8c12dfab29e158cef471330920661c52276254f56b8a83c5828929bef",
+      "visualSHA256": "16daa3f6813ec0cb4ddc28e3c1c73d258a615f844e179a7297f2e9684d74c250",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "84967dc41219b6c06592002f3fc6d62be9dbc19b904f149bfe9465e2c0d8368d",
+      "visualSHA256": "fd6933339e3a8be47708b2dbaf03a7b077602ab1feecabd8cb70901593233033",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "5079fe815a766ab6fb8063d314f3b2eed745d5bb2421641ae648c5a8fd1165a5",
+      "visualSHA256": "7f3cf8c25b0377452ae2052d123fb02e215c5bcc7a67ee54010e5996afdd0790",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "cc6ec65796011eeccff961b9325e44f08d171cfab62e9b2359fa840695894e31",
+      "visualSHA256": "f1fc60d9178a8205b44b29ef2eadb2e74cab27cc756c95b46a97de859a78c73b",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "3676de5678388307413ab557bb7c8d92b4b8cef38a0cad184139963c4916326b",
+      "visualSHA256": "e23262dc3e4a93935348ee9afe20e86b355f636c6497c319ae2af70d8bb8f524",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "35b72655c718487c03eac40b1009e924edb3485e1d5ddbd0e584e3517c5c1392",
+      "visualSHA256": "64d9cc2caf800101e737861ad91399f444dfff7563bc9e5722099615da195a62",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "5736823bd43b2983fd17b65cf1a434f3cb000099d2ac3d0f1c04901f0be6e4e1",
+      "visualSHA256": "d06cfc1e38a32813d9b3fa81b4c28902f30f9e2d4621d153a3d97dfb9a8f1104",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "d72d64eed29972b05bef69f2cbc70dbc346e3cb469089a2deed98707937da491",
+      "visualSHA256": "f3f99b9f176fb3124eb30babd641d67dbddb5c09abfe83d6db27b6dadc0abb22",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": false,
+      "promptSHA256": "5cfde1a9d5cd12d2dd5e738d2a2cf220e2add53311a502e13ed8ffd624868692",
+      "visualSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "d72d64eed29972b05bef69f2cbc70dbc346e3cb469089a2deed98707937da491",
+      "visualSHA256": "7640184eef6acfcd195a01f9625463ce128d1550c821f088295f5109055396f9",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 2,
+      "hasActualVisual": true,
+      "promptSHA256": "6d1f44397497fd441c6ccfe5e311d93f8ce481d64344d1d05d489c456a687f60",
+      "visualSHA256": "88fa0f575421db58301720dc2e2e918550aa2d44047a84e7de6f2cb78e0e232d",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "ea7e245944f70f43ceda8dcace964057608ecf814a21c11ccb9abbe855e15dac",
+      "visualSHA256": "fd56ca8618d427a6995abdbb03ef0710269594741c46ce968fbd5f26b6a3194b",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "978576aaba1bafd9b4ea7effcd8ede737bf6f7795822cb54f47a7fd9f2e2cb86",
+      "visualSHA256": "c4e6d58ae01daf70f225ec580329f772e41eeacdfffccb43a22b98a95449bdf6",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "9081f6f09cd1602c4aec4a74402d3acf545609468720a00b6cfe8da612f90053",
+      "visualSHA256": "56f192ad35c99fdc4ac521f9a62d54fbe5df5c496c2b145866cbb84c0ea2fd73",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "e972d988364edbe0b9484afc8b61b7de1e43ad74065ea598446d2954b475cb66",
+      "visualSHA256": "88fa0f575421db58301720dc2e2e918550aa2d44047a84e7de6f2cb78e0e232d",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "5d0662d62bf9ae0bee78283eb667dd1f351ab7fe5915791895a56afaa1aeb3b3",
+      "visualSHA256": "776342729746fffc6007cc954db61d00e4bcf6dbf1a1ef8325a3d33fa94d7456",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 2,
+      "hasActualVisual": true,
+      "promptSHA256": "4648697d15b7454475624fc89f67d3ee7462765ff631e9d6968736c57b0a5445",
+      "visualSHA256": "9d143723a772a5f3eb0bd9d3d9b833a76ba978fad267900d88bb44708b603839",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "9399cf1ad8d69baede93efa56aa669f1ea4b7d3539b1f4fb28a2744e4329ba72",
+      "visualSHA256": "d70b9013261516b485b95ce0ee65ee5f9dd117f9034a0d93ccbce6baf59cfde8",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "0f277be8015a7026bbd2f3dd1a22bfc7fbd65dc2ea464ec33b62ec36d2b2b699",
+      "visualSHA256": "de3d8be26ea164e0fc654cf4b80b57f32702dbc49899a13ec449310cb11d787b",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "715172f404a4103fd61ed00e6a15ccbe855f9f81787018169faee42a42d7cd6e",
+      "visualSHA256": "3ebcbb96f01f02fecb59e33506069297fb2438503b1a7f2bf0e42556a93d5227",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "2d7d0dbfeef54498eff398fc644f632f13c341ccb4f9961f00bbd387280e8597",
+      "visualSHA256": "6d6165f91a3ab9bc418736c09f52cb158e28c77351d3e76316b2fda1af4e8fa8",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "d72d64eed29972b05bef69f2cbc70dbc346e3cb469089a2deed98707937da491",
+      "visualSHA256": "25065d60e7c1869d06a5b62816b2aafd14203093c01a684b6ed591c6767673ee",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "mc",
+      "questionCount": 8,
+      "optionCount": 4,
+      "hasActualVisual": true,
+      "promptSHA256": "61f31f80d5d69fa5a06e2a78475fa0f9f5dd6d48e10d70408789d3549a1c2fa2",
+      "visualSHA256": "9774bd26e83b9dffdf8c3d078c0a9b3be3f31c265f3800ca4e5f27c76713ef8b",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "actualKind": "type",
+      "questionCount": 8,
+      "optionCount": null,
+      "hasActualVisual": true,
+      "promptSHA256": "9df1022d5ab994ee6109d4059682bb642a5c719a8807d0bef355c7b3db5dace8",
+      "visualSHA256": "055ac409dd403e741c6b077bb709857fd40e24e68250e011142a9077e56076d8",
+      "initialNoWrite": true,
+      "helpWrongNextNoWrite": true
+    }
+  ],
+  "hostPolicy": "Unchanged #app and native original Guide #alle Gallery. Equal viewport per pair, natural host widths. No CSS resizing, image editing, fixed/clipped820 comparison or substituted questions.",
+  "chromium": "141.0.7390.37",
+  "finished_at": "2026-12-10T22:32:44.217Z",
+  "sourceSHA256After": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017"
+}
