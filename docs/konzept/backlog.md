@@ -357,6 +357,17 @@ Styleguide-Entscheidung, die die App 0.166.0-beta noch nicht hat. Umsetzung nur 
 - **Feldrand in Honig dunkler (Peter 08.12.):** #927D4B statt #9C8650. Grund: Felder im Info-Kasten (z. B. „Text holen“ in der Evaluation) hatten gegen die warme Info-Fläche nur 2,82:1; jetzt 3,19:1, auf der Karte 3,89:1. Gilt auch für das Kästchen zum Ankreuzen.
 - **Klarstellung Info-Schrift:** Die Info-Schrift #4A3F2A gilt für Hinweise und neutrale Kennzeichen. Erklär- und Formularkästen auf Info-Fläche (`.bq-explain-box`, `.bq-inset--panel`) behalten die dunkle Schrift (`--bq-ink`), weil sie Inhalt tragen, keine Hinweise.
 
+## Schmierblatt für Rechenaufgaben · Peter 10.12.2026
+
+Entschieden nach Klick-Mock „Schmierblatt Word Problems“ (Artefakt, intern). Umsetzung nur mit Auftrag.
+
+- **Zweck:** Das Kind rechnet wie auf Papier. Grundlage: Ontario Grade 3, B2 (Hinweis „as numbers become greater … the steps may need to be written down“; B2.5 „using various tools and algorithms“).
+- **Bedienung:** Knopf „✏️ Paper“ in der Knopfreihe der Aufgabe öffnet und schließt unter der Aufgabe eine Schreibfläche; die Aufgabe bleibt sichtbar. Werkzeuge: Pen, Eraser, Undo, Clear. Hintergrund Kästchenpapier (28-px-Raster). Finger, Apple Pencil (Strichstärke nach Druck) und Maus/Trackpad.
+- **Daten:** Nichts wird gespeichert oder abgeglichen; bei der nächsten Aufgabe ist das Blatt leer. Das Blatt beeinflusst weder Übungsstand noch Sterne oder Abzeichen. Geprüft wird weiter nur die eingetippte Antwort.
+- **Technik:** Web-Canvas mit Pointer Events, `touch-action: none` auf der Fläche und `touchmove` mit `preventDefault` (gegen verschluckte Eingaben durch Scribble). PencilKit erst in V2 (App Store-App).
+- **iPhone:** Schreibfläche fast bildschirmhoch, Aufgabe als schmaler Streifen darüber.
+- **Offen für den Auftrag:** in welchen Quests der Knopf erscheint (im Mock: Word Problems).
+
 ## V2 · Weg zur App Store-App · Peter 08.12.2026
 
 Erst nach den laufenden UI-Umbauten (Entwurf #396). V2 soll die App Store-App werden. Grundlage: iOS-Hülle `ios/BigQuestMVP` (SwiftUI mit WKWebView).
