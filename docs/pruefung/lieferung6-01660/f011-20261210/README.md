@@ -1,0 +1,56 @@
+# F-011 · Parent loading / Eltern-Lernstand · 10.12.2026
+
+**The unpublished 0.166.0-beta candidate now ends an unfinished parent opening with BQ-3001 after 15 seconds. “Try again” cancels and finishes the previous operation before starting real new work.** Final full CI and independent acceptance on the final head are pending. This report does not reopen the completed E1 assignment or claim a deployment.
+
+**Der unveröffentlichte Kandidat 0.166.0-beta beendet ein nicht abgeschlossenes Eltern-Laden nach 15 Sekunden mit BQ-3001. „Erneut versuchen“ beendet die alte Operation vor einem echten neuen Versuch.** Vollständige Schluss-CI und unabhängige Abnahme des abschließenden Heads stehen aus.
+
+## Product finding and correction
+
+The original native path reproduced the permanent loading notice with a deliberately never-settling storage request. Its existing 15-second timer opened the parent area with “still loading” but did not cancel key loading or sync. Retry could join the same unfinished native promise. Response-body consumption was also unbounded. A separate cache-readiness path kept genuinely new, empty child areas pending after successful sync.
+
+There is now one named total parent-open deadline covering keys, actual sync and readiness. Every storage request also uses that bound through headers **and** body consumption, with a real abort signal and a wait that settles even when a transport ignores cancellation. Retry awaits the old native `finally`, E1 observation finish and single-flight release before beginning the next operation. It retains the current settings route, folds and scroll position. Late cancelled work retains only its old, closed write context; it cannot change the new attempt. Legitimate rejection metadata collected before cancellation still finishes as incomplete, rather than being discarded or reported as success. Local unsent work is retained.
+
+Signal-scoped access shares the existing private caches only within the same storage configuration. Other credentials, storage instances and areas do not inherit them. The original request-count assertions remain unchanged. A new key attempt supersedes an older cached key promise; late old key/cache results cannot overwrite the retry.
+
+The bridge reports an explicit, authenticated empty-data fact. Only the parent presentation reader opts into it. Zero new entries in an already populated area is **not** empty. Missing keys, denied access, unreadable cache, withheld or partial work do not become loaded-empty. Default admission/privacy readers and the existing `.vollstaendig` predicate remain strict. No signed acceptance or authorization rule changes.
+
+## Gerätebezug und Ursachengrenze
+
+Peter berichtet die unverändert bleibende Anzeige nach jedem Neuladen und bereits sichtbare Kinder. Eine Kinderliste aus dem lokalen Konto-/Familienbestand kann vor einem fertig geladenen Lernstand erscheinen. „Letzter Abgleich: noch keiner“ passt zum noch nicht beendeten Anfangspfad; es bestimmt weder Schlüsselphase noch Header-/Body-Anfrage. Ein ausschließlich nach erfolgreichem Abgleich fehlender Leercache erklärt diese Kombination allein nicht.
+
+Der öffentliche Teststand wurde am 10.12.2026 um 10:25:47 UTC lesend als **0.165.2-beta, `0d150b2`, Build 07.12.2026 09:32** festgestellt. Die damaligen Dateien `parent-loading`, `github`, `anmeldung` sowie die Indexfunktionen `kontoElternStart` und `parentLoadingHTML` sind bytegleich zum Ausgangsstand dieser Korrektur. Das ist eine positive Codekorrelation zur Auslieferung. Es ist kein Beweis des tatsächlich auf Peters Browser ausgeführten Caches oder einer bestimmten hängenden Geräteanfrage. Es wurde kein Geräte-/Netzwerktrace erhoben. Die Einstellungen liegen im selben Eltern-Tab; ein eigenständiger Settings-Statusfehler ist nicht belegt.
+
+## A · Existing foreground decision preserved
+
+The already approved clarification in [the backlog](../../../konzept/backlog.md) applies: content-bearing `.bq-explain-box` and `.bq-inset--panel` use `--bq-ink`; warm brown is for notices and neutral labels. No app exception or Styleguide edit was introduced. Actual daily explanation and evaluation source panels computed to `rgb(27, 35, 51)` in plain light/Honey and `rgb(238, 243, 250)` in dark, exactly their canonical ink. All **520 protected Styleguide files** equal approved Main `43874bf`; the six security modules equal the original security baseline. The E1 observation module and all previous E1 proof files remain byte-identical to `dcb6b40`.
+
+## Focused proof
+
+**82 distinct cases have a green observation across the recorded source stages**, counting repeat runs and the renamed/enhanced key case once. This is not a single 82-case run or full final CI. [Commands, exact counts, source hashes and retained red results](test-results.json).
+
+| Recorded focused group | Result | Scope |
+| --- | ---: | --- |
+| Bridge, loading, storage and E1 modules | 62/62 | Before the final two shared key-cache references |
+| Final cache isolation and storage modules | 34/34 | Includes exact current-source inverse and negative counterprobes |
+| Existing browser/privacy/E1 selection | 10/10 | Before the final two shared key-cache references |
+| Final actual native F-011 file | 4/4 | Header hang, body hang, old cached key hang, real rejection prefix before cancellation |
+| Final exact UI/source retention | 1/1 | Old hidden/extra-content, role, count and completion guards retained |
+| Original request-count cases | 2/2 | Assertions unchanged |
+| Version and current release metadata | 5/5 | Same 0.166.0-beta |
+
+The four native cases prove BQ-3001 at the real notice position, fresh requests after retry, no overlapping E1 batches, no late old state mutation, successful new empty child loading, and retention of real incomplete-operation rejection metadata until a later separate clean sync. Key tests also hold the old cached key promise across the new attempt. Module countercases cover foreign credentials/area/storage, zero-new populated areas, missing keys, denied access, unreadable/partial cache and default privacy readers.
+
+The initial before-fix proof was red (0/1). Development also found an omitted exact bootstrap pin (0/1), adoption of an already-created rejected promise (9/10), omitted shared key caches (1/2), and a body fixture encountering a legitimate bodyless 304 after cache preservation (9/10). Those attempts remain historical red receipts. Their fixes retain exact guards and request counts; the body fixture now uses a real cold 200 response. No skips, raised timeouts or weakened security assertions were added. The earlier baseline's full CI belongs to `dcb6b40`, not this candidate.
+
+## Six actual BQ-3001 views
+
+The actual app renderer and build metadata were captured on clean **`f50ad94e310fe881eedb86f555664c7fa2551c40`**, tree **`8bd6ffd28f03205faa082974bf62dd97844855e7`**. A real native parent opening encountered a controlled never-settling fetch; the existing total deadline produced BQ-3001 and aborted that request. The actual help link then opened the explanation. Synthetic local accounts and encrypted local transport only; no fake DOM, observation injection, credentials or real child data.
+
+| Language | Plain light CSS reference | Dark product theme | Honey light product default |
+| --- | --- | --- | --- |
+| English | [Original](bq3001-en-light-reference-390.png) | [Original](bq3001-en-dark-390.png) | [Original](bq3001-en-honey-390.png) |
+| Deutsch | [Original](bq3001-de-light-reference-390.png) | [Original](bq3001-de-dark-390.png) | [Original](bq3001-de-honey-390.png) |
+
+Plain light is the canonical CSS reference selected only by the test harness; the product has no added palette control. Dark uses system-theme emulation; Honey is the current default. Screenshots are unchanged complete `#aboutBody` element originals in a 390px browser viewport. Layout checks at **390 and 820px** passed for all six combinations without horizontal overflow, with the notice following the header and the actual help/action visible in the document. These are Chromium 141 browser proofs, not physical iPad/Safari or Peter-device captures. [Capture/source/renderer hashes, actual PNG dimensions, UTC times and computed-panel facts](metadata.json).
+
+Only this new F-011 series was created. All eight historical E1 PNGs and their original metadata remain untouched and bound to their original capture commit.
