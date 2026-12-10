@@ -13,12 +13,6 @@ if(photos)await mkdir(out,{recursive:true});
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg'};
 const server=createServer(async(req,res)=>{
   try{
- {const css=await readFile(resolve(repo,'styleguide/bausteine.css'),'utf8');
-  const narrow=[...css.matchAll(/@container \(max-width: ?\d+px\) \{([\s\S]*?\n)\}\n@supports not \(container-type: inline-size\) \{([\s\S]*?\n)\}/g)];
-  const all=(css.match(/@container \(max-width/g)||[]).length;
-  check(all>0&&narrow.length===all,'Jeder schmale @container-Block hat direkt danach denselben @supports-Ersatz ('+narrow.length+'/'+all+')');
-  narrow.forEach((m,i)=>check(m[1]===m[2],'Ersatzblock '+(i+1)+' gleicht dem @container-Block'));
-  results.push('Schmal als Normalfall ohne Container-Regeln: '+all+' Blöcke');}
     const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
     const relative=path==='/styleguide/'?'styleguide/index.html':path.slice(1);
     if(!(/^styleguide\/(index\.html|bausteine\.css|styleguide\.js|stand\.js|lieferung2-(?:23|5614|711|1213|15)\.js|lieferung4-(?:admin|global|concept)\.js|lieferung6-meldungen\.js)$/.test(relative)||/^docs\/styleguide\/bilder\/soll-(?:0[1-9]|1[0-5])-voll\.jpg$/.test(relative))) {res.writeHead(404);res.end();return;}
@@ -68,6 +62,19 @@ async function select(page,name,value){await page.locator('#sg-form [name="'+nam
 async function showPanel(page){if(!await page.locator('#sg-controls').isVisible())await page.locator('#sg-controls-toggle').click();}
 async function go(page,r){await page.goto(base+'#'+r);await page.locator('#sg-main h1').first().waitFor();await page.evaluate(()=>document.fonts.ready);}
 try{
+ {const css=await readFile(resolve(repo,'styleguide/bausteine.css'),'utf8');
+  const narrow=[...css.matchAll(/@container \(max-width: ?\d+px\) \{([\s\S]*?\n)\}\n@supports not \(container-type: inline-size\) \{([\s\S]*?\n)\}/g)];
+  const all=(css.match(/@container \(max-width/g)||[]).length;
+  check(all>0&&narrow.length===all,'Jeder schmale @container-Block hat direkt danach denselben @supports-Ersatz ('+narrow.length+'/'+all+')');
+  narrow.forEach((m,i)=>check(m[1]===m[2],'Ersatzblock '+(i+1)+' gleicht dem @container-Block'));
+  results.push('Schmal als Normalfall ohne Container-Regeln: '+all+' Blöcke');
+  // Feldrand Honig hell: mindestens 3:1 gegen jede Fläche, auf der Felder stehen (Peter 08.12.2026).
+  const honig=css.match(/:root\[data-palette="honig"\]:not\(\[data-theme="dark"\]\) \{([^}]*)\}/)[1];
+  const token=n=>(honig.match(new RegExp('--bq-'+n+': (#[0-9a-f]{6})','i'))||[])[1];
+  const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  for(const area of ['surface','bg','soft','info-bg']){const r=ratio(token('field-line'),token(area));check(r>=3,'Feldrand Honig gegen '+area+': '+r.toFixed(2)+':1');}
+  results.push('Feldrand Honig mindestens 3:1 gegen Karte, Hintergrund, weiche Fläche und Info-Fläche');}
  for(const width of [390,1280]){
   const context=await browser.newContext({viewport:{width,height:900}});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',res=>{if(res.status()>=400)errors.push('HTTP '+res.status()+' '+res.url());});

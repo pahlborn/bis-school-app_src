@@ -107,6 +107,10 @@ try{
     const chip=page.locator('[data-l2-badge="curiosity-champion"]');await chip.click();
     check(await chip.getAttribute('aria-pressed')==='true'&&await page.locator('[data-l2-badge-detail="curiosity-champion"]').evaluate(e=>e.classList.contains('bq-achievement-detail--selected')),'badge detail selection');
     await chip.click();check(await chip.getAttribute('aria-pressed')==='false','badge selection reversible');
+    {const reasons=await page.locator('.sg-pane--bq [data-l2-badge-reason]').evaluateAll(es=>es.map(e=>[e.dataset.l2BadgeReason,e.innerText.replace(/\s+/g,' ').trim()]));
+     check(reasons.length===8&&new Set(reasons.map(r=>r[0])).size===8,'all eight badge reasons ('+reasons.length+')');
+     check(reasons.find(r=>r[0]==='problem-solver')[1].includes('You solved one of the hardest questions.'),'Problem Solver reason (Peter 08.12.)');
+     check(!(await page.locator('.sg-pane--bq').innerText()).includes('You solved a challenge question.'),'old Problem Solver text gone');}
     await go(page,'seite-15');const first=page.locator('[data-school-report]').first();await first.click();
     const note=page.locator('[data-school-confirmation]');check(await note.isVisible()&&(await note.locator('[data-school-name]').textContent()).includes('Times Tables'),'local report and confirmation');
     check(await page.locator('[data-school-row]').first().getByText('✓ Asked').isVisible(),'asked state');

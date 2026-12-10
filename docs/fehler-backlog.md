@@ -83,11 +83,14 @@ Der erste Gesamtlauf bleibt mit 1.435/1.436 bestanden und einem fehlgeschlagenen
 
 ## F-007 · Dauerhafte Meldung „BQ-3002 · 1 gespeicherte Ablehnung“
 
-### Aktueller Stand · E1-Auftrag Peter 08.12.2026
+### Aktueller Stand · E1-Auftrag 08.12. und Wortlautentscheid 10.12.2026
 
-**Im Kandidaten umgesetzt; vollständige CI und Abnahme folgen separat.** Peter verzichtet auf die Untersuchung der ursprünglichen Geräteursache. Die Einordnung als ältere Einträge vom 23./25.11. ist von Peter berichtet, nicht durch eine Geräteanalyse dieser Umsetzung festgestellt. Es werden keine weiteren Gerätekennungen, Schlüssel oder Ursachenangaben angefordert.
+**Im Kandidaten umgesetzt; vollständige CI und Abnahme folgen separat.** Peter verzichtete im E1-Auftrag vom 08.12. auf die Untersuchung der ursprünglichen Geräteursache. Der Nachtrag vom 10.12. ordnet die Ursachenanalyse dem nächsten Auftrag zu; sie ist hier nicht durchgeführt. Die Einordnung als ältere Einträge vom 23./25.11. ist von Peter berichtet, nicht durch eine Geräteanalyse dieser Umsetzung festgestellt. Es werden keine weiteren Gerätekennungen, Schlüssel oder Ursachenangaben angefordert.
 
-Elternzählung und Elternliste stammen ausschließlich aus derselben ungelesenen Menge des zuletzt tatsächlich beobachteten Abgleichs. Alter Verlauf allein erzeugt keine Elternmeldung und bleibt unverändert nur in der berechtigten Admin-Diagnose zugänglich. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt die Meldung; andere, fehlgeschlagene, ausgelassene oder unvollständige Versuche tun dies nicht. Das ist keine Aussage über eine nachträgliche Übernahme des alten Inhalts. Jede neue Ablehnung besitzt einen tatsächlich erfassten Grund; ein fehlender Grund ist eine technische Diagnose. Erledigt/Done und die bestehenden Sicherheits-/Berechtigungsgrenzen bleiben erhalten. Kein V2-Speicherwechsel und keine Verlaufslöschung. [Sechs Regeln](konzept/auftrag-atlas-app-angleich-lieferung6.md#e--f-007-bq-3002--gespeicherte-zurückweisung), [aktueller Nachweis](pruefung/lieferung6-01660/e1-20261208/README.md).
+Elternzählung und Elternliste stammen ausschließlich aus derselben ungelesenen Menge des zuletzt tatsächlich beobachteten Abgleichs. Alter Verlauf allein erzeugt keine Elternmeldung und bleibt unverändert nur in der berechtigten Admin-Diagnose zugänglich. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt die Meldung; andere, fehlgeschlagene, ausgelassene oder unvollständige Versuche tun dies nicht. Das ist keine Aussage über eine nachträgliche Übernahme des alten Inhalts. Jede neue Ablehnung besitzt einen tatsächlich erfassten Grund; ein fehlender Grund ist eine technische Diagnose. Die lokale Lesebestätigung und die bestehenden Sicherheits-/Berechtigungsgrenzen bleiben erhalten; ihr Knopf heißt nach dem Entscheid vom 10.12. Ausblenden/Hide. Kein V2-Speicherwechsel und keine Verlaufslöschung. [Sechs Regeln](konzept/auftrag-atlas-app-angleich-lieferung6.md#e--f-007-bq-3002--gespeicherte-zurückweisung), [aktueller Nachweis](pruefung/lieferung6-01660/e1-20261208/README.md).
+
+- **Nachtrag (Peter, 10.12.2026), Knopftext:** Der Knopf heißt **„Ausblenden“ / „Hide“** statt „Erledigt“ / „Done“, weil er nichts behebt, sondern die Meldung nur auf diesem Gerät aus der Abgleichzeile nimmt. Knopf und Erklärung stehen im Hilfe-Eintrag BQ-3002 unter „Meldungen und Lösungen“ (Link „Details und Lösung ›“ aus der Abgleichzeile). Dort ersetzt unter „Was Sie tun können“ der Satz „Mit ‚Ausblenden‘ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.“ den bisherigen Satz „Mit ‚Erledigt‘ bestätigen Sie nur das Lesen auf diesem Gerät.“ Betrifft den Stand in PR #396 (0.166.0-beta).
+- **Nachtrag (Peter, 10.12.2026), Ursache:** Die Ursache der Ablehnung analysiert Atlas (Teil des nächsten Auftrags). F-001 bis F-006: Prüfliste für Peter erst, wenn Atlas komplett durch ist.
 
 Die folgenden Angaben dokumentieren den früheren Auftrag und damaligen Stand; dessen offene Ursachenanforderung ist durch den 08.12.-Auftrag ersetzt:
 
@@ -103,3 +106,63 @@ Die folgenden Angaben dokumentieren den früheren Auftrag und damaligen Stand; d
 - **Ursache der dauerhaften Anzeige:** Der bisherige Kopfzeilen-Zähler erfasste den gespeicherten Verlauf ohne Lesebestätigung (`scopedRejectionCount` / `anmVerworfen`). Die neue Bestätigung verändert nur den lokalen Lesestand, keinen Abgleich- oder Lerneintrag.
 - **E1 weiter offen:** Der tatsächlich gespeicherte Grund und Zeitpunkt von Peters einer Zurückweisung liegen noch nicht vor. Die angefragten Metadaten fehlen; allgemeines BQ-3002-Wissen oder synthetische Signatur-/Entschlüsselungsfälle belegen den Grund auf diesem Gerät nicht. Deshalb ist F-007 **noch nicht insgesamt „umgesetzt“**. Nach Eingang folgt die konkrete Diagnose und, falls nötig, eine enge Korrektur mit Gegenprüfung.
 - Nachweis und genaue Abgrenzung: [Lieferung 6](pruefung/lieferung6-01660/README.md).
+
+## F-008 · Sterne: 7 von 8 richtig, aber 6 Sterne, ohne Erklärung
+
+- **Fund (Peter, 07.12.2026, Testsystem, Practise Today):** Ergebnis „7 / 8 · 6 stars earned“, darüber acht Sternplätze, sechs davon gefüllt.
+- **Code (main `4375d53`):** Richtige Antworten zählt `score()` in `state.stars`, Sterne nur über `state.starOffer.stars` (`src/module/sterne.mjs`, `offer`). Eine richtige Antwort hatte also das Angebot 0. Das ist die Regel EP04 (`docs/konzept/inhalt-motivation-entscheidungen.md`, Abschnitt 6): leichte oder normale Aufgaben einer sicheren Quest (M/E) bringen keinen Stern, auch in Practise Today, außer Neuland, Lücke, fällige Wiederholung oder Herausforderung.
+- **Fehler in der Anzeige, nicht in der Zählung:**
+  1. In Practise Today steht bei so einer Aufgabe „⭐ 0 here · try Practise Today or a challenge for stars“, also ein Verweis auf die Runde, in der das Kind gerade ist.
+  2. Der Ergebnisbildschirm zeigt so viele Sternplätze wie Aufgaben (`showResults`, `#bigStars`). Bei 7 richtigen Antworten wirken zwei graue Plätze wie ein verlorener Stern.
+  3. Kein Satz erklärt den Unterschied zwischen richtigen Antworten und Sternen. Das widerspricht EP04 „Keine überraschende Kürzung nach dem Lösen“.
+- **Nebenbefund:** `state.stars` zählt richtige Antworten, nicht Sterne. Der Name führt in die Irre.
+- **Stand:** offen, Entscheidung Peter.
+- **Entscheidung (Peter, Karriereplan Version 4, 09.12.2026):** Jede gelöste Aufgabe gibt einen Stern, in jeder Quest, auch nach Tipp, Beispiel oder zweitem Versuch; nach „Show me the answer“ keiner. Kein Stern wird vor der Aufgabe angekündigt (Hinweis „⭐ 0 here …“ entfällt). Die Ergebniskarte zeigt nur die verdienten Sterne und einen Satz zum Tun, ohne Plätze, ohne „von 8“, nie „0“. Ein Extra-Stern nur mit Problem Solver, getrennt ausgewiesen. Der Nebenbefund (`state.stars` zählt richtige Antworten) ist bei der Umsetzung mitzubereinigen.
+- **Stand 10.12.2026:** entschieden, Umsetzung mit Auftrag.
+
+## F-009 · Hilfe bei „Wie viele fehlen noch?“ für Kinder unverständlich
+
+- **Fund (Peter, 07.12.2026, Testsystem, Word Problems, Frage 2):** „There are 515 stickers altogether. 185 and 200 are already counted. How many are left?“ Das leichtere Beispiel zeigt „20 = 20. Start at 20. 20 → 30: +10; 30 → 50: +20. The jumps add up to 30.“ Peter: „Damit kann kein Kind etwas anfangen.“
+- **Code (main `4375d53`, `index.html`, `guidance`, Familie `missing-part`):**
+  1. „20 = 20“: Der Text rechnet immer zuerst die bekannten Teile zusammen, auch wenn es nur einen gibt.
+  2. Kurzschrift für Erwachsene („20 → 30: +10; …“) statt Sätzen. Der Text spricht von Sprüngen, das Bild zeigt aber nur „20 + 30 = 50“, keinen Zahlenstrahl.
+  3. Das Beispiel hat einen bekannten Teil, die Aufgabe zwei. Der Schritt, den das Kind braucht (185 + 200 zuerst zusammenrechnen), kommt im Beispiel nicht vor.
+  4. Der Tipp davor („Keep the whole (515) separate from the known parts (185 + 200). Mark them on a number line. …“) ist abstrakt.
+- **Stand:** offen. Andere Aufgabenfamilien noch nicht geprüft.
+- **Entscheidung (Peter, 10.12.2026, nach Klick-Mock „Hilfe fehlende Teile“):** Familie `missing-part` wird so umgesetzt:
+  1. **Tipp („Show me how“), mit den Zahlen der Aufgabe:** „First add the stickers that are already counted: 185 + 200. Then count up from that number to 515.“ Bei nur einem gezählten Teil entfällt der erste Satz („Count up from 20 to 50.“).
+  2. **Erklärung nach dem Lösen, ganze Sätze statt Pfeile:** „First add the counted stickers: 185 + 200 = 385.“ (nur bei zwei oder mehr Teilen) · „Now count up from 385 to 515.“ · je Sprung „Jump 100: 385 + 100 = 485.“ · „100 + 30 = 130. So 130 stickers are left.“ (bei einem Sprung nur „So 40 stickers are left.“) · „Check: 385 + 130 = 515 ✓“. Sprünge in der Reihenfolge Hunderter, Zehner, Einer vom bekannten Teil aus (385 → 485 → 515), nicht über die nächste runde Zahl wie bisher (`numberHops`: +5, +10, +115).
+  3. **Bild:** Zahlenstrahl vom bekannten Teil bis zum Ganzen mit einem Bogen und „+100“, „+30“ je Sprung, statt der Karte „385 + 130 = 515“.
+  4. **Leichteres Beispiel („Show me an example“) und Brücke:** gleich viele gezählte Teile wie die Aufgabe des Kindes, z. B. „70 stickers altogether. 20 and 10 are already counted.“ (heute immer ein Teil, `bridgeFor`: `total:50, parts:[20]`).
+  - Andere Aufgabenfamilien bleiben ungeprüft (eigener Schritt).
+- **Stand 10.12.2026:** entschieden, Umsetzung im nächsten Atlas-Auftrag.
+
+## F-010 · Glow-Frage zeigt nur die ersten drei Themen der Runde
+
+- **Fund (Peter, 07.12.2026, Testsystem, Practise Today):** „What was your Glow today?“ bietet drei Themen an. Practise Today kann mehr Themen enthalten. Peter war einmal nicht klar, ob alle drei angebotenen Themen in der Runde vorkamen.
+- **Code (main `4375d53`, `index.html`, `renderAfterRound`):** Die Knöpfe kommen aus den Fragen der Runde (`state.round`), doppelte Themen entfernt, dann `.slice(0,3)`. Alle angebotenen Themen waren also in der Runde.
+- **Fehler:**
+  1. Es erscheinen nur die ersten drei Themen in der Reihenfolge der Runde. Bei vier oder mehr Themen fehlen die übrigen, das Kind kann sein eigentliches Glow dann nicht wählen.
+  2. Die Knöpfe zeigen den Quest-Namen (`WORLDS[…].name`), die Fragen oben den Fragenamen (`q.label`). Bei zwei Quests weichen sie ab: „Music & Pantastic“ in der Frage, „Music & Stage Show“ als Knopf; „Anleitung-Werkstatt“ und „Anleitung schreiben“. Das Kind erkennt das Thema dann womöglich nicht wieder.
+- **Stand:** offen.
+- **Entscheidung zu 1 (Peter, Karriereplan Version 4, 09.12.2026):** Das Kind wählt sein Glow aus allen Themen der Runde, ohne Begrenzung auf drei.
+- **Entscheidung zu 2 (Peter, 09.12.2026):** Jede Quest trägt überall genau einen Namen (Fragen, Glow-Knopf, Quest-Karte, Elternbereich): **„Anleitung schreiben“** (Fragename bisher „Anleitung-Werkstatt“, `index.html` `ANL`) und **„Music & Pantastic“** (Quest-Name bisher „Music & Stage Show“, `WORLDS.music`). Abgleich aller Quests am 09.12.: nur diese beiden weichen ab; „Explain Your Rounding“, „Friction Champion“ und „Sticker Maths“ werden in ihre Quests Rounding Road, Forces & Friction und Word Problems umgetaggt und erscheinen nicht als eigener Name.
+- **Stand 09.12.2026:** entschieden, Umsetzung mit Auftrag.
+
+## F-011 · „Der Lernstand Ihrer Kinder wird noch geladen …“ bleibt stehen
+
+- **Fund (Peter, 10.12.2026, Testsystem, Elternbereich › Einstellungen):** Hinweis „⏳ Der Lernstand Ihrer Kinder wird noch geladen …“ mit „Erneut versuchen“; in der Abgleichzeile gleichzeitig „Letzter Abgleich: noch keiner“.
+- **Code (main `ab27907`, `index.html` `kontoElternStart`, `kontoAbgleich`; `src/module/parent-loading.mjs`):**
+  1. Diese Kombination entsteht nur, solange der Abgleich noch läuft: Ein erfolgreicher Abgleich setzt „Letzter Abgleich: gerade eben“, ein fehlgeschlagener zeigt BQ-3001 „Lernstand konnte nicht geladen werden“. Nach 15 Sekunden (`PARENT_LOAD_TIMEOUT_MS`) öffnet sich der Elternbereich mit dem Hinweis, der Abgleich selbst läuft weiter.
+  2. Keine Netzwerkanfrage des Abgleichs hat eine Zeitgrenze (kein `AbortController` oder Timeout in `src/module`). Hängt eine Anfrage oder das Laden der Schlüssel (`kontoKeysReady`), bleibt der Hinweis unbegrenzt stehen.
+  3. „Erneut versuchen“ startet das Laden neu, hängt sich aber an den noch laufenden Abgleich (`kontoAbgleich` gibt `kontoLauf` zurück). Der Knopf wirkt dann nicht.
+  4. Zweiter Weg zum selben Hinweis: Ein Kind ohne angelegte Bereiche (`anmKindDatenGeladen`, „an absent/new area is pending“), etwa ein neues Kind, das noch nie geübt hat, bleibt auch nach erfolgreichem Abgleich dauerhaft „wird noch geladen“.
+- **Kleinste Korrektur (Vorschlag):** Zeitgrenze für den Abgleich beim Öffnen des Elternbereichs; danach BQ-3001 mit Erklärung statt „wird noch geladen“. „Erneut versuchen“ bricht einen hängenden Lauf ab und startet neu. Ein Kind ohne Daten gilt als geladen („noch keine Übungen“).
+- **Ursache auf Peters Gerät:** nicht bestimmt; Analyse durch Atlas.
+- **Stand:** offen.
+
+## F-012 · Pfeile „›“ in Listen stehen direkt hinter dem Text
+
+- **Fund (Peter, 10.12.2026, Testsystem, Elternbereich › Einstellungen):** Die Pfeile der Listeneinträge (z. B. „Extras ›“, „Kalender-Erinnerung (freiwillig) ›“) stehen direkt hinter dem Text statt an einer festen Stelle.
+- **Entscheidung (Peter, 10.12.2026):** Prüfen, sobald Atlas 1 mit der UI-Umsetzung komplett durch ist. Pfeil rechts außen; erlaubt der Styleguide das nicht, ganz links. In jedem Fall einheitlich in der gesamten App.
+- **Stand:** offen, Prüfung nach Abschluss der UI-Umsetzung.
