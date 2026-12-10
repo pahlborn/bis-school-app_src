@@ -24,9 +24,19 @@ Der öffentliche Teststand wurde am 10.12.2026 um 10:25:47 UTC lesend als **0.16
 
 The already approved clarification in [the backlog](../../../konzept/backlog.md) applies: content-bearing `.bq-explain-box` and `.bq-inset--panel` use `--bq-ink`; warm brown is for notices and neutral labels. No app exception or Styleguide edit was introduced. Actual daily explanation and evaluation source panels computed to `rgb(27, 35, 51)` in plain light/Honey and `rgb(238, 243, 250)` in dark, exactly their canonical ink. All **520 protected Styleguide files** equal approved Main `43874bf`; the six security modules equal the original security baseline. The E1 observation module and all previous E1 proof files remain byte-identical to `dcb6b40`.
 
-## Focused proof
+## Correction after the first full CI
 
-**82 distinct cases have a green observation across the recorded source stages**, counting repeat runs and the renamed/enhanced key case once. This is not a single 82-case run or full final CI. [Commands, exact counts, source hashes and retained red results](test-results.json).
+The first full CI on `1ea065b` (run **48530139093**) remained red: **1,478/1,480**, two failures, no skips. The first existing family case observed no parent header immediately after its fixture returned. Its helper had awaited one sync, while the new parent-opening chain was still loading keys and beginning its fresh sync. A source-bound phase trace showed `login/loading/no header` at helper return, then `about/sheets/ready/header present` at actual opening. The helper now awaits that real header with its existing bounded helper; all original family assertions and timeouts remain unchanged.
+
+The existing populated-child notice-color/retry case found a product defect: `openAbout` renders `renderSheets` before switching the screen to `about`. The new notice updater's extra screen guard therefore skipped binding the initial Retry button. Its click started no second loading operation, even though the required populated cache areas were valid. Removing **only that redundant screen guard** makes the real Retry start new work and reach ready. Parent-access/sheets guards and the status caller's screen guard remain; readiness, error-reporting and security rules are unchanged.
+
+**Corrected focused result: 14/14 distinct cases**, zero skips/cancellations: both original failing cases 2/2, existing native F011 file 4/4, module/exact-source/UI retention 8/8. The original complete populated-child/media/retry case also discriminates the guard defect: unchanged 1ea was red, the private one-guard counterprobe was green, then the actual corrected tracked source passed it. The original red CI and local diagnostic receipts remain preserved. A new complete CI and independent review of the final corrected head are still required. [Commands and bindings](test-results.json).
+
+The six images below remain their actual `f50ad94` originals. The correction changes initial event binding, with all other index bytes, rendering markup/text, relevant modules and CSS unchanged. [Exact source projection and image preservation](source-equivalence.json) documents that limited reuse; no image is relabelled as a new-head capture.
+
+## Earlier focused candidate proof
+
+**The earlier candidate proof has green observations for 82 distinct cases across its recorded source stages**, counting repeat runs and the renamed/enhanced key case once. This is not a single 82-case run or full final CI. [Commands, exact counts, source hashes and retained red results](test-results.json).
 
 | Recorded focused group | Result | Scope |
 | --- | ---: | --- |

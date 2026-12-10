@@ -433,5 +433,186 @@
       "note": "After cache preservation, a conditional 304 correctly has no JSON body. The body-hang fixture now explicitly uses a cold connection with a real 200 JSON response."
     }
   ],
-  "finalCI": "Pending on final head, with independent review. No skipped/cancelled tests in these receipts."
+  "finalCI": "Pending on final head, with independent review. No skipped/cancelled tests in these receipts.",
+  "ciCorrection": {
+    "firstCI": {
+      "head": "1ea065bc0f8b912be5ffd080274ecc88d0ca9350",
+      "run": 48530139093,
+      "tests": 1480,
+      "pass": 1478,
+      "fail": 2,
+      "skipped": 0,
+      "note": "Historical first CI remains red; the two exact original failures are corrected below."
+    },
+    "sourceCommit": "9bc52f40ffc28a3fcc422a2e1dc8cc662ed3194e",
+    "uniqueCases": 14,
+    "greenRuns": [
+      {
+        "receipt": "originals-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "--test-name-pattern=^(1 Familie:|UI repair actual backup warning)",
+          "tests/konto-einladungen.test.mjs",
+          "tests/styleguide-ui-reparatur.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:08:49.898024+00:00",
+        "endUTC": "2026-12-10T11:09:01.151585+00:00",
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "084d65d69b3e14250be597951b08bd45aae1710a38754bfbf63fd8c746255840",
+        "sourceSHA256": {
+          "index.html": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+          "tests/fixtures/f011-allowance.json": "74786a76697ae337221beeb8499fd898af55b1adab49730b8b96e8fcf8ff9223",
+          "tests/konto-einladungen.test.mjs": "ace7f40449a5e97f9decb950cbf51758b717a6a6ae392a140dc48a5abd10c14d",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+          "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+          "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter Elternteil mit Fingerabdruck; zurueckziehen; neues Passwort ohne Datenverlust; Schluessel erneuern",
+          "UI repair actual backup warning and failed post-login sync keep canonical semantic notice colors in all media"
+        ]
+      },
+      {
+        "receipt": "native-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/f011.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:09:08.061472+00:00",
+        "endUTC": "2026-12-10T11:09:40.375609+00:00",
+        "counts": {
+          "tests": 4,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "1786d234b8f30cfad1adca8323b4754c0dc89320db0702dbc12f2ed9d351f725",
+        "sourceSHA256": {
+          "index.html": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+          "tests/fixtures/f011-allowance.json": "74786a76697ae337221beeb8499fd898af55b1adab49730b8b96e8fcf8ff9223",
+          "tests/konto-einladungen.test.mjs": "ace7f40449a5e97f9decb950cbf51758b717a6a6ae392a140dc48a5abd10c14d",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+          "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+          "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion",
+          "F011 native cancellation finishes the old E1 batch with real rejection metadata, not success; the next separate clean retry resolves it"
+        ]
+      },
+      {
+        "receipt": "retention-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "tests/module/f011.test.mjs",
+          "tests/ui-korrektur-erhalt.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:09:09.316644+00:00",
+        "endUTC": "2026-12-10T11:09:42.238041+00:00",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "0110424c0de0ae7dcb72f1291322a5732ce562564a75db465ddc22596000e15e",
+        "sourceSHA256": {
+          "index.html": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+          "tests/fixtures/f011-allowance.json": "74786a76697ae337221beeb8499fd898af55b1adab49730b8b96e8fcf8ff9223",
+          "tests/konto-einladungen.test.mjs": "ace7f40449a5e97f9decb950cbf51758b717a6a6ae392a140dc48a5abd10c14d",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+          "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+          "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 the named total deadline aborts an uncooperative sync and retry owns fresh work; stale callbacks cannot open",
+          "F011 signal wait settles never-ending work and ignores late success; pre-aborted work never starts",
+          "F011 GitHub headers cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 GitHub body cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 late cancelled key-cache results cannot replace a retry cache; other areas and independent credentials have separate caches",
+          "F011 parent-only empty readiness requires the actual producer empty fact; normal privacy/admission readers stay strict",
+          "F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",
+          "UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections"
+        ]
+      }
+    ],
+    "retainedRedDiagnostics": [
+      {
+        "receipt": "original-prefault",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "591213439a7e31df4d30b3a10ede5107f67d0e6ed81a1ff1d90b2f2c735ecec1"
+      },
+      {
+        "receipt": "recovery-trace",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "bdc384779ff1c152c3664044d1bbf0f149aea19f92228a70bbd1169e102b465b"
+      },
+      {
+        "receipt": "recovery-phases",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "5a46221764c4ba4dc1fb9eced5733c71087805a7cd9fe720e8b03cea70920f53"
+      }
+    ],
+    "causes": [
+      "The sandbox family helper awaited one native sync rather than the full parent-opening key/sync/readiness chain; it now waits for the real parent header using its original bounded helper. All original assertions/timeouts remain.",
+      "The notice updater required screen=about during renderSheets, but initial openAbout renders before show(about). The actual initial Retry was unbound. Only the redundant screen guard is removed; parentAccess/sheets and the status caller guard remain. No readiness/report/security rule changes."
+    ],
+    "negativeProof": "The original populated-child/media/retry case failed on unchanged 1ea. An observational private one-guard counterprobe passed that complete original case. The unchanged actual original case then passed on corrected tracked source.",
+    "finalCI": "Still pending on final corrected head, with independent review. Historical 1ea red results and previous focused receipts remain unchanged."
+  }
 }

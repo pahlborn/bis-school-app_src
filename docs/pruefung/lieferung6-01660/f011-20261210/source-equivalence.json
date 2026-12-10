@@ -1,0 +1,53 @@
+{
+  "captureCommit": "f50ad94e310fe881eedb86f555664c7fa2551c40",
+  "correctedSourceCommit": "9bc52f40ffc28a3fcc422a2e1dc8cc662ed3194e",
+  "captureTree": "8bd6ffd28f03205faa082974bf62dd97844855e7",
+  "indexBeforeSHA256": "b782be5257a786a5f1870675c3d26e1059729218ccf9514a2b2f65c390e92928",
+  "indexAfterSHA256": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+  "exactOnlyIndexChange": {
+    "function": "parentLoadingAuffrischen",
+    "before": "if(!parentAccess||state.screen!=='about'||state.aboutTab!=='sheets')return;",
+    "after": "if(!parentAccess||state.aboutTab!=='sheets')return;"
+  },
+  "allOtherIndexBytesIdenticalToCapture": true,
+  "unchangedFiles": [
+    {
+      "path": "src/module/parent-loading.mjs",
+      "sha256": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+      "bytes": 3495,
+      "identicalToCapture": true
+    },
+    {
+      "path": "src/module/github.mjs",
+      "sha256": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+      "bytes": 27284,
+      "identicalToCapture": true
+    },
+    {
+      "path": "src/module/anmeldung.mjs",
+      "sha256": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+      "bytes": 36535,
+      "identicalToCapture": true
+    },
+    {
+      "path": "src/module/geraeteabgleich.mjs",
+      "sha256": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+      "bytes": 34005,
+      "identicalToCapture": true
+    },
+    {
+      "path": "src/module/ansichtszustand.mjs",
+      "sha256": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f",
+      "bytes": 13857,
+      "identicalToCapture": true
+    },
+    {
+      "path": "styleguide/bausteine.css",
+      "sha256": "4e4abf3073bfdc1c86fb4b2f3108e9d68020c46566d5b39f5346dd61416588d6",
+      "bytes": 156262,
+      "identicalToCapture": true
+    }
+  ],
+  "originalImagesAndMetadataUnchanged": true,
+  "meaning": "Only initial notice event binding is enabled before the screen transition. Markup, text, colors and other renderer bytes are identical. These remain historical f50ad94 captures, not images of the final corrected head."
+}
