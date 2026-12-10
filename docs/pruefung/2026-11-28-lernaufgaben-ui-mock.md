@@ -1,6 +1,47 @@
 # Lernlabor · aktueller Stand und Prüfnachweise
 
-## Aktuell: V11 · Stellenwertmaterial und Ontario-/Oxford-Vermerke vom 10.12.2026
+## Aktuell: V12 · Umsetzungsstand je Aufgabe und Variante vom 10.12.2026
+
+**Zweckfrage:** Peter möchte im Lernlabor erkennen, was jeweils schon in Big Quest umgesetzt ist. Ein A/B-Buchstabe, ein Literaturbeleg oder ein historischer Bestandsstatus konnte diese Frage bisher nicht beantworten. V12 ergänzt genau diesen getrennten Stand auf der bestehenden Arbeitsfläche; Big Quest selbst bleibt unverändert.
+
+[Lernlabor öffnen](../prototypen/lernaufgaben-ui-agnostisch.html) · [Programmvertrag](../konzept/bedienlabor-digitale-lernaufgaben.md) · [datierter Codeabgleich](../konzept/lernlabor-umsetzungsstand-2026-12-10.json) · [Draft PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252)
+
+### Ergebnis und Referenzen
+
+- **732 Aufgaben-/Seitenvermerke in 725 Kontexten:** jeder der sieben Vergleiche bei A und B einzeln, jedes der 708 Bestandsbeispiele und alle zehn Werkzeuge. Vorhandenes BQ-Antwortprinzip und konkrete Laborvariante werden unterschieden. D1A ist ausdrücklich ein kuratiertes Zahlenbeispiel; D6A bleibt eine Laborvariante, weil getrennte BQ-Auswahl-/Zahlenantworten keine gemeinsame Zweifeld-Aufgabe belegen.
+- **Hilfe und Vorschlag:** BQ hat bereits „Show me how“, Hinweise und Beispiele. Die genaue familienbezogene Schrittanzeige mit eigener Beurteilung ist als Laborentwicklung gekennzeichnet. Textarbeitskarten und Optimierungshinweise bauen keinen zusätzlichen Bedienweg ein; bereits an anderer Stelle erprobte Prinzipien werden dadurch nicht pauschal als fehlend erklärt. Umsetzungsstand, Quellenstütze und persönliche Einschätzung bleiben getrennt.
+- **Datiert:** Codeabgleich mit `main@43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb`, Paketversion **0.165.2-beta**, geprüft am 10.12.2026. **Keine Prüfung einer Veröffentlichung oder installierten App.** Die Bestandsbeispiele bleiben auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` / **0.152.9-beta** eingefroren. Eine seitdem geänderte Lernfähigkeiten-Frage wird zusätzlich als historisch erklärt; die Inventarfilter heißen „Status im Ausgangsbestand“.
+
+| Gegenstand | Exakter Nachweis |
+|---|---|
+| Laborbasis | V11 `34d0a047b5ff098d3a25578d30838abc1726540f`. |
+| Tatsächlicher Entwickler | Nativer Codex `dev_lernlabor_material_20261210`, neuer Auftrag `BQ-LL-UMSETZUNGSSTAND-20261210-01`; [Zuweisung](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583081794), [eigener Start](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583150130), [eigene Endmeldung](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583497797) und unmittelbar folgende [eigene Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583506404). |
+| Code und erzeugtes HTML | Commit **`703293cb5c59a06ad1f9446099d56ffaa6ffdee8`**; HTML-SHA256 **`c7b5c1331b3b99c91f8a77d47a8155f5385d7934e314f6959babe1faa0bc792e`**, **3.743.133 Byte**. Atlas integrierte unverändert per Fast-forward. |
+| Unabhängige QA | Tatsächlicher separater Sentinel `sentinel_lernlabor_material_20261210`, neuer Auftrag `BQ-LL-UMSETZUNGSSTAND-20261210-02`; [V1-Zuweisung IS-1 bis IS-5](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583524608), [eigener Start](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583542890), [eigene Endmeldung](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583732480) und unmittelbar folgende [eigene QA-Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7583756086). **PASS_WITH_LIMITS für IS-1 bis IS-5** auf exakt dem oben bezeichneten Code/HTML. |
+
+### Tatsächliche Prüfungen und bekannte Grenze
+
+Der Entwickler berichtet eigene Codeankerprüfung aller **158** Bezüge mittels `git show`, 725 Kontexte / 732 Seitenvermerke, 725 Hilfsbindungen, sieben Gegenkontrollen sowie 200 responsive Ansichten. Diese eigenen Prüfungen sind **keine unabhängige QA**; ihre tatsächliche Rückgabe ist oben verlinkt.
+
+Atlas sah die tatsächlich gerenderten D1- und D6-Ansichten der Zwischenprobe: unterschiedliche Seitenvermerke, genaue Beispielgrenze und D6A-Ausnahme waren sichtbar. Anschließend bestätigte der tatsächliche Erzeuger auf den integrierten Bytes erneut denselben HTML-SHA. Die vier alten Blöcke `stock-data`, `alternative-data`, `help-data` und `source-review-data` sind im Rohtext bytegleich zur V11. Syntax-/Diffprüfung lokal ohne Befund. Die aktuelle main-Referenz wurde per Remote-Abgleich bestätigt; Paketversion und Belege stammen aus dem genau bezeichneten Git-Code, nicht aus der absichtlich älteren Arbeitskopie.
+
+**Unabhängige Ausführung:** Sentinel prüfte selbst 732 Statusfälle und **158 Codeanker, davon 156 am Produkt-main und zwei am V11-Laborstand** für Hilfe und Arbeitskarten. 126 tatsächliche Browser-Statusprüfungen, 40 erweiterte responsive Ansichten, Sprach-/Kontext-/Variantenwechsel, Filter/Nulltreffer, Hilfsbedienung, Bewertungen, Zustand, tatsächlicher TXT-Download, Papier-Rückweg und Materialtausch mit 243 bestanden. Falsche aktuelle Version, fehlender Codebeleg und eine falsche D6A-Einordnung wurden in isolierten Gegenfixtures erkannt. Keine JavaScriptfehler oder automatischen Requests offline. Vorhandenes Node **24.22.1**, Chromium **156.0.8078.79** und Playwright, `page.setContent` ohne Server oder Installationen. Atlas sah zusätzlich die tatsächlichen unabhängigen Bilder der geöffneten D6A-Belege mobil und D1A auf Englisch.
+
+Sentinels abschließender Harnesslauf hatte Exit 0; SHA256 des temporären Prüfharnesses `d951fc36f0755929be57065c8044f8dde66ba9e54486e056bea1f8a3d43197a0`. Zwei ungültige Harnessannahmen bleiben ausdrücklich erhalten: Ein Locator erfasste verschachtelte `summary`-Elemente; eine Wortheuristik suchte „learning“ im Prompt statt in der tatsächlichen Antwort. Die Prüfwerkzeuge wurden korrigiert, ohne Produktcode, Eingangsdaten oder erwartetes Kriterium abzuschwächen. Kein Produktfehler und kein bestandener Erstlauf daraus konstruiert. Die komplette QA-Matrix steht in der verlinkten eigenen Rückgabe; alte Vollsuiten wurden nicht erneut gestartet.
+
+**Ungültige eigene Prüfannahme:** Eine zusätzliche Wörterlisten-Fixture über sämtliche Erzeugerquellen meldete die bereits vorhandenen Literale des Neutralisierungswörterbuchs. Diese Fixture wurde als für eine verbotene neue Appformulierung ungeeignet eingeordnet; kein Produktfehler und kein bestandener Erstlauf behauptet. Die tatsächliche HTML-Wörterprüfung im Erzeuger bestand. Eine Prüfung gegen die Basis bestätigte keine zusätzlichen Vorkommen in den sieben betroffenen Dateien; weder Neutralisierung noch Kriterien wurden entfernt.
+
+**Bekannte Einstiegshöhe:** Die alte Vorgabe ORIENT-03 ist bei 1280×800 derzeit nicht vollständig erfüllt. Atlas maß die D3-Sprungeingabe bereits in V11 unterhalb des ersten Bildschirms (y≈845); in V12 liegen Zahleneingabe bei y≈940 und Sprungeingabe bei y≈1066. Die sichtbaren Standhinweise erhöhen den Scrollbedarf. Dieser beobachtete Befund bleibt offen und wird nicht als bestandene Orientierung ausgegeben. Der aktuelle begrenzte QA-Auftrag prüft IS-1 bis IS-5, korrekte Zuordnung und Erreichbarkeit ohne horizontalen Überlauf; er autorisiert keinen neuen Seitenumbau und wiederholt keine vollständige App-/Mathematiktestsuite.
+
+**Grenzen:** Kein aktueller Website-/Kontoabgleich, echter iPad-/Safari-/Screenreader-Test, Lernwirksamkeitsnachweis oder Kundenannahme. Keine Änderung an Produktcode, App-Version, Steuerung, Evaluationen, Hosting, CI oder Relay. Kein Merge nach main und keine App-Veröffentlichung.
+
+### Steuerung und Ablage
+
+Code und Dokumentation bleiben im Produkt-Repo, Arbeit und echte eigene Rückgaben im bestehenden PR #252; der feste Sammelstatus in PR #206 wird fortgeschrieben. Agentarium Issue #2 ist wegen des zuvor tatsächlich beobachteten GitHub-403-Kommentarlimits blockiert. Im aktuellen Auftrag wurde dieselbe erwiesen blockierte Route nicht blind erneut versucht. Gewöhnliche PR-Checkpoints sind keine Monitorereignisse, Empfangsbestätigungen oder Hostattestationen. Keine Claude-/Forge- oder Cadence-Ausführung, Kosten und Host-Metadaten erfunden.
+
+Nach den echten Endrückgaben wurden beide zusätzlichen Entwicklungs-/QA-Worktrees sauber entfernt. 13 namentlich geprüfte temporäre Harness-, Bild- und Exportdateien wurden gelöscht; die oben genannten temporären Pfade sind historische Ausführungsbelege, keine dauerhaft verfügbaren Downloads. Der integrierte Laborzweig, die erzeugte HTML-Datei und die kanonischen Dokumente bleiben im Produkt-Repo erhalten. Bereitgestellte Quellen-PDFs wurden nicht verändert.
+
+## Vorherige Prüfung: V11 · Stellenwertmaterial und Ontario-/Oxford-Vermerke vom 10.12.2026
 
 **Zweckfrage:** Peter beauftragt erst die anschauliche Stellenwertdarstellung mit sichtbarem Bündeln/Entbündeln, danach den Abgleich anderer vorhandener Bereiche mit Ontario und Oxford samt Vermerk im Lernlabor. Der Auftrag betrifft ausdrücklich das unabhängige Lernlabor. Big Quest selbst bleibt unberührt.
 

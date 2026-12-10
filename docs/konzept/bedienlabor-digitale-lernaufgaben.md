@@ -1,6 +1,6 @@
 # Lernlabor: Aufgaben, Erklärhilfen und Programmvertrag
 
-Stand: 10.12.2026 · Dokumentrevision V11 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
+Stand: 10.12.2026 · Dokumentrevision V12 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
 
 ## 1. Status und Geltung
 
@@ -13,7 +13,7 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 | Sieben Vergleichsbeispiele D1–D7 | Je eine gemeinsame erfundene Aufgabe mit unterschiedlichen Bedienvarianten; keine laufenden Kinderkonten. |
 | 177 Bestandsgruppen / 708 Beispiele | Eingefrorener technischer Quellenbestand im selben Auswahlbereich. Er wird nicht als durch sieben Vergleichswerkzeuge abgedeckt ausgegeben. |
 | Zehn weitere Bedienbeispiele | Vorhandene eigenständige Beispiele bleiben erreichbar. Ein Wechsel wird ausdrücklich als anderer ausgewählter Inhalt erkennbar. |
-| Big-Quest-Quellenstand | Der Bestand bleibt auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` eingefroren. V11 beginnt auf Produkt-`main@43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb`. Zwischenzeitliche Produktänderungen werden nicht automatisch in diese ausdrücklich getrennte Laborfassung übernommen. Der aktuelle Auftrag ändert ausschließlich das Lernlabor und dessen Dokumentation. |
+| Big-Quest-Quellenstand | Die Beispiele bleiben auf `b738edb93371f70ea4d9bda86b20c0a4a1b50f48` / **0.152.9-beta** eingefroren. Der getrennte Umsetzungsabgleich vom 10.12.2026 prüft Produkt-`main@43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb` / **0.165.2-beta**. Er aktualisiert keine Aufgabenbeispiele und trifft keine Aussage über veröffentlichte oder installierte Fassungen. |
 | Arbeitslieferung | [PR #252](https://github.com/pahlborn/bis-school-app_src/pull/252), Zweig `mock/lernaufgaben-ui-20261128`. Exakte geprüfte HTML-Bytes und Laufgrenzen stehen im [Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md). |
 | Produktintegration | Offen. Dieses Dokument ändert weder Aufgabensteuerung noch Evaluationen, Fokus, Einstufungen, Belohnungen, Konten oder Speicherung. |
 
@@ -24,12 +24,13 @@ Dieses Dokument beschreibt die aktuelle Ordnung und ihre fachlichen Regeln. Empf
 1. **Links auswählen:** „Bedienwege“, „BQ-Bestand“ oder „Werkzeuge“. Der Auswahlbereich erklärt den gewählten Zweck direkt unter der Auswahl; „Wie hängen die Bereiche zusammen?“ erläutert alle drei. Auf kleinen Bildschirmen ist die Auswahl zuklappbar.
 2. **Eine Aufgabe lesen:** Lernziel und gemeinsame Aufgabenwerte stehen über der Bearbeitung. Beim Vergleichen wechseln weder Zahlen noch Ausgangstext unbemerkt.
 3. **Bedienungen ausprobieren:** Bei den sieben Vergleichsbeispielen stehen A und B nebeneinander; auf schmalen Bildschirmen untereinander. Beide sind unmittelbar bedienbar, ohne erst eine weitere Seite öffnen zu müssen.
+   Direkt bei A und B steht zusätzlich der **Umsetzungsstand**. Ein vorhandenes BQ-Antwortprinzip bedeutet nicht, dass die konkrete Laboraufgabe oder Ansicht so in BQ vorkommt. Bestandsbeispiele und Werkzeuge haben entsprechende eigene Vermerke.
    Direkt bei **jedem** Bedienweg stehen eine eigene Einschätzung und eine eigene Notiz: „Einschätzung zu Bedienweg A/B“ und „Notiz zu Bedienweg A/B“. Eine gemeinsame Bewertung unter beiden Wegen entfällt. Zusätzliche Beobachtungen zum gesamten Vergleich sind ausdrücklich so beschriftet.
 4. **Empfehlung verstehen:** Eine kurze Begründung steht direkt beim Aufgabenrahmen. Sie nennt die bevorzugte Variante für dieses Ziel und den sinnvollen Zweck der anderen.
 5. **Erklärung öffnen:** „Show me how“ bleibt bei der ausgewählten Aufgabe. Die Hilfe zeigt in selbst gesteuerten Schritten eine Handlung, ihre Darstellung und eine kurze Begründung. Die eigene Antwort wird dadurch nicht ausgefüllt oder bewertet.
 6. **Bei Bedarf vertiefen:** Begründung, Quellen und Programmvertrag aufklappen, eine Notiz festhalten oder den Papierauftrag öffnen. Export bleibt eine feste Aktion.
 
-Der Einstieg zeigt **24 + 18**. Links wird das Ergebnis eingegeben; rechts werden eigene positive Sprünge auf einem Zahlenstrahl aufgebaut. Die unterschiedlichen Bedienungen beantworten dieselbe Beispielrechnung. Bei vorhandenen Familien bleibt die bestehende Bedienung erhalten; ein Vorschlag aus der Literatur steht ausdrücklich als Vorschlag in den aufklappbaren Details. Sie machen unterschiedliche Leistungsanteile sichtbar: das richtige Ergebnis beziehungsweise zusätzlich die gewählte Zerlegung.
+Der Einstieg zeigt **24 + 18**. Links wird das Ergebnis eingegeben; rechts werden eigene positive Sprünge auf einem Zahlenstrahl aufgebaut. Die unterschiedlichen Bedienungen beantworten dieselbe Beispielrechnung. Bei Bestandsbeispielen bleiben die eingefrorene Frage und ihre Antwortart erhalten; die Oberfläche ist keine exakte Kopie des aktuellen BQ. Ein Literaturvorschlag steht ausdrücklich als Vorschlag in den aufklappbaren Details. Die Vergleichswege machen unterschiedliche Leistungsanteile sichtbar: das richtige Ergebnis beziehungsweise zusätzlich die gewählte Zerlegung.
 
 Die frühere doppelte Rechenwegmaske ist kein Vergleich unterschiedlicher Bedienformen und wird dafür nicht weiterverwendet. Die früher getrennten Einstiege für Bedienideen, Bestand, Arbeitskarte und digitale Demo werden durch die gemeinsame Arbeitsfläche ersetzt.
 
@@ -43,6 +44,22 @@ Die frühere doppelte Rechenwegmaske ist kein Vergleich unterschiedlicher Bedien
 
 Die Zahlen **dürfen nicht als „177 vorhanden plus 17 neu“ addiert werden**. Inhalte und Lernhandlungen können sich überschneiden. „Familie“ bleibt ein fachlicher Begriff; im Bestandsauswahlfeld heißt die technische Einheit deshalb ausdrücklich **Aufgabengruppe**.
 
+### Umsetzungsstand: BQ-Code, Laborvariante und Vorschlag
+
+V12 ergänzt den von Peter gewünschten Stand **bei jeder gewählten Aufgabe und bei beiden Vergleichsseiten einzeln**. Die Referenzzeile nennt den geprüften BQ-Code, Version und Datum sowie die ältere Herkunft der Bestandsbeispiele. „Codebelege und Prüfgrenze“ öffnet die genauen Commit-, Datei- und Zeilenbezüge auf derselben Arbeitsfläche. Ein Codeabgleich beweist keine Veröffentlichung oder Verfügbarkeit im Kinderkonto.
+
+| Sichtbarer Vermerk | Bedeutung |
+|---|---|
+| **Antwortprinzip in BQ vorhanden** | Auswahl, Zahleneingabe oder Reihenfolge ist im geprüften BQ-Aufgabenpfad implementiert. Die konkrete Laboransicht und kuratierte Vergleichsaufgabe sind damit nicht als aktuelle BQ-Kopie bestätigt. |
+| **Konkrete Variante nur im Lernlabor** | Diese konkrete Bedienung ist im Labor ausführbar und im geprüften BQ-Aufgaben-/Studiopfad nicht vorhanden. Beispielsweise Materialtausch, gekoppelte Uhrzeiger, eigene Zahlensprünge oder die kombinierte Kategorie-/Summenaufgabe D6A. |
+| **Textvorschlag – kein eigener zusätzlicher Bedienweg** | Eine Arbeitskarte oder ein Optimierungstext beschreibt eine Weiterentwicklung. Der Text allein implementiert keine zusätzliche Bedienung. Bereits an anderer Stelle erprobte Grundprinzipien werden dadurch nicht als fehlend erklärt. |
+
+**A ist keine pauschale BQ-Markierung.** Sechs A-Seiten greifen vorhandene Antwortprinzipien auf; D6A kombiniert dagegen Kategorieauswahl und Zahlensumme in einer gemeinsamen Prüfung und ist selbst eine konkrete Laborvariante. Alle sieben B-Seiten sind konkrete Laborentwicklungen. Bei den zehn Werkzeugen verwenden Bild-/Textauswahl, Zahleneingabe und Reihenfolge vorhandene Antwortprinzipien; Punktsetzen, Mehrfachzuordnung, Färben, Balkenbau, freie Zeichenfläche und die genaue Maske zur realen Messung sind Laborbedienungen. Reales Messen und Arbeitschecklisten können in BQ bereits vorkommen, ohne diese Eingabemaske zu besitzen.
+
+Die **708 Bestandsbeispiele** sind historische Aufgaben aus dem ausdrücklich genannten Quellenstand. Ihr Antwortprinzip ist am aktuellen Code geprüft; ihre Formulierung oder Darstellung wird nicht als unverändert aktuell ausgegeben. Eine seitdem geänderte Lernfähigkeiten-Frage erhält einen zusätzlichen historischen Hinweis. „Status im Ausgangsbestand“ mit regulär/Vorschau/Archiv bleibt eine Einordnung des eingefrorenen Inventars.
+
+BQ enthält bereits den Namen **„Show me how“**, Hinweise und Beispiele. Die konkrete familienbezogene Schrittanzeige des Labors mit Vor/Zurück/Wiederholen und eigener Beurteilung ist als Laborentwicklung gekennzeichnet. **Umsetzungsstand, Ontario-/Oxford-Quellenstütze und persönliche Einschätzung sind drei verschiedene Angaben.** Keine davon bedeutet, dass eine Produktintegration oder pädagogische Abnahme erfolgt ist.
+
 ### Grade 3, Ontario und Oxford: Was ist abgedeckt?
 
 **Die bestehenden Aufgaben sind gezielt abgeglichen; ein vollständiger Jahreskatalog ist das nicht.** Das bereitgestellte *Oxford Mathematics Primary Years Programme 3* (2019, ISBN 9780190312220) behandelt **Mathematik**. Der ergänzend bereitgestellte Ontario-Auszug enthält den allgemeinen Rahmen, Grade-3-Erwartungen mit Lehrerhilfen und ein Glossar. Diese Quellen bilden keinen Katalog sämtlicher Aufgaben aller Fächer für Grade 3. Das Oxford-Inhaltsverzeichnis (PDF-Seite 4) enthält 32 Themen in zehn Units; ein Buchthema ist weder automatisch eine Quest noch eine einzelne Aufgabenfamilie.
@@ -51,7 +68,7 @@ V11 erweitert die frühere Auswahl einzelner Oxford-Stellen um einen gezielten *
 
 Ein vollständiger Abgleich aller Buchthemen mit BQ-Familien, konkreten Aufgabenanforderungen, digitalen Werkzeugen und analogen Wegen liegt noch nicht vor. Beispiele für noch nicht vollständig zugeordnete Bereiche sind Geld (S. 56–59), 2D-/3D-Formen (86–93), Winkel (94–97), Symmetrie/Karten (98–109) sowie Zufall (126–133). Diese Einordnung sagt nicht, dass jeder Teilaspekt im BQ-Quellbestand fehlt. Das Vorhandensein eines Zeichenwerkzeugs oder Zahlenstrahls allein beweist keine fachliche Themenabdeckung.
 
-Der aktuelle Auftrag ändert die Stellenwertdarstellung und ergänzt den Quellenvermerk beim jeweils ausgewählten Inhalt. Andere Optimierungen bleiben ausdrücklich Vorschläge. Er baut weder neue Buchfamilien noch weitere Aufgaben in Big Quest ein und nimmt keinen vollständigen Jahreslehrplan vorweg. Im Lernlabor steht die Einordnung unter „Grade 3: Was decken Ontario und Oxford ab?“ auf derselben Arbeitsfläche.
+V11 änderte die Stellenwertdarstellung und ergänzte den Quellenvermerk beim jeweils ausgewählten Inhalt. V12 ergänzt den getrennten Umsetzungsstand. Weitere Optimierungstexte bleiben Vorschläge; bereits ausführbare Varianten sind an ihrer eigenen Bedienung erkennbar. Es werden weder neue Buchfamilien noch weitere Aufgaben in Big Quest eingebaut oder ein vollständiger Jahreslehrplan vorweggenommen. Im Lernlabor steht die Quellenabdeckung unter „Grade 3: Was decken Ontario und Oxford ab?“ auf derselben Arbeitsfläche.
 
 ## 3. Welche Variante wird empfohlen?
 
@@ -71,7 +88,7 @@ Die Leitfrage des EEF lautet **„Define a learning need first“** [Q-DIGITAL, 
 
 Diese Varianten sind **keine automatisch gleichwertigen Kompetenzmessungen**. Reales Messen, Musik und Zusammenarbeit bleiben reale Tätigkeiten. Hilfen können nach Verständnis reduziert werden. Die V6-Empfehlung REC-01, D1 zuerst zu vertiefen, bleibt ein historischer Erprobungsvorschlag; sie erscheint nicht mehr als allgemeine Empfehlung vor jeder anderen Aufgabe.
 
-Die sieben Vergleiche sind kuratierte Eigenbeispiele. Ihre Antwortwerkzeuge ersetzen nicht die 177 vorhandenen Aufgabenfamilien. Die zusätzlichen Erklärhilfen werden dagegen für jeden der 725 Aufgabenkontexte erzeugt. Bei einer Bestandsfamilie bleiben deren Originalfrage, Antwortart und Bestandsstatus maßgeblich. Eine andere Beispielaufgabe darf nicht als bloßer Variantenwechsel untergeschoben werden.
+Die sieben Vergleiche sind kuratierte Eigenbeispiele. Ihre Antwortwerkzeuge ersetzen nicht die 177 technischen Bestandsgruppen. Die zusätzlichen Erklärhilfen werden dagegen für jeden der 725 Aufgabenkontexte erzeugt. Bei einer Bestandsgruppe bleiben deren eingefrorene Frage, Antwortart und damaliger Bestandsstatus maßgeblich. Eine andere Beispielaufgabe darf nicht als bloßer Variantenwechsel untergeschoben werden.
 
 Die Empfehlung je Variante nennt den **beabsichtigten Nutzen**, keine garantierte Wirkung. Die Programmlogik darf aus einer passenden Bedienung keinen Schulstand oder allgemeinen Kompetenznachweis ableiten.
 
@@ -87,7 +104,7 @@ Ein kurzer Bereich **„Ontario & Oxford“** steht beim aktuellen Aufgabenrahme
 
 Diese Zahlen zählen **Aufgabenkontexte**, keine Familien, Quests oder pädagogischen Abnahmen. Es gibt sieben Vergleichsaufgaben, 708 eingefrorene Bestandsbeispiele und zehn weitere Werkzeuge. Die 58 Vermerke bündeln tatsächlich gemeinsame Lernanforderungen; unterschiedliche Fragen derselben Bank können verschiedene Vermerke erhalten.
 
-Konkrete Ergebnisse: Proportionales Stellenwertmaterial, Zahlenstrahl-/Ganzes-Teile-Modelle, passende Kopfrechenstrategien und der Vergleich gleicher Daten bei anderer Skala sind gestützt. Als sinnvolle Weiterentwicklung werden etwa Vorhersagen vor einer Handlung, eigene Konstruktionen anstelle bloßer Auswahl und reales Messen mit nachfolgender Besprechung genannt. **Diese weiteren Vorschläge sind noch nicht umgesetzt.**
+Konkrete Ergebnisse: Proportionales Stellenwertmaterial, Zahlenstrahl-/Ganzes-Teile-Modelle, passende Kopfrechenstrategien und der Vergleich gleicher Daten bei anderer Skala sind gestützt. Als sinnvolle Weiterentwicklung werden etwa Vorhersagen vor einer Handlung, eigene Konstruktionen anstelle bloßer Auswahl und reales Messen mit nachfolgender Besprechung genannt. Ein solcher Hinweis ist keine zusätzliche Implementierung für die ausgewählte Bestandsfrage. Einzelne Prinzipien sind bereits in Vergleichswegen oder Werkzeugen erprobbar; deren jeweiliger Umsetzungsstand wird gesondert angezeigt.
 
 Unterschiede werden ausdrücklich benannt: Ontario arbeitet bei den formalen Grade-3-Zahlenerwartungen bis 1000 und rundet auf Zehner/Hunderter. Oxford erweitert andere Zahlenräume und behandelt ausdrücklich Zeitdauern sowie g/kg und mL/L. Daraus entsteht kein pauschales Urteil über unsere Klassenstufenpassung. Sprachdidaktik, Musik und naturwissenschaftliche Ursachen werden nicht durch bloße Ähnlichkeit einer Bedienung von Mathematikquellen bestätigt. Allgemeine Lernprozesse wie Erklären und Reflektieren erhalten allenfalls eine begrenzte Prozessstütze; eine richtige Quizantwort belegt kein tatsächliches Verhalten.
 
@@ -206,9 +223,11 @@ Je Kontext wird zusätzlich `help = {open, step, used, review, note}` geführt. 
 
 Der Quellenabgleich liegt getrennt davon im Schema `lernlabor.quellenabgleich.v1`: Quellenregister, zweisprachige Vermerke und explizite Bindungen für `compare`, jede tatsächliche `stock`-Beispielvariante und `legacy`. Der Erzeuger prüft vollständig passende IDs und Beispielzahlen, Statuswerte, zweisprachige Texte, Quellenkennungen und gültige Seiten. Ein fehlender Beleg wird nicht durch einen erfundenen Standardvermerk ersetzt. Das eigenständige HTML enthält dafür `source-review-data`; `sourceReviewTools` liest und rendert es ohne Netzwerkzugriff. Bei einer erfolglosen Suche erscheint kein alter Vermerk.
 
+Der separate Datensatz `lernlabor.umsetzungsstand.v1` enthält den datierten Codeabgleich, die genauen Quellenbezüge sowie Einordnungen der Vergleichsseiten, Werkzeuge, Hilfe und Textvorschläge. `implementationStatusTools` bindet die 725 Kontexte mit **732 Aufgaben-/Seitenvermerken**; bei Vergleichen sind es jeweils zwei. Der Erzeuger prüft Versionen mit `git show`, gültige Zeilen und konkrete Codeanker an den festgeschriebenen Referenzen. Sechs unveränderte Quellmodule werden zusätzlich vollständig mit dem eingefrorenen Stand verglichen. Kein automatischer Abruf oder stilles Nachziehen von main; eine spätere Aktualisierung braucht einen erneuten datierten Abgleich. `implementation-data` bleibt getrennt von `source-review-data` und persönlichen Zustandsdaten.
+
 Ein Export muss Demo-ID, Beispiel, Empfehlung, Grenzen, Quellen und eigene Einschätzungen sowie verwendete Hilfsstrategie, erreichten Schritt und die persönliche Beurteilung der Erklärung nachvollziehbar enthalten. Bei Vergleichsbeispielen nennt er **A und B mit der jeweiligen Bedienbezeichnung, Einschätzung und Notiz einzeln**; es gibt keine unzugeordnete gemeinsame Bewertung. Gemeinsame Vergleichsnotizen sind als solche gekennzeichnet. Exportierte Nutzereingaben sind keine Literaturbelege und werden nicht ins Repo übernommen. Antworten und Markierungen früherer Bearbeitung dürfen nicht auf dem leeren Übungsblatt erscheinen.
 
-Der TXT-Export ergänzt den Quellenvermerk ausdrücklich als Quellenabgleich, getrennt von persönlichen Bewertungen und Notizen. Auf dem leeren Papierauftrag erscheinen weder dieser Vermerk noch frühere persönliche Beurteilungen.
+Der TXT-Export ergänzt Umsetzungsstand und Codebelege für die ausgewählten Seiten, die Hilfe und die Textvorschläge sowie den Quellenvermerk ausdrücklich getrennt von persönlichen Bewertungen und Notizen. Auf dem leeren Papierauftrag erscheinen weder diese Vermerke noch frühere persönliche Beurteilungen.
 
 ## 6. Quellen, Belege und Grenzen
 
@@ -279,8 +298,15 @@ Für Sprache, Textbelege und Untersuchungen gelten die bereits gelesenen IES/WWC
 | SRC-A | Jeder der 725 vorhandenen Kontexte hat genau den gebundenen Quellenvermerk für seine Gruppe, ID, Beispielvariante und Sprache. Eine Suche ohne Treffer zeigt keinen alten Vermerk. Fehlende oder ungültige Bindungen scheitern bei der Erzeugung. |
 | SRC-B | Quellenprinzip, mögliche Optimierung und Beleggrenze bleiben unterscheidbar. Nichtmathematische Inhalte erhalten keine fachfremde Bestätigung. Exakte bereitgestellte Datei, Abschnitt und PDF-Seiten sind erreichbar, ohne automatische externe Abfrage. |
 | SRC-C | Quellenvermerk und eigene A/B-/Hilfsbeurteilungen bleiben getrennt. Export ist eindeutig, Papier enthält keine vorherigen Bewertungen oder Quellenvermerke, die Aufgabenbearbeitung bleibt erhalten. |
+| IS-1 | Alle 725 Kontexte / 732 Aufgaben- und Seitenvermerke unterscheiden vorhandenes BQ-Antwortprinzip und konkrete Laborvariante wahrheitsgemäß. A ist kein Synonym für BQ; D6A bleibt Laborvariante. Die genaue Show-me-how-Schrittanzeige wird vom bestehenden BQ-Hilfsangebot unterschieden. |
+| IS-2 | Geprüfter Code, Version und Datum sowie eingefrorener Bestand sind sichtbar. Codeanker stimmen an den festgeschriebenen Referenzen. Veröffentlichung, installierte Fassung und Kontoverfügbarkeit werden daraus nicht abgeleitet. |
+| IS-3 | Textvorschlag, tatsächlich ausführbare Bedienung, Quellenstütze und persönliche Bewertung bleiben getrennt. Die vier alten JSON-Blöcke bleiben roh bytegleich zur V11. |
+| IS-4 | Vermerke passen nach Sprach-, Auswahl-, Varianten-, Filter-/Such-, Hilfe- und Papierwechsel. Kein alter Kontext bei leerer Trefferliste; Zustand erhalten, Export getrennt, Papier leer, auf schmalen Ansichten kein horizontaler Überlauf. |
+| IS-5 | Gezielte Gegenkontrollen erkennen falsche Versions-/Codebelege oder eine falsche Einordnung von D6A. Ergebnis und Grenzen sind an exakte Artefakte gebunden. |
 
 Tatsächliche Ergebnisse, genaue Prüfrevisionen und verbleibende Grenzen stehen im [fortgeschriebenen Prüfbericht](../pruefung/2026-11-28-lernaufgaben-ui-mock.md). Eine beschriebene Anforderung ist erst mit einem dort genannten Nachweis geprüft. Browserprüfung ersetzt weder echten iPad-/Safari-Test noch Screenreader-Abnahme oder Lernwirksamkeitsstudie.
+
+V12 prüft gezielt IS-1 bis IS-5 und die betroffenen Rückwege. Die ältere Vorgabe ORIENT-03 ist beim Einstieg bei 1280×800 derzeit nicht vollständig erfüllt: Die Eingabekontrollen brauchen Scrollen. Dieser Befund steht im Prüfbericht offen; eine bestandene Statuskennzeichnung ist keine pauschale Abnahme der gesamten Matrix.
 
 ## 8. Implementierungsorte und spätere Integration
 
@@ -290,6 +316,8 @@ Tatsächliche Ergebnisse, genaue Prüfrevisionen und verbleibende Grenzen stehen
 | [bedienlabor-digital.mjs](../prototypen/bedienlabor-digital.mjs) | Erhaltene Antwortmodelle und gemeinsame Oberfläche, Hilfsbedienung/-zustand, Notizen, Export und Papierweg. |
 | [lernlabor-stellenwertmaterial.mjs](../prototypen/lernlabor-stellenwertmaterial.mjs) | Proportionale Mengenformen und sichtbarer Vorher-/Nachher-Tausch im bestehenden Stellenwertmodell. |
 | [lernlabor-quellenvermerke.mjs](../prototypen/lernlabor-quellenvermerke.mjs) | Reine Validierung, Auswahl, Darstellung und Export des tatsächlich gelieferten Quellenabgleichs; keine erfundenen Standardvermerke. |
+| [lernlabor-umsetzungsstand.mjs](../prototypen/lernlabor-umsetzungsstand.mjs) | Getrennte Auswahl, Darstellung und Export des datierten Umsetzungsstands sowie Prüfung der festgeschriebenen Versions- und Codebelege bei der Erzeugung. |
+| [lernlabor-umsetzungsstand-2026-12-10.json](lernlabor-umsetzungsstand-2026-12-10.json) | Kanonischer datierter Abgleich mit aktuellem BQ-Code und historischem Bestand; Einordnung je Vergleichsseite/Werkzeug sowie Hilfe und Textvorschlag. |
 | [lernlabor-ontario-oxford-abgleich-2026-12-10.json](lernlabor-ontario-oxford-abgleich-2026-12-10.json) | Kanonisches Quellenregister mit 58 eigenen zweisprachigen Vermerken, 725 expliziten Bindungen, geprüftem Lesebereich und Quellenerratum. Keine Buchkopie oder Runtime. |
 | [lernlabor-hilfen.mjs](../prototypen/lernlabor-hilfen.mjs) | Parameterisierte Lernanforderungen/Erklärpläne, mathematische Modelle und der Renderer ihrer sichtbaren Schritte; vollständiger Hilfskatalog. |
 | [lernlabor-fachhilfen.mjs](../prototypen/lernlabor-fachhilfen.mjs) | Fachbezogene Sprach-, Sach-, Recherche-, Musik- und Handlungshilfen; Begriffserklärungen und Schutz vor bekannten Fehlern alter Quellbegründungen. |
@@ -315,5 +343,8 @@ Vor einer späteren BQ-Integration sind getrennt zu entscheiden und umzusetzen:
 | V6 · 30.11.2026 | Sieben zusätzliche digitale Beispiele und erste Programmdokumentation. Technische Funktionen geprüft; Peter kritisierte die unübersichtlichen Einstiege und den fehlenden klaren Vergleich. Keine Nutzerabnahme daraus ableiten. |
 | V7 · 30.11.2026 | Eine gemeinsame Arbeitsfläche, echte nebeneinander bedienbare Varianten derselben Aufgabe, Empfehlung pro Lernziel und eine Auswahl für alle Inhalte. Dieses Dokument wird entsprechend neu geordnet; **REC-02 bleibt eine Empfehlung, keine Produktentscheidung.** |
 | **V8 · 30.11.2026** | Peters Auftrag: Name Lernlabor beibehalten und alle Aufgaben mit „Show me how“ ausstatten; generische Erklärmuster mit fallbezogener Strategie und Visualisierung erproben. Keine Änderung an Big Quest, keine vorweggenommene Nutzerabnahme. |
+| V9/V10 · 30.11.2026 | Auswahlzwecke und Grade-3-Grenze erläutert; Einschätzung und Notiz jeweils A oder B zugeordnet. |
+| V11 · 10.12.2026 | Proportionales Stellenwertmaterial mit sichtbarem Tausch sowie konkrete Ontario-/Oxford-Vermerke für den vorhandenen Laborbestand. |
+| **V12 · 10.12.2026** | Peters Auftrag: Umsetzungsstand direkt je Aufgabe und Variante. Aktuellen BQ-Code, eingefrorene Beispiele, konkrete Laborbedienung und Textvorschlag unterscheiden; keine Produktintegration. |
 
 Bei Änderungen werden betroffenes Lernziel, Programmvertrag, Quelleninterpretation und Prüfnachweise gemeinsam nachgeführt. Neue Diskussionsideen bleiben Vorschläge, bis eine Entscheidung ausdrücklich dokumentiert ist.
