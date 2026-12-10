@@ -1,0 +1,254 @@
+{
+  "scope": "E1 focused correction verification; not the final full CI or independent acceptance",
+  "technicalCommit": "bafb0e3cc4bf961c2423c93a6701af82eb733f91",
+  "technicalTree": "9a8ac15ff22cf7fe6027c2eb831a948eaf87a670",
+  "version": "0.166.0-beta",
+  "firstFullCI": {
+    "commit": "a58fe1c4c9965f1bdbcb67ecc2a0ba4f8def7994",
+    "tests": 1462,
+    "pass": 1447,
+    "fail": 15,
+    "cancelled": 0,
+    "skipped": 0,
+    "categories": {
+      "observationReferencesAtExistingRemovalBoundaries": 10,
+      "deviceGlobalNamespaceAndExactScannerTargets": 4,
+      "observedHeaderFixture": 1
+    },
+    "headerLimitation": "Original CI failure not reproduced locally; no sole cause claimed"
+  },
+  "runtime": {
+    "node": "v22.23.4",
+    "chromium": "141.0.7390.37"
+  },
+  "runs": [
+    {
+      "group": "deletion",
+      "command": [
+        "node",
+        "--test",
+        "tests/konto-einladungen.test.mjs",
+        "tests/module/kinddaten.test.mjs"
+      ],
+      "commandNotation": "node denotes the actual v22.23.4 executable; full local invocation retained separately",
+      "startUTC": "2026-12-10T08:18:41.361318+00:00",
+      "endUTC": "2026-12-10T08:20:04.246574+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 34,
+        "pass": 34,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchangedBeforeAfter": true,
+      "allTrackedFilesHashed": 1785,
+      "testNames": [
+        "1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter Elternteil mit Fingerabdruck; zurueckziehen; neues Passwort ohne Datenverlust; Schluessel erneuern",
+        "2 Meine Geraete: Liste; Kindergeraet entfernen -> \"Jetzt neues Passwort fuer ...?\"; eigenes Geraet entfernen mit neuem Schluessel; danach zaehlt nichts vom entfernten Geraet",
+        "3 Eigene Geraete bleiben bis Abmelden im Erwachsenenbereich; auf dem Kindergeraet endet der Erwachsenenbereich beim Weglegen",
+        "4 Kathies App (Live-Bau) und Testbau mit konten.json: keine Familie, keine Geraete, kein Schliessen; kein Konto-Modul im Live-Bau",
+        "5 Ein Elternteil loescht sein Konto, der andere bleibt: seine anderen Geraete raeumen die Kinderdaten beim naechsten Abgleich selbst weg",
+        "EP04 export retains received reward receipts, first bonus and private voluntary feedback without changing knowledge",
+        "Simulation: Export: jede Speicherstelle aus 7.2 kommt vor, mit Wert oder Grund; JSON und lesbare Seite; beide Eltern bekommen dieselben Daten",
+        "GitHub (Nachbau): Export: jede Speicherstelle aus 7.2 kommt vor, mit Wert oder Grund; JSON und lesbare Seite; beide Eltern bekommen dieselben Daten",
+        "Export: Werte werden auf der Seite nie als HTML gelesen",
+        "Simulation: Kind loeschen: alle Bereiche, Schluessel, Freigabe, Verzeichnis weg - niemand findet mehr etwas (auch Anna, das Kindergeraet), nichts entsteht neu; Familie B unberuehrt",
+        "GitHub (Nachbau): Kind loeschen: alle Bereiche, Schluessel, Freigabe, Verzeichnis weg - niemand findet mehr etwas (auch Anna, das Kindergeraet), nichts entsteht neu; Familie B unberuehrt",
+        "Simulation: Kind loeschen ohne Netz - erst den Vermerk senden, sonst nichts loeschen; zweiter Versuch schafft es",
+        "Simulation: Konto loeschen, Anna (zweiter Elternteil): nur mit Passwort; ihr Bereich und Verzeichnis weg; Peters naechster Abgleich wechselt jeden Schluessel ohne sie; Kathie bleibt bei Peter",
+        "GitHub (Nachbau): Konto loeschen, Anna (zweiter Elternteil): nur mit Passwort; ihr Bereich und Verzeichnis weg; Peters naechster Abgleich wechselt jeden Schluessel ohne sie; Kathie bleibt bei Peter",
+        "Simulation: Konto loeschen, Peter (Gruender) - Anna bleibt: Anna fuehrt die Familie weiter, Kathie uebt weiter, Anna legt ein Kind an",
+        "GitHub (Nachbau): Konto loeschen, Peter (Gruender) - Anna bleibt: Anna fuehrt die Familie weiter, Kathie uebt weiter, Anna legt ein Kind an",
+        "Simulation: Konto loeschen, letzter Elternteil: die ganze Familie ist weg (Kind, Familie, Verzeichnis); Familie B unberuehrt",
+        "GitHub (Nachbau): Konto loeschen, letzter Elternteil: die ganze Familie ist weg (Kind, Familie, Verzeichnis); Familie B unberuehrt",
+        "Simulation: Konto loeschen, Peter - Anna bleibt: Peters anderes Geraet raeumt beim naechsten Abgleich Kinderdaten, Familie und Bereich weg (eigenes member_removed); das loeschende Geraet auch",
+        "GitHub (Nachbau): Konto loeschen, Peter - Anna bleibt: Peters anderes Geraet raeumt beim naechsten Abgleich Kinderdaten, Familie und Bereich weg (eigenes member_removed); das loeschende Geraet auch",
+        "Simulation: Konto loeschen, Peter - der Speicher laesst sich danach nicht leeren: sein anderes Geraet raeumt trotzdem auf (das Austreten allein genuegt, sein Bereich ist noch da)",
+        "GitHub (Nachbau): Konto loeschen, Peter - der Speicher laesst sich danach nicht leeren: sein anderes Geraet raeumt trotzdem auf (das Austreten allein genuegt, sein Bereich ist noch da)",
+        "Simulation: Konto loeschen, Peter - fehlt sein Bereich im Speicher (das Austreten kam nie an): sein anderes Geraet raeumt auch auf",
+        "GitHub (Nachbau): Konto loeschen, Peter - fehlt sein Bereich im Speicher (das Austreten kam nie an): sein anderes Geraet raeumt auch auf",
+        "Simulation: Gegenprobe: Anna loescht ihr Konto - Peters Geraete behalten alles und melden nichts als geloescht",
+        "GitHub (Nachbau): Gegenprobe: Anna loescht ihr Konto - Peters Geraete behalten alles und melden nichts als geloescht",
+        "Simulation: Gegenprobe: bricht das Loeschen vor dem Senden ab (kein Netz), raeumt auch ein spaeterer Abgleich dieses Geraets nichts weg; der zweite Versuch geht durch",
+        "GitHub (Nachbau): Gegenprobe: bricht das Loeschen vor dem Senden ab (kein Netz), raeumt auch ein spaeterer Abgleich dieses Geraets nichts weg; der zweite Versuch geht durch",
+        "Simulation: Ein Geraet mit Peter UND Anna: nach Peters Austritt gehen seine Daten, die Kinder und die Familie bleiben fuer Anna",
+        "GitHub (Nachbau): Ein Geraet mit Peter UND Anna: nach Peters Austritt gehen seine Daten, die Kinder und die Familie bleiben fuer Anna",
+        "elternAusgetreten: nur der eigene Eintrag eines anderen Geraets zaehlt; elternLokalEntfernen rueckt nichts anderes an",
+        "kindLokalEntfernen: nur das Kind, auch ohne key/removeItem (dann wird sein Protokoll geleert)",
+        "Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Math.random; Hilfsnamen kdt/KDT_; nur im Testbau, nach geraete; keine Speicherstelle vergessen",
+        "E1 child removal prunes discovered grant observation only, leaving another grant current and historical"
+      ]
+    },
+    {
+      "group": "namespace",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(5 Erwachsene sehen den Abgleich:|Bau: Suchlauf bestanden, fuenf Dateien|Gegenproben Suchlauf:|Sandbox: gebaute Familienfassung|Umwandlung:)",
+        "tests/abgleich-app.test.mjs",
+        "tests/familienfassung.test.mjs",
+        "tests/testinstanz.test.mjs"
+      ],
+      "commandNotation": "node denotes the actual v22.23.4 executable; full local invocation retained separately",
+      "startUTC": "2026-12-10T08:18:41.361336+00:00",
+      "endUTC": "2026-12-10T08:19:35.031474+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchangedBeforeAfter": true,
+      "allTrackedFilesHashed": 1785,
+      "testNames": [
+        "5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten), nicht Uebernommenes mit ⓘ - ohne Token und Codes; das Kind sieht nichts",
+        "Bau: Suchlauf bestanden, fuenf Dateien, Huelle mit Tresor, im Tresor der umgewandelte Testbau, Manifest wie Kathies App",
+        "Umwandlung: ausser Praefixen nur Speicher, Token-Eintrag und GLOBAL_KEYS",
+        "Gegenproben Suchlauf: jede Abweichung wird gefunden",
+        "Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbewertungen aus dem Konto, Export, Kind loeschen, Konto loeschen; nur bqf_",
+        "Bau: Suchlauf bestanden, fuenf Dateien, App im Klartext = umgewandelter Testbau, eigener Name, Version drin",
+        "Umwandlung: alle Speicherstellen bqt_, Geraetedaten und Token geraeteweit, Schul-Namen neutral, Code sonst gleich",
+        "Gegenproben Suchlauf: jede Abweichung wird gefunden (Schuldaten, Konten, Tresor, Salz, alte Praefixe, verbotene Woerter, GLOBAL_KEYS, Testbau, Version, Name)"
+      ]
+    },
+    {
+      "group": "guards",
+      "command": [
+        "node",
+        "--test",
+        "tests/module/lieferung6-e1.test.mjs",
+        "tests/lieferung6-e1.test.mjs",
+        "tests/ui-korrektur-erhalt.test.mjs"
+      ],
+      "commandNotation": "node denotes the actual v22.23.4 executable; full local invocation retained separately",
+      "startUTC": "2026-12-10T08:18:41.361340+00:00",
+      "endUTC": "2026-12-10T08:19:28.740712+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchangedBeforeAfter": true,
+      "allTrackedFilesHashed": 1785,
+      "testNames": [
+        "E1 real producer: old mixed Nov history0 → fresh rejection1 → later same-area success0; history intact",
+        "E1 Done hides matching parent header/list, reload keeps receipt, fresh report returns, stale session cannot acknowledge",
+        "E1 historical/technical DOM is Admin-only with unchanged area permissions, including direct routes and role change",
+        "E1 latest actual observation is distinct from retained legacy history; no date heuristic",
+        "E1 unrelated, failed, offline, skipped or incomplete reports never resolve the prior area",
+        "E1 concrete producer reasons remain readable; a missing reason is a truthful diagnostic",
+        "E1 Done preserves history and applies to exactly one observation, including the same event/time again",
+        "E1 exact inverse rejects role/count/completion counterfaults; admission and validation sources stay byte-identical",
+        "E1 authorized area removal prunes only matching current rows/status, preserving unrelated observations and history",
+        "E1 a later explicit deleted-area report cannot recreate pruned metadata; unrelated current warning remains",
+        "UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections"
+      ]
+    },
+    {
+      "group": "boundary",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(Reinheit:|modern authorized deletion)",
+        "tests/module/einladung.test.mjs",
+        "tests/paket3-nachbesserung-modern.test.mjs"
+      ],
+      "commandNotation": "node denotes the actual v22.23.4 executable; full local invocation retained separately",
+      "startUTC": "2026-12-10T08:18:41.361323+00:00",
+      "endUTC": "2026-12-10T08:18:58.125037+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "sourceUnchangedBeforeAfter": true,
+      "allTrackedFilesHashed": 1785,
+      "testNames": [
+        "Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Math.random; Hilfsnamen eld/ELD_; nur im Testbau, nach konto",
+        "modern authorized deletion keeps the existing completion message; the old child href stays unavailable without writes"
+      ]
+    }
+  ],
+  "currentDistinctCases": 55,
+  "sumPass": 55,
+  "doubleCounting": "Each current case occurs once. Earlier focused results are historical and are not added.",
+  "verifiedTechnicalFileSHA256": {
+    "index.html": "9e16b58a3a88a307e3e34295a7313f8f7b43caf799e6e3c859af94c50ff8d7e9",
+    "src/module/ansichtszustand.mjs": "575ba0b56ff5de37eadb44546ed4b7257e9d39db9456b0cb233f331a32813643",
+    "src/module/einladung.mjs": "47fa6d44328cb52193b8e93ffab1de3dab559f647861b4e01661488d256dba2e",
+    "src/module/kinddaten.mjs": "9bdbab7f8896d64bfaa69ab3b90f5e727f568d0e96afa667825550f59b331fcb",
+    "tests/abgleich-app.test.mjs": "6593822e33b476092d88e916213b3d2936a3490a1fb71bf69e1ca8d9ca75e859",
+    "tests/familienfassung.test.mjs": "99e95b3fcab99d12a963aaef068f5bf95352e61a48edbd5a9b4c728493ae6935",
+    "tests/fixtures/lieferung6-e1-allowance.json": "4de5bb4d32d51c9c36bb8ff6279cb1b898123d0d214215835c909f77912bb472",
+    "tests/module/einladung.test.mjs": "aefa3f7f176ac47e3f1401226fc12e1fa83e25a91722df0b52a5430b04430384",
+    "tests/module/kinddaten.test.mjs": "c64a9bd2af96c3f4f954c41e4ac6dbc478ef41b8aba28efcf7304c5d6df83280",
+    "tests/module/lieferung6-e1.test.mjs": "3bfa30e69afd950b0afa16bdbeaf2b76e0574d19de969f3c4f13161b02eb615d",
+    "tests/paket3-nachbesserung-modern.test.mjs": "e0e94b7bd9da14cb0cbe586a39300e4ebb8badfdfedb25321dda9041e3eed24c",
+    "tests/testinstanz.test.mjs": "9fc83b0826a823eaf2f4557637ee4e6e1842c350da08278d5b7366a60badc121",
+    "tests/ui-korrektur-erhalt.test.mjs": "b3472c840f9eacadb39348aa89bbbe84f2cc2e7876d8ec4931e2f1a549460400",
+    "werkzeug/familie.mjs": "247877eede20ab3da4cdcddbe5194ca808b59d4e3a8eec9020f1e358732ec83a",
+    "werkzeug/speicherstellen.json": "5974e08b4045da1ace0fc83648ea8fd793db7440680b143976031c09ba6765a1",
+    "werkzeug/testinstanz.mjs": "4d39300dcd86beb2ed05d25657bb3ecacb9280b82b3061cb9d8d9b628ecd776b"
+  },
+  "unchangedSecurity": {
+    "src/module/annahme.mjs": {
+      "sha256": "fe831d206f1819a9f342f0d0f36f8a1ae2dbf778bd8f83b0d295ad7f9b2fd493",
+      "bytes": 15478,
+      "equalBaseline": true
+    },
+    "src/module/krypto.mjs": {
+      "sha256": "38a7ef98e9504c67e87d557db5549072131d1d2e72261dd3300084bb11aa2e23",
+      "bytes": 10658,
+      "equalBaseline": true
+    },
+    "src/module/ereignisse.mjs": {
+      "sha256": "233e15f4d66b97f4e529447bbe3ce78a601c0bbe4807c1fe7eea3d09568cde5b",
+      "bytes": 23927,
+      "equalBaseline": true
+    },
+    "src/module/zulassung.mjs": {
+      "sha256": "4ecabb9e9b82b563e5eac41e0a1f02313d0754da2494b1c6d8abf49c0bb1f35f",
+      "bytes": 10699,
+      "equalBaseline": true
+    },
+    "src/module/speicher.mjs": {
+      "sha256": "4a55ff4a9040b29ef2c55e3926f6adde334a2f528b833208f9a78ab32e5e8c4a",
+      "bytes": 13431,
+      "equalBaseline": true
+    },
+    "src/module/abgleich.mjs": {
+      "sha256": "75a790a834e6eb18a3014cd02648c13a56c3f331581f2289dfb59df40d0953cd",
+      "bytes": 17908,
+      "equalBaseline": true
+    }
+  },
+  "protectedStyleguide": {
+    "baseline": "bba861599b10c4de80cc4913a69e0cdcea40af2f",
+    "fileCount": 520,
+    "mismatches": []
+  },
+  "originalScreenshotsAndMetadataUnchanged": true,
+  "originalCaptureCommit": "d3430d3eaacd93644c494640825291c5724f82ad",
+  "remainingVerification": [
+    "independent delta QA",
+    "one final full six-shard standard CI on final integration head",
+    "E1 acceptance remains pending"
+  ],
+  "separateOpenHolds": [
+    "C2 contrast",
+    "canonical foreground question"
+  ]
+}
