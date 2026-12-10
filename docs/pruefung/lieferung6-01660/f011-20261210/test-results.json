@@ -614,5 +614,272 @@
     ],
     "negativeProof": "The original populated-child/media/retry case failed on unchanged 1ea. An observational private one-guard counterprobe passed that complete original case. The unchanged actual original case then passed on corrected tracked source.",
     "finalCI": "Still pending on final corrected head, with independent review. Historical 1ea red results and previous focused receipts remain unchanged."
+  },
+  "keyCorrection": {
+    "priorFullCI": {
+      "head": "7439877f9b3f6f65b6f205c312b37ee7c5935f47",
+      "run": 48533201308,
+      "tests": 1480,
+      "pass": 1479,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "buildSearchChecks": 18,
+      "iPad": "pass",
+      "note": "Historical corrected CI remains red: actual local-first-child-login parent-key absence case."
+    },
+    "sourceCommit": "836cf0df71e8f74887b8a09b5a1793274e502e3d",
+    "uniqueCases": 20,
+    "greenRuns": [
+      {
+        "receipt": "original-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^B actual local first login",
+          "tests/paket3-schritt3.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:42.055260+00:00",
+        "endUTC": "2026-12-10T11:28:53.917401+00:00",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "c66331b8e58febc19442e000d19c5c963be8323298abfc0b750f0682bc11be7d",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "B actual local first login logs parent out and preserves existing sibling in Who’s here"
+        ]
+      },
+      {
+        "receipt": "native-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/f011.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:50.064397+00:00",
+        "endUTC": "2026-12-10T11:29:56.122409+00:00",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "ea703901b1251553cc6d31de640306a4e00ada73365e414d09da569209df9f5e",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response",
+          "F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion",
+          "F011 native cancellation finishes the old E1 batch with real rejection metadata, not success; the next separate clean retry resolves it",
+          "F011 held key read cannot restore removed keys after parent logout",
+          "F011 held key read cannot restore removed keys after all logout",
+          "F011 local child handoff waits for actual key deletion commit and preserves the existing sibling",
+          "F011 local child handoff waits for actual key deletion failure and preserves the existing sibling"
+        ]
+      },
+      {
+        "receipt": "retention-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "tests/module/f011.test.mjs",
+          "tests/ui-korrektur-erhalt.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:51.381779+00:00",
+        "endUTC": "2026-12-10T11:29:24.970553+00:00",
+        "counts": {
+          "tests": 8,
+          "pass": 8,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "42ace019f2e7b4eb06826211c2b93e18507bf521ce4607c302af48583d22ba12",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "F011 the named total deadline aborts an uncooperative sync and retry owns fresh work; stale callbacks cannot open",
+          "F011 signal wait settles never-ending work and ignores late success; pre-aborted work never starts",
+          "F011 GitHub headers cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 GitHub body cancellation settles and a fresh scoped access keeps shared ETag caches",
+          "F011 late cancelled key-cache results cannot replace a retry cache; other areas and independent credentials have separate caches",
+          "F011 parent-only empty readiness requires the actual producer empty fact; normal privacy/admission readers stay strict",
+          "F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",
+          "UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections"
+        ]
+      },
+      {
+        "receipt": "stale-logout-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^E: actual parent login",
+          "tests/paket3-schritt2.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:28:52.901788+00:00",
+        "endUTC": "2026-12-10T11:29:20.252700+00:00",
+        "counts": {
+          "tests": 1,
+          "pass": 1,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "d27b2ddf60e79cf7e525214179b63f4ac78b67d2f5ea37c3e4d48418b319473e",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "E: actual parent login waits for sync, real loaded count, 15s deadline, BQ-3001 recovery and stale logout"
+        ]
+      },
+      {
+        "receipt": "earlier-originals-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "--test-name-pattern=^(1 Familie:|UI repair actual backup warning)",
+          "tests/konto-einladungen.test.mjs",
+          "tests/styleguide-ui-reparatur.test.mjs"
+        ],
+        "startUTC": "2026-12-10T11:30:18.059552+00:00",
+        "endUTC": "2026-12-10T11:30:28.893729+00:00",
+        "counts": {
+          "tests": 2,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "sourceUnchanged": true,
+        "node": "v22.23.4",
+        "chromium": "Chromium 141.0.7390.37",
+        "logSHA256": "d53c50808353e1d7687d5988af1891c28332bb3d103e7eaa67be434059b46f5b",
+        "sourceSHA256": {
+          "index.html": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+          "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+          "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+          "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+          "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f"
+        },
+        "testNames": [
+          "1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter Elternteil mit Fingerabdruck; zurueckziehen; neues Passwort ohne Datenverlust; Schluessel erneuern",
+          "UI repair actual backup warning and failed post-login sync keep canonical semantic notice colors in all media"
+        ]
+      }
+    ],
+    "retainedRedDiagnostics": [
+      {
+        "receipt": "original-prefault",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "cbbd025aaa5c01fd63669c60df92942947cad794b68525566b5aa653afb24f62"
+      },
+      {
+        "receipt": "delete-boundary",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "dbd6b96f3abb422e98a4ca22beb44643a7cf2b81ed64b8a0081736583ab57e4b"
+      },
+      {
+        "receipt": "delete-writer-trace",
+        "counts": {
+          "tests": 1,
+          "pass": 0,
+          "fail": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "3e5de8b01cb94c424f63467337eb26eaf52c9887167e901c6af2fe5072bf3046"
+      },
+      {
+        "receipt": "late-read-prefault",
+        "counts": {
+          "tests": 2,
+          "pass": 0,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "logSHA256": "205e98d457dcb23010a2f53208f7c0c794ad3024ba59298f745c4b80f6b87f1b"
+      }
+    ],
+    "observationalTrace": {
+      "receipt": "key-trace",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "logSHA256": "77281decf7aa70590f15bb52de9ada51ccdd0cf7a1d08db1780fcb6fa296aa4d",
+      "note": "The observational trace passed under altered timing; it is not counted as a repair. It showed reload requested before delete transaction/commit. The controlled held-delete trace then identified new-document bootstrap as the actual parent-key writer."
+    },
+    "cause": "The local child handoff could reload before the asynchronous parent key delete committed; new-document bootstrap read the undeleted persisted key. Independent held pre-logout read snapshots also retained mutation authority after individual/all-key removal.",
+    "correction": "Key removal immediately invalidates older read attempts and returns true/false actual persistence completion. Parent logout locks/removes memory/session immediately; local child handoff awaits successful durable deletion, blocks on failure using existing safe storage-unavailable copy, and checks session epoch before navigation. No other key-delete-to-immediate-reload caller was found.",
+    "finalCI": "Pending on final key-corrected head, with independent review. Previous CI reds and focused results remain historical."
   }
 }

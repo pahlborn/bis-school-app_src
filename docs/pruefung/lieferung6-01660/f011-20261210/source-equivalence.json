@@ -49,5 +49,41 @@
     }
   ],
   "originalImagesAndMetadataUnchanged": true,
-  "meaning": "Only initial notice event binding is enabled before the screen transition. Markup, text, colors and other renderer bytes are identical. These remain historical f50ad94 captures, not images of the final corrected head."
+  "meaning": "Only initial notice event binding is enabled before the screen transition. Markup, text, colors and other renderer bytes are identical. These remain historical f50ad94 captures, not images of the final corrected head.",
+  "scopeNote": "The original one-guard projection above is bound only to correctedSourceCommit9bc52f4. It does not describe the later key correction as a universal current-index assertion.",
+  "laterKeyCorrection": {
+    "sourceCommit": "836cf0df71e8f74887b8a09b5a1793274e502e3d",
+    "priorSourceCommit": "7439877f9b3f6f65b6f205c312b37ee7c5935f47",
+    "currentIndexSHA256": "faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd",
+    "restored743IndexSHA256": "18fa6f68af2fa97a64a4917aafc95c385a35dbdf44530c9017cf7f9437e4e80c",
+    "exactFourFunctionProjectionTo743": true,
+    "functions": [
+      {
+        "function": "kontoAbmelden",
+        "beforeSHA256": "d35ded972baef5b8aa10780ae40c046fb8fb1367a6b5450b9ca874922a1f86bd",
+        "afterSHA256": "60781b24bfd5af59a8fd8a09ab752824e34a0aeff7b14eeecad969f57061c642"
+      },
+      {
+        "function": "kontoAlleAbmelden",
+        "beforeSHA256": "ec93c3c39446170f862ad0cadefd70a98398ee8a366f8debc37d6a5004a5d54a",
+        "afterSHA256": "dee23e5d163c3f40a71a7c88e3da2651981fd4b771bda2282d6cd7c1de5f13ea"
+      },
+      {
+        "function": "parentAbmelden",
+        "beforeSHA256": "bf5908c0ba94a0d47016de924648ef144b2c85bda3b71942148c1a96a487598d",
+        "afterSHA256": "ccc716d8c069bcafc5dedf945257638f561c6280a85e60fe328a1ead42beee50"
+      },
+      {
+        "function": "kontoBinden",
+        "beforeSHA256": "bbc11a0fde1a5674bf69d44c6c93afe4f95c6f384634cedb6d1350cb4fbc52bd",
+        "afterSHA256": "61d41899b01b1a0edf0e679bc485ee935a3d454aeb49fe7491af3064f7dbd19f"
+      }
+    ],
+    "allOtherIndexBytesIdenticalTo743": true,
+    "furtherOneGuardProjectionToActualCapture": true,
+    "BQ3001VisualRendererTextAndCSSUnchanged": true,
+    "newFailurePath": "Only a failed durable local key deletion uses the existing safe T.noStore login path; this is a changed caller/error context, not a claim that every possible screen behavior is unchanged.",
+    "imagesAndOriginalMetadataUnchanged": true,
+    "meaning": "Only the four named key/logout/handoff functions plus the previously recorded notice-binding guard differ from f50ad94. BQ-3001 visual rendering remains unchanged. Six images keep their original capture commit; no new-head capture is claimed."
+  }
 }

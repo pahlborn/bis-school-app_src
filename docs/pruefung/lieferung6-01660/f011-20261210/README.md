@@ -34,6 +34,18 @@ The existing populated-child notice-color/retry case found a product defect: `op
 
 The six images below remain their actual `f50ad94` originals. The correction changes initial event binding, with all other index bytes, rendering markup/text, relevant modules and CSS unchanged. [Exact source projection and image preservation](source-equivalence.json) documents that limited reuse; no image is relabelled as a new-head capture.
 
+## Key-removal correction after the second full CI
+
+Full CI on `7439877` (run **48533201308**) remained red: **1,479/1,480**, no skips/cancellations. Build18 and iPad passed. The sole failure was the original local-first-child-login privacy assertion: the parent's key must be absent while the existing sibling stays signed in. That assertion remains unchanged.
+
+The local child transition requested a reload before the asynchronous parent-key deletion committed. In the controlled held-IDB trace, memory removal happened first, the page reloaded before the delete transaction, then the **new document's bootstrap reader** read and reapplied the still-persisted parent key. A timing-altering observational trace had passed; it was not treated as a repair. Separately held actual pre-logout read snapshots reproduced key resurrection after both individual and all-key logout because removal did not invalidate their old mutation authority.
+
+Removal now invalidates older read attempts immediately and reports actual durable-delete success/failure. Parent logout still locks and clears memory/session immediately. The local child transition awaits successful deletion before reloading. Failure prevents the transition and uses the existing safe storage-unavailable message; the existing child session remains. An epoch guard prevents delayed navigation after another session action. Inspection found no other key-removal caller immediately reloading. No module, admission, E1, deletion-mutex or CSS rule changes.
+
+**Current focused result: 20/20 distinct cases**, zero skips/cancellations: original local-login privacy case1/1 unchanged; native F0118/8 (previous4 plus held deletion success/failure and held old individual/all-logout reads); module/exact-source/UI8/8; existing post-login/stale-logout case1/1; both earlier CI originals2/2. A new complete CI and independent review remain pending. The earlier red full runs, natural reproduction and controlled negative cases remain historical. [Exact current commands, names, hashes and counts](test-results.json).
+
+The historical one-guard image equivalence applies to9bc52f4 only. The updated [projection](source-equivalence.json) also accounts for the four later key/logout/handoff functions, verifies all other index bytes, and retains the actual six f50ad94 originals and metadata. BQ-3001 rendering/text/CSS remain unchanged; the new failure handling reuses existing login copy in a new caller context. No global claim that every screen's behavior is unchanged and no latest-head image claim.
+
 ## Earlier focused candidate proof
 
 **The earlier candidate proof has green observations for 82 distinct cases across its recorded source stages**, counting repeat runs and the renamed/enhanced key case once. This is not a single 82-case run or full final CI. [Commands, exact counts, source hashes and retained red results](test-results.json).
