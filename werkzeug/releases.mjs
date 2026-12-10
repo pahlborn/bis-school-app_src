@@ -30,8 +30,8 @@ export const RELEASE_NOTES = {
       "de": "Eingabefelder und Kästchen nutzen die freigegebenen gemeinsamen Feldrahmen in beiden Modi. Browser ohne Container Queries erhalten die schmalen gemeinsamen Ansichten; Info-Knöpfe behalten ihre vorhandene quadratische Tippfläche."
     },
     {
-      "en": "Parents see matching counts and lists only for unread rejections from the last observed sync. A later complete successful sync of the same area resolves its alert; Done remains a local reading receipt. Older history and technical details are available only in the authorized Admin diagnosis. Security checks stay unchanged.",
-      "de": "Eltern sehen übereinstimmende Zahlen und Listen nur für ungelesene Ablehnungen des zuletzt beobachteten Abgleichs. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt dessen Meldung; Erledigt bleibt eine lokale Lesebestätigung. Älterer Verlauf und technische Angaben stehen ausschließlich in der berechtigten Admin-Diagnose. Die Sicherheitsprüfung bleibt unverändert."
+      "en": "Parents see matching counts and lists only for unread rejections from the last observed sync. A later complete successful sync of the same area resolves its alert; Hide only hides the alert on this device; the entry remains saved for the admin. Older history and technical details are available only in the authorized Admin diagnosis. Security checks stay unchanged.",
+      "de": "Eltern sehen übereinstimmende Zahlen und Listen nur für ungelesene Ablehnungen des zuletzt beobachteten Abgleichs. Ein späterer vollständiger erfolgreicher Abgleich desselben Bereichs erledigt dessen Meldung; Ausblenden bleibt eine lokale Lesebestätigung und behebt nichts; der Eintrag bleibt für den Admin gespeichert. Älterer Verlauf und technische Angaben stehen ausschließlich in der berechtigten Admin-Diagnose. Die Sicherheitsprüfung bleibt unverändert."
     }
   ]
 },

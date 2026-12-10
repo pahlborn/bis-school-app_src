@@ -52,7 +52,7 @@
     ],
     [
       "P",
-      "Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Erledigt“ bestätigen Sie nur das Lesen auf diesem Gerät."
+      "Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Ausblenden“ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert."
     ]
   ]
 }

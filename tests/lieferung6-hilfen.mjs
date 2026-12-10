@@ -22,7 +22,7 @@ export function invertLieferung6Functions(actual){
 // stylesheet guard; every neighbor and every negative mutation still fails.
 const l6CanonicalStylePins=JSON.parse(readFileSync(new URL('./fixtures/lieferung6-canonical-style-allowance.json',import.meta.url),'utf8'));
 export function invertLieferung6CanonicalCSS(source){
- assert.equal(sha(source),l6CanonicalStylePins.approvedSHA256,'exact approved main 6bad1bc canonical CSS, all bytes');
+ assert.equal(sha(source),l6CanonicalStylePins.approvedSHA256,'exact approved main 43874bf canonical CSS, all bytes');
  for(const edit of l6CanonicalStylePins.deltas){assert.equal(source.split(edit.approved).length,2,'one exact primary guide CSS delta');source=source.replace(edit.approved,()=>edit.original);}
  assert.equal(sha(source),l6CanonicalStylePins.originalSHA256,'every prior canonical CSS byte retained after the approved inverse');return source;
 }

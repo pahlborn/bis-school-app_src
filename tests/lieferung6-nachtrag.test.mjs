@@ -10,7 +10,7 @@ test('L6 addendum exact approved inverses and no-container transforms retain fau
  const css=await readFile(root+'styleguide/bausteine.css','utf8'),source=await readFile(root+'index.html','utf8'),m=withoutContainers(css);
  assert.equal(m.containers,6);assert.equal(m.fallbacks,5);assert.doesNotMatch(m.css,/^@container /m);assert.doesNotMatch(m.css,/@supports not \(container-type: inline-size\)/);
  invertLieferung6Source(source);invertLieferung6CanonicalCSS(css);
- for(const mutant of[css.replace('#9c8650','#dccb98'),css.replace('@supports not (container-type: inline-size)','@supports (display: block)'),css.replace('gap: 5px 8px','gap: 1px 8px')])assert.throws(()=>invertLieferung6CanonicalCSS(mutant),assert.AssertionError);
+ for(const mutant of[css.replace('#927d4b','#dccb98'),css.replace('@supports not (container-type: inline-size)','@supports (display: block)'),css.replace('gap: 5px 8px','gap: 1px 8px')])assert.throws(()=>invertLieferung6CanonicalCSS(mutant),assert.AssertionError);
  assert.throws(()=>invertLieferung6Source(source.replace('.bq .info-btn{line-height:1}', '.bq .info-btn{line-height:2}')),assert.AssertionError);
  assert.throws(()=>invertLieferung6Source(source.replace('content:attr(data-bq-table-label)','content:none')),assert.AssertionError);
  assert.throws(()=>withoutContainers(css.replace('@supports not (container-type: inline-size)','@supports (display: block)')),assert.AssertionError);
