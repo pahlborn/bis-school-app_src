@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: Teil1 parent PDF exception uses exact DE/EN error and canonical paint at390/530/820 in both themes, then clears normally
+ok 1 - Teil1 parent PDF exception uses exact DE/EN error and canonical paint at390/530/820 in both themes, then clears normally
+  ---
+  duration_ms: 12431.96608
+  type: 'test'
+  ...
+# Subtest: Teil1 PDF error translation preserves child German error in either parent language and actual PDF bytes
+ok 2 - Teil1 PDF error translation preserves child German error in either parent language and actual PDF bytes
+  ---
+  duration_ms: 1627.328506
+  type: 'test'
+  ...
+# Subtest: Teil1 PDF EN delta has an exact parent-only literal inverse and rejects translation/style/child-gate mutations
+ok 3 - Teil1 PDF EN delta has an exact parent-only literal inverse and rejects translation/style/child-gate mutations
+  ---
+  duration_ms: 48.844848
+  type: 'test'
+  ...
+# Subtest: E2a maths: shortened "How to help" in the parts of 5.11, German and English
+ok 4 - E2a maths: shortened "How to help" in the parts of 5.11, German and English
+  ---
+  duration_ms: 1566.696831
+  type: 'test'
+  ...
+# Subtest: E2b English: shortened "How to help" in the parts of 5.11, German and English
+ok 5 - E2b English: shortened "How to help" in the parts of 5.11, German and English
+  ---
+  duration_ms: 962.224603
+  type: 'test'
+  ...
+# Subtest: E2c German: "Anleitung schreiben" shortened; the goal no longer repeats "how school shows it"
+ok 6 - E2c German: "Anleitung schreiben" shortened; the goal no longer repeats "how school shows it"
+  ---
+  duration_ms: 939.387854
+  type: 'test'
+  ...
+# Subtest: E2d science: Forces, Units, Bar Graphs shortened
+ok 7 - E2d science: Forces, Units, Bar Graphs shortened
+  ---
+  duration_ms: 970.923787
+  type: 'test'
+  ...
+# Subtest: E2e Library & Reading, Me as a Learner: Library & Research and Finish Every Task shortened; quests without help unchanged
+ok 8 - E2e Library & Reading, Me as a Learner: Library & Research and Finish Every Task shortened; quests without help unchanged
+  ---
+  duration_ms: 1083.340922
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14714.909167

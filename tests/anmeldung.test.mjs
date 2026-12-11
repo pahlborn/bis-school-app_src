@@ -197,32 +197,28 @@ test('grown-ups header: child, other-language SVG, Help, visible logout and auth
   assert.match(await page.textContent('.phdr'), /Grown-ups area/);
   assert.match(await page.textContent('#parentClose'), /Log out/);
   assert.deepEqual(await page.$$eval('#aboutBody details.psec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim())),
-    ['📖 The Big Quest concept', '🤝 How to support your child']);
+    [],'approved overview reading duplicates removed');
   // guide and info pages are one reading chapter: reading keeps the grown-up logged in
-  await page.locator('#aboutBody details.psec[data-psec="concept"] > summary').click();
-  const ab = page.locator('#aboutBody details.psec[data-psec="concept"] details.about-sec').first();
+  await elternSeite(page,'concept');
+  const ab = page.locator('[data-parent-concept] details.about-sec').first();
   await ab.locator('summary').click();
-  assert.ok(await ab.locator('.about-sec-body').isVisible());
-  const kapitel = await page.$$eval('#aboutBody details.psec[data-psec="concept"] details.about-sec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
+  if(!await ab.evaluate(e=>e.open))await ab.locator(':scope > summary').click();assert.ok(await ab.locator(':scope > .bq-stack').isVisible());
+  const kapitel = await page.$$eval('[data-parent-concept] details.about-sec > summary', (s) => s.map((x) => (x.querySelector('.psection-title')||x).textContent.trim()));
   assert.ok(!kapitel.some((t) => t.startsWith('How to use Big Quest')), 'no child guide in the grown-ups area');
-  assert.ok(await page.locator('.psubject').count(), 'still logged in');
+  assert.ok(await page.locator('#pMenu').isVisible(),'still signed in on Concept page');
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
-  assert.ok(await page.locator('#aboutBody details.psec[data-psec="concept"]').evaluate((d) => d.open), 'opened chapter stays open after switching language');
+  assert.equal(await page.locator('[data-parent-concept]').count(),1,'dedicated Concept stays after language switch');
   assert.equal(await page.locator('#pPlayTest').count(), 0, 'no test child for a parent without admin');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
 
-test('grown-ups area: chapters open in place, no sub-pages', async () => {
+test('grown-ups area: relocated Concept/support and existing settings remain reachable', async () => {
   const { ctx, page, fehler } = await oeffnen();
   await kindDann(page, 'papa', 'langes-passwort');
   assert.equal(await page.locator('[data-ppage]').count(), 0, 'no page buttons any more');
   assert.equal(await page.locator('#aboutBody details.psec[open]').count(), 0, 'chapters closed at the start');
-  for (const id of ['support', 'concept']) {
-    const d = page.locator(`#aboutBody details.psec[data-psec="${id}"]`);
-    await d.locator('summary').first().click();
-    assert.ok(await d.locator('.psec-body').isVisible(), id);
-  }
+  for(const id of ['support','concept']){await elternSeite(page,id);assert.ok(await page.locator(id==='support'?'[data-faq="support"][open]':'[data-parent-concept]').isVisible(),id);}
   await elternSeite(page,'sheets');assert.equal(await page.locator('#pPracticeSheets').count(),1);await elternSeite(page,'school');assert.equal(await page.locator('#pEvaluations').count(),1);await elternSeite(page,'home');
   // the guide is the ? help view (B2)
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
@@ -379,9 +375,9 @@ test('grown-up stays logged in: no timer, not when the iPad sleeps, not when the
 
 /* Peter 31.10.: DE/EN must work everywhere in the grown-ups branch (meaning-based, American English). */
 async function allesSichtbar(page) {
-  for (const id of ['support', 'concept']) { const d = page.locator(`#aboutBody details.psec[data-psec="${id}"]`); if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click(); }
-  await page.$$eval('#aboutBody details', (d) => d.forEach((x) => (x.open = true)));
-  const texte = [await page.locator('#about').innerText()];
+  const moved=[];for(const id of ['support','concept']){await elternSeite(page,id);await page.$$eval('#aboutBody details',d=>d.forEach(x=>x.open=true));moved.push(await page.locator('#about').innerText());}
+  await elternSeite(page,'home');
+  const texte = [...moved,await page.locator('#about').innerText()];
   for (const s of await page.$$eval('[data-psubj]', (b) => [...new Set(b.map((x) => x.dataset.psubj))])) { await page.locator(`[data-psubj="${s}"]`).first().click(); texte.push(await page.locator('#about').innerText()); await page.locator('#pBack').click(); }
   const infos = async () => { await page.$$eval('#aboutBody details',d=>d.forEach(x=>x.open=true)); for (const k of await page.$$eval('#aboutBody .info-btn', (b) => [...new Set(b.map((x) => x.dataset.help))])) { await page.locator(`#aboutBody .info-btn[data-help="${k}"]`).first().click(); texte.push(await page.locator('#helpDlg').innerText()); await page.locator('#helpClose').click(); } };
   await infos();
@@ -460,11 +456,11 @@ test('teacher sees observations read-only: no focus, settings, profile or sheet 
   await anmelden(page, 'adult', 'frau', CODES.frau); await passwortSetzen(page, 'lehrkraft-123');
   await page.waitForSelector('#pMenu');
   const t = await page.textContent('#aboutBody');
-  assert.ok(t.includes('Lehrkraft-Ansicht') && t.includes('Einschätzung'));
-  assert.ok((await page.locator('.phdr #pHelp').count()) === 1 && t.includes('So unterstützen Sie Ihr Kind') && t.includes('Das Konzept von Big Quest'), 'support, concept and the guide (?) in the grown-ups area');
+  assert.ok(t.includes('Lehrkraft-Ansicht'),'read-only grant notice remains on the overview');
+  assert.equal(await page.locator('.phdr #pHelp').count(),1);await elternSeite(page,'support');assert.ok(await page.locator('[data-faq="support"]').isVisible(),'full support reachable in Help for the read-only teacher');await elternSeite(page,'concept');assert.ok(await page.locator('[data-parent-concept]').isVisible(),'Concept reachable at its new location');await elternSeite(page,'home');
   for (const sel of ['#focusForm', '#storyCap', '#profileDelete', '#reminderForm', 'button[data-res]']) assert.equal(await page.locator(sel).count(), 0, sel);
   await page.locator('[data-psubj="maths"]').click();
-  assert.ok(await page.locator('details.phelpq').count(), 'teacher sees the help');
+  assert.ok(await page.locator('details.phelpq').count(), 'teacher sees the help');assert.match(await page.locator('.psubject-disclaimer').innerText(),/Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft/,'source/disclosure scope retained at the subject destination');
   assert.equal(await page.locator('[data-psheetq]').count(), 0, 'no sheet making for teachers');
   await ctx.close();
 });
@@ -500,12 +496,12 @@ test('Meine Kinder (B1 behoben): Eltern waehlen nur zwischen ihren eigenen Kinde
   // B5: a list from two children on
   assert.deepEqual(await page.$$eval('[data-parent-child]', (o) => o.map((x) => x.dataset.parentChild)), ['mia', 'tim'], 'only own children: no lia (B1), no test child');
   assert.equal(await page.$eval('[data-selected-child]', (s) => s.dataset.selectedChild), 'mia', 'the logged-in child is not his: his first child is shown');
-  const zeile = async () => page.textContent('#pSummary');
-  assert.match(await zeile(), /an 3 Tagen geübt/);
+  const zeile=async()=>{await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();const text=await page.locator('[data-parent-quest="round"] .pbasis').textContent();await page.locator('#pBack').click();return text;};
+  assert.match(await zeile(), /an 3 Tagen/);
   await elternKindWaehlen(page,'tim');
   await page.waitForFunction(() => document.querySelector('[data-selected-child]')?.dataset.selectedChild === 'tim');
-  assert.match(await zeile(), /an 1 Tag geübt/);
-  assert.ok(!/an 5 Tagen geübt/.test(await zeile()) && !(await page.textContent('.phdr')).includes('lia'), 'nothing of lia');
+  assert.match(await zeile(), /an 1 Tag/);
+  assert.ok(!/an 5 Tagen/.test(await zeile()) && !(await page.textContent('.phdr')).includes('lia'), 'nothing of lia');
   // leaving: the device still belongs to the child logged in (lia), nothing was switched
   await elternMenueAktion(page,'#parentClose');
   await page.waitForSelector('#home:not([hidden])');

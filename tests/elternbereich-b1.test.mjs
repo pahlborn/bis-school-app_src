@@ -63,7 +63,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   await kindDann(p.page, 'papa');
   const uebersicht = await abschnitte(p.page);
   for (const id of ['settings', 'backup', 'grants', 'accounts', 'aboutapp']) assert.ok(!uebersicht.includes(id), 'not on the overview: ' + id);
-  assert.deepEqual(uebersicht, ['concept', 'support']);
+  assert.deepEqual(uebersicht, [],'Concept and support moved to dedicated Concept/Help destinations');
   await einstellungen(p.page);
   assert.deepEqual(await abschnitte(p.page), ['settings','extras','reminder', 'backup', 'grants'], 'parent');
   assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), 'Persönliche Einstellungen', 'personal section');

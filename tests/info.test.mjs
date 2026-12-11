@@ -63,9 +63,9 @@ test('grown-ups area: every section has ⓘ with a German explanation; no guide 
   const { ctx, page, fehler } = await appOeffnen(browser, server.url);
   await elternOeffnen(page);
   const infos = async () => page.$$eval('#aboutBody .info-btn', (b) => b.map((x) => x.dataset.help));
-  assert.ok((await infos()).includes('overview'), 'info at the summary');
+  assert.equal(await page.locator('#pSummary,[data-help="overview"]').count(),0,'approved duplicate summary and its button removed');await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('.pbasis').count()>0,'per-Quest basis remains reachable');await page.locator('#pBack').click();
   await elternSeite(page, 'support');
-  const keys = await infos();
+  assert.equal(await page.locator('[data-faq="support"] ol > li').count(),5,'all guidance content moved into the full support answer');assert.match(await page.locator('[data-faq="support"]').innerText(),/Unser Vorschlag[\s\S]*Konkretes zu jedem Thema[\s\S]*So helfen Sie/);const keys = await infos();
   // ? help (B2): the guide
   await elternSeite(page, 'app');
   keys.push(...(await infos()));
@@ -74,7 +74,7 @@ test('grown-ups area: every section has ⓘ with a German explanation; no guide 
   await elternSeite(page, 'aboutapp');
   keys.push(...(await infos()));
   await elternSeite(page,'sheets');keys.push(...await infos());await elternSeite(page,'extras');
-  for (const k of ['guidance', 'calendar', 'storycap', 'profile', 'version', 'sheets']) assert.ok(keys.includes(k), 'info at ' + k);
+  for (const k of ['calendar', 'storycap', 'profile', 'version', 'sheets']) assert.ok(keys.includes(k), 'info at ' + k);
   const t = await hilfe(page, '#aboutBody .info-btn[data-help="storycap"]', 'Pisolala-Geschichten');
   assert.match(t, /spannend/);
   assert.equal(await page.isVisible('#helpGuide'), false);

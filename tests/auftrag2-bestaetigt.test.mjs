@@ -5,6 +5,19 @@ import assert from 'node:assert/strict';
 import {browserStarten,zustand,elternSeite,elternMenueAktion,detailsOeffnen} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
+// Primary recipe: bausteine.css .bq-step-cards auto-fit/minmax(145px), gap8.
+async function journeyGeometry(journey){return journey.evaluate(e=>{const grid=e.querySelector('.bq-journey-stages'),s=getComputedStyle(grid),box=x=>{const r=x.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height};};return{grid:box(grid),outer:box(e),display:s.display,gap:parseFloat(s.columnGap),scroll:grid.scrollWidth,client:grid.clientWidth,cards:[...grid.querySelectorAll(':scope > [data-stage]')].map(box)};});}
+function assertJourneyGeometry(m){
+ const near=(a,b,label)=>assert.ok(Math.abs(a-b)<1,label+': '+a+' vs '+b);
+ assert.equal(m.display,'grid','canonical stages are a grid');assert.equal(m.gap,8,'canonical gap');assert.equal(m.cards.length,4);
+ assert.ok(m.scroll<=m.client+1,'stage grid has no horizontal overflow');
+ const columns=Math.min(4,Math.max(1,Math.floor((m.grid.width+8)/153))),width=(m.grid.width-(columns-1)*8)/columns;
+ for(let i=0;i<4;i++){
+  const c=m.cards[i],column=i%columns;assert.ok(c.width>0&&c.height>0,'stage is painted');near(c.width,width,'equal canonical track width');near(c.x,m.grid.x+column*(width+8),'auto-fit column');
+  assert.ok(c.x>=m.outer.x-1&&c.right<=m.outer.right+1&&c.y>=m.grid.y-1&&c.bottom<=m.grid.bottom+1,'every full stage remains inside the actual disclosure and grid');
+  if(column)near(c.y,m.cards[i-column].y,'same row');else if(i)near(c.y,Math.max(...m.cards.slice(i-columns,i).map(x=>x.bottom))+8,'next row with canonical gap');
+ }
+}
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345' };
 const tag = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
 const txt = (de, en) => ({ de, en });
@@ -38,8 +51,8 @@ async function mathe(page, l = 'de') {
   if(await page.locator('#pPracticeBack').count())await elternSeite(page,'home');
   if (await page.$('#pBack')) await page.locator('#pBack').click();
   await sprache(page, l);   // render again with the new data
-  await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
-  return page.locator('#pSchool .pgaps').innerText();
+  await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers [data-quest-journey]');
+  return page.locator('#parent-quest-numbers [data-quest-journey]').innerText();
 }
 async function blick(page, l = 'de') {
   if (await page.$('#pBack')) await page.locator('#pBack').click();
@@ -68,15 +81,15 @@ test('Auftrag 2: Balken unter 100 % und der passende Text, wenn genau eine Bedin
     const a = await page.evaluate(() => window.__g.assessQuest('numbers'));
     assert.ok(!['m','e'].includes(a.level),f.name+': common status is not secure');
     let t = await mathe(page);
-    assert.match(t, f.de, f.name + ': text (subject view)');
+    assert.match(t,/Learning goal noch offen/,f.name+': full open evidence reachable in correct Quest');
     assert.ok(!/Learning goal geschlossen/.test(t), f.name + ': gap still open');
-    const w = await breite(page, '#pSchool');
-    assert.ok(w < 100, f.name + ': bar below 100 %'); assert.equal(w, f.w, f.name + ': bar = smallest share');
+    assert.equal(await page.locator('#pSchool').count(),0,'old duplicate absent');
     for (const z of ['fällig', 'Rückstand', 'verpasst', 'Tage bis', 'Wochen', 'bis zum', 'weiter üben']) assert.ok(!t.includes(z), f.name + ': no ' + z);
     t = await mathe(page, 'en');
-    assert.match(t, f.en, f.name + ': text in English');
+    assert.match(t,/Learning goal still open/,f.name+': English full evidence');
     for (const z of [/overdue/, /behind/, /weeks/, /days until/, /\bdue\b/, /until the/]) assert.ok(!z.test(t), f.name + ': no ' + z);
     // "At a glance" uses the same function
+    const enGlance=await blick(page,'en');assert.match(enGlance,f.en,f.name+': retained English progress text at its overview destination');assert.equal(await breite(page,'#pGlance'),f.w);
     t = await blick(page);
     assert.match(t, f.de, f.name + ': same text at a glance');
     assert.equal(await breite(page, '#pGlance'), f.w, f.name + ': same bar at a glance');
@@ -105,17 +118,20 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   let a=await page.evaluate(()=>window.__g.assessQuest('numbers'));assert.equal(a.level,'m');assert.equal(a.days,1);
   assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1,'M alone leaves gap open');
   await enterParent(true);let t=await mathe(page);assert.match(t,/Meeting expectations \(M\) erreicht/);assert.match(t,/Learning goal noch offen/);
-  const journey=page.locator('[data-journey="M-N1"]');assert.equal(await journey.locator('.gjstations>li').count(),4);assert.equal(await journey.locator('[data-stage="4"].done').count(),0);
+  const journey=page.locator('#parent-quest-numbers [data-quest-journey="numbers"]');assert.equal(await journey.locator('[data-stage]').count(),4);assert.equal(await journey.locator('[data-stage="4"].done').count(),0);
   assert.match(await journey.innerText(),/Erste Antworten nach der Evaluation/);assert.match(await journey.innerText(),/von 6 bearbeitet/);
   await elternMenueAktion(page,'#parentClose',{touch:true});await page.waitForSelector('#home:not([hidden])');await openNumbers();
   for(let i=0;i<8;i++){const s=await zustand(page),q=s.round[s.idx];if(i===0){if(await page.locator('#takeChallenge').isVisible())await page.locator('#takeChallenge').tap();await page.locator('#helpBtn').tap();}await tapRight(page,q);await page.locator('#nextBtn').tap();}
   await home();await enterParent();t=await mathe(page);assert.match(t,/Learning goal geschlossen/);assert.equal(await journey.locator('[data-stage="4"].done').count(),1);
   assert.match(await journey.innerText(),/Gehalten · 5 von 6 selbst im ersten Versuch richtig/);assert.ok(await page.evaluate(()=>window.__g.gapData().journey['M-N1'].quests.numbers.checks.some(x=>x.help)),'help occupies a slot; the other five independent answers confirm');
-  for(const lang of['de','en']){await mathe(page,lang);for(const viewport of[{width:768,height:1024},{width:1024,height:768}]){
+  for(const lang of['de','en']){await mathe(page,lang);for(const viewport of[{width:390,height:1100},{width:530,height:1100},{width:768,height:1024},{width:820,height:1100},{width:1024,height:768}]){
    await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   assert.equal(await journey.locator('.gjstations>li').count(),4);
-   const boxes=await journey.locator('.gjstations>li').evaluateAll(es=>es.map(e=>({x:Math.round(e.getBoundingClientRect().x),y:Math.round(e.getBoundingClientRect().y)})));
-   if(viewport.width===768)assert.equal(new Set(boxes.map(b=>b.x)).size,1,'portrait: one vertical connected track');else assert.equal(new Set(boxes.map(b=>b.y)).size,1,'landscape: four stations in one connected row');
+   assert.equal(await journey.locator('[data-stage]').count(),4);
+   assertJourneyGeometry(await journeyGeometry(journey));
+   // Counterexample: all four stages still exist, but an overflowing first
+   // stage must fail. Restore the exact style before continuing real actions.
+   const stage=journey.locator('[data-stage]').first(),style=await stage.getAttribute('style');await stage.evaluate(e=>e.style.width='200%');
+   const broken=await journeyGeometry(journey);assert.throws(()=>assertJourneyGeometry(broken),assert.AssertionError,'geometry guard rejects a real overflowing canonical stage despite unchanged count');await stage.evaluate((e,style)=>style===null?e.removeAttribute('style'):e.setAttribute('style',style),style);assertJourneyGeometry(await journeyGeometry(journey));
    await elternSeite(page,'sheets');assert.ok(await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').evaluate(e=>e.getBoundingClientRect().height>=44));await mathe(page,lang);
    await journey.screenshot({path:process.env.BQ_HELD_SCREENSHOTS?process.env.BQ_HELD_SCREENSHOTS+'/'+lang+'-'+viewport.width+'.png':'/tmp/bq-held-'+lang+'-'+viewport.width+'.png'});
   }}
@@ -141,7 +157,7 @@ test('W1 parent shows the school M starting point with five wrong own answers an
   for(const lang of['de','en']){
    if(await page.locator('#pBack').count())await page.locator('#pBack').tap();await sprache(page,lang);await page.locator('[data-psubj="maths"]').tap();
    const card=page.locator('[data-parent-quest="numbers"]');
-   assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),false);await card.locator(':scope > summary').click();await card.locator('.pbasis > summary').click();assert.match(await card.locator('.pstatus-row .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
+   assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),true);await card.locator(':scope > summary').click();assert.ok(await card.locator('.pbasis > .bq-inline-body').isVisible());assert.match(await card.locator('.pstatus-row .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
    assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt: Evaluation/:/Starting point: Evaluation/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
   }
   assert.deepEqual(fehler,[]);
@@ -193,9 +209,9 @@ test('W1 independent-first touch: tip/example/solution preserve stars and raw co
   assert.deepEqual(ledger.map((q,i)=>q.bridge?i:-1).filter(i=>i>=0),[6,7,10,11,12],'actual queueBridge cards were worked through and never counted independent');
   await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');
   for(const lang of['de','en']){
-   await mathe(page,lang);const j=page.locator('[data-journey="M-N1"]');const text=await j.innerText();
+   await mathe(page,lang);const j=page.locator('#parent-quest-numbers [data-quest-journey="numbers"]');const text=await j.innerText();
    assert.match(text,lang==='de'?/Gruppe 3/:/Group 3/);assert.match(text,lang==='de'?/Gruppe 1: 4 von 6/:/Group 1: 4 of 6/);assert.match(text,lang==='de'?/Gruppe 2: 0 von 6/:/Group 2: 0 of 6/);assert.match(text,lang==='de'?/selbst im ersten Versuch/:/independently on the first try/);
-   for(const viewport of[{width:768,height:1024},{width:1024,height:768}]){await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
+   for(const viewport of[{width:390,height:1100},{width:530,height:1100},{width:768,height:1024},{width:820,height:1100},{width:1024,height:768}]){await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
   }
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}

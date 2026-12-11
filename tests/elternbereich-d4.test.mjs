@@ -1,7 +1,7 @@
 import {elternSeite,focusOeffnen,elternMenueAktion,browserStarten,detailsOeffnen} from './app-hilfen.mjs';
 // Paket D4 (Konzept Elternbereich 6.6, R10, R11): die Lücke für Eltern. Erfundene Schuldaten, keine echten.
 //  T19: „Jetzt angehen“, „Als geschlossen markieren“, „Weiter üben“ wirken und werden vermerkt; Lehrkraft sieht keine Knöpfe.
-//  T17: Fortschritt in Aufgaben, keine Zeitwörter; „Learning goal geschlossen ✓“ im Block „Aus der Schule“.
+//  T17: Fortschritt in Aufgaben, keine Zeitwörter; „Learning goal geschlossen“ im Block „Aus der Schule“.
 //   node --test tests/elternbereich-d4.test.mjs
 
 import { test, before, after } from 'node:test';
@@ -34,7 +34,7 @@ const lies = (page) => page.evaluate((id) => JSON.parse(localStorage.getItem('bq
 // V4 compact fields and their preserved, actually reachable source history are checked together.
 async function retainedHistory(page,standard){
  await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();
- const destination=standard?page.locator('#pSchool .pgap').filter({has:page.locator('[data-journey="'+standard+'"]')}):page.locator('#pSchool');
+ await detailsOeffnen(page,'.pquest');await detailsOeffnen(page,'[data-quest-journey]');const destination=standard?page.locator('.pquest').filter({has:page.locator('[data-journey="'+standard+'"]')}).first():page.locator('.pquests');
  assert.ok(await destination.isVisible(),'existing subject history stays visibly reachable');const text=await destination.innerText();
  await focusOeffnen(page);return text;
 }
@@ -43,7 +43,7 @@ const goalText=async(page,s)=>{const compact=await page.locator('.bq-focus-row')
 async function mathe(page) {
   await elternSeite(page,'home');
   await elternMenueAktion(page,'.phdr [data-plang="en"]'); await elternMenueAktion(page,'.phdr [data-plang="de"]');   // render again
-  await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pSchool');
+  await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('.pquests');
 }
 const karte = (page, k) => page.locator(`[data-parent-quest="${k}"]`);
 
@@ -58,9 +58,9 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await mathe(page);await focusOeffnen(page);
   let t = await liste(page);
   const development=page.locator('.bq-focus-row').filter({hasText:'Forces'});assert.match(await development.innerText(),/Areas of Development/,'configured teacher focusNext retains actual development provenance');
-  assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/noch 1 Aufgabe auf Klassenniveau richtig/,'the same active standard needs one more relevant answer (five of six)');
+  assert.match(await goalText(page,'M-N1'),/Stellenwert/);await elternSeite(page,'home');assert.match(await page.locator('#pGlance').innerText(),/noch 1 Aufgabe auf Klassenniveau richtig/,'the active standard progress stays reachable on the overview (five of six)');await focusOeffnen(page);
   assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/kommt danach dran/);
-  assert.equal(await page.locator('.pfmode .pgapbar').count(),0,'compact rows do not duplicate the detailed bar');await mathe(page);assert.equal(await page.locator('#pSchool .pgapbar').count(),1,'one retained bar: the active gap');await focusOeffnen(page);
+  assert.equal(await page.locator('.pfmode .pgapbar').count(),0,'compact rows do not duplicate the detailed bar');await mathe(page);await detailsOeffnen(page,'#parent-quest-numbers');assert.equal(await page.locator('#parent-quest-numbers [data-quest-journey]').count(),1,'full evidence is now in the correct Quest');await focusOeffnen(page);
   for (const w of ['fällig', 'Rückstand', 'verpasst', 'Tage bis', 'noch 3 Tage']) assert.ok(!t.includes(w), 'no time words: ' + w);
   // "work on it now": Data Detective becomes active
   await page.locator('[data-gapact="go"][data-gapstd="M-N2"]').click();
@@ -71,7 +71,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
   await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
   t = await liste(page);
-  assert.match(await goalText(page,'M-N2'),/Learning goal geschlossen ✓/);assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/von Ihnen geschlossen/);
+  assert.match(await goalText(page,'M-N2'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/von Ihnen geschlossen/);
   assert.equal((await lies(page)).closed['M-N2'].by, 'parents');
   // Paket 3 B8: parents can reopen their own closure with the existing hold action.
   assert.equal(await page.locator('[data-gapact="hold"][data-gapstd="M-N2"]').innerText(),'Wieder extra üben');
@@ -87,7 +87,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.evaluate(()=>{for(let i=0;i<6;i++)window.__gapRecord({world:'numbers',level:2},true);});
   await mathe(page);await focusOeffnen(page);
   t = await liste(page);
-  assert.match(await goalText(page,'M-N1'),/Learning goal geschlossen ✓/);assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/laut den Antworten in Big Quest/);
+  assert.match(await goalText(page,'M-N1'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/Gehalten[\s\S]*6 von 6 selbst im ersten Versuch richtig/,'exact six independent answers stay visible at the new location');assert.equal((await lies(page)).closed['M-N1'].by,'app','automatic provenance remains persisted');
   await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
   await liste(page);assert.match(await goalText(page,'M-N1'),/von Ihnen offen gehalten/);
   let g = await lies(page);
@@ -107,7 +107,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.locator('#helpClose').click();
   // English
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.match(await liste(page), /Learning goal closed ✓[\s\S]*closed by you/);
+  const closedEnglish=await liste(page);assert.match(closedEnglish,/Learning goal · completed[\s\S]*closed by you/);assert.match(closedEnglish,/Learning goal closed[\s\S]*You chose “Stop extra practice/);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
@@ -123,8 +123,8 @@ for(const viewer of['frau','admin'])test(`T19 ${viewer} with a grant reads the j
   await page.locator('#adultBtn').tap();
   await anmelden(page, 'adult', viewer, C[viewer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#pMenu');
-  await page.locator('[data-psubj="maths"]').tap(); await page.waitForSelector('#pSchool');
-  assert.match(await page.locator('#pSchool .pgaps').innerText(), /Stellenwert/);assert.equal(await page.locator('[data-gapact]').count(), 0, 'no gap buttons through grant');
+  await page.locator('[data-psubj="maths"]').tap(); await page.waitForSelector('.pquests');
+  await detailsOeffnen(page,'#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers [data-quest-journey]');assert.match(await page.locator('#parent-quest-numbers .passessment').innerText(), /Stellenwert/);assert.equal(await page.locator('[data-gapact]').count(), 0, 'no gap buttons through grant');
   await page.evaluate(()=>{for(const a of['go','close','hold'])window.__gapControl.gapAct(a,'M-N2');window.__gapControl.openGaps();});
   await elternMenueAktion(page,'.phdr [data-plang="en"]',{touch:true});assert.deepEqual(await lies(page),before,'render, attempted actions and language change preserve the exact gap state');
   assert.deepEqual(fehler, []);

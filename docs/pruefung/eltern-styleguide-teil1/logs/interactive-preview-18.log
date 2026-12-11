@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: Teil1 migration: each correct opened Quest retains complete learning evidence and Evaluation destination
+ok 1 - Teil1 migration: each correct opened Quest retains complete learning evidence and Evaluation destination
+  ---
+  duration_ms: 2463.960337
+  type: 'test'
+  ...
+# Subtest: Teil1 current signed-in accounts: two Quests sharing a standard keep their own event-derived evidence
+ok 2 - Teil1 current signed-in accounts: two Quests sharing a standard keep their own event-derived evidence
+  ---
+  duration_ms: 9219.975233
+  type: 'test'
+  ...
+# Subtest: Teil1 removed duplicates have stronger destinations, full support answer and restorable concept page
+ok 3 - Teil1 removed duplicates have stronger destinations, full support answer and restorable concept page
+  ---
+  duration_ms: 9238.697014
+  type: 'test'
+  ...
+# Subtest: Teil1 Help uses actual container width; every message badge stays whole in DE/EN, Honey light/dark at390/530/820
+ok 4 - Teil1 Help uses actual container width; every message badge stays whole in DE/EN, Honey light/dark at390/530/820
+  ---
+  duration_ms: 8686.23911
+  type: 'test'
+  ...
+# Subtest: Teil1 Areas-of-Development-only Quest links to its original Evaluation without inventing a rating
+ok 5 - Teil1 Areas-of-Development-only Quest links to its original Evaluation without inventing a rating
+  ---
+  duration_ms: 7422.371325
+  type: 'test'
+  ...
+# Subtest: Teil1 visible in-body Concept link and Back retain the actual Help reading origin; import action preserves English and actual route
+ok 6 - Teil1 visible in-body Concept link and Back retain the actual Help reading origin; import action preserves English and actual route
+  ---
+  duration_ms: 7960.7231
+  type: 'test'
+  ...
+# Subtest: Teil1 parent worksheet uses canonical inline Help/actions and restores the unchanged child dialog
+ok 7 - Teil1 parent worksheet uses canonical inline Help/actions and restores the unchanged child dialog
+  ---
+  duration_ms: 1705.94732
+  type: 'test'
+  ...
+# Subtest: Teil1 relocated Concept source/school links and configured Help mail preserve departure confirmation and real reading origin
+ok 8 - Teil1 relocated Concept source/school links and configured Help mail preserve departure confirmation and real reading origin
+  ---
+  duration_ms: 9623.005132
+  type: 'test'
+  ...
+# Subtest: Teil1 overview retains Manual Adjust route, empty feedback and extras-off visibility without changing learning data
+ok 9 - Teil1 overview retains Manual Adjust route, empty feedback and extras-off visibility without changing learning data
+  ---
+  duration_ms: 8606.816821
+  type: 'test'
+  ...
+# Subtest: Teil1 parent preview uses canonical interactive MC and genuine numeric surfaces, preserves generated content and restores child nodes
+ok 10 - Teil1 parent preview uses canonical interactive MC and genuine numeric surfaces, preserves generated content and restores child nodes
+  ---
+  duration_ms: 7869.503249
+  type: 'test'
+  ...
+# Subtest: Teil1 preview browser Back restores the same child surface and original keypad listeners on the same device
+ok 11 - Teil1 preview browser Back restores the same child surface and original keypad listeners on the same device
+  ---
+  duration_ms: 1920.609608
+  type: 'test'
+  ...
+# Subtest: Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations
+ok 12 - Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations
+  ---
+  duration_ms: 156.325563
+  type: 'test'
+  ...
+# Subtest: live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 13 - live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 4357.728078
+  type: 'test'
+  ...
+# Subtest: test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 14 - test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 4300.770218
+  type: 'test'
+  ...
+# Subtest: parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+ok 15 - parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+  ---
+  duration_ms: 2282.54722
+  type: 'test'
+  ...
+# Subtest: native-only help question and Toddle clause appear only with the actual wrapper capability
+ok 16 - native-only help question and Toddle clause appear only with the actual wrapper capability
+  ---
+  duration_ms: 861.324912
+  type: 'test'
+  ...
+# Subtest: retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN
+ok 17 - retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN
+  ---
+  duration_ms: 1724.46024
+  type: 'test'
+  ...
+# Subtest: BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+ok 18 - BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+  ---
+  duration_ms: 1216.308624
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75326.797587

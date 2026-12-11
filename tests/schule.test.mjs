@@ -1,4 +1,4 @@
-import {toggleEvaluations,elternMenueAktion,browserStarten,zustand} from './app-hilfen.mjs';
+import {toggleEvaluations,elternSeite,elternMenueAktion,browserStarten,zustand} from './app-hilfen.mjs';
 // School ratings (Peter, 01.11.): overview in the grown-ups area, the school line at each quest, and the
 // ratings as the starting point for choosing tasks while there is too little own practice. Real clicks.
 //   node --test tests/schule.test.mjs
@@ -28,11 +28,12 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-async function oeffnen() {
+async function oeffnen({time}={}) {
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   await ctx.route('**/*', (r) => (r.request().url().startsWith(server.url) ? r.continue() : r.abort()));
   await ctx.addInitScript(() => { window.claude = { hot: { snapshot(fn) { try { window.__bq = JSON.parse(JSON.stringify(fn())); } catch (e) {} } } }; window.AudioContext = undefined; });
   const page = await ctx.newPage(); const fehler = []; page.on('pageerror', (e) => fehler.push(e.message));
+  if(time)await page.clock.setFixedTime(new Date(time));
   await page.goto(server.url); await page.waitForSelector('#roleStudent');
   return { ctx, page, fehler };
 }
@@ -53,8 +54,10 @@ async function quest(page, name) {
   throw new Error('quest not found ' + name);
 }
 
-test('school data in the grown-ups area (C1): per subject "From school" with standards, next steps and learning skills; history of the assignments; school rating next to the app status', async () => {
-  const { ctx, page, fehler } = await oeffnen();
+test('school data in the grown-ups area (C1): correct Quest plus Evaluation details retain standards, next steps and learning skills; history of the assignments; school rating next to the app status', async () => {
+  // This historical15Oct next step is inside the real56-day focus window on10Dec.
+  // Freeze only this fixture date; keep the exact teacher/source/content assertions.
+  const { ctx, page, fehler } = await oeffnen({time:'2026-12-10T12:00:00Z'});
   await login(page, 'student', 'kathie', 'Tiger-Lamp-River-4271');
   await page.locator('#adultBtn').click(); await login(page, 'adult', 'papa', 'langes-passwort');
   await page.waitForSelector('#pMenu');
@@ -73,14 +76,13 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.deepEqual(await ms.locator('table.psrub tbody tr', { hasText: 'Sticker combinations' }).locator('td').allInnerTexts(), ['Sticker combinations', 'Consolidating (C)', 'Extending (E)']);
   assert.match(t, /Stand der Daten: 01\.11\.2026 · neueste Evaluation: 27\.10\.2026\. Einstufungen der Lehrkraft/);
   assert.match(await ms.innerText(), /Daraus im automatischen Fokus: Word Problems/);
-  // maths: "From school" with the standards of maths and the next steps
-  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
-  const b = await page.locator('#pSchool').innerText();
-  assert.match(b, /Aus der Schule/);
-  assert.match(b, /Runden auf Zehner, Hunderter und Tausender\s+Meeting expectations \(M\) 27\.10\.2026\s+vorher: Consolidating \(C\) \(03\.10\.2026\)/);
-  assert.match(b, /Stellenwert[^\n]*\s+Consolidating \(C\)/);
-  assert.match(b, /Areas of Development[\s\S]*Daraus im automatischen Fokus: [^\n]*Word Problems/);
-  assert.ok(!/Friction|S-F1|Kräfte/.test(b), 'no science standard in maths');
+  // The actual Evaluation details retain history, ratings, next steps and ATL after the duplicate is removed.
+  const detailControls=page.locator('#pEvaluations [data-psdet]');for(let i=0;i<await detailControls.count();i++)if(await detailControls.nth(i).getAttribute('aria-expanded')==='false')await detailControls.nth(i).click();
+  const allDetails=await page.locator('#pEvaluations').innerText();
+  for(const text of ['Stellenwert','Consolidating (C)','03.10.2026','Runden auf Zehner, Hunderter und Tausender','Meeting expectations (M)','27.10.2026','Areas of Development','Daraus im automatischen Fokus','Word Problems','Weitere Einschätzungen','mit Unterstützung','beobachtet','selbstständig'])assert.ok(allDetails.includes(text),'retained Evaluation fact: '+text);
+  await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();
+  assert.equal(await page.locator('#pSchool').count(),0,'approved duplicate removed');
+  const b=await page.locator('.pquests').textContent();assert.ok(!/Friction|S-F1|Kräfte/.test(b),'no science evidence in Maths');
   // the school rating next to the app status at the quest
   await page.locator('[data-parent-quest="round"] > summary').click();
   const round = await page.locator('[data-parent-quest="round"]').innerText();
@@ -89,16 +91,15 @@ test('school data in the grown-ups area (C1): per subject "From school" with sta
   assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true');
   assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false');
   assert.match(round, /Areas of Development \(Lehrkraft\)/);
-  // Me as a Learner: learning skills and learner profile
-  await page.locator('#pBack').click();
-  if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('.pother [data-psubj="learner"]').click();
-  assert.match(await page.locator('#pSchool').innerText(), /Weitere Einschätzungen[\s\S]*ES = mit Unterstützung/);
+  // ATL remains reachable from the original Evaluation, rather than a second subject table.
+  await page.locator('#parent-quest-round a[href^="#eltern/evaluation/M-N3"]').click();assert.match(await page.locator('[data-psdetrow]:not([hidden])').innerText(),/Runden auf Zehner, Hunderter und Tausender[\s\S]*Meeting expectations \(M\)/,'the Quest opens its original rating source');
+  const atlDetail=async()=>{await elternSeite(page,'school');const row=page.locator('.psrow',{hasText:'Friction Frenzy'});const toggle=row.locator('[data-psdet]');if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();return row.locator('[data-psdetrow]');};assert.match(await (await atlDetail()).innerText(),/Weitere Einschätzungen[\s\S]*Responsibility: mit Unterstützung/,'ATL remains with its original science Evaluation, not the unrelated Maths source');
   // English
-  await page.locator('#pBack').click(); if(await page.locator('#pEvaluations').count())await toggleEvaluations(page);await page.locator('[data-psubj="maths"]').click();
+  await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.locator('[data-parent-quest="round"] > summary').click();
   assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
-  assert.match(await page.locator('#pSchool').innerText(), /From school/);
+  await page.locator('#parent-quest-round a[href^="#eltern/evaluation/M-N3"]').click();assert.match(await (await atlDetail()).innerText(),/Further assessments[\s\S]*Responsibility: emerging with support/);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

@@ -8,7 +8,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
+import {browserStarten,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', mama: 'MAMA-2345' };
@@ -43,7 +43,7 @@ const versuch = (day) => ({ day, skill: 'round', level: 2, attempt: 1, ok: true,
 test('T8 chapter order, no "how to read", colours in one line', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kind(page); await erwachsen(page, 'papa');
-  assert.deepEqual(await page.$$eval('#aboutBody details.psec', (d) => d.map((x) => x.dataset.psec)), ['concept', 'support']);
+  assert.deepEqual(await page.$$eval('#aboutBody details.psec', (d) => d.map((x) => x.dataset.psec)), []);
   const t = await page.textContent('#aboutBody');
   assert.ok(!t.includes('So lesen Sie diese Seite') && !t.includes('Was bedeuten die Farben?'));
   assert.equal(await page.locator('#aboutBody .bq-legend-items').count(), 1);
@@ -110,7 +110,7 @@ test('T4 data move: warning line only on failure, "try again" only in ⚙; "new 
   // another grown-up on the same device sees it; opening the chapter by its title also counts
   await erwachsen(page, 'mama');
   assert.equal(await page.locator('.pnew-note').count(), 1, 'mama sees it');
-  await page.locator('details.psec[data-psec="concept"] > summary').click();
+  await elternSeite(page,'concept');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.equal(await page.locator('.pnew-note').count(), 0, 'gone after opening the chapter');
   assert.deepEqual(fehler, []);

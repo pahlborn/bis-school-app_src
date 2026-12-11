@@ -7,7 +7,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import {browserStarten,appServer,appOeffnen,klick,elternMenueAktion} from './app-hilfen.mjs';
+import {browserStarten,appServer,appOeffnen,klick,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2', chef: 'CHEF-2345' };
@@ -60,12 +60,11 @@ test('T11 ⚙ → Über die App: intro, important note with responsibility, priv
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kindDann(page, 'papa');
   // concept chapter on the overview: neither intro nor note nor privacy
-  const konzept = page.locator('#aboutBody details.psec[data-psec="concept"]');
-  await konzept.locator(':scope > summary').click();
+  await elternSeite(page,'concept');const konzept = page.locator('[data-parent-concept]');
   await konzept.evaluate((e) => e.querySelectorAll('details').forEach((x) => { x.open = true; }));
   const k = await konzept.innerText();
-  for (const s of ['Über Big Quest', 'Wichtiger Hinweis', 'Konten und Rechte', 'Leseaufnahmen:']) assert.ok(!k.includes(s), 'not in the concept chapter: ' + s);
-  assert.deepEqual(await konzept.locator('details.about-sec > summary').allInnerTexts().then((x) => x.filter((s) => /Datenschutz/.test(s))), []);
+  for (const s of ['Über Big Quest', 'Wichtiger Hinweis']) assert.ok(!k.includes(s), 'not in the concept chapter: ' + s);
+  assert.deepEqual(await konzept.locator('details.about-sec > summary').allInnerTexts().then((x) => x.filter((s) => /Datenschutz/.test(s))), ['Datenschutz'],'Guide page17 includes its actual privacy chapter');
   // ⚙ → Über die App
   const d = await ueberDieApp(page);
   const t = await d.innerText();
@@ -132,10 +131,7 @@ test('T12 release notes: only the admin sees them; Epic / User Story / Bugfix ar
 test('T11 ⓘ of the assessment names the responsibility; the info page outside the grown-ups area keeps note and privacy', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kindDann(page, 'papa');
-  await page.locator('.poverview-details > summary').click();
-  await page.locator('#aboutBody .info-btn[data-help="overview"]').first().click();
-  assert.ok((await page.locator('#helpDlg').innerText()).includes(VERANTWORTUNG_DE), 'ⓘ of the assessment');
-  await page.locator('#helpClose').click();
+  assert.equal(await page.locator('.poverview-details,[data-help="overview"]').count(),0,'approved duplicate control removed');await elternMenueAktion(page,'#pAbout');await page.locator('[data-about-toggle="notice"]').click();assert.ok((await page.locator('[data-about="notice"]').innerText()).includes(VERANTWORTUNG_DE),'existing responsibility statement remains at About');
   // info page without accounts (what a grown-up reads before setting up): note and privacy stay
   const o = await appOeffnen(browser, ohneKonten.url);
   await klick(o.page, '#aboutBtn');

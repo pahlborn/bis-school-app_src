@@ -58,7 +58,7 @@ test('Ausblick: Erwachsene geben ein Thema frei – es erscheint fuer das Kind, 
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
   const block = page.locator('.ppreview');
-  await block.waitFor();await block.locator(':scope > summary').click();
+  await block.waitFor();assert.equal(await block.evaluate(d=>d.open),true,'Coming up opens as Guide2');
   assert.equal(await block.locator('[data-punlock]').count(), 5);
   assert.deepEqual(await block.locator('[data-punlock]').evaluateAll((b) => b.map((x) => x.getAttribute('aria-pressed'))), ['false', 'false', 'false', 'false', 'false']);
   await block.locator('[data-punlock="fractions"]').click();
@@ -81,7 +81,7 @@ test('Ausblick: Erwachsene geben ein Thema frei – es erscheint fuer das Kind, 
   await zurStart(page);
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
-  await page.locator('.ppreview > summary').click();await page.locator('[data-all-unlocks]').click();
+  if(!await page.locator('.ppreview').evaluate(d=>d.open))await page.locator('.ppreview > summary').click();await page.locator('[data-all-unlocks]').click();
   await questFreigabe(page,'fractions',false);
   await page.reload();
   await page.waitForSelector('#parentForm');await zurStart(page);

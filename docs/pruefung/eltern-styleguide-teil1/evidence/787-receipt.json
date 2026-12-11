@@ -1,0 +1,1676 @@
+{
+  "task": "CODEX-BQ-PARENT-SG-V2-TEIL1-20261210-02",
+  "started_at": "2026-12-10T22:23:18.137Z",
+  "commit": "787c60ae440103d7ff575b9a4a9ed3949de455cf",
+  "sourceSHA256": "e4cbeb5ead4437591126fd5eae56a7dbe6f0f766c06784c37375c745b1fce342",
+  "harnessSHA256": "7a33199103a8714d5d45ec33bd366585384440ab8827ea7a6a5328f801d789ee",
+  "synthetic": true,
+  "physicalDevice": false,
+  "node": "v22.23.4",
+  "captures": [
+    {
+      "file": "390-evidence-numbers-app-de-light.png",
+      "sha256": "e0b9021f84c7caa9e669f7f400355f880a9d0503a53726f6d7641e67f057cfa0",
+      "domSHA256": "330d2864e829e230c3e8ff2341ea8a617dbaa8e9551416678009d43da3193993",
+      "observed_at": "2026-12-10T22:23:21.259Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-numbers-guide-DE-light.png",
+      "sha256": "2fa3cca9ffaf7b2fbb26f99a76d8d6e785a4df3c487c1743d872fc53754576fe",
+      "domSHA256": "b4edf71c693091ff3994ef1d46194924ae98338eafe756bd4f99baf5b8efdeb4",
+      "observed_at": "2026-12-10T22:23:21.864Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 26,
+        "right": 364,
+        "width": 338,
+        "scrollWidth": 336,
+        "clientWidth": 336,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-round-app-de-light.png",
+      "sha256": "77bfb04e31160aa530d9ff0ca436cac4a1c7677c3c170f0fb2aed9551852d80d",
+      "domSHA256": "8954c1b12cba9fe47f39c63ca08213f578ab67e77409de039e5c66e62057ebcc",
+      "observed_at": "2026-12-10T22:23:22.214Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-round-guide-DE-light.png",
+      "sha256": "d46d622634696f64e70cb1ea1fcf71ba415d1043c3aa96148431c9e61df2dd2a",
+      "domSHA256": "1a7bb343d4babef404988b1f2dbd57e07cb4a054fba2635fb60eb483b2717e76",
+      "observed_at": "2026-12-10T22:23:22.691Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 26,
+        "right": 364,
+        "width": 338,
+        "scrollWidth": 336,
+        "clientWidth": 336,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-wordprob-app-de-light.png",
+      "sha256": "bb288ee1ec423ed2dd989a6e15f5db28fc9f535f539ce64c2a156ce8bff9ac36",
+      "domSHA256": "8d0510a07f6333ff5d805be8e9d281c480a1022ef76c424dd3b720d3b43aac9c",
+      "observed_at": "2026-12-10T22:23:23.013Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-wordprob-guide-DE-light.png",
+      "sha256": "46d55bc371c87052c85e5a5a89d60bdefd3cc5bf8282d71a9cb102b0d56ac814",
+      "domSHA256": "89b5922e811136116016977641fcd6685c89a3e9f9f675d37c9e7f04d27e2c39",
+      "observed_at": "2026-12-10T22:23:23.496Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 26,
+        "right": 364,
+        "width": 338,
+        "scrollWidth": 336,
+        "clientWidth": 336,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-numbers-app-en-light.png",
+      "sha256": "59a0e3b03f3cd4a31b9caadf8550e2c574323edf0b54017cbe78e34cc38c0258",
+      "domSHA256": "7e0331ddd15a3eb638978dbd6f7c6006219f98843b4707be5ca4d199f6eb6d8d",
+      "observed_at": "2026-12-10T22:23:23.940Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-round-app-en-light.png",
+      "sha256": "b2a8ae5fa83189a1c17699e1d21c39e57cd40813569ae21e668ef5a9d6c03c82",
+      "domSHA256": "333e6733bc35e45e3689f87884dbd370ae5c408a594d8b788a877072a560d667",
+      "observed_at": "2026-12-10T22:23:24.219Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-wordprob-app-en-light.png",
+      "sha256": "07aa7cc33c40eab90eb2245260eb306305004b0e484d56fe1a6175d78cf6b63f",
+      "domSHA256": "755fcaacbd0252a5914d45ad90f6045396c2d12d79fa66cffa00f57d2e4f7564",
+      "observed_at": "2026-12-10T22:23:24.453Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-numbers-app-de-dark.png",
+      "sha256": "449bc6f0a36f10ff3ceb5c48a0651877bc3d37442ec63d03df0c30e523c96bfd",
+      "domSHA256": "330d2864e829e230c3e8ff2341ea8a617dbaa8e9551416678009d43da3193993",
+      "observed_at": "2026-12-10T22:23:24.821Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-numbers-guide-DE-dark.png",
+      "sha256": "73b0d2ed90605aae6e8be40181f74e1411bc4026d2e1f656f04b71ca646e90f5",
+      "domSHA256": "b4edf71c693091ff3994ef1d46194924ae98338eafe756bd4f99baf5b8efdeb4",
+      "observed_at": "2026-12-10T22:23:25.287Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 26,
+        "right": 364,
+        "width": 338,
+        "scrollWidth": 336,
+        "clientWidth": 336,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-round-app-de-dark.png",
+      "sha256": "21cd2a1368456f1078c3c59410aa0a526a8eacb8e0b4d03f0edc7d9ef354ea84",
+      "domSHA256": "8954c1b12cba9fe47f39c63ca08213f578ab67e77409de039e5c66e62057ebcc",
+      "observed_at": "2026-12-10T22:23:25.527Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-round-guide-DE-dark.png",
+      "sha256": "21a993cbd1f6b94edd8dbfe98861777db5eaea35b4f3889ff6f110d296cfc37e",
+      "domSHA256": "1a7bb343d4babef404988b1f2dbd57e07cb4a054fba2635fb60eb483b2717e76",
+      "observed_at": "2026-12-10T22:23:26.001Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 26,
+        "right": 364,
+        "width": 338,
+        "scrollWidth": 336,
+        "clientWidth": 336,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-wordprob-app-de-dark.png",
+      "sha256": "eb9b71e5f57c4aa52c7005790ed29120185d38bfcc5c4d51596c4876c6cc2620",
+      "domSHA256": "8d0510a07f6333ff5d805be8e9d281c480a1022ef76c424dd3b720d3b43aac9c",
+      "observed_at": "2026-12-10T22:23:26.235Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-wordprob-guide-DE-dark.png",
+      "sha256": "704e0bcb003e2acbdf9484e06bbcac1b1d7cea8ce821ae311625bb8ab04aec22",
+      "domSHA256": "89b5922e811136116016977641fcd6685c89a3e9f9f675d37c9e7f04d27e2c39",
+      "observed_at": "2026-12-10T22:23:26.704Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 26,
+        "right": 364,
+        "width": 338,
+        "scrollWidth": 336,
+        "clientWidth": 336,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-numbers-app-en-dark.png",
+      "sha256": "252f7ccb3917c4087b8e4c64e69cefb1b4bb497f11c24165ce77a6c445ff77f6",
+      "domSHA256": "7e0331ddd15a3eb638978dbd6f7c6006219f98843b4707be5ca4d199f6eb6d8d",
+      "observed_at": "2026-12-10T22:23:27.089Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-round-app-en-dark.png",
+      "sha256": "2dcdb26ab559bb9ab212062eb77a2521931a91e1d145c5ddd11faf85d9b5dd15",
+      "domSHA256": "333e6733bc35e45e3689f87884dbd370ae5c408a594d8b788a877072a560d667",
+      "observed_at": "2026-12-10T22:23:27.326Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "390-evidence-wordprob-app-en-dark.png",
+      "sha256": "b2487dc646e9cb280beeb56163225fd6deb73502840336f80b6fd8ef6e9b34df",
+      "domSHA256": "755fcaacbd0252a5914d45ad90f6045396c2d12d79fa66cffa00f57d2e4f7564",
+      "observed_at": "2026-12-10T22:23:27.620Z",
+      "geometry": {
+        "viewport": 390,
+        "x": 18,
+        "right": 372,
+        "width": 354,
+        "scrollWidth": 352,
+        "clientWidth": 352,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-numbers-app-de-light.png",
+      "sha256": "7c60e3df60cdc4dab40ad580c25f6fb3d0cad2d7aa516f8d557190b7fa0a5e45",
+      "domSHA256": "9687adeae9f011c88f950fdb2ae676d9b9d7491af58482abb50d44661df92b6b",
+      "observed_at": "2026-12-10T22:23:30.110Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-numbers-guide-DE-light.png",
+      "sha256": "140a9a8e1fabf1ae8d80f6cec328ec304b483c03a66045f82d7e8bd986547341",
+      "domSHA256": "b4edf71c693091ff3994ef1d46194924ae98338eafe756bd4f99baf5b8efdeb4",
+      "observed_at": "2026-12-10T22:23:30.643Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 26,
+        "right": 504,
+        "width": 478,
+        "scrollWidth": 476,
+        "clientWidth": 476,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-round-app-de-light.png",
+      "sha256": "94d22406e72cebed929a911944c0d77c81e3e2c2e539387f17b1980ae4168cbd",
+      "domSHA256": "6df6bd5e48cd09ff4868180c8792f6c27e38a5c57a79db0563e1a9e8b3c56cd3",
+      "observed_at": "2026-12-10T22:23:30.965Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-round-guide-DE-light.png",
+      "sha256": "c591197fef693d7cded1caec2c92043710299c897e85df250f6880a28c2e9319",
+      "domSHA256": "1a7bb343d4babef404988b1f2dbd57e07cb4a054fba2635fb60eb483b2717e76",
+      "observed_at": "2026-12-10T22:23:31.468Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 26,
+        "right": 504,
+        "width": 478,
+        "scrollWidth": 476,
+        "clientWidth": 476,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-wordprob-app-de-light.png",
+      "sha256": "4d10a4e163415267a408142a160edf408bfc2184625ffc7829f2710570a938a9",
+      "domSHA256": "1de02e65c05f41be28c9f6423cc6fcbfec775c07c4719dad119759be593f1e38",
+      "observed_at": "2026-12-10T22:23:31.833Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-wordprob-guide-DE-light.png",
+      "sha256": "ff0c85aba7faaa5afba6e5825209d050168194265e5f2b0e82f27a9cea331059",
+      "domSHA256": "89b5922e811136116016977641fcd6685c89a3e9f9f675d37c9e7f04d27e2c39",
+      "observed_at": "2026-12-10T22:23:32.323Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 26,
+        "right": 504,
+        "width": 478,
+        "scrollWidth": 476,
+        "clientWidth": 476,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-numbers-app-en-light.png",
+      "sha256": "4eccf5757b53b28b0b6c1fbe5e435dd03c7d36b31e4795dcf47af9fb519e9564",
+      "domSHA256": "57a9baf2494ef4428f9cf89325d7e5ebea0dd95ac7674950fa53a9f80b7ef061",
+      "observed_at": "2026-12-10T22:23:32.807Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-round-app-en-light.png",
+      "sha256": "7cbd883ca684683fba7e23db47e8993bbf6d092e75aebf92b99a54a873bf0ccd",
+      "domSHA256": "23a10d4e2d6d56202144ce962f0a6dcd4bc0e96778edf6264b0d1392068e915b",
+      "observed_at": "2026-12-10T22:23:33.045Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-wordprob-app-en-light.png",
+      "sha256": "99bbfdd7c46ae6aacdad5cb145d5ff303face7ccc1e7d97389bf5853d376d70c",
+      "domSHA256": "cfe5299650d17d4578978acd7ee8c8ea072ab08c15f5f07dd4af1003756408b7",
+      "observed_at": "2026-12-10T22:23:33.301Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-numbers-app-de-dark.png",
+      "sha256": "2907a305f237696eb9e237d51d6396745f323f7ca9512f64dc321687f8664d0e",
+      "domSHA256": "9687adeae9f011c88f950fdb2ae676d9b9d7491af58482abb50d44661df92b6b",
+      "observed_at": "2026-12-10T22:23:33.758Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-numbers-guide-DE-dark.png",
+      "sha256": "1babb31b66ae886668b1a0c78b529d2cc43323575d44090317799ffcb18cd453",
+      "domSHA256": "b4edf71c693091ff3994ef1d46194924ae98338eafe756bd4f99baf5b8efdeb4",
+      "observed_at": "2026-12-10T22:23:34.243Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 26,
+        "right": 504,
+        "width": 478,
+        "scrollWidth": 476,
+        "clientWidth": 476,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-round-app-de-dark.png",
+      "sha256": "9595abc5d574f0be67a80b9f755df8d486f0f168305a244fcc0b957e8024b170",
+      "domSHA256": "6df6bd5e48cd09ff4868180c8792f6c27e38a5c57a79db0563e1a9e8b3c56cd3",
+      "observed_at": "2026-12-10T22:23:34.481Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-round-guide-DE-dark.png",
+      "sha256": "f753b38176f1ea7f2ddebe531d6abbb7228ca4fab339cffe988fe070b43bd750",
+      "domSHA256": "1a7bb343d4babef404988b1f2dbd57e07cb4a054fba2635fb60eb483b2717e76",
+      "observed_at": "2026-12-10T22:23:34.959Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 26,
+        "right": 504,
+        "width": 478,
+        "scrollWidth": 476,
+        "clientWidth": 476,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-wordprob-app-de-dark.png",
+      "sha256": "94f4ee1b394c065d48c5bf37db8f9f0173d9097d8e9a548172b6e7b2a29953e2",
+      "domSHA256": "1de02e65c05f41be28c9f6423cc6fcbfec775c07c4719dad119759be593f1e38",
+      "observed_at": "2026-12-10T22:23:35.229Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-wordprob-guide-DE-dark.png",
+      "sha256": "7e9236436a262e2fed58a54cbc26cbceb58272bfb40da94855f97d0fcf826436",
+      "domSHA256": "89b5922e811136116016977641fcd6685c89a3e9f9f675d37c9e7f04d27e2c39",
+      "observed_at": "2026-12-10T22:23:35.753Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 26,
+        "right": 504,
+        "width": 478,
+        "scrollWidth": 476,
+        "clientWidth": 476,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-numbers-app-en-dark.png",
+      "sha256": "6bd8fddee78c7bf4e79f2c5069367cf528c135ed9de38ff839662c1e7d180040",
+      "domSHA256": "57a9baf2494ef4428f9cf89325d7e5ebea0dd95ac7674950fa53a9f80b7ef061",
+      "observed_at": "2026-12-10T22:23:36.159Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-round-app-en-dark.png",
+      "sha256": "cc10e8f2e51700fbdebd6e2cddd6bb6cbffbf024baeda547582d21aa95759622",
+      "domSHA256": "23a10d4e2d6d56202144ce962f0a6dcd4bc0e96778edf6264b0d1392068e915b",
+      "observed_at": "2026-12-10T22:23:36.400Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "530-evidence-wordprob-app-en-dark.png",
+      "sha256": "c4f966464a7128f1c0d1dc190ffa8371924b66018baeb6dbc96f47474eadc24b",
+      "domSHA256": "cfe5299650d17d4578978acd7ee8c8ea072ab08c15f5f07dd4af1003756408b7",
+      "observed_at": "2026-12-10T22:23:36.665Z",
+      "geometry": {
+        "viewport": 530,
+        "x": 18,
+        "right": 512,
+        "width": 494,
+        "scrollWidth": 492,
+        "clientWidth": 492,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-numbers-app-de-light.png",
+      "sha256": "0888c0325a460077228b416ddb0d8bcb3a1a97a3dad40f671db2b338c24a04e7",
+      "domSHA256": "db829c9fb11cd6cac6ccc5db59f8efe0a636c95442bd6b855d64929bffc011bd",
+      "observed_at": "2026-12-10T22:23:39.358Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-numbers-guide-DE-light.png",
+      "sha256": "9fe84ec0fe96cbf83f3214e971f218ca3b2f82963ef4712dbe2bff391521a6cf",
+      "domSHA256": "b4edf71c693091ff3994ef1d46194924ae98338eafe756bd4f99baf5b8efdeb4",
+      "observed_at": "2026-12-10T22:23:39.998Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 34,
+        "right": 786,
+        "width": 752,
+        "scrollWidth": 750,
+        "clientWidth": 750,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-round-app-de-light.png",
+      "sha256": "b453f50dc4fafcbc224866b202fb55d022227eb132c42e9d8428bb6414a3a2f2",
+      "domSHA256": "7dc82a1367951c1871d6b51107b74ce7aebb1c84f30f700bbf46a28f07e1edf0",
+      "observed_at": "2026-12-10T22:23:40.372Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-round-guide-DE-light.png",
+      "sha256": "84c7b91336ab4a63b4c6177411414385d59b39e582eb73e7357d02ea2104afc8",
+      "domSHA256": "1a7bb343d4babef404988b1f2dbd57e07cb4a054fba2635fb60eb483b2717e76",
+      "observed_at": "2026-12-10T22:23:40.862Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 34,
+        "right": 786,
+        "width": 752,
+        "scrollWidth": 750,
+        "clientWidth": 750,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-wordprob-app-de-light.png",
+      "sha256": "9cbf7433f17a54b5bf0c9626700804639f21af4fce2a4d65fdf59606c607461f",
+      "domSHA256": "0f3016e3680aba02bcabe7a8a25fed8055e50cdd9f43b4ffb6652d12565dd67b",
+      "observed_at": "2026-12-10T22:23:41.214Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-wordprob-guide-DE-light.png",
+      "sha256": "d4dbb5adaddb0edce1ea8bc05c01fa2342f4f7dd207e36a7f237dd89eb2829ff",
+      "domSHA256": "89b5922e811136116016977641fcd6685c89a3e9f9f675d37c9e7f04d27e2c39",
+      "observed_at": "2026-12-10T22:23:41.749Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 34,
+        "right": 786,
+        "width": 752,
+        "scrollWidth": 750,
+        "clientWidth": 750,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-numbers-app-en-light.png",
+      "sha256": "c558b394cb096bd9ac2217809ce81da94c5670c9aafa2b5e9c02c8bcbd6ef154",
+      "domSHA256": "752c4f18b864e92dbc62a64e004f8f90b971a4fceacd6af6df35b5ba425fe992",
+      "observed_at": "2026-12-10T22:23:42.193Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-round-app-en-light.png",
+      "sha256": "0c037ccea75e214c72084d90fa570df2f24d5afb537feb814df215ef11f76ba5",
+      "domSHA256": "0c424f1816ecee0d329e2adecfd746949da6062d8231a80d32452e5480f57705",
+      "observed_at": "2026-12-10T22:23:42.487Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-wordprob-app-en-light.png",
+      "sha256": "86a86508341e530b2b0737b767e19761766cee0192f7642e3b237a8c9c7fdcd6",
+      "domSHA256": "4c57bbba813b73f61d64be082542bfdeae3c0c599dfaf4dd5c3b3cd0197a49d7",
+      "observed_at": "2026-12-10T22:23:42.757Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-numbers-app-de-dark.png",
+      "sha256": "0b75d096b9ea851314cf7a266e9a799613af40baf05853698228e4f9a52aa32c",
+      "domSHA256": "db829c9fb11cd6cac6ccc5db59f8efe0a636c95442bd6b855d64929bffc011bd",
+      "observed_at": "2026-12-10T22:23:43.194Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-numbers-guide-DE-dark.png",
+      "sha256": "4a91fb2d0a75bcd08c132d657956cf2ae78e5480958e4dd90d980f367096494b",
+      "domSHA256": "b4edf71c693091ff3994ef1d46194924ae98338eafe756bd4f99baf5b8efdeb4",
+      "observed_at": "2026-12-10T22:23:43.708Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 34,
+        "right": 786,
+        "width": 752,
+        "scrollWidth": 750,
+        "clientWidth": 750,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-round-app-de-dark.png",
+      "sha256": "b0b21755b4801bfa7e1570f0a7e5651742f1343985600bf4d94a3b3ed3b5c2f8",
+      "domSHA256": "7dc82a1367951c1871d6b51107b74ce7aebb1c84f30f700bbf46a28f07e1edf0",
+      "observed_at": "2026-12-10T22:23:43.972Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-round-guide-DE-dark.png",
+      "sha256": "15bc9e75b23f17d55bef37a4e97a037971f16f8c4cf5316314a3977603b6f0d3",
+      "domSHA256": "1a7bb343d4babef404988b1f2dbd57e07cb4a054fba2635fb60eb483b2717e76",
+      "observed_at": "2026-12-10T22:23:44.532Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 34,
+        "right": 786,
+        "width": 752,
+        "scrollWidth": 750,
+        "clientWidth": 750,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-wordprob-app-de-dark.png",
+      "sha256": "3f5dfd0477ee1bf5dca96bcd6bfb61e611aeb34380587cf58c3710a82063cb65",
+      "domSHA256": "0f3016e3680aba02bcabe7a8a25fed8055e50cdd9f43b4ffb6652d12565dd67b",
+      "observed_at": "2026-12-10T22:23:44.808Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-wordprob-guide-DE-dark.png",
+      "sha256": "fcce5b6f839dace0e10504fd34109c403bd4ca7867fd9a88a8ba73f5282f4e3f",
+      "domSHA256": "89b5922e811136116016977641fcd6685c89a3e9f9f675d37c9e7f04d27e2c39",
+      "observed_at": "2026-12-10T22:23:45.334Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 34,
+        "right": 786,
+        "width": 752,
+        "scrollWidth": 750,
+        "clientWidth": 750,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-numbers-app-en-dark.png",
+      "sha256": "fbda0d9eef609cfc865e9cb78aee4e50d05ced8f08ddae7066a7ecc8a24fce72",
+      "domSHA256": "752c4f18b864e92dbc62a64e004f8f90b971a4fceacd6af6df35b5ba425fe992",
+      "observed_at": "2026-12-10T22:23:45.755Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-round-app-en-dark.png",
+      "sha256": "151f30cd30e166b634b4e587120022c4bbc5c289cc93bb74d07cc2dec9345c8b",
+      "domSHA256": "0c424f1816ecee0d329e2adecfd746949da6062d8231a80d32452e5480f57705",
+      "observed_at": "2026-12-10T22:23:46.100Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    },
+    {
+      "file": "820-evidence-wordprob-app-en-dark.png",
+      "sha256": "0e2f478461ff3ec273ea6e0796d5e90eff7fc3c053bdc54deae3043c61e6f324",
+      "domSHA256": "4c57bbba813b73f61d64be082542bfdeae3c0c599dfaf4dd5c3b3cd0197a49d7",
+      "observed_at": "2026-12-10T22:23:46.369Z",
+      "geometry": {
+        "viewport": 820,
+        "x": 148,
+        "right": 672,
+        "width": 524,
+        "scrollWidth": 522,
+        "clientWidth": 522,
+        "clips": []
+      },
+      "horizontalValid": true
+    }
+  ],
+  "pairs": [
+    {
+      "state": "evidence-numbers",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-evidence-numbers-app-de-light.png",
+      "guide": "390-evidence-numbers-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-evidence-round-app-de-light.png",
+      "guide": "390-evidence-round-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "app": "390-evidence-wordprob-app-de-light.png",
+      "guide": "390-evidence-wordprob-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-evidence-numbers-app-en-light.png",
+      "guide": "390-evidence-numbers-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-evidence-round-app-en-light.png",
+      "guide": "390-evidence-round-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "app": "390-evidence-wordprob-app-en-light.png",
+      "guide": "390-evidence-wordprob-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-evidence-numbers-app-de-dark.png",
+      "guide": "390-evidence-numbers-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-evidence-round-app-de-dark.png",
+      "guide": "390-evidence-round-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "app": "390-evidence-wordprob-app-de-dark.png",
+      "guide": "390-evidence-wordprob-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-evidence-numbers-app-en-dark.png",
+      "guide": "390-evidence-numbers-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-evidence-round-app-en-dark.png",
+      "guide": "390-evidence-round-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "app": "390-evidence-wordprob-app-en-dark.png",
+      "guide": "390-evidence-wordprob-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-evidence-numbers-app-de-light.png",
+      "guide": "530-evidence-numbers-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-evidence-round-app-de-light.png",
+      "guide": "530-evidence-round-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "app": "530-evidence-wordprob-app-de-light.png",
+      "guide": "530-evidence-wordprob-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-evidence-numbers-app-en-light.png",
+      "guide": "530-evidence-numbers-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-evidence-round-app-en-light.png",
+      "guide": "530-evidence-round-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "app": "530-evidence-wordprob-app-en-light.png",
+      "guide": "530-evidence-wordprob-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-evidence-numbers-app-de-dark.png",
+      "guide": "530-evidence-numbers-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-evidence-round-app-de-dark.png",
+      "guide": "530-evidence-round-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "app": "530-evidence-wordprob-app-de-dark.png",
+      "guide": "530-evidence-wordprob-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-evidence-numbers-app-en-dark.png",
+      "guide": "530-evidence-numbers-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-evidence-round-app-en-dark.png",
+      "guide": "530-evidence-round-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "app": "530-evidence-wordprob-app-en-dark.png",
+      "guide": "530-evidence-wordprob-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-evidence-numbers-app-de-light.png",
+      "guide": "820-evidence-numbers-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-evidence-round-app-de-light.png",
+      "guide": "820-evidence-round-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "app": "820-evidence-wordprob-app-de-light.png",
+      "guide": "820-evidence-wordprob-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-evidence-numbers-app-en-light.png",
+      "guide": "820-evidence-numbers-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-evidence-round-app-en-light.png",
+      "guide": "820-evidence-round-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "app": "820-evidence-wordprob-app-en-light.png",
+      "guide": "820-evidence-wordprob-guide-DE-light.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-evidence-numbers-app-de-dark.png",
+      "guide": "820-evidence-numbers-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-evidence-round-app-de-dark.png",
+      "guide": "820-evidence-round-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "app": "820-evidence-wordprob-app-de-dark.png",
+      "guide": "820-evidence-wordprob-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-numbers",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-evidence-numbers-app-en-dark.png",
+      "guide": "820-evidence-numbers-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-round",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-evidence-round-app-en-dark.png",
+      "guide": "820-evidence-round-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    },
+    {
+      "state": "evidence-wordprob",
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "app": "820-evidence-wordprob-app-en-dark.png",
+      "guide": "820-evidence-wordprob-guide-DE-dark.png",
+      "note": "Canonical full-journey grid after exact legacy-selector exclusion. Actual labelled synthetic historical checks/groups/unknown/shaky retained versus isolated original Guide sample."
+    }
+  ],
+  "checks": [
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "light",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "light",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "light",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 530,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "light",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "numbers",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "round",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    },
+    {
+      "width": 820,
+      "lang": "en",
+      "theme": "dark",
+      "quest": "wordprob",
+      "paint": {
+        "padding": "0px",
+        "margin": "0px",
+        "display": "grid",
+        "gap": "8px",
+        "stages": 4
+      }
+    }
+  ],
+  "hostPolicy": "Unchanged #app and native original Guide #alle Gallery. Equal viewport per pair, natural host widths. No CSS resizing, image editing, fixed/clipped820 comparison or substituted questions.",
+  "chromium": "141.0.7390.37",
+  "finished_at": "2026-12-10T22:23:46.480Z",
+  "sourceSHA256After": "e4cbeb5ead4437591126fd5eae56a7dbe6f0f766c06784c37375c745b1fce342"
+}

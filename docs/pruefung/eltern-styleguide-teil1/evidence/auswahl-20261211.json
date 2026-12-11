@@ -1,0 +1,1648 @@
+{
+  "sourceCommit": "294c30901d89a9a9db04d19813c23d94dd8be640",
+  "artifactURL": "https://github.com/pahlborn/bis-school-app_src/actions/runs/48720856228/artifacts/16490805497",
+  "artifactManifestSHA256": "1560f785e8c16598cc58cb4595be964e8c16f93f2668006c745efab70a3e05d5",
+  "artifactPairCount": 468,
+  "artifactStateCount": 39,
+  "synthetic": true,
+  "physicalDevice": false,
+  "nativeViewport": true,
+  "format": "JPEG quality80; fullPage:false; copied unmodified from actual Actions artifact",
+  "selectedCount": 36,
+  "selectedBytes": 2787196,
+  "nonProducerTestChanges": [
+    {
+      "path": "tests/elternbereich-e2.test.mjs",
+      "artifactSHA256": "2eca2c46b3a7de93e475805f8b41a6dd6d2934832f7c20a3a1b4fe27f5ff33e2",
+      "currentSHA256": "8892862c8c11bbb3242bbaff9c0a4d72bf5e89a71a4ae1ef1ae5ae171c8241b1",
+      "reason": "exact Peter B4 expectation projection and old-line rejection in an E2 consumer test; not imported/executed by screenshot producers"
+    },
+    {
+      "path": "tests/evaluation-eltern-browser.test.mjs",
+      "artifactSHA256": "26b4af8b9c8dff82542bdaa18a9186590c8eb77a5af613c719405679c0e7cee4",
+      "currentSHA256": "086fb1d0b460bdaa2861e40933c21d0968015f66d441e3a34a52d0b2a0eef166",
+      "reason": "read-only syncIdle fixture getter and EV6.2-only wait for real teacher background sync before native Back/menu; all guards/assertions unchanged; not imported/executed by screenshot producers"
+    },
+    {
+      "path": "tests/schule.test.mjs",
+      "artifactSHA256": "e2ec867a52ae4882d0bb1641dc0d761a1cfc14932fc1906100c327df70d1827c",
+      "currentSHA256": "8358600f089be732d8f15fdaa3e7c0102700dd8b12b09ab188e0aa1fb8adda10",
+      "reason": "C1-only fixed browser date10Dec2026 for historical56-day expectation; all content assertions unchanged; not imported/executed by screenshot producers"
+    }
+  ],
+  "selection": "four actual routes x390/820 xHoney light/dark xApp/Guide=32, plus530Help badges4; page20 is Overview state",
+  "selected": [
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 390,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/390-overview-populated-app-de-light.jpg",
+      "file": "bilder/aktuell/overview-390-light-app.jpg",
+      "sha256": "abbc98b1750db59b3aa5f4525322c47f44d8d37b9a756dee3051bbb3d8d3709f",
+      "bytes": 57507,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": -1170,
+          "width": 354,
+          "height": 2221.765625
+        },
+        "componentRect": {
+          "x": 18,
+          "y": -1170,
+          "width": 354,
+          "height": 2221.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:29:05.106Z"
+    },
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 390,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/390-overview-populated-guide-DE-light.jpg",
+      "file": "bilder/aktuell/overview-390-light-guide.jpg",
+      "sha256": "c40024bccbcccb2240cd9737f83ec26c453e1f9e55210f9ce09988e50e20d281",
+      "bytes": 62567,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 8,
+          "y": -1855.5625,
+          "width": 374,
+          "height": 2401.765625
+        },
+        "componentRect": {
+          "x": 8,
+          "y": -1855.5625,
+          "width": 374,
+          "height": 2401.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:29:05.204Z"
+    },
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 390,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/390-overview-populated-app-de-dark.jpg",
+      "file": "bilder/aktuell/overview-390-dark-app.jpg",
+      "sha256": "edb151165eb86f4adcb177abec7b7354809f256f644210f1fa56a0865d085ca4",
+      "bytes": 56310,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": -1170,
+          "width": 354,
+          "height": 2221.765625
+        },
+        "componentRect": {
+          "x": 18,
+          "y": -1170,
+          "width": 354,
+          "height": 2221.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:29:05.451Z"
+    },
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 390,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/390-overview-populated-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/overview-390-dark-guide.jpg",
+      "sha256": "950062d8e54f107373892b459650ccf1f7b2c8724926e683e4f1d3f2b4b58571",
+      "bytes": 62430,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 8,
+          "y": -1855.5625,
+          "width": 374,
+          "height": 2401.765625
+        },
+        "componentRect": {
+          "x": 8,
+          "y": -1855.5625,
+          "width": 374,
+          "height": 2401.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:29:05.539Z"
+    },
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 820,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/820-overview-populated-app-de-light.jpg",
+      "file": "bilder/aktuell/overview-820-light-app.jpg",
+      "sha256": "62abeb66ba173254aac974fb0c5c77d177b2f4ae820331aa3476d19ec3705c26",
+      "bytes": 74279,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 148,
+          "y": -885,
+          "width": 524,
+          "height": 1937.390625
+        },
+        "componentRect": {
+          "x": 148,
+          "y": -885,
+          "width": 524,
+          "height": 1937.390625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:46.686Z"
+    },
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 820,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/820-overview-populated-guide-DE-light.jpg",
+      "file": "bilder/aktuell/overview-820-light-guide.jpg",
+      "sha256": "40f39346188a2d260a7e4330ccfc899fb50fff3de35f997ba12b0baf06f7c36e",
+      "bytes": 85991,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 16,
+          "y": -1482.5625,
+          "width": 788,
+          "height": 1878.125
+        },
+        "componentRect": {
+          "x": 16,
+          "y": -1482.5625,
+          "width": 788,
+          "height": 1878.125
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:46.774Z"
+    },
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 820,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/820-overview-populated-app-de-dark.jpg",
+      "file": "bilder/aktuell/overview-820-dark-app.jpg",
+      "sha256": "fb7588f7d7f10ba633abb88ed1cd0770359cffe7a066cff8b67d27a65c0aa419",
+      "bytes": 72420,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 148,
+          "y": -885,
+          "width": 524,
+          "height": 1937.390625
+        },
+        "componentRect": {
+          "x": 148,
+          "y": -885,
+          "width": 524,
+          "height": 1937.390625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:46.986Z"
+    },
+    {
+      "route": "overview",
+      "state": "overview-populated",
+      "width": 820,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/820-overview-populated-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/overview-820-dark-guide.jpg",
+      "sha256": "8332bf254871d6bca9d241df2551bea2cde1cd4ef783cc90613fc98048c3871c",
+      "bytes": 85292,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 16,
+          "y": -1482.5625,
+          "width": 788,
+          "height": 1878.125
+        },
+        "componentRect": {
+          "x": 16,
+          "y": -1482.5625,
+          "width": 788,
+          "height": 1878.125
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:47.074Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 390,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/390-all-subjects-label-app-de-light.jpg",
+      "file": "bilder/aktuell/subject-390-light-app.jpg",
+      "sha256": "f646ef9839459b6c716c34e5b951054600f3e3a7edcba98f25a5ee7b7db2fc87",
+      "bytes": 63927,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 579.375,
+          "width": 324,
+          "height": 56.375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 579.375,
+          "width": 324,
+          "height": 56.375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:26.336Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 390,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/390-all-subjects-label-guide-DE-light.jpg",
+      "file": "bilder/aktuell/subject-390-light-guide.jpg",
+      "sha256": "091ffa7668f9924abf6a22e58aafca09049633234cfd56f6487e62e9af6b5988",
+      "bytes": 60433,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": -0.46875,
+          "width": 308,
+          "height": 79.5625
+        },
+        "componentRect": {
+          "x": 41,
+          "y": -0.46875,
+          "width": 308,
+          "height": 79.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:26.425Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 390,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/390-all-subjects-label-app-de-dark.jpg",
+      "file": "bilder/aktuell/subject-390-dark-app.jpg",
+      "sha256": "9188cade7d42fec79b802a1d8d356b34603b83e5173e93641ba4ee9f000ed79a",
+      "bytes": 63084,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 579.375,
+          "width": 324,
+          "height": 56.375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 579.375,
+          "width": 324,
+          "height": 56.375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:47.718Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 390,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/390-all-subjects-label-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/subject-390-dark-guide.jpg",
+      "sha256": "2af002dba995bb582d2676debd75c19d55150d3d5b78112e181f9eb804c48c33",
+      "bytes": 60958,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": 0.25,
+          "width": 308,
+          "height": 79.5625
+        },
+        "componentRect": {
+          "x": 41,
+          "y": 0.25,
+          "width": 308,
+          "height": 79.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:47.807Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 820,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/820-all-subjects-label-app-de-light.jpg",
+      "file": "bilder/aktuell/subject-820-light-app.jpg",
+      "sha256": "e394d001bb43e8b400335709af4dc7efeb0aa6b915d7d1edc3e4b75870b45c92",
+      "bytes": 93484,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 645.515625,
+          "width": 486,
+          "height": 56.375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 645.515625,
+          "width": 486,
+          "height": 56.375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:10.056Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 820,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/820-all-subjects-label-guide-DE-light.jpg",
+      "file": "bilder/aktuell/subject-820-light-guide.jpg",
+      "sha256": "051219ae2ad55b7bf198b5613c5ea91a6b439c646d55e390f8bdbc1e4f68a4da",
+      "bytes": 92942,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.203125,
+          "width": 513,
+          "height": 44
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.203125,
+          "width": 513,
+          "height": 44
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:10.143Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 820,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/820-all-subjects-label-app-de-dark.jpg",
+      "file": "bilder/aktuell/subject-820-dark-app.jpg",
+      "sha256": "ea772b6add563cc2bd05e46094cc464f03b557ed4083a6aa889692ffbeee4da6",
+      "bytes": 91678,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 645.515625,
+          "width": 486,
+          "height": 56.375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 645.515625,
+          "width": 486,
+          "height": 56.375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:30.019Z"
+    },
+    {
+      "route": "subject",
+      "state": "all-subjects-label",
+      "width": 820,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/820-all-subjects-label-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/subject-820-dark-guide.jpg",
+      "sha256": "db13493f6bee1d791e85c8adf5db30191c6f447b69bcd6d668541a59e04d3b4a",
+      "bytes": 93838,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": -0.1875,
+          "width": 513,
+          "height": 44
+        },
+        "componentRect": {
+          "x": 53,
+          "y": -0.1875,
+          "width": 513,
+          "height": 44
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:30.108Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 390,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/390-help-handbook-app-de-light.jpg",
+      "file": "bilder/aktuell/help-390-light-app.jpg",
+      "sha256": "ab5305aa8a40b30d773408ca0d88ff9d3bae5f8759d968544e2cfea1e08ae49f",
+      "bytes": 72017,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": 684.46875,
+          "width": 354,
+          "height": 367.9375
+        },
+        "componentRect": {
+          "x": 18,
+          "y": 684.46875,
+          "width": 354,
+          "height": 367.9375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:29.969Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 390,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/390-help-handbook-guide-DE-light.jpg",
+      "file": "bilder/aktuell/help-390-light-guide.jpg",
+      "sha256": "2418c18b0ce71fd3595da5eedea911531d7aa401bddcaa0da473b240d19f2cb7",
+      "bytes": 58095,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 26,
+          "y": -0.390625,
+          "width": 338,
+          "height": 388.234375
+        },
+        "componentRect": {
+          "x": 26,
+          "y": -0.390625,
+          "width": 338,
+          "height": 388.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:30.058Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 390,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/390-help-handbook-app-de-dark.jpg",
+      "file": "bilder/aktuell/help-390-dark-app.jpg",
+      "sha256": "c328d79e376e1db501de1c0e5c3cd305ef5eb58cd6c6ffc7a86ac6c94cd51dc0",
+      "bytes": 70752,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": 684.46875,
+          "width": 354,
+          "height": 367.9375
+        },
+        "componentRect": {
+          "x": 18,
+          "y": 684.46875,
+          "width": 354,
+          "height": 367.9375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:50.710Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 390,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/390-help-handbook-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/help-390-dark-guide.jpg",
+      "sha256": "d9364c9d03cc21eec3e74779b4ae721633d72b37a53b3827ee8c1e1de46beeb8",
+      "bytes": 56299,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 26,
+          "y": 0.328125,
+          "width": 338,
+          "height": 388.234375
+        },
+        "componentRect": {
+          "x": 26,
+          "y": 0.328125,
+          "width": 338,
+          "height": 388.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:50.826Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 820,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/820-help-handbook-app-de-light.jpg",
+      "file": "bilder/aktuell/help-820-light-app.jpg",
+      "sha256": "f2f74b74215ca3d544473b9b1509068ff052d265075b0065961fd007c0d7cc9c",
+      "bytes": 92755,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 148,
+          "y": 790.421875,
+          "width": 524,
+          "height": 261.5625
+        },
+        "componentRect": {
+          "x": 148,
+          "y": 790.421875,
+          "width": 524,
+          "height": 261.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:13.337Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 820,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/820-help-handbook-guide-DE-light.jpg",
+      "file": "bilder/aktuell/help-820-light-guide.jpg",
+      "sha256": "02ced5bd56ed6cd4b877d377add5f0ca8f863ed93ad90476f16076e248155464",
+      "bytes": 86067,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 34,
+          "y": -0.03125,
+          "width": 752,
+          "height": 220.96875
+        },
+        "componentRect": {
+          "x": 34,
+          "y": -0.03125,
+          "width": 752,
+          "height": 220.96875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:13.443Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 820,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/820-help-handbook-app-de-dark.jpg",
+      "file": "bilder/aktuell/help-820-dark-app.jpg",
+      "sha256": "05ea79e04c677ca0d880bedb1c31f41868fc2fb2cd251c05c9bb4f395022aa20",
+      "bytes": 90813,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 148,
+          "y": 790.421875,
+          "width": 524,
+          "height": 261.5625
+        },
+        "componentRect": {
+          "x": 148,
+          "y": 790.421875,
+          "width": 524,
+          "height": 261.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:32.786Z"
+    },
+    {
+      "route": "help",
+      "state": "help-handbook",
+      "width": 820,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/820-help-handbook-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/help-820-dark-guide.jpg",
+      "sha256": "6bd655536abc039d54d8322e43d6818fc2a9e39589e96550aa9ac4905cde4f1f",
+      "bytes": 84998,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 34,
+          "y": -0.421875,
+          "width": 752,
+          "height": 220.96875
+        },
+        "componentRect": {
+          "x": 34,
+          "y": -0.421875,
+          "width": 752,
+          "height": 220.96875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:32.875Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 390,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/390-concept-default-app-de-light.jpg",
+      "file": "bilder/aktuell/concept-390-light-app.jpg",
+      "sha256": "d045c1b3db06719ef5494ca8335214313887c7c6630292a24627e4580f05a1a9",
+      "bytes": 81928,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": 0,
+          "width": 354,
+          "height": 1897.625
+        },
+        "componentRect": {
+          "x": 18,
+          "y": 0,
+          "width": 354,
+          "height": 1897.625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:31.105Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 390,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/390-concept-default-guide-DE-light.jpg",
+      "file": "bilder/aktuell/concept-390-light-guide.jpg",
+      "sha256": "9acfa3b2102ec0fa777528aaaec2748956482de886f52bfc83d562fbe57cbefe",
+      "bytes": 75306,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 8,
+          "y": -0.046875,
+          "width": 374,
+          "height": 2073.625
+        },
+        "componentRect": {
+          "x": 8,
+          "y": -0.046875,
+          "width": 374,
+          "height": 2073.625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:31.192Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 390,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/390-concept-default-app-de-dark.jpg",
+      "file": "bilder/aktuell/concept-390-dark-app.jpg",
+      "sha256": "15bc89aa66812c7b3a7814e46df2ceb4e6b2b3f3e4def7c5ec885066600cdb3f",
+      "bytes": 80769,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": 0,
+          "width": 354,
+          "height": 1897.625
+        },
+        "componentRect": {
+          "x": 18,
+          "y": 0,
+          "width": 354,
+          "height": 1897.625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:52.253Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 390,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/390-concept-default-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/concept-390-dark-guide.jpg",
+      "sha256": "2b853b5e9c826ab748ad820d3b129da62bf9e57a034d04a87b054d9a26335b37",
+      "bytes": 75372,
+      "viewport": {
+        "width": 390,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 8,
+          "y": -0.328125,
+          "width": 374,
+          "height": 2073.625
+        },
+        "componentRect": {
+          "x": 8,
+          "y": -0.328125,
+          "width": 374,
+          "height": 2073.625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:28:52.325Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 820,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/820-concept-default-app-de-light.jpg",
+      "file": "bilder/aktuell/concept-820-light-app.jpg",
+      "sha256": "c0902e9b94824c94799f0a8fa563c9217a8b352b139f2866a20e776b39f43982",
+      "bytes": 94817,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 148,
+          "y": 0,
+          "width": 524,
+          "height": 1720.15625
+        },
+        "componentRect": {
+          "x": 148,
+          "y": 0,
+          "width": 524,
+          "height": 1720.15625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:14.424Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 820,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/820-concept-default-guide-DE-light.jpg",
+      "file": "bilder/aktuell/concept-820-light-guide.jpg",
+      "sha256": "e64b5437da32ea86a3b46f42627fce826705891b160e1558041cbd79f81dc1e5",
+      "bytes": 96704,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 16,
+          "y": 0.28125,
+          "width": 788,
+          "height": 1780.21875
+        },
+        "componentRect": {
+          "x": 16,
+          "y": 0.28125,
+          "width": 788,
+          "height": 1780.21875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:14.510Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 820,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/820-concept-default-app-de-dark.jpg",
+      "file": "bilder/aktuell/concept-820-dark-app.jpg",
+      "sha256": "8fe95e38de7706b8ab41f2e21e40364f26f2799c919d60d27a72cb856478d12e",
+      "bytes": 93506,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 148,
+          "y": 0,
+          "width": 524,
+          "height": 1720.15625
+        },
+        "componentRect": {
+          "x": 148,
+          "y": 0,
+          "width": 524,
+          "height": 1720.15625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:34.466Z"
+    },
+    {
+      "route": "concept",
+      "state": "concept-default",
+      "width": 820,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/820-concept-default-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/concept-820-dark-guide.jpg",
+      "sha256": "7830e05f55d5841db546263371967f875e63504e983eb34638f202737d8558af",
+      "bytes": 95564,
+      "viewport": {
+        "width": 820,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 16,
+          "y": -0.109375,
+          "width": 788,
+          "height": 1780.21875
+        },
+        "componentRect": {
+          "x": 16,
+          "y": -0.109375,
+          "width": 788,
+          "height": 1780.21875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T05:30:34.560Z"
+    },
+    {
+      "route": "help",
+      "state": "all-seven-messages",
+      "width": 530,
+      "theme": "light",
+      "side": "app",
+      "artifactFile": "pages/530-all-seven-messages-app-de-light.jpg",
+      "file": "bilder/aktuell/help-badges-530-light-app.jpg",
+      "sha256": "4eb946a0876f81bbd64eb6ab3e889275572145c17de7f56472f1361aa403f79b",
+      "bytes": 76798,
+      "viewport": {
+        "width": 530,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": 108.6875,
+          "width": 494,
+          "height": 555.75
+        },
+        "componentRect": {
+          "x": 18,
+          "y": 108.6875,
+          "width": 494,
+          "height": 555.75
+        },
+        "badgeGeometry": [
+          {
+            "text": "BQ-1001",
+            "top": 261.46875,
+            "bottom": 285.015625,
+            "lines": 1
+          },
+          {
+            "text": "BQ-2001",
+            "top": 326.65625,
+            "bottom": 350.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5001",
+            "top": 383.65625,
+            "bottom": 407.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5002",
+            "top": 440.65625,
+            "bottom": 464.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5003",
+            "top": 497.65625,
+            "bottom": 521.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3001",
+            "top": 554.65625,
+            "bottom": 578.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3002",
+            "top": 611.65625,
+            "bottom": 635.203125,
+            "lines": 1
+          }
+        ]
+      },
+      "observed_at": "2026-12-11T05:29:23.337Z"
+    },
+    {
+      "route": "help",
+      "state": "all-seven-messages",
+      "width": 530,
+      "theme": "light",
+      "side": "guide",
+      "artifactFile": "pages/530-all-seven-messages-guide-DE-light.jpg",
+      "file": "bilder/aktuell/help-badges-530-light-guide.jpg",
+      "sha256": "7b11516e291a6dc6c08617023e97f5ad49e1f9d111bc84357a311ba174606685",
+      "bytes": 75587,
+      "viewport": {
+        "width": 530,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 26,
+          "y": -0.203125,
+          "width": 478,
+          "height": 555.75
+        },
+        "componentRect": {
+          "x": 26,
+          "y": -0.203125,
+          "width": 478,
+          "height": 555.75
+        },
+        "badgeGeometry": [
+          {
+            "text": "BQ-1001",
+            "top": 143.8125,
+            "bottom": 184.90625,
+            "lines": 2
+          },
+          {
+            "text": "BQ-2001",
+            "top": 217.765625,
+            "bottom": 241.3125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5001",
+            "top": 274.765625,
+            "bottom": 298.3125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5002",
+            "top": 331.765625,
+            "bottom": 355.3125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5003",
+            "top": 388.765625,
+            "bottom": 412.3125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3001",
+            "top": 445.765625,
+            "bottom": 469.3125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3002",
+            "top": 502.765625,
+            "bottom": 526.3125,
+            "lines": 1
+          }
+        ]
+      },
+      "observed_at": "2026-12-11T05:29:23.443Z"
+    },
+    {
+      "route": "help",
+      "state": "all-seven-messages",
+      "width": 530,
+      "theme": "dark",
+      "side": "app",
+      "artifactFile": "pages/530-all-seven-messages-app-de-dark.jpg",
+      "file": "bilder/aktuell/help-badges-530-dark-app.jpg",
+      "sha256": "c6e379a742f483dfa7b9da22817fc0d91ce0e6e35ff36681bf8a9636cc1d7eb1",
+      "bytes": 76055,
+      "viewport": {
+        "width": 530,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 18,
+          "y": 108.6875,
+          "width": 494,
+          "height": 555.75
+        },
+        "componentRect": {
+          "x": 18,
+          "y": 108.6875,
+          "width": 494,
+          "height": 555.75
+        },
+        "badgeGeometry": [
+          {
+            "text": "BQ-1001",
+            "top": 261.46875,
+            "bottom": 285.015625,
+            "lines": 1
+          },
+          {
+            "text": "BQ-2001",
+            "top": 326.65625,
+            "bottom": 350.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5001",
+            "top": 383.65625,
+            "bottom": 407.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5002",
+            "top": 440.65625,
+            "bottom": 464.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5003",
+            "top": 497.65625,
+            "bottom": 521.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3001",
+            "top": 554.65625,
+            "bottom": 578.203125,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3002",
+            "top": 611.65625,
+            "bottom": 635.203125,
+            "lines": 1
+          }
+        ]
+      },
+      "observed_at": "2026-12-11T05:29:43.346Z"
+    },
+    {
+      "route": "help",
+      "state": "all-seven-messages",
+      "width": 530,
+      "theme": "dark",
+      "side": "guide",
+      "artifactFile": "pages/530-all-seven-messages-guide-DE-dark.jpg",
+      "file": "bilder/aktuell/help-badges-530-dark-guide.jpg",
+      "sha256": "d5353a63b0afb6064804edd26f60e264c576f9dbc110f2235b5b003bb63d3a9e",
+      "bytes": 75854,
+      "viewport": {
+        "width": 530,
+        "height": 1100
+      },
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 530,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 26,
+          "y": 0.109375,
+          "width": 478,
+          "height": 555.75
+        },
+        "componentRect": {
+          "x": 26,
+          "y": 0.109375,
+          "width": 478,
+          "height": 555.75
+        },
+        "badgeGeometry": [
+          {
+            "text": "BQ-1001",
+            "top": 144.125,
+            "bottom": 185.21875,
+            "lines": 2
+          },
+          {
+            "text": "BQ-2001",
+            "top": 218.078125,
+            "bottom": 241.625,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5001",
+            "top": 275.078125,
+            "bottom": 298.625,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5002",
+            "top": 332.078125,
+            "bottom": 355.625,
+            "lines": 1
+          },
+          {
+            "text": "BQ-5003",
+            "top": 389.078125,
+            "bottom": 412.625,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3001",
+            "top": 446.078125,
+            "bottom": 469.625,
+            "lines": 1
+          },
+          {
+            "text": "BQ-3002",
+            "top": 503.078125,
+            "bottom": 526.625,
+            "lines": 1
+          }
+        ]
+      },
+      "observed_at": "2026-12-11T05:29:43.458Z"
+    }
+  ]
+}

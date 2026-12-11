@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: T16 every quest card in every subject has the three levels; "How to help" has only the parts of 5.11 in their order
+ok 1 - T16 every quest card in every subject has the three levels; "How to help" has only the parts of 5.11 in their order
+  ---
+  duration_ms: 2583.243444
+  type: 'test'
+  ...
+# Subtest: E2a maths: shortened "How to help" in the parts of 5.11, German and English
+ok 2 - E2a maths: shortened "How to help" in the parts of 5.11, German and English
+  ---
+  duration_ms: 1711.395069
+  type: 'test'
+  ...
+# Subtest: E2b English: shortened "How to help" in the parts of 5.11, German and English
+ok 3 - E2b English: shortened "How to help" in the parts of 5.11, German and English
+  ---
+  duration_ms: 929.384335
+  type: 'test'
+  ...
+# Subtest: E2c German: "Anleitung schreiben" shortened; the goal no longer repeats "how school shows it"
+ok 4 - E2c German: "Anleitung schreiben" shortened; the goal no longer repeats "how school shows it"
+  ---
+  duration_ms: 719.129616
+  type: 'test'
+  ...
+# Subtest: E2d science: Forces, Units, Bar Graphs shortened
+ok 5 - E2d science: Forces, Units, Bar Graphs shortened
+  ---
+  duration_ms: 784.377789
+  type: 'test'
+  ...
+# Subtest: E2e Library & Reading, Me as a Learner: Library & Research and Finish Every Task shortened; quests without help unchanged
+ok 6 - E2e Library & Reading, Me as a Learner: Library & Research and Finish Every Task shortened; quests without help unchanged
+  ---
+  duration_ms: 1034.195165
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5961.068337

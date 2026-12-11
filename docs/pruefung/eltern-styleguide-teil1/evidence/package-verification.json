@@ -1,0 +1,18 @@
+{
+  "task": "CODEX-BQ-TEIL1-PDF-EN-20261210-03",
+  "productCommit": "bff48b94d11057b1bdad3a49c189565cb481bbd8",
+  "indexSHA256": "9da7c1317b280ff1bceb2b4626e25faef09b0f14581035292b181a991f03f014",
+  "inverseSHA256": "e54d55984580c941880372d2b93187b4ac461acdc59e37fd2fc4a2a52ce14f0c",
+  "componentHashesVerified": 750,
+  "pairs": 444,
+  "finalPairedComponents": 636,
+  "states": 37,
+  "allStatesHave12Configurations": true,
+  "linksBroken": 0,
+  "textRecordsPrivacyScanned": 41,
+  "privateIdentifierFindings": 0,
+  "productTestsAndInverseEqualBff": true,
+  "newPathsBaseline": "7d49410810f6a120a5858a54d2bcd042a96ba3c1",
+  "newPathCount": 870,
+  "fullNewCI": "pending actual PR CI;8034 recorded1501/1499pass/2fail/0skip"
+}

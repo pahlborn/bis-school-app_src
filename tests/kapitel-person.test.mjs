@@ -4,7 +4,7 @@
 
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import {browserStarten,elternMenueAktion} from './app-hilfen.mjs';
+import {browserStarten,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'MIAA-2345', papa: 'PAPA-2345', frau: 'FRAU-2345' };
@@ -22,14 +22,14 @@ async function erwachsen(page, wer, erstesMal = true) {
   await page.waitForSelector('#pMenu');
 }
 const gelesen = (page) => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('bq2_conceptSeen') || '{}')));
-const kapitelOffen = (page) => page.locator('#aboutBody details.psec[data-psec="concept"]').evaluate((d) => d.open);
+const kapitelOffen = (page) => page.locator('[data-parent-concept]').count().then(n=>n===1);
 
 test('Lehrkraft nach Elternteil am selben Geraet: "So funktioniert" ist zu und zaehlt nicht als gelesen', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, PW.mia);
   await page.waitForSelector('#home:not([hidden])');
   await erwachsen(page, 'papa');
-  await page.locator('#aboutBody details.psec[data-psec="concept"] > summary').click();
+  await elternSeite(page,'concept');
   assert.equal(await kapitelOffen(page), true);
   await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.getItem('bq2_conceptSeen') || '{}')).length === 1);
   assert.equal((await gelesen(page)).length, 1, 'papa has read it');

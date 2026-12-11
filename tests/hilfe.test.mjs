@@ -174,7 +174,7 @@ test('parent guidance and new research sources are included; unconfirmed methods
   // Peter 31.10.: the planning list of later topics (no links, no use) is gone
   assert.ok(!(await page.textContent('#aboutBody')).includes('Lernlandkarte'));
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  await page.locator('[data-psubj="maths"]').click();
+  await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();
   assert.ok((await page.textContent('#aboutBody')).includes('not a confirmed school-wide method'), 'in English too');
   await ctx.close();
 });

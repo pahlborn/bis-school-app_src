@@ -143,7 +143,7 @@ test('observation overview uses the school words only behind PIN and labels shar
   assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/,'the same ten correct L2 answers already meet the common status');
   assert.equal(await card.locator('.psure').innerText(),'erste Belege','quantity describes the sample, never vetoes M');
   assert.ok(text.includes('Details zum Übungsstand'));
-  assert.ok(text.includes('keine schulische Beurteilung'));
+  await page.locator('#pHelp').click();await page.locator('#pQuickAnswers > summary').click();await page.locator('[data-faq="goal"] > summary').click();assert.match(await page.locator('[data-faq="goal"]').innerText(),/keine schulische Bewertung und keinen Nachweis, wer selbst geantwortet hat/,'the full limitation remains reachable in Help after duplicate removal');await page.goBack();await card.waitFor();
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/);
   assert.equal(await card.locator('.psure').innerText(),'initial evidence');

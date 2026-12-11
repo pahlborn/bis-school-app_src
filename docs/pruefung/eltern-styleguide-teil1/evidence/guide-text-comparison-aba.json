@@ -1,0 +1,379 @@
+{
+  "recordedUTC": "2026-12-10T21:39:37.990Z",
+  "synthetic": true,
+  "sourceSHA256": "82771d37aeda84f282f96be1b77be3888ee7f781f8756fc21b25c65cbbaf1c71",
+  "advice": [
+    {
+      "quest": "numbers",
+      "app": {
+        "goal": "Zahlen bis 9.999 in Stellen zerlegen und vergleichen; Uhrzeit auf die Minute.",
+        "helpful": [
+          "die Null als Platzhalter mitschreiben (4.006)",
+          "Zahlen nach Stellen vergleichen, von der größten Stelle aus",
+          "Uhrzeit und Zeitspanne unterscheiden",
+          "auch minutengenaue Uhrzeiten ablesen lassen, z. B. 7:23.",
+          "Besser nicht: nur in 5-Minuten-Schritten üben."
+        ],
+        "home": [
+          "4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+          "An der Uhr: „Wie spät ist es in 8 Minuten?“"
+        ],
+        "source": "Quelle: Standards der Schule (Lernplattform); Common Core 3.MD.1",
+        "school": null
+      },
+      "guide": {
+        "goal": "Zahlen bis 9.999 in Stellen zerlegen und vergleichen; Uhrzeit auf die Minute.",
+        "helpful": [
+          "die Null als Platzhalter mitschreiben (4.006)",
+          "Zahlen nach Stellen vergleichen, von der größten Stelle aus",
+          "Uhrzeit und Zeitspanne unterscheiden",
+          "auch minutengenaue Uhrzeiten ablesen lassen, z. B. 7:23."
+        ],
+        "home": [
+          "4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+          "An der Uhr: „Wie spät ist es in 8 Minuten?“"
+        ],
+        "source": "Quelle: Standards der Schule (Lernplattform); Common Core 3.MD.1",
+        "school": null
+      },
+      "helpfulExact": true,
+      "homeExact": true,
+      "sourceExact": true,
+      "goalExact": true,
+      "retainedExtra": null
+    },
+    {
+      "quest": "round",
+      "app": {
+        "goal": "Auf Zehner, Hunderter und Tausender runden und erklären, woher man es weiß.",
+        "helpful": [
+          "die passenden Nachbar-Hunderter wählen (347 liegt zwischen 300 und 400)",
+          "die Mitte sicher einordnen (350 wird aufgerundet)",
+          "am Zahlenstrahl zeigen lassen, welcher Hunderter näher liegt – so wird die Regel „ab 5 aufrunden“ verständlich.",
+          "Besser nicht: nur „ab 5 wird aufgerundet“."
+        ],
+        "home": [
+          "300, 350, 400 markieren, 347 eintragen: „Welcher Hunderter ist näher – woher weißt du das?“",
+          "349, 350 und 351 vergleichen."
+        ],
+        "source": "Quelle: Unterrichtsaufgabe Lesson 4 (Lernplattform); Common Core 3.NBT.1",
+        "school": "🏫 So zeigt es die SchuleZahlenstrahl mit Nachbar-Hundertern und Mitte: 120 zwischen 100, 150 und 200 eintragen, Abstände vergleichen.Unterrichtsaufgabe Lesson 4 (Lernplattform): Zahlenstrahl, Nachbar-Hunderter, Mitte und Abstände."
+      },
+      "guide": {
+        "goal": "Auf Zehner und Hunderter runden und erklären, woher man es weiß.",
+        "helpful": [
+          "die passenden Nachbar-Hunderter wählen (347 liegt zwischen 300 und 400)",
+          "die Mitte sicher einordnen (350 wird aufgerundet)",
+          "am Zahlenstrahl zeigen lassen, welcher Hunderter näher liegt – so wird die Regel „ab 5 aufrunden“ verständlich."
+        ],
+        "home": [
+          "300, 350, 400 markieren, 347 eintragen: „Welcher Hunderter ist näher – woher weißt du das?“",
+          "349, 350 und 351 vergleichen."
+        ],
+        "source": "Quelle: Unterrichtsaufgabe Lesson 4 (Lernplattform); Common Core 3.NBT.1",
+        "school": "🏫 So zeigt es die SchuleZahlenstrahl mit Nachbar-Hundertern und Mitte: 120 zwischen 100, 150 und 200 eintragen, Abstände vergleichen.Unterrichtsaufgabe Lesson 4 (Lernplattform): Zahlenstrahl, Nachbar-Hunderter, Mitte und Abstände."
+      },
+      "helpfulExact": true,
+      "homeExact": true,
+      "sourceExact": true,
+      "goalExact": false,
+      "retainedExtra": "existing thousands goal scope"
+    },
+    {
+      "quest": "combos",
+      "app": {
+        "goal": "Eine Zahl auf mehreren Wegen zerlegen, mit Gleichung; ein zweiter Weg ist „Extending (E)“.",
+        "helpful": [
+          "verschiedene Zerlegungen finden, auch weniger naheliegende (503 = 250 + 253)",
+          "Synthetic Child eigene Wege finden lassen – jeder richtige Weg zählt.",
+          "Besser nicht: einen „richtigen“ Weg vorgeben."
+        ],
+        "home": [
+          "„Wie viele Wege findest du für 500?“ – jeden als Gleichung.",
+          "Mit Münzen oder Spielgeld legen."
+        ],
+        "source": "Quelle: Bewertungsraster der Schule zur Zahlenzerlegung; Common Core 3.NBT.2",
+        "school": "🏫 So zeigt es die SchuleErst Ganzes und Teil klären, dann springen: 278 → 300 → 500 → 503. Bleiben Sie beim Weg der Klasse; die Spaltenrechnung kommt später dazu.Unterrichtsaufgabe zur Zahlenzerlegung (Lernplattform): Zerlegungen, Zahlenstrahl, Gleichungen. Die Sprunggrößen sind eine passende Übungsdarstellung, keine bestätigte schulweite Methode."
+      },
+      "guide": {
+        "goal": "Eine Zahl auf mehreren Wegen zerlegen, mit Gleichung; ein zweiter Weg ist „Extending (E)“.",
+        "helpful": [
+          "verschiedene Zerlegungen finden, auch weniger naheliegende (503 = 250 + 253)",
+          "[Name] eigene Wege finden lassen – jeder richtige Weg zählt."
+        ],
+        "home": [
+          "„Wie viele Wege findest du für 500?“ – jeden als Gleichung.",
+          "Mit Münzen oder Spielgeld legen."
+        ],
+        "source": "Quelle: Bewertungsraster der Schule zur Zahlenzerlegung; Common Core 3.NBT.2",
+        "school": null
+      },
+      "helpfulExact": true,
+      "homeExact": true,
+      "sourceExact": true,
+      "goalExact": true,
+      "retainedExtra": "existing school-method/question cards"
+    },
+    {
+      "quest": "wordprob",
+      "app": {
+        "goal": "Sachaufgaben bis 9.999, auch in zwei Schritten, lösen und mit Überschlag prüfen.",
+        "helpful": [
+          "gemeinsam prüfen, ob beide Schritte gerechnet sind",
+          "Minus auch als „Was fehlt?“ zu lesen",
+          "Sie können zuerst klären, was das Ganze und was die Teile sind, und dann am Zahlenstrahl springen; schriftlich in Spalten rechnen, wenn der Weg klar ist.",
+          "Besser nicht: Schlüsselwort-Tricks („mehr heißt plus“) und Spaltenrechnung als ersten Weg."
+        ],
+        "home": [
+          "Eine eigene Zwei-Schritt-Geschichte erfinden, aufmalen, rechnen: „Passt das ungefähr?“"
+        ],
+        "source": "Quelle: Standards der Schule; Common Core 3.OA.8; IES-Leitfaden Mathematik 2021",
+        "school": "🏫 So zeigt es die SchuleErst Ganzes und Teil klären, dann springen: 278 → 300 → 500 → 503. Bleiben Sie beim Weg der Klasse; die Spaltenrechnung kommt später dazu.Unterrichtsaufgabe zur Zahlenzerlegung (Lernplattform): Zerlegungen, Zahlenstrahl, Gleichungen. Die Sprunggrößen sind eine passende Übungsdarstellung, keine bestätigte schulweite Methode."
+      },
+      "guide": {
+        "goal": "Sachaufgaben bis 9.999, auch in zwei Schritten, lösen und mit Überschlag prüfen.",
+        "helpful": [
+          "gemeinsam prüfen, ob beide Schritte gerechnet sind",
+          "Minus auch als „Was fehlt?“ zu lesen",
+          "Sie können zuerst klären, was das Ganze und was die Teile sind, und dann am Zahlenstrahl springen; schriftlich in Spalten rechnen, wenn der Weg klar ist."
+        ],
+        "home": [
+          "Eine eigene Zwei-Schritt-Geschichte erfinden, aufmalen, rechnen: „Passt das ungefähr?“"
+        ],
+        "source": "Quelle: Standards der Schule; Common Core 3.OA.8; IES-Leitfaden Mathematik 2021",
+        "school": "🏫 So zeigt es die SchuleErst Ganzes und Teil klären, dann springen: 278 → 300 → 500 → 503. Bleiben Sie beim Weg der Klasse; die Spaltenrechnung kommt später dazu.Unterrichtsaufgabe zur Zahlenzerlegung (Lernplattform): Zerlegungen, Zahlenstrahl, Gleichungen. Die Sprunggrößen sind eine passende Übungsdarstellung, keine bestätigte schulweite Methode."
+      },
+      "helpfulExact": true,
+      "homeExact": true,
+      "sourceExact": true,
+      "goalExact": true,
+      "retainedExtra": null
+    },
+    {
+      "quest": "detective",
+      "app": {
+        "goal": "Tabellen lesen, mit < und > vergleichen, „wie viel mehr?“ beantworten.",
+        "helpful": [
+          "bei „Wie viel mehr?“ den Unterschied ausrechnen",
+          "< und > richtig setzen: die Spitze zeigt zur kleineren Zahl",
+          "auch nach dem Unterschied fragen: „Um wie viel mehr?“",
+          "Besser nicht: immer nur „Was ist am meisten?“ fragen."
+        ],
+        "home": [
+          "Zwei Preise vergleichen: „Was ist teurer – um wie viel?“",
+          "Abwechselnd nach Wert, Summe und Unterschied fragen."
+        ],
+        "source": "Quelle: Standards der Schule; Common Core 3.MD.3",
+        "school": null
+      },
+      "guide": {
+        "goal": "Tabellen lesen, mit < und > vergleichen, „wie viel mehr?“ beantworten.",
+        "helpful": [
+          "bei „Wie viel mehr?“ den Unterschied ausrechnen",
+          "< und > richtig setzen: die Spitze zeigt zur kleineren Zahl",
+          "auch nach dem Unterschied fragen: „Um wie viel mehr?“"
+        ],
+        "home": [
+          "Zwei Preise vergleichen: „Was ist teurer – um wie viel?“",
+          "Abwechselnd nach Wert, Summe und Unterschied fragen."
+        ],
+        "source": "Quelle: Standards der Schule; Common Core 3.MD.3",
+        "school": null
+      },
+      "helpfulExact": true,
+      "homeExact": true,
+      "sourceExact": true,
+      "goalExact": true,
+      "retainedExtra": null
+    }
+  ],
+  "firstSteps": [
+    {
+      "title": "Kind anlegen",
+      "guide": "Legen Sie Ihr Kind an. Übt es auf einem eigenen Gerät, öffnen Sie dort den Start-QR-Code; übt es auf diesem Gerät, tippen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.",
+      "app": "Legen Sie Ihr Kind an. Übt es auf einem eigenen Gerät, öffnen Sie dort den Start-QR-Code – oder geben Sie Benutzername und Startcode ein; übt es auf diesem Gerät, tippen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.",
+      "equal": false
+    },
+    {
+      "title": "Profil und Schule",
+      "guide": "Das trägt Ihr Kind meist selbst ein (My profile, My school). Der Name erscheint in der Begrüßung, zum Geburtstag gibt es einen Gruß, und nach der Jahrgangsstufe richten sich die Aufgaben. Klasse und Schule sind freiwillig; eine Lehrkraft sieht diese Angaben nur mit Ihrer Freigabe.",
+      "app": "Das trägt Ihr Kind meist selbst ein (My profile, My school). Der Name erscheint in der Begrüßung, zum Geburtstag gibt es einen Gruß, und nach der Jahrgangsstufe richten sich die Aufgaben. Klasse und Schule sind freiwillig; eine Lehrkraft sieht diese Angaben nur mit Ihrer Freigabe.",
+      "equal": true
+    },
+    {
+      "title": "Evaluation übernehmen",
+      "guide": "Ihr Kind kann sofort loslegen. Wenn Sie eine Evaluation aus Toddle übernehmen, richtet Big Quest Schwierigkeit und Fokus nach der Bewertung der Lehrkraft aus.",
+      "app": "Ihr Kind kann sofort loslegen. Wenn Sie eine Evaluation aus Toddle übernehmen, richtet Big Quest Schwierigkeit und Fokus nach der Bewertung der Lehrkraft aus.",
+      "equal": true
+    },
+    {
+      "title": "Fokus ansehen",
+      "guide": "Hier sehen Sie, woraus „Practice your skills“ die meisten Aufgaben nimmt. Sie können weitere Quests freigeben und den Fokus auch selbst wählen.",
+      "app": "Hier sehen Sie, woraus „Practise Today“ die meisten Aufgaben nimmt. Sie können weitere Quests freigeben und den Fokus auch selbst wählen.",
+      "equal": false
+    },
+    {
+      "title": "Kalender-Erinnerung",
+      "guide": "Sie wählen Wochentage und Uhrzeit, Big Quest erstellt daraus eine Kalenderdatei. Die Erinnerung kommt dann aus Ihrem eigenen Kalender.",
+      "app": "Sie wählen Wochentage und Uhrzeit, Big Quest erstellt daraus eine Kalenderdatei. Die Erinnerung kommt dann aus Ihrem eigenen Kalender.",
+      "equal": true
+    },
+    {
+      "title": "Lehrkraft freigeben",
+      "guide": "Wenn eine Lehrkraft mitschauen soll, geben Sie der Lehrkraft Einblick: befristet, nur lesend und jederzeit beendbar. Das geht mit einem Konto.",
+      "app": "Wenn eine Lehrkraft mitschauen soll, geben Sie der Lehrkraft Einblick: befristet, nur lesend und jederzeit beendbar. Das geht mit einem Konto.",
+      "equal": true
+    },
+    {
+      "title": "Regelmäßig sichern",
+      "guide": "Eine Sicherung als Datei schützt den Lernstand, zum Beispiel bei einem Gerätewechsel. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt.",
+      "app": "Eine Sicherung als Datei schützt den Lernstand, zum Beispiel bei einem Gerätewechsel. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt.",
+      "equal": true
+    }
+  ],
+  "concept": [
+    {
+      "title": "Grundidee",
+      "guide": "Üben soll Freude machen, Neugier wecken und Selbstvertrauen stärken. Deshalb gibt es keine Zeitvorgaben, keine Ranglisten, keine Punktabzüge und keine verfallenden Belohnungen. Gewürdigt werden Ausdauer, Mut und Wachstum. Die Aufgaben folgen dem, was die Lehrkraft bewertet hat: Ihre Einstufungen bestimmen, wie schwer die Aufgaben am Anfang sind. Mit der Zeit übernimmt die eigene Übung. Ihre Areas of Development und die Learning goals mit Consolidating (C) oder Requires support (RS) bestimmen den Fokus. Das Kind sieht davon nichts – nur passende Aufgaben. Leitgedanken von Big Quest Fortschritt wird gefeiert, ohne zu vergleichen. Ihr Kind wählt Fach, Thema und Herausforderung selbst. Fehler gehören zum Lernen; eine angenommene Herausforderung zählt, gleich wie sie ausgeht. Denken, begründen, zurückschauen: Was ist gut gelungen (Glow), was will ich üben (Grow)?",
+      "app": "Üben soll Freude machen, Neugier wecken und Selbstvertrauen stärken. Deshalb gibt es keine Zeitvorgaben, keine Ranglisten, keine Punktabzüge und keine verfallenden Belohnungen. Gewürdigt werden Ausdauer, Mut und Wachstum. Die Aufgaben folgen dem, was die Lehrkraft bewertet hat: Ihre Einstufungen bestimmen, wie schwer die Aufgaben am Anfang sind. Mit der Zeit übernimmt die eigene Übung. Ihre Areas of Development und die Learning goals mit Consolidating (C) oder Requires support (RS) bestimmen den Fokus. Das Kind sieht davon nichts – nur passende Aufgaben. Leitgedanken von Big Quest Fortschritt wird gefeiert, ohne zu vergleichen. Ihr Kind wählt Fach, Thema und Herausforderung selbst. Fehler gehören zum Lernen; eine angenommene Herausforderung zählt, gleich wie sie ausgeht. Denken, begründen, zurückschauen: Was ist gut gelungen (Glow), was will ich üben (Grow)?",
+      "equal": true
+    },
+    {
+      "title": "Aufbau",
+      "guide": "Fächer wie in der Schule: Maths, Science, English, Deutsch, Library & Reading, Me as a Learner, Events. „Practice your skills“: eine kurze, gemischte Runde aus 8 Aufgaben, vor allem aus dem Fokus. Höchstens 2 davon stammen aus dem Learning goal, an dem das Kind gerade arbeitet. Fokus: Big Quest wählt ihn selbst – aus den Areas of Development der Lehrkraft, den Learning goals und den Quests, bei denen Übung hilft. In der Fachansicht können Eltern auf „Manuell“ umstellen und selbst wählen. Übungsblätter zum Ausdrucken für das, was nur auf Papier geht: beschriftete Rechenwege, Einheiten, ein zweiter Lösungsweg, eigene Texte. Die Antworten trägt das Kind danach selbst in Big Quest ein.",
+      "app": "Fächer wie in der Schule: Maths, Science, English, Deutsch, Library & Reading, Me as a Learner, Events. „Practise Today“: eine kurze, gemischte Runde aus 8 Aufgaben, vor allem aus dem Fokus. Höchstens 2 davon stammen aus dem Learning goal, an dem das Kind gerade arbeitet. Fokus: Big Quest wählt ihn selbst – aus den Areas of Development der Lehrkraft, den Learning goals und den Quests, bei denen Übung hilft. In der Fachansicht können Eltern auf „Manuell“ umstellen und selbst wählen. Übungsblätter zum Ausdrucken für das, was nur auf Papier geht: beschriftete Rechenwege, Einheiten, ein zweiter Lösungsweg, eigene Texte. Die Antworten trägt das Kind danach selbst in Big Quest ein.",
+      "equal": false
+    },
+    {
+      "title": "So lernt das Kind",
+      "guide": "Drei Stufen je Quest: StufeWas das Kind tut Grundlageein Schritt, oft mit Hilfe Klassenniveauwas die Klasse gerade lernt Herausforderungerklären, prüfen, einen zweiten Weg finden Big Quest übt Unsicheres schrittweise, Sicheres mit Herausforderungen. Bei einer falschen Antwort: Hinweis: eine Frage im Modell der Schule, etwa „Liegt 470 vor oder nach der Mitte 450?“, dann ein zweiter Versuch. Die Lösung bleibt offen. Zweiter Versuch richtig: Die vor der Aufgabe angezeigte Sternbelohnung gilt auch mit Hilfe. Dazu gibt es eine kurze Erklärung. Zweiter Versuch falsch: der Lösungsweg, Schritt für Schritt. Brücke beim Runden, beim Stellenwert und bei fehlenden Teilen: zwei leichtere Aufgaben, dann eine ähnliche mit neuen Zahlen. Passt sie nicht mehr in die Runde, geht sie beim nächsten Start weiter. Ausnahmen: Nur zwei Antwortmöglichkeiten (etwa AM/PM): Big Quest erklärt sofort. Eintipp-Aufgaben: Die Eingabe bleibt stehen, dazu kommt ein Hinweis. Ordnen: Die richtigen Plätze werden markiert. Hilfe: „Zeig mir, wie“ gibt einen Tipp, „Zeig mir die Lösung“ zeigt die Lösung. Meist gibt es „Zeig mir ein Beispiel“: eine leichtere, vorgerechnete Aufgabe derselben Art. Hilfe ist willkommen. Wiederholung: Eine falsch gelöste Aufgabe und eine Aufgabe mit gezeigter Lösung kommen nach 1, 3 und 7 Tagen wieder, wo möglich mit neuen Zahlen. Sie rücken erst weiter, wenn das Kind sie selbst richtig löst. Was zählt: Mit Tipp, Beispiel, zweitem Versuch oder Brücke gelöst heißt „mit Hilfe“. Nach „Zeig mir die Lösung“ gilt die Aufgabe als noch nicht geschafft. Eine Note oder Stufe sieht das Kind nie. Diese Hilfe-Leiter ist ein begründeter Entwurf, kein nachgewiesenes Optimum für Ihr Kind.",
+      "app": "Drei Stufen je Quest: StufeWas das Kind tut Grundlageein Schritt, oft mit Hilfe Klassenniveauwas die Klasse gerade lernt Herausforderungerklären, prüfen, einen zweiten Weg finden Big Quest übt Unsicheres schrittweise, Sicheres mit Herausforderungen. Bei einer falschen Antwort: Hinweis: eine Frage im Modell der Schule, etwa „Liegt 470 vor oder nach der Mitte 450?“, dann ein zweiter Versuch. Die Lösung bleibt offen. Zweiter Versuch richtig: Die vor der Aufgabe angezeigte Sternbelohnung gilt auch mit Hilfe. Dazu gibt es eine kurze Erklärung. Zweiter Versuch falsch: der Lösungsweg, Schritt für Schritt. Brücke beim Runden, beim Stellenwert und bei fehlenden Teilen: zwei leichtere Aufgaben, dann eine ähnliche mit neuen Zahlen. Passt sie nicht mehr in die Runde, geht sie beim nächsten Start weiter. Ausnahmen: Nur zwei Antwortmöglichkeiten (etwa AM/PM): Big Quest erklärt sofort. Eintipp-Aufgaben: Die Eingabe bleibt stehen, dazu kommt ein Hinweis. Ordnen: Die richtigen Plätze werden markiert. Hilfe: „Zeig mir, wie“ gibt einen Tipp, „Zeig mir die Lösung“ zeigt die Lösung. Meist gibt es „Zeig mir ein Beispiel“: eine leichtere, vorgerechnete Aufgabe derselben Art. Hilfe ist willkommen. Wiederholung: Eine falsch gelöste Aufgabe und eine Aufgabe mit gezeigter Lösung kommen nach 1, 3 und 7 Tagen wieder, wo möglich mit neuen Zahlen. Sie rücken erst weiter, wenn das Kind sie selbst richtig löst. Was zählt: Mit Tipp, Beispiel, zweitem Versuch oder Brücke gelöst heißt „mit Hilfe“. Nach „Zeig mir die Lösung“ gilt die Aufgabe als noch nicht geschafft. Eine Note oder Stufe sieht das Kind nie. Diese Hilfe-Leiter ist ein begründeter Entwurf, kein nachgewiesenes Optimum für Ihr Kind.",
+      "equal": true
+    },
+    {
+      "title": "Helfen wie die Schule",
+      "guide": "Eltern haben Rechnen, Lesen und Schreiben oft anders gelernt; ein zweiter Weg verwirrt das Kind eher, als dass er hilft. Deshalb: erst fragen, wie es in der Klasse gemacht wird, dann genau dort helfen, wo der Weg des Kindes stockt – keinen zweiten Weg danebenstellen. Hilfe der Eltern wirkt vor allem, wenn sie gezielt und gelassen ist (Patall et al. 2008); eigene Mathe-Angst überträgt sich leicht (Maloney et al. 2015).",
+      "app": "Eltern haben Rechnen, Lesen und Schreiben oft anders gelernt; ein zweiter Weg verwirrt das Kind eher, als dass er hilft. Deshalb: erst fragen, wie es in der Klasse gemacht wird, dann genau dort helfen, wo der Weg des Kindes stockt – keinen zweiten Weg danebenstellen. Hilfe der Eltern wirkt vor allem, wenn sie gezielt und gelassen ist (Patall et al. 2008); eigene Mathe-Angst überträgt sich leicht (Maloney et al. 2015).",
+      "equal": true
+    },
+    {
+      "title": "Wie Big Quest einstuft",
+      "guide": "Beförderungen zu neuen Titeln richten sich nach sicheren Quests, nicht nach Sternen. Bereits erreichte Titel bleiben erhalten, auch wenn die neuen Anforderungen noch nicht erfüllt sind. Der Wissensbaum zeigt sichere Quests und gelöstes Neuland; Abzeichen würdigen Verhalten. Interner Stand: Big Quest führt je Quest einen Stand nach dem Bewertungsschlüssel der Schule. Das Kind sieht ihn nie. Startwert: Am Anfang zählt die letzte Einstufung der Schule, ab 6 eigenen Antworten die eigene Übung. Einschätzung im Elternbereich: derselbe Quest-Stand wie bei der Aufgabenwahl, ohne Tageshürde. Der Belegumfang beschreibt nur die Menge bisheriger Erstversuche. Fokus: die Areas of Development der Lehrkraft, die Quests, bei denen Übung hilft, und das aktive Learning goal. Die Schwellen sind Annahmen der Eltern, keine Schulvorgaben.",
+      "app": "Beförderungen zu neuen Titeln richten sich nach sicheren Quests, nicht nach Sternen. Bereits erreichte Titel bleiben erhalten, auch wenn die neuen Anforderungen noch nicht erfüllt sind. Der Wissensbaum zeigt sichere Quests und gelöstes Neuland; Abzeichen würdigen Verhalten. Interner Stand: Big Quest führt je Quest einen Stand nach dem Bewertungsschlüssel der Schule. Das Kind sieht ihn nie. Startwert: Am Anfang zählt die letzte Einstufung der Schule, ab 6 eigenen Antworten die eigene Übung. Einschätzung im Elternbereich: derselbe Quest-Stand wie bei der Aufgabenwahl, ohne Tageshürde. Der Belegumfang beschreibt nur die Menge bisheriger Erstversuche. Fokus: die Areas of Development der Lehrkraft, die Quests, bei denen Übung hilft, und das aktive Learning goal. Die Schwellen sind Annahmen der Eltern, keine Schulvorgaben.",
+      "equal": true
+    },
+    {
+      "title": "Learning goals erreichen",
+      "guide": "Learning goals zeigen, welches Thema das Kind weiterübt. Was ein Learning goal ist: ein Standard, den die Schule zuletzt mit „Requires support (RS)“ oder „Consolidating (C)“ eingestuft hat. Dazu gehören alle Quests zu diesem Standard. Eines zur Zeit: Big Quest übt immer nur ein Learning goal – höchstens 2 von 8 Aufgaben pro Runde, wo es sie gibt, zuerst eine Grundlage-Aufgabe. Zuerst kommt „Requires support (RS)“, dann die älteste Einstufung. Ein Learning goal, das ohnehin aktuelles Thema ist, wird übersprungen. Geschlossen ist ein Learning goal nach dem Übungsstand in Big Quest „Meeting expectations (M)“ oder höher und mindestens 5 selbstständigen richtigen Erstlösungen in den nächsten 6 Aufgaben zum Thema. Die auslösende Antwort zählt noch nicht dazu; Hilfe bleibt erlaubt. Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen. Geschlossen bleibt geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen. Ein Learning goal endet nie durch Zeit. Sie entscheiden unter „Evaluations & Aufgabensteuerung“: „Dieses zuerst üben“, „Nicht mehr extra üben“ oder „Wieder extra üben“. Meeting expectations (M) beschreibt die Antworten in Big Quest. Wer geantwortet hat und mit welchen Hilfsmitteln, weiß Big Quest nicht; ob die Aufgaben den Standard so abdecken, wie die Schule ihn prüft, ist je Thema verschieden.",
+      "app": "Learning goals zeigen, welches Thema das Kind weiterübt. Was ein Learning goal ist: ein Standard, den die Schule zuletzt mit „Requires support (RS)“ oder „Consolidating (C)“ eingestuft hat. Dazu gehören alle Quests zu diesem Standard. Eines zur Zeit: Big Quest übt immer nur ein Learning goal – höchstens 2 von 8 Aufgaben pro Runde, wo es sie gibt, zuerst eine Grundlage-Aufgabe. Zuerst kommt „Requires support (RS)“, dann die älteste Einstufung. Ein Learning goal, das ohnehin aktuelles Thema ist, wird übersprungen. Geschlossen ist ein Learning goal nach dem Übungsstand in Big Quest „Meeting expectations (M)“ oder höher und mindestens 5 selbstständigen richtigen Erstlösungen in den nächsten 6 Aufgaben zum Thema. Die auslösende Antwort zählt noch nicht dazu; Hilfe bleibt erlaubt. Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen. Geschlossen bleibt geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen. Ein Learning goal endet nie durch Zeit. Sie entscheiden unter „Evaluations & Aufgabensteuerung“: „Dieses zuerst üben“, „Nicht mehr extra üben“ oder „Wieder extra üben“. Meeting expectations (M) beschreibt die Antworten in Big Quest. Wer geantwortet hat und mit welchen Hilfsmitteln, weiß Big Quest nicht; ob die Aufgaben den Standard so abdecken, wie die Schule ihn prüft, ist je Thema verschieden.",
+      "equal": true
+    },
+    {
+      "title": "Genaue Schwellen",
+      "guide": "Titel des Kindes (Explorer …): Explorer ist der Start. Investigator: 3 sichere Quests; Scientist: 6 aus mindestens 2 Fächern; Professor: 12 aus 4 Fächern, davon 2 auf E; Legend: 18 aus 5 Fächern, davon 5 auf E. Sicher heißt M oder E nach dem gemeinsamen Quest-Stand, einschließlich des schulischen Startwerts. Quests aus Me as a Learner und Events zählen mit, beide Bereiche jedoch nicht als Fächer. Erreichte Titel bleiben, auch bei der Umstellung. Sterne entscheiden keinen Titel mehr. Beim Antippen sieht das Kind, was zum nächsten Titel noch fehlt. Wissensbaum: Ein Ast je Fach entsteht durch die erste sichere Quest, jede weitere gibt ein Blatt. E gibt eine Frucht; gelöstes Neuland eine Blüte (kein Könnensnachweis). Gewachsenes bleibt, auch nach Rückfall oder Pause. Der frühere Tagesbaum bleibt als historischer Bestand erhalten, bis der Wissensbaum größer ist. Jedes neue Blatt, jede Blüte und Frucht bringt die nächste Wachstumsüberraschung. Abzeichen: zählen Verhalten, nicht Ergebnisse – Brave Spark (eine Challenge angenommen), Problem Solver (eine Herausforderungsaufgabe gelöst), Creative Cookie (eine Kombinationsaufgabe auf Herausforderungsniveau gelöst), Amazing Attitude (ein „Glow“ gewählt), Unplugged Hero (eine Idee ohne Bildschirm umgesetzt), Curiosity Champion (ein Thema zum ersten Mal ausprobiert), Mission Finisher (ein Übungsblatt bis zum Ende bearbeitet), Practice Pro (eins für je 10 Übungstage). Silber ab 5-mal, Gold ab 15-mal. Interner Stand je Quest (nur zur Aufgabenwahl, das Kind sieht ihn nie): Grundlage sind die letzten 60 ersten Versuche dieser Quest, je mit Tag, Stufe (1 Grundlage, 2 Klassenniveau, 3 Herausforderung) und richtig/falsch. Mit Tipp, Beispiel oder Brücke gelöste Aufgaben zählen auf Stufe 1. Noch nicht einschätzbar: weniger als 6 eigene Antworten (dann gilt eine vorhandene Schulbeurteilung). Meeting expectations (M): unter den letzten 20 Antworten auf Klassenniveau mindestens 6, davon mindestens 80 % richtig. Extending (E): zusätzlich unter den letzten 12 Herausforderungs-Antworten mindestens 4, davon mindestens 70 % richtig. Consolidating (C): Klassenniveau mindestens 50 % richtig (ohne Klassenniveau: Grundlage mindestens 80 %). Sonst: Requires support (RS). Danach richtet sich die nächste Runde: bei „Requires support (RS)“ keine Herausforderungen und mindestens zwei Grundlage-Aufgaben, bei „Consolidating (C)“ höchstens eine Herausforderung, bei „Meeting expectations (M)“ zwei bis drei, bei „Extending (E)“ drei bis vier. Startwert aus der Schule: Bei weniger als 6 eigenen Antworten für eine Quest nutzt der gemeinsame Quest-Stand die letzte vorhandene Schuleinstufung zum Hauptstandard. Das gilt auch im Elternbereich. Einschätzung im Elternbereich: derselbe Quest-Stand, ohne zusätzliche Mengen- oder Tageshürde. Unter 8 protokollierten Erstversuchen stehen „wenig Belege“, ab 8 „erste Belege“, ab 20 „breitere Belege“; diese Beschreibung ändert den Wissensstand nicht. Eine Tendenz steht erst ab 16 ersten Versuchen, wenn beide Hälften an mindestens 3 Tagen geübt wurden: steigend oder fallend, wenn sich der Anteil „selbst gelöst“ um mehr als 15 Prozentpunkte ändert. Liegt die letzte Übung mehr als 21 Tage zurück, steht „ältere Belege“ – Ferien ändern den Wissensstand nicht. Fokus: automatisch die Themen, die die Lehrkraft in den Bewertungen der letzten 8 Wochen als Areas of Development nennt (gibt es keine so neuen, alle bisherigen; ohne Bewertungen die Unterrichtsthemen), plus jede Quest mit „Requires support (RS)“ oder „Consolidating (C)“ und die Quests des aktiven Learning goals; Erwachsene können unter „🎯 Fokus“ auf „Manuell“ umstellen und selbst wählen.",
+      "app": "Titel des Kindes (Explorer …): Explorer ist der Start. Investigator: 3 sichere Quests; Scientist: 6 aus mindestens 2 Fächern; Professor: 12 aus 4 Fächern, davon 2 auf E; Legend: 18 aus 5 Fächern, davon 5 auf E. Sicher heißt M oder E nach dem gemeinsamen Quest-Stand, einschließlich des schulischen Startwerts. Quests aus Me as a Learner und Events zählen mit, beide Bereiche jedoch nicht als Fächer. Erreichte Titel bleiben, auch bei der Umstellung. Sterne entscheiden keinen Titel mehr. Beim Antippen sieht das Kind, was zum nächsten Titel noch fehlt. Wissensbaum: Ein Ast je Fach entsteht durch die erste sichere Quest, jede weitere gibt ein Blatt. E gibt eine Frucht; gelöstes Neuland eine Blüte (kein Könnensnachweis). Gewachsenes bleibt, auch nach Rückfall oder Pause. Der frühere Tagesbaum bleibt als historischer Bestand erhalten, bis der Wissensbaum größer ist. Jedes neue Blatt, jede Blüte und Frucht bringt die nächste Wachstumsüberraschung. Abzeichen: zählen Verhalten, nicht Ergebnisse – Brave Spark (eine Challenge angenommen), Problem Solver (eine Herausforderungsaufgabe gelöst), Creative Cookie (eine Kombinationsaufgabe auf Herausforderungsniveau gelöst), Amazing Attitude (ein „Glow“ gewählt), Unplugged Hero (eine Idee ohne Bildschirm umgesetzt), Curiosity Champion (ein Thema zum ersten Mal ausprobiert), Mission Finisher (ein Übungsblatt bis zum Ende bearbeitet), Practice Pro (eins für je 10 Übungstage). Silber ab 5-mal, Gold ab 15-mal. Interner Stand je Quest (nur zur Aufgabenwahl, das Kind sieht ihn nie): Grundlage sind die letzten 60 ersten Versuche dieser Quest, je mit Tag, Stufe (1 Grundlage, 2 Klassenniveau, 3 Herausforderung) und richtig/falsch. Mit Tipp, Beispiel oder Brücke gelöste Aufgaben zählen auf Stufe 1. Noch nicht einschätzbar: weniger als 6 eigene Antworten (dann gilt eine vorhandene Schulbeurteilung). Meeting expectations (M): unter den letzten 20 Antworten auf Klassenniveau mindestens 6, davon mindestens 80 % richtig. Extending (E): zusätzlich unter den letzten 12 Herausforderungs-Antworten mindestens 4, davon mindestens 70 % richtig. Consolidating (C): Klassenniveau mindestens 50 % richtig (ohne Klassenniveau: Grundlage mindestens 80 %). Sonst: Requires support (RS). Danach richtet sich die nächste Runde: bei „Requires support (RS)“ keine Herausforderungen und mindestens zwei Grundlage-Aufgaben, bei „Consolidating (C)“ höchstens eine Herausforderung, bei „Meeting expectations (M)“ zwei bis drei, bei „Extending (E)“ drei bis vier. Startwert aus der Schule: Bei weniger als 6 eigenen Antworten für eine Quest nutzt der gemeinsame Quest-Stand die letzte vorhandene Schuleinstufung zum Hauptstandard. Das gilt auch im Elternbereich. Einschätzung im Elternbereich: derselbe Quest-Stand, ohne zusätzliche Mengen- oder Tageshürde. Unter 8 protokollierten Erstversuchen stehen „wenig Belege“, ab 8 „erste Belege“, ab 20 „breitere Belege“; diese Beschreibung ändert den Wissensstand nicht. Eine Tendenz steht erst ab 16 ersten Versuchen, wenn beide Hälften an mindestens 3 Tagen geübt wurden: steigend oder fallend, wenn sich der Anteil „selbst gelöst“ um mehr als 15 Prozentpunkte ändert. Liegt die letzte Übung mehr als 21 Tage zurück, steht „ältere Belege“ – Ferien ändern den Wissensstand nicht. Fokus: automatisch die Themen, die die Lehrkraft in den Bewertungen der letzten 8 Wochen als Areas of Development nennt (gibt es keine so neuen, alle bisherigen; ohne Bewertungen die Unterrichtsthemen), plus jede Quest mit „Requires support (RS)“ oder „Consolidating (C)“ und die Quests des aktiven Learning goals; Erwachsene können unter „🎯 Fokus“ auf „Manuell“ umstellen und selbst wählen.",
+      "equal": true
+    },
+    {
+      "title": "Herkunft der Aufgaben",
+      "guide": "Themen und Erfolgskriterien folgen den Lerneinheiten der 3. Klasse im Schuljahr 2026/27 auf der Lernplattform der Schule: Reibung (How the World Works), eine Meinung begründen (Who We Are), Mastering Basic Numbers mit Zahlenzerlegung und dem Sticker Milestone, Runden auf Zehner und Hunderter, die Anleitung zur Traummaschine, Leseaufnahmen, Bibliotheksstunden und eine Theateraufführung. Die Aufgaben sind neu formuliert oder werden mit wechselnden Zahlen erzeugt; Arbeitsblätter der Schule werden nicht wiedergegeben. Die Geschichten um Pisolala sind eine Erfindung der Familie.",
+      "app": "Themen und Erfolgskriterien folgen den Lerneinheiten der 3. Klasse im Schuljahr 2026/27 auf der Lernplattform der Schule: Reibung (How the World Works), eine Meinung begründen (Who We Are), Mastering Basic Numbers mit Zahlenzerlegung und dem Sticker Milestone, Runden auf Zehner und Hunderter, die Anleitung zur Traummaschine, Leseaufnahmen, Bibliotheksstunden und eine Theateraufführung. Die Aufgaben sind neu formuliert oder werden mit wechselnden Zahlen erzeugt; Arbeitsblätter der Schule werden nicht wiedergegeben. Die Geschichten um Pisolala sind eine Erfindung der Familie.",
+      "equal": true
+    },
+    {
+      "title": "Datenschutz",
+      "guide": "Vorläufige Fassung, noch nicht DSGVO-konform. Evaluation mit Claude (freiwillig): In der aktuellen iPad-Hülle können Eltern Evaluationstext an Claude (Anthropic, USA) schicken, um ihn Quests zuzuordnen. Big Quest ersetzt bekannte Vor- und Nachnamen aller Familienkinder und typische Lehrkraft-Namenmuster auf diesem Gerät durch [Name]. Erst nach Prüfung des bearbeitbaren Textes und einer ausdrücklichen Erlaubnis für genau diese Evaluation sendet die Hülle diesen Text an Anthropic. Fehlen Kinderprofile, bleibt der Versand gesperrt. Manuelle Eingabe bleibt lokal und benötigt keine Claude-Erlaubnis. Die Vorschau wird erst nach Bestätigung im Schulbereich gespeichert. Konten und Rechte: Jede Person hat ein eigenes Konto mit einer festen, zufälligen Kennung; Passwörter und Startcodes speichert Big Quest nur als Prüfwert, nie im Klartext. Eltern sehen nur ihre eigenen Kinder, eine Lehrkraft oder der Admin ein Kind nur mit Freigabe der Eltern (Einzelheiten im Elternbereich unter ⚙ → „🔐 Zugriff & Freigaben“). Die Anwendung läuft vollständig im Browser und ist nur verschlüsselt veröffentlicht. Name, Sterne und Übungsstand werden ausschließlich auf dem jeweiligen Gerät gespeichert, für jedes Kind getrennt, und nicht weitergegeben; es gibt keinen Server, keine Werbung und keine Auswertungsdienste. Eine Sicherungsdatei erzeugen nur die Eltern; sie bleibt bei der Familie. Eine optionale Kalenderdatei wird lokal erzeugt; erst der von den Eltern gewählte Kalender bestimmt Speicherung und Benachrichtigungen. Leseaufnahmen: Das Mikrofon wird nur nach einem Tipp auf „Aufnahme starten“ geöffnet und nach „Stopp“ wieder freigegeben. Die letzten drei Aufnahmen bleiben ausschließlich im Speicher dieses Geräts; Big Quest verschickt sie nicht. Weitergegeben werden sie nur, wenn jemand sie selbst über „Teilen / Sichern“ hochlädt oder speichert. Jede Aufnahme lässt sich löschen.",
+      "app": "Vorläufige Fassung, noch nicht DSGVO-konform. Evaluation mit Claude (freiwillig): In der aktuellen iPad-Hülle können Eltern Evaluationstext an Claude (Anthropic, USA) schicken, um ihn Quests zuzuordnen. Big Quest ersetzt bekannte Vor- und Nachnamen aller Familienkinder und typische Lehrkraft-Namenmuster auf diesem Gerät durch [Name]. Erst nach Prüfung des bearbeitbaren Textes und einer ausdrücklichen Erlaubnis für genau diese Evaluation sendet die Hülle diesen Text an Anthropic. Fehlen Kinderprofile, bleibt der Versand gesperrt. Manuelle Eingabe bleibt lokal und benötigt keine Claude-Erlaubnis. Die Vorschau wird erst nach Bestätigung im Schulbereich gespeichert. Konten und Rechte: Jede Person hat ein eigenes Konto mit einer festen, zufälligen Kennung; Passwörter und Startcodes speichert Big Quest nur als Prüfwert, nie im Klartext. Eltern sehen nur ihre eigenen Kinder, eine Lehrkraft oder der Admin ein Kind nur mit Freigabe der Eltern (Einzelheiten im Elternbereich unter ⚙ → „🔐 Zugriff & Freigaben“). Die Anwendung läuft vollständig im Browser und ist nur verschlüsselt veröffentlicht. Name, Sterne und Übungsstand werden ausschließlich auf dem jeweiligen Gerät gespeichert, für jedes Kind getrennt, und nicht weitergegeben; es gibt keinen Server, keine Werbung und keine Auswertungsdienste. Eine Sicherungsdatei erzeugen nur die Eltern; sie bleibt bei der Familie. Eine optionale Kalenderdatei wird lokal erzeugt; erst der von den Eltern gewählte Kalender bestimmt Speicherung und Benachrichtigungen. Leseaufnahmen: Das Mikrofon wird nur nach einem Tipp auf „Aufnahme starten“ geöffnet und nach „Stopp“ wieder freigegeben. Die letzten drei Aufnahmen bleiben ausschließlich im Speicher dieses Geräts; Big Quest verschickt sie nicht. Weitergegeben werden sie nur, wenn jemand sie selbst über „Teilen / Sichern“ hochlädt oder speichert. Jede Aufnahme lässt sich löschen.",
+      "equal": true
+    },
+    {
+      "title": "Quellen",
+      "guide": "Die Forschung hat die Gestaltung geprägt; sie belegt weder Big Quest noch ihre genauen Schwellenwerte. Rein bibliografisch geprüfte Angaben sind als solche gekennzeichnet. Produktvergleiche sind kein Beleg für Lernwirksamkeit.Forschung zu Lernen, Feedback und HilfeEducation Endowment Foundation – Feedbackhttps://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedbackIES Practice Guide – Organizing Instruction and Study to Improve Student Learning (spacing, retrieval)https://ies.ed.gov/ncee/wwc/PracticeGuide/1The Learning Scientists – Interleavinghttps://www.learningscientists.org/blog/2016/8/11-1Deci, Koestner & Ryan (1999): extrinsic rewards and intrinsic motivationhttps://pubmed.ncbi.nlm.nih.gov/10589297/Shute (2008) – Formative feedbackhttps://doi.org/10.3102/0034654307313795Hattie & Timperley (2007) – The power of feedbackhttps://doi.org/10.3102/003465430298487Van der Kleij et al. (2015) – Feedback meta-analysishttps://doi.org/10.3102/0034654314564881Aleven et al. (2003) – Help seeking and help design in interactive learning environments; bibliografisch geprüfthttps://doi.org/10.3102/00346543073003277Koedinger & Aleven (2007) – The assistance dilemma (when to give hints, when to let pupils try); bibliografisch geprüfthttps://doi.org/10.1007/s10648-007-9049-0Epstein et al. (2002) – Immediate feedbackhttps://doi.org/10.1007/BF03395423Treagust (1988) – Diagnostic questionshttps://doi.org/10.1080/0950069880100204Wood & Middleton (1975) – Assisted problem-solving; bibliografisch geprüfthttps://doi.org/10.1111/j.2044-8295.1975.tb01454.xVan de Pol et al. (2010) – Scaffolding review; bibliografisch geprüfthttps://doi.org/10.1007/s10648-010-9127-6Kulik et al. (1990) – Mastery learning; bibliografisch geprüfthttps://doi.org/10.3102/00346543060002265Renkl & Atkinson (2003) – Worked examples; bibliografisch geprüfthttps://doi.org/10.1207/S15326985EP3801_3Patall et al. (2008) – Parent involvementhttps://doi.org/10.3102/0034654308325185Maloney et al. (2015) – Parents’ maths anxiety (association, not causal proof)https://doi.org/10.1177/0956797615592630Sisk et al. (2018) – Growth mindsethttps://doi.org/10.1177/0956797617739704Metcalfe et al. (2009) – Feedback timing, Grade 6 vocabularyhttps://doi.org/10.3758/MC.37.8.1077Attali (2015) – Multiple-try feedback; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1016/j.compedu.2015.08.011Fyfe et al. (2012) – Prior knowledge and feedback; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1037/a0028389Fyfe & Rittle-Johnson (2016) – Feedback; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1016/j.jecp.2016.03.009Kapur (2012) – Productive failure; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1080/00461520.2012.683559Roediger & Butler (2011) – Retrieval practice; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1016/j.tics.2010.09.003Kluger & DeNisi (1996) – Feedback interventions; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1037/0033-2909.119.2.254Schule und LehrplanInternational Baccalaureate – PYP curriculum frameworkhttps://www.ibo.org/programmes/primary-years-programme/curriculum/International Baccalaureate – PYP learning and teaching (ATL, assessment)https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/IB – Copyright and reusehttps://www.ibo.org/terms-and-conditions/intellectual-property/Website der Schule – Belege für die Leitgedanken von Big Quest.Website der Schule – LeitbildWebsite der Schule – LernprinzipienWebsite der Schule – GrundschuleWebsite der Schule – ElternmaterialLehrpläne zum VergleichSFUSD Mathematics – current curriculum; old unit order unconfirmedhttps://www.sfusd.edu/departments/mathematicsSFUSD – Family resourceshttps://www.sfusd.edu/departments/mathematics-department-page/math-family-resourcesCommon Core Grade 3 – unofficial mirror, supplementary curriculum maphttps://www.thecorestandards.org/Math/Content/3/Common Core English – unofficial mirrorhttps://www.thecorestandards.org/ELA-Literacy/NGSS Science – supplementary; not confirmed by the schoolhttps://www.nextgenscience.org/overview-dciLehrplanPLUS Deutsch 3/4 – supplementary, not the school curriculumhttps://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutschEngland Primary curriculum – comparison onlyhttps://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculumCambridge Primary – comparison onlyhttps://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/California – Common Core mathematics standardshttps://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdfCommon Core – archived licence; examples have separate rightshttps://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/IES/WWC – Foundational reading skillshttps://ies.ed.gov/ncee/wwc/PracticeGuide/21Lernprogramme und MaterialienDiagnostic Questions – practice example, not proof of effectivenesshttps://diagnosticquestions.com/youcubed – Parent resourceshttps://www.youcubed.org/resource/parent-resources/Grundschulkönig – Vorgangsbeschreibung, comparative resourcehttps://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/Duolingo – Streak mechanics, comparison rather than a model for pressurehttps://blog.duolingo.com/how-duolingo-streak-builds-habit/Sofatutor – Practice product comparisonhttps://www.sofatutor.com/Bettermarks – Practice product comparisonhttps://de.bettermarks.com/Prodigy – Parent resources, comparisonhttps://www.prodigygame.com/main-en/parents/BBC – Dance Mat Typing, not confirmed as a school toolhttps://www.bbc.co.uk/bitesize/articles/z3c6tfrTypingClub – Product comparison, not confirmed as a school toolhttps://www.typingclub.com/Typing.com – Product comparison, not confirmed as a school toolhttps://www.typing.com/Technik und DatenschutzH5P Standalone – Evaluated technical alternativehttps://github.com/tunapanda/h5p-standalonets-fsrs – Evaluated technical alternativehttps://github.com/open-spaced-repetition/ts-fsrsSurveyJS – Evaluated technical alternative and licensinghttps://surveyjs.io/licensingICO – Children’s Codehttps://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/MDN – Periodic Background Sync availabilityhttps://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_APIMDN – Service workers and offline operationhttps://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_WorkersSchriftarten Fredoka (© 2016 The Fredoka Project Authors) und Nunito (© 2014 The Nunito Project Authors) – in Big Quest eingebettet, SIL Open Font License 1.1https://openfontlicense.org/Nicht öffentliche QuellenNicht öffentliche Quellen: Unterrichtsmaterialien, Bewertungsraster, Arbeitsaufträge und Standards der 3. Klasse, von der Familie auf der Lernplattform der Schule gelesen; Bewertungslegenden von der Familie. Diese nur mit Konto zugänglichen Seiten und die Unterlagen des Kindes werden nicht als Quellen veröffentlicht. Pisolala ist eine Erfindung der Familie. Historische Bezüge: Bloom (1968), Learning for Mastery; Wood, Bruner & Ross (1976), The role of tutoring in problem solving. Deren Originaltexte wurden für diese Gestaltung nicht gelesen.",
+      "app": "Die Forschung hat die Gestaltung geprägt; sie belegt weder Big Quest noch ihre genauen Schwellenwerte. Rein bibliografisch geprüfte Angaben sind als solche gekennzeichnet. Produktvergleiche sind kein Beleg für Lernwirksamkeit.Forschung zu Lernen, Feedback und HilfeEducation Endowment Foundation – Feedbackhttps://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/feedbackIES Practice Guide – Organizing Instruction and Study to Improve Student Learning (spacing, retrieval)https://ies.ed.gov/ncee/wwc/PracticeGuide/1The Learning Scientists – Interleavinghttps://www.learningscientists.org/blog/2016/8/11-1Deci, Koestner & Ryan (1999): extrinsic rewards and intrinsic motivationhttps://pubmed.ncbi.nlm.nih.gov/10589297/Shute (2008) – Formative feedbackhttps://doi.org/10.3102/0034654307313795Hattie & Timperley (2007) – The power of feedbackhttps://doi.org/10.3102/003465430298487Van der Kleij et al. (2015) – Feedback meta-analysishttps://doi.org/10.3102/0034654314564881Aleven et al. (2003) – Help seeking and help design in interactive learning environments; bibliografisch geprüfthttps://doi.org/10.3102/00346543073003277Koedinger & Aleven (2007) – The assistance dilemma (when to give hints, when to let pupils try); bibliografisch geprüfthttps://doi.org/10.1007/s10648-007-9049-0Epstein et al. (2002) – Immediate feedbackhttps://doi.org/10.1007/BF03395423Treagust (1988) – Diagnostic questionshttps://doi.org/10.1080/0950069880100204Wood & Middleton (1975) – Assisted problem-solving; bibliografisch geprüfthttps://doi.org/10.1111/j.2044-8295.1975.tb01454.xVan de Pol et al. (2010) – Scaffolding review; bibliografisch geprüfthttps://doi.org/10.1007/s10648-010-9127-6Kulik et al. (1990) – Mastery learning; bibliografisch geprüfthttps://doi.org/10.3102/00346543060002265Renkl & Atkinson (2003) – Worked examples; bibliografisch geprüfthttps://doi.org/10.1207/S15326985EP3801_3Patall et al. (2008) – Parent involvementhttps://doi.org/10.3102/0034654308325185Maloney et al. (2015) – Parents’ maths anxiety (association, not causal proof)https://doi.org/10.1177/0956797615592630Sisk et al. (2018) – Growth mindsethttps://doi.org/10.1177/0956797617739704Metcalfe et al. (2009) – Feedback timing, Grade 6 vocabularyhttps://doi.org/10.3758/MC.37.8.1077Attali (2015) – Multiple-try feedback; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1016/j.compedu.2015.08.011Fyfe et al. (2012) – Prior knowledge and feedback; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1037/a0028389Fyfe & Rittle-Johnson (2016) – Feedback; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1016/j.jecp.2016.03.009Kapur (2012) – Productive failure; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1080/00461520.2012.683559Roediger & Butler (2011) – Retrieval practice; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1016/j.tics.2010.09.003Kluger & DeNisi (1996) – Feedback interventions; bibliografisch, nicht inhaltlich geprüfthttps://doi.org/10.1037/0033-2909.119.2.254Schule und LehrplanInternational Baccalaureate – PYP curriculum frameworkhttps://www.ibo.org/programmes/primary-years-programme/curriculum/International Baccalaureate – PYP learning and teaching (ATL, assessment)https://www.ibo.org/programmes/primary-years-programme/curriculum/learning-and-teaching/IB – Copyright and reusehttps://www.ibo.org/terms-and-conditions/intellectual-property/Website der Schule – Belege für die Leitgedanken von Big Quest.Website der Schule – LeitbildWebsite der Schule – LernprinzipienWebsite der Schule – GrundschuleWebsite der Schule – ElternmaterialLehrpläne zum VergleichSFUSD Mathematics – current curriculum; old unit order unconfirmedhttps://www.sfusd.edu/departments/mathematicsSFUSD – Family resourceshttps://www.sfusd.edu/departments/mathematics-department-page/math-family-resourcesCommon Core Grade 3 – unofficial mirror, supplementary curriculum maphttps://www.thecorestandards.org/Math/Content/3/Common Core English – unofficial mirrorhttps://www.thecorestandards.org/ELA-Literacy/NGSS Science – supplementary; not confirmed by the schoolhttps://www.nextgenscience.org/overview-dciLehrplanPLUS Deutsch 3/4 – supplementary, not the school curriculumhttps://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/deutschEngland Primary curriculum – comparison onlyhttps://www.gov.uk/government/publications/national-curriculum-in-england-primary-curriculumCambridge Primary – comparison onlyhttps://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-primary/curriculum/California – Common Core mathematics standardshttps://www.cde.ca.gov/be/st/ss/documents/ccssmathstandardaug2013.pdfCommon Core – archived licence; examples have separate rightshttps://web.archive.org/web/20220304134704/http://www.corestandards.org/public-license/IES/WWC – Foundational reading skillshttps://ies.ed.gov/ncee/wwc/PracticeGuide/21Lernprogramme und MaterialienDiagnostic Questions – practice example, not proof of effectivenesshttps://diagnosticquestions.com/youcubed – Parent resourceshttps://www.youcubed.org/resource/parent-resources/Grundschulkönig – Vorgangsbeschreibung, comparative resourcehttps://www.grundschulkoenig.de/deutsch/4-klasse/vorgangsbeschreibung/Duolingo – Streak mechanics, comparison rather than a model for pressurehttps://blog.duolingo.com/how-duolingo-streak-builds-habit/Sofatutor – Practice product comparisonhttps://www.sofatutor.com/Bettermarks – Practice product comparisonhttps://de.bettermarks.com/Prodigy – Parent resources, comparisonhttps://www.prodigygame.com/main-en/parents/BBC – Dance Mat Typing, not confirmed as a school toolhttps://www.bbc.co.uk/bitesize/articles/z3c6tfrTypingClub – Product comparison, not confirmed as a school toolhttps://www.typingclub.com/Typing.com – Product comparison, not confirmed as a school toolhttps://www.typing.com/Technik und DatenschutzH5P Standalone – Evaluated technical alternativehttps://github.com/tunapanda/h5p-standalonets-fsrs – Evaluated technical alternativehttps://github.com/open-spaced-repetition/ts-fsrsSurveyJS – Evaluated technical alternative and licensinghttps://surveyjs.io/licensingICO – Children’s Codehttps://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/MDN – Periodic Background Sync availabilityhttps://developer.mozilla.org/en-US/docs/Web/API/Web_Periodic_Background_Synchronization_APIMDN – Service workers and offline operationhttps://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_WorkersSchriftarten Fredoka (© 2016 The Fredoka Project Authors) und Nunito (© 2014 The Nunito Project Authors) – in Big Quest eingebettet, SIL Open Font License 1.1https://openfontlicense.org/Nicht öffentliche QuellenNicht öffentliche Quellen: Unterrichtsmaterialien, Bewertungsraster, Arbeitsaufträge und Standards der 3. Klasse, von der Familie auf der Lernplattform der Schule gelesen; Bewertungslegenden von der Familie. Diese nur mit Konto zugänglichen Seiten und die Unterlagen des Kindes werden nicht als Quellen veröffentlicht. Pisolala ist eine Erfindung der Familie. Historische Bezüge: Bloom (1968), Learning for Mastery; Wood, Bruner & Ross (1976), The role of tutoring in problem solving. Deren Originaltexte wurden für diese Gestaltung nicht gelesen.",
+      "equal": true
+    }
+  ],
+  "help": [
+    {
+      "title": "Was bedeuten die Farben?",
+      "guide": "Sie zeigen den Übungsstand in Big Quest, in denselben Stufen wie die Evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · grau noch nicht geübt.Umrandet ist der Ausgangspunkt aus der Evaluation, bis Ihr Kind in der Quest sechs Fragen beantwortet hat. Die Bewertung macht die Schule.Mehr im Handbuch ›",
+      "app": "Sie zeigen den Übungsstand in Big Quest, in denselben Stufen wie die Evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · grau noch nicht geübt. Umrandet ist der Ausgangspunkt aus der Evaluation, bis Ihr Kind in der Quest sechs Fragen beantwortet hat. Die Bewertung macht die Schule.Mehr dazu ›",
+      "equal": false
+    },
+    {
+      "title": "Wie wählt Big Quest die Aufgaben aus?",
+      "guide": "„Practice your skills“ nimmt die meisten Aufgaben aus dem Fokus: aus den Areas of Development der Lehrkraft, dem aktuellen Learning goal und den Quests, in denen Üben hilft. Unter Evaluations & Aufgabensteuerung können Sie die Fokusthemen auch selbst wählen (Manuell). Dann passt Big Quest sie nicht mehr an und übt Learning goals nicht extra; Wiederholungen, Neuland und die Herausforderung stellt Big Quest weiter zusammen.Mehr im Handbuch ›",
+      "app": "„Practise Today“ nimmt die meisten Aufgaben aus dem Fokus: aus den Areas of Development der Lehrkraft, dem aktuellen Learning goal und den Quests, in denen Üben hilft. Unter Evaluations & Aufgabensteuerung können Sie die Fokusthemen auch selbst wählen (Manuell). Dann passt Big Quest sie nicht mehr an und übt Learning goals nicht extra; Wiederholungen, Neuland und die Herausforderung stellt Big Quest weiter zusammen.Mehr dazu ›",
+      "equal": false
+    },
+    {
+      "title": "Warum kann mein Kind manche Quests noch nicht üben?",
+      "guide": "Zum Start sind die ersten Quests jedes Fachs freigegeben. Weitere geben Sie unter Evaluations & Aufgabensteuerung › „Quests freigeben“ frei, wenn sie in der Schule drankommen. Ihr Kind sieht gesperrte Quests unter „Coming up“ und kann Ihnen mit „We did this at school!“ melden, dass ein Thema schon dran war.Mehr im Handbuch ›",
+      "app": "Zum Start sind die ersten Quests jedes Fachs freigegeben. Weitere geben Sie unter Evaluations & Aufgabensteuerung › „Quests freigeben“ frei, wenn sie in der Schule drankommen. Ihr Kind sieht gesperrte Quests unter „Coming up“ und kann Ihnen mit „We did this at school!“ melden, dass ein Thema schon dran war.Mehr dazu ›",
+      "equal": false
+    },
+    {
+      "title": "Was ist ein Learning goal?",
+      "guide": "Ein Standard, den die Lehrkraft mit Consolidating (C) oder Requires support (RS) bewertet hat. Big Quest übt immer eines davon gezielt mit, bis Ihr Kind es sicher kann und hält (5 von 6 Aufgaben selbst richtig).Learning goals mit Consolidating (C) oder Requires support (RS) werden geübt: immer eines aktiv, höchstens 2 von 8 Aufgaben pro Runde.Zeigt Big Quest „Meeting expectations (M)“, ist der nächste Schritt erreicht. Das Learning goal bleibt offen, bis die nächsten 6 Aufgaben zum Thema mindestens 5 selbstständige richtige Erstlösungen enthalten. Ein Erfolg zählt nur ohne Tipp, Beispiel, zweiten Versuch, Hilfe-Brücke oder gezeigte Lösung. Die Antwort, die „Meeting expectations (M)“ erreicht, zählt noch nicht dazu. Hilfe ist erlaubt; Tipp- und Beispielaufrufe sowie Zweitversuche sind keine zusätzlichen Aufgaben. Es gibt keine Tages- oder Pausenhürde. Reicht eine Gruppe nicht, bilden die nächsten sechs Aufgaben automatisch eine neue getrennte Gruppe – ohne Wartezeit oder erneut „Meeting expectations (M)“ erreichen zu müssen. Die vorherige Gruppe bleibt im Verlauf; keine Antwort zählt doppelt.Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen.Vergleiche zeigen Anzahl und Richtigkeit gespeicherter Antworten, keine schulische Bewertung und keinen Nachweis, wer selbst geantwortet hat. Fehlende frühere Belege bleiben sichtbar.",
+      "app": "Ein Standard, den die Lehrkraft mit Consolidating (C) oder Requires support (RS) bewertet hat. Big Quest übt immer eines davon gezielt mit, bis Ihr Kind es sicher kann und hält (5 von 6 Aufgaben selbst richtig).Learning goals mit Consolidating (C) oder Requires support (RS) werden geübt: immer eines aktiv, höchstens 2 von 8 Aufgaben pro Runde.Zeigt Big Quest „Meeting expectations (M)“, ist der nächste Schritt erreicht. Das Learning goal bleibt offen, bis die nächsten 6 Aufgaben zum Thema mindestens 5 selbstständige richtige Erstlösungen enthalten. Ein Erfolg zählt nur ohne Tipp, Beispiel, zweiten Versuch, Hilfe-Brücke oder gezeigte Lösung. Die Antwort, die „Meeting expectations (M)“ erreicht, zählt noch nicht dazu. Hilfe ist erlaubt; Tipp- und Beispielaufrufe sowie Zweitversuche sind keine zusätzlichen Aufgaben. Es gibt keine Tages- oder Pausenhürde. Reicht eine Gruppe nicht, bilden die nächsten sechs Aufgaben automatisch eine neue getrennte Gruppe – ohne Wartezeit oder erneut „Meeting expectations (M)“ erreichen zu müssen. Die vorherige Gruppe bleibt im Verlauf; keine Antwort zählt doppelt.Sie können das Extra-Üben auch selbst beenden: „Nicht mehr extra üben“. Zeigt die Evaluation Meeting expectations (M) oder Extending (E), ist es ebenfalls geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen.Vergleiche zeigen Anzahl und Richtigkeit gespeicherter Antworten, keine schulische Bewertung und keinen Nachweis, wer selbst geantwortet hat. Fehlende frühere Belege bleiben sichtbar.Mehr dazu ›",
+      "equal": false
+    },
+    {
+      "title": "Wofür gibt es Sterne, Titel und Abzeichen?",
+      "guide": "Sterne gibt es für Aufgaben, bei denen Üben lohnt. Titel zeigen, wie viele Quests Ihr Kind sicher kann. Abzeichen würdigen Mut, Ausdauer und Neugier, auch wenn etwas nicht klappt. Der Wissensbaum wächst mit jeder sicheren Quest: Every quest makes you grow.Gewürdigt werden Ausdauer, Mut und Wachstum. Erreichtes bleibt.Mehr im Handbuch ›",
+      "app": "Sterne gibt es für Aufgaben, bei denen Üben lohnt. Titel zeigen, wie viele Quests Ihr Kind sicher kann. Abzeichen würdigen Mut, Ausdauer und Neugier, auch wenn etwas nicht klappt. Der Wissensbaum wächst mit jeder sicheren Quest: Every quest makes you grow. Gewürdigt werden Ausdauer, Mut und Wachstum. Erreichtes bleibt.Mehr dazu ›",
+      "equal": false
+    },
+    {
+      "title": "Wie übernehme ich eine Evaluation?",
+      "guide": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen oder auf dem iPad „Aus Toddle“ holen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details.Welche Quest übt welchen Standard?MathsRunden auf Zehner, Hunderter und Tausender → Rounding Road, Data DetectiveAdditionsstrategien und zweischrittige Sachaufgaben → Number Combinations, Word ProblemsÜberschlagen und Ergebnisse kontrollieren → Rounding Road, Number Combinations… vollständige Liste für alle FächerMehr im Handbuch ›",
+      "app": "Unter Evaluations & Aufgabensteuerung › „Evaluation übernehmen“: Text aus Toddle einfügen, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details. Welche Quest übt welchen Standard?Welche Quest übt welchen Standard?MathsStellenwert, Zahlenschreibweise und Null als Platzhalter bis 9999Übt in Big Quest: Time & NumbersZahlen vergleichen, sortieren und ordnen bis 9999Übt in Big Quest: Time & Numbers, Data DetectiveRunden auf Zehner, Hunderter und TausenderÜbt in Big Quest: Rounding Road, Data DetectiveAdditionsstrategien und zweischrittige SachaufgabenÜbt in Big Quest: Number Combinations, Word ProblemsSubtraktionsstrategien und zweischrittige SachaufgabenÜbt in Big Quest: Word ProblemsÜberschlagen und Ergebnisse kontrollierenÜbt in Big Quest: Rounding Road, Number CombinationsDaten sammeln, Diagramme mit Skala und BeschriftungÜbt in Big Quest: Data Detective, Bar Graphs & WorksheetsScienceLängen schätzen, vergleichen und messen in cm und mÜbt in Big Quest: Units & MeasuringKräfte und Anwendung naturwissenschaftlichen VerständnissesÜbt in Big Quest: Forces & FrictionEnglishSchreiben: logische Reihenfolge und verständliche DarstellungÜbt in Big Quest: Opinion Writing, Capital Letters & Full Stops, Specific ExamplesWortbildung und Textverständnis (Übungszuordnung)Übt in Big Quest: Word BuildingSprechen und Zuhören: an das Publikum denkenwird angezeigt, keine Übung in Big QuestSprechen und Zuhören: Meinungen äußern und besprechenÜbt in Big Quest: Opinion WritingDeutschAnleitung schreiben (Lernziele aus der Unterrichtsaufgabe)Übt in Big Quest: Anleitung schreibenLibrary & ReadingInformationen aus verlässlichen Quellen finden und darstellenÜbt in Big Quest: Library & ResearchMehr dazu ›",
+      "equal": false
+    },
+    {
+      "title": "Wie kann ich mein Kind unterstützen?",
+      "guide": "So unterstützen Sie Ihr Kind🗓️ Unser Vorschlag: Lieber oft kurz als selten lang: zum Beispiel 2–3 Runden pro Woche, je etwa 10 Minuten. Verteiltes Üben wirkt besser als viel auf einmal (Beleg: IES Practice Guide, siehe Quellen). Eine Erinnerung im Kalender richten Sie unter Kalender-Erinnerung (freiwillig) ein.Erst fragen, dann helfen: „Wie habt ihr das in der Klasse gemacht?“ Dann genau dort helfen, wo Ihr Kind stockt – mit dem Weg der Klasse.Fragen statt erklären: „Zeig mir deinen ersten Schritt.“ – „Woher weißt du das?“ – „Was fehlt noch?“Fehler sind normal: ruhig bleiben, Dranbleiben loben statt „schlau sein“. Ein kleiner Tipp, dann selbst weiterprobieren lassen.Mit Freude: Big Quest ist ein Zusatz zu den Hausaufgaben, keine Pflicht.Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.",
+      "app": "So unterstützen Sie Ihr Kind🗓️ Unser Vorschlag: Lieber oft kurz als selten lang: zum Beispiel 2–3 Runden pro Woche, je etwa 10 Minuten. Verteiltes Üben wirkt besser als viel auf einmal (Beleg: IES Practice Guide, siehe Quellen). Eine Erinnerung im Kalender richten Sie unter Kalender-Erinnerung (freiwillig) ein.Erst fragen, dann helfen: „Wie habt ihr das in der Klasse gemacht?“ Dann genau dort helfen, wo Ihr Kind stockt – mit dem Weg der Klasse.Fragen statt erklären: „Zeig mir deinen ersten Schritt.“ – „Woher weißt du das?“ – „Was fehlt noch?“Fehler sind normal: ruhig bleiben, Dranbleiben loben statt „schlau sein“. Ein kleiner Tipp, dann selbst weiterprobieren lassen.Mit Freude: Big Quest ist ein Zusatz zu den Hausaufgaben, keine Pflicht.Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.Mehr dazu ›",
+      "equal": false
+    },
+    {
+      "title": "Wie melde ich mich an?",
+      "guide": "„I’m a parent or teacher“, dann Benutzername und Startcode oder Startlink, danach ein eigenes Passwort. Ihr Kind meldet sich mit „I’m a student“ und dem eigenen Startcode an.Mehr im Handbuch ›",
+      "app": "„I’m a parent or teacher“, dann Benutzername und Startcode oder Startlink, danach ein eigenes Passwort. Ihr Kind meldet sich mit „I’m a student“ und dem eigenen Startcode an.",
+      "equal": false
+    },
+    {
+      "title": "Wie verbinde ich ein weiteres Gerät?",
+      "guide": "⚙️ Einstellungen › Einstellungen für die Familie › Meine Geräte › „Weiteres Gerät verbinden“. Dann den QR-Code scannen oder den Link auf dem neuen Gerät öffnen.Mehr im Handbuch ›",
+      "app": "⚙️ Einstellungen › Einstellungen für die Familie › Meine Geräte › „Weiteres Gerät verbinden“. Dann den QR-Code scannen oder den Link auf dem neuen Gerät öffnen.",
+      "equal": false
+    },
+    {
+      "title": "Big Quest auf dem iPad mit Swift Playgrounds",
+      "guide": "Nach einem Update verbinden Sie das iPad einmal neu; danach bleibt die Verbindung erhalten. Nur in dieser iPad-Fassung kann Big Quest eine Evaluation direkt aus Toddle übernehmen.Mehr im Handbuch ›",
+      "app": null,
+      "equal": false
+    },
+    {
+      "title": "Wie sichere ich den Lernstand meines Kindes?",
+      "guide": "⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten › „Jetzt sichern“. Die Datei können Sie zum Beispiel in „Dateien“ aufbewahren.Mehr im Handbuch ›",
+      "app": "⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten › „Jetzt sichern“. Die Datei können Sie zum Beispiel in „Dateien“ aufbewahren.",
+      "equal": false
+    },
+    {
+      "title": "Wer sieht den Lernstand meines Kindes?",
+      "guide": "Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben.Mehr im Handbuch ›",
+      "app": "Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben.",
+      "equal": false
+    },
+    {
+      "title": "Passwort vergessen?",
+      "guide": "Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe BQ-2001 unter „Meldungen und Lösungen“. Für Ihr Kind: ⚙️ Einstellungen › Einstellungen für die Familie › Familie › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.Mehr im Handbuch ›",
+      "app": "Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe BQ-2001 unter „Meldungen und Lösungen“. Für Ihr Kind: ⚙️ Einstellungen › Einstellungen für die Familie › Familie › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.",
+      "equal": false
+    }
+  ],
+  "appOnlyConcept": [],
+  "appOnlyHelp": [],
+  "errors": []
+}

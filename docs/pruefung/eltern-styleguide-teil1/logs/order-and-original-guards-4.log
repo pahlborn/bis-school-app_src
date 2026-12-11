@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: original question objects and approved artwork retain their exact provenance
+ok 1 - original question objects and approved artwork retain their exact provenance
+  ---
+  duration_ms: 591.895711
+  type: 'test'
+  ...
+# Subtest: STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance
+ok 2 - STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance
+  ---
+  duration_ms: 382.407967
+  type: 'test'
+  ...
+# Subtest: Teil1 parent preview retains actual generated order questions, prefix feedback, completion and canonical handling without child writes
+ok 3 - Teil1 parent preview retains actual generated order questions, prefix feedback, completion and canonical handling without child writes
+  ---
+  duration_ms: 9346.860309
+  type: 'test'
+  ...
+# Subtest: UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+ok 4 - UI current 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+  ---
+  duration_ms: 31279.913531
+  type: 'test'
+  ...
+# Exact function bytes protected: 534; enumerated UI changes: bqPresent, setFocusMode, toggleFocus, renderFun, profileAdminHTML, mySchoolAdminHTML, bindStoryCap, basisHTML, glanceHTML, parentHomeHTML, legendHTML, parentQuestStatus, parentQuestJourney, parentPracticeStatus, parentSubjectHTML, sheetsPageHTML, grantsHTML, backupDataHTML, backupHTML, extrasHTML, settingDialogButton, personalSettingsSummary, backupSettingsSummary, grantsSettingsSummary, familySettingsSummary, settingsSecs, settingsViewHTML, parentRouteCore, scrollToRouteSec, helpGoHash, parentLearnMore, syncRejectionsHTML, parentHelpBody, helpViewHTML, renderSheets, appendChildComingUp, practiceGoalHTML, practiceClosedGoalsHTML, practiceSettingsHTML, evaluationsViewHTML, bindPracticeSettings, askParentExit, parentHeaderHTML, kontoElternStart, parentLoadingHTML, parentLoadingHelpHTML, kontoFamilieHTML, kontoBlattHTML, schoolDetailHTML, schoolTaskEffectHTML, schoolListHTML, schoolNativeImportControl, schoolSourceHTML, schoolDocumentHTML, schoolEvaluationHTML, bindSchoolEvaluation, schoolStandardCatalogHTML, schoolHTML, bindSchoolList, reminderHTML, focusModeQuestion, canonicalCheck, issueSummary, practiceGoalActions, parentExitFocusState, restoreParentExitFocus, schoolStandardEffectHTML, schoolPlainReview
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 33335.868831

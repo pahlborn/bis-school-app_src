@@ -27,7 +27,7 @@ async function pruefen(page, scope, lang, links) {
   assert.equal(await sec.locator('a[href^="http"]').count(), links, `${lang}: number of links unchanged`);
   for (const [i, u] of Object.entries(STICH)) assert.equal(await sec.locator(`details.psrc[data-src="${i}"] a[href*="${u}"]`).count(), 1, `${lang}: ${u} in group ${i}`);
   assert.match(await sec.locator('details.psrc[data-src="6"]').textContent(), lang === 'de' ? /Nicht öffentliche Quellen: Unterrichtsmaterialien/ : /Private sources: Grade 3 class materials/);
-  assert.match(await sec.locator('.about-sec-body > p.small').first().textContent(), lang === 'de' ? /Die Forschung hat die Gestaltung geprägt/ : /Research informs the design/);
+  assert.match(await sec.locator(':scope > div > p.small').first().textContent(), lang === 'de' ? /Die Forschung hat die Gestaltung geprägt/ : /Research informs the design/);
   return sec;
 }
 
@@ -47,7 +47,7 @@ test('T9 sources: six folded groups, the same number of links, school website on
   for (const lang of ['de', 'en']) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await elternSeite(page, 'concept');
-    const sec = await pruefen(page, '#aboutBody details.psec[data-psec="concept"]', lang, QUELLEN + SCHULLINKS);
+    const sec = await pruefen(page, '[data-parent-concept]', lang, QUELLEN + SCHULLINKS);
     assert.equal(await sec.locator('details.psrc[data-src="2"] [data-school-source]').count(), SCHULE, `${lang}: all school references remain in group 2`);
     assert.equal(await sec.locator('details.psrc[data-src="2"] a[href*="bis-school.com"]').count(), SCHULLINKS, `${lang}: non-identifying school links in group 2`);
     assert.equal(await sec.locator('details.psrc[data-src="2"] .school-source-reference').count(), 1, `${lang}: identifying URL replaced by its neutral reference`);

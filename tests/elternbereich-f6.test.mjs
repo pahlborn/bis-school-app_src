@@ -47,10 +47,11 @@ async function allesSammeln(page) {
   if (await page.$('#pBack')) await page.locator('#pBack').click();
   await auf(); seiten.push(await page.locator('#aboutBody').innerText()); await infosLesen();
   for (const f of await page.locator('[data-psubj]').evaluateAll((b) => b.map((x) => x.dataset.psubj))) {
-    await page.locator(`.psubject[data-psubj="${f}"]`).click(); await page.waitForSelector('#pBack');
+    await page.locator(`[data-psubj="${f}"]`).click(); await page.waitForSelector('#pBack');
     await auf(); seiten.push(await page.locator('#aboutBody').innerText()); await infosLesen();
     await page.locator('#pBack').click(); await page.waitForSelector('#pBack', { state: 'detached' });
   }
+  await elternSeite(page,'concept');await auf();const conceptPrivacy=await page.locator('[data-parent-concept] > details').filter({has:page.locator(':scope > summary h2',{hasText:/^(Datenschutz|Privacy)$/})}).innerText();seiten.push((await page.locator('#aboutBody').innerText()).replace(conceptPrivacy,''));await infosLesen();await elternSeite(page,'home');
   for(const view of ['sheets','school']){await elternSeite(page,view);await auf();seiten.push(await page.locator('#aboutBody').innerText());await infosLesen();}await elternSeite(page,'home');
   await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await auf();

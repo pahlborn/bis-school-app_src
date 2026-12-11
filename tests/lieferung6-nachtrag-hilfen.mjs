@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import{execFileSync}from'node:child_process';
 import {inflateSync} from 'node:zlib';
 import {styledFixture,expand} from './paket-s-teil3-schritt1-hilfen.mjs';
 import {elternSeite} from './app-hilfen.mjs';
@@ -15,9 +16,9 @@ export function withoutContainers(css){
  assert.equal((transformed.match(/@supports \(display: block\)/g)||[]).length,fallbacks);
  return {css:transformed,containers,fallbacks,originalSHA256:sha(css),transformedSHA256:sha(transformed)};
 }
-export async function addendumFixture(t,{noContainer=false,before=false}={}){
+export async function addendumFixture(t,{noContainer=false,before=false,historical=false}={}){
  const base=before?'/workspace/work/bq-l6-corrected-00c006c/':root;
- let source=await readFile(base+'index.html','utf8');const canonical=await readFile(base+'styleguide/bausteine.css','utf8');
+ const fromBaseline=file=>execFileSync('git',['show','7d494108:'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});let source=historical?fromBaseline('index.html'):await readFile(base+'index.html','utf8');const canonical=historical?fromBaseline('styleguide/bausteine.css'):await readFile(base+'styleguide/bausteine.css','utf8');
  const originalSourceSHA256=sha(source);
  source=source.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__l6Addendum={openLegacy(){const t=schoolEvaluationTarget();schoolEvaluationDraft={child:t.id,author:t.author,title:'Synthetic addendum evaluation',day:'2026-12-01',standard:'M-N3',rating:'C',evaluation:crypto.randomUUID(),revision:crypto.randomUUID(),preview:true,focus:false};renderSheets();},focus:()=>schoolEvaluationDraft?.focus};})();</script>`);
  const transform=noContainer?withoutContainers(canonical):null,css=transform?.css||canonical;

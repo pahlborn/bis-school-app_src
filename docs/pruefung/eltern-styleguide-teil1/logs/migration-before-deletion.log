@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: Teil1 migration: each correct opened Quest retains complete learning evidence and Evaluation destination
+ok 1 - Teil1 migration: each correct opened Quest retains complete learning evidence and Evaluation destination
+  ---
+  duration_ms: 2141.259751
+  type: 'test'
+  ...
+# Subtest: Teil1 current signed-in accounts: two Quests sharing a standard keep their own event-derived evidence
+ok 2 - Teil1 current signed-in accounts: two Quests sharing a standard keep their own event-derived evidence
+  ---
+  duration_ms: 8120.754193
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10837.674231

@@ -1,0 +1,15 @@
+{
+  "productCommit": "231b33567114acf745ceea2b926f17f6332fb42a",
+  "sourceIndexSHA256": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017",
+  "version": "0.166.1-beta",
+  "command": "node werkzeug/testinstanz.mjs --ziel ../codex/build-231b335",
+  "exit": 0,
+  "artifacts": {
+    "icon-192.png": "a7978e221d0a4644f99ddde5a687178677fcad59787ac52f2400dc736ef81add",
+    "manifest.webmanifest": "3fd8fd91f56de3813d2c7135afd4b15959bf567b4662b4ac29d5a73ba807d689",
+    "index.html": "b7a19ee5a31aa43db82bae736161c93960d4d25d89b260c2b6f8d9fb82d04055",
+    "icon-512.png": "0f812cebfc6dfe6c9199d51537d847a193dcf0c304ed0bf7d37a40a7c5ff6988",
+    "icon-180.png": "3c63f5f3182aa21558d379836eee4e42b391e59ce417f48eff175c08efe29ee6"
+  },
+  "logSHA256": "7bf0b8775a1c31f838f0d41939d87022f939c654e8ca9a9d3361507e24e9df4b"
+}

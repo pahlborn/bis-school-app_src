@@ -1,0 +1,162 @@
+{
+  "task": "CODEX-BQ-PARENT-SG-V2-TEIL1-20261210-02",
+  "productCommit": "231b33567114acf745ceea2b926f17f6332fb42a",
+  "productTree": "edce6f0f1da1720fea3e7f6bf0b0f6be99718cb8",
+  "indexSHA256": "1076a50975db2c293f210300d08e67d69beae4053f066fc680636e37bdf9e017",
+  "inverseSHA256": "6a78b45f1756aba0e3b60960b1d6aebf6aa0aba68a42f1234e014bf19f710e10",
+  "node": "v22.23.4",
+  "chromium": "141.0.7390.37",
+  "uniqueAffectedCasesPassed": 26,
+  "testExecutions": 27,
+  "fullSuite": "pending exact PR CI; no final full-suite PASS claimed",
+  "commands": [
+    {
+      "actual": "node --test --test-concurrency=2 tests/paket3-schritt1.test.mjs --test-name-pattern='live:|test:' tests/eltern-styleguide-teil1.test.mjs",
+      "observed": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "skipped": 0
+      },
+      "note": "The option after file paths did not filter this run; the raw runner actually executed all18 cases.",
+      "log": "interactive-preview-18.log"
+    },
+    {
+      "actual": "node --test --test-concurrency=2 --test-name-pattern='actual generated order|original question objects|STEP1/STEP2 complete|UI current 0.165' tests/eltern-styleguide-teil1.test.mjs tests/advent.test.mjs tests/ui-korrektur-erhalt.test.mjs",
+      "observed": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": "order-and-original-guards-4.log"
+    },
+    {
+      "actual": "node --test --test-concurrency=2 --test-name-pattern='actual generated order|W1 real touch journey' tests/eltern-styleguide-teil1.test.mjs tests/auftrag2-bestaetigt.test.mjs",
+      "observed": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": "order-next-and-geometry-2.log"
+    },
+    {
+      "actual": "node --test tests/module/eltern-styleguide-teil1-guard.test.mjs",
+      "observed": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0
+      },
+      "log": "interactive-exact-module-guards.log"
+    }
+  ],
+  "logsSHA256": {
+    "interactive-preview-18.log": "88cdca339674fb07eb044644d46684de87de17fb255ada64176a72e7bdf16dfb",
+    "order-next-and-geometry-2.log": "e6fcf8f123b7868e01aad21b8151434947c1f893f2a0af54a592d26376a6fb09",
+    "migration-before-deletion.log": "a924d0b675bc4c81de95922c861e842eac34dab0916830960ee5e54aaf1ba8dc",
+    "interactive-exact-module-guards.log": "d7fd98d314824e847aeb19740e92710930f5a482d2004a0eebb2d5d7f5e90e34",
+    "order-and-original-guards-4.log": "f120554a685cb41e098c740cd609a3ce511567e371487ddbc985375d0b7890e6",
+    "build-231b335.log": "7bf0b8775a1c31f838f0d41939d87022f939c654e8ca9a9d3361507e24e9df4b"
+  },
+  "protectedPathsUnchanged": {
+    "src/module/": true,
+    "styleguide/": true,
+    "docs/styleguide/": true
+  },
+  "changedTrackedPathsBeforeDocumentation": [
+    "docs/konzept/handbuch-notizen.md",
+    "index.html",
+    "package.json",
+    "tests/ableitung-vergleich.test.mjs",
+    "tests/anmeldung.test.mjs",
+    "tests/app-hilfen.mjs",
+    "tests/auftrag2-bestaetigt.test.mjs",
+    "tests/ausblick.test.mjs",
+    "tests/eltern-styleguide-preview-hilfen.mjs",
+    "tests/eltern-styleguide-teil1-hilfen.mjs",
+    "tests/eltern-styleguide-teil1-inversen.mjs",
+    "tests/eltern-styleguide-teil1.test.mjs",
+    "tests/eltern.test.mjs",
+    "tests/elternansicht.test.mjs",
+    "tests/elternbereich-a1.test.mjs",
+    "tests/elternbereich-b1.test.mjs",
+    "tests/elternbereich-b2.test.mjs",
+    "tests/elternbereich-b3.test.mjs",
+    "tests/elternbereich-b4.test.mjs",
+    "tests/elternbereich-c1.test.mjs",
+    "tests/elternbereich-d4.test.mjs",
+    "tests/elternbereich-e3.test.mjs",
+    "tests/elternbereich-f1.test.mjs",
+    "tests/elternbereich-f2.test.mjs",
+    "tests/elternbereich-f3.test.mjs",
+    "tests/elternbereich-f4.test.mjs",
+    "tests/elternbereich-f5.test.mjs",
+    "tests/elternbereich-f6.test.mjs",
+    "tests/elternbereich-titel.test.mjs",
+    "tests/evaluation-eltern-browser.test.mjs",
+    "tests/f011-inversen.mjs",
+    "tests/familienfassung.test.mjs",
+    "tests/fixtures/eltern-styleguide-teil1-allowance.json",
+    "tests/hilfe.test.mjs",
+    "tests/info.test.mjs",
+    "tests/kapitel-person.test.mjs",
+    "tests/lehrkraft-schueler.test.mjs",
+    "tests/lieferung6-e1.test.mjs",
+    "tests/lieferung6-nachtrag-hilfen.mjs",
+    "tests/lieferung6-nachtrag.test.mjs",
+    "tests/module/eltern-styleguide-teil1-guard.test.mjs",
+    "tests/paket-s-teil3-schritt1-hilfen.mjs",
+    "tests/paket-s-teil3-schritt1.test.mjs",
+    "tests/paket3-nachbesserung-modern.test.mjs",
+    "tests/paket3-nachbesserung.test.mjs",
+    "tests/paket3-schritt1.test.mjs",
+    "tests/schreibhaken-1b.test.mjs",
+    "tests/schule.test.mjs",
+    "tests/schulische-einstufungen.test.mjs",
+    "tests/sohelfen.test.mjs",
+    "tests/styleguide-ui-korrektur.test.mjs",
+    "tests/styleguide-ui-reparatur.test.mjs",
+    "tests/styleguide-v4.test.mjs",
+    "tests/testinstanz.test.mjs",
+    "tests/ui-h0104.test.mjs",
+    "tests/ui-korrektur-erhalt-hilfen.mjs",
+    "tests/ui-korrektur-erhalt.test.mjs",
+    "tests/version.test.mjs",
+    "werkzeug/releases.mjs"
+  ],
+  "currentTestFilesSHA256": {
+    "tests/paket3-schritt1.test.mjs": "6e272103ea50c3c423675baa3ab6a458edeac9084058486a49002d884e4f23f6",
+    "tests/eltern-styleguide-teil1.test.mjs": "4b030b4acff8a3bff46ff5e6cd1d5e20ca76ba2c298f3e09e9984e7f0b32fbb4",
+    "tests/auftrag2-bestaetigt.test.mjs": "bb3f384263d1a9bf2b69f0c25ab872d4967c8078e728b64ff23a1d2bcc40a5b5",
+    "tests/module/eltern-styleguide-teil1-guard.test.mjs": "4330485f7d8ea1044ba76eb5476811135303e04e8975d4a94497ca306cf123b9"
+  },
+  "independentReview": {
+    "reviewedCommit": "231b33567114acf745ceea2b926f17f6332fb42a",
+    "reportedResult": "PASS_WITH_NOTES",
+    "cases": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "skipped": 0
+    },
+    "negativeChecks": 79,
+    "reportSHA256": "f59bbeee7d74420340d8125b494a9ae86f4f5506b7780d35ca9dac3c2ab66083",
+    "rootReadAndVerified": true,
+    "scope": "source/test-strength/guards, not full CI or UI approval"
+  },
+  "testDeltaAfterProduct231": {
+    "path": "tests/eltern-styleguide-teil1.test.mjs",
+    "scope": "existing generated-order test adds actual Next click, subsequent no-write comparison, conditional Back if still in preview",
+    "ownRawLog": "order-next-and-geometry-2.log",
+    "result": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0
+    },
+    "earlierOrderEvidence": "order-and-original-guards-4.log proved Next visible, not the later actual Next click",
+    "boundedIndependentAddendum": "pending Atlas review; not claimed"
+  }
+}
