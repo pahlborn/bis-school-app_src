@@ -916,10 +916,11 @@ function bqPresent(root) {
   if(e.matches('#kLoeschGo,#kKlGo'))e.classList.add('bq-button--danger');
   const primary=e.matches('[data-evaluation-new],[data-eval-action="open"],#kKindAnlegen,[data-backup],#pSchoolEvaluation button[type="submit"],[data-eval-action="ai"],[data-eval-action="review"],[data-eval-action="import"],#kKindHier,[data-punlock],[data-request-enable]')&&!e.matches('[data-eval-remap-context] [data-eval-editor-actions] button[type="submit"]');
   const back=e.matches('#pBack,#pSetBack,#pHelpBack,#pPracticeBack,#pAboutBack,#kBack,[data-settings-back],[data-practice-go]');
+  const familyBack=e.matches('#kBack')&&!!e.closest('[data-account-page="family"]');
   e.classList.toggle('bq-button--primary',!special&&!e.matches('.bq-button--danger,.danger')&&(primary||e.classList.contains('primary')||e.classList.contains('bq-button--primary')));
   e.classList.toggle('bq-back',back);
   e.classList.toggle('bq-button--text',!special&&(e.classList.contains('bq-button--text')||e.classList.contains('ghost')||e.matches('.info-btn,.iconbtn,.pw-toggle,.linkbtn')));
-  e.classList.toggle('bq-button--small',!primary&&!back&&(e.classList.contains('small')||e.classList.contains('bq-button--small')));
+  e.classList.toggle('bq-button--small',!primary&&(!back||familyBack)&&(e.classList.contains('small')||e.classList.contains('bq-button--small')));
   e.classList.toggle('bq-button--secondary',!special&&!e.closest('.phdr')&&!e.matches('.bq-button--primary,.bq-button--text,.bq-button--danger,.danger')&&(e.classList.contains('bq-button--secondary')||back||e.matches('#aboutBody .btn,#aboutBody .pfmode [data-fmode]')));
   if(!special)wrapAction(e);
  });
@@ -4510,7 +4511,7 @@ function grantsHTML(){
   if(parentRoute()?.detail!=='grant')return `<h2>${de?'Zugriff & Freigaben':'Access & grants'}</h2>
     <p>${de?'Eine Lehrkraft oder der Admin sieht den Lernstand, Namen, Geburtstag (Tag und Monat), Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben – befristet, nur lesend, jederzeit beendbar.':'A teacher or the admin sees your child’s progress, name, birthday (day and month), class and school only if you allow it here – for a limited time, read-only, and you can end it any time.'}</p>
     ${list}${protokoll}${gs.length?`<p class="bq-muted" data-grant-replacement-note>${de?'Gibt es für dieselbe Person schon eine laufende Freigabe, ersetzt die neue sie.':'If the same person already has an active grant, the new one replaces it.'}</p>`:''}<div class="bq-flow-nav"><a class="bq-button bq-button--primary" href="${parentHref('#eltern/einstellungen/freigaben/erteilen')}" data-grant-form>${de?'Freigabe erteilen':'Grant access'}</a></div>`;
-  return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary" href="${parentHref('#eltern/einstellungen/freigaben')}" data-grant-cancel>${de?'‹ Zurück':'‹ Back'}</a></div><h2>${de?'Freigabe erteilen':'Grant access'}</h2>
+  return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-button--small" href="${parentHref('#eltern/einstellungen/freigaben')}" data-grant-cancel>${de?'‹ Zurück':'‹ Back'}</a></div><h2>${de?'Freigabe erteilen':'Grant access'}</h2>
     <form id="pGrantForm" class="bq-stack">
       <div class="field"><label for="pGrantWho">${de?'Benutzername der Person, die Sie freigeben möchten (z. B. die Lehrkraft)':'User name of the person you want to grant access to (e.g. the teacher)'}</label><input id="pGrantWho" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
       <strong>${de?'Was die Person sehen darf':'What the person can see'}</strong><div class="bq-permission-options">${canonicalCheck('pGrantLearn',de?'Lernstand <span class="bq-muted">· immer dabei</span>':'Learning progress <span class="bq-muted">· always included</span>',true,true)}${canonicalCheck('pGrantSchool',de?'Evaluations <span class="bq-muted">· die übernommenen Bewertungen der Lehrkraft</span>':'Evaluations <span class="bq-muted">· imported assessments from the teacher</span>')}</div>
@@ -4644,7 +4645,7 @@ function backupHTML(){
     <label class="bq-button bq-button--secondary btn small" for="pRestoreFile">📂 ${de?'Sicherung zurückspielen':'Restore a backup'}</label><input type="file" id="pRestoreFile" accept=".json,application/json" hidden></p>
     <div id="pRestorePreview"></div>
     <p id="pBackupMsg" class="small${/^BQ-500[123]/.test(backupNote)?' bq-notice bq-notice--error':''}" role="status">${esc(backupNote)}</p>
-    ${undo?`<p><button type="button" class="bq-button btn small" data-restoreundo>↩️ ${de?'Zurückspielen rückgängig machen':'Undo the restore'}</button></p>`:''}`;
+    ${undo?`<div class="bq-flow-nav"><button type="button" class="bq-button bq-button--secondary" data-restoreundo>↩️ ${de?'Zurückspielen rückgängig machen':'Undo the restore'}</button></div>`:''}`;
 }
 async function makeBackup(event){
   const trigger=event?.currentTarget||(event?.nodeType?event:document.activeElement);
@@ -6859,6 +6860,7 @@ function kontoBlattHTML(){
   const title=family?(de?'👪 Familie':'👪 Family'):(de?'⚙️ Einstellungen':'⚙️ Settings'),target=family?'#eltern/einstellungen':'#eltern';
   const shell=`<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="${parentHref(target)}" data-account-page-back="${target}">${family?(de?'‹ Einstellungen':'‹ Settings'):(de?'‹ Übersicht':'‹ Overview')}</a></div><h1 data-account-title>${title}</h1>${family?`<p class="bq-muted" data-account-scope>${de?'gilt für alle Kinder und Geräte · nur mit Konto':'applies to all children and devices · account required'}</p>`:''}`;
   let body=heading<0?html:html.slice(heading+5),local=heading<0?'':html.slice(0,start),headingHTML=heading<0?'':'<h2>'+html.slice(html.indexOf('>',start)+1,heading)+'</h2>';
+  if(!family)local=local.replace('<div class="bq-flow-nav">','<div>');
   if(body.startsWith('<section class="bq-card'))body=body.slice(body.indexOf('>')+1,body.lastIndexOf('</section>'));
   return shell+'<section class="bq-card" data-account-panel="'+esc(b.art)+'" data-account-page="'+(family?'family':'settings')+'">'+local+headingHTML+body+'</section>';
 }
