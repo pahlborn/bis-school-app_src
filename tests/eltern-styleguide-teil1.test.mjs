@@ -205,3 +205,40 @@ test('Teil1 parent PDF busy, saved and shared statuses follow DE/EN through real
  }
  assert.deepEqual(f.errors,[]);
 });
+
+test('11 December addendum: exact five-hunk inverse restores a072 and rejects text, deletion-neighbor and protected mutations',async()=>{
+ const {readFile}=await import('node:fs/promises'),{execFileSync}=await import('node:child_process');
+ const {invertNachtragFile}=await import('./eltern-styleguide-nachtrag-inversen.mjs');
+ const {invertLieferung6Source}=await import('./lieferung6-hilfen.mjs');
+ const raw=await readFile(new URL('../index.html',import.meta.url),'utf8'),prior=execFileSync('git',['show','a072ce94:index.html'],{cwd:new URL('../',import.meta.url),encoding:'utf8',maxBuffer:12e6});
+ assert.equal(invertNachtragFile('index.html',raw),prior,'all a072 bytes, including removed renderer, restored before all historical pins');
+ assert.equal((prior.match(/\bschoolSubjectHTML\b/g)||[]).length,1,'legacy name appears only at its declaration in the actual prior product source');
+ assert.equal(/\bschoolSubjectHTML\b/.test(raw),false,'uncalled renderer removed from current product');
+ const pin=JSON.parse(await readFile(new URL('./fixtures/eltern-styleguide-nachtrag-20261211.json',import.meta.url),'utf8'));
+ for(const edit of pin.edits){const altered=raw.replace(edit.after,()=>edit.after+'/* unauthorized mutation */');assert.notEqual(altered,raw);assert.throws(()=>invertLieferung6Source(altered),assert.AssertionError,edit.name+' mutation remains rejected by unchanged original chain');}
+ for(const value of['function schoolSubjectLevel(key){','function buildNumbers(){','if(parentPreview)return null;']){assert.equal(raw.split(value).length,2);assert.throws(()=>invertLieferung6Source(raw.replace(value,value+'/* protected mutation */')),assert.AssertionError);}
+});
+
+test('11 December addendum: named escaped feedback, complete existing destination, handbook subtitle and pronoun-free advice render in DE/EN',async t=>{
+ const {styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs'),{readFile}=await import('node:fs/promises');
+ const source=(await readFile(new URL('../index.html',import.meta.url),'utf8')).replace(/\}\)\(\);\s*<\/script>/,()=>`window.__nachtragName=name=>{store.set('name',name);eventHook('profile_set',{field:'name',value:name});renderSheets();};})();</script>`);
+ const f=await styledFixture(t,{source}),p=f.page,name='Synthetic <img src=x> & Child';
+ const day=new Date().toISOString().slice(0,10);
+ await f.K.page.evaluate(day=>window.__step2.eventHook('content_vote',{kind:'story',item:'Synthetic story',value:'up',day}),day);
+ await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());
+ await f.K.page.evaluate(name=>window.__nachtragName(name),name);await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());
+ for(const lang of['de','en']){
+  await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await elternSeite(p,'home');
+  assert.equal(await p.locator('#pContentFeedback h2').innerText(),lang==='de'?`3 · Was ${name} gefällt`:`3 · What ${name} likes`);
+  assert.equal(await p.locator('#pContentFeedback h2 img').count(),0,'the actual name is escaped rather than parsed as markup');
+  await p.locator('[data-psubj="maths"]').click();
+  assert.equal(await p.locator('[data-all-unlocks]').innerText(),lang==='de'?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›');
+  if(lang==='en'){await expand(p,'#parent-quest-combos');const text=await p.locator('#parent-quest-combos .phelpq').innerText();assert.ok(text.includes(`let ${name} find different ways; every correct way counts.`));assert.equal(await p.locator('#parent-quest-combos .phelpq img').count(),0);}
+  await p.locator('[data-all-unlocks]').click();await p.locator('#pAllUnlocks').waitFor();
+  assert.equal(new URL(p.url()).hash.split('?')[0],'#eltern/steuerung','existing practice route preserved');assert.equal(await p.locator('#pAllUnlocks').evaluate(e=>e.open),true,'existing unlock target still opens');
+  await p.locator('#pHelp').click();
+  assert.equal(await p.locator('#pLearnMore > .bq-row > span.bq-muted').innerText(),lang==='de'?'Anwenderhandbuch':'User manual');
+  const links=await p.locator('#pLearnMore a').evaluateAll(xs=>xs.map(e=>e.getAttribute('href')));assert.ok(links.length>0&&links.every(h=>h.startsWith('#eltern/konzept/')),'all existing Concept destinations retained');
+ }
+ assert.deepEqual(f.errors,[]);
+});

@@ -309,7 +309,7 @@ function elternbereich(S) {
     const h = S.holen;
     return {
       verlauf: h('schoolHTML')(),schoolPresent:!!h('schoolData')(),
-      faecher: Object.fromEntries(h('SUBJECTS').map((s) => [s.key, h('schoolSubjectHTML')(s.key)])),
+      faecher: Object.fromEntries(h('SUBJECTS').map(s => [s.key, (h('schoolData')()?.tasks||[]).filter(t => h('AREA_SUBJECT')[t.area]===s.key).map(t => h('schoolDetailHTML')(t,h('SCHOOL_UI')[h('PL')()],h('schoolTexts')(h('PL')()==='de'),h('PL')()==='de')).join('')])),
       luecken: JSON.parse(JSON.stringify(h('openGaps')())),
       fokus: h('classTopics')().slice(),
       autoFokus: h('focusTopics')().slice(),
@@ -337,7 +337,7 @@ test('Testbau: nach der Uebernahme zeigt der Elternbereich dieselben Einstufunge
   const S = app(AUS_PROTOKOLL), nachher = elternbereich(S);
   // es gibt wirklich etwas zu sehen
   assert.ok(heute.verlauf.includes('Pocket Money Plan') && heute.verlauf.includes('Goal Setting Reflection'), 'Verlauf mit den Aufgaben');
-  assert.ok(heute.faecher.maths.includes('Aus der Schule') || heute.faecher.maths.includes('From school'), 'Mathe: aus der Schule');
+  assert.ok(heute.faecher.maths.includes('Consolidating (C)') && (heute.faecher.maths.includes('Read word problems slowly') || heute.faecher.maths.includes('Textaufgaben in Ruhe lesen')), 'real Maths Evaluation details retain the original next step and rating');
   assert.ok(heute.luecken.length >= 2, 'schwache Einstufungen sind Luecken: ' + JSON.stringify(heute.luecken.map((g) => g.s)));
   assert.ok(heute.luecken.some((g) => g.s === 'M-N3' && g.st === 'C'), 'M-N3 (zuletzt C) ist eine Luecke');
   assert.ok(heute.fokus.includes('wordprob'), 'naechster Schritt der Schule im Fokus');
@@ -452,18 +452,18 @@ jedeWelt('Paket 2: supplied per-evaluation headings survive CLI import, fresh-de
    for(const lang of ['en','de']){
     S.holen('setLang')(lang);
     const T=S.holen('schoolTexts')(lang==='de'), U=S.holen('SCHOOL_UI')[lang];
-    const subject=S.holen('schoolSubjectHTML')('learner');
     const fallback=lang==='en'?'Further assessments':'Weitere Einschätzungen';
-    const headings=[...subject.matchAll(/<h4 class="psub">(.*?)<\/h4>/g)].map(m=>m[1]);
-    assert.deepEqual(headings,['Teacher &lt;img src=x onerror=alert(1)&gt; &amp; reflection','Another original heading',fallback]);
+    const headings=['Teacher &lt;img src=x onerror=alert(1)&gt; &amp; reflection','Another original heading',fallback];
+    const details=[];
     for(const [i,t] of replay.tasks.entries()){
-      const detail=S.holen('schoolDetailHTML')(t,U,T,lang==='de');
-      assert.ok(detail.includes('<h4>'+headings[i]+'</h4>'));
+      const detail=S.holen('schoolDetailHTML')(t,U,T,lang==='de');details.push(detail);
+      assert.ok(detail.includes('<h4>'+headings[i]+'</h4>'),'actual Evaluation details preserve each exact escaped source heading/fallback');
       assert.ok(!detail.includes('<img'),'source heading cannot create markup');
-      assert.ok(detail.includes(Object.keys(t.atl)[0]),'teacher term remains intact');
+      assert.ok(detail.includes(Object.keys(t.atl)[0]),'teacher term remains intact at the actual destination');
     }
-    assert.ok(subject.indexOf('Source term')<subject.indexOf('Another original heading'));
-    assert.ok(subject.indexOf('Other source term')<subject.indexOf(fallback));
+    const shown=details.join('');
+    assert.ok(shown.indexOf('Source term')<shown.indexOf('Another original heading'));
+    assert.ok(shown.indexOf('Other source term')<shown.indexOf(fallback));
    }
    saved=Object.fromEntries(S.ablage);
   }

@@ -67,6 +67,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
  while(walker.nextNode()){const n=walker.currentNode,e=n.parentElement;if(!norm(n.textContent)||!reachable(e)||e.closest('script,style,option,svg,.sr,.sr-only,.pslabels,[aria-hidden="true"],[data-bq-ordinal]'))continue;
   const e1Issue=e.closest('[data-issue="BQ-3002"]');
   if(e1Issue&&!e.closest('[data-issue="BQ-3002"] > summary')){if(!seen.has(e1Issue)){const shape=[...(e1Issue.querySelector(':scope > .bq-inline-body')||e1Issue).children].filter(x=>x.tagName!=='SUMMARY'&&reachable(x)).map(x=>[x.tagName,norm(x.textContent)]);if(JSON.stringify(shape)!==JSON.stringify(e1Help[baseline?'before':'after']))issues.push('E1 exact entire approved empty parent help copy/structure; no hidden row/history exemption');outside.push('APPROVED_E1_CURRENT_HELP_COPY');seen.add(e1Issue);}continue;}
+  if(e.matches('#pLearnMore > .bq-row > span.bq-muted')){if(baseline||norm(n.textContent)!=='Anwenderhandbuch')issues.push('Nachtrag B3 exact approved handbook subtitle');continue;}
   if(removed(e))continue;
   if(revisedFAQ(e)||revisedIntro(e)||revisedAdvice(e)||addedOverviewFooter(e)){
    if(teil1){const group=e.closest('[data-faq]')?.dataset.faq||(revisedAdvice(e)?'advice-'+e.closest('[data-parent-quest]').dataset.parentQuest:addedOverviewFooter(e)?'overview-footer':'coming-intro'),bag=facts['TEIL1-current-'+group]||(facts['TEIL1-current-'+group]={});for(const token of norm(n.textContent).toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu)||[])bag[token]=(bag[token]||0)+1;}
