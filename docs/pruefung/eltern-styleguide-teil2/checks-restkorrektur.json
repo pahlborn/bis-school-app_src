@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "task": "CODEX-BQ-PARENT-TEIL2-20261211-01",
+  "atUTC": "2026-12-11T09:23:19.395155+00:00",
+  "sourceSHA256": "8751d09a2aad4b58c627249399010f42138b961bd7e5c4e1cadc0de9a3b902e3",
+  "status": "corrective checkpoint; independent overall UI acceptance blocked on pending shared fieldset/legend clarification",
+  "costs": "unknown",
+  "currentInputs": {
+    "index.html": "8751d09a2aad4b58c627249399010f42138b961bd7e5c4e1cadc0de9a3b902e3",
+    "tests/eltern-styleguide-teil2.test.mjs": "9e22272958c52cafe018f84da8c38e5ee58e9c1cb5e6107226874a4aa63d9798",
+    "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+    "tests/module/eltern-styleguide-teil2-guard.test.mjs": "31729a06cb768e154a628367833f5a66550aaa8f634737eb360644b91b7820d0",
+    "tests/fixtures/eltern-styleguide-teil2-allowance.json": "b7495a68b53eb133a01a2e5cff9c83291dbf12824ebf9000a7f0d12b2814b9d2",
+    "werkzeug/eltern-styleguide/teil2-pages.mjs": "69104f53db9b8cfe19239f4f1cc1211457833504e6c9c0e3dadecb0d927921ee"
+  },
+  "targeted": {
+    "lastAffectedRun": {
+      "started": "2026-12-11T09:22:17.570275+00:00",
+      "finished": "2026-12-11T09:22:32.057206+00:00",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=Teil2 remapping|Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains",
+        "tests/eltern-styleguide-teil2.test.mjs",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs",
+        "tests/module/eltern-styleguide-teil1-guard.test.mjs"
+      ],
+      "exit": 0,
+      "before": {
+        "index.html": "8751d09a2aad4b58c627249399010f42138b961bd7e5c4e1cadc0de9a3b902e3",
+        "tests/eltern-styleguide-teil2.test.mjs": "9e22272958c52cafe018f84da8c38e5ee58e9c1cb5e6107226874a4aa63d9798",
+        "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs": "31729a06cb768e154a628367833f5a66550aaa8f634737eb360644b91b7820d0",
+        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "b7495a68b53eb133a01a2e5cff9c83291dbf12824ebf9000a7f0d12b2814b9d2",
+        "werkzeug/eltern-styleguide/teil2-pages.mjs": "69104f53db9b8cfe19239f4f1cc1211457833504e6c9c0e3dadecb0d927921ee"
+      },
+      "after": {
+        "index.html": "8751d09a2aad4b58c627249399010f42138b961bd7e5c4e1cadc0de9a3b902e3",
+        "tests/eltern-styleguide-teil2.test.mjs": "9e22272958c52cafe018f84da8c38e5ee58e9c1cb5e6107226874a4aa63d9798",
+        "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs": "31729a06cb768e154a628367833f5a66550aaa8f634737eb360644b91b7820d0",
+        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "b7495a68b53eb133a01a2e5cff9c83291dbf12824ebf9000a7f0d12b2814b9d2",
+        "werkzeug/eltern-styleguide/teil2-pages.mjs": "69104f53db9b8cfe19239f4f1cc1211457833504e6c9c0e3dadecb0d927921ee"
+      },
+      "unchanged": true
+    },
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "skip": 0,
+    "unchangedOriginalColorAndPayloadTests": "last broader narrow run 3:10 tests9pass1fail; only remaining new withdrawal projection expectation corrected in run5. No combined fullsuite claim."
+  },
+  "producer": {
+    "receiptSHA256": "c346ec7813b2a5f1f95f8ba61c626b4361ca3f138cc1e6c7209489233ef01ccb",
+    "harnessSHA256": "69104f53db9b8cfe19239f4f1cc1211457833504e6c9c0e3dadecb0d927921ee",
+    "states": 42,
+    "pairs": 42,
+    "nativeJPEG": 84,
+    "width": 390,
+    "configs": [
+      "de:light"
+    ],
+    "sourceBefore": "8751d09a2aad4b58c627249399010f42138b961bd7e5c4e1cadc0de9a3b902e3",
+    "sourceAfter": "8751d09a2aad4b58c627249399010f42138b961bd7e5c4e1cadc0de9a3b902e3",
+    "viewportChecks": [
+      {
+        "nativeViewport": "App second actual criterion fieldset",
+        "full": false,
+        "top": 518.46875,
+        "bottom": 914.84375,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 396.375,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "App original Criterion2 legend",
+        "full": true,
+        "top": 518.46875,
+        "bottom": 541.65625,
+        "left": 44,
+        "right": 135,
+        "width": 91,
+        "height": 23.1875,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "Guide second actual criterion fieldset",
+        "full": false,
+        "top": 0.328125,
+        "bottom": 388.25,
+        "left": 41,
+        "right": 349,
+        "width": 308,
+        "height": 387.921875,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "Guide original Criterion2 legend",
+        "full": true,
+        "top": 0.328125,
+        "bottom": 23.515625,
+        "left": 52,
+        "right": 141,
+        "width": 89,
+        "height": 23.1875,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "App actual history heading",
+        "full": true,
+        "top": 596.5625,
+        "bottom": 614.3125,
+        "left": 57,
+        "right": 333,
+        "width": 276,
+        "height": 17.75,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "App actual first stored history entry",
+        "full": true,
+        "top": 626.3125,
+        "bottom": 794.6875,
+        "left": 79,
+        "right": 333,
+        "width": 254,
+        "height": 168.375,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "Guide actual history heading",
+        "full": true,
+        "top": -0.390625,
+        "bottom": 17.359375,
+        "left": 65,
+        "right": 325,
+        "width": 260,
+        "height": 17.75,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "Guide actual first stored history entry",
+        "full": true,
+        "top": 37.359375,
+        "bottom": 280.921875,
+        "left": 105,
+        "right": 325,
+        "width": 220,
+        "height": 243.5625,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "App actual history-withdraw heading",
+        "full": true,
+        "top": 19.078125,
+        "bottom": 38.265625,
+        "left": 37,
+        "right": 353,
+        "width": 316,
+        "height": 19.1875,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "Guide actual history-withdraw heading",
+        "full": true,
+        "top": 18.609375,
+        "bottom": 37.796875,
+        "left": 84,
+        "right": 306,
+        "width": 222,
+        "height": 19.1875,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "App closed worksheet summary",
+        "full": true,
+        "top": 829.21875,
+        "bottom": 964.296875,
+        "left": 33,
+        "right": 357,
+        "width": 324,
+        "height": 135.078125,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      },
+      {
+        "nativeViewport": "Guide closed worksheet summary",
+        "full": true,
+        "top": 1.421875,
+        "bottom": 119.203125,
+        "left": 42,
+        "right": 348,
+        "width": 306,
+        "height": 117.78125,
+        "viewportWidth": 390,
+        "viewportHeight": 1100
+      }
+    ]
+  },
+  "historicalRawLogs": {
+    "final-narrow-recovery.log": {
+      "sha256": "7f230e4dc9d99a31f1d8b61cee270033f28549f9e7c602bdb9ff86b7a950354a"
+    },
+    "final-narrow-recovery-2.log": {
+      "sha256": "92831b854139f16064ad96d8723bf3af93fdc2fea2ea29e85109f1613380df4d"
+    },
+    "final-narrow-recovery-3.log": {
+      "sha256": "73806a94b5184fa050c93c7cfcb559e44051a2d9af55cff436ce66d75466f661"
+    },
+    "final-narrow-recovery-4.log": {
+      "sha256": "db4e55ccd7bb3d5e1155702537ca4421f5d7d645a21d4f0edeb9e0b18d315ab0"
+    },
+    "final-narrow-recovery-5.log": {
+      "sha256": "4c86e3de0d2bf6709522dc2584a5bcef349d8bf6d2f8680d711166d840a283a2"
+    },
+    "final-history-reference.log": {
+      "sha256": "987c64a509e7772e7b27ff817903ee8923d1137d6a0f736b84e9546177d0ab48"
+    },
+    "anchor-proof-390.log": {
+      "sha256": "987c64a509e7772e7b27ff817903ee8923d1137d6a0f736b84e9546177d0ab48"
+    },
+    "anchor-proof-820.log": {
+      "sha256": "21743f5783d0c8293728b37b0c3c6022f89e11e8647ae83ca9ceb2507c7bf2ee"
+    }
+  },
+  "externalHistorical4ba": {
+    "head": "4ba881edc04b2eabdc738c115f70ed1b8cf96c79",
+    "ciRun": 48748051705,
+    "tests": 1516,
+    "pass": 1514,
+    "fail": 2,
+    "skip": 0,
+    "shards": 6,
+    "matrixRun": 48748051766,
+    "artifact": 16502478025,
+    "states": 42,
+    "pairs": 504,
+    "nativeJPEG": 756,
+    "archiveBytes": 40124109,
+    "archiveSHA256": "c4f20946f1c084eaaef202e55e0ca6bcb44aa22abbdf79320ce210648d67c799",
+    "currentSourceBinding": false
+  }
+}

@@ -1,3 +1,23 @@
+# Aktueller enger Restkorrekturcheckpoint
+
+Aktuelle Produktquelle: `8751d09a2aad4b58c627249399010f42138b961bd7e5c4e1cadc0de9a3b902e3`, weiterhin0.166.2-beta. [Exakte Eingaben, tatsächliche Abschlüsse und Rohloghashes](checks-restkorrektur.json). Die vollständige neue CI/Actions-Matrix und unabhängige Deltaprüfung folgen auf dem sauberen Commit. **Gesamt-UI-Freigabe offen:** [fehlender gemeinsamer Fieldset-/Legend-Baustein und ausstehende Benutzerklärung](shared-css-bedarf.md).
+
+Die engen Produktänderungen seit4ba sind Source-Back wieder klein14px, kanonische TD-Farben für originale Teacher-/Self-Stufen, eigene unveränderte Manual-Zähler-Spans und die Page5-Rahmenausnahme der Verlaufsrücknahme. Beide aus Workbench-Werten abgeleiteten Fieldset-Zusatzregeln sind vollständig zurückgenommen. Keine neue Baseline-/Guide-Regel, keine Handler-/Datenänderung.
+
+|Tatsächlich abgeschlossener Gegenlauf|Ergebnis / konkrete Grenze|
+|---|---|
+|Enger Satz mit echten H02-/Editor-/Consent-/Remapwegen, vier alten/neuen Quellguards, ursprünglichem Paket3-C-Payload-/Aktionsfall und unverändertem Teacher-/Self-Farborakel|10Tests,9bestanden,1fehlgeschlagen,0übersprungen. Nur der neue Withdraw-Testaufbau war noch rot; alle übrigen9 abgeschlossen.|
+|Genau betroffener vollständiger Remap-/Withdraw-Fall plus vier Quellguards nach präzisierter Erwartung|5/5 bestanden,0fehlgeschlagen/abgebrochen/übersprungen. Echter Page5-Header/Zurück/Kind/H3/komplette Erklärung; Zurück und Abbrechen ohne Schreib-/Lernänderung; ausdrückliche Rücknahme fügt exakt eine Originalrevision hinzu und ändert nur ihre ursprüngliche Schulprojektion.|
+|Aktueller nativer Producer390/DE/hell|42Zustände/42Paare/84JPEGs, vorher/nachher exakt gleiche aktuelle Quelle. Echte Guide5.4-Rücknahme; History-H4+erster Eintrag, zweites Fieldset+Legend und beidseitig geschlossene Blattliste nach beiden Aufnahmen im nativen Viewport geprüft.|
+|Frühere Ankerprobe390+820/DE/hell|Je42/42/84 bestanden vor letzter5.4-Referenz-/Rahmenkorrektur; ausdrücklich historische Probe, kein aktueller820-/Vollmatrixnachweis.|
+
+Die neuen roten Autorläufe bleiben mit Namen und Hash erhalten: erste falsche16px-Annahme gegenüber tatsächlichem kanonischen12px; zu breite Referenz-/App-Details-Selektoren trafen verborgenen beziehungsweise zusätzlich verschachtelten Quellenbeleg; abschließend falsches vollständiges Lernzustand-Gleichheitsorakel nach **ausdrücklich bestätigter** Rücknahme. Vor Bestätigung bleiben vollständige No-write-Orakel unverändert. Danach schützt ein vollständiger exakter Zustandsvergleich die vorgesehenen alten Revision-/Projektionsfolgen und alle anderen Lern-/Reward-/Historienwerte. Kein Produktfehler wurde dafür verdeckt, kein Test übersprungen; keine pauschale Flakebehauptung.
+
+Der tatsächliche4ba-Vollstand ist historisch: CI1516Tests/1514bestanden/2fehlgeschlagen/0übersprungen über sechs Shards, nur alter3-Spalten-Test und tatsächlich falsche Rubrikfarbe. Sein [erfolgreiches Actions-Artefakt](https://github.com/pahlborn/bis-school-app_src/actions/runs/48748051766/artifacts/16502478025) enthält42Zustände/504Paare/756JPEGs,40.124.109B; es ist **nicht** an die neue Produktquelle gebunden. Aktuelle Bilder/40er-Auswahl und endgültige CI-Ergebnisse werden erst aus dem neu ausgeführten Quellenstand ergänzt.
+
+<details>
+<summary>Historischer4ba-Checkpoint und frühere vollständige Rot-/Gegenlaufhistorie</summary>
+
 # Aktueller Korrekturcheckpoint und tatsächliche Prüfungen
 
 Aktuelle Produktquelle: `841b779c21ee2b041074f56e809886062f3cd3ca53f93cac5495cdf6378be6d5`, Version0.166.2-beta. [Maschinenlesbarer aktueller Kontextnachweis](checks-context.json) bindet Quelle, eingefrorene Eingaben sowie echte Log-/Receipt-/Bildhashes. Alle konsolidierten RA02–12 sind konkret [disponiert](ra-disposition.md); das ist keine unabhängige Freigabe. Vollständige aktuelle PR-CI, komplettes Actions-Artefakt und unabhängige Schlussprüfung folgen auf dem sauberen Korrekturcommit.
@@ -115,5 +135,7 @@ Die unabhängige Prüfung erweiterte RA-P2-03/06 nach den grünen d430-Läufen u
 Der Zwischenlauf `context-recovery-final.log` wurde nach zwei konkreten C1-Rückwegfehlern und Eingang des konsolidierten Referenzinventars beendet; er ist kein vollständiger grüner Lauf. Ursache war tatsächlich der neue DOM-Ort des Zurückknopfs bei unverändertem altem direkten Selektor. Genau dieser Präsentationsselektor wurde angepasst, und der gesamte restliche `renderSheets`-Körper wird nach Rücknahme dieser einen Änderung bytegleich geprüft. Die echten Teacher-/C/G-Rückwege bestanden danach im konsolidierten Fokuslauf. Dieser Fokuslauf ergab11/12: ein neuer Guide-Testaufbau verwendete versehentlich einen Mehrfachselektor als eindeutig. Die originale Guide-Hierarchie wird nun über ihre echten, jeweils einzeln geöffneten Disclosure-Kontrollen verglichen; anschließend bestand der H02-Gegenlauf1/1 mit tatsächlichem44px-/Margin-/Schriftvergleich und negativen alten57px-/8px-Abweichungen. Die übrigen11 Fälle einschließlich nativer zugänglicher Tabellenstruktur, Remap/Quellenaktionen,4Pins und534-Nicht-UI-Erhalt bestanden. Ein zusätzliches echtes altes Schema-Formular prüft nun Vorschau/Bearbeiten/Abbrechen/Bestätigen in gemeinsamer Zeile und den unveränderten ursprünglichen Zuordnungs-Payload,1/1 bestanden; der vorhandene lange vollständige Legacy-Transfer-/Kindrundenfall läuft weiter in der vollständigen PR-CI.
 
 [Alle konsolidierten RA-Dispositionspunkte](ra-disposition.md) unterscheiden konkrete Implementierung und noch erforderliche endgültige Actions-/CI-/unabhängige Nachweise.
+
+</details>
 
 </details>
