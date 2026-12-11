@@ -50,6 +50,7 @@ test('STEP2 actual overview, first steps, About/principles/data navigation and o
 
 test('STEP2 every actual parent source/licence/school link is anchored and has no external effect before Continue, Cancel or Escape',async t=>{
  const original=await readFile(root+'index.html','utf8'),source=original.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__s2ExitCalls=[];window.__s2ExitLifecycle=[];new MutationObserver(rs=>{for(const r of rs)window.__s2ExitLifecycle.push({at:performance.now(),kind:r.type,attribute:r.attributeName,tag:r.target.tagName,id:r.target.id,open:r.target.open,hidden:r.target.hidden});if(window.__s2ExitLifecycle.length>200)window.__s2ExitLifecycle.splice(0,100);}).observe(document.querySelector('#aboutBody'),{subtree:true,childList:true,attributes:true,attributeFilter:['open','hidden','style']});performParentExit=(url,target)=>window.__s2ExitCalls.push({url,target});})();</script>`),f=await styledFixture(t,{source}),p=f.page,inventory=[];
+ await f.K.page.evaluate(async()=>{await window.__step2.kontoAbgleich();});await p.evaluate(async()=>{await window.__step2.kontoAbgleich();});
  assert.equal(await p.locator('[data-support-mail]').count(),0,'default empty support configuration does not expose a mail action');
  for(const state of['about','concept','backup']){
   if(state==='about')await elternSeite(p,'aboutapp');else if(state==='concept'){await elternSeite(p,'aboutapp');await p.locator('[data-phelp-concept="principles"]').click();}else await elternSeite(p,'backup');

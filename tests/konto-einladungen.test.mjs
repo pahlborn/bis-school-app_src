@@ -191,7 +191,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   assert.equal(P.da('#kQrWeg'), false, 'eingeloest: nichts mehr zurueckzuziehen');
   P.klick('#kQrFertig');
   assert.match(P.abschnitt('family'), /✓ Kathie ist angemeldet und gehört zur Familie\./);
-  assert.match(P.abschnitt('family'), /Kathie\s*\(kathie\)/);
+  assert.match(P.abschnitt('family'), /Kathie\s*· Benutzername kathie/);
 
   // Kathie uebt; nach dem Abgleich sieht Peter ihren Stand
   ueben(K, 3);
@@ -219,7 +219,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   assert.deepEqual(A.wert('kidChoices()'), ['kathie'], 'Anna sieht dasselbe Kind');
   assert.deepEqual(A.antworten(K.sitzung().id), antwortenK, 'mit demselben Stand');
   A.einstellungen('familie');
-  assert.match(A.abschnitt('family'), /Kathie\s*\(kathie\)/);
+  assert.match(A.abschnitt('family'), /Kathie\s*· Benutzername kathie/);
 
   // zurueckziehen: im QR-Code ...
   P.einstellungen('familie');
