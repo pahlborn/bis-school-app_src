@@ -26,8 +26,31 @@
       "result": "PASS",
       "manifest": "/tmp/bq-c20-first-matrix/manifest.json",
       "sourceWasDirty": true
+    },
+    {
+      "scope": "complete retained420guard plus exact old/approved/negative C20 Guide helper probes",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4155.553433,
+      "commit": "1eb7ea6de169faa0be28b4426356826aa10f7273",
+      "rawLog": "/tmp/c20-part3-guard.log"
+    },
+    {
+      "scope": "local full suite intentionally terminated on coordinator instruction",
+      "exit": 143,
+      "result": "no total result, not PASS",
+      "commit": "ee66074c8787968a4befdd4a1ebd2ff54a97c01d",
+      "rawLog": "/tmp/c20-full-ci-ee66074.log"
     }
   ],
   "currentActionsCI": "pending new draft",
-  "independentReview": "pending separate checker"
+  "independentReview": "pending separate checker",
+  "selectedImages": {
+    "count": 32,
+    "bytes": 2013911,
+    "manifest": "bildauswahl.json",
+    "codeSourceFilesVerified": 382
+  }
 }

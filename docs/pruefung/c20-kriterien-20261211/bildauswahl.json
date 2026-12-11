@@ -1,0 +1,1521 @@
+{
+  "task": "CODEX-BQ-C20-20261211-01",
+  "synthetic": true,
+  "physicalDevice": false,
+  "captureSourceCommitReportedByProducer": "5a7e0110f7c3f8fe603120769097cbcf54fab976",
+  "captureSourceWasDirty": true,
+  "allCapturedCodeFilesVerifiedIdenticalToCommit": "ee66074c8787968a4befdd4a1ebd2ff54a97c01d",
+  "originalManifestSHA256": "797593342b997ff35796da9e7dfe782a742b3ee97d35c881b4882cac4a65c0e6",
+  "originalManifest": "/tmp/bq-c20-first-matrix/manifest.json",
+  "format": "native visible viewport JPEG80; fullPage:false; no reference/DOM/image editing",
+  "pairs": 48,
+  "fullCaptures": 72,
+  "selectedCount": 32,
+  "selectedBytes": 2013911,
+  "filesSHA256": {
+    "tests/eltern-styleguide-c20-guide-inversen.mjs": "1335479bdd68ea0f88b90bf8db0579289edce1549a4521a6a58efccd45c6df0a",
+    "tests/eltern-styleguide-c20-hilfen.mjs": "9d77fd2ad733416b067428f82854871a4a8ac39124b8b03871a2280abacc012d",
+    "tests/eltern-styleguide-c20-inversen.mjs": "9cfc161ea787914bc016ca6d022291e1b4a3ef27c2aeb61d199aea4cc17aef07",
+    "tests/eltern-styleguide-c20.test.mjs": "618ce84ba25a063f2244b6ae4d0e5d7bd5cc466dc926241daed2724e977d54c4",
+    "tests/fixtures/eltern-styleguide-c20-allowance.json": "201f617f1155b117be26e7ce231fe11af9889e0bb05531fe436a66c54f8ee130",
+    "tests/fixtures/eltern-styleguide-c20-guide-allowance.json": "57c28f2a3e1b3043d770bfe941359ea107f5dab4228a1a718bc0bd9543a4a589",
+    "werkzeug/eltern-styleguide/c20-matrix.mjs": "d31d2c170099cf347d934b92db16eeb52bb995719e0a3b930ded379390cf135a",
+    "index.html": "07871ea62c747e7556c1089d058efb8ee1354913eb73a0bb78bd0c613f6500eb",
+    "package.json": "4637fbeb9f97e079dcf29dc020bf763d6b163b28111cfb47fa8703be6cb9ac18",
+    "src/module/abgleich.mjs": "75a790a834e6eb18a3014cd02648c13a56c3f331581f2289dfb59df40d0953cd",
+    "src/module/ableitung.mjs": "ecf0f56f532454f1f17c0e92c4bba286f1f6d0fedb4e799fcebd8aadf3d70947",
+    "src/module/adventgeschichte.mjs": "d772a286219139b4c42d63f8b0fd0ee1db91a92e097d9a395cc2abe817e52af9",
+    "src/module/adventgrafik.mjs": "f90b4cefc2e2f6d6bce4b1c1b0a4ef96af6ea0d42ac597dc9f3751556433a18c",
+    "src/module/anmeldung.mjs": "e34f197ed7a51f66be00dd792a50ec2a475b2a16970bc88304476eb86f175b2b",
+    "src/module/annahme.mjs": "fe831d206f1819a9f342f0d0f36f8a1ae2dbf778bd8f83b0d295ad7f9b2fd493",
+    "src/module/ansichtszustand.mjs": "f68d272f1b6798cb7c7b93ccb8d4d4b6142464824717bec49f430740e0c11f1f",
+    "src/module/aufgabenbanken.mjs": "63b897a12fbe65ec123af0e646d7a6cf41063e73d7560d1b8153c0b53b6a6d3c",
+    "src/module/bereiche.mjs": "48b8f16a7631427510ca3b82c193827e7d73bd7facea2235bb8efbe8a2a402d5",
+    "src/module/einladung.mjs": "47fa6d44328cb52193b8e93ffab1de3dab559f647861b4e01661488d256dba2e",
+    "src/module/elterntexte.mjs": "dda66680cab051276d46d9cf4dcf2aabe7d544c56af8af2c24c68109be6e9859",
+    "src/module/elternuebersicht.mjs": "0ee658a000f1bd28cc8e21068c4f69edf329ec554a63f40d5a5d0cabf6cd9349",
+    "src/module/ereignisse.mjs": "233e15f4d66b97f4e529447bbe3ce78a601c0bbe4807c1fe7eea3d09568cde5b",
+    "src/module/evaluation-consent.mjs": "5706d946fc41d5ed59671fe797c72747bb6e3b98f4d0947f36d856d47eddcecf",
+    "src/module/evaluation-uebernahme.mjs": "6f3ede2112248b2357cf05c6db8fdba0e1f0ea1f2af6d0bbbaf16b385ba414e6",
+    "src/module/evaluation-zuordnung.mjs": "2551ac4286e273fc408f99b922283f17b41395f92a243958e50cac313c92f978",
+    "src/module/geraete.mjs": "41923a0ad104526a41257ef1c561c1523d58e10939987b4f55902b3dcbdbcfe0",
+    "src/module/geraeteabgleich.mjs": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+    "src/module/geraeteverbindung.mjs": "719133d3c6f841f3c9b95afaa7dff6c1ba0e24f7fe6bf8cb8bcce2d930a83eac",
+    "src/module/geschichten.mjs": "f78da192c04ac57a40603e61f93719b6e1422d863e18041a1bff9362683e84d1",
+    "src/module/github.mjs": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+    "src/module/grundlage-beispiele.mjs": "f37fcf415a3cd0ce79e3aa6fbb440dfae5f191253275df0f8c7ddec6b5f29590",
+    "src/module/grundlage.mjs": "3713e9c648a737cf845e7546ad24328f19d00b1d10cd3dca0c82fa1e14e490a8",
+    "src/module/inhaltsfeedback.mjs": "c0d62ca73ee97a5b7334950fee4c47fe4215a065d3809a2597100192bc4e0d23",
+    "src/module/kinddaten.mjs": "9bdbab7f8896d64bfaa69ab3b90f5e727f568d0e96afa667825550f59b331fcb",
+    "src/module/konto.mjs": "19a1a3c093ca1a78b7723b6d25f22e236f85b9f5a09f6efbe1437c0767e75409",
+    "src/module/krypto.mjs": "38a7ef98e9504c67e87d557db5549072131d1d2e72261dd3300084bb11aa2e23",
+    "src/module/lesen.mjs": "c521b7bda3e0ebd8f768710fba7f57d05540d0dc3f4dd984a061d4d818e1cf3c",
+    "src/module/lueckentexte.mjs": "e6dd55d4ab5fb718e3b5e6b56beef94e17fd10ba801f6ffdddd0618dfb492693",
+    "src/module/lueckenverlauf.mjs": "1577ea6f9951ec52bc86a025ecc5779fb2baf136ab4ab05fd9a7c7482c4d34e8",
+    "src/module/module.json": "556a335713ef5bc74a95561a55ed545ec582221227b7eaa5ece080a6f197a0fa",
+    "src/module/motivationsworte.mjs": "47801b85908ac0daf776425c1806c2a0d65a20163505804f7fc822b9c57b5dfc",
+    "src/module/neuland-grundlage.mjs": "20152242e4647bae66c8704b165c448a97e25656aab6e18276ee0fbf9c7c8e3c",
+    "src/module/parent-loading.mjs": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+    "src/module/passwort.mjs": "f017f0eec903cca16c6b8d168b938d3655b6f8013a82d692aeac9922e3ad269f",
+    "src/module/practice-settings.mjs": "2c36b10d188f0967989d6ab03c2beddc6cbf17dfac0bab7bb3ee55196c206e00",
+    "src/module/practise-heute.mjs": "651c55b50d2095619e88d7ba4813781152d17e934af59768f7d2b39b7fe6960a",
+    "src/module/qrcode.mjs": "9860bf9596d9ea4b9d5d908cc10f3f83776d33522fc9bc5297eaae0aa6499818",
+    "src/module/qrlesen.mjs": "9f8b17905e61e5652050f798a33a52936387ddf1bd4ecea7bb91723c8f4e3912",
+    "src/module/rechte.mjs": "9081b16903f9026408b4a4ddc75d35638e7fb19fa798e94b1e49987ddf005002",
+    "src/module/runde.mjs": "213b9ba9d98bda9f55f7a0615bc295ffd04146ae813e723bff3b18ed9f71b3ce",
+    "src/module/rundungsfragen.mjs": "b4eab43a0063b922a630b359fd41450c7ee9e88d052f8b16fc49921a5441548d",
+    "src/module/schnappschuss.mjs": "c5dac92e7634ac94bda92d2b577d0442954411d6f18f3461a95e5a4df303783a",
+    "src/module/schreiber.mjs": "aa2c8b7cabe891b7db576bc3f5f53660061ee7314e008a62806f1ae904565898",
+    "src/module/sicherung.mjs": "d964dfb50a102af9deacdc9aaca8f5578627b45ea0b2ed989553912ad977408d",
+    "src/module/speicher.mjs": "4a55ff4a9040b29ef2c55e3926f6adde334a2f528b833208f9a78ab32e5e8c4a",
+    "src/module/sprachfragen.mjs": "f393ba72fa07ec67f98ee31aac0613964c738f58f3a80bb953d1e86730508edc",
+    "src/module/standardkatalog.mjs": "a70f475b6804f49288cc3f94392169a61cd82c9aa32c6fb43973f93126a3cf96",
+    "src/module/sterne.mjs": "e4bc2701f39081dd9be8e387e7ae8d8b78307ff81ce25c60dc572c84a624a1dd",
+    "src/module/tagesinhalte.mjs": "b07b802f5c2e8df5b21619fedf233a6dffdb94f2e5a0a9ee9768d13d802eedfd",
+    "src/module/textfragen.mjs": "0644d5e9c9f3eb41f16e9c791a96c1deabee31902ec63d0bf40ffc92642f4d55",
+    "src/module/titel.mjs": "144597ab2516cd2fddf59c8419222377a6664545e40fcd51e05bfc55a0aa22a1",
+    "src/module/wissen.mjs": "95d349d0d43fdce9870ca583ed354cdc62d1639a68b6af13144d2ff859eeb91c",
+    "src/module/wissensbaum.mjs": "dae049735572ca514fa541f59ddcd385dbc08cd2b1d9beaafcdc32eb11425c2d",
+    "src/module/witze.mjs": "c3db97f93372129d28b97d8eadc854f332275afcc82f348fee7e4139db2cd08d",
+    "src/module/zahlenfragen.mjs": "a4caed6ec8c5de83de853db2929458dbef59803b4392dc348b26218433bc059d",
+    "src/module/zulassung.mjs": "4ecabb9e9b82b563e5eac41e0a1f02313d0754da2494b1c6d8abf49c0bb1f35f",
+    "styleguide/OFL.txt": "22607b1af6f37ca5e574db752cd624ec243321402ae6162036a11f2875802915",
+    "styleguide/README.md": "270480adcd2e26672d6521367bf446669192343ebc4c8f308eb8c618ee264bac",
+    "styleguide/bausteine.css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+    "styleguide/index.html": "b4c432f1d9a7565a0411ee3003735f429426fc9d68ec1583aa9eab3b88654454",
+    "styleguide/lieferung2-1213.js": "0ba411749dc7d912f399eb618103feb25737828f3d5bafa3f79f85ec247472cb",
+    "styleguide/lieferung2-15.js": "466ad9a391cd7e721533b4be4b66726dbab34fb0aa8a3a3230da2f033ffa69f2",
+    "styleguide/lieferung2-23.js": "486f57550a4b97dec243e22c138f2f66ab452bfe9f26b1ae0a4b293f3500cd2e",
+    "styleguide/lieferung2-5614.js": "405c80e9753b61adb54c1e40ef826e991def9fbee380a988fff21091f942f67c",
+    "styleguide/lieferung2-711.js": "57da44f50ff308e2651725b417f51ec719ba449124be2f1a3326ab15975943f8",
+    "styleguide/lieferung4-admin.js": "75ffaa5fdcb161a01e49441629ef5605c4ce08d84c77cc764d654050b4441090",
+    "styleguide/lieferung4-global.js": "b1739f2736736f276721ede09368bef5cdd1e2f8161e02fea96aa1cc94661e64",
+    "styleguide/lieferung6-meldungen.js": "21757e6be3124f41c988ee4b60930846ed52051481a04821cb36a4109bdc81ac",
+    "styleguide/pruefen-lieferung2-b.mjs": "f00a81332d9fc192b7243bc5a42ca5a54c795ab57f84e2bb6eee6b29d27379c8",
+    "styleguide/pruefen-lieferung2.mjs": "b4e9cf0b8cb94cb75a461c47d79cba9d8deac77cc4940069697577e28d090740",
+    "styleguide/pruefen-lieferung3.mjs": "5f1a33a05eb2f221c7648d4745ea345b406a0e65e73980da603fffb732efb6c7",
+    "styleguide/pruefen-lieferung4.mjs": "d1caa7381519fee6b279ee4ef48123916c659969978a23b16bd7802b43e0c7dd",
+    "styleguide/pruefen-lieferung5.mjs": "c9ca2f5013de857e9116628071bddf1df77a59b5eff551c5091da66cbcf9c79e",
+    "styleguide/pruefen.mjs": "5246a9012d518f9a8ea9a0f7908d29c44b70a1b48579ca302c62bcdb516d38be",
+    "styleguide/stand.js": "5b8ca918a96b27e8657bfe4641d761017febdf5a2e98124d7e6f8a0579e5093a",
+    "styleguide/styleguide.js": "2d725ca5a0a9562b5c047a183df3992e731835782116e25c1b160f7073432002",
+    "tests/abgleich-app.test.mjs": "c07b65e5c5f83b7a38222384a86fb4f093665bd85f5946f8e6ba96b8d76b8bfe",
+    "tests/ablage.test.mjs": "dc7805d821b557090e398b6bb0ac6e5c0611f30152ab9475e3fdb15b8e65dc23",
+    "tests/ableitung-vergleich.test.mjs": "f3790659d9efb3e4b602d03e92f18f4c25ca4ae08f239ef3ddf70e201475f4a4",
+    "tests/about.test.mjs": "4d87e89932e85c51c7ede003d672036bd5bc56667e46b30f9c9ac4c4c458570b",
+    "tests/advent-nussknacker.test.mjs": "164e07e3e56aff6999b37fa00124da294843d955477ded78ddfc47f305b4b2de",
+    "tests/advent.test.mjs": "41999c6172f47d3de9096f8d552375fe415e5b5905f4bacc0782b7a19c8b67d2",
+    "tests/altlasten.test.mjs": "2bbcdbbd0174b3c093da22834c8c30bfab10f82994401545e8cb6c2b079cf363",
+    "tests/anmeldung.test.mjs": "0c8999eefb774edcd400b61dc8c3de35b0c6860ae8a1ebaaf206f20ccd514698",
+    "tests/app-hilfen.mjs": "b8047ea62dbe6e098078c6359e7ad324f6e4414385d8378777510fe13d608478",
+    "tests/app-sandbox.mjs": "29d37106c446e1f6d7f8c2ad093fc32dd816de4e8dcdedeeb478ff14da27de41",
+    "tests/app.test.mjs": "98cfc56da032d2bfe3b2f296200f6809382dbba1a9ab36bde7f3ffa8ac1bcc9e",
+    "tests/aufgaben-anpassung.test.mjs": "d9cdf2e67ecabd57ea41c34844925ba988526a6015de934817b6b784fb2077b1",
+    "tests/aufgaben-node.test.mjs": "7cfae74c89afdd862752f4c7dc1b4aa7c30d07b80819cdd3600b02872951f005",
+    "tests/aufnahme.test.mjs": "c305133bc5e5aa66ade213a2540f7a11652f8f9e8f1cb8c293be5cfd0ca66f2a",
+    "tests/auftrag1-grundlage.test.mjs": "b09c8daec5dba0fdbb5ca932420a293d8b9d3d770b13d7c1f52b63b16e25fa9e",
+    "tests/auftrag2-bestaetigt.test.mjs": "bb3f384263d1a9bf2b69f0c25ab872d4967c8078e728b64ff23a1d2bcc40a5b5",
+    "tests/ausblick.test.mjs": "54da307b81a2be66e1c2f453109e698aa8f1ef607bc85cb187a31e0adb76fb56",
+    "tests/begruessung.test.mjs": "ca4fd47e106dda178b0f2436e2848f9d209b878ed17d14e3f8712858d7c0e1ee",
+    "tests/beispiele.test.mjs": "73896032f1459b591cd194c47251430d873bce2074f0f3af0e23208acc1f1ca0",
+    "tests/blaetter.test.mjs": "8714a1801204248609557b1b9560557930728c2cec8e30a1b93b3c4599e29927",
+    "tests/e5-speicher-orakel.mjs": "c0ae48d14883528182286d83fd02324e59dd217a2513e8c10d08cb5e31e47199",
+    "tests/echt/github-echt.mjs": "4fed7e70c908e3509c718c009aad1cf60fdc2671cb53d4577b9d193dc3149423",
+    "tests/eltern-pdf-error-hilfen.mjs": "070a428b7e7378b17e86c55fb68d832a3e9453d746c204b722470f4293b5c1b9",
+    "tests/eltern-styleguide-nachtrag-inversen.mjs": "ce10a12c22d8b2707eca6b1b23527b23c8565bc8cbabec38c004678c6f099d31",
+    "tests/eltern-styleguide-preview-hilfen.mjs": "e4f6bfa7ce840d85d6ce3861e0111ce5dace79a2ef7a29306094c9e2cd09db0e",
+    "tests/eltern-styleguide-teil1-hilfen.mjs": "3c86eab35b4e96851585be05b8880148baae045e7ff4e7ed6aef9b450644c3b6",
+    "tests/eltern-styleguide-teil1-inversen.mjs": "f5e36cd5482e2b288ded34b55e9e23bc36cf8fbc212bf66c1ef47be99d6a50ee",
+    "tests/eltern-styleguide-teil1.test.mjs": "d4aea1e331cd7d893a3e933b4ff979f447c709f7edd0e80bb1655444ae7fbab2",
+    "tests/eltern-styleguide-teil2-hilfen.mjs": "34ebdc4b3a1fa50bd761ec3b183f166aa760e3b994ad1cf5eee56f61c7cf014c",
+    "tests/eltern-styleguide-teil2-inversen.mjs": "578b56d00a154a617561e3988f1b1076a26501f4f31fee09bb906c9fa1117bd5",
+    "tests/eltern-styleguide-teil2.test.mjs": "e4bea3d3323850a4cf1a62919e55db73658ecbb5d9258ef12b50c4b762ba65eb",
+    "tests/eltern.test.mjs": "f98d6af7b597576eeff86cddea4900a26cbb52b51a1e624fb2a29764c2fc46ed",
+    "tests/elternansicht.test.mjs": "258b3c0e7e13ff7e241c59e9f403fc574bda31975ff2966334817df3722edd0c",
+    "tests/elternbereich-a1.test.mjs": "4077373bd4166f1fc9a94d7fc484708cb2c411e19ab94575980c84bf36bf6b5b",
+    "tests/elternbereich-b1.test.mjs": "b2ffdaaa96b9db79331483b86ca0f0bd3632ba97b603baf80defae25a94aedd9",
+    "tests/elternbereich-b2.test.mjs": "fd3dece4a1fcdcd9337507125e96f6f0f1ba7cc0301ef18668253e0a1c6d5db5",
+    "tests/elternbereich-b3.test.mjs": "8acfc87009112e67faf98293dd6712b43d1a85d231b11d8ece07994c88885f94",
+    "tests/elternbereich-b4.test.mjs": "2bcb3c70c63a9b779776d7be580a70a25348eb4ad92ca92b2a2aed14df8f5a3d",
+    "tests/elternbereich-b5.test.mjs": "eb5ebbd5690cf270edf1721d9dc6c96925560bbf50fb557c966f7b0ef3367b66",
+    "tests/elternbereich-c1.test.mjs": "5c8c005904e5f648fcb247e74e2dd05785185af399bed0630bea017711072a4b",
+    "tests/elternbereich-d1.test.mjs": "ce1126e8433702ae10fa10962a38c6c5819980afb3808b2a526bd7075fbac35a",
+    "tests/elternbereich-d2.test.mjs": "0ac18ec2e28c89675a4b2d4fff566a9b9622a36f20a4f9018f3652f9ced38f55",
+    "tests/elternbereich-d3.test.mjs": "7bb7b8b50bb08876624ecb2dd68bb46e0a71324918f22a06d94489145014d94c",
+    "tests/elternbereich-d4.test.mjs": "1b64ec27045952f6b7119faf3c7a596f614a273d8e1fa78dfd5e81e574173b43",
+    "tests/elternbereich-e1.test.mjs": "ce8adcce4336d9a8a0891696ae95fdc1b444ff7a75ff0559930979149054ce0d",
+    "tests/elternbereich-e2.test.mjs": "8892862c8c11bbb3242bbaff9c0a4d72bf5e89a71a4ae1ef1ae5ae171c8241b1",
+    "tests/elternbereich-e3.test.mjs": "e0aa489be36dd865b708334001a23ef1b347d0194731a9745c55f88b5272bce3",
+    "tests/elternbereich-f1.test.mjs": "08b76bf1a9aa3446d28b4d11316344025cbe941f7264834ed327f9b8418cc5a2",
+    "tests/elternbereich-f2.test.mjs": "70b3a53462d30cb6b09b3db76a8023451c61abfd53635a80d49e6484e5c7b769",
+    "tests/elternbereich-f3.test.mjs": "11208b9a9d2a6c9f9cd01a81f94559b24d3b1c05d8cfd7a6fde7504cc9ccb7e3",
+    "tests/elternbereich-f4.test.mjs": "7c2cf5e2b629c35ed2ae7f9f881020c65d7f9cf4e88801706f770655c940e2e5",
+    "tests/elternbereich-f5.test.mjs": "141e2fd963ff9da11e6b05a750f569b17dd0bd522a3c11a61cde2fb6b2b5602a",
+    "tests/elternbereich-f6.test.mjs": "5cc531206c8f5c8f6a01e5347430810a79d199cda5c7e1a4efa4d286f2c867ce",
+    "tests/elternbereich-titel.test.mjs": "b61b34caebf700985f118c885dc52c2ac1f56ae803f3a3b6f1d4f3a648ad77c5",
+    "tests/erstanmeldung-browser.test.mjs": "33f9ba0b65aa2a706cf65bb8f448509dc930a73328c57e3b01c7ec3f20b1a81f",
+    "tests/erstanmeldung-hilfen.mjs": "1742733d3c33e252d1347f005552aa1ac0a1e46c6f7fbf693a5244953c17ba01",
+    "tests/erstanmeldung.test.mjs": "f6947efe0e5ff213b548e2e1b015d47cedf2dcbb3f3b25e737141d791663c1fb",
+    "tests/evaluation-eltern-browser.test.mjs": "b12e51b47c56fb519a5bf6a50688880fd9a1ac4b871a8bfe9b7758a65ed0e520",
+    "tests/evaluation-upgrade-browser.test.mjs": "33628397107589c8fd482843272559e514f61328612055e8416c382dda9459de",
+    "tests/f011-inversen.mjs": "8d48420ed2f3a25160e99ef5ed61957de222ded8bd7c6410879e672b1ce4e49e",
+    "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
+    "tests/familienfassung.test.mjs": "800829bfd81e3572b8c03de2f86520149c0b9feb57e0b45e7c77044f24e792e7",
+    "tests/fixtures/advent-questions.json": "c9121027c96972a92677960f8453b7e452de5fc1bdd0cc4f6530d3b0902fcc56",
+    "tests/fixtures/eltern-styleguide-nachtrag-20261211.json": "089750e0795e61636125ea409c6c27c80af512a01de3d936280b5887bb7286f7",
+    "tests/fixtures/eltern-styleguide-teil1-allowance.json": "e54d55984580c941880372d2b93187b4ac461acdc59e37fd2fc4a2a52ce14f0c",
+    "tests/fixtures/eltern-styleguide-teil2-allowance.json": "333733217e7655b482dc51551558f063b3bd81a76b89567cd06aac174bb48844",
+    "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
+    "tests/fixtures/lieferung6-canonical-style-allowance.json": "6738802212ab41d1f7063f14444a01d6c830b35b08f0a518c5de90962e0ee8c7",
+    "tests/fixtures/lieferung6-e1-allowance.json": "f1af2b002f1b0147e0da72e19bd686c3b851bce76171daa35ceb98881726ffd8",
+    "tests/fixtures/lieferung6-e1-help.json": "047ddf131b56799d7913ceccbef660c7e82dc145f3851fac2bf70f1d8626c25b",
+    "tests/fixtures/lieferung6-functions.json": "b22498c56dc4ba083e348622a517f0472ca1591b3dd49687bb2e6ee38c0966d2",
+    "tests/fixtures/paket3-feedback-allowance.json": "9d577fbf42afb10a7db4d5fd8bdcfd4c00a22c5be97d980d97442d0890719bf8",
+    "tests/fixtures/ui-01651-feedback-allowance.json": "bea457e34ab66550cd8f66975a26747eca7848ec86e7e2f1f404e589ae11aec8",
+    "tests/fixtures/ui-01651-style-allowance.json": "0248ac27172ffaafe1a63afbed2901d137de806593577d4f2ee83453c75b4448",
+    "tests/fixtures/ui-v4-functions.json": "928cf52feced3450230c2777c8fde5ee9fe081ae24a0728a496a4e3db0f5bf8c",
+    "tests/fixtures/ui-v4-style-allowance.json": "84bd763cfbf6541f3b901a6c1ff30706ef0301fa15eb668395402e8ce2857f15",
+    "tests/fragen.test.mjs": "4a883d84fb241b0b721adcf86471478aeafd862803a1c6bcdc1d0a9755e48e1e",
+    "tests/geraete.test.mjs": "52a7ea362fb2177703960a261339988aec92b9f0c89a0dcee3a74d52d4f07b69",
+    "tests/geraeteverbindung-browser.test.mjs": "0d7e05e62e03793f8112cc86784d199457af8cbe6af4f214b1f093155c73fb2a",
+    "tests/hilfe-rollen.test.mjs": "a71e8d5300162f0dc48326ae96f40fb90f1ccab87e21fd4cb3171263005815ac",
+    "tests/hilfe.test.mjs": "f65165b760873c7083f223a412b847b85e9b598f6512053c82417ee9f45f27d7",
+    "tests/hilfen.mjs": "ab3b2f8cece4c578fb7411227750ece4028c1d0afd68b31ab0f1e068f186619d",
+    "tests/huelle.test.mjs": "48b85fc327ab4cf308c12f568f6f79be2dc2c50922d20804a6a4fa1d517987ba",
+    "tests/info.test.mjs": "7968b32c7a478b60676e9242362a9734af6c1275cf46661c6511d3e83e9f2a5c",
+    "tests/inhalte.test.mjs": "4ad91c8eaeeb96cad232e5f9aa439ca51d75de9783238ca2773469edb918c3a0",
+    "tests/ios-evaluation-consent.swift": "2d0e0320d49ac7b5a2bf7a44ace70ce073f16be1720036218d57555e10da19a2",
+    "tests/ios-keychain-diagnostics.swift": "1619e3fa336c1e26eec7570740da2cb080da42eaa58bcf9d9f44eb5416bb9f25",
+    "tests/kapitel-person.test.mjs": "b7d1982ce97070091462575fe8d173a7b79a8fc0dbd5139051ea22b1b7c59ad6",
+    "tests/kern.test.mjs": "79d800315cbcf0bf83f2f4ff254ff5029ead305a1f1270191243eb4efd23637d",
+    "tests/konten-hilfen.mjs": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
+    "tests/konto-anmeldung-browser.test.mjs": "46207b3d52a6a68a08d00623a31f29df91f7618f7d5a6f71a68e86c64411cbda",
+    "tests/konto-anmeldung.test.mjs": "6c1105908eb70a33b9d881a9902249e7efee903fbc78f5ea2f764748a10eab0c",
+    "tests/konto-einladungen-browser.test.mjs": "d73f60be9a926e8529537d5b8994afef7986d06bfcd5331a0f90fae4e4c73ab8",
+    "tests/konto-einladungen.test.mjs": "ace7f40449a5e97f9decb950cbf51758b717a6a6ae392a140dc48a5abd10c14d",
+    "tests/lehrkraft-schueler.test.mjs": "2889b4ff0e2b4c7e1624a8d9cfc87fe7a719a166e68876b08c28d8905433687c",
+    "tests/lernlogik.test.mjs": "aebc66b36091a01fa551c0b5a576d8d58fa6cb9984c1ca7a362ec3bce2125f70",
+    "tests/lieferung6-e1-hilfen.mjs": "beae48df142e235807d29a290501b2cfd986ce8d1273087b723249185c0da723",
+    "tests/lieferung6-e1-inversen.mjs": "b3f8709341daa32427c70103f30ccfbe5ad9e58f52251c3346fbbfc0d33994fc",
+    "tests/lieferung6-e1-nachweis.mjs": "f3e6df0a3af7093b78acdf3abeaf332b9b05ed90601b9cfa4cfbfd0f5c3d3160",
+    "tests/lieferung6-e1.test.mjs": "d5f3af419cafb0b73231896855088af99087a1a5b26f374a645611a19a272f75",
+    "tests/lieferung6-hilfen.mjs": "f1a1bc6777f0e61b3dfd8b083dafddbb4fa4d1e1e1dfd2ec648e08982f0ebeea",
+    "tests/lieferung6-hinweisfarben-hilfen.mjs": "5df579c1bb7f3bd80ced420de2fb34b3ca0417214661a1940ce095460e8fc57a",
+    "tests/lieferung6-hinweisfarben-nachweis.mjs": "172830a47f95e4a7f4396fca23152b77c181a9aaa61df4e040227af37395955f",
+    "tests/lieferung6-hinweisfarben-pixel.py": "f374896dbc0bd5b6a9f1bbcb1e9e378ed35ecaef7dc93b2e9132c9321a860e96",
+    "tests/lieferung6-hinweisfarben.test.mjs": "5889049ff4ded77a326a2c6c915d155c087378445cca44a8deef14c608c8c392",
+    "tests/lieferung6-nachtrag-hilfen.mjs": "846f542752f7f43fae63dbc9b80678139db4ef55f1b823bd4b0ee5a96ab1d04d",
+    "tests/lieferung6-nachtrag-nachweis.mjs": "fce19e1c57d25a48a66bcae33b09bb5872409b77f3e2c8c6fcbe573bfdc79381",
+    "tests/lieferung6-nachtrag.test.mjs": "e34b6095d1dcc94858bcafcd95bb64f298cadea6b9b991018fdbab91fe542958",
+    "tests/lieferung6-nachweis.mjs": "ac5abbe8aea2a2552358f2173cd63ac046f17ce6cf1df9fa8ff8897b1158ee48",
+    "tests/lieferung6.test.mjs": "71ed73ec066c0cab6498d953e4a999f566263b476380e7902e9e433c770bc4db",
+    "tests/module/abgleich.test.mjs": "1376e8d1c3f84691b2e033cb0d0d9576a894adda10f45c009c95a13a59339e69",
+    "tests/module/ableitung.test.mjs": "b8835192085617931c0ebf9ac44ed78226f7f65219d170e8cdc1c630e3fc11d2",
+    "tests/module/adventgeschichte.test.mjs": "58bc03006381acb4d44fe931a1e1dc88177f6e0707158842f10e5cc81cde5c03",
+    "tests/module/anmeldung.test.mjs": "d378d002db88e607e8ffe19ef446d9c11c4a82553ea30c6be458569fd3d6f6e5",
+    "tests/module/annahme.test.mjs": "3353679c1a6849b7b21de7416616562a95d301e01acdd25847758323e92c1f21",
+    "tests/module/bereiche.test.mjs": "aa273544bf38198af88f0ac98f52fc3b799330ff800cb044eab00d00763b168b",
+    "tests/module/einladung.test.mjs": "aefa3f7f176ac47e3f1401226fc12e1fa83e25a91722df0b52a5430b04430384",
+    "tests/module/eltern-styleguide-teil1-guard.test.mjs": "7faba1608a589fcb1aa950aefb97cad35756784f1f70106e2c16b797700b9d0f",
+    "tests/module/eltern-styleguide-teil2-guard.test.mjs": "cd6e2260b2cb2557d9ad3e2ab60f83b1e97da9c5915f0ff7882ef39c685856ba",
+    "tests/module/elternuebersicht.test.mjs": "c58d18227aa0e83ab5ab4b273cb8cd2cc7799efdac40bf169c82478ca43bd369",
+    "tests/module/ep01-audit.mjs": "8af74f349cfeff8ff663940728f75cd91bbc6126df8e3713c6b3af31492d41e4",
+    "tests/module/ep01-consumer-coverage.mjs": "9bd7e1ba8ee254fb12affebd87b48667750aa4053511f1e35fd4fa7761fef9b3",
+    "tests/module/ep01-generator-cases.mjs": "31bfd2d7d0d64029d5514596a95fab57efe4373ddd037dc33e1e4a462bf1faa8",
+    "tests/module/ep01-generatoren.test.mjs": "37b76a1ecd74eaee4bb6c839e91ea568ad77e0052a7bd877ddee18fbe3684ec1",
+    "tests/module/ep01-qualitaet.mjs": "ccc62deb8598a2f7081284128ef348d444a7d3eee097f03be9febf6704b1d01b",
+    "tests/module/ep01-rest-fixtures.mjs": "6baa921428495a683d076a1b2f5e6799f3ae4f2436ece7d720641a001f274f12",
+    "tests/module/ep01-rest.test.mjs": "c73cbffa5b964d2f0336b45b7e7f11441ea4e593638d03abb7e84c491c15ccc6",
+    "tests/module/ep05-ci-scope.test.mjs": "8228e8bef4a0a0b4fb9a41e1c16661922d7ca00f6fd07c53984901d126ced200",
+    "tests/module/ereignisse.test.mjs": "204dcba850e5a7d0b03b79898679b0f7910fd177bb34d202fc68ab98e697806e",
+    "tests/module/erneuern.test.mjs": "c5a186bcb9ef064b3991df904771f9111ba8a0aba8e413f282a399e46dd09b51",
+    "tests/module/erstanmeldung.test.mjs": "afccd0de7be41e76bdf54bd34f9cdd34b9c2c5bde724e7ad87dc09dea457cda6",
+    "tests/module/evaluation-consent.test.mjs": "e6c7d875cfd24e155c753e06754dce9b2d134a1d911103e6bdc9e4d3b760dca8",
+    "tests/module/evaluation-gehalten.test.mjs": "f6b7699109b36f45c03f1abf9385f5f83244d2dfafa1360982dbb8700d92adc7",
+    "tests/module/evaluation-kriterien.test.mjs": "4747911dc0eb6864859c75fabe88ab31fc699e6c95e7c05ea397fb09bc4171f8",
+    "tests/module/evaluation-offline-rotation.test.mjs": "9bcfdcef8d86f5458beef0892a12fc994df0fd2b2d1509ee7d70060825753eaa",
+    "tests/module/evaluation-uebernahme.test.mjs": "17143c96ee73aaab74947c82ea9130e48237250930a1b90b4a8e92b5f7947da8",
+    "tests/module/evaluation-zuordnung.test.mjs": "815cb50174416f60bf47ed91fcc23833cd8321ad0688a8f5c13f7692a1567629",
+    "tests/module/examples-ci.test.mjs": "c25e04cd65d19e551a02c8cbc6a3f353f19f2f1d852411169d2a02467c91588a",
+    "tests/module/f011.test.mjs": "fc9f2c5d59d5e3128c0484a9327e2a1942cd27da638364ca8f4e8fed8ed52d47",
+    "tests/module/fokus-schulquelle.test.mjs": "a2cdee4287936e98785f2caefc13ba23749a5500c4bbfadf3e0e8b8171817336",
+    "tests/module/geraete.test.mjs": "c75543a24e36520d71d7906762f1adca56bcc102e406cfe20ee024ab9c1a2b89",
+    "tests/module/geraeteabgleich.test.mjs": "de8e2316bc5218d2d56930553d9c149b54c51fbd0d55dcd834dbbd27c7e1df1f",
+    "tests/module/geraeteverbindung.test.mjs": "896faaa5d8758be6213d7cd235b305b81c113ebe97ac8bfe45cebbf149d2a716",
+    "tests/module/geschichten.test.mjs": "76fbb02826710210473248212e27de920e2c9671c8d7e9d0a26cc8afdbc32dc0",
+    "tests/module/github-nachbau.mjs": "56c1bff94ab926b6f6be5ac750d715c8f37cbd4db4a7d4fff90f885628d976ba",
+    "tests/module/github.test.mjs": "031294aa1db7909a7ee07f86d5fa07104ac5fd970923b1c046e7034411db4466",
+    "tests/module/grundlage-beispiele.test.mjs": "192f7f3c1e0bafde3c4085464a019a1cf3a5fdcf13dd15393c5a2c2400982c60",
+    "tests/module/grundlage.test.mjs": "72b68e401ad28b8673ac081206587b0991765f2af4cf8b07947b205ce962fb96",
+    "tests/module/inhaltsfeedback.test.mjs": "ea1e2b2113bd02b19d2c3951cf634e8365c5705ae6baf35324415d310212b091",
+    "tests/module/ipad-playgrounds-paket.test.mjs": "0db20f52718ee64ec147cc3fea1a9903674ae347f023223b22b38acf86812b8c",
+    "tests/module/kinddaten.test.mjs": "c64a9bd2af96c3f4f954c41e4ac6dbc478ef41b8aba28efcf7304c5d6df83280",
+    "tests/module/konto.test.mjs": "d535129075f6b27cd3a751145384ace9cd76294dca937e2eedb928c52ce93aeb",
+    "tests/module/krypto.test.mjs": "0c533e8b8be7520f4ef15451565f63efa9b07e906fb3995c47d5410ed43de6c6",
+    "tests/module/lesen.test.mjs": "a2fb8dc75a01f6cc0555cb55bbea7a2d9cc379a6c2b5533fe9de22ced2dc0d09",
+    "tests/module/lieferung6-e1.test.mjs": "3886bb3015d15c8b1e6c7254f961f5fb3a264063ec305dd4f69d71c14be5a1d9",
+    "tests/module/lieferung6.test.mjs": "6196f7fc63bc11787c1ca67f34dbbe778020a02a1029ba16ce11a22e2a21fea0",
+    "tests/module/luecken-gehalten.test.mjs": "42d44d24a3fb4da92e96733378b3b064af27c2a25b3f00a0e134270a3d13978e",
+    "tests/module/motivationsworte.test.mjs": "baf14fb4caa9993f6dd7d9bcef71098739adb6925d37a285550aafaec49f3e99",
+    "tests/module/neuland.test.mjs": "2c096df5864e8ab064f0100fbf06003382597bf72802112087abe55374d06867",
+    "tests/module/paket2.test.mjs": "d5f0485a97f15f6bbe4def3ece9ae4a75b5de156a0b4e2b5a76cf98212aea651",
+    "tests/module/paket3-schritt2.test.mjs": "3d235fdeb4112d73cc84cdff3e8320a40e8a77e774f24c398c69e6c1bf1b119e",
+    "tests/module/passwort.test.mjs": "8026d49ba394705af4c195526df1bf37551fe46e413831a0e0228c4f5a42060c",
+    "tests/module/qrcode.test.mjs": "322541cc0296a844970cbf59a8f147847cadb2854721ac1310f092436a894b8e",
+    "tests/module/rahmen.test.mjs": "bf1045e5d05bd4014cc9e7f9e1c30b5dd38ef559f31ac90099b8647b0c88700a",
+    "tests/module/rechte.test.mjs": "df9dddaa2bf5a97f8e42421aa01762e5cd9f8e7b02067a11a2bb087eba1a67cf",
+    "tests/module/runde.test.mjs": "80166f4b14c626e41ee1200265530a9649d7a9e16176fadd87ed42deac4011f4",
+    "tests/module/rundungsfragen.test.mjs": "47633a32c6a23efa0e45ad097b840a80a943a7c2e74c44ad492bc1fb1826fda8",
+    "tests/module/schnappschuss.test.mjs": "55124cb07e8c7aed988dec4c17f11a0edcd5e41812c5d79e60eafe48b53f0bd6",
+    "tests/module/school-evaluation.test.mjs": "f6017a0c0028bdf0cf0007df8fdc9aa64f52d2631c9f54192c47c72ad24ee1a4",
+    "tests/module/schreiber.test.mjs": "efe478abeda8dc81c9bd5470b54ee796d542c3f0b371c430eba4e48ac9f9e16d",
+    "tests/module/sicherung.test.mjs": "af1729e2462ed3656720930a9c8287451b1209502af2b05f53df6fdf9e74b767",
+    "tests/module/speicher-vertrag.mjs": "ca32e35d7b45067c142813d4a05ccbd3e159b48cc8bde64dc7d1aa279d6dbe4f",
+    "tests/module/speicher.test.mjs": "73c5cdc4c07a465dc4843330da13b6feba7d1b59b702e86401b2e7dd63a53692",
+    "tests/module/standardkatalog.test.mjs": "532ea284a647d8e3ac6bc74a9f8a781bb5f8e2f2fa79cb9f356e0b2123e2b1ee",
+    "tests/module/sterne-netto.test.mjs": "921f3482fb923802276c4ab6ca276a4656e51b7b8558500e6211374babd8c4c8",
+    "tests/module/sterne.test.mjs": "621d88255ae51eac082246253de09bd1cfffcba02920625f68a2c85729a874ab",
+    "tests/module/syncdiagnose.test.mjs": "a7180914617682fde81905067a2705d4756464a1698933a6b2606fc65ceb45b7",
+    "tests/module/tagesinhalte.test.mjs": "43b18b405c8ede6fc6dda2435bb3027b3ac873450adcde478dd3ba069e58ec71",
+    "tests/module/textfragen.test.mjs": "6990dcacdf104e327fa7e7ab4765aa008a8828c45c4f9c5e77e02f3699414f4e",
+    "tests/module/titel-abgleich.test.mjs": "73b99f0755243fb35479769460b4bd0c267e2fb53ec439e7552cfb863709ebff",
+    "tests/module/titel-f01.test.mjs": "4693b4347e971e1403ba9dc0875b1e8c4bb2c6d99d90b2eff818519c5ecfbd6b",
+    "tests/module/titel-fixtures.mjs": "901f896d9104b64ee52dceec1a07ff3b7ccfa4a01129d4cfeda07effef35878a",
+    "tests/module/titel.test.mjs": "91dae661658c542c4b5c31ab9d51209079d5fd4f4ada255535d00c6b6ccfe063",
+    "tests/module/wissen-ohne-tage.test.mjs": "83c3ff6f445a3cc7772f53821f2f671093baf293723156c1d915080c05cbf987",
+    "tests/module/wissensbaum-abgleich.test.mjs": "cd96c33b38530f1ab2473e1cf044e2568d9833d5bfe573cae0e085ccd5acdc4b",
+    "tests/module/wissensbaum.test.mjs": "b6d02a5d5c69e2d75e1a0573124fbc477ffbc797339741207bbc7a2dc1915ffc",
+    "tests/module/witze.test.mjs": "24cc4e1b914258c70dfe193acbaceeea22b4d0cabda49b6c0de338dcf4ff9bae",
+    "tests/module/zulassung.test.mjs": "754079309a150bb311972c315a01db39be29f91e66e02c353289019235e6a94a",
+    "tests/native-consent-proof.mjs": "37d93ac96a84507bdc473f786829ecff8c226e2376359cc7d8474495281442c7",
+    "tests/neuland.test.mjs": "af0aea5b54578909fcc90c899fad671130208ebd872ee8afd42ad40c19ef17fa",
+    "tests/neutral.test.mjs": "41aae87f0988d5b42fbc2240d753d642d80456014e4123a279a8a3b71e3301ab",
+    "tests/paket-s-teil3-schritt1-belege.mjs": "e75652e8739329da1ae53cdf38dd54a64a82b593e77ef85e05fd3c85e4721e41",
+    "tests/paket-s-teil3-schritt1-hilfen.mjs": "4d8f427eee8ca9a1bc62e43408101cf0eb5dd93beed3d29dff98838e136a5991",
+    "tests/paket-s-teil3-schritt1.test.mjs": "b05b6b6d21e82ec667babbb0686a757da607177dfafc60f44bc67a8adcfcd74f",
+    "tests/paket-s-teil3-schritt2-belege.mjs": "88979de1890580a10ba01cf54f70c48b5e1be7ab1b77983fa81a99eb07702e17",
+    "tests/paket-s-teil3-schritt2-hilfen.mjs": "f362e3650cb7cba7d66ef23d003f1522fc0c4ca8e3d3151c5f1f4893244a6858",
+    "tests/paket-s-teil3-schritt2.test.mjs": "143f1e7c9c2fff3049bf95336e7a2aaeb979f8e16e091001f3f70389d00890d1",
+    "tests/paket3-nachbesserung-modern.test.mjs": "c106360292420c07eafa8b3e6620582c543a131c0cac31dc9a64f2275fb9178f",
+    "tests/paket3-nachbesserung.test.mjs": "8cdd5bfe16b58554ff7acf53f5ebfff4e8d2a3cceb9edb902b64dfdac991bf1b",
+    "tests/paket3-schritt1.test.mjs": "fcdf75cd656970e514b8b15b4ace2013fceb50567204e001042bb1d94ee6ef01",
+    "tests/paket3-schritt2-hilfen.mjs": "5bddc4e70f8e3d52f809e8bb0e8663cd62efd4786495b3c72cf754d417f775cc",
+    "tests/paket3-schritt2.test.mjs": "e4b8e68176a5892baf4bb3d89415039df1fcc78c96d8ca73a109599bd3a4571d",
+    "tests/paket3-schritt3-belege.mjs": "5c29c6a93177b1a388d2ced15a177167e90df38c9bad4bd7859f44840dcb7141",
+    "tests/paket3-schritt3-recovery-belege.mjs": "5ce471996e990fbf4a482fbdb8cdb4a09bbfbedac30c52870a98bd6bb1a0de52",
+    "tests/paket3-schritt3-zusatzbelege.mjs": "4069b32a36123062d0391db447e30be22f8cde756d42890e33490b338ff3fb3c",
+    "tests/paket3-schritt3.test.mjs": "a47dec405af1788608194aedd67f01245c0f84e4e6793d664291be39cc904477",
+    "tests/pdf.test.mjs": "5d7904f114897d41a2eaa78c40b082ddb2a06e461c513b50dadd552b91d12f2e",
+    "tests/profil.test.mjs": "7f17ff2c23af05478e4ae7bf76c7210600ade4aba4ae8add03d9c945a8a92696",
+    "tests/quest-kennzeichen.test.mjs": "efeb105bba38d9d752a66a14a81c05df70c03bde5ed0cc7ccb407efc365669ca",
+    "tests/runde-ohne-doppelte.test.mjs": "0743b5eb8eb9d44e5772d633122976351141c61bf8f5c8665a987aa4d011a735",
+    "tests/sandbox-confirmation.mjs": "ee2b37763a25c3e6cad4941d2be03f6377ee8173ab8b509354e76d6cb07625cc",
+    "tests/schreibhaken-1b.test.mjs": "44d3b0048208b90d4ea06617cfc41d2286c66dac189a5ea62e18fc2dd5feb9e2",
+    "tests/schriften.test.mjs": "23123fbae5ad9e163141991804f57ce8f29bf4a1a722793d41940dc64b3feb20",
+    "tests/schuldaten-beispiel.json": "caeb37daf6eb0346b03886e36ee42784e71a90eef191a8dba4841775b7f1fde6",
+    "tests/schule-klasse.test.mjs": "87d5ee9bb1563f399f437e22c2a894f06da25d958bf161269d3c12715d401e65",
+    "tests/schule.test.mjs": "8358600f089be732d8f15fdaa3e7c0102700dd8b12b09ab188e0aa1fb8adda10",
+    "tests/schulimport-studie-spike.test.mjs": "89c4bdd37bec0b3746cade7cb7d313969a243681e620cb9decc121fb0383a0f8",
+    "tests/schulimport.test.mjs": "70aee7a581f91321ad8f89024ef276e19d90746f53adb2f721827339b1a3a782",
+    "tests/schulische-einstufungen.test.mjs": "437709d0f8aae31b4c21491546563a1451688b1d2073acb68354946cd2358776",
+    "tests/showme.test.mjs": "a529122f67f01c41aad78825d977ea407fcdb40583d1e17fe8f1968b6dba20e7",
+    "tests/sohelfen.test.mjs": "8645f984d6a3233feb82af96be013523af97625da5496719332b76356ead09bc",
+    "tests/spass.test.mjs": "887d2899f4ecb7571da3956f66935abb4fbc0cb6ca970be19a1d3400470fdb53",
+    "tests/startpaket-fixture.mjs": "c16c92adbf11405ff08a6579604e4d7409beae2874298f204e0cdd742374fe62",
+    "tests/startseite.test.mjs": "96be0721618bf2f1bc359caefd039b2c12477aa002f6b9ad1eed1281f9fdcb35",
+    "tests/sterne.test.mjs": "fedee25ef0de3333929578f916540ec688e5bb9925c453262b3fceaff265acb7",
+    "tests/stufe1-ist.test.mjs": "116507a0dbbb769852100a5a23f5c6501b7a1047b08ca257f3e4656629ef94b4",
+    "tests/stufe1-p1.test.mjs": "5d96e6460e8068257e40d3a4ede69f27cb30bb49bef4a4f626b0000ede56181a",
+    "tests/stufe1-p2.test.mjs": "a661839d449a035b40b1712eb97a7d1f818ab7c0410b121bf0ee928d68f7184e",
+    "tests/stufe1-p3.test.mjs": "74a138f626cc2f73b44acdf8c522ae2ca954a51da706ade529f66a1c8e7ad684",
+    "tests/stufe1-p4.test.mjs": "b227c2e0d8d8e4175317a333cb39b317d193538c5af71c15a7e8c34ea4eec9da",
+    "tests/styleguide-ui-korrektur.test.mjs": "7ed08a5f0bec26eeb704bc6b13138aa8c0412e24edefb75486986041cd5fb3da",
+    "tests/styleguide-ui-reparatur.test.mjs": "4b70bc7333c4c26970511860ee698ad2749721ae75a511ac4a432727d0d22e7f",
+    "tests/styleguide-v4.test.mjs": "3e47715a7e9227689041e35b4c2deb4d82bcb59bdb3ff439169a7320997799f8",
+    "tests/testbau-bedienwege.test.mjs": "56757ebd3fbc68376ce666d54e29d2a98640bd34b8bc1dd3f1cb7a8d78f2b9a4",
+    "tests/testbau-lesen.test.mjs": "d4fa307dff2c2ead5ad60d1e772f601522d43f0c919be3ddfb4dbaa9d635b45d",
+    "tests/testbau-leser.mjs": "981ff96256e6bb5d6b7647e567fee11ab83f6296de1c8a245653a173d15aba6b",
+    "tests/testbau.test.mjs": "4ae912f9da585bb9f03c7cc556d70b734a1bc6bae480db6e4ecb877a827de3e1",
+    "tests/testinstanz-veroeffentlichen.test.mjs": "87c26f2023965b55a62afe233c360cd60fa1cd075d6629714fbc38a3e7afffe8",
+    "tests/testinstanz.test.mjs": "6ad54c427950b87b71feb21bd98c527e8b7c392a1671b6c3dc6e7219de83bb9a",
+    "tests/testpersonen.test.mjs": "153c07c058a1681385eef6a6bb2970808f9b99d03c3aa7a6245c8a4d8b65d23f",
+    "tests/themen.test.mjs": "81cd2e9cfbce66da67345f5f4869cf734e1ace876301b9b69730624e8e11be0d",
+    "tests/titel.test.mjs": "ae3cc7e603fbe15de4af5a0b87ef9eec1b582e6489f89804b2bcaa61a9088af7",
+    "tests/ui-h0104.test.mjs": "885a0fe098fdd8377d85032da22c299c2596a035d869e2985cd4d5bfb63d12d4",
+    "tests/ui-korrektur-erhalt-hilfen.mjs": "4097a3cd87cab4548ebc762bc85e730f805d9548229a354fa87de7666878c4a9",
+    "tests/ui-korrektur-erhalt.test.mjs": "6d734ced2b64b37e81b2847c028107d04e7a33bfc99bfe85085931c1da15564c",
+    "tests/veroeffentlichen.test.mjs": "77c97db0cd8abb1f1457244bf47e5db072fd568d4c32379dc04fecc1d6bb6ebe",
+    "tests/version.test.mjs": "98d6010eaa956714bac1fceef065489ac408388a3cc34c0f72623ad85c28cb28",
+    "tests/wiederherstellung-erfolgspfad.test.mjs": "5ec772718623133ba04047cc38a758af891cc5aa8d9450d00fb00b95a1d93276",
+    "tests/wissensbaum.test.mjs": "298933d166a0b4a8c14617f0aa98997eedb9613a1b7ce421c284e0aac6f4eeee",
+    "tests/zwei-geraete.test.mjs": "9625046d780ac78d5ecf5566a2a4d97dd8b4dc731bf8e987a20e42180c332ff3",
+    "werkzeug/adventgeschichte.mjs": "ec57e533ebbf1313356126880c9ca4f5b8a374f41c7a07875dd3fb10252fe1cb",
+    "werkzeug/adventgrafik.mjs": "b85c8554fa92ae7aa6c5898ba942a9ba5fe32fcabf3cb6d35addb0c533b78c4c",
+    "werkzeug/bauen.mjs": "a70729a905362efb2503e5271d01d44142e54cdd04d8d25bfa08aeea05ba522f",
+    "werkzeug/eltern-styleguide/help.mjs": "cec3336771fb16ab6e4bd35b5db730fc2b94083bbcbe259d9e498ea8be5c19aa",
+    "werkzeug/eltern-styleguide/journey.mjs": "d141d6790d6d13b3a3cfbd4e26235901da53ec89a99bf5e1f5704cc6bcc3ca20",
+    "werkzeug/eltern-styleguide/matrix.mjs": "ab400b67b1e5e939540e747ee4ad0fcd3667543d4ccdfac584c87682a82a6c95",
+    "werkzeug/eltern-styleguide/order.mjs": "24b73b43cc93133af4a50753b752ee27e52d57fd4b4d0602d8424256efa39b4e",
+    "werkzeug/eltern-styleguide/pages.mjs": "de3c630137776e471d22de8bf4ff702c709af1336f1cb0d92fb54cc6418b93d0",
+    "werkzeug/eltern-styleguide/pdf-error.mjs": "b1ab6dca3812ea5f2b5509cf8f1e29d54b76152960be1e2a7daacb9ced65c16e",
+    "werkzeug/eltern-styleguide/pdf-status.mjs": "1e5ef8b9034965b0e6118b410a0220e6395d62c029773a01343d75d2452775b3",
+    "werkzeug/eltern-styleguide/preview.mjs": "b160f974b2f20bfe954303eacac5d31717a465997cf9cd1fadade585f47baf02",
+    "werkzeug/eltern-styleguide/teil2-matrix.mjs": "c3fe134864bd81ca62a5b59daad8a8fecbaf350a7682aec9ecab492b62ab1547",
+    "werkzeug/eltern-styleguide/teil2-pages.mjs": "b4c11ec94f7e677fd6f939ec83628299142ce3560e9f4f3996e94e6d87203a9b",
+    "werkzeug/eltern-styleguide/teil2-states.mjs": "9c0f5c4a843452ce16d6f8bf10edb3e5e3bbfbc01879f1b8bf55bd97616e4fb6",
+    "werkzeug/eltern-styleguide/viewport-probe.mjs": "69eddc1fdd8d3946bb8bed89e70beb0189c607a133538131bb76f50ff517555d",
+    "werkzeug/eltern-styleguide/viewport.mjs": "81b89590061dbc76818ff2917a48e2f7efa97def98c19a63be5c496a5f4650a3",
+    "werkzeug/familie.mjs": "247877eede20ab3da4cdcddbe5194ca808b59d4e3a8eec9020f1e358732ec83a",
+    "werkzeug/gestaltung.mjs": "4b7655fe5f41197ef9cf5b2311f20372484c25e030620eb697f38be26f7637a5",
+    "werkzeug/github-probe.mjs": "bb1f9fae081d7cea9eb8de972489f6d175605a62742d114de6fde76d880ba6a5",
+    "werkzeug/huelle.html": "cba6ac32071113d9a0f565a656278cac747e73df61b2daa984d6e147bc30916a",
+    "werkzeug/ipad-playgrounds-paket.mjs": "58fb98db1a55c3b333cf5b895def3fa47323f340cc9ece3b90bf63f7475d766c",
+    "werkzeug/kern.mjs": "b57a743802770caa53b0d17eb6d9d2f4f071fd60c9977d25cd2d239a147367bd",
+    "werkzeug/konten.json": "9c573200d931af076fff55b07153e665a2ed18244a954286dc7d529dce8cfec8",
+    "werkzeug/konten.mjs": "98c63682df9da511bdd1949d77feeec3542389127ec4fa0a4607d02324317149",
+    "werkzeug/live-durchlauf.mjs": "54624aadcb949e3c33b8d59c8fb2ee14646203cb2556e2bb4e4240b4348063c9",
+    "werkzeug/manifest.webmanifest": "580226b404638f147e7cae9c3dd742d06d4e91f3298c45381a0d8534a5421872",
+    "werkzeug/module.mjs": "0054730e6488b8d406f2205b23dc659bd311694750a46c3a601b4961db70b58b",
+    "werkzeug/releases.mjs": "0a448f4301a78b876eaf445d6977c1c37da746a523667a4eacf9e054e7239b68",
+    "werkzeug/salz.json": "6c61fedc9d24b5e493d139601effd5bf74cfa1ac937cdf276efbf411a037ef30",
+    "werkzeug/schluesselablage.mjs": "e1156900780bf763fa676b1088f42f0ec672544c19f3496fba19c538d0836fff",
+    "werkzeug/schriften.mjs": "cde091a6162ccfe01786a89aced2fad1e15bee54c15b8ed06286c0a6cab22e15",
+    "werkzeug/schriften/OFL.txt": "610b66bb46b7221d3cd9cb2b1d5a3869bc3e5cb81cf9831636b6019b2ec422da",
+    "werkzeug/schriften/schriften.json": "8e002f1cb837f66dc7fa19031249feea557f74dec8041b19480ee777af7e2a35",
+    "werkzeug/schulbewertungen-uebernehmen.mjs": "4e9e9d7e4fa9984b733819111e717a65af2c3b18f3fcc5c7fbcc3cf2a1bbd0ce",
+    "werkzeug/schuldaten.json": "9e21137d11cc4eb8e697129f76864aea2e5bece317c0e9ded95385e6ac92af51",
+    "werkzeug/schule.mjs": "8d32e0445ec57690d49e1ba22b8917b278da64f71555762c1c7303178701d5f9",
+    "werkzeug/speicherstellen.json": "5974e08b4045da1ace0fc83648ea8fd793db7440680b143976031c09ba6765a1",
+    "werkzeug/testen.mjs": "fa68faa608f4854bfa82d435be7be7252be0b7930918e1d0395690bb8e495ccb",
+    "werkzeug/testinstanz-ersatz.json": "3269b5efc5cfccdcc1bd73202763f064521b6cf60bec2a3b1e485e3d567a246a",
+    "werkzeug/testinstanz-veroeffentlichen.mjs": "c90428f3a756b95ae53dc47d6d37bd78b843ef9b628524477f59e3eae34032d6",
+    "werkzeug/testinstanz.mjs": "4d39300dcd86beb2ed05d25657bb3ecacb9280b82b3061cb9d8d9b628ecd776b",
+    "werkzeug/testpersonen.mjs": "e502da688f251580f6c14c0b47bfc881fe4640f161983f5448ca59099bb3313a",
+    "werkzeug/verbotene-woerter.txt": "91f69e59864cc53b966637a2e2c0e8d21a6949a4f4ea679783c5f9a423ae3b73",
+    "werkzeug/veroeffentlichen.mjs": "677083720a5176f6f1dd74d0120ef8a66aee214957da5b45f98359b805541594",
+    "werkzeug/verschluesseln.mjs": "d906ba4f9fd46b9676eb559d7e01a691cbce9136b345d7c12c450d4fd3815735",
+    "werkzeug/version.mjs": "234bc4308e3db0591aae362fe3a40400da33085f45070546418ff21bf19b178f"
+  },
+  "selected": [
+    {
+      "file": "bilder/page9-3-extracted-390-de-light-app.jpg",
+      "state": "page9-3-extracted",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "b66fa4f272c09fbbbb56ec93ad15ed3a2085512f1e5b4387e8fa8f5fff7059ef",
+      "bytes": 52689,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 361.046875,
+          "width": 324,
+          "height": 489.859375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 361.046875,
+          "width": 324,
+          "height": 489.859375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:45.524Z"
+    },
+    {
+      "file": "bilder/page9-3-extracted-390-de-light-guide.jpg",
+      "state": "page9-3-extracted",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "0e74832e37692b588c13e86890de919f63ac40b4d12db8897cf2355068fe82b9",
+      "bytes": 59840,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": 0.359375,
+          "width": 308,
+          "height": 460.765625
+        },
+        "componentRect": {
+          "x": 41,
+          "y": 0.359375,
+          "width": 308,
+          "height": 460.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:45.699Z"
+    },
+    {
+      "file": "bilder/page9-3-extracted-390-de-dark-app.jpg",
+      "state": "page9-3-extracted",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "a8c423f8b3ad76390c6ad8c94fcf5d52f03e75d20683ca0f31bc1af0316c4f3e",
+      "bytes": 51238,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 361.046875,
+          "width": 324,
+          "height": 489.859375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 361.046875,
+          "width": 324,
+          "height": 489.859375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:47.751Z"
+    },
+    {
+      "file": "bilder/page9-3-extracted-390-de-dark-guide.jpg",
+      "state": "page9-3-extracted",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "eb898ffe712d8fdacfe43754312ad9fae98c87ec4f633a51f7a23ceecea6e72e",
+      "bytes": 57679,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": 0.359375,
+          "width": 308,
+          "height": 460.765625
+        },
+        "componentRect": {
+          "x": 41,
+          "y": 0.359375,
+          "width": 308,
+          "height": 460.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:47.997Z"
+    },
+    {
+      "file": "bilder/page9-3-extracted-820-de-light-app.jpg",
+      "state": "page9-3-extracted",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "657dbc38a0de03c0d197599b1840c30df84285cfc6c1166b6f1ddb21ac63a611",
+      "bytes": 62474,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 376.75,
+          "width": 486,
+          "height": 469.5625
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 376.75,
+          "width": 486,
+          "height": 469.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:18.202Z"
+    },
+    {
+      "file": "bilder/page9-3-extracted-820-de-light-guide.jpg",
+      "state": "page9-3-extracted",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "a5b7f5488e53f489092556e5207086a2c1a3325765d4c2dd1885e04378bdac82",
+      "bytes": 80732,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": -0.296875,
+          "width": 714,
+          "height": 441.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": -0.296875,
+          "width": 714,
+          "height": 441.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:18.355Z"
+    },
+    {
+      "file": "bilder/page9-3-extracted-820-de-dark-app.jpg",
+      "state": "page9-3-extracted",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "98e34376fa9fc670e4a0a4be56de36df55e7a20c6fe80477e06db771701c6fd5",
+      "bytes": 60618,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 376.75,
+          "width": 486,
+          "height": 469.5625
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 376.75,
+          "width": 486,
+          "height": 469.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:20.069Z"
+    },
+    {
+      "file": "bilder/page9-3-extracted-820-de-dark-guide.jpg",
+      "state": "page9-3-extracted",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "aabb08f15005bb4ed4fdf1e0bc84576bf2c38b623941e03a02e1a54cc9ca7912",
+      "bytes": 76910,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": -0.296875,
+          "width": 714,
+          "height": 441.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": -0.296875,
+          "width": 714,
+          "height": 441.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:20.168Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-390-de-light-app.jpg",
+      "state": "page9-6-manual",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "0b371bb5670a43deb587ad35aea798b3c1445fea12a114c6411406ea007538ce",
+      "bytes": 51023,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 512.09375,
+          "width": 324,
+          "height": 412.671875
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 512.09375,
+          "width": 324,
+          "height": 412.671875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:46.086Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-390-de-light-guide.jpg",
+      "state": "page9-6-manual",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "f95f49fa97860550390d07865083c68c64fe779a22334c73fa1e7a813b5902b5",
+      "bytes": 53422,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": -0.25,
+          "width": 308,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 41,
+          "y": -0.25,
+          "width": 308,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:46.266Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-390-de-dark-app.jpg",
+      "state": "page9-6-manual",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "0cc5ec6803f1435158e8b631f83410b9bec1d22139e1b8f21904595369114f20",
+      "bytes": 48188,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 512.09375,
+          "width": 324,
+          "height": 412.671875
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 512.09375,
+          "width": 324,
+          "height": 412.671875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:48.316Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-390-de-dark-guide.jpg",
+      "state": "page9-6-manual",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "2ed4c94f4a6c509d49228d151edbacd7815a03bc7c7770e96e2c926995980e85",
+      "bytes": 51253,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": -0.25,
+          "width": 308,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 41,
+          "y": -0.25,
+          "width": 308,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:48.465Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-820-de-light-app.jpg",
+      "state": "page9-6-manual",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "9ef859d20f25cfc09ca256f3a51fcb67afb87054e591f433248ff3497e5416d2",
+      "bytes": 62685,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 528.609375,
+          "width": 486,
+          "height": 392.375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 528.609375,
+          "width": 486,
+          "height": 392.375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:18.731Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-820-de-light-guide.jpg",
+      "state": "page9-6-manual",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "7945e642142cb9b0485acb748b9f61e655748411eab0a6f21df44fc7febc682d",
+      "bytes": 72468,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": -0.03125,
+          "width": 714,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": -0.03125,
+          "width": 714,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:18.847Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-820-de-dark-app.jpg",
+      "state": "page9-6-manual",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "1756997cdcc327066ee289e42a5999afafc80a5e5bdd84d1e4631cd1c5335861",
+      "bytes": 58921,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 528.609375,
+          "width": 486,
+          "height": 392.375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 528.609375,
+          "width": 486,
+          "height": 392.375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:20.424Z"
+    },
+    {
+      "file": "bilder/page9-6-manual-820-de-dark-guide.jpg",
+      "state": "page9-6-manual",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "e0e202274cab89a3b038d76ec9bde8e1a9f1a8d035a71a4e1d79552bdb3c864d",
+      "bytes": 69163,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": -0.03125,
+          "width": 714,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": -0.03125,
+          "width": 714,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:20.538Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-390-de-light-app.jpg",
+      "state": "page9-8-correction",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "d35843606c6217768b6101f4296f2dd1054fe21d598c910d650f783a50d2ec7f",
+      "bytes": 51607,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 489.046875,
+          "width": 324,
+          "height": 435.859375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 489.046875,
+          "width": 324,
+          "height": 435.859375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:46.695Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-390-de-light-guide.jpg",
+      "state": "page9-8-correction",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "693b64040e63bdf17e4f86ac0ab17a7d4ea2cea31219b91af71de8473b8c341a",
+      "bytes": 60274,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": -0.203125,
+          "width": 308,
+          "height": 406.765625
+        },
+        "componentRect": {
+          "x": 41,
+          "y": -0.203125,
+          "width": 308,
+          "height": 406.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:46.829Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-390-de-dark-app.jpg",
+      "state": "page9-8-correction",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "6c46755c886baa2441b7d14d8514762fe3bed7d544fee86ea1d6467123066d45",
+      "bytes": 49274,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 489.046875,
+          "width": 324,
+          "height": 435.859375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 489.046875,
+          "width": 324,
+          "height": 435.859375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:48.999Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-390-de-dark-guide.jpg",
+      "state": "page9-8-correction",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "9ef48cf521a56a17b8f40a978c304ba6059da8ea1aaa7f0499c2afdb0a7ad35e",
+      "bytes": 57945,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": -0.203125,
+          "width": 308,
+          "height": 406.765625
+        },
+        "componentRect": {
+          "x": 41,
+          "y": -0.203125,
+          "width": 308,
+          "height": 406.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:49.129Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-820-de-light-app.jpg",
+      "state": "page9-8-correction",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "a3ce4934af3ddb6f0248e57142bbd27d1e475ea01be7fba1eb27aa56e37b3a80",
+      "bytes": 61596,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 505.75,
+          "width": 486,
+          "height": 415.5625
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 505.75,
+          "width": 486,
+          "height": 415.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:19.231Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-820-de-light-guide.jpg",
+      "state": "page9-8-correction",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "7bcc8d3e55dd6561d8249cd500d63f0b49cf2793b11efae56b38ef570746f27c",
+      "bytes": 80912,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.046875,
+          "width": 714,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.046875,
+          "width": 714,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:19.352Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-820-de-dark-app.jpg",
+      "state": "page9-8-correction",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "6d1f05e4abcfbf3a25b15af2e9d55a6ed0fd4d198d524aa3cf7c5a2eca5e3572",
+      "bytes": 58383,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 505.75,
+          "width": 486,
+          "height": 415.5625
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 505.75,
+          "width": 486,
+          "height": 415.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:21.052Z"
+    },
+    {
+      "file": "bilder/page9-8-correction-820-de-dark-guide.jpg",
+      "state": "page9-8-correction",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "f851dc0224c8de3d0fb02a5b6e81046db0a291c35209928f996a5872bd504f40",
+      "bytes": 77935,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.046875,
+          "width": 714,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.046875,
+          "width": 714,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:21.154Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-390-de-light-app.jpg",
+      "state": "page5-5-remap",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "055f9bb15ccdbb7f8a1bebf4240a1a73b6e52aaac6a74ac011ea0a30dddae77c",
+      "bytes": 58267,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 0.390625,
+          "width": 324,
+          "height": 478.234375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 0.390625,
+          "width": 324,
+          "height": 478.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:47.144Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-390-de-light-guide.jpg",
+      "state": "page5-5-remap",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "b6f4fd4ea29bf61b3effa1ff990695ee00411fed5d2fd7152bb2d5550c0d320d",
+      "bytes": 58142,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": 0.375,
+          "width": 308,
+          "height": 434.75
+        },
+        "componentRect": {
+          "x": 41,
+          "y": 0.375,
+          "width": 308,
+          "height": 434.75
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:47.260Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-390-de-dark-app.jpg",
+      "state": "page5-5-remap",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "c111e14951a21b450c0173d9623f1d135bfb45791f0ebba4e16b47044afba825",
+      "bytes": 56183,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 0.390625,
+          "width": 324,
+          "height": 478.234375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 0.390625,
+          "width": 324,
+          "height": 478.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:49.416Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-390-de-dark-guide.jpg",
+      "state": "page5-5-remap",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "9057fed303999074cc0edc873344877d70d992876570d91f66a0f24198c03d4e",
+      "bytes": 56755,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": 0.375,
+          "width": 308,
+          "height": 434.75
+        },
+        "componentRect": {
+          "x": 41,
+          "y": 0.375,
+          "width": 308,
+          "height": 434.75
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:39:49.531Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-820-de-light-app.jpg",
+      "state": "page5-5-remap",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "a6a76b9aff35955d026d82e808737ad0f24198b54eba179db2f5fe3bb4eb18ce",
+      "bytes": 70891,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:19.598Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-820-de-light-guide.jpg",
+      "state": "page5-5-remap",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "536bef3dc4c5542e4ef53ee088895fa8743225749dc9da4893ed3034c221f89a",
+      "bytes": 89164,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:19.719Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-820-de-dark-app.jpg",
+      "state": "page5-5-remap",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "ec381349c9240978b4d49c4604ed78f91d2a73b2016ec35e00ca36dab00dea6f",
+      "bytes": 68105,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:21.416Z"
+    },
+    {
+      "file": "bilder/page5-5-remap-820-de-dark-guide.jpg",
+      "state": "page5-5-remap",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "ba61a3c54f9251954b0b9cd604c5cc368cd86e2cad0d970660515636995a047a",
+      "bytes": 89175,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:40:21.537Z"
+    }
+  ]
+}

@@ -22,8 +22,20 @@ Read-only untersucht: Draft420 `7bb80e2`, `tests/eltern-styleguide-teil3.test.mj
 
 Der Helper lässt ausschließlich den vollständigen alten Dreierstand unverändert oder führt den vollständigen originalen c930-Dreierstand exakt zurück. Gemischte Stände und jede unbekannte Byte-/Pfadabweichung scheitern. Dies benötigt keine zusätzliche Produktentscheidung. Eine spätere tatsächliche Integration beider App-Deltas muss außerdem ihre dann konkrete gemeinsame Index-Inversenreihenfolge und vollständigen Hash binden; der reine Guide-Guard-Nachtrag ersetzt diese spätere Prüfung nicht.
 
+Der anschließend eng freigegebene reine420-Guard-Anschluss liegt separat in `1eb7ea6de169faa0be28b4426356826aa10f7273`: genau die zwei identischen Helper-/Allowance-Dateien und der bestehende Teil3-Guard. Dieser vollständige ursprüngliche Guard einschließlich aller alten Inversen-/Security-/Neighbor-Prüfungen sowie neuer positiver und negativer Helper-Gegenproben bestand gezielt1/1 in4,16s. App, Styleguide, Version und bisherige Bildmatrix von420 blieben unverändert. Kein Teil3-App-Code wurde in C20 übernommen.
+
+## Eigene Bildabgabe
+
+[App neben Guide](bilder.md):32 native Original-JPEGs,2.013.911Bytes,16Paare, byteidentisch aus der tatsächlichen lokalen Entwicklungsmatrix. Alle382 dort erfassten Code-/Test-/Producer-/Guide-Dateien stimmen mit Autorencommit `ee66074c8787968a4befdd4a1ebd2ff54a97c01d` überein; [Auswahl und Hashbeleg](bildauswahl.json). Tatsächlich angesehen:9.3/390DEhell,5.5/390DEdunkel,9.6/530ENhell,9.8/820ENdunkel (4Paare/8Originalaufnahmen). Die vollständige Matrix bleibt außerhalb des Repositorys.
+
+Ein bereits angelaufener lokaler `npm test`-Gesamtlauf auf ee66074 wurde auf Roots Anweisung beendet (Exit143), um den vollständigen offiziellen PR-Lauf nicht zu duplizieren. Er hat kein Gesamtergebnis und wird nicht als PASS gezählt.
+
 ## Erhaltene Grenzen
 
 Die Vorlage zeigt bei Schritt3 drei statische Kriterien, die synthetische App-Extraktion ein tatsächliches Kriterium. Bei5.5 zeigt die App zwei Originalkriterien, die Guide-Demo eines. Originalwerte, Anzahl, Quellenbelege, natürliche Breiten und vorhandene Bedienelemente werden nicht zum Bildvergleich verändert. Bestätigt ist die gemeinsame Fieldset-/Legend-Rezeptur; kein universeller Pixelgleichstand und kein physischer Safari-/iPad-Nachweis.
 
 Der optionale Eltern-Anzeigename ist nach Peters ausdrücklicher Entscheidung im [Backlog](../../konzept/backlog.md) vertagt, ohne Termin oder neue Namens-Anbindung. Kein Teil4, kein Merge nach main, kein Deployment; PR419 bleibt offen. Originale Styleguide-/docs-styleguide-Dateien wurden vom Codex-Autor nicht verändert.
+
+## ENDE · eigene Autorenabgabe
+
+Tatsächliches eigenes Ende: `2026-12-11T19:46:09.856087+00:00`, Task `CODEX-BQ-C20-20261211-01`, attempt1, Kosten unbekannt. Eigene autorisierte Umsetzung und gezielte Prüfungen abgeschlossen; bereit für die getrennte Prüfung. [Unveränderter eigener Terminalstatus](author-terminal.json). Vollständige offizielle PR-CI/-Matrix, unabhängiger Checker und Root-Abnahme sind eigene nachfolgende Nachweise und werden hier nicht als bereits bestanden ausgegeben.
