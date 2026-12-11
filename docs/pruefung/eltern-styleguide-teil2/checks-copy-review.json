@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "task": "CODEX-BQ-PARENT-TEIL2-20261211-01",
+  "atUTC": "2026-12-11T10:10:04.754086+00:00",
+  "status": "LOCAL REVIEW CHECKPOINT ONLY; not final, no push requested",
+  "sourceSHA256": "ee7e756e859d0dd2e9b0c0b549414b5b1f8b796e0fa85c340835e7581bc9dc7a",
+  "authorCurrentGuardRun": {
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "skip": 0,
+    "logSHA256": "75ecd88d68dadb6d2fb43f35ae4b0f47fdb8f41d779b3050c52ecb0f47028b93"
+  },
+  "historicalFirstCopyRun": {
+    "tests": 12,
+    "pass": 8,
+    "fail": 4,
+    "skip": 0,
+    "logSHA256": "3cdded8dfa72b03e7904378d87f26dacd626ec7636bd5874df9f944eed462d00",
+    "disposition": [
+      "remaining old English partial-sheet status expectation",
+      "new request test used boolean attribute as value",
+      "new pre-confirmation Page4 lock setup must open original subject/group disclosures",
+      "runtime-retention historical intro literal requires exact Guide-validated projection"
+    ]
+  },
+  "productScope": "C01-19 except editorBack part of C21, C22; RA07 direct grid control; no new domain/generator/auth/consent/storage handler",
+  "pending": [
+    "C20 shared fieldset/legend recipe",
+    "C21 inner editor return model",
+    "C23 actual extraction criterion model vs older Guide9.3 toy quest map"
+  ],
+  "producerStatus": "three additional actual request/open/partial states planned; not yet run/count-confirmed",
+  "costs": "unknown"
+}
