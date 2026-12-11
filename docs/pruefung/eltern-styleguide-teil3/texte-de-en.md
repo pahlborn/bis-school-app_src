@@ -18,6 +18,9 @@ Neue Formulierungen wurden zuerst auf US-Englisch gefasst; Deutsch folgt der aus
 |6 Word of the Day|📖 a new English word|📖 ein neues englisches Wort|
 |6 Mystery Question|🔍 a question to puzzle over|🔍 eine Frage zum Knobeln|
 |6 Explain it to me|a question for a conversation with [Name], for you on the overview|eine Frage für ein Gespräch mit [Name], für Sie auf der Übersicht|
+|7.3 QR-Kern|On your child’s device, point the camera at the code or tap “📷 Scan QR code” in Big Quest.|Auf dem Gerät Ihres Kindes die Kamera auf den Code richten oder in Big Quest „📷 QR-Code scannen“ tippen.|
+|7.3 Ohne Kamera|Without a camera: type the user name [user name] and start code [code].|Ohne Kamera: Benutzername [Benutzername] und Startcode [Code] eintippen.|
+|7.3 erhaltener eigener Passworthelfer|Choose a password together.|Wählen Sie zusammen ein Passwort.|
 |7 Auf diesem Gerät|You will be logged out, and [Name]’s first login opens here. This device is already connected.|Sie werden abgemeldet, und die erste Anmeldung von [Name] öffnet sich hier. Dieses Gerät ist schon verbunden.|
 |7 Kinderzeile|· user name [user name]|· Benutzername [Benutzername]|
 |7 Einladungserklärung|The invited person sees the same children as you and can help manage the family.|Die eingeladene Person sieht danach dieselben Kinder wie Sie und kann sie mitverwalten.|
