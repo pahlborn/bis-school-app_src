@@ -23,8 +23,8 @@
 summary{list-style:none;cursor:pointer;min-height:44px}
 summary::-webkit-details-marker{display:none}
 summary::marker{content:""}
-summary:not(:where(.bq-family-list > summary,[data-about="lizenzen"] > summary,#pDataExport > summary))::after{content:"›";display:inline-block;font-size:1.25rem;font-weight:400;line-height:1;flex:none;margin-left:10px;color:currentColor;transform:rotate(0deg);background:none}
-details[open]>summary:not(:where(.bq-family-list > summary,[data-about="lizenzen"] > summary,#pDataExport > summary))::after{transform:rotate(90deg)}
+summary:not(:where(.bq-family-list > summary,[data-about="lizenzen"] > summary,#pDataExport > summary,.pgrantlog > summary))::after{content:"›";display:inline-block;font-size:1.25rem;font-weight:400;line-height:1;flex:none;margin-left:10px;color:currentColor;transform:rotate(0deg);background:none}
+details[open]>summary:not(:where(.bq-family-list > summary,[data-about="lizenzen"] > summary,#pDataExport > summary,.pgrantlog > summary))::after{transform:rotate(90deg)}
 summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .ptopic{margin:8px 0}
@@ -862,7 +862,7 @@ const bqRecipes = [
  ['.pgapjourney','bq-card'],['.gjstations','bq-step-cards'],['.gjstations > li','bq-step-card'],['.gjnumber,.gjdot','bq-badge'],['.gjdot.yes','bq-badge--secure'],['.gjdot.no','bq-badge--assessment bq-badge--rs'],['.gjshaky','bq-evaluation-impact bq-evaluation-impact--warning'],
  ['.pjourney-mini','bq-learning-track'],['.pjourney-mini span','bq-learning-step'],
  ['.phelpq','bq-inline-disclosure'],['.pfaq,.pissue,.pbasis','bq-inline-disclosure'],
- ['.psec,.about-sec:not(.bq-card-disclosure),.ppractice-subject,.ppractice-group','bq-disclosure'],
+ ['.psec,.about-sec:not(.bq-card-disclosure):not(.pgrantlog),.ppractice-subject,.ppractice-group','bq-disclosure'],
  ['.phelp-section','bq-card bq-card-disclosure'],['.sres','bq-badge'],['.sres.ok:not([data-parent-sheet-result])','bq-badge--focus-done'],['.sres.help:not([data-parent-sheet-result])','bq-badge--focus-learning'],
  ['.today','bq-button bq-practice-tile'],['.today .icon','bq-practice-icon'],['.today > span:nth-child(2)','bq-practice-copy'],
  ['.hero','bq-child-brand'],['.motto','bq-child-motto'],
