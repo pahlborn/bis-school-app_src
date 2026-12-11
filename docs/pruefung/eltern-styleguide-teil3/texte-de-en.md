@@ -11,6 +11,7 @@ Neue Formulierungen wurden zuerst auf US-Englisch gefasst; Deutsch folgt der aus
 |11 Titel/Untertitel|Backup & data · Settings for [Name]|Sicherung & Daten · Einstellungen für [Name]|
 |6 Sicherungsstand|Learning record for [Name]: never backed up / [date]|Lernstand von [Name]: noch nie gesichert / [Datum]|
 |6 Extra-Einführung|What [Name] can choose alongside tasks, usually after a round with a star (“Choose your treat”).|Was [Name] neben den Aufgaben bekommt, meist zur Auswahl nach einer Runde mit Stern („Choose your treat“).|
+|6 Pisolala-Auswahlgrenze|Stories may be at most: (unverändert)|So spannend dürfen sie höchstens sein:|
 |6 Pisolala|🌙 Pisolala|🌙 Pisolala|
 |6 Jokes|😄 Joke, including the greeting|😄 Joke, auch zur Begrüßung|
 |6 Word of the Day|📖 a new English word|📖 ein neues englisches Wort|

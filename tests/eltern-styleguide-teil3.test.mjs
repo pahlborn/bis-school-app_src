@@ -37,6 +37,7 @@ test('Teil3 real overview → grant form → Cancel/Back never writes grant or e
 });
 test('Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors',()=>{
  const base=execFileSync('git',['show',teil3Pin.baseline+':index.html'],{cwd:new URL('../',import.meta.url),encoding:'utf8',maxBuffer:12e6});
+ assert.ok(raw.includes("de?'So spannend dürfen sie höchstens sein:':'Stories may be at most:'"),'exact Guide6 German story-limit slot and retained English');assert.ok(!raw.includes('Geschichten dürfen höchstens so spannend sein:'),'old German slot cannot return');
  assert.equal(invertTeil3File('index.html',raw),base);assert.doesNotThrow(()=>invertLieferung6Source(raw));
  for(const edit of teil3Pin.edits){const mutant=raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,raw);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
  for(const point of ["parentRoute()?.detail!=='grant'",'function grantLog','function parentKidAccess','function applyRestore','function recordAnswer','function kontoAbgleich']){assert.ok(raw.includes(point));assert.throws(()=>invertLieferung6Source(raw.replace(point,point+'FORBIDDEN')),assert.AssertionError,point);}
