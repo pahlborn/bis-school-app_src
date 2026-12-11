@@ -369,6 +369,7 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     await elternSeite(page,'concept');
     // grant to the teacher, she looks, a new grant with school ratings replaces it, then papa ends it
     await kapitel('grants');
+    await page.locator('[data-grant-form]').click();
     await page.locator('#pGrantWho').fill('frau'); await page.locator('#pGrantDays').fill('10');
     await page.locator('#pGrantForm button[type="submit"]').click();
     await page.waitForSelector('[data-grantrevoke]');
@@ -377,6 +378,7 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     await page.reload(); await page.waitForSelector('#pMenu');                    // viewed again the same day: logged once
     await erwachsen('papa');
     await kapitel('grants');
+    await page.locator('[data-grant-form]').click();
     await page.locator('#pGrantWho').fill('frau'); await page.locator('[data-native-check="pGrantSchool"]').check();
     await page.locator('#pGrantForm button[type="submit"]').click();
     await page.waitForFunction(() => document.querySelectorAll('.pgrants li').length === 2);

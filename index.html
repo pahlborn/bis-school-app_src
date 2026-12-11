@@ -4509,15 +4509,16 @@ function grantsHTML(){
   const list=gs.length?`<ul class="pgrants bq-stack">${gs.slice().reverse().map(g=>`<li class="bq-table-row"><span><b>${esc(name(g.grantee))}</b> · ${sc(g.scope)} · ${state(g)}</span>${grantActive(g)?` <button type="button" class="bq-button btn small" data-grantrevoke="${esc(g.id)}">${de?'Beenden':'End'}</button>`:''}</li>`).join('')}</ul>`:`<p class="small">${de?'Bisher hat niemand Einblick.':'Nobody has access so far.'}</p>`;
   const evText={erteilt:de?'erteilt':'granted', 'geöffnet':de?'angesehen':'viewed', widerrufen:de?'beendet':'ended', abgelaufen:de?'abgelaufen':'expired'};
   const protokoll=log.length?`<details class="pgrantlog bq-plain-disclosure"><summary>${de?'Protokoll':'Log'} (${log.length})</summary><ul class="bq-audit-list">${log.slice().reverse().slice(0,30).map(e=>`<li>${fmtDay(e.at.slice(0,10))} · ${esc(name(e.grantee))} · ${esc(evText[e.ev]||e.ev)}${e.scope?` · ${sc(e.scope)}`:''}</li>`).join('')}</ul></details>`:'';
-  return `<h2>${de?'Zugriff & Freigaben':'Access & grants'}</h2>
+  if(parentRoute()?.detail!=='grant')return `<h2>${de?'Zugriff & Freigaben':'Access & grants'}</h2>
     <p class="phow">${de?'Eine Lehrkraft oder der Admin sieht den Lernstand, Namen, Geburtstag (Tag und Monat), Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben – befristet, nur lesend, jederzeit beendbar.':'A teacher or the admin sees your child’s progress, name, birthday (day and month), class and school only if you allow it here – for a limited time, read-only, and you can end it any time.'}</p>
-    ${list}${protokoll}
-    <form id="pGrantForm" class="login-form">
+    ${list}${protokoll}<div class="bq-flow-nav"><a class="bq-button bq-button--primary" href="${parentHref('#eltern/einstellungen/freigaben/erteilen')}" data-grant-form>${de?'Freigabe erteilen':'Grant access'}</a></div>`;
+  return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary" href="${parentHref('#eltern/einstellungen/freigaben')}" data-grant-cancel>${de?'‹ Zurück':'‹ Back'}</a></div><h2>${de?'Freigabe erteilen':'Grant access'}</h2>
+    <form id="pGrantForm" class="bq-stack">
       <div class="field"><label for="pGrantWho">${de?'Benutzername der Person, die Sie freigeben möchten (z. B. die Lehrkraft)':'User name of the person you want to grant access to (e.g. the teacher)'}</label><input id="pGrantWho" autocomplete="off" autocapitalize="off" spellcheck="false" required></div>
       <div class="bq-permission-options">${canonicalCheck('pGrantLearn',de?'Lernstand · immer dabei':'Learning progress · always included',true,true)}${canonicalCheck('pGrantSchool','Evaluations')}</div>
       <div class="field"><label for="pGrantDays">${de?'Dauer in Tagen (1–90)':'Days (1–90)'}</label><input id="pGrantDays" type="number" min="1" max="90" value="14" required></div>
       <div class="bq-inset--panel"><p id="pGrantConsent"></p></div>
-      <button class="bq-button btn small primary" type="submit">${de?'Freigeben':'Allow'}</button>
+      <div class="bq-flow-nav"><button class="bq-button bq-button--primary" type="submit">${de?'Freigeben':'Allow'}</button><a class="bq-button bq-button--secondary" href="${parentHref('#eltern/einstellungen/freigaben')}" data-grant-cancel>${de?'Abbrechen':'Cancel'}</a></div>
       <p id="pGrantMsg" class="small" role="status"></p>
     </form>`;
 }
@@ -4527,6 +4528,11 @@ function grantConsentText(who, days, scope){
            :`You give ${who} access for ${days} days to: ${sc}. ${who} will see your child’s first and last name and birthday (day and month) (and the grade, class and school, if entered), but not the emoji or settings. ${who} cannot change anything. You can end this at any time. What ${who} has seen until then cannot be unseen.`;
 }
 function bindGrants(body){
+  body.querySelectorAll('[data-grant-form],[data-grant-cancel]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(!canBackup())return;navigateParent(b.matches('[data-grant-form]')?'#eltern/einstellungen/freigaben/erteilen':'#eltern/einstellungen/freigaben');}));
+  body.querySelectorAll('[data-grantrevoke]').forEach(b=>b.addEventListener('click',()=>{
+    if(!canBackup()) return; const acc=kidAccount(), me=APP_ACCOUNTS.users.find(u=>u.user===adultUser.user), gs=kidRead(acc,'grants',[]), g=gs.find(x=>x.id===b.dataset.grantrevoke); if(!g || g.revokedAt) return;
+    g.revokedAt=grantLog(acc,{ev:'widerrufen', grant:g.id, grantee:g.grantee, by:me.id}, ['grant_revoked',{grant:g.id, grantee:g.grantee}]); kidWrite(acc,'grants',gs); renderSheets();
+  }));
   const f=$('#pGrantForm'); if(!f) return;
   const upd=()=>{ const who=$('#pGrantWho').value.trim()||'…', days=Math.max(1,Math.min(90,+$('#pGrantDays').value||14)), scope=['learning'].concat($('#pGrantSchool').checked?['school']:[]); $('#pGrantConsent').textContent=grantConsentText(who, days, scope); };
   ['input','change'].forEach(ev=>f.addEventListener(ev,upd)); upd();
@@ -4540,12 +4546,9 @@ function bindGrants(body){
     const gs=kidRead(acc,'grants',[]); gs.forEach(x=>{ if(x.grantee===p.id && grantActive(x)) x.revokedAt=grantLog(acc,{ev:'widerrufen', grant:x.id, grantee:x.grantee, by:me.id}, ['grant_revoked',{grant:x.id, grantee:x.grantee}]); });
     const text=grantConsentText(p.user, days, scope);
     gs.push(g); kidWrite(acc,'grants',gs); grantLog(acc,{ev:'erteilt', grant:g.id, grantee:p.id, scope, until, by:me.id, text}, ['grant_set',{grant:g.id, grantee:p.id, scope, from:g.from, until, text}]);
-    renderSheets();
+    navigateParent('#eltern/einstellungen/freigaben');
   });
-  body.querySelectorAll('[data-grantrevoke]').forEach(b=>b.addEventListener('click',()=>{
-    if(!canBackup()) return; const acc=kidAccount(), me=APP_ACCOUNTS.users.find(u=>u.user===adultUser.user), gs=kidRead(acc,'grants',[]), g=gs.find(x=>x.id===b.dataset.grantrevoke); if(!g || g.revokedAt) return;
-    g.revokedAt=grantLog(acc,{ev:'widerrufen', grant:g.id, grantee:g.grantee, by:me.id}, ['grant_revoked',{grant:g.id, grantee:g.grantee}]); kidWrite(acc,'grants',gs); renderSheets();
-  }));
+
 }
 /* "viewed" once a day per grantee and child */
 function grantOpened(){
@@ -4859,7 +4862,7 @@ function parentRouteCore(path){
   if(parts[1]==='steuerung')return {view:'practice'};
   if(parts[1]==='evaluations')return {view:'evaluations'};
   if(parts[1]==='einstellungen'&&['ueber','aboutapp'].includes(parts[2]))return {view:'aboutapp',detail:parts[3]==='privacy'?'privacy':null};
-  if(parts[1]==='einstellungen')return {view:'settings',sec:parts[2]||null,detail:parts[2]==='sicherung'&&parts[3]==='daten'?'data':null};
+  if(parts[1]==='einstellungen')return {view:'settings',sec:parts[2]||null,detail:parts[2]==='sicherung'&&parts[3]==='daten'?'data':parts[2]==='freigaben'&&parts[3]==='erteilen'?'grant':null};
   if(parts[1]==='vorschau'&&WORLDS[parts[2]]){const subject=SUBJECTS.find(s=>s.items.includes(parts[2]));return subject?{view:null,subject:subject.key,quest:parts[2],preview:true}:null;}
   if(parts[1]==='dialog')return {view:'settings',sec:'familie'};
   if(parts[1]==='hilfe')return {view:'help',issue:/^BQ-[0-9]{4}$/.test(parts[2]||'')?parts[2]:null,catalog:parts[2]==='zuordnung',faq:parts[2]==='unterstuetzen'?'support':null};
