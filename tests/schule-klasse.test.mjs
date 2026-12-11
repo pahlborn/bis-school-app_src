@@ -145,7 +145,15 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   await kindWaehlen(page, 'mia');
   await einstellungen(page);
   const sek = page.locator('[data-psec="settings"]');
-  assert.match(await sek.textContent(), /Schule und Klasse:\s*Noch nicht eingetragen\./);
+  const leer = page.locator('section.bq-card[data-school-empty-card]');
+  assert.equal(await leer.count(), 1, 'empty school is its own Guide8.2 card');
+  assert.deepEqual(await leer.locator(':scope > *').evaluateAll(xs => xs.map(e => e.tagName)), ['H2', 'P', 'P', 'DIV']);
+  assert.equal(await leer.locator(':scope > h2').textContent(), 'Schule und Klasse');
+  assert.equal(await leer.locator(':scope > p#pSchoolLine').textContent(), 'Noch nicht eingetragen.');
+  assert.equal(await leer.locator(':scope > p#pSchoolLine').evaluate(e => e.classList.length === 0), true, 'ordinary empty paragraph');
+  const aendern = leer.locator(':scope > .bq-flow-nav > [data-profile-edit="school"]');
+  assert.equal(await aendern.textContent(), 'Schule und Klasse ändern');
+  assert.equal(await aendern.evaluate(e => e.classList.contains('bq-button--secondary') && !e.classList.contains('bq-button--small')), true, 'existing edit route uses the full-size action');
   await profilBearbeiten(page,'school');
   await page.fill('#psClass', 'Blue Owls');
   await page.locator('#pSchoolForm button[type="submit"]').click();
