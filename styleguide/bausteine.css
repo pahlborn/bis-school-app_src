@@ -113,6 +113,9 @@
 .bq-input,.bq-select { max-width: 100%; padding: 6px 10px; background: var(--bq-surface); border: var(--bq-border) solid var(--bq-field-line); border-radius: var(--bq-radius); }
 .bq-select { font-size: .875em; font-weight: 700; }
 .bq-input { width: 100%; }
+/* Feldgruppe für Kriterien (Evaluation übernehmen, Korrektur und Neu-Zuordnung): allein oder zusammen mit .bq-card */
+fieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-border) solid var(--bq-line); border-radius: var(--bq-radius); display: grid; gap: 8px; }
+.bq-fieldset > legend { font-weight: 800; padding: 0 2px; }
 .bq-language .bq-button[aria-pressed="true"],.bq-segments .bq-button[aria-pressed="true"] { outline: 2px solid var(--bq-focus); outline-offset: -2px; }
 .bq-language .bq-button { padding: 6px 9px; min-width: 44px; }
 
