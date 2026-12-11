@@ -136,7 +136,7 @@ test('Teil1 parent preview uses canonical interactive MC and genuine numeric sur
  const before=hash(await p.evaluate(()=>window.__parentPreviewFixture.learning()));
  let preservedVisual=false;
  for(const kind of['mc','type']){
-  await p.locator('[data-ppreview="numbers"]').click();const q=await p.evaluate(kind=>window.__parentPreviewFixture.select(kind,true)||window.__parentPreviewFixture.select(kind),kind);preservedVisual||=!!q?.visual;assert.ok(q,'real generated '+kind+' question present');assert.equal(q.kind,kind);
+  await p.locator('[data-ppreview="numbers"]').click();const q=await p.evaluate(kind=>window.__parentPreviewFixture.select(kind,true)||window.__parentPreviewFixture.select(kind),kind);preservedVisual||=!!q?.visual;t.diagnostic('seed417 actual '+kind+' round kinds: '+JSON.stringify(await p.evaluate(()=>window.__parentPreviewFixture.kinds())));assert.equal(await p.evaluate(()=>window.__parentPreviewFixture.randomRestored()),true,'test RNG restored after synchronous real round generation');assert.ok(q,'real generated '+kind+' question present');assert.equal(q.kind,kind);
   const card=p.locator('[data-parent-task-preview]');assert.equal(await card.locator(':scope.bq-card > .bq-row').count(),1);assert.equal(await card.locator('#quitBtn.bq-button--secondary:not(:disabled)').count(),1);
   assert.equal(await card.locator('.topbar,.chip,.qcard,.answers,.numpad,.opt,.key,h2').count(),0,'no child layout classes in parent surface');
   assert.equal(await card.locator('section.bq-soft-card.bq-stack > h3#qPrompt').innerHTML(),q.prompt);assert.equal(await card.locator('#qVisual').innerHTML(),await p.evaluate(v=>{const d=document.createElement('div');d.innerHTML=v;return d.innerHTML;},q.visual),'actual illustration/number line retained');
@@ -158,7 +158,7 @@ test('Teil1 parent preview uses canonical interactive MC and genuine numeric sur
 test('Teil1 preview browser Back restores the same child surface and original keypad listeners on the same device',async t=>{
  const {appServer,appOeffnen,elternOeffnen,zurStart}=await import('./app-hilfen.mjs');const {previewInstrument}=await import('./eltern-styleguide-preview-hilfen.mjs');
  const server=await appServer({anpassen:previewInstrument}),browser=await browserStarten();t.after(async()=>{await browser.close();server.close();});const f=await appOeffnen(browser,server.url,{viewport:{width:390,height:1100}}),p=f.page;
- await p.locator('#subjects button.subject').filter({hasText:'Maths'}).click();await p.locator('#subjectBody [data-item="numbers"]').click();let q=await p.evaluate(()=>window.__parentPreviewFixture.select('type'));assert.ok(q,'actual numeric child question');await p.locator('#qAnswers button').filter({hasText:/^1$/}).click();assert.equal(await p.locator('#typedOut').innerText(),'1','original child keypad works before preview');await p.locator('#quitBtn').click();await p.locator('#subjectBack').click();await elternOeffnen(p);
+ await p.locator('#subjects button.subject').filter({hasText:'Maths'}).click();await p.locator('#subjectBody [data-item="numbers"]').click();let q=await p.evaluate(()=>window.__parentPreviewFixture.select('type'));t.diagnostic('seed417 actual child round kinds: '+JSON.stringify(await p.evaluate(()=>window.__parentPreviewFixture.kinds())));assert.equal(await p.evaluate(()=>window.__parentPreviewFixture.randomRestored()),true);assert.ok(q,'actual numeric child question');await p.locator('#qAnswers button').filter({hasText:/^1$/}).click();assert.equal(await p.locator('#typedOut').innerText(),'1','original child keypad works before preview');await p.locator('#quitBtn').click();await p.locator('#subjectBack').click();await elternOeffnen(p);
  await p.locator('[data-psubj="maths"]').click();await expand(p,'#parent-quest-numbers');await p.evaluate(()=>window.__parentPreviewFixture.markChild());await p.locator('[data-ppreview="numbers"]').click();await p.goBack();await p.locator('#parent-quest-numbers').waitFor();assert.equal(await p.evaluate(()=>window.__parentPreviewFixture.childRestored()),true,'browser Back restores original numeric output and DOM nodes');
  await elternMenueAktion(p,'#parentClose');await zurStart(p);await p.locator('#home:not([hidden])').waitFor();await p.locator('#subjects button.subject').filter({hasText:'Maths'}).click();await p.locator('#subjectBody [data-item="numbers"]').click();q=await p.evaluate(()=>window.__parentPreviewFixture.select('type'));assert.ok(q);assert.equal(await p.locator('#qPrompt').evaluate(e=>e.tagName),'H2');assert.equal(await p.locator('#qAnswers.numpad').count(),0);assert.equal(await p.locator('#qAnswers .numpad').count(),1);assert.equal(await p.locator('#qAnswers button:disabled').count(),0);await p.locator('#qAnswers button').filter({hasText:/^1$/}).click();assert.equal(await p.locator('#typedOut').innerText(),'1','restored child keypad listener still works');await p.locator('#quitBtn').click();await p.locator('#subject:not([hidden])').waitFor();assert.deepEqual(f.fehler,[]);
 });
@@ -206,7 +206,7 @@ test('Teil1 parent PDF busy, saved and shared statuses follow DE/EN through real
  assert.deepEqual(f.errors,[]);
 });
 
-test('11 December addendum: exact five-hunk inverse restores a072 and rejects text, deletion-neighbor and protected mutations',async()=>{
+test('11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations',async()=>{
  const {readFile}=await import('node:fs/promises'),{execFileSync}=await import('node:child_process');
  const {invertNachtragFile}=await import('./eltern-styleguide-nachtrag-inversen.mjs');
  const {invertLieferung6Source}=await import('./lieferung6-hilfen.mjs');
@@ -221,16 +221,16 @@ test('11 December addendum: exact five-hunk inverse restores a072 and rejects te
 
 test('11 December addendum: named escaped feedback, complete existing destination, handbook subtitle and pronoun-free advice render in DE/EN',async t=>{
  const {styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs'),{readFile}=await import('node:fs/promises');
- const source=(await readFile(new URL('../index.html',import.meta.url),'utf8')).replace(/\}\)\(\);\s*<\/script>/,()=>`window.__nachtragName=name=>{store.set('name',name);eventHook('profile_set',{field:'name',value:name});renderSheets();};})();</script>`);
- const f=await styledFixture(t,{source}),p=f.page,name='Synthetic <img src=x> & Child';
+ const f=await styledFixture(t),p=f.page,name="S<b>$&$`$'$$&";
+ assert.ok(name.length<=20,'replacement tokens plus HTML characters fit the real profile name limit');
+ const setName=async name=>{await f.K.page.evaluate(name=>window.__step2.eventHook('profile_set',{field:'name',value:name}),name);await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());await elternSeite(p,'home');};
  const day=new Date().toISOString().slice(0,10);
  await f.K.page.evaluate(day=>window.__step2.eventHook('content_vote',{kind:'story',item:'Synthetic story',value:'up',day}),day);
  await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());
- await f.K.page.evaluate(name=>window.__nachtragName(name),name);await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());
  for(const lang of['de','en']){
-  await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await elternSeite(p,'home');
+  await setName(name);await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await elternSeite(p,'home');
   assert.equal(await p.locator('#pContentFeedback h2').innerText(),lang==='de'?`3 · Was ${name} gefällt`:`3 · What ${name} likes`);
-  assert.equal(await p.locator('#pContentFeedback h2 img').count(),0,'the actual name is escaped rather than parsed as markup');
+  assert.equal(await p.locator('#pContentFeedback h2 img,#pContentFeedback h2 b').count(),0,'actual name with literal replacement tokens is escaped rather than parsed as markup');
   await p.locator('[data-psubj="maths"]').click();
   assert.equal(await p.locator('[data-all-unlocks]').innerText(),lang==='de'?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›');
   if(lang==='en'){await expand(p,'#parent-quest-combos');const text=await p.locator('#parent-quest-combos .phelpq').innerText();assert.ok(text.includes(`let ${name} find different ways; every correct way counts.`));assert.equal(await p.locator('#parent-quest-combos .phelpq img').count(),0);}
