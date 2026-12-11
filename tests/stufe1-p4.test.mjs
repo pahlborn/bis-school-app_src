@@ -259,7 +259,7 @@ test('Name und Geburtstag (Tag und Monat) (Peter, 04.11.): zwei Kinder gleichen 
   await erwachsen(page, 'papa');
   assert.equal((await page.textContent('#pKid')).trim(), 'Mia Sonnenschein');
   await kapitel(page, 'settings');
-  const t = await page.textContent('details.psec[data-psec="settings"]');
+  const t = await page.textContent('[data-focused-setting="settings"]');
   assert.ok(t.includes('Mia Sonnenschein') && t.includes('17.05.'), t);
   assert.deepEqual(fehler, []);
   await ctx.close();
