@@ -1,3 +1,4 @@
+import {evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
 import {toggleEvaluations,elternMenueAktion,elternSeite,appServer,browserStarten,elternAnsichtOeffnen,elternKindWaehlen} from './app-hilfen.mjs';
 // Both learning targets, correction and withdrawal through the normal parent and child views.
 import { test } from 'node:test';
@@ -108,6 +109,7 @@ async function solveTargets(page, targets) {
 }
 
 async function showDetails(page, title) {
+  if(await page.locator('[data-eval-page-frame] [data-eval-back]').count()&&await page.locator('[data-eval-result]').count())await evaluationsListeNachBestaetigung(page);
   const rows = page.locator('.psrow').filter({ has: page.getByText(title, { exact: true }) });
   const row = await rows.count() ? rows : page.locator('.psrow').filter({ hasText: title });
   await row.waitFor();
@@ -221,6 +223,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   await leaveRound(K.page);
 
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
+  await evaluationsListeNachBestaetigung(P.page);
   await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const written = await evaluationEvents(P.page);
   assert.equal(written.length, 1);
@@ -247,6 +250,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   assert.equal((await evaluationEvents(P.page)).length, 1);
   assert.equal((await evaluationEvents(K.page)).length, 1);
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
+  await evaluationsListeNachBestaetigung(P.page);
   await P.page.locator('section.psrow').filter({ hasText: roundingTitle }).waitFor();
   await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const writtenBoth = await evaluationEvents(P.page);
@@ -293,6 +297,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   const runningLabel = await label.innerText();
   const runningRevision = await label.getAttribute('data-school-revision');
   await form.getByRole('button', { name: 'Korrektur bestätigen', exact: true }).click();
+  await evaluationsListeNachBestaetigung(P.page);
   await P.page.locator('.psrow > .bq-card-head h2').filter({ hasText: new RegExp('^'+correctedTitle+'$') }).waitFor();
   assert.equal(await label.innerText(), runningLabel);
   assert.equal(await label.getAttribute('data-school-revision'), runningRevision);
@@ -1120,6 +1125,7 @@ test('EV5 known: an exact confirmed parent correction is proposed again for the 
   assert.equal((await evaluationEvents(P.page)).length, 0, 'unconfirmed data is not learned');
   await form.locator('button[type="submit"]').click();
   assert.equal((await evaluationEvents(P.page)).length, 1);
+  await evaluationsListeNachBestaetigung(P.page);
   await form.locator('[data-eval-action="open"]').click();
   await form.locator('[data-doc-criterion="0"]').fill('  invented:  OWNS exact phrase   zzz');
   assert.equal(await form.locator('[data-doc-standard="0"]').inputValue(), 'E-S2');

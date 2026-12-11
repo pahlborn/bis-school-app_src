@@ -173,7 +173,7 @@ test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blat
   await d2.locator('[data-discard]').click();
   assert.deepEqual((await lies(page, 'sheets')).map((s) => s.id), [b1.id]);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.match(await page.textContent(`details.psheet[data-sheetid="${b1.id}"] > summary`), /Sheet 1 · .*3 of 6 done/);
+  const englishPartial=page.locator(`details.psheet[data-sheetid="${b1.id}"]`);assert.match(await englishPartial.locator('summary').textContent(),/Sheet 1 ·/);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.value),3);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.max),6);assert.equal(await englishPartial.locator('.bq-sheet-progress > span').textContent(),'3 of 6');assert.equal(await englishPartial.locator('.psheet-st').textContent(),'In progress');
   assert.match(await page.textContent('#aboutBody'), /Your child enters the answers: start page → “My sheets”/);
   assert.deepEqual(fehler, []);
   await ctx.close();

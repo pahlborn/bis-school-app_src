@@ -1,3 +1,4 @@
+import {evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
 // Bounded L6 addendum: real product fixture; only the served CSS test copy changes.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -52,14 +53,14 @@ export async function geometry(page,scene){return page.evaluate(({selectors,view
 export async function firstSteps(p){await elternSeite(p,'app');await p.locator('#pFirstSteps').waitFor();}
 export async function profileForms(p){await elternSeite(p,'settings');await expand(p,'.pprofile-edit');await expand(p,'.pschool-edit');}
 export function geometryFailures(g){return {columns:g.columns.filter(x=>x.width<120||x.usableContentWidth<120),buttons:g.buttons.filter(x=>x.height>x.width+.01),overflow:g.overflow};}
-export async function seedEvaluation(p){
+export async function seedEvaluation(p,{historical=false}={}){
  await elternSeite(p,'school');await p.locator('[data-eval-action="open"]').click();
  await p.locator('[name="title"]').fill('Synthetic addendum evaluation');await p.locator('[name="day"]').fill('2026-12-01');
  await p.locator('[name="doc-area"]').selectOption('maths');await p.locator('[data-doc-criterion]').fill('Synthetic rounding criterion');
  await p.locator('[data-doc-standard]').selectOption('M-N3');await p.locator('[data-doc-rating]').selectOption('C');
  await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.locator('[data-eval-effects]').waitFor();
  await p.locator('#pSchoolEvaluation button[type="submit"]').click();
- await p.locator('[data-eval-action="open"]').waitFor();
+ if(historical)await p.locator('[data-eval-action="open"]').waitFor();else await evaluationsListeNachBestaetigung(p);
 }
 export async function subject(p){await elternSeite(p,'home');await p.locator('.psubject').first().click();await expand(p,'#parent-quest-round');for(const d of await p.locator('#parent-quest-round details').all())if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click();}
 // Read original Chromium PNG pixels; no screenshots are recolored or rewritten.

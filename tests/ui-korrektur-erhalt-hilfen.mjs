@@ -58,6 +58,19 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   if(e.matches('#pSchoolEvaluation > form > h2')&&value==='3 · Evaluation übernehmen')value='Evaluation übernehmen';
   return value;
  };
+ // Part2 copy projections are exact, ID-scoped and validated before the
+ // historical token comparison. They preserve all unrelated facts and fields.
+ const normalizePart2=(value,e)=>{
+  if(!teil2)return value;
+  const child=window.__step2.read('name','');
+  const rows=[
+   ['#pAllUnlocks > .bq-disclosure__body > p:first-of-type',`Zum Start sind die ersten Quests jedes Fachs freigegeben, damit ${child} sofort üben kann. Weitere Quests geben Sie frei, wenn sie in der Schule drankommen oder ${child} neugierig ist. Was in der Klasse noch nicht dran war, können Sie sperren.`,'Zum Start sind die ersten Quests jedes Fachs frei. Weitere geben Sie frei, wenn sie in der Schule drankommen oder Ihr Kind neugierig ist.','unlock introduction'],
+   ['#pPracticeSheets > p:last-child',`Neue Blätter: auf der Startseite von ${child} („📄 Practice sheet“) oder bei einer Quest in der Fachansicht.`,'Neue Blätter entstehen auf der Startseite des Kindes unter „Practice sheet“ oder bei einer Quest in der Fachansicht.','worksheet footer'],
+   ['[data-practice-panel] > p','Learning goals sind alle bewerteten Standards einer Evaluation. Standards mit M übt Big Quest nicht extra.','Learning goals entstehen aus Evaluations. Standards mit M übt Big Quest nicht extra.','rated-standard definition']
+  ];
+  for(const [selector,current,previous,label]of rows)if(e.matches(selector)&&(label!=='rated-standard definition'||value.startsWith('Learning goals')&&window.__step2.schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn))){if(norm(e.textContent)!==current)issues.push('exact Part2 '+label);return value===current?previous:value;}
+  return value;
+ };
  const issues=[],facts={},outside=[],seen=new Set(),deviceFields=[...document.querySelectorAll('.kgeraete > li > span.small')],deviceTimes=window.__uiDeviceTimes?.()||[];
  if(document.querySelector('[data-psec="devices"]')&&deviceFields.length!==deviceTimes.length)issues.push('complete real device timestamp fields');
  for(let i=0;i<deviceFields.length;i++)if(!reachable(deviceFields[i])||norm(deviceFields[i].textContent)!==norm(deviceTimes[i]?.text))issues.push('exact real device timestamp field '+i);
@@ -98,7 +111,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   if(first?.contains(e)){if(!seen.has(first)){outside.push('APPROVED_UI028_FIRST_STEP');seen.add(first);}continue;}
   if(e.matches('h2')&&e.closest('[data-psec="extras"]')&&norm(e.textContent)==='Extras'){if(!baseline)issues.push('UI027 duplicate embedded Extras');continue;}
   let value=e.closest('#pStandardCatalog > summary')?'APPROVED_MAPPING_CATALOGUE_TITLE':norm(n.textContent);if(e.matches('#pGlance > p')&&e.firstChild===n)value=value.replace(/^[^\p{L}\p{N}]+/u,'');if(e.matches('[data-sync-details]'))value=value.replace(/ ›$/,'');if(e.closest('.pissue > summary'))value=value.replace(/^(BQ-\d+)\s*·\s*/,'$1 ');if(deviceFields.includes(e))value=deviceTimes[deviceFields.indexOf(e)]?.stable||value;if(baseline&&e.closest('[data-locked-quest]'))value=value.replace(/^🔒\s*/,'');
-  value=normalizeTeil1(value,e);
+  value=normalizePart2(normalizeTeil1(value,e),e);
   // UI007 merges the old duplicate active Learning-goal label into the source badge.
   if(baseline&&e.closest('.pfmode > .pv-row')&&/^Learning goal(?: ·|$)/.test(value)&&!value.includes('Evaluation'))value=value.replace(/^Learning goal(?: · )?/,'');
   const code=value.match(/^(\d+\s*×\s*)?(RS|C|M|E)$/);if(code&&e.matches('.bq-rating-outline,.bq-badge--assessment'))value=(code[1]||'')+grade[code[2]];
@@ -115,7 +128,16 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   if(editor&&(editor.getAttribute('role')!=='textbox'||editor.getAttribute('aria-multiline')!=='true'||norm(editor.innerText)!==norm(e.value)||!editor.checkVisibility()))issues.push('UI016 visible editable logical source field and exact sink');
   if(radio){const xs=[...document.querySelectorAll('[name="storyCapChoice"]')];if(JSON.stringify(xs.map(x=>x.value))!==JSON.stringify(['1','2','3'])||xs.filter(x=>x.checked).length!==1||xs.find(x=>x.checked)?.value!==e.value)issues.push('K02 same three values and selected backing field');}
   if(proxy&&(proxy.getAttribute('role')!=='checkbox'||proxy.getAttribute('aria-checked')!==String(e.checked)||proxy.disabled!==e.disabled))issues.push('UI015 canonical check and backing state');
-  fields.push({key,type:e.type,label,value:e.type==='password'?'PASSWORD':e.value,checked:e.type==='checkbox'?e.checked:null,disabled:e.disabled,required:e.required,options:e.tagName==='SELECT'?[...e.options].map(x=>[x.value,x.textContent,x.disabled]):null,visible:view.checkVisibility()});
+  let options=e.tagName==='SELECT'?[...e.options].map(x=>[x.value,x.textContent,x.disabled]):null;
+  if(teil2&&e.matches('select[name="doc-area"]')){
+   for(const [value,current,previous]of [['learner','Me as a Learner','Lernen'],['events','Events','Veranstaltungen']]){const option=options.find(x=>x[0]===value);if(!option||option[1]!==current)issues.push('exact Part2 subject display '+value);else option[1]=previous;}
+  }
+  if(teil2&&e.matches('[data-psf="period"]')){
+   const approved=[['year','Dieses Schuljahr',false],['8w','Letzte 8 Wochen',false],['all','Alle',false]];
+   if(JSON.stringify(options)!==JSON.stringify(approved)||label!=='ZeitraumDieses SchuljahrLetzte 8 WochenAlle')issues.push('exact Part2 period display order and captions');
+   else{options=[['all','Alles',false],['8w','Letzte 8 Wochen',false],['year','Dieses Schuljahr',false]];label='ZeitraumAllesLetzte 8 WochenDieses Schuljahr';}
+  }
+  fields.push({key,type:e.type,label,value:e.type==='password'?'PASSWORD':e.value,checked:e.type==='checkbox'?e.checked:null,disabled:e.disabled,required:e.required,options,visible:view.checkVisibility()});
  }
  const actions=[];
  for(const e of document.querySelectorAll('#app button,#app a[href],#app summary[data-psdet]')){if(!reachable(e)||removed(e)||revisedFAQ(e)||e.matches('[data-native-check],[data-select-field]')||e.closest('[aria-hidden="true"]'))continue;const attrs=[...e.attributes].filter(a=>a.name==='id'||a.name==='href'&&!e.hasAttribute('data-focus-setting')&&!e.matches('#pHelp,#pPractice,#pSettings,#pAbout,#pBack,#pHelpBack,#pSetBack,#pPracticeBack,#pEvaluations [data-practice-go],[data-evaluation-new]')||a.name.startsWith('data-')&&!['data-check-bound','data-select-bound','data-pressed','data-exit-bound','data-profile-target'].includes(a.name)).map(a=>[a.name==='data-pmore'&&e.matches('a.psubject-retained')?'data-psubj':a.name,a.name==='data-pseval'||a.name==='data-pseval-choice'||a.name==='data-eval-history'?'DYNAMIC_ID':a.name==='data-kweg'?deviceTimes.find(d=>d.key===a.value)?.stableKey||a.value:(a.name==='href'&&e.matches('[data-help-go="catalog"]')?'APPROVED_MAPPING_CATALOGUE_DESTINATION':a.value).replace(/([?&]kind=)[^&]+/,'$1CHILD').replace(/^p_[A-Z0-9]+$/,'SYNTHETIC_ACCOUNT')]).sort();const subject=e.dataset.psubj||(e.matches('a.psubject-retained')?e.dataset.pmore:null),subjectName=subject?(e.querySelector('.pname strong')?.textContent||e.textContent):null;const key=subject?region(e)+'|SUBJECT:'+subject:region(e)+'|'+JSON.stringify(attrs.length?attrs:[['text',norm(e.textContent)]]);if(e.matches('a[data-focus-setting]')){const paths={backup:'sicherung',family:'familie',grants:'freigaben',settings:'kind'};if(e.getAttribute('href').split('?')[0]!=='#eltern/einstellungen/'+paths[e.dataset.focusSetting])issues.push('NV10 actual existing settings destination');}const copy=e.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove());const firstStep=e.matches('#pFirstSteps .pfirststeps > li > a')?(e.querySelector('b')?.textContent||e.textContent):null;const otherSubject=['learner','events'].includes(e.dataset.psubj)?e.querySelector('.pname strong')?.textContent||e.textContent:null;actions.push({key,label:normalizeTeil1(subject?norm(subjectName):e.hasAttribute('data-psdet')?'APPROVED_NATIVE_DETAILS':norm(firstStep||otherSubject||e.getAttribute('aria-label')||copy.textContent),e),disabled:!!e.disabled,visible:e.checkVisibility()||!!(e.id==='kKontoLoeschen'&&e.closest('details#pDeleteMyAccount.bq-plain-disclosure')?.querySelector(':scope > summary'))});}

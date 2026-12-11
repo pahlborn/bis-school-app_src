@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 // Gemeinsame Werkzeuge fuer die Tests der Klartext-App (index.html).
 //
 // Zugang zu den Fragen: die App ruft an mehreren Stellen
@@ -242,3 +243,10 @@ export async function focusAktion(page,action){
 export async function focusModus(page,mode){await elternAnsichtOeffnen(page,'practice');await focusAktion(page,()=>page.locator(`[data-fmode="${mode}"]`).first().click());}
 export async function focusQuest(page,k){await focusOeffnen(page);await focusAktion(page,()=>page.locator(`[data-native-check="focusQuest-${k}"]`).click());}
 export async function questFreigabe(page,k,on){await elternAnsichtOeffnen(page,'practice');await detailsOeffnen(page,'#pAllUnlocks');await page.locator('#pAllUnlocks details').evaluateAll(ds=>ds.forEach(d=>d.open=true));await page.locator(`[data-quest-available="${k}"]`).setChecked(on);}
+
+
+// Guide9.4 is a real separate visible page. Return through its visible Back
+// before an older list/overview test resumes its original assertions.
+export async function evaluationsListeNachBestaetigung(page){
+ const result=page.locator('[data-eval-result]'),frame=page.locator('[data-eval-page-frame]'),back=frame.locator('[data-eval-back]');await result.waitFor();assert.equal(await frame.count(),1,'normal confirmed evaluation retains Guide9 frame');assert.equal(await back.isVisible(),true);assert.equal((await back.getAttribute('href')).split('?')[0],'#eltern/evaluations');await back.click();assert.equal(await page.locator('[data-eval-result],[data-eval-page-frame]').count(),0,'real Back returns to the list without a new draft');await page.locator('[data-eval-action="open"]').waitFor();assert.equal(await page.locator('#pEvaluations > h1').isVisible(),true);
+}

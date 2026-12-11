@@ -28,6 +28,7 @@ export const PART2_STATES=[
   "practice-evaluation-manual",
   "practice-no-evaluation-auto",
   "practice-no-evaluation-manual",
+  "request-hierarchy",
   "source-busy",
   "source-consent",
   "source-error",
@@ -41,5 +42,7 @@ export const PART2_STATES=[
   "unlock-hierarchy",
   "worksheet-empty",
   "worksheet-list",
+  "worksheet-open",
+  "worksheet-partial",
   "worksheet-results"
 ];

@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 // Real app assembly + isolated synthetic account transport. No provider requests.
 import {modern} from './paket3-schritt2-hilfen.mjs';
 import {appServer,browserStarten,appOeffnen,klick,frageBeantworten,zustand,elternOeffnen,elternSeite,elternMenueAktion} from './app-hilfen.mjs';
@@ -47,7 +48,7 @@ export async function surfaces(f,visit){
  await elternSeite(p,'school');await visit(5,'evaluations',p);
  await p.locator('[data-eval-action="open"]').click();await visit(9,'evaluation-source',p);
  await p.locator('[name="title"]').fill('Synthetic evaluation');await visit(9,'evaluation-form',p);
- await p.locator('[name="day"]').fill('2026-11-18');await p.locator('[name="doc-area"]').selectOption('maths');await p.locator('[data-doc-criterion]').fill('Synthetic place value');await p.locator('[data-doc-standard]').selectOption('M-N1');await p.locator('[data-doc-rating]').selectOption('C');await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-effects]');await visit(9,'evaluation-confirmation',p);await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-action="open"]');await visit(5,'evaluations-populated',p);
+ await p.locator('[name="day"]').fill('2026-11-18');await p.locator('[name="doc-area"]').selectOption('maths');await p.locator('[data-doc-criterion]').fill('Synthetic place value');await p.locator('[data-doc-standard]').selectOption('M-N1');await p.locator('[data-doc-rating]').selectOption('C');await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-effects]');await visit(9,'evaluation-confirmation',p);await p.locator('#pSchoolEvaluation button[type="submit"]').click();await p.waitForSelector('[data-eval-action="open"]',{state:'attached'});let confirmedBeforeReturn=null;if(await p.locator('[data-eval-page-frame] [data-eval-back]').count()&&await p.locator('[data-eval-result]').count()){assert.equal(await p.locator('[data-eval-result]').isVisible(),true);confirmedBeforeReturn=await p.locator('[data-eval-result]').innerText();await p.locator('[data-eval-page-frame] [data-eval-back]').click();}await p.waitForSelector('[data-eval-action="open"]');await visit(5,'evaluations-populated',p,{confirmedBeforeReturn});
  await elternMenueAktion(p,'#pSettings');await visit(6,'settings',p);await elternSeite(p,'extras');await visit(6,'settings-extras',p);
  await elternSeite(p,'family');await visit(7,'family',p);
  await p.locator('#kKindAnlegen').click();await p.waitForSelector('#kKindName');await visit(7,'family-name',p);

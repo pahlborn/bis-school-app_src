@@ -1,3 +1,4 @@
+import {evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
 // Run with node --test tests/evaluation-upgrade-browser.test.mjs in a clone containing the pinned baseline.
 // For an exported checkout, BQ_LEGACY_HTML may point to the exact compiled baseline checked below.
 import { test } from 'node:test';
@@ -185,6 +186,7 @@ test('upgrade recovers an assessment rejected by the exact legacy app without re
   await form.getByRole('button', { name: 'Vorschau anzeigen' }).click();
   assert.deepEqual(await evaluationEvents(P.page), []);
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
+  await evaluationsListeNachBestaetigung(P.page);
   await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const written = await evaluationEvents(P.page);
   assert.equal(written.length, 1);

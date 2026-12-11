@@ -1,6 +1,6 @@
 # Offener gemeinsamer Baustein: Kriterium-Fieldset und Legend
 
-Die Benutzerklärung durch Peter ist ausstehend. Dieser Punkt verhindert die vollständige unabhängige UI-Freigabe; er ist keine Freigabe für eigene App-CSS oder Änderungen an geschützten Styleguide-Dateien.
+Der gemeinsame Kriterien-Fieldset-/Legend-Baustein ist ein konkreter Gestaltungsrest für Atlas2. Er verhindert die Aussage eines vollständigen visuellen Gleichstands an dieser Stelle; die geprüften übrigen Anpassungen und der erhaltene Produktablauf werden dadurch nicht als fehlgeschlagen umgedeutet. Der Auftrag erteilt keine Freigabe für eigene App-CSS oder Änderungen an geschützten Styleguide-Dateien.
 
 Die unveränderte Referenz besitzt gemeinsame `.bq-card` und `.bq-stack`. Die beobachteten Kriterium-FIELDSET-Werte der Guide-Demo stammen jedoch aus den ausdrücklich nur für Workbench-Steuerelemente vorgesehenen Regeln in [bausteine.css](../../../styleguide/bausteine.css):218/219: `.sg fieldset` setzt margin0, grid gap8px und padding10px; `.sg legend` setzt Schriftgewicht800, dazu kommt die native Legend-Polsterung2px. Es fehlt eine entsprechende freigegebene gemeinsame Produktrezeptur für das echte Kriterienformular.
 

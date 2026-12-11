@@ -1,27 +1,21 @@
 # Elternbereich · Styleguide Teil 2 · 0.166.2-beta
 
-Autorisierter Entwurf auf `1fb063dbda71cf84c81454c583131f8a3a1883f2` (Squash #417). Tatsächlicher technischer Autor: Codex; Task `CODEX-BQ-PARENT-TEIL2-20261211-01`. Kein Push, PR, Merge oder Deployment durch den Autor. Seiten 4/14, 5 und 9; Seite 19 als gemeinsame Meldungsreferenz. `styleguide/` und `docs/styleguide/` bleiben bytegleich zur Basis. `src/module/` bleibt ebenfalls bytegleich.
+Teil2 gleicht Aufgabensteuerung (4/14), Evaluations (5) und Evaluation übernehmen (9) an den ausgeführten Styleguide im Peter-Preset an; Seite19 liefert die Hinweisbausteine. Basis ist der tatsächliche Squash von Teil1 `1fb063dbda71cf84c81454c583131f8a3a1883f2`. Technischer Autor ist Codex, ein eigenständiger Prüfer kontrolliert Quelle und gerenderte Oberfläche. Kein externer Claude-Review wird behauptet.
 
-Die Aufgabensteuerung verwendet die gemeinsamen Fokuszeilen in Automatisch und Manuell. Abgeschlossen bleibt auch leer sichtbar; Manuell ohne Evaluation zeigt kein Kapitel 2. Die manuelle Hierarchie, Freigaben, Studios und Übungsblattergebnisse behalten ihre Funktionen. Evaluations haben die vorhandenen Filter und die Datumsliste; Sortieren entfällt ausdrücklich nach Inhaltsabgleich 5.1. Selbst eintragen, Quellenprüfung, Vorschau, Bearbeiten, Korrigieren, Fassungsverlauf und Neu-Zuordnung bleiben vollständig bedienbar.
+Die Aufgabensteuerung verwendet dieselben kompakten Fokuszeilen in Automatisch und Manuell, behält Abgeschlossen auch leer und lässt ohne Evaluation in Manuell Gruppe2 weg. Fach › Gruppe › Quest, Fokuszähler, Studios, Freigaben und sämtliche Übungsblattergebnisse bleiben. Evaluations behalten Datenstand, Originaltexte, Quellenbelege, alle vorhandenen Filter, Datumsliste, Korrekturen und Fassungsverlauf; Sortieren entfällt ausdrücklich. Echte manuelle Eingabe, Quellenprüfung, Vorschau, Bearbeiten und Neu-Zuordnung bleiben vollständig.
 
-- [Abweichungen und verbindliche Ausnahmen](vorher-nachher.md)
-- [Vollständige neue/geänderte Texte DE/US-EN](texte-de-en.md)
-- [Beibehaltene Funktionen und App-Zusätze](beibehalten.md)
-- [Native Bildpaare und vollständige Actions-Matrix](bilder.md)
+Die normale Bestätigung zeigt nun den vollständigen Page9-Rahmen. Der echte Zurückknopf führt zur vorhandenen Evaluationsliste und löscht nur den flüchtigen Anzeigehinweis; „Fertig“ leitet einmal an das ursprüngliche Öffnen weiter. Remap5.5 und Rücknahme5.4 bleiben im Evaluationsrahmen. Gesperrte bestätigte Quests und manueller Fokus verwenden ihre jeweils eigenen tatsächlichen Guide-Kästen. Offene/in Arbeit/fertige Blätter nutzen die drei richtigen gemeinsamen Statusvarianten.
+
+- [Vorher/Nachher und verbindliche Ausnahmen](vorher-nachher.md)
+- [Neue/geänderte Texte DE/US-EN einschließlich aller konsolidierten Copy-Befunde](texte-de-en.md)
+- [Beibehaltene App-Funktionen und ursprüngliche Ziele](beibehalten.md)
+- [Bildpaare und vollständige Actions-Matrix](bilder.md)
 - [Tatsächliche Prüfungen und Grenzen](pruefung.md)
-- [Disposition sämtlicher konsolidierter RA-Befunde](ra-disposition.md)
-- [Offener gemeinsamer Fieldset-/Legend-Baustein](shared-css-bedarf.md)
+- [Genau disponierte Rezeptbefunde](ra-disposition.md)
+- [Vorlagengrenzen und beibehaltene Abläufe](offene-vorlagenpunkte.md)
 
-Die Darstellung verwendet direkt `styleguide/bausteine.css`. 820 px sind Bildschirmbreite; `#app` bleibt bei seiner bestehenden Maximalbreite von 560 px. Die unabhängigen natürlichen App-/Guide-Hosts werden nicht auf künstlich gleiche Inhaltsbreiten gesetzt. Der Guide bleibt Deutsch, Voreinstellung „Auswahl Peter (02.12.)“, Honig hell/dunkel.
+**Ein Gestaltungsrest bleibt offen:** Für Kriterium-Fieldset und Legend fehlt ein gemeinsamer Produktbaustein. Workbench-CSS wird weder kopiert noch über eine zusätzliche `.sg`-Klasse eingeschleust; der vorhandene kanonische Produktfallback bleibt. [Konkrete Übergabe an Atlas2](shared-css-bedarf.md). Der vorhandene Extraktions-/Editorablauf bleibt bis zur Ergänzung seiner Vorlage nach dem ausdrücklichen Inhaltsabgleich erhalten (C21/C23); keine Daten werden durch Demo-Selects ersetzt. An diesen Stellen wird keine vollständige visuelle Identität behauptet.
 
-Alle Produktdaten in Tests und Bildern sind sichtbar synthetisch. Zugangswerte erzeugt die bestehende isolierte Fixture zur Laufzeit; keine neuen echten Zugangsdaten, Provider-Aufrufe oder Kind-IDs werden eingebaut. Vorschau und Bearbeiten schreiben keine Evaluation. Erst die bestehende Bestätigung erzeugt die unveränderten Ereignisse; die Versandfreigabe bleibt je Evaluation und geprüftem, ersetztem Namenstext gebunden.
+Die App bindet `styleguide/bausteine.css` direkt ein. `styleguide/`, `docs/styleguide/` und `src/module/` bleiben bytegleich zur Basis. Bestehende App-Maximalbreite560px bleibt; verglichen werden tatsächliche Bildschirmbreiten390/530/820px. App- und Guide-Hosts werden nicht künstlich gleichgezogen. Der Guide bleibt Deutsch/Peter-Preset/Honig hell und dunkel. Alle Produktdaten der Nachweise sind synthetisch. Kein echter Provider-Versand, keine Veröffentlichung oder Änderung an gespeicherten Daten, Generatoren, Sicherheit, Berechtigungen oder Abgleich.
 
-Der Page9-Rahmen ist nach dem konkreten Atlas-Befund über sämtliche Voll-/Teilrender angepasst: „Evaluation übernehmen“, „‹ Evaluations“ und Daten-Breadcrumb. Zurück delegiert an den bestehenden Abbrechenweg; die vollständige ursprüngliche Handlerfunktion ist nach Rücknahme von genau drei eng gepinnten Präsentationsergänzungen bytegleich: Rahmensynchronisation, Zurückweiterleitung und reine Remap-Kontextmarkierung. Neu-Zuordnung bleibt wie Guide5.5 im ursprünglichen Evaluationsrahmen; auch die Verlaufsrücknahme behält entsprechend Guide5.4 diesen Page5-Rahmen.
-
-Die erste vollständige PR-CI auf `1fc14c4` ergab tatsächlich1515 Fälle:1501 bestanden,14 fehlgeschlagen,0 übersprungen. Der erste vollständige Bildlauf scheiterte an der zustandsabhängigen Bestätigungsaufnahme. Diese roten Primärläufe bleiben erhalten; die konkreten Korrekturen und aktuellen Gegenläufe stehen in der Prüfliste. Die nachfolgenden vollständigen Actions-Artefaktlinks und die unabhängige Schlussprüfung werden nach dem Korrekturcheckpoint ergänzt. Frühere Erfolge werden nicht als neue Läufe ausgegeben. Kein universeller Pixelvergleich, keine physische Safari-/iPad- oder Kundenabnahme.
-
-Die Benutzerklärung zum fehlenden gemeinsamen Fieldset-/Legend-Baustein steht aus. Die aus reinen Workbench-Werten abgeleiteten zwei Zusatzregeln wurden zurückgenommen; der tatsächliche kanonische Fallback bleibt sichtbar und geprüft. Dies ist ein konkreter offener Bausteinbedarf und verhindert die vollständige UI-Freigabe. Neue eigene CSS oder geschützte Guide-Änderungen sind dafür nicht autorisiert.
-
-Die bestehende Verlaufsrücknahme steht einmalig direkt im zur Evaluation-ID und aktiven Revision passenden Footer. Ihr vorhandener gebundener Knoten überlebt die originale Filter-/Reset-Liste und kehrt nach Cancel/Confirm an den ursprünglichen Importplatz zurück. Ein einziger exakt umkehrbarer Darstellungsblock im Listen-redraw schützt diese Verlegung; sämtliche sonstigen ursprünglichen Handlerbytes bleiben exakt erhalten.
-
-Der aktuelle reine Copy-/RA07-Reviewcheckpoint ist **kein Final-/CI-/UI-PASS**: [exakter Guard-/Rotlaufstatus](checks-copy-review.json), [offene konkrete Vorlagenpunkte C20/C21-Editor/C23](offene-vorlagenpunkte.md). Die konsolidierte tatsächliche23-Zeilen-Referenzprüfung wird zeilenweise umgesetzt; neue aktuelle45-Zustands-Nachweise und gezielte Erhaltungsgegenläufe stehen an diesem Zwischenstand noch aus.
+Der saubere Autorcheckpoint und die aktuellen engen Prüfungen stehen im [maschinenlesbaren Nachweis](checks-copy-review.json). Vollständige aktuelle PR-CI, verifiziertes Actions-Artefakt und unabhängige Schlussrückgabe werden vom Integrator an genau diesem Quellenstand ergänzt. Bis dahin bleibt dies ein Entwurf, kein Gesamt-UI-, Safari-/iPad- oder Kunden-PASS. Kein Merge, keine Veröffentlichung.
