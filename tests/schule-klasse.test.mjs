@@ -166,6 +166,7 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   await einstellungen(page);
   const hinweis = 'Für Jahrgangsstufe 4 gibt es in Big Quest noch keine Aufgaben. Ihr Kind übt weiter mit den Aufgaben der Jahrgangsstufe 3.';
   assert.equal((await page.textContent('#aboutBody .pgrade-note')).trim(), hinweis);
+  await profilBearbeiten(page,'school');assert.equal((await page.locator('#pSchoolForm .pgrade-note').textContent()).trim(),hinweis);assert.equal(await page.locator('#pSchoolForm .pgrade-note').evaluate(e=>e.classList.contains('bq-notice--warning')),true);await page.locator('#psGrade').selectOption('3');assert.equal((await page.locator('#pSchoolForm .pgrade-note').textContent()).trim(),hinweis,'existing stored-grade warning, no new live validation');await page.locator('[data-profile-back]').click();
   await uebersicht(page);
   assert.equal((await page.textContent('#aboutBody .pgrade-note')).trim(), hinweis, 'auch auf der Übersicht');
   // EN (amerikanisch)

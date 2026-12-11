@@ -63,6 +63,15 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
 
  const normalizeTeil1=(value,e)=>{
   if(e.id==='pSetBack'&&value==='‹ Übersicht')value='← Zurück';
+  const focused=document.querySelector('[data-focused-setting]')?.dataset.focusedSetting,name=window.__step2.read('name','');
+  if(e.matches('#aboutBody > h1.psubjtitle')&&focused==='backup'&&value==='Sicherung & Daten'){const last=window.__step2.read('lastBackup',null);value='💾 Sicherung & Daten · '+(last?last.split('-').reverse().join('.'):'noch nie gesichert');}
+  if(e.matches('#aboutBody > h1.psubjtitle')&&focused==='grants'&&value==='Zugriff & Freigaben')value='🔐 Zugriff & Freigaben';
+  if(e.matches('#aboutBody > h1 + p.small')&&focused==='settings'&&value==='Einstellungen für '+name+' › Persönliche Einstellungen')value='Einstellungen für '+name;
+  if(e.matches('#aboutBody > h1 + p.small')&&focused==='grants'&&value==='Einstellungen für '+name+' · nur mit Konto')value='Einstellungen für '+name;
+  if(e.matches('.psection-title')){const scope=e.closest('[data-psec]')?.dataset.psec,labels={backup:['Sicherung & Daten','💾 Sicherung & Daten'],grants:['Zugriff & Freigaben (nur mit Konto)','🔐 Zugriff & Freigaben'],family:['Familie (nur mit Konto)','👪 Familie'],devices:['Meine Geräte (nur mit Konto)','📱 Meine Geräte']}[scope];if(labels&&value===labels[0])value=labels[1];}
+  if(e.matches('#pFamilyChildren .bq-table-row > span > span.bq-muted')&&/^· Benutzername /.test(value))value='('+value.slice('· Benutzername '.length)+')';
+  if(e.matches('[data-psec="extras"] > .psec-body > p:first-child')&&value==='Was '+name+' neben den Aufgaben bekommt, meist zur Auswahl nach einer Runde mit Stern („Choose your treat“).')value='Was Ihr Kind neben den Aufgaben bekommt, meist nach einer Runde mit Stern. Explain it to me steht für Sie auf der Übersicht.';
+
   if(e.id==='kBack'&&value==='‹ Zurück')value='← Zurück';
   if(e.closest('[data-faq="evaluation"] > .bq-inline-body > p:first-child')){if(value==='Unter')value='';value=value.replace('› „Evaluation übernehmen“','› Evaluation übernehmen');}
   if(e.closest('.phelpq .pfoot'))value=value.replace(/^Quelle:/,'Grundlage:');
@@ -152,7 +161,7 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
   const proxy=e.id?document.querySelector('[data-native-check="'+e.id+'"]'):null,editor=e.name==='source'?e.closest('[data-eval-consent]')?.querySelector('[data-source-review]'):null,radio=e.id==='storyCap'?document.querySelector('[name="storyCapChoice"]'):null,emoji=e.id==='ppEmoji'?document.querySelector('[data-select-field="ppEmoji"]'):null;
   const view=proxy||editor||radio||emoji||e,logical=reachable(view);if(!logical&&!reachable(e))continue;
   const key=e.name==='reminderDay'?'reminderDay':e.dataset.focusQuest?'focus:'+e.dataset.focusQuest:e.dataset.psf?'filter:'+e.dataset.psf:e.dataset.docCriterion!==undefined?'criterion:'+e.dataset.docCriterion:e.dataset.docRating!==undefined?'rating:'+e.dataset.docRating:e.dataset.docStandard!==undefined?'standard:'+e.dataset.docStandard:e.dataset.docOverride?'override:'+e.dataset.docOverride:e.id||e.name||e.type;
-  let label=norm(e.getAttribute('aria-label')||[...e.labels||[]].map(l=>l.textContent).join(' '));if(proxy)label=norm(proxy.getAttribute('aria-label'));if(editor)label=norm(editor.getAttribute('aria-label'));if(e.id==='ppEmoji')label='Emoji';if(e.id==='storyCap')label=norm(radio?.closest('fieldset')?.querySelector('legend')?.textContent||label);
+  let label=norm(e.getAttribute('aria-label')||[...e.labels||[]].map(l=>l.textContent).join(' '));if(proxy)label=norm(proxy.getAttribute('aria-label'));if(e.id==='pGrantSchool'&&label==='Evaluations · die übernommenen Bewertungen der Lehrkraft')label='Evaluations';if(editor)label=norm(editor.getAttribute('aria-label'));if(e.id==='ppEmoji')label='Emoji';if(e.id==='storyCap')label=norm(radio?.closest('fieldset')?.querySelector('legend')?.textContent||label);
   if(editor&&(editor.getAttribute('role')!=='textbox'||editor.getAttribute('aria-multiline')!=='true'||norm(editor.innerText)!==norm(e.value)||!editor.checkVisibility()))issues.push('UI016 visible editable logical source field and exact sink');
   if(radio){const xs=[...document.querySelectorAll('[name="storyCapChoice"]')];if(JSON.stringify(xs.map(x=>x.value))!==JSON.stringify(['1','2','3'])||xs.filter(x=>x.checked).length!==1||xs.find(x=>x.checked)?.value!==e.value)issues.push('K02 same three values and selected backing field');}
   if(proxy&&(proxy.getAttribute('role')!=='checkbox'||proxy.getAttribute('aria-checked')!==String(e.checked)||proxy.disabled!==e.disabled))issues.push('UI015 canonical check and backing state');

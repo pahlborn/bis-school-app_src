@@ -18,7 +18,7 @@ test('Teil3 real overview → grant form → Cancel/Back never writes grant or e
   await p.locator('[data-grant-form]').click();await p.locator('#pGrantForm').waitFor();
   assert.equal(await p.locator('[data-grant-form]').count(),0,'form has no overview action');
   assert.equal(await p.locator('[data-native-check="pGrantLearn"]').isDisabled(),true);
-  assert.equal(await p.locator('[data-native-check="pGrantLearn"]').getAttribute('aria-checked'),'true');
+  assert.equal(await p.locator('[data-native-check="pGrantLearn"]').getAttribute('aria-checked'),'true');assert.equal(await p.locator('#pGrantSchool').isChecked(),false);assert.equal(await p.locator('#pGrantForm > strong').textContent(),lang==='en'?'What the person can see':'Was die Person sehen darf');assert.equal(await p.locator('[data-native-check="pGrantSchool"] .bq-muted').textContent(),lang==='en'?'· imported assessments from the teacher':'· die übernommenen Bewertungen der Lehrkraft');assert.equal(await p.locator('[data-native-check="pGrantLearn"] .bq-muted').textContent(),lang==='en'?'· always included':'· immer dabei');assert.doesNotMatch(await p.locator('[data-native-check="pGrantSchool"]').getAttribute('aria-label'),/[<>]/);
   assert.doesNotMatch(await p.locator('#pGrantForm').innerText(),/Nur Lehrkräfte|Only teachers/);
   await p.locator('#pGrantWho').fill('synthetic-unavailable');await p.locator('#pGrantDays').fill('90');
   await p.locator('[data-native-check="pGrantSchool"]').check();
@@ -55,6 +55,7 @@ test('Teil3 full settings and focused frames use the executed Peter Guide card/b
   await elternMenueAktion(p,'[data-plang="'+lang+'"]');await p.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);await g.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
   for(const [scene,n]of[['settings',8],['family',7],['grants',10],['backup',11]]){
    await elternSeite(p,scene);const card=p.locator('[data-focused-setting]'),reference=g.locator('[data-bq-page="'+n+'"] [data-l2-step-key="'+n+'-1"] > .bq-card');
+   const titles={settings:['Profil und Schule','Profile and school'],family:['👪 Familie','👪 Family'],grants:['Zugriff & Freigaben','Access & grants'],backup:['Sicherung & Daten','Backup & data']};assert.equal(await p.locator('#aboutBody > h1').evaluate(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()),titles[scene][lang==='de'?0:1],'exact whole-frame title');const scope=await p.locator('#aboutBody > h1 + p').textContent();assert.equal(scope,scene==='family'?(lang==='de'?'gilt für alle Kinder und Geräte · nur mit Konto':'applies to all children and devices · account required'):(lang==='de'?'Einstellungen für Synthetic Child':'Settings for Synthetic Child')+(scene==='settings'?(lang==='de'?' › Persönliche Einstellungen':' › Personal settings'):scene==='grants'?(lang==='de'?' · nur mit Konto':' · account required'):''),'exact complete scope');if(scene==='grants')assert.equal(await card.locator(':scope > p').first().evaluate(e=>!e.classList.contains('bq-notice')&&!e.classList.contains('phow')),true,'Guide explanation is plain body prose');
    assert.equal(await card.count(),1);assert.equal(await card.evaluate(e=>e.matches('section.bq-card')&&e.parentElement.id==='aboutBody'),true,'ordinary full-frame canonical card');
    assert.equal(await card.locator(':scope > details > summary[hidden],:scope > .psec-body').count(),0,'no old hidden-summary/body composition');
    assert.deepEqual(await css(card),await css(reference),scene+' card includes actual padding/borders/typography/shadow');
@@ -65,6 +66,7 @@ test('Teil3 full settings and focused frames use the executed Peter Guide card/b
   await g.locator('[data-l4-id="6.1"]').evaluate(e=>e.open=true);
   for(const [a,b]of pairs)assert.deepEqual(await css(p.locator(a)),await css(g.locator(b)),'actual full settings ancestry slot '+a);
   assert.equal(await p.locator('#pSettingsChildGroup > .bq-disclosure__body > .psecs').count(),0,'Guide direct section ancestry');
+  assert.equal(await p.locator('[data-extra-description]').count(),5,'all five switch descriptors');for(const action of await p.locator('[data-focus-setting="settings"]').all())assert.equal(await action.evaluate(e=>!e.classList.contains('bq-button--small')),true,'Guide6 normal Change');
   assert.equal(await p.locator('#reminderForm fieldset > .bq-actions > .bq-check').count(),7,'seven native backed day controls grouped as Guide');frames++;
  }
  t.diagnostic('Actual safe full-frame comparisons: '+frames+'; 390/530/820, DE/EN, Honey/light and dark; natural App max560 retained.');assert.deepEqual(f.errors,[]);
@@ -101,4 +103,14 @@ test('Teil3 Page8 summary → separate profile/school editing cards → local Ba
   await profilBearbeiten(p,'profile');assert.notEqual(await p.locator('#ppFirst').inputValue(),'Synthetic discarded profile');await p.locator('[data-profile-back]').click();await profilBearbeiten(p,'school');assert.notEqual(await p.locator('#psClass').inputValue(),'Synthetic discarded class');await p.locator('[data-profile-back]').click();
  }
  assert.deepEqual(f.errors,[]);
+});
+
+test('Teil3 recovery has one real native form/action group; canonical natural host recipe and Save keeps live File/Later controls',async t=>{
+ const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs');let checked=0;
+ const f=await styledFixture(t,{onRecoveryReady:async({page:p})=>{const g=await part2Guide(t,p.context().browser()),reference=g.locator('[data-l6-entry="11"] > section.bq-card > .bq-actions'),row=p.locator('#recForm > #recActions');
+  const recipe=()=>row.locator(':scope > button').evaluateAll(xs=>xs.map(e=>[e.id,e.type]));assert.deepEqual(await recipe(),[['recSave','submit'],['recFile','button'],['recGo','button']]);
+  for(const width of[390,530,820])for(const theme of['light','dark']){await p.setViewportSize({width,height:1100});await g.setViewportSize({width,height:1100});await p.emulateMedia({colorScheme:theme});await g.emulateMedia({colorScheme:theme});const paint=loc=>loc.evaluate(e=>Object.fromEntries(['display','flexWrap','alignItems','gap','paddingTop','paddingRight','paddingBottom','paddingLeft'].map(k=>[k,getComputedStyle(e)[k]])));assert.deepEqual(await paint(row),await paint(reference),'same actual group recipe, natural different host widths');assert.equal(await row.evaluate(e=>{const r=e.getBoundingClientRect();return [...e.children].every(c=>{const b=c.getBoundingClientRect();return b.left>=r.left-.5&&b.right<=r.right+.5;});}),true);checked++;}
+  await p.locator('#recGo').evaluate(e=>{const extra=document.createElement('div');extra.className='bq-actions';e.parentElement.parentElement.append(extra);extra.append(e);});assert.notDeepEqual(await recipe(),[['recSave','submit'],['recFile','button'],['recGo','button']],'old split action rows fail the complete group predicate');await p.locator('#recGo').evaluate(e=>{const extra=e.parentElement;document.querySelector('#recActions').append(e);extra.remove();});
+  assert.equal(await p.locator('#recPw').getAttribute('type'),'password');assert.equal(await p.locator('#recPw').getAttribute('autocomplete'),'new-password');await p.locator('#recSave').click();await p.locator('#recForm').waitFor({state:'detached'});assert.equal(await p.locator('#recSave').count(),0);assert.equal(await p.locator('#recSaved').isVisible(),true);assert.equal(await p.locator('#recActions > #recFile').isVisible(),true);assert.equal(await p.locator('#recActions > #recGo').isVisible(),true);
+ }});assert.equal(checked,6);assert.deepEqual(f.errors,[]);
 });
