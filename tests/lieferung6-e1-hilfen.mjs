@@ -14,7 +14,7 @@ export async function observeOnPage(page,records,options){await page.evaluate(re
 // Chromium can collect an async promise after the capture switches browsers.
 // Keep the SAME one-call operation rooted through a remote handle until its actual
 // result has crossed the driver boundary; never retry the sync or export credentials.
-async function retainedActualSync(page){
+export async function retainedActualSync(page){
  const operation=await page.evaluateHandle(()=>{const promise=window.__step2.kontoAbgleich();promise.catch(()=>{});return{promise};});
  try{return await operation.evaluate(async operation=>await operation.promise);}
  finally{await operation.dispose();}
