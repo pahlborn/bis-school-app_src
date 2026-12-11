@@ -179,7 +179,8 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   // vorher und nachher abgeglichen: die Einladung (invite_set) ist schon gesendet, wenn der QR-Code erscheint
   const pst = JSON.parse(P.S.ablage.get('bq_abgleich'))['person:' + P.kennung];
   assert.ok(pst.log.some((x) => x.event.type === 'invite_set') && pst.ausgang.length === 0, 'Einladung schon im Speicher');
-  assert.match(P.eltern(), /Kathie ist angelegt · Wo übt Ihr Kind/);
+  assert.equal(/✅ Kathie ist angelegt/.test(P.eltern()), true, 'Guide child-created heading');
+  assert.equal(/Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort\. Wählen Sie, wo Ihr Kind übt\./.test(P.eltern()), true, 'Guide child-created explanation and where-to-practice choice');
   assert.match(P.im('#kQrStatus').textContent, /Warte auf die erste Anmeldung/);
   assert.ok(kq.link.endsWith('/' + P.fp), 'der QR-Code traegt die Pruefwoerter (Fingerabdruck) des Elternteils');
   // die Einladung liegt schon im Speicher: der Code gilt (ohne ihn zu verbrauchen sieht man das am Verzeichnis nicht -
@@ -207,7 +208,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   await P.wartenAuf('#kElternForm');
   P.tippe('#kElternLogin', 'Anna.A'); P.absenden('#kElternGo');
   await P.wartenAuf('#kQr');
-  assert.match(P.eltern(), /Einladung für anna\.a/);
+  assert.equal(/Einladung für anna\.a/.test(P.eltern()), true, 'existing account explanation matches');
   const aq = qrLink(P, 'anna.a');
   const A = geraet(t, W.w, { name: 'Annas iPhone', hash: link(aq.link), ua: UA.iphone });
   const annaPw = (await erwachsenStart(A)).pw;
@@ -246,7 +247,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   P.klick(`[data-kneu="${K.sitzung().id}"]`);
   await P.wartenAuf('#kNeuJa'); P.klick('#kNeuJa');
   await P.wartenAuf('#kQr');
-  assert.match(P.eltern(), /Neues Passwort für Kathie/);
+  assert.equal(/Neues Passwort für Kathie/.test(P.eltern()), true, 'existing account explanation matches');
   const nq = qrLink(P, 'kathie');
   const K2 = geraet(t, W.w, { name: 'Kathies neues iPad' });
   K2.klick('#roleStudent'); K2.tippe('#loginUser', 'kathie'); K2.tippe('#loginPw', nq.code); K2.absenden('#loginGo');
@@ -274,7 +275,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   assert.match(P.abschnitt('devices'), /Zugang neu absichern[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/);
   P.klick('#kErneuern');
   await P.wartenAuf('#kErnForm');
-  assert.match(P.eltern(), /Zugang neu absichern[\s\S]*Sie setzen ein neues Passwort[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/);
+  assert.equal(/Zugang neu absichern[\s\S]*Sie setzen ein neues Passwort[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/.test(P.eltern()), true, 'existing account explanation matches');
   assert.equal(P.im('#kErnForm input[autocomplete="username"]').value, 'peter.a');
   assert.equal(P.im('#kErnAlt').getAttribute('autocomplete'), 'current-password');
   assert.equal(P.S.lauf(() => P.S.$('#aboutBody').querySelectorAll('#kErnForm input[autocomplete="new-password"]').length), 2);
@@ -338,10 +339,10 @@ test('2 Meine Geraete: Liste; Kindergeraet entfernen -> "Jetzt neues Passwort fu
   const vorher = P.antworten(kid);
   P.klick(`[data-kweg="${kid}|${d(K2)}"]`);
   await P.wartenAuf('#kWegJa');
-  assert.match(P.eltern(), /„iPhone \(Safari\)“ von Kathie entfernen\?/);
+  assert.equal(/„iPhone \(Safari\)“ von Kathie entfernen\?/.test(P.eltern()), true, 'existing account explanation matches');
   P.klick('#kWegJa');
   await P.wartenAuf('#kNeuJa');
-  assert.match(P.eltern(), /Jetzt neues Passwort für Kathie\?/);
+  assert.equal(/Jetzt neues Passwort für Kathie\?/.test(P.eltern()), true, 'existing account explanation matches');
   // was K2 jetzt noch schickt, zaehlt nicht
   ueben(K2, 2); await K2.sync(); await P.sync();
   assert.deepEqual(P.antworten(kid), vorher, 'nichts vom entfernten Geraet');
@@ -349,7 +350,7 @@ test('2 Meine Geraete: Liste; Kindergeraet entfernen -> "Jetzt neues Passwort fu
   assert.equal(P.antworten(kid).length, vorher.length + 1, 'Kathies anderes Geraet zaehlt weiter');
   P.klick('#kNeuJa');
   await P.wartenAuf('#kQr');
-  assert.match(P.eltern(), /Neues Passwort für Kathie/);
+  assert.equal(/Neues Passwort für Kathie/.test(P.eltern()), true, 'existing account explanation matches');
   P.klick('#kQrFertig');
   P.einstellungen('geraete');
   assert.match(P.abschnitt('devices'), /Geräte von Kathie[\s\S]*iPhone \(Safari\)[\s\S]*entfernt am/);
@@ -357,7 +358,7 @@ test('2 Meine Geraete: Liste; Kindergeraet entfernen -> "Jetzt neues Passwort fu
   // eigenes Geraet entfernen: aktuelles + neues Passwort -> Zugang neu abgesichert, neuer Code
   P.klick(`[data-kweg="${P.kennung}|${d(P2)}"]`);
   await P.wartenAuf('#kErnForm');
-  assert.match(P.eltern(), /Eigenes Gerät entfernen[\s\S]*„iPhone \(Safari\)“ wird entfernt[\s\S]*Zugang dabei neu ab/);
+  assert.equal(/Eigenes Gerät entfernen[\s\S]*„iPhone \(Safari\)“ wird entfernt[\s\S]*Zugang dabei neu ab/.test(P.eltern()), true, 'existing account explanation matches');
   P.tippe('#kErnAlt', P.pw); P.klick('#kErnUse'); const neuPw = P.im('#kErnNeu1').value; P.absenden('#kErnGo');
   await P.wartenAuf('#kCodeBox #recCode');
   P.klick('#recGo');

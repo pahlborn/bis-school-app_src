@@ -54,7 +54,7 @@ async function pruefen(page, rolle, links, oeffnen = links) {
     const link=page.locator(`#pFirstSteps [data-help-go="${target}"], .phelp-view a.pgo[data-pgoto="${sec}"]`).first();
     if(await page.locator('#pFirstSteps').count())await page.locator('#pFirstSteps').evaluate(d=>d.open=true);
     await link.click();await page.waitForSelector('#pSetBack');
-    assert.equal(await page.locator(`#aboutBody details.psec[data-psec="${target}"][open]`).count(),1,`${rolle}: existing settings target opens`);
+    assert.equal(await page.locator(`#aboutBody section.bq-card[data-focused-setting="${target}"]`).count(),1,`${rolle}: existing settings target opens`);
     await page.locator('#pHelp').click();await page.waitForSelector('#pHelpBack');
   }
 }
