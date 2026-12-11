@@ -1,6 +1,6 @@
 # Tatsächliche Prüfungen und Grenzen
 
-Technischer Checkpoint am 11.12.2026: Node 22.23.4 und Chromium 141.0.7390.37. [Maschinenlesbarer Checkpoint](checks-checkpoint.json) bindet Quellhash und tatsächliche Loghashes. Primärlogs liegen privat im zugewiesenen Codex-Kontrollordner; sie werden nicht durch neu berechnete Erfolgsmeldungen ersetzt.
+Erster technischer Zwischencheckpoint `c1aeca1` am 11.12.2026: Node 22.23.4 und Chromium 141.0.7390.37. [Maschinenlesbarer Checkpoint](checks-checkpoint.json) bindet Quellhash und tatsächliche Loghashes. Primärlogs liegen privat im zugewiesenen Codex-Kontrollordner; sie werden nicht durch neu berechnete Erfolgsmeldungen ersetzt.
 
 |Tatsächlicher Lauf|Ergebnis|Disposition|
 |---|---|---|
@@ -31,3 +31,17 @@ Chromium-Headless mit nativen Viewports, keine physische Safari-/iPad-Prüfung. 
 Die privaten Autorlogs bleiben unverändert erhalten. Frühe Fehlversuche werden nicht rückwirkend grün erklärt: ein falscher Mutationszielname im neuen Guard, fehlendes today im Testhook, ein zu früher Fokusvergleich vor dem vorhandenen 0ms-Callback, die zunächst nicht getrennte echte native cancel-Nachricht, geschlossene Quellenbelege sowie das erforderliche leere Fach bei der nativen Vorschau waren konkrete Testaufbau-/Erwartungsfehler. Smoke-Fehler betrafen genau benannte native Guide-/App-Selektoren (`first-child` hinter Tabellenbeschriftung bzw. mehrfache 5.5-Marker). Die vorhandenen Produktprüfungen und Sicherheitsgrenzen wurden dafür nicht gelockert. Die endgültigen grünen Gegenläufe werden mit tatsächlichen Zahlen und Logs ergänzt.
 
 Ein bestehender v4-Integrationstest fand außerdem nach dem Verlegen von Abbrechen einen zweiten, unsichtbaren Knopf im während der Quellenprüfung verborgenen manuellen Feldset. Die Darstellung wurde korrigiert: In diesem Zustand wird nur der bestehende Quellen-Abbrechenknopf gerendert. Der alte Test bleibt unverändert; eine neue genaue Anzahlprüfung schützt die Eindeutigkeit. Kein Versand-/Abbruchhandler wurde geändert.
+
+Nach dem technischen Zwischencommit wies Atlas auf den tatsächlichen Guide9-Seitenrahmen hin. Der alte Evaluations-H1 wurde nicht als App-Zusatz gerechtfertigt: Der vollständige Rahmen ist nun bei jedem echten Einstieg und Teilrender H1 „Evaluation übernehmen“, Zurück „‹ Evaluations“, Daten-Breadcrumb. Die zusätzliche Zurückdarstellung leitet an den alten Abbrechenknopf weiter; die ursprüngliche Bind-Funktion bleibt nach Rücknahme von genau diesen zwei Präsentationszeilen bytegleich. Ein eigener No-write-/Sprach-/Quellen-/Vorschau-/Korrekturtest und ein voller nativer Header-Viewport wurden ergänzt. Die finale Inventarliste hat40 Zustände/480 Konfigurationen; die39-Zustands-Checkpoint-Smokes bleiben als frühere Läufe markiert.
+
+## Vollständiger Rahmen-/Werkzeugcheckpoint nach Atlas-Befund
+
+[Finaler Rahmen-Checkpoint](checks-frame.json) bindet die nachgebesserte tatsächliche Quelle:
+
+|Aktueller Gegenlauf|Tatsächliches Ergebnis|
+|---|---|
+|Alle7 neuen Part2-Browserfälle und alte/neue exakte Quellguards|11/11;0 fehlgeschlagen/übersprungen|
+|Unveränderter v4-Integrationsfall sowie beide H01–H03-Breiten390/1280|3/3;0 fehlgeschlagen/übersprungen|
+|Native390px/DE/hell-Matrixprobe mit vollständigem Seitenkopf|40 Zustände,40 Paare,80 unveränderte JPEG80; Vorher-/Nachher-Hash gleich der aktuellen Quelle|
+
+Der volle Header-Viewport zeigt die echte Elternkopfzeile, „‹ Evaluations“, primäres H1 „Evaluation übernehmen“ und den tatsächlichen Kind-/Kapitelpfad. Die7 neuen Fälle enthalten auch exakte Teilrender-/Sprach-/Quellen-/Vorschau-/Korrekturrückkehr, Verweigerung von Schreibereignissen und die ursprüngliche zugängliche Stufeninformation. Vollständige480-Paar-Actions-Matrix und volle PR-CI bleiben an diesem technischen Checkpoint noch ausstehend; der ursprüngliche43/44-Lauf wird nicht als komplett grüner Lauf umetikettiert.

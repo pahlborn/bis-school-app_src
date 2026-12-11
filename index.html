@@ -7435,6 +7435,16 @@ function schoolEvaluationEffects(d,de,{actions=false}={}){
   const ratings=d.assessment?schoolEvaluationStandards(d.assessment.criteria,{standardOverrides:d.standardOverrides||{}}):{[d.standard]:d.rating},keys=uniq(Object.keys(ratings).filter(s=>schoolEvaluationNeedsPractice(ratings[s])).flatMap(s=>schoolStandardInfo(s)?.quests||[]));
   return `<section data-eval-effects><h4 class="bq-mini-title">${de?'Wirkt in Big Quest':'Effect in Big Quest'}</h4>${keys.map(k=>`<p>${esc(WORLDS[k]?.name||k)} · ${isLocked(k)?(de?'gesperrt · erst nach der Freigabe berücksichtigt':'locked · included only once turned on'):Object.keys(ratings).some(s=>schoolEvaluationNeedsPractice(ratings[s])&&schoolStandardInfo(s)?.questRanks[k]===0)?'Learning goal':(de?'Zuordnung · kein zusätzliches Learning goal':'Mapping · no additional Learning goal')}${isLocked(k)&&actions?` <button type="button" class="bq-button btn small" data-eval-unlock="${k}">${de?'Freigeben':'Turn on'}</button>`:''}</p>`).join('')||`<p>${de?'Kein zusätzlicher Übungsfokus.':'No additional practice focus.'}</p>`}${focusManualMode()?`<p>${de?'Der Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.':'Focus is set to Manual. This evaluation does not change it.'}${actions?` <button type="button" class="bq-button bq-button--primary" data-eval-action="automatic">${de?'Zu Automatisch wechseln':'Switch to Automatic'}</button>`:''}</p>`:''}</section>`;
 }
+// Page9 is a display state on the existing Evaluation route. Back delegates
+// to the original Cancel action; no new draft, route or persistence rule.
+function schoolEvaluationFrameHTML(target,de){
+  return `<div class="bq-stack" data-eval-page-frame><div class="bq-flow-nav"><a class="bq-button bq-button--secondary" href="${parentHref('#eltern/evaluations')}" data-eval-back>${de?'‹ Evaluations':'‹ Evaluations'}</a></div><h1>${de?'Evaluation übernehmen':'Bring in an evaluation'}</h1><p class="bq-muted" data-eval-breadcrumb>${esc(target.name)} · ${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'} › Evaluations <button type="button" class="info-btn" data-help="school" aria-label="Info">ⓘ</button></p></div>`;
+}
+function schoolEvaluationFrame(body){
+  const page=body.querySelector('#pEvaluations'),box=page?.querySelector('#pSchoolEvaluation');if(!box)return;
+  const entry=!!box.querySelector('[data-eval-page-frame]');
+  for(const sibling of page.children)if(sibling!==box)sibling.hidden=entry;
+}
 function schoolDocumentHTML(d,target){
   const de=PL()==='de', lang=de?'de':'en', doc=d.assessment, area=schoolArea(doc.area,schoolTexts(de));
   const mapped=doc.criteria.some(c=>Object.hasOwn(c,'standard'));
@@ -7487,7 +7497,7 @@ function schoolDocumentHTML(d,target){
     ${schoolEvaluationEffects(d,de)}<p class="small">${de?'Die Vorschau speichert nichts. Die Originalkriterien bleiben mit ihren Einstufungen erhalten.':'The preview saves nothing. Original criteria keep their own ratings.'}</p>
     <button class="bq-button btn" type="submit">${d.resolves?(de?'Konfliktauflösung bestätigen':'Confirm resolution'):d.base?(de?'Korrektur bestätigen':'Confirm correction'):(de?'Evaluation bestätigen':'Confirm evaluation')}</button>
     <button class="bq-button btn small" type="button" data-eval-action="edit">${de?'Bearbeiten':'Edit'}</button><button class="bq-button btn small" type="button" data-eval-action="cancel">${de?'Abbrechen':'Cancel'}</button>`;
-  return `<div id="pSchoolEvaluation"><form class="bq-stack pseval-document">
+  return `<div id="pSchoolEvaluation" class="bq-stack">${schoolEvaluationFrameHTML(target,de)}<form class="bq-stack pseval-document">
     ${d.preview?`<section class="bq-card bq-stack">${preview}</section>`:`${schoolSourceHTML(d,de)}
     <fieldset class="pseval-fields bq-card bq-stack"${d.busy?' disabled':''}${d.sourceStage==='review'?' hidden':''}><legend class="sr-only">${de?'Angaben der Evaluation':'Evaluation details'}</legend><h2>${de?'Evaluation übernehmen':'Bring in an evaluation'}</h2><p class="pseval-child"><b>${de?'Kind':'Child'}: ${esc(target.name)}</b></p>
     ${field('title',de?'Titel der Evaluation':'Evaluation title',d.title)}${field('day',de?'Evaluation-Datum':'Evaluation date',d.day,'date')}
@@ -7579,9 +7589,10 @@ function schoolEvaluationHTML(){
       <label>${de?'Einstufung':'Rating'} <select name="rating" required><option value="">${de?'Bitte auswählen':'Select a rating'}</option>${options}</select></label>
       <button class="bq-button btn" type="submit">${de?'Vorschau anzeigen':'Show preview'}</button>`;
   }
-  return `<div id="pSchoolEvaluation"><form class="login-form">${content} ${d.withdrawn?'':cancel}${error}</form></div>`;
+  return `<div id="pSchoolEvaluation" class="bq-stack">${schoolEvaluationFrameHTML(target,de)}<form class="login-form">${content} ${d.withdrawn?'':cancel}${error}</form></div>`;
 }
 function bindSchoolEvaluation(body){
+  schoolEvaluationFrame(body);
   const box=body.querySelector('#pSchoolEvaluation');
   if(!box) return;
   const redraw=()=>{
@@ -7595,6 +7606,7 @@ function bindSchoolEvaluation(body){
     return t && d?.child===t.id && d.author===t.author ? d : null;
   };
   box.addEventListener('click',async e=>{
+    if(e.target.closest('[data-eval-back]')){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();box.querySelector('[data-eval-action="cancel"]')?.click();return;}
     const notice=schoolEvaluationNotice,target=schoolEvaluationTarget(),confirmed=notice&&notice.child===target?.id&&notice.author===target?.author&&schoolFromAccount(target.id)?.tasks.some(t=>t.manual?.revision===notice.revision);
     const unlock=e.target.closest('[data-eval-unlock]');if(unlock&&confirmed){if(setQuestAvailable(unlock.dataset.evalUnlock,true)){renderHome();redraw();}return;}
     const remove=e.target.closest('[data-doc-remove]');

@@ -14,4 +14,6 @@ Die Darstellung verwendet direkt `styleguide/bausteine.css`. 820 px sind Bildsch
 
 Alle Produktdaten in Tests und Bildern sind sichtbar synthetisch. Zugangswerte erzeugt die bestehende isolierte Fixture zur Laufzeit; keine neuen echten Zugangsdaten, Provider-Aufrufe oder Kind-IDs werden eingebaut. Vorschau und Bearbeiten schreiben keine Evaluation. Erst die bestehende Bestätigung erzeugt die unveränderten Ereignisse; die Versandfreigabe bleibt je Evaluation und geprüftem, ersetztem Namenstext gebunden.
 
+Der Page9-Rahmen ist nach dem konkreten Atlas-Befund über sämtliche Voll-/Teilrender angepasst: „Evaluation übernehmen“, „‹ Evaluations“ und Daten-Breadcrumb. Zurück delegiert an den bestehenden Abbrechenweg; die vollständige ursprüngliche Handlerfunktion ist nach Rücknahme von genau zwei Präsentationsergänzungen bytegleich.
+
 Die vollständige Prüfung des neuen PR-Kandidaten, die tatsächlichen Actions-Artefaktlinks und die unabhängige Schlussprüfung werden nach dem technischen Checkpoint ergänzt. Frühere Erfolge werden nicht als neue Läufe ausgegeben. Kein universeller Pixelvergleich, keine physische Safari-/iPad- oder Kundenabnahme.

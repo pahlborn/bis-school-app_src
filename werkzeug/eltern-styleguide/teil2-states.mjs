@@ -12,6 +12,7 @@ export const PART2_STATES=[
   "evaluation-manual-preview",
   "evaluation-multiple-criteria",
   "evaluation-original-details",
+  "evaluation-page9-top",
   "evaluation-remap-editor",
   "evaluation-remap-notice",
   "evaluation-remap-preview",

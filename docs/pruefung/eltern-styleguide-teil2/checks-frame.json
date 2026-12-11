@@ -1,0 +1,63 @@
+{
+  "task": "CODEX-BQ-PARENT-TEIL2-20261211-01",
+  "stage": "complete product/tooling checkpoint; Actions matrix/full PR CI/independent final pending",
+  "baseline": "1fb063dbda71cf84c81454c583131f8a3a1883f2",
+  "version": "0.166.2-beta",
+  "indexSHA256": "d5da114113fbcd8829fb2d7bc8ffcbef45dccd51d6e4fa8ed84048ead252583e",
+  "node": "v22.23.4",
+  "chromium": "141.0.7390.37",
+  "runs": {
+    "allNewPart2AndHistoricalExactGuards": {
+      "log": "final-page9-frame.log",
+      "sha256": "9e908b6c102a1ca52f016f3593ffdd7883a9c327e986e3d2a9e616328fb7467b",
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "unchangedV4AndBothActualH01H03Widths": {
+      "log": "final-page9-legacy.log",
+      "sha256": "ef8b5a39065b3a6a3f95585f4eb9b69215aa53dde6afeee7fc31414f16ade5eb",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "nativeSmoke": {
+    "log": "smoke-page9.log",
+    "width": 390,
+    "language": "de",
+    "theme": "light",
+    "states": 40,
+    "pairs": 40,
+    "jpeg80NativeViewports": 80,
+    "sourceSHA256": "d5da114113fbcd8829fb2d7bc8ffcbef45dccd51d6e4fa8ed84048ead252583e",
+    "receiptSHA256": "270ae87a0baa185ea5b36714a89b09452280374d4505c14b5554606173b57647",
+    "topView": "390-evaluation-page9-top-app-de-light.jpg"
+  },
+  "fullActionsExpected": {
+    "states": 40,
+    "widths": [
+      390,
+      530,
+      820
+    ],
+    "languages": [
+      "de",
+      "en"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "pairs": 480,
+    "selectedNativeJPEGs": 40
+  },
+  "bindingException": "Only a display-frame synchronizer and Back forwarding to the original Cancel action extend bindSchoolEvaluation; removing those two exact additions restores every original handler byte.",
+  "privatePrimaryLogs": "/workspace/work/bq-parent-styleguide-teil2-20261211/codex",
+  "costs": "unknown",
+  "physicalSafariOrIPad": false
+}
