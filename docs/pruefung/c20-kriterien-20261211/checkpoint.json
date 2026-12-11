@@ -45,12 +45,14 @@
       "rawLog": "/tmp/c20-full-ci-ee66074.log"
     }
   ],
-  "currentActionsCI": "pending new draft",
-  "independentReview": "pending separate checker",
+  "currentActionsCI": "Actual source9eaf first run failed only two stale sandbox version assertions; exact fixc681 whole2cases passed; final PR-head CI recorded separately in PR",
+  "independentReview": "26 exact guard controls and own actual paint/native review reported; final docs/current CI review pending",
   "selectedImages": {
     "count": 32,
-    "bytes": 2013911,
+    "bytes": 2023380,
     "manifest": "bildauswahl.json",
-    "codeSourceFilesVerified": 382
+    "actualActionsArtifact": 16563522614,
+    "actualSource": "9eaf15850cda9809f371c72abf47bd1a7c04ea6a",
+    "capturedInputsVerified": 382
   }
 }

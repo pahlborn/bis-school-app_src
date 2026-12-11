@@ -1,25 +1,20 @@
 {
-  "task": "CODEX-BQ-C20-20261211-01",
+  "schema": 2,
+  "task": "BQ-C20-KRITERIEN-20261211",
   "synthetic": true,
   "physicalDevice": false,
-  "captureSourceCommitReportedByProducer": "5a7e0110f7c3f8fe603120769097cbcf54fab976",
-  "captureSourceWasDirty": true,
-  "allCapturedCodeFilesVerifiedIdenticalToCommit": "ee66074c8787968a4befdd4a1ebd2ff54a97c01d",
-  "originalManifestSHA256": "797593342b997ff35796da9e7dfe782a742b3ee97d35c881b4882cac4a65c0e6",
-  "originalManifest": "/tmp/bq-c20-first-matrix/manifest.json",
-  "format": "native visible viewport JPEG80; fullPage:false; no reference/DOM/image editing",
-  "pairs": 48,
-  "fullCaptures": 72,
-  "selectedCount": 32,
-  "selectedBytes": 2013911,
-  "filesSHA256": {
-    "tests/eltern-styleguide-c20-guide-inversen.mjs": "1335479bdd68ea0f88b90bf8db0579289edce1549a4521a6a58efccd45c6df0a",
-    "tests/eltern-styleguide-c20-hilfen.mjs": "9d77fd2ad733416b067428f82854871a4a8ac39124b8b03871a2280abacc012d",
-    "tests/eltern-styleguide-c20-inversen.mjs": "9cfc161ea787914bc016ca6d022291e1b4a3ef27c2aeb61d199aea4cc17aef07",
-    "tests/eltern-styleguide-c20.test.mjs": "618ce84ba25a063f2244b6ae4d0e5d7bd5cc466dc926241daed2724e977d54c4",
-    "tests/fixtures/eltern-styleguide-c20-allowance.json": "201f617f1155b117be26e7ce231fe11af9889e0bb05531fe436a66c54f8ee130",
-    "tests/fixtures/eltern-styleguide-c20-guide-allowance.json": "57c28f2a3e1b3043d770bfe941359ea107f5dab4228a1a718bc0bd9543a4a589",
-    "werkzeug/eltern-styleguide/c20-matrix.mjs": "d31d2c170099cf347d934b92db16eeb52bb995719e0a3b930ded379390cf135a",
+  "source": "Actual GitHub Actions artifact, unchanged native JPEG80 files",
+  "artifact": {
+    "url": "https://github.com/pahlborn/bis-school-app_src/actions/runs/48862134815/artifacts/16563522614",
+    "run": 48862134815,
+    "id": 16563522614,
+    "sourceCommit": "9eaf15850cda9809f371c72abf47bd1a7c04ea6a",
+    "archiveBytes": 3269293,
+    "archiveSHA256": "efa1b061eb83e512add11a7ff2e09ec035afa09afe38bb988e09bd7ba1c4f811",
+    "manifestSHA256": "3afed24a14b50da18653f3faaa72ae4ec36cd60fdfe33107db2a27e4bb6425e5"
+  },
+  "all382CapturedInputHashesVerifiedAgainstGitCommit": "9eaf15850cda9809f371c72abf47bd1a7c04ea6a",
+  "sourceFilesSHA256": {
     "index.html": "07871ea62c747e7556c1089d058efb8ee1354913eb73a0bb78bd0c613f6500eb",
     "package.json": "4637fbeb9f97e079dcf29dc020bf763d6b163b28111cfb47fa8703be6cb9ac18",
     "src/module/abgleich.mjs": "75a790a834e6eb18a3014cd02648c13a56c3f331581f2289dfb59df40d0953cd",
@@ -122,6 +117,10 @@
     "tests/e5-speicher-orakel.mjs": "c0ae48d14883528182286d83fd02324e59dd217a2513e8c10d08cb5e31e47199",
     "tests/echt/github-echt.mjs": "4fed7e70c908e3509c718c009aad1cf60fdc2671cb53d4577b9d193dc3149423",
     "tests/eltern-pdf-error-hilfen.mjs": "070a428b7e7378b17e86c55fb68d832a3e9453d746c204b722470f4293b5c1b9",
+    "tests/eltern-styleguide-c20-guide-inversen.mjs": "1335479bdd68ea0f88b90bf8db0579289edce1549a4521a6a58efccd45c6df0a",
+    "tests/eltern-styleguide-c20-hilfen.mjs": "9d77fd2ad733416b067428f82854871a4a8ac39124b8b03871a2280abacc012d",
+    "tests/eltern-styleguide-c20-inversen.mjs": "9cfc161ea787914bc016ca6d022291e1b4a3ef27c2aeb61d199aea4cc17aef07",
+    "tests/eltern-styleguide-c20.test.mjs": "618ce84ba25a063f2244b6ae4d0e5d7bd5cc466dc926241daed2724e977d54c4",
     "tests/eltern-styleguide-nachtrag-inversen.mjs": "ce10a12c22d8b2707eca6b1b23527b23c8565bc8cbabec38c004678c6f099d31",
     "tests/eltern-styleguide-preview-hilfen.mjs": "e4f6bfa7ce840d85d6ce3861e0111ce5dace79a2ef7a29306094c9e2cd09db0e",
     "tests/eltern-styleguide-teil1-hilfen.mjs": "3c86eab35b4e96851585be05b8880148baae045e7ff4e7ed6aef9b450644c3b6",
@@ -162,11 +161,13 @@
     "tests/f011.test.mjs": "e33c9a13f7717509947834698ce266949fb00f94ab2fefc283f586427a014381",
     "tests/familienfassung.test.mjs": "800829bfd81e3572b8c03de2f86520149c0b9feb57e0b45e7c77044f24e792e7",
     "tests/fixtures/advent-questions.json": "c9121027c96972a92677960f8453b7e452de5fc1bdd0cc4f6530d3b0902fcc56",
+    "tests/fixtures/eltern-styleguide-c20-allowance.json": "201f617f1155b117be26e7ce231fe11af9889e0bb05531fe436a66c54f8ee130",
+    "tests/fixtures/eltern-styleguide-c20-guide-allowance.json": "57c28f2a3e1b3043d770bfe941359ea107f5dab4228a1a718bc0bd9543a4a589",
     "tests/fixtures/eltern-styleguide-nachtrag-20261211.json": "089750e0795e61636125ea409c6c27c80af512a01de3d936280b5887bb7286f7",
     "tests/fixtures/eltern-styleguide-teil1-allowance.json": "e54d55984580c941880372d2b93187b4ac461acdc59e37fd2fc4a2a52ce14f0c",
     "tests/fixtures/eltern-styleguide-teil2-allowance.json": "333733217e7655b482dc51551558f063b3bd81a76b89567cd06aac174bb48844",
     "tests/fixtures/f011-allowance.json": "3fc62ec37bf8b2f16c6e2f19d6e100a2985eb5e5a091a7be442c5b0bb1e6ab11",
-    "tests/fixtures/lieferung6-canonical-style-allowance.json": "6738802212ab41d1f7063f14444a01d6c830b35b08f0a518c5de90962e0ee8c7",
+    "tests/fixtures/lieferung6-canonical-style-allowance.json": "d17496741e1a78689e6f2f0029567036dcaf885804ccbb30fe1ffd166911c8ad",
     "tests/fixtures/lieferung6-e1-allowance.json": "f1af2b002f1b0147e0da72e19bd686c3b851bce76171daa35ceb98881726ffd8",
     "tests/fixtures/lieferung6-e1-help.json": "047ddf131b56799d7913ceccbef660c7e82dc145f3851fac2bf70f1d8626c25b",
     "tests/fixtures/lieferung6-functions.json": "b22498c56dc4ba083e348622a517f0472ca1591b3dd49687bb2e6ee38c0966d2",
@@ -199,7 +200,7 @@
     "tests/lieferung6-e1-inversen.mjs": "b3f8709341daa32427c70103f30ccfbe5ad9e58f52251c3346fbbfc0d33994fc",
     "tests/lieferung6-e1-nachweis.mjs": "f3e6df0a3af7093b78acdf3abeaf332b9b05ed90601b9cfa4cfbfd0f5c3d3160",
     "tests/lieferung6-e1.test.mjs": "d5f3af419cafb0b73231896855088af99087a1a5b26f374a645611a19a272f75",
-    "tests/lieferung6-hilfen.mjs": "f1a1bc6777f0e61b3dfd8b083dafddbb4fa4d1e1e1dfd2ec648e08982f0ebeea",
+    "tests/lieferung6-hilfen.mjs": "d25f5750306c42293ff35b621530d1228e55c7cc05a8c5fdad2b2475a476a690",
     "tests/lieferung6-hinweisfarben-hilfen.mjs": "5df579c1bb7f3bd80ced420de2fb34b3ca0417214661a1940ce095460e8fc57a",
     "tests/lieferung6-hinweisfarben-nachweis.mjs": "172830a47f95e4a7f4396fca23152b77c181a9aaa61df4e040227af37395955f",
     "tests/lieferung6-hinweisfarben-pixel.py": "f374896dbc0bd5b6a9f1bbcb1e9e378ed35ecaef7dc93b2e9132c9321a860e96",
@@ -352,6 +353,7 @@
     "werkzeug/adventgeschichte.mjs": "ec57e533ebbf1313356126880c9ca4f5b8a374f41c7a07875dd3fb10252fe1cb",
     "werkzeug/adventgrafik.mjs": "b85c8554fa92ae7aa6c5898ba942a9ba5fe32fcabf3cb6d35addb0c533b78c4c",
     "werkzeug/bauen.mjs": "a70729a905362efb2503e5271d01d44142e54cdd04d8d25bfa08aeea05ba522f",
+    "werkzeug/eltern-styleguide/c20-matrix.mjs": "d31d2c170099cf347d934b92db16eeb52bb995719e0a3b930ded379390cf135a",
     "werkzeug/eltern-styleguide/help.mjs": "cec3336771fb16ab6e4bd35b5db730fc2b94083bbcbe259d9e498ea8be5c19aa",
     "werkzeug/eltern-styleguide/journey.mjs": "d141d6790d6d13b3a3cfbd4e26235901da53ec89a99bf5e1f5704cc6bcc3ca20",
     "werkzeug/eltern-styleguide/matrix.mjs": "ab400b67b1e5e939540e747ee4ad0fcd3667543d4ccdfac584c87682a82a6c95",
@@ -396,16 +398,114 @@
     "werkzeug/verschluesseln.mjs": "d906ba4f9fd46b9676eb559d7e01a691cbce9136b345d7c12c450d4fd3815735",
     "werkzeug/version.mjs": "234bc4308e3db0591aae362fe3a40400da33085f45070546418ff21bf19b178f"
   },
-  "selected": [
+  "matrix": {
+    "states": [
+      "page9-3-extracted",
+      "page9-6-manual",
+      "page9-8-correction",
+      "page5-5-remap"
+    ],
+    "pairs": 48,
+    "uniqueNativeJPEG": 72,
+    "appJPEG": 48,
+    "originalGermanGuideJPEG": 24,
+    "guideReuse": "One native German Guide image per state,width,theme is referenced for both App comparison languages."
+  },
+  "selection": {
+    "images": 32,
+    "bytes": 2023380,
+    "widths": [
+      390,
+      820
+    ],
+    "appLanguage": "de",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "sideBySidePairs": 16
+  },
+  "laterSourceChange": "c681d10 changes only two sandbox expected-version assertions from patch2 to4; product index, original Guide and matrix producer remain byte-identical. Further gallery/report commits do not change captured code. Current final PR CI is reported separately.",
+  "files": [
     {
-      "file": "bilder/page9-3-extracted-390-de-light-app.jpg",
-      "state": "page9-3-extracted",
+      "file": "page5-5-remap-390-de-dark-app.jpg",
+      "state": "page5-5-remap",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "e29e5ea71a2f0c2129673e5e9e0c0947d2fc4e29ebac729b051ae5446c36d723",
+      "bytes": 56167,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 0.390625,
+          "width": 324,
+          "height": 478.234375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 0.390625,
+          "width": 324,
+          "height": 478.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:16.584Z"
+    },
+    {
+      "file": "page5-5-remap-390-de-dark-guide.jpg",
+      "state": "page5-5-remap",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "f98552146ba80192e3de070a71b6903b1af8107b1027f55aab347fb965e15533",
+      "bytes": 56817,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": 0.375,
+          "width": 308,
+          "height": 434.75
+        },
+        "componentRect": {
+          "x": 41,
+          "y": 0.375,
+          "width": 308,
+          "height": 434.75
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:16.686Z"
+    },
+    {
+      "file": "page5-5-remap-390-de-light-app.jpg",
+      "state": "page5-5-remap",
       "side": "app",
       "width": 390,
       "lang": "de",
       "theme": "light",
-      "sha256": "b66fa4f272c09fbbbb56ec93ad15ed3a2085512f1e5b4387e8fa8f5fff7059ef",
-      "bytes": 52689,
+      "sha256": "38a41a06ecd87c2a846ee22a4863dd332862e302afefb5b4f18b43b844d3cdac",
+      "bytes": 58265,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
@@ -418,29 +518,29 @@
         "anchorReason": "named original component",
         "anchorRect": {
           "x": 33,
-          "y": 361.046875,
+          "y": 0.390625,
           "width": 324,
-          "height": 489.859375
+          "height": 478.234375
         },
         "componentRect": {
           "x": 33,
-          "y": 361.046875,
+          "y": 0.390625,
           "width": 324,
-          "height": 489.859375
+          "height": 478.234375
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:45.524Z"
+      "observed_at": "2026-12-11T19:49:14.934Z"
     },
     {
-      "file": "bilder/page9-3-extracted-390-de-light-guide.jpg",
-      "state": "page9-3-extracted",
+      "file": "page5-5-remap-390-de-light-guide.jpg",
+      "state": "page5-5-remap",
       "side": "guide",
       "width": 390,
       "lang": "de",
       "theme": "light",
-      "sha256": "0e74832e37692b588c13e86890de919f63ac40b4d12db8897cf2355068fe82b9",
-      "bytes": 59840,
+      "sha256": "1d47365102103fdbc2c0d7853f49292e7f6d9a84580163852dcb6416218aea9d",
+      "bytes": 58178,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
@@ -453,29 +553,169 @@
         "anchorReason": "named original component",
         "anchorRect": {
           "x": 41,
-          "y": 0.359375,
+          "y": 0.375,
           "width": 308,
-          "height": 460.765625
+          "height": 434.75
         },
         "componentRect": {
           "x": 41,
-          "y": 0.359375,
+          "y": 0.375,
           "width": 308,
-          "height": 460.765625
+          "height": 434.75
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:45.699Z"
+      "observed_at": "2026-12-11T19:49:15.037Z"
     },
     {
-      "file": "bilder/page9-3-extracted-390-de-dark-app.jpg",
+      "file": "page5-5-remap-820-de-dark-app.jpg",
+      "state": "page5-5-remap",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "fafb91b6dd7cab5697f45914ac592f11320ee058698f04ac1b2ee0dabf23cc65",
+      "bytes": 68109,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:44.157Z"
+    },
+    {
+      "file": "page5-5-remap-820-de-dark-guide.jpg",
+      "state": "page5-5-remap",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "520a9b5b1e15205937feaf8dda997f9a55948f55ec31e3588ccc39fd46a73fd9",
+      "bytes": 89268,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:44.260Z"
+    },
+    {
+      "file": "page5-5-remap-820-de-light-app.jpg",
+      "state": "page5-5-remap",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "a33e29013777b7e3e6f67992578fa4cbef84dd1283dff2d2d09dc1816874e816",
+      "bytes": 70908,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 0.09375,
+          "width": 486,
+          "height": 478.234375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:42.457Z"
+    },
+    {
+      "file": "page5-5-remap-820-de-light-guide.jpg",
+      "state": "page5-5-remap",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "4d24af9e897dc904082ea166aff8435f960ee9772a9c2c869807f8d795933196",
+      "bytes": 89300,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.109375,
+          "width": 714,
+          "height": 350.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:42.591Z"
+    },
+    {
+      "file": "page9-3-extracted-390-de-dark-app.jpg",
       "state": "page9-3-extracted",
       "side": "app",
       "width": 390,
       "lang": "de",
       "theme": "dark",
-      "sha256": "a8c423f8b3ad76390c6ad8c94fcf5d52f03e75d20683ca0f31bc1af0316c4f3e",
-      "bytes": 51238,
+      "sha256": "5db53bb3d0bacd08a479c362f01a422eb78652b6ff3e05f2024d1c423a89ee68",
+      "bytes": 51287,
       "paint": {
         "actualTheme": "dark",
         "actualPreset": "peter",
@@ -500,17 +740,17 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:47.751Z"
+      "observed_at": "2026-12-11T19:49:15.384Z"
     },
     {
-      "file": "bilder/page9-3-extracted-390-de-dark-guide.jpg",
+      "file": "page9-3-extracted-390-de-dark-guide.jpg",
       "state": "page9-3-extracted",
       "side": "guide",
       "width": 390,
       "lang": "de",
       "theme": "dark",
-      "sha256": "eb898ffe712d8fdacfe43754312ad9fae98c87ec4f633a51f7a23ceecea6e72e",
-      "bytes": 57679,
+      "sha256": "b6ca4e52adf1f0a68ed0929734f0bdb5f9bfefa60d055a32f7a6f9062217f6da",
+      "bytes": 57897,
       "paint": {
         "actualTheme": "dark",
         "actualPreset": "peter",
@@ -535,87 +775,87 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:47.997Z"
+      "observed_at": "2026-12-11T19:49:15.486Z"
     },
     {
-      "file": "bilder/page9-3-extracted-820-de-light-app.jpg",
+      "file": "page9-3-extracted-390-de-light-app.jpg",
       "state": "page9-3-extracted",
       "side": "app",
-      "width": 820,
+      "width": 390,
       "lang": "de",
       "theme": "light",
-      "sha256": "657dbc38a0de03c0d197599b1840c30df84285cfc6c1166b6f1ddb21ac63a611",
-      "bytes": 62474,
+      "sha256": "f0642571ee0a7c1f593d2413e6c0348b9fafd1b5f67dff921ded998d8f3a42e3",
+      "bytes": 52732,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
         "actualParentHead": "child",
         "actualPalette": "honig",
         "viewport": {
-          "width": 820,
+          "width": 390,
           "height": 1100
         },
         "anchorReason": "named original component",
         "anchorRect": {
-          "x": 167,
-          "y": 376.75,
-          "width": 486,
-          "height": 469.5625
+          "x": 33,
+          "y": 361.046875,
+          "width": 324,
+          "height": 489.859375
         },
         "componentRect": {
-          "x": 167,
-          "y": 376.75,
-          "width": 486,
-          "height": 469.5625
+          "x": 33,
+          "y": 361.046875,
+          "width": 324,
+          "height": 489.859375
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:18.202Z"
+      "observed_at": "2026-12-11T19:49:13.702Z"
     },
     {
-      "file": "bilder/page9-3-extracted-820-de-light-guide.jpg",
+      "file": "page9-3-extracted-390-de-light-guide.jpg",
       "state": "page9-3-extracted",
       "side": "guide",
-      "width": 820,
+      "width": 390,
       "lang": "de",
       "theme": "light",
-      "sha256": "a5b7f5488e53f489092556e5207086a2c1a3325765d4c2dd1885e04378bdac82",
-      "bytes": 80732,
+      "sha256": "98baa9b205d8b23c7efffb648bce920741d8d6028d0e03cb48e16c726c8d2d26",
+      "bytes": 60300,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
         "actualParentHead": "child",
         "actualPalette": "honig",
         "viewport": {
-          "width": 820,
+          "width": 390,
           "height": 1100
         },
         "anchorReason": "named original component",
         "anchorRect": {
-          "x": 53,
-          "y": -0.296875,
-          "width": 714,
-          "height": 441.921875
+          "x": 41,
+          "y": 0.359375,
+          "width": 308,
+          "height": 460.765625
         },
         "componentRect": {
-          "x": 53,
-          "y": -0.296875,
-          "width": 714,
-          "height": 441.921875
+          "x": 41,
+          "y": 0.359375,
+          "width": 308,
+          "height": 460.765625
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:18.355Z"
+      "observed_at": "2026-12-11T19:49:13.834Z"
     },
     {
-      "file": "bilder/page9-3-extracted-820-de-dark-app.jpg",
+      "file": "page9-3-extracted-820-de-dark-app.jpg",
       "state": "page9-3-extracted",
       "side": "app",
       "width": 820,
       "lang": "de",
       "theme": "dark",
-      "sha256": "98e34376fa9fc670e4a0a4be56de36df55e7a20c6fe80477e06db771701c6fd5",
-      "bytes": 60618,
+      "sha256": "91086e30583750320047680b08059edd9633cbbcc35d59982e63c01fd126138d",
+      "bytes": 60685,
       "paint": {
         "actualTheme": "dark",
         "actualPreset": "peter",
@@ -640,17 +880,17 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:20.069Z"
+      "observed_at": "2026-12-11T19:49:42.941Z"
     },
     {
-      "file": "bilder/page9-3-extracted-820-de-dark-guide.jpg",
+      "file": "page9-3-extracted-820-de-dark-guide.jpg",
       "state": "page9-3-extracted",
       "side": "guide",
       "width": 820,
       "lang": "de",
       "theme": "dark",
-      "sha256": "aabb08f15005bb4ed4fdf1e0bc84576bf2c38b623941e03a02e1a54cc9ca7912",
-      "bytes": 76910,
+      "sha256": "2854af5e5a0b8065e42165c0d7d266582a60e3407edc95b267092da07472a4f7",
+      "bytes": 77658,
       "paint": {
         "actualTheme": "dark",
         "actualPreset": "peter",
@@ -675,87 +915,87 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:20.168Z"
+      "observed_at": "2026-12-11T19:49:43.044Z"
     },
     {
-      "file": "bilder/page9-6-manual-390-de-light-app.jpg",
+      "file": "page9-3-extracted-820-de-light-app.jpg",
+      "state": "page9-3-extracted",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "6de417a1f5bfb2dda30c219458470f6463961252443839fddefa81c0809a1550",
+      "bytes": 62516,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 376.75,
+          "width": 486,
+          "height": 469.5625
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 376.75,
+          "width": 486,
+          "height": 469.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:41.241Z"
+    },
+    {
+      "file": "page9-3-extracted-820-de-light-guide.jpg",
+      "state": "page9-3-extracted",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "0042fcd88851b7b12118fa6cd1ed029a74aa2dc86021749172084a6a4f49a57d",
+      "bytes": 81777,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": -0.296875,
+          "width": 714,
+          "height": 441.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": -0.296875,
+          "width": 714,
+          "height": 441.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:41.391Z"
+    },
+    {
+      "file": "page9-6-manual-390-de-dark-app.jpg",
       "state": "page9-6-manual",
       "side": "app",
       "width": 390,
       "lang": "de",
-      "theme": "light",
-      "sha256": "0b371bb5670a43deb587ad35aea798b3c1445fea12a114c6411406ea007538ce",
-      "bytes": 51023,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 33,
-          "y": 512.09375,
-          "width": 324,
-          "height": 412.671875
-        },
-        "componentRect": {
-          "x": 33,
-          "y": 512.09375,
-          "width": 324,
-          "height": 412.671875
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:46.086Z"
-    },
-    {
-      "file": "bilder/page9-6-manual-390-de-light-guide.jpg",
-      "state": "page9-6-manual",
-      "side": "guide",
-      "width": 390,
-      "lang": "de",
-      "theme": "light",
-      "sha256": "f95f49fa97860550390d07865083c68c64fe779a22334c73fa1e7a813b5902b5",
-      "bytes": 53422,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 41,
-          "y": -0.25,
-          "width": 308,
-          "height": 387.921875
-        },
-        "componentRect": {
-          "x": 41,
-          "y": -0.25,
-          "width": 308,
-          "height": 387.921875
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:46.266Z"
-    },
-    {
-      "file": "bilder/page9-6-manual-390-de-dark-app.jpg",
-      "state": "page9-6-manual",
-      "side": "app",
-      "width": 390,
-      "lang": "de",
       "theme": "dark",
-      "sha256": "0cc5ec6803f1435158e8b631f83410b9bec1d22139e1b8f21904595369114f20",
-      "bytes": 48188,
+      "sha256": "65fe2e409385f98a4052034eea3258f3c6377405ffb5623e21f554e3240bec87",
+      "bytes": 48615,
       "paint": {
         "actualTheme": "dark",
         "actualPreset": "peter",
@@ -780,10 +1020,10 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:48.316Z"
+      "observed_at": "2026-12-11T19:49:15.734Z"
     },
     {
-      "file": "bilder/page9-6-manual-390-de-dark-guide.jpg",
+      "file": "page9-6-manual-390-de-dark-guide.jpg",
       "state": "page9-6-manual",
       "side": "guide",
       "width": 390,
@@ -815,17 +1055,157 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:48.465Z"
+      "observed_at": "2026-12-11T19:49:15.834Z"
     },
     {
-      "file": "bilder/page9-6-manual-820-de-light-app.jpg",
+      "file": "page9-6-manual-390-de-light-app.jpg",
+      "state": "page9-6-manual",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "9fea5183aeca56b3c59d6d7f0873158f1f4774654c07a99cb755fec4892bac6f",
+      "bytes": 51448,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 512.09375,
+          "width": 324,
+          "height": 412.671875
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 512.09375,
+          "width": 324,
+          "height": 412.671875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:14.100Z"
+    },
+    {
+      "file": "page9-6-manual-390-de-light-guide.jpg",
+      "state": "page9-6-manual",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "f95f49fa97860550390d07865083c68c64fe779a22334c73fa1e7a813b5902b5",
+      "bytes": 53422,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": -0.25,
+          "width": 308,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 41,
+          "y": -0.25,
+          "width": 308,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:14.217Z"
+    },
+    {
+      "file": "page9-6-manual-820-de-dark-app.jpg",
+      "state": "page9-6-manual",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "c1dd1bdf290e3f6a4f8cb90ffe9c597d9138771bb7cfdbb307dfd1c0ecf85a5c",
+      "bytes": 59320,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 528.609375,
+          "width": 486,
+          "height": 392.375
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 528.609375,
+          "width": 486,
+          "height": 392.375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:43.307Z"
+    },
+    {
+      "file": "page9-6-manual-820-de-dark-guide.jpg",
+      "state": "page9-6-manual",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "b8f27a66dfda59e2f19d376790679b371f4f2c6dcb17f97b9cf5a48ce8976a02",
+      "bytes": 70233,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": -0.03125,
+          "width": 714,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": -0.03125,
+          "width": 714,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:43.409Z"
+    },
+    {
+      "file": "page9-6-manual-820-de-light-app.jpg",
       "state": "page9-6-manual",
       "side": "app",
       "width": 820,
       "lang": "de",
       "theme": "light",
-      "sha256": "9ef859d20f25cfc09ca256f3a51fcb67afb87054e591f433248ff3497e5416d2",
-      "bytes": 62685,
+      "sha256": "8287352dc449320cc6d332986b01d39496c84db70aa5ec5728dadfda66ab9831",
+      "bytes": 63213,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
@@ -850,17 +1230,17 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:18.731Z"
+      "observed_at": "2026-12-11T19:49:41.640Z"
     },
     {
-      "file": "bilder/page9-6-manual-820-de-light-guide.jpg",
+      "file": "page9-6-manual-820-de-light-guide.jpg",
       "state": "page9-6-manual",
       "side": "guide",
       "width": 820,
       "lang": "de",
       "theme": "light",
-      "sha256": "7945e642142cb9b0485acb748b9f61e655748411eab0a6f21df44fc7febc682d",
-      "bytes": 72468,
+      "sha256": "813476d904fc7344bd969905b89598391fc94efa9e8792a75628288cd9115e18",
+      "bytes": 73510,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
@@ -885,157 +1265,17 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:18.847Z"
+      "observed_at": "2026-12-11T19:49:41.745Z"
     },
     {
-      "file": "bilder/page9-6-manual-820-de-dark-app.jpg",
-      "state": "page9-6-manual",
-      "side": "app",
-      "width": 820,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "1756997cdcc327066ee289e42a5999afafc80a5e5bdd84d1e4631cd1c5335861",
-      "bytes": 58921,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 167,
-          "y": 528.609375,
-          "width": 486,
-          "height": 392.375
-        },
-        "componentRect": {
-          "x": 167,
-          "y": 528.609375,
-          "width": 486,
-          "height": 392.375
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:20.424Z"
-    },
-    {
-      "file": "bilder/page9-6-manual-820-de-dark-guide.jpg",
-      "state": "page9-6-manual",
-      "side": "guide",
-      "width": 820,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "e0e202274cab89a3b038d76ec9bde8e1a9f1a8d035a71a4e1d79552bdb3c864d",
-      "bytes": 69163,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 53,
-          "y": -0.03125,
-          "width": 714,
-          "height": 387.921875
-        },
-        "componentRect": {
-          "x": 53,
-          "y": -0.03125,
-          "width": 714,
-          "height": 387.921875
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:20.538Z"
-    },
-    {
-      "file": "bilder/page9-8-correction-390-de-light-app.jpg",
-      "state": "page9-8-correction",
-      "side": "app",
-      "width": 390,
-      "lang": "de",
-      "theme": "light",
-      "sha256": "d35843606c6217768b6101f4296f2dd1054fe21d598c910d650f783a50d2ec7f",
-      "bytes": 51607,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 33,
-          "y": 489.046875,
-          "width": 324,
-          "height": 435.859375
-        },
-        "componentRect": {
-          "x": 33,
-          "y": 489.046875,
-          "width": 324,
-          "height": 435.859375
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:46.695Z"
-    },
-    {
-      "file": "bilder/page9-8-correction-390-de-light-guide.jpg",
-      "state": "page9-8-correction",
-      "side": "guide",
-      "width": 390,
-      "lang": "de",
-      "theme": "light",
-      "sha256": "693b64040e63bdf17e4f86ac0ab17a7d4ea2cea31219b91af71de8473b8c341a",
-      "bytes": 60274,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 41,
-          "y": -0.203125,
-          "width": 308,
-          "height": 406.765625
-        },
-        "componentRect": {
-          "x": 41,
-          "y": -0.203125,
-          "width": 308,
-          "height": 406.765625
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:46.829Z"
-    },
-    {
-      "file": "bilder/page9-8-correction-390-de-dark-app.jpg",
+      "file": "page9-8-correction-390-de-dark-app.jpg",
       "state": "page9-8-correction",
       "side": "app",
       "width": 390,
       "lang": "de",
       "theme": "dark",
-      "sha256": "6c46755c886baa2441b7d14d8514762fe3bed7d544fee86ea1d6467123066d45",
-      "bytes": 49274,
+      "sha256": "271ce185b8d9eb12e73388ec5406c01fd1fce55becf98c933a7a16269bd4f8ee",
+      "bytes": 49228,
       "paint": {
         "actualTheme": "dark",
         "actualPreset": "peter",
@@ -1060,17 +1300,17 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:48.999Z"
+      "observed_at": "2026-12-11T19:49:16.234Z"
     },
     {
-      "file": "bilder/page9-8-correction-390-de-dark-guide.jpg",
+      "file": "page9-8-correction-390-de-dark-guide.jpg",
       "state": "page9-8-correction",
       "side": "guide",
       "width": 390,
       "lang": "de",
       "theme": "dark",
-      "sha256": "9ef48cf521a56a17b8f40a978c304ba6059da8ea1aaa7f0499c2afdb0a7ad35e",
-      "bytes": 57945,
+      "sha256": "6868a09a992e39d2b244812d19f94b64b25fc08fe2f2d87ea823c6d452a691d5",
+      "bytes": 58152,
       "paint": {
         "actualTheme": "dark",
         "actualPreset": "peter",
@@ -1095,17 +1335,157 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:39:49.129Z"
+      "observed_at": "2026-12-11T19:49:16.336Z"
     },
     {
-      "file": "bilder/page9-8-correction-820-de-light-app.jpg",
+      "file": "page9-8-correction-390-de-light-app.jpg",
+      "state": "page9-8-correction",
+      "side": "app",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "ac020c48acff53de8524a2820bad5116aa6bf6b4fbcd66d64179f4ca56c1ac55",
+      "bytes": 51690,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 33,
+          "y": 489.046875,
+          "width": 324,
+          "height": 435.859375
+        },
+        "componentRect": {
+          "x": 33,
+          "y": 489.046875,
+          "width": 324,
+          "height": 435.859375
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:14.600Z"
+    },
+    {
+      "file": "page9-8-correction-390-de-light-guide.jpg",
+      "state": "page9-8-correction",
+      "side": "guide",
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "sha256": "8ec5a6b38d7d709e3259a15be765415ec9cf790bd6dd86e3ecd67e2cf17afb87",
+      "bytes": 60536,
+      "paint": {
+        "actualTheme": "light",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 390,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 41,
+          "y": -0.203125,
+          "width": 308,
+          "height": 406.765625
+        },
+        "componentRect": {
+          "x": 41,
+          "y": -0.203125,
+          "width": 308,
+          "height": 406.765625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:14.702Z"
+    },
+    {
+      "file": "page9-8-correction-820-de-dark-app.jpg",
+      "state": "page9-8-correction",
+      "side": "app",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "08b639d507a1c3f501b2d38e9fbaa8becc7fe203106d5fddcd960834d8696d70",
+      "bytes": 58394,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 167,
+          "y": 505.75,
+          "width": 486,
+          "height": 415.5625
+        },
+        "componentRect": {
+          "x": 167,
+          "y": 505.75,
+          "width": 486,
+          "height": 415.5625
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:43.807Z"
+    },
+    {
+      "file": "page9-8-correction-820-de-dark-guide.jpg",
+      "state": "page9-8-correction",
+      "side": "guide",
+      "width": 820,
+      "lang": "de",
+      "theme": "dark",
+      "sha256": "a669b0fda688a3fdecf1566c1304cee76d7ad94ce72dad6d45ddc5e4f80285ac",
+      "bytes": 78809,
+      "paint": {
+        "actualTheme": "dark",
+        "actualPreset": "peter",
+        "actualParentHead": "child",
+        "actualPalette": "honig",
+        "viewport": {
+          "width": 820,
+          "height": 1100
+        },
+        "anchorReason": "named original component",
+        "anchorRect": {
+          "x": 53,
+          "y": 0.046875,
+          "width": 714,
+          "height": 387.921875
+        },
+        "componentRect": {
+          "x": 53,
+          "y": 0.046875,
+          "width": 714,
+          "height": 387.921875
+        },
+        "badgeGeometry": null
+      },
+      "observed_at": "2026-12-11T19:49:43.909Z"
+    },
+    {
+      "file": "page9-8-correction-820-de-light-app.jpg",
       "state": "page9-8-correction",
       "side": "app",
       "width": 820,
       "lang": "de",
       "theme": "light",
-      "sha256": "a3ce4934af3ddb6f0248e57142bbd27d1e475ea01be7fba1eb27aa56e37b3a80",
-      "bytes": 61596,
+      "sha256": "37c6c11004d45a1fe0b8c7ef319e63b82b056738439ae3c386e00d1abaa76949",
+      "bytes": 61633,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
@@ -1130,17 +1510,17 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:19.231Z"
+      "observed_at": "2026-12-11T19:49:42.107Z"
     },
     {
-      "file": "bilder/page9-8-correction-820-de-light-guide.jpg",
+      "file": "page9-8-correction-820-de-light-guide.jpg",
       "state": "page9-8-correction",
       "side": "guide",
       "width": 820,
       "lang": "de",
       "theme": "light",
-      "sha256": "7bcc8d3e55dd6561d8249cd500d63f0b49cf2793b11efae56b38ef570746f27c",
-      "bytes": 80912,
+      "sha256": "390d8fc1681f99991fdf2a5629ceaedb4eeb88986edbb51ee395e24d2102ad06",
+      "bytes": 82060,
       "paint": {
         "actualTheme": "light",
         "actualPreset": "peter",
@@ -1165,357 +1545,7 @@
         },
         "badgeGeometry": null
       },
-      "observed_at": "2026-12-11T19:40:19.352Z"
-    },
-    {
-      "file": "bilder/page9-8-correction-820-de-dark-app.jpg",
-      "state": "page9-8-correction",
-      "side": "app",
-      "width": 820,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "6d1f05e4abcfbf3a25b15af2e9d55a6ed0fd4d198d524aa3cf7c5a2eca5e3572",
-      "bytes": 58383,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 167,
-          "y": 505.75,
-          "width": 486,
-          "height": 415.5625
-        },
-        "componentRect": {
-          "x": 167,
-          "y": 505.75,
-          "width": 486,
-          "height": 415.5625
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:21.052Z"
-    },
-    {
-      "file": "bilder/page9-8-correction-820-de-dark-guide.jpg",
-      "state": "page9-8-correction",
-      "side": "guide",
-      "width": 820,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "f851dc0224c8de3d0fb02a5b6e81046db0a291c35209928f996a5872bd504f40",
-      "bytes": 77935,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 53,
-          "y": 0.046875,
-          "width": 714,
-          "height": 387.921875
-        },
-        "componentRect": {
-          "x": 53,
-          "y": 0.046875,
-          "width": 714,
-          "height": 387.921875
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:21.154Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-390-de-light-app.jpg",
-      "state": "page5-5-remap",
-      "side": "app",
-      "width": 390,
-      "lang": "de",
-      "theme": "light",
-      "sha256": "055f9bb15ccdbb7f8a1bebf4240a1a73b6e52aaac6a74ac011ea0a30dddae77c",
-      "bytes": 58267,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 33,
-          "y": 0.390625,
-          "width": 324,
-          "height": 478.234375
-        },
-        "componentRect": {
-          "x": 33,
-          "y": 0.390625,
-          "width": 324,
-          "height": 478.234375
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:47.144Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-390-de-light-guide.jpg",
-      "state": "page5-5-remap",
-      "side": "guide",
-      "width": 390,
-      "lang": "de",
-      "theme": "light",
-      "sha256": "b6f4fd4ea29bf61b3effa1ff990695ee00411fed5d2fd7152bb2d5550c0d320d",
-      "bytes": 58142,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 41,
-          "y": 0.375,
-          "width": 308,
-          "height": 434.75
-        },
-        "componentRect": {
-          "x": 41,
-          "y": 0.375,
-          "width": 308,
-          "height": 434.75
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:47.260Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-390-de-dark-app.jpg",
-      "state": "page5-5-remap",
-      "side": "app",
-      "width": 390,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "c111e14951a21b450c0173d9623f1d135bfb45791f0ebba4e16b47044afba825",
-      "bytes": 56183,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 33,
-          "y": 0.390625,
-          "width": 324,
-          "height": 478.234375
-        },
-        "componentRect": {
-          "x": 33,
-          "y": 0.390625,
-          "width": 324,
-          "height": 478.234375
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:49.416Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-390-de-dark-guide.jpg",
-      "state": "page5-5-remap",
-      "side": "guide",
-      "width": 390,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "9057fed303999074cc0edc873344877d70d992876570d91f66a0f24198c03d4e",
-      "bytes": 56755,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 390,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 41,
-          "y": 0.375,
-          "width": 308,
-          "height": 434.75
-        },
-        "componentRect": {
-          "x": 41,
-          "y": 0.375,
-          "width": 308,
-          "height": 434.75
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:39:49.531Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-820-de-light-app.jpg",
-      "state": "page5-5-remap",
-      "side": "app",
-      "width": 820,
-      "lang": "de",
-      "theme": "light",
-      "sha256": "a6a76b9aff35955d026d82e808737ad0f24198b54eba179db2f5fe3bb4eb18ce",
-      "bytes": 70891,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 167,
-          "y": 0.09375,
-          "width": 486,
-          "height": 478.234375
-        },
-        "componentRect": {
-          "x": 167,
-          "y": 0.09375,
-          "width": 486,
-          "height": 478.234375
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:19.598Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-820-de-light-guide.jpg",
-      "state": "page5-5-remap",
-      "side": "guide",
-      "width": 820,
-      "lang": "de",
-      "theme": "light",
-      "sha256": "536bef3dc4c5542e4ef53ee088895fa8743225749dc9da4893ed3034c221f89a",
-      "bytes": 89164,
-      "paint": {
-        "actualTheme": "light",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 53,
-          "y": 0.109375,
-          "width": 714,
-          "height": 350.5625
-        },
-        "componentRect": {
-          "x": 53,
-          "y": 0.109375,
-          "width": 714,
-          "height": 350.5625
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:19.719Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-820-de-dark-app.jpg",
-      "state": "page5-5-remap",
-      "side": "app",
-      "width": 820,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "ec381349c9240978b4d49c4604ed78f91d2a73b2016ec35e00ca36dab00dea6f",
-      "bytes": 68105,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 167,
-          "y": 0.09375,
-          "width": 486,
-          "height": 478.234375
-        },
-        "componentRect": {
-          "x": 167,
-          "y": 0.09375,
-          "width": 486,
-          "height": 478.234375
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:21.416Z"
-    },
-    {
-      "file": "bilder/page5-5-remap-820-de-dark-guide.jpg",
-      "state": "page5-5-remap",
-      "side": "guide",
-      "width": 820,
-      "lang": "de",
-      "theme": "dark",
-      "sha256": "ba61a3c54f9251954b0b9cd604c5cc368cd86e2cad0d970660515636995a047a",
-      "bytes": 89175,
-      "paint": {
-        "actualTheme": "dark",
-        "actualPreset": "peter",
-        "actualParentHead": "child",
-        "actualPalette": "honig",
-        "viewport": {
-          "width": 820,
-          "height": 1100
-        },
-        "anchorReason": "named original component",
-        "anchorRect": {
-          "x": 53,
-          "y": 0.109375,
-          "width": 714,
-          "height": 350.5625
-        },
-        "componentRect": {
-          "x": 53,
-          "y": 0.109375,
-          "width": 714,
-          "height": 350.5625
-        },
-        "badgeGeometry": null
-      },
-      "observed_at": "2026-12-11T19:40:21.537Z"
+      "observed_at": "2026-12-11T19:49:42.209Z"
     }
   ]
 }
