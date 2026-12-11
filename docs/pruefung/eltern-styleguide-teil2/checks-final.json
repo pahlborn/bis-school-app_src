@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-11T13:56:31.370407+00:00",
+  "version": "0.166.2-beta",
+  "implementationCommit": "26f247b2e28689419200ae56ce57f64f7567d774",
+  "sourceIndexSHA256": "dd6d6e63928913cb65d32accc10ceae6d776814ee14cfa241a0444d18fe4058a",
+  "all375CapturedSourceFilesStillExact": true,
+  "fullCI": {
+    "run": 48795026051,
+    "url": "https://github.com/pahlborn/bis-school-app_src/actions/runs/48795026051",
+    "result": "PASS",
+    "totals": {
+      "tests": 1522,
+      "pass": 1522,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "all6RawLogsSaved": true,
+    "aggregateSHA256": "e4752a5bf9131b89bc729ad0055aef99d5cb01981510422ae11c898cc8822f01"
+  },
+  "iPadCI": {
+    "run": 48795026033,
+    "url": "https://github.com/pahlborn/bis-school-app_src/actions/runs/48795026033",
+    "result": "SUCCESS",
+    "physicalDevice": false,
+    "provenance": "Root observed workflow conclusion"
+  },
+  "artifact": {
+    "run": 48795026006,
+    "id": 16528320857,
+    "url": "https://github.com/pahlborn/bis-school-app_src/actions/runs/48795026006/artifacts/16528320857",
+    "result": "SUCCESS",
+    "archiveBytes": 45439730,
+    "archiveSHA256": "103b170e5202a9f28f7b14ffa3e7407e14ac9a0b3040833215109003a03d81b6",
+    "manifestSHA256": "0241f5bc5464dd4c07d4829473f047bfee44e8a552b5b573ab6015fbf89b011d",
+    "states": 45,
+    "pairs": 540,
+    "nativeJPEGs": 810,
+    "all375CommittedSourceHashesAndReceiptsAndImageHashesVerified": true
+  },
+  "gallery": {
+    "selectionRule": "Reviewed docs-only selection from actual manifest.pairs/captures, approved by Atlas: five page/state sets ×390/820px×DE×Honey light/dark×App/Guide. This is intentionally not manifest.selected; the source producer and original artifact manifest are unchanged.",
+    "images": 40,
+    "pairs": 20,
+    "bytes": 2746559,
+    "byteIdentical": true,
+    "metadataSHA256": "e71f8f49092fa3de0627567a07321431769a0ed8f953740c9ca045c7c9f6b3e2"
+  },
+  "independent": {
+    "currentSourceIndexSHA256": "dd6d6e63928913cb65d32accc10ceae6d776814ee14cfa241a0444d18fe4058a",
+    "C27Assertions": 253,
+    "C28Assertions": 117,
+    "exactInverseTests": 1,
+    "actualCurrentArtifactPairsViewed": 6,
+    "actualCurrentArtifactJPEGsViewed": 12,
+    "findings": "No new findings in current native pairs; C20 remains a shared-component gap. C21/C23 retained by explicit content-comparison precedence.",
+    "provenance": "Independent Codex actual reports and artifact inspection, read back by Root; not external Claude approval"
+  },
+  "scopeLimits": [
+    "C20 shared product fieldset/legend recipe unavailable; original canonical fallback, protected files unchanged",
+    "C21/C23 original extraction/editor flow retained under express content-comparison precedence",
+    "No physical Safari/iPad or universal pixel/customer approval"
+  ],
+  "repositoryTrackedTree": {
+    "beforeCommit": "1fb063dbda71cf84c81454c583131f8a3a1883f2",
+    "beforeFiles": 1913,
+    "beforeBytes": 212001607,
+    "afterFiles": 1979,
+    "afterBytes": 215369275,
+    "meaning": "Sum of tracked/current intended blob bytes; not Git history/server disk size"
+  },
+  "merge": false,
+  "deployment": false,
+  "testDeliveryVersion": "0.166.0-beta",
+  "cost": "unknown"
+}
