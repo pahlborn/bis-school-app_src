@@ -58,6 +58,7 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
  const revisedIntro=e=>!!e.closest('.ppreview > p,.ppreview > .bq-stack > p,.ppreview > .bq-disclosure__body > p');
  const teil1=!!window.__uiFunctionBytes?.parentConceptHTML;
  const teil2=!!window.__uiFunctionBytes?.schoolEvaluationFrameHTML;
+ const teil3=!!window.__uiFunctionBytes?.personalSettingsPageHTML;
  const revisedAdvice=e=>{const q=e.closest('[data-parent-quest]')?.dataset.parentQuest;return ['numbers','round','combos','wordprob','detective'].includes(q)&&!!e.closest('.phpart.trip > ul > li:not(:last-child)')||['wordprob','combos'].includes(q)&&!!e.closest('.phpart.way > p:first-of-type');};
  const addedOverviewFooter=e=>!!e.closest('#pWhere > p.bq-muted:last-child')&&!e.closest('.pother');
 
@@ -72,6 +73,7 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
   if(e.matches('#pFamilyChildren .bq-table-row > span > span.bq-muted')&&/^· Benutzername /.test(value))value='('+value.slice('· Benutzername '.length)+')';
   if(e.matches('[data-psec="extras"] > .psec-body > p:first-child')&&value==='Was '+name+' neben den Aufgaben bekommt, meist zur Auswahl nach einer Runde mit Stern („Choose your treat“).')value='Was Ihr Kind neben den Aufgaben bekommt, meist nach einer Runde mit Stern. Explain it to me steht für Sie auf der Übersicht.';
 
+  if(teil3&&e.matches('[data-psec="extras"] fieldset.bq-radio-group > legend')){if(norm(e.textContent)!=='So spannend dürfen sie höchstens sein:')issues.push('exact Part3 story-limit caption');if(value==='So spannend dürfen sie höchstens sein:')value='Geschichten dürfen höchstens so spannend sein:';}
   if(e.id==='kBack'&&value==='‹ Zurück')value='← Zurück';
   if(e.closest('[data-faq="evaluation"] > .bq-inline-body > p:first-child')){if(value==='Unter')value='';value=value.replace('› „Evaluation übernehmen“','› Evaluation übernehmen');}
   if(e.closest('.phelpq .pfoot'))value=value.replace(/^Quelle:/,'Grundlage:');
@@ -165,7 +167,7 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
   const proxy=e.id?document.querySelector('[data-native-check="'+e.id+'"]'):null,editor=e.name==='source'?e.closest('[data-eval-consent]')?.querySelector('[data-source-review]'):null,radio=e.id==='storyCap'?document.querySelector('[name="storyCapChoice"]'):null,emoji=e.id==='ppEmoji'?document.querySelector('[data-select-field="ppEmoji"]'):null;
   const view=proxy||editor||radio||emoji||e,logical=reachable(view);if(!logical&&!reachable(e))continue;
   const key=e.name==='reminderDay'?'reminderDay':e.dataset.focusQuest?'focus:'+e.dataset.focusQuest:e.dataset.psf?'filter:'+e.dataset.psf:e.dataset.docCriterion!==undefined?'criterion:'+e.dataset.docCriterion:e.dataset.docRating!==undefined?'rating:'+e.dataset.docRating:e.dataset.docStandard!==undefined?'standard:'+e.dataset.docStandard:e.dataset.docOverride?'override:'+e.dataset.docOverride:e.id||e.name||e.type;
-  let label=norm(e.getAttribute('aria-label')||[...e.labels||[]].map(l=>l.textContent).join(' '));if(proxy)label=norm(proxy.getAttribute('aria-label'));if(e.id==='pGrantSchool'&&label==='Evaluations · die übernommenen Bewertungen der Lehrkraft')label='Evaluations';if(editor)label=norm(editor.getAttribute('aria-label'));if(e.id==='ppEmoji')label='Emoji';if(e.id==='storyCap')label=norm(radio?.closest('fieldset')?.querySelector('legend')?.textContent||label);
+  let label=norm(e.getAttribute('aria-label')||[...e.labels||[]].map(l=>l.textContent).join(' '));if(proxy)label=norm(proxy.getAttribute('aria-label'));if(e.id==='pGrantSchool'&&label==='Evaluations · die übernommenen Bewertungen der Lehrkraft')label='Evaluations';if(editor)label=norm(editor.getAttribute('aria-label'));if(e.id==='ppEmoji')label='Emoji';if(e.id==='storyCap')label=norm(radio?.closest('fieldset')?.querySelector('legend')?.textContent||label);if(teil3&&e.id==='storyCap'&&radio?.closest('[data-psec="extras"]')&&label==='So spannend dürfen sie höchstens sein:')label='Geschichten dürfen höchstens so spannend sein:';
   if(editor&&(editor.getAttribute('role')!=='textbox'||editor.getAttribute('aria-multiline')!=='true'||norm(editor.innerText)!==norm(e.value)||!editor.checkVisibility()))issues.push('UI016 visible editable logical source field and exact sink');
   if(radio){const xs=[...document.querySelectorAll('[name="storyCapChoice"]')];if(JSON.stringify(xs.map(x=>x.value))!==JSON.stringify(['1','2','3'])||xs.filter(x=>x.checked).length!==1||xs.find(x=>x.checked)?.value!==e.value)issues.push('K02 same three values and selected backing field');}
   if(proxy&&(proxy.getAttribute('role')!=='checkbox'||proxy.getAttribute('aria-checked')!==String(e.checked)||proxy.disabled!==e.disabled))issues.push('UI015 canonical check and backing state');
