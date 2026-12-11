@@ -39,3 +39,18 @@
 Erhaltene zusätzliche Inhalte und Funktionen: persönlicher Profil-Infozugang; tatsächliches Schuljahr, nicht unterstützte Jahrgangsstufe und jahrfreier Altprofilablauf; ursprünglicher längerer freundlicher Pisolala-Hinweis und Auswahlgrenze; Geräte-Zustände entfernt/ausstehend; eigener Kontolöschweg; native Datei-/Teilen- und Passwortspeicherformulare; tatsächlicher Familienaufnahme-/Einladungsverlauf; vorhandene BQ-1001-Migration und BQ-3001-Lade-/Erholungswege; Original-Backupzahlen, Aufnahmen, einmaliges Undo und sämtliche Erreichtes-/Freigabenschutzregeln. Vorlagendemos berechtigen nicht zum Abschalten dieser echten Funktionen.
 
 Die abschließende echte Kontrollmessung unterscheidet die vorhandenen Rezepte exakt: Undo verwendet den normalen Knopf im Flow-Rahmen; Familien-Unteransichten den kleinen lokalen Rückweg im Flow-Rahmen; nur der obere lokale Freigabe-Rückweg ist klein, der zusätzliche untere Abbrechen-Knopf bleibt normal. Einstellungen/Geräte behalten den normalen Rückweg in einem einfachen div wie Guide6, ohne Flow-Klasse. Admin und globale Rückwege bleiben unverändert. Sicherungsknopf und Restore-Dateilabel waren bereits vollständig gleich gemessen und werden hierfür nicht umgebaut.
+
+
+## Vollständiger primärer Gruppenabgleich
+
+|Punkt|Begrenzte Änderung oder ausdrücklich erhaltene Abweichung|
+|---|---|
+|CG1|Nur Kalender-Uhrzeit/-Text und die gemeinsamen Erneuerungs-/Eigenes-Gerät-Passwortbeschriftungen verwenden das vorhandene schlichte16px-Feldrezept. IDs, explizite/native Zuordnung, Passwort-Toggle, Autocomplete und Formulare bleiben erhalten.|
+|CG2|Link kopieren, Kindergerät-Entfernen und gemeinsamer Erneuern-/Eigenes-Gerät-Submit stehen jeweils im einfachen div wie Guide6. Die Vorschlagspaarung und Ja/Später-Gruppe werden nicht geändert.|
+|CG3|Der echte Familien-Textlink im Export-/Löschabschnitt erhält die vorgegebene Flow-Navigation. Disclosure, Titel, vollständige Erklärung, Berechtigung und Ziel bleiben erhalten.|
+|CG4|Emoji-Beschriftung und Auswahl stehen direkt nebeneinander im Formularstack; der unsichtbare echte Select und seine Werte/Ereignisse bleiben erhalten.|
+|CE1|Nur lokale Backup-Zusammenfassungs-, Backup-/Datei- und Vorschauzeilen verwenden eine direkte bq-actions-Gruppe ohne zusätzliche vom Adapter erzeugte Einzelgruppen. Kein globaler wrapAction-Umbau.|
+|CE2|Nur die abschließende Kinder-QR-Gruppe verwendet Flow-Navigation. Das zusätzliche echte Zurückziehen bleibt neben Fertig, bis tatsächliche Anmeldung es entfernt. Eltern-/Reset-/Admin-Gruppen bleiben bq-actions.|
+|CE3|Zusätzliche native innere Wrapper bei Einladungs-Zurückziehen/eigenem Konto und p statt span in Zusammenfassungen bleiben bei unveränderter effektiver Darstellung/Funktion erhalten. Keine Behauptung identischen DOM.|
+|CE4|Freigabefelder behalten explizites for und native Zuordnung statt verschachteltem Label; die Berechtigungsgruppe benötigt wegen ihres eigenen gap0-Rezepts keine redundante Stack-Klasse. Gleiche wirksame Rezeptdarstellung, keine neue Einwilligung oder Vorauswahl.|
+|CE5|Echte Validierung und dynamisch erzeugte Verlassen-Rückfrage mit Weiter/Abbrechen/Escape/Fokus bleiben erhalten. Kein inertes, dauerhaft verborgenes Demo-Element wird in den Produktfluss eingesetzt.|
