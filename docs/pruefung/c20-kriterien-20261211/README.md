@@ -39,3 +39,5 @@ Der optionale Eltern-Anzeigename ist nach Peters ausdrücklicher Entscheidung im
 ## ENDE · eigene Autorenabgabe
 
 Tatsächliches eigenes Ende: `2026-12-11T19:46:09.856087+00:00`, Task `CODEX-BQ-C20-20261211-01`, attempt1, Kosten unbekannt. Eigene autorisierte Umsetzung und gezielte Prüfungen abgeschlossen; bereit für die getrennte Prüfung. [Unveränderter eigener Terminalstatus](author-terminal.json). Vollständige offizielle PR-CI/-Matrix, unabhängiger Checker und Root-Abnahme sind eigene nachfolgende Nachweise und werden hier nicht als bereits bestanden ausgegeben.
+
+Enger Metadaten-Nachtrag nach erster Autorenabgabe: Aktueller genehmigter CSS-Stand ist ausdrücklich Original-c930; main438 bleibt als historische unveränderte Inversenkette benannt. Beide SHA-Pins und sämtliche Deltas sind unverändert, vollständige CSS-Rückführung und unerlaubte Nachbar-Gegenprobe bestanden. [Eigener Nachtrags-Terminalstatus](author-metadata-followup.json); ursprünglicher Terminalstatus bleibt unverändert erhalten.
