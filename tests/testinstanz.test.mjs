@@ -357,7 +357,7 @@ async function testBrowserBeenden(browser, ctx, server) {
 test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal eingeben, Kind meldet sich ueber das Test-Repo an, ein Fach oeffnet sich, nur bqt_-Eintraege gelesen und geschrieben', async (t) => {
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-test-kandidat');
   const candidate = await testinstanzBauen({ ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 1, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 2, 'beta']);
   assert.equal(candidate.pruefungen.length, 18);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate test build passes every existing search check');
   const server = http.createServer((req, res) => {
@@ -484,7 +484,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), lang === 'de' ? 'Jetzt sichern' : 'Back up now');
       await toggleEvaluations(page);
       const school = page.locator('#pEvaluations');
-      assert.match(await school.innerText(), /Evaluations[\s\S]*(Consolidating \(C\)|Requires support \(RS\))/);
+      assert.match(await school.innerText(),/Evaluations/);assert.match((await school.locator('.pslv .pst').evaluateAll(xs=>xs.map(e=>e.getAttribute('aria-label')))).join(' | '),/Consolidating \(C\)|Requires support \(RS\)/,'full original ratings remain accessible in the actual compact badges');assert.ok(await school.locator('.pslv .pst').filter({hasText:/^\d+ × (C|RS)$/}).count(),'weak original stages have the exact visible Guide code recipe');
       const sourceRow = school.locator('.psrow').filter({ hasText: example.kinder.kathie.tasks[0].title });
       const sourceIndex = await sourceRow.getAttribute('data-psrow');
       const sourceButton = sourceRow.locator('[data-psdet]');
@@ -492,7 +492,10 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       const sourceDetail = school.locator(`.psdet[data-psdetrow="${sourceIndex}"]`);
       assert.equal(await sourceDetail.isVisible(), true, 'the exact source details are visible in either language');
       const detail = await sourceDetail.innerText();
-      assert.match(detail, /Strengths[\s\S]*Areas of Development/);
+      assert.match(detail,/Consolidating \(C\)|Requires support \(RS\)/,'the actual opened original detail retains the complete weak-stage words');
+      const evidenceHeadings=sourceDetail.locator('.bq-detail-box > h3.bq-mini-title').filter({hasText:/^(Strengths|Areas of Development)$/});
+      assert.deepEqual(await evidenceHeadings.allTextContents(),['Strengths','Areas of Development'],'original teacher-section text nodes remain exact and ordered');
+      for(const heading of await evidenceHeadings.all()){assert.equal(await heading.isVisible(),true);assert.deepEqual(await heading.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,textTransform:getComputedStyle(e).textTransform})),{fontSize:'16px',textTransform:'uppercase'},'actual opened Guide5.3 heading recipe');}
       assert.ok(detail.includes(example.kinder.kathie.tasks[0].good[lang]), 'candidate test teacher text stays verbatim');
       assert.equal(verboteneTreffer(await page.locator('body').innerText(), woerterLesen(lies(QUELLEN.woerter))).length, 0, 'built test surface contains no prohibited terms');
       assert.deepEqual(await records(), before, 'candidate test reading leaves every stored event unchanged');
@@ -513,7 +516,7 @@ test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal 
       assert.deepEqual(await records(), before, 'test help navigation preserves every stored child event');
     }
     assert.deepEqual(fehler, []);
-    t.diagnostic('C/G candidate test: 0.166.0-beta, source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+    t.diagnostic('C/G candidate test: ' + [candidate.version.major,candidate.version.minor,candidate.version.patch].join('.') + '-' + candidate.version.kanal + ', source ' + candidate.version.hash + ', checks 18/18, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
   } finally { await testBrowserBeenden(browser, ctx, server); }
 });
 

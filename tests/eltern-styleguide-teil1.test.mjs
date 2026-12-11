@@ -24,7 +24,7 @@ test('Teil1 migration: each correct opened Quest retains complete learning evide
  assert.equal(await p.evaluate(key=>localStorage.getItem(key),f.gapsKey),saved,'reading and migration do not rewrite stored evidence');
  await p.locator('#parent-quest-wordprob [data-pevaluation]').click();
  const detail=p.locator('[data-psdetrow]:not([hidden])');await detail.waitFor();
- const text=await detail.innerText();for(const value of['Requires support (RS)','Consolidating (C)','Synthetischer nächster Schritt.','Synthetic further assessments','Synthetic self-management','selbstständig','Daraus im automatischen Fokus','Word Problems'])assert.ok(text.includes(value),'Evaluation retains '+value);
+ const titleHeading=detail.locator('h3.bq-mini-title').filter({hasText:'Synthetic further assessments'});assert.equal(await titleHeading.textContent(),'Synthetic further assessments');assert.equal(await titleHeading.isVisible(),true);assert.deepEqual(await titleHeading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});const text=await detail.innerText();for(const value of['Requires support (RS)','Consolidating (C)','Synthetischer nächster Schritt.','Synthetic self-management','selbstständig','Daraus im automatischen Fokus','Word Problems'])assert.ok(text.includes(value),'Evaluation retains '+value);
  assert.deepEqual(f.errors,[]);
 });
 
@@ -42,7 +42,7 @@ test('Teil1 current signed-in accounts: two Quests sharing a standard keep their
  assert.ok((await b.locator('[data-stage="2"]').innerText()).includes('6 von 6 richtig'),'Word Problems own 6/6 retained');
  assert.deepEqual(await a.locator('.gjdot').allTextContents(),['○','○','○','○','○','○'],'combos does not inherit best other Quest held proof');
  assert.deepEqual(await b.locator('.gjdot').allTextContents(),['✓','✓','✓','✓','✓','✓'],'actual child events produce own held evidence');
- await p.locator('#parent-quest-wordprob [data-pevaluation]').click();const detail=p.locator('[data-psdetrow]:not([hidden])');await detail.waitFor();const text=await detail.innerText();for(const value of['Consolidating (C)','Synthetischer moderner Schritt.','Synthetic modern assessments','Synthetic collaboration','selbstständig','Daraus im automatischen Fokus'])assert.ok(text.includes(value),'current Evaluation retains '+value);
+ await p.locator('#parent-quest-wordprob [data-pevaluation]').click();const detail=p.locator('[data-psdetrow]:not([hidden])');await detail.waitFor();const titleHeading=detail.locator('h3.bq-mini-title').filter({hasText:'Synthetic modern assessments'});assert.equal(await titleHeading.textContent(),'Synthetic modern assessments');assert.equal(await titleHeading.isVisible(),true);assert.deepEqual(await titleHeading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});const text=await detail.innerText();for(const value of['Consolidating (C)','Synthetischer moderner Schritt.','Synthetic collaboration','selbstständig','Daraus im automatischen Fokus'])assert.ok(text.includes(value),'current Evaluation retains '+value);
  assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
 });
 
@@ -210,7 +210,7 @@ test('11 December addendum: exact scoped inverse restores a072 and rejects text,
  const {readFile}=await import('node:fs/promises'),{execFileSync}=await import('node:child_process');
  const {invertNachtragFile}=await import('./eltern-styleguide-nachtrag-inversen.mjs');
  const {invertLieferung6Source}=await import('./lieferung6-hilfen.mjs');
- const raw=await readFile(new URL('../index.html',import.meta.url),'utf8'),prior=execFileSync('git',['show','a072ce94:index.html'],{cwd:new URL('../',import.meta.url),encoding:'utf8',maxBuffer:12e6});
+ const raw=await readFile(new URL('../index.html',import.meta.url),'utf8'),prior=await (async()=>{const pin=JSON.parse(await readFile(new URL('./fixtures/eltern-styleguide-teil1-allowance.json',import.meta.url),'utf8'));let text=execFileSync('git',['show','7d494108:index.html'],{cwd:new URL('../',import.meta.url),encoding:'utf8',maxBuffer:12e6});const {createHash}=await import('node:crypto'),sha=s=>createHash('sha256').update(s).digest('hex');assert.equal(sha(text),pin.beforeSHA256);for(const edit of [...pin.edits].reverse()){assert.equal(text.split(edit.before).length,2,'one exact unchanged historical forward hunk '+edit.name);text=text.replace(edit.before,()=>edit.after);}assert.equal(sha(text),pin.afterSHA256,'same immutable a072 source hash, without requiring the deleted squashed branch');return text;})();
  assert.equal(invertNachtragFile('index.html',raw),prior,'all a072 bytes, including removed renderer, restored before all historical pins');
  assert.equal((prior.match(/\bschoolSubjectHTML\b/g)||[]).length,1,'legacy name appears only at its declaration in the actual prior product source');
  assert.equal(/\bschoolSubjectHTML\b/.test(raw),false,'uncalled renderer removed from current product');

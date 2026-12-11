@@ -1,0 +1,147 @@
+{
+  "task": "CODEX-BQ-PARENT-TEIL2-20261211-01",
+  "stage": "corrective source/tests/tooling checkpoint; superseding full Actions CI/artifact and independent final remain pending",
+  "recordedAtUTC": "2026-12-11T08:02:15.262904+00:00",
+  "baseline": "1fb063dbda71cf84c81454c583131f8a3a1883f2",
+  "testedWorkingTreeOver": "1fc14c4932b38d20201f41b461c3d77e2a6e443e",
+  "version": "0.166.2-beta",
+  "indexSHA256": "d43055a88c8178404a463bc9c310a0678dc7eb587004536ceb66a6865a36c7c5",
+  "node": "v22.23.4",
+  "chromium": "141.0.7390.37",
+  "runs": {
+    "ci-recovery-targeted.log": {
+      "sha256": "179060dce60c911db29bb90a7d9416559058d2e4a2d82887962daf3a7165332d",
+      "tests": 42,
+      "pass": 35,
+      "fail": 7,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "ci-recovery-final.log": {
+      "sha256": "c63c3d67eba52b12edc1761546e05310df5deeba06fb8229b2c47c29bdeffd50",
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "ci-recovery-details-final.log": {
+      "sha256": "95cb5c655c782b1a9017faac250e89dd43bd25278a9911f9b4ef997d7a6b2dac",
+      "tests": 18,
+      "pass": 16,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "ci-recovery-heading-final.log": {
+      "sha256": "c4b58e1666399e951e6586bc10fd4b88fee653fe5f41d8daf97ad50c0b5c2989",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "three-final.log": {
+      "sha256": "65c325d841304514a6759fa132ec2cc55248668ff1d0b194feaf1a35aa49e5a5",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "retention-verified.log": {
+      "sha256": "e02df828dfd5a0b74ad0d3c551213b4796d4be3130a956a5ba33acf409ea67bd",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "lastFrozenInputsSnapshotSHA256": "eb4e2676ef95fe3db9773f18e44e80eac22d1ce70015f73c4658a3dff26ea0f2",
+  "changedTestToolInputsSHA256": {
+    "tests/eltern-styleguide-teil1.test.mjs": "d4aea1e331cd7d893a3e933b4ff979f447c709f7edd0e80bb1655444ae7fbab2",
+    "tests/eltern-styleguide-teil2-inversen.mjs": "73b517e719598f5afb5c846e1d7c7d80f59517a3de96a43579afd3604a4dd8c8",
+    "tests/eltern-styleguide-teil2.test.mjs": "1d2000ebc8f01e89797163e79ac0c3067fe088ce5f965331ac9eacae203be349",
+    "tests/elternbereich-c1.test.mjs": "5c8c005904e5f648fcb247e74e2dd05785185af399bed0630bea017711072a4b",
+    "tests/elternbereich-d4.test.mjs": "1b64ec27045952f6b7119faf3c7a596f614a273d8e1fa78dfd5e81e574173b43",
+    "tests/evaluation-eltern-browser.test.mjs": "2963c4a2b7aa75a7cd15d62cbcff4f8c06fe17a7f1a0b4ac7072dbc27cd059f6",
+    "tests/familienfassung.test.mjs": "1ed882aafd49fe478cf326afb622aeac9ae42252dbbb136a4c15e106a5e06e9d",
+    "tests/fixtures/eltern-styleguide-teil2-allowance.json": "a8bab02d16c5c85eca7d212001fc16f8d5894b6009d9ad8b50a2559ee3f1af9d",
+    "tests/module/eltern-styleguide-teil2-guard.test.mjs": "61eda527f6fbf4ef39fc7d38f4910d821e63cb80c3a28ff05383276a22f82809",
+    "tests/paket-s-teil3-schritt1.test.mjs": "b05b6b6d21e82ec667babbb0686a757da607177dfafc60f44bc67a8adcfcd74f",
+    "tests/paket3-schritt2.test.mjs": "f8932e605c59f834e3bf1b8be2f1b77b05911a475e0480a6be092543729caebe",
+    "tests/schreibhaken-1b.test.mjs": "44d3b0048208b90d4ea06617cfc41d2286c66dac189a5ea62e18fc2dd5feb9e2",
+    "tests/schulimport.test.mjs": "70aee7a581f91321ad8f89024ef276e19d90746f53adb2f721827339b1a3a782",
+    "tests/schulische-einstufungen.test.mjs": "09db9112b2baea7b1590db01936dddbea75b454d7b37dde38ec7e4fee30f93c4",
+    "tests/styleguide-ui-korrektur.test.mjs": "d91f54f0c1c45666a69496da4c8e8c87f2294b1512fbcf11f0c356bd56dd0138",
+    "tests/styleguide-ui-reparatur.test.mjs": "27e8dba44d1354b799786f480035af14018214587ac60880cd159500b8ff6cd8",
+    "tests/testinstanz.test.mjs": "8338e223c0957294e7eda33da34c0ea079aff10f17c72f9fba38caf0e5dfd0f5",
+    "tests/ui-korrektur-erhalt-hilfen.mjs": "75786c1e2daadee95967ff276fc53bdd8de01b6791b9fa1356cf94a2f5244607",
+    "tests/ui-korrektur-erhalt.test.mjs": "839d4b57e6d1b24f93863af780c876ae4d06f5180641ff351f867a01b531b900",
+    "werkzeug/eltern-styleguide/teil2-pages.mjs": "099d4a14b2fbe0479ee16863868b976a5b60e8479fb674e22af936316f9574f4"
+  },
+  "nativeFourConfigurations": {
+    "log": "four-final-settled.log",
+    "logSHA256": "f4d270b4642e9957f66025524f8362826342874e9dcacda9010a4b3488ddbdd7",
+    "receiptSHA256": "fd5a4a19cf40630261c18a6986f206cccd059e0a8603febcd095799b4a50e9f4",
+    "width": 390,
+    "viewportHeight": 1100,
+    "states": 40,
+    "pairs": 160,
+    "nativeJPEG80s": 240,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "sourceBeforeAfter": "d43055a88c8178404a463bc9c310a0678dc7eb587004536ceb66a6865a36c7c5"
+  },
+  "firstPRCI": {
+    "run": 48734817298,
+    "commit": "1fc14c4932b38d20201f41b461c3d77e2a6e443e",
+    "tests": 1515,
+    "pass": 1501,
+    "fail": 14,
+    "skipped": 0,
+    "rawLogsSHA256": {
+      "ci-1fc-149812553077.log": "b3a2d6f1c219d0820f7271f3a9f1c2eeaa3ed59bb24d7a4bcb886d8547f94fb6",
+      "ci-1fc-149812553085.log": "c6b759c28ad3d58a19517a08924a1755dbdbd4c44edc7056676a1c3a4e48e535",
+      "ci-1fc-149812553239.log": "dcf1a044dfba59609e62acf6bb791491b87c53df50bdf58e3c700b59935e6458",
+      "ci-1fc-149812553244.log": "f27cb2ffb212c6af1584c9a7a4e4de876c73c12c3fa57e0fdb559fbe3a771a2b",
+      "ci-1fc-149812553274.log": "f604b13f7a0b7cb21e524a540aa64d2e2b45c71f8e53f77dd2a401b8deaa4188",
+      "ci-1fc-149812553306.log": "7ad6303bf766c76865d2ed0916efc174b9d54b408a06cfd8e9ac1ca678fc9ef9"
+    }
+  },
+  "firstActionsMatrix": {
+    "run": 48734817215,
+    "job": 149812552926,
+    "result": "FAIL",
+    "rawLogSHA256": "078454df3d12f28591e151a9ea195f00f901cabb86af56610b4e2341dc718f25",
+    "preciseFailure": "confirmed notice absent after earlier correction/cancel; all confirmed captures now precede any correction, expected unique1 unchanged"
+  },
+  "transientQuestionCaptureRecovery": {
+    "failedLogSHA256": "5635cd731776dd7a98adb11664be307783f1f023c563e7112cdc7dd13325f2d1",
+    "failedReceiptSHA256": "cf1f0d90a1c263472ba1335d8c9a93af6f1643c54cb530369439c827692d5f63",
+    "actualCauseTraceSHA256": "b12b022f1c697f9e21a00e31761ebae53e56d2d016514b208a2f90eec5722393",
+    "actualStack": "closeParentExit <- renderSheets <- kontoNeuZeichnen <- kontoNachAbgleich <- kontoAbgleichLauf",
+    "resolution": "await existing real local account sync before opening transient import question; retain unique1 and add visible-after-both-captures assertions; no timer/product/reference edit"
+  },
+  "buildBeforeCleanCommit": {
+    "log": "build-correction.log",
+    "sha256": "68aba93a400d1d0d473ff00b03cfbddc990e69843408bf5b3d9b3462e3899d03",
+    "searchChecks": 18,
+    "plaintextBytes": 7162457,
+    "draft": true,
+    "gitMetadata": "1fc14c4"
+  },
+  "limits": {
+    "physicalSafariOrIPad": false,
+    "liveClaudeOrProvider": false,
+    "costs": "unknown",
+    "completeNewCIOrArtifactClaim": false
+  }
+}

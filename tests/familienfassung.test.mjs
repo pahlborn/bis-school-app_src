@@ -341,11 +341,11 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   await familyCopyBrowser(P, W);
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-familie-kandidat');
   const candidate = await familieBauen(TEST_PW, { ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 1, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 2, 'beta']);
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
-  t.diagnostic('C/G candidate family: 0.166.0-beta, source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
+  t.diagnostic('C/G candidate family: ' + [candidate.version.major,candidate.version.minor,candidate.version.patch].join('.') + '-' + candidate.version.kanal + ', source ' + candidate.version.hash + ', checks 19/19, DE/EN, accounts enabled, admitted synthetic child, backup tip 1, prohibited surface matches 0, ' + candidateDir);
 
 
   // Export: lesbare Seite und JSON
@@ -534,7 +534,7 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
       assert.equal(await page.locator('.pbackup-note [data-backup]').innerText(), lang === 'de' ? 'Jetzt sichern' : 'Back up now');
       await toggleEvaluations(page);
       const school = await page.locator('#pEvaluations').innerText();
-      assert.match(school, /Evaluations/); assert.match(school, /Consolidating \(C\)|Requires support \(RS\)/);
+      assert.match(school, /Evaluations/);assert.match((await page.locator('#pEvaluations .pslv .pst').evaluateAll(xs=>xs.map(e=>e.getAttribute('aria-label')))).join(' | '),/Consolidating \(C\)|Requires support \(RS\)/,'full original ratings remain accessible in the actual compact badges');assert.ok(await page.locator('#pEvaluations .pslv .pst').filter({hasText:/^\d+ × (C|RS)$/}).count(),'weak original stages have the exact visible Guide code recipe');
       const sourceTask = BEISPIEL.kinder.kathie.tasks[0];
       const sourceRow = page.locator('.psrow').filter({ hasText: sourceTask.title });
       const sourceIndex = await sourceRow.getAttribute('data-psrow');
@@ -543,7 +543,10 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
       const sourceDetail = page.locator(`.psdet[data-psdetrow="${sourceIndex}"]`);
       assert.equal(await sourceDetail.isVisible(), true, 'family source details are visible in either language');
       const detail = await sourceDetail.innerText();
-      assert.match(detail, /Strengths[\s\S]*Areas of Development/);
+      assert.match(detail,/Consolidating \(C\)|Requires support \(RS\)/,'the actual opened original detail retains the complete weak-stage words');
+      const evidenceHeadings=sourceDetail.locator('.bq-detail-box > h3.bq-mini-title').filter({hasText:/^(Strengths|Areas of Development)$/});
+      assert.deepEqual(await evidenceHeadings.allTextContents(),['Strengths','Areas of Development'],'original teacher-section text nodes remain exact and ordered');
+      for(const heading of await evidenceHeadings.all()){assert.equal(await heading.isVisible(),true);assert.deepEqual(await heading.evaluate(e=>({fontSize:getComputedStyle(e).fontSize,textTransform:getComputedStyle(e).textTransform})),{fontSize:'16px',textTransform:'uppercase'},'actual opened Guide5.3 heading recipe');}
       assert.ok(detail.includes(sourceTask.good[lang]), 'family teacher text stays verbatim');
       assert.equal(verboteneTreffer(await page.locator('body').innerText(), WOERTER).length, 0, 'built family surface contains no prohibited terms');
       assert.deepEqual(await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)]))), records, 'reading text leaves stored events unchanged');

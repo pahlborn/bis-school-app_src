@@ -9,11 +9,12 @@ Die Aufgabensteuerung verwendet die gemeinsamen Fokuszeilen in Automatisch und M
 - [Beibehaltene Funktionen und App-Zusätze](beibehalten.md)
 - [Native Bildpaare und vollständige Actions-Matrix](bilder.md)
 - [Tatsächliche Prüfungen und Grenzen](pruefung.md)
+- [Disposition sämtlicher konsolidierter RA-Befunde](ra-disposition.md)
 
 Die Darstellung verwendet direkt `styleguide/bausteine.css`. 820 px sind Bildschirmbreite; `#app` bleibt bei seiner bestehenden Maximalbreite von 560 px. Die unabhängigen natürlichen App-/Guide-Hosts werden nicht auf künstlich gleiche Inhaltsbreiten gesetzt. Der Guide bleibt Deutsch, Voreinstellung „Auswahl Peter (02.12.)“, Honig hell/dunkel.
 
 Alle Produktdaten in Tests und Bildern sind sichtbar synthetisch. Zugangswerte erzeugt die bestehende isolierte Fixture zur Laufzeit; keine neuen echten Zugangsdaten, Provider-Aufrufe oder Kind-IDs werden eingebaut. Vorschau und Bearbeiten schreiben keine Evaluation. Erst die bestehende Bestätigung erzeugt die unveränderten Ereignisse; die Versandfreigabe bleibt je Evaluation und geprüftem, ersetztem Namenstext gebunden.
 
-Der Page9-Rahmen ist nach dem konkreten Atlas-Befund über sämtliche Voll-/Teilrender angepasst: „Evaluation übernehmen“, „‹ Evaluations“ und Daten-Breadcrumb. Zurück delegiert an den bestehenden Abbrechenweg; die vollständige ursprüngliche Handlerfunktion ist nach Rücknahme von genau zwei Präsentationsergänzungen bytegleich.
+Der Page9-Rahmen ist nach dem konkreten Atlas-Befund über sämtliche Voll-/Teilrender angepasst: „Evaluation übernehmen“, „‹ Evaluations“ und Daten-Breadcrumb. Zurück delegiert an den bestehenden Abbrechenweg; die vollständige ursprüngliche Handlerfunktion ist nach Rücknahme von genau drei eng gepinnten Präsentationsergänzungen bytegleich: Rahmensynchronisation, Zurückweiterleitung und reine Remap-Kontextmarkierung. Neu-Zuordnung bleibt dagegen wie Guide5.5 im ursprünglichen Evaluationsrahmen.
 
-Die vollständige Prüfung des neuen PR-Kandidaten, die tatsächlichen Actions-Artefaktlinks und die unabhängige Schlussprüfung werden nach dem technischen Checkpoint ergänzt. Frühere Erfolge werden nicht als neue Läufe ausgegeben. Kein universeller Pixelvergleich, keine physische Safari-/iPad- oder Kundenabnahme.
+Die erste vollständige PR-CI auf `1fc14c4` ergab tatsächlich1515 Fälle:1501 bestanden,14 fehlgeschlagen,0 übersprungen. Der erste vollständige Bildlauf scheiterte an der zustandsabhängigen Bestätigungsaufnahme. Diese roten Primärläufe bleiben erhalten; die konkreten Korrekturen und aktuellen Gegenläufe stehen in der Prüfliste. Die nachfolgenden vollständigen Actions-Artefaktlinks und die unabhängige Schlussprüfung werden nach dem Korrekturcheckpoint ergänzt. Frühere Erfolge werden nicht als neue Läufe ausgegeben. Kein universeller Pixelvergleich, keine physische Safari-/iPad- oder Kundenabnahme.

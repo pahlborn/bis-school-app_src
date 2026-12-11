@@ -1,0 +1,119 @@
+{
+  "task": "CODEX-BQ-PARENT-TEIL2-20261211-01",
+  "stage": "corrective source/tests/tooling checkpoint; complete new Actions/full PR CI/independent final pending",
+  "recordedAtUTC": "2026-12-11T08:47:01.842340+00:00",
+  "baseline": "1fb063dbda71cf84c81454c583131f8a3a1883f2",
+  "testedWorkingTreeOver": "1fc14c4932b38d20201f41b461c3d77e2a6e443e",
+  "version": "0.166.2-beta",
+  "indexSHA256": "841b779c21ee2b041074f56e809886062f3cd3ca53f93cac5495cdf6378be6d5",
+  "node": "v22.23.4",
+  "chromium": "141.0.7390.37",
+  "runs": {
+    "consolidated-recovery-final.log": {
+      "sha256": "6c99f6c516d6b1c3abc6ba7abac4a8f65ca4c5941c1cc0d3e1baded69a1de2be",
+      "tests": 43,
+      "pass": 40,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "consolidated-three-final.log": {
+      "sha256": "29d3c7312a5a98e0b99e0b223d33ce34e1fe941c4c73a190bd7e8554eb6addad",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "consolidated-h02-second.log": {
+      "sha256": "56fafc68d064342a1ba33fe5c5e222fb471ae2ef1a2411d5bcc1615b4427f226",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "consolidated-first.log": {
+      "sha256": "05085ae03bda76a79ecbb84d866208ea58ca0e082e1e8105c7a11d76dd53fe0f",
+      "tests": 12,
+      "pass": 11,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "legacy-footer-focused.log": {
+      "sha256": "137bb013d2cf28d0a860db166dcc105dd7adc98562514ff60f15b29f517ced17",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "preview-context-first.log": {
+      "sha256": "d6f45851ded0738ca977b834e60cfb74614e41f622b4494a71b5d02e199fb02e",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "threeRedCasesDisposition": {
+    "familyAndTestBuilds": "full original stage accessibility in actual compact badges plus exact visible code recipe, and the original full-stage regex in genuinely opened source detail; both complete account/storage/export/delete/event paths rerun green",
+    "retentionCounterexample": "real post-confirmation Page5 with actual data/filter reached before wrong-label mutation; exact snapshot and events restored; all534 original non-UI declarations remain protected"
+  },
+  "lastFrozenInputsSnapshotSHA256": "f3cbafcabefc6265c04eaf2b00def44c30af4d907d149915aa441c58f93aa62d",
+  "nativeFourConfigurations": {
+    "log": "four-final-42.log",
+    "logSHA256": "64e75cb97ca27048eb0b100702d4d0df7a009df47deb7d2ce439c424cd506619",
+    "receiptSHA256": "9699189a8050c8eabe14f560980b13377c96f66425b68feea3a071d8063300e2",
+    "width": 390,
+    "viewportHeight": 1100,
+    "states": 42,
+    "pairs": 168,
+    "nativeJPEG80s": 252,
+    "languages": [
+      "de",
+      "en"
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "sourceBeforeAfter": "841b779c21ee2b041074f56e809886062f3cd3ca53f93cac5495cdf6378be6d5"
+  },
+  "fullActionsExpected": {
+    "states": 42,
+    "pairs": 504,
+    "nativeJPEG80s": 756,
+    "selectedRepoJPEGs": 40
+  },
+  "firstPRCI": {
+    "run": 48734817298,
+    "tests": 1515,
+    "pass": 1501,
+    "fail": 14,
+    "skipped": 0,
+    "shards": 6,
+    "rawLogsSHA256": {
+      "ci-1fc-149812553077.log": "b3a2d6f1c219d0820f7271f3a9f1c2eeaa3ed59bb24d7a4bcb886d8547f94fb6",
+      "ci-1fc-149812553085.log": "c6b759c28ad3d58a19517a08924a1755dbdbd4c44edc7056676a1c3a4e48e535",
+      "ci-1fc-149812553239.log": "dcf1a044dfba59609e62acf6bb791491b87c53df50bdf58e3c700b59935e6458",
+      "ci-1fc-149812553244.log": "f27cb2ffb212c6af1584c9a7a4e4de876c73c12c3fa57e0fdb559fbe3a771a2b",
+      "ci-1fc-149812553274.log": "f604b13f7a0b7cb21e524a540aa64d2e2b45c71f8e53f77dd2a401b8deaa4188",
+      "ci-1fc-149812553306.log": "7ad6303bf766c76865d2ed0916efc174b9d54b408a06cfd8e9ac1ca678fc9ef9"
+    }
+  },
+  "exactPresentationInverses": {
+    "bindSchoolEvaluation": "three scoped presentation additions; removing them restores the whole original handler",
+    "renderSheets": "one relocated Page5 Back selector; removing it restores the whole original renderer/binding",
+    "bqPresent": "two scoped remap visual contexts; removing them restores the whole original adapter",
+    "oldPins": "unchanged; exact chained reconstruction and neighbor mutations preserved"
+  },
+  "limits": {
+    "physicalSafariOrIPad": false,
+    "liveClaudeOrProvider": false,
+    "costs": "unknown",
+    "completeNewCIOrArtifactClaim": false
+  }
+}

@@ -69,9 +69,9 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await mathe(page);assert.equal(await karte(page, 'detective').locator('.ptag.gap').count(),1,'Data Detective now the active gap');await focusOeffnen(page);
   // "mark as closed": closed by the parents, with a note; Time & Numbers active again
   await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
-  await page.waitForFunction(() => /von Ihnen geschlossen/.test(document.querySelector('.pfmode')?.innerText || ''));
+  await page.waitForFunction(() => /Sie haben „Nicht mehr extra üben“ gewählt\./.test(document.querySelector('.pfmode')?.innerText || ''));
   t = await liste(page);
-  assert.match(await goalText(page,'M-N2'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/von Ihnen geschlossen/);
+  assert.match(await goalText(page,'M-N2'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/Sie haben „Nicht mehr extra üben“ gewählt\./);
   assert.equal((await lies(page)).closed['M-N2'].by, 'parents');
   // Paket 3 B8: parents can reopen their own closure with the existing hold action.
   assert.equal(await page.locator('[data-gapact="hold"][data-gapstd="M-N2"]').innerText(),'Wieder extra üben');
@@ -97,7 +97,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   assert.match(await liste(page), /🎯[^\n]*Stellenwert[\s\S]*von Ihnen offen gehalten/, 'the app does not close a gap kept open');
   // the parents close it
   await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
-  await page.waitForSelector('[data-gapact="hold"][data-gapstd="M-N1"]');assert.match(await goalText(page,'M-N1'),/von Ihnen geschlossen/);
+  await page.waitForSelector('[data-gapact="hold"][data-gapstd="M-N1"]');assert.match(await goalText(page,'M-N1'),/Sie haben „Nicht mehr extra üben“ gewählt\./);
   g = await lies(page);
   assert.equal(g.closed['M-N1'].by, 'parents'); assert.ok(!g.hold['M-N1']);
   // ⓘ explains, honestly (R11), without time words
@@ -107,7 +107,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.locator('#helpClose').click();
   // English
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  const closedEnglish=await liste(page);assert.match(closedEnglish,/Learning goal · completed[\s\S]*closed by you/);assert.match(closedEnglish,/Learning goal closed[\s\S]*You chose “Stop extra practice/);
+  const closedEnglish=await liste(page);assert.match(closedEnglish,/Learning goal · completed[\s\S]*You chose “Stop extra practice\.”/);assert.match(closedEnglish,/Learning goal closed[\s\S]*You chose “Stop extra practice\.”/);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

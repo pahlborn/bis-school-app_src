@@ -357,8 +357,9 @@ async function storeIntegrationAssessment(page, payload) {
 }
 
 async function checkSchoolFilterLayout(page) {
-  const sort = page.locator('select[data-psf="sort"]');
-  const options = await sort.locator('option').allTextContents();
+  assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'5.1 removes Sort; the existing filters remain');
+  const subject = page.locator('select[data-psf="area"]');
+  const options = await subject.locator('option').allTextContents();
   // DejaVu exposes the select's intrinsic minimum width; default metrics must fit too.
   for (const profile of ['DejaVu Sans', '']) {
     await page.evaluate(profile => {
@@ -372,10 +373,9 @@ async function checkSchoolFilterLayout(page) {
       return { tag: e.tagName, field: e.dataset.psf || '', left: r.left, right: r.right, parentLeft: parent.left, parentRight: parent.right };
     }));
     assert.ok(controls.every(e => e.left >= e.parentLeft && e.right <= e.parentRight), `filter controls fit their parent: ${JSON.stringify(controls)}`);
-    assert.deepEqual(await sort.locator('option').allTextContents(), options, 'all option texts remain intact');
-    await sort.selectOption('subject');
-    assert.equal(await sort.inputValue(), 'subject');
-    await sort.selectOption('date');
+    assert.deepEqual(await subject.locator('option').allTextContents(), options, 'every original subject option stays intact');
+    await subject.selectOption('english');assert.equal(await subject.inputValue(),'english');await subject.selectOption('');
+    assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'no replacement sorting control');
   }
 }
 
@@ -539,7 +539,7 @@ test('EV4/EV7 manual: confirmed criteria activate the visible gap, automatic foc
   const { P, K } = await evaluationFamily(t);
   await elternSeite(P.page, 'school');
   const form = P.page.locator('#pSchoolEvaluation');
-  await form.getByRole('button', { name: 'Evaluation hinzufügen' }).click();
+  await form.getByRole('button', { name: 'Evaluation übernehmen' }).click();
   assert.equal(await form.locator('select[name="doc-area"]').count(), 1, 'subject is the existing app selection, not free text');
   await form.getByLabel('Titel der Evaluation', { exact: true }).fill('Fiktive drei Kriterien');
   await form.getByLabel('Evaluation-Datum', { exact: true }).fill(new Date().toISOString().slice(0, 10));
@@ -1091,7 +1091,9 @@ test('EV5 form: proposal for new criteria, parent correction incl. none survives
   await form.locator('[data-doc-criterion="2"]').fill('Runden auf Zehner, Hunderter und Tausender');
   await form.locator('[data-doc-rating="2"]').selectOption('C');
   assert.deepEqual(await form.locator('[data-doc-standard]').evaluateAll(s => s.map(x => x.value)), ['none', 'none', 'M-N3'], 'values survive redraw');
-  assert.doesNotMatch(await form.innerText(), /Toddle|similarity|aiProposal/i);
+  assert.doesNotMatch(await form.locator('.pseval-fields').innerText(),/Toddle|similarity|aiProposal/i,'internal proposal metadata never appears in manual criteria');
+  assert.doesNotMatch(await form.innerText(),/similarity|aiProposal/i,'internal proposal metadata never appears anywhere in the flow');
+  assert.match(await form.locator('[data-eval-source]').innerText(),/In Toddle die Evaluation öffnen/,'the approved source instruction remains visible');
   await form.locator('button[type="submit"]').click();
   assert.deepEqual(await evaluationEvents(P.page), [], 'preview writes nothing');
   assert.match(await form.innerText(), /M-N3: Consolidating \(C\)/);
