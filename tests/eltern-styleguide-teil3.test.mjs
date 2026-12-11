@@ -1,3 +1,4 @@
+import {assertC20ProtectedGuide,invertC20GuideFile,c20GuidePin} from './eltern-styleguide-c20-guide-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -47,7 +48,16 @@ test('Teil3 exact additive inverse restores baseline and rejects old combined st
  assert.equal(invertTeil3File('index.html',raw),base);assert.doesNotThrow(()=>invertLieferung6Source(raw));
  for(const edit of teil3Pin.edits){const mutant=raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,raw);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
  for(const point of ["parentRoute()?.detail!=='grant'",'function grantLog','function parentKidAccess','function applyRestore','function recordAnswer','function kontoAbgleich']){assert.ok(raw.includes(point));assert.throws(()=>invertLieferung6Source(raw.replace(point,point+'FORBIDDEN')),assert.AssertionError,point);}
- for(const folder of ['src/module/','styleguide/','docs/styleguide/'])assert.equal(execFileSync('git',['diff',teil3Pin.baseline,'--',folder],{cwd:new URL('../',import.meta.url),encoding:'utf8'}),'');
+ assertC20ProtectedGuide(new URL('../',import.meta.url),teil3Pin.baseline);
+ for(const folder of ['src/module/'])assert.equal(execFileSync('git',['diff',teil3Pin.baseline,'--',folder],{cwd:new URL('../',import.meta.url),encoding:'utf8'}),'');
+ for(const [file,pin]of Object.entries(c20GuidePin.guideFiles)){
+  const old=execFileSync('git',['show',teil3Pin.baseline+':'+file],{cwd:new URL('../',import.meta.url),encoding:'utf8'});assert.equal(invertC20GuideFile(file,old),old,'unchanged old Guide remains valid');let approved=old;
+  for(const edit of pin.edits){assert.equal(approved.split(edit.before).length,2,'one exact original guide hunk');approved=approved.replace(edit.before,()=>edit.after);}
+  assert.equal(invertC20GuideFile(file,approved),old,'only exact approved C20 Guide restores all old bytes');
+  for(const edit of pin.edits){const mutant=approved.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.ok(mutant!==approved);assert.throws(()=>invertC20GuideFile(file,mutant),assert.AssertionError,'unauthorized approved hunk rejected: '+file);}
+  assert.throws(()=>invertC20GuideFile(file,approved+'/* unauthorized neighbor */'),assert.AssertionError,'unrelated guide neighbor rejected: '+file);
+ }
+
 });
 
 test('Teil3 full settings and focused frames use the executed Peter Guide card/body/summary recipes in all12 configurations',async t=>{
