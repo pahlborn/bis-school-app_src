@@ -1,3 +1,4 @@
+import {assertC20ProtectedGuide} from '../eltern-styleguide-c20-inversen.mjs';
 import{test}from'node:test';import assert from'node:assert/strict';import{readFileSync}from'node:fs';import{execFileSync}from'node:child_process';
 import{invertTeil1File}from'../eltern-styleguide-teil1-inversen.mjs';import{invertF011File}from'../f011-inversen.mjs';
 const root=new URL('../../',import.meta.url),raw=readFileSync(new URL('index.html',root),'utf8'),baseline=execFileSync('git',['show','7d494108:index.html'],{cwd:root,encoding:'utf8',maxBuffer:12e6});
@@ -6,7 +7,8 @@ test('Teil1 exact parent presentation inverse restores7d4; question, F012, stora
  for(const [name,before,after]of[['question','function recordAnswer','function forbiddenRecordAnswer'],['gap data','function gapData','function forbiddenGapData'],['permissions','function parentKidAccess','function forbiddenAccess'],['F012','content:"›"','content:"!"'],['neighbor','function focusAuto','function forbiddenFocusAuto'],['parent body','function parentHomeHTML','function forbiddenParentHome']]){
   assert.ok(raw.includes(before),'real source mutation point: '+name);const mutant=raw.replace(before,after);assert.notEqual(mutant,raw);assert.throws(()=>invertF011File('index.html',mutant),assert.AssertionError,name+' remains rejected by exact inverse chain');
  }
- for(const folder of['src/module/','styleguide/','docs/styleguide/'])assert.equal(execFileSync('git',['diff','7d494108','--',folder],{cwd:root,encoding:'utf8'}),'',folder+' every protected baseline byte unchanged');
+ assertC20ProtectedGuide(root,'7d494108');
+ for(const folder of['src/module/'])assert.equal(execFileSync('git',['diff','7d494108','--',folder],{cwd:root,encoding:'utf8'}),'',folder+' every protected baseline byte unchanged');
 });
 
 test('Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned',()=>{

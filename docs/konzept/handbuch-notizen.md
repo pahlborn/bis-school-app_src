@@ -5,6 +5,11 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Kriterienfeldgruppen · 0.166.4-beta (11.12.2026, Entwurf)
+
+- Beim Übernehmen und Korrigieren einer Evaluation sowie beim Neu-Zuordnen steht jedes Kriterium in derselben Feldgruppe mit beschrifteter Legende. Weitere Kriterien erhalten denselben Aufbau.
+- Einstufung, Bereich, Quellenbeleg und die vorhandenen Aktionen bleiben erhalten. Hinzufügen und Vorschau speichern weiterhin keine Evaluation; erst die bestehende Bestätigung speichert.
+
 ## Elternbereich · Styleguide Teil 2 · 0.166.2-beta (11.12.2026, Entwurf)
 
 - Nach Bestätigung führt „‹ Evaluations“ zurück zur vorhandenen Liste; „Fertig“ öffnet den Einstieg für eine weitere Evaluation. Neu-Zuordnung und Rücknahme behalten ihren bisherigen Zusammenhang.

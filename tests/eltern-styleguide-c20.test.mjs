@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {part2Fixture,part2Guide,elternSeite,seedRemap,schoolEvents,learningState} from './eltern-styleguide-teil2-hilfen.mjs';
+import {assertC20Criterion} from './eltern-styleguide-c20-hilfen.mjs';
+import {assertC20ProtectedGuide,c20Pin,c20GuidePin,invertC20GuideFile,invertC20File} from './eltern-styleguide-c20-inversen.mjs';
+import {invertLieferung6Source,invertLieferung6CanonicalCSS} from './lieferung6-hilfen.mjs';
+import {styledFixture,expand} from './paket-s-teil3-schritt1-hilfen.mjs';
+const root=new URL('../',import.meta.url),raw=readFileSync(new URL('index.html',root),'utf8');
+test('C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors',()=>{
+ assert.equal(invertC20File('index.html',raw),execFileSync('git',['show',c20Pin.baseline+':index.html'],{cwd:root,encoding:'utf8',maxBuffer:12e6}));invertLieferung6Source(raw);assertC20ProtectedGuide(root,c20Pin.baseline);
+ const old=raw.replace('bq-fieldset"><legend>','bq-stack"><legend>');assert.notEqual(old,raw);assert.throws(()=>invertLieferung6Source(old),assert.AssertionError,'old criterion fallback cannot pass exact source chain');
+ for(const edit of c20Pin.edits){const mutant=raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,raw);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
+ const css=readFileSync(new URL('styleguide/bausteine.css',root),'utf8');invertLieferung6CanonicalCSS(css);
+ for(const [file,pin]of Object.entries(c20GuidePin.guideFiles)){const src=readFileSync(new URL(file,root),'utf8');assert.equal(src,execFileSync('git',['show',c20GuidePin.approvedGuideCommit+':'+file],{cwd:root,encoding:'utf8'}),'exact original approved guide bytes');const oldGuide=execFileSync('git',['show',c20GuidePin.baseline+':'+file],{cwd:root,encoding:'utf8'});assert.equal(invertC20GuideFile(file,oldGuide),oldGuide,'old guide returns unchanged, for420 reuse');for(const edit of pin.edits){const mutant=src.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,src);assert.throws(()=>invertC20GuideFile(file,mutant),assert.AssertionError,file+' unauthorized C20 hunk');if(file.endsWith('.css'))assert.throws(()=>invertLieferung6CanonicalCSS(mutant),assert.AssertionError,'canonical guard also rejects same CSS mutation');}}
+ assert.throws(()=>invertLieferung6CanonicalCSS(css.replace('gap: 8px; }\n.bq-fieldset','gap: 12px; }\n.bq-fieldset')),assert.AssertionError,'old incorrect C20 gap rejected');
+});
+test('C20 critical executed Guide criterion recipe covers both contexts, dynamic addition and a real legacy fallback counterexample',async t=>{
+ const f=await part2Fixture(t),p=f.page,g=await part2Guide(t,p.context().browser());await p.emulateMedia({colorScheme:'light'});await g.emulateMedia({colorScheme:'light'});
+ await elternSeite(p,'school');await p.locator('[data-eval-action="open"]').click();const fieldsets=()=>p.locator('.pseval-fields > fieldset'),ref=g.locator('[data-bq-page="9"] [data-l2-step-key="9-6"] [data-manual-criterion]').first();await assertC20Criterion(fieldsets().first(),ref);
+ const before=await schoolEvents(p),learning=await learningState(p);await p.locator('[data-eval-action="add-criterion"]').click();assert.equal(await fieldsets().count(),2);await assertC20Criterion(fieldsets().nth(1),ref);assert.deepEqual(await fieldsets().locator(':scope > legend').allTextContents(),['Kriterium 1','Kriterium 2']);
+ const old=await p.addStyleTag({content:'.about fieldset:not(.pseval-fields){border-radius:12px;margin:10px 0;padding:10px;gap:12px}.about legend{font-weight:700;padding:0 4px}'});await assert.rejects(()=>assertC20Criterion(fieldsets().first(),ref),assert.AssertionError,'actual old fieldset/legend fallback fails original Guide recipe');await old.evaluate(e=>e.remove());await assertC20Criterion(fieldsets().first(),ref);assert.deepEqual(await schoolEvents(p),before);assert.equal(await learningState(p),learning);
+ await p.locator('[data-eval-action="cancel"]').click();await seedRemap(p);await p.locator('[data-eval-action="remap"]').click();await p.locator('[data-eval-action="edit"]').click();await g.locator('[data-bq-page="5"] [data-l4-open="eval-remap-preview"]').first().click();await g.locator('[data-bq-page="5"] [data-l4-open="eval-correction"]').first().click();const remapRef=g.locator('[data-bq-page="5"] [data-l4-panel="eval-correction"] > fieldset');await assertC20Criterion(fieldsets().first(),remapRef);const saved=await schoolEvents(p);await p.locator('[data-eval-action="add-criterion"]').click();assert.equal(await fieldsets().count(),3);await assertC20Criterion(fieldsets().nth(2),remapRef);assert.deepEqual(await schoolEvents(p),saved);assert.deepEqual(f.errors,[]);
+});
+test('C20 preserves the actual birthday, story and calendar fieldsets before and after the scoped legacy selector change',async t=>{
+ const baseline=execFileSync('git',['show',c20Pin.baseline+':index.html'],{cwd:root,encoding:'utf8',maxBuffer:12e6}),before=await styledFixture(t,{source:baseline}),after=await part2Fixture(t),snapshots=[];
+ for(const f of[before,after]){const p=f.page,rows=[];for(const [route,selector]of[['settings','#pProfileForm fieldset'],['extras','fieldset.bq-radio-group'],['reminder','#reminderForm fieldset']]){await elternSeite(p,route);if(route==='settings')await expand(p,'.pprofile-edit');const fields=p.locator(selector);assert.ok(await fields.count(),'actual remaining '+route+' fieldset');rows.push(await fields.evaluateAll(es=>es.map(e=>{const props=['display','gap','margin','padding','borderWidth','borderStyle','borderColor','borderRadius','fontWeight'],paint=e=>Object.fromEntries(props.map(k=>[k,getComputedStyle(e)[k]]));return{fieldset:paint(e),legend:paint(e.querySelector(':scope > legend'))};})));}snapshots.push(rows);assert.deepEqual(f.errors,[]);}
+ assert.deepEqual(snapshots[1],snapshots[0],'all measured native legacy fieldset and legend styles unchanged');
+});

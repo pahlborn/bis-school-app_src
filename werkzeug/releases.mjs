@@ -10,13 +10,20 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [],
+    bugfixes: [
+      {en: "Evaluation criteria use the shared fieldset and legend component during entry, correction, and reassignment. Newly added criteria use the same component. Preview, ratings, source evidence, and confirmation keep their existing behavior.", de: "Evaluationskriterien verwenden beim Übernehmen, Korrigieren und Neu-Zuordnen den gemeinsamen Feldgruppen- und Legendenbaustein. Hinzugefügte Kriterien verwenden denselben Baustein. Vorschau, Einstufungen, Quellenbelege und Bestätigung behalten ihren bisherigen Ablauf."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.2 (Betaversion)",
+    epics: [],
     stories: [
       {en: "Practice settings, Evaluations, and evaluation entry use the shared Styleguide rows, cards, and controls. Manual focus keeps the completed group even when empty; evaluation lists stay in date order with the existing filters.", de: "Aufgabensteuerung, Evaluations und Evaluation übernehmen nutzen die gemeinsamen Styleguide-Zeilen, Karten und Bedienelemente. Der manuelle Fokus zeigt Abgeschlossen auch leer; Evaluations bleiben mit den vorhandenen Filtern nach Datum geordnet."},
       {en: "Manual entry, source review, corrections, revision history, mappings, and each worksheet result stay available through their existing actions. Preview and editing save nothing until confirmation; the existing permission for each evaluation and name replacement remain in place.", de: "Selbst eintragen, Quellenprüfung, Korrekturen, Fassungsverlauf, Zuordnungen und jedes Übungsblattergebnis bleiben über ihre vorhandenen Aktionen erreichbar. Vorschau und Bearbeiten speichern erst nach Bestätigung; die bestehende Erlaubnis je Evaluation und das Ersetzen von Namen bleiben erhalten."}
     ],
     bugfixes: []
-  },
-  history: [{
+  }, {
     version: "V 0.166.1 (Betaversion)",
     epics: [],
     stories: [

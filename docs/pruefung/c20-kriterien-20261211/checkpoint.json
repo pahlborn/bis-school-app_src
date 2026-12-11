@@ -1,0 +1,33 @@
+{
+  "task": "CODEX-BQ-C20-20261211-01",
+  "attempt": 1,
+  "author": "Codex",
+  "startedUTC": "2026-12-11T19:31:16Z",
+  "cost": "unknown",
+  "checks": [
+    {
+      "scope": "C20 + retained Teil1/Teil2 guards including real legacy comparison",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "rawLog": "/tmp/c20-checkpoint-fixed.log"
+    },
+    {
+      "scope": "version + complete retained UI semantics",
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "rawLog": "/tmp/c20-version-retention.log"
+    },
+    {
+      "scope": "local development C20 matrix",
+      "pairs": 48,
+      "captures": 72,
+      "result": "PASS",
+      "manifest": "/tmp/bq-c20-first-matrix/manifest.json",
+      "sourceWasDirty": true
+    }
+  ],
+  "currentActionsCI": "pending new draft",
+  "independentReview": "pending separate checker"
+}

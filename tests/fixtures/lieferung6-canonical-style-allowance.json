@@ -3,8 +3,12 @@
   "primary_commit": "e7e6b16fa75702c983b3b2d52375b0c13c70573b",
   "scope": "Exact upstream-approved primary guide changes, reversed before the original entire canonical CSS provenance guard; protected sources unchanged.",
   "originalSHA256": "2962530e9bdde3d899611b760f00e45ade7acfae73d09696a85df0898de60b4d",
-  "approvedSHA256": "4e4abf3073bfdc1c86fb4b2f3108e9d68020c46566d5b39f5346dd61416588d6",
+  "approvedSHA256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "deltas": [
+    {
+      "approved": ".bq-input { width: 100%; }\n/* Feldgruppe für Kriterien (Evaluation übernehmen, Korrektur und Neu-Zuordnung): allein oder zusammen mit .bq-card */\nfieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-border) solid var(--bq-line); border-radius: var(--bq-radius); display: grid; gap: 8px; }\n.bq-fieldset > legend { font-weight: 800; padding: 0 2px; }\n",
+      "original": ".bq-input { width: 100%; }\n"
+    },
     {
       "approved": ":root[data-palette=\"honig\"]:not([data-theme=\"dark\"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; --bq-field-line: #927d4b; --bq-info: #4a3f2a; --bq-info-bg: #efe5cf; }\n",
       "original": ":root[data-palette=\"honig\"]:not([data-theme=\"dark\"]) { --bq-bg: #faf1d9; --bq-child-bg: #faf1d9; --bq-surface: #fffcf1; --bq-soft: #fdf6e2; --bq-line: #e8dbb3; --bq-button-line: #dccb98; --bq-field-line: #9c8650; --bq-info: #4a3f2a; --bq-info-bg: #efe5cf; }\n"
@@ -79,5 +83,6 @@
     }
   ],
   "approvedSource": "Exact main 43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb (central Honig field border and badge-reason), then exact prior approved inverses",
-  "current_approved_commit": "43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb"
+  "current_approved_commit": "43874bf2ec99beb4a04fd9cdc344bc865ea4c2bb",
+  "c20_commit": "c930b0dfd145fe31661d488263abcc03ef4279e2"
 }
