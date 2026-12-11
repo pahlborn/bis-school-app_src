@@ -62,7 +62,7 @@ function erwartet(f, heute) {
 
 let browser, server;
 before(async () => {
-  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE });
+  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: source=>source.replace(/\}\)\(\);\s*<\/script>/, 'window.__part2School={filtered:f=>schoolFiltered(schoolData(),f,dayKey()).map(x=>x.i),sort:sort=>{state.sfilt={...(state.sfilt||SCHOOL_FILTER0),sort};renderSheets();}};})();</script>') });
   browser = await browserStarten();
 });
 after(async () => { await browser?.close(); server?.close(); });
@@ -82,15 +82,17 @@ const kapitel = (page) => page.locator('#pEvaluations');
 async function kapitelOeffnen(page) { if(!await page.locator('#pEvaluations').count())await toggleEvaluations(page); }
 const zeilen = (page) => page.$$eval('#pEvaluations section.psrow', (r) => r.map((x) => Number(x.dataset.psrow)));
 async function filtern(page, f) {
-  for (const k of ['area', 'period', 'sort']) if (f[k] !== undefined) await kapitel(page).locator(`select[data-psf="${k}"]`).selectOption(f[k]);
+  for (const k of ['area', 'period']) if (f[k] !== undefined) await kapitel(page).locator(`select[data-psf="${k}"]`).selectOption(f[k]);
+  if(f.sort!==undefined)await page.evaluate(sort=>window.__part2School.sort(sort),f.sort);
   if(f.weak!==undefined){const control=kapitel(page).locator('[data-native-check=pSchoolWeak]');if((await control.getAttribute('aria-checked'))!==String(f.weak))await control.click();assert.equal(await kapitel(page).locator('input[data-psf="weak"]').isChecked(),f.weak);}
 }
 const fmtDe = (d) => d.split('-').reverse().join('.');
 
 
 async function checkSchoolFilterLayout(page) {
-  const sort = page.locator('select[data-psf="sort"]');
-  const options = await sort.locator('option').allTextContents();
+  assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'5.1 removes the Sort field');
+  const subject = page.locator('select[data-psf="area"]');
+  const options = await subject.locator('option').allTextContents();
   // DejaVu exposes the select's intrinsic minimum width; default metrics must fit too.
   for (const profile of ['DejaVu Sans', '']) {
     await page.evaluate(profile => {
@@ -104,10 +106,11 @@ async function checkSchoolFilterLayout(page) {
       return { tag: e.tagName, field: e.dataset.psf || '', left: r.left, right: r.right, parentLeft: parent.left, parentRight: parent.right };
     }));
     assert.ok(controls.every(e => e.left >= e.parentLeft && e.right <= e.parentRight), `filter controls fit their parent: ${JSON.stringify(controls)}`);
-    assert.deepEqual(await sort.locator('option').allTextContents(), options, 'all option texts remain intact');
-    await sort.selectOption('subject');
-    assert.equal(await sort.inputValue(), 'subject');
-    await sort.selectOption('date');
+    assert.deepEqual(await subject.locator('option').allTextContents(), options, 'all subject filter texts remain intact');
+    await subject.selectOption('maths');
+    assert.equal(await subject.inputValue(), 'maths');
+    await subject.selectOption('');
+    assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'no replacement sorting UI');
   }
 }
 
@@ -159,7 +162,7 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
       await new Promise(resolve => requestAnimationFrame(resolve));
       await new Promise(resolve => requestAnimationFrame(resolve));
     });
-    await page.goBack();await page.locator('select[data-psf="sort"]').waitFor();
+    await page.goBack();await page.locator('select[data-psf="area"]').waitFor();
     await checkSchoolFilterLayout(page);
     const width = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     assert.ok(width[0] <= width[1], `320 px ohne Überlauf: ${JSON.stringify(await parentLayout(page))}`);
@@ -192,9 +195,10 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
     const t = AUFGABEN[i], n = {};
     Object.values(t.std).forEach((r) => { n[LV[r]] = (n[LV[r]] || 0) + 1; });
     const soll = ORDER.filter((x) => n[x]).map((x) => (n[x] > 1 ? n[x] + '× ' : '') + WORT.de[x]);
-    assert.deepEqual(await k.locator(`section.psrow[data-psrow="${i}"] .pslv .pst`).allInnerTexts(), soll, t.title);
+    assert.deepEqual(await k.locator(`section.psrow[data-psrow="${i}"] .pslv .pst`).evaluateAll(xs=>xs.map(e=>e.getAttribute('aria-label'))), soll, t.title+' full accessible original rating');
+    assert.deepEqual(await k.locator(`section.psrow[data-psrow="${i}"] .pslv .pst`).allInnerTexts(),ORDER.filter(x=>n[x]).map(x=>n[x]+' × '+x.toUpperCase()),t.title+' canonical count×stage');
   }
-  const chips = (await k.locator('section.psrow .pslv').allInnerTexts()).join(' | ');
+  const chips = (await k.locator('section.psrow .pslv .pst').evaluateAll(xs=>xs.map(e=>e.getAttribute('aria-label')))).join(' | ');
   assert.ok(!/\b(RS|C|M|E|N)\b/.test(chips.replace(/Extending \(E\)|Meeting expectations \(M\)|Consolidating \(C\)|Requires support \(RS\)/g, '')), 'level codes occur only with their original terms');
   // T2: filters (each alone and combined) and sorting - expectation computed here
   const faelle = [{ area: 'maths' }, { area: 'learner' }, { period: '8w' }, { period: 'year' }, { weak: true }, { sort: 'subject' }, { sort: 'level' },
@@ -202,11 +206,14 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   for (const f of faelle) {
     const voll = { area: '', period: 'all', weak: false, sort: 'date', ...f };
     await filtern(page, voll);
-    const soll = erwartet(voll, heute);
+    assert.deepEqual(await page.evaluate(f=>window.__part2School.filtered(f),voll),erwartet(voll,heute),'all original helper filter/sort rules remain unchanged '+JSON.stringify(f));
+    const soll = erwartet({...voll,sort:'date'}, heute);
     assert.ok(soll.length > 0, 'test data cover ' + JSON.stringify(f));
     assert.deepEqual(await zeilen(page), soll, JSON.stringify(f));
     assert.equal((await k.locator('.pscount').innerText()).trim(), `${soll.length} von 60 Aufgaben`);
   }
+  assert.notDeepEqual(erwartet({sort:'subject'},heute),erwartet({sort:'date'},heute),'counterexample: date rendering differs from old subject order');
+  assert.notDeepEqual(erwartet({sort:'level'},heute),erwartet({sort:'date'},heute),'counterexample: date rendering differs from old rating order');
   assert.ok(erwartet({ period: '8w' }, heute).length < erwartet({ period: 'year' }, heute).length && erwartet({ period: 'year' }, heute).length < 60, 'periods differ');
   // nothing matches: a clear sentence and "reset"
   await filtern(page, { area: 'learner', period: 'all', weak: true, sort: 'date' });

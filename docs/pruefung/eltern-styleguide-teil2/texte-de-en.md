@@ -1,0 +1,32 @@
+# Neue/geänderte Texte · DE (Styleguide) | US-EN (Leitsprache)
+
+EN wurde zuerst formuliert, DE folgt dem unveränderten Guide. Schulbegriffe und originale Lehrkrafttexte bleiben im Original. Namen erscheinen nur in der konkreten Darstellung des ausgewählten Datensatzes und werden durch `esc` literal eingefügt. `{Name}`, `{Datum}`, `{Fach}`, `{n}`, `{Stufe}` und `{Runde}` sind Datenplatzhalter, keine eingebauten Test-/Kindnamen. `{Runde}` bleibt nach Backlog 3.20 der bestehende tatsächliche Name `Practise Today`.
+
+|Stelle|DE|US-EN|Einordnung|
+|---|---|---|---|
+|4 · Handbuchlink|Mehr im Handbuch ›|More in the manual ›|Guide-Wortlaut; derselbe vorhandene lokale Konzeptweg.|
+|4 · Einstieg|Woraus Big Quest die Aufgaben von {Name} zusammenstellt – für „{Runde}“ und Übungsblätter.|How Big Quest chooses tasks for {Name} – for “{Runde}” and practice sheets.|Konkrete Datenansicht, Name escaped; Rundenname bleibt bestehend.|
+|14 · Manuell, Unterzeile|· von Ihnen gewählt|· chosen by you|Vorhandene Wörter von der Titelzeile in die Guide-Unterzeile verlegt.|
+|14 · Manuell, Änderung|Ändern unter „Quests manuell auswählen“.|Change these under “Choose focus quests manually.”|Neue Guide-Hinweiszeile, keine neue Funktion.|
+|4 · Weitere Learning goals|nacheinander · nur Stufe C oder RS|one at a time · only C or RS|Neue Guide-Unterzeile, Regeln unverändert.|
+|14 · Ohne Evaluation|Learning goals entstehen aus Evaluations. Sobald Sie eine übernehmen, erscheinen sie hier.|Learning goals come from evaluations. They appear here once you bring one in.|Guide erklärt den tatsächlichen leeren Zustand.|
+|4/14 · Info, zugänglicher Name|Fokusmodus · Fokusthemen · Learning goals|Focus mode · Focus topics · Learning goals|Benennung der drei beibehaltenen Info-Einstiege; Darstellung weiter ⓘ.|
+|4 · Geschlossen durch Eltern|Sie haben „Nicht mehr extra üben“ gewählt.|You chose “Stop extra practice.”|Exakter H04-Text aus bestehendem `GAP_TEXT`; nun auch kompakte Steuerungszeile.|
+|4 · Geschlossen laut Evaluation|Laut Evaluation: {Stufe}.|Evaluation: {Stufe}.|Exakter H04-Text mit tatsächlicher M-/E-Stufe. Ursprüngliches Datum und Verlauf bleiben.|
+|5/9 · Startknopf|Evaluation übernehmen|Bring in an evaluation|Ersetzt „Evaluation hinzufügen“ / “Add evaluation”; restliche bereits so benannte Aktionen bleiben.|
+|5 · Importkarte|Zuletzt übernommen: {Datum} ({Fach})|Last brought in: {Datum} ({Fach})|Guide-Metazeile aus dem tatsächlichen neuesten vorhandenen Datensatz.|
+|5 · Schritt 1, Web|Text der Evaluation aus Toddle einfügen.|Paste the evaluation text from Toddle.|Keine Toddle-Schaltfläche oder iPad-Fähigkeit im Web erfunden.|
+|5 · Schritt 1, vorhandene iPad-Fähigkeit|Text der Evaluation aus Toddle einfügen; auf dem iPad auch „Aus Toddle“.|Paste the evaluation text from Toddle; on iPad, you can also choose “From Toddle.”|Gleicher bisheriger Capability-Schalter.|
+|5 · Schritt 2|Namen ersetzt Big Quest selbst. Mit Ihrer Erlaubnis geht der Text an Claude.|Big Quest replaces names. With your permission, the text goes to Claude.|Vorhandene Sicherheitswirkung, vollständige Vorlage statt Kurzfragment.|
+|5 · Schritt 3|Big Quest ordnet das Fach zu und zeigt jeden Standard mit Stufe und der Quest, die es übt.|Big Quest matches the subject and shows each standard with its rating and the quest that practices it.|Vollständiger Guide-Schritt. Tatsächliche Zuordnungen bleiben prüf-/bearbeitbar.|
+|5 · Schritt 4|Erst jetzt wird gespeichert. Fokus und „{Runde}“ passen sich an.|Only now is it saved. Focus and “{Runde}” adjust.|Vollständiger Guide-Schritt; tatsächlicher bestehender Rundenname und unveränderte Manuell-Erklärung bleiben.|
+|5 · Kompakte Listenstufe|{n} × RS / C / M / E|{n} × RS / C / M / E|Guide-Kennzeichen. Der vollständige Originalname bleibt in `aria-label`, `title` und Details; keine neue Bewertung.|
+|5 · Detailspalte|Stufe|Rating|Kurzer Guide-Spaltenkopf; vollständige Einstufungswerte bleiben.|
+|9 · Text einfügen, Erklärung|In Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.|Open the evaluation in Toddle, copy the text, and paste it here.|Neue Guide-Erklärung in der Quellenkarte.|
+|9 · Bestätigung, Überschrift|✅ Evaluation übernommen|✅ Evaluation brought in|Guide-Überschrift; vorhandene Bestätigt-/Abgleich-/Wirkungsinformationen bleiben darunter.|
+|Release · Darstellung|Aufgabensteuerung, Evaluations und Evaluation übernehmen nutzen die gemeinsamen Styleguide-Zeilen, Karten und Bedienelemente. Der manuelle Fokus zeigt Abgeschlossen auch leer; Evaluations bleiben mit den vorhandenen Filtern nach Datum geordnet.|Practice settings, Evaluations, and evaluation entry use the shared Styleguide rows, cards, and controls. Manual focus keeps the completed group even when empty; evaluation lists stay in date order with the existing filters.|Neue Versionsnotiz 0.166.2-beta.|
+|Release · Erhaltung|Selbst eintragen, Quellenprüfung, Korrekturen, Fassungsverlauf, Zuordnungen und jedes Übungsblattergebnis bleiben über ihre vorhandenen Aktionen erreichbar. Vorschau und Bearbeiten speichern erst nach Bestätigung; die bestehende Erlaubnis je Evaluation und das Ersetzen von Namen bleiben erhalten.|Manual entry, source review, corrections, revision history, mappings, and each worksheet result stay available through their existing actions. Preview and editing save nothing until confirmation; the existing permission for each evaluation and name replacement remain in place.|Neue Versionsnotiz 0.166.2-beta.|
+
+Unveränderte vollständige Texte bleiben unverändert: beide Rückfragen einschließlich ihrer Bestätigung/Abbrechen-Knöpfe; Manuell-Pausenerklärung; Moduserklärung und Fokuslegende; bisherige Erklärungen zu Freigaben/Me as a Learner/Events/Studios; leeres Übungsblatt; Datenstand/Privatsphäre; Quellen-/Einmalerlaubnis-/Nicht-verfügbar-/alte-Hülle-/fehlende-Profile-Meldungen; jedes Formularfeld, Auswahloption, Quellenbeleg und jeder Originaltext; Remap-/Verlauf-/Abgleich-/Konflikt-/Zurücknehmen-Erklärungen. Verlegte Inhalte sind in [Beibehalten](beibehalten.md) und [Vorher/Nachher](vorher-nachher.md) vollständig zugeordnet. Ihre neuen Klassen ändern weder ihren Wortlaut noch ihre Datenwirkung.
+
+Die bereits beschlossenen H04-Langtexte und „Resume extra practice“ werden nicht neu erfunden oder übersetzt; die vorhandene exakte Quelle `src/module/lueckentexte.mjs` bleibt bytegleich. Die Einstufungen lauten weiterhin Requires support (RS), Consolidating (C), Meeting expectations (M), Extending (E).

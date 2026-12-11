@@ -11,6 +11,15 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [
+      {en: "Practice settings, Evaluations, and evaluation entry use the shared Styleguide rows, cards, and controls. Manual focus keeps the completed group even when empty; evaluation lists stay in date order with the existing filters.", de: "Aufgabensteuerung, Evaluations und Evaluation übernehmen nutzen die gemeinsamen Styleguide-Zeilen, Karten und Bedienelemente. Der manuelle Fokus zeigt Abgeschlossen auch leer; Evaluations bleiben mit den vorhandenen Filtern nach Datum geordnet."},
+      {en: "Manual entry, source review, corrections, revision history, mappings, and each worksheet result stay available through their existing actions. Preview and editing save nothing until confirmation; the existing permission for each evaluation and name replacement remain in place.", de: "Selbst eintragen, Quellenprüfung, Korrekturen, Fassungsverlauf, Zuordnungen und jedes Übungsblattergebnis bleiben über ihre vorhandenen Aktionen erreichbar. Vorschau und Bearbeiten speichern erst nach Bestätigung; die bestehende Erlaubnis je Evaluation und das Ersetzen von Namen bleiben erhalten."}
+    ],
+    bugfixes: []
+  },
+  history: [{
+    version: "V 0.166.1 (Betaversion)",
+    epics: [],
+    stories: [
       {en: "The grown-ups overview, subjects, Help, and Big Quest concept follow the shared Styleguide. The concept has its own page, and the complete support advice is in Help.", de: "Übersicht, Fächer, Hilfe und das Konzept von Big Quest folgen den gemeinsamen Styleguide-Bausteinen. Das Konzept hat eine eigene Seite; die vollständigen Hinweise zur Unterstützung stehen in der Hilfe."},
       {en: "Opened Quest cards show the complete learning journey, including six-answer evidence and earlier groups. Ratings, the teacher’s next steps, and further assessments remain available in Evaluation details.", de: "Geöffnete Quest-Karten zeigen den vollständigen Lernverlauf mit Sechsernachweis und früheren Gruppen. Bewertungen, nächste Schritte der Lehrkraft und weitere Einschätzungen bleiben in den Details der Evaluation erreichbar."}
     ],
@@ -20,8 +29,8 @@ export const RELEASE_NOTES = {
       {en: "Opened parent Quest cards start with practice details and advice open. Parent worksheets use inline help and the shared action recipe; child worksheets and learning data keep their existing behavior.", de: "Geöffnete Quest-Karten im Elternbereich zeigen Übungsdetails und Hilfe zunächst offen. Übungsblätter nutzen dort Inline-Hilfe und gemeinsame Aktionen; Kinderblätter und Lerndaten behalten ihr bisheriges Verhalten."},
       {en: "Help message codes stay on one line. Shared components respond to the available parent content width, and back links name their destination.", de: "Meldungsnummern in der Hilfe bleiben in einer Zeile. Gemeinsame Bausteine reagieren auf die verfügbare Inhaltsbreite im Elternbereich; Zurück-Links benennen ihr Ziel."}
     ]
-  },
-  history: [{
+
+  }, {
   "version": "V 0.166 (Betaversion)",
   "epics": [],
   "stories": [

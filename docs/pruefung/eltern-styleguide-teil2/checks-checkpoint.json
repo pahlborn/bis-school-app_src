@@ -1,0 +1,62 @@
+{
+  "task": "CODEX-BQ-PARENT-TEIL2-20261211-01",
+  "stage": "technical checkpoint; full PR CI and Actions artifact pending",
+  "baseline": "1fb063dbda71cf84c81454c583131f8a3a1883f2",
+  "version": "0.166.2-beta",
+  "indexSHA256": "d8b7c284308bd372e4a0b1056f7337c9f5a43eadb71011b254160834fe5242d3",
+  "node": "v22.23.4",
+  "chromium": "141.0.7390.37",
+  "runs": {
+    "broaderPreservedRedHistory": {
+      "tests": 44,
+      "pass": 43,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "focused-final.log",
+      "sha256": "f38cbff218b43d3b88b68f63dcb7c8e8d5750a60ec8486e8551fbff71b84758f"
+    },
+    "duplicateCancelRegressionAndNewCases": {
+      "tests": 11,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "final-regression.log",
+      "sha256": "152b36860d91d94809dd9c9178c3a727a2e0a071e9f8541dc2af2aeea29eeabe"
+    },
+    "stableOriginalRouteHeading": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "final-route-heading.log",
+      "sha256": "bd1cdeba9939cd729152fc8f69a6d568a0d261a78b1c7e87be61349a63774331"
+    },
+    "finalExactSourceGuards": {
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "final-source-guards.log",
+      "sha256": "d16d11884fbbfa66e300f08ae584b90e21e9a732b037b0f778ba1f2690fee6ec"
+    }
+  },
+  "nativeSmoke": {
+    "log": "smoke-final.log",
+    "width": 530,
+    "language": "en",
+    "theme": "dark",
+    "states": 39,
+    "pairs": 39,
+    "jpeg80NativeViewports": 78,
+    "sourceSHA256": "d8b7c284308bd372e4a0b1056f7337c9f5a43eadb71011b254160834fe5242d3",
+    "receiptSHA256": "963569f4afb2009f244410c78e49572d824acaf58abd3b0055c21a276b0bc451"
+  },
+  "redFinding": "One hidden duplicate Cancel introduced by relocation; fixed in product presentation, unchanged original v4 case passes. Other earlier red setup/capture selector failures remain private and documented.",
+  "privatePrimaryLogs": "/workspace/work/bq-parent-styleguide-teil2-20261211/codex",
+  "costs": "unknown",
+  "physicalSafariOrIPad": false
+}

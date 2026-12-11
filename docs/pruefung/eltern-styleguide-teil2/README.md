@@ -1,0 +1,17 @@
+# Elternbereich · Styleguide Teil 2 · 0.166.2-beta
+
+Autorisierter Entwurf auf `1fb063dbda71cf84c81454c583131f8a3a1883f2` (Squash #417). Tatsächlicher technischer Autor: Codex; Task `CODEX-BQ-PARENT-TEIL2-20261211-01`. Kein Push, PR, Merge oder Deployment durch den Autor. Seiten 4/14, 5 und 9; Seite 19 als gemeinsame Meldungsreferenz. `styleguide/` und `docs/styleguide/` bleiben bytegleich zur Basis. `src/module/` bleibt ebenfalls bytegleich.
+
+Die Aufgabensteuerung verwendet die gemeinsamen Fokuszeilen in Automatisch und Manuell. Abgeschlossen bleibt auch leer sichtbar; Manuell ohne Evaluation zeigt kein Kapitel 2. Die manuelle Hierarchie, Freigaben, Studios und Übungsblattergebnisse behalten ihre Funktionen. Evaluations haben die vorhandenen Filter und die Datumsliste; Sortieren entfällt ausdrücklich nach Inhaltsabgleich 5.1. Selbst eintragen, Quellenprüfung, Vorschau, Bearbeiten, Korrigieren, Fassungsverlauf und Neu-Zuordnung bleiben vollständig bedienbar.
+
+- [Abweichungen und verbindliche Ausnahmen](vorher-nachher.md)
+- [Vollständige neue/geänderte Texte DE/US-EN](texte-de-en.md)
+- [Beibehaltene Funktionen und App-Zusätze](beibehalten.md)
+- [Native Bildpaare und vollständige Actions-Matrix](bilder.md)
+- [Tatsächliche Prüfungen und Grenzen](pruefung.md)
+
+Die Darstellung verwendet direkt `styleguide/bausteine.css`. 820 px sind Bildschirmbreite; `#app` bleibt bei seiner bestehenden Maximalbreite von 560 px. Die unabhängigen natürlichen App-/Guide-Hosts werden nicht auf künstlich gleiche Inhaltsbreiten gesetzt. Der Guide bleibt Deutsch, Voreinstellung „Auswahl Peter (02.12.)“, Honig hell/dunkel.
+
+Alle Produktdaten in Tests und Bildern sind sichtbar synthetisch. Zugangswerte erzeugt die bestehende isolierte Fixture zur Laufzeit; keine neuen echten Zugangsdaten, Provider-Aufrufe oder Kind-IDs werden eingebaut. Vorschau und Bearbeiten schreiben keine Evaluation. Erst die bestehende Bestätigung erzeugt die unveränderten Ereignisse; die Versandfreigabe bleibt je Evaluation und geprüftem, ersetztem Namenstext gebunden.
+
+Die vollständige Prüfung des neuen PR-Kandidaten, die tatsächlichen Actions-Artefaktlinks und die unabhängige Schlussprüfung werden nach dem technischen Checkpoint ergänzt. Frühere Erfolge werden nicht als neue Läufe ausgegeben. Kein universeller Pixelvergleich, keine physische Safari-/iPad- oder Kundenabnahme.
