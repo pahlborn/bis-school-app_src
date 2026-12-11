@@ -140,7 +140,7 @@ test('T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; br
   await page.waitForSelector('#loginUser');
   await page.locator('#loginUser').fill('papa'); await page.locator('#loginPw').fill('Moon-Glass-Paper-8812'); await page.locator('#loginGo').click();
   await page.waitForSelector('#pSetBack');
-  assert.ok(await page.locator('details.psec[data-psec="backup"]').evaluate((d) => d.open), 'backup open after login');
+  assert.ok(await page.locator('section.bq-card[data-focused-setting="backup"]').isVisible(), 'backup open after login');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

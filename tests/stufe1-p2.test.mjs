@@ -110,7 +110,7 @@ test('Umzug abgebrochen, wenn eine Kopie nicht gelingt: App arbeitet mit den alt
   assert.equal(await page.locator('.pmigr-note').count(), 0, 'the full note is not on the overview');
   await page.locator('.pmigr-line [data-pgoto]').click();
   await page.waitForSelector('#pSetBack');
-  assert.ok(await page.locator('details.psec[data-psec="backup"]').evaluate((d) => d.open), 'backup & data open');
+  assert.ok(await page.locator('section.bq-card[data-focused-setting="backup"]').isVisible(), 'backup & data open');
   assert.match(await page.textContent('.pmigr-note'), /nicht geklappt/);
   // free the storage, try again
   await page.evaluate(() => { for (let i = 0; i < 1000; i++) localStorage.removeItem('junk' + i); });

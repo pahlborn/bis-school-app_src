@@ -386,7 +386,7 @@ test('3b-1c mit Konten: Freigaben (erteilen, ersetzen, beenden, angesehen), Sich
     await page.waitForFunction(() => !document.querySelector('[data-grantrevoke]'));
     // backup
     await kapitel('backup');
-    await Promise.all([page.waitForEvent('download'), page.locator('details.psec[data-psec="backup"] [data-backup]').first().click()]);
+    await Promise.all([page.waitForEvent('download'), page.locator('[data-psec="backup"] [data-backup]').first().click()]);
     await page.waitForFunction((id) => localStorage.getItem('bq2_' + id + '__lastBackup') !== null, mia);
 
     // the child's log: grants, their log and the backup (derive = stored, without the device notes)

@@ -77,7 +77,7 @@ function geraet(t, welt, { name, hash = '', ua = UA.ipad, speicher = {}, anpasse
   G.sync = () => S.lauf(() => S.holen('kontoAbgleich')());
   /* ⚙ Einstellungen (im Browser: Klick auf ⚙ -> Adresse #eltern/einstellungen -> hashchange) */
   G.einstellungen = (sec) => S.lauf(() => S.holen('navigateParent')('#eltern/einstellungen' + (sec ? '/' + sec : '')));
-  G.abschnitt = (id) => S.lauf(() => { const d = S.$('#aboutBody').querySelector(`details.psec[data-psec="${id}"]`); return d ? d.textContent : null; });
+  G.abschnitt = (id) => S.lauf(() => { const d = S.$('#aboutBody').querySelector(`[data-psec="${id}"]`); return d ? d.textContent : null; });
   G.antworten = (kind) => JSON.parse(S.ablage.get('bq2_' + kind + '__events') || '[]').filter((e) => e.type === 'answer').map((e) => e.id).sort();
   return G;
 }
@@ -244,6 +244,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   // Passwort des Kindes neu setzen: neuer Start-QR-Code, Kathie meldet sich auf einem neuen Geraet an - alles noch da
   P.einstellungen('familie');
   P.klick(`[data-kneu="${K.sitzung().id}"]`);
+  await P.wartenAuf('#kNeuJa'); P.klick('#kNeuJa');
   await P.wartenAuf('#kQr');
   assert.match(P.eltern(), /Neues Passwort für Kathie/);
   const nq = qrLink(P, 'kathie');

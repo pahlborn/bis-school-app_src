@@ -71,7 +71,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   for(const [selector,current,previous,label]of rows)if(e.matches(selector)&&(label!=='rated-standard definition'||value.startsWith('Learning goals')&&window.__step2.schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn))){if(norm(e.textContent)!==current)issues.push('exact Part2 '+label);return value===current?previous:value;}
   return value;
  };
- const issues=[],facts={},outside=[],seen=new Set(),deviceFields=[...document.querySelectorAll('.kgeraete > li > span.small')],deviceTimes=window.__uiDeviceTimes?.()||[];
+ const issues=[],facts={},outside=[],seen=new Set(),deviceFields=[...document.querySelectorAll('.kgeraete > li > span.small,[data-device-time]')],deviceTimes=window.__uiDeviceTimes?.()||[];
  if(document.querySelector('[data-psec="devices"]')&&deviceFields.length!==deviceTimes.length)issues.push('complete real device timestamp fields');
  for(let i=0;i<deviceFields.length;i++)if(!reachable(deviceFields[i])||norm(deviceFields[i].textContent)!==norm(deviceTimes[i]?.text))issues.push('exact real device timestamp field '+i);
  const first=document.querySelector('#pFirstSteps li:first-child p');
