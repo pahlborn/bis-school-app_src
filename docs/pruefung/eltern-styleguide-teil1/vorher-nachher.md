@@ -1,9 +1,14 @@
 # Teil 1 · Vorher / Nachher
 
-Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; voriger Produktstand `231b33567114acf745ceea2b926f17f6332fb42a`, aktueller begrenzter PDF-Nachtrag `bff48b94d11057b1bdad3a49c189565cb481bbd8`. Die Änderungen betreffen Darstellung, Wortlaut und Fundort. Daten, Aufgabenbau, Abgleich und Zulassung bleiben geschützt.
+Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; voriger Produktstand `231b33567114acf745ceea2b926f17f6332fb42a`, aktueller begrenzter PDF-Nachtrag `bff48b94d11057b1bdad3a49c189565cb481bbd8`. Aktueller Nachtrag11.12.: Produkt-/Testcheckpoint50a94d0, nur die fünf unten ausdrücklich benannten Ergänzungen gegenübera072. Die Änderungen betreffen Darstellung, Wortlaut und Fundort. Daten, Aufgabenbau, Abgleich und Zulassung bleiben geschützt.
 
 | Seite / Stelle | Vorher | Nachher / Grundlage |
 |---|---|---|
+| Nachtrag B1 · Übersicht EN | „What your child likes“ | „3 · What [Name] likes“ mit tatsächlichem korrekt maskiertem Namen wie DE. |
+| Nachtrag B2 · alle Fächer EN | Verkürztes „All subjects: turn on quests ›“ | Vollständiges „All subjects: Evaluations & practice settings › Turn on quests ›“; identischer bestehender Steuerungs-/Freigabeweg. |
+| Nachtrag B3 · Hilfe | Handbuch-Zusatz vorläufig weggelassen | Peters neue ausdrückliche Entscheidung: „Anwenderhandbuch“ / „User manual“ wie Guide; vorhandene Konzeptziele bleiben, keine neue Handbuchseite. |
+| Nachtrag B4 · Number Combinations EN | „let [Name] find their own ways; every correct way counts.“ | Pronomenfrei: „let [Name] find different ways; every correct way counts.“ |
+| Nachtrag B5 · Alt-Renderer | `schoolSubjectHTML` ohne Produktaufruf | Entfernt nach Namens-/Aufrufsuche. Historische Testaufrufe auf echte Evaluation-Details umgestellt; dort Quelle, Bewertung, nächste Schritte, ATL und Escaping erhalten. |
 |1 / Übersicht | Alte Abstände, zusätzliche Status-/Detailblöcke und nicht nummerierte Überschriften | Kanonische Karten, tatsächliche Inhaltsbreite, nummerierte Abschnitte1–4 und Guide-Fachkacheln. #app unverändert. |
 |1.6 / Übungsdetails | Doppelter Übersichtsblock | Erst nach bestandener Migration entfernt; vollständiger Nachweis in der passenden geöffneten Quest, Bewertungen/nächste Schritte/ATL in Evaluation-Details. |
 |1.7 / Konzept | Kapitel auf der Übersicht | Eigene Seite17 mit zehn Kapiteln, bestehende Anker erreichbar. |
@@ -29,4 +34,4 @@ Ausgang main `7d49410810f6a120a5858a54d2bcd042a96ba3c1`; voriger Produktstand `2
 |17 / Quellen/Schule | Bestehende Rückfrage vor externem Verlassen | Beibehalten und an den neuen tatsächlichen Links geprüft: Abbrechen, Escape, Weiter sowie Lesestand/Fokus. Keine externen Nachrichten versendet. |
 |19 / Hinweise | Bestehende bedingte Hinweise und Meldungswege | Gemeinsame kanonische Semantik verwendet; tatsächliche leere, Fehler-, Lade-, Testdaten-, Kind-/Zugangs- und Abgleichzustände bleiben, keine neue Berechtigung. |
 
-Die Bilder stehen als [444 vollständige App/Guide-Paare](bilder.md) mit Herkunft und genauer Quellenübernahme im [Manifest](evidence/manifest.json). Die frühere inerte Zwischenfassung wurde verworfen; ihre Historie und Originalaufnahmen bleiben im privaten Arbeitsnachweis erhalten und werden nicht als Finalnachweis geführt.
+Die aktuelle vollständige Matrix liegt ausschließlich im [Actions-Artefakt](bilder.md);36 ausgewählte native Viewports bleiben im aktuellen Repo. Die früheren444 Paare und Originale sind unverändert in Git aufa072 sowie außerhalb des aktuellen Dateibaums archiviert und werden nicht als neue Bilder ausgegeben.

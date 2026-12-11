@@ -2,17 +2,20 @@
 
 Die Tabelle enthält neue/geänderte Ausgaben einschließlich sichtbarer Nummern und Linkdekoration. Ganze FAQ-Antworten stehen vollständig hier, damit ihre unveränderten Teile nachvollziehbar bleiben. `[Name]` ist nur der vorhandene Platzhalter; die Laufzeitprobe zeigt ausdrücklich „Synthetic Child“. Die ursprünglichen englischen Wörter bleiben, wenn sich der deutsche Inhalt nicht ändert. „EN unverändert“ beruht auf dem Vergleich mit dem Renderer von main7d494108. US-Englisch folgt Textleitlinie10.
 
-Quelle: [bilinguale öffentliche UI-Ausgaben](evidence/bilingual-copy.json), Baseline7d494108 und Indexe4cbeb5e aus787. Die späteren Vorschau-Adapter ändern keine dieser Kopien; vorhandene englische Aufgaben-/Hilfe-/Next-Texte werden weiterverwendet. Die Release-Zeilen stammen aus dem aktuellen [Release-Modul](../../../werkzeug/releases.mjs).
+Nachtrag11.12.: Die vier Zeilen B1–B4 unten folgen den tatsächlich gerenderten DE/EN-Ausgaben auf50a; der maskierte Name wurde zusätzlich mit synthetischen Markup-Zeichen geprüft. Der übrige Katalog ist historisch an die folgende Quelle gebunden.
+
+Historische Quelle: [bilinguale öffentliche UI-Ausgaben](evidence/bilingual-copy.json), Baseline7d494108 und Indexe4cbeb5e aus787. Die späteren Vorschau-Adapter ändern keine dieser Kopien; vorhandene englische Aufgaben-/Hilfe-/Next-Texte werden weiterverwendet. Die Release-Zeilen stammen aus dem aktuellen [Release-Modul](../../../werkzeug/releases.mjs).
 
 | Stelle | DE (Guide / beschlossene App-Ausgabe) | EN | Einordnung |
 |---|---|---|---|
+| Hilfe „Mehr erfahren“ · Zusatz | Anwenderhandbuch | User manual | Nachtrag B3: wie Original-Guide; bestehende Konzeptziele bleiben |
 | Overview glance heading | 1 · Auf einen Blick · Synthetic Child | 1 · At a glance · Synthetic Child | Neu / geändert oder vollständige verlegte Ausgabe |
 | Overview subjects heading | 2 · Wo steht Synthetic Child? | 2 · How is Synthetic Child doing? | Neu / geändert oder vollständige verlegte Ausgabe |
 | Overview destination | Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht. | Learning goals and Areas of Development from evaluations appear in the subject view. | Neu / geändert oder vollständige verlegte Ausgabe |
-| Overview feedback heading | 3 · Was Synthetic Child gefällt | 3 · What your child likes | Neu / geändert oder vollständige verlegte Ausgabe |
+| Overview feedback heading | 3 · Was Synthetic Child gefällt | 3 · What Synthetic Child likes | Neu / geändert oder vollständige verlegte Ausgabe |
 | Overview Explain heading | 4 · Explain it to me | 4 · Explain it to me | Neu / geändert oder vollständige verlegte Ausgabe |
 | Subject Back | ‹ Übersicht | ‹ Overview | Neu / geändert oder vollständige verlegte Ausgabe |
-| Subject all subjects link | Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben › | All subjects: turn on quests › | EN unverändert |
+| Subject all subjects link | Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben › | All subjects: Evaluations & practice settings › Turn on quests › | Nachtrag B2, vollständiges bestehendes Ziel |
 | Quest numbers helpful 1 | die Null als Platzhalter mitschreiben (4.006) | write the zero as a placeholder (4,006) | Neu / geändert oder vollständige verlegte Ausgabe |
 | Quest numbers helpful 2 | Zahlen nach Stellen vergleichen, von der größten Stelle aus | compare numbers by place value, starting with the largest place | Neu / geändert oder vollständige verlegte Ausgabe |
 | Quest numbers helpful 3 | Uhrzeit und Zeitspanne unterscheiden | distinguish clock time from elapsed time | Neu / geändert oder vollständige verlegte Ausgabe |
@@ -21,7 +24,7 @@ Quelle: [bilinguale öffentliche UI-Ausgaben](evidence/bilingual-copy.json), Bas
 | Quest round helpful 2 | die Mitte sicher einordnen (350 wird aufgerundet) | identify the halfway point confidently (350 rounds up) | Neu / geändert oder vollständige verlegte Ausgabe |
 | Quest round helpful 3 | am Zahlenstrahl zeigen lassen, welcher Hunderter näher liegt – so wird die Regel „ab 5 aufrunden“ verständlich. | show on a number line which hundred is closer, so the rule “5 or more, round up” makes sense. | Neu / geändert oder vollständige verlegte Ausgabe |
 | Quest combos helpful 1 | verschiedene Zerlegungen finden, auch weniger naheliegende (503 = 250 + 253) | find different ways to break a number apart, including less obvious ones (503 = 250 + 253) | Neu / geändert oder vollständige verlegte Ausgabe |
-| Quest combos helpful 2 | [Name] eigene Wege finden lassen – jeder richtige Weg zählt. | let [Name] find their own ways; every correct way counts. | Neu / geändert oder vollständige verlegte Ausgabe |
+| Quest combos helpful 2 | [Name] eigene Wege finden lassen – jeder richtige Weg zählt. | let [Name] find different ways; every correct way counts. | Neu / geändert oder vollständige verlegte Ausgabe |
 | Quest combos school method | Erst Ganzes und Teil klären, dann springen: 278 → 300 → 500 → 503. Bleiben Sie beim Weg der Klasse; die Spaltenrechnung kommt später dazu. | First make clear the whole and the parts, then jump: 278 → 300 → 500 → 503. Follow the class’s approach; the column method comes later. | Neu / geändert oder vollständige verlegte Ausgabe |
 | Quest wordprob helpful 1 | gemeinsam prüfen, ob beide Schritte gerechnet sind | check together that both steps are complete | Neu / geändert oder vollständige verlegte Ausgabe |
 | Quest wordprob helpful 2 | Minus auch als „Was fehlt?“ zu lesen | read subtraction as “What is missing?” too | Neu / geändert oder vollständige verlegte Ausgabe |

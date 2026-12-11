@@ -1,5 +1,7 @@
 # Erhaltene App-Zusätze und Grenzen
 
+**Nachtrag11.12., ausdrückliche neue Entscheidung:** Hilfe „Mehr erfahren“ trägt wieder „Anwenderhandbuch“ / „User manual“ wie der Guide. Der frühere vorläufige Verzicht ist aufgehoben. Die Kacheln führen weiterhin zu den bestehenden Konzeptkapiteln, keine neue Handbuchseite oder Route. Diese verbleibende Zielabweichung ist bewusst dokumentiert. Alle unten genannten Erhaltungszusagen gelten weiter.
+
 Die isolierten Guide-Demos enthalten keine vollständige Familie oder Lernhistorie. Nach Peters Regel3/5 bleiben folgende tatsächliche App-Inhalte und Fähigkeiten erhalten:
 
 - Echte Fragen, Antwortanzahlen, Reihenfolge, Fragenzahl, Zahlenstrahlen, Illustrationen und alle Fragearten MC/numerisch/Reihenfolge; keine feste Guide-Demofrage ersetzt generierte Daten.

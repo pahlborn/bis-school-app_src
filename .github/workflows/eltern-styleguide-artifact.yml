@@ -5,12 +5,14 @@ on:
     paths:
       - '.github/workflows/eltern-styleguide-artifact.yml'
       - 'werkzeug/eltern-styleguide/**'
+      - 'index.html'
+      - 'tests/**'
 permissions:
   contents: read
 jobs:
-  screenshot-proof:
+  screenshot-matrix:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,11 +22,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-package-lock
       - run: npx playwright install chromium --only-shell
-      - name: Capture actual native App and Guide viewports
-        run: node werkzeug/eltern-styleguide/viewport-probe.mjs "$RUNNER_TEMP/parent-styleguide-proof"
+      - name: Generate the full current native App and Guide matrix
+        run: node werkzeug/eltern-styleguide/matrix.mjs "$RUNNER_TEMP/parent-styleguide-matrix"
       - uses: actions/upload-artifact@v4
         with:
-          name: parent-styleguide-proof-${{ github.event.pull_request.head.sha }}
-          path: ${{ runner.temp }}/parent-styleguide-proof/
+          name: parent-styleguide-matrix-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/parent-styleguide-matrix/
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 90
