@@ -1,4 +1,4 @@
-name: Parent styleguide Part2 screenshot artifact
+name: Parent styleguide Part3 screenshot artifact
 on:
   pull_request:
     branches: [main]
@@ -22,11 +22,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-package-lock
       - run: npx playwright install chromium --only-shell
-      - name: Generate the full current Part2 App and Guide matrix
-        run: node werkzeug/eltern-styleguide/teil2-matrix.mjs "$RUNNER_TEMP/parent-styleguide-matrix"
+      - name: Generate the full current Part3 App and Guide matrix
+        run: node werkzeug/eltern-styleguide/teil3-matrix.mjs "$RUNNER_TEMP/parent-styleguide-matrix"
       - uses: actions/upload-artifact@v4
         with:
-          name: parent-styleguide-teil2-matrix-${{ github.event.pull_request.head.sha }}
+          name: parent-styleguide-teil3-matrix-${{ github.event.pull_request.head.sha }}
           path: ${{ runner.temp }}/parent-styleguide-matrix/
           if-no-files-found: error
           retention-days: 90
