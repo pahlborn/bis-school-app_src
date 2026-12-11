@@ -1,0 +1,105 @@
+{
+  "productCommit": "50a94d0",
+  "artifactCommit": "294c30901d89a9a9db04d19813c23d94dd8be640",
+  "indexSHA256": "2199e1cc63a470f8238ec89b1f2aec6b36699e2cb2bd502153501cfb0ef92e2c",
+  "version": "0.166.1-beta",
+  "author": "actual Codex development representative",
+  "synthetic": true,
+  "ownFocused": {
+    "distinctCases": 59,
+    "pass": 59,
+    "fail": 0,
+    "skipped": 0,
+    "components": [
+      {
+        "cases": 54,
+        "files": [
+          "tests/eltern-styleguide-teil1.test.mjs",
+          "tests/schulimport.test.mjs",
+          "tests/ui-korrektur-erhalt.test.mjs",
+          "tests/paket3-schritt1.test.mjs",
+          "tests/module/mathematik.test.mjs",
+          "tests/module/lernmodell.test.mjs",
+          "tests/module/standardkatalog.test.mjs"
+        ],
+        "logSHA256": "73812a7c9360b57377cafdb25bc90c0672c2598359c513d692ba733d98f2fb5a",
+        "node": "v22.23.4",
+        "chromium": "141.0.7390.37"
+      },
+      {
+        "cases": 5,
+        "files": [
+          "tests/elternbereich-e2.test.mjs"
+        ],
+        "logSHA256": "c8f9399c940ce448af552277542a8a3e739e384795ae07d918ed769fb16f1c8a",
+        "node": "v22.23.4",
+        "chromium": "141.0.7390.37",
+        "note": "exact B4 EN oracle projection, unchanged historical record, old-pronoun rejection"
+      }
+    ]
+  },
+  "build": {
+    "sourceCommit": "294c30901d89a9a9db04d19813c23d94dd8be640",
+    "version": "0.166.1-beta",
+    "artifacts": {
+      "icon-192.png": {
+        "bytes": 5351,
+        "sha256": "a7978e221d0a4644f99ddde5a687178677fcad59787ac52f2400dc736ef81add"
+      },
+      "manifest.webmanifest": {
+        "bytes": 301,
+        "sha256": "3fd8fd91f56de3813d2c7135afd4b15959bf567b4662b4ac29d5a73ba807d689"
+      },
+      "index.html": {
+        "bytes": 7157742,
+        "sha256": "2076e77bb3403cc8cdda794386eeb260c4096205ad02ba06df5d450f5eeb98cb"
+      },
+      "icon-512.png": {
+        "bytes": 7115,
+        "sha256": "0f812cebfc6dfe6c9199d51537d847a193dcf0c304ed0bf7d37a40a7c5ff6988"
+      },
+      "icon-180.png": {
+        "bytes": 5128,
+        "sha256": "3c63f5f3182aa21558d379836eee4e42b391e59ce417f48eff175c08efe29ee6"
+      }
+    },
+    "deployed": false
+  },
+  "artifact": {
+    "url": "https://github.com/pahlborn/bis-school-app_src/actions/runs/48720856228/artifacts/16490805497",
+    "zipBytes": 48681360,
+    "zipSHA256": "f12e36c5f5ca1941e5a594bc4e07708997e8992ff982bf7b0634b3d700e57907",
+    "manifestSHA256": "1560f785e8c16598cc58cb4595be964e8c16f93f2668006c745efab70a3e05d5",
+    "files": 749,
+    "nativeJPEGs": 738,
+    "pairs": 468,
+    "states": 39,
+    "node": "v22.23.5",
+    "chromium": "141.0.7390.37",
+    "expiresAt": "2027-03-11T05:27:55Z",
+    "all738ImageHashesVerified": true,
+    "selected36ByteIdentical": true
+  },
+  "sourceEquivalence": {
+    "nonProducerTestChanges": [
+      {
+        "path": "tests/elternbereich-e2.test.mjs",
+        "artifactSHA256": "2eca2c46b3a7de93e475805f8b41a6dd6d2934832f7c20a3a1b4fe27f5ff33e2",
+        "currentSHA256": "8892862c8c11bbb3242bbaff9c0a4d72bf5e89a71a4ae1ef1ae5ae171c8241b1",
+        "reason": "exact Peter B4 expectation projection and old-line rejection in an E2 consumer test; this test is not imported/executed by any screenshot producer"
+      }
+    ],
+    "protectedPathsDiffFromA072": []
+  },
+  "oldFailurePreserved": {
+    "cases": 39,
+    "pass": 37,
+    "fail": 2,
+    "skip": 0,
+    "causeObserved": "select(type) returned null; complete old round-kind arrays not recorded",
+    "logSHA256": "70f9ac0433584fb9a88e2d543c53085e79abf4616b953c304fecc56b81d4e973",
+    "fixtureCorrection": "seed417 only during synchronous original startRound, real builders unchanged, original Math.random restored in finally; actual current kinds and restoration asserted"
+  },
+  "currentFullCI": "pending on final E2/report head;294 run had a precise outdated B4 oracle failure; no total PASS claimed",
+  "independentReview": "Root arranged; terminal result pending, not simulated"
+}

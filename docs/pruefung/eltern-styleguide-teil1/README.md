@@ -1,28 +1,38 @@
-# Elternbereich · Teil1 · Nachtrag 11.12.2026
+# Elternbereich · Teil1 · Nachtrag11.12.2026
 
-Peters Nachtrag zum offenen Draft[#417](https://github.com/pahlborn/bis-school-app_src/pull/417) ergänzt Teil1 und ersetzt die bisherige Bildablage. Version bleibt **0.166.1-beta**. Kein Merge oder Deployment; Teile2–4 warten jeweils auf den Vorgänger-Merge.
+Peters fünf Korrekturen und die neue Bildablage sind im selben offenen Draft[#417](https://github.com/pahlborn/bis-school-app_src/pull/417) umgesetzt. Version **0.166.1-beta**. Kein Merge oder Deployment; Teile2–4 warten jeweils auf den Vorgänger-Merge.
 
-Aktueller Produkt-/Testcheckpoint: `50a94d0`. Index-SHA256: `2199e1cc63a470f8238ec89b1f2aec6b36699e2cb2bd502153501cfb0ef92e2c`. Die ursprüngliche Basis ist `7d494108`; der vorige abgenommene Entwurfsstand ist `a072ce94`. Historische Tests1505/1505 aufa072 sind keine Tests dieses Nachtrags.
+Produktcheckpoint50a94d0, Index-SHA256 `2199e1cc63a470f8238ec89b1f2aec6b36699e2cb2bd502153501cfb0ef92e2c`. Die ursprüngliche Basis ist7d494108, der vorige abgeschlossene Entwurfsstanda072ce94. Historische1505/1505 aufa072 sind keine Tests dieses Nachtrags.
 
-- [Vorher/Nachher einschließlich aller fünf neuen Punkte](vorher-nachher.md)
-- [DE/EN-Wortlaut](texte-de-en.md)
-- [Erhaltene App-Zusätze und ausdrückliche Abweichungen](beibehalten.md)
-- [Aktuelle Bildauswahl und Actions-Matrix](bilder.md)
+- [Vorher/Nachher mit allen fünf Punkten](vorher-nachher.md)
+- [Aktuelle DE/EN-Wörter und historischer vollständiger Katalog](texte-de-en.md)
+- [Erhaltene Zusätze und ausdrücklich entschiedene Zielabweichungen](beibehalten.md)
+- [36 Repo-Bilder und vollständiges Actions-Artefakt](bilder.md)
+- [Eigene Prüf-/Build-/Artefaktbindung](evidence/nachtrag-checks.json)
 
-## Aktueller Nachweisstand
+Die Quelländerung betrifft vier Texte einschließlich literal sicherer Namenseinsetzung und die unaufgerufene Alt-Funktion `schoolSubjectHTML`. Sowohl HTML-Zeichen als auch `$&`, `$``, `$'` und `$$` im tatsächlichen Namen bleiben wörtlich erhalten; die beiden betroffenen Eltern-Textersetzungen verwenden Rückgabefunktionen. Alle vorhandenen Ziele bleiben. Die exakte Sechs-Hunk-Inverse für die fünf Punkte stellt jeden a072-Indexbyte wieder her, bevor die unveränderten bisherigen Teil1/F-011/E1/L6-Pins prüfen. Negative Mutationen werden weiterhin abgewiesen. Schulimport-Tests prüfen die erhaltenen Inhalte an den tatsächlichen Evaluation-Details.
 
-Die Quelländerung betrifft ausschließlich vier Texte einschließlich ihrer literal sicheren Namenseinsetzung und die unaufgerufene Alt-Funktion `schoolSubjectHTML`. Der echte Name wird wie im deutschen Titel maskiert. Alle vorhandenen Ziele bleiben bestehen. Die neue exakte Sechs-Hunk-Inverse für die fünf Punkte stellt jeden a072-Indexbyte wieder her, bevor die unveränderten bisherigen Teil1/F-011/E1/L6-Pins prüfen. Negative Mutationen werden weiterhin abgewiesen. Die alten Schulimport-Tests prüfen die erhaltenen Inhalte jetzt an den tatsächlichen Evaluation-Details.
+## Tatsächlich ausgeführte Nachweise
 
-Eigene aktuelle vollständige gezielte Tests, unabhängige Prüfung und neue vollständige PR-CI: **noch in Arbeit, kein aktueller Gesamt-PASS behauptet**. Der Testbau auf50a hat alle Such-/Datenschutzprüfungen bestanden; wegen noch nicht eingecheckter Nachweisdaten korrekt als Entwurf markiert. Zwei vorhandene Vorschautests hatten im ersten ungekörnten Lauf keine numerische Frage in ihrer zufälligen Runde (37/39); ihr Rohfehler bleibt im Arbeitsnachweis. Ein reproduzierbarer synthetischer Seed wirkt ausschließlich während des synchronen echten `startRound`-Aufrufs im Testinstrument und wird danach zurückgesetzt. Keine Produktgenerator-/RNG- oder Sicherheitsänderung, alle starken Interaktions-/No-write-/Wiederherstellungsassertionen bleiben.
+Eigene **59 unterschiedliche gezielte Fälle/59 bestanden/0Fehler/0übersprungen**:54 Fälle aus sieben Dateien einschließlich der bestehenden Mathematik-/Lernmodell-/Katalogguards; anschließend alle fünf E2-Fälle nach der präzisen B4-Erwartungsanpassung. Die übrigen E2-EN/DE-Werte, Struktur-/Längen-/Quellen-/Negativprüfungen bleiben. Die historische8034-Textkopie bleibt unverändert; die alte Pronomenzeile wird nun zusätzlich als Gegenbeispiel abgewiesen. Sauberer Testbau auf294c309: fünf Artefakte, alle18 Such-/Datenschutzprüfungen bestanden. Kein Deployment.
 
-Die alte Migration bleibt historisch präzise belegt: Commit `1d7731586a4c127e85ab586bc114a3b17d1d5cae`,2/2 **vor** der Entfernung der Doppelblöcke, [Bindung](evidence/migration-checkpoint.json), [Roh-TAP](logs/migration-before-deletion.log). Lernverlauf in der passenden Quest und Bewertungen/nächste Schritte/ATL über die echte Evaluation bleiben erhalten. Die lebendige Elternvorschau behält echte Fragen, Antworten, Hilfe, Next und Abschluss ohne Lernschreibvorgang; Kinderknoten, Listener und Ausgabe werden wiederhergestellt.
+Der erste ungekörnte eigene39er-Lauf war37/39: zwei `select(type)`-Aufrufe lieferten in zufällig erzeugten Runden null; vollständige damalige Kind-Arrays sind unbekannt. Rohfehler und Bindung bleiben erhalten. Ein reproduzierbarer synthetischer Seed wirkt ausschließlich während des synchronen echten `startRound`-Aufrufs im Testinstrument; danach wird Math.random im finally zurückgesetzt. Echte Builder/Fragen/Handler und alle starken Interaktions-/No-write-/Wiederherstellungsassertionen bleiben. Tatsächliche aktuelle Fragearten und RNG-Wiederherstellung werden geprüft.
 
-## Bildablage und Größen
+**Abschlussgates noch offen:** die neue vollständige PR-CI auf dem abschließenden E2-/Berichtsstand und die terminale unabhängige Prüfung werden von Atlas nach tatsächlichem Abschluss ergänzt. Der294-Lauf hatte eine konkret veraltete E2-EN-Erwartung; er wird nicht als Gesamt-PASS ausgegeben. Kein übersprungener/abgeschwächter Test und keine simulierte Abnahme.
 
-Alle822 alten Teil1-Bilder wurden aus dem aktuellen Dateistand entfernt. Die863 damaligen öffentlichen Dateien einschließlich Rohbildern/Provenienz sind unverändert außerhalb des Quellbaums archiviert und vollständig byteweise gegen a072 geprüft; die Git-Historie bleibt unverändert. Kein Bild aus der ursprünglichen Basis wurde entfernt. Der aktuelle Stand erhält36 native JPEGs, sobald die vollständige aktuelle Actions-Matrix abgerufen und geprüft ist. Die dauerhafte Regel für Teile1–4 steht im [Backlog](../../konzept/backlog.md).
+[Die vollständige aktuelle Bildmatrix](https://github.com/pahlborn/bis-school-app_src/actions/runs/48720856228/artifacts/16490805497) ist tatsächlich als Actions-Artefakt abgerufen:468 Paare/39 Zustände/738 JPEGs, alle Bildhashes geprüft. Im aktuellen Repo bleiben36 native JPEGs, unverändert daraus kopiert. Alle37 früheren Zustände wurden frisch neu erzeugt; keine historische Aufnahme wird als aktuell ausgegeben. Quelle294c309 und finaler Produktindex sind bytegleich; nach dem Lauf änderte sich nur die nicht von Bildproduzenten benutzte E2-Test-Erwartung. Artefakt läuft am11.03.2027,05:27:55UTC ab.
 
-Vorher, gemessen aufa072:2686 verfolgte Dateien /347416872Bytes im Git-Dateibaum, darin822 Teil1-Bilder /134745680Bytes. Nachher: wird nach der36er-Auswahl exakt gemessen. Diese Summen sind Dateibaum-Blobs; sie behaupten keine Verkleinerung der bestehenden Git-Historie oder des berichteten serverseitigen364-MB-Speichers.
+## Exakt gemessener Dateibaum
 
-Der Transport wurde bereits tatsächlich mit einem nativen390×844-App/Guide-Paar geprüft: [Actions-Probe](https://github.com/pahlborn/bis-school-app_src/actions/runs/48717834703/artifacts/16487729195), ZIP samt beiden JPEGs/Receipt heruntergeladen und geprüft. Dies ist **keine** vollständige Matrix oder Produktabnahme. Die vollständige neue Matrix wird separat mit echtem Artefakt-Link nachgeführt,90Tage Aufbewahrung.
+| Messgröße | Vorher aufa072 | Nachher im vorbereiteten Abgabebaum |
+|---|---:|---:|
+| Git-verfolgte Dateien | 2686 | 1913 |
+| Summe aller Git-Dateibaum-Blobs in Bytes | 347416872 | 211996346 |
+| Teil1-Bilder | 822 | 36 |
+| Teil1-Bildbytes | 134745680 | 2787196 |
 
-#app, styleguide/, docs/styleguide/, Aufgaben-/Lern-/Generator-/Daten-/Abgleich-/Sicherheits-/Berechtigungslogik bleiben gegenüber a072 unverändert. Ausschließlich sichtbar gekennzeichnete synthetische Produktdaten; keine echten Konten-/Kinddaten, Zugangsdaten oder privaten Journalpayloads. Native Browseraufnahmen sind keine physische Safari/iPad-Abnahme. Autor: tatsächlicher Codex; Atlas veröffentlicht nur denselben Draft.
+Die822 vorigen Teil1-Bilder wurden ausschließlich aus dem aktuellen Dateistand entfernt. Die863 damaligen öffentlichen Dateien einschließlich Rohbildern/Provenienz sind unverändert außerhalb des Quellbaums archiviert und vollständig byteweise gegena072 geprüft; Git-Historie unverändert. Kein ursprüngliches Basisbild entfernt. Diese Blob-Summen behaupten keine Verkleinerung der bestehenden Git-Historie oder des berichteten serverseitigen364-MB-Speichers. Die dauerhafte40-Bilder-/Artefakt-Regel für Teile1–4 steht im [Backlog](../../konzept/backlog.md).
+
+Die Migration bleibt historisch präzise belegt:1d773158,2/2 **vor** der Entfernung, [Bindung](evidence/migration-checkpoint.json), [Roh-TAP](logs/migration-before-deletion.log). Lernverlauf in der passenden Quest, Bewertungen/nächste Schritte/ATL über die echte Evaluation und die lebendige Elternvorschau ohne Lernschreibvorgang bleiben erhalten. Kinderknoten, Listener und Ausgabe werden wiederhergestellt.
+
+#app, styleguide/, docs/styleguide/, Aufgaben-/Lern-/Generator-/Daten-/Abgleich-/Sicherheits-/Berechtigungslogik bleiben gegenübera072 unverändert. Nur sichtbar gekennzeichnete synthetische Produktdaten; keine echten Konten-/Kinddaten, Zugangsdaten oder privaten Journalpayloads. Browseraufnahmen sind keine physische Safari/iPad-Abnahme. Autor: tatsächlicher Codex; Atlas veröffentlicht nur denselben Draft.

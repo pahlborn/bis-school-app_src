@@ -10,8 +10,12 @@ import {readFileSync} from 'node:fs';import {runInNewContext} from 'node:vm';
 const guide=readFileSync(new URL('../styleguide/lieferung2-23.js',import.meta.url),'utf8'),start=guide.indexOf('const quests = ['),end=guide.indexOf('\n];',start);assert.ok(start>=0&&end>start);
 const guideQuests=JSON.parse(JSON.stringify(runInNewContext(guide.slice(start+'const quests = '.length,end+2))));
 const approvedCopy=JSON.parse(readFileSync(new URL('../docs/pruefung/eltern-styleguide-teil1/evidence/bilingual-copy.json',import.meta.url),'utf8')).versions.after.langs;
+// Peter11Dec B4 supersedes only this one EN expectation; historical8034 copy stays immutable.
+const currentApprovedCopy=structuredClone(approvedCopy);
+assert.equal(currentApprovedCopy.en['Quest combos helpful 2'],'let [Name] find their own ways; every correct way counts.','exact historical EN expectation before one explicit B4 projection');
+currentApprovedCopy.en['Quest combos helpful 2']='let [Name] find different ways; every correct way counts.';
 const mathsKeys=['numbers','round','combos','wordprob','detective'];
-function mathsReference(q,lang){const k=q.k,g=guideQuests[mathsKeys.indexOf(k)],copy=approvedCopy[lang],helpful=lang==='de'?g.helpful.map(x=>x.replaceAll('[Name]','Ihr Kind')):Object.keys(copy).filter(x=>x.startsWith('Quest '+k+' helpful ')).map(x=>copy[x].replaceAll('[Name]','your child'));return{helpful,school:copy['Quest '+k+' school method']||'',guide:g};}
+function mathsReference(q,lang){const k=q.k,g=guideQuests[mathsKeys.indexOf(k)],copy=currentApprovedCopy[lang],helpful=lang==='de'?g.helpful.map(x=>x.replaceAll('[Name]','Ihr Kind')):Object.keys(copy).filter(x=>x.startsWith('Quest '+k+' helpful ')).map(x=>copy[x].replaceAll('[Name]','your child'));return{helpful,school:copy['Quest '+k+' school method']||'',guide:g};}
 import {appServer,browserStarten,appOeffnen,elternOeffnen,elternMenueAktion} from './app-hilfen.mjs';
 
 let browser, server;
@@ -68,6 +72,7 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const en = await teile(page, 'maths');
   for(const q of en)regeln(q,'Better not:',mathsReference(q,'en'));
+  const combo=en.find(q=>q.k==='combos'),oldHelpful=approvedCopy.en['Quest combos helpful 2'].replaceAll('[Name]','your child');assert.throws(()=>regeln({...combo,stolper:combo.stolper.map((line,i)=>i===1?oldHelpful:line)},'Better not:',mathsReference(combo,'en')),assert.AssertionError,'old pronoun-bearing B4 line is rejected with all other rendered fields unchanged');
   assert.equal(en.find((q) => q.k === 'wordprob').ideen.length, 1);
   assert.ok(!en.some((q) => /[äöüß]|„/.test(q.alles)), 'English only');
   assert.ok(!en.some((q) => /practis(ed|ing)|colour/.test(q.alles)), 'American English');
