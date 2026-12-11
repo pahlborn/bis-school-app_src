@@ -38,3 +38,25 @@ Neue Formulierungen wurden zuerst auf US-Englisch gefasst; Deutsch folgt der aus
 |11 Beschreibung|Saves [Name]’s learning record as a file: answers, stars, badges, practice sheets, settings, and recordings. Keep the file in “Files,” for example, or send it to yourself. Back up on the device your child practices on, in Big Quest from the Home Screen.|Sichert den Lernstand von [Name] als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie die Datei zum Beispiel in „Dateien“ auf oder schicken Sie sie sich selbst. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt, in Big Quest vom Home-Bildschirm.|
 
 Vorhandene Texte bleiben erhalten: neutraler D.1-Empfänger-/Einwilligungs-/Nicht-verfügbar-Text; Tag und Monat ohne Jahr; tatsächliche Export-/Löschfolgen; die spezifische Rückfrage nach einer Geräteentfernung; Passwort geändert/Später/Wiederherstellung; BQ-3001/3002 einschließlich Ausblenden/Hide; BQ-5001/5002/5003 und Restore-/Undo-Ergebnisse. Ihre Darstellung und Position, nicht ihre Datenbedeutung, werden angeglichen.
+
+## Vorher / nachher · US-EN zuerst
+
+Die folgenden Textslots vergleichen die ursprüngliche Basis56 mit dem abschließenden Entwurf. Platzhalter stehen für dieselben tatsächlichen Daten; sie sind keine technischen Kennungen. Weitere neu platzierte, unveränderte Konten-/Fehler-/Restoretexte sind in der obigen Tabelle und den erhaltenen Extras ausgewiesen.
+
+|Stelle|Before US-EN|After US-EN|Vorher DE|Nachher DE|
+|---|---|---|---|---|
+|6 Rückweg|← Back|‹ Overview|← Zurück|‹ Übersicht|
+|6 Extra-Einführung|What your child can choose alongside tasks, usually after a round with a star. Explain it to me appears for you on the overview.|What [Name] can choose alongside tasks, usually after a round with a star (“Choose your treat”).|Was Ihr Kind neben den Aufgaben bekommt, meist nach einer Runde mit Stern. Explain it to me steht für Sie auf der Übersicht.|Was [Name] neben den Aufgaben bekommt, meist zur Auswahl nach einer Runde mit Stern („Choose your treat“).|
+|6 Story-Legend|Stories may be at most:|Stories may be at most: (unchanged)|Geschichten dürfen höchstens so spannend sein:|So spannend dürfen sie höchstens sein:|
+|6 Eltern-Radiolabels|🌙 cozy · ⭐ a bit exciting · ⚡ adventurous|cozy · a bit exciting · adventurous|🌙 gemütlich · ⭐ ein bisschen spannend · ⚡ abenteuerlich|gemütlich · ein bisschen spannend · abenteuerlich|
+|6 Sicherungsstand|Last backup: never / [date]|Learning record for [Name]: never backed up / [date]|Letzte Sicherung: noch nie / [Datum]|Lernstand von [Name]: noch nie gesichert / [Datum]|
+|8 Untertitel|Settings for [Name]|Settings for [Name] › Personal settings|Einstellungen für [Name]|Einstellungen für [Name] › Persönliche Einstellungen|
+|10 Titel|🔐 Access & grants|Access & grants|🔐 Zugriff & Freigaben|Zugriff & Freigaben|
+|10 Untertitel|Settings for [Name]|Settings for [Name] · account required|Einstellungen für [Name]|Einstellungen für [Name] · nur mit Konto|
+|11 Titel|💾 Backup & data · [date or never backed up]|Backup & data (date remains in body)|💾 Sicherung & Daten · [Datum oder noch nie gesichert]|Sicherung & Daten (Datum bleibt im Inhalt)|
+|7 Kinderzeile|([user name])|· user name [user name]|([Benutzername])|· Benutzername [Benutzername]|
+|10 Berechtigungsüberschrift|not present|What the person can see|fehlte|Was die Person sehen darf|
+|10 Lernstandslabel|Learning progress|Learning progress · always included|Lernstand|Lernstand · immer dabei|
+|10 Evaluationslabel|Evaluations|Evaluations · imported assessments from the teacher|Evaluations|Evaluations · die übernommenen Bewertungen der Lehrkraft|
+|11 Sicherungserfolg|Saved: [actual counts]|✓ Saved: [actual counts]|Gesichert: [tatsächliche Anzahl]|✓ Gesichert: [tatsächliche Anzahl]|
+|11 Beschreibung|Saves this child’s progress as a file: answers, stars, badges, practice sheets, settings and recordings. Keep it e.g. in “Files” or send it to yourself. Please back up where your child practices: on their device, in Big Quest from the Home Screen, not in Safari.|Saves [Name]’s learning record as a file: answers, stars, badges, practice sheets, settings, and recordings. Keep the file in “Files,” for example, or send it to yourself. Back up on the device your child practices on, in Big Quest from the Home Screen.|Sichert den Lernstand dieses Kindes als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie sie z. B. in „Dateien“ auf oder schicken Sie sie sich selbst. Bitte dort sichern, wo Ihr Kind übt: auf seinem Gerät in Big Quest vom Home-Bildschirm, nicht in Safari.|Sichert den Lernstand von [Name] als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie die Datei zum Beispiel in „Dateien“ auf oder schicken Sie sie sich selbst. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt, in Big Quest vom Home-Bildschirm.|
