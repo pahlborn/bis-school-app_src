@@ -1,0 +1,30 @@
+name: Parent styleguide screenshot artifact
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/eltern-styleguide-artifact.yml'
+      - 'werkzeug/eltern-styleguide/**'
+permissions:
+  contents: read
+jobs:
+  screenshot-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-package-lock
+      - run: npx playwright install chromium --only-shell
+      - name: Capture actual native App and Guide viewports
+        run: node werkzeug/eltern-styleguide/viewport-probe.mjs "$RUNNER_TEMP/parent-styleguide-proof"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parent-styleguide-proof-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/parent-styleguide-proof/
+          if-no-files-found: error
+          retention-days: 30
