@@ -27,6 +27,7 @@ Neue Formulierungen wurden zuerst auf US-Englisch gefasst; Deutsch folgt der aus
 |7 Einladung|Invitation language|Einladungssprache|
 |7 direkte Passwort-Rückfrage, vorhandene Texte neu angeordnet|New password for [Name] now? · The progress stays. · Yes, show start QR code · Later|Jetzt neues Passwort für [Name]? · Der Lernstand bleibt erhalten. · Ja, Start-QR-Code zeigen · Später|
 |8 Profilbearbeitung|Change profile · First name · Last name · optional · Birthday · Day · Month · Save|Profil ändern · Vorname · Nachname · freiwillig · Geburtstag · Tag · Monat · Speichern|
+|8.2 leere Schule|School and class · Not entered yet. · Change school and class|Schule und Klasse · Noch nicht eingetragen. · Schule und Klasse ändern|
 |8 Schulbearbeitung|Change school and class · Grade · Class · School · optional · The grade determines the tasks.|Schule und Klasse ändern · Jahrgangsstufe · Klasse · Schule · freiwillig · Nach der Jahrgangsstufe richten sich die Aufgaben.|
 |10 Ersatzhinweis|If the same person already has an active grant, the new one replaces it.|Gibt es für dieselbe Person schon eine laufende Freigabe, ersetzt die neue sie.|
 |10 Formular|Grant access · ‹ Back · Cancel|Freigabe erteilen · ‹ Zurück · Abbrechen|
