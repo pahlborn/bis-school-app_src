@@ -87,3 +87,18 @@ test('Teil3 direct reset asks before changing anything; Later/Back cancel withou
  // No screenshot or DOM export: this actual product frame always shows the QR and code.
  await p.locator('#kQrFertig').click();assert.deepEqual(f.errors,[]);
 });
+
+test('Teil3 Page8 summary → separate profile/school editing cards → local Back discards inputs in all12 configurations',async t=>{
+ const {profilBearbeiten}=await import('./app-hilfen.mjs');const f=await styledFixture(t),p=f.page;
+ for(const width of[390,530,820])for(const lang of['de','en'])for(const theme of['light','dark']){
+  await p.setViewportSize({width,height:1100});await p.emulateMedia({colorScheme:theme});await elternSeite(p,'settings');await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+  const card=p.locator('[data-focused-setting="settings"]');assert.equal(await card.locator(':scope > .bq-table-row').count(),2);assert.equal(await card.locator('#pProfileForm,#pSchoolForm,.pprofile-edit,.pschool-edit').count(),0,'summary contains rows and Change controls, no old inline editing arrangement');
+  const before=await grantState(p);
+  await profilBearbeiten(p,'profile');assert.equal(await card.locator(':scope > #pProfileForm').count(),1);assert.equal(await card.locator('#pSchoolForm').count(),0);assert.equal(await p.locator('#ppYear').count(),0);assert.equal(await p.locator('#ppDay').count(),1);assert.equal(await p.locator('#ppMonth').count(),1);assert.equal(await card.locator(':scope > .bq-flow-nav > [data-profile-back]').count(),1);
+  if(width===390&&lang==='de'&&theme==='light')await p.locator('#pProfileForm').evaluate(e=>window.__part3OldProfile=e.cloneNode(true));
+  await p.locator('#ppFirst').fill('Synthetic discarded profile');await p.locator('[data-profile-back]').click();await p.locator('[data-profile-edit="profile"]').waitFor();assert.equal(await grantState(p),before,'profile Back saves nothing');
+  await profilBearbeiten(p,'school');assert.equal(await card.locator(':scope > #pSchoolForm').count(),1);assert.equal(await card.locator('#pProfileForm').count(),0);if(width===390&&lang==='de'&&theme==='light')await p.locator('#pSchoolForm').evaluate(e=>window.__part3OldSchool=e.cloneNode(true));await p.locator('#psClass').fill('Synthetic discarded class');await p.locator('[data-profile-back]').click();await p.locator('[data-profile-edit="school"]').waitFor();assert.equal(await grantState(p),before,'school Back saves nothing');if(width===390&&lang==='de'&&theme==='light'){await card.evaluate(e=>{window.__part3OldProfile.dataset.counterexample='';window.__part3OldSchool.dataset.counterexample='';e.append(window.__part3OldProfile,window.__part3OldSchool);});assert.notEqual(await card.locator('#pProfileForm,#pSchoolForm').count(),0,'the original combined form composition fails the summary predicate');await card.locator('[data-counterexample]').evaluateAll(xs=>xs.forEach(e=>e.remove()));assert.equal(await card.locator('#pProfileForm,#pSchoolForm').count(),0);}
+  await profilBearbeiten(p,'profile');assert.notEqual(await p.locator('#ppFirst').inputValue(),'Synthetic discarded profile');await p.locator('[data-profile-back]').click();await profilBearbeiten(p,'school');assert.notEqual(await p.locator('#psClass').inputValue(),'Synthetic discarded class');await p.locator('[data-profile-back]').click();
+ }
+ assert.deepEqual(f.errors,[]);
+});

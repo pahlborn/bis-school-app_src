@@ -38,7 +38,7 @@ export async function fields(page,selector){return page.locator(selector).evalua
 export const sceneSelectors={
  'first-steps':['#pFirstSteps .bq-step-row > div'],
  subject:['.pquest .phead > div:first-child','.passessment > .bq-mini-title','.passessment > .bq-detail-content','.pstatus-row > .bq-mini-title','.pstatus-row > .bq-detail-content','.pjourney-mini > span','#pSchool .dt th','#pSchool .dt td'],
- forms:['#pProfileForm .pf-names > .field','#pSchoolForm .bq-form-grid > div'],
+ forms:['#pProfileForm .bq-form-grid > .bq-field','#pProfileForm .pf-names > .field','#pSchoolForm .bq-form-grid > .bq-field','#pSchoolForm .bq-form-grid > div'],
  locked:['.ppreview .bq-locked-copy'],
  'child-practice':['#home .bq-practice-copy'],
  'subject-preview':['#qPrompt','#parentPreviewNote']
@@ -51,7 +51,7 @@ export async function geometry(page,scene){return page.evaluate(({selectors,view
  return {columns,buttons,overflow:document.documentElement.scrollWidth>viewport||innerWidth>viewport,scrollWidth:document.documentElement.scrollWidth,innerWidth,viewport};
  },{selectors:sceneSelectors[scene],viewport:page.viewportSize().width});}
 export async function firstSteps(p){await elternSeite(p,'app');await p.locator('#pFirstSteps').waitFor();}
-export async function profileForms(p){await elternSeite(p,'settings');await expand(p,'.pprofile-edit');await expand(p,'.pschool-edit');}
+export async function profileForms(p){await elternSeite(p,'settings');await expand(p,'.pprofile-edit');}
 export function geometryFailures(g){return {columns:g.columns.filter(x=>x.width<120||x.usableContentWidth<120),buttons:g.buttons.filter(x=>x.height>x.width+.01),overflow:g.overflow};}
 export async function seedEvaluation(p,{historical=false}={}){
  await elternSeite(p,'school');await p.locator('[data-eval-action="open"]').click();

@@ -1,3 +1,4 @@
+import {profilBearbeiten} from './app-hilfen.mjs';
 import {appLesen} from '../werkzeug/module.mjs';
 // Actual modern account directory, admission, encrypted storage reader and local sync.
 // Synthetic accounts and an entirely local encrypted-storage transport; no provider requests.
@@ -6,7 +7,7 @@ import {githubNachbau} from './module/github-nachbau.mjs';import {githubSpeicher
 import {startcodeAusstellen,ersteAnmeldung} from '../src/module/konto.mjs';import {anmEinladungslink} from '../src/module/anmeldung.mjs';import {keyFingerprint} from '../src/module/krypto.mjs';
 const REPO='example/synthetic-p3-fix',TOKEN='synthetic-local-p3-fix-access';
 export async function register(page){await page.locator('#kontoNeuUse').click();const password=await page.locator('#kontoNeuPw').inputValue();await page.locator('#kontoNeuGo').click();return password;}
-export async function expand(page,s){const d=page.locator(s);if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();}
+export async function expand(page,s){if(['.pprofile-edit','.pschool-edit'].includes(s))return profilBearbeiten(page,s==='.pprofile-edit'?'profile':'school');const d=page.locator(s);if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();}
 export async function modern(t,{raw=false,decorate=h=>h,contextOptions={},onParentReady,onRecoveryReady}={}){
  const storage=await githubNachbau({token:TOKEN,repos:[REPO]});t.after(()=>storage.schliessen());
  const access=githubSpeicher({repo:REPO,token:TOKEN,basis:storage.basis}).geraet('d_SyntheticFixTool');

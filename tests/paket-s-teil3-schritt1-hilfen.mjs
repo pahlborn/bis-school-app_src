@@ -1,3 +1,4 @@
+import {profilBearbeiten} from './app-hilfen.mjs';
 import assert from 'node:assert/strict';
 // Real app assembly + isolated synthetic account transport. No provider requests.
 import {modern} from './paket3-schritt2-hilfen.mjs';
@@ -8,7 +9,7 @@ import {versionErmitteln} from '../werkzeug/version.mjs';
 import {readFile} from 'node:fs/promises';
 export const root=new URL('../',import.meta.url).pathname;
 export const styledFixture=(t,{source,moduleRoot,contextOptions={},onParentReady,onRecoveryReady}={})=>modern(t,{raw:true,contextOptions,onParentReady,onRecoveryReady,decorate:h=>String(appZusammensetzen(source?moduleEinsetzen(source,{bauart:'test',...(moduleRoot?{ordner:moduleRoot}:{})}):h,versionErmitteln(root),null,null))});
-export async function expand(page,selector){const d=page.locator(selector);if(await d.evaluate(e=>e.id==='pLearnMore')){if(!await d.evaluate(e=>e.matches('section.bq-card')))throw Error('More must be the exact canonical ordinary card');return;}if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}
+export async function expand(page,selector){if(['.pprofile-edit','.pschool-edit'].includes(selector))return profilBearbeiten(page,selector==='.pprofile-edit'?'profile':'school');const d=page.locator(selector);if(await d.evaluate(e=>e.id==='pLearnMore')){if(!await d.evaluate(e=>e.matches('section.bq-card')))throw Error('More must be the exact canonical ordinary card');return;}if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}
 async function detailsOeffnen(page,selector){for(const d of await page.locator(selector).all()){const ancestors=await d.evaluateHandle(d=>{const a=[];for(let p=d.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS'&&!p.open)a.unshift(p);return a;});for(const h of (await ancestors.getProperties()).values()){const el=h.asElement();if(el)await (await el.$(':scope > summary')).click({position:{x:12,y:12}});}await ancestors.dispose();if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click({position:{x:12,y:12}});}}
 export async function inspectPresentation(page){return page.evaluate(()=>{
  const visible=e=>e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})&&e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';

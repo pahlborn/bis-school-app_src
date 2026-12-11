@@ -1,3 +1,4 @@
+import {profilBearbeiten} from './app-hilfen.mjs';
 import {detailsOeffnen} from './app-hilfen.mjs';
 import {questFreigabe,elternMenueAktion,focusOeffnen,focusModus,focusQuest,appServer,browserStarten,appOeffnen,zustand,klick,zurStart,elternOeffnen,elternSeite,alleKarten,karteOeffnen,frageBeantworten} from './app-hilfen.mjs';
 
@@ -96,18 +97,18 @@ test('ohne Konten: Profil, Geburtstagsfeier, Checkliste, Raetsel, Spannungsgrenz
   r = await vergleich(page);
   assert.equal(r.app.storyCap, 3); assert.equal(r.app.mysteryDone, '2026-11-02');
   // Eltern aendern Nachname und Geburtsjahr (Aufgabe "Name und Geburtsdatum", 04.11.)
-  await elternSeite(page,'settings');if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit summary').click();
+  await elternSeite(page,'settings');await profilBearbeiten(page,'profile');
   await page.fill('#ppLast', 'Schmidt');await page.selectOption('#ppDay','03');
   await page.locator('#pProfileForm button[type="submit"]').click();
   r = await vergleich(page);
   assert.equal(r.app.name, 'Sam'); assert.equal(r.app.lastName, 'Schmidt'); assert.equal(r.app.birthday, '11-03');
   // Eltern tragen Schule und Klasse ein (Aufgabe "Schule und Klasse", 05.11.)
-  await page.locator('.pschool-edit summary').click();
+  await profilBearbeiten(page,'school');
   await page.selectOption('#psGrade', '3'); await page.fill('#psClass', 'Blue Owls');
   await page.locator('#pSchoolForm button[type="submit"]').click();
   r = await vergleich(page);
   assert.deepEqual(r.app.mySchool, { grade: 3, cls: 'Blue Owls', year: '2026/27' });
-  if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit summary').click();await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.locator('[data-select-field=ppEmoji][data-select-value=""]').click();await page.locator('#pProfileForm button[type="submit"]').click();
+  await profilBearbeiten(page,'profile');await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.locator('[data-select-field=ppEmoji][data-select-value=""]').click();await page.locator('#pProfileForm button[type="submit"]').click();
   await elternMenueAktion(page,'#parentClose');
   r = await vergleich(page);
   assert.equal(r.app.name,'');assert.deepEqual(r.app.mySchool,{grade:3,cls:'Blue Owls',year:'2026/27'});
