@@ -28,11 +28,12 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-async function oeffnen() {
+async function oeffnen({time}={}) {
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 900 } });
   await ctx.route('**/*', (r) => (r.request().url().startsWith(server.url) ? r.continue() : r.abort()));
   await ctx.addInitScript(() => { window.claude = { hot: { snapshot(fn) { try { window.__bq = JSON.parse(JSON.stringify(fn())); } catch (e) {} } } }; window.AudioContext = undefined; });
   const page = await ctx.newPage(); const fehler = []; page.on('pageerror', (e) => fehler.push(e.message));
+  if(time)await page.clock.setFixedTime(new Date(time));
   await page.goto(server.url); await page.waitForSelector('#roleStudent');
   return { ctx, page, fehler };
 }
@@ -54,7 +55,9 @@ async function quest(page, name) {
 }
 
 test('school data in the grown-ups area (C1): correct Quest plus Evaluation details retain standards, next steps and learning skills; history of the assignments; school rating next to the app status', async () => {
-  const { ctx, page, fehler } = await oeffnen();
+  // This historical15Oct next step is inside the real56-day focus window on10Dec.
+  // Freeze only this fixture date; keep the exact teacher/source/content assertions.
+  const { ctx, page, fehler } = await oeffnen({time:'2026-12-10T12:00:00Z'});
   await login(page, 'student', 'kathie', 'Tiger-Lamp-River-4271');
   await page.locator('#adultBtn').click(); await login(page, 'adult', 'papa', 'langes-passwort');
   await page.waitForSelector('#pMenu');

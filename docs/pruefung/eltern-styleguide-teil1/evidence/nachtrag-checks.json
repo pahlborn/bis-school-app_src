@@ -6,8 +6,8 @@
   "author": "actual Codex development representative",
   "synthetic": true,
   "ownFocused": {
-    "distinctCases": 59,
-    "pass": 59,
+    "distinctCases": 61,
+    "pass": 61,
     "fail": 0,
     "skipped": 0,
     "components": [
@@ -35,6 +35,21 @@
         "node": "v22.23.4",
         "chromium": "141.0.7390.37",
         "note": "exact B4 EN oracle projection, unchanged historical record, old-pronoun rejection"
+      },
+      {
+        "cases": 2,
+        "files": [
+          "tests/schule.test.mjs",
+          "tests/evaluation-eltern-browser.test.mjs"
+        ],
+        "selection": [
+          "C1 school data in the grown-ups area",
+          "EV6.2 teacher read-only"
+        ],
+        "logSHA256": "5b0b6ea166eb4edaf910f01b9a9d3286a39a08f216d47ab051adeca6002eafbb",
+        "node": "v22.23.4",
+        "chromium": "141.0.7390.37",
+        "note": "actual targeted acceptance cases; every content/read-only/no-write/native stale-context assertion retained"
       }
     ]
   },
@@ -86,7 +101,19 @@
         "path": "tests/elternbereich-e2.test.mjs",
         "artifactSHA256": "2eca2c46b3a7de93e475805f8b41a6dd6d2934832f7c20a3a1b4fe27f5ff33e2",
         "currentSHA256": "8892862c8c11bbb3242bbaff9c0a4d72bf5e89a71a4ae1ef1ae5ae171c8241b1",
-        "reason": "exact Peter B4 expectation projection and old-line rejection in an E2 consumer test; this test is not imported/executed by any screenshot producer"
+        "reason": "exact Peter B4 expectation projection and old-line rejection in an E2 consumer test; not imported/executed by screenshot producers"
+      },
+      {
+        "path": "tests/evaluation-eltern-browser.test.mjs",
+        "artifactSHA256": "26b4af8b9c8dff82542bdaa18a9186590c8eb77a5af613c719405679c0e7cee4",
+        "currentSHA256": "086fb1d0b460bdaa2861e40933c21d0968015f66d441e3a34a52d0b2a0eef166",
+        "reason": "read-only syncIdle fixture getter and EV6.2-only wait for real teacher background sync before native Back/menu; all guards/assertions unchanged; not imported/executed by screenshot producers"
+      },
+      {
+        "path": "tests/schule.test.mjs",
+        "artifactSHA256": "e2ec867a52ae4882d0bb1641dc0d761a1cfc14932fc1906100c327df70d1827c",
+        "currentSHA256": "8358600f089be732d8f15fdaa3e7c0102700dd8b12b09ab188e0aa1fb8adda10",
+        "reason": "C1-only fixed browser date10Dec2026 for historical56-day expectation; all content assertions unchanged; not imported/executed by screenshot producers"
       }
     ],
     "protectedPathsDiffFromA072": []
@@ -100,6 +127,25 @@
     "logSHA256": "70f9ac0433584fb9a88e2d543c53085e79abf4616b953c304fecc56b81d4e973",
     "fixtureCorrection": "seed417 only during synchronous original startRound, real builders unchanged, original Math.random restored in finally; actual current kinds and restoration asserted"
   },
-  "currentFullCI": "pending on final E2/report head;294 run had a precise outdated B4 oracle failure; no total PASS claimed",
-  "independentReview": "Root arranged; terminal result pending, not simulated"
+  "currentFullCI": "pending on final C1/EV6 report head;294 had three observed failures E2a/C1/EV6.2; first red raw runs retained; no total PASS claimed",
+  "independentReview": "Root arranged; terminal result pending, not simulated",
+  "ci294ObservedFailures": [
+    {
+      "case": "E2a B4",
+      "observed": "historical EN oracle retained pronoun-bearing line; exact new B4 oracle projection now tested5/5"
+    },
+    {
+      "case": "C1",
+      "observed": "historical teacher next step crossed unchanged56-day cutoff; unchanged C1/source passes at10Dec and fails at11Dec",
+      "probeDec10": "1/1PASS",
+      "probeDec11": "0/1FAIL at original exact teacher label assertion",
+      "fix": "fix only C1 browserclock beforegoto, all literal assertions retained"
+    },
+    {
+      "case": "EV6.2",
+      "observed": "CI1382 old menu control unstable/detached then replacement hidden; teacher background sync still active through real Back/menu in local diagnostic",
+      "localDiagnostic": "1/1PASS; timeout not reproduced, actual background render-after-Back window traced",
+      "fix": "local readonly syncIdle getter/wait before actual teacher Back/menu, no forcedclick/timeoutstretch/sharedhelper change"
+    }
+  ]
 }

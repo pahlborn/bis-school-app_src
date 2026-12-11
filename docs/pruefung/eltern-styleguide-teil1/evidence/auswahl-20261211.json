@@ -15,7 +15,19 @@
       "path": "tests/elternbereich-e2.test.mjs",
       "artifactSHA256": "2eca2c46b3a7de93e475805f8b41a6dd6d2934832f7c20a3a1b4fe27f5ff33e2",
       "currentSHA256": "8892862c8c11bbb3242bbaff9c0a4d72bf5e89a71a4ae1ef1ae5ae171c8241b1",
-      "reason": "exact Peter B4 expectation projection and old-line rejection in an E2 consumer test; this test is not imported/executed by any screenshot producer"
+      "reason": "exact Peter B4 expectation projection and old-line rejection in an E2 consumer test; not imported/executed by screenshot producers"
+    },
+    {
+      "path": "tests/evaluation-eltern-browser.test.mjs",
+      "artifactSHA256": "26b4af8b9c8dff82542bdaa18a9186590c8eb77a5af613c719405679c0e7cee4",
+      "currentSHA256": "086fb1d0b460bdaa2861e40933c21d0968015f66d441e3a34a52d0b2a0eef166",
+      "reason": "read-only syncIdle fixture getter and EV6.2-only wait for real teacher background sync before native Back/menu; all guards/assertions unchanged; not imported/executed by screenshot producers"
+    },
+    {
+      "path": "tests/schule.test.mjs",
+      "artifactSHA256": "e2ec867a52ae4882d0bb1641dc0d761a1cfc14932fc1906100c327df70d1827c",
+      "currentSHA256": "8358600f089be732d8f15fdaa3e7c0102700dd8b12b09ab188e0aa1fb8adda10",
+      "reason": "C1-only fixed browser date10Dec2026 for historical56-day expectation; all content assertions unchanged; not imported/executed by screenshot producers"
     }
   ],
   "selection": "four actual routes x390/820 xHoney light/dark xApp/Guide=32, plus530Help badges4; page20 is Overview state",
