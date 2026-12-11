@@ -112,7 +112,11 @@ export async function elternAnsicht(page) {
 /** Open a view of the grown-ups area with real clicks: 'settings', 'help' or null (overview). */
 export async function elternAnsichtOeffnen(page, ziel) {
   const jetzt=await elternAnsicht(page);if(jetzt===ziel)return;
-  if(!ziel){const seen=new Set();while(true){const back=page.locator('#pSetBack,#pHelpBack,#pPracticeBack,#pBack,#pAboutBack,#pConceptBack,#kBack,#pEvaluations [data-practice-go]').first();if(!await back.count())break;const before=await page.evaluate(()=>({href:location.href,entry:history.state?.bqReading||null})),key=JSON.stringify(before);if(seen.has(key))throw Error('parent Back did not advance to its actual origin');seen.add(key);await back.click();await page.waitForFunction(before=>location.href!==before.href||(history.state?.bqReading||null)!==before.entry,before);}await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
+  if(!ziel){const seen=new Set();while(true){
+    const back=page.locator(':is(#pSetBack,#pHelpBack,#pPracticeBack,#pBack,#pAboutBack,#pConceptBack,#kBack,#pEvaluations [data-practice-go],[data-eval-page-frame] [data-eval-back]):visible').first();if(!await back.count())break;
+    const before=await page.evaluate(()=>({href:location.href,entry:history.state?.bqReading||null,evaluationFrame:!!document.querySelector('[data-eval-page-frame]')})),key=JSON.stringify(before);if(seen.has(key))throw Error('parent Back did not advance to its actual origin');seen.add(key);
+    await back.click();await page.waitForFunction(before=>location.href!==before.href||(history.state?.bqReading||null)!==before.entry||!!document.querySelector('[data-eval-page-frame]')!==before.evaluationFrame,before);
+  }await page.waitForSelector('#pSetBack, #pHelpBack',{state:'detached'});return;}
   if(ziel==='evaluations'){await elternAnsichtOeffnen(page,'practice');await page.locator('[data-practice-link]').click();await page.waitForSelector('#pEvaluations');return;}
   if(ziel==='practice'){await elternMenueAktion(page,'#pPractice');await page.waitForSelector('#pPracticeBack');return;}
   await elternMenueAktion(page,ziel==='settings'?'#pSettings':'#pHelp');await page.waitForSelector(ziel==='settings'?'#pSetBack':'#pHelpBack');

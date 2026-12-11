@@ -291,7 +291,15 @@ test('T4 English: the same view, no German', async () => {
     assert.ok(!text.includes(w), 'German in English: ' + w);
   assert.ok(text.includes('Consolidating (C)'),'original full rating in English');
   const visibleDetail=k.locator('div.psdet[data-psdetrow="0"]');assert.equal(await visibleDetail.isVisible(),true);const sourceHeadings=visibleDetail.locator('.bq-detail-box > h3.bq-mini-title').filter({hasText:/^(Strengths|Areas of Development)$/});assert.deepEqual(await sourceHeadings.allTextContents(),['Strengths','Areas of Development'],'original English heading text nodes stay exact');for(const heading of await sourceHeadings.all()){assert.equal(await heading.isVisible(),true);assert.deepEqual(await heading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});}
-  assert.deepEqual(await k.locator('select[data-psf="period"] option').allInnerTexts(), ['All', 'Last 8 weeks', 'This school year']);
+  const period=k.locator('select[data-psf="period"]'),ordered=[['year','This school year',false],['8w','Last 8 weeks',false],['all','All',false]];
+  const periodDisplay=async selected=>{assert.deepEqual(await period.locator('option').evaluateAll(xs=>xs.map(e=>[e.value,e.textContent,e.disabled])),ordered,'actual Guide option order with complete original English labels and values');assert.equal(await period.inputValue(),selected,'display order does not change the selected filter');};
+  await periodDisplay('all');
+  // The actual former order must fail, even while the selected value and all
+  // option labels/values/disabled states remain exactly the same.
+  await period.evaluate(e=>{e.insertBefore(e.querySelector('[value="all"]'),e.firstElementChild);e.value='all';});assert.equal(await period.inputValue(),'all');await assert.rejects(periodDisplay.bind(null,'all'),assert.AssertionError,'old All/8w/year display order fails the unchanged Guide order');await period.evaluate(e=>{e.append(e.querySelector('[value="all"]'));e.value='all';});await periodDisplay('all');
+  const today=await page.evaluate(()=>{const d=new Date(),pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());});
+  for(const value of['year','8w','all']){await period.selectOption(value);await periodDisplay(value);const expected=erwartet({period:value},today);assert.deepEqual(await zeilen(page),expected,'original independent period filtering stays correct in English');assert.equal((await k.locator('.pscount').innerText()).trim(),`${expected.length} of 60 assignments`);}
+
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
