@@ -14,6 +14,7 @@ EN wurde zuerst formuliert, DE folgt dem unveränderten Guide. Schulbegriffe und
 |4 · Geschlossen durch Eltern|Sie haben „Nicht mehr extra üben“ gewählt.|You chose “Stop extra practice.”|Exakter H04-Text aus bestehendem `GAP_TEXT`; nun auch kompakte Steuerungszeile.|
 |4 · Geschlossen laut Evaluation|Laut Evaluation: {Stufe}.|Evaluation: {Stufe}.|Exakter H04-Text mit tatsächlicher M-/E-Stufe. Ursprüngliches Datum und Verlauf bleiben.|
 |5/9 · Startknopf|Evaluation übernehmen|Bring in an evaluation|Ersetzt „Evaluation hinzufügen“ / “Add evaluation”; restliche bereits so benannte Aktionen bleiben.|
+|5.4 · Primärer Rücknahmeknopf|Evaluation zurücknehmen|Confirm withdrawal|DE wörtlich wie tatsächliche Guide5.4-Vorlage; bestehendes gleichbedeutendes EN bleibt nach Regel8. Überschrift, Erklärung, Handler und Ereignisse unverändert.|
 |5 · Importkarte|Zuletzt übernommen: {Datum} ({Fach})|Last brought in: {Datum} ({Fach})|Guide-Metazeile aus dem tatsächlichen neuesten vorhandenen Datensatz.|
 |5 · Schritt 1, Web|Text der Evaluation aus Toddle einfügen.|Paste the evaluation text from Toddle.|Keine Toddle-Schaltfläche oder iPad-Fähigkeit im Web erfunden.|
 |5 · Schritt 1, vorhandene iPad-Fähigkeit|Text der Evaluation aus Toddle einfügen; auf dem iPad auch „Aus Toddle“.|Paste the evaluation text from Toddle; on iPad, you can also choose “From Toddle.”|Gleicher bisheriger Capability-Schalter.|

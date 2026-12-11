@@ -7574,7 +7574,7 @@ function schoolEvaluationHTML(){
     const title=de?'Evaluation zurücknehmen':'Withdraw evaluation';
     const explanation=de?'Der Eintrag bleibt im Fassungsverlauf. Nach dem Abgleich liefert er keine gezielten Karten mehr für neue Tagesrunden.':'The evaluation remains in the revision history. After syncing, it stops adding targeted cards to new daily rounds.';
     content=`<div class="bq-question bq-question--raised"><h3>${title}</h3>${child}<p>${esc(d.title)} · ${fmtDay(d.day)}</p><p>${explanation}</p>
-      <div class="bq-actions"><button class="bq-button btn" type="submit">${de?'Rücknahme bestätigen':'Confirm withdrawal'}</button>${cancel}</div></div>`;
+      <div class="bq-actions"><button class="bq-button btn" type="submit">${de?'Evaluation zurücknehmen':'Confirm withdrawal'}</button>${cancel}</div></div>`;
   } else if(d.preview){
     const exercise=SCHOOL_EVALUATION_EXERCISES[SCHOOL_EVALUATION_TARGETS[d.standard].focus];
     const hasFocus=schoolEvaluationNeedsPractice(d.rating);

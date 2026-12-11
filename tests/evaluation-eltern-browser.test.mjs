@@ -309,10 +309,10 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   detail = await showDetails(P.page, correctedTitle);
   assert.ok((await detail.innerText()).includes(roundingTitle), 'previous title is visible in the parent history');
   await detail.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).click();
-  await form.getByRole('button', { name: 'Rücknahme bestätigen', exact: true }).waitFor();
+  await form.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).waitFor();
   assert.equal((await evaluationEvents(P.page)).length, 3);
   assert.equal((await evaluationEvents(K.page)).length, 3);
-  await form.getByRole('button', { name: 'Rücknahme bestätigen', exact: true }).click();
+  await form.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).click();
   const withdrawal = (await evaluationEvents(P.page)).find(({ payload }) => payload.withdrawn)?.payload;
   assert.ok(withdrawal);
   assert.equal(withdrawal.evaluation, rounding.evaluation);
@@ -918,7 +918,7 @@ test('EV4 revisions: document correction, sync conflict guard, resolution and wi
   assert.deepEqual(corrected.standardOverrides,{'E-W1':'M'});
   details=await showDetails(P.page,corrected.title);
   await details.locator('[data-pseval-op="withdraw"]').click();
-  await form.getByRole('button',{name:'Rücknahme bestätigen',exact:true}).click();
+  await form.getByRole('button',{name:'Evaluation zurücknehmen',exact:true}).click();
   events=await evaluationEvents(P.page);
   assert.equal(events.length,4);
   const withdrawn=events.find(e=>e.payload.withdrawn).payload;

@@ -1,61 +1,64 @@
 {
   "schema": 1,
   "task": "CODEX-BQ-PARENT-TEIL2-20261211-01",
-  "atUTC": "2026-12-11T09:30:41.729227+00:00",
-  "sourceSHA256": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
+  "atUTC": "2026-12-11T09:32:57.949010+00:00",
+  "sourceSHA256": "bcfadf4b96a06a85ac1f52fa0e208ded4c4f7ce04b93c3518a4cbed320dd3fef",
   "status": "corrective checkpoint; independent overall UI acceptance blocked on pending shared fieldset/legend clarification",
   "costs": "unknown",
   "currentInputs": {
-    "index.html": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
-    "tests/eltern-styleguide-teil2.test.mjs": "ec300a3557898d50e3dca4923cde82ae0d5c8b05489edda7a0f1abf92d58d668",
-    "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+    "tests/evaluation-eltern-browser.test.mjs": "90774b534eca241ad01c043a32403c12090df2de292b04881ae5d40a6e96bd4b",
+    "index.html": "bcfadf4b96a06a85ac1f52fa0e208ded4c4f7ce04b93c3518a4cbed320dd3fef",
+    "tests/eltern-styleguide-teil2.test.mjs": "87ed2a8ac4c3893a4b3593df70585102c48727cb06c99b96fe680b8c17a57815",
+    "tests/paket3-schritt2.test.mjs": "5678e827e0970e4a9c24ec8d05b8d6894e1507fc727540017ce4235231cfca5b",
     "tests/module/eltern-styleguide-teil2-guard.test.mjs": "4e4cd6a8c49fbe28a33cf6c6dde5b00f24630cd68c40d55871e8e666ad831b4b",
-    "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6c356f9d59990482aaa5e4a7fdfecada4c7fe4b9d1dc70f0465572130cf57457",
+    "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6717660a6fc89ff559f5d87f56931b8c36d1f8834edcfdc720d3764fd1a1ba34",
     "werkzeug/eltern-styleguide/teil2-pages.mjs": "c95ea03c84f0db2f57c5e16599677c87dd4c8573b494792053eed6f03fb7d2c9"
   },
   "targeted": {
     "run": {
-      "started": "2026-12-11T09:28:41.333568+00:00",
-      "finished": "2026-12-11T09:29:48.585967+00:00",
+      "started": "2026-12-11T09:31:47.102611+00:00",
+      "finished": "2026-12-11T09:32:19.114930+00:00",
       "command": [
         "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
         "--test",
         "--test-concurrency=1",
-        "--test-name-pattern=Teil2 H02|Teil2 local manual editor|Teil2 source review|Teil2 remapping|Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains|^C: locked/manual effects|imported teacher and self criteria",
+        "--test-name-pattern=Teil2 remapping|Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains|^B: evaluation page|^EV4 revisions",
         "tests/eltern-styleguide-teil2.test.mjs",
         "tests/paket3-schritt2.test.mjs",
-        "tests/styleguide-ui-reparatur.test.mjs",
+        "tests/evaluation-eltern-browser.test.mjs",
         "tests/module/eltern-styleguide-teil2-guard.test.mjs",
         "tests/module/eltern-styleguide-teil1-guard.test.mjs"
       ],
       "exit": 0,
       "before": {
-        "index.html": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
-        "tests/eltern-styleguide-teil2.test.mjs": "ec300a3557898d50e3dca4923cde82ae0d5c8b05489edda7a0f1abf92d58d668",
-        "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+        "tests/evaluation-eltern-browser.test.mjs": "90774b534eca241ad01c043a32403c12090df2de292b04881ae5d40a6e96bd4b",
+        "index.html": "bcfadf4b96a06a85ac1f52fa0e208ded4c4f7ce04b93c3518a4cbed320dd3fef",
+        "tests/eltern-styleguide-teil2.test.mjs": "87ed2a8ac4c3893a4b3593df70585102c48727cb06c99b96fe680b8c17a57815",
+        "tests/paket3-schritt2.test.mjs": "5678e827e0970e4a9c24ec8d05b8d6894e1507fc727540017ce4235231cfca5b",
         "tests/module/eltern-styleguide-teil2-guard.test.mjs": "4e4cd6a8c49fbe28a33cf6c6dde5b00f24630cd68c40d55871e8e666ad831b4b",
-        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6c356f9d59990482aaa5e4a7fdfecada4c7fe4b9d1dc70f0465572130cf57457",
+        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6717660a6fc89ff559f5d87f56931b8c36d1f8834edcfdc720d3764fd1a1ba34",
         "werkzeug/eltern-styleguide/teil2-pages.mjs": "c95ea03c84f0db2f57c5e16599677c87dd4c8573b494792053eed6f03fb7d2c9"
       },
       "after": {
-        "index.html": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
-        "tests/eltern-styleguide-teil2.test.mjs": "ec300a3557898d50e3dca4923cde82ae0d5c8b05489edda7a0f1abf92d58d668",
-        "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+        "tests/evaluation-eltern-browser.test.mjs": "90774b534eca241ad01c043a32403c12090df2de292b04881ae5d40a6e96bd4b",
+        "index.html": "bcfadf4b96a06a85ac1f52fa0e208ded4c4f7ce04b93c3518a4cbed320dd3fef",
+        "tests/eltern-styleguide-teil2.test.mjs": "87ed2a8ac4c3893a4b3593df70585102c48727cb06c99b96fe680b8c17a57815",
+        "tests/paket3-schritt2.test.mjs": "5678e827e0970e4a9c24ec8d05b8d6894e1507fc727540017ce4235231cfca5b",
         "tests/module/eltern-styleguide-teil2-guard.test.mjs": "4e4cd6a8c49fbe28a33cf6c6dde5b00f24630cd68c40d55871e8e666ad831b4b",
-        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6c356f9d59990482aaa5e4a7fdfecada4c7fe4b9d1dc70f0465572130cf57457",
+        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6717660a6fc89ff559f5d87f56931b8c36d1f8834edcfdc720d3764fd1a1ba34",
         "werkzeug/eltern-styleguide/teil2-pages.mjs": "c95ea03c84f0db2f57c5e16599677c87dd4c8573b494792053eed6f03fb7d2c9"
       },
       "unchanged": true
     },
-    "tests": 10,
-    "pass": 10,
+    "tests": 7,
+    "pass": 7,
     "fail": 0,
     "cancel": 0,
     "skip": 0,
     "todo": 0
   },
   "producer": {
-    "receiptSHA256": "f25f800f9e498b5affdf50f04226c36cd30f871294f4671e9221445d438614f6",
+    "receiptSHA256": "25b024f1d4dc2ecfb3dd9c006f1c3a7ec83a91c72ab4dd646119a4de8a11fb75",
     "harnessSHA256": "c95ea03c84f0db2f57c5e16599677c87dd4c8573b494792053eed6f03fb7d2c9",
     "states": 42,
     "pairs": 42,
@@ -64,8 +67,8 @@
     "configs": [
       "de:light"
     ],
-    "sourceBefore": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
-    "sourceAfter": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
+    "sourceBefore": "bcfadf4b96a06a85ac1f52fa0e208ded4c4f7ce04b93c3518a4cbed320dd3fef",
+    "sourceAfter": "bcfadf4b96a06a85ac1f52fa0e208ded4c4f7ce04b93c3518a4cbed320dd3fef",
     "viewportChecks": [
       {
         "nativeViewport": "App second actual criterion fieldset",
@@ -249,6 +252,12 @@
     },
     "final-inline-producer.log": {
       "sha256": "987c64a509e7772e7b27ff817903ee8923d1137d6a0f736b84e9546177d0ab48"
+    },
+    "final-caption.log": {
+      "sha256": "88d3b936f4d55f114250fb4eec6c78d0b5f2eea8ffa3b79514e9cfb534d58d6e"
+    },
+    "final-caption-producer.log": {
+      "sha256": "987c64a509e7772e7b27ff817903ee8923d1137d6a0f736b84e9546177d0ab48"
     }
   },
   "externalHistorical4ba": {
@@ -268,7 +277,7 @@
     "archiveSHA256": "c4f20946f1c084eaaef202e55e0ca6bcb44aa22abbdf79320ce210648d67c799",
     "currentSourceBinding": false
   },
-  "historicalPreviousCheckpoint": "c4eec86b356920fdf9afe37bfbd1149151de79c6",
+  "historicalPreviousCheckpoint": "f6a00eef131371a7bb7ad825ad3de3b52142c104",
   "presentationOnlyInlineWithdrawal": {
     "mapping": [
       "existing evaluation id",
@@ -279,5 +288,53 @@
     "filterFallback": "same bound node retained at original primary slot if matching evaluation is filtered out; reset repositions the same node",
     "restore": "Cancel and explicit Confirm restore original primary import area",
     "originalBinderGuard": "bindSchoolEvaluation:3 exact presentation inverses; bindSchoolList:1 exact visual redraw block inverse; entire remaining original function bodies unchanged"
+  },
+  "historicalFullInline10": {
+    "run": {
+      "started": "2026-12-11T09:28:41.333568+00:00",
+      "finished": "2026-12-11T09:29:48.585967+00:00",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=Teil2 H02|Teil2 local manual editor|Teil2 source review|Teil2 remapping|Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains|^C: locked/manual effects|imported teacher and self criteria",
+        "tests/eltern-styleguide-teil2.test.mjs",
+        "tests/paket3-schritt2.test.mjs",
+        "tests/styleguide-ui-reparatur.test.mjs",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs",
+        "tests/module/eltern-styleguide-teil1-guard.test.mjs"
+      ],
+      "exit": 0,
+      "before": {
+        "index.html": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
+        "tests/eltern-styleguide-teil2.test.mjs": "ec300a3557898d50e3dca4923cde82ae0d5c8b05489edda7a0f1abf92d58d668",
+        "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs": "4e4cd6a8c49fbe28a33cf6c6dde5b00f24630cd68c40d55871e8e666ad831b4b",
+        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6c356f9d59990482aaa5e4a7fdfecada4c7fe4b9d1dc70f0465572130cf57457",
+        "werkzeug/eltern-styleguide/teil2-pages.mjs": "c95ea03c84f0db2f57c5e16599677c87dd4c8573b494792053eed6f03fb7d2c9"
+      },
+      "after": {
+        "index.html": "a4f72584d5c26e848a770b954589527be9f50894b9ebb44092e502ffe7571555",
+        "tests/eltern-styleguide-teil2.test.mjs": "ec300a3557898d50e3dca4923cde82ae0d5c8b05489edda7a0f1abf92d58d668",
+        "tests/paket3-schritt2.test.mjs": "d45b1940afe7b198e03cf2996bb09f05d822e9c2d3fbc502c6437f861c58c2b6",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs": "4e4cd6a8c49fbe28a33cf6c6dde5b00f24630cd68c40d55871e8e666ad831b4b",
+        "tests/fixtures/eltern-styleguide-teil2-allowance.json": "6c356f9d59990482aaa5e4a7fdfecada4c7fe4b9d1dc70f0465572130cf57457",
+        "werkzeug/eltern-styleguide/teil2-pages.mjs": "c95ea03c84f0db2f57c5e16599677c87dd4c8573b494792053eed6f03fb7d2c9"
+      },
+      "unchanged": true
+    },
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "cancel": 0,
+    "skip": 0,
+    "todo": 0
+  },
+  "caption": {
+    "de": "Evaluation zurücknehmen",
+    "en": "Confirm withdrawal",
+    "deSource": "actual immutable Guide5.4 primary button",
+    "enDisposition": "existing equivalent English retained under rule8",
+    "handlerChanges": false
   }
 }
