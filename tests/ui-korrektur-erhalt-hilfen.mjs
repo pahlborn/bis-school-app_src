@@ -37,6 +37,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
  const revisedFAQ=e=>!!e.closest('[data-faq="selection"],[data-faq="locked"],[data-faq="goal"],[data-faq="support"]')&&!e.closest('summary');
  const revisedIntro=e=>!!e.closest('.ppreview > p,.ppreview > .bq-stack > p,.ppreview > .bq-disclosure__body > p');
  const teil1=!!window.__uiFunctionBytes?.parentConceptHTML;
+ const teil2=!!window.__uiFunctionBytes?.schoolEvaluationFrameHTML;
  const revisedAdvice=e=>{const q=e.closest('[data-parent-quest]')?.dataset.parentQuest;return ['numbers','round','combos','wordprob','detective'].includes(q)&&!!e.closest('.phpart.trip > ul > li:not(:last-child)')||['wordprob','combos'].includes(q)&&!!e.closest('.phpart.way > p:first-of-type');};
  const addedOverviewFooter=e=>!!e.closest('#pWhere > p.bq-muted:last-child')&&!e.closest('.pother');
 
@@ -52,6 +53,22 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   if(e.closest('#pFirstSteps li > a')||e.matches('a[data-phelp-concept]'))value=value.replace(/ ›$/,'');
   if(e.matches('#pFirstSteps [data-evaluation-new]')&&value==='Evaluations')value='Evaluation übernehmen';
   if(e.matches('[data-all-unlocks]')&&value==='Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›')value='Alle Fächer: Quests freigeben ›';
+  if(teil2&&e.matches('[data-eval-action="open"]')){if(norm(e.textContent)!=='Evaluation übernehmen')issues.push('exact Part2 evaluation-start copy');if(value==='Evaluation übernehmen')value='Evaluation hinzufügen';}
+  if(teil2&&e.closest('[data-native-check="pSchoolWeak"]')&&value==='Nur mit C oder RS')value='Nur Consolidating (C) / Requires support (RS)';
+  if(e.matches('#pSchoolEvaluation > form > h2')&&value==='3 · Evaluation übernehmen')value='Evaluation übernehmen';
+  return value;
+ };
+ // Part2 copy projections are exact, ID-scoped and validated before the
+ // historical token comparison. They preserve all unrelated facts and fields.
+ const normalizePart2=(value,e)=>{
+  if(!teil2)return value;
+  const child=window.__step2.read('name','');
+  const rows=[
+   ['#pAllUnlocks > .bq-disclosure__body > p:first-of-type',`Zum Start sind die ersten Quests jedes Fachs freigegeben, damit ${child} sofort üben kann. Weitere Quests geben Sie frei, wenn sie in der Schule drankommen oder ${child} neugierig ist. Was in der Klasse noch nicht dran war, können Sie sperren.`,'Zum Start sind die ersten Quests jedes Fachs frei. Weitere geben Sie frei, wenn sie in der Schule drankommen oder Ihr Kind neugierig ist.','unlock introduction'],
+   ['#pPracticeSheets > p:last-child',`Neue Blätter: auf der Startseite von ${child} („📄 Practice sheet“) oder bei einer Quest in der Fachansicht.`,'Neue Blätter entstehen auf der Startseite des Kindes unter „Practice sheet“ oder bei einer Quest in der Fachansicht.','worksheet footer'],
+   ['[data-practice-panel] > p','Learning goals sind alle bewerteten Standards einer Evaluation. Standards mit M übt Big Quest nicht extra.','Learning goals entstehen aus Evaluations. Standards mit M übt Big Quest nicht extra.','rated-standard definition']
+  ];
+  for(const [selector,current,previous,label]of rows)if(e.matches(selector)&&(label!=='rated-standard definition'||value.startsWith('Learning goals')&&window.__step2.schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn))){if(norm(e.textContent)!==current)issues.push('exact Part2 '+label);return value===current?previous:value;}
   return value;
  };
  const issues=[],facts={},outside=[],seen=new Set(),deviceFields=[...document.querySelectorAll('.kgeraete > li > span.small')],deviceTimes=window.__uiDeviceTimes?.()||[];
@@ -63,12 +80,20 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
  // changed header before comparing its retained selected-child fact.
  const header=document.querySelector('#aboutBody .bq-parent-header'),l6=!!header?.querySelector('.bq-parent-bar .bq-parent-flag'),headerParts=header?[...header.querySelectorAll('.bq-parent-bar,.bq-parent-title,#pMenuPopup,#pKidPopup')]:[];
  if(header){const name=norm(header.querySelector('.bq-parent-child')?.textContent),menu=norm(header.querySelector('#pMenuPopup')?.textContent),bar=norm(header.querySelector('.bq-parent-bar')?.textContent);if(bar!==(l6?'☰HilfeAbmelden':'Elternbereich ·'+name+'Hilfe☰'))issues.push('L6 exact header bar');if(menu!==(l6?'Evaluations & Aufgabensteuerung⚙ EinstellungenÜber Big Quest':'Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden'))issues.push('L6 exact chapter menu');if(l6&&norm(header.querySelector('.bq-parent-title')?.textContent)!=='👪 ElternbereichKind'+name)issues.push('L6 exact selected-child row');}
+ const weakControl=document.querySelector('[data-native-check="pSchoolWeak"]');if(teil2&&weakControl&&weakControl.textContent!=='Nur mit C oder RS')issues.push('exact approved Page5 weak-filter copy');
+ const listChild=document.querySelector('[data-eval-list-child]'),selectedChild=header?.querySelector('.bq-parent-child'),selectedLabel=norm(selectedChild?.querySelector(':scope > span:first-child')?.textContent||selectedChild?.textContent);if(teil2&&listChild&&norm(listChild.textContent)!==selectedLabel)issues.push('exact selected-child copy beside the Page5 Back link');
+ const sort=document.querySelector('#pEvaluations [data-psf="sort"]');if(teil2&&sort)issues.push('Part2 expressly removed Sort control');if(sort&&(JSON.stringify([...sort.options].map(e=>[e.value,e.textContent]))!==JSON.stringify([['date','Datum (neueste zuerst)'],['subject','Fach'],['level','Einstufung (schwächste zuerst)']])||norm(sort.closest('label').firstChild.textContent)!=='Sortieren'))issues.push('exact historical Sort control before approved5.1 removal');
+ const steps=document.querySelector('#pEvaluations ol.bq-step-cards'),stepBefore=['· Text einfügen','· Big Quest ersetzt Namen auf diesem Gerät. Sie erlauben den Versand je Evaluation.','', '· erst dann wird gespeichert'],stepAfter=['Text der Evaluation aus Toddle einfügen.','Namen ersetzt Big Quest selbst. Mit Ihrer Erlaubnis geht der Text an Claude.','Big Quest ordnet das Fach zu und zeigt jeden Standard mit Stufe und der Quest, die es übt.','Erst jetzt wird gespeichert. Fokus und „Practise Today“ passen sich an.'];
+ if(steps){const cards=[...steps.children];if(cards.length!==4)issues.push('four complete introduction cards');cards.forEach((card,i)=>{if(norm(card.querySelector('p')?.textContent)!==(teil2?stepAfter:stepBefore)[i])issues.push('exact approved step-card copy '+i);});}
  const walker=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){const n=walker.currentNode,e=n.parentElement;if(!norm(n.textContent)||!reachable(e)||e.closest('script,style,option,svg,.sr,.sr-only,.pslabels,[aria-hidden="true"],[data-bq-ordinal]'))continue;
   const e1Issue=e.closest('[data-issue="BQ-3002"]');
   if(e1Issue&&!e.closest('[data-issue="BQ-3002"] > summary')){if(!seen.has(e1Issue)){const shape=[...(e1Issue.querySelector(':scope > .bq-inline-body')||e1Issue).children].filter(x=>x.tagName!=='SUMMARY'&&reachable(x)).map(x=>[x.tagName,norm(x.textContent)]);if(JSON.stringify(shape)!==JSON.stringify(e1Help[baseline?'before':'after']))issues.push('E1 exact entire approved empty parent help copy/structure; no hidden row/history exemption');outside.push('APPROVED_E1_CURRENT_HELP_COPY');seen.add(e1Issue);}continue;}
   if(e.matches('#pLearnMore > .bq-row > span.bq-muted')){if(baseline||norm(n.textContent)!=='Anwenderhandbuch')issues.push('Nachtrag B3 exact approved handbook subtitle');continue;}
   if(removed(e))continue;
+  if(e.matches('[data-eval-list-child]'))continue; // Exact repeated selected-child fact validated against the visible retained parent header.
+  if(e.closest('#pEvaluations label')?.contains(sort)||steps?.contains(e)&&e.closest('p'))continue;
+
   if(revisedFAQ(e)||revisedIntro(e)||revisedAdvice(e)||addedOverviewFooter(e)){
    if(teil1){const group=e.closest('[data-faq]')?.dataset.faq||(revisedAdvice(e)?'advice-'+e.closest('[data-parent-quest]').dataset.parentQuest:addedOverviewFooter(e)?'overview-footer':'coming-intro'),bag=facts['TEIL1-current-'+group]||(facts['TEIL1-current-'+group]={});for(const token of norm(n.textContent).toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu)||[])bag[token]=(bag[token]||0)+1;}
    continue;
@@ -86,7 +111,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   if(first?.contains(e)){if(!seen.has(first)){outside.push('APPROVED_UI028_FIRST_STEP');seen.add(first);}continue;}
   if(e.matches('h2')&&e.closest('[data-psec="extras"]')&&norm(e.textContent)==='Extras'){if(!baseline)issues.push('UI027 duplicate embedded Extras');continue;}
   let value=e.closest('#pStandardCatalog > summary')?'APPROVED_MAPPING_CATALOGUE_TITLE':norm(n.textContent);if(e.matches('#pGlance > p')&&e.firstChild===n)value=value.replace(/^[^\p{L}\p{N}]+/u,'');if(e.matches('[data-sync-details]'))value=value.replace(/ ›$/,'');if(e.closest('.pissue > summary'))value=value.replace(/^(BQ-\d+)\s*·\s*/,'$1 ');if(deviceFields.includes(e))value=deviceTimes[deviceFields.indexOf(e)]?.stable||value;if(baseline&&e.closest('[data-locked-quest]'))value=value.replace(/^🔒\s*/,'');
-  value=normalizeTeil1(value,e);
+  value=normalizePart2(normalizeTeil1(value,e),e);
   // UI007 merges the old duplicate active Learning-goal label into the source badge.
   if(baseline&&e.closest('.pfmode > .pv-row')&&/^Learning goal(?: ·|$)/.test(value)&&!value.includes('Evaluation'))value=value.replace(/^Learning goal(?: · )?/,'');
   const code=value.match(/^(\d+\s*×\s*)?(RS|C|M|E)$/);if(code&&e.matches('.bq-rating-outline,.bq-badge--assessment'))value=(code[1]||'')+grade[code[2]];
@@ -94,6 +119,7 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
  }
  const fields=[];
  for(const e of document.querySelectorAll('#app input,#app select,#app textarea')){
+  if(e.matches('#pEvaluations [data-psf="sort"]'))continue; // Exact5.1 control removal, validated above; no other field exemption.
   if(e.name==='storyCapChoice')continue;
   const proxy=e.id?document.querySelector('[data-native-check="'+e.id+'"]'):null,editor=e.name==='source'?e.closest('[data-eval-consent]')?.querySelector('[data-source-review]'):null,radio=e.id==='storyCap'?document.querySelector('[name="storyCapChoice"]'):null,emoji=e.id==='ppEmoji'?document.querySelector('[data-select-field="ppEmoji"]'):null;
   const view=proxy||editor||radio||emoji||e,logical=reachable(view);if(!logical&&!reachable(e))continue;
@@ -102,10 +128,19 @@ export async function correctionSnapshot(page,{baseline=false}={}){return page.e
   if(editor&&(editor.getAttribute('role')!=='textbox'||editor.getAttribute('aria-multiline')!=='true'||norm(editor.innerText)!==norm(e.value)||!editor.checkVisibility()))issues.push('UI016 visible editable logical source field and exact sink');
   if(radio){const xs=[...document.querySelectorAll('[name="storyCapChoice"]')];if(JSON.stringify(xs.map(x=>x.value))!==JSON.stringify(['1','2','3'])||xs.filter(x=>x.checked).length!==1||xs.find(x=>x.checked)?.value!==e.value)issues.push('K02 same three values and selected backing field');}
   if(proxy&&(proxy.getAttribute('role')!=='checkbox'||proxy.getAttribute('aria-checked')!==String(e.checked)||proxy.disabled!==e.disabled))issues.push('UI015 canonical check and backing state');
-  fields.push({key,type:e.type,label,value:e.type==='password'?'PASSWORD':e.value,checked:e.type==='checkbox'?e.checked:null,disabled:e.disabled,required:e.required,options:e.tagName==='SELECT'?[...e.options].map(x=>[x.value,x.textContent,x.disabled]):null,visible:view.checkVisibility()});
+  let options=e.tagName==='SELECT'?[...e.options].map(x=>[x.value,x.textContent,x.disabled]):null;
+  if(teil2&&e.matches('select[name="doc-area"]')){
+   for(const [value,current,previous]of [['learner','Me as a Learner','Lernen'],['events','Events','Veranstaltungen']]){const option=options.find(x=>x[0]===value);if(!option||option[1]!==current)issues.push('exact Part2 subject display '+value);else option[1]=previous;}
+  }
+  if(teil2&&e.matches('[data-psf="period"]')){
+   const approved=[['year','Dieses Schuljahr',false],['8w','Letzte 8 Wochen',false],['all','Alle',false]];
+   if(JSON.stringify(options)!==JSON.stringify(approved)||label!=='ZeitraumDieses SchuljahrLetzte 8 WochenAlle')issues.push('exact Part2 period display order and captions');
+   else{options=[['all','Alles',false],['8w','Letzte 8 Wochen',false],['year','Dieses Schuljahr',false]];label='ZeitraumAllesLetzte 8 WochenDieses Schuljahr';}
+  }
+  fields.push({key,type:e.type,label,value:e.type==='password'?'PASSWORD':e.value,checked:e.type==='checkbox'?e.checked:null,disabled:e.disabled,required:e.required,options,visible:view.checkVisibility()});
  }
  const actions=[];
- for(const e of document.querySelectorAll('#app button,#app a[href],#app summary[data-psdet]')){if(!reachable(e)||removed(e)||revisedFAQ(e)||e.matches('[data-native-check],[data-select-field]')||e.closest('[aria-hidden="true"]'))continue;const attrs=[...e.attributes].filter(a=>a.name==='id'||a.name==='href'&&!e.hasAttribute('data-focus-setting')&&!e.matches('#pHelp,#pPractice,#pSettings,#pAbout,#pBack,#pHelpBack,#pSetBack,#pPracticeBack,#pEvaluations > [data-practice-go],[data-evaluation-new]')||a.name.startsWith('data-')&&!['data-check-bound','data-select-bound','data-pressed','data-exit-bound','data-profile-target'].includes(a.name)).map(a=>[a.name==='data-pmore'&&e.matches('a.psubject-retained')?'data-psubj':a.name,a.name==='data-pseval'||a.name==='data-pseval-choice'||a.name==='data-eval-history'?'DYNAMIC_ID':a.name==='data-kweg'?deviceTimes.find(d=>d.key===a.value)?.stableKey||a.value:(a.name==='href'&&e.matches('[data-help-go="catalog"]')?'APPROVED_MAPPING_CATALOGUE_DESTINATION':a.value).replace(/([?&]kind=)[^&]+/,'$1CHILD').replace(/^p_[A-Z0-9]+$/,'SYNTHETIC_ACCOUNT')]).sort();const subject=e.dataset.psubj||(e.matches('a.psubject-retained')?e.dataset.pmore:null),subjectName=subject?(e.querySelector('.pname strong')?.textContent||e.textContent):null;const key=subject?region(e)+'|SUBJECT:'+subject:region(e)+'|'+JSON.stringify(attrs.length?attrs:[['text',norm(e.textContent)]]);if(e.matches('a[data-focus-setting]')){const paths={backup:'sicherung',family:'familie',grants:'freigaben',settings:'kind'};if(e.getAttribute('href').split('?')[0]!=='#eltern/einstellungen/'+paths[e.dataset.focusSetting])issues.push('NV10 actual existing settings destination');}const copy=e.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove());const firstStep=e.matches('#pFirstSteps .pfirststeps > li > a')?(e.querySelector('b')?.textContent||e.textContent):null;const otherSubject=['learner','events'].includes(e.dataset.psubj)?e.querySelector('.pname strong')?.textContent||e.textContent:null;actions.push({key,label:normalizeTeil1(subject?norm(subjectName):e.hasAttribute('data-psdet')?'APPROVED_NATIVE_DETAILS':norm(firstStep||otherSubject||e.getAttribute('aria-label')||copy.textContent),e),disabled:!!e.disabled,visible:e.checkVisibility()||!!(e.id==='kKontoLoeschen'&&e.closest('details#pDeleteMyAccount.bq-plain-disclosure')?.querySelector(':scope > summary'))});}
+ for(const e of document.querySelectorAll('#app button,#app a[href],#app summary[data-psdet]')){if(!reachable(e)||removed(e)||revisedFAQ(e)||e.matches('[data-native-check],[data-select-field]')||e.closest('[aria-hidden="true"]'))continue;const attrs=[...e.attributes].filter(a=>a.name==='id'||a.name==='href'&&!e.hasAttribute('data-focus-setting')&&!e.matches('#pHelp,#pPractice,#pSettings,#pAbout,#pBack,#pHelpBack,#pSetBack,#pPracticeBack,#pEvaluations [data-practice-go],[data-evaluation-new]')||a.name.startsWith('data-')&&!['data-check-bound','data-select-bound','data-pressed','data-exit-bound','data-profile-target'].includes(a.name)).map(a=>[a.name==='data-pmore'&&e.matches('a.psubject-retained')?'data-psubj':a.name,a.name==='data-pseval'||a.name==='data-pseval-choice'||a.name==='data-eval-history'?'DYNAMIC_ID':a.name==='data-kweg'?deviceTimes.find(d=>d.key===a.value)?.stableKey||a.value:(a.name==='href'&&e.matches('[data-help-go="catalog"]')?'APPROVED_MAPPING_CATALOGUE_DESTINATION':a.value).replace(/([?&]kind=)[^&]+/,'$1CHILD').replace(/^p_[A-Z0-9]+$/,'SYNTHETIC_ACCOUNT')]).sort();const subject=e.dataset.psubj||(e.matches('a.psubject-retained')?e.dataset.pmore:null),subjectName=subject?(e.querySelector('.pname strong')?.textContent||e.textContent):null;const key=subject?region(e)+'|SUBJECT:'+subject:region(e)+'|'+JSON.stringify(attrs.length?attrs:[['text',norm(e.textContent)]]);if(e.matches('a[data-focus-setting]')){const paths={backup:'sicherung',family:'familie',grants:'freigaben',settings:'kind'};if(e.getAttribute('href').split('?')[0]!=='#eltern/einstellungen/'+paths[e.dataset.focusSetting])issues.push('NV10 actual existing settings destination');}const copy=e.cloneNode(true);copy.querySelectorAll('[aria-hidden="true"]').forEach(x=>x.remove());const firstStep=e.matches('#pFirstSteps .pfirststeps > li > a')?(e.querySelector('b')?.textContent||e.textContent):null;const otherSubject=['learner','events'].includes(e.dataset.psubj)?e.querySelector('.pname strong')?.textContent||e.textContent:null;actions.push({key,label:normalizeTeil1(subject?norm(subjectName):e.hasAttribute('data-psdet')?'APPROVED_NATIVE_DETAILS':norm(firstStep||otherSubject||e.getAttribute('aria-label')||copy.textContent),e),disabled:!!e.disabled,visible:e.checkVisibility()||!!(e.id==='kKontoLoeschen'&&e.closest('details#pDeleteMyAccount.bq-plain-disclosure')?.querySelector(':scope > summary'))});}
  return {issues,untouched:norm(outside.join(' ')),facts,fields,actions};
  },{baseline,h04About,h04Concept,e1Help});}
 

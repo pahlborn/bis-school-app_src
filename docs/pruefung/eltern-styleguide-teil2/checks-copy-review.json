@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "task": "CODEX-BQ-PARENT-TEIL2-RESUME-20261211-03",
+  "atUTC": "2026-12-11T13:15:00.297438+00:00",
+  "sourceSHA256": "eb0136fb7ac694e64d9e966edbdd070306f0e19fbf13d7a10aa3a4b85779fa61",
+  "status": "Author candidate complete; actual full final PR-CI, full Actions artifact and independent terminal added by integrator",
+  "scopedRuns": [
+    {
+      "name": "Affected legacy UI, manual/correction, full confirmed insets and four exact guards",
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0,
+      "startedUTC": "2026-12-11T13:01:59.768397+00:00",
+      "finishedUTC": "2026-12-11T13:04:39.840026+00:00",
+      "allInputHashesUnchanged": true,
+      "inputFiles": 375,
+      "logSHA256": "b38a06ea5bf2b85462dab06dac3a7b8c720c9bd949bf6a28ddef77e91eca4db0",
+      "metadataSHA256": "5c4cb0bbf9b7a61c986587f48006e6d8d96d840cb05db6534bce7174d2aaf8a7",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=^B:\\ evaluation\\ page\\ uses\\ app\\ subject\\ order\\ including\\ Reading,\\ true\\ quotations,\\ C/RS\\ filtering\\ and\\ retained\\ withdrawal\\ history$|^L6\\ addendum\\ real\\ five\\ scenes\\ without\\ container\\ support\\ at390/820\\ light/dark;\\ real\\ content/overflow/button\\ counterexamples$|^STEP2\\ quiet\\ overview\\ follows\\ real\\ stored\\ Automatic/Manual\\ and\\ confirmed\\ evaluation\\ presence\\ in\\ DE/EN$|^Teil2\\ Page9\\ full\\ primary\\ frame,\\ breadcrumb\\ and\\ real\\ Back\\ stay\\ correct\\ on\\ open,\\ review,\\ preview,\\ language,\\ native\\ and\\ correction\\ rerenders\\ without\\ writes$|^Teil2\\ local\\ manual\\ editor,\\ add/remove,\\ literal\\ original\\ text,\\ preview/edit,\\ correction\\ and\\ two\\-version\\ history\\ preserve\\ full\\ content\\ and\\ only\\ explicit\\ confirmation\\ writes$|^UI\\ actual\\ school\\ meter\\ outlines\\ retain\\ grade\\ color\\ and\\ transparent\\ fill\\ without\\ a\\ neutral\\ legacy\\ over\\-outline\\ in\\ all\\ media$|^UI\\ composition:\\ grouped\\ focus\\ metadata,\\ contextual\\ confirmation\\ defers\\ writes\\ and\\ supports\\ both\\ cancellations$|^UI\\ evaluation\\ effect\\ retains\\ completed/parent\\-held\\ status\\ in\\ Manual\\ and\\ does\\ not\\ invent\\ teacher\\ development\\ provenance$|^UI\\ final\\ minor\\ review:\\ real\\ disclosure,\\ criteria\\ facts,\\ preview\\ rules\\ and\\ withdrawal\\ actions\\ retain\\ their\\ proper\\ containers$|^UI\\ no\\-evaluation\\ Automatic\\ retains\\ the\\ full\\ real\\ fallback\\ list\\ on\\ the\\ canonical\\ base\\ surface\\ with\\ the\\ required\\ empty\\ Completed\\ group$|^UI\\ repair\\ standalone\\ quest\\ destinations\\ in\\ actual\\ evaluation\\ table\\ cells\\ retain\\ quiet\\ links\\ and44px\\ targets$|^UI\\ same\\-day\\ C\\ then\\ M\\ evaluations\\ retain\\ old\\ grade\\ and\\ explain\\ the\\ actual\\ current\\ M\\ without\\ changing\\ selection$|^UI\\ trajectory:\\ actual\\ evaluation/answers\\ distinguish\\ school\\ source,\\ six\\-answer\\ handoff\\ and\\ completed/current/future\\ computed\\ appearance$|^historical\\ L6\\ school\\-table\\ fallback\\ still\\ detects\\ original\\ narrow\\-table\\ fault\\ with\\ unchanged\\ semantics$|Teil2 consolidated confirmed|Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains",
+        "tests/eltern-styleguide-teil2.test.mjs",
+        "tests/paket3-schritt2.test.mjs",
+        "tests/styleguide-ui-korrektur.test.mjs",
+        "tests/styleguide-ui-reparatur.test.mjs",
+        "tests/paket-s-teil3-schritt2.test.mjs",
+        "tests/lieferung6-nachtrag.test.mjs",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs",
+        "tests/module/eltern-styleguide-teil1-guard.test.mjs"
+      ]
+    },
+    {
+      "name": "Original complete scalar/child-sync/correction/withdraw and two EV5 family/phrase scenarios",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "startedUTC": "2026-12-11T13:07:50.838364+00:00",
+      "finishedUTC": "2026-12-11T13:11:20.033502+00:00",
+      "allInputHashesUnchanged": true,
+      "inputFiles": 375,
+      "logSHA256": "be7f6a799643379c5d79c6827bd310d98553e1a22d881df76f4c9ad76709a61e",
+      "metadataSHA256": "5498c575c66fffe2e06e5cd32f96a98b108350674f3702fbe1b4fb9ad16b39ca",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=^legacy correction drafts|^EV5 known:",
+        "tests/evaluation-eltern-browser.test.mjs"
+      ]
+    },
+    {
+      "name": "Exact old-client rejection and real current-client recovery on the same child profile",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "startedUTC": "2026-12-11T13:12:00.733143+00:00",
+      "finishedUTC": "2026-12-11T13:13:08.259504+00:00",
+      "allInputHashesUnchanged": true,
+      "inputFiles": 375,
+      "logSHA256": "f5afa83691dbec4feba0835d34c3e182dce5fc4adb1496b681465cbad889dc67",
+      "metadataSHA256": "654ab8a618e675e3de10dd9ef54f9d4ae65ad73fed998b891f915aea2c7568ee",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/evaluation-upgrade-browser.test.mjs"
+      ]
+    },
+    {
+      "name": "Final four exact additive/protected-source guards",
+      "tests": 4,
+      "pass": 4,
+      "fail": 0,
+      "skipped": 0,
+      "startedUTC": "2026-12-11T13:12:34.697656+00:00",
+      "finishedUTC": "2026-12-11T13:12:36.210540+00:00",
+      "allInputHashesUnchanged": true,
+      "inputFiles": 375,
+      "logSHA256": "d8a6ad90d026479aa83dff2d8f414edd9481b3c213ee351c55ce95fc9c65798f",
+      "metadataSHA256": "6a7278349cf3775d682745b852ec1f8b36362b255c3aecb7805b7a9aed339304",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs",
+        "tests/module/eltern-styleguide-teil1-guard.test.mjs"
+      ]
+    }
+  ],
+  "nativeSmoke": {
+    "width": 390,
+    "language": "de",
+    "theme": "Honey light",
+    "states": 45,
+    "pairs": 45,
+    "captures": 90,
+    "sourceBeforeAfterEqual": true,
+    "startedUTC": "2026-12-11T13:07:26.360Z",
+    "finishedUTC": "2026-12-11T13:08:04.698Z",
+    "receiptSHA256": "d8575e5065afe57bf4c71f3c03153d4c8359bcb889a8bb381c6276b0bec8bf85",
+    "logSHA256": "190bfb32c90a24159f7d129a8ad46be1df886486ec4d1a4c124500425e4c979a",
+    "allCapturesVerified": true
+  },
+  "build": {
+    "searchChecks": 18,
+    "plaintextBytes": 7171013,
+    "sourceSHA256": "eb0136fb7ac694e64d9e966edbdd070306f0e19fbf13d7a10aa3a4b85779fa61",
+    "logSHA256": "292ff84f9ad870bebaebdf5fa82fe400cc5bb46f62595075bb791f4443653d2d",
+    "metadata": "honest uncommitted draft over378ed04; not published"
+  },
+  "history": {
+    "previousCopy12": "8pass4fail, preserved",
+    "resumeFirst12": "10pass2fail, preserved",
+    "resumeRecovery12": "11pass1fail, preserved",
+    "retentionProbes": "strict negative setup failures preserved; completed final nine-case run was9/9 on prior b25e product",
+    "c24First6": "5pass1fail; actual done border/padding mismatch corrected with canonical focus-done",
+    "c25First9": "7pass2fail; explicit theme-state wait and real Back-count negative fixed, prior run intermediate because helper import completed before retention child module loaded",
+    "evFirst3": "2pass1fail; remaining actual post-save Back setup completed, entire original scalar case plus both EV5 cases passed in current3/3 recovery"
+  },
+  "open": {
+    "C20": "Missing shared product fieldset/legend component; protected CSS unchanged, original canonical fallback retained",
+    "C21C23": "Retained App-specific model/flow under explicit content-comparison precedence; no new undefined editor step"
+  },
+  "noMerge": true,
+  "noDeployment": true,
+  "cost": "unknown"
+}

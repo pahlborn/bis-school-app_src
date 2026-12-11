@@ -1,3 +1,4 @@
+import {evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
 import {toggleEvaluations,elternMenueAktion,elternSeite,appServer,browserStarten,elternAnsichtOeffnen,elternKindWaehlen} from './app-hilfen.mjs';
 // Both learning targets, correction and withdrawal through the normal parent and child views.
 import { test } from 'node:test';
@@ -108,6 +109,7 @@ async function solveTargets(page, targets) {
 }
 
 async function showDetails(page, title) {
+  if(await page.locator('[data-eval-page-frame] [data-eval-back]').count()&&await page.locator('[data-eval-result]').count())await evaluationsListeNachBestaetigung(page);
   const rows = page.locator('.psrow').filter({ has: page.getByText(title, { exact: true }) });
   const row = await rows.count() ? rows : page.locator('.psrow').filter({ hasText: title });
   await row.waitFor();
@@ -221,6 +223,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   await leaveRound(K.page);
 
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
+  await evaluationsListeNachBestaetigung(P.page);
   await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const written = await evaluationEvents(P.page);
   assert.equal(written.length, 1);
@@ -247,6 +250,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   assert.equal((await evaluationEvents(P.page)).length, 1);
   assert.equal((await evaluationEvents(K.page)).length, 1);
   await form.getByRole('button', { name: 'Evaluation bestätigen' }).click();
+  await evaluationsListeNachBestaetigung(P.page);
   await P.page.locator('section.psrow').filter({ hasText: roundingTitle }).waitFor();
   await P.page.locator('section.psrow').filter({ hasText: TITLE }).waitFor();
   const writtenBoth = await evaluationEvents(P.page);
@@ -293,6 +297,7 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   const runningLabel = await label.innerText();
   const runningRevision = await label.getAttribute('data-school-revision');
   await form.getByRole('button', { name: 'Korrektur bestätigen', exact: true }).click();
+  await evaluationsListeNachBestaetigung(P.page);
   await P.page.locator('.psrow > .bq-card-head h2').filter({ hasText: new RegExp('^'+correctedTitle+'$') }).waitFor();
   assert.equal(await label.innerText(), runningLabel);
   assert.equal(await label.getAttribute('data-school-revision'), runningRevision);
@@ -309,10 +314,10 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   detail = await showDetails(P.page, correctedTitle);
   assert.ok((await detail.innerText()).includes(roundingTitle), 'previous title is visible in the parent history');
   await detail.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).click();
-  await form.getByRole('button', { name: 'Rücknahme bestätigen', exact: true }).waitFor();
+  await form.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).waitFor();
   assert.equal((await evaluationEvents(P.page)).length, 3);
   assert.equal((await evaluationEvents(K.page)).length, 3);
-  await form.getByRole('button', { name: 'Rücknahme bestätigen', exact: true }).click();
+  await form.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).click();
   const withdrawal = (await evaluationEvents(P.page)).find(({ payload }) => payload.withdrawn)?.payload;
   assert.ok(withdrawal);
   assert.equal(withdrawal.evaluation, rounding.evaluation);
@@ -357,8 +362,9 @@ async function storeIntegrationAssessment(page, payload) {
 }
 
 async function checkSchoolFilterLayout(page) {
-  const sort = page.locator('select[data-psf="sort"]');
-  const options = await sort.locator('option').allTextContents();
+  assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'5.1 removes Sort; the existing filters remain');
+  const subject = page.locator('select[data-psf="area"]');
+  const options = await subject.locator('option').allTextContents();
   // DejaVu exposes the select's intrinsic minimum width; default metrics must fit too.
   for (const profile of ['DejaVu Sans', '']) {
     await page.evaluate(profile => {
@@ -372,10 +378,9 @@ async function checkSchoolFilterLayout(page) {
       return { tag: e.tagName, field: e.dataset.psf || '', left: r.left, right: r.right, parentLeft: parent.left, parentRight: parent.right };
     }));
     assert.ok(controls.every(e => e.left >= e.parentLeft && e.right <= e.parentRight), `filter controls fit their parent: ${JSON.stringify(controls)}`);
-    assert.deepEqual(await sort.locator('option').allTextContents(), options, 'all option texts remain intact');
-    await sort.selectOption('subject');
-    assert.equal(await sort.inputValue(), 'subject');
-    await sort.selectOption('date');
+    assert.deepEqual(await subject.locator('option').allTextContents(), options, 'every original subject option stays intact');
+    await subject.selectOption('english');assert.equal(await subject.inputValue(),'english');await subject.selectOption('');
+    assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'no replacement sorting control');
   }
 }
 
@@ -539,7 +544,7 @@ test('EV4/EV7 manual: confirmed criteria activate the visible gap, automatic foc
   const { P, K } = await evaluationFamily(t);
   await elternSeite(P.page, 'school');
   const form = P.page.locator('#pSchoolEvaluation');
-  await form.getByRole('button', { name: 'Evaluation hinzufügen' }).click();
+  await form.getByRole('button', { name: 'Evaluation übernehmen' }).click();
   assert.equal(await form.locator('select[name="doc-area"]').count(), 1, 'subject is the existing app selection, not free text');
   await form.getByLabel('Titel der Evaluation', { exact: true }).fill('Fiktive drei Kriterien');
   await form.getByLabel('Evaluation-Datum', { exact: true }).fill(new Date().toISOString().slice(0, 10));
@@ -918,7 +923,7 @@ test('EV4 revisions: document correction, sync conflict guard, resolution and wi
   assert.deepEqual(corrected.standardOverrides,{'E-W1':'M'});
   details=await showDetails(P.page,corrected.title);
   await details.locator('[data-pseval-op="withdraw"]').click();
-  await form.getByRole('button',{name:'Rücknahme bestätigen',exact:true}).click();
+  await form.getByRole('button',{name:'Evaluation zurücknehmen',exact:true}).click();
   events=await evaluationEvents(P.page);
   assert.equal(events.length,4);
   const withdrawn=events.find(e=>e.payload.withdrawn).payload;
@@ -1091,7 +1096,9 @@ test('EV5 form: proposal for new criteria, parent correction incl. none survives
   await form.locator('[data-doc-criterion="2"]').fill('Runden auf Zehner, Hunderter und Tausender');
   await form.locator('[data-doc-rating="2"]').selectOption('C');
   assert.deepEqual(await form.locator('[data-doc-standard]').evaluateAll(s => s.map(x => x.value)), ['none', 'none', 'M-N3'], 'values survive redraw');
-  assert.doesNotMatch(await form.innerText(), /Toddle|similarity|aiProposal/i);
+  assert.doesNotMatch(await form.locator('.pseval-fields').innerText(),/Toddle|similarity|aiProposal/i,'internal proposal metadata never appears in manual criteria');
+  assert.doesNotMatch(await form.innerText(),/similarity|aiProposal/i,'internal proposal metadata never appears anywhere in the flow');
+  assert.match(await form.locator('[data-eval-source]').innerText(),/In Toddle die Evaluation öffnen/,'the approved source instruction remains visible');
   await form.locator('button[type="submit"]').click();
   assert.deepEqual(await evaluationEvents(P.page), [], 'preview writes nothing');
   assert.match(await form.innerText(), /M-N3: Consolidating \(C\)/);
@@ -1118,6 +1125,7 @@ test('EV5 known: an exact confirmed parent correction is proposed again for the 
   assert.equal((await evaluationEvents(P.page)).length, 0, 'unconfirmed data is not learned');
   await form.locator('button[type="submit"]').click();
   assert.equal((await evaluationEvents(P.page)).length, 1);
+  await evaluationsListeNachBestaetigung(P.page);
   await form.locator('[data-eval-action="open"]').click();
   await form.locator('[data-doc-criterion="0"]').fill('  invented:  OWNS exact phrase   zzz');
   assert.equal(await form.locator('[data-doc-standard="0"]').inputValue(), 'E-S2');

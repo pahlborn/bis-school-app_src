@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "task": "BQ-PARENT-SG-TEIL2-20261211",
+  "atUTC": "2026-12-11T13:43:29.566585+00:00",
+  "sourceSHA256": "dd6d6e63928913cb65d32accc10ceae6d776814ee14cfa241a0444d18fe4058a",
+  "status": "Current no-gallery code checkpoint; new full CI/artifact pending integrator",
+  "scopedRuns": [
+    {
+      "name": "First current composition/retention/sheet/guard run",
+      "tests": 8,
+      "pass": 7,
+      "fail": 1,
+      "skipped": 0,
+      "startedUTC": "2026-12-11T13:34:37.631356+00:00",
+      "finishedUTC": "2026-12-11T13:35:41.722744+00:00",
+      "all375InputHashesUnchanged": true,
+      "logSHA256": "fe9e7933711ff8b808f52a0215fe01564f1bf8177d1ddfb63ed1395fd55a6989",
+      "metadataSHA256": "c1d5b5bf37209496c1b1de55de404fde3e66c85d56d960af76b25b454fabaaef",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=Teil2 C27|Teil2 C24|^A10:|^UI current|Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains",
+        "tests/eltern-styleguide-teil2.test.mjs",
+        "tests/blaetter.test.mjs",
+        "tests/ui-korrektur-erhalt.test.mjs",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs",
+        "tests/module/eltern-styleguide-teil1-guard.test.mjs"
+      ]
+    },
+    {
+      "name": "Strict native-container C28, actual Bridge Back helper and four guards",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "startedUTC": "2026-12-11T13:37:17.379935+00:00",
+      "finishedUTC": "2026-12-11T13:37:43.369565+00:00",
+      "all375InputHashesUnchanged": true,
+      "logSHA256": "7500202a30858b7b81e806f5c680b207f3509c6629b527ea83715d945a23766f",
+      "metadataSHA256": "25f340bbce6096c11351421823d739fa19182f7b492c8c31ef4277858bd9b944",
+      "command": [
+        "/workspace/work/bq-content/ep03/dev/node22/node-v22.23.4-linux-x64/bin/node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=Teil2 C24|Teil2 confirmed Page9 Back helper|Teil2 exact additive|Teil1 exact parent|Teil1 previously protected|Teil1 retains",
+        "tests/eltern-styleguide-teil2.test.mjs",
+        "tests/module/eltern-styleguide-teil2-guard.test.mjs",
+        "tests/module/eltern-styleguide-teil1-guard.test.mjs"
+      ]
+    }
+  ],
+  "firstRunDisposition": "Only direct row-display equality at820 was invalid: actual canonical container540 breakpoint, Appcontent524/Guide714. Each actual native container response is now required; every other paint property still compared exactly. C27,A10,retention and four guards passed in first run.",
+  "nativeSmoke": {
+    "width": 390,
+    "language": "de",
+    "theme": "Honey light",
+    "states": 45,
+    "pairs": 45,
+    "captures": 90,
+    "sourceBeforeAfterEqual": true,
+    "startedUTC": "2026-12-11T13:39:04.162Z",
+    "finishedUTC": "2026-12-11T13:39:47.051Z",
+    "receiptSHA256": "0df1ebd265b0f40fa54f49762900d2b8c38f7d8b3b84709d146e1db13a1ac5ee",
+    "logSHA256": "190bfb32c90a24159f7d129a8ad46be1df886486ec4d1a4c124500425e4c979a",
+    "allCapturesVerified": true
+  },
+  "build": {
+    "searchChecks": 18,
+    "plaintextBytes": 7171337,
+    "sourceSHA256": "dd6d6e63928913cb65d32accc10ceae6d776814ee14cfa241a0444d18fe4058a",
+    "logSHA256": "22ce3653ccde474b6bd68b81b1c2950f0903cb707ba39ec2eefab70bd140f9ce",
+    "metadata": "honest uncommitted draft over78f6464; not published"
+  },
+  "historicalCI78": {
+    "source": "78f64643a4add1100d0c70f4e0dce145953be86b",
+    "run": 48790350374,
+    "result": "FAIL",
+    "totals": {
+      "tests": 1520,
+      "pass": 1518,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "all6RawLogsSaved": true,
+    "aggregateSHA256": "f045d54c60fc4678ec241ce42c949b1ea56ddf90483e94e5b5d15e52e42971d8",
+    "failures": [
+      "T4 English old period option order",
+      "Shared test Back helper selected hidden Page5 Back instead of real Page9 Back"
+    ]
+  },
+  "historicalCI78Recoveries": [
+    {
+      "name": "ci-t4-period-recovery",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "logSHA256": "30268508c4bf8789fadac830ceefc3f60094b88ca7005e359326c4f6b0da58fb",
+      "metadataSHA256": "76f02a9788fba29373203ed64f96a49df960b37b28881397b6b8fb81caeb4ab3"
+    },
+    {
+      "name": "ci-back-helper-recovery",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "logSHA256": "618cb82d307c60331c324dd516b2c90c4ccccb3e8a83658f542f9105fdf9a6f5",
+      "metadataSHA256": "3b43ad9c2f85d941ccfcce5108d0873403c61e700b793b2184c36dc9398de153"
+    }
+  ],
+  "historicalGallery78": {
+    "source": "78f64643a4add1100d0c70f4e0dce145953be86b",
+    "states": 45,
+    "pairs": 540,
+    "nativeJPEGs": 810,
+    "rootVerifiedArchiveSHA256": "e981de6c56695ffd0627298c5056e4769eb14aec5b70f7f98ec22f923a23461b",
+    "retiredOwnUntrackedJPEGs": 40,
+    "retiredOwnBytes": 2668556,
+    "currentRepoPart2JPEGs": 0,
+    "scope": "Manifest/hash-checked move of only owned untracked images/selection metadata to private history; Part1 untouched. No old gallery claimed current."
+  },
+  "noMerge": true,
+  "noDeployment": true,
+  "cost": "unknown"
+}

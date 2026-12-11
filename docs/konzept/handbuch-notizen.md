@@ -5,6 +5,17 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Elternbereich · Styleguide Teil 2 · 0.166.2-beta (11.12.2026, Entwurf)
+
+- Nach Bestätigung führt „‹ Evaluations“ zurück zur vorhandenen Liste; „Fertig“ öffnet den Einstieg für eine weitere Evaluation. Neu-Zuordnung und Rücknahme behalten ihren bisherigen Zusammenhang.
+- In Manuell stehen die Hinweise beim zugehörigen Fokusblock. Fertige Übungsblätter zeigen beim Aufklappen weiterhin jede einzelne Aufgabe und ihr Ergebnis in einem gemeinsamen Kasten.
+
+- Aufgabensteuerung zeigt Automatisch mit Evaluation, ohne Evaluation und Manuell mit denselben kompakten Quest-Zeilen. „3 · Abgeschlossen“ bleibt auch leer mit „–“ sichtbar; ohne Evaluation entfällt bei Manuell „2 · Learning goals“.
+- Manuelle Auswahl bleibt Fach › Gruppe › Quest mit echtem Fokuszähler. Me as a Learner, Events und Studios behalten ihre vorhandenen Funktionen. Erklärzeile, Fokuslegende und Info-Hilfen bleiben als App-Zusätze erreichbar.
+- Evaluations haben die vorhandenen Fach-/Zeitraum-/C-oder-RS-Filter und eine Datumsliste. Die frühere Sortierauswahl entfällt. Kompakte Stufenkennzeichen behalten den vollständigen Einstufungsnamen als zugängliche Beschriftung und in den Details.
+- Selbst eintragen, Vorschau, Bearbeiten, Korrigieren, Fassungsverlauf und Neu-Zuordnung bleiben vollständig. Quellenbelege, ursprüngliche Kriterien und Lehrkraft-/Selbsteinschätzungen stehen weiterhin in den Details. Erst Bestätigen speichert; Claude benötigt weiterhin die bestehende Erlaubnis für genau diese Evaluation.
+- Ergebnisse jeder einzelnen Übungsblattfrage bleiben ausschließlich beim aufgeklappten Blatt erhalten. Die Benennung „Practise Today“ folgt weiterhin der bestehenden Paket-5-Abgrenzung; dieser Teil benennt keine Kinderfunktion um.
+
 ## Elternbereich · Styleguide Teil 1 · 0.166.1-beta (10.12.2026, Entwurf)
 
 - Das Konzept ist eine eigene Seite. Bestehende Kapitelverweise und „Mehr dazu“ führen weiterhin zum passenden Abschnitt; Zurück und Browser-Zurück erhalten die Leseposition.

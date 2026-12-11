@@ -1,0 +1,66 @@
+# Neue/geänderte Texte · DE (Styleguide) | US-EN (Leitsprache)
+
+EN wurde zuerst formuliert, DE folgt dem unveränderten Guide. Schulbegriffe und originale Lehrkrafttexte bleiben im Original. Namen erscheinen nur in der konkreten Darstellung des ausgewählten Datensatzes und werden durch `esc` literal eingefügt. `{Name}`, `{Datum}`, `{Fach}`, `{n}`, `{Stufe}` und `{Runde}` sind Datenplatzhalter, keine eingebauten Test-/Kindnamen. `{Runde}` bleibt nach Backlog 3.20 der bestehende tatsächliche Name `Practise Today`.
+
+|Stelle|DE|US-EN|Einordnung|
+|---|---|---|---|
+|4 · Handbuchlink|Mehr im Handbuch ›|More in the manual ›|Guide-Wortlaut; derselbe vorhandene lokale Konzeptweg.|
+|4 · Einstieg|Woraus Big Quest die Aufgaben von {Name} zusammenstellt – für „{Runde}“ und Übungsblätter.|How Big Quest chooses tasks for {Name} – for “{Runde}” and practice sheets.|Konkrete Datenansicht, Name escaped; Rundenname bleibt bestehend.|
+|14 · Manuell, Unterzeile|· von Ihnen gewählt|· chosen by you|Vorhandene Wörter von der Titelzeile in die Guide-Unterzeile verlegt.|
+|14 · Manuell, Änderung|Ändern unter „Quests manuell auswählen“.|Change these under “Choose focus quests manually.”|Neue Guide-Hinweiszeile, keine neue Funktion.|
+|4 · Weitere Learning goals|nacheinander · nur Stufe C oder RS|one at a time · only C or RS|Neue Guide-Unterzeile, Regeln unverändert.|
+|14 · Ohne Evaluation|Learning goals entstehen aus Evaluations. Sobald Sie eine übernehmen, erscheinen sie hier. Standards mit M übt Big Quest nicht extra.|Learning goals come from evaluations. They appear here once you bring one in. Standards rated M do not receive extra practice.|Guide erklärt den tatsächlichen leeren Zustand.|
+|4/14 · Info-Einstiege|ⓘ · zugänglicher Name „Info“|ⓘ · accessible name “Info”|Alle drei ursprünglichen `data-help`-Ziele und ihre ursprüngliche Beschriftung bleiben erhalten.|
+|4 · Geschlossen durch Eltern|Sie haben „Nicht mehr extra üben“ gewählt.|You chose “Stop extra practice.”|Exakter H04-Text aus bestehendem `GAP_TEXT`; nun auch kompakte Steuerungszeile.|
+|4 · Geschlossen laut Evaluation|Laut Evaluation: {Stufe}.|Evaluation: {Stufe}.|Exakter H04-Text mit tatsächlicher M-/E-Stufe. Ursprüngliches Datum und Verlauf bleiben.|
+|5/9 · Startknopf|Evaluation übernehmen|Bring in an evaluation|Ersetzt „Evaluation hinzufügen“ / “Add evaluation”; restliche bereits so benannte Aktionen bleiben.|
+|5.4 · Primärer Rücknahmeknopf|Evaluation zurücknehmen|Confirm withdrawal|DE wörtlich wie tatsächliche Guide5.4-Vorlage; bestehendes gleichbedeutendes EN bleibt nach Regel8. Überschrift, Erklärung, Handler und Ereignisse unverändert.|
+|5 · Importkarte|Zuletzt übernommen: {Datum} ({Fach})|Last brought in: {Datum} ({Fach})|Guide-Metazeile aus dem tatsächlichen neuesten vorhandenen Datensatz.|
+|5 · Schritt 1, Web|Text der Evaluation aus Toddle einfügen.|Paste the evaluation text from Toddle.|Keine Toddle-Schaltfläche oder iPad-Fähigkeit im Web erfunden.|
+|5 · Schritt 1, vorhandene iPad-Fähigkeit|Text der Evaluation aus Toddle einfügen; auf dem iPad auch „Aus Toddle“.|Paste the evaluation text from Toddle; on iPad, you can also choose “From Toddle.”|Gleicher bisheriger Capability-Schalter.|
+|5 · Schritt 2|Namen ersetzt Big Quest selbst. Mit Ihrer Erlaubnis geht der Text an Claude.|Big Quest replaces names. With your permission, the text goes to Claude.|Vorhandene Sicherheitswirkung, vollständige Vorlage statt Kurzfragment.|
+|5 · Schritt 3|Big Quest ordnet das Fach zu und zeigt jeden Standard mit Stufe und der Quest, die es übt.|Big Quest matches the subject and shows each standard with its rating and the quest that practices it.|Vollständiger Guide-Schritt. Tatsächliche Zuordnungen bleiben prüf-/bearbeitbar.|
+|5 · Schritt 4|Erst jetzt wird gespeichert. Fokus und „{Runde}“ passen sich an.|Only now is it saved. Focus and “{Runde}” adjust.|Vollständiger Guide-Schritt; tatsächlicher bestehender Rundenname und unveränderte Manuell-Erklärung bleiben.|
+|5.1 · sichtbarer C/RS-Filter|Nur mit C oder RS|Only C or RS|Exakter passender Guide-Wortlaut. Der ursprüngliche vollständige Stufenname bleibt als zugängliche Beschriftung erhalten; Filterwirkung unverändert.|
+|5 · Kompakte Listenstufe|{n} × RS / C / M / E|{n} × RS / C / M / E|Guide-Kennzeichen. Der vollständige Originalname bleibt in `aria-label`, `title` und Details; keine neue Bewertung.|
+|5.3 · vollständige Detailspalte|Einstufung|Rating|Unveränderter ursprünglicher Wortlaut entspricht dem tatsächlichen vollständigen Guide5.3-Zustand. „Stufe“ aus anderen Demo-Kontexten wird hier nicht übertragen.|
+|9 · Primärer Seitenrahmen|Evaluation übernehmen · ‹ Evaluations · {Name} · Evaluations & Aufgabensteuerung › Evaluations|Bring in an evaluation · ‹ Evaluations · {Name} · Evaluations & Practice Settings › Evaluations|Guide9-Titel, Zurück und Breadcrumb in allen echten Bearbeitungszuständen; bestehender Info-Einstieg bleibt.|
+|5.5 · Kontexttitel|3 · Evaluation übernehmen|3 · Bring in an evaluation|Tatsächlicher Guide5.5-Titel vor Kindzeile und Vorschau; normale Page9 bleibt bei ihrem eigenen Titel.|
+|5 · Zurück-Metazeile|{Name}|{Name}|Tatsächlich ausgewählter Name neben dem bestehenden Zurückziel; literal escaped, keine neue feste Kennung.|
+|9 · Text einfügen, Erklärung|In Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.|Open the evaluation in Toddle, copy the text, and paste it here.|Neue Guide-Erklärung in der Quellenkarte.|
+|9 · Bestätigung, Überschrift|✅ Evaluation übernommen|✅ Evaluation brought in|Guide-Überschrift; vorhandene Bestätigt-/Abgleich-/Wirkungsinformationen bleiben darunter.|
+|Release · Darstellung|Aufgabensteuerung, Evaluations und Evaluation übernehmen nutzen die gemeinsamen Styleguide-Zeilen, Karten und Bedienelemente. Der manuelle Fokus zeigt Abgeschlossen auch leer; Evaluations bleiben mit den vorhandenen Filtern nach Datum geordnet.|Practice settings, Evaluations, and evaluation entry use the shared Styleguide rows, cards, and controls. Manual focus keeps the completed group even when empty; evaluation lists stay in date order with the existing filters.|Neue Versionsnotiz 0.166.2-beta.|
+|Release · Erhaltung|Selbst eintragen, Quellenprüfung, Korrekturen, Fassungsverlauf, Zuordnungen und jedes Übungsblattergebnis bleiben über ihre vorhandenen Aktionen erreichbar. Vorschau und Bearbeiten speichern erst nach Bestätigung; die bestehende Erlaubnis je Evaluation und das Ersetzen von Namen bleiben erhalten.|Manual entry, source review, corrections, revision history, mappings, and each worksheet result stay available through their existing actions. Preview and editing save nothing until confirmation; the existing permission for each evaluation and name replacement remain in place.|Neue Versionsnotiz 0.166.2-beta.|
+
+
+## Konsolidierte Text-/Control-Korrekturen C01–C23
+
+|Befund / Stelle|DE (ausgeführte Vorlage)|Tatsächliches US-EN / Erhaltung|
+|---|---|---|
+|C01 · Quellen-Platzhalter|Text aus Toddle hier einfügen …|Paste the text from Toddle here … · Vorhandenes sichtbares Label „Evaluationstext“ / “Evaluation text” bleibt der zugängliche Name.|
+|C02 · normaler Editor/Korrektur|**Kind: {Name}**|**Child: {Name}** · Ganze Zeile fett; Remap5.5 und Rücknahme5.4 behalten ihre eigene Vorlage.|
+|C03 · Quellenprüfung|Weiter|Continue · Dieselbe fähigkeitsabhängige Aktion nach Eingabeflächen und Speicherhinweis.|
+|C04 · Quellen-Speicherhinweis|Big Quest speichert Titel, Datum, Standards, Stufen und Übungsfokus im Bereich Ihres Kindes.|Big Quest saves the title, date, standards, ratings, and practice focus in your child’s area.|
+|C05 · Quellen-Erlaubnis|Claude / [Name]|Claude / [Name] · Nur die erste Claude-Nennung und der ersetzte Name erhalten die Vorlagenbetonung; Wörter und Maskierung bleiben.|
+|C06 · Hinweis unter bereinigtem Text|Sie können den Text hier noch ändern und löschen, was nicht mitgehen soll. Mehr dazu in der Datenschutzerklärung.|You can still change this text and delete anything you do not want sent. Read more in the Privacy policy. · Ein ursprünglicher Datenschutzlink; vorhandene Einmalerlaubnis-/Sicherheitsinformation bleibt.|
+|C07 · Fachoptionen|Me as a Learner / Events|Me as a Learner / Events · Nur sichtbare Bezeichnungen, Werte learner/events unverändert.|
+|C08 · Zeitraumoptionen|Dieses Schuljahr · Letzte 8 Wochen · Alle|This school year · Last 8 weeks · All · Bereits vorhandenes EN bleibt; ausgewählter Wert/Filterwirkung bleiben.|
+|C09 · mit Evaluation|Learning goals sind alle bewerteten Standards einer Evaluation. Standards mit M übt Big Quest nicht extra.|Learning goals are all rated standards in an evaluation. Standards rated M do not receive extra practice. · Ohne-Evaluation-Text von Seite14 bleibt gesondert.|
+|C10 · Freigabe-Einstieg|Zum Start sind die ersten Quests jedes Fachs freigegeben, damit {Name} sofort üben kann. Weitere Quests geben Sie frei, wenn sie in der Schule drankommen oder {Name} neugierig ist. Was in der Klasse noch nicht dran war, können Sie sperren.|The first quests in each subject start turned on so {Name} can practice right away. You can turn on more when they come up at school or {Name} wants to explore. You can turn off quests that have not come up in class yet.|
+|C11 · Freigabe-Erklärung|Big Quest übt nur freigegebene Quests. Gesperrte Quests sieht {Name} unter „Coming up“ und kann dort „We did this at school!“ antippen; die Meldung erscheint dann hier und in der Fachansicht. Welche Quests angezeigt werden, richtet sich nach der Jahrgangsstufe im Profil. Me as a Learner und Events sind immer frei.|Big Quest practices only quests that are turned on. {Name} sees quests that are turned off under “Coming up” and can tap “We did this at school!” there; the message then appears here and in the subject view. Which quests appear depends on the grade level in the profile. Me as a Learner and Events are always available. · Studio-Erklärung bleibt zusätzlich.|
+|C12 · Blatt-Fußzeile|Neue Blätter: auf der Startseite von {Name} („📄 Practice sheet“) oder bei einer Quest in der Fachansicht.|Create a sheet with “Practice sheet” on your child’s start page or with a quest in the subject view. · Gleichbedeutendes bestehendes EN bleibt nach Regel8.|
+|C13 · nach Bestätigung|Fertig|Done · Darstellung leitet genau einmal an die ursprüngliche Startaktion weiter; kein neuer Speicher-/Versandpfad.|
+|C14 · bestätigte Wirkung|**Wirkt in Big Quest:** · {Quest} ist noch nicht freigegeben. Erst nach der Freigabe übt Big Quest es mit.|**Effect in Big Quest:** · {Quest} · locked · included only once turned on · Gleichbedeutendes EN bleibt. Vorschau-/Remap-Überschriften unverändert.|
+|C14 · bestätigter manueller Fokus|Der Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.|Focus is set to Manual. This evaluation does not change it. · Vorhandener sachlicher Wortlaut.|
+|C15 · bestätigter Modusknopf|Zu Automatisch wechseln|Switch to Automatic · Bestehender Text/Handler, kanonischer kleiner Hauptknopf gemäß Guide9.4 und H03.|
+|C16 · deutsche Zitatzeichen|„Learning goals“, „Instructions“, „Teacher feedback“, Originalkriterium|EN-Zitattypografie bleibt. Nur der betroffene Eltern-Evaluationsbereich setzt seine tatsächliche Sprache; Kind-/Dokumentsprache bleibt.|
+|C17 · Blattstatus/Aktion|in Arbeit · Verwerfen|In progress · Discard sheet · Separater ursprünglicher dynamischer Fortschritt n/N bleibt.|
+|C18 · Blatt-Einstieg|gleicher Fokus, gleiche Learning goals · {Name} trägt die Antworten unter „My sheets“ ein|same focus, same Learning goals · {Name} enters the answers under “My sheets” · Ursprüngliche Erklärung zu den Einzelresultaten bleibt zusätzlich.|
+|C19 · Meldungskennzeichen|Meldung von {Name}|Message from {Name} · Auf Fach-/Gruppen-/Gesamtebene; ursprüngliche datierte Meldung und Aktionen bleiben.|
+|C21 · Vorschau-Zurück|‹ Zurück|‹ Back · Kleiner sekundärer Knopf leitet an vorhandenes Bearbeiten weiter. Bestehender Editorablauf bleibt gemäß Inhaltsabgleich; kein erfundener zusätzlicher Editor-Schritt.|
+|C22 · verknüpfte Quest in Evaluation|{Quest}|{Quest} · Nur dekoratives Endzeichen › entfernt; Name, Ziel und Zugriff bleiben.|
+|C20 / C23 · Grenze|Keine neue Produktkopie oder falsche Quest-Auswahl-Erklärung|Gemeinsamer Kriterien-Fieldset-Baustein fehlt; vorhandenes Extraktions-/Kriterienmodell wird nach Inhaltsabgleich und Regel5 beibehalten. Siehe genaue Disposition.|
+
+Unverändert bleiben alle nicht oben ausdrücklich benannten Texte: Rückfragen und ihre Aktionen, H04-Langtexte, tatsächliche Schul-/Lehrkrafttexte und Quellenbelege, Datenstand-/Privatsphäre-/Konflikt-/Abgleich-/Rücknahme-Erklärungen, Maskierung und Einmalerlaubnis. Neue Quellen-Erklärungen ersetzen keine bestehenden Sicherheitsinformationen. Die Fach-/Zeitraumänderungen sind nur die oben benannten sichtbaren Namen und Reihenfolge, keine geänderten Werte oder Filterregeln. [Beibehalten](beibehalten.md) und [Vorher/Nachher](vorher-nachher.md) ordnen die Orte zu.
+
+Die bereits beschlossenen H04-Langtexte und „Resume extra practice“ werden nicht neu erfunden oder übersetzt; die vorhandene exakte Quelle `src/module/lueckentexte.mjs` bleibt bytegleich. Die Einstufungen lauten weiterhin Requires support (RS), Consolidating (C), Meeting expectations (M), Extending (E).

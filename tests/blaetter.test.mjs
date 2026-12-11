@@ -1,3 +1,4 @@
+import {part2Guide} from './eltern-styleguide-teil2-hilfen.mjs';
 import {START_PACKAGE,withFocusProbe} from './startpaket-fixture.mjs';
 // Uebungsblaetter zum Ausdrucken, Eintragen durch das Kind (A9), Stand fuer Erwachsene (A10), Seite "About".
 //   node --test tests/blaetter.test.mjs
@@ -141,7 +142,7 @@ test('A9: Kind traegt sein Blatt selbst ein – Ansicht wie Practise Today, Numm
   await ctx.close();
 });
 
-test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blatt verwerfen; Hinweis in der Uebersicht', async () => {
+test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blatt verwerfen; Hinweis in der Uebersicht', async t => {
   const { ctx, page, fehler } = await app();
   await neuesBlatt(page);
   await page.clock.setFixedTime(new Date(Date.now() + 60000));   // the sheet id contains the time
@@ -162,7 +163,8 @@ test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blat
   assert.match(await page.textContent('#aboutBody'), /Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“/);
   assert.match(await d2.locator('summary').textContent(), /Blatt 2 · .*noch nicht angefangen/);
   const d1 = page.locator(`details.psheet[data-sheetid="${b1.id}"]`);
-  assert.match(await d1.locator('summary').textContent(), /Blatt 1 · .*3 von 6 erledigt/);
+  const guide=await part2Guide(t,page.context().browser()),reference=guide.locator('[data-bq-page="4"] .bq-sheet-row').filter({hasText:'Blatt 2 ·'}).locator('.bq-sheet-status .bq-badge');
+  const partial=async()=>{assert.match(await d1.locator('summary').textContent(),/Blatt 1 ·/);assert.equal(await d1.locator('progress').evaluate(e=>e.value),3);assert.equal(await d1.locator('progress').evaluate(e=>e.max),6);assert.equal(await d1.locator('.bq-sheet-progress > span').textContent(),'3 von 6');assert.equal(await d1.locator('.psheet-st').textContent(),await reference.textContent(),'actual original Guide status, separate original progress counts retained');};await partial();await d1.locator('.psheet-st').evaluate(e=>e.textContent='3 von 6 erledigt');await assert.rejects(partial(),assert.AssertionError,'old progress-only status fails the actual Guide caption');await d1.locator('.psheet-st').evaluate(e=>e.textContent='in Arbeit');await partial();assert.equal(await d2.locator('[data-discard]').textContent(),await guide.locator('[data-bq-page="4"] .bq-sheet-row').filter({hasText:'Blatt 3 ·'}).locator('button').textContent());
   await d1.locator('summary').click();
   assert.deepEqual(await d1.locator('.sres').allTextContents(), ['✓ Richtig', '🤝 Mit Hilfe', '↻ Noch nicht', '○ noch offen', '○ noch offen', '○ noch offen']);
   assert.equal(await d1.locator('[data-discard]').count(), 0, 'a sheet with entries stays');
@@ -171,7 +173,7 @@ test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blat
   await d2.locator('[data-discard]').click();
   assert.deepEqual((await lies(page, 'sheets')).map((s) => s.id), [b1.id]);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.match(await page.textContent(`details.psheet[data-sheetid="${b1.id}"] > summary`), /Sheet 1 · .*3 of 6 done/);
+  const englishPartial=page.locator(`details.psheet[data-sheetid="${b1.id}"]`);assert.match(await englishPartial.locator('summary').textContent(),/Sheet 1 ·/);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.value),3);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.max),6);assert.equal(await englishPartial.locator('.bq-sheet-progress > span').textContent(),'3 of 6');assert.equal(await englishPartial.locator('.psheet-st').textContent(),'In progress');
   assert.match(await page.textContent('#aboutBody'), /Your child enters the answers: start page → “My sheets”/);
   assert.deepEqual(fehler, []);
   await ctx.close();

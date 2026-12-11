@@ -53,8 +53,8 @@ test('T13 school facts retain exact Evaluation destinations after removing subje
  await fach(page,'maths');await detailsOeffnen(page,'#parent-quest-round');const round=page.locator('#parent-quest-round');assert.match(await round.innerText(),/Evaluation[\s\S]*Meeting expectations \(M\)/);assert.equal(await round.locator('.passessment .bq-rating-outline').innerText(),'Meeting expectations (M)');assert.equal(await page.locator('#parent-quest-wordprob .ptag.focus').count(),1);
  await round.locator('[data-pevaluation]').click();await page.locator('[data-psdetrow]:not([hidden])').waitFor();assert.match(await page.locator('[data-psdetrow]:not([hidden])').innerText(),/Sachaufgaben in zwei Schritten üben\.[\s\S]*Daraus im automatischen Fokus: Word Problems/);
  const source=await sourceDetails(page),text=await source.innerText();for(const word of['Rounding check A','Rounding check B','Forces lab','Persuasive letter','Awaiting evaluation','Consolidating (C)','Meeting expectations (M)','Requires support (RS)'])assert.ok(text.includes(word),word+' retained at source');
- const heading=source.locator('.bq-detail-box > h4').filter({hasText:'Teacher <b>learning & reflection</b>'});assert.equal(await heading.count(),1);assert.equal(await heading.locator('b,script').count(),0,'source heading stays escaped');assert.match(await heading.locator('..').innerText(),/Thinker: beobachtet/);
- await elternMenueAktion(page,'.phdr [data-plang="en"]');assert.equal(await heading.innerText(),'Teacher <b>learning & reflection</b>','quoted heading unchanged in English');assert.deepEqual(fehler,[]);await ctx.close();
+ const heading=source.locator('.bq-detail-box > h3.bq-mini-title').filter({hasText:'Teacher <b>learning & reflection</b>'});assert.equal(await heading.count(),1);assert.equal(await heading.locator('b,script').count(),0,'source heading stays escaped');assert.match(await heading.locator('..').innerText(),/Thinker: beobachtet/);
+ await elternMenueAktion(page,'.phdr [data-plang="en"]');assert.equal(await heading.textContent(),'Teacher <b>learning & reflection</b>','quoted heading text node unchanged in English');assert.equal(await heading.isVisible(),true);assert.deepEqual(await heading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});assert.deepEqual(fehler,[]);await ctx.close();
 });
 
 test('T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history', async () => {
@@ -99,7 +99,7 @@ test('C/G original school terms in both parent languages preserve source data', 
     assert.doesNotMatch(school, /\b(?:die App|the app)\b/i, 'visible explanatory text names Big Quest');
     const allSource=await sourceDetails(page),full=await allSource.innerText();for(const term of ['Meeting expectations (M)','Consolidating (C)','Requires support (RS)','Areas of Development','Learning goal','Evaluation'])assert.ok(full.includes(term),`${lang}: ${term}`);
     assert.ok(full.includes(SCHULE.kinder.mia.tasks[1].next[lang]), `${lang}: teacher text stays verbatim`);
-    const nextRow=page.locator('[data-psrow]').filter({has:page.locator('h2',{hasText:source.tasks[1].title})});const nextText=nextRow.locator('.bq-detail-box').filter({has:page.locator('h4',{hasText:'Areas of Development'})}).locator('.pssource-text');
+    const nextRow=page.locator('[data-psrow]').filter({has:page.locator('h2',{hasText:source.tasks[1].title})});const nextText=nextRow.locator('.bq-detail-box').filter({has:page.locator('h3.bq-mini-title',{hasText:'Areas of Development'})}).locator('.pssource-text');
     assert.equal(await nextText.isVisible(), true, `${lang}: the original next text is visible in the subject`);
     assert.equal(await nextText.innerText(), source.tasks[1].next[lang], `${lang}: visible next text keeps every character and line break`);
     assert.equal(await nextText.evaluate(element => getComputedStyle(element).whiteSpace), 'pre-wrap');
@@ -108,7 +108,8 @@ test('C/G original school terms in both parent languages preserve source data', 
     await sourceDetails(page);
     assert.match(await page.locator('#pEvaluations').innerText(), /Evaluations[\s\S]*Awaiting evaluation/);
     assert.equal(await page.locator('[data-psdet]').first().getAttribute('aria-expanded'),'true');
-    assert.match(await page.locator('.psdet').first().innerText(), /Strengths[\s\S]*Areas of Development/);
+    const visibleDetail=page.locator('.psdet').first();assert.equal(await visibleDetail.isVisible(),true);
+    const sourceHeadings=visibleDetail.locator('.bq-detail-box > h3.bq-mini-title').filter({hasText:/^(Strengths|Areas of Development)$/});assert.deepEqual(await sourceHeadings.allTextContents(),['Strengths','Areas of Development'],'source section text nodes remain exact and ordered');for(const heading of await sourceHeadings.all()){assert.equal(await heading.isVisible(),true);assert.deepEqual(await heading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});}
     assert.deepEqual(await page.evaluate(() => window.__cgSource()), source, `${lang}: original source records unchanged`);
     assert.deepEqual(await snapshot(), before, `${lang}: school data and revisions unchanged`);
     await toggleEvaluations(page);

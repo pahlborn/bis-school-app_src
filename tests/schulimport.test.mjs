@@ -457,7 +457,7 @@ jedeWelt('Paket 2: supplied per-evaluation headings survive CLI import, fresh-de
     const details=[];
     for(const [i,t] of replay.tasks.entries()){
       const detail=S.holen('schoolDetailHTML')(t,U,T,lang==='de');details.push(detail);
-      assert.ok(detail.includes('<h4>'+headings[i]+'</h4>'),'actual Evaluation details preserve each exact escaped source heading/fallback');
+      assert.ok(detail.includes('<h3 class="bq-mini-title">'+headings[i]+'</h3>'),'actual Evaluation details preserve each exact escaped source heading/fallback');
       assert.ok(!detail.includes('<img'),'source heading cannot create markup');
       assert.ok(detail.includes(Object.keys(t.atl)[0]),'teacher term remains intact at the actual destination');
     }

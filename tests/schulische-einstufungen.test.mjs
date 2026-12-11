@@ -62,7 +62,7 @@ function erwartet(f, heute) {
 
 let browser, server;
 before(async () => {
-  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE });
+  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: source=>source.replace(/\}\)\(\);\s*<\/script>/, 'window.__part2School={filtered:f=>schoolFiltered(schoolData(),f,dayKey()).map(x=>x.i),sort:sort=>{state.sfilt={...(state.sfilt||SCHOOL_FILTER0),sort};renderSheets();}};})();</script>') });
   browser = await browserStarten();
 });
 after(async () => { await browser?.close(); server?.close(); });
@@ -82,15 +82,17 @@ const kapitel = (page) => page.locator('#pEvaluations');
 async function kapitelOeffnen(page) { if(!await page.locator('#pEvaluations').count())await toggleEvaluations(page); }
 const zeilen = (page) => page.$$eval('#pEvaluations section.psrow', (r) => r.map((x) => Number(x.dataset.psrow)));
 async function filtern(page, f) {
-  for (const k of ['area', 'period', 'sort']) if (f[k] !== undefined) await kapitel(page).locator(`select[data-psf="${k}"]`).selectOption(f[k]);
+  for (const k of ['area', 'period']) if (f[k] !== undefined) await kapitel(page).locator(`select[data-psf="${k}"]`).selectOption(f[k]);
+  if(f.sort!==undefined)await page.evaluate(sort=>window.__part2School.sort(sort),f.sort);
   if(f.weak!==undefined){const control=kapitel(page).locator('[data-native-check=pSchoolWeak]');if((await control.getAttribute('aria-checked'))!==String(f.weak))await control.click();assert.equal(await kapitel(page).locator('input[data-psf="weak"]').isChecked(),f.weak);}
 }
 const fmtDe = (d) => d.split('-').reverse().join('.');
 
 
 async function checkSchoolFilterLayout(page) {
-  const sort = page.locator('select[data-psf="sort"]');
-  const options = await sort.locator('option').allTextContents();
+  assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'5.1 removes the Sort field');
+  const subject = page.locator('select[data-psf="area"]');
+  const options = await subject.locator('option').allTextContents();
   // DejaVu exposes the select's intrinsic minimum width; default metrics must fit too.
   for (const profile of ['DejaVu Sans', '']) {
     await page.evaluate(profile => {
@@ -104,10 +106,11 @@ async function checkSchoolFilterLayout(page) {
       return { tag: e.tagName, field: e.dataset.psf || '', left: r.left, right: r.right, parentLeft: parent.left, parentRight: parent.right };
     }));
     assert.ok(controls.every(e => e.left >= e.parentLeft && e.right <= e.parentRight), `filter controls fit their parent: ${JSON.stringify(controls)}`);
-    assert.deepEqual(await sort.locator('option').allTextContents(), options, 'all option texts remain intact');
-    await sort.selectOption('subject');
-    assert.equal(await sort.inputValue(), 'subject');
-    await sort.selectOption('date');
+    assert.deepEqual(await subject.locator('option').allTextContents(), options, 'all subject filter texts remain intact');
+    await subject.selectOption('maths');
+    assert.equal(await subject.inputValue(), 'maths');
+    await subject.selectOption('');
+    assert.equal(await page.locator('select[data-psf="sort"]').count(),0,'no replacement sorting UI');
   }
 }
 
@@ -159,7 +162,7 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
       await new Promise(resolve => requestAnimationFrame(resolve));
       await new Promise(resolve => requestAnimationFrame(resolve));
     });
-    await page.goBack();await page.locator('select[data-psf="sort"]').waitFor();
+    await page.goBack();await page.locator('select[data-psf="area"]').waitFor();
     await checkSchoolFilterLayout(page);
     const width = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     assert.ok(width[0] <= width[1], `320 px ohne Überlauf: ${JSON.stringify(await parentLayout(page))}`);
@@ -192,9 +195,10 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
     const t = AUFGABEN[i], n = {};
     Object.values(t.std).forEach((r) => { n[LV[r]] = (n[LV[r]] || 0) + 1; });
     const soll = ORDER.filter((x) => n[x]).map((x) => (n[x] > 1 ? n[x] + '× ' : '') + WORT.de[x]);
-    assert.deepEqual(await k.locator(`section.psrow[data-psrow="${i}"] .pslv .pst`).allInnerTexts(), soll, t.title);
+    assert.deepEqual(await k.locator(`section.psrow[data-psrow="${i}"] .pslv .pst`).evaluateAll(xs=>xs.map(e=>e.getAttribute('aria-label'))), soll, t.title+' full accessible original rating');
+    assert.deepEqual(await k.locator(`section.psrow[data-psrow="${i}"] .pslv .pst`).allInnerTexts(),ORDER.filter(x=>n[x]).map(x=>n[x]+' × '+x.toUpperCase()),t.title+' canonical count×stage');
   }
-  const chips = (await k.locator('section.psrow .pslv').allInnerTexts()).join(' | ');
+  const chips = (await k.locator('section.psrow .pslv .pst').evaluateAll(xs=>xs.map(e=>e.getAttribute('aria-label')))).join(' | ');
   assert.ok(!/\b(RS|C|M|E|N)\b/.test(chips.replace(/Extending \(E\)|Meeting expectations \(M\)|Consolidating \(C\)|Requires support \(RS\)/g, '')), 'level codes occur only with their original terms');
   // T2: filters (each alone and combined) and sorting - expectation computed here
   const faelle = [{ area: 'maths' }, { area: 'learner' }, { period: '8w' }, { period: 'year' }, { weak: true }, { sort: 'subject' }, { sort: 'level' },
@@ -202,11 +206,14 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   for (const f of faelle) {
     const voll = { area: '', period: 'all', weak: false, sort: 'date', ...f };
     await filtern(page, voll);
-    const soll = erwartet(voll, heute);
+    assert.deepEqual(await page.evaluate(f=>window.__part2School.filtered(f),voll),erwartet(voll,heute),'all original helper filter/sort rules remain unchanged '+JSON.stringify(f));
+    const soll = erwartet({...voll,sort:'date'}, heute);
     assert.ok(soll.length > 0, 'test data cover ' + JSON.stringify(f));
     assert.deepEqual(await zeilen(page), soll, JSON.stringify(f));
     assert.equal((await k.locator('.pscount').innerText()).trim(), `${soll.length} von 60 Aufgaben`);
   }
+  assert.notDeepEqual(erwartet({sort:'subject'},heute),erwartet({sort:'date'},heute),'counterexample: date rendering differs from old subject order');
+  assert.notDeepEqual(erwartet({sort:'level'},heute),erwartet({sort:'date'},heute),'counterexample: date rendering differs from old rating order');
   assert.ok(erwartet({ period: '8w' }, heute).length < erwartet({ period: 'year' }, heute).length && erwartet({ period: 'year' }, heute).length < 60, 'periods differ');
   // nothing matches: a clear sentence and "reset"
   await filtern(page, { area: 'learner', period: 'all', weak: true, sort: 'date' });
@@ -216,7 +223,7 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   assert.equal(await k.locator('select[data-psf="area"]').inputValue(), '');
   assert.equal(await k.locator('input[data-psf="weak"]').isChecked(), false);
   // T3: details - the same outline for EVERY assignment; verbatim teacher text; rubric side by side
-  const gliederung = await k.locator('div.psdet').evaluateAll((r) => r.map((x) => [...x.querySelectorAll('h4')].map((h) => h.textContent)));
+  const gliederung = await k.locator('div.psdet').evaluateAll((r) => r.map((x) => [...x.querySelectorAll('h3.bq-mini-title')].map((h) => h.textContent)));
   assert.equal(gliederung.length, 60);
   for (const [i,g] of gliederung.entries()) {
     const row=await k.locator('div.psdet').nth(i).getAttribute('data-psdetrow');
@@ -231,20 +238,20 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   assert.equal(await b.getAttribute('aria-expanded'), 'true');
   assert.deepEqual(await d0.locator('table.psrub thead th').allInnerTexts(), ['Kriterium', 'Lehrkraft', 'Selbst']);
   assert.deepEqual(await d0.locator('table.psrub tbody tr').first().locator('td').allInnerTexts(), ['Accuracy', 'Consolidating (C)', 'Extending (E)']);
-  const punkte = await d0.locator('h4:has-text("Strengths") + ul > li').allInnerTexts();
+  const punkte = await d0.locator('h3.bq-mini-title:has-text("Strengths") + ul > li').allInnerTexts();
   assert.deepEqual(punkte, [AUFGABEN[0].good.de], 'the complete teacher text keeps punctuation, line breaks and literal markup');
   assert.equal(await d0.locator('.pssource-text b').count(), 0, 'teacher markup is escaped');
   for (let i = 0; i < AUFGABEN.length; i++) {
     const detail = k.locator(`div.psdet[data-psdetrow="${i}"]`);
     for (const [field, heading] of [['good', 'Strengths'], ['next', 'Areas of Development']])
-      assert.deepEqual(await detail.locator(`h4:has-text("${heading}") + ul > li`).allTextContents(), AUFGABEN[i][field].de ? [AUFGABEN[i][field].de] : [], 'each German source text stays complete');
+      assert.deepEqual(await detail.locator(`h3.bq-mini-title:has-text("${heading}") + ul > li`).allTextContents(), AUFGABEN[i][field].de ? [AUFGABEN[i][field].de] : [], 'each German source text stays complete');
   }
-  assert.deepEqual(await d0.locator('h4:has-text("Areas of Development") + p').allInnerTexts(), ['keine Angabe'], 'empty next steps: the heading stays');
-  const std0 = await d0.locator('h4:has-text("Standards") + .bq-detail-table > strong:not(.bq-table-label)').allInnerTexts();
+  assert.deepEqual(await d0.locator('h3.bq-mini-title:has-text("Areas of Development") + p').allInnerTexts(), ['keine Angabe'], 'empty next steps: the heading stays');
+  const std0 = await d0.locator('h3.bq-mini-title:has-text("Standards") + .bq-detail-table > strong:not(.bq-table-label)').allInnerTexts();
   assert.equal(std0.length,Object.keys(AUFGABEN[0].std).length);assert.deepEqual(std0,Object.values(AUFGABEN[0].std).map(r=>WORT.de[LV[r]]),'each original standard rating remains in its corresponding canonical table row');
   // learner: learning skills in words
   await k.locator('section.psrow[data-psrow="3"] [data-psdet]').click();
-  assert.deepEqual(await k.locator('div.psdet[data-psdetrow="3"] h4:has-text("Weitere Einschätzungen") + ul > li').allInnerTexts(), ['Thinkers: mit Unterstützung']);
+  assert.deepEqual(await k.locator('div.psdet[data-psdetrow="3"] h3.bq-mini-title:has-text("Weitere Einschätzungen") + ul > li').allInnerTexts(), ['Thinkers: mit Unterstützung']);
   // details stay open while filtering
   await filtern(page, { area: 'maths' });
   assert.ok(await k.locator('div.psdet[data-psdetrow="0"]').isVisible(), 'still open after filtering');
@@ -266,24 +273,33 @@ test('T4 English: the same view, no German', async () => {
   const k = kapitel(page);
   assert.deepEqual(await k.locator('.pstab > .pslabels > span').allTextContents().then((x) => x.slice(0, 4)), ['Date', 'Subject', 'Assignment', 'Rating']);
   assert.equal((await k.locator('.pscount').innerText()).trim(), '60 of 60 assignments');
-  for (const {i,g} of await k.locator('div.psdet').evaluateAll(r=>r.map(x=>({i:Number(x.dataset.psdetrow),g:[...x.querySelectorAll('h4')].map(h=>h.textContent)}))))
+  for (const {i,g} of await k.locator('div.psdet').evaluateAll(r=>r.map(x=>({i:Number(x.dataset.psdetrow),g:[...x.querySelectorAll('h3.bq-mini-title')].map(h=>h.textContent)}))))
     assert.deepEqual(g, AUFGABEN[i].atl ? ['Standards','Further assessments',...GLIEDERUNG.en.slice(1)] : GLIEDERUNG.en);
   await k.locator('section.psrow[data-psrow="0"] [data-psdet]').click();
   assert.deepEqual(await k.locator('div.psdet[data-psdetrow="0"] table.psrub tbody tr').first().locator('td').allInnerTexts(), ['Accuracy', 'Consolidating (C)', 'Extending (E)']);
-  assert.deepEqual(await k.locator('div.psdet[data-psdetrow="0"] h4:has-text("Strengths") + ul > li').allInnerTexts(), [AUFGABEN[0].good.en]);
+  assert.deepEqual(await k.locator('div.psdet[data-psdetrow="0"] h3.bq-mini-title:has-text("Strengths") + ul > li').allInnerTexts(), [AUFGABEN[0].good.en]);
   assert.equal(await k.locator('div.psdet[data-psdetrow="0"] .pssource-text b').count(), 0, 'teacher markup is escaped');
   for (let i = 0; i < AUFGABEN.length; i++) {
     const detail = k.locator(`div.psdet[data-psdetrow="${i}"]`);
     for (const [field, heading] of [['good', 'Strengths'], ['next', 'Areas of Development']])
-      assert.deepEqual(await detail.locator(`h4:has-text("${heading}") + ul > li`).allTextContents(), AUFGABEN[i][field].en ? [AUFGABEN[i][field].en] : [], 'each English source text stays complete');
+      assert.deepEqual(await detail.locator(`h3.bq-mini-title:has-text("${heading}") + ul > li`).allTextContents(), AUFGABEN[i][field].en ? [AUFGABEN[i][field].en] : [], 'each English source text stays complete');
   }
   const text = await k.innerText();
   assert.match(text, /Data as of: .* · latest evaluation: /);
   assert.match(text, /Awaiting evaluation[\s\S]*Glows check/);
   for (const w of ['Stärken', 'Zeitraum', 'Sortieren', 'Aufgabe', 'Einstufung', 'Wird sicherer', 'Lehrkraft', 'Datum', 'Mathe', 'Englisch', 'Lernen', 'Stand der Daten', 'keine Angabe', 'Filter zurücksetzen'])
     assert.ok(!text.includes(w), 'German in English: ' + w);
-  for (const term of ['Strengths', 'Areas of Development', 'Consolidating (C)']) assert.ok(text.includes(term), 'original term in English: ' + term);
-  assert.deepEqual(await k.locator('select[data-psf="period"] option').allInnerTexts(), ['All', 'Last 8 weeks', 'This school year']);
+  assert.ok(text.includes('Consolidating (C)'),'original full rating in English');
+  const visibleDetail=k.locator('div.psdet[data-psdetrow="0"]');assert.equal(await visibleDetail.isVisible(),true);const sourceHeadings=visibleDetail.locator('.bq-detail-box > h3.bq-mini-title').filter({hasText:/^(Strengths|Areas of Development)$/});assert.deepEqual(await sourceHeadings.allTextContents(),['Strengths','Areas of Development'],'original English heading text nodes stay exact');for(const heading of await sourceHeadings.all()){assert.equal(await heading.isVisible(),true);assert.deepEqual(await heading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});}
+  const period=k.locator('select[data-psf="period"]'),ordered=[['year','This school year',false],['8w','Last 8 weeks',false],['all','All',false]];
+  const periodDisplay=async selected=>{assert.deepEqual(await period.locator('option').evaluateAll(xs=>xs.map(e=>[e.value,e.textContent,e.disabled])),ordered,'actual Guide option order with complete original English labels and values');assert.equal(await period.inputValue(),selected,'display order does not change the selected filter');};
+  await periodDisplay('all');
+  // The actual former order must fail, even while the selected value and all
+  // option labels/values/disabled states remain exactly the same.
+  await period.evaluate(e=>{e.insertBefore(e.querySelector('[value="all"]'),e.firstElementChild);e.value='all';});assert.equal(await period.inputValue(),'all');await assert.rejects(periodDisplay.bind(null,'all'),assert.AssertionError,'old All/8w/year display order fails the unchanged Guide order');await period.evaluate(e=>{e.append(e.querySelector('[value="all"]'));e.value='all';});await periodDisplay('all');
+  const today=await page.evaluate(()=>{const d=new Date(),pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());});
+  for(const value of['year','8w','all']){await period.selectOption(value);await periodDisplay(value);const expected=erwartet({period:value},today);assert.deepEqual(await zeilen(page),expected,'original independent period filtering stays correct in English');assert.equal((await k.locator('.pscount').innerText()).trim(),`${expected.length} of 60 assignments`);}
+
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
@@ -326,7 +342,7 @@ test('T6 the child sees none of it; a teacher only with the grant "school data" 
   await kapitel(page).locator('select[data-psf="area"]').selectOption('maths');
   assert.equal(await kapitel(page).locator('section.psrow').count(), 12, 'the teacher can filter');
   await kapitel(page).locator('section.psrow').first().locator('[data-psdet]').click();
-  assert.equal(await kapitel(page).locator('div.psdet:not([hidden]) h4').count(), 4);
+  assert.equal(await kapitel(page).locator('div.psdet:not([hidden]) h3.bq-mini-title').count(), 4);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
