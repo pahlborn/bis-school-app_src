@@ -7349,7 +7349,7 @@ function schoolListHTML(d){
   const rows=l.map(({t,i})=>{ const lv=schoolTaskLevels(t), op=open.includes(i);
     return `<section class="psrow bq-card" data-psrow="${i}"><div class="bq-row bq-card-head"><div><h2>${esc(t.title)}</h2><p class="bq-muted">${fmtDay(t.day)} · ${esc(schoolArea(t.area,T))}${t.manual?.withdrawn?` · ${de?'zurückgenommen':'withdrawn'}`:''}</p></div><div class="pslv bq-evaluation-rating">${lv.length?lv.map(([k,n])=>`<span class="pst ${k} bq-badge bq-badge--assessment bq-badge--${k}" title="${n>1?n+'× ':''}${PSTAND[PL()][k]}" aria-label="${n>1?n+'× ':''}${PSTAND[PL()][k]}">${n} × ${k.toUpperCase()}</span>`).join(''):'–'}</div></div>`
       +`<div class="bq-evaluation-impact bq-evaluation-impact--${lv.some(([k])=>k==='rs'||k==='c')?'warning':(t.focusNext||[]).length?'area':'success'}">${schoolTaskEffectHTML(t,de)}</div><details class="bq-disclosure bq-disclosure--soft pschool-disclosure"${op?' open':''}><summary data-psdet="${i}" aria-expanded="${op}">${U.details}</summary>`
-      +`<div class="psdet bq-disclosure__body" data-psdetrow="${i}"${op?'':' hidden'}>${schoolDetailHTML(t,U,T,de)}${mayEdit?`<div class="bq-detail-box bq-detail-footer">${schoolEvaluationHistory(t,de,synced)}</div>`:''}</div></details></section>`; }).join('');
+      +`<div class="psdet bq-disclosure__body" data-psdetrow="${i}"${op?'':' hidden'}>${schoolDetailHTML(t,U,T,de)}${mayEdit?`<div class="bq-detail-box bq-detail-footer"${t.manual?` data-eval-history-owner="${esc(t.manual.evaluation)}" data-eval-history-active="${esc(t.manual.revision)}"`: ''}>${schoolEvaluationHistory(t,de,synced)}</div>`:''}</div></details></section>`; }).join('');
   return `<p class="small pscount" role="status">${U.count.replace('{n}',l.length).replace('{m}',all)}</p>`
     +(l.length?`<div class="pstab bq-stack"><div class="pslabels sr-only"><span>${U.date}</span><span>${U.subject}</span><span>${U.task}</span><span>${U.rating}</span><span>${de?'Wirkt in Big Quest':'Effect in Big Quest'}</span><span class="sr-only">${U.details}</span></div>${rows}</div>`
       :`<p>${U.empty} <button type="button" class="bq-button btn small" data-psreset>${U.reset}</button></p>`);
@@ -7445,8 +7445,14 @@ function schoolEvaluationFrameHTML(target,de){
 }
 function schoolEvaluationFrame(body){
   const page=body.querySelector('#pEvaluations'),box=page?.querySelector('#pSchoolEvaluation');if(!box)return;
+  const primary=page.querySelector(':scope > [data-eval-primary-slot]'),owner=box.dataset.evalHistoryQuestion,base=box.dataset.evalHistoryBase;
+  const footer=owner&&[...page.querySelectorAll('[data-eval-history-owner]')].find(e=>e.dataset.evalHistoryOwner===owner&&e.dataset.evalHistoryActive===base);
+  if(footer){
+    footer.insertBefore(box,footer.querySelector(':scope > h4'));
+    const detail=footer.closest('details.pschool-disclosure');if(detail){detail.open=true;detail.querySelector('[data-psdetrow]').hidden=false;}
+  }else if(primary&&box.parentElement!==page)primary.after(box);
   const entry=!!box.querySelector('[data-eval-page-frame]');
-  for(const sibling of page.children)if(sibling!==box)sibling.hidden=entry;
+  for(const sibling of page.children)if(sibling!==box&&!sibling.hasAttribute('data-eval-primary-slot'))sibling.hidden=entry;
 }
 function schoolDocumentHTML(d,target){
   const de=PL()==='de', lang=de?'de':'en', doc=d.assessment, area=schoolArea(doc.area,schoolTexts(de));
@@ -7595,7 +7601,7 @@ function schoolEvaluationHTML(){
       <label>${de?'Einstufung':'Rating'} <select name="rating" required><option value="">${de?'Bitte auswählen':'Select a rating'}</option>${options}</select></label>
       <div class="bq-actions"><button class="bq-button btn" type="submit">${de?'Vorschau anzeigen':'Show preview'}</button>${cancel}</div>`;
   }
-  return `<div id="pSchoolEvaluation" class="bq-stack">${d.withdrawn?'':schoolEvaluationFrameHTML(target,de)}<form class="login-form">${content}${error}</form></div>`;
+  return `<div id="pSchoolEvaluation" class="bq-stack"${d.withdrawn?` data-eval-history-question="${esc(d.evaluation)}" data-eval-history-base="${esc(d.base)}"`: ''}>${d.withdrawn?'':schoolEvaluationFrameHTML(target,de)}<form class="login-form">${content}${error}</form></div>`;
 }
 function bindSchoolEvaluation(body){
   schoolEvaluationFrame(body);
@@ -7796,7 +7802,7 @@ function schoolStandardCatalogHTML(){
 function schoolHTML(steps=false){
   const d=schoolData(), de=PL()==='de', T=schoolTexts(de), U=SCHOOL_UI[de?'de':'en'], f=state.sfilt||SCHOOL_FILTER0;
   const h=de?'Evaluations':'Evaluations';
-  const rawForm=schoolEvaluationHTML(),catalog=isTeacher()?schoolStandardCatalogHTML():`<p class="bq-muted">${de?'Welche Quest übt welchen Standard?':'Which quest practices which standard?'} <a class="bq-inline-link" href="#eltern/hilfe/zuordnung" data-help-go="catalog">${de?'In der Hilfe ›':'In Help ›'}</a></p>`,form=rawForm;
+  const rawForm=schoolEvaluationHTML(),catalog=isTeacher()?schoolStandardCatalogHTML():`<p class="bq-muted">${de?'Welche Quest übt welchen Standard?':'Which quest practices which standard?'} <a class="bq-inline-link" href="#eltern/hilfe/zuordnung" data-help-go="catalog">${de?'In der Hilfe ›':'In Help ›'}</a></p>`,form=rawForm?'<span hidden data-eval-primary-slot></span>'+rawForm:rawForm;
   if(!d) return `<${steps?'h1':'h2'}>${h} <button type="button" class="info-btn" data-help="school" aria-label="Info">ⓘ</button></${steps?'h1':'h2'}>${form}<p>${T.none}</p>${catalog}`;
   const done=d.tasks.filter(t=>!t.pending && (!t.manual?.withdrawn || schoolEvaluationTarget())), pend=d.tasks.filter(t=>t.pending).sort((a,b)=>a.day<b.day?1:-1);
   const latest=done.reduce((m,t)=>t.day>m?t.day:m,''), stand=d.asOf||latest;
@@ -7822,7 +7828,11 @@ function bindSchoolList(body){
     d.addEventListener('toggle',()=>{if(d.isConnected)remember(d.open);});
   });
   bindDetails();
-  const redraw=()=>{ const d=schoolData(), el=box.querySelector('#psList'); if(d && el){el.innerHTML=schoolListHTML(d);bindDetails();} };
+  const redraw=()=>{ const d=schoolData(), el=box.querySelector('#psList'); if(d && el){
+    const question=body.querySelector('#pSchoolEvaluation[data-eval-history-question]'),primary=body.querySelector('[data-eval-primary-slot]');
+    if(question&&primary&&el.contains(question))primary.after(question);
+    el.innerHTML=schoolListHTML(d);bindDetails();schoolEvaluationFrame(body);
+  } };
   box.addEventListener('change',e=>{ const k=e.target.dataset.psf; if(!k || !parentAccess) return;
     state.sfilt={...(state.sfilt||SCHOOL_FILTER0), [k]: k==='weak'?e.target.checked:e.target.value}; redraw(); });
   box.addEventListener('click',e=>{ if(!parentAccess) return;
