@@ -164,7 +164,7 @@ export async function inspect(page, family, expected = family.fresh) {
       rejected: obs.aktuell.length,
       success: !!status.last, error: status.error,
       offline: status.error === 'offline' || /No connection|Kein Netz/.test(text),
-      displayed: /just now|gerade eben/.test(text),
+      displayed: /(?:Last checked at|Zuletzt geprüft um) \d\d:\d\d/.test(text),
       warning: !!document.querySelector('[data-parent-load-notice]'),
       framesMs: window.bqFrames()
     };

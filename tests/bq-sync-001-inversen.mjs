@@ -1,3 +1,4 @@
+import {invertPresentationFile,invertPresentationFunctions} from './bq-sync-002-inversen.mjs';
 // The historical source guards compare whole files, including unrelated bytes.
 // Undo only the individually pinned Phase 1 hunks on the exact authorized input.
 import assert from 'node:assert/strict';
@@ -7,6 +8,7 @@ export const syncPin=JSON.parse(readFileSync(new URL('./fixtures/bq-sync-001-all
 const sha=s=>createHash('sha256').update(s).digest('hex');
 
 export function invertSyncFile(file,source){
+  source=invertPresentationFile(file,source);
   const pin=syncPin.files[file];
   if(!pin||sha(source)!==pin.afterSHA256)return source;
   const lines=source.match(/[^\n]*\n|[^\n]+$/g);
@@ -20,6 +22,7 @@ export function invertSyncFile(file,source){
 }
 
 export function invertSyncFunctions(actual){
+  actual=invertPresentationFunctions(actual);
   const prior={...actual};
   for(const [name,pin] of Object.entries(syncPin.functions)){
     if(typeof actual[name]==='string'&&sha(actual[name])===pin.afterSHA256)prior[name]=pin.before;

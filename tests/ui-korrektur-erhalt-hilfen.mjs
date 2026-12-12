@@ -133,6 +133,34 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
  if(steps){const cards=[...steps.children];if(cards.length!==4)issues.push('four complete introduction cards');cards.forEach((card,i)=>{if(norm(card.querySelector('p')?.textContent)!==(teil2?stepAfter:stepBefore)[i])issues.push('exact approved step-card copy '+i);});}
  const walker=document.createTreeWalker(document.querySelector('#app'),NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){const n=walker.currentNode,e=n.parentElement;if(!norm(n.textContent)||!reachable(e)||e.closest('script,style,option,svg,.sr,.sr-only,.pslabels,[aria-hidden="true"],[data-bq-ordinal]'))continue;
+  // SG-CR-007. Keep the approved readings and help copy exact, including
+  // the stable internal issue identity. Every other node stays in order.
+  if(e.matches('#kSync')){
+    const value=norm(n.textContent);
+    if(baseline?/^🔄 Letzter Abgleich: (gerade eben|vor \d+ Min\.)$/.test(value):/^(?:Auf diesem Gerät gespeichert\. Wir versuchen es später erneut\. · )?Zuletzt geprüft um (?:[01]\d|2[0-3]):[0-5]\d$/.test(value)){
+      outside.push('SG007_CONFIRMED');continue;
+    }
+  }
+  const problem=e.closest('.pissue[data-issue]');
+  if(problem){
+    const code=problem.dataset.issue;
+    if(e.closest('summary')){
+      if(!baseline&&/BQ-\d{4}/.test(n.textContent))issues.push('Visible technical identifier');
+      const heading=norm(n.textContent).replace(/^BQ-\d{4} · /,'');
+      if(baseline&&!norm(n.textContent).startsWith(code+' · '))issues.push('Original issue mismatch');
+      outside.push(code+' '+(!baseline&&code==='BQ-3001'&&heading==='Lernstand noch nicht vollständig geprüft'?'Lernstand konnte nicht geladen werden':heading));
+      continue;
+    }
+    if(!baseline&&code==='BQ-3001'&&e.matches('p')){
+      const approved=new Map([
+        ['Big Quest konnte die Prüfung nicht abschließen. Die Meldung unter der Kopfzeile nennt den Grund.','Big Quest konnte die Daten Ihrer Kinder gerade nicht aus dem Speicher holen.'],
+        ['Der lokale Speicher kann ältere Daten enthalten. „Zuletzt geprüft“ nennt den letzten bestätigten Abgleich. Neue Einträge anderer Geräte können später eintreffen.','Es geht nichts verloren; Ihr Kind kann auf seinem Gerät weiter üben.'],
+        ['Versuchen Sie es erneut. Steht dort eine Uhrzeit, wartet Big Quest bis dahin und prüft dann automatisch. Bei fehlendem Zugriff prüfen Sie die Freigabe mit Ihrer Familie. Bei anhaltenden Problemen wenden Sie sich an die Administration.','Prüfen Sie die Internetverbindung, tippen Sie „Erneut versuchen“ oder öffnen Sie Big Quest später noch einmal.']
+      ]);
+      if(!approved.has(norm(n.textContent)))issues.push('Unexpected help copy');
+      outside.push(approved.get(norm(n.textContent)));continue;
+    }
+  }
   const e1Issue=e.closest('[data-issue="BQ-3002"]');
   if(e1Issue&&!e.closest('[data-issue="BQ-3002"] > summary')){if(!seen.has(e1Issue)){const shape=[...(e1Issue.querySelector(':scope > .bq-inline-body')||e1Issue).children].filter(x=>x.tagName!=='SUMMARY'&&reachable(x)).map(x=>[x.tagName,norm(x.textContent)]);if(JSON.stringify(shape)!==JSON.stringify(e1Help[baseline?'before':'after']))issues.push('E1 exact entire approved empty parent help copy/structure; no hidden row/history exemption');outside.push('APPROVED_E1_CURRENT_HELP_COPY');seen.add(e1Issue);}continue;}
   if(e.matches('#pLearnMore > .bq-row > span.bq-muted')){if(baseline||norm(n.textContent)!=='Anwenderhandbuch')issues.push('Nachtrag B3 exact approved handbook subtitle');continue;}
@@ -168,6 +196,8 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
   if(e.matches('h2')&&e.closest('[data-psec="extras"]')&&norm(e.textContent)==='Extras'){if(!baseline)issues.push('UI027 duplicate embedded Extras');continue;}
   let value=e.closest('#pStandardCatalog > summary')?'APPROVED_MAPPING_CATALOGUE_TITLE':norm(n.textContent);if(e.matches('#pGlance > p')&&e.firstChild===n)value=value.replace(/^[^\p{L}\p{N}]+/u,'');if(e.matches('[data-sync-details]'))value=value.replace(/ ›$/,'');if(e.closest('.pissue > summary'))value=value.replace(/^(BQ-\d+)\s*·\s*/,'$1 ');if(deviceFields.includes(e))value=deviceTimes[deviceFields.indexOf(e)]?.stable||value;if(baseline&&e.closest('[data-locked-quest]'))value=value.replace(/^🔒\s*/,'');
   value=normalizePart2(normalizeTeil1(value,e),e);
+  if(!baseline&&e.closest('[data-issue="BQ-1001"]'))value=value.replace('der Hinweis zur Datenaktualisierung steht','der aktuelle BQ-1001-Hinweis steht');
+  if(!baseline&&e.closest('details'))value=value.replace('Siehe „Zugang verloren“ unter „Meldungen und Lösungen“.','Siehe BQ-2001 unter „Meldungen und Lösungen“.');
   // UI007 merges the old duplicate active Learning-goal label into the source badge.
   if(baseline&&e.closest('.pfmode > .pv-row')&&/^Learning goal(?: ·|$)/.test(value)&&!value.includes('Evaluation'))value=value.replace(/^Learning goal(?: · )?/,'');
   const code=value.match(/^(\d+\s*×\s*)?(RS|C|M|E)$/);if(code&&e.matches('.bq-rating-outline,.bq-badge--assessment'))value=(code[1]||'')+grade[code[2]];

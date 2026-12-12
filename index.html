@@ -551,6 +551,17 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:380px){h1{font-size:2rem}#home .hero h1{font-size:1.6rem}.hero .eyebrow .long{display:none}.hero .eyebrow .short{display:inline}.prompt{font-size:1.18rem}.chip{max-width:50%}.answers.grid3{grid-template-columns:1fr 1fr}}
 
+
+/* SG-CR-007 · a single indicator in the operation's own status line */
+[data-bq-spin]::before{content:"";display:inline-block;width:.92em;height:.92em;box-sizing:border-box;border:.13em solid currentColor;border-inline-end-color:transparent;border-radius:50%;vertical-align:-.08em;margin-inline-end:.55em;animation:bq-work 1.15s linear infinite}
+@keyframes bq-work{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){[data-bq-spin]::before{display:none}}
+#parentLoadProgress,[data-parent-load-notice],#kSync,[data-bq-spin]{overflow-wrap:anywhere;white-space:normal;line-height:1.55;min-width:0}
+#parentLoadProgress{max-width:34em;margin:1em auto}
+[data-parent-load-notice] [role=status]{flex:1 1 16rem;min-width:0}
+[data-parent-load-notice] button,[data-parent-load-notice] a,#parentLoadExit{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal}
+[data-parent-load-notice]{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem}
+#bqBoot:not([hidden]){padding:1rem;text-align:center}
 </style>
 
 <style>
@@ -617,6 +628,8 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 <link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>
 </head>
 <body class="bq bq-child-page">
+<span class="sr-only" id="parentConfirmed" role="status" aria-atomic="true"></span>
+<div id="bqBoot" hidden><span role="status"></span> <button class="bq-button btn" type="button" hidden></button></div>
 <div id="app">
   <!-- HOME -->
   <section id="home" class="screen">
@@ -932,7 +945,7 @@ function bqPresent(root) {
  each('#sheetMsg',e=>e.classList.toggle('bq-error-text',['Das PDF ließ sich nicht erstellen.','The PDF could not be created.'].includes(e.textContent)));
  each('#pProfileMsg',e=>e.classList.add('bq-error-text'));
  each('#forgotMsg',e=>e.classList.toggle('bq-error-text',['Benutzername oder Wiederherstellungscode stimmt nicht.','User name or recovery code is not right.'].includes(e.textContent)));
- each('#pBackupMsg',e=>{const error=/^BQ-500[123]/.test(e.textContent)||['Die Sicherung ließ sich nicht erstellen.','The backup could not be created.'].includes(e.textContent),saved=/^(Gesichert: |Saved: |✓ )/.test(e.textContent);e.classList.toggle('bq-notice',error||saved);e.classList.toggle('bq-notice--error',error);e.classList.toggle('bq-notice--success',saved);e.classList.toggle('small',!error&&!saved);e.classList.toggle('bq-muted',!error&&!saved);});
+ each('p#pBackupMsg',e=>{const error=!!e.dataset.backupError||['Prüfen Sie den Speicherplatz und sichern Sie erneut.','Check your storage space and try backing up again.'].includes(e.textContent),saved=/^(Gesichert: |Saved: |✓ )/.test(e.textContent);e.classList.toggle('bq-notice',error||saved);e.classList.toggle('bq-notice--error',error);e.classList.toggle('bq-notice--success',saved);e.classList.toggle('small',!error&&!saved);e.classList.toggle('bq-muted',!error&&!saved);});
  each('a[href]',e=>{
   if(e.matches('.bq-button.bq-button--primary,.bq-button.bq-button--secondary'))return;
   if(e.matches('.ptopic,.bq-guide-tile,.psubject,#pFirstSteps .pfirststeps > li > a.bq-button--text,a.bq-button--text[data-focus-setting]'))return;
@@ -977,6 +990,112 @@ if(!(kontoNeuLink && kontoNeuLink.start)) kontoNeuWeg();
    storage's hourly limit (wait instead of asking again); neu: own entries since the last sync; timer: the next planned one */
 const kontoStatus={stand:"lokal", lokal:null, letzter:0, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};
 const $ = s => document.querySelector(s);
+/* SG-CR-007. Presentation timers only. The caller owns the work, the result
+   and the right to publish it. No status timer initiates a storage request. */
+const bqActivity = (() => {
+  const labels={
+    boot:['Big Quest startet …','Starting Big Quest…'],
+    login:['Anmeldung wird geprüft …','Checking sign-in…'],
+    parent:['Wir prüfen den Lernstand Ihrer Kinder …','Checking your children’s progress…'],
+    retry:['Wir prüfen den Lernstand erneut …','Checking progress again…'],
+    sync:['Änderungen werden abgeglichen …','Syncing changes…'],
+    child:['Wir prüfen, ob du starten kannst …','Checking if you can start…'],
+    inviteCheck:['Einladung wird geprüft …','Checking invitation…'],
+    setup:['Zugang wird eingerichtet …','Setting up access…'],
+    invite:['Einladung wird erstellt …','Creating invitation…'],
+    withdraw:['Einladung wird zurückgezogen …','Withdrawing invitation…'],
+    access:['Zugang wird aktualisiert …','Updating access…'],
+    remove:['Löschung läuft …','Deleting data…'],
+    export:['Export wird vorbereitet …','Preparing export…'],
+    backup:['Sicherung wird erstellt …','Creating backup…'],
+    file:['Datei wird geprüft …','Checking file…'],
+    restore:['Daten werden wiederhergestellt …','Restoring data…'],
+    text:['Text wird vorbereitet …','Preparing text…'],
+    draft:['Entwurf wird erstellt …','Creating draft…'],
+    sheet:['Blatt wird vorbereitet …','Preparing worksheet…'],
+    mic:['Mikrofon wird vorbereitet …','Getting the microphone ready…'],
+    recording:['Aufnahme wird gespeichert …','Saving recording…'],
+    update:['Big Quest wird aktualisiert …','Updating Big Quest…']
+  };
+  const running=new Map();
+  const start=(kind,node,{de=PL()==='de',busy,write=false,deadline=true,onStall,next,total=0}={})=>{
+    running.get(node)?.finish();
+    const timers=[];
+    let label=labels[kind][de?0:1],expanded=false;
+    const hint=()=>label+' '+(next||(write?
+      (de?'Bitte warten Sie auf die Bestätigung.':'Please wait for confirmation.'):
+      (de?'Sie können zurückgehen und es später erneut versuchen.':'You can go back and try again later.')));
+    const language=()=>{
+      node.setAttribute('lang',de?'de':'en-US');
+      node.setAttribute('aria-label',de?'Vorgang':'Activity');
+    };
+    let bar=null,loaded=0,stall;
+    const current=()=>running.get(node)===job && node?.isConnected!==false;
+    const paint=(text,spin=false)=>{
+      if(!current())return;
+      if(spin&&total>0){
+        if(!bar){
+          bar=document.createElement('progress');bar.max=total;bar.value=loaded;
+          bar.style.maxWidth='100%';bar.setAttribute('aria-label',de?'Gelesene Bytes':'Bytes read');
+          node.after(bar);
+        }
+      }else if(spin)node.setAttribute('data-bq-spin',kind);
+      else node.removeAttribute('data-bq-spin');
+      if(node.textContent!==text)node.textContent=text;
+    };
+    const stop=()=>{
+      timers.forEach(clearTimeout);clearTimeout(stall);bar?.remove();
+      if(running.get(node)!==job)return;
+      node?.removeAttribute('data-bq-spin');
+      node?.removeAttribute('data-bq-work');
+      busy?.removeAttribute('aria-busy');
+      running.delete(node);
+    };
+    const job={current,stop,
+      // An account preference can arrive during the first sync on a new device.
+      // Keep the live region, elapsed time and pending timers intact.
+      localize(german,advice){
+        if(!current()||de===german||!node.textContent.startsWith(label))return;
+        de=german;next=advice;label=labels[kind][de?0:1];
+        language();
+        paint(expanded?hint():label,node.hasAttribute('data-bq-spin'));
+      },
+      finish(){if(current()&&node.textContent.startsWith(label))node.textContent='';stop();},
+      progress(value){
+        if(!current()||!Number.isFinite(value)||value<=loaded||value>total)return;
+        loaded=value;if(bar)bar.value=value;watch();
+      }
+    };
+    if(!node)return job;
+    running.set(node,job);
+    node.setAttribute('data-bq-work',kind);
+    language();
+    node.setAttribute('role','status');
+    node.setAttribute('aria-atomic','true');
+    node.setAttribute('aria-live','polite');
+    busy?.setAttribute('aria-busy','true');
+    paint(label);
+    const later=(ms,fn)=>timers.push(setTimeout(()=>current()?fn():stop(),ms));
+    later(300,()=>paint(label,true));
+    later(5000,()=>{expanded=true;paint(hint(),true);});
+    function watch(){
+      if(!deadline)return;
+      clearTimeout(stall);
+      stall=setTimeout(()=>{
+      if(!current())return stop();
+      bar?.remove();
+      paint(write?(de?'Ergebnis prüfen. Die Bestätigung fehlt noch. Bitte nicht erneut absenden.':'Check result. Confirmation is still pending. Please do not submit again.'):
+        (de?'Das dauert länger als erwartet. Gehen Sie zurück oder versuchen Sie es erneut.':'This is taking longer than expected. Go back or try again.'));
+      busy?.removeAttribute('aria-busy');
+      onStall?.(job);
+      },15000);
+    }
+    watch();
+    return job;
+  };
+  return {start,finish:node=>running.get(node)?.finish(),active:node=>running.has(node)};
+})();
+
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
 const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=rnd(i+1); const t=b[i]; b[i]=b[j]; b[j]=t; } return b; };
@@ -1097,7 +1216,10 @@ function eventHook(type, payload, kid){
       eventSink=evSchreiber({read:()=>evKindZielLog(evPre()).liste(), write:l=>evKindZielLog(evPre()).schreiben(l), device:d, who:eventWho, now, titlePolicy:()=>store.get('rankPolicy',null)});
       personSink=evSchreiber({read:()=>evPersonLog(mine()).liste(), write:l=>evPersonLog(mine()).schreiben(l), device:d, who:eventWho, now});
     }
+    const before=eventErrors.length;
     const r=(own?personSink:eventSink).write(type, payload);
+    // The local log can report a failed write even if the event exists in memory.
+    if(type==='answer'&&r.ok&&r.event&&eventErrors.length>before)answerRetry(r.event);
     if(r.ok && !own) evLogs.get('sicht:'+evPre())?.neuLaden();
     if(r.ok && KONTO_UI) kontoNeuEintrag();   // task "Abgleich in der App": send it soon (bundled)
     return r.ok ? r.event : null;
@@ -2755,6 +2877,7 @@ function show(name,{waitingForParent=false}={}){
   // With accounts, every screen needs a login: children their own, grown-ups only the grown-ups area.
   if(accountsOn() && name!=='login' && !(parentPreview && parentAccess) && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
   state.screen=name;
+  if(name==='play')refreshAnswerNotices();
   document.body.classList.toggle('bq-child-page',name!=='about'&&name!=='login');
   $('#login').hidden=name!=='login';
   if(name==='login' && !$('#loginBody').innerHTML) renderLogin();
@@ -3043,6 +3166,56 @@ function observeAttempt(q, ok, response){
 function logAttempt(row){
   const log=store.get('attempts',[]); log.push(row); store.set('attempts',log.slice(-200));
   if(!row.sheet) eventHook('answer', row);
+}
+// A failed local write may already be in the event cache. Keep one retry
+// notice per active child and reuse the original IDs without scoring again.
+const answerNotices=new Set();
+function refreshAnswerNotices(){
+  for(const entry of answerNotices)entry.refresh();
+}
+function answerRetry(answer){
+  const pre=evPre(),who=eventWho()?.person,feedback=$('#feedback');
+  if(!feedback||parentPreview||parentAccess)return;
+  for(const entry of answerNotices)if(entry.current())return entry.add(answer);
+  const de=store.get('kidLang','en')==='de',line=document.createElement('div'),pending=new Map();
+  line.lang=de?'de':'en-US';
+  line.innerHTML='<span role="status" data-answer-retry></span> <button type="button" class="bq-button btn small"></button>';
+  const msg=line.querySelector('span'),button=line.querySelector('button');
+  const current=()=>evPre()===pre&&eventWho()?.person===who&&!parentPreview&&!parentAccess;
+  const close=()=>{line.remove();answerNotices.delete(entry);};
+  const failed=()=>{
+    const text=pending.size>1?
+      (de?'Einige Antworten sind noch nicht gespeichert.':'Some answers have not been saved yet.'):
+      (de?'Deine Antwort ist noch nicht gespeichert.':'Your answer has not been saved yet.');
+    if(msg.textContent!==text)msg.textContent=text;
+  };
+  const prune=()=>{
+    for(const list of [evRaw(pre+'events'),evRaw(evPendingKey(pre))]){
+      if(Array.isArray(list))for(const e of list)pending.delete(e?.id);
+    }
+  };
+  const entry={current,refresh(){
+    if(!current())return line.remove();
+    prune();
+    if(!pending.size)return close();
+    if(!line.isConnected)feedback.after(line);
+    failed();
+  },add(event){pending.set(event.id,event);refreshAnswerNotices();}};
+  answerNotices.add(entry);
+  entry.add(answer);
+  button.textContent=de?'Noch mal speichern':'Try saving again';
+  button.addEventListener('click',()=>{
+    if(!line.isConnected||!current())return;
+    prune();
+    if(pending.size){
+      msg.textContent=de?'Deine Antwort wird gespeichert …':'Saving your answer…';
+      const target=evKindZielLog(pre),list=target.liste(),ids=new Set(list.map(e=>e.id));
+      target.schreiben([...list,...[...pending.values()].filter(e=>!ids.has(e.id))]);
+      prune();
+    }
+    if(pending.size)return failed();
+    close();if(KONTO_UI)kontoNeuEintrag();
+  });
 }
 function hintFeedback(q, response){
   const h=guidance(q,response,false), fb=$('#feedback');
@@ -3746,11 +3919,20 @@ async function checkForUpdate(){
   }catch(e){ /* offline or not logged in: try again later */ }
 }
 function applyUpdate(){
-  if(!pendingUpdate) return;
+  if(!pendingUpdate||state.screen==='play'||rec||restoreBusy||schoolEvaluationDraft)return;
+  if(state.screen==='login'&&($('#loginBody [data-bq-work]')||$('#kontoNeu')||$('#recCode')||
+    [...document.querySelectorAll('#loginBody input')].some(field=>field.value)))return;
   const n=pendingUpdate; pendingUpdate=null;
   try{ sessionStorage.setItem('bqUpdateTo',String(n)); }catch(e){}
-  const note=$('#homeNote'); if(note && state.screen==='home'){ note.hidden=false; note.textContent='✨ New version – updating …'; }
-  setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(n)),400);
+  if(bootLine){
+    bootLine.hidden=false;
+    const button=bootLine.querySelector('button');
+    bqActivity.start('update',bootLine.querySelector('span'),{onStall:()=>{
+      button.hidden=false;button.textContent=PL()==='de'?'Erneut öffnen':'Open again';
+      button.addEventListener('click',()=>location.reload(),{once:true});
+    }});
+  }
+  location.replace(location.pathname+'?v='+encodeURIComponent(n));
 }
 function bindVersionAdmin(){
   const b=$('#checkUpdate'); if(!b) return;
@@ -3986,19 +4168,36 @@ function printSheet(only){
   const d=$('#sheetDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');
   snapshot();
 }
-function closeSheetDlg(){ const d=$('#sheetDlg'); if(d.close) d.close(); else d.removeAttribute('open'); }
-async function sharePdf(event){
-  if(!currentSheet) return;
-  const msg=$('#sheetMsg'); msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'Creating PDF …':'PDF wird erstellt …';
+function closeSheetDlg(){ bqActivity.finish($('#sheetMsg'));$('#sheetPdf').disabled=false;const d=$('#sheetDlg'); if(d.close) d.close(); else d.removeAttribute('open'); }
+async function sharePdf(){
+  const sheet=currentSheet,msg=$('#sheetMsg'),button=$('#sheetPdf'),epoch=parentEpoch,ns=childNs();
+  if(!sheet||button.disabled||activeParentExit?.trigger===button)return;
+  const de=parentAccess&&state.screen==='about'?PL()==='de':true;
+  button.disabled=true;
+  const job=bqActivity.start('sheet',msg,{busy:button,de,onStall:op=>{op.stop();button.disabled=false;}});
+  const valid=()=>currentSheet===sheet&&epoch===parentEpoch&&childNs()===ns&&$('#sheetDlg').hasAttribute('open');
   try{
-    const bytes=await sheetPdf(currentSheet), name='Practice sheet '+(currentSheet.no?currentSheet.no+' ':'')+currentSheet.day+'.pdf', file=new File([bytes],name,{type:'application/pdf'});
+    const bytes=await sheetPdf(sheet);
+    if(!job.current()||!valid())return;
+    const name='Practice sheet '+(sheet.no?sheet.no+' ':'')+sheet.day+'.pdf', file=new File([bytes],name,{type:'application/pdf'});
+    job.finish();
     if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      if(parentAccess&&state.screen==='about'&&!await askParentExit(event?.currentTarget||$('#sheetPdf'),'share')){msg.textContent='';return;}
-      try{ await navigator.share({files:[file], title:'Practice sheet'}); msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'PDF shared.':'PDF geteilt.'; return; }catch(e){ if(e && e.name==='AbortError'){ msg.textContent=''; return; } }
+      if(parentAccess&&state.screen==='about'){
+        // Cancel and Escape must be able to return focus to the original button.
+        button.disabled=false;
+        if(!await askParentExit(button,'share')){if(valid())msg.textContent='';return;}
+      }
+      if(!valid())return;
+      button.disabled=true;
+      try{ await navigator.share({files:[file], title:'Practice sheet'});if(!valid())return; msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'PDF shared.':'PDF geteilt.'; return; }catch(e){ if(e && e.name==='AbortError'){ msg.textContent=''; return; } }
     }
+    if(!valid())return;
     const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
     msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'PDF saved.':'PDF gespeichert.';
-  }catch(e){ msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'The PDF could not be created.':'Das PDF ließ sich nicht erstellen.'; console.error('pdf',e); }
+  }catch(e){
+    if(valid()&&job.current())msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'The PDF could not be created.':'Das PDF ließ sich nicht erstellen.';
+  }
+  finally{job.finish();if(!bqActivity.active(msg))button.disabled=false;}
 }
 
 /* ---------- minimal PDF writer (no library): A4, Helvetica, text, lines, boxes, JPEG images ---------- */
@@ -4457,7 +4656,7 @@ function migrNote(){
   const text=!m.ok
     ? (de?'Die Umstellung der Daten auf die neue Kennung hat auf diesem Gerät nicht geklappt. Big Quest arbeitet unverändert mit dem bisherigen Stand weiter.':'Moving the data to the new ID did not work on this device. Big Quest keeps working with the existing data as before.')
     : (de?'Die Aufnahmen konnten nicht übernommen werden. Sie bleiben 30 Tage im bisherigen Speicher.':'The recordings could not be moved. They stay in the old storage for 30 days.');
-  return `<p class="phow pmigr-note">⚠️ BQ-1001 · ${text} ${migrCanRetry()?`<button type="button" class="bq-button btn small" data-migrretry>${de?'Erneut versuchen':'Try again'}</button>`:''}</p>`;
+  return `<p class="phow pmigr-note">⚠️ ${text} ${migrCanRetry()?`<button type="button" class="bq-button btn small" data-migrretry>${de?'Erneut versuchen':'Try again'}</button>`:''}</p>`;
 }
 /* Concept 5.3 (B4): on the overview only a warning line that leads to ⚙ → backup & data, where the note and
    "try again" are. Grown-ups without backup rights (no ⚙ section) keep the full note on the overview. */
@@ -4607,6 +4806,7 @@ function backupData(){
   return Object.fromEntries(Object.keys(data).sort().map(k=>[k,data[k]]));
 }
 let backupNote='', restoreCandidate=null,restoreBusy=false;
+const restoreViews=new WeakMap();
 /* the last day with practice in the app or an entered practice sheet */
 function lastPracticeDay(){
   let d='';
@@ -4621,7 +4821,7 @@ function backupLine(){
   const de=PL()==='de', last=store.get('lastBackup',null), p=lastPracticeDay();
   if(!p || (last && (p<=last || daysBetween(last,dayKey())<=30))) return '';
   const name=esc(playerName()||viewedKid()||(de?'Ihr Kind':'your child'));
-  return `<p class="phow pbackup-note">${de?`Tipp: Sichern Sie ${name}s Lernstand – so bleiben alle Erfolge erhalten.`:`Tip: Back up ${name}’s learning progress to keep every achievement.`} <button type="button" class="bq-button btn small" data-backup>${de?'Jetzt sichern':'Back up now'}</button></p>`;
+  return `<p class="phow pbackup-note">${de?`Tipp: Sichern Sie ${name}s Lernstand – so bleiben alle Erfolge erhalten.`:`Tip: Back up ${name}’s learning progress to keep every achievement.`} <button type="button" class="bq-button btn small" data-backup>${de?'Jetzt sichern':'Back up now'}</button><span id="pBackupMsg" role="status"></span></p>`;
 }
 /* "New here?" (concept 5.3, B4): until the grown-up has opened "The Big Quest concept" once on this device. */
 const conceptSeenId = () => accountsOn() && adultUser ? ((APP_ACCOUNTS.users.find(u=>u.user===adultUser.user)||{}).id || adultUser.user) : 'pin';
@@ -4645,46 +4845,114 @@ function backupHTML(){
     <div class="bq-actions"><button type="button" class="bq-button btn small" data-backup>💾 ${de?'Jetzt sichern':'Back up now'}</button>
     <label class="bq-button bq-button--secondary btn small" for="pRestoreFile">📂 ${de?'Sicherung zurückspielen':'Restore a backup'}</label><input type="file" id="pRestoreFile" accept=".json,application/json" hidden></div>
     <div id="pRestorePreview"></div>
-    <p id="pBackupMsg" class="small${/^BQ-500[123]/.test(backupNote)?' bq-notice bq-notice--error':''}" role="status">${esc(backupNote)}</p>
+    <p id="pBackupMsg" class="small" role="status" data-backup-error="${backupNote.startsWith('BQ-5003')?'BQ-5003':''}">${esc(backupNote.replace(/^BQ-5003 · /,''))}</p>
     ${undo?`<div class="bq-flow-nav"><button type="button" class="bq-button bq-button--secondary" data-restoreundo>↩️ ${de?'Zurückspielen rückgängig machen':'Undo the restore'}</button></div>`:''}`;
+}
+function backupControls(disabled){
+  for(const s of ['[data-backup]','#pRestoreFile','#pRestoreGo','#pRestoreCancel','[data-restoreundo]']){
+    const b=$(s);if(b)b.disabled=disabled;
+  }
+}
+function backupActivity(kind,busy,total=0){
+  const msg=$('#pBackupMsg'),write=kind==='restore',de=PL()==='de';
+  const cancel=document.createElement('button');
+  delete msg.dataset.backupError;
+  let reader;
+  const end=()=>{
+    if(reader?.readyState===1)reader.abort();
+    cancel.remove();if(msg===$('#pBackupMsg'))backupControls(false);
+  };
+  const job=bqActivity.start(kind,msg,{busy,total,write,onStall:op=>{
+    if(!write){op.stop();end();return;}
+    // Only the transaction can acknowledge the result or a rollback.
+    const check=document.createElement('button');
+    check.type='button';check.className='bq-button btn small';check.textContent=de?'Ergebnis prüfen':'Check result';
+    check.addEventListener('click',()=>{
+      if(!restoreBusy||!op.current())return;
+      msg.textContent=de?'Speicherung noch nicht bestätigt. Bitte lassen Sie die App geöffnet.':'Saving is still unconfirmed. Keep the app open.';
+      msg.appendChild(check);check.focus();
+    });
+    msg.appendChild(check);
+  }});
+  backupControls(true);
+  if(!write){
+    cancel.type='button';cancel.className='bq-button btn';cancel.textContent=de?'Abbrechen':'Cancel';
+    cancel.addEventListener('click',()=>{job.finish();msg.textContent='';end();busy?.focus?.();});
+    msg.after(cancel);
+  }
+  return {current:job.current,progress:job.progress,reading:r=>{reader=r;},finish(){
+    const active=job.current();job.finish();cancel.remove();if(active)end();
+  }};
 }
 async function makeBackup(event){
   const trigger=event?.currentTarget||(event?.nodeType?event:document.activeElement);
-  if(!canBackup()) return;
-  const de=PL()==='de', kid=kidAccount();
+  if(!canBackup()||restoreBusy||bqActivity.active($('#pBackupMsg')))return;
+  const de=PL()==='de', kid=kidAccount(),c=restoreContext(),job=backupActivity('backup',trigger);
+  const valid=()=>job.current()&&restoreCurrent(c);
+  let handed=false;
   try{
     const data=backupData();
     const audio=[];
-    audio.push(...await backupAudioEncode(await recAll()));
+    audio.push(...await backupAudioEncode(await recAll(c.ns)));
+    if(!valid())return;
     const body={format:'bq-sicherung-1', child:kid.id, user:kid.user, createdAt:new Date().toISOString(), appVersion:versionLabel(), data, audio};
     body.sha256=await sha256Hex(JSON.stringify({data, audio}));
     const name=`big-quest-sicherung-${kid.user}-${dayKey()}.json`, file=new File([JSON.stringify(body)], name, {type:'application/json'});
+    if(!valid())return;
     let done=false;
     if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      if(!await askParentExit(trigger,'share'))return;
+      job.finish();handed=true;
+      if(!await askParentExit(trigger,'share')||!restoreCurrent(c))return;
       try{ await navigator.share({files:[file], title:name}); done=true; }catch(e){ if(e && e.name==='AbortError') return; }
     }
+    if(!restoreCurrent(c))return;
     if(!done){ const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
     store.set('lastBackup', dayKey()); eventHook('backup_made',{day:dayKey()});
     backupNote=(de?'✓ Gesichert: ':'✓ Saved: ')+countsText(backupCounts(data,audio));
-  }catch(e){ backupNote=de?'Die Sicherung ließ sich nicht erstellen.':'The backup could not be created.'; }
+  }catch(e){
+    if(!valid()&&!(handed&&restoreCurrent(c)))return;
+    backupNote=de?'Prüfen Sie den Speicherplatz und sichern Sie erneut.':'Check your storage space and try backing up again.';
+    const inline=trigger?.closest?.('.pbackup-note')?.querySelector('#pBackupMsg');
+    if(inline?.isConnected){inline.textContent=backupNote;return;}
+  }finally{job.finish();}
   renderHome(); renderSheets();
 }
 async function readRestoreFile(file){
   const de=PL()==='de', kid=kidAccount(), msg=$('#pBackupMsg'), pv=$('#pRestorePreview');
-  restoreCandidate=null; if(pv) pv.innerHTML='';
-  if(!canBackup()||restoreBusy) return;
+  if(!canBackup()||restoreBusy||bqActivity.active(msg))return;
+  backupNote='';restoreCandidate=null;if(pv)pv.innerHTML='';
+  const c=restoreContext(),bytes=typeof FileReader==='function'&&file instanceof Blob&&file.size>0?file.size:0;
+  const job=backupActivity('file',$('#pRestoreFile'),bytes);
+  const valid=()=>job.current()&&restoreCurrent(c);
+  try{
   let body;
-  try{ body=JSON.parse(await file.text()); }catch(e){ body=null; }
-  if(!body || body.format!=='bq-sicherung-1' || !body.data || typeof body.data!=='object' || Array.isArray(body.data)){ msg.textContent='BQ-5001 · '+(de?'Das ist keine Sicherung von Big Quest.':'This is not a Big Quest backup.'); return; }
-  if(body.child!==kid.id){ msg.textContent='BQ-5002 · '+(de?'Diese Sicherung gehört zu einem anderen Kind.':'This backup belongs to a different child.'); return; }
-  if(await sha256Hex(JSON.stringify({data:body.data, audio:body.audio}))!==body.sha256){ msg.textContent='BQ-5003 · '+(de?'Die Datei ist beschädigt oder wurde verändert.':'The file is damaged or was changed.'); return; }
-  try{backupRestoreStates(body.data);if(!Number.isFinite(Date.parse(body.createdAt))||!/^\d{4}-\d{2}-\d{2}T/.test(body.createdAt)||!Array.isArray(body.audio))throw Error('file');backupAudioRows(body.audio);}catch(e){msg.textContent='BQ-5003 · '+(de?'Die Datei ist beschädigt oder wurde verändert.':'The file is damaged or was changed.');return;}
+  try{
+    const raw=bytes?await new Promise((resolve,reject)=>{
+      const reader=new FileReader();job.reading(reader);
+      reader.onprogress=e=>job.progress(e.loaded);
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=reader.onabort=reject;
+      reader.readAsText(file);
+    }):await file.text();
+    if(!valid())return;
+    body=JSON.parse(raw);
+  }catch(e){if(!valid())return;body=null;}
+  if(!body || body.format!=='bq-sicherung-1' || !body.data || typeof body.data!=='object' || Array.isArray(body.data)){ msg.dataset.backupError='BQ-5001';msg.textContent=de?'Das ist keine Sicherung von Big Quest.':'This is not a Big Quest backup.'; return; }
+  if(body.child!==kid.id){ msg.dataset.backupError='BQ-5002';msg.textContent=de?'Diese Sicherung gehört zu einem anderen Kind.':'This backup belongs to a different child.'; return; }
+  const hash=await sha256Hex(JSON.stringify({data:body.data, audio:body.audio}));
+  if(!valid())return;
+  if(hash!==body.sha256){ msg.dataset.backupError='BQ-5003';msg.textContent=de?'Die Datei ist beschädigt oder wurde verändert.':'The file is damaged or was changed.'; return; }
+  try{backupRestoreStates(body.data);if(!Number.isFinite(Date.parse(body.createdAt))||!/^\d{4}-\d{2}-\d{2}T/.test(body.createdAt)||!Array.isArray(body.audio))throw Error('file');backupAudioRows(body.audio);}catch(e){msg.dataset.backupError='BQ-5003';msg.textContent=de?'Die Datei ist beschädigt oder wurde verändert.':'The file is damaged or was changed.';return;}
   restoreCandidate=body;
   backupNote='';msg.textContent='';
   pv.innerHTML=`<div class="bq-inset bq-inset--panel"><p><b>${de?'Sicherung vom':'Backup from'} ${fmtDay(body.createdAt.slice(0,10))}:</b> ${restoreCountsText(backupCounts(body.data, body.audio))}</p><p class="small">${de?'Der jetzige Stand wird ersetzt. Sie können das danach einmal rückgängig machen.':'The current progress is replaced. You can undo this once afterwards.'} ${de?'Erreichte Titel, Sterne, Abzeichen und der Wissensbaum bleiben erhalten. Ein Erstbonus wird nicht erneut vergeben.':'Earned titles, stars, badges and the knowledge tree stay. A first discovery bonus is never awarded again.'}</p><div class="bq-actions"><button type="button" class="bq-button btn primary" id="pRestoreGo">${de?'Zurückspielen':'Restore'}</button><button type="button" class="bq-button btn" id="pRestoreCancel">${de?'Abbrechen':'Cancel'}</button></div></div>`;
-  $('#pRestoreGo').addEventListener('click',applyRestore);
+  const confirm=$('#pRestoreGo');
+  confirm.addEventListener('click',()=>{
+    if(restoreCurrent(c)&&restoreCandidate===body&&confirm===$('#pRestoreGo'))return applyRestore();
+  });
   $('#pRestoreCancel').addEventListener('click',()=>{ restoreCandidate=null; pv.innerHTML=''; msg.textContent=''; });
+  }catch{if(valid())msg.textContent=de?'Wählen Sie bitte eine andere Datei.':'Please choose a different file.';}
+  finally{job.finish();}
 }
 function replaceBackupData(data){
   const states=backupRestoreStates(data);
@@ -4716,7 +4984,7 @@ async function restoreWithAudio(data,audio,c){
  catch(e){try{await recReplace(old,c.ns);}catch(rollback){throw Object.assign(Error('recording rollback failed'),{rollbackFailed:true,cause:rollback});}throw e;}
 }
 async function applyRestore(){
- const body=restoreCandidate,de=PL()==='de';if(!body||!canBackup()||restoreBusy)return;const c=restoreContext(),undoKey=storeKey('vorRueckspielen'),oldUndo=localStorage.getItem(undoKey);let undoPrepared=false;restoreBusy=true;const button=$('#pRestoreGo');if(button)button.disabled=true;
+ const body=restoreCandidate,de=PL()==='de';if(!body||!canBackup()||restoreBusy)return;const c=restoreContext(),undoKey=storeKey('vorRueckspielen'),oldUndo=localStorage.getItem(undoKey);let undoPrepared=false;restoreBusy=true;const job=backupActivity('restore',$('#pRestoreGo'));
  try{
   backupRestoreStates(body.data);backupAudioRows(body.audio);const prev={at:new Date().toISOString(),data:backupData(),audio:await backupAudioEncode(await recAll(c.ns))};if(!restoreCurrent(c))throw Error('restore context');
   // Existing local one-undo record: if it cannot be saved, nothing is replaced.
@@ -4724,15 +4992,15 @@ async function applyRestore(){
   restoreCandidate=null;backupNote=(de?'✓ Zurückgespielt: ':'✓ Restored: ')+restoreCountsText(backupCounts(body.data,body.audio))+(de?'. Titel, Sterne und Abzeichen bleiben, wie sie waren.':'. Titles, stars and badges stay as they were.');
  }catch(e){if(undoPrepared){try{if(oldUndo===null)localStorage.removeItem(undoKey);else localStorage.setItem(undoKey,oldUndo);}catch{}}
   backupNote='BQ-5003 · '+(e.rollbackFailed?(de?'Zurückspielen fehlgeschlagen. Die Aufnahmen konnten nicht wiederhergestellt werden. Bewahren Sie Ihre Sicherung auf.':'Restore failed. The recordings could not be recovered. Keep your backup file.'):(de?'Zurückspielen nicht möglich. Der bisherige Stand bleibt.':'Restore could not be completed. Your previous progress stays.'));
- }finally{restoreBusy=false;if(restoreCurrent(c)){renderHome();renderSheets();}}
+ }finally{job.finish();restoreBusy=false;if(restoreCurrent(c)){renderHome();renderSheets();}}
 }
 /* Retained for the legacy title migration and its existing callers. */
 function restoreTitle(retained){rememberRank(higherRank(retained,shownRank()),RANK_POLICY);}
 async function undoRestore(){
- const v=store.get('vorRueckspielen',null),de=PL()==='de';if(!v||!canBackup()||restoreBusy)return;const c=restoreContext(),undoKey=storeKey('vorRueckspielen'),undoRaw=localStorage.getItem(undoKey);let removed=false;restoreBusy=true;
+ const v=store.get('vorRueckspielen',null),de=PL()==='de';if(!v||!canBackup()||restoreBusy)return;const c=restoreContext(),undoKey=storeKey('vorRueckspielen'),undoRaw=localStorage.getItem(undoKey);let removed=false;restoreBusy=true;const job=backupActivity('restore',$('[data-restoreundo]'));
  try{const audio=v.audio===undefined?await backupAudioEncode(await recAll(c.ns)):v.audio;backupRestoreStates(v.data||{});backupAudioRows(audio);if(!restoreCurrent(c))throw Error('restore context');localStorage.removeItem(undoKey);removed=true;await restoreWithAudio(v.data||{},audio,c);backupNote=de?'✓ Der Stand vor dem Zurückspielen ist wiederhergestellt.':'✓ The progress from before the restore is back.';}
  catch(e){if(removed)try{localStorage.setItem(undoKey,undoRaw);}catch{}backupNote='BQ-5003 · '+(e.rollbackFailed?(de?'Rückgängig machen fehlgeschlagen. Prüfen Sie Ihre Aufnahmen und bewahren Sie Ihre Sicherung auf.':'Undo failed. Check your recordings and keep your backup file.'):(de?'Rückgängig machen nicht möglich. Der bisherige Stand bleibt.':'Could not undo the restore. Your previous progress stays.'));}
- finally{restoreBusy=false;if(restoreCurrent(c)){renderHome();renderSheets();}}
+ finally{job.finish();restoreBusy=false;if(restoreCurrent(c)){renderHome();renderSheets();}}
 }
 /* ⚙ Settings (concept "Elternbereich" 5.5, package B1): everything that is set up rarely, in one view of its own.
    The sections keep their ids (settings, backup, grants, accounts) so their bindings and the open state stay as before. */
@@ -5013,7 +5281,7 @@ function lostAccessParts(de,modern=KONTO_UI){
 }
 function lostAccessLoginHTML(modern){
   const labels=['What happened?','What does this mean for your child?','What you can do'];
-  return `<div class="login-lost-access" data-login-issue="BQ-2001"><p><b>BQ-2001 · Lost access</b></p>${lostAccessParts(false,modern).map((text,i)=>`<p><b>${labels[i]}</b><br>${esc(text)}</p>`).join('')}</div>`;
+  return `<div class="login-lost-access" data-login-issue="BQ-2001"><p><b>Lost access</b></p>${lostAccessParts(false,modern).map((text,i)=>`<p><b>${labels[i]}</b><br>${esc(text)}</p>`).join('')}</div>`;
 }
 // Diagnose uses the currently authenticated person's existing family/grant boundary, never all locally cached accounts.
 function syncDiagnosticAreas(){
@@ -5067,7 +5335,7 @@ function syncRejectionsHTML(){
   let scopedHistory=[];if(admin)try{const stored=JSON.parse(localStorage.getItem('bq_abgleichVerworfen')||'[]');if(Array.isArray(stored))scopedHistory=stored.filter(v=>v&&typeof v==='object'&&areas.has(v.bereich)).slice().reverse();}catch(e){}
   return `<details class="pissue" data-issue="BQ-3002"><summary>${issueSummary('BQ-3002',de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted')}</summary>${[explanation,effect,action].map((t,i)=>`<h4>${labels[i]}</h4><p>${t}</p>`).join('')}${list.length?`<div class="bq-actions"><button type="button" class="bq-button bq-button--secondary bq-button--small" data-sync-ack>${de?'Ausblenden':'Hide'}</button></div>`:''}${rows(list)}${admin?`<details data-sync-history><summary>${de?'Gespeicherter Verlauf · Admin':'Saved history · Admin'}</summary>${rows(history,true)}</details>`:''}</details>`;
 }
-function issueSummary(code,title){return `<span class="bq-badge bq-badge--focus-neutral">${esc(code)}</span> <span>${esc(title)}</span>`;}
+function issueSummary(code,title){return `<span>${esc(title)}</span>`;}
 function parentHelpBody(){
   const de=PL()==='de',native=!!window.bigQuestNativeImport,name=esc(playerName()||viewedKid()||PT[PL()].child),practice=esc(PARENT_PRACTICE_NAME);
   const goto=(target,text)=>parentTopic(helpGoHash(target),text,'',target==='evaluationNew'?'data-evaluation-new':`data-help-go="${target}"`);
@@ -5102,7 +5370,7 @@ function parentHelpBody(){
     ['ipad','Big Quest auf dem iPad mit Swift Playgrounds','Nach einem Update verbinden Sie das iPad einmal neu; danach bleibt die Verbindung erhalten. Nur in dieser iPad-Fassung kann Big Quest eine Evaluation direkt aus Toddle übernehmen.'],
     ['backup','Wie sichere ich den Lernstand meines Kindes?',`${faqGo('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“. Die Datei können Sie zum Beispiel in „Dateien“ aufbewahren.`],
     ['privacy','Wer sieht den Lernstand meines Kindes?',`Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ${faqGo('grants','⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben')}.`],
-    ['password','Passwort vergessen?',KONTO_UI?`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe BQ-2001 unter „Meldungen und Lösungen“. Für Ihr Kind: ${faqGo('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`:'Melden Sie sich mit Ihrem Startcode an. Ist er nicht mehr vorhanden oder funktioniert er nicht, hilft der Admin mit einem neuen Startcode. Siehe BQ-2001 unter „Meldungen und Lösungen“. Der Lernstand Ihres Kindes bleibt erhalten.']
+    ['password','Passwort vergessen?',KONTO_UI?`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Für Ihr Kind: ${faqGo('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`:'Melden Sie sich mit Ihrem Startcode an. Ist er nicht mehr vorhanden oder funktioniert er nicht, hilft der Admin mit einem neuen Startcode. Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Der Lernstand Ihres Kindes bleibt erhalten.']
   ]:[
     ['colors','What do the colors mean?','They show practice status in Big Quest using the same levels as the evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · gray for not practiced yet. An outline marks the starting point from the evaluation until your child has answered six questions in that quest. The school makes the assessment.'],
     ['selection','How does Big Quest choose tasks?',`“${practice}” takes most tasks from the focus: the teacher’s Areas of Development, the current Learning goal, and quests where practice helps. Under ${faqGo('practice','Evaluations & Practice Settings')}, you can choose focus topics yourself (Manual). Big Quest then stops adjusting them and pauses extra Learning goal practice; it still selects reviews, discovery tasks, and the challenge.`],
@@ -5116,7 +5384,7 @@ function parentHelpBody(){
     ['ipad','Big Quest on the iPad with Swift Playgrounds','After an update, reconnect the iPad once; the connection then stays. Only this iPad edition can import an evaluation directly from Toddle.'],
     ['backup','How do I back up my child’s learning record?',`${faqGo('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.” You can keep the file in Files, for example.`],
     ['privacy','Who can see my child’s learning record?',`Your family. A teacher or the admin can see your child only with your permission: for a limited time, read-only, and revocable at any time. ${faqGo('grants','⚙️ Settings › Settings for your child › Access & grants')}`],
-    ['password','Forgot your password?',KONTO_UI?`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See BQ-2001 under “Messages and solutions.” For your child: ${faqGo('family','⚙️ Settings › Family settings › Family')} › “🔑 New password.” The learning record stays.`:'Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See BQ-2001 under “Messages and solutions.” Your child’s learning record stays.']
+    ['password','Forgot your password?',KONTO_UI?`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See “Lost access” under “Messages and solutions.” For your child: ${faqGo('family','⚙️ Settings › Family settings › Family')} › “🔑 New password.” The learning record stays.`:'Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See “Lost access” under “Messages and solutions.” Your child’s learning record stays.']
   ];
   const colorFAQ=text=>text.replace(de?'Übungsstand in Big Quest':'practice status in Big Quest',m=>`<strong>${m}</strong>`).replace(/(Extending \(E\)|Meeting expectations \(M\)|Consolidating \(C\)|Requires support \(RS\))/g,m=>`<strong class="bq-rating-text--${m.endsWith('(E)')?'e':m.endsWith('(M)')?'m':m.endsWith('(C)')?'c':'rs'}">${m}</strong>`).replace(de?'grau':'gray',m=>`<strong class="bq-muted">${m}</strong>`);
   const sentences=text=>text.replace(/([.!?][”"»]?)\s+(?=[A-ZÄÖÜ])/g,'$1\u0000').split('\u0000').filter(Boolean);
@@ -5127,13 +5395,13 @@ function parentHelpBody(){
     issue('BQ-1001','Datenaktualisierung konnte nicht vollständig durchgeführt werden',[
       'Big Quest ordnet die gespeicherten Daten auf jedem Gerät einmal neu. Dabei wird alles kopiert und Wert für Wert geprüft. Hat das nicht geklappt, macht Big Quest die Änderung vollständig rückgängig und arbeitet mit der bisherigen Ablage weiter.',
       'Es geht nichts verloren. Ihr Kind kann normal weiter üben; Übungsstand, Sterne, Abzeichen und Titel sind aktuell. Bis die Aktualisierung geklappt hat, ist auf diesem Gerät einiges eingeschränkt: Im Elternbereich sehen Sie nur das Kind, das gerade angemeldet ist. Freigaben für eine Lehrkraft lassen sich nicht nutzen. Bei der Anmeldung fehlt die Auswahl „Who’s here?“.',
-      `Big Quest nur in einem Fenster öffnen und nicht im privaten Modus des Browsers. Auf dem Gerät Speicherplatz freigeben, zum Beispiel nicht mehr benötigte Fotos oder Apps löschen. ${canBackup()?`Den Lernstand sichern: ${faqGo('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“.`:'Falls Sicherung & Daten hier nicht verfügbar ist, können Sie den Admin um Hilfe bei einer Sicherung bitten.'} Falls dort der aktuelle BQ-1001-Hinweis steht und Sie die Berechtigung haben, können Sie dort „Erneut versuchen“ wählen.`]),
+      `Big Quest nur in einem Fenster öffnen und nicht im privaten Modus des Browsers. Auf dem Gerät Speicherplatz freigeben, zum Beispiel nicht mehr benötigte Fotos oder Apps löschen. ${canBackup()?`Den Lernstand sichern: ${faqGo('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“.`:'Falls Sicherung & Daten hier nicht verfügbar ist, können Sie den Admin um Hilfe bei einer Sicherung bitten.'} Falls dort der Hinweis zur Datenaktualisierung steht und Sie die Berechtigung haben, können Sie dort „Erneut versuchen“ wählen.`]),
     issue('BQ-2001','Zugang verloren',lostAccessParts(true))
   ]:[
     issue('BQ-1001','Data update could not be completed',[
       'Big Quest reorganizes the saved data once on each device. It copies everything and checks each value. If that fails, Big Quest undoes the entire change and keeps using the previous storage.',
       'Nothing is lost. Your child can keep practicing; practice status, stars, badges, and titles are up to date. Until the update succeeds, some features on this device are limited: the grown-ups area shows only the child currently logged in, teacher grants cannot be used, and “Who’s here?” is unavailable at login.',
-      `Open Big Quest in only one window and avoid private browsing. Free up storage on the device, for example, by removing photos or apps you no longer need. ${canBackup()?`Back up the learning record: ${faqGo('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.”`:'If Backup & data is unavailable here, you can ask the admin for help with a backup.'} If the current BQ-1001 notice is there and you have permission, you can choose “Try again” there.`]),
+      `Open Big Quest in only one window and avoid private browsing. Free up storage on the device, for example, by removing photos or apps you no longer need. ${canBackup()?`Back up the learning record: ${faqGo('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.”`:'If Backup & data is unavailable here, you can ask the admin for help with a backup.'} If the data update notice is there and you have permission, you can choose “Try again” there.`]),
     issue('BQ-2001','Lost access',lostAccessParts(false))
   ];
   for(const [code,en,deTitle]of [['BQ-5001','Not a Big Quest backup','Keine Sicherung von Big Quest'],['BQ-5002','Backup belongs to a different child','Sicherung gehört zu einem anderen Kind'],['BQ-5003','Backup is damaged or changed','Sicherung ist beschädigt oder verändert']])issues.push(issue(code,de?deTitle:en,de?[code==='BQ-5001'?'Die ausgewählte Datei ist keine Sicherung von Big Quest.':code==='BQ-5002'?'Die Sicherung gehört zu einem anderen Kind als dem hier ausgewählten.':'Big Quest konnte die Prüfsumme oder den Inhalt dieser Datei nicht bestätigen.','Der aktuelle Lernstand Ihres Kindes bleibt erhalten. Es wurde nichts zurückgespielt.',code==='BQ-5001'?'Wählen Sie die JSON-Datei, die Sie mit „Jetzt sichern“ erstellt haben.':code==='BQ-5002'?'Wählen Sie das passende Kind und öffnen Sie die Sicherung dort erneut.':'Wählen Sie eine unveränderte Kopie der Sicherung oder erstellen Sie auf dem Gerät Ihres Kindes eine neue Sicherung.']: [code==='BQ-5001'?'The selected file is not a Big Quest backup.':code==='BQ-5002'?'The backup belongs to a different child from the one selected here.':'Big Quest could not verify this file’s checksum or contents.','Your child’s current learning record stays. Nothing was restored.',code==='BQ-5001'?'Choose the JSON file created with “Back up now.”':code==='BQ-5002'?'Select the matching child and open the backup there again.':'Choose an unchanged copy of the backup, or create a new backup on your child’s device.']));
@@ -5171,6 +5439,7 @@ function renderSheets(){
   if(!state.routeKidUnavailable){syncViewUser();migrateParentBirthday();grantOpened();}
   const previousReading=!parentRestoring&&parentEntry&&parentContextKey(parentEntry.context)===parentContextKey(parentContext())?parentEntry.reading:null;
   const body=$('#aboutBody'), lang=PL(), T=PT[lang], de=lang==='de', teacher=isTeacher(), open=state.popen||(state.popen=[]), kidOk=!accountsOn() || !!viewedKid();
+  body.setAttribute('lang',de?'de':'en-US');
   const secHTML = list => (state.pview==='settings'?'':'<div class="psecs">')+list.map(([id,title,b])=>`<details class="psec bq-disclosure--flush" data-psec="${id}"${open.includes(id)?' open':''}><summary><span><span class="psection-title">${title.replace(/\((freiwillig|optional)\)/g,'<span class="bq-muted">($1)</span>')}</span>${parentSectionSubtitle(id)?`<small class="bq-muted">${parentSectionSubtitle(id)}</small>`:''}</span></summary><div class="psec-body"${state.pview==='settings'?' data-settings-body':''}>${id==='extras'?b.replace(/^<h2>[^<]*<\/h2>/,''):b}</div></details>`).join('')+(state.pview==='settings'?'':'</div>');
   let html=parentHeaderHTML();
   if(KONTO_UI) html+=kontoCodeHinweisHTML();
@@ -5196,8 +5465,9 @@ function renderSheets(){
 
     if(onOverview) html+=secHTML(secs);
   }
-  body.innerHTML=html;const loading=parentLoadingHTML();if(loading){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',loading);else body.insertAdjacentHTML('afterbegin',loading);}bqPresent(body);qualifyParentLinks(body);
+  body.innerHTML=html;
   parentLoadingAuffrischen();
+  bqPresent(body);qualifyParentLinks(body);
   if(!parentEntry){if(!parentRoute())history.replaceState(null,'','#eltern');startParentEntry();}
   if(previousReading)restoreReading(body,window,previousReading);
   parentRendered=parentContext();if(parentEntry){parentEntry.context=parentRendered;parentEntry.ready=!state.routeKidUnavailable;}
@@ -5243,7 +5513,14 @@ function renderSheets(){
   body.querySelectorAll('[data-opensheet]').forEach(b=>b.addEventListener('click',()=>{ state.psheetOpen=b.dataset.opensheet;navigateParent('#eltern/steuerung'); const d=$('#aboutBody details.psheet[data-sheetid="'+b.dataset.opensheet+'"]');openReadingTarget(d); }));
   body.querySelectorAll('[data-backup]').forEach(b=>b.addEventListener('click',makeBackup));
   body.querySelectorAll('[data-pyear]').forEach(b=>b.addEventListener('click',()=>answerSchoolYear(b.dataset.pyear)));
-  const rf=$('#pRestoreFile'); if(rf) rf.addEventListener('change',()=>{ if(rf.files && rf.files[0]) readRestoreFile(rf.files[0]); });
+  const rf=$('#pRestoreFile');
+  if(rf){
+    const c=restoreContext();
+    restoreViews.set(rf,c);
+    rf.addEventListener('change',()=>{
+      if(rf===$('#pRestoreFile')&&restoreCurrent(c)&&rf.files?.[0])readRestoreFile(rf.files[0]);
+    });
+  }
   body.querySelectorAll('[data-profile-data]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateParent(a.getAttribute('href'));}));
   body.querySelectorAll('[data-restoreundo]').forEach(b=>b.addEventListener('click',undoRestore));
   body.querySelectorAll('[data-migrretry]').forEach(b=>b.addEventListener('click',migrRetry));
@@ -5369,6 +5646,9 @@ var parentAccess=false, parentFailures=0, parentBlockedUntil=0, parentEpoch=0;
 var parentLoading=null,parentLoadNotice=null;
 function parentLock(){
   if(KONTO_UI && parentAccess) kontoKontextEnde();
+  bqActivity.finish($('#parentLoadProgress'));
+  const confirmed=$('#parentConfirmed');if(confirmed)confirmed.textContent='';
+  bqActivity.finish($('[data-parent-work]'));
   parentLoading?.cancel();parentLoading=null;parentLoadNotice=null;schoolEvaluationCancel();
   parentPreview=null;
   parentEpoch++;
@@ -5573,7 +5853,7 @@ function parentHeaderHTML(){
   const brand=overview?`<div class="bq-parent-head-child"><div class="bq-child-brand"><h1><span class="bq-child-brand-title">Big Quest</span></h1><p class="bq-child-motto">Be curious. Be brave. Keep growing. <span aria-hidden="true">🕯️</span></p></div></div>`:'';
   let h=`<div class="bq-parent-head">${brand}<header class="phdr bq-card bq-parent-header"><div class="bq-parent-bar"><button type="button" class="bq-button bq-button--icon bq-parent-trigger" id="pMenu" data-parent-trigger="menu" aria-label="${de?'Menü':'Menu'}" aria-expanded="false" aria-controls="pMenuPopup">☰</button>${language}<a class="bq-button bq-button--secondary" id="pHelp" href="${esc(parentHref(VIEW_HASH.help))}"${state.pview==='help'?' aria-current="page"':''}>${de?'Hilfe':'Help'}</a><span class="bq-parent-spacer"></span><button type="button" class="bq-button bq-button--secondary" id="parentClose">${close}</button></div>${menu}<div class="bq-parent-title"><h2>👪 ${de?'Elternbereich':'Grown-ups area'}</h2><span class="bq-parent-spacer"></span><span class="bq-parent-kid">${childName?`<span class="bq-muted">${de?'Kind':'Child'}</span>`:''}${selected}</span></div>${children}${KONTO_UI&&kontoIch()?`<p class="bq-muted" id="kOwnName">${esc(kontoEigenerName()||kontoIch().anmeldename)}${kontoEigenerName()?` (${esc(kontoIch().anmeldename)})`:''}</p>`:''}`;
   if(accountsOn()&&kid&&isTestUser(kid))h+=`<div class="phdr-test bq-notice bq-notice--warning">🧪 <b>${de?'Hier stehen Testdaten.':'You are looking at test data.'}</b><button type="button" class="bq-button bq-button--primary" id="pPlayTest">▶ ${de?'Als Testkind spielen':'Play as test child'}</button>${store.get('sessionPrev',null)?`<button type="button" class="bq-button bq-button--secondary" id="pRealData">${de?'Zurück zu echten Daten':'Back to real data'}</button>`:''}</div>`;
-  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync" role="status">${kontoZeileHTML()}</p>`;
+  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync">${kontoZeileHTML()}</p>`;
   if(isTeacher()&&viewerGrant())h+=`<p class="phow" data-teacher-banner>${de?'Lehrkraft-Ansicht · nur lesend · Freigabe bis':'Teacher view · read-only · access until'} ${fmtDay(viewerGrant().until).slice(0,5)}</p>`;
   return h+'</header></div>';
 }
@@ -5666,7 +5946,7 @@ const HELP={
     sheets:{title:'Übungsblätter',text:'<p>Ihr Kind trägt seine Antworten vom Papier selbst ein: Startseite → „My sheets“. Big Quest prüft wie gewohnt, mit Tipp und zweitem Versuch.</p><p>Hier sehen Sie je Aufgabe „Richtig“, „Mit Hilfe“ oder „Noch nicht“. „Mit Hilfe“ und „Noch nicht“ sind gut so: Big Quest bietet dann leichtere Schritte an und wiederholt die Aufgabe später. Ein Blatt, das nicht eingetragen wird, zählt einfach nicht.</p>'},
   testday:{noGuide:true,title:'Testkonto: +1 Tag',text:'<p><b>+1 Tag</b> stellt die Uhr von Big Quest nur für dieses Testkonto einen Tag vor. So sehen Sie sofort, was sonst erst morgen passiert:</p><ul><li>Fehler kommen als Wiederholung zurück.</li><li>Im Elternbereich bleibt sichtbar, wann geübt wurde.</li></ul><p>Die Daten des Kindes bleiben unberührt. <b>Testdaten löschen</b> setzt das Testkonto ganz zurück (auch den Tag).</p>'},
   guidance:{title:'So unterstützen Sie Ihr Kind',text:'<p>Ein Vorschlag, wie oft geübt wird, und die wichtigsten Regeln. Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.</p>'},
-  abgleich:{noGuide:true,title:'Abgleich',text:'<p>Big Quest gleicht von selbst ab – Sie müssen nichts tippen: beim Öffnen, beim Zurückkehren, alle 30 Sekunden, solange sie offen ist, und kurz nach neuen Einträgen. Beim Wechsel in eine andere App sendet Big Quest, was noch offen ist.</p><ul><li><b>Kein Netz:</b> Alles bleibt auf dem Gerät und wird später nachgeholt. Es geht nichts verloren.</li><li><b>Mitten in einer Runde</b> ändert sich beim Kind nichts; Neues erscheint nach der Runde.</li><li><b>Nicht übernommen:</b> Einträge, die Big Quest abgelehnt hat, weil sie gefälscht waren oder ohne Berechtigung kamen – etwa von einem entfernten Gerät. Harmloses aus der Reihenfolge der Geräte zählt nicht mit. Ihre Daten bleiben davon unberührt. Steigt die Zahl unerwartet, bitte den Admin fragen.</li></ul><p>Das Kind sieht vom Abgleich nichts.</p>'}
+  abgleich:{noGuide:true,title:'Abgleich',text:'<p>„Zuletzt geprüft“ nennt den letzten bestätigten Abgleich in dieser Sitzung. Was auf dem Gerät sichtbar ist, kann älter sein. Änderungen, die ein anderes Gerät noch nicht gesendet hat, können erst später erscheinen.</p><p>Big Quest prüft beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p>'}
 };
 /* Grown-ups help in English: meaning-based, American English (Peter, 31.10.). */
 const HELP_EN={
@@ -5682,7 +5962,7 @@ const HELP_EN={
     sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. Big Quest checks them as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
   testday:{title:'Test account: +1 day',text:'<p><b>+1 day</b> moves Big Quest’s clock one day ahead, for this test account only. You see right away what would otherwise happen tomorrow:</p><ul><li>Mistakes come back as reviews.</li><li>The grown-ups area still shows when practice took place.</li></ul><p>Your child’s data is not touched. <b>Delete test data</b> resets the test account completely (including the day).</p>'},
   guidance:{title:'How to support your child',text:'<p>A suggestion for how often to practice, and the key rules. Concrete help for each topic is at every quest under “💡 How you can help”.</p>'},
-  abgleich:{title:'Sync',text:'<p>Big Quest syncs by itself – you don’t need to tap anything: when it opens, when you come back, every 30 seconds while it is open, and shortly after new entries. When you switch to another app, Big Quest sends whatever is still open.</p><ul><li><b>No connection:</b> everything stays on the device and is caught up later. Nothing gets lost.</li><li><b>In the middle of a round</b> nothing changes for your child; new things appear after the round.</li><li><b>Not taken over:</b> entries Big Quest refused because they were forged or came without permission – for example from a removed device. Harmless things from the order of the devices do not count. Your data is not affected. If the number grows unexpectedly, please ask the admin.</li></ul><p>Your child sees nothing of the sync.</p>'}
+  abgleich:{title:'Sync',text:'<p>“Last checked” shows the last confirmed sync in this session. What you see on this device may be older. Changes that another device has not sent yet may appear later.</p><p>Big Quest checks when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p>'}
 };
 const ADULT_H2=[['Evaluations','school'],['Evaluations','school'],['Einschätzung','overview'],['Summary','overview'],['Pisolala','storycap'],['Freiwillige Kalender','calendar'],['Optional calendar','calendar'],['Profil','profile'],['Profile','profile'],['Big Quest-Version','version'],['Big Quest version','version'],['Übungsblätter','sheets'],['Practice sheets','sheets'],['So unterstützen','guidance'],['How to support','guidance']];
 function addAdultInfo(root){ root.querySelectorAll('h1,h2:not([data-bq-card-title])').forEach(h=>{ const m=ADULT_H2.find(([t])=>h.textContent.trim().startsWith(t)); if(m && !h.querySelector('.info-btn')) h.insertAdjacentHTML('beforeend',` <button type="button" class="info-btn" data-help="${m[1]}" aria-label="Info">ⓘ</button>`); }); }
@@ -5726,6 +6006,8 @@ function whosHereHTML(){
 /* opts (accounts in the storage): meldung = a line above (e.g. "✅ Device connected – please log in"), name = the login
    name filled in (invitation link used again) */
 function renderLogin(role, opts){
+  const title=$('#login .hero h1');
+  if(title){title.textContent='Welcome to Big Quest';title.lang='en-US';}
   const b=$('#loginBody'), T=loginTxt(role==='adult'), o=opts||{};
   renderLoginHero();
   kontoNeuWeg(); if(KONTO_UI) kameraStopp();
@@ -5947,11 +6229,13 @@ let kamStrom=null, kamLauf=0;
 async function kameraStart(){
   const V=kontoVerbTxt(), m=$('#verbKameraMsg');
   if(!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)){ if(m) m.textContent=V.noCam; return; }
-  if(m) m.textContent=V.kamAuf;
+  if(bqActivity.active(m))return;
+  const camera=bqActivity.start('inviteCheck',m,{de:kontoVerbDe(),busy:$('#verbScan'),onStall:()=>kameraStopp()});
   const lauf=++kamLauf;
   let s;
   try{ s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false}); }
   catch(err){ if(lauf===kamLauf && $('#verbKameraMsg')) $('#verbKameraMsg').textContent=V.noCam; return; }
+  finally{camera.finish();}
   const v=$('#verbVideo');
   if(lauf!==kamLauf || !v){ s.getTracks().forEach(t=>t.stop()); return; }     // the page changed meanwhile
   kamStrom=s; v.srcObject=s; $('#verbKamera').hidden=false; $('#verbScan').hidden=true;
@@ -5993,16 +6277,20 @@ let kontoLinkLaeuft=0;
 async function kontoLinkAblauf(e){
   const V=kontoVerbTxt(), b=$('#loginBody'), lauf=++kontoLinkLaeuft;
   kameraStopp();
-  b.innerHTML=`<p class="small" role="status" id="kLinkWarten">${V.moment}</p>`;
+  b.innerHTML=`<p class="small" role="status" id="kLinkWarten"></p><button class="bq-button btn small" id="kLinkCancel" type="button">${kontoVerbDe()?'Abbrechen':'Cancel'}</button>`;
   show('login');
+  const job=bqActivity.start('inviteCheck',$('#kLinkWarten'),{de:kontoVerbDe(),onStall:op=>op.stop()});
+  $('#kLinkCancel').addEventListener('click',()=>{kontoLinkLaeuft++;job.finish();renderLogin();});
+  try{
   let ok='';
   if(e.zugang){
     let r;
-    try{ r=await anmZugangUebernehmen({ablage:localStorage, speicher:KONTO_SPEICHER, token:e.zugang, fetch:(a,o)=>fetch(a,o), geraet:kontoGeraet()}); }
+    try{ r=ANM_ZUGANG.test(e.zugang.trim())?await anmZugangPruefen({speicher:KONTO_SPEICHER, token:e.zugang, fetch:(a,o)=>fetch(a,o), geraet:kontoGeraet()}):'falsch'; }
     catch(err){ kontoFehlerListe.push('zugang: '+String(err&&err.message||err)); r='offline'; }
-    if(lauf!==kontoLinkLaeuft) return;
+    if(lauf!==kontoLinkLaeuft||!job.current()) return;
     kontoZug=null; kontoStatus.fehler=null;
     if(r!=='ok') return kontoLinkFehler(V[r]||V.falsch);
+    if(KONTO_SPEICHER.art==='github')anmTokenSpeichern(localStorage,e.zugang.trim());
     kontoNativeMerken(e.zugang);
     ok=V.ok;
   } else if(anmTokenNoetig(KONTO_SPEICHER, localStorage)){ if(e.start) kontoStartWartet=e.start; return kontoLinkFehler(V.fehlt); }
@@ -6010,8 +6298,8 @@ async function kontoLinkAblauf(e){
   const z=kontoZugang();
   let p;
   try{ p=await anmLinkPruefen({zugang:z, start:e.start, now:Date.now()}); }
-  catch(err){ if(lauf!==kontoLinkLaeuft) return; return kontoLinkFehler(err && err.code==='limit' ? V.limit : err && (err.code==='zugang') ? V.falsch : V.offline, ok); }
-  if(lauf!==kontoLinkLaeuft) return;
+  catch(err){ if(lauf!==kontoLinkLaeuft||!job.current())return;return kontoLinkFehler(err && err.code==='limit' ? V.limit : err && (err.code==='zugang') ? V.falsch : V.offline, ok); }
+  if(lauf!==kontoLinkLaeuft||!job.current()) return;
   if(p.art==='registrieren') return kontoNeuZeigen({anmeldename:p.anmeldename, rolle:p.rolle, neu:p.neu, code:e.start.code, fp:e.start.fingerabdruck, ok});
   kontoNeuWeg();
   if(p.art==='anmelden'){
@@ -6028,6 +6316,7 @@ async function kontoLinkAblauf(e){
   const T=loginTxt(true), Tk=loginTxt(false), de=kontoVerbDe();
   const text=p.code==='startcode-abgelaufen'?(de?T.codeOld:Tk.codeOld):p.code==='fingerabdruck'?(de?T.codeFp:Tk.codeFp):(de?T.codeBad:Tk.codeBad);
   renderLogin(undefined, {meldung:(ok?ok+' ':'')+'❌ '+text});
+  }finally{job.finish();}
 }
 /* the invitation did not work: nothing kept; a device without access code shows "Connect this device" with the reason */
 function kontoLinkFehler(text, ok){
@@ -6071,11 +6360,14 @@ function kontoNeuZeigen(r){
     if(pwWeak(p, r.anmeldename)){ msg.textContent=pwStrongText(!kind); pruefen(); return; }
     const z=kontoZugang();
     if(!z){ msg.textContent=T.noStore; return; }
-    pause=true; pruefen(); msg.textContent=T.moment;
+    pause=true; pruefen();
+    const job=bqActivity.start('setup',msg,{busy:go,write:true,onStall:()=>kontoAnmeldungPruefen(msg,r.anmeldename,kind,de),de});
     try{
       const k=await anmErstesMal({zugang:z, code:r.code, passwort:p, fingerabdruck:r.fp||null, now:Date.now()});
+      if(!job.current())return;
       loginFails=0;
       const a=await kontoAngemeldet(k);
+      if(!job.current())return;
       kontoNeuWeg();   // the form leaves the page after "submit": now the password manager offers to save name and password
       if(k.art==='child'){
         kontoKindPendingSetzen(k.kennung, true);
@@ -6087,15 +6379,31 @@ function kontoNeuZeigen(r){
       else renderWelcome(a);
       kontoAbgleich();   // a new grown-up: the first sync notes his family (module einladung) - in the background
     }catch(err){
+      if(!job.current())return;
       if(!kontoNeuDa()) return;
+      if(kontoUnklar(err)){kontoAnmeldungPruefen(msg,r.anmeldename,kind,de);return;}
       msg.textContent=kontoFehlerText(err, T, !kind); pause=false; pruefen();
-    }
+    }finally{job.finish();}
   });
   w.hidden=false;
   pruefen();
 }
+function kontoUnklar(err){
+  return !err?.code||['offline','nicht-gesendet','ungueltig','limit','zugang','teilstand'].includes(err.code);
+}
+function kontoAnmeldungPruefen(msg,name,kind,de){
+  msg.textContent=de?'Bestätigung fehlt. Melden Sie sich mit dem neuen Passwort an.':'Confirmation is missing. Sign in with the new password.';
+  const check=document.createElement('button');
+  check.type='button';check.className='bq-button btn';check.textContent=de?'Ergebnis prüfen':'Check result';
+  check.addEventListener('click',()=>renderLogin(kind?'student':'adult',{name}));
+  msg.appendChild(check);
+}
 function kontoFehlerText(err, T, adult){
   const c=err && err.code;
+  const de=adult&&PL()==='de';
+  if(err?.ursache==='dienst')return de?'Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut.':'The service is temporarily unavailable. Try again later.';
+  if(err?.ursache==='frist')return de?'Die Prüfung hat zu lange gedauert. Erneut versuchen.':'The check took too long. Try again.';
+  if(c==='limit')return de?'Bitte warten Sie und versuchen Sie es später erneut.':'Please wait and try again later.';
   if(c==='startcode-abgelaufen') return T.codeOld;
   if(c==='startcode-ungueltig' || c==='name-vergeben') return T.codeBad;
   if(c==='fingerabdruck') return T.codeFp;
@@ -6108,13 +6416,18 @@ function kontoFalsch(T, msg, btn){ loginFails++; if(loginFails>=5){ loginBlocked
 async function kontoLoginAbsenden(role, name, pw){
   const T=loginTxt(role==='adult'), msg=$('#loginMsg'), btn=$('#loginGo'), z=kontoZugang();
   if(!z){ msg.textContent=T.noStore; return; }
-  btn.disabled=true; msg.textContent=T.moment;
+  if(bqActivity.active(msg))return;
+  btn.disabled=true;
+  const job=bqActivity.start('login',msg,{busy:btn,de:role==='adult'?PL()==='de':store.get('kidLang','en')==='de',
+    onStall:op=>{op.stop();btn.disabled=false;}});
   try{
     const v=await anmVersuch({zugang:z, anmeldename:name, text:pw});
+    if(!job.current())return;
     if(v.erstesMal){
       // task "Abgleich in der App" (finding #137): a storage without any account is not this app's - say so right away
       // instead of asking for a password first
-      if(await anmSpeicherFremd(z)){ msg.textContent=T.fremd; btn.disabled=false; return; }
+      const foreign=await anmSpeicherFremd(z);if(!job.current())return;
+      if(foreign){ msg.textContent=T.fremd; btn.disabled=false; return; }
       const {anmeldename, code}=v.erstesMal; msg.textContent='';
       return renderSetPassword({user:anmeldename, role:role==='student'?'student':'parent', konto:{code, fp:kontoLinkFp && kontoLinkFp.code===code ? kontoLinkFp.fp : null}});
     }
@@ -6122,26 +6435,34 @@ async function kontoLoginAbsenden(role, name, pw){
     if((k.art==='child')!==(role==='student')) return kontoFalsch(T, msg, btn);   // the other role's account: like a wrong password
     loginFails=0;
     const a=await kontoAngemeldet(k);
+    if(!job.current())return;
     // a child practises only once a parent's device took it in (task "Einladungen"); grown-ups sync in the background
     if(k.art==='child') return kontoKindStart(a, k.kennung, ()=>loginDone(a));
     loginDone(a); if(k.art!=='parent')kontoAbgleich();
   }catch(err){
+    if(!job.current())return;
     if(err && err.code==='anmeldung'){
-      if(await anmSpeicherFremd(z)){ msg.textContent=T.fremd; btn.disabled=false; return; }
+      const foreign=await anmSpeicherFremd(z);if(!job.current())return;
+      if(foreign){ msg.textContent=T.fremd; btn.disabled=false; return; }
       return kontoFalsch(T, msg, btn);
     }
     msg.textContent=kontoFehlerText(err, T, role==='adult'); btn.disabled=false;
-  }
+  }finally{job.finish();}
 }
 /* first login: start code + own password -> account in the storage; grown-ups then see their recovery code */
 async function kontoErstesPasswort(u, pw){
   const adult=u.role!=='student', T=loginTxt(adult), msg=$('#setPwMsg'), btn=$('#setPwGo'), z=kontoZugang();
   if(!z){ msg.textContent=T.noStore; return; }
-  btn.disabled=true; msg.textContent=T.moment;
+  if(btn.disabled||bqActivity.active(msg))return;
+  btn.disabled=true;
+  const de=adult&&PL()==='de',job=bqActivity.start('setup',msg,{de,busy:btn,write:true,onStall:()=>kontoAnmeldungPruefen(msg,u.user,!adult,de)});
   try{
     const k=await anmErstesMal({zugang:z, code:u.konto.code, passwort:pw, fingerabdruck:u.konto.fp, now:Date.now()});
-    kontoLinkFp=null; loginFails=0;
+    if(!job.current())return;
+    kontoLinkFp=null;
+    loginFails=0;
     const a=await kontoAngemeldet(k);
+    if(!job.current())return;
     if(k.art==='child'){
       kontoKindPendingSetzen(k.kennung, true);
       loginDone(a, true);
@@ -6151,7 +6472,11 @@ async function kontoErstesPasswort(u, pw){
     if(k.wiederherstellungscode) renderKontoCode(a, k.wiederherstellungscode, ()=>renderWelcome(a));
     else renderWelcome(a);
     kontoAbgleich();   // a new grown-up: the first sync notes his family (module einladung) - in the background
-  }catch(err){ msg.textContent=kontoFehlerText(err, T, adult); btn.disabled=false; }
+  }catch(err){
+    if(!job.current())return;
+    if(kontoUnklar(err))return kontoAnmeldungPruefen(msg,u.user,!adult,de);
+    msg.textContent=kontoFehlerText(err, T, adult);btn.disabled=false;
+  }finally{job.finish();}
 }
 /* an opened account (module konto) is logged in on this device: device list, accounts of the app, key copy */
 async function kontoAngemeldet(k){
@@ -6254,17 +6579,23 @@ function renderKontoVergessen(meldung){
 async function kontoWiederPasswort(u, pw){
   const T=loginTxt(true), de=store.get('parentLang','de')!=='en', msg=$('#setPwMsg'), btn=$('#setPwGo'), z=kontoZugang();
   if(!z){ msg.textContent=T.noStore; return; }
-  btn.disabled=true; msg.textContent=T.moment;
+  if(btn.disabled||bqActivity.active(msg))return;
+  btn.disabled=true;
+  const job=bqActivity.start('setup',msg,{de,busy:btn,write:true,onStall:()=>kontoAnmeldungPruefen(msg,u.user,false,de)});
   try{
     const k=await anmWiederherstellen({zugang:z, anmeldename:u.user, code:u.wieder.code, neuesPasswort:pw});
+    if(!job.current())return;
     loginFails=0;
     const a=await kontoAngemeldet(k);
+    if(!job.current())return;
     kontoCodeHinweis=k.wiederherstellungscode ? {user:a.user, code:k.wiederherstellungscode} : null;
     loginDone(a);
   }catch(err){
+    if(!job.current())return;
     if(err && err.code==='anmeldung'){ loginFails++; if(loginFails>=5){ loginBlockedUntil=Date.now()+30000; loginFails=0; } return renderKontoVergessen(de?'Benutzername oder Wiederherstellungscode stimmt nicht.':'User name or recovery code is not right.'); }
-    msg.textContent=kontoFehlerText(err, T, true); btn.disabled=false;
-  }
+    if(kontoUnklar(err))return kontoAnmeldungPruefen(msg,u.user,false,de);
+    msg.textContent=kontoFehlerText(err, T, true);btn.disabled=false;
+  }finally{job.finish();}
 }
 /* copies of the person keys on this device (not exportable; concept 8.2, 10.4) - IndexedDB, since a key that cannot be
    exported cannot be written as text. Without IndexedDB (tests without a browser) they stay in memory only. */
@@ -6337,6 +6668,7 @@ function kontoGeraetName(){
 // End both the UI and storage authority of an old account. Preserve the
 // transport's rate limit and queued local events, never another actor's time.
 function kontoKontextEnde(){
+  for(const op of kontoAuftraege.values())delete op.resume;
   if(kontoOperation){kontoOperation.revoked=true;kontoOperation.abort();}
   kontoBericht=null;
   Object.assign(kontoStatus,{stand:'lokal',lokal:null,letzter:0,fehler:null,veraltet:[]});
@@ -6451,7 +6783,14 @@ async function kontoAbgleichLauf(operation){
       kontoStatus.stand=confirmed?'bestaetigt':'teilweise';
       kontoStatus.fehler=fehler || (!confirmed?'unvollstaendig':null);
       if(r)kontoBericht=r;
-      if(!operation.foreground)parentLoading?.settle(confirmed);
+      if(!operation.foreground){
+        const previous=parentLoadNotice;
+        parentLoading?.settle(confirmed);
+        if(previous && previous===parentLoadNotice && previous.state==='error' && state.screen==='about'){
+          const notice=$('[data-parent-load-notice]');
+          if(notice && !notice.textContent.includes(parentSyncReason(PL()==='de')))parentLoadingAuffrischen();
+        }
+      }
       kontoZeileAuffrischen();
     }
   }
@@ -6550,7 +6889,13 @@ function kontoNeuZeichnen(geaendert){
     if(state.routeKidUnavailable&&parentRoute()?.kid){applyParentRoute();return;}
     if(kontoBlatt && kontoBlatt.art==='qr') return void kontoQrStatus();
     if(kontoBlatt) return;
-    if(geaendert) renderSheets();
+    // A background redraw must not replace a validated preview or erase a file
+    // error. Never hold the panel open across a session, child or access change.
+    const msg=$('#pBackupMsg'),file=$('#pRestoreFile'),view=file&&restoreViews.get(file);
+    const preview=restoreCandidate&&$('#pRestoreGo')&&restoreCandidate.child===kidAccount()?.id;
+    const keepResult=view&&restoreCurrent(view)&&(preview||msg?.textContent.trim());
+    const editing=document.activeElement?.matches?.('#aboutBody input, #aboutBody textarea, #aboutBody [contenteditable]');
+    if(geaendert&&!schoolEvaluationDraft&&!restoreBusy&&!keepResult&&!bqActivity.active(msg)&&!editing)renderSheets();
     return;
   }
   if(state.screen==='home' && geaendert && studentSession()) renderHome();
@@ -6576,19 +6921,19 @@ function kontoNeuAnmelden(){
   return null;
 }
 function kontoZeileHTML(){
-  const de=PL()==='de', s=kontoStatus, jetzt=Date.now(), teile=[];
+  const de=PL()==='de', s=kontoStatus, teile=[];
   const neu=kontoNeuAnmelden();
   if(neu) teile.push(`<b>⚠️ ${neu==='entfernt'?(de?'Dieses Gerät wurde entfernt.':'This device was removed.'):(de?'Ihr Zugang wurde auf einem anderen Gerät neu abgesichert.':'Your access was secured again on another device.')} ${de?'Bitte melden Sie sich hier neu an.':'Please log in again here.'}</b> <button type="button" class="bq-button btn small primary" id="kNeuAnmelden">${de?'Neu anmelden':'Log in again'}</button>`);
   for(const h of kontoKindPendingHinweise()){
     if(h.status==='error') teile.push(`⚠️ ${esc(h.name)}: ${h.selbst?(de?'Aufnahme fehlgeschlagen.':'Admission failed.'):(de?'Aufnahme fehlgeschlagen. Bitte Elternteil fragen.':'Admission failed. Please ask the parent.')} ${h.selbst?`<button type="button" class="bq-button btn small" data-kgoto="familie">${de?'Familie öffnen':'Open family'}</button>`:''}`);
     else teile.push(`⏳ ${esc(h.name)}: ${h.selbst?(de?'Aufnahme noch offen.':'Admission still open.'):(de?'Ein Elternteil muss die Aufnahme fertigstellen.':'A parent needs to finish the admission.')} ${h.selbst?`<button type="button" class="bq-button btn small" data-kgoto="familie">${de?'Familie öffnen':'Open family'}</button>`:''}`);
   }
-  if(s.fehler==='offline') teile.push(de?'📴 Kein Netz – wird nachgeholt.':'📴 No connection – will catch up later.');
-  else if(s.fehler==='zugang') teile.push(`🔑 ${de?'Der Zugangscode dieses Geräts passt nicht mehr (abgelaufen oder ungültig).':'The access code of this device no longer works (expired or not valid).'} <button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
-  else if(s.fehler==='limit') teile.push(de?`⏳ Gerade zu viele Abgleiche – ab ${kontoUhrzeit(s.wartenBis)} geht es weiter.`:`⏳ Too many syncs just now – it goes on from ${kontoUhrzeit(s.wartenBis)}.`);
-  teile.push(`🔄 ${de?'Letzter Abgleich':'Last sync'}: ${s.letzter?kontoVor(jetzt-s.letzter, de):(de?'noch keiner':'none yet')}`);
+  if(s.fehler==='zugang'&&!neu)teile.push(`<button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
+  if(!parentLoadNotice && s.fehler)teile.push(parentSyncReason(de));
+  if(s.neu&&!s.fehler&&s.stand!=='laeuft'&&parentLoadNotice?.state!=='loading')teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
+  teile.push(s.letzter?(de?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(s.letzter):(de?'Noch nicht geprüft':'Not checked yet'));
   const v=scopedRejectionCount(true);
-  if(v) teile.push(`BQ-3002 · ${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
+  if(v) teile.push(`${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
   return teile.join(' · ')+` <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button>`;
 }
 const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };
@@ -6783,9 +7128,16 @@ async function kontoKindIstBereit(id,{signal,allowEmpty=false,localOnly=false}={
 }
 function kontoElternStart(user,weiter){
   parentLoading?.cancel();const epoch=parentEpoch,id=user.id;
-  let languageReady=['en','de'].includes(store.get('parentLang',null));
+  let de=PL()==='de',work;
+  const advice=()=>de?'Sie können sich abmelden und später zurückkehren.':'You can sign out and come back later.';
   const current=()=>parentAccess&&parentEpoch===epoch&&adultUser?.user===user.user&&accByRef({user:adultUser.user})?.id===id;
-  $('#loginBody').innerHTML=`<h2>Welcome to Big Quest</h2><p>One moment … Getting your things ready.</p><p id="parentLoadProgress" class="small" role="status"></p>`;
+  const title=$('#login .hero h1');
+  const welcome=()=>{
+    if(title){title.textContent=de?'Willkommen bei Big Quest':'Welcome to Big Quest';title.lang=de?'de':'en-US';}
+  };
+  welcome();
+  $('#loginBody').innerHTML=`<h2 id="parentLoadTitle">Big Quest</h2><p id="parentLoadProgress" role="status"></p><button id="parentLoadExit" lang="${de?'de':'en-US'}" class="bq-button btn" type="button">${de?'Abmelden':'Sign out'}</button>`;
+  $('#parentLoadExit').addEventListener('click',parentAbmelden);
   show('login',{waitingForParent:true});
   parentLoading=createParentLoading({
     isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:(id,options)=>kontoKindIstBereit(id,{...options,allowEmpty:true}),
@@ -6804,9 +7156,19 @@ function kontoElternStart(user,weiter){
       const r=await kontoAbgleich({signal,frisch:true});
       if(!current()||signal.aborted)return;
       if(!r||kontoStatus.stand!=='bestaetigt')throw new Error('Parent progress loading failed');
-      languageReady=true;
+
     },
-    progress:value=>{if(!current())return;kontoStatus.lokal={loaded:value.loaded,total:value.total};const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
+    progress:value=>{
+      if(!current())return;
+      kontoStatus.lokal={loaded:value.loaded,total:value.total};
+      const german=PL()==='de';
+      if(german===de||!work?.current())return;
+      de=german;
+      welcome();
+      const exit=$('#parentLoadExit');
+      if(exit){exit.lang=de?'de':'en-US';exit.textContent=de?'Abmelden':'Sign out';}
+      work.localize(de,advice());
+    },
     open:()=>{if(current()&&!(state.screen==='about'&&state.aboutTab==='sheets'))weiter();},
     status:value=>{
       if(!current())return;
@@ -6814,48 +7176,125 @@ function kontoElternStart(user,weiter){
         kontoStatus.stand='teilweise';
         kontoStatus.fehler=value.reason||kontoStatus.fehler||'unvollstaendig';
       }
-      const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();}
+      const starting=state.screen==='login';
+      if(starting && value.state==='loading'){
+        work=bqActivity.start('parent',$('#parentLoadProgress'),{busy:$('#parentLoadTitle'),de,deadline:false,next:advice()});
+      }else bqActivity.finish($('#parentLoadProgress'));
+      // A single completion announcement per recovery. Ordinary background
+      // passes update the visible timestamp without announcing each poll.
+      const confirmation=$('#parentConfirmed');
+      if(confirmation){
+        const german=PL()==='de';
+        confirmation.lang=german?'de':'en-US';
+        confirmation.textContent=value.state==='ready'&&parentLoadNotice&&kontoStatus.letzter?
+          (german?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(kontoStatus.letzter):'';
+      }
+      const redraw=parentLoadNotice!==null||value.state!=='ready';
+      parentLoadNotice=value.state==='ready'?null:value;
+      if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();
+    }
   });
   parentLoading.start();
+}
+function parentSyncReason(de){
+  const s=kontoStatus;
+  if(s.wartenBis>Date.now())return de?`Wir versuchen es ab ${kontoUhrzeit(s.wartenBis)} erneut.`:`We’ll try again after ${kontoUhrzeit(s.wartenBis)}.`;
+  if(kontoNeuAnmelden())return de?'Bitte melden Sie sich erneut an.':'Please sign in again.';
+  switch(s.fehler){
+    case 'frist':return de?'Die Prüfung hat zu lange gedauert.':'The check took too long.';
+    case 'dienst':return de?'Der Dienst ist vorübergehend nicht verfügbar. Wir versuchen es später erneut.':'The service is temporarily unavailable. We’ll try again later.';
+    case 'zugang':return de?'Der Zugriff fehlt. Bitte lassen Sie die Freigabe in der Familie prüfen.':'Access is unavailable. Ask your family to check sharing.';
+    case 'offline':return de?'Keine Verbindung. Prüfen Sie die Internetverbindung. Wir versuchen es später erneut.':'No connection. Check your internet connection. We’ll try again later.';
+    default:return de?'Ein Teil des Lernstands fehlt noch.':'Some progress is still missing.';
+  }
 }
 function parentLoadingAuffrischen(){
   if(!parentAccess||state.aboutTab!=='sheets')return;
   const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
+  if(!old&&!html)return;
+  const hadFocus=old?.contains?.(document.activeElement);
+  bqActivity.finish(old?.querySelector('[data-parent-work]'));
   if(old){if(html)old.outerHTML=html;else old.remove();}
   else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
-  body.querySelector('[data-parent-load-retry]')?.addEventListener('click',()=>parentLoading?.start());
-  body.querySelector('[data-parent-load-help]')?.addEventListener('click',event=>{event.preventDefault();navigateParent('#eltern/hilfe/BQ-3001');});
+  const retry=body.querySelector('[data-parent-load-retry]'),work=body.querySelector('[data-parent-work]');
+  const help=body.querySelector('[data-parent-load-help]');
+  retry?.addEventListener('click',()=>parentLoading?.start());
+  help?.addEventListener('click',event=>{event.preventDefault();navigateParent('#eltern/hilfe/BQ-3001');});
+  if(work)bqActivity.start('retry',work,{deadline:false,busy:body.querySelector('#kSync'),
+    next:PL()==='de'?'Sie können diese Seite weiter nutzen.':'You can keep using this page.'});
+  else body.querySelector('#kSync')?.removeAttribute('aria-busy');
   bqPresent(body);restoreReading(body,window,reading);
+  if(hadFocus){
+    if(work)work.setAttribute('tabindex','-1');
+    (retry||help||work||body.querySelector('#pMenu'))?.focus({preventScroll:true});
+  }
 }
 function parentLoadingHTML(){
-  if(!parentAccess||!parentLoadNotice)return '';const de=PL()==='de',error=parentLoadNotice.state==='error';
-  return `<div class="phow bq-notice${error?' bq-notice--error':''}" data-parent-load-notice role="status">${error?'BQ-3001 · '+(de?'Lernstand konnte nicht geladen werden':'Progress could not be loaded'):(de?'⏳ Der Lernstand Ihrer Kinder wird noch geladen …':'⏳ Your children’s learning records are still loading …')} <button type="button" class="bq-button btn small" data-parent-load-retry>${de?'Erneut versuchen':'Try again'}</button>${error?` <a href="#eltern/hilfe/BQ-3001" data-parent-load-help>${de?'Meldungen und Lösungen':'Messages and solutions'} ›</a>`:''}</div>`;
+  if(!parentAccess||!parentLoadNotice)return '';
+  const de=PL()==='de',error=parentLoadNotice.state==='error',limited=kontoStatus.wartenBis>Date.now();
+  const partial=kontoStatus.fehler==='unvollstaendig';
+  const action=partial?(de?'Erneut prüfen':'Check again'):(de?'Erneut versuchen':'Try again');
+  const message=error?parentSyncReason(de)+' '+(de?'Die Anzeige auf diesem Gerät kann älter sein.':'This device may show older progress.'):'';
+  return `<div class="phow bq-notice${error?' bq-notice--error':''}" data-parent-load-notice${error?' data-sync-error="BQ-3001"':''}>
+    <span role="status" aria-atomic="true" aria-live="polite" aria-label="${de?'Abgleich':'Sync'}"${error?'':' data-parent-work'}>${esc(message)}</span>
+    ${!error||limited||kontoNeuAnmelden()?'':`<button type="button" class="bq-button btn small" data-parent-load-retry>${action}</button>`}
+    ${error?`<a class="bq-inline-link" href="#eltern/hilfe/BQ-3001" data-parent-load-help>${de?'Meldungen und Lösungen':'Messages and solutions'} ›</a>`:''}</div>`;
 }
-function parentLoadingHelpHTML(){const de=PL()==='de';return `<details class="pissue" data-issue="BQ-3001"><summary>${issueSummary('BQ-3001',de?'Lernstand konnte nicht geladen werden':'Progress could not be loaded')}</summary><h4>${de?'Was ist passiert?':'What happened?'}</h4><p>${de?'Big Quest konnte die Daten Ihrer Kinder gerade nicht aus dem Speicher holen.':'Big Quest could not fetch your children’s data from storage just now.'}</p><h4>${de?'Was bedeutet das für Ihr Kind?':'What does this mean for your child?'}</h4><p>${de?'Es geht nichts verloren; Ihr Kind kann auf seinem Gerät weiter üben.':'Nothing is lost; your child can keep practicing on their device.'}</p><h4>${de?'Was Sie tun können':'What you can do'}</h4><p>${de?'Prüfen Sie die Internetverbindung, tippen Sie „Erneut versuchen“ oder öffnen Sie Big Quest später noch einmal.':'Check your internet connection, tap “Try again,” or open Big Quest again later.'}</p></details>`;}
-async function kontoKindStart(a, id, weiter){
-  const pending=kontoKindPendingHat(id);
-  $('#loginBody').innerHTML=`<h2>One moment …</h2><p class="small" role="status">Getting your things ready.</p>`;
-  await kontoAbgleich();
-  if(await kontoKindIstBereit(id)){ kontoKindPendingUebernehmen(id); return weiter(); }
-  if(pending) return weiter();
-  renderKontoWarten(id, weiter);
+function parentLoadingHelpHTML(){
+  const de=PL()==='de';
+  return `<details class="pissue" data-issue="BQ-3001"><summary>${issueSummary('BQ-3001',de?'Lernstand noch nicht vollständig geprüft':'Progress check incomplete')}</summary>
+    <h4>${de?'Was ist passiert?':'What happened?'}</h4>
+    <p>${de?'Big Quest konnte die Prüfung nicht abschließen. Die Meldung unter der Kopfzeile nennt den Grund.':'Big Quest could not complete the check. The message below the header explains why.'}</p>
+    <h4>${de?'Was bedeutet das für Ihr Kind?':'What does this mean for your child?'}</h4>
+    <p>${de?'Der lokale Speicher kann ältere Daten enthalten. „Zuletzt geprüft“ nennt den letzten bestätigten Abgleich. Neue Einträge anderer Geräte können später eintreffen.':'Local storage may contain older progress. “Last checked” shows the last confirmed sync. New entries from other devices may arrive later.'}</p>
+    <h4>${de?'Was Sie tun können':'What you can do'}</h4>
+    <p>${de?'Versuchen Sie es erneut. Steht dort eine Uhrzeit, wartet Big Quest bis dahin und prüft dann automatisch. Bei fehlendem Zugriff prüfen Sie die Freigabe mit Ihrer Familie. Bei anhaltenden Problemen wenden Sie sich an die Administration.':'Try again. If a time is shown, Big Quest waits until then and checks again automatically. If you have no access, check sharing with your family. If the problem persists, contact your administrator.'}</p>
+    ${BQ_SUPPORT_EMAIL?`<button type="button" class="bq-button btn small" data-support-mail="BQ-3001">${de?'Problem melden':'Report a problem'}</button>`:''}</details>`;
 }
-function renderKontoWarten(id, weiter){
-  const lb=$('#loginBody'), da=()=>!!lb.querySelector('#kidWait');
-  lb.innerHTML=`<div id="kidWait"><h2>Almost ready! ⏳</h2><p>Your grown-up’s device has to let you in first. Ask them to open Big Quest – then it goes on by itself.</p><button class="bq-button btn primary" id="kidWaitAgain" type="button">Try again</button><p id="kidWaitMsg" class="small" role="status"></p><button class="bq-button btn small" id="kidWaitBack" type="button">← Back</button></div>`;
-  let aus=false;
-  const pruefen=async()=>{
-    if(aus || !da()) return;
-    const m=lb.querySelector('#kidWaitMsg'); if(m) m.textContent='Checking …';
+async function kontoKindStart(a,id,weiter){
+  const pending=kontoKindPendingHat(id),de=store.get('kidLang','en')==='de';
+  const lb=$('#loginBody');
+  lb.innerHTML=`<h2>Big Quest</h2><p id="kidStart" role="status"></p><button class="bq-button btn" id="kidStartBack" type="button">${de?'Zurück':'Back'}</button>`;
+  const msg=$('#kidStart'),job=bqActivity.start('child',msg,{de,busy:lb.querySelector('h2'),onStall:()=>{
+    job.stop();
+    if(pending&&kontoKindPendingHat(id))return weiter();
+    renderKontoWarten(id,weiter);
+  }});
+  $('#kidStartBack').addEventListener('click',()=>{job.finish();kontoAbmelden(id);renderLogin();});
+  try{
     await kontoAbgleich();
-    if(aus || !da()) return;
-    if(await kontoKindIstBereit(id)){ if(aus || !da()) return; kontoKindPendingUebernehmen(id); aus=true; return weiter(); }
-    const m2=lb.querySelector('#kidWaitMsg'); if(m2) m2.textContent='Not yet – your grown-up’s device has not let you in yet.';
+    if(!job.current())return;
+    const ready=await kontoKindIstBereit(id);
+    if(!job.current())return;
+    if(ready){kontoKindPendingUebernehmen(id);return weiter();}
+    if(pending)return weiter();
+    renderKontoWarten(id,weiter);
+  }finally{job.finish();}
+}
+function renderKontoWarten(id,weiter){
+  const lb=$('#loginBody'),de=store.get('kidLang','en')==='de';
+  const prompt=de?'Bitte einen Erwachsenen, Big Quest zu öffnen.':'Ask a grown-up to open Big Quest.';
+  lb.innerHTML=`<div id="kidWait"><h2>Big Quest</h2><p id="kidWaitMsg" role="status">${prompt}</p><button class="bq-button btn primary" id="kidWaitAgain" type="button">${de?'Noch mal prüfen':'Check again'}</button><button class="bq-button btn small" id="kidWaitBack" type="button">${de?'Zurück':'Back'}</button></div>`;
+  const m=$('#kidWaitMsg'),button=$('#kidWaitAgain');
+  let aus=false,checking=false,count=0;
+  const current=()=>!aus && $('#kidWaitMsg')===m;
+  const pruefen=async(manual=false)=>{
+    if(!current()||checking||(!manual&&document.hidden))return;
+    checking=true;button.disabled=true;
+    const job=manual?bqActivity.start('child',m,{de,busy:button}):null;
+    try{
+      await kontoAbgleich();
+      if(!current())return;
+      const ready=await kontoKindIstBereit(id);
+      if(!current())return;
+      if(ready){kontoKindPendingUebernehmen(id);aus=true;return weiter();}
+      if(m.textContent!==prompt)m.textContent=prompt;
+    }finally{job?.finish();checking=false;if(current())button.disabled=false;}
   };
-  const takt=()=>{ if(aus || !da()) return; pruefen().then(()=>setTimeout(takt, KONTO_WARTEN_MS)); };
-  lb.querySelector('#kidWaitAgain').addEventListener('click',()=>{ pruefen(); });
-  lb.querySelector('#kidWaitBack').addEventListener('click',()=>{ aus=true; kontoAbmelden(id); renderLogin(); });
-  setTimeout(takt, KONTO_WARTEN_MS);
+  const takt=async()=>{if(!current())return;await pruefen();if(current()&&++count<3)setTimeout(takt,KONTO_WARTEN_MS);};
+  button.addEventListener('click',()=>pruefen(true));
+  $('#kidWaitBack').addEventListener('click',()=>{aus=true;bqActivity.finish(m);kontoAbmelden(id);renderLogin();});
+  setTimeout(takt,KONTO_WARTEN_MS);
 }
 /* ---------- grown-ups area on a child's device ---------- */
 /* Peter, 06.11.: on a device where a child is logged in, putting the app away ends only the grown-ups area.
@@ -6930,7 +7369,8 @@ function kontoProfilAuffrischen(){
   const form=$('#kMeinProfilForm');if(!form)return;const field=form.querySelector('#kDisplayName'),ready=kontoProfilSchreibbereit();
   form.querySelector('[type="submit"]').disabled=!ready;
   if(!field.dataset.dirty)field.value=name;
-  form.querySelector('#kDisplayStatus').textContent=!ready?(de?'Ihr Profil wird noch abgeglichen. Bitte nach dem Abgleich speichern.':'Your profile is still syncing. Please save after it syncs.'):kontoBlatt?.saved?(de?'Gespeichert.':'Saved.') : '';
+  const status=form.querySelector('#kDisplayStatus'),text=!ready?(de?'Profil wird geprüft … Bitte nach der Prüfung speichern.':'Checking your profile… Please save after the check.'):kontoBlatt?.saved?(de?'Gespeichert.':'Saved.') : '';
+  if(status.textContent!==text)status.textContent=text;
 }
 function kontoEigenerName(){const k=kontoIch();if(!k)return '';const v=evPersonLog(k.kennung).wert('displayName');return String((v.da?v.wert:kontoOffen.get(k.kennung)?.displayInitial)||'').trim();}
 const kontoEinladungsName = b => (b && (b.display || b.name || b.login)) || '';
@@ -6938,7 +7378,7 @@ function kontoBlattHTML(){
   const de=PL()==='de', b=kontoBlatt, back=`<div class="bq-flow-nav"><button type="button" class="bq-button btn small" id="kBack">${de?'‹ Zurück':'‹ Back'}</button></div>`, msg='<p id="kMsg" class="bq-muted" role="status"></p>';
   if(b.art==='meinProfil'){
     const k=kontoIch();if(!k)return back;
-    return back+`<h1 class="psubjtitle">${de?'Mein Profil':'My profile'}</h1><section class="bq-card"><form id="kMeinProfilForm" class="bq-stack bq-family-form"><p>${de?'Benutzername':'User name'}: <b>${esc(k.anmeldename)}</b></p><label class="bq-field bq-dialog-field" for="kDisplayName"><strong>${de?'Anzeigename (freiwillig)':'Display name (optional)'}</strong><input class="bq-input" id="kDisplayName" maxlength="40" autocomplete="off" value="${esc(kontoEigenerName())}" aria-describedby="kDisplayHelp"></label><p class="bq-muted" id="kDisplayHelp">${de?'Dieser Name beschriftet Ihr eigenes Profil auf Ihren Geräten. Leer lassen: Big Quest zeigt Ihren Benutzernamen. Mehrere Personen können denselben Anzeigenamen verwenden.':'This name labels your own profile on your devices. Leave it blank to show your user name. Several people can use the same display name.'}</p><div class="bq-actions"><button class="bq-button bq-button--primary" type="submit"${kontoProfilSchreibbereit()?'':' disabled'}>${de?'Speichern':'Save'}</button></div><p id="kDisplayStatus" class="bq-muted" role="status">${!kontoProfilSchreibbereit()?(de?'Ihr Profil wird noch abgeglichen. Bitte nach dem Abgleich speichern.':'Your profile is still syncing. Please save after it syncs.'):b.saved?(de?'Gespeichert.':'Saved.'):''}</p></form></section>`;
+    return back+`<h1 class="psubjtitle">${de?'Mein Profil':'My profile'}</h1><section class="bq-card"><form id="kMeinProfilForm" class="bq-stack bq-family-form"><p>${de?'Benutzername':'User name'}: <b>${esc(k.anmeldename)}</b></p><label class="bq-field bq-dialog-field" for="kDisplayName"><strong>${de?'Anzeigename (freiwillig)':'Display name (optional)'}</strong><input class="bq-input" id="kDisplayName" maxlength="40" autocomplete="off" value="${esc(kontoEigenerName())}" aria-describedby="kDisplayHelp"></label><p class="bq-muted" id="kDisplayHelp">${de?'Dieser Name beschriftet Ihr eigenes Profil auf Ihren Geräten. Leer lassen: Big Quest zeigt Ihren Benutzernamen. Mehrere Personen können denselben Anzeigenamen verwenden.':'This name labels your own profile on your devices. Leave it blank to show your user name. Several people can use the same display name.'}</p><div class="bq-actions"><button class="bq-button bq-button--primary" type="submit"${kontoProfilSchreibbereit()?'':' disabled'}>${de?'Speichern':'Save'}</button></div><p id="kDisplayStatus" class="bq-muted" role="status" aria-label="${de?'Profil':'Profile'}" aria-atomic="true">${!kontoProfilSchreibbereit()?(de?'Profil wird geprüft … Bitte nach der Prüfung speichern.':'Checking your profile… Please save after the check.'):b.saved?(de?'Gespeichert.':'Saved.'):''}</p></form></section>`;
   }
   const content=()=>{
   if(b.art==='kind1') return back+`<h1 class="psubjtitle">➕ ${de?'Kind anlegen':'Add a child'}</h1><section class="bq-card"><form id="kKindForm" class="bq-stack bq-family-form"><label class="bq-field bq-dialog-field" for="kKindName"><strong>${de?'Vorname des Kindes':'Child’s first name'}</strong><input class="bq-input" id="kKindName" value="${esc(b.anzeige||'')}" maxlength="40" autocomplete="off" required></label><label class="bq-field bq-dialog-field" for="kKindLogin"><strong>${de?'Benutzername':'User name'}</strong><span class="bq-muted">${de?'Mit diesem Benutzernamen meldet sich Ihr Kind an. Sie können ihn ändern.':'Your child uses this user name to log in. You can change it.'}</span><input class="bq-input" id="kKindLogin" value="${esc(b.login||'')}" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-invalid="${!!b.loginTaken}" aria-describedby="kKindLoginErr kKindLoginHelp" required><span class="bq-error-text" id="kKindLoginErr" role="status"${b.loginTaken?'':' hidden'}>${b.loginTaken?(de?'Dieser Benutzername ist schon vergeben. Bitte wählen Sie einen anderen.':'This user name is already taken. Please choose another one.'):''}</span><small class="bq-muted" id="kKindLoginHelp">${kontoHinweisNamen(de)}</small></label><div class="bq-actions"><button class="bq-button bq-button--primary" id="kKindGo" type="submit">${de?'Kind anlegen':'Add child'}</button></div><p id="kMsg" class="bq-muted" role="status" hidden></p></form></section>`;
@@ -6957,7 +7397,7 @@ function kontoBlattHTML(){
       :(de?`Auf dem Gerät von ${esc(b.name)} die Kamera auf den Code richten (oder in Big Quest „📷 QR-Code scannen“) und zusammen ein Passwort wählen.${b.zweck==='neu'?' Der Lernstand bleibt erhalten.':''}`:`On ${esc(b.name)}’s device, point the camera at the code (or tap “📷 Scan QR code” in Big Quest) and choose a password together.${b.zweck==='neu'?' The progress stays.':''}`);
     const mail=(b.zweck==='eltern' || b.zweck==='adminEltern') && !b.fertig;
     const linkBox=b.zweck==='adminEltern'?`<div class="field"><label for="kLink">${de?'Link':'Link'}</label><input id="kLink" value="${esc(link)}" readonly></div><p class="bq-muted">${de?'Einladungssprache':'Invitation language'}: <b>${b.sprache==='en'?'English':'Deutsch'}</b></p>`:'';
-    return `<h1 class="psubjtitle">${b.zweck==='kind'?'':'📷 '}${titel}</h1><section class="bq-card bq-stack">${b.zweck==='kind'?`<p>${de?'Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort. Wählen Sie, wo Ihr Kind übt.':'Your child logs in for the first time and chooses a password. Choose where your child practices.'}</p>`:''}${b.zweck==='kind'?'<div class="bq-form-grid" data-child-device-panels><div class="bq-inset bq-inset--panel">':''}${b.zweck==='kind'?`<h3>📱 ${de?'Auf einem eigenen Gerät':'On a separate device'}</h3>`:''}<div class="bq-qr-row"><div class="kqr" id="kQr">${anmQr(link, de?'Start-QR-Code':'Start QR code')}</div><p>${wie}${b.zweck==='kind'?'':' '+(de?'Ohne Kamera: Benutzername und Startcode eintippen.':'Without a camera: type the user name and the start code.')}</p></div><p class="bq-muted">${b.zweck==='kind'?(de?'Ohne Kamera: Benutzername ':'Without a camera: type the user name '):(de?'Benutzername: ':'User name: ')}<b>${esc(b.login)}</b>${b.zweck==='kind'?(de?' und Startcode ':' and start code '):' · Startcode: '}<span class="bq-masked-code" id="kCode">${esc(b.code)}</span>${b.zweck==='kind'?(de?' eintippen.':'.'):''}<br>${de?'Gilt einmal, bis':'Works once, until'} ${esc(kontoZeit(new Date(b.bis).toISOString()))}. ${de?'Nur persönlich zeigen.':'Show it in person only.'}</p>${b.zweck==='kind'?`<p data-child-password-helper>${de?'Wählen Sie zusammen ein Passwort.':'Choose a password together.'}</p>`:''}${linkBox}${b.zweck==='kind'?'</div>':''}${b.zweck==='kind'&&!b.fertig?`<div class="bq-inset bq-inset--panel"><h3>💻 ${de?'Auf diesem Gerät':'On this device'}</h3><p>${de?`Sie werden abgemeldet, und die erste Anmeldung von ${esc(b.name)} öffnet sich hier. Dieses Gerät ist schon verbunden.`:`You will be logged out, and ${esc(b.name)}’s first login opens here. This device is already connected.`}</p><div class="bq-flow-nav"><button type="button" class="bq-button btn" id="kKindHier">${de?'Auf diesem Gerät anmelden':'Log in on this device'}</button></div></div>`:''}${b.zweck==='kind'?'</div><p class="bq-muted">'+(de?'Zeigen Sie den Startcode nur Ihrem Kind. Später finden Sie ihn unter Familie › „🔑 Neues Passwort“.':'Show the start code only to your child. You can get a start code later under Family › “🔑 New password”.')+'</p>':''}<p id="kQrStatus" class="${b.fertig?'bq-notice bq-notice--success':b.weg?'bq-notice bq-notice--error':'bq-muted'}" role="status">${kontoQrText()}</p><div class="${b.zweck==='kind'?'bq-flow-nav':'bq-actions'}">${mail?`<button type="button" class="bq-button btn" id="kQrMail">✉️ ${de?'Einladung sichern':'Save invitation'}</button>`:''}${b.fertig?'':`<button type="button" class="bq-button btn" id="kQrWeg">${de?'Zurückziehen':'Withdraw'}</button> `}<button type="button" class="bq-button btn" id="kQrFertig">${de?'Fertig':'Done'}</button></div><p id="kMsg" class="bq-muted" role="status"></p></section>`;
+    return `<h1 class="psubjtitle">${b.zweck==='kind'?'':'📷 '}${titel}</h1><section class="bq-card bq-stack">${b.zweck==='kind'?`<p>${de?'Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort. Wählen Sie, wo Ihr Kind übt.':'Your child logs in for the first time and chooses a password. Choose where your child practices.'}</p>`:''}${b.zweck==='kind'?'<div class="bq-form-grid" data-child-device-panels><div class="bq-inset bq-inset--panel">':''}${b.zweck==='kind'?`<h3>📱 ${de?'Auf einem eigenen Gerät':'On a separate device'}</h3>`:''}<div class="bq-qr-row"><div class="kqr" id="kQr">${anmQr(link, de?'Start-QR-Code':'Start QR code')}</div><p>${wie}${b.zweck==='kind'?'':' '+(de?'Ohne Kamera: Benutzername und Startcode eintippen.':'Without a camera: type the user name and the start code.')}</p></div><p class="bq-muted">${b.zweck==='kind'?(de?'Ohne Kamera: Benutzername ':'Without a camera: type the user name '):(de?'Benutzername: ':'User name: ')}<b>${esc(b.login)}</b>${b.zweck==='kind'?(de?' und Startcode ':' and start code '):' · Startcode: '}<span class="bq-masked-code" id="kCode">${esc(b.code)}</span>${b.zweck==='kind'?(de?' eintippen.':'.'):''}<br>${de?'Gilt einmal, bis':'Works once, until'} ${esc(kontoZeit(new Date(b.bis).toISOString()))}. ${de?'Nur persönlich zeigen.':'Show it in person only.'}</p>${b.zweck==='kind'?`<p data-child-password-helper>${de?'Wählen Sie zusammen ein Passwort.':'Choose a password together.'}</p>`:''}${linkBox}${b.zweck==='kind'?'</div>':''}${b.zweck==='kind'&&!b.fertig?`<div class="bq-inset bq-inset--panel"><h3>💻 ${de?'Auf diesem Gerät':'On this device'}</h3><p>${de?`Sie werden abgemeldet, und die erste Anmeldung von ${esc(b.name)} öffnet sich hier. Dieses Gerät ist schon verbunden.`:`You will be logged out, and ${esc(b.name)}’s first login opens here. This device is already connected.`}</p><div class="bq-flow-nav"><button type="button" class="bq-button btn" id="kKindHier">${de?'Auf diesem Gerät anmelden':'Log in on this device'}</button></div></div>`:''}${b.zweck==='kind'?'</div><p class="bq-muted">'+(de?'Zeigen Sie den Startcode nur Ihrem Kind. Später finden Sie ihn unter Familie › „🔑 Neues Passwort“.':'Show the start code only to your child. You can get a start code later under Family › “🔑 New password”.')+'</p>':''}<p id="kQrStatus" aria-label="${de?'Einladung':'Invitation'}" aria-atomic="true" class="${b.fertig?'bq-notice bq-notice--success':b.weg?'bq-notice bq-notice--error':'bq-muted'}" role="status">${kontoQrText()}</p><div class="${b.zweck==='kind'?'bq-flow-nav':'bq-actions'}">${mail?`<button type="button" class="bq-button btn" id="kQrMail">✉️ ${de?'Einladung sichern':'Save invitation'}</button>`:''}${b.fertig?'':`<button type="button" class="bq-button btn" id="kQrWeg">${de?'Zurückziehen':'Withdraw'}</button> `}<button type="button" class="bq-button btn" id="kQrFertig">${de?'Fertig':'Done'}</button></div><p id="kMsg" class="bq-muted" role="status"></p></section>`;
   }
   if(b.art==='verbinden'){
     const z=anmZugangscode(KONTO_SPEICHER, localStorage); if(!z) return back;
@@ -6991,21 +7431,22 @@ function kontoBlattHTML(){
 function kontoQrText(){
   const de=PL()==='de', b=kontoBlatt; if(!b || b.art!=='qr') return '';
   if(b.fertig) return b.zweck==='adminEltern'?(de?`✓ ${kontoEinladungsName(b)} ist angemeldet.`:`✓ ${kontoEinladungsName(b)} is logged in.`):b.zweck==='eltern'?(de?`✓ ${b.login} gehört jetzt zur Familie.`:`✓ ${b.login} is now part of the family.`):b.zweck==='neu'?(de?`✓ ${b.name} hat ein neues Passwort.`:`✓ ${b.name} has a new password.`):(de?`✓ ${b.name} ist angemeldet und kann loslegen.`:`✓ ${b.name} is logged in and can start.`);
-  if(b.weg) return de?'Diese Einladung gilt nicht mehr.':'This invitation is no longer valid.';
-  return de?'⏳ Warte auf die erste Anmeldung …':'⏳ Waiting for the first login …';
+  if(b.weg) return de?'Diese Einladung gilt nicht mehr. Bitte laden Sie erneut ein.':'This invitation is no longer valid. Please invite again.';
+  return de?'Antwort steht noch aus.':'Waiting for a response.';
 }
 /* the QR panel: status after each sync; withdrawn or expired elsewhere -> no longer valid */
 async function kontoQrStatus(){
   const b=kontoBlatt; if(!b || b.art!=='qr') return;
   if(!b.fertig){ const k=kontoIch(); if(k && !kontoVerb(k).offen.some(o=>o.invite===b.id)) b.weg=true; }
-  const s=$('#aboutBody').querySelector('#kQrStatus'); if(s){s.textContent=kontoQrText();s.className=b.fertig?'bq-notice bq-notice--success':b.weg?'bq-notice bq-notice--error':'bq-muted';}
+  const s=$('#aboutBody').querySelector('#kQrStatus'); if(s){const text=kontoQrText();if(s.textContent!==text)s.textContent=text;s.className=b.fertig?'bq-notice bq-notice--success':b.weg?'bq-notice bq-notice--error':'bq-muted';}
   const w=$('#aboutBody').querySelector('#kQrWeg'); if(w && (b.fertig || b.weg)) w.remove();
 }
 function kontoQrTakt(id){
   setTimeout(async()=>{
     const b=kontoBlatt; if(!b || b.art!=='qr' || b.id!==id || b.fertig || b.weg || !parentAccess) return;
-    if(!document.hidden) await kontoAbgleich();
-    await kontoQrStatus(); kontoQrTakt(id);
+    if(!document.hidden && state.screen==='about' && $('#kQrStatus'))await kontoAbgleich();
+    if(kontoBlatt!==b||!parentAccess)return;
+    await kontoQrStatus();kontoQrTakt(id);
   }, KONTO_QR_MS);
 }
 function kontoBlattZeigen(b){
@@ -7032,46 +7473,141 @@ function kontoFehler(err){
   if(c==='anmeldung') return de?'Das aktuelle Passwort stimmt nicht.':'The current password is not right.';
   if(c==='passwort-gleich') return de?'Das neue Passwort muss sich vom aktuellen unterscheiden.':'The new password must differ from the current one.';
   if(c==='passwort-schwach') return pwStrongText(true);
-  if(c==='nicht-gesendet') return de?'Ohne Verbindung zum Speicher wurde nichts gelöscht. Bitte mit Netz erneut versuchen.':'Without a connection to the storage nothing was deleted. Please try again with a connection.';
+  if(c==='teilstand')return parentSyncReason(de)+' '+(de?'Prüfen Sie den Lernstand erneut.':'Check progress again.');
+  if(c==='nicht-gesendet')return de?'Die Löschung wurde nicht vollständig bestätigt. Bitte prüfen Sie das Ergebnis.':'Deletion was not fully confirmed. Check the result.';
   if(c==='nicht-erlaubt' || c==='geraet-unbekannt' || c==='kind-unbekannt') return de?'Das geht hier nicht (mehr). Bitte die Seite neu öffnen.':'This is not possible (any more). Please open the page again.';
   return loginTxt(true).noStore;
 }
-/* runs a step of a panel: message "One moment", button off; an error -> message, button on again */
-async function kontoSchritt(knopf, tun, beiFehler){
-  const body=$('#aboutBody'), m=body.querySelector('#kMsg'), k=knopf && body.querySelector(knopf);
-  if(k) k.disabled=true;if(m){m.hidden=false;m.className='bq-notice';m.textContent=loginTxt(true).moment;}
-  try{ await tun(); }
-  catch(err){
-    if(err && typeof err.code!=='string') kontoFehlerListe.push('schritt: '+String(err&&err.message||err));
-    const m2=$('#aboutBody').querySelector('#kMsg'), k2=knopf && $('#aboutBody').querySelector(knopf);
+/* A write whose result is unknown is never replayed by a presentation timer.
+   Keep the guard across redraws. Only resume a known, completed creation by
+   checking the SAME invitation, never by creating one more. */
+const kontoAuftraege=new Map();
+async function kontoSchritt(knopf,tun,beiFehler,kind='access',ziel=''){
+  const body=$('#aboutBody'),de=PL()==='de',owner=kontoIch()?.kennung,epoch=parentEpoch,panel=kontoBlatt;
+  if(!parentAccess||!owner)return;
+  const k=typeof knopf==='string'?body.querySelector(knopf):knopf;
+  let m=body.querySelector('#kMsg');
+  if(!m&&k){k.insertAdjacentHTML?.('afterend','<span role="status" data-account-work></span>');m=k.nextElementSibling;}
+  const write=kind!=='export'&&knopf!=='#kTokenGo';
+  // Both the QR panel and the family list address the same invitation.
+  // Never identify a write by the DOM button that happened to start it.
+  const key=JSON.stringify([owner,kind,panel?.art==='erneuern'?'renew':null,ziel||panel?.kind||null,
+    kind==='withdraw'?null:panel?.geraet||null]);
+  const current=()=>parentAccess&&epoch===parentEpoch&&owner===kontoIch()?.kennung&&panel===kontoBlatt;
+  const prior=kontoAuftraege.get(key);
+  if(prior?.running||kind==='remove'&&kontoLoeschtGerade){
+    if(m&&!bqActivity.active(m))m.textContent=de?'Die Bestätigung steht noch aus. Bitte warten Sie.':'Confirmation is still pending. Please wait.';
+    return;
+  }
+  const op={running:true,current,started:write&&kind!=='invite'&&kind!=='remove'};
+  kontoAuftraege.set(key,op);
+  if(k)k.disabled=true;
+  if(m){m.hidden=false;m.className='bq-notice';}
+  const back=kind==='remove'?body.querySelector('#kBack'):null;
+  if(back)back.disabled=true;
+  const job=bqActivity.start(prior?'sync':kind,m,{busy:k,write:write&&!prior,onStall:()=>{
+    if(!current())return;
+    if(!write||!op.started){
+      op.current=()=>false;
+      if(kontoAuftraege.get(key)===op){
+        if(prior)kontoAuftraege.set(key,prior);else kontoAuftraege.delete(key);
+      }
+      if(k)k.disabled=false;
+      if(back)back.disabled=false;
+      job.stop();
+    }else{
+      // The write is still in flight. Inspect this operation only. No
+      // second writer or concurrent sync may be started by this control.
+      const check=document.createElement('button');
+      check.type='button';check.className='bq-button btn small';
+      check.textContent=de?'Ergebnis prüfen':'Check result';
+      check.addEventListener('click',()=>{
+        if(!current()||kontoAuftraege.get(key)!==op)return;
+        m.textContent=de?'Die Bestätigung steht noch aus. Bitte warten Sie oder kehren Sie später zurück.':'Confirmation is still pending. Please wait or come back later.';
+        m.appendChild(check);check.focus();
+      });
+      m.appendChild(check);
+    }
+  }});
+  const pending=()=>{
+    if(!current())return;
+    const message=de?'Die Bestätigung fehlt. Prüfen Sie das Ergebnis vor dem nächsten Schritt.':'Confirmation is missing. Check the result before continuing.';
+    const node=body.querySelector('#kMsg')||m;
+    if(!node){kontoMeldungen.push({art:'warn',text:message});return;}
+    node.hidden=false;node.className='bq-notice bq-notice--error';node.textContent=message+' ';
+    const check=document.createElement('button');
+    check.type='button';check.className='bq-button btn small';check.textContent=de?'Ergebnis prüfen':'Check result';
+    check.addEventListener('click',()=>{if(current())kontoSchritt(knopf,tun,beiFehler,kind,ziel);});
+    node.appendChild(check);
+  };
+  try{
+    if(prior){
+      const checked=await kontoAbgleich();
+      if(kontoAuftraege.get(key)!==op)return;
+      if(!current()){kontoAuftraege.set(key,prior);return;}
+      if(checked&&kontoStatus.stand==='bestaetigt'&&prior.resume?.()){
+        kontoAuftraege.delete(key);return;
+      }
+      kontoAuftraege.set(key,prior);
+      if(checked&&kontoStatus.stand==='bestaetigt'&&m){
+        m.textContent=de?'Prüfen Sie die Änderung in der Übersicht. Bei unklarem Ergebnis bitten Sie die Administration um Hilfe.':'Review the change in the overview. If the result is unclear, contact your administrator.';
+      }else pending();
+      return;
+    }
+    await tun(op);
+    if(kontoAuftraege.get(key)===op)kontoAuftraege.delete(key);
+  }catch(err){
+    if(kontoAuftraege.get(key)!==op)return;
+    const uncertain=op.started&&kontoUnklar(err);
+    if(uncertain||prior){
+      kontoAuftraege.set(key,prior||{running:false,resume:current()?op.resume:null});
+      pending();return;
+    }
+    kontoAuftraege.delete(key);
+    if(!current())return;
+    const m2=body.querySelector('#kMsg')||m;
     if(beiFehler?.(err)===true){if(m2){m2.textContent='';m2.hidden=true;}}
     else if(m2){m2.hidden=false;m2.className='bq-notice bq-notice--error';m2.textContent=kontoFehler(err);}
-    else { kontoMeldungen.push({art:'warn', text:'⚠️ '+kontoFehler(err)}); if(!kontoBlatt && parentAccess) renderSheets(); }
-    if(k2) k2.disabled=false;
+    else {kontoMeldungen.push({art:'warn',text:kontoFehler(err)});if(!kontoBlatt)renderSheets();}
+  }finally{
+    job.finish();
+    if(back&&current()&&!kontoLoeschtGerade)back.disabled=false;
+    if(k&&current()&&!kontoAuftraege.has(key))k.disabled=false;
   }
 }
-/* invitation steps: sync first (so the device knows its family), then the invitation, then sync again (so it is in the
-   storage before the QR code shows - the other device then waits seconds at most) */
-async function kontoEinladen(tun, blatt){
-  const z=kontoZugang(), k=kontoIch(); if(!z || !k) throw Object.assign(new Error('kein Zugang'),{code:'offline'});
-  await kontoAbgleich();
-  const r=await tun(z, kontoIch());
-  await kontoAbgleich();
-  kontoBlattZeigen({art:'qr', ...blatt, code:r.code, fp:r.fingerabdruck, id:r.id, login:r.anmeldename, bis:r.gueltigBis});
+async function kontoNachweis(op){
+  const result=await kontoAbgleich();
+  if(!op.current()||!result||kontoStatus.stand!=='bestaetigt')throw Object.assign(Error('sync'),{code:'teilstand'});
+}
+async function kontoEinladen(op,tun,blatt){
+  const z=kontoZugang(),k=kontoIch();
+  if(!z||!k)throw Object.assign(Error('access'),{code:'zugang'});
+  await kontoNachweis(op);
+  op.started=true;
+  const r=await tun(z,kontoIch());
+  if(!op.current())return;
+  op.resume=()=>{
+    if(!op.current()||!kontoVerb(kontoIch()).offen.some(o=>o.invite===r.id))return false;
+    kontoBlattZeigen({art:'qr',...blatt,code:r.code,fp:r.fingerabdruck,id:r.id,login:r.anmeldename,bis:r.gueltigBis});
+    return true;
+  };
+  await kontoNachweis(op);
+  if(!op.resume())throw Object.assign(Error('confirmation'),{code:'teilstand'});
 }
 function kontoKindNeuStarten(kind){
   const k=kontoIch(), c=k && kontoVerb(k).kinder.find(x=>x.id===kind); if(!c) return;
-  return kontoSchritt(null, ()=>kontoEinladen((z,me)=>anmKindNeu({zugang:z, ablage:localStorage, konto:me, kind, now:Date.now()}), {zweck:'neu', name:kontoKindName(c.id, c.name)}));
+  return kontoSchritt($('#kNeuJa'), op=>kontoEinladen(op,(z,me)=>anmKindNeu({zugang:z, ablage:localStorage, konto:me, kind, now:Date.now()}), {zweck:'neu', name:kontoKindName(c.id, c.name)}),null,'invite',kind);
 }
 /* ---------- export and deletion (task "Familienfassung bauen"; module kinddaten via anmeldung) ---------- */
 /* export: sync first (the newest state of every device), then all data of the child as a readable page and a file */
-function kontoExport(kind){
+function kontoExport(kind,button){
   const k=kontoIch(), c=k && kontoVerb(k).kinder.find(x=>x.id===kind); if(!c) return;
-  return kontoSchritt(null, async()=>{
-    await kontoAbgleich();
+  return kontoSchritt(button,async op=>{
+    await kontoNachweis(op);
     const r=await anmKindExport({ablage:localStorage, konto:kontoIch(), kind, now:Date.now(), heute:dayKey(), sprache:PL()==='de'?'de':'en'});
+    if(!op.current()||!kontoVerb(kontoIch()).kinder.some(x=>x.id===kind))return;
     kontoBlattZeigen({art:'export', kind, name:kontoKindName(c.id, c.name), html:r.html, json:r.json, dateiname:r.dateiname});
-  });
+  },null,'export',kind);
 }
 /* a file to the share menu (iPad: "Save to Files") or, without it, as a download */
 async function kontoDateiSichern(text, name, type, de, msg,trigger,exitConfirmed=false){
@@ -7086,9 +7622,17 @@ async function kontoDateiSichern(text, name, type, de, msg,trigger,exitConfirmed
 /* deleting never runs next to a sync (both write the device state of the areas): no new sync from now, the running one
    ends first */
 let kontoLoeschtGerade=false;
-async function kontoLoeschenLauf(tun){
+async function kontoLoeschenLauf(op,tun){
+  if(kontoLoeschtGerade||!op.current())return;
+  const me=kontoIch(),z=kontoZugang();
+  if(!z||!me)throw Object.assign(Error('access'),{code:'zugang'});
   kontoLoeschtGerade=true;
-  try{ if(kontoLauf) await kontoLauf; return await tun(); }
+  try{
+    if(kontoLauf)await kontoLauf;
+    if(!op.current()||kontoIch()?.kennung!==me.kennung)return;
+    op.started=true;
+    return await tun(z,me);
+  }
   finally{ kontoLoeschtGerade=false; }
 }
 /* an account deleted (here or - learned with the sync - on another device) leaves this device: its line in the device
@@ -7129,13 +7673,15 @@ function kontoBinden(body){
   form('#kTokenForm',()=>{
     const m=q('#kMsg'), e=anmEingefuegt(q('#kTokenNeuWert').value, location.href);
     if(!e || e.fremd || !e.zugang){ m.textContent=e && e.fremd?(de?'❌ Dieser Link gehört zu einer anderen Fassung von Big Quest.':'❌ This link belongs to another version of Big Quest.'):(de?'❌ Das ist kein Link von Big Quest und kein Zugangscode.':'❌ That is not a Big Quest link or access code.'); return; }
-    kontoSchritt('#kTokenGo', async()=>{
-      const r=await anmZugangUebernehmen({ablage:localStorage, speicher:KONTO_SPEICHER, token:e.zugang, fetch:(a,o)=>fetch(a,o), geraet:kontoGeraet()});
+    kontoSchritt('#kTokenGo', async op=>{
+      const r=await anmZugangPruefen({speicher:KONTO_SPEICHER, token:e.zugang, fetch:(a,o)=>fetch(a,o), geraet:kontoGeraet()});
+      if(!op.current())return;
+      if(r==='ok'&&KONTO_SPEICHER.art==='github')anmTokenSpeichern(localStorage,e.zugang.trim());
       if(r!=='ok'){ const m2=$('#aboutBody').querySelector('#kMsg'), k2=$('#aboutBody').querySelector('#kTokenGo'); if(m2) m2.textContent=r==='offline'?(de?'❌ Kein Netz – bitte später noch einmal versuchen.':'❌ No connection – please try again later.'):r==='limit'?(de?'❌ Gerade zu viele Anfragen – bitte in einer Stunde noch einmal versuchen.':'❌ Too many requests right now – please try again in an hour.'):(de?'❌ Der Zugangscode passt nicht oder ist abgelaufen.':'❌ The access code does not work or has expired.'); if(k2) k2.disabled=false; return; }
       kontoNativeMerken(e.zugang);
       kontoZug=null; kontoStatus.fehler=null; kontoMeldungen.push({art:'info', text:de?'✅ Gerät verbunden.':'✅ Device connected.'});
-      await kontoAbgleich(); kontoBlattZeigen(null);
-    });
+      await kontoAbgleich();if(op.current())kontoBlattZeigen(null);
+    },null,'inviteCheck');
   });
   body.querySelectorAll('[data-account-page-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(parentAccess)navigateParent(b.dataset.accountPageBack);}));
   an('#kBack',closeParentView);
@@ -7157,7 +7703,7 @@ function kontoBinden(body){
     } else if(status) status.textContent=PL()==='de'?'Link ist markiert: Kopieren wählen.':'Link selected: choose Copy.';
   });
   body.querySelectorAll('[data-kneu]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const c=kontoVerb(kontoIch()).kinder.find(c=>c.id===b.dataset.kneu);if(c)kontoBlattZeigen({art:'frageneu',kind:c.id,name:kontoKindName(c.id,c.name),geraetEntfernt:false});}));
-  body.querySelectorAll('[data-kzurueck]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess) return; const id=b.dataset.kzurueck; kontoSchritt(null, async()=>{ const z=kontoZugang(); await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id, now:Date.now()}); await kontoAbgleich(); renderSheets(); }); }));
+  body.querySelectorAll('[data-kzurueck]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess) return; const id=b.dataset.kzurueck; kontoSchritt(b, async op=>{ const z=kontoZugang(); await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id, now:Date.now()}); await kontoNachweis(op); renderSheets(); },null,'withdraw',id); }));
   body.querySelectorAll('[data-kweg]').forEach(b=>b.addEventListener('click',()=>{
     if(!parentAccess) return;
     const [pid, geraet]=b.dataset.kweg.split('|'), k=kontoIch(); if(!k) return;
@@ -7170,16 +7716,16 @@ function kontoBinden(body){
     first.addEventListener('input',()=>{const b=kontoBlatt;b.anzeige=first.value;if(!b.loginEdited){b.login=first.value.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'').slice(0,20);loginField.value=b.login;}});
     loginField.addEventListener('input',()=>{const b=kontoBlatt;b.loginEdited=true;b.login=loginField.value;b.loginTaken=false;loginField.setAttribute('aria-invalid','false');const error=q('#kKindLoginErr');error.hidden=true;error.textContent='';});
   }
-  form('#kKindForm',()=>{const b=kontoBlatt,anzeige=first.value.trim(),login=anmName(loginField.value);b.anzeige=anzeige;b.login=loginField.value;if(!anzeige)return;if(!login){q('#kMsg').hidden=false;q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de);return;}kontoSchritt('#kKindGo',()=>kontoEinladen((z,me)=>anmKindAnlegen({zugang:z,ablage:localStorage,konto:me,anmeldename:login,anzeigename:anzeige,now:Date.now()}),{zweck:'kind',name:anzeige}),err=>{if(err?.code!=='name-vergeben')return false;b.loginTaken=true;const field=q('#kKindLogin');field.setAttribute('aria-invalid','true');const error=q('#kKindLoginErr');error.hidden=false;error.textContent=de?'Dieser Benutzername ist schon vergeben. Bitte wählen Sie einen anderen.':'This user name is already taken. Please choose another one.';field.focus();return true;});});
-  form('#kElternForm',()=>{ const login=anmName(q('#kElternLogin').value),display=q('#kElternDisplay').value.trim().slice(0,40); if(!login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kElternGo', ()=>kontoEinladen((z,me)=>anmElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'eltern', name:display||login, display, sprache:q('#kElternLang').value==='en'?'en':'de'})); });
-  form('#kAdminForm',()=>{ const login=anmName(q('#kAdminLogin').value), display=q('#kAdminDisplay').value.trim().slice(0,40), sprache=q('#kAdminLang').value==='en'?'en':'de'; if(!login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kAdminGo', ()=>kontoEinladen((z,me)=>anmAdminElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'adminEltern', name:display||login, display, sprache})); });
+  form('#kKindForm',()=>{const b=kontoBlatt,anzeige=first.value.trim(),login=anmName(loginField.value);b.anzeige=anzeige;b.login=loginField.value;if(!anzeige)return;if(!login){q('#kMsg').hidden=false;q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de);return;}kontoSchritt('#kKindGo',op=>kontoEinladen(op,(z,me)=>anmKindAnlegen({zugang:z,ablage:localStorage,konto:me,anmeldename:login,anzeigename:anzeige,now:Date.now()}),{zweck:'kind',name:anzeige}),err=>{if(err?.code!=='name-vergeben')return false;b.loginTaken=true;const field=q('#kKindLogin');field.setAttribute('aria-invalid','true');const error=q('#kKindLoginErr');error.hidden=false;error.textContent=de?'Dieser Benutzername ist schon vergeben. Bitte wählen Sie einen anderen.':'This user name is already taken. Please choose another one.';field.focus();return true;}, 'invite',login);});
+  form('#kElternForm',()=>{ const login=anmName(q('#kElternLogin').value),display=q('#kElternDisplay').value.trim().slice(0,40); if(!login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kElternGo', op=>kontoEinladen(op,(z,me)=>anmElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'eltern', name:display||login, display, sprache:q('#kElternLang').value==='en'?'en':'de'}),null,'invite',login); });
+  form('#kAdminForm',()=>{ const login=anmName(q('#kAdminLogin').value), display=q('#kAdminDisplay').value.trim().slice(0,40), sprache=q('#kAdminLang').value==='en'?'en':'de'; if(!login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kAdminGo', op=>kontoEinladen(op,(z,me)=>anmAdminElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'adminEltern', name:display||login, display, sprache}),null,'invite',login); });
   an('#kKindHier',async()=>{const b=kontoBlatt;if(!parentAccess||!b||b.art!=='qr'||b.zweck!=='kind'||b.fertig)return;const start={anmeldename:b.login,code:b.code,fingerabdruck:b.fp},T=loginTxt(true),removed=parentAbmelden(),epoch=parentEpoch;const ok=await removed;if(parentEpoch!==epoch)return;if(!ok){showLogin('adult',{meldung:T.noStore});return;}kontoLinkOeffnen({start,zugang:null});});
   an('#kQrFertig',()=>kontoBlattZeigen(null));
   // Parent invitation file: an HTML file with QR code and link, saved or shared by the grown-up.
   an('#kQrMail',async e=>{ const b=kontoBlatt,trigger=e.currentTarget; if(!b || b.art!=='qr') return; const link=anmEinladungslink(location.href, {zugang:anmZugangscode(KONTO_SPEICHER, localStorage), anmeldename:b.login, code:b.code, fingerabdruck:b.fp}); const m=anmEinladungMail({link, qr:anmQr(link, b.zweck==='adminEltern'?'Invitation for parent':'Invitation'), anmeldename:b.login, bis:b.bis, sprache:b.sprache||(de?'de':'en')}); if(!await askParentExit(trigger,'invitation'))return; kontoDateiSichern(m.html, m.dateiname, 'text/html', de, q('#kMsg'),trigger,true); });
-  an('#kQrWeg',()=>{ const b=kontoBlatt; if(!b || b.art!=='qr') return; kontoSchritt('#kQrWeg', async()=>{ const z=kontoZugang(); const r=await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id:b.id, now:Date.now()}); await kontoAbgleich(); kontoMeldungen.push({art:'info', text:r.zurueckgezogen?(de?`Die Einladung für ${kontoEinladungsName(b)} ist zurückgezogen.`:`The invitation for ${kontoEinladungsName(b)} is withdrawn.`):(de?'Die Einladung war schon eingelöst oder abgelaufen.':'The invitation was already used or had expired.')}); kontoBlattZeigen(null); }); });
-  an('#kWegJa',()=>{ const b=kontoBlatt; kontoSchritt('#kWegJa', async()=>{ const z=kontoZugang(); await anmGeraetEntfernen({ablage:localStorage, zugang:z, konto:kontoIch(), person:b.kind, geraet:b.geraet, now:Date.now()}); await kontoAbgleich(); kontoBlattZeigen({art:'frageneu', kind:b.kind, name:b.name}); }); });
-  body.querySelectorAll('[data-kexport]').forEach(b=>b.addEventListener('click',()=>{ if(parentAccess) kontoExport(b.dataset.kexport); }));
+  an('#kQrWeg',()=>{ const b=kontoBlatt; if(!b || b.art!=='qr') return; kontoSchritt('#kQrWeg', async op=>{ const z=kontoZugang(); const r=await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id:b.id, now:Date.now()}); await kontoNachweis(op); kontoMeldungen.push({art:'info', text:r.zurueckgezogen?(de?`Die Einladung für ${kontoEinladungsName(b)} ist zurückgezogen.`:`The invitation for ${kontoEinladungsName(b)} is withdrawn.`):(de?'Die Einladung war schon eingelöst oder abgelaufen.':'The invitation was already used or had expired.')}); kontoBlattZeigen(null); },null,'withdraw',b.id); });
+  an('#kWegJa',()=>{ const b=kontoBlatt; kontoSchritt('#kWegJa', async op=>{ const z=kontoZugang(); await anmGeraetEntfernen({ablage:localStorage, zugang:z, konto:kontoIch(), person:b.kind, geraet:b.geraet, now:Date.now()}); await kontoNachweis(op); kontoBlattZeigen({art:'frageneu', kind:b.kind, name:b.name}); }); });
+  body.querySelectorAll('[data-kexport]').forEach(b=>b.addEventListener('click',()=>{ if(parentAccess) kontoExport(b.dataset.kexport,b); }));
   body.querySelectorAll('[data-kloesch]').forEach(b=>b.addEventListener('click',()=>{
     if(!parentAccess) return;
     const k=kontoIch(), c=k && kontoVerb(k).kinder.find(x=>x.id===b.dataset.kloesch); if(!c) return;
@@ -7195,28 +7741,29 @@ function kontoBinden(body){
     const b=kontoBlatt; if(!b || b.art!=='loeschkind') return;
     if(anmName(q('#kLoeschName').value)!==b.login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=de?'Der Benutzername stimmt nicht – es wurde nichts gelöscht.':'The user name does not match – nothing was deleted.'; return; }
     loeschBusy=true;loeschKnopfAuffrischen();
-    kontoSchritt('#kLoeschGo', ()=>kontoLoeschenLauf(async()=>{
-      const z=kontoZugang(), me=kontoIch(); if(!z || !me) throw Object.assign(new Error('kein Zugang'),{code:'offline'});
+    kontoSchritt('#kLoeschGo', op=>kontoLoeschenLauf(op,async(z,me)=>{
       await anmKindLoeschen({ablage:localStorage, zugang:z, konto:me, kind:b.kind, now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName()});
       kontoLokalWeg(b.kind);
+      if(!op.current())return;
       kontoMeldungen.push({art:'ok', text:de?`✓ ${b.name} ist gelöscht.`:`✓ ${b.name} is deleted.`});
       kontoKontenAuffrischen(); evNeuLaden();
       // This completed action returns to the parent's family; old deleted-child URLs stay invalid.
       kontoBlatt=null; navigateParent('#eltern/einstellungen/familie');
-    })).finally(()=>{loeschBusy=false;loeschKnopfAuffrischen();});
+    }),null,'remove').finally(()=>{loeschBusy=false;loeschKnopfAuffrischen();});
   });
   form('#kKlForm',()=>{
     const b=kontoBlatt, pw=q('#kKlPw').value; if(!b || b.art!=='loeschkonto' || !pw) return;
-    kontoSchritt('#kKlGo', ()=>kontoLoeschenLauf(async()=>{
-      const z=kontoZugang(), me=kontoIch(); if(!z || !me) throw Object.assign(new Error('kein Zugang'),{code:'offline'});
+    kontoSchritt('#kKlGo', op=>kontoLoeschenLauf(op,async(z,me)=>{
       const familie=kontoVerb(me).familie;
       const r=await anmKontoLoeschen({ablage:localStorage, zugang:z, konto:me, passwort:pw, now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName()});
+      const same=op.current();
       for(const k of r.kinder||[]) kontoLokalWeg(k.kind);
       kontoLokalWeg(me.kennung, r.familieGeloescht ? familie : null);
+      if(!same)return;
       kontoKontenAuffrischen(); evNeuLaden();
       parentAbmelden();
       const lb=$('#loginBody'); if(lb && !$('#login').hidden) lb.insertAdjacentHTML('afterbegin', `<p class="kmeld kmeld-ok" id="kKontoWeg">✓ ${de?'Ihr Konto ist gelöscht.':'Your account is deleted.'}</p>`);
-    }));
+    }),null,'remove');
   });
   an('#kNeuJa',()=>kontoKindNeuStarten(kontoBlatt.kind));
   an('#kNeuSpaeter',()=>kontoBlattZeigen(null));
@@ -7226,13 +7773,18 @@ function kontoBinden(body){
     const b=kontoBlatt, alt=q('#kErnAlt').value, p1=q('#kErnNeu1').value, p2=q('#kErnNeu2').value, m=q('#kMsg'), user=adultUser.user;
     if(pwWeak(p1, user)){ m.className='bq-error-text'; m.textContent=pwStrongText(true); return; }
     if(p1!==p2){ m.className='bq-error-text'; m.textContent=loginTxt(true).diff; return; }
-    kontoSchritt('#kErnGo', async()=>{
+    kontoSchritt('#kErnGo', async op=>{
       const z=kontoZugang(), k=kontoIch(); if(!z || !k) throw Object.assign(new Error('kein Zugang'),{code:'offline'});
       let neu;
       if(b.geraet){ const r=await anmGeraetEntfernen({ablage:localStorage, zugang:z, konto:k, geraet:b.geraet, passwort:alt, neuesPasswort:p1, now:Date.now()}); neu=r.konto; }
       else neu={...k, ...(await anmErneuern({zugang:z, anmeldename:k.anmeldename, passwort:alt, neuesPasswort:p1}))};
+      if(!op.current())return;
       await kontoMerken(neu);
+      if(!op.current())return;
+      kontoCodeHinweis={user,code:neu.wiederherstellungscode};
       await kontoAbgleich();
+      if(!op.current())return;
+      if(kontoStatus.stand!=='bestaetigt')kontoMeldungen.push({art:'warn',text:de?'Bitte sichern Sie den Code. Die Verteilung des neuen Zugangs ist noch offen.':'Save the code. Your new access is still syncing.'});
       kontoBlattZeigen({art:'code', code:neu.wiederherstellungscode, fp:neu.fingerabdruck});
     });
   });
@@ -7568,10 +8120,10 @@ function schoolNativeImportControl(d,de){
   if(!label || !schoolNativeBridge() || !d.assessment || d.preview || d.busy || d.extracted || d.withdrawn || d.base || d.resolves) return '';
   return `<section class="pseval-toddle bq-inset--panel"><h3>📥 ${esc(label)}</h3><p class="bq-muted">${de?"Big Quest übernimmt die in Toddle geöffnete Evaluation direkt.":"Big Quest brings in the evaluation open in Toddle directly."}</p><div class="bq-flow-nav"><button type="button" class="bq-button btn" data-eval-action="import">${esc(label)}</button></div></section>`;
 }
-async function schoolReviewSource(d,target){
+async function schoolReviewSource(d,target,job){
   const children=kontoVerb(kontoIch()).kinder;
   if(!(await Promise.all(children.map(c=>kontoKindIstBereit(c.id)))).every(Boolean))throw new Error(PL()==='de'?'Die Kinderprofile werden noch geladen. Versuchen Sie es erneut, bevor Sie Text senden.':'The children’s profiles are still loading. Try again before sending text.');
-  if(schoolEvaluationDraft!==d||schoolEvaluationTarget()?.id!==target.id||schoolEvaluationTarget()?.author!==target.author)return;
+  if(!job.current()||schoolEvaluationDraft!==d||schoolEvaluationTarget()?.id!==target.id||schoolEvaluationTarget()?.author!==target.author)return;
   const profiles=children.map(c=>({name:kidRead({id:c.id},'name',c.name||''),lastName:kidRead({id:c.id},'lastName','')}));
   d.consent?.cancel();const context=crypto.randomUUID();
   d.consent=createEvaluationConsent({bridge:schoolNativeBridge(),context,evaluation:d.evaluation,profiles,catalog:schoolCatalogPayload(),isCurrent:()=>schoolEvaluationDraft===d&&schoolEvaluationTarget()?.id===target.id&&schoolEvaluationTarget()?.author===target.author&&state.pview==='evaluations'});
@@ -7596,8 +8148,8 @@ function schoolPlainReview(review){
 }
 function schoolSourceHTML(d,de){
   if(d.base||d.resolves||d.extracted)return '';
-  if(d.sourceStage==='review')return `<section class="bq-card pcard" data-eval-consent><div class="bq-flow-nav"><button type="button" class="bq-button btn small" data-eval-action="source-back"${d.busy?' disabled':''}>${de?'‹ Zurück':'‹ Back'}</button></div><h2>2 · ${de?'Vor dem Senden prüfen':'Check before sending'}</h2><p>${de?'Big Quest schickt diesen Text an <strong>Claude</strong> (Anthropic, USA). Claude ordnet ihn den Quests zu. Namen hat Big Quest schon durch <strong class="bq-redaction">[Name]</strong> ersetzt.':'Big Quest sends this text to <strong>Claude</strong> (Anthropic, USA). Claude matches it to quests. Big Quest has already replaced names with <strong class="bq-redaction">[Name]</strong>.'}</p><p>${de?'Die Erlaubnis gilt nur für diese eine Evaluation. Prüfen Sie auch andere persönliche Angaben.':'Permission applies only to this evaluation. Check for other personal details, too.'}</p><label>${de?'Bereinigter Text':'Sanitized text'}</label><div class="bq-review-text bq-input" data-source-review contenteditable="${d.busy?'false':'plaintext-only'}" role="textbox" aria-label="${de?'Bereinigter Text':'Sanitized text'}" aria-multiline="true" aria-readonly="${!!d.busy}" tabindex="0">${schoolMarkedSource(d.source)}</div><textarea hidden name="source"${d.busy?' readonly':''}>${esc(d.source||'')}</textarea><p class="bq-muted" data-eval-edit-hint>${de?'Sie können den Text hier noch ändern und löschen, was nicht mitgehen soll. Mehr dazu in der':'You can still change this text and delete anything you do not want sent. Read more in the'} <a class="bq-inline-link" href="#eltern/einstellungen/aboutapp/privacy" data-eval-privacy>${de?'Datenschutzerklärung':'Privacy policy'}</a>.</p><div class="bq-actions"><button class="bq-button btn" type="button" data-eval-action="ai"${d.busy?' disabled':''}>${d.busy?(de?'Claude verarbeitet …':'Claude is processing …'):(de?'Einverstanden, an Claude senden':'I agree, send to Claude')}</button><button type="button" class="bq-button bq-button--secondary" data-eval-action="cancel">${de?'Abbrechen':'Cancel'}</button></div></section>`;
-  return `<section class="bq-card pcard" data-eval-source><h2>1 · ${de?'Text holen':'Get the text'}</h2><div class="bq-form-grid">${schoolNativeImportControl(d,de)}<div class="bq-inset--panel"><h3>📋 ${de?'Text einfügen':'Paste text'}</h3><p class="bq-muted">${de?'In Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.':'Open the evaluation in Toddle, copy the text, and paste it here.'}</p><label>${de?'Evaluationstext':'Evaluation text'}<textarea class="bq-review-text" name="source" placeholder="${de?'Text aus Toddle hier einfügen …':'Paste the text from Toddle here …'}">${esc(d.source||'')}</textarea></label>${schoolNativeCanSend()?'':`<p class="small" data-eval-shell-update>${window.bigQuestNativeImport?(de?'Aktualisieren Sie die iPad-Hülle, um Text mit Einmalerlaubnis an Claude zu senden. Bis dahin können Sie die Angaben unten lokal eingeben.':'Update the iPad shell to send text to Claude with permission for each evaluation. Until then, enter the details locally below.'):(de?'Claude ist in der aktuellen iPad-Hülle verfügbar. Hier können Sie die Angaben lokal eingeben.':'Claude is available in the current iPad shell. Enter the details locally here.')}</p>`}<p class="small">${de?'Oder tragen Sie die Angaben unten selbst ein. Dabei wird nichts an Claude gesendet.':'Or enter the details yourself below. This sends nothing to Claude.'}</p></div></div><p class="bq-muted" data-eval-storage-hint>${de?'Big Quest speichert Titel, Datum, Standards, Stufen und Übungsfokus im Bereich Ihres Kindes.':'Big Quest saves the title, date, standards, ratings, and practice focus in your child’s area.'}</p>${schoolNativeCanSend()?`<div class="bq-flow-nav"><button type="button" class="bq-button btn" data-eval-action="review">${de?'Weiter':'Continue'}</button></div>`:''}</section>`;
+  if(d.sourceStage==='review')return `<section class="bq-card pcard" data-eval-consent><div class="bq-flow-nav"><button type="button" class="bq-button btn small" data-eval-action="source-back"${d.busy?' disabled':''}>${de?'‹ Zurück':'‹ Back'}</button></div><h2>2 · ${de?'Vor dem Senden prüfen':'Check before sending'}</h2><span role="status" data-eval-work></span><p>${de?'Big Quest schickt diesen Text an <strong>Claude</strong> (Anthropic, USA). Claude ordnet ihn den Quests zu. Namen hat Big Quest schon durch <strong class="bq-redaction">[Name]</strong> ersetzt.':'Big Quest sends this text to <strong>Claude</strong> (Anthropic, USA). Claude matches it to quests. Big Quest has already replaced names with <strong class="bq-redaction">[Name]</strong>.'}</p><p>${de?'Die Erlaubnis gilt nur für diese eine Evaluation. Prüfen Sie auch andere persönliche Angaben.':'Permission applies only to this evaluation. Check for other personal details, too.'}</p><label>${de?'Bereinigter Text':'Sanitized text'}</label><div class="bq-review-text bq-input" data-source-review contenteditable="${d.busy?'false':'plaintext-only'}" role="textbox" aria-label="${de?'Bereinigter Text':'Sanitized text'}" aria-multiline="true" aria-readonly="${!!d.busy}" tabindex="0">${schoolMarkedSource(d.source)}</div><textarea hidden name="source"${d.busy?' readonly':''}>${esc(d.source||'')}</textarea><p class="bq-muted" data-eval-edit-hint>${de?'Sie können den Text hier noch ändern und löschen, was nicht mitgehen soll. Mehr dazu in der':'You can still change this text and delete anything you do not want sent. Read more in the'} <a class="bq-inline-link" href="#eltern/einstellungen/aboutapp/privacy" data-eval-privacy>${de?'Datenschutzerklärung':'Privacy policy'}</a>.</p><div class="bq-actions"><button class="bq-button btn" type="button" data-eval-action="ai"${d.busy?' disabled':''}>${de?'Einverstanden, an Claude senden':'I agree, send to Claude'}</button><button type="button" class="bq-button bq-button--secondary" data-eval-action="cancel">${de?'Abbrechen':'Cancel'}</button></div></section>`;
+  return `<section class="bq-card pcard" data-eval-source><span role="status" data-eval-work></span><h2>1 · ${de?'Text holen':'Get the text'}</h2><div class="bq-form-grid">${schoolNativeImportControl(d,de)}<div class="bq-inset--panel"><h3>📋 ${de?'Text einfügen':'Paste text'}</h3><p class="bq-muted">${de?'In Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.':'Open the evaluation in Toddle, copy the text, and paste it here.'}</p><label>${de?'Evaluationstext':'Evaluation text'}<textarea class="bq-review-text" name="source" placeholder="${de?'Text aus Toddle hier einfügen …':'Paste the text from Toddle here …'}">${esc(d.source||'')}</textarea></label>${schoolNativeCanSend()?'':`<p class="small" data-eval-shell-update>${window.bigQuestNativeImport?(de?'Aktualisieren Sie die iPad-Hülle, um Text mit Einmalerlaubnis an Claude zu senden. Bis dahin können Sie die Angaben unten lokal eingeben.':'Update the iPad shell to send text to Claude with permission for each evaluation. Until then, enter the details locally below.'):(de?'Claude ist in der aktuellen iPad-Hülle verfügbar. Hier können Sie die Angaben lokal eingeben.':'Claude is available in the current iPad shell. Enter the details locally here.')}</p>`}<p class="small">${de?'Oder tragen Sie die Angaben unten selbst ein. Dabei wird nichts an Claude gesendet.':'Or enter the details yourself below. This sends nothing to Claude.'}</p></div></div><p class="bq-muted" data-eval-storage-hint>${de?'Big Quest speichert Titel, Datum, Standards, Stufen und Übungsfokus im Bereich Ihres Kindes.':'Big Quest saves the title, date, standards, ratings, and practice focus in your child’s area.'}</p>${schoolNativeCanSend()?`<div class="bq-flow-nav"><button type="button" class="bq-button btn" data-eval-action="review">${de?'Weiter':'Continue'}</button></div>`:''}</section>`;
 }
 function schoolEvaluationEffects(d,de,{actions=false,page9=false}={}){
   const heading=page9?'h3':'h4';
@@ -7823,13 +8375,32 @@ function bindSchoolEvaluation(body){
       const d=current(), bridge=schoolNativeBridge();
       if(!d || !bridge || !schoolNativeImportLabel(PL()==='de') || !schoolDraftAcceptsSource(d,t)) return;
       const trigger=e.target.closest('[data-eval-action]');if(!await askParentExit(trigger,'toddle',{allowed:()=>parentAccess&&current()===d&&schoolDraftAcceptsSource(d,schoolEvaluationTarget())}))return;
-      try { await bridge.postMessage({action:'import'}); }
-      catch(error){ if(current()===d){ d.error=error?.message||String(error); redraw(); } }
+      if(current()!==d||trigger.disabled)return;
+      trigger.disabled=true;
+      const job=bqActivity.start('text',box.querySelector('[data-eval-work]'),{busy:trigger,onStall:op=>{
+        op.stop();if(current()===d){schoolEvaluationCapture=null;trigger.disabled=false;}
+      }});
+      try{await bridge.postMessage({action:'import'});}
+      catch(error){
+        if(job.current()&&current()===d&&error?.name!=='AbortError'){
+          d.error=PL()==='de'?'Prüfen Sie die Zuordnung oder geben Sie den Text selbst ein.':'Check the selected child or enter the text manually.';redraw();
+        }
+      }finally{job.finish();trigger.disabled=false;}
       return;
     }
     if(action==='automatic'){if(!confirmed)return;if(await setFocusMode('auto')){renderHome();redraw();}return;}
     if(action==='review'&&current()?.assessment){
-      const d=current();if(d.busy||!schoolNativeCanSend()||!d.source?.trim())return;d.busy=true;try{await schoolReviewSource(d,t);}catch(error){if(current()===d)d.error=error.message||String(error);}finally{d.busy=false;}redraw();body.querySelector('[data-source-review]')?.focus();return;
+      const d=current();if(d.busy||!schoolNativeCanSend()||!d.source?.trim())return;
+      d.busy=true;
+      const trigger=e.target.closest('[data-eval-action]');trigger.disabled=true;
+      const job=bqActivity.start('text',box.querySelector('[data-eval-work]'),{busy:trigger,onStall:op=>{
+        op.stop();d.busy=false;trigger.disabled=false;
+      }});
+      try{await schoolReviewSource(d,t,job);}
+      catch(error){if(current()===d&&job.current())d.error=error.message||String(error);}
+      finally{if(job.current()){d.busy=false;trigger.disabled=false;}job.finish();}
+      if(current()===d&&(d.sourceStage==='review'||d.error)){redraw();body.querySelector('[data-source-review]')?.focus();}
+      return;
     }
     if(action==='source-back'&&current()){current().consent?.cancel();current().consent=null;current().sourceStage='source';redraw();return;}
     if(action==='open'){
@@ -7846,10 +8417,18 @@ function bindSchoolEvaluation(body){
     } else if(action==='ai' && current()?.assessment){
       const d=current(), submitted=d.source;
       if(d.busy || !submitted?.trim()||!schoolNativeCanSend()||d.sourceStage!=='review'||!d.consent) return;
+      const consent=d.consent;
       d.busy=true; d.error=''; redraw();
+      const active=()=>current()===d&&d.consent===consent;
+      const job=bqActivity.start('draft',body.querySelector('[data-eval-work]'),{
+        busy:body.querySelector('[data-eval-action="ai"]'),onStall:op=>{
+          op.stop();if(!active())return;
+          consent.cancel();d.consent=null;d.busy=false;d.sourceStage='source';
+          d.error=PL()==='de'?'Keine Bestätigung. Sie können den Entwurf selbst ergänzen.':'No confirmation. You can complete the draft manually.';redraw();
+        }});
       try {
-        const result=await d.consent.confirm();
-        if(current()!==d || d.source!==submitted) return;
+        const result=await consent.confirm();
+        if(!active()||d.source!==submitted)return;
         if(!result || ['title','date','goal','instructions','feedback'].some(key=>typeof result[key]!=='string') || !Array.isArray(result.criteria) || !result.criteria.length || result.criteria.length>SCHOOL_EVALUATION_CRITERIA_MAX || result.criteria.some(c=>!c || typeof c.criterion!=='string' || !c.criterion.trim() || c.criterion.length>2000 || !['','RS','C','M','E'].includes(c.rating) || typeof c.evidence!=='string' || c.evidence.length>4000)) throw new Error(PL()==='de'?'Ungültiger KI-Entwurf.':'Invalid AI draft.');
         if(result.criteria.some(c=>Object.hasOwn(c,'standard') && (typeof c.standard!=='string' || c.standard!=='none' && !Object.hasOwn(SCHOOL_STANDARD_CATALOG,c.standard)))) throw new Error(PL()==='de'?'Ungültiger KI-Entwurf.':'Invalid AI draft.');
         d.title=result.title||'';d.day=result.date||'';
@@ -7859,9 +8438,14 @@ function bindSchoolEvaluation(body){
         d.extracted=true;d.sourceStage='form';
         d.standardOverrides={};
         d.error=PL()==='de'?'Bitte Fach, Angaben und Einstufungen prüfen. Fehlende Einstufungen bleiben offen.':'Check the subject, details and ratings. Missing ratings stay empty.';
-      } catch(error){if(current()===d){d.error=error.message||String(error);d.sourceStage='source';}}
-      finally {d.busy=false;}
-    } else if(action==='cancel'){ schoolEvaluationCancel(); }
+      }catch(error){if(!active())return;d.error=error.message||String(error);d.sourceStage='source';}
+      finally{job.finish();if(active())d.busy=false;}
+    }else if(action==='cancel'){
+      const d=current();
+      bqActivity.finish(box.querySelector('[data-eval-work]'));
+      if(d?.busy){d.consent?.cancel();d.consent=null;d.sourceStage='source';d.busy=false;d.error='';}
+      else schoolEvaluationCancel();
+    }
     else if(action==='edit' && current()){ current().preview=false; current().error=''; }
     redraw();
     body.querySelector('#pSchoolEvaluation input[name="title"], #pSchoolEvaluation [data-eval-action="open"]')?.focus();
@@ -8608,62 +9192,111 @@ let rec=null, recUrls=[];
 const recSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.indexedDB);
 const recMime = () => { for(const m of ['audio/mp4','audio/webm;codecs=opus','audio/webm']) if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ''; };
 const recExt = m => /mp4|aac|m4a/.test(m)?'m4a':/ogg/.test(m)?'ogg':'webm';
-const recLabel = ts => new Date(ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const recLabel = (ts,de) => new Date(ts).toLocaleString(de?'de-DE':'en-US',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const recFileDate = ts => { const d=new Date(ts); return dayKey(d)+' '+pad(d.getHours())+'-'+pad(d.getMinutes()); };
 function recDb(ns=childNs()){ return new Promise((res,rej)=>{ const r=indexedDB.open('bq2_audio'+(ns?'__'+ns:''),1); r.onupgradeneeded=()=>r.result.createObjectStore('rec',{keyPath:'id'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 function recTx(mode, fn, ns=childNs()){ return recDb(ns).then(db=>new Promise((res,rej)=>{ const t=db.transaction('rec',mode);let out;t.oncomplete=()=>{db.close();res(out&&out.result);};t.onerror=t.onabort=()=>{db.close();rej(t.error||new Error('recording transaction aborted'));};try{out=fn(t.objectStore('rec'));}catch(e){try{t.abort();}catch{}db.close();rej(e);} })); }
 const recAll = ns => recTx('readonly', s=>s.getAll(),ns).then(a=>(a||[]).sort((x,y)=>y.created-x.created));
 const recReplace=(items,ns)=>recTx('readwrite',s=>{s.clear();for(const item of items)s.put(item);},ns);
 const recDel = id => recTx('readwrite', s=>s.delete(id));
-async function recPut(item){ await recTx('readwrite', s=>s.put(item)); for(const old of (await recAll()).slice(REC_MAX)) await recDel(old.id); }
+async function recPut(item,ns=childNs()){
+  await recTx('readwrite',s=>s.put(item),ns);
+  for(const old of (await recAll(ns)).slice(REC_MAX))await recTx('readwrite',s=>s.delete(old.id),ns);
+}
+// The reading studio starts in German until a child has selected a language.
+const recorderGerman=()=>store.get('kidLang','de')!=='en';
 function recorderHTML(){
-  if(!recSupported()) return `<div class="recorder"><h3>🎙️ Meine Leseaufnahme</h3><p class="small">Auf diesem Gerät kann Big Quest nicht aufnehmen. Nimm dich direkt auf der Lernplattform deiner Klasse auf.</p></div>`;
-  return `<div class="recorder" id="recorder"><h3>🎙️ Meine Leseaufnahme <button type="button" class="info-btn" data-help="record" aria-label="Hilfe: Aufnahme">ⓘ</button></h3><div class="row rec-row"><button class="bq-button btn primary" id="recBtn" type="button">● Aufnahme starten</button><span class="clock" id="recClock">00:00</span></div><p class="small" id="recMsg" role="status">Die Aufnahme bleibt nur auf diesem Gerät. Big Quest schickt nichts weg – hochladen kannst du selbst über „Teilen / Sichern“.</p><div id="recList"></div></div>`;
+  const de=recorderGerman();
+  const title=de?'Meine Leseaufnahme':'My reading recording';
+  if(!recSupported())return `<div class="recorder" lang="${de?'de':'en-US'}"><h3>🎙️ ${title}</h3><p class="small">${de?'Auf diesem Gerät kann Big Quest nicht aufnehmen. Nimm dich direkt auf der Lernplattform deiner Klasse auf.':'Big Quest cannot record on this device. Use your class learning platform to record instead.'}</p></div>`;
+  return `<div class="recorder" id="recorder" lang="${de?'de':'en-US'}"><h3>🎙️ ${title} <button type="button" class="info-btn" data-help="record" aria-label="${de?'Hilfe: Aufnahme':'Recording help'}">ⓘ</button></h3><div class="row rec-row"><button class="bq-button btn primary" id="recBtn" type="button">● ${de?'Aufnahme starten':'Start recording'}</button><span class="clock" id="recClock">00:00</span></div><p class="small" id="recMsg" role="status">${de?'Die Aufnahme bleibt nur auf diesem Gerät. Big Quest schickt nichts weg – hochladen kannst du selbst über „Teilen / Sichern“.':'Your recording stays on this device. Big Quest sends nothing. You can share or save the recording yourself.'}</p><div id="recList"></div></div>`;
+}
+async function recSave(item,ns,msg,btn,de,retry=false){
+  const current=()=>childNs()===ns&&$('#recMsg')===msg&&state.screen==='studio';
+  const visible=current();
+  if(visible)btn.disabled=true;
+  const job=visible?bqActivity.start('recording',msg,{busy:btn,write:true,de}):null;
+  try{
+    // A previous transaction may have committed even if cleanup failed.
+    if(!retry||!(await recAll(ns)).some(r=>r.id===item.id)){
+      if(retry&&!current())return;
+      await recPut(item,ns);
+    }
+    if(current()){
+      msg.textContent=de?'Gespeichert. Hör dich an!':'Saved. Listen to your recording!';
+      renderRecList();
+    }
+  }catch{
+    if(!current())return;
+    msg.textContent=de?'Prüfe, ob deine Aufnahme gespeichert wurde. ':'Check whether your recording was saved. ';
+    const again=document.createElement('button');
+    again.type='button';again.className='bq-button btn small';
+    again.textContent=de?'Noch mal speichern':'Try saving again';
+    again.addEventListener('click',()=>{if(current())recSave(item,ns,msg,btn,de,true);},{once:true});
+    msg.appendChild(again);
+  }finally{job?.finish();if(current())btn.disabled=false;}
 }
 async function recToggle(){
-  if(rec) return recStop();
-  const msg=$('#recMsg'), btn=$('#recBtn');
+  if(rec)return recStop();
+  const msg=$('#recMsg'),btn=$('#recBtn'),ns=childNs(),de=recorderGerman();
+  if(!btn||btn.disabled)return;
+  btn.disabled=true;
+  const job=bqActivity.start('mic',msg,{de,busy:btn,onStall:op=>{op.stop();btn.disabled=false;}});
   let stream;
-  try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}); }
-  catch(e){ msg.textContent=e&&e.name==='NotAllowedError'?'Bitte erlaube das Mikrofon für diese Seite (in den Einstellungen des Browsers) und versuch es noch einmal.':'Das Mikrofon lässt sich gerade nicht öffnen.'; return; }
-  const mime=recMime(), mr=new MediaRecorder(stream, mime?{mimeType:mime}:undefined), chunks=[], start=Date.now();
-  mr.ondataavailable=e=>{ if(e.data && e.data.size) chunks.push(e.data); };
-  mr.onstop=async()=>{
-    stream.getTracks().forEach(t=>t.stop());
-    const type=mr.mimeType||mime||'audio/webm', blob=new Blob(chunks,{type});
-    const m=$('#recMsg');
-    if(blob.size){ try{ await recPut({id:'r'+start, created:start, durationMs:Date.now()-start, mime:type, blob}); if(m) m.textContent='Gespeichert. Hör dich an!'; }catch(err){ if(m) m.textContent='Speichern hat auf diesem Gerät nicht geklappt.'; } }
-    renderRecList();
-  };
-  mr.start(1000);
-  rec={mr, timer:setInterval(()=>{ const t=Date.now()-start, c=$('#recClock'); if(c) c.textContent=fmtTime(t); if(t>=REC_LIMIT_MS) recStop(); },250)};
-  btn.textContent='■ Stopp'; btn.classList.add('recording'); msg.textContent='Aufnahme läuft … (höchstens 5 Minuten)';
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(!job.current()||document.hidden||state.screen!=='studio'||ns!==childNs()||msg!==$('#recMsg')){
+      stream.getTracks().forEach(t=>t.stop());return;
+    }
+    const mime=recMime(),mr=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[],start=Date.now();
+    mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+    mr.onstop=async()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      const type=mr.mimeType||mime||'audio/webm',blob=new Blob(chunks,{type});
+      if(blob.size)await recSave({id:'r'+start,created:start,durationMs:Date.now()-start,mime:type,blob},ns,msg,btn,de);
+      else if(msg===$('#recMsg')){btn.disabled=false;msg.textContent=de?'Keine Aufnahme. Du kannst weiterlesen.':'No recording. You can keep reading.';}
+    };
+    mr.start(1000);
+    rec={mr,timer:setInterval(()=>{const t=Date.now()-start,c=$('#recClock');if(c)c.textContent=fmtTime(t);if(t>=REC_LIMIT_MS)recStop();},250)};
+    btn.textContent=de?'■ Stopp':'■ Stop';btn.classList.add('recording');
+    msg.textContent=de?'Aufnahme läuft … (höchstens 5 Minuten)':'Recording… (up to 5 minutes)';
+  }catch{
+    stream?.getTracks().forEach(t=>t.stop());
+    if(job.current())msg.textContent=de?'Du kannst ohne Mikrofon weiterlesen. Für eine Aufnahme erlaube den Mikrofonzugriff und versuche es erneut.':'You can keep reading without a microphone. Check microphone access and try again.';
+  }finally{if(job.current())btn.disabled=false;job.finish();}
 }
 function recStop(){
-  if(!rec) return;
+  if(!rec){
+    const m=$('#recMsg');
+    if(m?.getAttribute('data-bq-work')==='mic'){
+      bqActivity.finish(m);
+      const b=$('#recBtn');if(b)b.disabled=false;
+    }
+    return;
+  }
   clearInterval(rec.timer);
   try{ if(rec.mr.state!=='inactive') rec.mr.stop(); }catch(e){}
   rec=null;
-  const b=$('#recBtn'); if(b){ b.textContent='● Aufnahme starten'; b.classList.remove('recording'); }
+  const b=$('#recBtn'); if(b){ b.disabled=true;b.textContent=recorderGerman()?'● Aufnahme starten':'● Start recording'; b.classList.remove('recording'); }
 }
 async function recShare(r){
   const name='Leseaufnahme '+recFileDate(r.created)+'.'+recExt(r.mime), file=new File([r.blob],name,{type:r.mime||'audio/webm'});
   if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file], title:'Leseaufnahme'}); return; }catch(e){ if(e && e.name==='AbortError') return; }
+    try{ await navigator.share({files:[file], title:recorderGerman()?'Leseaufnahme':'Reading recording'}); return; }catch(e){ if(e && e.name==='AbortError') return; }
   }
   const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 async function renderRecList(){
-  const box=$('#recList'); if(!box) return;
+  const box=$('#recList'),de=recorderGerman(); if(!box) return;
   recUrls.forEach(u=>URL.revokeObjectURL(u)); recUrls=[];
   let all;
-  try{ all=await recAll(); }catch(e){ box.innerHTML='<p class="small">Aufnahmen können auf diesem Gerät nicht gespeichert werden.</p>'; return; }
-  box.innerHTML=all.length?all.map(r=>`<div class="rec-item" data-id="${esc(r.id)}"><div class="small"><b>${esc(recLabel(r.created))}</b> · ${fmtTime(r.durationMs)}</div><audio controls preload="metadata"></audio><div class="row"><button class="bq-button btn small" data-share type="button">⤴ Teilen / Sichern</button><button class="bq-button btn small" data-del type="button">🗑 Löschen</button></div></div>`).join('')+`<p class="small">Die letzten ${REC_MAX} Aufnahmen bleiben gespeichert.</p>`:'<p class="small">Noch keine Aufnahme.</p>';
+  try{ all=await recAll(); }catch(e){ box.innerHTML=`<p class="small">${de?'Aufnahmen können auf diesem Gerät nicht gespeichert werden.':'This device cannot save recordings.'}</p>`; return; }
+  box.innerHTML=all.length?all.map(r=>`<div class="rec-item" data-id="${esc(r.id)}"><div class="small"><b>${esc(recLabel(r.created,de))}</b> · ${fmtTime(r.durationMs)}</div><audio controls preload="metadata"></audio><div class="row"><button class="bq-button btn small" data-share type="button">⤴ ${de?'Teilen / Sichern':'Share / Save'}</button><button class="bq-button btn small" data-del type="button">🗑 ${de?'Löschen':'Delete'}</button></div></div>`).join('')+`<p class="small">${de?`Die letzten ${REC_MAX} Aufnahmen bleiben gespeichert.`:`Your last ${REC_MAX} recordings are saved.`}</p>`:`<p class="small">${de?'Noch keine Aufnahme.':'No recordings yet.'}</p>`;
   all.forEach(r=>{
     const el=box.querySelector(`[data-id="${r.id}"]`), url=URL.createObjectURL(r.blob); recUrls.push(url);
     el.querySelector('audio').src=url;
     el.querySelector('[data-share]').addEventListener('click',()=>recShare(r));
-    el.querySelector('[data-del]').addEventListener('click',async()=>{ if(!confirm('Diese Aufnahme löschen?')) return; await recDel(r.id); renderRecList(); });
+    el.querySelector('[data-del]').addEventListener('click',async()=>{ if(!confirm(de?'Diese Aufnahme löschen?':'Delete this recording?')) return; await recDel(r.id); renderRecList(); });
   });
 }
 
@@ -8768,6 +9401,7 @@ $('#sheetBtn').addEventListener('click',printSheet);
 $('#sheetPdf').addEventListener('click',sharePdf);
 $('#sheetPrint').addEventListener('click',()=>{ closeSheetDlg(); setTimeout(()=>window.print(),50); });
 $('#sheetClose').addEventListener('click',closeSheetDlg);
+$('#sheetDlg').addEventListener('cancel',()=>{bqActivity.finish($('#sheetMsg'));$('#sheetPdf').disabled=false;});
 $('#aboutBtn').addEventListener('click',()=>openAbout());
 $('#adultBtn').addEventListener('click',()=>{ if(!adultResume()) showAdultLogin(); });
 $('#guideBtn').addEventListener('click',()=>openGuide('kid'));
@@ -8832,8 +9466,18 @@ function boot(data){
   childNavigationReady=true;
   rankWritingReady=true;
   if(state.screen!=='about' && state.screen!=='login'){starRewards.observe();knowledgeTree.observe();renderRank();renderFun();}
+  if(bootLine&&!bootLine.querySelector('[data-bq-work=update]')){bqActivity.finish(bootLine.querySelector('span'));bootLine.hidden=true;}
   if(KONTO_UI) kontoNativeStart();
   setTimeout(checkForUpdate,3000);
+}
+const bootLine=$('#bqBoot');
+if(bootLine){
+  bootLine.hidden=false;
+  const de=store.get('parentLang',navigator.language?.startsWith('de')?'de':'en')==='de';
+  const button=bootLine.querySelector('button');
+  bqActivity.start('boot',bootLine.querySelector('span'),{busy:$('#app'),de,
+    next:de?'Bitte lassen Sie das Fenster geöffnet.':'Please keep this window open.',
+    onStall:()=>{button.hidden=false;button.textContent=de?'Erneut öffnen':'Open again';button.addEventListener('click',()=>location.reload(),{once:true});}});
 }
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.ready) hot.ready(boot); else boot((hot&&hot.data)||{});

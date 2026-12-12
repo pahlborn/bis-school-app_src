@@ -104,7 +104,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   const linkK = anmEinladungslink(server.url, { zugang: TOKEN, anmeldename: 'kathie', code, fingerabdruck: await keyFingerprint(pub) });
   const d = await P.page.locator('#kQr path').getAttribute('d');
   assert.equal(d, /<path fill="#000" d="([^"]*)"/.exec(qrSvg(linkK, { ecc: 'M', rand: 4 }))[1], 'der QR-Code traegt Zugangscode und Startlink mit Peters Pruefwoertern');
-  assert.match(await P.page.locator('#kQrStatus').textContent(), /Warte auf die erste Anmeldung/);
+  assert.match(await P.page.locator('#kQrStatus').textContent(), /Antwort steht noch aus/);
 
   // das Kind: QR-Link -> verbunden, ohne Rollenwahl zum Passwort -> Startseite, Aufnahme im Hintergrund
   const K = await geraet();

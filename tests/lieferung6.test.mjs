@@ -22,7 +22,14 @@ test('L6 header A: visible actions, one other-language SVG, keyboard menu and le
 test('L6 all parent routes retain sync; named scope, icon indent and two actual tiles at 820/390',async t=>{
  const f=await styledFixture(t),p=f.page;
  const routes=['#eltern','#eltern/fach/maths','#eltern/steuerung','#eltern/evaluations','#eltern/einstellungen','#eltern/einstellungen/kind','#eltern/einstellungen/sicherung','#eltern/hilfe','#eltern/ueber','#eltern/konzept/principles','#eltern/kapitel/support'];
- for(const hash of routes){await p.evaluate(hash=>location.hash=hash,hash);await p.waitForURL(new RegExp(hash.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:\\?|$)'));await p.locator('.bq-parent-bar #parentClose').waitFor();assert.equal(await p.locator('#kSync[role="status"]').count(),1,hash);assert.equal(await p.locator('#pMenuPopup #parentClose,#pMenuPopup [data-plang]').count(),0,hash);}
+ for(const hash of routes){await p.evaluate(hash=>location.hash=hash,hash);await p.waitForURL(new RegExp(hash.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?:\\?|$)'));await p.locator('.bq-parent-bar #parentClose').waitFor();
+   // Every route keeps its visible timestamp. Only the stable completion
+   // region announces recovery, so redrawing the header stays silent.
+   assert.equal(await p.locator('#kSync:visible').count(),1,hash);
+   assert.ok((await p.locator('#kSync').innerText()).trim(),hash);
+   assert.equal(await p.locator('#kSync').evaluate(el=>el.closest('[role="status"],[aria-live]')===null),true,hash);
+   assert.equal(await p.locator('#parentConfirmed[role="status"][aria-atomic="true"]').count(),1,hash);
+   assert.equal(await p.locator('#pMenuPopup #parentClose,#pMenuPopup [data-plang]').count(),0,hash);}
  await elternSeite(p,'home');for(const width of[820,390]){await p.setViewportSize({width,height:1000});const boxes=await p.locator('#pWhere .psubjects > .psubject').evaluateAll(es=>es.slice(0,4).map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width};}));assert.equal(boxes.length,4);assert.equal(boxes[0].y,boxes[1].y);assert.ok(boxes[1].x>boxes[0].x+boxes[0].w-1);assert.equal(boxes[2].y,boxes[3].y);assert.ok(boxes[2].y>boxes[0].y);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);const lines=p.locator('#pGlance p.bq-icon-line');assert.ok(await lines.count()>=2);assert.equal(await lines.first().locator(':scope > span').count(),2);assert.equal(await lines.first().evaluate(e=>getComputedStyle(e).display),'grid');}
  await elternMenueAktion(p,'#pPractice');assert.equal(await p.locator('#pPracticeBack').evaluate(e=>e.parentElement.nextElementSibling.nextElementSibling.textContent),'Gilt nur für Synthetic Child.');await elternMenueAktion(p,'#pSettings');assert.equal(await p.locator('#pSettingsChildGroup > summary').textContent(),'Einstellungen für Synthetic Child');assert.equal(await p.locator('#pSettingsChildGroup > summary .bq-muted').count(),0);assert.deepEqual(f.errors,[]);
 });
