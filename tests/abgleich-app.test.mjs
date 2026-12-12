@@ -416,32 +416,32 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   K.S.sichtbarkeit(false);                                     // nur Peter fragt
   P.einstellungen();
   await W.uhr.vor(30000);
-  assert.match(P.zeile(), /🔄 Letzter Abgleich: gerade eben/);
+  assert.match(P.zeile(), /Zuletzt geprüft um \d\d:\d\d/);
   assert.doesNotMatch(P.zeile(), /Kein Netz|Zugang|zu viele|nicht übernommen/);
   // kein Netz: Satz in Alltagssprache, letzter Abgleich zaehlt weiter
-  P.netz = false;
+  const last=P.zeile();P.netz = false;
   await W.uhr.vor(2 * MIN);
-  assert.match(P.zeile(), /📴 Kein Netz – wird nachgeholt\. · 🔄 Letzter Abgleich: vor 2 Min\./, P.zeile());
+  assert.match(P.S.lauf(()=>P.S.$('#aboutBody').textContent),/Keine Verbindung/);assert.ok(P.zeile().includes(last),'failed sync preserves confirmed time');
   P.netz = true;
   await W.uhr.vor(30000);
-  assert.match(P.zeile(), /^🔄 Letzter Abgleich: gerade eben/, P.zeile());
+  assert.match(P.zeile(), /^Zuletzt geprüft um \d\d:\d\d/, P.zeile());
   // Zugang abgelaufen: Hinweis + neuer Zugangsschluessel - nie der Token, nie ein Code
   const FALSCH = 'github_pat_ABGELAUFEN_' + 'q9'.repeat(20);
   P.S.ablage.set('bqt_gh', FALSCH); P.S.lauf(() => P.S.holen('kontoZug=null'));
   await W.uhr.vor(30000);
   const z = P.zeile();
-  assert.match(z, /🔑 Der Zugangscode dieses Geräts passt nicht mehr \(abgelaufen oder ungültig\)\.\s*Gerät neu verbinden/, z);
+  assert.match(z,/Gerät neu verbinden/);assert.match(P.S.lauf(()=>P.S.$('#aboutBody').textContent),/Der Zugriff fehlt/);
   for (const x of [FALSCH, TOKEN, 'github_pat', '401', '403', 'zugang', 'Bearer']) assert.equal(P.S.lauf(() => P.S.$('#aboutBody').innerHTML).includes(x), false, 'nicht in der Anzeige: ' + x);
   P.klick('#kTokenNeu');
   await P.wartenAuf('#kTokenForm');
   P.tippe('#kTokenNeuWert', '  ' + TOKEN + ' '); P.absenden('#kTokenGo');
   await P.warten(() => !P.da('#kTokenForm'), 'zurueck');
-  assert.match(P.zeile(), /^🔄 Letzter Abgleich: gerade eben/, P.zeile());
+  assert.match(P.zeile(), /^Zuletzt geprüft um \d\d:\d\d/, P.zeile());
   assert.equal(P.S.ablage.get('bqt_gh'), TOKEN);
   // Limit: warten statt wiederholen - auch nicht beim Zurueckkehren; danach geht es von selbst weiter
   W.N.stoerung({ status: 403, header: { 'retry-after': '600' } });
   await W.uhr.vor(30000);
-  assert.match(P.zeile(), /⏳ Gerade zu viele Abgleiche – ab \d\d:\d\d geht es weiter\./, P.zeile());
+  assert.match(P.S.lauf(()=>P.S.$('#aboutBody').textContent), /Wir versuchen es ab \d\d:\d\d erneut\./);
   const p0 = P.n();
   await W.uhr.vor(4 * MIN);
   P.S.sichtbarkeit(false); P.S.sichtbarkeit(true);
@@ -450,7 +450,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.equal(P.seit(p0).gesamt, 0, 'waehrend der Wartezeit keine Anfrage');
   await W.uhr.vor(MIN + 1000);
   assert.ok(P.seit(p0).puts.length >= 1, 'danach von selbst weiter (und gesendet)');
-  assert.match(P.zeile(), /^🔄 Letzter Abgleich: gerade eben/, P.zeile());
+  assert.match(P.zeile(), /^Zuletzt geprüft um \d\d:\d\d/, P.zeile());
   // nicht Uebernommenes: ein entferntes Geraet von Kathie schreibt weiter -> Zahl mit ⓘ
   const K2 = geraet(t, W, { name: 'Familien-iPhone', ua: UA.iphone });
   await anmelden(K2, 'student', 'kathie', K.pw);
@@ -469,8 +469,8 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   K.S.lauf(()=>K.S.holen('eventHook')('profile_set',{field:'name',value:'Synthetic accepted follow-up'}));await K.sync();
   const fresh=githubSpeicher({repo:REPO,token:TOKEN,basis:W.N.basis}).geraet('d_SyntheticCurrentReport');await fresh.put('person:'+P.kennung,'d_SyntheticCurrentReport',{nr:1,inhalt:{v:0}});const observed=await P.sync();
   assert.ok(observed.runden>=2,'actual accepted input caused real internal follow-up reads');assert.equal(observed.bericht.verworfen.length,1,'the completed outer report retains its actual fresh rejection');
-  const countPattern=/BQ-3002 · \d+ aktuelle Zurückweisung(?:en)? Details und Lösung › ⓘ$/;
-  for(const sample of['BQ-3002 · 1 aktuelle Zurückweisung Details und Lösung › ⓘ','BQ-3002 · 2 aktuelle Zurückweisungen Details und Lösung › ⓘ'])assert.match(sample,countPattern);assert.doesNotMatch('BQ-3002 · 1 aktuelle Zurückweisunge Details und Lösung › ⓘ',countPattern);
+  const countPattern=/\d+ aktuelle Zurückweisung(?:en)? Details und Lösung › ⓘ$/;
+  for(const sample of['1 aktuelle Zurückweisung Details und Lösung › ⓘ','2 aktuelle Zurückweisungen Details und Lösung › ⓘ'])assert.match(sample,countPattern);assert.doesNotMatch('1 aktuelle Zurückweisunge Details und Lösung › ⓘ',countPattern);
   assert.match(P.zeile(),countPattern);assert.equal(P.S.lauf(()=>P.S.holen('scopedRejectionCount')()),1,'one actual fresh report, one displayed rejection');
 
   // ⓘ (im Browser oeffnet ein Klick darauf die Hilfe ueber den Klick-Waechter am Dokument)
@@ -480,9 +480,9 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.match(P.S.lauf(() => P.S.$('#helpText').textContent), /Nicht übernommen:.*entfernten Gerät/);
   // Englisch
   P.S.lauf(() => P.S.holen('setLang')('en'));
-  assert.match(P.zeile(), /🔄 Last sync: (just now|\d+ min ago) · BQ-3002 · 1 current rejection/,P.zeile());
+  assert.match(P.zeile(), /Last checked at \d\d:\d\d · 1 current rejection/,P.zeile());
   P.S.lauf(()=>P.S.holen('navigateParent')('#eltern/hilfe/BQ-3002'));assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),1,'same completed observation: header1 and list1');
-  const history=P.S.ablage.get('bq_abgleichVerworfen'),later=await P.sync();assert.equal(later.bericht.bereiche['person:'+P.kennung].vollstaendig,true,'next separate real sync completed the same area');assert.equal(later.bericht.verworfen.length,0);assert.doesNotMatch(P.zeile(),/BQ-3002/);assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),0,'only the next separate completed sync clears header and list');assert.equal(P.S.ablage.get('bq_abgleichVerworfen'),history,'separate success preserves actual rejection history');
+  const history=P.S.ablage.get('bq_abgleichVerworfen'),later=await P.sync();assert.equal(later.bericht.bereiche['person:'+P.kennung].vollstaendig,true,'next separate real sync completed the same area');assert.equal(later.bericht.verworfen.length,0);assert.doesNotMatch(P.zeile(),/BQ-3002|current rejection/);assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),0,'only the next separate completed sync clears header and list');assert.equal(P.S.ablage.get('bq_abgleichVerworfen'),history,'separate success preserves actual rejection history');
   // das Kind: auch bei Problemen nichts vom Abgleich (offline, Zugang)
   K.S.sichtbarkeit(true); K.netz = false; await W.uhr.vor(MIN);
   K.S.ablage.set('bqt_gh', FALSCH); K.S.lauf(() => K.S.holen('kontoZug=null')); K.netz = true;
@@ -608,18 +608,18 @@ test('7 App mit einem anderen Speicher: gleich bei der Anmeldung eine klare Meld
   // dieselbe App, aber mit einem anderen Repo verbunden (dort gibt es keine Konten)
   const X = geraet(t, W, { name: 'iPad mit anderer Fassung', repo: 'pahlborn/anderes-repo' });
   X.klick('#roleStudent'); X.tippe('#loginUser', 'kathie'); X.tippe('#loginPw', 'AAAAAAAAAAAAAAAAAAAAAA'); X.absenden('#loginGo');
-  await X.warten(() => { const m = X.im('#loginMsg'); return m && m.textContent && !/moment/i.test(m.textContent); }, 'Meldung');
+  await X.warten(() => { const m = X.im('#loginMsg'); return m && m.textContent && !m.getAttribute('data-bq-work') && !/moment/i.test(m.textContent); }, 'Meldung');
   assert.equal(X.im('#loginMsg').textContent, 'This version of Big Quest is connected to a different storage – there are no accounts there. Please ask your grown-up or the admin.');
   assert.equal(X.da('#setPwForm'), false, 'kein "Passwort waehlen"');
   X.klick('#loginBack');
   X.klick('#roleAdult'); X.tippe('#loginUser', 'peter.a'); X.tippe('#loginPw', P.pw); X.absenden('#loginGo');
-  await X.warten(() => { const m = X.im('#loginMsg'); return m && m.textContent && !/moment/i.test(m.textContent); }, 'Meldung');
+  await X.warten(() => { const m = X.im('#loginMsg'); return m && m.textContent && !m.getAttribute('data-bq-work') && !/moment/i.test(m.textContent); }, 'Meldung');
   assert.equal(X.im('#loginMsg').textContent, 'Diese Fassung ist mit einem anderen Speicher verbunden – dort gibt es keine Konten. Bitte beim Admin nachfragen.');
   // der richtige Speicher: falsches Passwort bleibt "stimmt nicht"
   const Y = geraet(t, W, { name: 'iPad richtig' });
   // ("!" statt eines Buchstabens: ein 21 Zeichen langer Vorschlag plus Buchstabe saehe aus wie ein Startcode - Zufallsrot)
   Y.klick('#roleAdult'); Y.tippe('#loginUser', 'peter.a'); Y.tippe('#loginPw', P.pw + '!'); Y.absenden('#loginGo');
-  await Y.warten(() => { const m = Y.im('#loginMsg'); return m && m.textContent && !/moment/i.test(m.textContent); }, 'Meldung');
+  await Y.warten(() => { const m = Y.im('#loginMsg'); return m && m.textContent && !m.getAttribute('data-bq-work') && !/moment/i.test(m.textContent); }, 'Meldung');
   assert.equal(Y.im('#loginMsg').textContent, 'Benutzername oder Passwort stimmt nicht.');
 });
 

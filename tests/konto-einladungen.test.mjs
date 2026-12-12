@@ -67,7 +67,7 @@ function geraet(t, welt, { name, hash = '', ua = UA.ipad, speicher = {}, anpasse
     for (;;) { if (S.lauf(bed)) return; if (Date.now() - t0 > ms) throw new Error(name + ': wartet vergeblich auf ' + was + ' - Login: ' + G.text().slice(0, 200) + ' | Eltern: ' + G.eltern().slice(0, 400)); await warte(15); }
   };
   G.wartenAuf = (sel) => G.warten(() => G.da(sel), sel);
-  G.meldung = async (sel) => { await G.warten(() => { const m = finde(sel); return m && m.textContent && !/[Mm]oment/.test(m.textContent); }, 'Meldung ' + sel); return finde(sel).textContent; };
+  G.meldung = async (sel) => { await G.warten(() => { const m = finde(sel); return m && m.textContent && !m.getAttribute('data-bq-work'); }, 'Meldung ' + sel); return finde(sel).textContent; };
   G.wert = (n) => roh(S.lauf(() => S.holen(n)));
   G.erwachsen = () => G.wert('adultUser');
   G.sitzung = () => JSON.parse(S.ablage.get('bq2_session') || 'null');
@@ -181,7 +181,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   assert.ok(pst.log.some((x) => x.event.type === 'invite_set') && pst.ausgang.length === 0, 'Einladung schon im Speicher');
   assert.equal(/✅ Kathie ist angelegt/.test(P.eltern()), true, 'Guide child-created heading');
   assert.equal(/Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort\. Wählen Sie, wo Ihr Kind übt\./.test(P.eltern()), true, 'Guide child-created explanation and where-to-practice choice');
-  assert.match(P.im('#kQrStatus').textContent, /Warte auf die erste Anmeldung/);
+  assert.match(P.im('#kQrStatus').textContent, /Antwort steht noch aus/);
   assert.ok(kq.link.endsWith('/' + P.fp), 'der QR-Code traegt die Pruefwoerter (Fingerabdruck) des Elternteils');
   // die Einladung liegt schon im Speicher: der Code gilt (ohne ihn zu verbrauchen sieht man das am Verzeichnis nicht -
   // darum direkt mit dem Kindergeraet)
