@@ -233,7 +233,7 @@ test('Lehrkraft sieht ihre Schueler: zwei Familien, Kinder mit gleichem Namen - 
 /* die Eltern tragen Nachname und Geburtsdatum im Elternbereich ein - mit dem Formular und dem Knopf der App */
 function elternProfil(B, { nachname, tag: tagNr, monat, jahr }) {
   B.S.lauf(() => {
-    B.S.holen('navigateParent')('#eltern/einstellungen/kind');
+    B.S.holen('navigateParent')('#eltern/einstellungen/kind/profil');
     if (nachname !== undefined) B.S.$('#ppLast').value = nachname;
     if (monat) { B.S.$('#ppDay').value = tagNr; B.S.$('#ppMonth').value = monat; }
     B.S.$('#pProfileForm').dispatchEvent({ type: 'submit', preventDefault() {} });
@@ -361,7 +361,7 @@ test('Aufgabe "Schule und Klasse": Kind traegt ein, Eltern aendern, Lehrkraft si
   assert.ok(!alles.includes('Red Foxes') && !alles.includes('Hill Top'), 'nichts von Familie 2 auf dem Geraet der Lehrkraft');
   // Eltern aendern (Formular im Elternbereich): neue Klasse, Jahrgangsstufe 4 -> Hinweis, dass es dafuer noch keine Aufgaben gibt
   const hinweis = B1.S.lauf(() => {
-    B1.S.holen('navigateParent')('#eltern/einstellungen/kind');
+    B1.S.holen('navigateParent')('#eltern/einstellungen/kind/profil');
     B1.S.$('#psGrade').value = '4'; B1.S.$('#psClass').value = '4 Green'; B1.S.$('#psSchool').value = 'Sunny Hill';
     B1.S.$('#pSchoolForm').dispatchEvent({ type: 'submit', preventDefault() {} });
     const t2 = B1.S.$('#aboutBody').textContent; B1.S.holen('state').pview = null; return t2;

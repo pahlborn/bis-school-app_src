@@ -1,4 +1,4 @@
-name: C20 criteria screenshot artifact
+name: Parent styleguide Part3 and C20 screenshot artifacts
 on:
   pull_request:
     branches: [main]
@@ -12,6 +12,10 @@ permissions:
   contents: read
 jobs:
   screenshot-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [teil3, c20]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -23,11 +27,11 @@ jobs:
           node-version: '22'
       - run: npm install --no-package-lock
       - run: npx playwright install chromium --only-shell
-      - name: Generate the complete targeted C20 App and Guide matrix
-        run: node werkzeug/eltern-styleguide/c20-matrix.mjs "$RUNNER_TEMP/parent-styleguide-matrix"
+      - name: Generate the complete ${{ matrix.suite }} App and Guide matrix
+        run: node werkzeug/eltern-styleguide/${{ matrix.suite }}-matrix.mjs "$RUNNER_TEMP/parent-styleguide-matrix"
       - uses: actions/upload-artifact@v4
         with:
-          name: parent-styleguide-c20-matrix-${{ github.event.pull_request.head.sha }}
+          name: parent-styleguide-${{ matrix.suite }}-matrix-${{ github.event.pull_request.head.sha }}
           path: ${{ runner.temp }}/parent-styleguide-matrix/
           if-no-files-found: error
           retention-days: 90

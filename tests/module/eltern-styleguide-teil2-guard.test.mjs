@@ -1,4 +1,5 @@
-import {assertC20ProtectedGuide,invertC20File} from '../eltern-styleguide-c20-inversen.mjs';
+import {assertC20ProtectedGuide} from '../eltern-styleguide-c20-inversen.mjs';
+import {invertTeil3File} from '../eltern-styleguide-teil3-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -16,7 +17,8 @@ test('Teil2 exact additive presentation inverse retains every original pin and r
  const quietQuestProjection=" each('#pEvaluations .pseval-effect [data-pquest],#pEvaluations [data-psdetrow] [data-pquest]',e=>{const name=WORLDS[e.dataset.pquest]?.name;if(name&&e.textContent===name+' \u203a')e.textContent=name;});\n";
  const adapted=teil2Pin.functions.bqPresent;assert.equal(adapted.after.replace("['.psheet.done .psheet-st','bq-badge--focus-done']","['.psheet.done .psheet-st','bq-badge--secure']").replace("['.psheet.open .psheet-st','bq-badge--focus-neutral'],['.psheet.part .psheet-st','bq-badge--focus-learning']","['.psheet.open .psheet-st,.psheet.part .psheet-st','bq-badge--focus-learning']").replace(quietQuestProjection,'').replace("  if(e.closest('[data-eval-remap-context]')){e.classList.add('bq-field');return;}\n",'').replace("&&!e.matches('[data-eval-remap-context] [data-eval-editor-actions] button[type=\"submit\"]')",''),adapted.before,'entire original adapter restored after only plain remap labels, remap editor secondary Preview scoped decorative quest-arrow removal and exact canonical open/complete worksheet variants');
  assert.deepEqual(Object.keys(teil2Pin.addedFunctions),['schoolEvaluationFrameHTML','schoolEvaluationFrame']);
- for(const edit of teil2Pin.edits){const prior=invertC20File('index.html',raw),mutant=prior.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.ok(mutant!==prior,'real historical mutation point: '+edit.name);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
+ const part2Raw=invertTeil3File('index.html',raw);
+ for(const edit of teil2Pin.edits){const mutant=part2Raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,part2Raw,'real historical mutation point: '+edit.name);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
  for(const value of['function recordAnswer','function setFocusMode','function bindPracticeSettings','function schoolFiltered','function bindSchoolEvaluation','function bindSchoolList','function schoolNativeCanSend','function schoolEvaluationTarget','function buildSheet','function sheetResult','function parentKidAccess']){
   assert.ok(raw.includes(value),value);assert.throws(()=>invertLieferung6Source(raw.replace(value,value+'FORBIDDEN')),assert.AssertionError,value+' remains pinned');
  }

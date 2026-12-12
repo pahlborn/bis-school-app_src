@@ -122,6 +122,7 @@ test('Freigabe mit echten Klicks: Einwilligungstext, vorhandene lokale Empfänge
   const { ctx, page, fehler } = await geraet();
   await erwachsen(page, 'papa');
   await kapitel(page, 'grants');
+  await page.locator('[data-grant-form]').click();
   assert.match(await page.locator('label[for="pGrantWho"]').innerText(),/Benutzername der Person, die Sie freigeben möchten/);assert.doesNotMatch(await page.locator('#pGrantForm').innerText(),/Nur Lehrkräfte/);
   // Existing local account eligibility remains; independently verified role binding is deferred.
   for (const n of ['fremd', 'niemand']) {
@@ -167,6 +168,7 @@ test('Freigabe mit echten Klicks: Einwilligungstext, vorhandene lokale Empfänge
   // a new grant with school ratings replaces the old one
   await erwachsen(page, 'papa');
   await kapitel(page, 'grants');
+  await page.locator('[data-grant-form]').click();
   await page.locator('#pGrantWho').fill('frau'); await page.locator('[data-native-check="pGrantSchool"]').check();
   assert.match(await page.textContent('#pGrantConsent'), /Lernstand und Evaluations/);
   await page.locator('#pGrantForm button[type="submit"]').click();
@@ -257,7 +259,7 @@ test('Name und Geburtstag (Tag und Monat) (Peter, 04.11.): zwei Kinder gleichen 
   await erwachsen(page, 'papa');
   assert.equal((await page.textContent('#pKid')).trim(), 'Mia Sonnenschein');
   await kapitel(page, 'settings');
-  const t = await page.textContent('details.psec[data-psec="settings"]');
+  const t = await page.textContent('[data-focused-setting="settings"]');
   assert.ok(t.includes('Mia Sonnenschein') && t.includes('17.05.'), t);
   assert.deepEqual(fehler, []);
   await ctx.close();

@@ -168,13 +168,14 @@ test('calendar download has valid recurrence, escaping, folding and reminder wit
   assert.ok(unfolded.includes('BEGIN:VALARM'));
   assert.ok(!unfolded.includes('bq2_'));
   assert.ok(text.split('\r\n').every(l=>Buffer.byteLength(l,'utf8')<=75));
-  assert.ok(text.endsWith('END:VCALENDAR\r\n'));await ctx.close();
+  assert.ok(text.endsWith('END:VCALENDAR\r\n'));assert.equal(await page.locator('#reminderMessage').evaluate(e=>e.classList.contains('bq-notice--success')&&!e.classList.contains('bq-error-text')),true,'actual generated file has the canonical success status');await ctx.close();
 });
 
 test('calendar requires selected days instead of inventing a practice schedule',async()=>{
   const {ctx,page}=await open();await elternOeffnen(page);await elternSeite(page,'reminder');await page.fill('#reminderTime','17:30');
   await page.locator('#reminderForm button[type="submit"]').click();
   assert.ok((await page.textContent('#reminderMessage')).includes('mindestens einen Tag'));
+  assert.equal(await page.locator('#reminderMessage').evaluate(e=>e.classList.contains('bq-error-text')),true,'actual invalid-day status is a canonical field error');
   await ctx.close();
 });
 
