@@ -71,13 +71,17 @@ function instrument(html){
           if([pre+'events',evPendingKey(pre)].includes(key))throw new Error('test quota');
           return original.call(this,key,value);
         };
-        try{logAttempt({day:dayKey(),skill:'round',level:2,attempt:1,ok:true,qid:'synthetic-answer',response:'7'});}
+        const row=n=>({day:dayKey(),skill:'round',level:2,attempt:1,ok:true,qid:'synthetic-answer-'+n,response:'7'});
+        const failedIds=()=>evKindZielLog(pre).liste().filter(e=>e.payload?.qid?.startsWith('synthetic-answer-')).map(e=>e.id);
+        try{logAttempt(row(1));logAttempt(row(2));}
         finally{Storage.prototype.setItem=original;}
         const btn=$('#feedback').nextElementSibling?.querySelector('button');
-        const count=()=>[evRaw(pre+'events'),evRaw(evPendingKey(pre))].flat().filter(e=>e?.payload?.qid==='synthetic-answer').length;
-        const before=count(),retry=/Noch mal speichern|Try saving again/.test(btn?.textContent);
+        const saved=()=>[evRaw(pre+'events'),evRaw(evPendingKey(pre))].flat().filter(e=>e?.payload?.qid?.startsWith('synthetic-answer-')).map(e=>e.id);
+        const before=saved().length,retry=/Noch mal speichern|Try saving again/.test(btn?.textContent);
+        const originals=failedIds(),regions=document.querySelectorAll('[data-answer-retry]').length;
         btn?.click();btn?.click();
-        return [before,retry,count()];
+        const ids=saved();
+        return [before,retry,regions,new Set(originals).size,ids.length,originals.every(id=>ids.includes(id)),!!$('[data-answer-retry]')];
       }
     };
   })();</script>`);
@@ -125,6 +129,29 @@ test('SG-CR-007 · 299/300 ms, 5/15 s, no duplicate status, no artificial delay 
   await page.clock.runFor(16000);
   assert.equal(await status.textContent(),'Done');
   assert.equal(await spin.count(),0);
+});
+
+test('SG-CR-007 · account language arrives during startup without restarting the 300 ms or 5 s timers',async t=>{
+  const page=await browserFixture(t);
+  await page.evaluate(()=>{
+    document.body.innerHTML='<span id="feedback"></span>';
+    window.job=presentation.activity.start('parent',feedback,{de:true,deadline:false});
+  });
+  const status=page.locator('#feedback');
+  await page.clock.runFor(280);
+  await page.evaluate(()=>job.localize(false,'You can sign out and come back later.'));
+  assert.equal(await status.getAttribute('lang'),'en-US');
+  assert.match(await status.textContent(),/^Checking your children/);
+  await page.clock.runFor(20);
+  assert.equal(await status.getAttribute('data-bq-spin'),'parent');
+  await page.clock.runFor(4700);
+  assert.match(await status.textContent(),/sign out/);
+  await page.evaluate(()=>job.localize(true,'Sie können sich abmelden und später zurückkehren.'));
+  assert.equal(await status.getAttribute('lang'),'de');
+  assert.match(await status.textContent(),/^Wir prüfen.*abmelden/);
+  assert.equal(await page.locator('[role=status]').count(),1);
+  await page.evaluate(()=>job.finish());
+  assert.equal(await status.textContent(),'');
 });
 
 test('SG-CR-007 · file progress has a byte denominator, resets on progress and disappears on cancel',async t=>{
@@ -184,7 +211,7 @@ test('SG-CR-007 · canceled microphone request releases late stream and leaves r
 
 test('SG-CR-007 · original answer survives quota error, no cross-context deletion or invitation replay',async t=>{
   const {page,K}=await modern(t,{decorate:instrument});
-  assert.deepEqual(await K.page.evaluate(()=>presentation.answer()),[0,true,1]);
+  assert.deepEqual(await K.page.evaluate(()=>presentation.answer()),[0,true,1,2,2,true,false]);
   assert.deepEqual(await page.evaluate(()=>presentation.deletion()),[0,false]);
   assert.deepEqual(await page.evaluate(()=>presentation.withdrawal()),[1,1,1,true]);
   assert.deepEqual(await page.evaluate(()=>presentation.invitation()),[0,1,5,true,false]);

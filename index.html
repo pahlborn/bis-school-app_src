@@ -1020,7 +1020,15 @@ const bqActivity = (() => {
   const running=new Map();
   const start=(kind,node,{de=PL()==='de',busy,write=false,deadline=true,onStall,next,total=0}={})=>{
     running.get(node)?.finish();
-    const label=labels[kind][de?0:1],timers=[];
+    const timers=[];
+    let label=labels[kind][de?0:1],expanded=false;
+    const hint=()=>label+' '+(next||(write?
+      (de?'Bitte warten Sie auf die Bestätigung.':'Please wait for confirmation.'):
+      (de?'Sie können zurückgehen und es später erneut versuchen.':'You can go back and try again later.')));
+    const language=()=>{
+      node.setAttribute('lang',de?'de':'en-US');
+      node.setAttribute('aria-label',de?'Vorgang':'Activity');
+    };
     let bar=null,loaded=0,stall;
     const current=()=>running.get(node)===job && node?.isConnected!==false;
     const paint=(text,spin=false)=>{
@@ -1044,6 +1052,14 @@ const bqActivity = (() => {
       running.delete(node);
     };
     const job={current,stop,
+      // An account preference can arrive during the first sync on a new device.
+      // Keep the live region, elapsed time and pending timers intact.
+      localize(german,advice){
+        if(!current()||de===german||!node.textContent.startsWith(label))return;
+        de=german;next=advice;label=labels[kind][de?0:1];
+        language();
+        paint(expanded?hint():label,node.hasAttribute('data-bq-spin'));
+      },
       finish(){if(current()&&node.textContent.startsWith(label))node.textContent='';stop();},
       progress(value){
         if(!current()||!Number.isFinite(value)||value<=loaded||value>total)return;
@@ -1053,18 +1069,15 @@ const bqActivity = (() => {
     if(!node)return job;
     running.set(node,job);
     node.setAttribute('data-bq-work',kind);
-    node.setAttribute('lang',de?'de':'en-US');
+    language();
     node.setAttribute('role','status');
     node.setAttribute('aria-atomic','true');
     node.setAttribute('aria-live','polite');
-    node.setAttribute('aria-label',de?'Vorgang':'Activity');
     busy?.setAttribute('aria-busy','true');
     paint(label);
     const later=(ms,fn)=>timers.push(setTimeout(()=>current()?fn():stop(),ms));
     later(300,()=>paint(label,true));
-    later(5000,()=>paint(label+' '+(next||(write?
-      (de?'Bitte warten Sie auf die Bestätigung.':'Please wait for confirmation.'):
-      (de?'Sie können zurückgehen und es später erneut versuchen.':'You can go back and try again later.'))),true));
+    later(5000,()=>{expanded=true;paint(hint(),true);});
     function watch(){
       if(!deadline)return;
       clearTimeout(stall);
@@ -1203,7 +1216,10 @@ function eventHook(type, payload, kid){
       eventSink=evSchreiber({read:()=>evKindZielLog(evPre()).liste(), write:l=>evKindZielLog(evPre()).schreiben(l), device:d, who:eventWho, now, titlePolicy:()=>store.get('rankPolicy',null)});
       personSink=evSchreiber({read:()=>evPersonLog(mine()).liste(), write:l=>evPersonLog(mine()).schreiben(l), device:d, who:eventWho, now});
     }
+    const before=eventErrors.length;
     const r=(own?personSink:eventSink).write(type, payload);
+    // The local log can report a failed write even if the event exists in memory.
+    if(type==='answer'&&r.ok&&r.event&&eventErrors.length>before)answerRetry(r.event);
     if(r.ok && !own) evLogs.get('sicht:'+evPre())?.neuLaden();
     if(r.ok && KONTO_UI) kontoNeuEintrag();   // task "Abgleich in der App": send it soon (bundled)
     return r.ok ? r.event : null;
@@ -2861,6 +2877,7 @@ function show(name,{waitingForParent=false}={}){
   // With accounts, every screen needs a login: children their own, grown-ups only the grown-ups area.
   if(accountsOn() && name!=='login' && !(parentPreview && parentAccess) && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
   state.screen=name;
+  if(name==='play')answerNotice?.refresh();
   document.body.classList.toggle('bq-child-page',name!=='about'&&name!=='login');
   $('#login').hidden=name!=='login';
   if(name==='login' && !$('#loginBody').innerHTML) renderLogin();
@@ -3148,31 +3165,51 @@ function observeAttempt(q, ok, response){
 /* one row of the attempt log (the last 200 stay); a row of a practice sheet is written as sheet_result instead */
 function logAttempt(row){
   const log=store.get('attempts',[]); log.push(row); store.set('attempts',log.slice(-200));
-  if(row.sheet)return;
-  const before=eventErrors.length,answer=eventHook('answer',row);
-  if(answer&&eventErrors.length>before)answerRetry(answer);
+  if(!row.sheet) eventHook('answer', row);
 }
-// A failed local write may already be in the event cache. Retry the original
-// event (including its ID), without scoring, submitting or advancing again.
+// A failed local write may already be in the event cache. Keep one retry
+// notice per active child and reuse the original IDs without scoring again.
+let answerNotice=null;
 function answerRetry(answer){
   const pre=evPre(),who=eventWho()?.person,feedback=$('#feedback');
-  if(!feedback)return;
-  const de=store.get('kidLang','en')==='de',line=document.createElement('div');
-  line.innerHTML='<span role="status"></span> <button type="button" class="bq-button btn small"></button>';
+  if(!feedback||parentPreview||parentAccess)return;
+  if(answerNotice?.current())return answerNotice.add(answer);
+  answerNotice?.close();
+  const de=store.get('kidLang','en')==='de',line=document.createElement('div'),pending=new Map();
+  line.lang=de?'de':'en-US';
+  line.innerHTML='<span role="status" data-answer-retry></span> <button type="button" class="bq-button btn small"></button>';
   feedback.after(line);
   const msg=line.querySelector('span'),button=line.querySelector('button');
-  const failed=()=>{msg.textContent=de?'Deine Antwort ist noch nicht gespeichert.':'Your answer has not been saved yet.';};
-  failed();button.textContent=de?'Noch mal speichern':'Try saving again';
-  button.addEventListener('click',()=>{
-    if(evPre()!==pre||eventWho()?.person!==who||parentPreview||parentAccess){line.remove();return;}
-    const stored=()=>[evRaw(pre+'events'),evRaw(evPendingKey(pre))].some(list=>Array.isArray(list)&&list.some(e=>e?.id===answer.id));
-    if(!stored()){
-      msg.textContent=de?'Deine Antwort wird gespeichert …':'Saving your answer…';
-      const target=evKindZielLog(pre),list=target.liste();
-      target.schreiben(list.some(e=>e.id===answer.id)?list:[...list,answer]);
+  const current=()=>line.isConnected&&evPre()===pre&&eventWho()?.person===who&&!parentPreview&&!parentAccess;
+  const close=()=>{line.remove();if(answerNotice?.close===close)answerNotice=null;};
+  const failed=()=>{
+    const text=pending.size>1?
+      (de?'Einige Antworten sind noch nicht gespeichert.':'Some answers have not been saved yet.'):
+      (de?'Deine Antwort ist noch nicht gespeichert.':'Your answer has not been saved yet.');
+    if(msg.textContent!==text)msg.textContent=text;
+  };
+  const prune=()=>{
+    for(const list of [evRaw(pre+'events'),evRaw(evPendingKey(pre))]){
+      if(Array.isArray(list))for(const e of list)pending.delete(e?.id);
     }
-    if(!stored())return failed();
-    line.remove();if(KONTO_UI)kontoNeuEintrag();
+  };
+  answerNotice={current,close,refresh(){
+    line.hidden=!current();
+    if(!line.hidden){prune();if(!pending.size)close();else failed();}
+  },add(event){pending.set(event.id,event);this.refresh();}};
+  answerNotice.add(answer);
+  button.textContent=de?'Noch mal speichern':'Try saving again';
+  button.addEventListener('click',()=>{
+    if(!current())return;
+    prune();
+    if(pending.size){
+      msg.textContent=de?'Deine Antwort wird gespeichert …':'Saving your answer…';
+      const target=evKindZielLog(pre),list=target.liste(),ids=new Set(list.map(e=>e.id));
+      target.schreiben([...list,...[...pending.values()].filter(e=>!ids.has(e.id))]);
+      prune();
+    }
+    if(pending.size)return failed();
+    close();if(KONTO_UI)kontoNeuEintrag();
   });
 }
 function hintFeedback(q, response){
@@ -4127,9 +4164,9 @@ function printSheet(only){
   snapshot();
 }
 function closeSheetDlg(){ bqActivity.finish($('#sheetMsg'));$('#sheetPdf').disabled=false;const d=$('#sheetDlg'); if(d.close) d.close(); else d.removeAttribute('open'); }
-async function sharePdf(event){
+async function sharePdf(){
   const sheet=currentSheet,msg=$('#sheetMsg'),button=$('#sheetPdf'),epoch=parentEpoch,ns=childNs();
-  if(!sheet||button.disabled)return;
+  if(!sheet||button.disabled||activeParentExit?.trigger===button)return;
   const de=parentAccess&&state.screen==='about'?PL()==='de':true;
   button.disabled=true;
   const job=bqActivity.start('sheet',msg,{busy:button,de,onStall:op=>{op.stop();button.disabled=false;}});
@@ -4140,8 +4177,13 @@ async function sharePdf(event){
     const name='Practice sheet '+(sheet.no?sheet.no+' ':'')+sheet.day+'.pdf', file=new File([bytes],name,{type:'application/pdf'});
     job.finish();
     if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-      if(parentAccess&&state.screen==='about'&&!await askParentExit(event?.currentTarget||$('#sheetPdf'),'share')){msg.textContent='';return;}
+      if(parentAccess&&state.screen==='about'){
+        // Cancel and Escape must be able to return focus to the original button.
+        button.disabled=false;
+        if(!await askParentExit(button,'share')){if(valid())msg.textContent='';return;}
+      }
       if(!valid())return;
+      button.disabled=true;
       try{ await navigator.share({files:[file], title:'Practice sheet'});if(!valid())return; msg.textContent=parentAccess&&state.screen==='about'&&PL()==='en'?'PDF shared.':'PDF geteilt.'; return; }catch(e){ if(e && e.name==='AbortError'){ msg.textContent=''; return; } }
     }
     if(!valid())return;
@@ -4773,7 +4815,7 @@ function backupLine(){
   const de=PL()==='de', last=store.get('lastBackup',null), p=lastPracticeDay();
   if(!p || (last && (p<=last || daysBetween(last,dayKey())<=30))) return '';
   const name=esc(playerName()||viewedKid()||(de?'Ihr Kind':'your child'));
-  return `<p class="phow pbackup-note">${de?`Tipp: Sichern Sie ${name}s Lernstand – so bleiben alle Erfolge erhalten.`:`Tip: Back up ${name}’s learning progress to keep every achievement.`} <button type="button" class="bq-button btn small" data-backup>${de?'Jetzt sichern':'Back up now'}</button></p>`;
+  return `<p class="phow pbackup-note">${de?`Tipp: Sichern Sie ${name}s Lernstand – so bleiben alle Erfolge erhalten.`:`Tip: Back up ${name}’s learning progress to keep every achievement.`} <button type="button" class="bq-button btn small" data-backup>${de?'Jetzt sichern':'Back up now'}</button><span id="pBackupMsg" role="status" class="small"></span></p>`;
 }
 /* "New here?" (concept 5.3, B4): until the grown-up has opened "The Big Quest concept" once on this device. */
 const conceptSeenId = () => accountsOn() && adultUser ? ((APP_ACCOUNTS.users.find(u=>u.user===adultUser.user)||{}).id || adultUser.user) : 'pin';
@@ -4864,6 +4906,8 @@ async function makeBackup(event){
   }catch(e){
     if(!valid()&&!(handed&&restoreCurrent(c)))return;
     backupNote=de?'Prüfen Sie den Speicherplatz und sichern Sie erneut.':'Check your storage space and try backing up again.';
+    const inline=trigger?.closest?.('.pbackup-note')?.querySelector('#pBackupMsg');
+    if(inline?.isConnected){inline.textContent=backupNote;return;}
   }finally{job.finish();}
   renderHome(); renderSheets();
 }
@@ -7067,10 +7111,14 @@ async function kontoKindIstBereit(id,{signal,allowEmpty=false,localOnly=false}={
 }
 function kontoElternStart(user,weiter){
   parentLoading?.cancel();const epoch=parentEpoch,id=user.id;
-  const de=PL()==='de';
+  let de=PL()==='de',work;
+  const advice=()=>de?'Sie können sich abmelden und später zurückkehren.':'You can sign out and come back later.';
   const current=()=>parentAccess&&parentEpoch===epoch&&adultUser?.user===user.user&&accByRef({user:adultUser.user})?.id===id;
   const title=$('#login .hero h1');
-  if(title){title.textContent=de?'Willkommen bei Big Quest':'Welcome to Big Quest';title.lang=de?'de':'en-US';}
+  const welcome=()=>{
+    if(title){title.textContent=de?'Willkommen bei Big Quest':'Welcome to Big Quest';title.lang=de?'de':'en-US';}
+  };
+  welcome();
   $('#loginBody').innerHTML=`<h2 id="parentLoadTitle">Big Quest</h2><p id="parentLoadProgress" role="status"></p><button id="parentLoadExit" lang="${de?'de':'en-US'}" class="bq-button btn" type="button">${de?'Abmelden':'Sign out'}</button>`;
   $('#parentLoadExit').addEventListener('click',parentAbmelden);
   show('login',{waitingForParent:true});
@@ -7093,7 +7141,17 @@ function kontoElternStart(user,weiter){
       if(!r||kontoStatus.stand!=='bestaetigt')throw new Error('Parent progress loading failed');
 
     },
-    progress:value=>{if(current())kontoStatus.lokal={loaded:value.loaded,total:value.total};},
+    progress:value=>{
+      if(!current())return;
+      kontoStatus.lokal={loaded:value.loaded,total:value.total};
+      const german=PL()==='de';
+      if(german===de||!work?.current())return;
+      de=german;
+      welcome();
+      const exit=$('#parentLoadExit');
+      if(exit){exit.lang=de?'de':'en-US';exit.textContent=de?'Abmelden':'Sign out';}
+      work.localize(de,advice());
+    },
     open:()=>{if(current()&&!(state.screen==='about'&&state.aboutTab==='sheets'))weiter();},
     status:value=>{
       if(!current())return;
@@ -7103,8 +7161,7 @@ function kontoElternStart(user,weiter){
       }
       const starting=state.screen==='login';
       if(starting && value.state==='loading'){
-        bqActivity.start('parent',$('#parentLoadProgress'),{busy:$('#parentLoadTitle'),de,deadline:false,
-          next:de?'Sie können sich abmelden und später zurückkehren.':'You can sign out and come back later.'});
+        work=bqActivity.start('parent',$('#parentLoadProgress'),{busy:$('#parentLoadTitle'),de,deadline:false,next:advice()});
       }else bqActivity.finish($('#parentLoadProgress'));
       // A single completion announcement per recovery. Ordinary background
       // passes update the visible timestamp without announcing each poll.
