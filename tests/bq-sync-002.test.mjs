@@ -79,9 +79,22 @@ function instrument(html){
         const saved=()=>[evRaw(pre+'events'),evRaw(evPendingKey(pre))].flat().filter(e=>e?.payload?.qid?.startsWith('synthetic-answer-')).map(e=>e.id);
         const before=saved().length,retry=/Noch mal speichern|Try saving again/.test(btn?.textContent);
         const originals=failedIds(),regions=document.querySelectorAll('[data-answer-retry]').length;
+        // A second child on the same device must not replace the first child's retry.
+        const actor=eventWho,ns=childNs;
+        let other,isolated=false;
+        try{
+          eventWho=()=>({person:'synthetic-other',role:'child'});
+          childNs=()=>'synthetic-other';
+          answerRetry({id:'synthetic-unwritten'});
+          other=$('[data-answer-retry]')?.nextElementSibling;
+          btn?.click();
+          isolated=!!other&&other!==btn&&!btn.isConnected&&document.querySelectorAll('[data-answer-retry]').length===1;
+        }finally{eventWho=actor;childNs=ns;refreshAnswerNotices();}
+        other?.click();
+        isolated=isolated&&btn.isConnected&&!other?.isConnected&&!saved().length;
         btn?.click();btn?.click();
         const ids=saved();
-        return [before,retry,regions,new Set(originals).size,ids.length,originals.every(id=>ids.includes(id)),!!$('[data-answer-retry]')];
+        return [before,retry,regions,isolated,new Set(originals).size,ids.length,originals.every(id=>ids.includes(id)),!!$('[data-answer-retry]')];
       }
     };
   })();</script>`);
@@ -211,7 +224,7 @@ test('SG-CR-007 · canceled microphone request releases late stream and leaves r
 
 test('SG-CR-007 · original answer survives quota error, no cross-context deletion or invitation replay',async t=>{
   const {page,K}=await modern(t,{decorate:instrument});
-  assert.deepEqual(await K.page.evaluate(()=>presentation.answer()),[0,true,1,2,2,true,false]);
+  assert.deepEqual(await K.page.evaluate(()=>presentation.answer()),[0,true,1,true,2,2,true,false]);
   assert.deepEqual(await page.evaluate(()=>presentation.deletion()),[0,false]);
   assert.deepEqual(await page.evaluate(()=>presentation.withdrawal()),[1,1,1,true]);
   assert.deepEqual(await page.evaluate(()=>presentation.invitation()),[0,1,5,true,false]);

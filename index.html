@@ -2877,7 +2877,7 @@ function show(name,{waitingForParent=false}={}){
   // With accounts, every screen needs a login: children their own, grown-ups only the grown-ups area.
   if(accountsOn() && name!=='login' && !(parentPreview && parentAccess) && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
   state.screen=name;
-  if(name==='play')answerNotice?.refresh();
+  if(name==='play')refreshAnswerNotices();
   document.body.classList.toggle('bq-child-page',name!=='about'&&name!=='login');
   $('#login').hidden=name!=='login';
   if(name==='login' && !$('#loginBody').innerHTML) renderLogin();
@@ -3169,19 +3169,20 @@ function logAttempt(row){
 }
 // A failed local write may already be in the event cache. Keep one retry
 // notice per active child and reuse the original IDs without scoring again.
-let answerNotice=null;
+const answerNotices=new Set();
+function refreshAnswerNotices(){
+  for(const entry of answerNotices)entry.refresh();
+}
 function answerRetry(answer){
   const pre=evPre(),who=eventWho()?.person,feedback=$('#feedback');
   if(!feedback||parentPreview||parentAccess)return;
-  if(answerNotice?.current())return answerNotice.add(answer);
-  answerNotice?.close();
+  for(const entry of answerNotices)if(entry.current())return entry.add(answer);
   const de=store.get('kidLang','en')==='de',line=document.createElement('div'),pending=new Map();
   line.lang=de?'de':'en-US';
   line.innerHTML='<span role="status" data-answer-retry></span> <button type="button" class="bq-button btn small"></button>';
-  feedback.after(line);
   const msg=line.querySelector('span'),button=line.querySelector('button');
-  const current=()=>line.isConnected&&evPre()===pre&&eventWho()?.person===who&&!parentPreview&&!parentAccess;
-  const close=()=>{line.remove();if(answerNotice?.close===close)answerNotice=null;};
+  const current=()=>evPre()===pre&&eventWho()?.person===who&&!parentPreview&&!parentAccess;
+  const close=()=>{line.remove();answerNotices.delete(entry);};
   const failed=()=>{
     const text=pending.size>1?
       (de?'Einige Antworten sind noch nicht gespeichert.':'Some answers have not been saved yet.'):
@@ -3193,14 +3194,18 @@ function answerRetry(answer){
       if(Array.isArray(list))for(const e of list)pending.delete(e?.id);
     }
   };
-  answerNotice={current,close,refresh(){
-    line.hidden=!current();
-    if(!line.hidden){prune();if(!pending.size)close();else failed();}
-  },add(event){pending.set(event.id,event);this.refresh();}};
-  answerNotice.add(answer);
+  const entry={current,refresh(){
+    if(!current())return line.remove();
+    prune();
+    if(!pending.size)return close();
+    if(!line.isConnected)feedback.after(line);
+    failed();
+  },add(event){pending.set(event.id,event);refreshAnswerNotices();}};
+  answerNotices.add(entry);
+  entry.add(answer);
   button.textContent=de?'Noch mal speichern':'Try saving again';
   button.addEventListener('click',()=>{
-    if(!current())return;
+    if(!line.isConnected||!current())return;
     prune();
     if(pending.size){
       msg.textContent=de?'Deine Antwort wird gespeichert …':'Saving your answer…';
@@ -4801,6 +4806,7 @@ function backupData(){
   return Object.fromEntries(Object.keys(data).sort().map(k=>[k,data[k]]));
 }
 let backupNote='', restoreCandidate=null,restoreBusy=false;
+const restoreViews=new WeakMap();
 /* the last day with practice in the app or an entered practice sheet */
 function lastPracticeDay(){
   let d='';
@@ -4914,7 +4920,7 @@ async function makeBackup(event){
 async function readRestoreFile(file){
   const de=PL()==='de', kid=kidAccount(), msg=$('#pBackupMsg'), pv=$('#pRestorePreview');
   if(!canBackup()||restoreBusy||bqActivity.active(msg))return;
-  restoreCandidate=null;if(pv)pv.innerHTML='';
+  backupNote='';restoreCandidate=null;if(pv)pv.innerHTML='';
   const c=restoreContext(),bytes=typeof FileReader==='function'&&file instanceof Blob&&file.size>0?file.size:0;
   const job=backupActivity('file',$('#pRestoreFile'),bytes);
   const valid=()=>job.current()&&restoreCurrent(c);
@@ -5507,7 +5513,14 @@ function renderSheets(){
   body.querySelectorAll('[data-opensheet]').forEach(b=>b.addEventListener('click',()=>{ state.psheetOpen=b.dataset.opensheet;navigateParent('#eltern/steuerung'); const d=$('#aboutBody details.psheet[data-sheetid="'+b.dataset.opensheet+'"]');openReadingTarget(d); }));
   body.querySelectorAll('[data-backup]').forEach(b=>b.addEventListener('click',makeBackup));
   body.querySelectorAll('[data-pyear]').forEach(b=>b.addEventListener('click',()=>answerSchoolYear(b.dataset.pyear)));
-  const rf=$('#pRestoreFile'); if(rf) rf.addEventListener('change',()=>{ if(rf.files && rf.files[0]) readRestoreFile(rf.files[0]); });
+  const rf=$('#pRestoreFile');
+  if(rf){
+    const c=restoreContext();
+    restoreViews.set(rf,c);
+    rf.addEventListener('change',()=>{
+      if(rf===$('#pRestoreFile')&&restoreCurrent(c)&&rf.files?.[0])readRestoreFile(rf.files[0]);
+    });
+  }
   body.querySelectorAll('[data-profile-data]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigateParent(a.getAttribute('href'));}));
   body.querySelectorAll('[data-restoreundo]').forEach(b=>b.addEventListener('click',undoRestore));
   body.querySelectorAll('[data-migrretry]').forEach(b=>b.addEventListener('click',migrRetry));
@@ -6876,9 +6889,13 @@ function kontoNeuZeichnen(geaendert){
     if(state.routeKidUnavailable&&parentRoute()?.kid){applyParentRoute();return;}
     if(kontoBlatt && kontoBlatt.art==='qr') return void kontoQrStatus();
     if(kontoBlatt) return;
-    const preview=restoreCandidate&&$('#pRestoreGo')&&canBackup()&&restoreCandidate.child===kidAccount()?.id;
+    // A background redraw must not replace a validated preview or erase a file
+    // error. Never hold the panel open across a session, child or access change.
+    const msg=$('#pBackupMsg'),file=$('#pRestoreFile'),view=file&&restoreViews.get(file);
+    const preview=restoreCandidate&&$('#pRestoreGo')&&restoreCandidate.child===kidAccount()?.id;
+    const keepResult=view&&restoreCurrent(view)&&(preview||msg?.textContent.trim());
     const editing=document.activeElement?.matches?.('#aboutBody input, #aboutBody textarea, #aboutBody [contenteditable]');
-    if(geaendert&&!schoolEvaluationDraft&&!restoreBusy&&!preview&&!bqActivity.active($('#pBackupMsg'))&&!editing)renderSheets();
+    if(geaendert&&!schoolEvaluationDraft&&!restoreBusy&&!keepResult&&!bqActivity.active(msg)&&!editing)renderSheets();
     return;
   }
   if(state.screen==='home' && geaendert && studentSession()) renderHome();
