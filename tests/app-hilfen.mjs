@@ -254,3 +254,13 @@ export async function questFreigabe(page,k,on){await elternAnsichtOeffnen(page,'
 export async function evaluationsListeNachBestaetigung(page){
  const result=page.locator('[data-eval-result]'),frame=page.locator('[data-eval-page-frame]'),back=frame.locator('[data-eval-back]');await result.waitFor();assert.equal(await frame.count(),1,'normal confirmed evaluation retains Guide9 frame');assert.equal(await back.isVisible(),true);assert.equal((await back.getAttribute('href')).split('?')[0],'#eltern/evaluations');await back.click();assert.equal(await page.locator('[data-eval-result],[data-eval-page-frame]').count(),0,'real Back returns to the list without a new draft');await page.locator('[data-eval-action="open"]').waitFor();assert.equal(await page.locator('#pEvaluations > h1').isVisible(),true);
 }
+
+/** Page8 follows its real summary → separate form → summary route. Historical sources keep native disclosures. */
+export async function profilBearbeiten(page,kind='profile'){
+ const id=kind==='profile'?'pProfileForm':'pSchoolForm',old=kind==='profile'?'.pprofile-edit':'.pschool-edit';
+ if(await page.locator('#'+id).isVisible().catch(()=>false))return;
+ if(await page.locator('[data-profile-back]').count())await page.locator('[data-profile-back]').click();
+ const action=page.locator('[data-profile-edit="'+kind+'"]');
+ if(await action.count()){await action.click();await page.locator('#'+id).waitFor();return;}
+ await detailsOeffnen(page,old);await page.locator('#'+id).waitFor();
+}

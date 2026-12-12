@@ -40,7 +40,7 @@ test('L6 addendum real five scenes without container support at390/820 light/dar
   for(const page of[p,k]){await page.setViewportSize({width,height:1100});await page.emulateMedia({colorScheme:theme});await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);}
   for(const scene of['first-steps','subject','forms','locked','child-practice']){
    if(scene==='first-steps')await firstSteps(p);if(scene==='subject')await subject(p);if(scene==='forms')await profileForms(p);if(scene==='locked'){await subject(p);await expand(p,'.ppreview');}
-   const page=scene==='child-practice'?k:p,g=await geometry(page,scene);assert.ok(g.columns.length>0,scene);assert.deepEqual(geometryFailures(g),{columns:[],buttons:[],overflow:false},scene+' '+width+' '+theme);
+   if(scene==='forms'){await expand(p,'.pschool-edit');const school=await geometry(p,'forms');assert.ok(school.columns.length>0,'separate actual school form columns');assert.deepEqual(geometryFailures(school),{columns:[],buttons:[],overflow:false},'separate school form');await expand(p,'.pprofile-edit');}const page=scene==='child-practice'?k:p,g=await geometry(page,scene);assert.ok(g.columns.length>0,scene);assert.deepEqual(geometryFailures(g),{columns:[],buttons:[],overflow:false},scene+' '+width+' '+theme);
    if(scene==='subject'){
     assert.equal(await p.locator('#parent-quest-round .pjourney-mini > span:visible').count(),4);assert.equal(await p.locator('#parent-quest-round [data-pevaluation]:visible').count(),1);
     assert.equal(await p.locator('#parent-quest-round .pjourney-mini').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);

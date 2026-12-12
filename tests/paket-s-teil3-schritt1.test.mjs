@@ -43,10 +43,11 @@ test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retain
 });
 
 test('STEP1 all matching real surfaces: 390/1280, both modes, composite text contrast, targets, prose and collapsed cards',async t=>{
- const f=await styledFixture(t),rows=[];let targets=0,texts=0,inline=0,minContrast=Infinity;
+ const f=await styledFixture(t),rows=[];let targets=0,texts=0,inline=0,minContrast=Infinity,familyBackCounter=false;
  await surfaces(f,async(n,name,p)=>{for(const width of[390,1280])for(const mode of['light','dark']){
   await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);
   const m=await inspectPresentation(p),bad=failures(m),roles=await presentationRoles(n,name,p);rows.push({page:n,state:name,width,mode,bad,roles});assert.deepEqual(roles.filter(x=>!x.valid),[],name+' canonical roles');assert.deepEqual((await decorativeOrdinals(p)).filter(x=>!x.valid),[],name+' exact decorative ordinals');
+  if(width===390&&mode==='light'&&!familyBackCounter&&await p.locator('[data-account-page="family"] #kBack').count()){const back=p.locator('[data-account-page="family"] #kBack');await back.evaluate(e=>e.classList.remove('bq-button--small'));assert.ok((await presentationRoles(n,name,p)).some(x=>x.role==='family-small-intrinsic-back'&&!x.valid),'countercheck rejects normal Family Back while other Back roles remain normal');await back.evaluate(e=>e.classList.add('bq-button--small'));familyBackCounter=true;}
   if(width===390&&mode==='light'&&name==='subject'){const fault=await p.addStyleTag({content:'#aboutBody h1{font-size:20px!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>!x.valid),'countercheck catches a page title retaining the h2 size');await fault.evaluate(e=>e.remove());
    const weightFault=await p.addStyleTag({content:'#pBack{font-weight:800!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>x.role==='canonical-secondary-typography'&&!x.valid),'countercheck catches the base800 weight overriding canonical secondary700');await weightFault.evaluate(e=>e.remove());
    const compactFault=await p.addStyleTag({content:'details.pquest:not([open]){padding-bottom:40px!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>x.role==='compact-closed-disclosure'&&!x.valid),'countercheck catches empty space retained in a closed disclosure');await compactFault.evaluate(e=>e.remove());
@@ -60,7 +61,7 @@ test('STEP1 all matching real surfaces: 390/1280, both modes, composite text con
   const compact=await p.locator('details.bq-card-disclosure:not([open])').evaluateAll(xs=>xs.map(e=>({paddingTop:parseFloat(getComputedStyle(e).paddingTop),paddingBottom:parseFloat(getComputedStyle(e).paddingBottom),card:e.getBoundingClientRect().height,summary:e.querySelector('summary').getBoundingClientRect().height,border:parseFloat(getComputedStyle(e).borderTopWidth)+parseFloat(getComputedStyle(e).borderBottomWidth)})));
   assert.ok(compact.every(x=>x.paddingTop===(width<=460?14:18)&&x.paddingBottom===(width<=460?14:18)&&x.card<=x.summary+x.border+2*(width<=460?14:18)+1),'closed cards have only canonical padding and no surplus whitespace '+JSON.stringify({name,width,mode,compact}));
  }});
- assert.equal(new Set(rows.map(x=>x.page)).size,15);assert.ok(inline>0);assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
+ assert.equal(familyBackCounter,true,'real Family Back role counterexample executed'); assert.equal(new Set(rows.map(x=>x.page)).size,15);assert.ok(inline>0);assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
  t.diagnostic(JSON.stringify({contexts:rows.length,targets,texts,inline,minContrast,synthetic:true,browser:'Chromium '+f.page.context().browser().version()}));
  if(process.env.BQ_S1_RESULTS){await mkdir(process.env.BQ_S1_RESULTS,{recursive:true});await writeFile(process.env.BQ_S1_RESULTS+'/computed.json',JSON.stringify({rows,targets,texts,inline,minContrast},null,2));}
 });

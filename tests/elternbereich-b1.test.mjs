@@ -67,7 +67,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   await einstellungen(p.page);
   assert.deepEqual(await abschnitte(p.page), ['settings','extras','reminder', 'backup', 'grants'], 'parent');
   assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), 'Persönliche Einstellungen', 'personal section');
-  assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary .psection-title')).trim(), '💾 Sicherung & Daten · noch nie gesichert');
+  assert.equal((await p.page.textContent('details.psec[data-psec="backup"] > summary .psection-title')).trim(), 'Sicherung & Daten · noch nie gesichert');
   assert.equal(await p.page.locator('.psubject').count(), 0, 'no overview inside ⚙');
   assert.equal(await p.page.locator('[data-psec="aboutapp"],#versionInfo').count(),0,'About/version moved to own menu destination');
   assert.ok(await p.page.locator('#pSettings[aria-current="page"]').count(), '⚙ marked as open');
@@ -75,7 +75,7 @@ test('T2 ⚙ per role: parent, teacher, admin see exactly their sections; overvi
   await elternMenueAktion(p.page,'.phdr [data-plang="en"]');
   assert.ok(await p.page.locator('#pSetBack').count(), 'stays in ⚙ when switching language');
   assert.equal((await p.page.textContent('details.psec[data-psec="settings"] > summary .psection-title')).trim(), 'Personal settings');
-  assert.match(await p.page.textContent('#pSetBack'), /← Back/);
+  assert.match(await p.page.textContent('#pSetBack'), /‹ Overview/);
   await elternMenueAktion(p.page,'.phdr [data-plang="de"]');
   // log out at the end of ⚙: like the header button
   assert.equal(await p.page.locator('#parentClose2').count(),0);await elternMenueAktion(p.page,'#parentClose');
@@ -105,7 +105,7 @@ test('T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; br
   // a route straight to a section
   await page.evaluate(() => { location.hash = '#eltern/einstellungen/freigaben'; });
   await page.waitForSelector('#pSetBack');
-  assert.ok(await page.locator('details.psec[data-psec="grants"]').evaluate((d) => d.open), 'grants open');
+  assert.ok(await page.locator('section.bq-card[data-focused-setting="grants"]').isVisible(), 'grants open');
   // browser back: overview again
   await page.goBack();
   await page.waitForSelector('#pSetBack', { state: 'detached' });
@@ -140,7 +140,7 @@ test('T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; br
   await page.waitForSelector('#loginUser');
   await page.locator('#loginUser').fill('papa'); await page.locator('#loginPw').fill('Moon-Glass-Paper-8812'); await page.locator('#loginGo').click();
   await page.waitForSelector('#pSetBack');
-  assert.ok(await page.locator('details.psec[data-psec="backup"]').evaluate((d) => d.open), 'backup open after login');
+  assert.ok(await page.locator('section.bq-card[data-focused-setting="backup"]').isVisible(), 'backup open after login');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

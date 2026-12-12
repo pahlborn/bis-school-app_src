@@ -180,7 +180,7 @@ test('Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zur
   assert.deepEqual(body.audio.map((x) => [x.id, x.size]), [['r1', 3000]]);
   await a.page.waitForFunction(() => !document.querySelector('.pbackup-note'));   // backed up: no note on the overview (B4)
   await elternMenueAktion(a.page,'#pSettings'); await a.page.waitForSelector('#pSetBack');
-  assert.match(await a.page.textContent('details.psec[data-psec="backup"]'), /Letzte Sicherung:\s*\d\d\.\d\d\.\d{4}/);
+  assert.match(await a.page.textContent('details.psec[data-psec="backup"]'), /Lernstand von Mia[^:]*:\s*\d\d\.\d\d\.\d{4}/);
 
   // the admin (not a parent, B3) and the teacher see no backup
   for (const wer of ['chef', 'frau']) {
