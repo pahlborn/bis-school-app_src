@@ -24,6 +24,27 @@ function instrument(html){
           return [writes,kontoLoeschtGerade];
         }finally{kontoLauf=previous;parentEpoch=epoch;}
       },
+      async withdrawal(){
+        const previous=kontoBlatt,oldWithdraw=einladungZurueckziehen,original=kontoAbgleich,left=kontoStatus.stand;
+        const id='synthetic-withdrawal',gate=Promise.withResolvers(),root=document.createElement('div');
+        let writes=0,checks=0;
+        root.innerHTML='<button id="kQrWeg"></button><button data-kzurueck="synthetic-withdrawal"></button><p id="kMsg"></p>';
+        $('#aboutBody').append(root);
+        try{
+          einladungZurueckziehen=async()=>{writes++;await gate.promise;throw Object.assign(Error('unknown'),{code:'offline'});};
+          kontoAbgleich=async()=>{checks++;kontoStatus.stand='teilweise';return null;};
+          kontoBlatt={art:'qr',id};kontoBinden(root);
+          root.querySelector('#kQrWeg').click();kontoBlatt=null;
+          const other=root.querySelector('[data-kzurueck]');
+          other.click();
+          const inFlight=writes;
+          gate.resolve();await new Promise(r=>setTimeout(r,0));
+          other.click();await new Promise(r=>setTimeout(r,0));
+          return [inFlight,writes,checks,!!root.querySelector('#kMsg button')];
+        }finally{
+          root.remove();kontoBlatt=previous;kontoAbgleich=original;einladungZurueckziehen=oldWithdraw;kontoStatus.stand=left;
+        }
+      },
       async invitation(){
         const original=kontoAbgleich, left=kontoStatus.stand;
         const m=document.createElement('span'),btn=document.createElement('button');
@@ -82,6 +103,7 @@ test('SG-CR-007 · 299/300 ms, 5/15 s, no duplicate status, no artificial delay 
   const status=page.getByRole('status',{name:'Activity'}),spin=page.locator('[data-bq-spin]');
   assert.equal(await status.count(),1);
   assert.equal(await status.getAttribute('aria-live'),'polite');
+  assert.equal(await status.getAttribute('lang'),'en-US');
   assert.equal(await page.locator('#trigger').getAttribute('aria-busy'),'true');
   await page.clock.runFor(299);
   assert.equal(await spin.count(),0);
@@ -163,5 +185,6 @@ test('SG-CR-007 · original answer survives quota error, no cross-context deleti
   const {page,K}=await modern(t,{decorate:instrument});
   assert.deepEqual(await K.page.evaluate(()=>presentation.answer()),[0,true,1]);
   assert.deepEqual(await page.evaluate(()=>presentation.deletion()),[0,false]);
+  assert.deepEqual(await page.evaluate(()=>presentation.withdrawal()),[1,1,1,true]);
   assert.deepEqual(await page.evaluate(()=>presentation.invitation()),[0,1,5,true,false]);
 });

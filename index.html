@@ -628,6 +628,7 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 <link rel="stylesheet" href="styleguide/bausteine.css" data-bq-styleguide>
 </head>
 <body class="bq bq-child-page">
+<span class="sr-only" id="parentConfirmed" role="status" aria-atomic="true"></span>
 <div id="bqBoot" hidden><span role="status"></span> <button class="bq-button btn" type="button" hidden></button></div>
 <div id="app">
   <!-- HOME -->
@@ -1002,6 +1003,7 @@ const bqActivity = (() => {
     inviteCheck:['Einladung wird geprüft …','Checking invitation…'],
     setup:['Zugang wird eingerichtet …','Setting up access…'],
     invite:['Einladung wird erstellt …','Creating invitation…'],
+    withdraw:['Einladung wird zurückgezogen …','Withdrawing invitation…'],
     access:['Zugang wird aktualisiert …','Updating access…'],
     remove:['Löschung läuft …','Deleting data…'],
     export:['Export wird vorbereitet …','Preparing export…'],
@@ -1051,6 +1053,7 @@ const bqActivity = (() => {
     if(!node)return job;
     running.set(node,job);
     node.setAttribute('data-bq-work',kind);
+    node.setAttribute('lang',de?'de':'en-US');
     node.setAttribute('role','status');
     node.setAttribute('aria-atomic','true');
     node.setAttribute('aria-live','polite');
@@ -5383,6 +5386,7 @@ function renderSheets(){
   if(!state.routeKidUnavailable){syncViewUser();migrateParentBirthday();grantOpened();}
   const previousReading=!parentRestoring&&parentEntry&&parentContextKey(parentEntry.context)===parentContextKey(parentContext())?parentEntry.reading:null;
   const body=$('#aboutBody'), lang=PL(), T=PT[lang], de=lang==='de', teacher=isTeacher(), open=state.popen||(state.popen=[]), kidOk=!accountsOn() || !!viewedKid();
+  body.setAttribute('lang',de?'de':'en-US');
   const secHTML = list => (state.pview==='settings'?'':'<div class="psecs">')+list.map(([id,title,b])=>`<details class="psec bq-disclosure--flush" data-psec="${id}"${open.includes(id)?' open':''}><summary><span><span class="psection-title">${title.replace(/\((freiwillig|optional)\)/g,'<span class="bq-muted">($1)</span>')}</span>${parentSectionSubtitle(id)?`<small class="bq-muted">${parentSectionSubtitle(id)}</small>`:''}</span></summary><div class="psec-body"${state.pview==='settings'?' data-settings-body':''}>${id==='extras'?b.replace(/^<h2>[^<]*<\/h2>/,''):b}</div></details>`).join('')+(state.pview==='settings'?'':'</div>');
   let html=parentHeaderHTML();
   if(KONTO_UI) html+=kontoCodeHinweisHTML();
@@ -5583,6 +5587,7 @@ var parentLoading=null,parentLoadNotice=null;
 function parentLock(){
   if(KONTO_UI && parentAccess) kontoKontextEnde();
   bqActivity.finish($('#parentLoadProgress'));
+  const confirmed=$('#parentConfirmed');if(confirmed)confirmed.textContent='';
   bqActivity.finish($('[data-parent-work]'));
   parentLoading?.cancel();parentLoading=null;parentLoadNotice=null;schoolEvaluationCancel();
   parentPreview=null;
@@ -5941,6 +5946,8 @@ function whosHereHTML(){
 /* opts (accounts in the storage): meldung = a line above (e.g. "✅ Device connected – please log in"), name = the login
    name filled in (invitation link used again) */
 function renderLogin(role, opts){
+  const title=$('#login .hero h1');
+  if(title){title.textContent='Welcome to Big Quest';title.lang='en-US';}
   const b=$('#loginBody'), T=loginTxt(role==='adult'), o=opts||{};
   renderLoginHero();
   kontoNeuWeg(); if(KONTO_UI) kameraStopp();
@@ -6857,7 +6864,7 @@ function kontoZeileHTML(){
   }
   if(s.fehler==='zugang'&&!neu)teile.push(`<button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
   if(!parentLoadNotice && s.fehler)teile.push(parentSyncReason(de));
-  if(s.neu&&!s.fehler)teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
+  if(s.neu&&!s.fehler&&s.stand!=='laeuft'&&parentLoadNotice?.state!=='loading')teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
   teile.push(s.letzter?(de?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(s.letzter):(de?'Noch nicht geprüft':'Not checked yet'));
   const v=scopedRejectionCount(true);
   if(v) teile.push(`${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
@@ -7055,8 +7062,10 @@ async function kontoKindIstBereit(id,{signal,allowEmpty=false,localOnly=false}={
 }
 function kontoElternStart(user,weiter){
   parentLoading?.cancel();const epoch=parentEpoch,id=user.id;
-  const de=store.get('parentLang','en')==='de';
+  const de=PL()==='de';
   const current=()=>parentAccess&&parentEpoch===epoch&&adultUser?.user===user.user&&accByRef({user:adultUser.user})?.id===id;
+  const title=$('#login .hero h1');
+  if(title){title.textContent=de?'Willkommen bei Big Quest':'Welcome to Big Quest';title.lang=de?'de':'en-US';}
   $('#loginBody').innerHTML=`<h2 id="parentLoadTitle">Big Quest</h2><p id="parentLoadProgress" role="status"></p><button id="parentLoadExit" class="bq-button btn" type="button">${de?'Abmelden':'Sign out'}</button>`;
   $('#parentLoadExit').addEventListener('click',parentAbmelden);
   show('login',{waitingForParent:true});
@@ -7092,6 +7101,15 @@ function kontoElternStart(user,weiter){
         bqActivity.start('parent',$('#parentLoadProgress'),{busy:$('#parentLoadTitle'),de,deadline:false,
           next:de?'Sie können sich abmelden und später zurückkehren.':'You can sign out and come back later.'});
       }else bqActivity.finish($('#parentLoadProgress'));
+      // A single completion announcement per recovery. Ordinary background
+      // passes update the visible timestamp without announcing each poll.
+      const confirmation=$('#parentConfirmed');
+      if(confirmation){
+        const german=PL()==='de';
+        confirmation.lang=german?'de':'en-US';
+        confirmation.textContent=value.state==='ready'&&parentLoadNotice&&kontoStatus.letzter?
+          (german?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(kontoStatus.letzter):'';
+      }
       const redraw=parentLoadNotice!==null||value.state!=='ready';
       parentLoadNotice=value.state==='ready'?null:value;
       if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();
@@ -7151,7 +7169,8 @@ function parentLoadingHelpHTML(){
     <h4>${de?'Was bedeutet das für Ihr Kind?':'What does this mean for your child?'}</h4>
     <p>${de?'Der lokale Speicher kann ältere Daten enthalten. „Zuletzt geprüft“ nennt den letzten bestätigten Abgleich. Neue Einträge anderer Geräte können später eintreffen.':'Local storage may contain older progress. “Last checked” shows the last confirmed sync. New entries from other devices may arrive later.'}</p>
     <h4>${de?'Was Sie tun können':'What you can do'}</h4>
-    <p>${de?'Versuchen Sie es erneut. Steht dort eine Uhrzeit, wartet Big Quest bis dahin und prüft dann automatisch. Bei fehlendem Zugriff prüfen Sie die Freigabe mit Ihrer Familie. Bei anhaltenden Problemen wenden Sie sich an die Administration.':'Try again. If a time is shown, Big Quest waits until then and checks again automatically. If you have no access, check sharing with your family. If the problem persists, contact your administrator.'}</p></details>`;
+    <p>${de?'Versuchen Sie es erneut. Steht dort eine Uhrzeit, wartet Big Quest bis dahin und prüft dann automatisch. Bei fehlendem Zugriff prüfen Sie die Freigabe mit Ihrer Familie. Bei anhaltenden Problemen wenden Sie sich an die Administration.':'Try again. If a time is shown, Big Quest waits until then and checks again automatically. If you have no access, check sharing with your family. If the problem persists, contact your administrator.'}</p>
+    ${BQ_SUPPORT_EMAIL?`<button type="button" class="bq-button btn small" data-support-mail="BQ-3001">${de?'Problem melden':'Report a problem'}</button>`:''}</details>`;
 }
 async function kontoKindStart(a,id,weiter){
   const pending=kontoKindPendingHat(id),de=store.get('kidLang','en')==='de';
@@ -7391,10 +7410,16 @@ async function kontoSchritt(knopf,tun,beiFehler,kind='access',ziel=''){
   let m=body.querySelector('#kMsg');
   if(!m&&k){k.insertAdjacentHTML?.('afterend','<span role="status" data-account-work></span>');m=k.nextElementSibling;}
   const write=kind!=='export'&&knopf!=='#kTokenGo';
-  const key=JSON.stringify([owner,kind,typeof knopf==='string'?knopf:null,ziel||panel?.kind||panel?.geraet||panel?.id]);
+  // Both the QR panel and the family list address the same invitation.
+  // Never identify a write by the DOM button that happened to start it.
+  const key=JSON.stringify([owner,kind,panel?.art==='erneuern'?'renew':null,ziel||panel?.kind||null,
+    kind==='withdraw'?null:panel?.geraet||null]);
   const current=()=>parentAccess&&epoch===parentEpoch&&owner===kontoIch()?.kennung&&panel===kontoBlatt;
   const prior=kontoAuftraege.get(key);
-  if(prior?.running||kind==='remove'&&kontoLoeschtGerade)return;
+  if(prior?.running||kind==='remove'&&kontoLoeschtGerade){
+    if(m&&!bqActivity.active(m))m.textContent=de?'Die Bestätigung steht noch aus. Bitte warten Sie.':'Confirmation is still pending. Please wait.';
+    return;
+  }
   const op={running:true,current,started:write&&kind!=='invite'&&kind!=='remove'};
   kontoAuftraege.set(key,op);
   if(k)k.disabled=true;
@@ -7599,7 +7624,7 @@ function kontoBinden(body){
     } else if(status) status.textContent=PL()==='de'?'Link ist markiert: Kopieren wählen.':'Link selected: choose Copy.';
   });
   body.querySelectorAll('[data-kneu]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const c=kontoVerb(kontoIch()).kinder.find(c=>c.id===b.dataset.kneu);if(c)kontoBlattZeigen({art:'frageneu',kind:c.id,name:kontoKindName(c.id,c.name),geraetEntfernt:false});}));
-  body.querySelectorAll('[data-kzurueck]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess) return; const id=b.dataset.kzurueck; kontoSchritt(b, async op=>{ const z=kontoZugang(); await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id, now:Date.now()}); await kontoNachweis(op); renderSheets(); },null,'access',id); }));
+  body.querySelectorAll('[data-kzurueck]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess) return; const id=b.dataset.kzurueck; kontoSchritt(b, async op=>{ const z=kontoZugang(); await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id, now:Date.now()}); await kontoNachweis(op); renderSheets(); },null,'withdraw',id); }));
   body.querySelectorAll('[data-kweg]').forEach(b=>b.addEventListener('click',()=>{
     if(!parentAccess) return;
     const [pid, geraet]=b.dataset.kweg.split('|'), k=kontoIch(); if(!k) return;
@@ -7619,7 +7644,7 @@ function kontoBinden(body){
   an('#kQrFertig',()=>kontoBlattZeigen(null));
   // Parent invitation file: an HTML file with QR code and link, saved or shared by the grown-up.
   an('#kQrMail',async e=>{ const b=kontoBlatt,trigger=e.currentTarget; if(!b || b.art!=='qr') return; const link=anmEinladungslink(location.href, {zugang:anmZugangscode(KONTO_SPEICHER, localStorage), anmeldename:b.login, code:b.code, fingerabdruck:b.fp}); const m=anmEinladungMail({link, qr:anmQr(link, b.zweck==='adminEltern'?'Invitation for parent':'Invitation'), anmeldename:b.login, bis:b.bis, sprache:b.sprache||(de?'de':'en')}); if(!await askParentExit(trigger,'invitation'))return; kontoDateiSichern(m.html, m.dateiname, 'text/html', de, q('#kMsg'),trigger,true); });
-  an('#kQrWeg',()=>{ const b=kontoBlatt; if(!b || b.art!=='qr') return; kontoSchritt('#kQrWeg', async op=>{ const z=kontoZugang(); const r=await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id:b.id, now:Date.now()}); await kontoNachweis(op); kontoMeldungen.push({art:'info', text:r.zurueckgezogen?(de?`Die Einladung für ${kontoEinladungsName(b)} ist zurückgezogen.`:`The invitation for ${kontoEinladungsName(b)} is withdrawn.`):(de?'Die Einladung war schon eingelöst oder abgelaufen.':'The invitation was already used or had expired.')}); kontoBlattZeigen(null); }); });
+  an('#kQrWeg',()=>{ const b=kontoBlatt; if(!b || b.art!=='qr') return; kontoSchritt('#kQrWeg', async op=>{ const z=kontoZugang(); const r=await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id:b.id, now:Date.now()}); await kontoNachweis(op); kontoMeldungen.push({art:'info', text:r.zurueckgezogen?(de?`Die Einladung für ${kontoEinladungsName(b)} ist zurückgezogen.`:`The invitation for ${kontoEinladungsName(b)} is withdrawn.`):(de?'Die Einladung war schon eingelöst oder abgelaufen.':'The invitation was already used or had expired.')}); kontoBlattZeigen(null); },null,'withdraw',b.id); });
   an('#kWegJa',()=>{ const b=kontoBlatt; kontoSchritt('#kWegJa', async op=>{ const z=kontoZugang(); await anmGeraetEntfernen({ablage:localStorage, zugang:z, konto:kontoIch(), person:b.kind, geraet:b.geraet, now:Date.now()}); await kontoNachweis(op); kontoBlattZeigen({art:'frageneu', kind:b.kind, name:b.name}); }); });
   body.querySelectorAll('[data-kexport]').forEach(b=>b.addEventListener('click',()=>{ if(parentAccess) kontoExport(b.dataset.kexport,b); }));
   body.querySelectorAll('[data-kloesch]').forEach(b=>b.addEventListener('click',()=>{
