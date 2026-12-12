@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {e1Fixture,actualRejection,seedHistory,observeOnPage,oldHistory} from './lieferung6-e1-hilfen.mjs';
-import {elternMenueAktion} from './app-hilfen.mjs';
+import {e1Fixture,actualRejection,actualSync,seedHistory,observeOnPage,oldHistory} from './lieferung6-e1-hilfen.mjs';
+import {elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 import {register} from './paket3-schritt2-hilfen.mjs';
 async function issue(p){await p.evaluate(()=>location.hash='#eltern/hilfe/BQ-3002');await p.locator('[data-issue="BQ-3002"][open]').waitFor();}
 
@@ -28,4 +28,14 @@ test('E1 historical/technical DOM is Admin-only with unchanged area permissions,
  await a.evaluate(()=>{const area='person:'+window.__step2.kontoIch().kennung;localStorage.setItem('bq_abgleichVerworfen',JSON.stringify(Array.from({length:1000},(_,i)=>({bereich:area,grund:'format',am:'2026-11-23T10:00:00Z',id:'synthetic-history-'+i}))));window.__step2.renderSheets();});assert.equal(await a.locator('[data-sync-historical]').count(),1000,'original capped-history assertion lives on the actual Admin route');
  const raw=await a.evaluate(()=>localStorage.getItem('bq_abgleichVerworfen'));await a.evaluate(()=>window.__step2.parentAbmelden());assert.equal(await a.locator('[data-sync-history],.pdiag dd').count(),0,'logout removes privileged DOM');await a.evaluate(password=>window.__p3.loginAs('synthetic-parent',password),f.parentPassword);await a.locator('#pMenu').waitFor();await issue(a);assert.equal(await a.locator('[data-sync-history],.pdiag dd').count(),0);assert.equal(await a.evaluate(()=>localStorage.getItem('bq_abgleichVerworfen')),raw);await a.evaluate(()=>location.hash='#eltern/kapitel/administration');await a.waitForFunction(()=>location.hash.includes('administration'));assert.equal(await a.locator('[data-psec="administration"],[data-sync-history]').count(),0);
  const teacher=await f.newDevice(),q=teacher.page;await q.goto(await f.roleLink('teacher','synthetic-e1-teacher'));await register(q);await q.locator('#recGo').click();await q.locator('#welcomeGo').click();await q.locator('#pMenu').waitFor();await seedHistory(q);await issue(q);assert.equal(await q.locator('[data-sync-history],.pdiag dd,[data-sync-current]').count(),0);assert.deepEqual(admin.errors,[]);assert.deepEqual(teacher.errors,[]);assert.deepEqual(f.errors,[]);
+});
+
+
+test('E1 browser sync fixture retains its promise under native GC and propagates failure and noncompletion',async t=>{
+ const browser=await browserStarten();t.after(()=>browser.close());const context=await browser.newContext(),page=await context.newPage(),cdp=await context.newCDPSession(page);
+ // Isolated synthetic promise producer tests the fixture; the original tests above use real encrypted sync.
+ await page.evaluate(()=>{window.__step2={kontoAbgleich:()=>new Promise(resolve=>{window.__completeSyntheticSync=()=>resolve({synthetic:true});})};});
+ const pending=actualSync(page);await page.waitForFunction(()=>!!window.__e1SyncOperation?.promise);await cdp.send('HeapProfiler.collectGarbage');assert.equal(await page.evaluate(()=>window.__e1SyncOperation.done),false,'GC never substitutes a completed result');await page.evaluate(()=>window.__completeSyntheticSync());assert.deepEqual(await pending,{synthetic:true});assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'completed operation is released');
+ await page.evaluate(()=>{window.__step2.kontoAbgleich=()=>Promise.reject(new Error('synthetic producer failure'));});await assert.rejects(actualSync(page),/synthetic producer failure/);assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'failed operation is released');
+ await page.evaluate(()=>{window.__step2.kontoAbgleich=()=>new Promise(()=>{});});await assert.rejects(actualSync(page,{timeout:100}),error=>error.name==='TimeoutError','an operation that never settles fails within its bound');assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'timed-out fixture reference is released');
 });
