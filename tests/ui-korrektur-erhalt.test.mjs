@@ -95,6 +95,18 @@ test('UI current 0.165 to 0.165.1: retained rendered facts, actions and logical 
   }
   if(name==='overview'){
    const original=await correctionSnapshot(p);
+   const popup=p.locator('#pMenuPopup');
+   await popup.evaluate(e=>e.append(document.createTextNode('Unapproved menu text')));
+   const extra=await correctionSnapshot(p);
+   assert.ok(extra.issues.includes('L6 exact chapter menu'));
+   assert.throws(()=>assertCorrectionRetention(original,extra,'direct extra menu text'));
+   await popup.evaluate(e=>e.lastChild.remove());
+   await popup.evaluate(e=>e.append(e.querySelector('#kMeinProfil').cloneNode(true)));
+   const duplicate=await correctionSnapshot(p);
+   assert.ok(duplicate.issues.includes('exact authorized own-profile header and action'));
+   assert.throws(()=>assertCorrectionRetention(original,duplicate,'duplicate profile action'));
+   await popup.evaluate(e=>e.lastChild.remove());
+   assertCorrectionRetention(original,await correctionSnapshot(p),'restored chapter menu');
    for(const [selector,kind]of[['#pDailyExplain strong','daily question'],['#pContentFeedback .bq-interest-label','filled feedback source label']]){const fact=p.locator(selector);await fact.evaluate(e=>e.hidden=true);const missing=await correctionSnapshot(p);assert.throws(()=>assertCorrectionRetention(original,missing,'hidden original module '+kind));await fact.evaluate(e=>e.hidden=false);if(kind==='daily question')negativeDaily=true;else negativeFeedback=true;}
    const fact=p.locator('.psubject .pname').first();await fact.evaluate(e=>e.hidden=true);const hidden=await correctionSnapshot(p);assert.throws(()=>assertCorrectionRetention(original,hidden,'hidden actual subject fact'));await fact.evaluate(e=>e.hidden=false);negativeFacts=true;
    const action=p.locator('#pHelp');await action.evaluate(e=>e.hidden=true);const removed=await correctionSnapshot(p);assert.throws(()=>assertCorrectionRetention(original,removed,'hidden existing help action'));await action.evaluate(e=>e.hidden=false);negativeAction=true;
