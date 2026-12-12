@@ -1,3 +1,4 @@
+import {step2OwnProfile} from './paket-s-teil3-schritt2-hilfen.mjs';
 import http from 'node:http';
 import path from 'node:path';
 import {konto,kontenServer,oeffnen,anmelden,passwortSetzen} from './konten-hilfen.mjs';
@@ -223,8 +224,8 @@ test('V4 R2 four exact parent navigation consumers are real child-scoped anchors
  const f=await styledFixture(t,{source}),p=f.page,id=await p.evaluate(()=>window.__step2.selectedId()),targets=[['pHelp','/hilfe'],['pPractice','/steuerung'],['pSettings','/einstellungen'],['pAbout','/ueber']];
  await p.evaluate(()=>{window.__r2Nav={pushes:[],clicks:[]};const push=history.pushState.bind(history);history.pushState=(...args)=>{window.__r2Nav.pushes.push(String(args[2]));return push(...args);};document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&['pHelp','pPractice','pSettings','pAbout'].includes(a.id))window.__r2Nav.clicks.push({id:a.id,prevented:e.defaultPrevented});});});
  for(const[control,path]of targets){const link=p.locator('#'+control);assert.equal(await link.evaluate(e=>e.tagName),'A');const href=await link.getAttribute('href');assert.ok(href.startsWith('#eltern'+path));assert.equal(new URLSearchParams(href.split('?')[1]).get('kind'),id,'real href retains selected child');}
- for(const selector of['#pMenu','[data-plang]','#parentClose'])assert.ok((await p.locator(selector).evaluateAll(es=>es.map(e=>e.tagName))).every(x=>x==='BUTTON'));
- await p.locator('#pMenu').focus();await p.locator('#pMenu').press('Enter');assert.equal(await p.locator('#pPractice').evaluate(e=>e===document.activeElement),true);await p.keyboard.press('Escape');assert.equal(await p.locator('#pMenu').evaluate(e=>e===document.activeElement),true);
+ const own=await step2OwnProfile(p);assert.equal(own.valid,true,'the additional own-profile action has the exact acting-account label, order and native button role');for(const selector of['#pMenu','[data-plang]','#parentClose','#kMeinProfil'])assert.ok((await p.locator(selector).evaluateAll(es=>es.map(e=>e.tagName))).every(x=>x==='BUTTON'));
+ await p.locator('#pMenu').focus();await p.locator('#pMenu').press('Enter');assert.equal(await p.locator('#kMeinProfil').evaluate(e=>e===document.activeElement),true,'the authorized first menu action receives Enter focus');await p.keyboard.press('Tab');assert.equal(await p.locator('#pPractice').evaluate(e=>e===document.activeElement),true,'the four original navigation consumers retain keyboard order after the own-profile action');await p.keyboard.press('Escape');assert.equal(await p.locator('#pMenu').evaluate(e=>e===document.activeElement),true);
  if(evidence){await p.locator('#pMenu').click();await capture(p,'r2-parent-native-menu');await p.keyboard.press('Escape');}
  for(const[control,path]of targets){
   await elternSeite(p,'home');const before=await p.evaluate(()=>window.__r2Nav.pushes.length);if(control!=='pHelp')await p.locator('#pMenu').click();

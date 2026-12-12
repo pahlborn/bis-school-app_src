@@ -15,7 +15,7 @@ before(async()=>{
  mock=await githubNachbau({token:TOKEN,repos:[REPO]});z=githubSpeicher({repo:REPO,token:TOKEN,basis:mock.basis}).geraet('d_fixture');
  const s=await startcodeAusstellen({zugang:z,art:'admin',anmeldename:'fixture.admin',now:Date.now()});admin=await ersteAnmeldung({zugang:z,code:s.code,passwort:PW,now:Date.now()});
  starts=[];for(const name of['fixture.parent.a','fixture.parent.b','fixture.teacher'])starts.push(await startcodeAusstellen({zugang:z,aussteller:admin,art:name.endsWith('teacher')?'teacher':'parent',anmeldename:name,displayName:'Shared adult',now:Date.now()}));
- server=await appServer({bauart:'test',anpassen:h=>h.replace('/*BQ_SPEICHER*/null',()=>JSON.stringify({art:'github',repo:REPO,wurzel:'',basis:mock.basis})).replace(/\}\)\(\);\s*<\/script>/,()=>`window.__display={parentAbmelden,kontoNameSchreibbereit,kontoEigenerName,evPersonLog,kontoAbgleich,renderSheets,anmKindAnlegen,kontoZugang,kontoIch,kontoVerb,evKindLog,evPre,storeKey,anmElternEinladen,setLang,errors:()=>eventErrors,get parentAccess(){return parentAccess},get adultUser(){return adultUser}};})();</script>`)});browser=await browserStarten();
+ server=await appServer({bauart:'test',anpassen:h=>h.replace('/*BQ_SPEICHER*/null',()=>JSON.stringify({art:'github',repo:REPO,wurzel:'',basis:mock.basis})).replace(/\}\)\(\);\s*<\/script>/,()=>`window.__display={parentAbmelden,kontoProfilSchreibbereit,kontoEigenerName,evPersonLog,kontoAbgleich,renderSheets,anmKindAnlegen,kontoZugang,kontoIch,kontoVerb,evKindLog,evPre,storeKey,anmElternEinladen,setLang,errors:()=>eventErrors,get parentAccess(){return parentAccess},get adultUser(){return adultUser}};})();</script>`)});browser=await browserStarten();
 });
 after(async()=>{await browser?.close();server?.close();await mock?.schliessen();});
 async function device(){const ctx=await browser.newContext({viewport:{width:530,height:1000}});await ctx.route('**/*',r=>(r.request().url().startsWith(server.url)||r.request().url().startsWith(mock.basis))?r.continue():r.abort());await ctx.addInitScript(()=>{window.AudioContext=undefined;window.webkitAudioContext=undefined;});return{ctx,page:await ctx.newPage()};}
@@ -81,12 +81,12 @@ test('Early profile save waits for actual own-device admission through delayed a
  });
  await E.page.goto(anmEinladungslink(server.url,{zugang:TOKEN}));await E.page.locator('#roleAdult').click();await E.page.locator('#loginUser').fill(admin.anmeldename);await E.page.locator('#loginPw').fill(PW);await E.page.locator('#loginGo').click();
  await Promise.race([blocked,new Promise((_,reject)=>setTimeout(()=>reject(Error('synthetic own-sync gate was not reached')),10000))]);
- assert.equal(await E.page.evaluate(()=>window.__display.kontoNameSchreibbereit()),false,'new device has no writing admission while transport is held');
+ assert.equal(await E.page.evaluate(()=>window.__display.kontoProfilSchreibbereit()),false,'new device has no writing admission while transport is held');
  const earlyMenu=await E.page.locator('#pMenu').isVisible();
  if(earlyMenu){await profile(E);await E.page.locator('#kDisplayName').fill('');assert.equal(await E.page.locator('#kMeinProfilForm [type=submit]').isDisabled(),true);await E.page.locator('#kDisplayName').press('Enter');assert.equal(await E.page.locator('#kDisplayStatus').evaluate(e=>!/^(Saved\.|Gespeichert\.)$/.test(e.textContent)&&!!e.textContent),true,'clear is not falsely acknowledged while admission is pending');}
- release();await E.page.waitForTimeout(100);assert.equal(await E.page.evaluate(()=>window.__display.kontoNameSchreibbereit()),false,'offline own-area read still gives no write permission');
+ release();await E.page.waitForTimeout(100);assert.equal(await E.page.evaluate(()=>window.__display.kontoProfilSchreibbereit()),false,'offline own-area read still gives no write permission');
  online=true;await sync(E);await E.page.locator('#pMenu').waitFor();if(!await E.page.locator('#kDisplayName').isVisible())await profile(E);
- await E.page.waitForFunction(()=>window.__display.kontoNameSchreibbereit()&&!document.querySelector('#kMeinProfilForm [type=submit]')?.disabled);
+ await E.page.waitForFunction(()=>window.__display.kontoProfilSchreibbereit()&&!document.querySelector('#kMeinProfilForm [type=submit]')?.disabled);
  await save(E,'');await sync(E);
  const second=await device();await second.page.goto(anmEinladungslink(server.url,{zugang:TOKEN}));await login(second,admin.anmeldename);await profile(second);
  assert.equal(await second.page.locator('#kDisplayName').inputValue(),'','explicit post-admission clear reaches another real device');

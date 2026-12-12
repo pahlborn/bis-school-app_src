@@ -26,3 +26,17 @@ The private task control folder contains the command logs under `codex/`; final 
 ## Visible UI inventory
 
 [Images](bilder/) contain 24 native viewport JPEGs, quality 80: own profile and ordinary parent invitation form, each at 390/530/820 px in Honig light/dark and English/German. Real media-query theme changes were awaited. Layout checks found no horizontal overflow. Representative 390px light profile, 390px dark invitation, and 820px dark German profile were visually inspected. These are synthetic data only; no start codes, access tokens, keys, or child IDs are shown. No secret invitation result was photographed.
+
+## First official CI and bounded corrections
+
+The first official PR CI on b3fd272 ran 1,529 tests: 1,519 passed and 10 failed. Build, iPad, and the published matrix jobs passed. The original job logs remain in the private control folder (`ci-job-150545341663.json`, `150545341720`, `150545341782`, and `150545341822`).
+
+Nine failures came from exact legacy UI expectations for the explicitly authorized feature:
+
+- The unchanged Live-build exclusion guard matched `kontoName` inside the new helper identifier `kontoNameSchreibbereit`. The helper is renamed internally to `kontoProfilSchreibbereit`; the exclusion assertion and product behavior are unchanged.
+- Four STEP2, two L6, and one V4 assertions expected the old menu to have zero buttons and Practice to receive the first keyboard focus. The additional own-profile button is now validated exactly against the acting account, native tag/type, attributes, class, label, and first position. Enter focuses that button, Tab reaches the original Practice link, and all four original child-scoped anchors retain their route and one-navigation assertions. Header text projections validate the exact new label before removing it. Canonical styling covers the new action and own label. Unauthorized copy, route, class, extra-content, and ordering mutations still fail.
+- The family integration assertion expected “Lena – Kind”; its authorized distinguishing caption is now exactly “Lena (lena) – Kind”. Only that literal expectation changed; all invitation, family, password, and key checks remain.
+
+Those affected cases, new profile fault probes, account-name browser regressions, and exact byte guards passed 16/16 in the focused run; the additional unchanged four-anchor V4 scenario passed 1/1 after its exact keyboard expectation was updated.
+
+The tenth failure is E1's first `actualRejection` immediately after navigating to the help issue: Chromium reported a destroyed execution context while awaiting sync. An unchanged local original case also failed once; narrowly instrumented navigation and CDP probes passed, and the original assertion sequence with host-only navigation markers passed. The traces show fragment/history navigation before the first rejection and the test's explicit document reload afterwards. No causal product or missing-wait defect was established. E1 product and test code remain unchanged, and the red evidence is retained. The next official complete CI is the current overall countercheck; these observations are not a claim that the context interruption was fixed or explained.
