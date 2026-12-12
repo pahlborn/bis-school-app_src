@@ -9,7 +9,10 @@ async function media(page,check){for(const width of[390,1280])for(const colorSch
 const load=(p,text)=>p.locator('#pRestoreFile').setInputFiles({name:'synthetic-ui-backup.json',mimeType:'application/json',buffer:Buffer.from(text)});
 test('UI repair actual invalid-to-valid restore clears only stale presentation and error colors match canonical in all media',async t=>{
  const f=await styledFixture(t),p=f.page;await elternSeite(p,'backup');const before=await p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.endsWith('__events')).map(k=>[k,localStorage.getItem(k)])));
- await load(p,'{}');await p.waitForFunction(()=>document.querySelector('#pBackupMsg')?.textContent.startsWith('BQ-5001'));
+ await load(p,'{}');await p.waitForFunction(()=>{
+    const msg=document.querySelector('#pBackupMsg');
+    return msg?.dataset.backupError==='BQ-5001' && !!msg.innerText.trim() && !/BQ-\d{4}/.test(msg.innerText);
+  });
  await media(p,async()=>{const paint=await canonicalPaint(p.locator('#pBackupMsg'),'bq-notice bq-notice--error');assert.equal(paint.background,paint.expectedBackground);assert.equal(paint.color,paint.expectedColor);});
  assert.equal(await p.locator('#pRestoreGo').count(),0);assert.deepEqual(await p.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>k.endsWith('__events')).map(k=>[k,localStorage.getItem(k)]))),before,'invalid preview never writes learning/account events');
  const valid=await p.evaluate(async()=>{const data=window.__p3.backupData(),audio=[],body={format:'bq-sicherung-1',child:window.__step2.selectedId(),createdAt:'2026-12-01T12:00:00Z',data,audio};body.sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({data,audio}))))).map(b=>b.toString(16).padStart(2,'0')).join('');return JSON.stringify(body);});
