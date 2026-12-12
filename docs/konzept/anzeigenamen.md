@@ -1,0 +1,13 @@
+# Display names · Anzeigenamen
+
+Peter authorized implementation on 12 December 2026. Candidate: 0.166.5-beta, based on main 56f5172; separate from pending PR420/421.
+
+Parents, teachers, and admins edit their own optional display name in Menu › My profile. It is an own `person_set:displayName` value in the existing encrypted `person:<id>` area and syncs through the existing account/device mechanism. No device or selected-child value is used as a fallback. Clearing stores an explicit empty value and shows the user name. Existing accounts without a value show their user name.
+
+Children reuse `profile_set:name` and `lastName` in the existing authorized child profile. No second child-name field is introduced. Their profile button uses the first name, then their user name. Person choices retain the user name; grants continue to request and resolve the user name. Family membership `name` remains the login name, including in exports and password reset.
+
+Both parent invitation paths carry the optional label in the existing encrypted, issuer-signed invitation. The new account writes its own initial profile event during registration. The issuer cannot write another adult’s person area. Later login or device sync does not reapply the initial invitation name, so rename and clear persist.
+
+Names label existing data only. Equal names are allowed. IDs, family anchors, membership, roles, data selection, grants, authorization, key holders and account lookup are unchanged. Names do not grant rights and are rendered through escaped HTML/native text or input values. There is no global name index and no new name/profile read permission. Another adult’s current private name is intentionally not fetched for family or grant lists.
+
+DE: Erwachsene ändern unter Menü › Mein Profil ihren eigenen freiwilligen Anzeigenamen. Leer zeigt den Benutzernamen. Kinder behalten ihre vorhandenen Namensfelder. Namen werden nur innerhalb der bereits berechtigten Bereiche gespeichert und abgeglichen. Doppelte Namen sind möglich; technische Identitäten, Familien, Rollen und Rechte ändern sich dadurch nicht. Es gibt keinen zusätzlichen allgemeinen Namensabruf.

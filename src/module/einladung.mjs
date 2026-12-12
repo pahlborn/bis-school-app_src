@@ -260,12 +260,13 @@ export async function kindAnlegen({ zugang, ablage, konto, anmeldename, anzeigen
 }
 
 /* US9.6: a parent invites the second parent of his family. -> like kindAnlegen */
-export async function elternteilEinladen({ zugang, ablage, konto, anmeldename, now, rand = eldRand } = {}) {
+export async function elternteilEinladen({ zugang, ablage, konto, anmeldename, anzeigename, now, rand = eldRand } = {}) {
   eldPruefen({ ablage, konto, now });
   const v = eldElternteil(ablage, konto, now);
   const f = v.familien[0].anker;
-  const r = await startcodeAusstellen({ zugang, aussteller: konto, anmeldename, art: 'parent', familie: { person: f.person, pub: f.pub }, now, rand });
-  return eldMerken(ablage, konto, r, 'parent', r.kennung, r.anmeldename, now, '');
+  const display = typeof anzeigename === 'string' ? anzeigename.trim().slice(0, 40) : '';
+  const r = await startcodeAusstellen({ zugang, aussteller: konto, anmeldename, art: 'parent', familie: { person: f.person, pub: f.pub }, displayName: display, now, rand });
+  return eldMerken(ablage, konto, r, 'parent', r.kennung, r.anmeldename, now, display);
 }
 
 /* Admin -> parent: account only, no family binding in this path. */
@@ -273,7 +274,7 @@ export async function adminElternEinladen({ zugang, ablage, konto, anmeldename, 
   eldPruefen({ ablage, konto, now });
   if (konto.art !== 'admin' || !eldObj(konto.schluessel)) throw eldFehler('nicht-erlaubt');
   const display = typeof anzeigename === 'string' && anzeigename.trim() ? anzeigename.trim().slice(0, 40) : '';
-  const r = await startcodeAusstellen({ zugang, aussteller: konto, anmeldename, art: 'parent', now, rand });
+  const r = await startcodeAusstellen({ zugang, aussteller: konto, anmeldename, art: 'parent', displayName: display, now, rand });
   return eldMerken(ablage, konto, r, 'parent', r.kennung, r.anmeldename, now, display);
 }
 

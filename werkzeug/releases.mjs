@@ -11,12 +11,20 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [
-      {en: "Practice settings, Evaluations, and evaluation entry use the shared Styleguide rows, cards, and controls. Manual focus keeps the completed group even when empty; evaluation lists stay in date order with the existing filters.", de: "Aufgabensteuerung, Evaluations und Evaluation übernehmen nutzen die gemeinsamen Styleguide-Zeilen, Karten und Bedienelemente. Der manuelle Fokus zeigt Abgeschlossen auch leer; Evaluations bleiben mit den vorhandenen Filtern nach Datum geordnet."},
-      {en: "Manual entry, source review, corrections, revision history, mappings, and each worksheet result stay available through their existing actions. Preview and editing save nothing until confirmation; the existing permission for each evaluation and name replacement remain in place.", de: "Selbst eintragen, Quellenprüfung, Korrekturen, Fassungsverlauf, Zuordnungen und jedes Übungsblattergebnis bleiben über ihre vorhandenen Aktionen erreichbar. Vorschau und Bearbeiten speichern erst nach Bestätigung; die bestehende Erlaubnis je Evaluation und das Ersetzen von Namen bleiben erhalten."}
+      {en: "Parents, teachers, and admins can set or clear an optional display name under Menu › My profile. Children keep their existing profile names; clearing a name uses the user name as the display fallback. Your own name follows your account to your other devices.", de: "Eltern, Lehrkräfte und Admins können unter Menü › Mein Profil einen freiwilligen Anzeigenamen eintragen oder leeren. Kinder behalten ihre vorhandenen Profilnamen; ein leerer Name verwendet den Benutzernamen als Anzeige. Der eigene Name folgt dem Konto auf weitere Geräte."},
+      {en: "Parent invitations can include a display name for the recipient’s own profile. Equal display names are welcome. Logins, family membership, grants, and access stay tied to the existing user names and identities.", de: "Elterneinladungen können einen Anzeigenamen für das eigene Profil der eingeladenen Person enthalten. Gleiche Anzeigenamen sind möglich. Anmeldung, Familienzugehörigkeit, Freigaben und Zugriffe bleiben an die vorhandenen Benutzernamen und Identitäten gebunden."}
     ],
     bugfixes: []
   },
   history: [{
+    version: "V 0.166.2 (Betaversion)",
+    epics: [],
+    stories: [
+      {en: "Practice settings, Evaluations, and evaluation entry use the shared Styleguide rows, cards, and controls. Manual focus keeps the completed group even when empty; evaluation lists stay in date order with the existing filters.", de: "Aufgabensteuerung, Evaluations und Evaluation übernehmen nutzen die gemeinsamen Styleguide-Zeilen, Karten und Bedienelemente. Der manuelle Fokus zeigt Abgeschlossen auch leer; Evaluations bleiben mit den vorhandenen Filtern nach Datum geordnet."},
+      {en: "Manual entry, source review, corrections, revision history, mappings, and each worksheet result stay available through their existing actions. Preview and editing save nothing until confirmation; the existing permission for each evaluation and name replacement remain in place.", de: "Selbst eintragen, Quellenprüfung, Korrekturen, Fassungsverlauf, Zuordnungen und jedes Übungsblattergebnis bleiben über ihre vorhandenen Aktionen erreichbar. Vorschau und Bearbeiten speichern erst nach Bestätigung; die bestehende Erlaubnis je Evaluation und das Ersetzen von Namen bleiben erhalten."}
+    ],
+    bugfixes: []
+  }, {
     version: "V 0.166.1 (Betaversion)",
     epics: [],
     stories: [

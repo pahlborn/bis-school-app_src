@@ -53,6 +53,7 @@
     { "key": "pw_", "praefix": true, "bereich": "geraet", "abgleich": "lokal", "sicherung": false },
     { "key": "parentPin", "bereich": "geraet", "abgleich": "lokal", "sicherung": false, "hinweis": "alte Eltern-PIN: nur ohne Konten (unbebauter Stand, Tests); mit Konten loescht dropOldKeys sie beim Start (04.11.). focus/focusOn/focusOff (alte Fokus-Form) gibt es nicht mehr - dropOldKeys loescht sie beim Start in jedem Kind-Bereich" },
     { "key": "muted", "bereich": "geraet", "abgleich": "letzte-gilt", "sicherung": false, "hinweis": "heute je Geraet; ab Stufe 2 je Person: Kind profile_set muted (3b-1b-4), Erwachsene person_set muted (3b-1c)" },
+    { "key": "displayName", "bereich": "person", "abgleich": "letzte-gilt", "sicherung": false, "hinweis": "optional adult display label; own person_set only, no legacy device fallback; children reuse name/lastName" },
     { "key": "parentLang", "bereich": "person", "abgleich": "letzte-gilt", "sicherung": false, "hinweis": "heute je Geraet; ab 3b-1c Ereignis person_set parentLang (Personen-Bereich)" },
     { "key": "migr", "bereich": "geraet", "abgleich": "lokal", "sicherung": false, "hinweis": "Protokoll des Umzugs auf Kennungen (S11 P2)" },
     { "key": "conceptSeen", "bereich": "person", "abgleich": "letzte-gilt", "sicherung": false, "hinweis": "Erwachsene, die \"Das Konzept von Big Quest\" (bis 05.11. \"So funktioniert Big Quest\") schon geoeffnet haben (Hinweis \"Neu hier?\", Konzept Elternbereich B4); ab 3b-1c Ereignis person_set conceptSeen" },

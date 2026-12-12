@@ -1,5 +1,7 @@
 # Backlog – gesammelte Entscheidungen und Ideen
 
+**Anzeigenamen, Peter 12.12.2026:** autorisierte Umsetzung als eigener Kandidat 0.166.5-beta, keine weitere Vertagung. [Technische Grenzen und Verhalten](anzeigenamen.md); unabhängige Prüfung und PR-CI bleiben getrennt. Pending PR420/421 und Styleguide-Teil4 sind kein Bestandteil.
+
 Stand 28.11.2026 · **Backlog = Sammlung, kein Umsetzungsauftrag.** Hier stehen Entscheidungen, Ideen und Prüfpunkte, für alle Agenten lesbar – vor allem aus Peters Durchsicht des Klickdummys (claude.ai-Artefakt „Elternbereich Entwurf“), damit nichts verloren geht. In einen Auftrag an Atlas kommen sie erst, wenn Peter „Auftrag schreiben“ sagt (`docs/konzept/fahrplan.md`, Regel 3). Der Name im Klickdummy ist ein Platzhalter: **[Name]** = Name des Kindes.
 
 ## Paket 2 · Rechtliche Bereinigung
