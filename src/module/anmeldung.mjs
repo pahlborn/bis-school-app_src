@@ -304,12 +304,12 @@ export function anmGeraetKonten(liste) {
    speicher: KONTO_SPEICHER of the app - a storage with geraet() (tests: the simulation) or { art: 'github', repo, wurzel,
    basis? } (test instance); ablage: the browser storage (access key: GITHUB_TOKEN_SCHLUESSEL); geraet: the device id; fetch: for GitHub.
    -> the access, or null (no storage; test instance without access key) */
-export function anmZugang(speicher, { ablage, geraet, fetch } = {}) {
+export function anmZugang(speicher, { ablage, geraet, fetch, sperre } = {}) {
   if (speicher && typeof speicher.geraet === 'function') return speicher.geraet(geraet);
   if (speicher && speicher.art === 'github') {
     const token = githubTokenLesen(ablage);
     if (!token) return null;
-    return githubSpeicher({ repo: speicher.repo, token, wurzel: speicher.wurzel || '', ...(speicher.basis ? { basis: speicher.basis } : {}), ...(fetch ? { fetch } : {}) }).geraet(geraet);
+    return githubSpeicher({ repo: speicher.repo, token, sperre, wurzel: speicher.wurzel || '', ...(speicher.basis ? { basis: speicher.basis } : {}), ...(fetch ? { fetch } : {}) }).geraet(geraet);
   }
   return null;
 }
@@ -510,4 +510,42 @@ export function anmPunkteErsetzen(text, ersatz) {
     t = t.replace(re, (_, tag) => '<' + tag + '><b>' + label + '</b> ' + neu + '</' + tag + '>');
   }
   return t;
+}
+
+// A device can hold several accounts. Only the current actor's areas attest its
+// last sync. Rebuild the scope after admission / deletion, never from a cached count.
+export function anmPflichtbereiche({ ablage, konto, now }) {
+  const v = verbindungen({ ablage, konto, now });
+  const required = new Set([bereichName('person', konto.kennung)]);
+  if (konto.art === 'parent') {
+    if (!v.familie || !v.eltern.includes(konto.kennung)) return null;
+    required.add(bereichName('familie', v.familie));
+    for (const child of v.kinder) {
+      for (const type of ['kind:lern','kind:privat','schule','eltern:allg']) required.add(bereichName(type, child.id));
+      for (const event of JSON.parse(ablage.getItem(child.pre+'events') || '[]')) {
+        if (event?.type === 'grant_set' || event?.type === 'grant_revoked') required.add(bereichName('freigabe',event.payload.grant));
+      }
+    }
+  } else if (konto.art === 'child') {
+    if (!v.kinder.length) return null;
+    for (const type of ['kind:lern','kind:privat','schule']) required.add(bereichName(type,konto.kennung));
+  }
+  return required;
+}
+
+export function anmAbschluss({ ablage, konto, bericht, now }) {
+  if (!konto || !bericht?.bereiche || !Array.isArray(bericht.verworfen)) return false;
+  const required = anmPflichtbereiche({ablage,konto,now});
+  if (!required || bericht.verworfen.some(v=>required.has(v.bereich))) return false;
+  for (const name of required) {
+    if (konto.art==='parent' && name.startsWith('kind:lern:') &&
+        !anmKindDatenGeladen({ablage,kind:name.slice('kind:lern:'.length),bericht,allowEmpty:true})) return false;
+    const b = bericht.bereiche[name];
+    // Newly created empty areas may be presented, but require a subsequent
+    // successful read before they can advance the timestamp.
+    if (!b || b.ok !== true || b.vollstaendig !== true || b.fehler || b.ausgelassen ||
+        b.veraltet || b.erneuerungOffen || b.ohneSchluessel !== 0 || b.zurueckgehalten ||
+        !Array.isArray(b.verworfen) || b.verworfen.length) return false;
+  }
+  return true;
 }

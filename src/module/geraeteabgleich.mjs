@@ -145,7 +145,9 @@ async function gabBereich(o, area, ziel, anker, stand) {
     // task "Export und Loeschen": an area this device knew in the storage (it sent a bundle or read one) has no key
     // entry at all any more - it was deleted (a child, an account). Never make it anew, never send into it.
     const kannte = stand.naechsteNr > 1 || (gabObj(stand.merker) && gabObj(stand.merker.stand) && Object.values(stand.merker.stand).some((n) => n > 0));
-    if (kannte && gabObj(eintraege) && !Object.keys(eintraege).length) {
+    if (!gabObj(eintraege)) throw Object.assign(Error('keys'), {code:'ungueltig'});
+    if (!Object.keys(eintraege).length && zugang.bereichAbwesend) await zugang.bereichAbwesend(area);
+    if (kannte && !Object.keys(eintraege).length) {
       bericht.ok = false; bericht.fehler = 'geloescht';
       return bericht;
     }
@@ -313,13 +315,16 @@ async function gabBereich(o, area, ziel, anker, stand) {
   } catch (err) {
     if (!err || typeof err.code !== 'string') throw err;
     bericht.ok = false; bericht.fehler = err.code;
+    if (err.ursache) bericht.ursache = err.ursache;
     if (err.code === 'limit') bericht.wartezeit = Number.isFinite(err.wartezeit) && err.wartezeit >= 0 ? err.wartezeit : 60000;
   }
   // task "Neuer Schluessel": the admission of this area still has the old keys of a person here (or the area could not be
   // read) - the app must keep alt
   const angekuendigt = (pid) => !stand.ausgang.some((x) => x.event.type === 'member_added' && x.event.author === pid && x.event.payload.person === pid);
   if (Object.keys(personen).some((pid) => personen[pid].alt && (offen(pid) || !angekuendigt(pid) || (!bericht.ok && zul === null)))) bericht.erneuerungOffen = true;
-  bericht.leer=!!((gelesen||bericht.aktion==='angelegt')&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!bericht.verworfen.length&&!stand.ausgang.length&&!stand.unterwegs&&!stand.log.some(x=>bereichVonEreignis(x.event)!=='*'));
+  // A numbering collision while sending may have queued another packet after the read.
+  wartend = wartend || stand.wartend.length > 0;
+  bericht.leer=!!(!wartend&&(gelesen||bericht.aktion==='angelegt')&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!bericht.verworfen.length&&!stand.ausgang.length&&!stand.unterwegs&&!stand.log.some(x=>bereichVonEreignis(x.event)!=='*'));
   bericht.vollstaendig=!!(gelesen&&!wartend&&o.inDieApp&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!stand.ausgang.length&&!stand.unterwegs);
   return bericht;
 }

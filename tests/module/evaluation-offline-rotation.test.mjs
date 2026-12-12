@@ -26,9 +26,9 @@ function appKontenAdapter() {
     assert.ok(begin >= 0 && end > begin); return html.slice(begin, end);
   };
   let idbKopie;
-  const context = vm.createContext({ kontoOffen: new Map(), kontoAlt: new Map(), kontoListe: () => [], kontoFehlerListe: [],
+  const context = vm.createContext({ kontoOperation:null, kontoBericht:null, kontoStatus:{}, kontoOffen: new Map(), kontoAlt: new Map(), kontoListe: () => [], kontoFehlerListe: [],
     kontoIdbTun: async (_, action) => action({ put: (v) => { idbKopie = structuredClone(v); } }) });
-  vm.runInContext(sourceOf('kontoMerken', 'async ') + '\n' + sourceOf('kontoKonto'), context);
+  vm.runInContext(sourceOf('kontoKontextEnde') + '\n' + sourceOf('kontoMerken', 'async ') + '\n' + sourceOf('kontoKonto'), context);
   return { merken: (k) => context.kontoMerken(k), konto: (id) => context.kontoKonto(id), idbKopie: () => idbKopie };
 }
 function geraet(W, d, konto) {

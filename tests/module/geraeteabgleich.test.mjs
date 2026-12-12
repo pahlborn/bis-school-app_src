@@ -205,3 +205,25 @@ test('E1 an older readable version without the current version cannot attest com
  const read=await schluesselLesen(K.z,area,{ich:'p_k1',meineSchluessel:P.p_k1.keys,mitglieder:members});assert.equal(read.aktuell,2);assert.deepEqual([...read.keys.keys()],[1]);assert.ok(read.lesbar.size>0);
  const result=await K.sync();assert.equal(result.bereiche[area].ok,true);assert.equal(result.bereiche[area].verworfen.length,0);assert.equal(JSON.parse(K.a.getItem(GERAETEABGLEICH_SPEICHER.staende))[area].wartend.length,0);assert.equal(result.bereiche[area].vollstaendig,false,'older readable data alone cannot resolve an alert');assert.equal(result.bereiche[area].leer,false);
 });
+
+test('SYNC-001 · a number conflict after reading leaves work open until replay',async()=>{
+  const welt=lokalerSpeicher({now:()=>T0}),E=geraet(welt,'d_E1',['p_e1']),K=geraet(welt,'d_K1',['p_k1']);
+  await E.sync();
+  await K.sync();
+  const event=K.schreibt('p_k1','answer',antwort('collision'),10);
+  const area='kind:lern:p_k1';
+  let collision=false;
+  const zugang={...K.z,put:async(a,device,packet)=>{
+    if(a===area&&!collision){
+      collision=true;
+      const previous=await K.z.get(area,device+'/1');
+      await K.z.put(a,device,{nr:packet.nr,inhalt:previous});
+    }
+    return K.z.put(a,device,packet);
+  }};
+  const first=(await K.sync({zugang})).bereiche[area];
+  assert.deepEqual([collision,first.ok,first.vollstaendig,first.leer],[true,true,false,false]);
+  assert.equal((await K.sync()).bereiche[area].vollstaendig,true);
+  await E.sync();
+  assert.equal(E.log().filter(e=>e.id===event.id).length,1);
+});

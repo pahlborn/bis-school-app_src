@@ -107,7 +107,13 @@ test('Teil1 parent worksheet uses canonical inline Help/actions and restores the
 
 test('Teil1 relocated Concept source/school links and configured Help mail preserve departure confirmation and real reading origin',async t=>{
  const {readFile,writeFile}=await import('node:fs/promises'),{root,styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs'),{historicalModuleRoot}=await import('./ui-korrektur-erhalt-hilfen.mjs'),{detailsOeffnen}=await import('./app-hilfen.mjs');
- const modules=await historicalModuleRoot(t,'7d494108',root),file=modules+'/elternuebersicht.mjs',moduleText=await readFile(file,'utf8');assert.ok(moduleText.includes("export const BQ_SUPPORT_EMAIL = '';"));await writeFile(file,moduleText.replace("export const BQ_SUPPORT_EMAIL = '';","export const BQ_SUPPORT_EMAIL = 'synthetic-support@example.invalid';"));
+ const modules=await historicalModuleRoot(t,'7d494108',root);
+ // The fixture uses today's app controller. Supply its sync dependencies while
+ // keeping the exact historical Help module and the configured-address check.
+ for(const name of ['anmeldung','geraeteabgleich','github','konto','parent-loading']){
+  await writeFile(modules+'/'+name+'.mjs',await readFile(root+'src/module/'+name+'.mjs'));
+ }
+ const file=modules+'/elternuebersicht.mjs',moduleText=await readFile(file,'utf8');assert.ok(moduleText.includes("export const BQ_SUPPORT_EMAIL = '';"));await writeFile(file,moduleText.replace("export const BQ_SUPPORT_EMAIL = '';","export const BQ_SUPPORT_EMAIL = 'synthetic-support@example.invalid';"));
  const raw=await readFile(root+'index.html','utf8'),source=raw.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__teil1ExitCalls=[];performParentExit=(url,target)=>window.__teil1ExitCalls.push({url,target});})();</script>`),f=await styledFixture(t,{source,moduleRoot:modules}),p=f.page;
  await p.locator('#pHelp').click();await p.locator('#pLearnMore [data-phelp-concept="control"]').click();await detailsOeffnen(p,'[data-parent-concept] details');
  for(const school of[false,true]){
