@@ -5,6 +5,13 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Display names · Anzeigenamen · 0.166.5-beta (12.12.2026, draft)
+
+- EN: Parents, teachers, and admins open Menu › My profile, enter an optional display name, and Save. Leave it blank to display the user name. The name syncs to your other signed-in devices. A parent invitation can suggest this initial name for the recipient’s profile; the recipient can edit or clear it.
+- EN: Children use My profile for their existing first and last names. The profile button falls back to the user name when the first name is blank. Equal names are allowed; person choices and grants keep the user name visible. A name changes labels only; it never changes a login, family, role, or permission.
+- DE: Eltern, Lehrkräfte und Admins öffnen Menü › Mein Profil, tragen einen freiwilligen Anzeigenamen ein und wählen Speichern. Ein leeres Feld zeigt den Benutzernamen. Der Name wird auf die eigenen angemeldeten Geräte abgeglichen. Eine Elterneinladung kann diesen ersten Namen für das Profil vorschlagen; die eingeladene Person kann ihn ändern oder leeren.
+- DE: Kinder verwenden unter My profile weiter Vor- und Nachnamen. Ist der Vorname leer, zeigt der Profilknopf den Benutzernamen. Gleiche Namen sind erlaubt; Personenwahl und Freigaben zeigen weiter den Benutzernamen. Ein Name ändert nur Beschriftungen, keine Anmeldung, Familie, Rolle oder Berechtigung.
+
 ## Kriterienfeldgruppen · 0.166.4-beta (11.12.2026, Entwurf)
 
 - Beim Übernehmen und Korrigieren einer Evaluation sowie beim Neu-Zuordnen steht jedes Kriterium in derselben Feldgruppe mit beschrifteter Legende. Weitere Kriterien erhalten denselben Aufbau.

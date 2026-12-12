@@ -133,7 +133,7 @@ const EV_SPEC = {
   story_read: ['story:str', ''],                                       // the story moves to the end (geschichten.mjs storyMarkRead)
   // settings of one person (task 3b-1c; area person:<id>, before only on the device): language of the grown-ups' area,
   // sound switch of a grown-up, "How Big Quest works" opened (day). Written by the person itself, into its own area.
-  person_set: ['field:enum(parentLang|muted|conceptSeen) value:any', ''],
+  person_set: ['field:enum(parentLang|muted|conceptSeen|displayName) value:any', ''],
   // "At a glance" (index.html glanceBase): the state at the last visit of a parent, per child ("last wins" per child)
   glance_set: ['child:pid value:obj', ''],
   // the last backup of the child's data (index.html makeBackup, key lastBackup; area eltern:allg)
@@ -194,6 +194,7 @@ export function checkEvent(e) {
     const { req, opt } = EV_PARSED[e.type];
     for (const [f, ok] of Object.entries(req)) { if (!evHas(e.payload, f)) err.push(`payload.${f}: missing`); else if (!ok(e.payload[f])) err.push(`payload.${f}: invalid`); }
     for (const [f, ok] of Object.entries(opt)) if (evHas(e.payload, f) && !ok(e.payload[f])) err.push(`payload.${f}: invalid`);
+    if(e.type==='person_set' && e.payload.field==='displayName' && !(typeof e.payload.value==='string' && e.payload.value.length<=40))err.push('payload.value: invalid display name');
     if(e.type==='restore_state'&&!restoreStateValid(e.payload.field,e.payload.state))err.push('payload.state: invalid restore checkpoint');
     if(e.type==='rank_seen' && evHas(e.payload,'after') && (e.payload.policy!=='legacy.v1' || e.payload.after===e.id))err.push('payload.after: requires a preceding title policy');
     if (e.type === 'school_evaluation') {

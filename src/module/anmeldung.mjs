@@ -361,7 +361,7 @@ export const anmNameVorschlag = ({ zugang, anzeigename }) => anmeldenameVorschla
 /* start QR code for a new child / invitation of the second parent / invitation of a parent by the admin /
    new password of a child / withdraw */
 export const anmKindAnlegen = ({ zugang, ablage, konto, anmeldename, anzeigename, now }) => kindAnlegen({ zugang, ablage, konto, anmeldename, anzeigename, now });
-export const anmElternEinladen = ({ zugang, ablage, konto, anmeldename, now }) => elternteilEinladen({ zugang, ablage, konto, anmeldename, now });
+export const anmElternEinladen = ({ zugang, ablage, konto, anmeldename, anzeigename, now }) => elternteilEinladen({ zugang, ablage, konto, anmeldename, anzeigename, now });
 export const anmAdminElternEinladen = ({ zugang, ablage, konto, anmeldename, anzeigename, now }) => adminElternEinladen({ zugang, ablage, konto, anmeldename, anzeigename, now });
 export const anmKindNeu = ({ zugang, ablage, konto, kind, now }) => kindPasswortNeu({ zugang, ablage, konto, kind, now });
 export const anmZurueckziehen = ({ zugang, ablage, konto, id, now }) => einladungZurueckziehen({ zugang, ablage, konto, id, now });

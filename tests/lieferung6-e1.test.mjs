@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {e1Fixture,actualRejection,seedHistory,observeOnPage,oldHistory} from './lieferung6-e1-hilfen.mjs';
-import {elternMenueAktion} from './app-hilfen.mjs';
+import {e1Fixture,actualRejection,actualSync,seedHistory,observeOnPage,oldHistory} from './lieferung6-e1-hilfen.mjs';
+import {elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 import {register} from './paket3-schritt2-hilfen.mjs';
 async function issue(p){await p.evaluate(()=>location.hash='#eltern/hilfe/BQ-3002');await p.locator('[data-issue="BQ-3002"][open]').waitFor();}
 
@@ -30,6 +30,15 @@ test('E1 historical/technical DOM is Admin-only with unchanged area permissions,
  const teacher=await f.newDevice(),q=teacher.page;await q.goto(await f.roleLink('teacher','synthetic-e1-teacher'));await register(q);await q.locator('#recGo').click();await q.locator('#welcomeGo').click();await q.locator('#pMenu').waitFor();await seedHistory(q);await issue(q);assert.equal(await q.locator('[data-sync-history],.pdiag dd,[data-sync-current]').count(),0);assert.deepEqual(admin.errors,[]);assert.deepEqual(teacher.errors,[]);assert.deepEqual(f.errors,[]);
 });
 
+
+test('E1 browser sync fixture retains its promise under native GC and propagates failure and noncompletion',async t=>{
+ const browser=await browserStarten();t.after(()=>browser.close());const context=await browser.newContext(),page=await context.newPage(),cdp=await context.newCDPSession(page);
+ // Isolated synthetic promise producer tests the fixture; the original tests above use real encrypted sync.
+ await page.evaluate(()=>{window.__step2={kontoAbgleich:()=>new Promise(resolve=>{window.__completeSyntheticSync=()=>resolve({synthetic:true});})};});
+ const pending=actualSync(page);await page.waitForFunction(()=>!!window.__e1SyncOperation?.promise);await cdp.send('HeapProfiler.collectGarbage');assert.equal(await page.evaluate(()=>window.__e1SyncOperation.done),false,'GC never substitutes a completed result');await page.evaluate(()=>window.__completeSyntheticSync());assert.deepEqual(await pending,{synthetic:true});assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'completed operation is released');
+ await page.evaluate(()=>{window.__step2.kontoAbgleich=()=>Promise.reject(new Error('synthetic producer failure'));});await assert.rejects(actualSync(page),/synthetic producer failure/);assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'failed operation is released');
+ await page.evaluate(()=>{window.__step2.kontoAbgleich=()=>new Promise(()=>{});});await assert.rejects(actualSync(page,{timeout:100}),error=>error.name==='TimeoutError','an operation that never settles fails within its bound');assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'timed-out fixture reference is released');
+});
 test('E1 retained actual sync promise propagates native cancellation and disposes its one real remote handle',async t=>{
  const f=await e1Fixture(t),p=f.page;let disposed=0;const actualHandle=p.evaluateHandle.bind(p);
  p.evaluateHandle=async(...args)=>{const h=await actualHandle(...args),dispose=h.dispose.bind(h);h.dispose=async()=>{disposed++;return dispose();};return h;};

@@ -1,3 +1,5 @@
+import {invertC20File} from './eltern-styleguide-c20-inversen.mjs';
+import {invertDisplayNameFile} from './anzeigenamen-inversen.mjs';
 import {assertC20ProtectedGuide,invertC20GuideFile,c20GuidePin} from './eltern-styleguide-c20-guide-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -46,10 +48,12 @@ test('Teil3 exact additive inverse restores baseline and rejects old combined st
  const base=execFileSync('git',['show',teil3Pin.baseline+':index.html'],{cwd:new URL('../',import.meta.url),encoding:'utf8',maxBuffer:12e6});
  assert.ok(raw.includes("de?'So spannend dürfen sie höchstens sein:':'Stories may be at most:'"),'exact Guide6 German story-limit slot and retained English');assert.ok(!raw.includes('Geschichten dürfen höchstens so spannend sein:'),'old German slot cannot return');
  assert.equal(invertTeil3File('index.html',raw),base);assert.doesNotThrow(()=>invertLieferung6Source(raw));
- for(const edit of teil3Pin.edits){const mutant=raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,raw);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
+ const part3Raw=invertC20File('index.html',raw);
+ for(const edit of teil3Pin.edits){const mutant=part3Raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,part3Raw);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
  for(const point of ["parentRoute()?.detail!=='grant'",'function grantLog','function parentKidAccess','function applyRestore','function recordAnswer','function kontoAbgleich']){assert.ok(raw.includes(point));assert.throws(()=>invertLieferung6Source(raw.replace(point,point+'FORBIDDEN')),assert.AssertionError,point);}
  assertC20ProtectedGuide(new URL('../',import.meta.url),teil3Pin.baseline);
- for(const folder of ['src/module/'])assert.equal(execFileSync('git',['diff',teil3Pin.baseline,'--',folder],{cwd:new URL('../',import.meta.url),encoding:'utf8'}),'');
+ const root=new URL('../',import.meta.url);
+ const displayModules=['src/module/anmeldung.mjs','src/module/einladung.mjs','src/module/ereignisse.mjs','src/module/kinddaten.mjs','src/module/konto.mjs','src/module/lesen.mjs'];assert.deepEqual(execFileSync('git',['diff',teil3Pin.baseline,'--name-only','--','src/module/'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),displayModules,'only the six exactly pinned display-name modules');for(const file of displayModules)assert.equal(invertDisplayNameFile(file,readFileSync(new URL(file,root),'utf8')),execFileSync('git',['show',teil3Pin.baseline+':'+file],{cwd:root,encoding:'utf8'}),'every original module byte after only the exact authorized inverse');
  for(const [file,pin]of Object.entries(c20GuidePin.guideFiles)){
   const old=execFileSync('git',['show',teil3Pin.baseline+':'+file],{cwd:new URL('../',import.meta.url),encoding:'utf8'});assert.equal(invertC20GuideFile(file,old),old,'unchanged old Guide remains valid');let approved=old;
   for(const edit of pin.edits){assert.equal(approved.split(edit.before).length,2,'one exact original guide hunk');approved=approved.replace(edit.before,()=>edit.after);}
@@ -231,4 +235,42 @@ test('Teil3 complete primary control groups retain native fields and sinks while
  const file=await p.evaluate(async()=>{const data=window.__p3.backupData(),audio=[],body={format:'bq-sicherung-1',child:window.__step2.selectedId(),createdAt:'2026-12-01T12:00:00Z',data,audio};body.sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({data,audio}))))).map(n=>n.toString(16).padStart(2,'0')).join('');return JSON.stringify(body);}),before=await grantState(p);await p.locator('#pRestoreFile').setInputFiles({name:'synthetic-group-proof.json',mimeType:'application/json',buffer:Buffer.from(file)});await p.locator('#pRestoreGo').waitFor();const preview=p.locator('#pRestorePreview .bq-actions');assert.equal(await direct(preview),true);assert.deepEqual(await inventoryGroup(preview),await inventoryGroup(step(11,3).locator('.bq-inset .bq-actions')));await p.locator('#pRestoreCancel').click();assert.equal(await grantState(p),before,'preview/cancel does not write grant/event data');
  await open(p.locator('#pDataExport'));const family=p.locator('[data-backup-data] .bq-disclosure__body > .bq-flow-nav'),familyReference=step(11,5).locator('.bq-flow-nav');assert.equal(await family.locator(':scope > [data-parent-data]').count(),1);assert.deepEqual(await inventoryGroup(family),await inventoryGroup(familyReference));await family.evaluate(e=>e.classList.remove('bq-flow-nav'));assert.notDeepEqual(await inventoryGroup(p.locator('[data-parent-data]').locator('xpath=..')),await inventoryGroup(familyReference),'old plain Family-action wrapper is rejected');await p.locator('[data-parent-data]').evaluate(e=>e.parentElement.classList.add('bq-flow-nav'));
  await retainedActualSync(f.K.page);await retainedActualSync(p);await elternSeite(p,'devices');const dev=page6.locator('[data-l4-id="6.2"]');await open(dev);await p.locator('[data-kweg]').first().click();await dev.locator('[data-l4-open="device-child-remove"]').click();const ref=dev.locator('[data-l4-panel="device-child-remove"] [data-l4-open="device-child-removed"]');await inventoryPlainAction(p.locator('#kWegJa'),ref);const unchanged=await grantState(p);await p.locator('#kBack').click();assert.equal(await grantState(p),unchanged,'device confirmation Back invokes no removal');assert.deepEqual(f.errors,[]);
+});
+
+test('Family invitations keep the optional label, distinct login and selected export language together',async t=>{
+ const f=await styledFixture(t),p=f.page;
+ await p.setViewportSize({width:390,height:844});
+ // Inspect the language inside the browser. Never log the invitation or link.
+ await p.evaluate(()=>{
+  Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});
+  Object.defineProperty(navigator,'share',{configurable:true,value:async({files})=>{
+   const doc=new DOMParser().parseFromString(await files[0].text(),'text/html');
+   window.__exportLanguage=doc.documentElement.lang;
+  }});
+ });
+ for(const [ui,language,display] of [['de','en','Shared adult'],['en','de','']]){
+  await elternSeite(p,'family');
+  await elternMenueAktion(p,'[data-plang="'+ui+'"]');
+  await p.locator('#kElternEinladen').click();
+  const panel=p.locator('[data-account-page="family"][data-account-panel="eltern"]');
+  const label=panel.locator('#kElternDisplay');
+  assert.equal(await label.isVisible(),true);
+  assert.equal(await label.evaluate(e=>!e.required && e.maxLength===40 && e.labels.length===1),true);
+  assert.equal(await panel.locator('#kElternLang').inputValue(),ui);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  const login='fixture.second.'+ui;
+  await panel.locator('#kElternLogin').fill(login);
+  await label.fill(display);
+  await panel.locator('#kElternLang').selectOption(language);
+  await panel.locator('#kElternGo').click();
+  await p.locator('#kQrMail').click();
+  await p.locator('[data-parent-exit-continue]').click();
+  await p.waitForFunction(lang=>window.__exportLanguage===lang,language);
+  await p.locator('#kQrFertig').click();
+  const row=p.locator('.bq-table-row:has([data-kzurueck])');
+  assert.equal(await row.evaluate((e,{login,display})=>e.textContent.includes(display?display+' ('+login+')':login),{login,display}),true);
+  await row.locator('[data-kzurueck]').click();
+  await p.locator('#kElternEinladen').waitFor();
+ }
+ assert.deepEqual(f.errors,[]);
 });

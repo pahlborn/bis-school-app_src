@@ -333,7 +333,7 @@ async function ktoAusgeben(zugang, aussteller, inhalt, code, s, rand) {
    -> { code, id, pruef, kennung, anmeldename, art, gueltigBis, fingerabdruck } - the code goes into the start link / QR
       code (with the issuer's fingerabdruck), never into the storage; id = the invitation (to withdraw it: invite.delete);
       pruef = key of the proof in the new account's directory entry (kontoBeweisPruefen), kept by the issuer */
-export async function startcodeAusstellen({ zugang, aussteller = null, anmeldename, art, familie, now, rand = ktoRand } = {}) {
+export async function startcodeAusstellen({ zugang, aussteller = null, anmeldename, art, familie, displayName, now, rand = ktoRand } = {}) {
   ktoZugang(zugang);
   if (!Number.isFinite(now)) throw ktoFalsch('"now" fehlt.');
   if (!KONTO_ARTEN.includes(art)) throw ktoFehler('nicht-erlaubt');
@@ -346,6 +346,7 @@ export async function startcodeAusstellen({ zugang, aussteller = null, anmeldena
   if ((await zugang.directory(await kontoLookup(n))) !== null) throw ktoFehler('name-vergeben');
   const code = ktoB64url(rand(16)), kennung = kontoKennung(rand), gueltigBis = now + KONTO_STARTCODE_MS;
   const inhalt = { v: 1, anmeldename: n, kennung, art, ausgestellt: now, gueltigBis, aussteller: aussteller === null ? null : { kennung: aussteller.kennung, art: aussteller.art, pub: { ...aussteller.pub } } };
+  if (art !== 'child' && typeof displayName === 'string' && displayName.trim()) inhalt.displayName = displayName.trim().slice(0, 40);
   if (zweiterElternteil) inhalt.familie = { person: familie.person, pub: { ...familie.pub } };
   return ktoAusgeben(zugang, aussteller, inhalt, code, await ktoStart(code), rand);
 }
@@ -381,6 +382,7 @@ async function ktoStartLesen(s, gespeichert) {
   try { x = JSON.parse(await openEntryText(s.key, gespeichert, s.aad)); } catch (e) { return null; }
   const i = ktoObj(x) ? x.inhalt : null;
   if (!ktoObj(i) || i.v !== 1 || kontoName(i.anmeldename) !== i.anmeldename || !ktoPid(i.kennung) || !KONTO_ARTEN.includes(i.art) || !Number.isFinite(i.ausgestellt) || i.gueltigBis !== i.ausgestellt + KONTO_STARTCODE_MS) return null;
+  if (i.displayName !== undefined && !(i.art !== 'child' && typeof i.displayName === 'string' && i.displayName.length <= 40)) return null;
   if (i.aussteller === null) return i.art === 'admin' && x.sig === null && i.familie === undefined && i.neu === undefined ? { inhalt: i, sig: null } : null;
   const a = i.aussteller;
   if (!ktoObj(a) || !ktoPid(a.kennung) || !ktoPub(a.pub) || !(KONTO_AUSSTELLER[a.art] || []).includes(i.art) || !ktoStr(x.sig)) return null;
@@ -490,6 +492,7 @@ export async function ersteAnmeldung({ zugang, code, passwort, fingerabdruck, no
     anker: inhalt.art !== 'child' ? null : ankerVon(inhalt.neu ? inhalt.anker : inhalt.aussteller),
     familie: inhalt.familie ? { person: inhalt.familie.person, role: 'parent', pub: { ...inhalt.familie.pub } } : null,
     neu: inhalt.neu === true,
+    ...(inhalt.displayName !== undefined ? { displayName: inhalt.displayName } : {}),
   };
   try {
     if (inhalt.neu) return { ...(await ktoNeustart(zugang, s, inhalt, gelesen.sig, passwort, runden, rand)), wiederherstellungscode: null, ...dazu };

@@ -1,9 +1,10 @@
 # Backlog – gesammelte Entscheidungen und Ideen
 
-## Vertagt: optionaler Eltern-Anzeigename (Peter, 11.12.2026)
+## Freiwillige Anzeigenamen · Entscheidungen vom 11. und 12.12.2026
 
-Peter hat den in [Draft PR420](https://github.com/pahlborn/bis-school-app_src/pull/420) offenen optionalen Eltern-Anzeigenamen ausdrücklich auf später vertagt. Im C20-Nachtrag 0.166.4-beta erfolgt keine Namens-Anbindung. Kein neuer Termin; spätere Bearbeitung als eigener Backlogpunkt.
+Peter vertagte den optionalen Namen für eingeladene Eltern am 11.12. bei [#420](https://github.com/pahlborn/bis-school-app_src/pull/420). Der C20-Nachtrag 0.166.4-beta blieb deshalb ohne Namensanbindung.
 
+Am 12.12. gab Peter die [Anzeigenamen](anzeigenamen.md) für 0.166.5-beta frei. #423 führt diesen Auftrag mit #420 und #421 zusammen. Die unabhängige Prüfung und die PR-CI bleiben getrennt. Teil 4 folgt gesondert.
 
 Stand 28.11.2026 · **Backlog = Sammlung, kein Umsetzungsauftrag.** Hier stehen Entscheidungen, Ideen und Prüfpunkte, für alle Agenten lesbar – vor allem aus Peters Durchsicht des Klickdummys (claude.ai-Artefakt „Elternbereich Entwurf“), damit nichts verloren geht. In einen Auftrag an Atlas kommen sie erst, wenn Peter „Auftrag schreiben“ sagt (`docs/konzept/fahrplan.md`, Regel 3). Der Name im Klickdummy ist ein Platzhalter: **[Name]** = Name des Kindes.
 

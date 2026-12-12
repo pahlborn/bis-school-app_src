@@ -11,18 +11,28 @@ export async function e1Fixture(t,{history=false,contextOptions={}}={}){
 }
 export async function seedHistory(page){await page.evaluate(records=>{const area='person:'+window.__step2.kontoIch().kennung;localStorage.setItem('bq_abgleichVerworfen',JSON.stringify(records.map(r=>({...r,bereich:area}))));window.__step2.renderSheets();},oldHistory('fixture-area'));}
 export async function observeOnPage(page,records,options){await page.evaluate(report=>{window.__e1.observe(report);window.__step2.renderSheets();},observedReport(records,options));}
-// Chromium can collect an async promise after the capture switches browsers.
-// Keep the SAME one-call operation rooted through a remote handle until its actual
-// result has crossed the driver boundary; never retry the sync or export credentials.
-export async function retainedActualSync(page){
- const operation=await page.evaluateHandle(()=>{const promise=window.__step2.kontoAbgleich();promise.catch(()=>{});return{promise};});
- try{return await operation.evaluate(async operation=>await operation.promise);}
- finally{await operation.dispose();}
+// Keep exactly one sync operation alive until completion, error or timeout.
+// The handle roots it in Chromium. The page reference lets the GC test observe it.
+export async function actualSync(page,{timeout=30000}={}){
+ const operation=await page.evaluateHandle(()=>{
+  const op={done:false,promise:window.__step2.kontoAbgleich()};
+  window.__e1SyncOperation=op;
+  op.promise.then(()=>{op.done=true;},()=>{op.done=true;});
+  return op;
+ });
+ try{
+  await page.waitForFunction(op=>op.done,operation,{timeout});
+  return await operation.evaluate(op=>op.promise);
+ }finally{
+  try{await operation.evaluate(op=>{if(window.__e1SyncOperation===op)delete window.__e1SyncOperation;});}
+  finally{await operation.dispose();}
+ }
 }
+export {actualSync as retainedActualSync};
 export async function actualRejection(f,{device='d_SyntheticE1',format=false,area}={}){
- await retainedActualSync(f.page);
+ await actualSync(f.page);
  area=area||await f.page.evaluate(()=>'person:'+window.__step2.kontoIch().kennung);
  const access=githubSpeicher({repo:'example/synthetic-p3-fix',token:'synthetic-local-p3-fix-access',basis:f.storage.basis}).geraet(device);
  await access.put(area,device,{nr:1,inhalt:format?{v:0}:{v:1,kv:1,eintraege:[{id:'e_bad',iv:'AAAA',ct:'AAAA'}]}});
- const report=await retainedActualSync(f.page);return{area,report};
+ const report=await actualSync(f.page);return{area,report};
 }

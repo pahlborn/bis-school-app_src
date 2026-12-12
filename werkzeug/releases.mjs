@@ -10,12 +10,20 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [
+      {en: "Parents, teachers, and admins can set or clear an optional display name under Menu › My profile. Children keep their existing profile names; clearing a name uses the user name as the display fallback. Your own name follows your account to your other devices.", de: "Eltern, Lehrkräfte und Admins können unter Menü › Mein Profil einen freiwilligen Anzeigenamen eintragen oder leeren. Kinder behalten ihre vorhandenen Profilnamen; ein leerer Name verwendet den Benutzernamen als Anzeige. Der eigene Name folgt dem Konto auf weitere Geräte."},
+      {en: "Parent invitations can include a display name for the recipient’s own profile. Equal display names are welcome. Logins, family membership, grants, and access stay tied to the existing user names and identities.", de: "Elterneinladungen können einen Anzeigenamen für das eigene Profil der eingeladenen Person enthalten. Gleiche Anzeigenamen sind möglich. Anmeldung, Familienzugehörigkeit, Freigaben und Zugriffe bleiben an die vorhandenen Benutzernamen und Identitäten gebunden."}
+    ],
+    bugfixes: []
+  },
+  history: [{
+    version: "V 0.166.4 (Betaversion)",
+    epics: [],
     stories: [],
     bugfixes: [
       {en: "Evaluation criteria use the shared fieldset and legend component during entry, correction, and reassignment. Newly added criteria use the same component. Preview, ratings, source evidence, and confirmation keep their existing behavior.", de: "Evaluationskriterien verwenden beim Übernehmen, Korrigieren und Neu-Zuordnen den gemeinsamen Feldgruppen- und Legendenbaustein. Hinzugefügte Kriterien verwenden denselben Baustein. Vorschau, Einstufungen, Quellenbelege und Bestätigung behalten ihren bisherigen Ablauf."}
     ]
-  },
-  history: [{
+  }, {
     version: "V 0.166.3 (Betaversion)",
     epics: [],
     stories: [

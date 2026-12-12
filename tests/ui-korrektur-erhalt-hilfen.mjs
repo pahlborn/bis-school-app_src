@@ -112,7 +112,20 @@ export async function correctionSnapshot(page,{baseline=false,grantComposite=fal
  // L6 exact presentation adapter: validate both complete versions of the
  // changed header before comparing its retained selected-child fact.
  const header=document.querySelector('#aboutBody .bq-parent-header'),l6=!!header?.querySelector('.bq-parent-bar .bq-parent-flag'),headerParts=header?[...header.querySelectorAll('.bq-parent-bar,.bq-parent-title,#pMenuPopup,#pKidPopup')]:[];
- if(header){const name=norm(header.querySelector('.bq-parent-child')?.textContent),menu=norm(header.querySelector('#pMenuPopup')?.textContent),bar=norm(header.querySelector('.bq-parent-bar')?.textContent);if(bar!==(l6?'☰HilfeAbmelden':'Elternbereich ·'+name+'Hilfe☰'))issues.push('L6 exact header bar');if(menu!==(l6?'Evaluations & Aufgabensteuerung⚙ EinstellungenÜber Big Quest':'Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden'))issues.push('L6 exact chapter menu');if(l6&&norm(header.querySelector('.bq-parent-title')?.textContent)!=='👪 ElternbereichKind'+name)issues.push('L6 exact selected-child row');}
+ // Exclude only the verified profile action. Keep direct text nodes in the exact menu comparison.
+ const popup=header?.querySelector('#pMenuPopup'),menuCopy=popup?.cloneNode(true);
+ const ownName=header?.querySelector('#kOwnName'),ownAction=header?.querySelector('#kMeinProfil');
+ if(ownName||ownAction){
+  const username=window.__step2?.kontoIch()?.anmeldename;
+  const valid=username&&ownName&&ownAction&&header.querySelectorAll('#kOwnName').length===1&&header.querySelectorAll('#kMeinProfil').length===1
+   &&ownName.tagName==='P'&&ownName.className==='bq-muted'&&ownName.parentElement===popup?.parentElement&&norm(ownName.textContent)===norm(username)
+   &&popup?.firstElementChild===ownAction&&ownAction.tagName==='BUTTON'&&ownAction.type==='button'&&ownAction.className==='bq-button bq-button--secondary bq-parent-item'
+   &&ownAction.getAttributeNames().sort().join(',')==='class,id,type'&&!ownAction.children.length&&norm(ownAction.textContent)===norm('Mein Profil · '+username);
+  if(valid)menuCopy.firstElementChild.remove();
+  else issues.push('exact authorized own-profile header and action');
+  if(ownName)headerParts.push(ownName);
+ }
+ if(header){const name=norm(header.querySelector('.bq-parent-child')?.textContent),menu=norm(menuCopy?.textContent),bar=norm(header.querySelector('.bq-parent-bar')?.textContent);if(bar!==(l6?'☰HilfeAbmelden':'Elternbereich ·'+name+'Hilfe☰'))issues.push('L6 exact header bar');if(menu!==(l6?'Evaluations & Aufgabensteuerung⚙ EinstellungenÜber Big Quest':'Evaluations & Aufgabensteuerung⚙ EinstellungenSpracheDeutschEnglishÜber Big QuestAbmelden'))issues.push('L6 exact chapter menu');if(l6&&norm(header.querySelector('.bq-parent-title')?.textContent)!=='👪 ElternbereichKind'+name)issues.push('L6 exact selected-child row');}
  const weakControl=document.querySelector('[data-native-check="pSchoolWeak"]');if(teil2&&weakControl&&weakControl.textContent!=='Nur mit C oder RS')issues.push('exact approved Page5 weak-filter copy');
  const listChild=document.querySelector('[data-eval-list-child]'),selectedChild=header?.querySelector('.bq-parent-child'),selectedLabel=norm(selectedChild?.querySelector(':scope > span:first-child')?.textContent||selectedChild?.textContent);if(teil2&&listChild&&norm(listChild.textContent)!==selectedLabel)issues.push('exact selected-child copy beside the Page5 Back link');
  const sort=document.querySelector('#pEvaluations [data-psf="sort"]');if(teil2&&sort)issues.push('Part2 expressly removed Sort control');if(sort&&(JSON.stringify([...sort.options].map(e=>[e.value,e.textContent]))!==JSON.stringify([['date','Datum (neueste zuerst)'],['subject','Fach'],['level','Einstufung (schwächste zuerst)']])||norm(sort.closest('label').firstChild.textContent)!=='Sortieren'))issues.push('exact historical Sort control before approved5.1 removal');

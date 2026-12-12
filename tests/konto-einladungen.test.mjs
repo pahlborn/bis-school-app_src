@@ -231,7 +231,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   // ... und in der Liste der offenen Einladungen
   const lq = await kindAnlegen(P, 'Lena', 'lena');
   P.klick('#kQrFertig');
-  assert.match(P.abschnitt('family'), /Offene Einladungen[\s\S]*Lena – Kind, gültig bis/);
+  assert.match(P.abschnitt('family'), /Offene Einladungen[\s\S]*Lena \(lena\) – Kind, gültig bis/);
   const knopf = P.S.lauf(() => P.S.$('#aboutBody').querySelector('[data-kzurueck]').dataset.kzurueck);
   P.klick(`[data-kzurueck="${knopf}"]`);
   await P.warten(() => !/Offene Einladungen/.test(P.abschnitt('family') || ''), 'Liste leer');
