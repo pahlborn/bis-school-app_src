@@ -1,0 +1,29 @@
+# Big Quest · Styleguide Stand 7 · Entwurf 1
+
+12. Dezember 2026 · Zur Abstimmung · Seite 2, Quest-Karte
+
+[Interaktiver Vergleich](index.html) · [Bisheriger Styleguide](../styleguide/index.html#seite-2) · [Bisherige Darstellung](../styleguide/lieferung2-23.js)
+
+Grundlage ist Stand 6 vom 7. Dezember 2026 und Big Quest 0.166.5-beta (bf8c8fd9597af1b99012854121ac4d8debd6bf15). Stand 6 bleibt gültig. Dieser Nachtrag betrifft nur die Quest-Karte. App, Aufgabenauswahl, Bewertung und Daten bleiben unverändert.
+
+## Änderungen gegenüber Stand 6
+
+| Kennung | Anlass | Vorschlag |
+| --- | --- | --- |
+| SG-CR-008 | Das frühere C fällt stärker auf als das inzwischen gehaltene M. | A zeigt den aktuellen Übungsstand zuerst. B zeigt die Abfolge von der Evaluation bis zum gehaltenen M. Die Schulevaluation behält ihr Datum und ihren ursprünglichen Wert. |
+| SG-CR-009 | Text, Zahlen und Grafik konkurrieren um Platz. | Der Erklärungstext steht unter dem Balken. 11 von 12 auf Klassenniveau erklären die 92 %. 6 von 6 Folgeaufgaben bestätigen M. Diese Gruppen können sich überschneiden. Die vorhandene Tabelle für alle Schwierigkeitsstufen steht einmal in den aufklappbaren Details. |
+| SG-CR-010 | „Selbst gelöst“ unterstellt Wissen über Hilfe außerhalb der App. „Erste Belege“ bleibt unklar. | Die Tabelle nennt den Versuch und die erfasste Hilfe. Die Übersicht verzichtet auf unklare Hinweise zur Datenmenge und auf eine noch nicht erkennbare Tendenz. Die Bewertung ist aufklappbar erklärt. |
+
+Die Pfeile greifen SG-CR-002 auf. Die Änderungen SG-CR-001 bis SG-CR-007 werden mit diesem Vergleich nicht insgesamt abgenommen.
+
+## Offene Prüfung
+
+Bei angezeigter Lösung können mehrere Einträge auf dieselbe Aufgabe entfallen. Deshalb steht die Summe 13 im Beispiel nicht als gesicherte Zahl verschiedener Aufgaben über der Tabelle. Im gezeigten Beispiel wurde die Lösung 0-mal angezeigt. Eine Doppelzählung in diesem konkreten Fall ist nicht nachgewiesen.
+
+## Prüfung und Entscheidung
+
+Chromium mit simulierten Touch-Eingaben, 320, 390, 820 und 1280 CSS-Pixel, Deutsch und US-Englisch, hell und dunkel. Je 48 Kombinationen in der Projektfassung und im eigenständigen Export. Keine horizontalen Überläufe oder Skriptfehler. Schaltflächen und aufklappbare Zeilen mindestens 44 CSS-Pixel hoch. Kein Test auf einem Apple-Gerät.
+
+[Gestaltung mit Nova](https://github.com/pahlborn/agentarium/issues/147#issuecomment-7652993758) · [Redaktion mit LEXA](https://github.com/pahlborn/agentarium/issues/147#issuecomment-7652995474)
+
+Offen bleibt Peters Auswahl zwischen A und B. Eine Übernahme in die App ist mit diesem Entwurf nicht freigegeben.

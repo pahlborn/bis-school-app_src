@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de" data-palette="honig"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Quest · Styleguide 7 · Quest-Karte</title>
+<link rel="stylesheet" href="../styleguide/bausteine.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bq-bg);color:var(--bq-ink);font:500 16px/1.48 Nunito,system-ui,sans-serif}
+body{--paper:var(--bq-surface);--line:var(--bq-line);--sub:var(--bq-muted);--soft:var(--bq-soft);--green:#146441;--mint:#e7f4e8;--bar:#258456;--gold:#80500f;--tan:#f8eaca}
+[data-theme=dark] body{--green:#adf1c8;--mint:#123e34;--bar:#78d5a5;--gold:#ffdf97;--tan:#493721}
+main,header{width:min(1190px,94%);margin:auto}header,.row,.brand,.controls,nav,.result,summary,.tools{display:flex;align-items:center;gap:12px}
+header,.row,summary,.tools{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand,h1,h2,.big,.num,.label{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.15}
+.brand{font-size:23px}.brand svg{color:var(--green)}.brand span{border-left:1px solid var(--line);padding-left:12px;color:var(--sub);font:700 14px Nunito}
+.controls,nav{gap:4px}button,summary{min-height:44px;cursor:pointer;font:750 15px Nunito;color:inherit}
+button{border:1px solid transparent;border-radius:11px;background:transparent;padding:7px 14px}button:hover,summary:hover{color:var(--green);background:var(--mint)}button:focus-visible,summary:focus-visible{outline:3px solid var(--bq-link);outline-offset:2px}
+nav,.controls{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:3px}
+button[aria-pressed=true]{background:var(--bq-ink);color:var(--paper)}
+h1{font-size:clamp(28px,3vw,39px);margin:7px 0 0;letter-spacing:-.02em}h2{font-size:25px;margin:0 0 3px}
+.tools{margin:30px 0 21px;flex-wrap:wrap}.kicker{font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.grid.single{grid-template-columns:minmax(0,820px);justify-content:center}
+.label{font-size:19px;display:flex;align-items:center;gap:10px;margin:0 0 11px 2px}
+.label span,.pin{display:grid;place-items:center;width:30px;height:30px;background:var(--paper);border:1px solid var(--line);border-radius:50%;font:800 15px Nunito}
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 3px 4px #60410009;border-radius:20px;padding:24px;container-type:inline-size}
+.muted,small{color:var(--sub);font-size:14px}p{margin:0}.title{margin-bottom:20px}.title .muted{font-size:15px}
+.hero{background:var(--mint);color:var(--green);border-radius:15px;padding:20px}
+.hero .kicker{color:inherit}.big{font-size:clamp(22px,5.5cqw,30px);margin:6px 0 8px;letter-spacing:-.012em}
+.result{font-size:15px;font-weight:750;gap:6px}svg{flex:none;vertical-align:middle}
+.score{padding:18px 0 21px}.num{font-size:32px;color:var(--green);white-space:nowrap}.bar{height:12px;border-radius:12px;background:var(--line);position:relative;margin:11px 0 36px}
+.bar>i{display:block;width:91.666667%;height:100%;background:var(--bar);border-radius:12px}
+.tick{position:absolute;left:var(--x);top:-2px;text-align:center;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;color:var(--sub)}
+.tick:before{content:'';display:block;margin:0 auto 4px;width:2px;height:16px;background:var(--bq-ink);box-shadow:0 0 0 1px var(--paper)}
+.score p{font-size:16px}.score strong{color:var(--green)}
+details{border-top:1px solid var(--line)}summary{list-style:none;padding:14px 3px;min-height:54px;font-size:16px;gap:10px}summary::-webkit-details-marker{display:none}
+summary:after{content:'';border:solid currentColor;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg);margin:0 6px 4px auto;flex:none}
+details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.inside{padding:1px 3px 18px;font-size:15px}.inside p+p{margin-top:8px}.source{font-weight:650;color:var(--sub);flex-wrap:wrap}.source:after{margin-left:3px}
+.pill{display:inline-block;background:var(--tan);color:var(--gold);border-radius:8px;padding:4px 9px;font-size:14px;font-weight:750;white-space:nowrap}
+.path{margin:0 0 0 2px;padding:0;list-style:none}.path li{position:relative;padding:1px 0 20px 46px}.path li:last-child{padding-bottom:0}
+.path li:not(:last-child):before{content:'';position:absolute;top:24px;bottom:-12px;width:2px;left:14px;background:var(--line)}
+.pin{position:absolute;left:0;top:0;background:var(--mint);color:var(--green);border-color:transparent}.path li:first-child .pin{background:var(--tan);color:var(--gold)}
+.path li:last-child .pin{background:var(--green);color:var(--paper);top:15px}.path .hero{padding:14px 16px}.path .big{font-size:23px}
+.path .muted{display:block;margin-bottom:4px}.path b{font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+td{text-align:right;font-size:19px;color:var(--green);padding-left:12px;font-weight:800}
+aside{background:var(--soft);border-radius:12px;margin-top:14px;padding:14px}aside p{margin:5px 0}
+.note{margin:20px 0;color:var(--sub);font-size:14px}.log{margin:26px 0 60px}.log p{max-width:79ch;margin:0 0 12px}.log strong{color:var(--green)}
+@container(max-width:390px){.path li{padding-left:36px}.hero{padding:14px}.source span:first-child{width:100%}.path .big{font-size:20px}.num{font-size:27px}.score .row{gap:6px}.kicker{font-size:11px}}
+@media(max-width:930px){.grid{grid-template-columns:1fr}.tools{margin-top:20px}main,header{width:min(740px,94%)}}
+@media(max-width:550px){.card{padding:16px}.brand{font-size:20px}.brand span{font-size:13px}header{padding:13px 0;gap:9px}.tools{gap:14px;margin-bottom:16px}nav{width:100%}button{padding:6px 10px}nav button{flex:1;font-size:14px;padding:6px 4px}.label{font-size:17px}.grid{gap:20px}.controls{margin-left:auto}h2{font-size:22px}}
+</style></head>
+<body><header><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" fill="none"/><path d="M30 9 23 23 9 30 16 16Z" fill="currentColor"/><circle cx="19.5" cy="19.5" r="3" fill="var(--paper)"/></svg>Big Quest<span>Styleguide · 07</span></div><div class="controls"><button id="lang">EN</button><button id="theme">Dunkel</button></div></header>
+<main><div class="tools"><div><div class="kicker" id="meta"></div><h1 id="heading"></h1></div><nav id="switcher"></nav></div>
+<div class="grid" id="cards"></div><p class="note" id="note"></p>
+<details class="log" id="log"><summary id="logtitle"></summary><div id="changes" class="inside"></div></details></main>
+<script>
+const $=s=>document.getElementById(s), tick='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let en=false,dark=false,mode=location.hash==='#A'?'A':location.hash==='#B'?'B':'AB';
+const t=(de,us)=>en?us:de;
+const disclosure=(id,head,body,cls='')=>`<details data-part="${id}"><summary class="${cls}">${head}</summary><div class="inside">${body}</div></details>`;
+function card(v){
+const first=v==='A',date=t('04.12.2026','Dec 4, 2026'),school=t('27.10.2026','Oct 27, 2026'),m='Meeting expectations (M)',c='Consolidating (C)';
+const six=t('Nach Erreichen von M hat Ihr Kind alle 6 Folgeaufgaben beim ersten Versuch richtig beantwortet.','After reaching M, your child answered all 6 follow-up questions correctly on the first try.');
+const standard=t('Stellenwert, Zahlenschreibweise und Null als Platzhalter bis 9999','Place value, number notation, and zero as a placeholder up to 9,999');
+const score=`<section class="score"><div class="row"><b>${t('Aufgaben auf Klassenniveau','Grade-level questions')}</b><span class="num">${t('92 %','92%')}</span></div><div class="bar" aria-hidden="true"><i></i><span class="tick" style="--x:50%">C 50%</span><span class="tick" style="--x:80%">M 80%</span></div><p>${t('<strong>11 von 12</strong> beim ersten Versuch richtig.','<strong>11 of 12</strong> correct on the first try.')}</p></section>`;
+const status=`<div class="hero"><div class="kicker">${t('Übungsstand in Big Quest','Big Quest practice level')}</div><div class="big">${m}</div><div class="result">${tick} ${t('M gehalten seit ','Maintained M since ')}${date}</div></div>`;
+const timeline=`<ol class="path"><li><span class="pin">C</span><span class="muted">Evaluation · ${school}</span><span class="pill">${c}</span></li><li><span class="pin">M</span><b>${t('M in Big Quest erreicht','Reached M in Big Quest')}</b></li><li><span class="pin">${tick}</span><div class="hero"><div class="kicker">${t('M gehalten seit ','Maintained M since ')}${date}</div><div class="big">${m}</div><p>${six}</p></div></li></ol>`;
+const data=disclosure('data',t('Details zum Übungsstand','Practice details'),`
+<p><b>${t('An 3 Tagen geübt','Practiced on 3 days')}</b> · ${t('zuletzt vor 8 Tagen','last practiced 8 days ago')}</p>
+<table><tbody>${[[t('Beim ersten Versuch richtig, ohne erfasste Hilfe','Correct on the first try with no recorded help'),12],[t('Mit Unterstützung oder bei einem weiteren Versuch richtig','Correct with support or on a later try'),1],[t('Lösung angezeigt','Answer shown'),'0×']].map(([k,n])=>'<tr><th scope="row">'+k+'</th><td>'+n+'</td></tr>').join('')}</tbody></table>
+<p class="muted" style="margin-top:10px">${t('Hier zählen alle Schwierigkeitsstufen. Der Balken oben zeigt nur Aufgaben auf Klassenniveau.','These figures include all difficulty levels. The bar above covers only grade-level questions.')}</p>
+<aside><b>${t('Eine Aufgabe ist zur Wiederholung vorgemerkt.','One question is scheduled for review.')}</b><p lang="en">Think about odd or even. Which number is odd?</p><p>${t('Erste Antwort','First answer')} <b>${t('8.150','8,150')}</b> · ${t('Richtig','Correct answer')} <b>${t('8.149','8,149')}</b></p></aside>`);
+const guide=disclosure('guide',t('Wie entsteht der Übungsstand?','How does Big Quest determine the level?'),`<p>${t('Die Evaluation zeigt die Einschätzung der Lehrkraft vom ','The evaluation shows the teacher’s assessment on ')}${school}. ${t('Big Quest wertet die Übungsantworten gesondert aus.','Big Quest evaluates practice answers separately.')}</p><p>${t('Für M zählen bis zu 20 der letzten gewerteten Antworten auf Klassenniveau. Mindestens 6 müssen vorliegen, davon mindestens 80 % richtig. Antworten mit erfasster Unterstützung zählen auf einer anderen Stufe.','M requires at least 6 scored grade-level answers, with at least 80% correct. Big Quest uses up to 20 of the most recent ones. Answers with recorded support count at a different level.')}</p><p>${t('Die 6 Folgeaufgaben zeigen, ob M gehalten wurde. Sie können auch in den 12 Aufgaben enthalten sein.','The 6 follow-up questions show whether M was maintained. They may also be among the 12 grade-level questions.')}</p>`);
+return `<section id="${v}"><div class="label"><span>${v}</span>${first?t('Aktueller Stand','Current level'):t('Lernverlauf','Learning journey')}</div><article class="card"><div class="title"><h2>Time &amp; Numbers</h2><p class="muted">${t('Uhrzeit, Zahlenstrahl und Stellenwert bis 9999','Time, number lines, and place value up to 9,999')}</p></div>
+${first?status:timeline}${score}
+${first?disclosure('school','<span>Evaluation · '+school+'</span><span class="pill">'+c+'</span>',standard,'source')+disclosure('proof',t('Wie wurde M bestätigt?','How was M confirmed?'),six):disclosure('school',t('Was wurde in der Evaluation bewertet?','What did the evaluation cover?'),standard)}
+${data}${guide}</article></section>`;
+}
+const opened=new Set();
+function render(){
+ document.documentElement.lang=en?'en-US':'de';
+ $('lang').textContent=t('English','Deutsch');
+ $('theme').textContent=dark?t('Hell','Light'):t('Dunkel','Dark');
+ $('meta').textContent=t('Entwurf 1 · Seite 2 · Maths','Draft 1 · Page 2 · Maths');
+ $('heading').textContent=t('Die Quest-Karte','The quest card');
+ $('switcher').setAttribute('aria-label',t('Ansicht','View'));
+ $('switcher').innerHTML=[['AB',t('Vergleich','Compare')],['A',t('A · Stand','A · Level')],['B',t('B · Verlauf','B · Journey')]].map(([k,l])=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+l+'</button>').join('');
+ $('cards').className=mode==='AB'?'grid':'grid single';
+ $('cards').innerHTML=[...mode].map(card).join('');
+ document.querySelectorAll('[data-part]').forEach(d=>{const key=d.closest('section[id]').id+d.dataset.part;d.open=opened.has(key);d.ontoggle=()=>{if(d.isConnected)d.open?opened.add(key):opened.delete(key)}});
+ $('note').textContent=t('Beispiel vom 12.12.2026 · Beide Entwürfe zeigen dieselben Übungsdaten. Die Zeilen mit Pfeil lassen sich aufklappen.','Example from Dec 12, 2026 · Both drafts use the same practice data. Select a row with an arrow to expand it.');
+ $('logtitle').textContent=t('Änderungsprotokoll · Stand 7, Entwurf 1','Change log · Edition 7, draft 1');
+ $('changes').innerHTML=t(`<p><b>12.12.2026 · Zur Abstimmung</b> · Grundlage sind Styleguide Stand 6 vom 07.12.2026 und Big Quest 0.166.5-beta (bf8c8fd). Dieser Entwurf betrifft nur die Quest-Karte auf Seite 2. Alle anderen Seiten bleiben auf Stand 6.</p>
+<p><strong>SG-CR-008 · Gewichtung</strong><br>Bisher stand die ältere Evaluation vor dem Übungsstand. A betont den heutigen Stand, B zeigt den Verlauf. Beide trennen Schule und Big Quest.</p>
+<p><strong>SG-CR-009 · Zahlen und Grafik</strong><br>Der Erklärungstext folgt unter dem Balken. Die Werte für alle Schwierigkeitsstufen erscheinen einmal in den Details. Die Schwellen bleiben erhalten. Die erste Fassung der Details war standardmäßig geöffnet.</p>
+<p><strong>SG-CR-010 · Aussagekraft</strong><br>„Selbst gelöst“ und „mit Hilfe“ werden genauer beschrieben. Die Bezeichnung „erste Belege“ und eine fehlende Tendenz entfallen in der Übersicht. Die 13 Einträge sind keine gesicherte Aufgabenzahl. Die mögliche Doppelzählung bleibt separat zu prüfen.</p>
+<p><b>Offen</b> · Auswahl A oder B und fachliche Freigabe durch Peter. Die Pfeile folgen SG-CR-002. Bewertung, Aufgabenwahl und App bleiben unverändert.</p>`,`<p><b>Dec 12, 2026 · For review</b> · Based on style guide 6 dated Dec 7, 2026 and Big Quest 0.166.5-beta (bf8c8fd). Only the quest card on page 2 is in scope.</p><p><strong>SG-CR-008 · Emphasis</strong><br>A puts the current practice level first. B shows the learning journey. Both distinguish the school evaluation from Big Quest practice.</p><p><strong>SG-CR-009 · Figures and chart</strong><br>Text sits below the bar. All-level figures appear once in the collapsed details.</p><p><strong>SG-CR-010 · Meaning</strong><br>The labels describe what was recorded. The 13 entries may include duplicate counts. An unavailable trend and a technical evidence label are omitted.</p><p>Selection and approval pending. No changes to scoring, question selection, or the app.</p>`);
+}
+$('lang').onclick=()=>{en=!en;render()};
+$('theme').onclick=()=>{dark=!dark;document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?t('Hell','Light'):t('Dunkel','Dark')};
+$('switcher').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;render();$('switcher').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+render();
+</script></body></html>
