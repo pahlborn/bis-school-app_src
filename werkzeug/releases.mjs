@@ -10,13 +10,20 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [],
+    bugfixes: [
+      {en: "Evaluation criteria use the shared fieldset and legend component during entry, correction, and reassignment. Newly added criteria use the same component. Preview, ratings, source evidence, and confirmation keep their existing behavior.", de: "Evaluationskriterien verwenden beim Übernehmen, Korrigieren und Neu-Zuordnen den gemeinsamen Feldgruppen- und Legendenbaustein. Hinzugefügte Kriterien verwenden denselben Baustein. Vorschau, Einstufungen, Quellenbelege und Bestätigung behalten ihren bisherigen Ablauf."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.3 (Betaversion)",
+    epics: [],
     stories: [
       {en: "Settings, Family, Profile and school, Access & grants, and Backup & data use the shared Styleguide cards and controls. Grant access opens a separate form; Back and Cancel return to the overview without saving.", de: "Einstellungen, Familie, Profil und Schule, Zugriff & Freigaben sowie Sicherung & Daten nutzen die gemeinsamen Styleguide-Karten und Bedienelemente. Freigabe erteilen öffnet ein eigenes Formular; Zurück und Abbrechen führen ohne Speichern zur Übersicht."},
       {en: "A new password for your child starts with a confirmation. Device management, invitations, calendar reminders, birthday fields, backups, restore, and recovery keep their existing data and security rules.", de: "Ein neues Passwort für Ihr Kind beginnt mit einer Rückfrage. Geräteverwaltung, Einladungen, Kalender-Erinnerungen, Geburtstagsfelder, Sicherung, Zurückspielen und Wiederherstellung behalten ihre bisherigen Daten- und Sicherheitsregeln."}
     ],
     bugfixes: []
-  },
-  history: [{
+  }, {
     version: "V 0.166.2 (Betaversion)",
     epics: [],
     stories: [

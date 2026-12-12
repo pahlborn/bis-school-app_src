@@ -1,3 +1,4 @@
+import {assertC20ProtectedGuide} from '../eltern-styleguide-c20-inversen.mjs';
 import {invertTeil3File} from '../eltern-styleguide-teil3-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,10 +18,11 @@ test('Teil2 exact additive presentation inverse retains every original pin and r
  const adapted=teil2Pin.functions.bqPresent;assert.equal(adapted.after.replace("['.psheet.done .psheet-st','bq-badge--focus-done']","['.psheet.done .psheet-st','bq-badge--secure']").replace("['.psheet.open .psheet-st','bq-badge--focus-neutral'],['.psheet.part .psheet-st','bq-badge--focus-learning']","['.psheet.open .psheet-st,.psheet.part .psheet-st','bq-badge--focus-learning']").replace(quietQuestProjection,'').replace("  if(e.closest('[data-eval-remap-context]')){e.classList.add('bq-field');return;}\n",'').replace("&&!e.matches('[data-eval-remap-context] [data-eval-editor-actions] button[type=\"submit\"]')",''),adapted.before,'entire original adapter restored after only plain remap labels, remap editor secondary Preview scoped decorative quest-arrow removal and exact canonical open/complete worksheet variants');
  assert.deepEqual(Object.keys(teil2Pin.addedFunctions),['schoolEvaluationFrameHTML','schoolEvaluationFrame']);
  const part2Raw=invertTeil3File('index.html',raw);
- for(const edit of teil2Pin.edits){const mutant=part2Raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,part2Raw);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
+ for(const edit of teil2Pin.edits){const mutant=part2Raw.replace(edit.after,()=>edit.after+'/* unauthorized */');assert.notEqual(mutant,part2Raw,'real historical mutation point: '+edit.name);assert.throws(()=>invertLieferung6Source(mutant),assert.AssertionError,edit.name);}
  for(const value of['function recordAnswer','function setFocusMode','function bindPracticeSettings','function schoolFiltered','function bindSchoolEvaluation','function bindSchoolList','function schoolNativeCanSend','function schoolEvaluationTarget','function buildSheet','function sheetResult','function parentKidAccess']){
   assert.ok(raw.includes(value),value);assert.throws(()=>invertLieferung6Source(raw.replace(value,value+'FORBIDDEN')),assert.AssertionError,value+' remains pinned');
  }
- for(const folder of['src/module/','styleguide/','docs/styleguide/'])assert.equal(execFileSync('git',['diff',teil2Pin.baseline,'--',folder],{cwd:root,encoding:'utf8'}),'',folder+' every original byte');
+ assertC20ProtectedGuide(root,teil2Pin.baseline);
+ for(const folder of['src/module/'])assert.equal(execFileSync('git',['diff',teil2Pin.baseline,'--',folder],{cwd:root,encoding:'utf8'}),'',folder+' every original byte');
  for(const file of['tests/fixtures/eltern-styleguide-teil1-allowance.json','tests/fixtures/eltern-styleguide-nachtrag-20261211.json','tests/fixtures/f011-allowance.json','tests/fixtures/lieferung6-functions.json'])assert.equal(execFileSync('git',['diff',teil2Pin.baseline,'--',file],{cwd:root,encoding:'utf8'}),'',file+' old pin unchanged');
 });

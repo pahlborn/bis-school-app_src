@@ -517,8 +517,8 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 
 
 
-.about fieldset:not(.pseval-fields){border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px;min-width:0}
-.about legend{font-weight:700;padding:0 4px}
+.about fieldset:not(.pseval-fields):where(:not(.bq-fieldset)){border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:10px;min-width:0}
+.about :where(fieldset:not(.bq-fieldset)) > legend{font-weight:700;padding:0 4px}
 .focus-choice{display:flex;align-items:center;gap:10px;min-height:44px;font-size:1rem}
 .focus-choice input{flex:none}
 .about select{max-width:100%}
@@ -7515,7 +7515,7 @@ function schoolDocumentHTML(d,target){
     const entries=Object.entries(SCHOOL_STANDARD_CATALOG).filter(([,entry])=>entry.subject===subject.key);
     return entries.length?`<optgroup label="${esc(schoolArea(subject.key,schoolTexts(de)))}">${entries.map(([code,entry])=>`<option value="${code}"${code===selected?' selected':''}>${esc(entry.text[lang])}${entry.quests.length?'':` · ${esc(schoolStandardNoQuest(de))}`}</option>`).join('')}</optgroup>`:'';
   }).join('');
-  const criteria=doc.criteria.map((c,i)=>`<fieldset class="${remap?'':'bq-card '}bq-stack"><legend>${de?'Kriterium':'Criterion'} ${i+1}</legend><div class="${remap?'bq-form-grid':'bq-stack'}"><div>
+  const criteria=doc.criteria.map((c,i)=>`<fieldset class="${remap?'':'bq-card '}bq-fieldset"><legend>${de?'Kriterium':'Criterion'} ${i+1}</legend><div class="${remap?'bq-form-grid':'bq-stack'}"><div>
     <label>${de?'Kriterium':'Criterion'} ${i+1}<textarea class="bq-review-text" maxlength="2000" required data-doc-criterion="${i}">${esc(c.criterion)}</textarea></label></div><div>
     <label>${de?'Einstufung':'Rating'} · ${de?'Kriterium':'Criterion'} ${i+1}<select aria-label="${de?'Einstufung · Kriterium':'Rating · Criterion'} ${i+1}" data-doc-rating="${i}">${options(c.rating,de?'Nicht angegeben / bitte prüfen':'Not given / please check')}</select></label>${mapped&&schoolEvaluationNeedsPractice(c.rating)&&Object.values(schoolStandardInfo(c.standard)?.questRanks||{}).includes(0)?`<strong class="bq-goal-mark bq-goal-mark--${SL[c.rating]}">→ Learning goal</strong>`:''}</div><div>
     ${mapped?`<label>${de?'Bereich in Big Quest':'Area in Big Quest'} · ${de?'Kriterium':'Criterion'} ${i+1}<select aria-label="${de?'Bereich in Big Quest · Kriterium':'Area in Big Quest · Criterion'} ${i+1}" aria-describedby="eval-area-info-${i}" data-doc-standard="${i}">${standards(c.standard)}</select></label><p class="small" id="eval-area-info-${i}" data-doc-area-info="${i}">${esc(schoolDocumentAreaText(c.standard,de))}</p>`:''}</div></div>
