@@ -7066,7 +7066,7 @@ function kontoElternStart(user,weiter){
   const current=()=>parentAccess&&parentEpoch===epoch&&adultUser?.user===user.user&&accByRef({user:adultUser.user})?.id===id;
   const title=$('#login .hero h1');
   if(title){title.textContent=de?'Willkommen bei Big Quest':'Welcome to Big Quest';title.lang=de?'de':'en-US';}
-  $('#loginBody').innerHTML=`<h2 id="parentLoadTitle">Big Quest</h2><p id="parentLoadProgress" role="status"></p><button id="parentLoadExit" class="bq-button btn" type="button">${de?'Abmelden':'Sign out'}</button>`;
+  $('#loginBody').innerHTML=`<h2 id="parentLoadTitle">Big Quest</h2><p id="parentLoadProgress" role="status"></p><button id="parentLoadExit" lang="${de?'de':'en-US'}" class="bq-button btn" type="button">${de?'Abmelden':'Sign out'}</button>`;
   $('#parentLoadExit').addEventListener('click',parentAbmelden);
   show('login',{waitingForParent:true});
   parentLoading=createParentLoading({
