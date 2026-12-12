@@ -15,9 +15,9 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-async function studio(kontext = {}) {
+async function studio(kontext = {},language) {
   const a = await appOeffnen(browser, server.url, { permissions: ['microphone'], ...kontext });
-  await a.page.addInitScript(() => {});
+  if(language)await a.page.evaluate(l=>localStorage.setItem('bq2_kidLang',JSON.stringify(l)),language);
   await a.page.evaluate(() => {
     window.__mic = 0; window.__tracksStopped = 0;
     const orig = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
@@ -106,4 +106,40 @@ test('microphone refused: friendly message, no error', async () => {
   assert.equal(await page.textContent('#recBtn'), '● Aufnahme starten');
   assert.deepEqual(fehler, []);
   await ctx.close();
+});
+
+test('Reading studio keeps the explicit English choice through permission, stop and local save',async t=>{
+  const {ctx,page,fehler}=await studio({},'en');
+  t.after(()=>ctx.close());
+  const button=page.locator('#recBtn');
+  assert.equal(await button.textContent(),'● Start recording');
+  await button.click();
+  await page.waitForFunction(()=>document.querySelector('#recBtn').textContent==='■ Stop');
+  await page.waitForTimeout(500);
+  await button.click();
+  await page.waitForFunction(()=>document.querySelector('#recMsg').textContent.startsWith('Saved.'));
+  assert.equal(await button.textContent(),'● Start recording');
+  assert.equal(await page.locator('#recMsg').getAttribute('lang'),'en-US');
+  assert.equal((await gespeichert(page)).length,1);
+  assert.match(await page.locator('#recList [data-share]').innerText(),/Share \/ Save/);
+  const remove=page.locator('#recList [data-del]');
+  assert.match(await remove.innerText(),/Delete/);
+  await page.evaluate(()=>{window.confirm=text=>{window.__question=text;return false;};});
+  await remove.click();
+  assert.equal(await page.evaluate(()=>window.__question),'Delete this recording?');
+  assert.equal((await gespeichert(page)).length,1);
+  assert.deepEqual(fehler,[]);
+});
+
+test('An unavailable microphone API explains the fallback in the chosen language',async t=>{
+  const {ctx,page,fehler}=await appOeffnen(browser,server.url);
+  t.after(()=>ctx.close());
+  await page.evaluate(()=>{
+    localStorage.setItem('bq2_kidLang',JSON.stringify('en'));
+    window.MediaRecorder=undefined;
+  });
+  await karteOeffnen(page,(await alleKarten(page)).find(k=>k.item==='studio:read'));
+  assert.match(await page.locator('.recorder[lang="en-US"]').innerText(),/cannot record on this device/);
+  assert.equal(await page.locator('#recBtn').count(),0);
+  assert.deepEqual(fehler,[]);
 });

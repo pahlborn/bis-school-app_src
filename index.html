@@ -4896,7 +4896,10 @@ async function readRestoreFile(file){
   restoreCandidate=body;
   backupNote='';msg.textContent='';
   pv.innerHTML=`<div class="bq-inset bq-inset--panel"><p><b>${de?'Sicherung vom':'Backup from'} ${fmtDay(body.createdAt.slice(0,10))}:</b> ${restoreCountsText(backupCounts(body.data, body.audio))}</p><p class="small">${de?'Der jetzige Stand wird ersetzt. Sie können das danach einmal rückgängig machen.':'The current progress is replaced. You can undo this once afterwards.'} ${de?'Erreichte Titel, Sterne, Abzeichen und der Wissensbaum bleiben erhalten. Ein Erstbonus wird nicht erneut vergeben.':'Earned titles, stars, badges and the knowledge tree stay. A first discovery bonus is never awarded again.'}</p><div class="bq-actions"><button type="button" class="bq-button btn primary" id="pRestoreGo">${de?'Zurückspielen':'Restore'}</button><button type="button" class="bq-button btn" id="pRestoreCancel">${de?'Abbrechen':'Cancel'}</button></div></div>`;
-  $('#pRestoreGo').addEventListener('click',applyRestore);
+  const confirm=$('#pRestoreGo');
+  confirm.addEventListener('click',()=>{
+    if(restoreCurrent(c)&&restoreCandidate===body&&confirm===$('#pRestoreGo'))return applyRestore();
+  });
   $('#pRestoreCancel').addEventListener('click',()=>{ restoreCandidate=null; pv.innerHTML=''; msg.textContent=''; });
   }catch{if(valid())msg.textContent=de?'Wählen Sie bitte eine andere Datei.':'Please choose a different file.';}
   finally{job.finish();}
@@ -6829,7 +6832,9 @@ function kontoNeuZeichnen(geaendert){
     if(state.routeKidUnavailable&&parentRoute()?.kid){applyParentRoute();return;}
     if(kontoBlatt && kontoBlatt.art==='qr') return void kontoQrStatus();
     if(kontoBlatt) return;
-    if(geaendert&&!schoolEvaluationDraft&&!restoreBusy&&!bqActivity.active($('#pBackupMsg'))&&!document.activeElement?.matches?.('#aboutBody input, #aboutBody textarea, #aboutBody [contenteditable]')) renderSheets();
+    const preview=restoreCandidate&&$('#pRestoreGo')&&canBackup()&&restoreCandidate.child===kidAccount()?.id;
+    const editing=document.activeElement?.matches?.('#aboutBody input, #aboutBody textarea, #aboutBody [contenteditable]');
+    if(geaendert&&!schoolEvaluationDraft&&!restoreBusy&&!preview&&!bqActivity.active($('#pBackupMsg'))&&!editing)renderSheets();
     return;
   }
   if(state.screen==='home' && geaendert && studentSession()) renderHome();
@@ -8069,7 +8074,7 @@ function schoolPlainReview(review){
 }
 function schoolSourceHTML(d,de){
   if(d.base||d.resolves||d.extracted)return '';
-  if(d.sourceStage==='review')return `<section class="bq-card pcard" data-eval-consent><span role="status" data-eval-work></span><div class="bq-flow-nav"><button type="button" class="bq-button btn small" data-eval-action="source-back"${d.busy?' disabled':''}>${de?'‹ Zurück':'‹ Back'}</button></div><h2>2 · ${de?'Vor dem Senden prüfen':'Check before sending'}</h2><p>${de?'Big Quest schickt diesen Text an <strong>Claude</strong> (Anthropic, USA). Claude ordnet ihn den Quests zu. Namen hat Big Quest schon durch <strong class="bq-redaction">[Name]</strong> ersetzt.':'Big Quest sends this text to <strong>Claude</strong> (Anthropic, USA). Claude matches it to quests. Big Quest has already replaced names with <strong class="bq-redaction">[Name]</strong>.'}</p><p>${de?'Die Erlaubnis gilt nur für diese eine Evaluation. Prüfen Sie auch andere persönliche Angaben.':'Permission applies only to this evaluation. Check for other personal details, too.'}</p><label>${de?'Bereinigter Text':'Sanitized text'}</label><div class="bq-review-text bq-input" data-source-review contenteditable="${d.busy?'false':'plaintext-only'}" role="textbox" aria-label="${de?'Bereinigter Text':'Sanitized text'}" aria-multiline="true" aria-readonly="${!!d.busy}" tabindex="0">${schoolMarkedSource(d.source)}</div><textarea hidden name="source"${d.busy?' readonly':''}>${esc(d.source||'')}</textarea><p class="bq-muted" data-eval-edit-hint>${de?'Sie können den Text hier noch ändern und löschen, was nicht mitgehen soll. Mehr dazu in der':'You can still change this text and delete anything you do not want sent. Read more in the'} <a class="bq-inline-link" href="#eltern/einstellungen/aboutapp/privacy" data-eval-privacy>${de?'Datenschutzerklärung':'Privacy policy'}</a>.</p><div class="bq-actions"><button class="bq-button btn" type="button" data-eval-action="ai"${d.busy?' disabled':''}>${de?'Einverstanden, an Claude senden':'I agree, send to Claude'}</button><button type="button" class="bq-button bq-button--secondary" data-eval-action="cancel">${de?'Abbrechen':'Cancel'}</button></div></section>`;
+  if(d.sourceStage==='review')return `<section class="bq-card pcard" data-eval-consent><div class="bq-flow-nav"><button type="button" class="bq-button btn small" data-eval-action="source-back"${d.busy?' disabled':''}>${de?'‹ Zurück':'‹ Back'}</button></div><h2>2 · ${de?'Vor dem Senden prüfen':'Check before sending'}</h2><span role="status" data-eval-work></span><p>${de?'Big Quest schickt diesen Text an <strong>Claude</strong> (Anthropic, USA). Claude ordnet ihn den Quests zu. Namen hat Big Quest schon durch <strong class="bq-redaction">[Name]</strong> ersetzt.':'Big Quest sends this text to <strong>Claude</strong> (Anthropic, USA). Claude matches it to quests. Big Quest has already replaced names with <strong class="bq-redaction">[Name]</strong>.'}</p><p>${de?'Die Erlaubnis gilt nur für diese eine Evaluation. Prüfen Sie auch andere persönliche Angaben.':'Permission applies only to this evaluation. Check for other personal details, too.'}</p><label>${de?'Bereinigter Text':'Sanitized text'}</label><div class="bq-review-text bq-input" data-source-review contenteditable="${d.busy?'false':'plaintext-only'}" role="textbox" aria-label="${de?'Bereinigter Text':'Sanitized text'}" aria-multiline="true" aria-readonly="${!!d.busy}" tabindex="0">${schoolMarkedSource(d.source)}</div><textarea hidden name="source"${d.busy?' readonly':''}>${esc(d.source||'')}</textarea><p class="bq-muted" data-eval-edit-hint>${de?'Sie können den Text hier noch ändern und löschen, was nicht mitgehen soll. Mehr dazu in der':'You can still change this text and delete anything you do not want sent. Read more in the'} <a class="bq-inline-link" href="#eltern/einstellungen/aboutapp/privacy" data-eval-privacy>${de?'Datenschutzerklärung':'Privacy policy'}</a>.</p><div class="bq-actions"><button class="bq-button btn" type="button" data-eval-action="ai"${d.busy?' disabled':''}>${de?'Einverstanden, an Claude senden':'I agree, send to Claude'}</button><button type="button" class="bq-button bq-button--secondary" data-eval-action="cancel">${de?'Abbrechen':'Cancel'}</button></div></section>`;
   return `<section class="bq-card pcard" data-eval-source><span role="status" data-eval-work></span><h2>1 · ${de?'Text holen':'Get the text'}</h2><div class="bq-form-grid">${schoolNativeImportControl(d,de)}<div class="bq-inset--panel"><h3>📋 ${de?'Text einfügen':'Paste text'}</h3><p class="bq-muted">${de?'In Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.':'Open the evaluation in Toddle, copy the text, and paste it here.'}</p><label>${de?'Evaluationstext':'Evaluation text'}<textarea class="bq-review-text" name="source" placeholder="${de?'Text aus Toddle hier einfügen …':'Paste the text from Toddle here …'}">${esc(d.source||'')}</textarea></label>${schoolNativeCanSend()?'':`<p class="small" data-eval-shell-update>${window.bigQuestNativeImport?(de?'Aktualisieren Sie die iPad-Hülle, um Text mit Einmalerlaubnis an Claude zu senden. Bis dahin können Sie die Angaben unten lokal eingeben.':'Update the iPad shell to send text to Claude with permission for each evaluation. Until then, enter the details locally below.'):(de?'Claude ist in der aktuellen iPad-Hülle verfügbar. Hier können Sie die Angaben lokal eingeben.':'Claude is available in the current iPad shell. Enter the details locally here.')}</p>`}<p class="small">${de?'Oder tragen Sie die Angaben unten selbst ein. Dabei wird nichts an Claude gesendet.':'Or enter the details yourself below. This sends nothing to Claude.'}</p></div></div><p class="bq-muted" data-eval-storage-hint>${de?'Big Quest speichert Titel, Datum, Standards, Stufen und Übungsfokus im Bereich Ihres Kindes.':'Big Quest saves the title, date, standards, ratings, and practice focus in your child’s area.'}</p>${schoolNativeCanSend()?`<div class="bq-flow-nav"><button type="button" class="bq-button btn" data-eval-action="review">${de?'Weiter':'Continue'}</button></div>`:''}</section>`;
 }
 function schoolEvaluationEffects(d,de,{actions=false,page9=false}={}){
@@ -9113,7 +9118,7 @@ let rec=null, recUrls=[];
 const recSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder && window.indexedDB);
 const recMime = () => { for(const m of ['audio/mp4','audio/webm;codecs=opus','audio/webm']) if(MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m; return ''; };
 const recExt = m => /mp4|aac|m4a/.test(m)?'m4a':/ogg/.test(m)?'ogg':'webm';
-const recLabel = ts => new Date(ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const recLabel = (ts,de) => new Date(ts).toLocaleString(de?'de-DE':'en-US',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const recFileDate = ts => { const d=new Date(ts); return dayKey(d)+' '+pad(d.getHours())+'-'+pad(d.getMinutes()); };
 function recDb(ns=childNs()){ return new Promise((res,rej)=>{ const r=indexedDB.open('bq2_audio'+(ns?'__'+ns:''),1); r.onupgradeneeded=()=>r.result.createObjectStore('rec',{keyPath:'id'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
 function recTx(mode, fn, ns=childNs()){ return recDb(ns).then(db=>new Promise((res,rej)=>{ const t=db.transaction('rec',mode);let out;t.oncomplete=()=>{db.close();res(out&&out.result);};t.onerror=t.onabort=()=>{db.close();rej(t.error||new Error('recording transaction aborted'));};try{out=fn(t.objectStore('rec'));}catch(e){try{t.abort();}catch{}db.close();rej(e);} })); }
@@ -9124,9 +9129,13 @@ async function recPut(item,ns=childNs()){
   await recTx('readwrite',s=>s.put(item),ns);
   for(const old of (await recAll(ns)).slice(REC_MAX))await recTx('readwrite',s=>s.delete(old.id),ns);
 }
+// The reading studio starts in German until a child has selected a language.
+const recorderGerman=()=>store.get('kidLang','de')!=='en';
 function recorderHTML(){
-  if(!recSupported()) return `<div class="recorder"><h3>🎙️ Meine Leseaufnahme</h3><p class="small">Auf diesem Gerät kann Big Quest nicht aufnehmen. Nimm dich direkt auf der Lernplattform deiner Klasse auf.</p></div>`;
-  return `<div class="recorder" id="recorder"><h3>🎙️ Meine Leseaufnahme <button type="button" class="info-btn" data-help="record" aria-label="Hilfe: Aufnahme">ⓘ</button></h3><div class="row rec-row"><button class="bq-button btn primary" id="recBtn" type="button">● Aufnahme starten</button><span class="clock" id="recClock">00:00</span></div><p class="small" id="recMsg" role="status">Die Aufnahme bleibt nur auf diesem Gerät. Big Quest schickt nichts weg – hochladen kannst du selbst über „Teilen / Sichern“.</p><div id="recList"></div></div>`;
+  const de=recorderGerman();
+  const title=de?'Meine Leseaufnahme':'My reading recording';
+  if(!recSupported())return `<div class="recorder" lang="${de?'de':'en-US'}"><h3>🎙️ ${title}</h3><p class="small">${de?'Auf diesem Gerät kann Big Quest nicht aufnehmen. Nimm dich direkt auf der Lernplattform deiner Klasse auf.':'Big Quest cannot record on this device. Use your class learning platform to record instead.'}</p></div>`;
+  return `<div class="recorder" id="recorder" lang="${de?'de':'en-US'}"><h3>🎙️ ${title} <button type="button" class="info-btn" data-help="record" aria-label="${de?'Hilfe: Aufnahme':'Recording help'}">ⓘ</button></h3><div class="row rec-row"><button class="bq-button btn primary" id="recBtn" type="button">● ${de?'Aufnahme starten':'Start recording'}</button><span class="clock" id="recClock">00:00</span></div><p class="small" id="recMsg" role="status">${de?'Die Aufnahme bleibt nur auf diesem Gerät. Big Quest schickt nichts weg – hochladen kannst du selbst über „Teilen / Sichern“.':'Your recording stays on this device. Big Quest sends nothing. You can share or save the recording yourself.'}</p><div id="recList"></div></div>`;
 }
 async function recSave(item,ns,msg,btn,de,retry=false){
   const current=()=>childNs()===ns&&$('#recMsg')===msg&&state.screen==='studio';
@@ -9155,7 +9164,7 @@ async function recSave(item,ns,msg,btn,de,retry=false){
 }
 async function recToggle(){
   if(rec)return recStop();
-  const msg=$('#recMsg'),btn=$('#recBtn'),ns=childNs(),de=store.get('kidLang','en')==='de';
+  const msg=$('#recMsg'),btn=$('#recBtn'),ns=childNs(),de=recorderGerman();
   if(!btn||btn.disabled)return;
   btn.disabled=true;
   const job=bqActivity.start('mic',msg,{de,busy:btn,onStall:op=>{op.stop();btn.disabled=false;}});
@@ -9179,7 +9188,7 @@ async function recToggle(){
     msg.textContent=de?'Aufnahme läuft … (höchstens 5 Minuten)':'Recording… (up to 5 minutes)';
   }catch{
     stream?.getTracks().forEach(t=>t.stop());
-    if(job.current())msg.textContent=de?'Du kannst ohne Mikrofon weiterlesen. Prüfe die Freigabe und versuche es erneut.':'You can keep reading without a microphone. Check microphone access and try again.';
+    if(job.current())msg.textContent=de?'Du kannst ohne Mikrofon weiterlesen. Für eine Aufnahme erlaube den Mikrofonzugriff und versuche es erneut.':'You can keep reading without a microphone. Check microphone access and try again.';
   }finally{if(job.current())btn.disabled=false;job.finish();}
 }
 function recStop(){
@@ -9194,26 +9203,26 @@ function recStop(){
   clearInterval(rec.timer);
   try{ if(rec.mr.state!=='inactive') rec.mr.stop(); }catch(e){}
   rec=null;
-  const b=$('#recBtn'); if(b){ b.disabled=true;b.textContent=store.get('kidLang','en')==='de'?'● Aufnahme starten':'● Start recording'; b.classList.remove('recording'); }
+  const b=$('#recBtn'); if(b){ b.disabled=true;b.textContent=recorderGerman()?'● Aufnahme starten':'● Start recording'; b.classList.remove('recording'); }
 }
 async function recShare(r){
   const name='Leseaufnahme '+recFileDate(r.created)+'.'+recExt(r.mime), file=new File([r.blob],name,{type:r.mime||'audio/webm'});
   if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file], title:'Leseaufnahme'}); return; }catch(e){ if(e && e.name==='AbortError') return; }
+    try{ await navigator.share({files:[file], title:recorderGerman()?'Leseaufnahme':'Reading recording'}); return; }catch(e){ if(e && e.name==='AbortError') return; }
   }
   const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 async function renderRecList(){
-  const box=$('#recList'); if(!box) return;
+  const box=$('#recList'),de=recorderGerman(); if(!box) return;
   recUrls.forEach(u=>URL.revokeObjectURL(u)); recUrls=[];
   let all;
-  try{ all=await recAll(); }catch(e){ box.innerHTML='<p class="small">Aufnahmen können auf diesem Gerät nicht gespeichert werden.</p>'; return; }
-  box.innerHTML=all.length?all.map(r=>`<div class="rec-item" data-id="${esc(r.id)}"><div class="small"><b>${esc(recLabel(r.created))}</b> · ${fmtTime(r.durationMs)}</div><audio controls preload="metadata"></audio><div class="row"><button class="bq-button btn small" data-share type="button">⤴ Teilen / Sichern</button><button class="bq-button btn small" data-del type="button">🗑 Löschen</button></div></div>`).join('')+`<p class="small">Die letzten ${REC_MAX} Aufnahmen bleiben gespeichert.</p>`:'<p class="small">Noch keine Aufnahme.</p>';
+  try{ all=await recAll(); }catch(e){ box.innerHTML=`<p class="small">${de?'Aufnahmen können auf diesem Gerät nicht gespeichert werden.':'This device cannot save recordings.'}</p>`; return; }
+  box.innerHTML=all.length?all.map(r=>`<div class="rec-item" data-id="${esc(r.id)}"><div class="small"><b>${esc(recLabel(r.created,de))}</b> · ${fmtTime(r.durationMs)}</div><audio controls preload="metadata"></audio><div class="row"><button class="bq-button btn small" data-share type="button">⤴ ${de?'Teilen / Sichern':'Share / Save'}</button><button class="bq-button btn small" data-del type="button">🗑 ${de?'Löschen':'Delete'}</button></div></div>`).join('')+`<p class="small">${de?`Die letzten ${REC_MAX} Aufnahmen bleiben gespeichert.`:`Your last ${REC_MAX} recordings are saved.`}</p>`:`<p class="small">${de?'Noch keine Aufnahme.':'No recordings yet.'}</p>`;
   all.forEach(r=>{
     const el=box.querySelector(`[data-id="${r.id}"]`), url=URL.createObjectURL(r.blob); recUrls.push(url);
     el.querySelector('audio').src=url;
     el.querySelector('[data-share]').addEventListener('click',()=>recShare(r));
-    el.querySelector('[data-del]').addEventListener('click',async()=>{ if(!confirm('Diese Aufnahme löschen?')) return; await recDel(r.id); renderRecList(); });
+    el.querySelector('[data-del]').addEventListener('click',async()=>{ if(!confirm(de?'Diese Aufnahme löschen?':'Delete this recording?')) return; await recDel(r.id); renderRecList(); });
   });
 }
 

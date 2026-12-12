@@ -20,9 +20,19 @@ export async function nativeViewport(page, component, file) {
   assert.ok(anchorRect&&anchorRect.y<viewport.height&&anchorRect.y+anchorRect.height>0,'named state intersects actual viewport');
   let badgeGeometry=null;
   if (/all-seven-messages-/.test(file)) {
-    const badges=await component.locator('summary .bq-badge').filter({hasText:/^BQ-/}).evaluateAll(xs=>xs.map(el=>{const r=el.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);return{text:el.textContent,top:r.top,bottom:r.bottom,lines:new Set([...range.getClientRects()].filter(r=>r.width).map(r=>Math.round(r.top))).size};}));
-    assert.equal(badges.length,7);assert.ok(badges.every(b=>b.top>=0&&b.bottom<=viewport.height),'all seven actual BQ badges in viewport '+JSON.stringify({file,viewport,badges}));
-    if(/-app-/.test(file))assert.ok(badges.every(b=>b.lines===1),'all seven App code strings remain whole');
+    const app=/-app-/.test(file);
+    const entries=app?component.locator('[data-issue] > summary'):component.locator('summary .bq-badge').filter({hasText:/^BQ-/});
+    const badges=await entries.evaluateAll(xs=>xs.map(el=>{
+      const r=el.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);
+      return {text:el.textContent,code:el.closest('[data-issue]')?.dataset.issue,top:r.top,bottom:r.bottom,
+        lines:new Set([...range.getClientRects()].filter(r=>r.width).map(r=>Math.round(r.top))).size};
+    }));
+    assert.equal(badges.length,7);
+    assert.ok(badges.every(b=>b.top>=0&&b.bottom<=viewport.height),'all seven actual messages in viewport');
+    if(app){
+      assert.deepEqual(badges.map(b=>b.code).sort(),['BQ-1001','BQ-2001','BQ-3001','BQ-3002','BQ-5001','BQ-5002','BQ-5003']);
+      assert.ok(badges.every(b=>b.text.trim()&&!/BQ-\d{4}/.test(b.text)),'readable headings, internal codes only');
+    }
     badgeGeometry=badges; // Original Guide wrapping is evidence, never corrected by the harness.
   }
   const box = await component.boundingBox();
