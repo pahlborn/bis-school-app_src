@@ -1,3 +1,4 @@
+import {invertDisplayNameFile} from '../anzeigenamen-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -19,6 +20,7 @@ test('Teil2 exact additive presentation inverse retains every original pin and r
  for(const value of['function recordAnswer','function setFocusMode','function bindPracticeSettings','function schoolFiltered','function bindSchoolEvaluation','function bindSchoolList','function schoolNativeCanSend','function schoolEvaluationTarget','function buildSheet','function sheetResult','function parentKidAccess']){
   assert.ok(raw.includes(value),value);assert.throws(()=>invertLieferung6Source(raw.replace(value,value+'FORBIDDEN')),assert.AssertionError,value+' remains pinned');
  }
- for(const folder of['src/module/','styleguide/','docs/styleguide/'])assert.equal(execFileSync('git',['diff',teil2Pin.baseline,'--',folder],{cwd:root,encoding:'utf8'}),'',folder+' every original byte');
+ const displayModules=['src/module/anmeldung.mjs','src/module/einladung.mjs','src/module/ereignisse.mjs','src/module/kinddaten.mjs','src/module/konto.mjs','src/module/lesen.mjs'];assert.deepEqual(execFileSync('git',['diff',teil2Pin.baseline,'--name-only','--','src/module/'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),displayModules,'only the six exactly pinned display-name modules');for(const file of displayModules)assert.equal(invertDisplayNameFile(file,readFileSync(new URL(file,root),'utf8')),execFileSync('git',['show',teil2Pin.baseline+':'+file],{cwd:root,encoding:'utf8'}),'every original module byte after only the exact authorized inverse');
+ for(const folder of['styleguide/','docs/styleguide/'])assert.equal(execFileSync('git',['diff',teil2Pin.baseline,'--',folder],{cwd:root,encoding:'utf8'}),'',folder+' every original byte');
  for(const file of['tests/fixtures/eltern-styleguide-teil1-allowance.json','tests/fixtures/eltern-styleguide-nachtrag-20261211.json','tests/fixtures/f011-allowance.json','tests/fixtures/lieferung6-functions.json'])assert.equal(execFileSync('git',['diff',teil2Pin.baseline,'--',file],{cwd:root,encoding:'utf8'}),'',file+' old pin unchanged');
 });

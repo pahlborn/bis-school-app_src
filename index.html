@@ -6170,20 +6170,21 @@ async function kontoMerken(k){
 /* A registration label becomes a self-authored event only AFTER this device is admitted in its own area.
    Persist the pending intent with the already opened account keys; retry after offline startup, never replay a
    completed/cleared profile. No issuer writes another adult's area and no admission time is backdated. */
-async function kontoInitialnamen(r){
+async function kontoInitialnamen(r,signal){
   const device=store.get('evDevice',null),states=evRaw('bq_abgleich')||{};
   for(const[id,o]of kontoOffen){
+    if(signal?.aborted)throw parentLoadAbortError();
     if(typeof o.displayInitial!=='string')continue;
     const area='person:'+id,b=r?.bericht?.bereiche?.[area];if(!b?.ok||b.fehler||!b.vollstaendig)continue;
     const admitted=(states[area]?.log||[]).map(x=>x.event).filter(e=>e?.type==='device_added'&&e.author===id&&e.device===device).reduce((t,e)=>Math.max(t,Date.parse(e.at)),0);
-    if(!admitted)continue;
+    if(!admitted||(states[area]?.log||[]).some(x=>x.event?.type==='device_removed'&&x.event.payload.device===device))continue;
     const log=evPersonLog(id);if(!log.liste().some(e=>e.type==='person_set'&&e.payload.field==='displayName')){
       const writer=evSchreiber({read:()=>log.liste(),write:l=>log.schreiben(l),device,who:()=>({person:id,role:o.art}),now:()=>Math.max(Date.now(),admitted+1)});
       if(!writer.write('person_set',{field:'displayName',value:o.displayInitial}).ok)continue;
       kontoNochmal=true;kontoNeuEintrag();
     }
     delete o.displayInitial;
-    try{await kontoIdbTun('readwrite',s=>s.put({kennung:id,...o}));}catch(err){kontoFehlerListe.push('sichern: '+String(err&&err.message||err));}
+    try{await kontoIdbTun('readwrite',s=>s.put({kennung:id,...o}),signal);}catch(err){if(signal?.aborted)throw err;kontoFehlerListe.push('sichern: '+String(err&&err.message||err));}
   }
 }
 /* the recovery code (grown-ups): shown once, saved as an own entry in the password manager and as a file (concept 10.6) */
@@ -6354,7 +6355,7 @@ async function kontoAbgleichLauf(operation){
       if(fehler==='limit') warten=r.limit;
       if(r.bericht){kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
       kontoNachAbgleich(r, vorher);
-      if(!fehler)await operation.wait(()=>kontoInitialnamen(r));
+      if(!fehler)await operation.wait(()=>kontoInitialnamen(r,operation.signal));
       if(!fehler) await operation.wait(()=>kontoKindPendingNachAbgleich(operation.signal));
     }catch(err){
       r=null;
@@ -6518,6 +6519,7 @@ const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+
 /* Refresh sync labels in place so a form being filled in stays as it is. */
 function kontoZeileAuffrischen(){
   if(!KONTO_UI || !parentAccess) return;
+  kontoProfilAuffrischen();
   const body=$('#aboutBody'), z=body.querySelector('#kSync');
   if(z){ z.innerHTML=kontoZeileHTML(); kontoZeileBinden(z); }
   const issue=body.querySelector('[data-issue="BQ-3002"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();bindSyncRejectionAck(body.querySelector('[data-issue="BQ-3002"]'));restoreReading(body,window,reading);}
@@ -6820,7 +6822,17 @@ const kontoHinweisNamen = de => de?'3 bis 20 Zeichen: kleine Buchstaben, Ziffern
 function kontoNameSchreibbereit(){
   const k=kontoIch(),device=store.get('evDevice',null);if(!k||!device)return false;
   const log=(evRaw('bq_abgleich')?.['person:'+k.kennung]?.log||[]).map(x=>x.event);
-  return log.some(e=>e?.type==='device_added'&&e.author===k.kennung&&e.device===device)&&!log.some(e=>e?.type==='device_removed'&&e.payload.device===device);
+  return log.some(e=>e?.type==='device_added'&&e.author===k.kennung&&e.device===device&&Date.parse(e.at)<=Date.now())&&!log.some(e=>e?.type==='device_removed'&&e.payload.device===device);
+}
+function kontoProfilAuffrischen(){
+  if(!parentAccess)return;const k=kontoIch();if(!k)return;const name=kontoEigenerName(),de=PL()==='de',label=name?name+' ('+k.anmeldename+')':k.anmeldename;
+  const header=$('#kOwnName');if(header)header.textContent=label;
+  const menu=$('#kMeinProfil');if(menu)menu.textContent=(de?'Mein Profil':'My profile')+' · '+(name||k.anmeldename);
+  if(kontoBlatt?.art!=='meinProfil')return;
+  const form=$('#kMeinProfilForm');if(!form)return;const field=form.querySelector('#kDisplayName'),ready=kontoNameSchreibbereit();
+  form.querySelector('[type="submit"]').disabled=!ready;
+  if(!field.dataset.dirty)field.value=name;
+  form.querySelector('#kDisplayStatus').textContent=!ready?(de?'Ihr Profil wird noch abgeglichen. Bitte nach dem Abgleich speichern.':'Your profile is still syncing. Please save after it syncs.'):kontoBlatt?.saved?(de?'Gespeichert.':'Saved.') : '';
 }
 function kontoEigenerName(){const k=kontoIch();if(!k)return '';const v=evPersonLog(k.kennung).wert('displayName');return String((v.da?v.wert:kontoOffen.get(k.kennung)?.displayInitial)||'').trim();}
 const kontoEinladungsName = b => (b && (b.display || b.name || b.login)) || '';
@@ -7016,6 +7028,7 @@ function kontoBinden(body){
   });
   an('#kBack',closeParentView);
   an('#kMeinProfil',()=>{if(parentAccess&&kontoIch())kontoBlattZeigen({art:'meinProfil'});});
+  q('#kDisplayName')?.addEventListener('input',e=>{e.currentTarget.dataset.dirty='true';if(kontoBlatt)kontoBlatt.saved=false;kontoProfilAuffrischen();});
   form('#kMeinProfilForm',()=>{if(!parentAccess||!kontoNameSchreibbereit())return;const value=q('#kDisplayName').value.trim().slice(0,40);if(eventHook('person_set',{field:'displayName',value})){kontoBlatt.saved=true;renderSheets();}});
   an('#kKindAnlegen',()=>kontoBlattZeigen({art:'kind1'}));
   an('#kElternEinladen',()=>kontoBlattZeigen({art:'eltern'}));
