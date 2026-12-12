@@ -945,7 +945,7 @@ function bqPresent(root) {
  each('#sheetMsg',e=>e.classList.toggle('bq-error-text',['Das PDF ließ sich nicht erstellen.','The PDF could not be created.'].includes(e.textContent)));
  each('#pProfileMsg',e=>e.classList.add('bq-error-text'));
  each('#forgotMsg',e=>e.classList.toggle('bq-error-text',['Benutzername oder Wiederherstellungscode stimmt nicht.','User name or recovery code is not right.'].includes(e.textContent)));
- each('#pBackupMsg',e=>{const error=!!e.dataset.backupError||['Prüfen Sie den Speicherplatz und sichern Sie erneut.','Check your storage space and try backing up again.'].includes(e.textContent),saved=/^(Gesichert: |Saved: |✓ )/.test(e.textContent);e.classList.toggle('bq-notice',error||saved);e.classList.toggle('bq-notice--error',error);e.classList.toggle('bq-notice--success',saved);e.classList.toggle('small',!error&&!saved);e.classList.toggle('bq-muted',!error&&!saved);});
+ each('p#pBackupMsg',e=>{const error=!!e.dataset.backupError||['Prüfen Sie den Speicherplatz und sichern Sie erneut.','Check your storage space and try backing up again.'].includes(e.textContent),saved=/^(Gesichert: |Saved: |✓ )/.test(e.textContent);e.classList.toggle('bq-notice',error||saved);e.classList.toggle('bq-notice--error',error);e.classList.toggle('bq-notice--success',saved);e.classList.toggle('small',!error&&!saved);e.classList.toggle('bq-muted',!error&&!saved);});
  each('a[href]',e=>{
   if(e.matches('.bq-button.bq-button--primary,.bq-button.bq-button--secondary'))return;
   if(e.matches('.ptopic,.bq-guide-tile,.psubject,#pFirstSteps .pfirststeps > li > a.bq-button--text,a.bq-button--text[data-focus-setting]'))return;
@@ -4815,7 +4815,7 @@ function backupLine(){
   const de=PL()==='de', last=store.get('lastBackup',null), p=lastPracticeDay();
   if(!p || (last && (p<=last || daysBetween(last,dayKey())<=30))) return '';
   const name=esc(playerName()||viewedKid()||(de?'Ihr Kind':'your child'));
-  return `<p class="phow pbackup-note">${de?`Tipp: Sichern Sie ${name}s Lernstand – so bleiben alle Erfolge erhalten.`:`Tip: Back up ${name}’s learning progress to keep every achievement.`} <button type="button" class="bq-button btn small" data-backup>${de?'Jetzt sichern':'Back up now'}</button><span id="pBackupMsg" role="status" class="small"></span></p>`;
+  return `<p class="phow pbackup-note">${de?`Tipp: Sichern Sie ${name}s Lernstand – so bleiben alle Erfolge erhalten.`:`Tip: Back up ${name}’s learning progress to keep every achievement.`} <button type="button" class="bq-button btn small" data-backup>${de?'Jetzt sichern':'Back up now'}</button><span id="pBackupMsg" role="status"></span></p>`;
 }
 /* "New here?" (concept 5.3, B4): until the grown-up has opened "The Big Quest concept" once on this device. */
 const conceptSeenId = () => accountsOn() && adultUser ? ((APP_ACCOUNTS.users.find(u=>u.user===adultUser.user)||{}).id || adultUser.user) : 'pin';
