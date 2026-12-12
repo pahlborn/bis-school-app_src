@@ -39,3 +39,10 @@ test('E1 browser sync fixture retains its promise under native GC and propagates
  await page.evaluate(()=>{window.__step2.kontoAbgleich=()=>Promise.reject(new Error('synthetic producer failure'));});await assert.rejects(actualSync(page),/synthetic producer failure/);assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'failed operation is released');
  await page.evaluate(()=>{window.__step2.kontoAbgleich=()=>new Promise(()=>{});});await assert.rejects(actualSync(page,{timeout:100}),error=>error.name==='TimeoutError','an operation that never settles fails within its bound');assert.equal(await page.evaluate(()=>Object.hasOwn(window,'__e1SyncOperation')),false,'timed-out fixture reference is released');
 });
+test('E1 retained actual sync promise propagates native cancellation and disposes its one real remote handle',async t=>{
+ const f=await e1Fixture(t),p=f.page;let disposed=0;const actualHandle=p.evaluateHandle.bind(p);
+ p.evaluateHandle=async(...args)=>{const h=await actualHandle(...args),dispose=h.dispose.bind(h);h.dispose=async()=>{disposed++;return dispose();};return h;};
+ await p.evaluate(()=>{const original=window.__step2.kontoAbgleich;window.__explicitAbortCalls=0;window.__step2.kontoAbgleich=()=>{window.__explicitAbortCalls++;return original({signal:AbortSignal.abort()});};});
+ let nativeAbort=false;try{await actualRejection(f);}catch(e){nativeAbort=e.message.includes('AbortError');}
+ await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.equal(nativeAbort,true,'the actual native AbortError is propagated without value output');assert.equal(disposed,1,'finally disposes the one actual handle');assert.equal(await p.evaluate(()=>window.__explicitAbortCalls),1,'the aborted operation is not retried');assert.deepEqual(f.errors,[]);
+});

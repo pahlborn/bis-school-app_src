@@ -1,3 +1,4 @@
+import {profilBearbeiten} from './app-hilfen.mjs';
 // S9 (30.10.): "My profile" bundles name, birthday and emoji. Real clicks and visibility checks only.
 //   node --test tests/profil.test.mjs
 
@@ -132,7 +133,7 @@ test('parents add last name with day/month birthday in the grown-ups area; a hal
   await page.reload(); await page.waitForSelector('#home h1');
   await elternOeffnen(page);
   await elternSeite(page, 'settings');
-  if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit > summary').click();
+  await profilBearbeiten(page,'profile');
   assert.equal(await page.inputValue('#ppFirst'), 'Alex');
   assert.deepEqual([await page.inputValue('#ppDay'),await page.inputValue('#ppMonth')],['14','03']);assert.equal(await page.locator('#ppYear').count(),0);
   await page.selectOption('#ppMonth', '');
@@ -146,7 +147,7 @@ test('parents add last name with day/month birthday in the grown-ups area; a hal
   const t = await page.textContent('#aboutBody');
   assert.ok(t.includes('Alex Bé"cker<b>') && t.includes('14.03.') && !t.includes('2017'), 'shown with name, last name and the full date');
   assert.equal(await page.locator('#aboutBody b b').count(), 0, 'never as HTML');
-  if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit > summary').click();
+  await profilBearbeiten(page,'profile');
   assert.equal(await page.inputValue('#ppLast'), 'Bé"cker<b>', 'as a value, not cut at the quote');
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -163,5 +164,5 @@ test('name is shown as text, never as HTML', async () => {
 });
 
 test('parents clear profile fields separately without removing learning or school data', async () => {
- const {ctx,page,fehler}=await appOeffnen(browser,server.url);await page.evaluate(()=>{for(const[k,v]of Object.entries({name:'Alex',lastName:'Becker',birthday:'2017-11-02',emoji:'🦊',total:12,ev:{round:[['2026-10-28',2,1]]}}))localStorage.setItem('bq2_'+k,JSON.stringify(v));});await page.reload();await elternOeffnen(page);await elternSeite(page,'settings');assert.equal(await page.locator('#profileDelete').count(),0);if(!await page.locator('.pprofile-edit').evaluate(d=>d.open))await page.locator('.pprofile-edit > summary').click();await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.locator('[data-select-field=ppEmoji][data-select-value=""]').click();await page.locator('#pProfileForm button[type="submit"]').click();assert.equal(await lies(page,'name'),'""');for(const k of ['lastName','birthday','emoji'])assert.equal(await lies(page,k),null,k);assert.equal(await lies(page,'total'),'12');assert.equal(await lies(page,'ev'),'{"round":[["2026-10-28",2,1]]}');assert.deepEqual(fehler,[]);await ctx.close();
+ const {ctx,page,fehler}=await appOeffnen(browser,server.url);await page.evaluate(()=>{for(const[k,v]of Object.entries({name:'Alex',lastName:'Becker',birthday:'2017-11-02',emoji:'🦊',total:12,ev:{round:[['2026-10-28',2,1]]}}))localStorage.setItem('bq2_'+k,JSON.stringify(v));});await page.reload();await elternOeffnen(page);await elternSeite(page,'settings');assert.equal(await page.locator('#profileDelete').count(),0);await profilBearbeiten(page,'profile');await page.fill('#ppFirst','');await page.fill('#ppLast','');await page.selectOption('#ppDay','');await page.selectOption('#ppMonth','');await page.locator('[data-select-field=ppEmoji][data-select-value=""]').click();await page.locator('#pProfileForm button[type="submit"]').click();assert.equal(await lies(page,'name'),'""');for(const k of ['lastName','birthday','emoji'])assert.equal(await lies(page,k),null,k);assert.equal(await lies(page,'total'),'12');assert.equal(await lies(page,'ev'),'{"round":[["2026-10-28",2,1]]}');assert.deepEqual(fehler,[]);await ctx.close();
 });

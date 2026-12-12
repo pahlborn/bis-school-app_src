@@ -1,0 +1,58 @@
+{
+  "task": "CODEX-BQ-C20-20261211-01",
+  "attempt": 1,
+  "author": "Codex",
+  "startedUTC": "2026-12-11T19:31:16Z",
+  "cost": "unknown",
+  "checks": [
+    {
+      "scope": "C20 + retained Teil1/Teil2 guards including real legacy comparison",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "rawLog": "/tmp/c20-checkpoint-fixed.log"
+    },
+    {
+      "scope": "version + complete retained UI semantics",
+      "tests": 13,
+      "pass": 13,
+      "fail": 0,
+      "rawLog": "/tmp/c20-version-retention.log"
+    },
+    {
+      "scope": "local development C20 matrix",
+      "pairs": 48,
+      "captures": 72,
+      "result": "PASS",
+      "manifest": "/tmp/bq-c20-first-matrix/manifest.json",
+      "sourceWasDirty": true
+    },
+    {
+      "scope": "complete retained420guard plus exact old/approved/negative C20 Guide helper probes",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 4155.553433,
+      "commit": "1eb7ea6de169faa0be28b4426356826aa10f7273",
+      "rawLog": "/tmp/c20-part3-guard.log"
+    },
+    {
+      "scope": "local full suite intentionally terminated on coordinator instruction",
+      "exit": 143,
+      "result": "no total result, not PASS",
+      "commit": "ee66074c8787968a4befdd4a1ebd2ff54a97c01d",
+      "rawLog": "/tmp/c20-full-ci-ee66074.log"
+    }
+  ],
+  "currentActionsCI": "Actual source9eaf first run failed only two stale sandbox version assertions; exact fixc681 whole2cases passed; final PR-head CI recorded separately in PR",
+  "independentReview": "26 exact guard controls and own actual paint/native review reported; final docs/current CI review pending",
+  "selectedImages": {
+    "count": 32,
+    "bytes": 2023380,
+    "manifest": "bildauswahl.json",
+    "actualActionsArtifact": 16563522614,
+    "actualSource": "9eaf15850cda9809f371c72abf47bd1a7c04ea6a",
+    "capturedInputsVerified": 382
+  }
+}

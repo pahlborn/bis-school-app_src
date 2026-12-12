@@ -1,3 +1,4 @@
+import {profilBearbeiten} from './app-hilfen.mjs';
 // Aufgabe "Schule und Klasse" (Peter, 05.11.): Das Kind nennt Jahrgangsstufe (Pflicht), Klasse und Schule (freiwillig) -
 // unter "My school" (Kinderseite, Englisch); die Eltern tragen es im Elternbereich ein oder aendern es (DE/EN); eine
 // Lehrkraft sieht Klasse und Schule nur mit Freigabe. Neues Schuljahr: die Eltern werden einmal gefragt. Feste Texte nennen
@@ -49,12 +50,8 @@ async function erwachsen(page, wer) {
   if (ersterMal) { await page.waitForSelector('#setPwForm'); await page.locator('#newPw1').fill(PW[wer]); await page.locator('#newPw2').fill(PW[wer]); await page.locator('#setPwGo').click(); await page.locator('#welcomeGo').click(); }
   await page.waitForSelector('#pMenu');
 }
-async function einstellungen(page) {
-  if (!(await page.$('#pSetBack'))) { await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack'); }
-  const d = page.locator('details.psec[data-psec="settings"]');
-  if (!(await d.evaluate((e) => e.open))) await d.locator('summary').first().click();
-  const focus=page.locator('[data-focus-setting="settings"][data-profile-target="school"]');if(await focus.count()){await focus.click();await page.waitForSelector('[data-focused-setting="settings"]');}
-}
+async function einstellungen(page) {await elternSeite(page,'settings');}
+
 async function uebersicht(page) {
   if(await page.$('#pSetBack')){await elternSeite(page,'home');await page.waitForSelector('#pSetBack',{state:'detached'});}
 }
@@ -147,9 +144,17 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   await erwachsen(page, 'papa');
   await kindWaehlen(page, 'mia');
   await einstellungen(page);
-  const sek = page.locator('details.psec[data-psec="settings"]');
-  assert.match(await sek.textContent(), /Schule und Klasse\s*Noch nicht eingetragen\./);
-  if(!await page.locator('.pschool-edit').evaluate(d=>d.open))await page.locator('.pschool-edit summary').click();
+  const sek = page.locator('[data-psec="settings"]');
+  const leer = page.locator('section.bq-card[data-school-empty-card]');
+  assert.equal(await leer.count(), 1, 'empty school is its own Guide8.2 card');
+  assert.deepEqual(await leer.locator(':scope > *').evaluateAll(xs => xs.map(e => e.tagName)), ['H2', 'P', 'P', 'DIV']);
+  assert.equal(await leer.locator(':scope > h2').textContent(), 'Schule und Klasse');
+  assert.equal(await leer.locator(':scope > p#pSchoolLine').textContent(), 'Noch nicht eingetragen.');
+  assert.equal(await leer.locator(':scope > p#pSchoolLine').evaluate(e => e.classList.length === 0), true, 'ordinary empty paragraph');
+  const aendern = leer.locator(':scope > .bq-flow-nav > [data-profile-edit="school"]');
+  assert.equal(await aendern.textContent(), 'Schule und Klasse ändern');
+  assert.equal(await aendern.evaluate(e => e.classList.contains('bq-button--secondary') && !e.classList.contains('bq-button--small')), true, 'existing edit route uses the full-size action');
+  await profilBearbeiten(page,'school');
   await page.fill('#psClass', 'Blue Owls');
   await page.locator('#pSchoolForm button[type="submit"]').click();
   assert.equal(await page.textContent('#pSchoolMsg'), 'Bitte die Jahrgangsstufe wählen.');
@@ -161,7 +166,7 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   assert.equal((await page.textContent('#pSchoolLine')).trim(), `Jahrgangsstufe 3 · Klasse B <i>Owl</i> · Sunny Hill · Schuljahr ${schuljahr()}`);
   assert.equal(await page.locator('#pSchoolLine i').count(), 0, 'nie als HTML');
   assert.equal(await page.locator('.pgrade-note').count(), 0, 'Jahrgangsstufe 3: kein Hinweis');
-  if(!await page.locator('.pschool-edit').evaluate(d=>d.open))await page.locator('.pschool-edit summary').click();
+  await profilBearbeiten(page,'school');
   assert.deepEqual([await page.inputValue('#psGrade'), await page.inputValue('#psClass'), await page.inputValue('#psSchool')], ['3', 'B <i>Owl</i>', 'Sunny Hill']);
   // Jahrgangsstufe 4: Hinweis in den Einstellungen und auf der Uebersicht
   await page.selectOption('#psGrade', '4');
@@ -169,6 +174,7 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   await einstellungen(page);
   const hinweis = 'Für Jahrgangsstufe 4 gibt es in Big Quest noch keine Aufgaben. Ihr Kind übt weiter mit den Aufgaben der Jahrgangsstufe 3.';
   assert.equal((await page.textContent('#aboutBody .pgrade-note')).trim(), hinweis);
+  await profilBearbeiten(page,'school');assert.equal((await page.locator('#pSchoolForm .pgrade-note').textContent()).trim(),hinweis);assert.equal(await page.locator('#pSchoolForm .pgrade-note').evaluate(e=>e.classList.contains('bq-notice--warning')),true);await page.locator('#psGrade').selectOption('3');assert.equal((await page.locator('#pSchoolForm .pgrade-note').textContent()).trim(),hinweis,'existing stored-grade warning, no new live validation');await page.locator('[data-profile-back]').click();
   await uebersicht(page);
   assert.equal((await page.textContent('#aboutBody .pgrade-note')).trim(), hinweis, 'auch auf der Übersicht');
   // EN (amerikanisch)
@@ -184,7 +190,7 @@ test('Eltern: Schule und Klasse sehen, eintragen und aendern (DE und EN); Jahrga
   // "Angaben löschen" entfernt auch Schule und Klasse (Profilangaben), Lerndaten bleiben
   await setze(page, 'mia', 'total', 7);
   await einstellungen(page);
-  assert.equal(await page.locator('#profileDelete').count(),0);if(!await page.locator('.pschool-edit').evaluate(d=>d.open))await page.locator('.pschool-edit > summary').click();await page.fill('#psClass','');await page.fill('#psSchool','');await page.locator('#pSchoolForm button[type="submit"]').click();
+  assert.equal(await page.locator('#profileDelete').count(),0);await profilBearbeiten(page,'school');await page.fill('#psClass','');await page.fill('#psSchool','');await page.locator('#pSchoolForm button[type="submit"]').click();
   assert.deepEqual(await lies(page,'mia','mySchool'),{grade:4,year:schuljahr()});
   assert.equal(await lies(page, 'mia', 'total'), 7);
   assert.deepEqual(fehler, []);

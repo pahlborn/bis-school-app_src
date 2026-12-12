@@ -1,0 +1,13 @@
+{
+  "task": "CODEX-BQ-C20-20261211-01",
+  "attempt": 1,
+  "author": "actual Codex technical author",
+  "status": "completed",
+  "terminal": true,
+  "endedUTC": "2026-12-11T19:47:26.863338+00:00",
+  "cost": "unknown",
+  "priorTerminal": "author-terminal.json (preserved unchanged)",
+  "followup": "Root-requested provenance wording correction only: current approved original c930 with explicit historical main438 chain.",
+  "checks": "old/current originalSHA256,approvedSHA256,deltas identical; entire canonical CSS inverse PASS; unauthorized neighbor rejected",
+  "actionsArtifactAndIndependentAcceptance": "separate coordinator followup, not claimed"
+}

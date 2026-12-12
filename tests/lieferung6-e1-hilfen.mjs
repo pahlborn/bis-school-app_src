@@ -11,15 +11,24 @@ export async function e1Fixture(t,{history=false,contextOptions={}}={}){
 }
 export async function seedHistory(page){await page.evaluate(records=>{const area='person:'+window.__step2.kontoIch().kennung;localStorage.setItem('bq_abgleichVerworfen',JSON.stringify(records.map(r=>({...r,bereich:area}))));window.__step2.renderSheets();},oldHistory('fixture-area'));}
 export async function observeOnPage(page,records,options){await page.evaluate(report=>{window.__e1.observe(report);window.__step2.renderSheets();},observedReport(records,options));}
-// CDP can weakly await an otherwise unrooted promise and report "Promise was collected".
-// Keep the actual operation and its result in this page's test fixture until completion; preserve every error.
+// Keep exactly one sync operation alive until completion, error or timeout.
+// The handle roots it in Chromium. The page reference lets the GC test observe it.
 export async function actualSync(page,{timeout=30000}={}){
+ const operation=await page.evaluateHandle(()=>{
+  const op={done:false,promise:window.__step2.kontoAbgleich()};
+  window.__e1SyncOperation=op;
+  op.promise.then(()=>{op.done=true;},()=>{op.done=true;});
+  return op;
+ });
  try{
-  await page.evaluate(()=>{const operation={done:false};window.__e1SyncOperation=operation;operation.promise=window.__step2.kontoAbgleich();operation.promise.then(report=>{operation.report=report;operation.done=true;},error=>{operation.error=error;operation.failed=true;operation.done=true;});});
-  await page.waitForFunction(()=>window.__e1SyncOperation?.done,null,{timeout});
-  return await page.evaluate(()=>{const operation=window.__e1SyncOperation;if(operation.failed)throw operation.error;return operation.report;});
- }finally{await page.evaluate(()=>{delete window.__e1SyncOperation;});}
+  await page.waitForFunction(op=>op.done,operation,{timeout});
+  return await operation.evaluate(op=>op.promise);
+ }finally{
+  try{await operation.evaluate(op=>{if(window.__e1SyncOperation===op)delete window.__e1SyncOperation;});}
+  finally{await operation.dispose();}
+ }
 }
+export {actualSync as retainedActualSync};
 export async function actualRejection(f,{device='d_SyntheticE1',format=false,area}={}){
  await actualSync(f.page);
  area=area||await f.page.evaluate(()=>'person:'+window.__step2.kontoIch().kennung);

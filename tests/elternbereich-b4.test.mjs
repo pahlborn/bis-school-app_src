@@ -92,7 +92,7 @@ test('T4 data move: warning line only on failure, "try again" only in ⚙; "new 
   assert.equal(await page.locator('#aboutBody [data-migrretry]').count(), 0, 'no "try again" on the overview');
   await page.locator('.pmigr-line [data-pgoto="sicherung"]').click();
   await page.waitForSelector('#pSetBack');
-  assert.ok(await page.locator('details.psec[data-psec="backup"] [data-migrretry]').isVisible(), '"try again" in ⚙ → backup & data');
+  assert.ok(await page.locator('[data-psec="backup"] [data-migrretry]').isVisible(), '"try again" in ⚙ → backup & data');
   await page.locator('#pSetBack').click();assert.ok(await page.locator('[data-psec="backup"] [data-focus-setting]').count(),'focused backup returns to settings');await page.locator('#pSetBack').click(); await page.waitForSelector('#pSetBack', { state: 'detached' });
   // move fine: no line
   await page.evaluate(() => localStorage.setItem('bq2_migr', JSON.stringify({ ok: true, at: new Date().toISOString(), audio: 'ok' })));

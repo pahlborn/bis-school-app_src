@@ -12,6 +12,11 @@ Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 - DE: Eltern, Lehrkräfte und Admins öffnen Menü › Mein Profil, tragen einen freiwilligen Anzeigenamen ein und wählen Speichern. Ein leeres Feld zeigt den Benutzernamen. Der Name wird auf die eigenen angemeldeten Geräte abgeglichen. Eine Elterneinladung kann diesen ersten Namen für das Profil vorschlagen; die eingeladene Person kann ihn ändern oder leeren.
 - DE: Kinder verwenden unter My profile weiter Vor- und Nachnamen. Ist der Vorname leer, zeigt der Profilknopf den Benutzernamen. Gleiche Namen sind erlaubt; Personenwahl und Freigaben zeigen weiter den Benutzernamen. Ein Name ändert nur Beschriftungen, keine Anmeldung, Familie, Rolle oder Berechtigung.
 
+## Kriterienfeldgruppen · 0.166.4-beta (11.12.2026, Entwurf)
+
+- Beim Übernehmen und Korrigieren einer Evaluation sowie beim Neu-Zuordnen steht jedes Kriterium in derselben Feldgruppe mit beschrifteter Legende. Weitere Kriterien erhalten denselben Aufbau.
+- Einstufung, Bereich, Quellenbeleg und die vorhandenen Aktionen bleiben erhalten. Hinzufügen und Vorschau speichern weiterhin keine Evaluation; erst die bestehende Bestätigung speichert.
+
 ## Elternbereich · Styleguide Teil 2 · 0.166.2-beta (11.12.2026, Entwurf)
 
 - Nach Bestätigung führt „‹ Evaluations“ zurück zur vorhandenen Liste; „Fertig“ öffnet den Einstieg für eine weitere Evaluation. Neu-Zuordnung und Rücknahme behalten ihren bisherigen Zusammenhang.
@@ -242,3 +247,12 @@ Paket 3, Schritt 2 und die Nussknacker-Erweiterung sind gemeinsam auf **https://
 - Manuelle Auswahl behält Fach › Gruppe › Quest mit den tatsächlichen Fokuszählungen und gespeicherten Werten. „Zu Automatisch wechseln“ ist in der manuellen Aufgabensteuerung, ohne Evaluation und nach bestätigter Übernahme ein gefüllter Hauptknopf. Die segmentierte Moduswahl und ihre Rückfrage bleiben erhalten.
 - Geschlossene Learning goals nennen die Wahl „Nicht mehr extra üben“ oder die tatsächliche Stufe Meeting expectations (M) bzw. Extending (E). „Wieder extra üben“ heißt durchgehend „Resume extra practice“. Erklärung und Hilfe verwenden Peters wörtlich bestätigte EN-/DE-Texte. Schul-/Elternvorrang, Verlauf, Daten, Rechte und spätere C-/RS-Wiederöffnung bleiben unverändert.
 - Die [begrenzte Ergänzungsprüfung](../pruefung/styleguide-v4-runde2/h0104.md) trennt gespeicherte historische Abschlüsse von einem neuen modernen Import. Ältere Bilder und Testergebnisse bleiben an ihren jeweiligen Stand gebunden; aktuelle vollständige CI und menschliche Abnahme werden getrennt geführt. H05 und H09 bleiben offen. Keine Veröffentlichung.
+
+
+## Eltern-Styleguide Teil 3 · 0.166.3-beta · Entwurf 11.12.2026
+
+- Zugriff & Freigaben zeigt zuerst die Übersicht mit bestehenden Freigaben und Protokoll. „Freigabe erteilen“ öffnet ein eigenes Formular; „‹ Zurück“ und „Abbrechen“ verwerfen die Eingaben ohne Speichern. Der bisherige lokale Empfängerweg, 1–90 Tage, Pflichtumfang Lernstand, freiwillige Evaluations, Ersatz und Beenden bleiben erhalten. A17 und die entfernte Zustellung bleiben eigene offene Aufgaben.
+- Familie › Neues Passwort fragt vor dem Start-QR-Code nach. „Später“ und „‹ Zurück“ erzeugen keinen neuen Startcode. Nach einer tatsächlichen Geräteentfernung bleibt die bestehende Erklärung zum entfernten Gerät erhalten. Codes und QR-Codes nur persönlich zeigen.
+- Kalender: sieben Wochentage, Uhrzeit und Erinnerungstext; die vorhandene Rückfrage öffnet die Kalenderdatei erst nach „Weiter“. Geräte, Profil/Schule und Sicherung behalten ihre vorhandenen Funktionen auf gemeinsamen Karten. Geburtstag bleibt ausschließlich Tag und Monat.
+- BQ-5001/5002/5003 bleiben am Dateifeld; eine gültige Vorschau bietet Zurückspielen und Abbrechen. Nach erfolgreichem Zurückspielen bleibt einmaliges Rückgängig möglich. Aktuelle Freigaben und Erreichtes werden nach den vorhandenen Regeln geschützt.
+- BQ-3002 folgt weiterhin Peters Entscheidungen vom 08./10.12.: Eltern sehen aktuelle ungelesene Zurückweisungen des zuletzt beobachteten Abgleichs; ältere technische Diagnose bleibt für berechtigte Admins. „Ausblenden“ bestätigt nur das Lesen auf diesem Gerät. Die ältere Guide-Beschreibung wird nicht als neues Datenmodell übernommen.

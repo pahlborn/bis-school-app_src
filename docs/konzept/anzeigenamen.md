@@ -1,6 +1,6 @@
 # Display names · Anzeigenamen
 
-Peter authorized implementation on 12 December 2026. Candidate: 0.166.5-beta, based on main 56f5172; separate from pending PR420/421.
+Peter authorized implementation on 12 December 2026. PR #422 started from 56f5172. Integration under #423 brings 0.166.5-beta onto 4bd62b6 after #420 and #421. The family form keeps its invitation language selector alongside the optional name.
 
 Parents, teachers, and admins edit their own optional display name in Menu › My profile. It is an own `person_set:displayName` value in the existing encrypted `person:<id>` area and syncs through the existing account/device mechanism. No device or selected-child value is used as a fallback. Clearing stores an explicit empty value and shows the user name. Existing accounts without a value show their user name.
 

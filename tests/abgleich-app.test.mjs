@@ -151,7 +151,7 @@ function geraet(t, W, { name, hash = '', ua = UA.ipad, speicher = {}, idb = idbN
   G.liste = () => JSON.parse(S.ablage.get('bq2_kontoListe') || '[]');
   G.sync = () => S.lauf(() => S.holen('kontoAbgleich')());
   G.einstellungen = (sec) => S.lauf(() => S.holen('navigateParent')('#eltern/einstellungen' + (sec ? '/' + sec : '')));
-  G.abschnitt = (id) => S.lauf(() => { const d = S.$('#aboutBody').querySelector(`details.psec[data-psec="${id}"]`); return d ? d.textContent : null; });
+  G.abschnitt = (id) => S.lauf(() => { const d = S.$('#aboutBody').querySelector(`[data-psec="${id}"]`); return d ? d.textContent : null; });
   G.log = (kind) => JSON.parse(S.ablage.get('bq2_' + kind + '__events') || '[]');
   G.antworten = (kind) => G.log(kind).filter((e) => e.type === 'answer').map((e) => e.id).sort();
   G.geraetId = () => JSON.parse(S.ablage.get('bq2_evDevice'));
@@ -551,7 +551,7 @@ test('6 Schluessel woanders erneuert -> Hinweis; entferntes Geraet -> Hinweis, n
   assert.match(P.abschnitt('devices').split('Geräte von')[0], /iPhone \(Safari\)[\s\S]*entfernt am[\s\S]*iPhone \(Safari\)/, 'altes iPhone entfernt, neues in der Liste');
 
   // Kind: neues Passwort von Peter -> das alte iPad zeigt nichts davon (die Eltern sehen es)
-  P.einstellungen('familie'); P.klick(`[data-kneu="${K.kennung}"]`); await P.wartenAuf('#kQr');
+  P.einstellungen('familie'); P.klick(`[data-kneu="${K.kennung}"]`); await P.wartenAuf('#kNeuJa'); P.klick('#kNeuJa'); await P.wartenAuf('#kQr');
   const code = P.im('#kCode').textContent;
   const K3 = geraet(t, W, { name: 'Kathies neues iPad' });
   K3.klick('#roleStudent'); K3.tippe('#loginUser', 'kathie'); K3.tippe('#loginPw', code); K3.absenden('#loginGo');

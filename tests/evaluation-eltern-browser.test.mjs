@@ -1356,6 +1356,7 @@ test('EV6.2 teacher: a granted teacher on the same browser sees the evaluation r
   }, CHILD, { timeout: 60000 });
   await storeIntegrationAssessment(P.page, payload);
   await elternSeite(P.page, 'grants');
+  await P.page.locator('[data-grant-form]').click();
   const grant = P.page.locator('#pGrantForm');
   await grant.locator('#pGrantWho').fill(TEACHER);
   await grant.locator('[data-native-check="pGrantSchool"]').check();
