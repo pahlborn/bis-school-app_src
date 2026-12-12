@@ -1,3 +1,4 @@
+import {invertSyncFile} from '../bq-sync-001-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -9,7 +10,8 @@ test('Display-name source delta is exact; every changed hunk and every security 
  for(const[file,pin]of Object.entries(displayNamePin.files)){
   const raw=readFileSync(new URL(file,root),'utf8'),base=execFileSync('git',['show',displayNamePin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
   assert.equal(invertDisplayNameFile(file,raw)===base,true,'the full prior source is restored');
-  for(const edit of pin.edits){const mutation=raw.replace(edit.after,()=>edit.after+'/* unauthorized mutation */');assert.notEqual(invertDisplayNameFile(file,mutation)===base,true,'every changed hunk rejects unpinned additions');}
+  const displaySource=invertSyncFile(file,raw);
+  for(const edit of pin.edits){const mutation=displaySource.replace(edit.after,()=>edit.after+'/* unauthorized mutation */');assert.ok(mutation!==displaySource);assert.notEqual(invertDisplayNameFile(file,mutation)===base,true,'every changed hunk rejects unpinned additions');}
   assert.notEqual(invertDisplayNameFile(file,raw+'\n/* unauthorized neighbor */')===base,true);
  }
  for(const[name,pin]of Object.entries(displayNamePin.functions)){

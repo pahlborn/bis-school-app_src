@@ -1,0 +1,489 @@
+{
+  "baseline": "bf8c8fd9597af1b99012854121ac4d8debd6bf15",
+  "files": {
+    "index.html": {
+      "beforeSHA256": "3444516104b414b56342a7520bae7f3519fb58dc5bb8fada933d78d4f5c5a962",
+      "afterSHA256": "25152ec749969bfdb3f013890b5284fafb559f103b57dbac446c8d702766581f",
+      "edits": [
+        {
+          "start": 975,
+          "count": 1,
+          "before": "   sync that reached the storage; versuch: start of the last one; fehler: offline | zugang | limit | null; wartenBis: the\n",
+          "digest": "5b002531a758d8bb8d5e369788161e415b1ac8e5e60ec856b7d11c672bfc8f58"
+        },
+        {
+          "start": 977,
+          "count": 1,
+          "before": "const kontoStatus={letzter:0, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};\n",
+          "digest": "63728834bcab045351bf447c1217344263cce253323227c797ae3e94f9525cc0"
+        },
+        {
+          "start": 5370,
+          "count": 1,
+          "before": "",
+          "digest": "5ba4a7edf730034116ac7f8afe01fcd3456de96db3d13bad8f39bb5048f80905"
+        },
+        {
+          "start": 5871,
+          "count": 6,
+          "before": "  if(!kontoZug) kontoZug=anmZugang(KONTO_SPEICHER, {ablage:localStorage, geraet:kontoGeraet(), fetch:(a,o)=>fetch(a,o)});\n",
+          "digest": "1704807e0e6eaa3bbee78cf8272d8520022c7ab97238c440e8b316d82e097118"
+        },
+        {
+          "start": 6185,
+          "count": 1,
+          "before": "",
+          "digest": "7c78031ea8cc807d5ad921156bc0505b872fdee890d9111c7281a524dd43b0f0"
+        },
+        {
+          "start": 6287,
+          "count": 2,
+          "before": "function kontoAbmelden(id){ if(!id)return Promise.resolve(true);kontoKeyAttempt++;kontoOffen.delete(id);kontoAlt.delete(id);return kontoIdbTun('readwrite',s=>s.delete(id)).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }\nfunction kontoAlleAbmelden(){ kontoKeyAttempt++;kontoOffen.clear();kontoAlt.clear();kontoBlatt=null;return kontoIdbTun('readwrite',s=>s.clear()).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }\n",
+          "digest": "ab4018ea03e84f1cb7eebe5260fe4c4e776b498416939b2d9bea3e0af94e1000"
+        },
+        {
+          "start": 6336,
+          "count": 9,
+          "before": "/* one sync at a time; a call during a running one asks for one more round and gets the running one */\n",
+          "digest": "f6028c8d42b6581f8d1d312f3a26d97abf3c53698d8275de9b94af675e6438a4"
+        },
+        {
+          "start": 6351,
+          "count": 8,
+          "before": "  if(!KONTO_UI||!kontoOffen.size||!kontoZugang())return Promise.resolve(null);\n  if(kontoLoeschtGerade)return Promise.resolve(null);\n",
+          "digest": "b8117d7d6548d3541fa4a6197edc92a67046c7f14388554061de149e33817521"
+        },
+        {
+          "start": 6360,
+          "count": 6,
+          "before": "  if(kontoLauf){kontoNochmal=true;return kontoLauf;}\n",
+          "digest": "712b44c19b7b5eb99384bc1291d6a2fbe0d73caa01bfb5d6d0e1d1094edd53d5"
+        },
+        {
+          "start": 6367,
+          "count": 1,
+          "before": "  operation.closed=false;operation.finishing=false;\n",
+          "digest": "e01370c9f99717473f34304e056b34ece4b48d1754742c13eb899c9df8e07656"
+        },
+        {
+          "start": 6369,
+          "count": 1,
+          "before": "    if(operation.closed||operation.signal.aborted&&(!operation.finishing||!['bq_abgleichBeobachtung','bq_abgleichVerworfen'].includes(key)))throw parentLoadAbortError();\n",
+          "digest": "60dbd69a513de7cd93b41a38660447cb8d9542b120d573fefb47267ba4c55923"
+        },
+        {
+          "start": 6382,
+          "count": 9,
+          "before": "const KONTO_SPEICHERFEHLER=['offline','zugang','limit'];\n",
+          "digest": "0002625dd6a0a330128f8b4f12bd242816f628c768df4961177c8d6e0aeaa219"
+        },
+        {
+          "start": 6392,
+          "count": 2,
+          "before": "  let r=null,complete=false;const lastSuccessful=kontoStatus.letzter;\n",
+          "digest": "e3e34a11f22d3cb86f6627a594863356ddd4951a5fd558736dd4f7f840d4b32e"
+        },
+        {
+          "start": 6402,
+          "count": 1,
+          "before": "    let fehler=null, warten=0;\n",
+          "digest": "ec66d6e4878e4caf22c70fe85f0e4b1f158a6bfe66b5b0d67f856cbf90dea65c"
+        },
+        {
+          "start": 6406,
+          "count": 1,
+          "before": "      const codes=Object.values((r.bericht&&r.bericht.bereiche)||{}).map(b=>b.fehler);\n      fehler=r.limit!==undefined?'limit':codes.includes('zugang')?'zugang':codes.includes('offline')?'offline':null;\n",
+          "digest": "4a686da3ddf806c79324e3a7118d896a2c71df84421a497a2abb77dfa787ee92"
+        },
+        {
+          "start": 6414,
+          "count": 2,
+          "before": "      if(err && KONTO_SPEICHERFEHLER.includes(err.code)){ fehler=err.code; if(fehler==='limit') warten=Number.isFinite(err.wartezeit)?err.wartezeit:60000; }\n      else kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));\n",
+          "digest": "2ee0898e6b1ef78417e5bfcee795db0cbbd9f82588c5970c4758e93402b3ab8c"
+        },
+        {
+          "start": 6418,
+          "count": 4,
+          "before": "    const pendingGeaendert=await operation.wait(()=>kontoKindPendingPruefen(operation.signal));operation.check();\n    kontoStatus.fehler=fehler;\n    if(fehler==='limit') kontoStatus.wartenBis=Date.now()+Math.max(1000, warten||0);\n    if(!fehler) kontoStatus.letzter=Date.now();\n    else if(offen) kontoStatus.neu=true;                                  // not sent: the next sync tries again\n",
+          "digest": "29feb33cf84da813b1c9ea4b3a2c47798fafaade18994dfd59ad31d1cdfbccb4"
+        },
+        {
+          "start": 6424,
+          "count": 0,
+          "before": "    kontoZeileAuffrischen();\n",
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start": 6425,
+          "count": 1,
+          "before": "  }while(kontoNochmal);\n",
+          "digest": "b6892530e0cdc8f74f052d618753da6f125cb9e029f9cc35b53da7df7517101d"
+        },
+        {
+          "start": 6428,
+          "count": 2,
+          "before": "    if(operation.signal.aborted){r=null;kontoStatus.fehler='offline';kontoStatus.neu=true;kontoStatus.letzter=lastSuccessful;}\n",
+          "digest": "79f7eb7ec7fa9cfedea4da6dfdc425a93c8c9e58d84eb7e3c6481222a511a113"
+        },
+        {
+          "start": 6432,
+          "count": 24,
+          "before": "      const report=finishSyncRejectionObservation(operation.ablage,observation,Date.now(),complete&&r!==null&&!operation.signal.aborted);\n      if(report&&r)r.bericht=report;\n    }catch(err){r=null;kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));}\n    operation.closed=true;operation.close();kontoZeileAuffrischen();\n",
+          "digest": "7ec73e0cb16e0008b762527c76497eb8a250f46e7f24da146c87318a5b805667"
+        },
+        {
+          "start": 6460,
+          "count": 5,
+          "before": "function kontoNeuEintrag(){ kontoStatus.neu=true; if(kontoStatus.bereit) kontoPlanen(); }\n",
+          "digest": "641a7bccf171e7a5c03fcc1be4043633d80e2fff1e3f38d463b6bf3ec5b7a309"
+        },
+        {
+          "start": 6473,
+          "count": 2,
+          "before": "  at=Math.max(at, kontoStatus.wartenBis, jetzt);\n",
+          "digest": "672f1e459d5eb7debac86032f08997426aabaaf3a8e818593078621a75c773b0"
+        },
+        {
+          "start": 6521,
+          "count": 0,
+          "before": "  parentLoading?.refresh();\n",
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start": 6773,
+          "count": 1,
+          "before": "async function kontoKindIstBereit(id,{signal,allowEmpty=false}={}){\n",
+          "digest": "ff637a26d406327520d36824de6d12e1549cb17ff93846404608d6b3e20d5cb8"
+        },
+        {
+          "start": 6777,
+          "count": 1,
+          "before": "    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:kontoBericht?.bericht,allowEmpty});\n",
+          "digest": "e6ce7c2dce732855430d387608b7ac48b678c698efe888c08da90d92b0b79ce7"
+        },
+        {
+          "start": 6791,
+          "count": 18,
+          "before": "    sync:async({signal})=>{await kontoAbgleich({signal,abbrechen:true});await kontoSchluesselLaden(signal);if(!current()||signal.aborted)return;kontoKontenAuffrischen();kontoTaktStarten();await parentLoading?.refresh();const r=await kontoAbgleich({signal,frisch:true});if(!current()||signal.aborted)return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},\n    progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},\n",
+          "digest": "ab7b373237cd089f681f26e02473fd1061e698b1a7ea819f9bb2504c767a12eb"
+        },
+        {
+          "start": 6810,
+          "count": 7,
+          "before": "    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();}\n",
+          "digest": "daf28a23bc99dbe81e385deff4a237dd95a836536ea01dbec2070191336ff567"
+        }
+      ]
+    },
+    "src/module/anmeldung.mjs": {
+      "beforeSHA256": "7a8f368f4acb22d58e50dbddb00a4b8fe43de8218eedfa579d11ff40dd01d262",
+      "afterSHA256": "3c49cb490e3501d5c03f5d3996b386060cc428c508d07cd739f64a731cb50125",
+      "edits": [
+        {
+          "start": 306,
+          "count": 1,
+          "before": "export function anmZugang(speicher, { ablage, geraet, fetch } = {}) {\n",
+          "digest": "cd99b1d3d0273474f553c9f376e09e369a5ab24b7b606e1ea8097172838528df"
+        },
+        {
+          "start": 311,
+          "count": 1,
+          "before": "    return githubSpeicher({ repo: speicher.repo, token, wurzel: speicher.wurzel || '', ...(speicher.basis ? { basis: speicher.basis } : {}), ...(fetch ? { fetch } : {}) }).geraet(geraet);\n",
+          "digest": "a13c78320cb4351490a09c8a6d1361436306637e43c4e3d1f8f3db84355d361d"
+        },
+        {
+          "start": 513,
+          "count": 38,
+          "before": "",
+          "digest": "0f92db63fd470a83eb9e4f3562846e32f20d24c9234fed6f746dc966651a7ada"
+        }
+      ]
+    },
+    "src/module/geraeteabgleich.mjs": {
+      "beforeSHA256": "d300648962306379aa661029e4bc9e50cce65f32d9d2e0449f4f1d3df99f0e15",
+      "afterSHA256": "1e97f0ad08526f9e7a678595888af18e3078784593f88dd230d5f3255b3d5a7a",
+      "edits": [
+        {
+          "start": 147,
+          "count": 3,
+          "before": "    if (kannte && gabObj(eintraege) && !Object.keys(eintraege).length) {\n",
+          "digest": "29acbcd9804b805737058e1b6836a2dcb6b2e8d9422f6835a30d2d6bcdf1f8c6"
+        },
+        {
+          "start": 317,
+          "count": 1,
+          "before": "",
+          "digest": "3877597ebdb8eec5c13ee00c87dd26fa12ff3d4f669296582c0f28f8f4189ba8"
+        },
+        {
+          "start": 324,
+          "count": 3,
+          "before": "  bericht.leer=!!((gelesen||bericht.aktion==='angelegt')&&bericht.ok&&!bericht.fehler&&!bericht.ohneSchluessel&&!bericht.zurueckgehalten&&!bericht.erneuerungOffen&&!bericht.veraltet&&!bericht.verworfen.length&&!stand.ausgang.length&&!stand.unterwegs&&!stand.log.some(x=>bereichVonEreignis(x.event)!=='*'));\n",
+          "digest": "3523e3de329830c6d540b130569a5e45a381999cd22a705eeb9046739891a0ed"
+        }
+      ]
+    },
+    "src/module/github.mjs": {
+      "beforeSHA256": "1a90ca07f680f983c7c083094a626b10c373ebeffc583babc68be9a7d68f38d5",
+      "afterSHA256": "c473d075859cb43467bf3fd9cce1a94c51e3514a8e13040b15230f11fb190290",
+      "edits": [
+        {
+          "start": 110,
+          "count": 1,
+          "before": "function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () => Date.now(), basis = GITHUB_API, zweig = 'main', wurzel = '', signal } = {},cache) {\n",
+          "digest": "723f95f3135546ea72b39cbd08b61f9a08068b4dcf0540f3f9f692deab0cf6c7"
+        },
+        {
+          "start": 129,
+          "count": 1,
+          "before": "      const bis = Number(r.headers.get('x-ratelimit-reset'));\n",
+          "digest": "5b09e1ccb6b4febb2758d8c5b3daff631ade1e256327f0fe58d688c52444abad"
+        },
+        {
+          "start": 138,
+          "count": 2,
+          "before": "",
+          "digest": "097ad43fdc0edf37ebf57bcd180d479403b4c36c9fcec2f80ecaa14c9ca13070"
+        },
+        {
+          "start": 148,
+          "count": 1,
+          "before": "      catch { throw ghsFehler('offline'); }\n",
+          "digest": "81e46ec17433a81533438632ed16c1b5ee3388e01aa31361ca4518771bfc9d21"
+        },
+        {
+          "start": 150,
+          "count": 8,
+          "before": "      if(status===304){zaehler.unveraendert++;return{status,daten:null,etag};}\n",
+          "digest": "e6fae19ba315ea70a652db2a1655793c8306a1159118c08b4ce0a1d21ad90db6"
+        },
+        {
+          "start": 160,
+          "count": 0,
+          "before": "      if(status===429||status===403){const w=ghsWartezeit(r);if(status===429||w!==null)throw ghsFehler('limit',{wartezeit:w===null?GHS_LIMIT_MS:w});throw ghsFehler('zugang');}\n",
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start": 161,
+          "count": 1,
+          "before": "      if(status>=500||status===0)throw ghsFehler('offline');\n",
+          "digest": "b8ec58529e7b7dd1d3ff93dc49b471b7a9e1d0316c9964ea9fb06fb547989bb4"
+        },
+        {
+          "start": 163,
+          "count": 3,
+          "before": "",
+          "digest": "3086ea5fdd88a0b90ec0be80b6320ca3db41fa300f6882d1b7bb5b897672d5f1"
+        },
+        {
+          "start": 180,
+          "count": 29,
+          "before": "    if (r.status === 404) return { eintraege: [], etag: null };\n    if (r.status !== 200 || !Array.isArray(r.daten)) throw ghsFehler('ungueltig');\n    return { eintraege: r.daten.filter((e) => ghsObj(e) && typeof e.name === 'string' && typeof e.sha === 'string'), etag: r.etag };\n",
+          "digest": "8d73f3b6334a6f4b0a3992a84d05c0b8db81413029ff7463766b76d6e2bfabd7"
+        },
+        {
+          "start": 253,
+          "count": 1,
+          "before": "  async function standVon(bereich, ohneNachfrage = false) {\n",
+          "digest": "79ec991f14dc01d02e945f5ae5902d1ca6314c17c3302479c7aaad12a5f327b2"
+        },
+        {
+          "start": 256,
+          "count": 6,
+          "before": "      if (!r.unveraendert) Object.assign(ordner,{ etag: r.etag, bereiche: new Map(r.eintraege.filter((e) => e.type === 'dir').map((e) => [e.name, e.sha])) });\n",
+          "digest": "2a28d3fe23c318c488650af0043e8cabb496e689dfffd7abef74316570a0e2d1"
+        },
+        {
+          "start": 268,
+          "count": 2,
+          "before": "    if (t.status !== 200 || !ghsObj(t.daten) || !Array.isArray(t.daten.tree) || t.daten.truncated === true) throw ghsFehler('ungueltig');\n    const nummern = new Map();\n",
+          "digest": "44efa0e2f3886104dc6aede5bea0a7fc25b6dfc7b6f2acbe0d0ddb417649fa63"
+        },
+        {
+          "start": 271,
+          "count": 9,
+          "before": "      const m = ghsObj(e) && e.type === 'blob' && typeof e.path === 'string' ? GHS_BAUMDATEI.exec(e.path) : null;\n      if (!m) continue;\n",
+          "digest": "43fceedf99db335a9e6de6a925bb48b2bbd712b2a54ff20bd288a7656a5933c1"
+        },
+        {
+          "start": 281,
+          "count": 1,
+          "before": "",
+          "digest": "21912dd91b0f19a15ab75b5a49d8810e7ed1a76ecfd79490247218270219f924"
+        },
+        {
+          "start": 284,
+          "count": 1,
+          "before": "",
+          "digest": "482b20d9b33cc54a57e03c2af11ccb4dd5ae9b8afe9b296d024b642182931f14"
+        },
+        {
+          "start": 286,
+          "count": 5,
+          "before": "    for (const [g, s] of nummern) { let n = 0; while (s.has(n + 1)) n++; if (n) anzahl.set(g, n); }\n",
+          "digest": "16e9c78a66bb891bab1578e7746f9139406e5f886bfcd310fd54f913fc03237c"
+        },
+        {
+          "start": 312,
+          "count": 1,
+          "before": "  async function list(bereich, seit, ohneNachfrage = false) {\n",
+          "digest": "051f974acbc572d0dd405224fb7e771bc7babe7eb40cd75e92e6232d1c8a0cc2"
+        },
+        {
+          "start": 315,
+          "count": 1,
+          "before": "    const anzahl = await standVon(bereich, ohneNachfrage);\n",
+          "digest": "a009103b9b48f9fe2b7aa6dc0ed56216ce6bc84c89ff893673ec0c89bf3c6894"
+        },
+        {
+          "start": 354,
+          "count": 1,
+          "before": "",
+          "digest": "750d7c5ffcd9d9219e301646a9f6ddcc7adfcfd7b25dfed655b195f35abe40d4"
+        },
+        {
+          "start": 361,
+          "count": 1,
+          "before": "        if (!f) continue;\n",
+          "digest": "111224669346086e892f42db80210cb9f7274cff652e981ae873829d37360dda"
+        },
+        {
+          "start": 490,
+          "count": 1,
+          "before": "        if (t.status !== 200 || !ghsObj(t.daten) || !Array.isArray(t.daten.tree) || t.daten.truncated === true) throw ghsFehler('ungueltig');\n",
+          "digest": "f1e62c5b9a707302d1c434009949f6f680ad1ae173dc914ed50470c47f315397"
+        },
+        {
+          "start": 527,
+          "count": 1,
+          "before": "      mitSignal: signal=>ghsSpeicher({repo,token,fetch:holer,now,basis,zweig,wurzel,signal},cache).geraet(name),\n",
+          "digest": "2321a1ee2bf16c33e889db5bfce4a1d85aac2c08d7e27d75228179ddde81b227"
+        },
+        {
+          "start": 532,
+          "count": 1,
+          "before": "      exportFile, importFile, verbunden, removeArea, removeDirectory,\n",
+          "digest": "a7ad862968ea1ec73ff306da33d729a4a4b4639c1c66fc59901e11aa7001bf0d"
+        },
+        {
+          "start": 549,
+          "count": 1,
+          "before": "        const r = await list(bereich, seit, ohne);\n",
+          "digest": "ce0a18a1114ec33b93a70a9cf672fc25dccc8016fbc1104c44c10b32020ed02a"
+        }
+      ]
+    },
+    "src/module/konto.mjs": {
+      "beforeSHA256": "2b366a09ab273ae2f31f9c9702c004bb57d06b1c78d56bfb2bb546a0ebd1bdfc",
+      "afterSHA256": "3f62bf79fa45490615fe8b721d4a0e6537aa4fd344c95365c35ec706e4d84df0",
+      "edits": [
+        {
+          "start": 609,
+          "count": 5,
+          "before": "  if (!ktoEintragOk(e, lookup)) return null;\n",
+          "digest": "aece25ef2a5758ead59514a2acab65faaa36699b240bdce9afad7ae31f8e803a"
+        }
+      ]
+    },
+    "src/module/parent-loading.mjs": {
+      "beforeSHA256": "df9aa34a175d3ff207e70c01b3897ed5f7ec286a42faae04db48e57aae60cca8",
+      "afterSHA256": "433789fc2cffd9bc9f3c1e9727bc274cac79a017b9004ddfdd733785c4c01ebe",
+      "edits": [
+        {
+          "start": 12,
+          "count": 1,
+          "before": "  const controller=new AbortController(),abort=()=>controller.abort();\n",
+          "digest": "5dc9329d1c918cc5af982e9c4fa1b4a42b23598b6ba5b8a73eb4a01cc92c3341"
+        },
+        {
+          "start": 14,
+          "count": 1,
+          "before": "  const timer=timeout===null?null:clock.setTimeout(abort,timeout);\n",
+          "digest": "26d7dc87a4a9fa1576ef2aeb8f7fc6be971d2edff961a9e403e470eddf5d1dce"
+        },
+        {
+          "start": 20,
+          "count": 11,
+          "before": "",
+          "digest": "a5cc75cb4971397c374e53ca9abc47de27a7edcb21fe8f4d7bd0c9ac2f5276f1"
+        },
+        {
+          "start": 35,
+          "count": 1,
+          "before": "    scope.signal.addEventListener('abort',()=>{if(active()){scanVersion++;show({...latest,state:'error',code:'BQ-3001'});}});\n",
+          "digest": "924616919402f75d05afe62a3d6f72c6ef4a306a85c4afb509382aed59e6f5fe"
+        },
+        {
+          "start": 39,
+          "count": 1,
+          "before": "      try { await scope.wait(()=>Promise.all(ids.map(async id=>{if(await scope.wait(()=>ready(id,{signal:scope.signal}))){if(failed||!active()||version!==scanVersion)return;loaded++;latest={state:'loading',loaded,total:ids.length};progress(latest);}}))); }\n",
+          "digest": "70f2e12b223f33e393fe30c07e35e649009ea09ebddbcff9c078f8ae68115ee3"
+        },
+        {
+          "start": 50,
+          "count": 1,
+          "before": "  return Object.freeze({start,cancel,refresh:()=>refresh?.(),get state(){return latest;}});\n",
+          "digest": "55cca5f409c2971789cb8a54db71cfdc3baf86e9f7484add94586915f11f6197"
+        }
+      ]
+    }
+  },
+  "functions": {
+    "parentLock": {
+      "afterSHA256": "4c20e77133b6a494cdc791978f55f923bd57daf2b918fbda59be351c40518b32",
+      "before": "function parentLock(){\n  parentLoading?.cancel();parentLoading=null;parentLoadNotice=null;schoolEvaluationCancel();\n  parentPreview=null;\n  parentEpoch++;\n  parentAccess=false; viewUser=null; state.pview=null; state.routeKidUnavailable=false; state.routeKidId=null; pviewPushed=false; leaveParentRoute();\n  if(accountsOn()) adultUser=null;\n  if(state.aboutTab==='sheets') $('#aboutBody').innerHTML='';\n}"
+    },
+    "kontoZugang": {
+      "afterSHA256": "8a9b82d98454022b8cebbb8338d1d3e41289a93ad4c2156b30d6f928d3b31cd8",
+      "before": "function kontoZugang(){\n  if(!kontoZug) kontoZug=anmZugang(KONTO_SPEICHER, {ablage:localStorage, geraet:kontoGeraet(), fetch:(a,o)=>fetch(a,o)});\n  return kontoZug;\n}"
+    },
+    "kontoMerken": {
+      "afterSHA256": "e8520c5492b9365f8124c53bd75308eb58a013dbe77495bd96fad1c322a4763b",
+      "before": "async function kontoMerken(k){\n  const vorher=kontoOffen.get(k.kennung)||{};\n  const o={art:k.art, pub:k.pub, schluessel:k.schluessel, anmeldename:k.anmeldename, stand:k.stand, ursprung:k.ursprung||vorher.ursprung||k.pub};\n  if(k.art!=='child' && typeof k.displayName==='string')o.displayInitial=k.displayName;else if(typeof vorher.displayInitial==='string')o.displayInitial=vorher.displayInitial;\n  if(Object.prototype.hasOwnProperty.call(k,'familie') && Object.prototype.hasOwnProperty.call(k,'anker')) o.einrichten={familie:k.familie||null, anker:k.anker||null};\n  else if(vorher.einrichten) o.einrichten=vorher.einrichten;\n  kontoOffen.set(k.kennung,o);\n  if(k.alt) kontoAlt.set(k.kennung,k.alt); else kontoAlt.delete(k.kennung);\n  try{ await kontoIdbTun('readwrite', s=>s.put({kennung:k.kennung, ...o})); }catch(err){ kontoFehlerListe.push('sichern: '+String(err&&err.message||err)); }\n}"
+    },
+    "kontoAbmelden": {
+      "afterSHA256": "966ae8a45fde343bff7258f8a607b374dd62f5cf60b264cd88de5e92e682486c",
+      "before": "function kontoAbmelden(id){ if(!id)return Promise.resolve(true);kontoKeyAttempt++;kontoOffen.delete(id);kontoAlt.delete(id);return kontoIdbTun('readwrite',s=>s.delete(id)).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }"
+    },
+    "kontoAlleAbmelden": {
+      "afterSHA256": "e8e7e8ad49b1def029d0f06cf8449078497e7dd21c5f031f67663124092fe7ce",
+      "before": "function kontoAlleAbmelden(){ kontoKeyAttempt++;kontoOffen.clear();kontoAlt.clear();kontoBlatt=null;return kontoIdbTun('readwrite',s=>s.clear()).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }"
+    },
+    "kontoKontextEnde": {
+      "afterSHA256": "9ffd9f986445a5077ba7c315019cf62232a35a34435aa60db6b582a34b8dcbff",
+      "before": null
+    },
+    "kontoAbgleich": {
+      "afterSHA256": "b5b30923cd847f81c5599e6742c80e62105e42a25537ae23b1e89ea17e69e543",
+      "before": "function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){\n  if(abbrechen||frisch&&kontoLauf){\n    const old=kontoLauf;kontoOperation?.abort();\n    return parentLoadAwait(Promise.resolve(old).catch(()=>null),signal).then(()=>abbrechen?null:kontoAbgleich({signal}));\n  }\n  if(signal?.aborted)return Promise.reject(parentLoadAbortError());\n  if(!KONTO_UI||!kontoOffen.size||!kontoZugang())return Promise.resolve(null);\n  if(kontoLoeschtGerade)return Promise.resolve(null);\n  if(Date.now()<kontoStatus.wartenBis){kontoPlanen();return Promise.resolve(null);}\n  if(kontoLauf){kontoNochmal=true;return kontoLauf;}\n  const operation=createParentLoadOperation({signal,timeout:null}),base=kontoZugang();\n  operation.closed=false;operation.finishing=false;\n  operation.ablage={getItem:key=>{if(operation.closed)throw parentLoadAbortError();return localStorage.getItem(key);},setItem:(key,value)=>{\n    if(operation.closed||operation.signal.aborted&&(!operation.finishing||!['bq_abgleichBeobachtung','bq_abgleichVerworfen'].includes(key)))throw parentLoadAbortError();\n    localStorage.setItem(key,value);if(/events$/i.test(String(key)))evNeuLaden();\n  }};\n  operation.zugang=base?.mitSignal?base.mitSignal(operation.signal):base;\n  kontoOperation=operation;const p=kontoAbgleichLauf(operation);kontoLauf=p;\n  const done=()=>{if(kontoLauf===p){kontoLauf=null;if(kontoOperation===operation)kontoOperation=null;}kontoPlanen();};p.then(done,done);\n  return p;\n}"
+    },
+    "kontoFehlerklasse": {
+      "afterSHA256": "958751c4b558593259c4987d67fcf1034117eecb20837ec67c2a46397a37dc81",
+      "before": null
+    },
+    "kontoAbgleichLauf": {
+      "afterSHA256": "bc8b22d770e1edc442f8d8d64ac7f9db64dacb7be765c116b2f3481856cb1391",
+      "before": "async function kontoAbgleichLauf(operation){\n  let r=null,complete=false;const lastSuccessful=kontoStatus.letzter;\n  const observation=beginSyncRejectionObservation(operation.ablage);\n  try{\n  do{\n    kontoNochmal=false;\n    operation.check();const z=operation.zugang, ids=[...kontoOffen.keys()];\n    if(!z || !ids.length) break;\n    if(Date.now()<kontoStatus.wartenBis) break;\n    const offen=kontoStatus.neu; kontoStatus.neu=false; kontoStatus.versuch=Date.now();\n    let fehler=null, warten=0;\n    try{\n      const vorher=kontoEinladungen(), runde=kontoInRunde();\n      r=await operation.wait(()=>anmAbgleich({ablage:operation.ablage, zugang:z, konten:ids.map(kontoKonto), now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName(), inDieApp:!runde}));operation.check();\n      const codes=Object.values((r.bericht&&r.bericht.bereiche)||{}).map(b=>b.fehler);\n      fehler=r.limit!==undefined?'limit':codes.includes('zugang')?'zugang':codes.includes('offline')?'offline':null;\n      if(fehler==='limit') warten=r.limit;\n      if(r.bericht){kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device\n      kontoNachAbgleich(r, vorher);\n      if(!fehler)await operation.wait(()=>kontoInitialnamen(r,operation.signal));\n      if(!fehler) await operation.wait(()=>kontoKindPendingNachAbgleich(operation.signal));\n    }catch(err){\n      r=null;\n      if(err && KONTO_SPEICHERFEHLER.includes(err.code)){ fehler=err.code; if(fehler==='limit') warten=Number.isFinite(err.wartezeit)?err.wartezeit:60000; }\n      else kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));\n    }\n    if(operation.signal.aborted)break;\n    const pendingGeaendert=await operation.wait(()=>kontoKindPendingPruefen(operation.signal));operation.check();\n    kontoStatus.fehler=fehler;\n    if(fehler==='limit') kontoStatus.wartenBis=Date.now()+Math.max(1000, warten||0);\n    if(!fehler) kontoStatus.letzter=Date.now();\n    else if(offen) kontoStatus.neu=true;                                  // not sent: the next sync tries again\n    // the first sync after a login brought the news that this device was removed: new device id, sync once more\n    if(!fehler && r && kontoStatus.frisch){ const id=kontoStatus.frisch; kontoStatus.frisch=null; if(kontoOffen.has(id) && kontoNeueKennung(id)) kontoNochmal=true; }\n    kontoZeileAuffrischen();\n    if(pendingGeaendert) kontoNeuZeichnen(true);\n  }while(kontoNochmal);\n  complete=true;\n  }finally{\n    if(operation.signal.aborted){r=null;kontoStatus.fehler='offline';kontoStatus.neu=true;kontoStatus.letzter=lastSuccessful;}\n    operation.finishing=true;\n    try{\n      const report=finishSyncRejectionObservation(operation.ablage,observation,Date.now(),complete&&r!==null&&!operation.signal.aborted);\n      if(report&&r)r.bericht=report;\n    }catch(err){r=null;kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));}\n    operation.closed=true;operation.close();kontoZeileAuffrischen();\n  }\n  return r;\n}"
+    },
+    "kontoNeuEintrag": {
+      "afterSHA256": "48d1febf6766b03dbc743a8c48de21091c2bdaef9c24e86c1b42df929a3e5ef1",
+      "before": "function kontoNeuEintrag(){ kontoStatus.neu=true; if(kontoStatus.bereit) kontoPlanen(); }"
+    },
+    "kontoPlanen": {
+      "afterSHA256": "a7fe31db730893957401bca6722e92fb46c44ad7ad86950e8e097b1192ca1c3d",
+      "before": "function kontoPlanen(){\n  if(!KONTO_UI || !kontoStatus.bereit || !kontoOffen.size) return;\n  const jetzt=Date.now(), basis=Math.max(kontoStatus.versuch, 0)||jetzt;\n  let at=basis+KONTO_TAKT_MS;\n  if(kontoStatus.neu) at=Math.min(at, basis+KONTO_SENDEN_MS);\n  at=Math.max(at, kontoStatus.wartenBis, jetzt);\n  if(kontoStatus.timer!==null && kontoStatus.timerAt===at) return;\n  if(kontoStatus.timer!==null) clearTimeout(kontoStatus.timer);\n  kontoStatus.timerAt=at;\n  kontoStatus.timer=setTimeout(()=>{ kontoStatus.timer=null; if(document.hidden) return; if(kontoLauf) return; kontoAbgleich(); }, at-jetzt);\n}"
+    },
+    "kontoNachAbgleich": {
+      "afterSHA256": "47c4d1994db74ff715b2fe04d3c77806cd5921ca123ab46b426e5a608e072ba2",
+      "before": "function kontoNachAbgleich(r, vorher){\n  kontoBericht=r;\n  if(r.inDieApp) evNeuLaden();\n  if(!r.erneuerungOffen.length) kontoAlt.clear();                        // every area has the new keys: alt goes\n  const de=PL()==='de', nameVon=id=>{ const x=vorher.get(id); return x ? (x.display||x.name) : ''; };\n  let neu=0;\n  const melde=(key, art, text)=>{ if(kontoGesehen.has(key)) return; kontoGesehen.add(key); kontoMeldungen.push({art, text}); neu++; };\n  for(const b of r.bestaetigt){\n    const n=nameVon(b.id);\n    melde('ok:'+b.id, 'ok', b.art==='parent' ? (de?`✓ ${n} gehört jetzt zur Familie.`:`✓ ${n} is now part of the family.`) : b.art==='reset' ? (de?`✓ ${n} hat ein neues Passwort.`:`✓ ${n} has a new password.`) : (de?`✓ ${n} ist angemeldet und gehört zur Familie.`:`✓ ${n} is logged in and part of the family.`));\n    if(kontoBlatt && kontoBlatt.art==='qr' && kontoBlatt.id===b.id) kontoBlatt.fertig=true;\n  }\n  for(const w of r.warnungen) melde('w:'+w.id+':'+w.grund, 'warn', w.art==='schluessel'\n    ? (de?'⚠️ Ein Gerät wollte einen fremden Schlüssel eintragen. Er wurde abgelehnt – es wurde nichts übernommen.':'⚠️ A device tried to add a foreign key. It was refused – nothing was taken over.')\n    : (de?`⚠️ Die Einladung für ${nameVon(w.id)} wurde nicht mit dem richtigen Schlüssel eingelöst. Es wurde nichts übernommen. Bitte die Einladung zurückziehen und neu einladen.`:`⚠️ The invitation for ${nameVon(w.id)} was not used with the right key. Nothing was taken over. Please withdraw it and invite again.`));\n  for(const id of r.abgelaufen) melde('x:'+id, 'info', de?`Die Einladung für ${nameVon(id)} ist abgelaufen.`:`The invitation for ${nameVon(id)} has expired.`);\n  for(const x of r.erneuert) melde('e:'+x.person+':'+x.fingerabdruck, 'info', de?`ℹ️ ${x.name||'Der andere Elternteil'} hat den Zugang neu abgesichert. Prüfwörter: ${x.fingerabdruck}`:`ℹ️ ${x.name||'The other parent'} secured the access again. Check words: ${x.fingerabdruck}`);\n  // task \"Familienfassung bauen\": a child deleted by a parent (its data already left this device - module einladung) and\n  // accounts no longer in the storage: off this device too (list, key copy, session, recordings); whoever of them is\n  // logged in here now is logged out\n  // An account deleted on another device that this device already knew: the module reports its areas as gone (fehler\n  // \"geloescht\") - a grown-up's own area, a child's learning area, the family area (the last parent deleted his account\n  // before this device read that the children were taken out). Their data leave this device as well.\n  const b=(r.bericht && r.bericht.bereiche)||{}, gone=a=>!!(b[a] && b[a].fehler==='geloescht'), still=!kontoInRunde();\n  const kontoWeg=still ? [...kontoOffen.keys()].filter(id=>kontoOffen.get(id).art!=='child' && gone('person:'+id)) : [];\n  const kindWeg=still ? Object.keys(b).filter(a=>a.startsWith('kind:lern:') && gone(a)).map(a=>a.slice(10)) : [];\n  for(const kid of kindWeg) try{ anmKindLokalEntfernen({ablage:localStorage, kind:kid}); }catch(e){ kontoFehlerListe.push('entfernen: '+String(e&&e.message||e)); }\n  for(const f of still ? Object.keys(b).filter(a=>a.startsWith('familie:') && gone(a)).map(a=>a.slice(8)) : []) kontoFamilieWeg(f);\n  const weg=[...new Set([...(r.geloescht||[]), ...(r.kontoGeloescht||[]), ...kindWeg, ...kontoWeg])];\n  for(const id of weg){ const a=accByRef({id}); if(a && a.role==='student' && !kontoWeg.includes(id) && !(r.kontoGeloescht||[]).includes(id)) melde('d:'+id, 'info', de?`ℹ️ ${kontoKindName(id, a.user)} wurde gelöscht.`:`ℹ️ ${kontoKindName(id, a.user)} was deleted.`); kontoLokalWeg(id); }\n  const vorherKinder=kontoKinderText();\n  kontoKontenAuffrischen();\n  parentLoading?.refresh();\n  if(weg.length){\n    evNeuLaden();\n    if(parentAccess && adultUser && !accByRef({user:adultUser.user})){ parentAbmelden(); return; }\n    if(!parentAccess && !studentSession() && state.screen!=='login'){ showLogin(); return; }\n  }\n  kontoNeuZeichnen(neu>0 || r.inDieApp>0 || vorherKinder!==kontoKinderText());\n}"
+    },
+    "kontoKindIstBereit": {
+      "afterSHA256": "a27f8202cbaa7eb9b9cf099f68480162072836b6150cd0c15587c2b4e677c4af",
+      "before": "async function kontoKindIstBereit(id,{signal,allowEmpty=false}={}){\n  if(signal?.aborted)throw parentLoadAbortError();\n  const parent=kontoIch();\n  if(parentAccess&&parent?.art==='parent'&&kontoVerb(parent).kinder.some(c=>c.id===id)){\n    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:kontoBericht?.bericht,allowEmpty});\n  }\n  const z=kontoZugang(), k=kontoKonto(id); if(!z || !k) return false;\n  try{ return await parentLoadAwait(()=>anmKindBereit({ablage:localStorage, zugang:z.mitSignal?z.mitSignal(signal):z, konto:k, now:Date.now()}),signal); }\n  catch(e){if(signal?.aborted)throw e; kontoFehlerListe.push('bereit: '+String(e&&e.message||e)); return false; }\n}"
+    },
+    "kontoElternStart": {
+      "afterSHA256": "b06a56b7a7653f67ee7eef078895113af946e37c89dae624b45f576d2550fbc9",
+      "before": "function kontoElternStart(user,weiter){\n  parentLoading?.cancel();const epoch=parentEpoch,id=user.id;\n  let languageReady=['en','de'].includes(store.get('parentLang',null));\n  const current=()=>parentAccess&&parentEpoch===epoch&&adultUser?.user===user.user&&accByRef({user:adultUser.user})?.id===id;\n  $('#loginBody').innerHTML=`<h2>Welcome to Big Quest</h2><p>One moment … Getting your things ready.</p><p id=\"parentLoadProgress\" class=\"small\" role=\"status\"></p>`;\n  show('login',{waitingForParent:true});\n  parentLoading=createParentLoading({\n    isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:(id,options)=>kontoKindIstBereit(id,{...options,allowEmpty:true}),\n    sync:async({signal})=>{await kontoAbgleich({signal,abbrechen:true});await kontoSchluesselLaden(signal);if(!current()||signal.aborted)return;kontoKontenAuffrischen();kontoTaktStarten();await parentLoading?.refresh();const r=await kontoAbgleich({signal,frisch:true});if(!current()||signal.aborted)return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},\n    progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},\n    open:()=>{if(current()&&!(state.screen==='about'&&state.aboutTab==='sheets'))weiter();},\n    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();}\n  });\n  parentLoading.start();\n}"
+    }
+  }
+}

@@ -973,9 +973,9 @@ function kontoNeuWeg(){ const w=kontoNeuDa(); if(w) w.remove(); if(kontoNeuTakt)
 const kontoNeuLink = KONTO_UI && typeof anmEinladungLesen==='function' ? anmEinladungLesen(location.hash||'') : null;
 if(!(kontoNeuLink && kontoNeuLink.start)) kontoNeuWeg();
 /* task "Abgleich in der App" (KONTO_UI only): the state of the sync on this device, in memory - letzter: end of the last
-   sync that reached the storage; versuch: start of the last one; fehler: offline | zugang | limit | null; wartenBis: the
+   confirmed sync in this account context; versuch: start of the last attempt; wartenBis: the
    storage's hourly limit (wait instead of asking again); neu: own entries since the last sync; timer: the next planned one */
-const kontoStatus={letzter:0, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};
+const kontoStatus={stand:"lokal", lokal:null, letzter:0, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};
 const $ = s => document.querySelector(s);
 const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
@@ -5368,6 +5368,7 @@ function bindPracticeSettings(body){
 var parentAccess=false, parentFailures=0, parentBlockedUntil=0, parentEpoch=0;
 var parentLoading=null,parentLoadNotice=null;
 function parentLock(){
+  if(KONTO_UI && parentAccess) kontoKontextEnde();
   parentLoading?.cancel();parentLoading=null;parentLoadNotice=null;schoolEvaluationCancel();
   parentPreview=null;
   parentEpoch++;
@@ -5868,7 +5869,12 @@ function kontoKontenStart(){
 function kontoGeraet(){ let d=store.get('evDevice',null); if(!d){ d=newDeviceId(); store.set('evDevice',d); } return d; }
 /* the access of this device to the storage (module anmeldung); null = no access (test instance without access key) */
 function kontoZugang(){
-  if(!kontoZug) kontoZug=anmZugang(KONTO_SPEICHER, {ablage:localStorage, geraet:kontoGeraet(), fetch:(a,o)=>fetch(a,o)});
+  if(!kontoZug) kontoZug=anmZugang(KONTO_SPEICHER, {ablage:localStorage, geraet:kontoGeraet(), fetch:(a,o)=>fetch(a,o),
+    sperre:{
+      get wartenBis(){return kontoStatus.wartenBis;},
+      set wartenBis(bis){kontoStatus.wartenBis=bis;kontoPlanen();}
+    }
+  });
   return kontoZug;
 }
 /* ---------- task "Erstanmeldung per QR-Code" (06.11.; Vorgabe Peter, findings B1-B4) ----------
@@ -6177,6 +6183,7 @@ function kontoNeueKennung(id){
    and ursprung for the sync; after the first login also where the account belongs - public keys only). alt (right after
    new keys) stays in memory only, until every area has the new key. */
 async function kontoMerken(k){
+  kontoKontextEnde();
   const vorher=kontoOffen.get(k.kennung)||{};
   const o={art:k.art, pub:k.pub, schluessel:k.schluessel, anmeldename:k.anmeldename, stand:k.stand, ursprung:k.ursprung||vorher.ursprung||k.pub};
   if(k.art!=='child' && typeof k.displayName==='string')o.displayInitial=k.displayName;else if(typeof vorher.displayInitial==='string')o.displayInitial=vorher.displayInitial;
@@ -6278,8 +6285,8 @@ async function kontoSchluesselLaden(signal){
     return true;
   }catch(e){if(signal)throw e;kontoFehlerListe.push('laden: '+String(e&&e.message||e));return false;}
 }
-function kontoAbmelden(id){ if(!id)return Promise.resolve(true);kontoKeyAttempt++;kontoOffen.delete(id);kontoAlt.delete(id);return kontoIdbTun('readwrite',s=>s.delete(id)).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
-function kontoAlleAbmelden(){ kontoKeyAttempt++;kontoOffen.clear();kontoAlt.clear();kontoBlatt=null;return kontoIdbTun('readwrite',s=>s.clear()).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
+function kontoAbmelden(id){ if(!id)return Promise.resolve(true);if(!parentAccess||id===kontoIch()?.kennung)kontoKontextEnde();kontoKeyAttempt++;kontoOffen.delete(id);kontoAlt.delete(id);return kontoIdbTun('readwrite',s=>s.delete(id)).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
+function kontoAlleAbmelden(){ kontoKontextEnde();kontoKeyAttempt++;kontoOffen.clear();kontoAlt.clear();kontoBlatt=null;return kontoIdbTun('readwrite',s=>s.clear()).then(()=>true,e=>{kontoFehlerListe.push('loeschen: '+String(e&&e.message||e));return false;}); }
 /* ---------- task "Einladungen - Oberflaeche" (05.11.; concept 10.2-10.4, US9.5-US9.7) ----------
    Test build with accounts only (KONTO_UI). Grown-ups area, ⚙: "👪 Familie" (parents: add a child with a start QR code,
    invite the second parent, a child's new password, withdraw open invitations) and "📱 Meine Geräte" (devices of the
@@ -6327,21 +6334,40 @@ function kontoIch(){ const a=adultUser && accByRef({user:adultUser.user}); retur
 function kontoGeraetName(){
   return anmGeraetName({ua:(navigator && navigator.userAgent)||'', touch:(navigator && navigator.maxTouchPoints)>1, standalone:isStandalone()});
 }
-/* one sync at a time; a call during a running one asks for one more round and gets the running one */
+// End both the UI and storage authority of an old account. Preserve the
+// transport's rate limit and queued local events, never another actor's time.
+function kontoKontextEnde(){
+  if(kontoOperation){kontoOperation.revoked=true;kontoOperation.abort();}
+  kontoBericht=null;
+  Object.assign(kontoStatus,{stand:'lokal',lokal:null,letzter:0,fehler:null,veraltet:[]});
+}
+// One writer. A wakeup is not new work. Only a change during the read
+// requires another pass, plus explicitly requested admission/key transitions.
 function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
   if(abbrechen||frisch&&kontoLauf){
     const old=kontoLauf;kontoOperation?.abort();
     return parentLoadAwait(Promise.resolve(old).catch(()=>null),signal).then(()=>abbrechen?null:kontoAbgleich({signal}));
   }
   if(signal?.aborted)return Promise.reject(parentLoadAbortError());
-  if(!KONTO_UI||!kontoOffen.size||!kontoZugang())return Promise.resolve(null);
-  if(kontoLoeschtGerade)return Promise.resolve(null);
+  if(!KONTO_UI)return Promise.resolve(null);
+  if((parentAccess&&!kontoIch()) || !kontoZugang()){
+    kontoStatus.stand='teilweise';kontoStatus.fehler='zugang';
+    if(!signal)parentLoading?.settle(false);
+    kontoZeileAuffrischen();
+    return Promise.resolve(null);
+  }
+  if(!kontoOffen.size||kontoLoeschtGerade)return Promise.resolve(null);
   if(Date.now()<kontoStatus.wartenBis){kontoPlanen();return Promise.resolve(null);}
-  if(kontoLauf){kontoNochmal=true;return kontoLauf;}
+  if(kontoLauf){
+    if(kontoOperation?.signal.aborted)return parentLoadAwait(kontoLauf,signal).then(()=>kontoAbgleich({signal}));
+    if(kontoStatus.neu)kontoNochmal=true;
+    return kontoLauf;
+  }
+  kontoStatus.stand='laeuft';
   const operation=createParentLoadOperation({signal,timeout:null}),base=kontoZugang();
-  operation.closed=false;operation.finishing=false;
+  operation.closed=false;operation.finishing=false;operation.foreground=!!signal;
   operation.ablage={getItem:key=>{if(operation.closed)throw parentLoadAbortError();return localStorage.getItem(key);},setItem:(key,value)=>{
-    if(operation.closed||operation.signal.aborted&&(!operation.finishing||!['bq_abgleichBeobachtung','bq_abgleichVerworfen'].includes(key)))throw parentLoadAbortError();
+    if(operation.revoked||operation.closed||operation.signal.aborted&&(!operation.finishing||!['bq_abgleichBeobachtung','bq_abgleichVerworfen'].includes(key)))throw parentLoadAbortError();
     localStorage.setItem(key,value);if(/events$/i.test(String(key)))evNeuLaden();
   }};
   operation.zugang=base?.mitSignal?base.mitSignal(operation.signal):base;
@@ -6354,9 +6380,18 @@ const kontoInRunde = () => state.screen==='play';
 /* the device storage for the sync: a write into one of the app's logs makes the app read its logs anew right away - an
    own entry written while the sync is still running then never overwrites what the sync just brought in */
 const kontoAblage={getItem:k=>localStorage.getItem(k), setItem:(k,v)=>{ localStorage.setItem(k,v); if(/events$/i.test(String(k))) evNeuLaden(); }};
-const KONTO_SPEICHERFEHLER=['offline','zugang','limit'];
+function kontoFehlerklasse(result){
+  if(result?.limit!==undefined)return 'limit';
+  const konto=kontoIch(),required=konto&&anmPflichtbereiche({ablage:localStorage,konto,now:Date.now()});
+  const errors=Object.entries(result?.bericht?.bereiche||{})
+    .filter(([name,b])=>(!required||required.has(name)) && b.fehler && b.fehler!=='geloescht')
+    .map(([,b])=>b);
+  const causes=errors.map(b=>b.ursache||b.fehler);
+  return ['limit','zugang','frist','dienst','offline'].find(c=>causes.includes(c)) || (errors.length?'unvollstaendig':null);
+}
 async function kontoAbgleichLauf(operation){
-  let r=null,complete=false;const lastSuccessful=kontoStatus.letzter;
+  let r=null,complete=false,fehler=null,abschluss=null;
+  const actor=kontoIch()?.kennung;
   const observation=beginSyncRejectionObservation(operation.ablage);
   try{
   do{
@@ -6365,12 +6400,11 @@ async function kontoAbgleichLauf(operation){
     if(!z || !ids.length) break;
     if(Date.now()<kontoStatus.wartenBis) break;
     const offen=kontoStatus.neu; kontoStatus.neu=false; kontoStatus.versuch=Date.now();
-    let fehler=null, warten=0;
+    fehler=null;let warten=0;
     try{
       const vorher=kontoEinladungen(), runde=kontoInRunde();
       r=await operation.wait(()=>anmAbgleich({ablage:operation.ablage, zugang:z, konten:ids.map(kontoKonto), now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName(), inDieApp:!runde}));operation.check();
-      const codes=Object.values((r.bericht&&r.bericht.bereiche)||{}).map(b=>b.fehler);
-      fehler=r.limit!==undefined?'limit':codes.includes('zugang')?'zugang':codes.includes('offline')?'offline':null;
+      fehler=kontoFehlerklasse(r);
       if(fehler==='limit') warten=r.limit;
       if(r.bericht){kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
       kontoNachAbgleich(r, vorher);
@@ -6378,34 +6412,57 @@ async function kontoAbgleichLauf(operation){
       if(!fehler) await operation.wait(()=>kontoKindPendingNachAbgleich(operation.signal));
     }catch(err){
       r=null;
-      if(err && KONTO_SPEICHERFEHLER.includes(err.code)){ fehler=err.code; if(fehler==='limit') warten=Number.isFinite(err.wartezeit)?err.wartezeit:60000; }
-      else kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));
+      fehler=err?.ursache || (['offline','zugang','limit'].includes(err?.code)?err.code:'unvollstaendig');
+      if(fehler==='limit')warten=Number.isFinite(err.wartezeit)&&err.wartezeit>=0?err.wartezeit:60000;
     }
     if(operation.signal.aborted)break;
-    const pendingGeaendert=await operation.wait(()=>kontoKindPendingPruefen(operation.signal));operation.check();
-    kontoStatus.fehler=fehler;
-    if(fehler==='limit') kontoStatus.wartenBis=Date.now()+Math.max(1000, warten||0);
-    if(!fehler) kontoStatus.letzter=Date.now();
-    else if(offen) kontoStatus.neu=true;                                  // not sent: the next sync tries again
+    const pendingGeaendert=!fehler&&await operation.wait(()=>kontoKindPendingPruefen(operation.signal));operation.check();
+    if(kontoStatus.wartenBis>Date.now())fehler='limit';
+    else if(fehler==='limit')kontoStatus.wartenBis=Date.now()+Math.max(1000, warten||0);
+    if(fehler && offen) kontoStatus.neu=true;                                  // not sent: the next sync tries again
     // the first sync after a login brought the news that this device was removed: new device id, sync once more
     if(!fehler && r && kontoStatus.frisch){ const id=kontoStatus.frisch; kontoStatus.frisch=null; if(kontoOffen.has(id) && kontoNeueKennung(id)) kontoNochmal=true; }
-    kontoZeileAuffrischen();
     if(pendingGeaendert) kontoNeuZeichnen(true);
-  }while(kontoNochmal);
+  }while(kontoNochmal&&!fehler);
   complete=true;
   }finally{
-    if(operation.signal.aborted){r=null;kontoStatus.fehler='offline';kontoStatus.neu=true;kontoStatus.letzter=lastSuccessful;}
+    const aborted=operation.signal.aborted;
+    if(aborted){r=null;fehler=operation.signal.reason==='frist'?'frist':'abbruch';}
     operation.finishing=true;
     try{
-      const report=finishSyncRejectionObservation(operation.ablage,observation,Date.now(),complete&&r!==null&&!operation.signal.aborted);
-      if(report&&r)r.bericht=report;
-    }catch(err){r=null;kontoFehlerListe.push('abgleich: '+String(err&&err.message||err));}
-    operation.closed=true;operation.close();kontoZeileAuffrischen();
+      const report=finishSyncRejectionObservation(operation.ablage,observation,Date.now(),complete&&r!==null&&!aborted);
+      if(report && r?.bericht){
+        // Use the last scope exactly as delivered. Retain earlier rejections
+        // from the batch without filling missing areas from a previous pass.
+        abschluss={...r.bericht,verworfen:[...report.verworfen,...r.bericht.verworfen]};
+        r.bericht=report;
+      }
+    }catch{r=null;fehler='unvollstaendig';}
+    operation.closed=true;operation.close();
+    if(!operation.revoked && kontoOperation===operation && actor===kontoIch()?.kennung && fehler!=='abbruch'){
+      const k=kontoIch();
+      let confirmed=false;
+      try{
+        confirmed=!!(complete && abschluss && !fehler && !kontoStatus.neu && !kontoNeuAnmelden() &&
+          (k ? anmAbschluss({ablage:localStorage,konto:k,bericht:abschluss,now:Date.now()}) :
+            !parentAccess && kontoOffen.size>0 && [...kontoOffen.keys()].every(id=>anmAbschluss({ablage:localStorage,konto:kontoKonto(id),bericht:abschluss,now:Date.now()}))));
+      }catch{fehler='unvollstaendig';}
+      if(confirmed)kontoStatus.letzter=Date.now();
+      kontoStatus.stand=confirmed?'bestaetigt':'teilweise';
+      kontoStatus.fehler=fehler || (!confirmed?'unvollstaendig':null);
+      if(r)kontoBericht=r;
+      if(!operation.foreground)parentLoading?.settle(confirmed);
+      kontoZeileAuffrischen();
+    }
   }
   return r;
 }
 /* own entries (eventHook): send them soon - at most every KONTO_SENDEN_MS, bundled */
-function kontoNeuEintrag(){ kontoStatus.neu=true; if(kontoStatus.bereit) kontoPlanen(); }
+function kontoNeuEintrag(){
+  kontoStatus.neu=true;
+  if(kontoStatus.stand==='bestaetigt')kontoStatus.stand='teilweise';
+  if(kontoStatus.bereit)kontoPlanen();
+}
 /* the one timer of the sync: the next regular sync (KONTO_TAKT_MS after the last one), earlier when own entries wait
    (KONTO_SENDEN_MS after the last attempt), never before the end of a wait for the hourly limit. While the page is hidden
    the timer does nothing - coming back starts a sync anyway. */
@@ -6414,7 +6471,8 @@ function kontoPlanen(){
   const jetzt=Date.now(), basis=Math.max(kontoStatus.versuch, 0)||jetzt;
   let at=basis+KONTO_TAKT_MS;
   if(kontoStatus.neu) at=Math.min(at, basis+KONTO_SENDEN_MS);
-  at=Math.max(at, kontoStatus.wartenBis, jetzt);
+  if(kontoStatus.wartenBis>jetzt)at=kontoStatus.wartenBis;
+  else at=Math.max(at,jetzt);
   if(kontoStatus.timer!==null && kontoStatus.timerAt===at) return;
   if(kontoStatus.timer!==null) clearTimeout(kontoStatus.timer);
   kontoStatus.timerAt=at;
@@ -6461,7 +6519,6 @@ function kontoNachAbgleich(r, vorher){
   for(const id of weg){ const a=accByRef({id}); if(a && a.role==='student' && !kontoWeg.includes(id) && !(r.kontoGeloescht||[]).includes(id)) melde('d:'+id, 'info', de?`ℹ️ ${kontoKindName(id, a.user)} wurde gelöscht.`:`ℹ️ ${kontoKindName(id, a.user)} was deleted.`); kontoLokalWeg(id); }
   const vorherKinder=kontoKinderText();
   kontoKontenAuffrischen();
-  parentLoading?.refresh();
   if(weg.length){
     evNeuLaden();
     if(parentAccess && adultUser && !accByRef({user:adultUser.user})){ parentAbmelden(); return; }
@@ -6714,11 +6771,11 @@ async function kontoKindPendingNachAbgleich(signal){
   }
 }
 /* ---------- a child after its login: practise only once a parent's device took it in ---------- */
-async function kontoKindIstBereit(id,{signal,allowEmpty=false}={}){
+async function kontoKindIstBereit(id,{signal,allowEmpty=false,localOnly=false}={}){
   if(signal?.aborted)throw parentLoadAbortError();
   const parent=kontoIch();
   if(parentAccess&&parent?.art==='parent'&&kontoVerb(parent).kinder.some(c=>c.id===id)){
-    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:kontoBericht?.bericht,allowEmpty});
+    return anmKindDatenGeladen({ablage:localStorage,kind:id,bericht:localOnly?null:kontoBericht?.bericht,allowEmpty});
   }
   const z=kontoZugang(), k=kontoKonto(id); if(!z || !k) return false;
   try{ return await parentLoadAwait(()=>anmKindBereit({ablage:localStorage, zugang:z.mitSignal?z.mitSignal(signal):z, konto:k, now:Date.now()}),signal); }
@@ -6732,10 +6789,32 @@ function kontoElternStart(user,weiter){
   show('login',{waitingForParent:true});
   parentLoading=createParentLoading({
     isCurrent:current,children:()=>kontoVerb(kontoIch()).kinder.map(c=>c.id),ready:(id,options)=>kontoKindIstBereit(id,{...options,allowEmpty:true}),
-    sync:async({signal})=>{await kontoAbgleich({signal,abbrechen:true});await kontoSchluesselLaden(signal);if(!current()||signal.aborted)return;kontoKontenAuffrischen();kontoTaktStarten();await parentLoading?.refresh();const r=await kontoAbgleich({signal,frisch:true});if(!current()||signal.aborted)return;if(!r||kontoStatus.fehler||Object.values(r.bericht?.bereiche||{}).some(b=>b.fehler&&!['geloescht'].includes(b.fehler)))throw new Error('Parent progress loading failed');languageReady=true;},
-    progress:value=>{if(!current())return;const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
+    sync:async({signal})=>{
+      kontoStatus.stand='laeuft';
+      kontoStatus.lokal=null;
+      if(Date.now()>=kontoStatus.wartenBis && kontoStatus.fehler){
+        kontoStatus.fehler=null;
+        kontoZeileAuffrischen();
+      }
+      await kontoAbgleich({signal,abbrechen:true});
+      await kontoSchluesselLaden(signal);
+      if(!current()||signal.aborted)return;
+      kontoKontenAuffrischen();kontoTaktStarten();
+      await parentLoading?.refresh();
+      const r=await kontoAbgleich({signal,frisch:true});
+      if(!current()||signal.aborted)return;
+      if(!r||kontoStatus.stand!=='bestaetigt')throw new Error('Parent progress loading failed');
+      languageReady=true;
+    },
+    progress:value=>{if(!current())return;kontoStatus.lokal={loaded:value.loaded,total:value.total};const el=$('#parentLoadProgress');if(el)el.textContent=!kontoIch()||!(languageReady||['en','de'].includes(store.get('parentLang',null)))||value.total===null?'':PL()==='de'?`${value.loaded} von ${value.total} geladen …`:`${value.loaded} of ${value.total} loaded …`;},
     open:()=>{if(current()&&!(state.screen==='about'&&state.aboutTab==='sheets'))weiter();},
-    status:value=>{if(!current())return;const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();}
+    status:value=>{
+      if(!current())return;
+      if(value.state==='error' && kontoStatus.stand==='laeuft'){
+        kontoStatus.stand='teilweise';
+        kontoStatus.fehler=value.reason||kontoStatus.fehler||'unvollstaendig';
+      }
+      const redraw=parentLoadNotice!==null||value.state!=='ready';parentLoadNotice=value.state==='ready'?null:value;if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();}
   });
   parentLoading.start();
 }
