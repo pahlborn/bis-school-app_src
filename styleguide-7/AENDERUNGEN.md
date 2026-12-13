@@ -27,3 +27,13 @@ Chromium mit simulierten Touch-Eingaben, 320, 390, 820 und 1280 CSS-Pixel, Deuts
 [Gestaltung mit Nova](https://github.com/pahlborn/agentarium/issues/147#issuecomment-7652993758) · [Redaktion mit LEXA](https://github.com/pahlborn/agentarium/issues/147#issuecomment-7652995474)
 
 Offen bleibt Peters Auswahl zwischen A und B. Eine Übernahme in die App ist mit diesem Entwurf nicht freigegeben.
+
+## 13.12.2026 · Entwurf 2 · Variante B2
+
+[Interaktive Quest-Karte](entwurf-2.html) · [Entwurf 1 zum Vergleich](index.html) · [V2-Backlog](https://github.com/pahlborn/bis-school-app_src/pull/430)
+
+- **SG-CR-008** · Einheitliche Badges für Evaluation, Erreichen, Bestätigung und aktuellen Übungsstand. Die große grüne Hintergrundfläche entfällt. Für Text gelten die vorhandenen kontrastreichen C- und M-Farben, für den Balken die Markierungsfarben der Fächerübersicht.
+- **SG-CR-009** · Der heutige Übungsstand steht getrennt unter den historischen Stationen. „Lernziel bestätigt“ mit Datum löst „gehalten seit“ ab. Eine spätere Änderung des Übungsstands lässt den datierten Nachweis unberührt.
+- **SG-CR-010** · Die Details unterscheiden Lösungsweg und Antwort. Die Erklärung trennt die Bestätigung anhand von sechs Folgeaufgaben vom aktuellen Bewertungsfenster.
+- Die drei Schalter dienen nur der Entwurfsprüfung mit synthetischen Beispielen. 11/12, 11/14 und 12/15 ergeben gerundet 92 %, 79 % und 80 %. Die vollständige Wechselhistorie ist für V2 vorgesehen. Keine Änderung der App oder der Lernregeln.
+- Chromium, 320/390/820/1280 px, DE und EN-US, hell/dunkel, drei Beispiele in Projektfassung und Export. 96 Kombinationen mit gleichen Badge-Abmessungen, korrekten Stufen und Prozentwerten sowie ohne horizontalen Seitenüberlauf. Keine Prüfung auf physischen Geräten. Zur Abstimmung.
