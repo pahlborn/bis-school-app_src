@@ -147,7 +147,7 @@ const t=(de,us)=>en?us:de;
 const disclosure=(id,head,body,cls='')=>`<details data-part="${id}"><summary class="${cls}">${head}</summary><div class="inside">${body}</div></details>`;
 
 
-let variant=0, size=16;
+let variant=1, size=16;
 const shapes={"bookmark-check": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />\n  <path d=\"m9 10 2 2 4-4\" />", "bookmark": "<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" />", "moon-star": "<path d=\"M18 5h4\" />\n  <path d=\"M20 3v4\" />\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "leaf": "<path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\" />\n  <path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\" />", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" />\n  <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" />\n  <path d=\"M5 21h14\" />", "circle-pause": "<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"10\" x2=\"10\" y1=\"15\" y2=\"9\" />\n  <line x1=\"14\" x2=\"14\" y1=\"15\" y2=\"9\" />"};
 const pairs=[['bookmark-check','bookmark'],['moon-star','moon'],['leaf','sprout'],['circle-pause','circle-pause']];
 const symbol=(open,v=variant)=>`<svg class="rest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[pairs[v][Number(!!open)]]}</svg>`;
@@ -228,7 +228,7 @@ function render(){
  $('kidview').innerHTML=[false,true].map(isOpen=>`<div lang="en" class="kiditem">${symbol(isOpen)}<div><b>Time &amp; Numbers</b><p>Here’s where you left off.</p></div></div>`).join('');
  $('note').textContent=t('Fünf fiktive Beispiele zum 13.12.2026. Die Übungspause bezieht sich nur auf dieses Thema.','Five fictional examples as of December 13, 2026. The break applies only to this topic.');
  $('logtitle').textContent=t('Änderungsprotokoll · Stand 7, Entwurf 8','Change log · Style guide 7, draft 8');
- $('changes').innerHTML=t('<p>13.12.2026 · B8 · Vier dezente Alternativen in 14, 16 und 18 Pixeln. Die Auswahl gilt für die Zeitachse und das Kinderbeispiel. Bei D ist das Symbol für beide Fälle gleich. Die Zielangabe steht im Text. Die Schalter dienen nur dem Vergleich.</p>','<p>December 13, 2026 · B8 · Four alternatives at 14, 16 and 18 pixels. The choice applies to the timeline and the child preview. D uses the same symbol for both goals. These controls are for review only.</p>')+'<p>Icons · Lucide 1.91.0</p>';
+ $('changes').innerHTML=t('<p>13.12.2026 · B8 · Gewählt ist B (Mond) mit 16 px. Vier dezente Alternativen in 14, 16 und 18 Pixeln. Die Auswahl gilt für die Zeitachse und das Kinderbeispiel. Bei D ist das Symbol für beide Fälle gleich. Die Zielangabe steht im Text. Die Schalter dienen nur dem Vergleich.</p>','<p>December 13, 2026 · B8 · Selected option B (moon) at 16 px. Four alternatives at 14, 16 and 18 pixels. The choice applies to the timeline and the child preview. D uses the same symbol for both goals. These controls are for review only.</p>')+'<p>Icons · Lucide 1.91.0</p>';
 
 }
 $('lang').onclick=()=>{en=!en;render()};
