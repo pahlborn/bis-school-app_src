@@ -77,3 +77,12 @@ Offen bleibt Peters Auswahl zwischen A und B. Eine Übernahme in die App ist mit
 - **SG-CR-010 · Sprache** · Auch die Details kennzeichnen den früheren Stand. Die Texte beziehen sich nur auf das jeweilige Thema und unterstellen weder einen Grund für die Pause noch einen Leistungsabfall.
 - **Prüfung** · Chromium, Projektfassung und Export, fünf Fälle, vier Fensterbreiten (320, 390, 820 und 1280 px), Deutsch und EN-US, hell und dunkel. 160 Kombinationen bestanden. Zusätzliche Grenzprüfung Tag 21/22 mit unverändertem C und 79 %, Namensvarianten und Rückkehr aus der Beispielevaluation. Keine Prüfung auf physischen Geräten.
 - **Status** · Fiktive Daten zum 13.12.2026. Nur Entwurf. Die fünf Schalter sind Teil der Vorschau. Die Integration auf Seite 2 des Gesamtstyleguides steht bis zu Peters Freigabe aus. Keine Änderung der App, der Aufgabenwahl oder der Bewertungslogik.
+
+## 13.12.2026 · Entwurf 7 · Variante B7
+
+[Interaktiver Entwurf](entwurf-7.html) · [Vorheriger Entwurf](entwurf-6.html) · [LEXAs redaktionelle Rückgabe](https://github.com/pahlborn/agentarium/issues/147#issuecomment-7669089438)
+
+- **SG-CR-008** · Nach mehr als 21 Tagen ersetzt ein schlafender Mond den letzten Zeitachsenpunkt. [Mond und Stern](icons/moon-star.svg) stehen für ein bestätigtes Ziel, [Mond und Wolke](icons/moon-cloud.svg) für ein damals offenes Ziel. Ein späterer Wechsel der Einstufung ändert den Bestätigungsnachweis nicht. Bei unbekanntem Zielstatus keine Variante aus dem Übungsstand ableiten. Die Textangabe bleibt maßgeblich. Beide Grafiken sind in der Karte dekorativ und ohne Animation.
+- **SG-CR-010** · Der Satz über ausgebliebenes Üben entfällt in Deutsch und EN-US. Das Datum ordnet den Stand ein. Der Name steht beim konkreten Ergebnis. Die Schwelle für M bleibt am Balken und in der Erklärung, ohne zusätzliche Aufforderung bei einer längeren Pause.
+- **Kinderbereich** · Separates aufklappbares Gestaltungsbeispiel. Beide Varianten verwenden „Here’s where you left off.“ Keine Änderung der Kinderansicht in der App.
+- **Prüfung** · 160 Browserkombinationen wie B6, zusätzlich Tagesgrenze, Namensvarianten, Symbolauswahl und Abgleich mit den beiden SVG-Dateien. Keine Prüfung auf physischen Geräten. Entwurf zur Freigabe. Die Integration in den Gesamtstyleguide steht noch aus.
