@@ -1,3 +1,7 @@
+# Big Quest · [Gesamtstyleguide Stand 7](stand-7/index.html)
+
+[Änderungsprotokoll](stand-7/AENDERUNGEN.md) · 13.12.2026. Start über `styleguide/stand-7/index.html`. Die Vorversion in diesem Verzeichnis bleibt als Referenz für bestehende App-Tests erhalten. Die gemeinsame Datei `bausteine.css` und die unveränderten Seitenmodule werden weiterverwendet. Der neue Stand beschreibt den Zielzustand. Die App-Freigabe erfolgt gesondert.
+
 # Big Quest Styleguide · Lieferungen 1–3
 
 Freigegebener Auftrag: [Lieferung 1](../docs/konzept/auftrag-atlas-styleguide-lieferung1.md). Basis main nach PR #353: cb36cc5b8dbc8c677ff3239b774b38b4b8bf3a58. Die App und ihr Build sind nicht verändert.
