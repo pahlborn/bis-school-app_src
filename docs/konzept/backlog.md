@@ -324,6 +324,9 @@ Hinweise aus Claudes Durchsicht von Lieferung 3 (PR #376) für Teil 3: (1) Der K
 
 Für V2:
 
+- **BQ-V2-QUEST-001 · Einstufungswechsel je Quest nach der Zielbestätigung (Peter, 13.12.2026).** Eltern sollen erkennen, wie sich der Übungsstand nach einem bestätigten Lernziel entwickelt. Schulevaluation, erstmaliges Erreichen, datierte Bestätigung und aktueller BQ-Stand bleiben unterscheidbar. Spätere Wechsel mit Datum und Stufe fortführen, längere Verläufe aufklappbar zusammenfassen.
+  - **Abnahme** · Nach „M bestätigt“ führen weitere Übungen beispielsweise zu C und zurück zu M. Beide Wechsel erscheinen genau einmal in zeitlicher Reihenfolge, die ursprüngliche Bestätigung bleibt erhalten. Unveränderte Stufen erzeugen keine weiteren Zeilen. Nach Abgleich und Neustart stimmen Verlauf und aktueller Stand überein. Lücken im Altbestand kenntlich machen, keine Daten oder Wechsel erfinden.
+  - **Gesondert prüfen** · Wie berücksichtigt die bestehende Aufgabenwahl einen anhaltenden Rückgang auf C oder RS? Ob ein Lernziel erneut geöffnet werden soll, ist offen. Dieser Eintrag ändert weder Schwellen noch Aufgabenwahl oder Abschlussregeln.
 - **Wechsel der Jahrgangsstufe:** Ändert das Kind seine Jahrgangsstufe, bleiben die Aufgaben der alten Stufe. Konzept für den Wechsel (Fortschritt, offene Quests, Learning goals, Hinweis an Eltern).
 - **Evaluation übernehmen, rechtliche Frage:** weitere Lösungsansätze prüfen, u. a. ein allgemeiner Weg, mit dem Eltern Angaben aus externen Programmen selbst in Big Quest eintragen und verwalten.
 - **Adventskalender abschaltbar:** Advent gibt es in vielen Kulturen nicht. Ein-/ausschaltbar machen, eingebettet in eine allgemeine Steuerung für Ereignisse und Jahreszeiten.
