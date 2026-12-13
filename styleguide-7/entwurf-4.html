@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de" data-palette="honig"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Quest · Styleguide 7 · Quest-Karte</title>
+<link rel="stylesheet" href="../styleguide/bausteine.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bq-bg);color:var(--bq-ink);font:500 16px/1.48 Nunito,system-ui,sans-serif}
+body{--paper:var(--bq-surface);--line:var(--bq-line);--sub:var(--bq-muted);--soft:var(--bq-soft);--green:#146441;--mint:#e7f4e8;--bar:#258456;--gold:#80500f;--tan:#f8eaca}
+[data-theme=dark] body{--green:#adf1c8;--mint:#123e34;--bar:#78d5a5;--gold:#ffdf97;--tan:#493721}
+main,header{width:min(1190px,94%);margin:auto}header,.row,.brand,.controls,nav,.result,summary,.tools{display:flex;align-items:center;gap:12px}
+header,.row,summary,.tools{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand,h1,h2,.big,.num,.label{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.15}
+.brand{font-size:23px}.brand svg{color:var(--green)}.brand span{border-left:1px solid var(--line);padding-left:12px;color:var(--sub);font:700 14px Nunito}
+.controls,nav{gap:4px}button,summary{min-height:44px;cursor:pointer;font:750 15px Nunito;color:inherit}
+button{border:1px solid transparent;border-radius:11px;background:transparent;padding:7px 14px}button:hover,summary:hover{color:var(--green);background:var(--mint)}button:focus-visible,summary:focus-visible{outline:3px solid var(--bq-link);outline-offset:2px}
+nav,.controls{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:3px}
+button[aria-pressed=true]{background:var(--bq-ink);color:var(--paper)}
+h1{font-size:clamp(28px,3vw,39px);margin:7px 0 0;letter-spacing:-.02em}h2{font-size:25px;margin:0 0 3px}
+.tools{margin:30px 0 21px;flex-wrap:wrap}.kicker{font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--sub)}
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 3px 4px #60410009;border-radius:20px;padding:24px;container-type:inline-size}
+.muted,small{color:var(--sub);font-size:14px}p{margin:0}.title{margin-bottom:20px}.title .muted{font-size:15px}
+.result{font-size:15px;font-weight:750;gap:6px}svg{flex:none;vertical-align:middle}
+.score{padding:18px 0 21px}.num{font-size:32px;color:var(--green);white-space:nowrap}.bar{height:12px;border-radius:12px;background:var(--line);position:relative;margin:11px 0 36px}
+.bar>i{display:block;width:91.666667%;height:100%;background:var(--bar);border-radius:12px}
+.tick{position:absolute;left:var(--x);top:-2px;text-align:center;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;color:var(--sub)}
+.tick:before{content:'';display:block;margin:0 auto 4px;width:2px;height:16px;background:var(--bq-ink);box-shadow:0 0 0 1px var(--paper)}
+.score p{font-size:16px}.score strong{color:var(--green)}
+details{border-top:1px solid var(--line)}summary{list-style:none;padding:14px 3px;min-height:54px;font-size:16px;gap:10px}summary::-webkit-details-marker{display:none}
+summary:after{content:'';border:solid currentColor;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg);margin:0 6px 4px auto;flex:none}
+details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+.inside{padding:1px 3px 18px;font-size:15px}.inside p+p{margin-top:8px}.source{font-weight:650;color:var(--sub);flex-wrap:wrap}.source:after{margin-left:3px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+td{text-align:right;font-size:19px;color:var(--green);padding-left:12px;font-weight:800}
+aside{background:var(--soft);border-radius:12px;margin-top:14px;padding:14px}aside p{margin:5px 0}
+.note{margin:20px 0;color:var(--sub);font-size:14px}.log{margin:26px 0 60px}.log p{max-width:79ch;margin:0 0 12px}.log strong{color:var(--green)}
+@media(max-width:930px){.grid{grid-template-columns:1fr}.tools{margin-top:20px}main,header{width:min(740px,94%)}}
+@media(max-width:550px){.card{padding:16px}.brand{font-size:20px}.brand span{font-size:13px}header{padding:13px 0;gap:9px}.tools{gap:14px;margin-bottom:16px}nav{width:100%}button{padding:6px 10px}nav button{flex:1;font-size:14px;padding:6px 4px}.label{font-size:17px}.grid{gap:20px}.controls{margin-left:auto}h2{font-size:22px}}
+
+header,main{max-width:820px}.card{padding:clamp(15px,4vw,32px)}
+.tools{margin:22px 0 16px}nav{flex-wrap:wrap}nav button{font-size:14px;padding:6px 12px}
+h1{font-size:30px}.title{margin-bottom:22px}
+.history{border-top:1px solid var(--line);padding:20px 0}
+ol{list-style:none;padding:0;margin:13px 0 0}
+li,.now{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+li{position:relative;padding:0 0 16px 31px}
+li:last-child{padding-bottom:0}
+li:before{content:'';position:absolute;top:15px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--sub)}
+li:not(:last-child):after{content:'';position:absolute;top:29px;left:8px;bottom:-15px;background:var(--line);width:2px}
+li:last-child:before{background:var(--green);border-color:var(--green)}
+li small{display:block}li b{font-weight:750}.history p{margin:10px 0 0 31px;font-size:15px;color:var(--sub)}
+.level{display:inline-flex;align-items:center;justify-content:center;text-align:center;width:min(100%,14rem);min-height:2.35rem;border-radius:10px;font:800 .95rem/1.3 Nunito;padding:6px 4px; background:var(--bq-m);color:var(--bq-m-ink)}
+.level.c{background:var(--bq-c);color:var(--bq-c-ink)}
+.now{border-top:1px solid var(--line);padding-top:21px;font:600 22px Fredoka}
+.num,.score strong{color:inherit}.score{padding-top:14px}.bar{height:10px}
+@container(max-width:495px){li,.now{align-items:flex-start;flex-direction:column}.now{padding-left:31px}.level{width:min(100%,13rem)}.now{font-size:20px}.score p{font-size:15px}}
+@media(max-width:550px){nav button{padding:6px 4px}h1{font-size:26px}.tools{margin-top:15px}header{gap:4px}.brand{font-size:18px}}
+
+body{font-weight:450}
+.brand,h1,h2,.num{font-weight:500}
+button,summary,li b,.score b,.score strong,.history .kicker,.tick,.inside b,td{font-weight:550}
+button[aria-pressed=true],.level{font-weight:650}
+li:last-child b{font-weight:700;font-size:1.08rem}
+li:last-child:before{background:var(--mark);border-color:var(--mark);box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--mark)}
+li:last-child{padding-top:2px}
+li:not(:last-child):before{border-width:1.5px}
+li:not(:last-child):after{width:1px}
+li small{font-weight:450}
+.history{padding-bottom:0}
+.history .score{margin:12px 0 0 31px;padding:8px 0 22px}
+.history .score p{margin:0;color:var(--bq-ink)}
+.history .score .num{font:550 26px Nunito}
+.history .bar{height:8px;margin:9px 0 32px}
+.history .tick{font-size:12px}
+.score .row{gap:7px}.score strong{font-weight:650}
+@container(max-width:495px){.history .score{margin-left:31px}.score .row{font-size:15px}.history .score .num{font-size:22px}}
+
+.history .score .num{font:500 1rem Nunito;font-variant-numeric:tabular-nums}
+.history .score .row b{font-weight:500}.score strong{font-weight:600}
+.inside{line-height:1.55}.inside p{max-width:65ch}
+.sheet{margin:12px 0;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.sheet th,.sheet td{padding:7px 14px;font-weight:475;font-size:15px}
+.sheet td{font-variant-numeric:tabular-nums;color:var(--bq-ink);font-weight:650;width:4rem}
+.sheet .group th{font-weight:650;background:var(--soft);font-size:14px;color:var(--sub)}
+.sheet tr:last-child>*{border-bottom:0}
+.sheet tr.zero td{color:var(--sub);font-weight:475}
+aside{padding:14px 16px}aside h3,dialog h3{margin:0 0 6px;font:500 18px Fredoka}
+aside p:last-child{margin-bottom:0}.openRef{color:var(--green);padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+dialog{background:var(--paper);color:var(--bq-ink);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(92%,480px)}
+dialog::backdrop{background:#121d3060}dialog p{margin:12px 0}dialog button{background:var(--bq-ink);color:var(--paper)}
+dialog h2{margin:8px 0 15px}dialog blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--bq-c);background:var(--soft)}
+</style></head>
+<body><header><div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" fill="none"/><path d="M30 9 23 23 9 30 16 16Z" fill="currentColor"/><circle cx="19.5" cy="19.5" r="3" fill="var(--paper)"/></svg>Big Quest<span>Styleguide · 07</span></div><div class="controls"><button id="lang">EN</button><button id="theme">Dunkel</button></div></header>
+<main><div class="tools"><div><div class="kicker" id="meta"></div><h1 id="heading"></h1></div><nav id="switcher"></nav></div>
+<div class="grid" id="cards"></div><p class="note" id="note"></p>
+<details class="log" id="log"><summary id="logtitle"></summary><div id="changes" class="inside"></div></details></main>
+<dialog id="evaluation" aria-labelledby="evaltitle"></dialog>
+<script>
+const $=s=>document.getElementById(s), tick='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let en=false,dark=false,idx=1;
+const t=(de,us)=>en?us:de;
+const disclosure=(id,head,body,cls='')=>`<details data-part="${id}"><summary class="${cls}">${head}</summary><div class="inside">${body}</div></details>`;
+
+function render(){
+ const old=[...document.querySelectorAll('details[data-part][open]')].map(e=>e.dataset.part);
+ const [right,n]=[[11,12],[11,14],[12,15]][idx], pct=100*right/n,school=t('27.10.2026','Oct 27, 2026');
+ const badge=k=>'<span lang="en" class="level '+k+'">'+(k==='m'?'Meeting expectations (M)':'Consolidating (C)')+'</span>';
+ document.documentElement.lang=t('de','en-US');
+ $('lang').textContent=t('English','Deutsch');$('theme').textContent=dark?t('Hell','Light'):t('Dunkel','Dark');
+ $('meta').textContent=t('Entwurf 4 · Variante B4 · Mathematik','Draft 4 · Option B4 · Math');
+ $('heading').textContent=t('Die Quest-Karte','The quest card');
+ $('switcher').setAttribute('aria-label',t('Beispiel auswählen','Choose example'));
+ $('switcher').innerHTML=[t('M bestätigt','M confirmed'),t('Später C','Later C'),t('Wieder M','Back to M')].map((x,i)=>'<button data-i="'+i+'" aria-pressed="'+(idx===i)+'">'+x+'</button>').join('');
+
+ const profile={firstName:'Mia'};
+ const safe=document.createElement('span');safe.textContent=profile.firstName.trim();
+ const name=safe.innerHTML;
+ const child=(de,us,neutralDe,neutralUs)=>name?t(de,us).replaceAll('@',()=>name):t(neutralDe,neutralUs);
+ const themeText=t('Stellenwert und die Null als Platzhalter in vierstelligen Zahlen','Place value and zero as a placeholder in four-digit numbers');
+ const summary=child('@ kann vierstellige Zahlen lesen. Die Lehrkraft empfiehlt, Zahlen wie 4.052 mit einer Stellenwerttafel zu üben.','@ can read four-digit numbers. The teacher recommends using a place-value chart to practice numbers like 4,052.','Vierstellige Zahlen lesen gelingt bereits. Die Null als Platzhalter braucht noch Übung.','Reading four-digit numbers is going well. Using zero as a placeholder still takes practice.');
+ $('evaluation').innerHTML=`<div class="kicker">${t('Beispielevaluation · Mathematik','Sample evaluation · Math')} · ${school}</div><h2 id="evaltitle">Time &amp; Numbers</h2>${badge('c')}<p>${themeText}</p><h3>${t('Rückmeldung der Lehrkraft','Teacher feedback')}</h3><blockquote lang="en">${name?name+' can read four-digit numbers.':'Reading four-digit numbers is going well.'} When writing four thousand fifty-two, remember to put a zero in the hundreds place. Try writing the number in a place-value chart first.</blockquote><form method="dialog"><button>${t('Zurück zur Quest','Back to quest')}</button></form>`;
+ const row=(caption,count)=>`<tr class="${count?'':'zero'}"><th scope="row">${caption}</th><td>${count}</td></tr>`;
+ const group=caption=>`<tr class="group"><th colspan="2" scope="rowgroup">${caption}</th></tr>`;
+ const guide=disclosure('guide',t('Wie entsteht der Übungsstand?','How is the practice level determined?'),`<p>${t('Aufgaben auf Klassenniveau entsprechen dem Lernstoff der Jahrgangsstufe. Big Quest berücksichtigt bis zu 20 der zuletzt gewerteten Antworten auf diesem Niveau.','Grade-level questions cover what students learn in that grade. Big Quest uses up to 20 of the most recent scored answers at that level.')}</p><p>${t('Für M sind mindestens 6 solcher Antworten nötig. Davon müssen mindestens 80 % beim ersten Versuch richtig sein.','M requires at least 6 such answers, with at least 80% correct on the first try.')}</p>`);
+ $('cards').innerHTML=`<article class="card">
+ <div class="title"><h2>Time &amp; Numbers</h2><p class="muted">${t('Uhrzeit, Zahlenstrahl und Stellenwert bis 9999','Time, number lines, and place value up to 9,999')}</p></div>
+ <section class="history"><div class="kicker">${t('Lernverlauf','Learning journey')}</div>
+ <ol><li><div><b>${t('Evaluation der Schule','School evaluation')}</b><small>${school}</small></div>${badge('c')}</li>
+ <li><div><b>${t('In Big Quest erreicht','Reached in Big Quest')}</b><small>${t('28.11.2026','Nov 28, 2026')}</small></div>${badge('m')}</li>
+ <li><div><b>${t('Lernziel bestätigt','Learning goal confirmed')}</b><small>${t('04.12.2026','Dec 4, 2026')}</small></div>${badge('m')}</li>
+ <li style="--mark:var(--bq-marker-${idx===1?'c':'m'})" aria-current="step"><div><b>${t('Aktueller Übungsstand','Current practice level')}</b></div>${badge(idx===1?'c':'m')}</li></ol>
+ <section class="score"><div class="row"><b>${t('Aufgaben auf Klassenniveau','Grade-level questions')}</b><span class="num">${Math.round(pct)}${t(' %','%')}</span></div>
+ <div class="bar" aria-hidden="true"><i style="width:${pct}%;background:var(--bq-marker-${idx===1?'c':'m'})"></i><span class="tick" style="--x:50%">C 50%</span><span class="tick" style="--x:80%">M 80%</span></div>
+
+ <p>${child('@ hat '+right+' von '+n+' Aufgaben beim ersten Versuch richtig beantwortet.','@ answered '+right+' of '+n+' questions correctly on the first try.',right+' von '+n+' beim ersten Versuch richtig.',right+' of '+n+' correct on the first try.')} ${idx===1?t('Für M sind mindestens 80&nbsp;% nötig.','M requires at least 80%.'):''}</p></section></section>
+ ${disclosure('school',t('Was hat die Schule bewertet?','What did the school assess?'),`<p class="muted">${t('Kurzfassung der Evaluation vom ','Summary of the evaluation dated ')}${school}</p><p>${summary}</p><button class="openRef" id="source" aria-haspopup="dialog">${t('Evaluation öffnen','Open evaluation')} ›</button>`)}
+ ${disclosure('proof',t('Wie wurde das Lernziel erreicht und bestätigt?','How was the goal reached and confirmed?'),`<p>${child('@ hat die Stufe M am 28.11. erreicht und am 04.12. bestätigt.','@ reached M on November 28 and confirmed it on December 4.','M wurde am 28.11. erreicht und am 04.12. bestätigt.','M was reached on November 28 and confirmed on December 4.')}</p><p>${t('Alle 6 Folgeaufgaben waren beim ersten Versuch richtig. Für die Bestätigung genügen 5 von 6 ohne erfasste Hilfe.','All 6 follow-up questions were correct on the first try. Confirmation requires 5 out of 6 with no recorded help.')}</p>`)}
+ ${disclosure('data',t('Details zum aktuellen Übungsstand','Current practice details'),`<p>${child('So hat @ die letzten '+n+' Aufgaben auf Klassenniveau beantwortet.','Here’s how @ answered the last '+n+' grade-level questions.','Die ersten beiden Zeilen beziehen sich auf die letzten '+n+' Aufgaben auf Klassenniveau.','The first two rows cover the last '+n+' grade-level questions.')}</p>
+ <div class="sheet"><table><tbody>${group(t('Erster Versuch · Klassenniveau','First try · Grade level'))}${row(t('Richtig','Correct'),right)}${row(t('Falsch','Incorrect'),n-right)}</tbody><tbody>${group(t('Hilfen · alle Aufgaben zum Thema','Help · All questions on this topic'))}${row(t('Lösungsweg angesehen','Steps viewed'),0)}${row(t('Antwort angesehen','Answer viewed'),0)}</tbody></table></div>
+ <aside><h3>${t('Gerade oder ungerade?','Odd or even?')}</h3><p>${child('Gesucht war eine ungerade Zahl. @ hat zuerst 8.150 gewählt.','The question asked for an odd number. @ chose 8,150 on the first try.','Gesucht war eine ungerade Zahl. Die erste Antwort war 8.150.','The question asked for an odd number. The first answer was 8,150.')}</p><p>${t('Ein Blick auf die letzte Ziffer hilft. 8.15<strong>0</strong> ist gerade, 8.14<strong>9</strong> ist ungerade.','The last digit tells you which is odd. 8,15<strong>0</strong> is even, and 8,14<strong>9</strong> is odd.')}</p></aside>`)}
+ ${guide}</article>`;
+ $('source').onclick=()=>$('evaluation').showModal();
+ document.querySelectorAll('details[data-part]').forEach(e=>e.open=old.includes(e.dataset.part));
+
+ $('note').textContent=t('Beispieldaten · Die drei Schalter zeigen dieselbe Quest zu verschiedenen Zeitpunkten. Name und Evaluation sind frei erfunden.','Sample data · The three options show one quest at different times. The name and evaluation are fictional.');
+ $('logtitle').textContent=t('Änderungsprotokoll · Stand 7, Entwurf 4','Change log · Style guide 7, draft 4');
+ $('changes').innerHTML=t('<p>13.12.2026 · B4 · Kleinerer Prozentwert, Kapitel in zeitlicher Reihenfolge und persönliche Ansprache. Die Kurzfassung führt zur Beispielevaluation. Die Tabelle trennt Antworten und Hilfen. Ein Beispiel erklärt die richtige Lösung. Die Definition von Klassenniveau steht am Ende.</p>','<p>December 13, 2026 · B4 · Smaller percentage, chronological sections and first names. The summary opens a sample evaluation. The table separates answers from help. A worked example and a short definition of grade level complete the card.</p>');
+
+}
+$('lang').onclick=()=>{en=!en;render()};
+$('theme').onclick=()=>{dark=!dark;document.documentElement.dataset.theme=dark?'dark':'light';render()};
+$('switcher').onclick=e=>{if(e.target.dataset.i===undefined)return;idx=Number(e.target.dataset.i);render();$('switcher').children[idx].focus({preventScroll:true})};
+render();
+</script></body></html>

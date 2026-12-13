@@ -46,3 +46,13 @@ Offen bleibt Peters Auswahl zwischen A und B. Eine Übernahme in die App ist mit
 - **SG-CR-009 und 010** · Feinere Schrift für Zeilen, Zahlen und Badges. Der Nachweis mit sechs Folgeaufgaben steht unter „Wie wurde das Lernziel bestätigt?“. Unter dem Balken stehen die aktuellen Ergebnisse und bei 79 % die Grenze für M.
 - Die Beispiele veranschaulichen jeweils einen Zeitpunkt. Zwischenzeitliche Stufen werden nicht aus dem aktuellen Stand abgeleitet. Die vollständige Wechselhistorie bleibt BQ-V2-QUEST-001 vorbehalten. Keine Änderung der App oder der Lernregeln.
 - Prüfung wie bei B2 mit den drei Beispielzuständen, beiden Sprachen und Farbschemata sowie vier Fensterbreiten. Zur Abstimmung.
+
+## 13.12.2026 · Entwurf 4 · Variante B4
+
+[Interaktiver Entwurf](entwurf-4.html) · [Vergleich mit B3](entwurf-3.html) · [LEXA](https://github.com/pahlborn/agentarium/issues/147#issuecomment-7668483544) · [Nova](https://github.com/pahlborn/agentarium/issues/147#issuecomment-7668479802)
+
+- **SG-CR-008** · Der Prozentwert steht auf derselben Schriftstufe wie die Zeilenbeschriftung (Nunito 16 px, 500). Abfolge der vier Kapitel gemäß Zeitachse. Erreichen und Bestätigung teilen sich ein Kapitel.
+- **SG-CR-009** · Eine Tabelle trennt die gewerteten ersten Versuche auf Klassenniveau von den Hilfeaufrufen zum gesamten Thema. Getrennte Bezugsgruppen beibehalten. Nur tatsächlich erfasste Werte angeben. Fehlende Messwerte dürfen nicht als null erscheinen.
+- **SG-CR-010** · Kurzfassung der zugehörigen Evaluation mit Rückweg aus der Quellenansicht, Vorname aus dem gewählten Profil, Erklärung des Klassenniveaus und konkret gelöstes Beispiel zur letzten Ziffer. Keine Vermutung zur Fehlerursache oder Zusage einer automatischen Wiederholung.
+- **Daten für die spätere Umsetzung** · Zur gleichen Evaluation und zum selben Standard gehörenden Text verwenden. Falls die Zuordnung fehlt, nur die gesicherte Themenbeschreibung anzeigen. Nur mit berechtigtem Ziel zur passenden Evaluation verlinken. Vorname aus dem aktiven Kinderprofil, sonst neutral formulieren. Anknüpfungspunkte im [geprüften App-Stand](https://github.com/pahlborn/bis-school-app_src/blob/ce5c64fdfecead6b7fbb2527548d17b4514781fb/index.html) sind playerName, parentEvaluationRow, parentQuestAssessmentHTML und assessment.criteria. Die Kurzdefinition zum Klassenniveau steht bereits im App-Text bei Zeile 8925.
+- **Abgrenzung** · Fiktives Profil Mia, Musterwerte und lokal verknüpfte Beispielevaluation. Entwurf zur Abstimmung ohne Zugriff auf Kinderdaten. Keine Änderung der App oder der Lernregeln. Die vollständige Wechselhistorie bleibt V2 vorbehalten.
