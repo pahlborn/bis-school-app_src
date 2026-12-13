@@ -91,7 +91,7 @@ Offen bleibt Peters Auswahl zwischen A und B. Eine Übernahme in die App ist mit
 
 [Interaktiver Vergleich](entwurf-8.html) · [Vorheriger Entwurf](entwurf-7.html)
 
-- **SG-CR-008** · B7 verwendete illustrierte Monde mit 36–40 px in der Zeitachse und 58 px im Kinderbeispiel. B8 verwendet einfarbige Linien in 14, 16 oder 18 px an beiden Stellen. Voreinstellung A mit 16 px.
+- **SG-CR-008** · B7 verwendete illustrierte Monde mit 36–40 px in der Zeitachse und 58 px im Kinderbeispiel. B8 verwendet einfarbige Linien in 14, 16 oder 18 px an beiden Stellen. Auswahl von Peter am 13.12.2026 für die Zeitachse und das Kinderbeispiel ist **B · Mond mit 16 px**. Der Mond mit Stern kennzeichnet ein bestätigtes Ziel, die einfache Mondsichel ein damals offenes Ziel.
 - A zeigt Lesezeichen mit und ohne Häkchen, B Mond mit und ohne Stern, C Blatt und Keimling. D verwendet ein gemeinsames Ruhezeichen. Die Zielinformation bleibt im Text erhalten. Die Auswahl ist nur für die Entwurfsprüfung bestimmt.
 - Bei aktiven Themen bleibt der bisherige Zeitachsenpunkt erhalten. Texte, Übungslogik und 21-Tage-Regel bleiben unverändert. Keine Übernahme in die App oder den Gesamtstyleguide vor der Auswahl.
 - Symbole aus [Lucide](https://lucide.dev/icons/) 1.91.0, mit angepasster Strichstärke. Lizenz und Urheberhinweise sind in der HTML-Datei enthalten.
