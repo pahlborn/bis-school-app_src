@@ -37,3 +37,12 @@ Offen bleibt Peters Auswahl zwischen A und B. Eine Übernahme in die App ist mit
 - **SG-CR-010** · Die Details unterscheiden Lösungsweg und Antwort. Die Erklärung trennt die Bestätigung anhand von sechs Folgeaufgaben vom aktuellen Bewertungsfenster.
 - Die drei Schalter dienen nur der Entwurfsprüfung mit synthetischen Beispielen. 11/12, 11/14 und 12/15 ergeben gerundet 92 %, 79 % und 80 %. Die vollständige Wechselhistorie ist für V2 vorgesehen. Keine Änderung der App oder der Lernregeln.
 - Chromium, 320/390/820/1280 px, DE und EN-US, hell/dunkel, drei Beispiele in Projektfassung und Export. 96 Kombinationen mit gleichen Badge-Abmessungen, korrekten Stufen und Prozentwerten sowie ohne horizontalen Seitenüberlauf. Keine Prüfung auf physischen Geräten. Zur Abstimmung.
+
+## 13.12.2026 · Entwurf 3 · Variante B3
+
+[Interaktive Quest-Karte](entwurf-3.html) · [Vorheriger Entwurf](entwurf-2.html)
+
+- **SG-CR-008** · In B2 endete die Zeitachse mit dem bestätigten M, obwohl die aktuelle Einstufung C sein konnte. B3 führt sie bis zum aktuellen Übungsstand fort. Nur der letzte Punkt ist farbig hervorgehoben. Die datierte Bestätigung bleibt als frühere Station erhalten. Im Beispiel „Später C“ zeigen Endpunkt, Badge und Balken übereinstimmend C.
+- **SG-CR-009 und 010** · Feinere Schrift für Zeilen, Zahlen und Badges. Der Nachweis mit sechs Folgeaufgaben steht unter „Wie wurde das Lernziel bestätigt?“. Unter dem Balken stehen die aktuellen Ergebnisse und bei 79 % die Grenze für M.
+- Die Beispiele veranschaulichen jeweils einen Zeitpunkt. Zwischenzeitliche Stufen werden nicht aus dem aktuellen Stand abgeleitet. Die vollständige Wechselhistorie bleibt BQ-V2-QUEST-001 vorbehalten. Keine Änderung der App oder der Lernregeln.
+- Prüfung wie bei B2 mit den drei Beispielzuständen, beiden Sprachen und Farbschemata sowie vier Fensterbreiten. Zur Abstimmung.
