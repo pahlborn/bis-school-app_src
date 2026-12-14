@@ -119,7 +119,8 @@ test('activity counts only first answers and never infers requests from later at
   const k = page.locator('[data-parent-quest="round"]');
   await k.locator(':scope > summary').click();
   assert.match(await k.locator('.pq2').textContent(),/Noch keine gewerteten Antworten auf Klassenniveau/);
-  assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),true,'Guide statistics default open');
+  assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),false,'Stand 7 practice details start closed');
+  await k.locator('.pbasis > summary').click();assert.equal(await k.locator('.pcounts').isVisible(),true);
   const stat=key=>k.locator('details.pbasis [data-practice-count="'+key+'"] td').textContent();
   assert.equal(await stat('answered'),'5 an 1 Tag');assert.equal(await stat('firstRight'),'4');
   for(const key of ['hint','example','solution'])assert.equal(await stat(key),'Keine Angabe');

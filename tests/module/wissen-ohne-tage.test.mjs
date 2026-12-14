@@ -62,7 +62,9 @@ test('parent/gap shares M at six even with few detail records; quantity labels n
  const details=S.holen('basisHTML')(a);
  assert.match(S.holen('parentPracticeStatus')(a),/6 of 6|6 von 6/);
  assert.match(details,/data-practice-count="right".*?<td>6<\/td>/);
- assert.match(details,/data-practice-count="answered".*?<td>0<\/td>/);
+ assert.doesNotMatch(details,/data-practice-count="(?:answered|firstRight)"/);
+ assert.match(details,/keine Angaben zu Antworten|no details about answers/);
+ assert.equal(a.last,DAY);assert.equal(a.n,0);assert.equal(a.answersKnown,false);
  assert.equal(S.holen('questProgress')('numbers').frac,1);assert.equal(S.holen('openGaps')().length,1,'M alone is not the separate held proof');assert.equal(S.holen('store').get('gaps',{}).closed?.['M-N1'],undefined);
  S.setzen(S.holen('storeKey')('gaps'),{closed:{},hold:{'M-N1':{at:DAY,schoolDay:'2026-11-18'}},active:'M-N1'});
  const g=S.holen('openGaps')()[0];assert.equal(g.held,true);assert.equal(S.holen('gapProgress')(g).frac,1);assert.doesNotMatch(S.holen('gapProgressHTML')(g),/more practice days|Übungstage/);

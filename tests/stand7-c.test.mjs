@@ -18,9 +18,9 @@ async function fixture(t,tasks=[task(60,'Synthetic rating','C',['numbers'],'Synt
     'window.__seven={assessQuest,renderSheets,parentReviewExample,qId,stuckHTML};function assessQuest(k){')});
   const p=f.page,card=p.locator('#parent-quest-numbers'),prefix=f.gapsKey.slice(0,-4);
   await p.locator('[data-psubj=maths]').click();
-  async function set({n=12,right=11,age=1,held=true,name='Demo',extra=[],uncertain=false,observed=false,other=false,attempts,due=[]}={}){
+  async function set({n=12,right=11,age=1,held=true,name='Demo',extra=[],uncertain=false,observed=false,other=false,attempts,scored,due=[]}={}){
     const last=age==null?null:day(age),first=day(40),confirmed=day(30);
-    const rows=Array.from({length:n},(_,i)=>[last,2,+(i<right),i<right]).concat(extra);
+    const rows=scored||Array.from({length:n},(_,i)=>[last,2,+(i<right),i<right]).concat(extra);
     const progress=rows.map(([,level,ok,independent])=>({ok:!!ok,independent,level}));
     const trace={rule,total:n,complete:true,first:progress.slice(0,6),recent:progress.slice(-6),checks:held?progress.slice(6,12):[],
       groups:[],uncertain,...(held?{reached:{day:first,kind:observed?'observed':'reached'},held:{day:confirmed,rule}}:{})};
@@ -111,6 +111,7 @@ test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact 
   for(const [n,trend,sure] of [[7,'none','few'],[15,'none','provisional'],[16,'up','provisional']]){
     const a=await set({n,right:Math.max(n-8,0),attempts:attempts.slice(0,n).concat(flags),held:false});
     assert.deepEqual([a.n,a.trend,a.sure,a.seen,a.days],[n,trend,sure,4,n]);
+    await expand(p,'#parent-quest-numbers .pbasis');
     assert.equal(await card.locator('[data-practice-count="hint"] td').innerText(),'Keine Angabe');
     assert.equal(await card.locator('[data-practice-count="solution"] td').innerText(),'4×');
     assert.equal(await card.locator('[data-pevaluation],[data-milestone="held"]').count(),0);
@@ -118,6 +119,7 @@ test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact 
   const attempt={...attempts[0],response:'8,150'};
   for(const [copy,log,visible] of [[q,[attempt],true],[q,[attempts[0]],false],[{...q,prompt:'Different task'},[attempt],false]]){
     await set({attempts:log,due:[{id,q:copy,box:0,at:day(1)}],held:false});
+    await expand(p,'#parent-quest-numbers .pbasis');
     assert.equal(await card.locator('.pstuck li').count(),+visible);
     if(visible){
       assert.match(await card.locator('.pstuck').innerText(),/ungerade Zahl.*8\.150.*8\.149.*ungerade/);
@@ -125,6 +127,90 @@ test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact 
       assert.match(await card.locator('.pstuck').innerText(),/odd number.*8,150.*8,149.*odd/);
       await elternMenueAktion(p,'[data-plang="de"]');
     }
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries',async t=>{
+  const {newEvent,checkEvent}=await import('../src/module/ereignisse.mjs');
+  const {derive}=await import('../src/module/ableitung.mjs');
+  const {page:p,card,set,errors}=await fixture(t);
+  const event=(i,skill,d,ok=true)=>newEvent({type:'answer',author:'p_test',device:'d_synthetic',
+    at:new Date(Date.parse(d+'T09:00:00Z')+i*100).toISOString(),
+    payload:{day:d,skill,qid:'same-'+skill,level:2,attempt:1,ok,help:false}});
+  const later=Array.from({length:200},(_,i)=>event(20+i,'fractions',day(3)));
+  for(const lang of ['de','en']){
+    const de=lang==='de';
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    for(const held of [true,false]){
+      const right=held?11:9;
+      const earlier=Array.from({length:12},(_,i)=>event(i,'numbers',day(26),i<right));
+      for(const row of earlier.concat(later))assert.deepEqual(checkEvent(row),[]);
+      for(const count of [0,199,200]){
+        const data=derive(earlier.concat(later.slice(0,count)),{now:Date.now()});
+        assert.equal(data.ev.numbers.length,12);
+        const a=await set({held,right,age:26,attempts:data.attempts,scored:data.ev.numbers});
+        assert.deepEqual([a.level,a.old,a.last,a.evidenceN,a.n],[held?'m':'c',true,day(26),12,count===0?12:200-count]);
+        assert.equal(await card.locator('[data-moon]').getAttribute('data-moon'),held?'moon-star':'moon');
+        assert.equal(await card.locator('[data-grade-percent]').innerText(),(held?'92':'75')+(de?' %':'%'));
+        const stamp=de?day(26).split('-').reverse().join('.'):new Date(day(26)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+        assert.equal(await card.locator('[data-milestone="last"] small').innerText(),stamp);
+        await expand(p,'#parent-quest-numbers .pbasis');
+        const answers=card.locator('[data-practice-count="answered"] td');
+        if(count>0)assert.match(await card.locator('.pbasis').innerText(),/200/);
+        if(count===200){
+          assert.equal(await answers.count(),0);
+          assert.match(await card.locator('.pbasis').innerText(),de?/keine Angaben zu Antworten/:/no details about answers/);
+        }else assert.equal(await answers.evaluate(e=>e.firstChild.textContent.trim()),String(a.n));
+      }
+      const back=derive(earlier.concat(later,event(230,'numbers',day(0))),{now:Date.now()});
+      const a=await set({held,attempts:back.attempts,scored:back.ev.numbers});
+      assert.deepEqual([a.n,a.last,a.old,a.evidenceN],[1,day(0),false,13]);
+      assert.equal(await card.locator('[data-moon]').count(),0);
+      assert.equal(await card.locator('[data-milestone="current"]').count(),1);
+    }
+    for(const age of [21,22]){
+      const a=await set({age,attempts:[]});
+      assert.equal(a.old,age===22);assert.equal(await card.locator('[data-moon]').count(),+(age===22));
+    }
+    const hint={day:day(0),skill:'numbers',level:2,attempt:0,help:true,hintShown:true,ok:false};
+    const onlyHint=await set({age:26,attempts:[hint]});
+    assert.ok(onlyHint.old);assert.equal(onlyHint.answersKnown,false);
+    assert.equal(await card.locator('[data-practice-count="answered"] td').textContent(),de?'Keine Angabe':'Unknown');
+    const withSolution=await set({age:26,attempts:[hint,{...hint,hintShown:false,solutionShown:true,beforeTry:true}],extra:[[day(1),1,0,false]]});
+    assert.deepEqual([withSolution.last,withSolution.old,withSolution.n,withSolution.seen],[day(1),false,0,1]);
+    const returned=await set({age:26,attempts:[{...hint,attempt:1,hintShown:false,help:false}]});
+    assert.deepEqual([returned.last,returned.old],[day(0),false]);
+    const none=await set({n:0,held:false,attempts:later.map(e=>e.payload)});
+    assert.equal(none.last,null);
+    assert.doesNotMatch(await card.innerText(),/Noch nicht geübt|Not practiced yet|Aktueller Übungsstand|Current practice level/);
+    await set({age:null,held:false,attempts:[],extra:[['2026-02-31',2,1,true],[day(-2),2,1,true]]});
+    assert.equal(await card.locator('[data-milestone="undated"]').count(),1);
+    assert.equal(await card.locator('[data-moon]').count(),0);
+    assert.doesNotMatch(await card.innerText(),/Aktueller Übungsstand|Current practice level|Letzter Übungsstand|Last recorded practice level/i);
+    assert.match(await card.locator('.pstatus-row').innerText(),de?/Übungsdatum unbekannt/:/Practice date unknown/);
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US',async t=>{
+  const {page:p,card,set,errors}=await fixture(t);
+  for(const lang of ['de','en']){
+    const de=lang==='de';
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    await set({age:1});
+    const details=card.locator('.pbasis'),guide=card.locator('.ppractice-guide');
+    for(const section of [details,guide])assert.equal(await section.evaluate(e=>e.open),false);
+    assert.equal(await guide.locator('summary').innerText(),de?'Wie entsteht der Übungsstand?':'How is the practice level determined?');
+    assert.equal(await card.locator('.pcounts').isVisible(),false);
+    await details.locator('summary').focus();await p.keyboard.press('Enter');
+    assert.ok(await card.locator('.pcounts').isVisible());
+    assert.doesNotMatch(await details.innerText(),/Belegumfang|Breitere Belege|erste Belege|Tendenz|Evidence amount|Broader evidence|initial evidence|Trend/i);
+    await guide.locator('summary').focus();await p.keyboard.press('Space');
+    assert.match(await guide.innerText(),de?/Lernstoff der Jahrgangsstufe[\s\S]*bis zu 20[\s\S]*mindestens 6[\s\S]*80 %/:/what students learn in that grade[\s\S]*up to 20[\s\S]*at least 6[\s\S]*80%/);
+    assert.ok(await card.locator('.pcounts').isVisible());
+    await p.keyboard.press('Enter');assert.equal(await guide.evaluate(e=>e.open),false);
+    await details.locator('summary').click();assert.equal(await details.evaluate(e=>e.open),false);
   }
   assert.deepEqual(errors,[]);
 });

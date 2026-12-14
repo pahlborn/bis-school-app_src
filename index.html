@@ -4538,37 +4538,55 @@ function basisHTML(a){
   const line=(key,label,value,control='')=>`<tr data-practice-count="${key}"><th scope="row">${label}${control?`<small lang="${a.k==='anleitung'?'de':'en'}">${control}</small>`:''}</th><td>${value}</td></tr>`;
   const usage=(key,label,count,control)=>line(key,label,count?count+'×':de?'Keine Angabe':'Unknown',control);
   const group=text=>`<tr><th class="pcount-title" colspan="2" scope="rowgroup">${text}</th></tr>`;
-  const caption=(l,v)=>`<span><strong>${l}</strong> ${v}</span>`;
   const grade=rows.length?`<tbody>${group(de?'Erster Versuch · Klassenniveau':'First try · Grade level')}
     ${line('right',de?'Richtig':'Correct',right)}${line('wrong',de?'Falsch':'Incorrect',rows.length-right)}</tbody>`:'';
-  const recent=a.last?caption(T.recent,fmtDay(a.last)):'';
   const days=a.days?(de?`an ${a.days} ${a.days===1?'Tag':'Tagen'}`:`on ${a.days} ${a.days===1?'day':'days'}`):'';
-  const progress=a.n?`<div class="bq-stat-caption">${caption(T.trend,T.tr[a.trend])}${recent}
-    ${a.trend==='none'?'':`<small>${de?'Für die Tendenz zählen richtige Erstversuche ohne protokollierte Hilfe.':'The trend uses first tries answered correctly without recorded help.'}</small>`}
-    ${caption(T.sure,`<span class="psure">${T.sw[a.sure]}</span>`+(a.sure!=='confirmed'?`<br><span class="small">${T.when}</span>`:''))}</div>`:'';
-  const activity=a.n||a.hint||a.ex||a.seen||rows.length;
-  const title=a.old?(de?'Details zum letzten Übungsstand':'Last recorded practice details'):(de?'Details zum aktuellen Übungsstand':'Current practice details');
-  return `<details class="pbasis" open><summary>${title}</summary>
-    ${activity?`<table class="pcounts"><colgroup><col style="width:60%"><col></colgroup>${grade}<tbody>${group(de?'Zuletzt erfasst · gesamtes Thema':'Recent activity · whole topic')}
-    ${line('answered',de?'Aufgaben beantwortet':'Questions answered',a.n+(days?' <small>'+days+'</small>':''))}
-    ${line('firstRight',de?'Beim ersten Versuch richtig':'Correct on the first try',a.firstRight)}
+  const unknown=de?'Keine Angabe':'Unknown';
+  const activity=a.logged?`<tbody>${group(de?'Im Protokoll · dieses Thema':'In the activity log · this topic')}
+    ${line('answered',de?'Aufgaben beantwortet':'Questions answered',a.answersKnown?a.n+(days?' <small>'+days+'</small>':''):unknown)}
+    ${line('firstRight',de?'Beim ersten Versuch richtig':'Correct on the first try',a.answersKnown?a.firstRight:unknown)}
     ${usage('hint',de?'Tipp aufgerufen':'Hint requested',a.hint,controls[0])}
     ${usage('example',de?'Beispiel aufgerufen':'Example requested',a.ex,controls[2])}
-    ${usage('solution',de?'Lösung angezeigt':'Answer shown',a.seen,controls[1])}</tbody></table>
-    <p class="small">${de?'Die Angaben zum gesamten Thema stammen aus den letzten 200 Protokolleinträgen über alle Themen hinweg. Automatische Tipps zählen nicht. Big Quest zeigt die Lösung manchmal automatisch an, etwa nach zwei falschen Antworten. Fehlt ein Aufruf, ist unbekannt, ob die Hilfe angeboten wurde.':'The whole-topic counts come from the last 200 log entries across all topics. Automatic hints are excluded. Big Quest sometimes shows the answer automatically, for example after two incorrect answers. Without a recorded request, we don’t know whether help was available.'}</p>`
-    :`<p>${de?'Keine Antworten oder Hilfen im aktuellen Protokoll.':'No answers or help recorded in the recent log.'}</p>`}
-    ${progress}${a.due?`<p>${de?'Wiederholungen':'Reviews'} · ${T.due(a.due)}</p>`:''}${stuckHTML(a.k)}
-    <p class="small">${de?'Für den Prozentwert zählen bis zu 20 der zuletzt gewerteten Antworten auf Klassenniveau. Auch Antworten auf anderen Stufen können die Einstufung beeinflussen.':'The percentage uses up to 20 of the most recent scored answers at grade level. Answers at other levels can also affect the practice level.'}</p>
+    ${usage('solution',de?'Lösung angezeigt':'Answer shown',a.seen,controls[1])}</tbody>`:'';
+  const scope=a.partial?(de?'Das Protokoll enthält höchstens 200 Einträge aus allen Themen. Frühere Antworten und Hilfen können fehlen.':'The activity log holds up to 200 entries across all topics. Earlier answers and help may be missing.'):'';
+  const note=a.logged
+    ?(de?'Automatische Tipps zählen nicht. Big Quest zeigt die Lösung manchmal automatisch an. Ohne Aufruf bleibt offen, ob die Hilfe verfügbar war.':'Automatic hints don’t count. Big Quest sometimes shows the answer automatically. If no use was recorded, we don’t know whether help was available.')
+    :(de?'Für dieses Thema liegen im Protokoll keine Angaben zu Antworten oder Hilfen vor.':'The activity log has no details about answers or help for this topic.');
+  const trend=a.trend==='none'?'':`<p>${T.trend} · ${T.tr[a.trend]}<br><small>${de?'Für die Tendenz zählen richtige Erstversuche ohne protokollierte Hilfe.':'The trend uses first tries answered correctly without recorded help.'}</small></p>`;
+  const title=!a.last?(de?'Details zum Übungsstand':'Practice details'):a.old?(de?'Details zum letzten Übungsstand':'Last recorded practice details'):(de?'Details zum aktuellen Übungsstand':'Current practice details');
+  return `<details class="pbasis"><summary>${title}</summary>
+    ${scope?`<p class="small">${scope}</p>`:''}
+    ${grade||activity?`<table class="pcounts"><colgroup><col style="width:60%"><col></colgroup>${grade}${activity}</table>`:''}
+    <p class="small">${note}</p>
+    ${trend}${a.due?`<p>${de?'Wiederholungen':'Reviews'} · ${T.due(a.due)}</p>`:''}${stuckHTML(a.k)}
   </details>`;
+}
+function parentPracticeGuide(){
+  const de=PL()==='de';
+  return `<details class="ppractice-guide bq-inline-disclosure"><summary>${de?'Wie entsteht der Übungsstand?':'How is the practice level determined?'}</summary>
+    <div class="bq-inline-body">
+      <p>${de?'Aufgaben auf Klassenniveau entsprechen dem Lernstoff der Jahrgangsstufe. Für den Prozentwert zählen bis zu 20 der zuletzt gewerteten Antworten auf diesem Niveau.':'Grade-level questions cover what students learn in that grade. The percentage is based on up to 20 of the most recent scored answers at that level.'}</p>
+      <p>${de?'Für M sind mindestens 6 solche Antworten nötig. Davon müssen mindestens 80 % beim ersten Versuch richtig sein. Auch Antworten auf anderen Stufen können die Einstufung beeinflussen.':'M requires at least 6 such answers, with at least 80% correct on the first try. Answers at other levels can also affect the practice level.'}</p>
+    </div></details>`;
 }
 const daysBetween = (a,b) => Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
 function assessQuest(k){
-  const log=store.get('attempts',[]).filter(a=>a.skill===k),first=log.filter(parentFirstAnswer);
+  const history=store.get('attempts',[]),log=history.filter(a=>a.skill===k),first=log.filter(parentFirstAnswer);
   const n=first.length,firstRight=first.filter(a=>a.ok).length;
   const hint=log.filter(a=>a.hintShown).length,ex=log.filter(a=>a.exampleShown).length,seen=log.filter(a=>a.solutionShown).length;
-  const days=[...new Set(first.map(a=>a.day).filter(parentRecordedDay))].sort(),last=days.at(-1)||null;
-  const age=last?daysBetween(last,dayKey()):null;
-  const st=standOf(k), evidenceN=((store.get('ev',{})[k])||[]).length, schoolBase=evidenceN<KEY.minAnswers&&!!schoolStandFor(k);
+  // The shared log rolls over across topics. A dated score still documents
+  // practice in this Quest, but is not necessarily an answer (e.g. show solution).
+  const evidence=store.get('ev',{})[k]||[],evidenceN=evidence.length,today=dayKey();
+  const validDay=day=>parentRecordedDay(day)&&day<=today;
+  const days=new Set(first.map(a=>a.day).filter(validDay));
+  const last=[...days,...evidence.map(row=>row[0]).filter(validDay)].sort().at(-1)||null;
+  const age=last?daysBetween(last,today):null;
+  const shownFirst=log.filter(r=>r.solutionShown&&r.beforeTry).length;
+  const partial=history.length>=200||evidenceN>n+shownFirst;
+  // A recorded solution before any try can prove zero for that complete
+  // sequence. An empty or shortened log alone cannot prove zero answers.
+  const answersKnown=n>0||(!partial&&shownFirst>0&&log.every(r=>r.attempt===0));
+  const st=standOf(k),schoolBase=evidenceN<KEY.minAnswers&&!!schoolStandFor(k);
   const level=st==='NA'?'na':{RS:'rs',C:'c',M:'m',E:'e'}[st];
   // Descriptive sample and trend only. Keep the existing unassisted-success criterion.
   const sure=n<8?'few':n>=CONF.n?'confirmed':'provisional';
@@ -4579,7 +4597,7 @@ function assessQuest(k){
     if(dayCount(A)>=3&&dayCount(B)>=3){const diff=rate(B)-rate(A);trend=diff>0.15?'up':diff<-0.15?'down':'flat';}
   }
   const due=store.get('due',[]).filter(x=>x.q && x.q.world===k).length;
-  return {k,n,firstRight,hint,ex,seen,days:days.length,last,age,old:age!==null && age>21,level,sure,schoolBase,evidenceN,trend,due};
+  return {k,n,firstRight,hint,ex,seen,logged:log.length>0,partial,answersKnown,days:days.size,last,age,old:age!==null && age>21,level,sure,schoolBase,evidenceN,trend,due};
 }
 function subjectLevel(list){
   const a=list.filter(x=>x.level!=='na'), strong=a.some(x=>x.level==='m'||x.level==='e'), weak=a.some(x=>x.level==='rs'||x.level==='c');
@@ -4760,11 +4778,11 @@ function parentPauseMoon(held){
 function parentPracticeStatus(a,proof){
   const de=PL()==='de',rows=yearLevelEv(a.k),right=rows.filter(r=>r[2]===1).length,n=rows.length;
   const name=esc(playerName()),level=a.level;
-  const label=a.old?(de?'Letzter Übungsstand':'Last recorded practice level'):(de?'Aktueller Übungsstand':'Current practice level');
-  const date=a.old?fmtDay(a.last):'';
+  const label=!a.last?(de?'Übungsstand':'Practice level'):a.old?(de?'Letzter Übungsstand':'Last recorded practice level'):(de?'Aktueller Übungsstand':'Current practice level');
+  const date=a.old?fmtDay(a.last):!a.last&&(a.logged||a.evidenceN)?(de?'Übungsdatum unbekannt':'Practice date unknown'):'';
   const goal=!proof||!GAP_WEAK.includes(proof.r.st)||proof.r.day>a.last?'':proof.held?(de?'Lernziel bestätigt.':'Learning goal confirmed.'):proof.closed?'':(de?'Lernziel damals offen.':'Goal open at the time.');
   const pause=a.old?`<p class="small">${de?'Mehr als 21 Tage Übungspause in diesem Thema.':'More than 21 days since the last practice in this topic.'} ${goal} ${de?'Die Pause ändert die Einstufung nicht.':'The break does not change the level.'}</p>`:'';
-  const status=parentJourneyRow(a.old?'last':'current',label,date,level,a.schoolBase,a.old?parentPauseMoon(proof?.held):'');
+  const status=parentJourneyRow(!a.last?'undated':a.old?'last':'current',label,date,level,a.schoolBase,a.old?parentPauseMoon(proof?.held):'');
   const start=a.schoolBase?`<p>${de?'Ausgangspunkt aus der Evaluation der Schule':'Starting point from the school evaluation'}</p>
     <div class="bq-answer-meter"><span class="bq-answer-segments" aria-hidden="true">${Array.from({length:6},(_,i)=>`<i${i<a.evidenceN?' class="bq-answer-segment--done"':''}></i>`).join('')}</span>
     <span>${a.evidenceN} ${de?'von 6 gewerteten Einträgen für eine eigene Einstufung':'of 6 scored entries for a Big Quest practice level'}</span></div>`:'';
@@ -4778,7 +4796,8 @@ function parentPracticeStatus(a,proof){
       <span data-grade-percent>${Math.round(pct)}${de?' %':'%'}</span></div>
       <div class="paccuracy bq-threshold-progress" style="--bq-practice-rating:${color};--bq-meter-fill:${color}" aria-hidden="true"><progress max="100" value="${pct}"></progress><span class="c bq-threshold-tick bq-threshold-tick--c">${de?'C 50 %':'C 50%'}</span><span class="m bq-threshold-tick bq-threshold-tick--m">${de?'M 80 %':'M 80%'}</span></div>
       <p data-grade-score>${sentence}</p></div>`;
-  }else if(!a.n&&!a.evidenceN&&!a.schoolBase)score=`<p>${de?'Noch nicht geübt':'Not practiced yet'}</p>`;
+  }else if(!a.logged&&!a.evidenceN&&a.partial)score=`<p>${de?'Keine Ergebnisse auf Klassenniveau verfügbar.':'No grade-level results available.'}</p>`;
+  else if(!a.logged&&!a.evidenceN&&!a.schoolBase)score=`<p>${de?'Noch nicht geübt':'Not practiced yet'}</p>`;
   else score=`<p class="small">${de?'Noch keine gewerteten Antworten auf Klassenniveau.':'No scored answers at grade level yet.'}</p>`;
   return `<div class="pstatus-row pq2"><b>${de?'Übungsstand in Big Quest':'Practice status in Big Quest'}</b><div>${status}${pause}${start}${score}</div></div>`;
 }
@@ -4789,7 +4808,7 @@ function parentSubjectHTML(key){
   const cards=list.map(a=>{const k=a.k,sch=schoolStandFor(k),std=mainStd(k),proof=parentGoalProof(k),assessment=parentQuestAssessmentHTML(k,std,sch),g=openGaps().find(g=>g.quests.includes(k)),on=g&&g.s===activeGap()?.s;
     return `<details class="pquest bq-card bq-detail-card bq-card-disclosure bq-quest-disclosure" data-parent-quest="${k}" id="parent-quest-${k}"><summary><div class="phead bq-row bq-card-head"><div><h2 class="pqn">${esc(WORLDS[k].name)}</h2><div class="small">${esc(qInfo(k,0))}</div></div><div class="pqchips bq-actions">${focus.includes(k)?`<span class="ptag focus">🎯 ${T.focus}</span>`:''}${parentQuestStatus(k,a)}</div></div></summary>`
       +(assessment?`<div class="passessment"><b>${de?'Lernverlauf':'Learning journey'}</b><div>${assessment}${g?`<div><span class="bq-badge bq-badge--focus-${on?'learning':'neutral'}">Learning goal · ${on?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')}</span></div>`:''}${parentQuestJourney(k,proof)}</div></div>`:'')
-      +`<div class="ptags">${classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:''}${g?`<span class="ptag ${on?'gap':'gapwait'}">${on?'🎯 ':''}${T.gap(fmtDay(g.day),PSTAND[PL()][SL[g.st]])}${on?'':' · '+T.gapWait}</span>`:''}${a.level==='rs'||a.level==='c'?`<span class="ptag need">${T.need}</span>`:''}</div>`+parentPracticeStatus(a,proof)+basisHTML(a)+helpHTML(a)+`<div class="pq3 bq-detail-footer"><div class="bq-actions"><button type="button" class="bq-button bq-button--text" data-ppreview="${k}">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type="button" class="bq-button bq-button--text" data-psheetq="${k}" title="${HQ_T[PL()].sheet}">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></div></details>`;}).join('');
+      +`<div class="ptags">${classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:''}${g?`<span class="ptag ${on?'gap':'gapwait'}">${on?'🎯 ':''}${T.gap(fmtDay(g.day),PSTAND[PL()][SL[g.st]])}${on?'':' · '+T.gapWait}</span>`:''}${a.level==='rs'||a.level==='c'?`<span class="ptag need">${T.need}</span>`:''}</div>`+parentPracticeStatus(a,proof)+basisHTML(a)+parentPracticeGuide()+helpHTML(a)+`<div class="pq3 bq-detail-footer"><div class="bq-actions"><button type="button" class="bq-button bq-button--text" data-ppreview="${k}">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type="button" class="bq-button bq-button--text" data-psheetq="${k}" title="${HQ_T[PL()].sheet}">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></div></details>`;}).join('');
   const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));
   const coming=`<details class="pcard ppreview bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted"> · ${locked.length} ${de?'Quests noch nicht freigegeben':'quests not available yet'}</span></summary><div class="bq-stack"><p class="small">${de?`So sieht ${nm} diese Quests: gesperrt, in derselben Reihenfolge. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.`:'These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.'}</p>${locked.map(k=>`<div class="bq-locked-row" data-coming-quest="${k}"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><b>${esc(WORLDS[k].name)}</b><div class="small">${esc(qInfo(k,0))}</div>${topicRequestHTML(k,de,teacher)}</div>${teacher?`<span class="small">${T.pvOff}</span>`:`<button type="button" class="bq-button btn small" data-punlock="${k}" aria-pressed="false">${de?'Freigeben':'Turn on'}</button>`}</div>`).join('')}<div class="bq-actions"><button type="button" class="bq-button bq-button--text pquest-link" data-all-unlocks>${de?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›'}</button></div></div></details>`;
   const undo=parentUnlockUndo&&s.items.includes(parentUnlockUndo)?`<p class="bq-notice bq-notice--success punlock-confirm">✓ ${esc(WORLDS[parentUnlockUndo].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'} <button type="button" class="bq-button btn small" data-punlock-undo="${parentUnlockUndo}">${de?'Rückgängig':'Undo'}</button></p>`:'';
