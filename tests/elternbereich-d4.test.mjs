@@ -119,12 +119,22 @@ for(const viewer of['frau','admin'])test(`T19 ${viewer} with a grant reads the j
   await page.waitForSelector('#home:not([hidden])');
   await setze(page, { grants: [{ id: 'g1', grantee: ID(viewer), scope: ['learning', 'school'], from: tag(0), until: tag(10), by: ID('papa') }] });
   await page.evaluate(()=>{for(let i=0;i<12;i++)window.__gapRecord({world:'numbers',level:2},true);});
+  // The viewer receives the same historical proof in both builds. A confirmed
+  // journey may be present even though no closure has been persisted yet.
+  const rule='independent-first.v1',six=Array(6).fill({ok:true,level:2,independent:true});
+  const trace={rule,total:12,complete:true,first:six,recent:six,checks:six,groups:[],
+    reached:{day:tag(-10),kind:'reached'},held:{day:tag(-5),rule}};
+  const proof={schoolDay:tag(-20),usedAfter:'',quests:{numbers:trace}};
+  await setze(page,{gaps:{closed:{},hold:{},active:null,journey:{'M-N1':proof}}});
   const before=await lies(page);
   await page.locator('#adultBtn').tap();
   await anmelden(page, 'adult', viewer, C[viewer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#pMenu');
   await page.locator('[data-psubj="maths"]').tap(); await page.waitForSelector('.pquests');
   await detailsOeffnen(page,'#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers [data-quest-journey]');assert.match(await page.locator('#parent-quest-numbers .passessment').innerText(), /Stellenwert/);assert.equal(await page.locator('[data-gapact]').count(), 0, 'no gap buttons through grant');
+  assert.equal(await page.locator('#parent-quest-numbers [data-milestone="held"]').count(),1);
+  assert.match(await page.locator('#parent-quest-numbers .gjstate').innerText(),/Learning goal geschlossen/);
+  assert.ok(!(await lies(page)).closed['M-N1'],'no stored closure created by a viewer');
   await page.evaluate(()=>{for(const a of['go','close','hold'])window.__gapControl.gapAct(a,'M-N2');window.__gapControl.openGaps();});
   await elternMenueAktion(page,'.phdr [data-plang="en"]',{touch:true});assert.deepEqual(await lies(page),before,'render, attempted actions and language change preserve the exact gap state');
   assert.deepEqual(fehler, []);

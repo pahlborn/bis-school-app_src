@@ -4636,7 +4636,7 @@ function glanceHTML(){
   // 🌱 since your last visit (not on the first visit, not for teachers)
   if(!base.first && !teacher){
     const n=Math.max(0,now.n-(base.n||0)), b=Math.max(0,now.b-(base.b||0)), r=now.rank!==base.rank && rankIdx(now.rank)>rankIdx(base.rank), cl=now.closed.filter(s=>!(base.closed||[]).includes(s));
-    if(!n && !b && !r && !cl.length) rows.push(`🌱 ${de?'Seit Ihrem letzten Besuch wurde nicht geübt.':'No practice since your last visit.'}`);
+    if(!n && !b && !r && !cl.length) rows.push(`🌱 ${de?'Kein Zuwachs im erfassten Zeitraum.':'No increase in recorded activity.'}`);
     else { const p=[];
       if(n) p.push(de?`${n} ${n===1?'Aufgabe':'Aufgaben'}`:`${n} ${n===1?'task':'tasks'}`);
       if(b) p.push(de?`${b} ${b===1?'neues Abzeichen':'neue Abzeichen'}`:`${b} new ${b===1?'badge':'badges'}`);
@@ -4685,7 +4685,7 @@ function parentHomeHTML(){
 }
 function legendHTML(){
   const de=PL()==='de',mark=(l,outline=false)=>`<i class="bq-quest-mark bq-quest-mark--${l}${outline?' bq-quest-mark--outline':''}" aria-hidden="true"></i>`;
-  return `<div class="plegend"><b>${de?'Übungsstand in Big Quest':'Practice status in Big Quest'}</b><div class="bq-legend-items" role="list" aria-label="${de?'Farben':'Colors'}">`+['e','m','c','rs','na'].map(l=>`<span class="bq-legend-item" role="listitem"${SCHOOLTERM[l]?` title="${esc(SCHOOLTERM[l])}"`:''}>${mark(l)} ${l==='na'?(de?'noch nicht geübt':'not practiced yet'):PSTAND[PL()][l]}</span>`).join('')+`</div><div class="bq-legend-item bq-legend-outline">${mark('m',true)}<span>${de?'umrandet = Ausgangspunkt aus der schulischen Evaluation, bis Ihr Kind in dieser Quest mindestens sechs Fragen beantwortet hat':'outlined = starting point from the teacher’s evaluation until your child has answered at least six questions in this quest'}</span></div></div>`;
+  return `<div class="plegend"><b>${de?'Übungsstand in Big Quest':'Practice status in Big Quest'}</b><div class="bq-legend-items" role="list" aria-label="${de?'Farben':'Colors'}">`+['e','m','c','rs','na'].map(l=>`<span class="bq-legend-item" role="listitem"${SCHOOLTERM[l]?` title="${esc(SCHOOLTERM[l])}"`:''}>${mark(l)} ${l==='na'?(de?'noch nicht geübt':'not practiced yet'):PSTAND[PL()][l]}</span>`).join('')+`</div><div class="bq-legend-item bq-legend-outline">${mark('m',true)}<span>${de?'umrandet = Ausgangspunkt aus der schulischen Evaluation, bis in dieser Quest sechs gewertete Einträge vorliegen':'outlined = starting point from the teacher’s evaluation until this quest has six scored entries'}</span></div></div>`;
 }
 function parentQuestStatus(k,a){
   const de=PL()==='de',badge=parentQuestBadge(k,knowledgeTree.view(),!!(a.n||a.evidenceN||store.get('tried',[]).includes(k))),date=badge.date?` ${de?'seit':'since'} ${fmtDay(badge.date)}`:'';
@@ -4699,7 +4699,10 @@ function parentGoalProof(k){
   // prove that this Quest confirmed an earlier weak assessment.
   if(!GAP_WEAK.includes(r.st)&&!v)return null;
   const held=GAP_WEAK.includes(r.st)&&gapIsHeld(v)&&!v.uncertain;
-  const closed=d.closed[s]?.schoolDay===r.day?d.closed[s]:null;
+  // Read-only viewers see the same derived closure as the practice page.
+  // Never save it here, and never transfer proof between Quests.
+  const visible=gapVisibleClosures(d)[s];
+  const closed=visible?.schoolDay===r.day?visible:null;
   return {s,r,v,held,closed};
 }
 function parentLevel(lv,school=false){
@@ -4731,7 +4734,7 @@ function parentQuestAssessmentHTML(k,std,sch){
   if(grant&&!grant.scope.includes('school'))return '';
   const rating=sch&&parentEvaluationRow(std),area=parentQuestEvaluationRow(k,true);
   const source=rating?.t,parts=[];
-  const link=(route,day)=>`<a class="pquest-link" href="#eltern/evaluation/${route}" data-pevaluation="${std}">Evaluation${parentRecordedDay(day)?' '+fmtDay(day):''} ›</a>`;
+  const link=(route,day)=>`<a class="pquest-link" id="pEval-${k}-${route===std?'rating':'area'}" href="#eltern/evaluation/${route}" data-pevaluation="${std}">Evaluation${parentRecordedDay(day)?' '+fmtDay(day):''} ›</a>`;
   const feedback=(label,text)=>typeof text==='string'&&text.trim()?`<p class="small bq-quote"><b>${esc(label||'')}</b> · ${esc(text)}</p>`:'';
   if(source&&source.day===sch.day&&(source.std[std]==='N'?'RS':source.std[std])===sch.st){
     parts.push(parentJourneyRow('school',de?'Evaluation der Schule':'School evaluation',link(std,sch.day),SL[sch.st],true));
@@ -5396,7 +5399,7 @@ function applyParentRoute(){
   if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();
   if(parentEntry?.reading){
     restoreReading($('#aboutBody'),window,parentEntry.reading);
-    if(parentEntry.helpFocus)document.getElementById(parentEntry.helpFocus)?.focus({preventScroll:true});
+    if(parentEntry.returnFocus)document.getElementById(parentEntry.returnFocus)?.focus({preventScroll:true});
   }
   else{window.scrollTo(0,0);scrollToRouteSec(r);}
   parentRendered=parentContext();parentRestoring=false;return true;
@@ -5524,7 +5527,7 @@ const PARENT_MANUAL={
       "title": "Steuerung und Übungsstand",
       "paragraphs": [
         "Öffnen Sie im Menü „Evaluations & Aufgabensteuerung“. Im Modus „Automatisch“ passt Big Quest den Fokus an den Übungsstand und an neue Evaluations an. Bei „Manuell“ wählen Sie den Fokus für alle Fächer selbst. Das zusätzliche Üben der Learning goals pausiert. Beim Wechsel zurück zu „Automatisch“ entfällt Ihre manuelle Auswahl.",
-        "Öffnen Sie in der Übersicht ein Fach und wählen Sie eine Quest. Die Evaluation zeigt die Einschätzung der Lehrkraft zum angegebenen Datum. Bei weniger als sechs gewerteten Antworten dient die letzte verfügbare schulische Einstufung des Hauptstandards dieser Quest als Ausgangspunkt.",
+        "Öffnen Sie in der Übersicht ein Fach und wählen Sie eine Quest. Die Evaluation zeigt die Einschätzung der Lehrkraft zum angegebenen Datum. Bei weniger als sechs gewerteten Einträgen dient die letzte verfügbare schulische Einstufung des Hauptstandards dieser Quest als Ausgangspunkt. Auch eine angezeigte Lösung ohne eigene Antwort kann als Eintrag zählen.",
         "Der Prozentwert bezieht sich auf bis zu 20 der zuletzt gewerteten Antworten auf Klassenniveau. Auch Antworten auf anderen Stufen können den Übungsstand beeinflussen. Ein bestätigtes Learning goal bleibt im Lernverlauf sichtbar, auch wenn sich der Übungsstand ändert.",
         "Nach mehr als 21 Tagen Pause in diesem Thema zeigt die Karte den letzten Stand mit Datum. Die Pause allein führt zu keiner Rückstufung."
       ]
@@ -5533,7 +5536,7 @@ const PARENT_MANUAL={
       "title": "Practice settings and practice status",
       "paragraphs": [
         "Open “Evaluations & Practice Settings” from the menu. Under “Automatic,” Big Quest adjusts the focus as your child practices and as new evaluations come in. “Manual” lets you choose the focus across subjects and pauses extra practice for Learning goals. Switching back to “Automatic” clears your manual selection.",
-        "Open a subject in the overview and choose a quest. The school evaluation shows the teacher’s assessment on that date. With fewer than six recorded answers, Big Quest uses the latest available school rating for the quest’s main standard as a starting point.",
+        "Open a subject in the overview and choose a quest. The school evaluation shows the teacher’s assessment on that date. With fewer than six scored entries, Big Quest uses the latest available school rating for the quest’s main standard as a starting point. Showing the answer can count as an entry even if your child didn’t answer.",
         "The grade-level percentage covers up to 20 recent answers at that level. Answers at other levels can also affect practice status. A confirmed Learning goal stays in the learning journey even if the current level changes.",
         "After a break of more than 21 days in this topic, the card shows the last recorded level and date. The break itself does not lower the level."
       ]
@@ -5709,7 +5712,7 @@ function parentHelpBody(){
   ];
   const faqGo=(target,text)=>`<a class="bq-inline-link" href="${helpGoHash(target)}" ${target==='evaluationNew'?'data-evaluation-new':`data-help-go="${target}"`}>${text}</a>`;
   const faq=de?[
-    ['colors','Was bedeuten die Farben?','Sie zeigen den Übungsstand in Big Quest, in denselben Stufen wie die Evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · grau noch nicht geübt. Umrandet ist der Ausgangspunkt aus der Evaluation, bis Ihr Kind in der Quest sechs Fragen beantwortet hat. Die Bewertung macht die Schule.'],
+    ['colors','Was bedeuten die Farben?','Sie zeigen den Übungsstand in Big Quest, in denselben Stufen wie die Evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · grau noch nicht geübt. Umrandet ist der Ausgangspunkt aus der Evaluation, bis in dieser Quest sechs gewertete Einträge vorliegen. Die Bewertung macht die Schule.'],
     ['selection','Wie wählt Big Quest die Aufgaben aus?',`„${practice}“ nimmt die meisten Aufgaben aus dem Fokus: aus den Areas of Development der Lehrkraft, dem aktuellen Learning goal und den Quests, in denen Üben hilft. Unter ${faqGo('practice','Evaluations & Aufgabensteuerung')} können Sie die Fokusthemen auch selbst wählen (Manuell). Dann passt Big Quest sie nicht mehr an und übt Learning goals nicht extra; Wiederholungen, Neuland und die Herausforderung stellt Big Quest weiter zusammen.`],
     ['locked','Warum kann mein Kind manche Quests noch nicht üben?',`Zum Start sind die ersten Quests jedes Fachs freigegeben. Weitere geben Sie unter ${faqGo('unlocks','Evaluations & Aufgabensteuerung › „Quests freigeben“')} frei, wenn sie in der Schule drankommen. Ihr Kind sieht gesperrte Quests unter „Coming up“ und kann Ihnen mit „We did this at school!“ melden, dass ein Thema schon dran war.`],
     ['goal','Was ist ein Learning goal?','Ein Standard, den die Lehrkraft mit Consolidating (C) oder Requires support (RS) bewertet hat. Big Quest übt immer eines davon gezielt mit, bis Ihr Kind es sicher kann und hält (5 von 6 Aufgaben selbst richtig).'],
@@ -5723,7 +5726,7 @@ function parentHelpBody(){
     ['privacy','Wer sieht den Lernstand meines Kindes?',`Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ${faqGo('grants','⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben')}.`],
     ['password','Passwort vergessen?',KONTO_UI?`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Für Ihr Kind: ${faqGo('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`:'Melden Sie sich mit Ihrem Startcode an. Ist er nicht mehr vorhanden oder funktioniert er nicht, hilft der Admin mit einem neuen Startcode. Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Der Lernstand Ihres Kindes bleibt erhalten.']
   ]:[
-    ['colors','What do the colors mean?','They show practice status in Big Quest using the same levels as the evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · gray for not practiced yet. An outline marks the starting point from the evaluation until your child has answered six questions in that quest. The school makes the assessment.'],
+    ['colors','What do the colors mean?','They show practice status in Big Quest using the same levels as the evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · gray for not practiced yet. An outline marks the starting point from the evaluation until that quest has six scored entries. The school makes the assessment.'],
     ['selection','How does Big Quest choose tasks?',`“${practice}” takes most tasks from the focus: the teacher’s Areas of Development, the current Learning goal, and quests where practice helps. Under ${faqGo('practice','Evaluations & Practice Settings')}, you can choose focus topics yourself (Manual). Big Quest then stops adjusting them and pauses extra Learning goal practice; it still selects reviews, discovery tasks, and the challenge.`],
     ['locked','Why are some quests not available yet?',`The first quests in each subject are available at the start. Under ${faqGo('unlocks','Evaluations & Practice Settings › “Turn on quests”')}, you can make more available when they come up at school. Your child sees locked quests under “Coming up” and can use “We did this at school!” to tell you that a topic has come up in class.`],
     ['goal','What is a Learning goal?','A standard that the teacher assessed as Consolidating (C) or Requires support (RS). Big Quest practices one at a time until your child reaches and retains it (5 of 6 tasks correct independently).'],
@@ -5834,7 +5837,7 @@ function renderSheets(){
   body.querySelectorAll('[data-phelp-concept],[data-help-go],[data-parent-manual],[data-parent-manual-link]').forEach(b=>b.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
     e.preventDefault();if(!parentAccess)return;
-    if(parentEntry)parentEntry.helpFocus=b.id||null;
+    if(parentEntry)parentEntry.returnFocus=b.id||null;
     navigateParent(b.getAttribute('href'));
     const target=b.dataset.helpGo;
     if(target==='catalog')openReadingTarget($('#pStandardCatalog'));
@@ -5863,7 +5866,12 @@ function renderSheets(){
   const back=$('#pBack'); if(back) back.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();returnToParentOverview();});
   body.querySelectorAll('[data-pfocus]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; if(await toggleFocus(b.dataset.pfocus)){renderHome();renderSheets();} }));
   body.querySelectorAll('[data-ppreview]').forEach(b=>b.addEventListener('click',()=>startParentPreview(b.dataset.ppreview)));
-  body.querySelectorAll('[data-pevaluation]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();navigateParent(b.getAttribute('href'));}));
+  body.querySelectorAll('[data-pevaluation]').forEach(b=>b.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
+    e.preventDefault();if(!parentAccess)return;
+    if(parentEntry)parentEntry.returnFocus=b.id;
+    navigateParent(b.getAttribute('href'));
+  }));
   body.querySelectorAll('[data-punlock],[data-punlock-undo]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess||isTeacher())return;const undo=!!b.dataset.punlockUndo,k=b.dataset.punlock||b.dataset.punlockUndo;setQuestAvailable(k,undo?false:true);parentUnlockUndo=undo?null:k;renderHome();renderSheets();}));
   body.querySelectorAll('[data-all-unlocks],[data-practice-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(b.matches('#pEvaluations > [data-eval-list-frame] > [data-practice-go]')){const previous=parentReadings.get(parentEntry?.previous);if(previous?.context.pview==='practice'){rememberParent();history.back();}else{rememberParent();const origin=parentEntry?.previous||null;history.replaceState(null,'',parentHref('#eltern/steuerung'));startParentEntry(origin);applyParentRoute();}}else navigateParent('#eltern/steuerung');if(b.hasAttribute('data-all-unlocks'))openReadingTarget($('#pAllUnlocks'));}));
   body.querySelectorAll('[data-gapact]').forEach(b=>b.addEventListener('click',()=>{ if(!gapCanAct()) return; gapAct(b.dataset.gapact, b.dataset.gapstd); renderHome(); renderSheets(); }));

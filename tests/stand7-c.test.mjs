@@ -96,8 +96,10 @@ test('SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncer
     await set(props);assert.equal(await card.locator('[data-milestone="held"]').count(),0);
     if(props.other)assert.equal(await card.locator('[data-milestone="reached"]').count(),0);
   }
-  await card.locator('[data-pevaluation]').last().click();await p.locator('[data-psdetrow]:not([hidden])').waitFor();
+  const link=card.locator('[data-pevaluation]').last();await link.focus();await p.keyboard.press('Enter');await p.locator('[data-psdetrow]:not([hidden])').waitFor();
   assert.match(await p.locator('[data-psdetrow]:not([hidden])').innerText(),/Separate source/);
+  await p.goBack();await card.locator('a[data-pevaluation]:focus').waitFor();
+  assert.ok(await link.evaluate(e=>document.activeElement===e&&e.closest('details').open));
   assert.deepEqual(errors,[]);
 });
 test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact review only',async t=>{
