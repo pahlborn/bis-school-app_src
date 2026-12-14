@@ -12,10 +12,13 @@ for(const lang of ['en','de'])test(`${lang}: actual concept route, browser back/
   await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);await page.locator('#pHelp').click();
   assert.deepEqual(await page.locator('.phelp-view > details[open]').evaluateAll(xs=>xs.map(x=>x.id)),['pFirstSteps'],'only the approved First steps starts open');
   await expand(page,'#pQuickAnswers');await expand(page,'[data-faq="colors"]');await expand(page,'#pLearnMore');
-  const link=page.locator('#pLearnMore [data-phelp-concept="rewardTopic"]');assert.equal(await link.evaluate(x=>x.tagName),'A');
+  const link=page.locator('#pLearnMore [data-parent-manual="rewards"]');assert.equal(await link.evaluate(x=>x.tagName),'A');
   await link.scrollIntoViewIfNeeded();const y=await page.evaluate(()=>scrollY);await link.click();
+  assert.match(page.url(),/handbuch\/rewards$/);await page.locator('[data-manual-chapter="rewards"] [href*="/konzept/rewards"]').click();
   assert.match(page.url(),/konzept\/rewards$/);assert.equal(await page.locator('[data-concept-anchor="rewards"]').isVisible(),true);assert.ok(await page.locator('[data-concept-anchor="rewards"]').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.phdr').getBoundingClientRect().bottom),'passage is below the sticky header');
+  await page.goBack();await page.waitForSelector('[data-manual-chapter="rewards"]');
   await page.goBack();await page.waitForSelector('#pLearnMore.bq-card');assert.equal(await page.locator('[data-faq="colors"]').evaluate(x=>x.open),true);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
+  await page.goForward();await page.waitForSelector('[data-manual-chapter="rewards"]');
   await page.goForward();await page.waitForSelector('[data-parent-concept]');await page.locator('#pHelp').click();await page.waitForSelector('#pHelpBack');await page.locator('#pHelpBack').click();await page.waitForSelector('#pWhere');assert.equal(await page.locator('[data-parent-concept]').count(),0,'Overview-labelled link reaches Overview');
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
@@ -50,8 +53,19 @@ test('touch layouts and native keyboard state at phone, portrait tablet and land
   const{ctx,page,fehler}=await open({width,height});try{
    assert.equal(await page.locator('.pbrand').count(),0);assert.equal(await page.locator('#aboutBody .bq-child-brand-title').textContent(),'Big Quest');assert.match(await page.locator('.bq-parent-title h2').innerText(),/Elternbereich|Grown-ups area/);
    await page.locator('#pHelp').click();const summary=page.locator('#pQuickAnswers > summary');await summary.focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#pQuickAnswers').evaluate(d=>d.open),true);
-   const ax=await ctx.newCDPSession(page),name=(await summary.textContent()).trim();const expanded=async()=>{const tree=await ax.send('Accessibility.getFullAXTree');const node=tree.nodes.find(n=>n.role?.value==='DisclosureTriangle'&&n.name?.value.startsWith(name));assert.ok(node,'native disclosure is exposed to assistive technology');return node.properties.find(p=>p.name==='expanded')?.value.value;};assert.equal(await expanded(),true);await page.keyboard.press('Space');assert.equal(await expanded(),false);await page.keyboard.press('Enter');assert.equal(await expanded(),true);await ax.detach();
-   const marker=await summary.evaluate(s=>({before:getComputedStyle(s,'::before').content,after:getComputedStyle(s,'::after').content,bg:getComputedStyle(s,'::after').backgroundColor,style:getComputedStyle(s).listStyleType}));assert.equal(marker.after,'"›"');assert.equal(marker.bg,'rgba(0, 0, 0, 0)');assert.equal(marker.style,'none');
+   const ax=await ctx.newCDPSession(page);
+   const name=await summary.evaluate(s=>[s.querySelector('h2').lastChild.textContent.trim(),s.querySelector('.bq-muted')?.textContent].filter(Boolean).join(' '));
+   const expanded=async()=>{
+    const tree=await ax.send('Accessibility.getFullAXTree');
+    const node=tree.nodes.find(n=>n.role?.value==='DisclosureTriangle'&&n.name?.value.trim()===name);
+    assert.ok(node,'native disclosure exposes the heading and any subtitle');
+    return node.properties.find(p=>p.name==='expanded')?.value.value;
+   };
+   assert.equal(await expanded(),true);
+   await page.keyboard.press('Space');assert.equal(await expanded(),false);
+   await page.keyboard.press('Enter');assert.equal(await expanded(),true);
+   await ax.detach();
+   const marker=await summary.evaluate(s=>({before:getComputedStyle(s,'::before').content,after:getComputedStyle(s,'::after').content,bg:getComputedStyle(s,'::after').backgroundColor,style:getComputedStyle(s).listStyleType}));assert.equal(marker.after,'""');assert.equal(await summary.evaluate(s=>getComputedStyle(s,'::after').borderRightStyle),'solid');assert.equal(marker.bg,'rgba(0, 0, 0, 0)');assert.equal(marker.style,'none');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    if(process.env.BQ_EVIDENCE_DIR)await page.screenshot({path:process.env.BQ_EVIDENCE_DIR+`/help-${width}x${height}.png`,fullPage:true});assert.deepEqual(fehler,[]);
   }finally{await ctx.close();}

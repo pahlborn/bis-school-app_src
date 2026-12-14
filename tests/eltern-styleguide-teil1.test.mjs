@@ -52,10 +52,10 @@ test('Teil1 removed duplicates have stronger destinations, full support answer a
  assert.equal(await p.locator('.poverview-details,[data-psec="concept"],[data-psec="support"],#pSummary').count(),0,'only authorized overview duplicates removed');
  await p.locator('[data-psubj="maths"]').click();assert.equal(await p.locator('#pSchool').count(),0,'old school block removed');assert.ok(!(await p.locator('#aboutBody').innerText()).includes('Zusammenfassung zum Fach'));
  assert.equal(await p.locator('#pBack').innerText(),'‹ Übersicht');
- await expand(p,'#parent-quest-numbers');assert.equal(await p.locator('#parent-quest-numbers .pbasis').evaluate(e=>e.open),true,'Guide inner statistics starts open');assert.equal(await p.locator('#parent-quest-numbers .phelpq').evaluate(e=>e.open),true,'Guide inner advice starts open');await p.locator('#parent-quest-numbers .pbasis > summary').click();assert.equal(await p.locator('#parent-quest-numbers .pbasis').evaluate(e=>e.open),false,'native user collapse');await expand(p,'#parent-quest-numbers .phelpq');await p.locator('#parent-quest-numbers .phelpq').scrollIntoViewIfNeeded();const y=await p.evaluate(()=>scrollY);
+ await expand(p,'#parent-quest-numbers');assert.equal(await p.locator('#parent-quest-numbers .pbasis').evaluate(e=>e.open),false,'Stand 7 starts with practice details closed');assert.equal(await p.locator('#parent-quest-numbers .phelpq').evaluate(e=>e.open),true,'Guide inner advice starts open');await expand(p,'#parent-quest-numbers .pbasis');await p.locator('#parent-quest-numbers .pbasis > summary').click();assert.equal(await p.locator('#parent-quest-numbers .pbasis').evaluate(e=>e.open),false,'native user collapse');await expand(p,'#parent-quest-numbers .phelpq');await p.locator('#parent-quest-numbers .phelpq').scrollIntoViewIfNeeded();const y=await p.evaluate(()=>scrollY);
  await p.locator('#pHelp').evaluate(e=>e.click());assert.equal(await p.locator('#pHelpBack').innerText(),'‹ Übersicht');await expand(p,'#pQuickAnswers');await expand(p,'[data-faq="support"]');
  const support=p.locator('[data-faq="support"]');assert.equal(await support.locator('ol > li').count(),5);assert.ok((await support.innerText()).includes('2–3 Runden pro Woche'));assert.equal(await support.locator('a[href*="/kalender"]').count(),1);
- await p.locator('#pLearnMore [data-phelp-concept="control"]').click();assert.equal(await p.locator('[data-parent-concept]').count(),1,'dedicated Concept page');assert.equal(await p.locator('.pwhere,[data-psec="concept"]').count(),0);
+ await p.locator('#pReadConcept').click();assert.equal(await p.locator('[data-parent-concept]').count(),1,'dedicated Concept page');assert.equal(await p.locator('.pwhere,[data-psec="concept"]').count(),0);
  const titles=await p.locator('[data-parent-concept] > details > summary h2').allTextContents();for(const title of['Grundidee','Aufbau','So lernt das Kind','Helfen wie die Schule','Wie Big Quest einstuft','Learning goals erreichen','Genaue Schwellen','Herkunft der Aufgaben','Quellen'])assert.ok(titles.includes(title),'own canonical chapter '+title);
  const thresholds=p.locator('[data-parent-concept] > details').filter({has:p.locator(':scope > summary h2',{hasText:'Genaue Schwellen'})});await thresholds.locator(':scope > summary').click();
  await p.locator('#pConceptBack').click();assert.equal(await support.evaluate(e=>e.open),true,'Concept Back retains FAQ disclosure');
@@ -115,7 +115,7 @@ test('Teil1 relocated Concept source/school links and configured Help mail prese
  }
  const file=modules+'/elternuebersicht.mjs',moduleText=await readFile(file,'utf8');assert.ok(moduleText.includes("export const BQ_SUPPORT_EMAIL = '';"));await writeFile(file,moduleText.replace("export const BQ_SUPPORT_EMAIL = '';","export const BQ_SUPPORT_EMAIL = 'synthetic-support@example.invalid';"));
  const raw=await readFile(root+'index.html','utf8'),source=raw.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__teil1ExitCalls=[];performParentExit=(url,target)=>window.__teil1ExitCalls.push({url,target});})();</script>`),f=await styledFixture(t,{source,moduleRoot:modules}),p=f.page;
- await p.locator('#pHelp').click();await p.locator('#pLearnMore [data-phelp-concept="control"]').click();await detailsOeffnen(p,'[data-parent-concept] details');
+ await p.locator('#pHelp').click();await p.locator('#pReadConcept').click();await detailsOeffnen(p,'[data-parent-concept] details');
  for(const school of[false,true]){
   const links=p.locator('[data-parent-concept] a[href]'),selector=await links.evaluateAll((xs,school)=>xs.filter(e=>/^https?:/.test(e.href)&&(/\.bis-school\.com$|^bis-school\.com$/.test(new URL(e.href).hostname)===school)).map(e=>e.getAttribute('href'))[0],school);assert.ok(selector,school?'actual school category':'actual source category');const link=p.locator('[data-parent-concept] a[href="'+selector+'"]').first();await link.scrollIntoViewIfNeeded();const before=await link.evaluate(e=>({scroll:scrollY,top:e.getBoundingClientRect().top,open:[...document.querySelectorAll('[data-parent-concept] details')].map(d=>d.open)})),count=await p.evaluate(()=>window.__teil1ExitCalls.length);
   for(const action of['cancel','escape']){await link.click();const q=p.locator('.bq-exit-question');await q.waitFor();assert.equal(await q.locator('h3').innerText(),school?'Website der Schule':'Quelle öffnen');assert.equal(await p.evaluate(()=>window.__teil1ExitCalls.length),count,'no departure before Continue');if(action==='cancel')await q.locator('[data-parent-exit-cancel]').click();else await p.keyboard.press('Escape');assert.equal(await q.count(),0);assert.equal(await link.evaluate(e=>e===document.activeElement),true);const after=await link.evaluate(e=>({scroll:scrollY,top:e.getBoundingClientRect().top,open:[...document.querySelectorAll('[data-parent-concept] details')].map(d=>d.open)}));assert.deepEqual(after.open,before.open);assert.ok(Math.abs(after.scroll-before.scroll)<3&&Math.abs(after.top-before.top)<3,'Cancel/Escape retains actual source reading position');}
@@ -126,11 +126,16 @@ test('Teil1 relocated Concept source/school links and configured Help mail prese
  await mail.click();await p.locator('[data-parent-exit-continue]').click();await p.waitForFunction(n=>window.__teil1ExitCalls.length===n,count+1);const call=await p.evaluate(()=>window.__teil1ExitCalls.at(-1));assert.ok(call.url.startsWith('mailto:synthetic-support%40example.invalid?'));assert.ok(!call.url.includes('Synthetic%20Child'));assert.equal(call.target,'_self');assert.deepEqual(f.errors,[]);
 });
 
-test('Teil1 overview retains Manual Adjust route, empty feedback and extras-off visibility without changing learning data',async t=>{
+test('Teil1 overview omits Automatic and Manual focus lines, retains menu route, empty feedback and extras-off visibility without changing learning data',async t=>{
  const {styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs'),{focusOeffnen,focusModus}=await import('./app-hilfen.mjs'),{FEEDBACK_TEXT}=await import('../src/module/inhaltsfeedback.mjs');const f=await styledFixture(t),p=f.page;
- await elternMenueAktion(p,'.phdr [data-plang="de"]');assert.match(await p.locator('.bq-quiet-lines').innerText(),/Aufgaben wählt Big Quest automatisch/);assert.equal(await p.locator('#pContentFeedback > p').innerText(),FEEDBACK_TEXT.de.empty);assert.equal(await p.locator('#pDailyExplain').count(),1);
+ const noFocusLine=async()=>{
+  assert.equal(await p.locator('#aboutBody [data-practice-link]').count(),0);
+  assert.doesNotMatch(await p.locator('#aboutBody').innerText(),/Aufgaben wählen Sie selbst|Aufgaben wählt Big Quest automatisch|You choose the tasks|Big Quest picks the tasks automatically|Anpassen ›|Adjust ›/);
+ };
+ for(const lang of ['en','de']){await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await noFocusLine();}
+ assert.equal(await p.locator('#pContentFeedback > p').innerText(),FEEDBACK_TEXT.de.empty);assert.equal(await p.locator('#pDailyExplain').count(),1);
  await focusOeffnen(p);await focusModus(p,'manual');await elternSeite(p,'home');const reading=await p.evaluate(()=>({hash:location.hash,attempts:window.__step2.read('attempts',[])}));
- for(const lang of['de','en']){await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');assert.match(await p.locator('.bq-quiet-lines').innerText(),lang==='de'?/Aufgaben wählen Sie selbst/:/You choose the tasks/);assert.equal(await p.locator('#pContentFeedback > p').innerText(),FEEDBACK_TEXT[lang].empty);assert.equal(await p.locator('#pWhere > p.bq-muted:last-child').innerText(),lang==='de'?'Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.':'Learning goals and Areas of Development from evaluations appear in the subject view.');const link=p.locator('.bq-quiet-lines [data-practice-link]');assert.equal((await link.getAttribute('href')).split('?')[0],'#eltern/steuerung');await link.click();await p.locator('#pPracticeBack').waitFor();await p.goBack();await p.locator('#pWhere').waitFor();assert.equal(await p.evaluate(()=>location.hash),reading.hash);}
+ for(const lang of['de','en']){await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await noFocusLine();assert.equal(await p.locator('#pContentFeedback > p').innerText(),FEEDBACK_TEXT[lang].empty);assert.equal(await p.locator('#pWhere > p.bq-muted:last-child').innerText(),lang==='de'?'Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.':'Learning goals and Areas of Development from evaluations appear in the subject view.');await elternMenueAktion(p,'#pPractice');assert.equal(await p.evaluate(()=>location.hash.split('?')[0]),'#eltern/steuerung');await p.locator('#pPracticeBack').waitFor();await p.goBack();await p.locator('#pWhere').waitFor();assert.equal(await p.evaluate(()=>location.hash),reading.hash);}
  await elternSeite(p,'extras');for(const key of['joke','story','word','explain']){const b=p.locator('[data-extra="'+key+'"]');if(await b.getAttribute('aria-checked')==='true')await b.click();}await elternSeite(p,'home');assert.equal(await p.locator('#pContentFeedback,#pDailyExplain').count(),0,'all disabled extras remain absent, no invented empty block');assert.deepEqual(await p.evaluate(()=>window.__step2.read('attempts',[])),reading.attempts,'optional settings/display never rewrite learning answers');assert.deepEqual(f.errors,[]);
 });
 
@@ -221,7 +226,11 @@ test('11 December addendum: exact scoped inverse restores a072 and rejects text,
  assert.equal((prior.match(/\bschoolSubjectHTML\b/g)||[]).length,1,'legacy name appears only at its declaration in the actual prior product source');
  assert.equal(/\bschoolSubjectHTML\b/.test(raw),false,'uncalled renderer removed from current product');
  const pin=JSON.parse(await readFile(new URL('./fixtures/eltern-styleguide-nachtrag-20261211.json',import.meta.url),'utf8'));
- for(const edit of pin.edits){const altered=raw.replace(edit.after,()=>edit.after+'/* unauthorized mutation */');assert.notEqual(altered,raw);assert.throws(()=>invertLieferung6Source(altered),assert.AssertionError,edit.name+' mutation remains rejected by unchanged original chain');}
+ const {invertStand7File}=await import('./stand7-inversen.mjs');
+ for(const edit of pin.edits){
+  // B3 is the superseded Stand 6 subtitle. Keep mutating its exact historical bytes.
+  const source=edit.name==='B3 canonical handbook subtitle'?invertStand7File('index.html',raw):raw;
+  const altered=source.replace(edit.after,()=>edit.after+'/* unauthorized mutation */');assert.notEqual(altered,source);assert.throws(()=>invertLieferung6Source(altered),assert.AssertionError,edit.name+' mutation remains rejected by unchanged original chain');}
  for(const value of['function schoolSubjectLevel(key){','function buildNumbers(){','if(parentPreview)return null;']){assert.equal(raw.split(value).length,2);assert.throws(()=>invertLieferung6Source(raw.replace(value,value+'/* protected mutation */')),assert.AssertionError);}
 });
 
@@ -243,8 +252,8 @@ test('11 December addendum: named escaped feedback, complete existing destinatio
   await p.locator('[data-all-unlocks]').click();await p.locator('#pAllUnlocks').waitFor();
   assert.equal(new URL(p.url()).hash.split('?')[0],'#eltern/steuerung','existing practice route preserved');assert.equal(await p.locator('#pAllUnlocks').evaluate(e=>e.open),true,'existing unlock target still opens');
   await p.locator('#pHelp').click();
-  assert.equal(await p.locator('#pLearnMore > .bq-row > span.bq-muted').innerText(),lang==='de'?'Anwenderhandbuch':'User manual');
-  const links=await p.locator('#pLearnMore a').evaluateAll(xs=>xs.map(e=>e.getAttribute('href')));assert.ok(links.length>0&&links.every(h=>h.startsWith('#eltern/konzept/')),'all existing Concept destinations retained');
+  assert.equal(await p.locator('#pLearnMore h2').innerText(),lang==='de'?'📖 Anwenderhandbuch':'📖 User manual');
+  const links=await p.locator('#pLearnMore a').evaluateAll(xs=>xs.map(e=>e.getAttribute('href')));assert.ok(links.length>0&&links.every(h=>h.startsWith('#eltern/handbuch/')),'manual topics link directly to chapters');
  }
  assert.deepEqual(f.errors,[]);
 });

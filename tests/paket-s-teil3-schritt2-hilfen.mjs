@@ -20,7 +20,11 @@ const groups=[
  ['aboutLinks','.bq-about-links',[['root',':scope','bq-about-links'],['actions',':scope > .bq-actions','bq-actions'],['action','button,a','bq-button bq-button--text']]],
  ['quiet','.bq-quiet-lines',[['root',':scope','bq-quiet-lines'],['line',':scope > p',''],['link','a','bq-inline-link']]]
 ];
-export async function canonicalStep2Slots(page){const css=await readFile(root+'styleguide/bausteine.css','utf8');return page.evaluate(async({css,groups})=>{
+export async function canonicalStep2Slots(page){
+ const arrows=(await readFile(root+'styleguide/stand-7/stand7.css','utf8')).split('\n').filter(line=>line.startsWith('.bq :is(.bq-inline-disclosure,'));
+ if(arrows.length!==3)throw Error('Stand 7 disclosure reference changed');
+ const css=await readFile(root+'styleguide/bausteine.css','utf8')+'\n'+arrows.join('\n');
+ return page.evaluate(async({css,groups})=>{
  const f=document.createElement('iframe');f.style.cssText='position:absolute;left:-20000px;top:0;width:'+innerWidth+'px;height:900px';document.body.append(f);const d=f.contentDocument;d.open();d.write('<!doctype html><html><head></head><body class="bq bq-stack"></body></html>');d.close();for(const a of document.documentElement.attributes)d.documentElement.setAttribute(a.name,a.value);const style=d.createElement('style');style.textContent=css;d.head.append(style);
  const properties=['display','boxSizing','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textTransform','color','backgroundColor','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','borderRadius','boxShadow','paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft','rowGap','columnGap','alignItems','justifyContent','gridTemplateColumns','flexWrap','minWidth','minHeight','maxWidth','textAlign','after:content','after:fontSize','after:fontWeight','after:marginLeft','after:transform'],read=e=>{const view=e.ownerDocument.defaultView,s=view.getComputedStyle(e),after=view.getComputedStyle(e,'::after');return Object.fromEntries(properties.map(k=>[k,k.startsWith('after:')?after[k.slice(6)]:s[k]]));},rows=[];
  try{for(const[name,selector,slots]of groups)for(const actualRoot of document.querySelectorAll('#aboutBody '+selector+',#loginBody '+selector+',dialog[open] '+selector)){
@@ -63,7 +67,16 @@ export async function approvedStep2Projection(page,{legacy=false,name,lieferung6
    ignore.push(legacy?'#aboutBody .phdr':'#aboutBody .bq-parent-head');
    if(!legacy){const selected=window.__step2.selected(),name=[window.__step2.read('name',''),window.__step2.read('lastName','')].map(x=>String(x||'').trim()).filter(Boolean).join(' ')||selected||'keine Daten Ihrer Kinder auf diesem Gerät',many=!!header.querySelector('#pKidTrigger');if(lieferung6){exact('header bar',norm(header.querySelector('.bq-parent-bar').textContent),'☰HilfeAbmelden');exact('header child row',norm(header.querySelector('.bq-parent-title').textContent),'👪 Elternbereich'+(selected?'Kind':'')+name+(many?' ▾':''));}else exact('header bar',norm(header.querySelector('.bq-parent-bar').textContent),'Elternbereich ·'+name+(many?' ▾':'')+'Hilfe☰');const clone=header.cloneNode(true);clone.querySelectorAll('.bq-parent-bar,.bq-parent-title,#pKidPopup,#pMenuPopup,#kOwnName,#kSync,.phdr-test,[data-teacher-banner]').forEach(e=>e.remove());exact('unclassified header content',norm(clone.textContent),'');const brand=document.querySelector('#aboutBody .bq-child-brand');if(brand)exact('overview brand',norm(brand.textContent),'Big QuestBe curious. Be brave. Keep growing. 🕯️');}
   }
-  const quiet=document.querySelector('#aboutBody .bq-quiet-lines');if(quiet){const manual=window.__step2.read('focusMode','auto')==='manual',p=[...quiet.querySelectorAll(':scope > p')];exact('quiet task line',norm(p[0].textContent),(manual?'🎯 Aufgaben wählen Sie selbst':'🎯 Aufgaben wählt Big Quest automatisch')+' · Anpassen ›');if(p[1])exact('quiet evaluation line',norm(p[1].textContent),'Noch keine Evaluation eingetragen. Evaluation übernehmen ›');exact('quiet lines count',p.length,p[1]?2:1);ignore.push('#aboutBody .bq-quiet-lines');}
+  const quiet=document.querySelector('#aboutBody .bq-quiet-lines');
+  if(quiet){
+   const lines=[...quiet.querySelectorAll(':scope > p')].map(e=>norm(e.textContent));
+   const entry='Noch keine Evaluation eingetragen. Evaluation übernehmen ›';
+   if(legacy||!lieferung6){
+    const manual=window.__step2.read('focusMode','auto')==='manual';
+    exact('historical quiet lines',lines,[(manual?'🎯 Aufgaben wählen Sie selbst':'🎯 Aufgaben wählt Big Quest automatisch')+' · Anpassen ›',...(lines.length>1?[entry]:[])]);
+   }else exact('stand 7 evaluation only',lines,[entry]);
+   ignore.push('#aboutBody .bq-quiet-lines');
+  }
   const first=document.querySelector('#pFirstSteps');if(first){const caption=first.querySelector('li:nth-child(3) a.ptopic b');exact('evaluation step action',caption?.textContent,legacy?'Evaluations':'Evaluation übernehmen');ignore.push('#pFirstSteps li:nth-child(3) a.ptopic b');}
   const principles=document.querySelector('#pPrinciples');if(principles){exact('original relocated principles',norm(principles.textContent),'📖 Leitgedanken von Big QuestBe curious. Be brave. Keep growing.Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.');ignore.push('#pPrinciples');}else if(name==='help'||name==='help-expanded')exact('principles removed from Help',!!principles,false);
   const oldAbout=document.querySelector('details.psec[data-psec="aboutapp"]');if(oldAbout){if(!legacy)issues.push({role:'old Settings About must be absent'});exact('original About heading',norm(oldAbout.querySelector(':scope > summary').textContent),'ℹ️ Über Big QuestÜber Big Quest, Datenschutz und Version');ignore.push('details.psec[data-psec="aboutapp"]');}

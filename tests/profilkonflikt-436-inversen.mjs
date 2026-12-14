@@ -1,3 +1,4 @@
+import {invertStand7File,invertStand7Functions} from './stand7-inversen.mjs';
 // The historical source guards compare whole files, including unrelated bytes.
 // Undo only the individually pinned #436 hunks on the exact authorized input.
 import assert from 'node:assert/strict';
@@ -7,6 +8,7 @@ export const profilePin=JSON.parse(readFileSync(new URL('./fixtures/profilkonfli
 const sha=s=>createHash('sha256').update(s).digest('hex');
 
 export function invertProfileFile(file,source){
+  source=invertStand7File(file,source);
   const pin=profilePin.files[file];
   if(!pin||sha(source)!==pin.afterSHA256)return source;
   const lines=source.match(/[^\n]*\n|[^\n]+$/g);
@@ -20,6 +22,7 @@ export function invertProfileFile(file,source){
 }
 
 export function invertProfileFunctions(actual){
+  actual=invertStand7Functions(actual);
   const prior={...actual};
   for(const [name,pin] of Object.entries(profilePin.functions)){
     if(typeof actual[name]==='string'&&sha(actual[name])===pin.afterSHA256)prior[name]=pin.before;
