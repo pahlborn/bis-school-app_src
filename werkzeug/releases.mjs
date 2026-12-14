@@ -10,14 +10,24 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [
+      {en: "In the Grown-ups menu, open “Evaluations & Practice Settings” to choose focus topics. Help links directly to chapters in the user manual.", de: "Im Elternmenü wählen Sie unter „Evaluations & Aufgabensteuerung“ die Fokusthemen aus. Die Hilfe führt direkt zu den Kapiteln im Anwenderhandbuch."},
+      {en: "The quest card shows your child’s learning journey. You can open the practice details and the explanation of grade-level questions separately.", de: "Die Quest-Karte zeigt den Lernverlauf Ihres Kindes. Sie können die Übungsdetails und die Erklärung zum Klassenniveau getrennt öffnen."}
+    ],
+    bugfixes: [
+      {en: "Big Quest counts first answers separately from hints, examples, and answers shown. After a break of more than 21 days, the last known practice date stays visible even if other topics fill the activity log.", de: "Big Quest zählt Erstantworten getrennt von Tipps, Beispielen und angezeigten Lösungen. Nach mehr als 21 Tagen Pause bleibt das letzte bekannte Übungsdatum sichtbar, auch wenn andere Themen das Protokoll füllen."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.6 (Betaversion)",
+    epics: [],
     stories: [],
     bugfixes: [
       {en: "The parent view shows when learning records are still loading, even if profiles are already visible. You can retry if the sync fails.", de: "Im Elternbereich sehen Sie, wenn die Lernstände noch geladen werden, auch wenn die Profile bereits sichtbar sind. Schlägt der Abgleich fehl, können Sie ihn erneut starten."},
       {en: "Automatic updates wait while answers are still pending.", de: "Automatische Aktualisierungen warten, solange Antworten noch ausstehen."},
       {en: "If your display name changes on another device while you edit it, Big Quest keeps your draft and lets you choose which name to use.", de: "Ändert sich Ihr Anzeigename während der Bearbeitung auf einem anderen Gerät, bleibt Ihr Entwurf erhalten. Sie entscheiden, welchen Namen Sie übernehmen."}
     ]
-  },
-  history: [{
+  }, {
     version: "V 0.166.5 (Betaversion)",
     epics: [],
     stories: [
