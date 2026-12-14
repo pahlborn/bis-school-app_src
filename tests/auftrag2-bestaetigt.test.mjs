@@ -158,7 +158,7 @@ test('W1 parent shows the school M starting point with five wrong own answers an
    if(await page.locator('#pBack').count())await page.locator('#pBack').tap();await sprache(page,lang);await page.locator('[data-psubj="maths"]').tap();
    const card=page.locator('[data-parent-quest="numbers"]');
    assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),true);await card.locator(':scope > summary').click();assert.ok(await card.locator('.pbasis > .bq-inline-body').isVisible());assert.match(await card.locator('.pstatus-row .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
-   assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt: Evaluation/:/Starting point: Evaluation/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
+   assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt aus der Evaluation der Schule/:/Starting point from the school evaluation/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
   }
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}

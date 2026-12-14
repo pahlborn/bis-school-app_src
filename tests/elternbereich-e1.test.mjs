@@ -46,7 +46,7 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
       karten++;
       assert.equal(q.outerOpen,false,'H01 whole Quest starts closed: '+q.name);assert.equal(q.basisOpen,true,'Guide practice-details default open inside its closed Quest: '+q.name);if(q.helpOpen!==null)assert.equal(q.helpOpen,true,'Guide help default open inside its closed Quest: '+q.name);assert.equal(q.innerVisible,false,'closed whole Quest hides inner content despite its own open defaults');
       assert.ok(q.name && q.stand, 'level 1: ' + JSON.stringify(q));
-      assert.match(q.zeile, /Übungsstand in Big Quest[\s\S]*(Noch nicht geübt|\d+ Aufgaben · \d+ selbst gelöst)/, 'level 2: ' + q.name);
+      assert.match(q.zeile, /Übungsstand in Big Quest[\s\S]*(Noch nicht geübt|\d+ von \d+ beim ersten Versuch richtig)/, 'level 2: ' + q.name);
       assert.ok(q.hilfe && q.basis && q.blatt && q.fokus && q.preview, 'level 3: ' + JSON.stringify(q));
       assert.ok(q.fuss, 'source as a footer: ' + q.name);
       assert.ok(q.teile.every((x) => TEILE.includes(x)), 'only the parts of 5.11: ' + q.teile.join(','));
@@ -61,7 +61,7 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
   const card=page.locator('.pquest').first(),b=card.locator('details.pbasis'),h=card.locator('details.phelpq');
   const hash=x=>createHash('sha256').update(x).digest('hex'),storage=()=>page.evaluate(()=>JSON.stringify(Object.fromEntries(Object.entries(localStorage).sort(([a],[b])=>a.localeCompare(b))))),before=hash(await storage());
   assert.equal(await card.evaluate(d=>d.open),false,'H01 outer card starts closed');assert.equal(await b.evaluate(d=>d.open),true,'Guide statistics begins open');assert.equal(await h.evaluate(d=>d.open),true,'Guide advice begins open');assert.equal(await b.isVisible(),false);assert.equal(await h.isVisible(),false);
-  await card.locator(':scope > summary').click();assert.equal(await b.isVisible(),true);assert.equal(await h.isVisible(),true);assert.ok((await b.innerText()).includes('Details zum Übungsstand'));
+  await card.locator(':scope > summary').click();assert.equal(await b.isVisible(),true);assert.equal(await h.isVisible(),true);assert.ok((await b.innerText()).includes('Details zum aktuellen Übungsstand'));
   await b.locator(':scope > summary').click();assert.equal(await b.evaluate(d=>d.open),false,'statistics still collapses natively');assert.equal(await h.evaluate(d=>d.open),true,'statistics collapse leaves advice open');await h.locator(':scope > summary').click();assert.equal(await h.evaluate(d=>d.open),false,'advice independently collapses');
   await b.locator(':scope > summary').click();assert.equal(await b.evaluate(d=>d.open),true,'statistics reopens by summary');assert.equal(await h.evaluate(d=>d.open),false,'statistics reopen leaves explicit advice choice');await h.locator(':scope > summary').click();assert.equal(await h.evaluate(d=>d.open),true,'advice reopens by summary');
   await card.locator(':scope > summary').click();assert.equal(await b.isVisible(),false);assert.equal(await h.isVisible(),false);await card.locator(':scope > summary').click();assert.equal(await b.evaluate(d=>d.open),true);assert.equal(await h.evaluate(d=>d.open),true,'native outer collapse retains both inner choices');assert.equal(hash(await storage()),before,'all disclosure reads/toggles leave persisted values unchanged');

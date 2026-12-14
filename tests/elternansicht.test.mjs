@@ -42,7 +42,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   assert.equal(await page.locator('#pSummary').count(),0,'approved duplicate removed');
   assert.match(await page.locator('#pGlance').innerText(),/⭐\s+Das gelingt:[^\n]*Rounding Road/);
   await page.locator('[data-psubj="science"]').click();await page.locator('[data-parent-quest="units"] > summary').click();assert.match(await page.locator('[data-parent-quest="units"]').innerText(),/Requires support \(RS\)|Consolidating \(C\)/);assert.ok((await page.locator('[data-parent-quest="units"]').textContent()).includes('Zwei 500-g-Packungen ergeben 1 kg'));await page.locator('#pBack').click();
-  await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('[data-parent-quest="combos"] .pbasis').textContent());assert.equal(await page.locator('[data-parent-quest="graphs"] .pstatus-row').count(),0,'Bar Graphs belongs to Science, not Maths');assert.match(await page.locator('[data-parent-quest="combos"] .pbasis').textContent(),/Ältere Belege/);await page.locator('#pBack').click();
+  await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('[data-parent-quest="combos"] .pbasis').textContent());assert.equal(await page.locator('[data-parent-quest="graphs"] .pstatus-row').count(),0,'Bar Graphs belongs to Science, not Maths');assert.match(await page.locator('[data-parent-quest="combos"] .pbasis').textContent(),/Details zum letzten Übungsstand/);await page.locator('#pBack').click();
   assert.doesNotMatch(await page.textContent('#aboutBody'), /So lesen Sie diese Seite/, 'no self-explanation (B4)');
   assert.deepEqual(await page.$$eval('#aboutBody .bq-legend-items > .bq-legend-item', (l) => l.map((x) => x.textContent.trim())),
     ['Extending (E)', 'Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'noch nicht geübt'], 'colours explained in one line');
@@ -58,9 +58,9 @@ test('subject page: status with school term, how sure, basis, trend, recency, ti
   await page.locator('[data-psubj="science"]').click();
   const units = await page.locator('.pquest', { hasText: 'Units & Measuring' }).textContent();
   assert.match(units, /Requires support \(RS\)/); assert.match(units,/erste Belege/);
-  assert.match(units, /10 Aufgaben · 2 selbst gelöst/);   // E1: level 2
-  assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),true);assert.equal(await page.locator('.pquest',{hasText:'Units & Measuring'}).locator('.bq-stat-grid').isVisible(),false,'H01 outer Quest hides its initially open statistics');await page.locator('.pquest', {hasText:'Units & Measuring'}).locator(':scope > summary').click();
-  const stats=page.locator('.pquest',{hasText:'Units & Measuring'}).locator('details.pbasis .bq-stat');assert.equal(await stats.nth(0).locator('strong').innerText(),'10 Aufgaben an 3 Tagen');assert.equal(await stats.filter({has:page.locator('.bq-muted',{hasText:'selbst gelöst'})}).locator('strong').innerText(),'2');
+  assert.match(units, /2 von 10 beim ersten Versuch richtig/);   // E1: level 2
+  assert.equal(await page.locator('.pquest', { hasText: 'Units & Measuring' }).locator('details.pbasis').evaluate(d=>d.open),true);assert.equal(await page.locator('.pquest',{hasText:'Units & Measuring'}).locator('.pcounts').isVisible(),false,'H01 outer Quest hides its initially open statistics');await page.locator('.pquest', {hasText:'Units & Measuring'}).locator(':scope > summary').click();
+  const stats=page.locator('.pquest',{hasText:'Units & Measuring'}).locator('details.pbasis .pcounts');assert.equal(await stats.locator('[data-practice-count="answered"] td').textContent(),'10 an 3 Tagen');assert.equal(await stats.locator('[data-practice-count="firstRight"] td').innerText(),'2');
   assert.match(units, /noch keine verlässliche Tendenz/);
   assert.match(units,/Breitere Belege ab etwa 20 ersten Versuchen; der Quest-Stand gilt schon vorher/);
   assert.match(units, /So können Sie/);
@@ -80,7 +80,7 @@ test('subject page: status with school term, how sure, basis, trend, recency, ti
   await page.locator('#pBack').click();
   await page.locator('[data-psubj="maths"]').click();
   const combos = await page.locator('.pquest', { hasText: 'Number Combinations' }).textContent();
-  assert.match(combos, /Ältere Belege – bei Gelegenheit neu prüfen/);
+  assert.match(combos, /Letzter Übungsstand[\s\S]*Mehr als 21 Tage Übungspause/);
   await ctx.close();
 });
 
@@ -127,7 +127,7 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   const s = await page.textContent('#aboutBody');
   assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Going well/); assert.equal(await page.locator('#pSummary').count(),0);assert.match(s,/Practice status in Big Quest/);
   await page.locator('[data-psubj="science"]').click();
-  assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Practice status details/s);
+  assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Current practice details/s);
   await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('#aboutBody'), /Grown-ups area/);
   await ctx.close();

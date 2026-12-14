@@ -3,7 +3,7 @@
   "files": {
     "index.html": {
       "beforeSHA256": "31a994140eaa3a8c30416b94ffe672aac3a6881037b189f18cae21bdf0dac455",
-      "afterSHA256": "6e47df9a634a8595cf3c6f54d5531536274e8d136b47c297a7314b9e5703265d",
+      "afterSHA256": "7abb8f7e85be12be8818edfafa509df43d44b23ee878ea617c245421ea258ef9",
       "edits": [
         {
           "start": 574,
@@ -13,108 +13,240 @@
         },
         {
           "start": 585,
-          "count": 5,
+          "count": 38,
           "before": "",
-          "digest": "7f373da9d6087e51caadf11b6f2d063f55559e651960353879318749317e2b88"
+          "digest": "7ac79cf389eb1c9cdc2314a5ec8b99b9fdc4326d48b35a4fcbe8b509048ceb5b"
         },
         {
-          "start": 4583,
+          "start": 2655,
+          "count": 1,
+          "before": "function gapJourneyHTML(s,r,c,quest=null){\n",
+          "digest": "38e47b2435cd9af270c2df43c663c7391c362db575c38b5a0b8586aca65bce91"
+        },
+        {
+          "start": 2657,
+          "count": 1,
+          "before": "  const eligible=same?trace:c?trace:null,v=quest?(eligible?.quests?.[quest]?{k:quest,...eligible.quests[quest]}:null):gapJourneyBest(eligible),schoolClosed=['M','E'].includes(r.st),closed=schoolClosed||!!(c&&c.schoolDay>=r.day);\n",
+          "digest": "d6ff4ea431b1c5e855a1d20d605fd1fe838f74089d70a420ca8b3922a2d0839b"
+        },
+        {
+          "start": 2663,
+          "count": 1,
+          "before": "  const reach=v?.reached?`${v.reached.kind==='observed'?T.legacy:T.reached+' '+fmtDay(v.reached.day)}`:currentSecure?T.currentSecure:T.notReached;\n",
+          "digest": "8fdacc3dc9a8785c162faba5fb6ffd49af03e5bb72528f06a87bcab7ddb02ea9"
+        },
+        {
+          "start": 2672,
+          "count": 1,
+          "before": "  if(quest)return `<details class=\"bq-inline-disclosure\" data-quest-journey=\"${esc(quest)}\"><summary>${T.title}</summary><div class=\"bq-inline-body\"><h3>${T.title} · ${esc(WORLDS[quest]?.name||quest)}</h3><p class=\"gjstate\">${closed?T.closed:T.open}${d.hold[s]?.schoolDay>=r.day?' · '+(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'):''}</p><ol class=\"bq-step-cards bq-journey-stages\" data-journey=\"${esc(s)}\">${T.stages.map((title,i)=>`<li class=\"bq-step-card${done[i]?' done':''}\" data-stage=\"${i+1}\"><strong>${done[i]?'✓':i+1} ${title}</strong><div><p>${content[i]}</p>${i===3?`<div class=\"bq-actions\" aria-label=\"${PL()==='de'?'Gehalten-Nachweis':'Held evidence'}\">${dots}</div><p class=\"bq-muted\">${T.legend}</p>`:''}</div></li>`).join('')}</ol><p class=\"bq-muted\">${T.sample}</p>${v?.uncertain?`<p class=\"bq-muted\">${T.uncertain}</p>`:''}${shaky?`<div class=\"bq-notice bq-notice--warning\">${T.shaky}</div>`:''}</div></details>`;\n",
+          "digest": "a64ca0cd3d3836eb954f7b17e7fd81a727b7c15bf8ad10a98dce36dcfcdfad84"
+        },
+        {
+          "start": 4478,
+          "count": 30,
+          "before": "/* \"Where it got stuck\": up to two tasks of this quest that are still waiting for review, with the right\n   answer and - recorded since v35 - the child's first answer. */\n",
+          "digest": "fc6352c3a1e15d16e1d54f3bc15464fedff45e0b07b000e1326ef5738dbd6d2c"
+        },
+        {
+          "start": 4509,
+          "count": 9,
+          "before": "  // A1: never show a stored copy that still names someone (the right answer and the first answer were shown unchanged before)\n  const L=HQ_T[PL()], due=store.get('due',[]).filter(d=>d.q && d.q.world===k && !isPrivate(d.q)).slice(-2); if(!due.length) return '';\n  const log=store.get('attempts',[]);\n  return `<p class=\"ph\">${L.stuck}</p><ul class=\"pstuck\">`+due.map(d=>{ const f=log.find(a=>a.qid===d.id && a.attempt===1 && !a.ok), fr=f && f.response!=null && f.response!=='' ? responseText(f.response) : '';\n    return `<li>${esc(strip(sheetPrompt(d.q)).slice(0,160))}<br><span class=\"small\">${L.right}: <b>${esc(answerText(d.q))}</b>${fr && !PRIVATE_RE.test(fr)?` · ${L.first}: ${esc(fr)}`:''}</span></li>`; }).join('')+'</ul>';\n",
+          "digest": "57d559344105723793cdb1fd4afad684d50255c4a91cefa4d64356227ef07795"
+        },
+        {
+          "start": 4525,
+          "count": 1,
+          "before": "  const k=a.k,h=HELP_Q[k],L=HQ_T[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||PT[PL()].child),need=a.level==='rs'||a.level==='c';\n",
+          "digest": "e088d47db4f7204bd3b10dea3693a5aaed6cc18478dfbac6a68b9c89330c5623"
+        },
+        {
+          "start": 4527,
+          "count": 1,
+          "before": "  const [exp,trip,home,avoid,src]=h[PL()],w=SCHOOL_WAY[k]?.[de?'de':'en'],weak=parentWeakestFamily(store.get('attempts',[]),k);\n  const example=weak?.example,question=example?String(example.qid).split('|')[0]:'',answer=example?String(example.qid).split('|').at(-1):'';\n",
+          "digest": "6864409f3b5237cf21c74f10e85753ffa26c3b9f6dc8615921c9a60df3783653"
+        },
+        {
+          "start": 4529,
+          "count": 1,
+          "before": "  const measured=weak?helpPart('stuck','🔎',de?`Hier übt ${nm} noch`:`What ${nm} is practicing`, `<p>${esc(familyNames[weak.family]||weak.family)} · ${weak.right} ${de?'von':'of'} ${weak.n} ${de?'beim ersten Versuch richtig':'correct on the first try'}</p>${question?`<p>${de?'Beispiel':'Example'}: ${esc(strip(question))}<br>${L.right}: ${esc(strip(answer))}${example.response!=null?` · ${L.first}: ${esc(responseText(example.response))}`:''}</p>`:''}`):'';\n",
+          "digest": "4fb9c7cb0a1d8bfe319a0692a9878da2e14730d1aa7441c68c857a6368f5903d"
+        },
+        {
+          "start": 4531,
+          "count": 1,
+          "before": "  return `<details class=\"phelpq${need?' need':''}\" open><summary>${de?`So können Sie ${nm} helfen`:`How you can help ${nm}`}</summary><div class=\"phelpq-body\"><div class=\"bq-advice-grid\">${parts}</div><p class=\"small pfoot\">${de?'Quelle':L.src}: ${esc(src)}</p></div></details>`;\n",
+          "digest": "9af8f7c4a866a5795c8079c869cd21f888b14fd26593debd210561897ab45ec0"
+        },
+        {
+          "start": 4533,
+          "count": 1,
+          "before": "/* \"ⓘ What is this based on?\" (concept 5.11, E1): the details of the assessment as a small table */\n",
+          "digest": "965dcd53174a269cc9ac499dbfa00ad1c8a60d11872404eff31ba6d7aa0d0875"
+        },
+        {
+          "start": 4535,
+          "count": 27,
+          "before": "  const T=PT[PL()], de=PL()==='de';\n  const sch=a.schoolBase?schoolStandFor(a.k):null;\n  const source=sch?`${de?'Ausgangspunkt':'Starting point'}: Evaluation ${fmtDay(sch.day)}. ${de?'Gilt, solange noch zu wenige eigene Antworten vorliegen.':'Applies while there are too few own answers.'}`:'';\n  if(!a.n) return `<details class=\"pbasis\" open><summary>${PL()==='de'?'Details zum Übungsstand':'Practice status details'}</summary><p class=\"small\">${source||(a.evidenceN?(de?`${a.evidenceN} gespeicherte Antworten bilden den Quest-Stand.`:`${a.evidenceN} saved answers provide the quest status.`):(de?'Noch keine Aufgaben in dieser Quest.':'Not practiced yet.'))}</p></details>`;\n  const stat=(l,v)=>`<div class=\"bq-stat\"><strong>${v}</strong><span class=\"bq-muted\">${l}</span></div>`;\n  const caption=(l,v)=>`<span><strong>${l}:</strong> ${v}</span>`;\n  return `<details class=\"pbasis\" open><summary>${de?'Details zum Übungsstand':'Practice status details'}</summary>${source?`<p class=\"small\">${source}</p>`:''}<div class=\"bq-stat-grid\">`\n    +stat(de?'Aufgaben (erster Versuch)':'Tasks (first try)',T.tasks(a.n,a.days))+stat(T.self,a.self)+stat(T.hint,a.hint+(a.ex?` (${T.ex(a.ex)})`:''))+stat(T.seen,a.seen+'×')\n    +`</div><div class=\"bq-stat-caption\">`+caption(T.trend,T.tr[a.trend])+caption(T.recent,a.old?`<span class=\"pold\">${T.old}</span>`:T.ago(a.age))+caption(T.sure,PT[PL()].sw[a.sure]+(a.sure!=='confirmed'?`<br><span class=\"small\">${T.when}</span>`:''))+(a.due?caption(de?'Wiederholungen':'Reviews',T.due(a.due)):'')+`</div>${stuckHTML(a.k)}</details>`;\n",
+          "digest": "37edb33746845a068c8ac5f375350707228a7eda0f04c5299987044ae36ac896"
+        },
+        {
+          "start": 4565,
+          "count": 4,
+          "before": "  const log=store.get('attempts',[]).filter(a=>a.skill===k), first=log.filter(a=>a.attempt===1);\n  const isSelf=a=>a.ok && !a.help, n=first.length, self=first.filter(isSelf).length;\n  // with help: right on a second try, or right on the first try after a tip or an example\n  const helped=log.filter(a=>a.ok && (a.attempt>=2 || (a.attempt===1 && a.help))), hint=helped.length, ex=helped.filter(a=>a.example).length, seen=log.filter(a=>a.solutionShown).length;\n  const days=[...new Set(first.map(a=>a.day))].sort(), last=days[days.length-1]||null;\n",
+          "digest": "5368c8d052d05018f1ce7b32e5777b95ee67cf419647e932f2034bcb07553225"
+        },
+        {
+          "start": 4572,
+          "count": 1,
+          "before": "  // Evidence quantity is descriptive only; neither it nor dates gate st.\n",
+          "digest": "bc219b43a887060aa2463cfb43c1795924f02b42b0b80c5327ee4d306dc487b6"
+        },
+        {
+          "start": 4575,
+          "count": 5,
+          "before": "  if(n>=16){ const h=Math.floor(n/2), A=first.slice(0,h), B=first.slice(h), r=x=>x.filter(isSelf).length/x.length, d=x=>new Set(x.map(a=>a.day)).size;\n    if(d(A)>=3 && d(B)>=3){ const diff=r(B)-r(A); trend=diff>0.15?'up':diff<-0.15?'down':'flat'; } }\n",
+          "digest": "d73d5afec960a27fa8739a7fc8520aea9d68b1dcb9d856213eb8336813486972"
+        },
+        {
+          "start": 4581,
+          "count": 1,
+          "before": "  return {k,n,self,hint,ex,seen,days:days.length,last,age,old:age!==null && age>21,level,sure,schoolBase,evidenceN,trend,due};\n",
+          "digest": "cbc46ab1804ec4f1c88c01167b46eb5aa5cff983dedd13703f745833499fe422"
+        },
+        {
+          "start": 4616,
+          "count": 1,
+          "before": "  return {at:dayKey(), n:store.get('attempts',[]).filter(a=>a.attempt===1).length, b:Object.values(b).reduce((s,x)=>s+(+x||0),0), rank:shownRank(store.get('total',0)), closed:Object.keys(gapData().closed)};\n",
+          "digest": "f32a44dc90ad2bb0257a210d9b9267afa07b79df5e8114528d74ecba43fc45ee"
+        },
+        {
+          "start": 4667,
           "count": 9,
           "before": "  const T=PT[PL()],de=PL()==='de',focus=focusTopics(),all=[];\n  const tiles=SUBJECTS.map(s=>{const qs=questsIn(s),list=qs.map(assessQuest);all.push(...list);const f=qs.filter(k=>focus.includes(k)).length,other=['learner','events'].includes(s.key);\n    return `<a class=\"psubject\" href=\"#eltern/fach/${s.key}\" data-psubj=\"${s.key}\"><span class=\"pname\"><strong>${esc(s.name)}</strong>${other?'':`<small>${parentCountsText(s)}</small>`}</span><span class=\"pdots\" role=\"img\" aria-label=\"${esc(list.map(a=>WORLDS[a.k].name+': '+PSTAND[PL()][a.level]+(a.schoolBase?' · Evaluation':'')).join('; '))}\">${list.map(a=>`<i class=\"${a.level}${a.schoolBase?' school-base':''}\" title=\"${esc(WORLDS[a.k].name)}\"></i>`).join('')}</span><span class=\"psubject-status\">${pChip(subjectLevel(list))}${(()=>{const sl=schoolSubjectLevel(s.key);return sl?`<span class=\"pschooldot\" title=\"Evaluation · ${esc(PSTAND[PL()][sl])}\"><span class=\"small\">🏫</span><span class=\"pdots\"><i class=\"${sl}\"></i></span></span>`:'';})()}${f?` <span class=\"focus\">${T.focusN(f)}</span>`:''}</span><span class=\"pnav-arrow\" aria-hidden=\"true\">›</span></a>`;});\n  const compactTiles=tiles.map(tile=>tile.replace(/<span class=\"psubject-status\">[\\s\\S]*<\\/span>(<span class=\"pnav-arrow\")/,'$1').replace(/^<a /,'<button type=\"button\" ').replace(/ href=\"[^\"]*\"/,'').replace(/<\\/a>$/,'</button>').replace(/<small>([^<]*)<\\/small>/,'<span class=\"bq-muted\">$1</span>').replace(' class=\"pnav-arrow\"',''));\n",
           "digest": "99bd7c6a66d8fe13ea04744cd04cbfefe66b000b15cf07845acd78e512799a1a"
         },
         {
-          "start": 4597,
+          "start": 4681,
           "count": 3,
           "before": "  const manual=focusManualMode(),hasEvaluation=!!schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn);\n  const quiet=`<div class=\"bq-quiet-lines\"><p>🎯 ${manual?(de?'Aufgaben wählen Sie selbst':'You choose the tasks'):(de?'Aufgaben wählt Big Quest automatisch':'Big Quest picks the tasks automatically')} · <a class=\"bq-inline-link\" href=\"${parentHref('#eltern/steuerung')}\" data-practice-link>${de?'Anpassen ›':'Adjust ›'}</a></p>${!hasEvaluation&&schoolEvaluationTarget()?`<p>${de?'Noch keine Evaluation eingetragen.':'No evaluation added yet.'} <a class=\"bq-inline-link\" href=\"${parentHref('#eltern/evaluations')}\" data-evaluation-new>${de?'Evaluation übernehmen ›':'Bring in an evaluation ›'}</a></p>`:''}</div>`;\n  return notices.map(n=>n.html).join('')+quiet+glanceHTML()+`<section class=\"bq-card pcard pwhere\" id=\"pWhere\"><h2>2 · ${de?`Wo steht ${nm}?`:`How is ${nm} doing?`}</h2><h3>${de?'Fächer':'Subjects'}</h3><div class=\"psubjects\">${regular.map(s=>compactTiles[SUBJECTS.indexOf(s)]).join('')}</div><p class=\"bq-muted pother\">${de?'Weitere':'More'}: ${SUBJECTS.filter(s=>!regular.includes(s)).map(s=>`<a class=\"bq-inline-link\" href=\"#eltern/fach/${s.key}\" data-psubj=\"${s.key}\">${esc(s.name)}</a>`).join(' · ')}</p>${legendHTML()}<p class=\"bq-muted\">${de?'Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.':'Learning goals and Areas of Development from evaluations appear in the subject view.'}</p></section>`+parentContentFeedbackHTML().replace(/<h2>[^<]*<\\/h2>/,()=>`<h2>3 · ${de?`Was ${nm} gefällt`:`What ${nm} likes`}</h2>`)+(extraOn('explain')?dailyUI.explainHTML().replace('<h2>','<h2>4 · '):'');\n",
           "digest": "df47ed63dfafa6a14fb85011c186a1f0c9bbc5f66eed31bbe95f1183584a5481"
         },
         {
-          "start": 5180,
+          "start": 4693,
+          "count": 34,
+          "before": "function parentQuestJourney(k){\n  const s=mainStd(k),r=stdRating(s),d=gapData(),trace=d.journey?.[s],v=trace?.quests?.[k];\n  if(!r||(!GAP_WEAK.includes(r.st)&&!v))return '';\n  const de=PL()==='de',held=gapIsHeld(v)&&!v?.uncertain,practiced=!!v?.first?.length,reached=!!v?.reached||['M','E'].includes(standOf(k)),done=[true,practiced,reached,held];\n  const labels=[de?'Evaluation':'Evaluation',de?'Übt':'Practicing',reached?(de?'M erreicht':'Reached M'):(de?'M erreichen':'Reach M'),de?'Gehalten':'Held'];\n  return `<div class=\"pjourney-mini\" aria-label=\"${de?'Lernverlauf':'Learning journey'}\">${labels.map((t,i)=>`<span class=\"bq-learning-step bq-learning-step--${done[i]?'done':practiced&&i===done.findIndex(x=>!x)?'current':'future'}${done[i]?' done':''}\">${t}</span>`).join('')}</div>${held?`<p class=\"small\">${de?`Gehalten: ${gapIndependentCount(v.checks)} von 6 beim ersten Versuch richtig`:`Held: ${gapIndependentCount(v.checks)} of 6 correct on the first try`}</p>`:''}${gapJourneyHTML(s,r,d.closed[s],k)}`;\n",
+          "digest": "9108411fe5fef88af7962e3a1c0975e5574ffb82f226683d99de985932536421"
+        },
+        {
+          "start": 4729,
+          "count": 22,
+          "before": "  const de=PL()==='de',area=parentQuestEvaluationRow(k,true),source=area?.t,next=source?.next?.[PL()];\n  const rating=sch?`<div class=\"bq-row\"><div class=\"bq-actions\"><a class=\"pquest-link\" href=\"#eltern/evaluation/${std}\" data-pevaluation=\"${std}\">Evaluation ${fmtDay(sch.day)} ›</a></div>${schoolChip(SL[sch.st]||'rs',true)}</div><p class=\"small bq-quote\">“${esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[std]||std)}”</p>`:'';\n  const areaSource=source&&(!sch||parentEvaluationRow(std)?.i!==area.i)?`<div class=\"bq-row\"><div class=\"bq-actions\"><strong>Areas of Development</strong><a class=\"pquest-link\" href=\"#eltern/evaluation/quest/${k}\" data-pevaluation=\"${std}\">Evaluation ${fmtDay(source.day)} ›</a></div>${!sch?`<span class=\"bq-badge bq-badge--not-practiced\">${de?'ohne Einstufung':'not rated'}</span>`:''}</div>${next?`<p class=\"small bq-quote\">“${esc(next)}”</p>`:''}`:'';\n  return rating+areaSource||`<p class=\"small\">${de?'Noch keine Evaluation zu diesem Thema.':'No evaluation for this topic yet.'}</p>`;\n",
+          "digest": "f496172f43fbb1b732cfb6e68ffdb57580b9f1cd52f44cfe8fb48fae2bc461c7"
+        },
+        {
+          "start": 4752,
+          "count": 28,
+          "before": "function parentPracticeStatus(a){\n  const de=PL()==='de',rows=yearLevelEv(a.k),right=rows.reduce((n,r)=>n+r[2],0),pct=rows.length?Math.round(right/rows.length*100):0;\n  const sch=schoolStandFor(a.k),txt=a.schoolBase?`${de?'noch der Ausgangspunkt aus der Evaluation':'still the starting point from the evaluation'}<br><span class=\"bq-answer-meter\"><span class=\"bq-answer-segments\" aria-hidden=\"true\">${Array.from({length:6},(_,i)=>`<i${i<Math.min(6,a.evidenceN)?' class=\"bq-answer-segment--done\"':''}></i>`).join('')}</span><span>${a.evidenceN} ${de?'von 6 Antworten – dann stuft Big Quest selbst ein':'of 6 answers – then Big Quest uses its own practice evidence'}</span></span>`:rows.length?`${de?'Letzte':'Latest'} ${rows.length} ${de?'Aufgaben auf Klassenniveau':'grade-level tasks'}: ${right} ${de?'beim ersten Versuch richtig':'correct on the first try'} (${pct} %)`:a.n?`${a.n} ${de?'Aufgaben':'tasks'} · ${a.self} ${de?'selbst gelöst':'solved independently'}`:(de?'Noch nicht geübt':'Not practiced yet');\n  return `<div class=\"pstatus-row pq2\"><b>${de?'Übungsstand in Big Quest':'Practice status in Big Quest'}</b><div><div class=\"bq-row\"><p>${a.n?(de?`${a.n} Aufgaben · ${a.self} selbst gelöst`:`${a.n} tasks · ${a.self} on own`)+'<br>':''}${txt}</p><div class=\"pqchips bq-actions\">${a.schoolBase?schoolChip(a.level,true)+(a.sure&&a.level!=='na'?` <span class=\"psure\">${PT[PL()].sw[a.sure]}</span>`:''):pChip(a.level,a.sure)}</div></div>${rows.length&&!a.schoolBase?`<div class=\"paccuracy bq-threshold-progress${['c','rs'].includes(a.level)?' bq-threshold-progress--'+a.level:''}\" style=\"--bq-practice-rating:var(--bq-marker-${['rs','c','m','e'].includes(a.level)?a.level:'e'})\" role=\"img\" aria-label=\"${pct}% · C 50% · M 80%\"><progress max=\"100\" value=\"${pct}\"></progress><span class=\"c bq-threshold-tick bq-threshold-tick--c\">C 50 %</span><span class=\"m bq-threshold-tick bq-threshold-tick--m\">M 80 %</span></div>`:''}</div></div>`;\n",
+          "digest": "057429f93fa2e96963e734d012fcf1237e65e49bc26466e1460febdc51eb9452"
+        },
+        {
+          "start": 4785,
+          "count": 1,
+          "before": "  const cards=list.map(a=>{const k=a.k,sch=schoolStandFor(k),std=mainStd(k),g=openGaps().find(g=>g.quests.includes(k)),on=g&&g.s===activeGap()?.s;\n",
+          "digest": "b13a876d94a9776e8f78b921a8879f81685c1bfe2854da99a2dc13f60cc4c604"
+        },
+        {
+          "start": 4787,
+          "count": 2,
+          "before": "      +`<div class=\"passessment\"><b>Assessment</b><div>${parentQuestAssessmentHTML(k,std,sch)}${g?`<div><span class=\"bq-badge bq-badge--focus-${on?'learning':'neutral'}\">Learning goal · ${on?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')}</span></div>`:gapData().closed[std]?`<div><span class=\"bq-badge bq-badge--focus-done\">Learning goal · ${de?'abgeschlossen':'completed'}</span></div>`:''}${parentQuestJourney(k)}</div></div>`\n      +`<div class=\"ptags\">${classTopics().includes(k)?`<span class=\"ptag school\">${T.school}</span>`:''}${g?`<span class=\"ptag ${on?'gap':'gapwait'}\">${on?'🎯 ':''}${T.gap(fmtDay(g.day),PSTAND[PL()][SL[g.st]])}${on?'':' · '+T.gapWait}</span>`:''}${a.level==='rs'||a.level==='c'?`<span class=\"ptag need\">${T.need}</span>`:''}</div>`+parentPracticeStatus(a)+basisHTML(a)+helpHTML(a)+`<div class=\"pq3 bq-detail-footer\"><div class=\"bq-actions\"><button type=\"button\" class=\"bq-button bq-button--text\" data-ppreview=\"${k}\">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type=\"button\" class=\"bq-button bq-button--text\" data-psheetq=\"${k}\" title=\"${HQ_T[PL()].sheet}\">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></div></details>`;}).join('');\n",
+          "digest": "c650c594aa6b599bea60a6d314a9a6ed3fe5f7971d4bb22140f173bfab12f99e"
+        },
+        {
+          "start": 5334,
           "count": 1,
           "before": "",
           "digest": "e572f0d455d4404f1a25e521890f92114923f0d337c9642784c664df277e9856"
         },
         {
-          "start": 5205,
+          "start": 5359,
           "count": 1,
           "before": "",
           "digest": "bfb0c0fee9e213179d3c2480c6a3103de9bb676eb34e0bddc49dea036315bdb0"
         },
         {
-          "start": 5242,
+          "start": 5396,
           "count": 4,
           "before": "  if(parentEntry?.reading)restoreReading($('#aboutBody'),window,parentEntry.reading);\n",
           "digest": "51541abe29f041cb76ea968e9ea72f7919c4d46643ad28948d3671b734064846"
         },
         {
-          "start": 5271,
+          "start": 5425,
           "count": 1,
           "before": "// Temporary help destinations: only existing sections of the concept chapter.\n// Paket 5 replaces destinations here, without changing the neutral link labels.\n",
           "digest": "068490b108c026cc26c492de04e557d467488c12aa17cbbd0c7468dd7bfe0b32"
         },
         {
-          "start": 5276,
+          "start": 5430,
           "count": 0,
           "before": "const parentHelpHref=key=>parentHref('#eltern/konzept/'+PARENT_HELP_TARGETS[key]);\n",
           "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "start": 5366,
+          "start": 5520,
           "count": 169,
           "before": "",
           "digest": "bfe7645d52df722cbf16a15e305637ed4e3392bdc16fe8b46ec859684677bc32"
         },
         {
-          "start": 5539,
+          "start": 5693,
           "count": 1,
           "before": "    ['Kind anlegen','Legen Sie Ihr Kind an. Übt es auf einem eigenen Gerät, öffnen Sie dort den Start-QR-Code – oder geben Sie Benutzername und Startcode ein; übt es auf diesem Gerät, tippen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an; bei Bedarf laden Sie den zweiten Elternteil ein.','family','Familie'],\n",
           "digest": "150b098383b2eac2dddb78aa316c6e359d28301b5a7a7cf1a4c9e53dd0ce8463"
         },
         {
-          "start": 5547,
+          "start": 5701,
           "count": 1,
           "before": "    ['Add your child','Add your child. If your child uses their own device, scan the start QR code there – or enter the user name and start code. If your child uses this device, choose “Log in on this device.” Add other children in the same way; invite a second parent if needed.','family','Family'],\n",
           "digest": "e373d0fc53bd84ecb10fe07dff431e7ff1becc074be01b0801aa3c45573d1c37"
         },
         {
-          "start": 5576,
+          "start": 5730,
           "count": 1,
           "before": "    ['evaluation','How do I import an evaluation?',`${faqGo('school','Evaluations & Practice Settings › Import an evaluation')}: paste text from Toddle${native?' or choose “From Toddle” on the iPad':''}, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details. ${faqGo('catalog','Which quest practices which standard?')}`],\n",
           "digest": "be87d9cf941c3d5f6bea246f2703a3fc6ec078f7efe9ff91779e57ca3ddf6bc8"
         },
         {
-          "start": 5604,
+          "start": 5758,
           "count": 7,
           "before": "  const topics=de?[['control','Steuerung','Fokus, Learning goals, Übungsstand'],['rewardTopic','Belohnungen','Sterne, Titel, Abzeichen, Wissensbaum'],['evaluationTopic','Evaluations','Übernehmen und was Big Quest daraus macht'],['data','Daten und Sicherheit','Abgleich, Sicherung, Freigaben']]:[['control','Practice settings','Focus, Learning goals, practice status'],['rewardTopic','Rewards','Stars, titles, badges, knowledge tree'],['evaluationTopic','Evaluations','Importing and how Big Quest uses them'],['data','Data and security','Sync, backup, grants']];\n  return `<details class=\"phelp-section\" id=\"pFirstSteps\" open><summary><h2>👋 ${de?'Erste Schritte':'First steps'}</h2></summary><div class=\"bq-stack\"><ol class=\"steps pfirststeps bq-step-list\">${steps.map(([title,text,target,label],i)=>`<li class=\"bq-step-row\"><span class=\"bq-step-number\" data-bq-ordinal aria-hidden=\"true\">${i+1}</span><div><b>${title.replace(/\\s+\\((freiwillig|optional)\\)$/,'')}</b>${title.match(/\\((freiwillig|optional)\\)$/)?` <span class=\"bq-muted\">${title.match(/\\((freiwillig|optional)\\)$/)[0]}</span>`:''}<p>${text}</p></div><a class=\"bq-button bq-button--text\" href=\"${helpGoHash(target)}\" ${target==='evaluationNew'?'data-evaluation-new':`data-help-go=\"${target}\"`}>${target==='evaluationNew'&&de?'Evaluations':label} ›</a></li>`).join('')}</ol></div></details><details class=\"phelp-section\" id=\"pQuickAnswers\"><summary><h2>${de?'Kurz beantwortet':'Quick answers'}</h2></summary><div class=\"bq-faq\">${faq.filter(([key])=>key!=='ipad'||native).map(([key,title,text])=>`<details class=\"pfaq\" data-faq=\"${key}\"${key==='colors'?' open':''}><summary>${title}</summary><div class=\"bq-inline-body\">${key==='support'?supportGuideHTML():`<p>${key==='colors'?colorFAQ(text):text}</p>`}${key==='goal'?GAP_TEXT[PL()].help.text:''}${key==='evaluation'?schoolStandardCatalogHTML():''}${parentLearnMore(key)}</div></details>`).join('')}</div></details><details class=\"pissues phelp-section\" id=\"pMessages\"><summary><h2>🛠️ ${de?'Meldungen und Lösungen':'Messages and solutions'}</h2></summary><div class=\"bq-stack\"><p>${de?'Zeigt Big Quest eine Meldung mit Nummer (BQ-…), finden Sie hier, was sie bedeutet und was Sie tun können.':'If Big Quest shows a message with a code (BQ-…), find its meaning and what you can do here.'}</p>${issues.join('')}${parentLoadingHelpHTML()}${syncRejectionsHTML()}</div></details><section class=\"bq-card\" id=\"pLearnMore\"><div class=\"bq-row bq-row--start\"><h2>${de?'Mehr erfahren':'Learn more'}</h2><span class=\"bq-muted\">${de?'Anwenderhandbuch':'User manual'}</span></div><div class=\"bq-advice-grid\">${topics.map(([key,title,text])=>{const target=PARENT_HELP_TARGETS[key],copy=`<strong>${title}</strong><span class=\"bq-muted\">${text}</span>`;return target?`<a class=\"bq-guide-tile\" href=\"#eltern/konzept/${target}\" data-phelp-concept=\"${key}\">${copy}</a>`:`<div class=\"bq-guide-tile\">${copy}</div>`;}).join('')}</div></section>`;\n",
           "digest": "726577655a12996287457de595675a44e37c8d39b2c39f413034c6da87c6956a"
         },
         {
-          "start": 5652,
+          "start": 5806,
           "count": 1,
           "before": "",
           "digest": "280de9bae40f3716050b1d429f9aa2ae3cc8f43a784ed315774383e5387ad0b6"
         },
         {
-          "start": 5679,
+          "start": 5833,
           "count": 1,
           "before": "  body.querySelectorAll('[data-phelp-concept],[data-help-go]').forEach(b=>b.addEventListener('click',e=>{\n",
           "digest": "acdf2401882301800c1e25981540fddafb9b2cab92e0cee4e95b1fb2c58bebd7"
         },
         {
-          "start": 5681,
+          "start": 5835,
           "count": 3,
           "before": "    e.preventDefault();if(!parentAccess)return;navigateParent(b.getAttribute('href'));\n",
           "digest": "d7435ba4b49ea9e9dfd36344d014957a75f88cede6c0eb2a09b671218bbf892a"
         },
         {
-          "start": 5701,
+          "start": 5855,
           "count": 3,
           "before": "  ['#pSetBack','#pHelpBack','#pPracticeBack','#pAboutBack','#pConceptBack'].forEach(sel=>{const b=$(sel);if(b)b.addEventListener('click',e=>{if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();}if(b.hasAttribute('data-settings-back')){const previous=parentReadings.get(parentEntry?.previous);if(previous?.hash.split('?')[0]==='#eltern/einstellungen'){rememberParent();history.back();}else{rememberParent();const previous=parentEntry?.previous||null;history.replaceState(null,'',parentHref('#eltern/einstellungen'));startParentEntry(previous);applyParentRoute();}}else if(sel==='#pHelpBack')returnToParentOverview();else closeParentView();});});\n",
           "digest": "06744d5c1023d3a86c87cbd51560172c6a0f65c19820a2aa117c4bfd55bdafb6"
         },
         {
-          "start": 5820,
+          "start": 5974,
           "count": 1,
           "before": "  const controls=`<section class=\"bq-card pcard pfmode\"><div class=\"bq-row\"><h2>🎯 ${de?'Aufgabensteuerung':'Practice settings'}</h2><a class=\"bq-button bq-button--text\" data-phelp-concept=\"control\" href=\"${parentHelpHref('control')}\">${de?'Mehr im Handbuch ›':'More in the manual ›'}</a></div><p>${de?'Woraus Big Quest die Aufgaben von':'How Big Quest chooses tasks for'} ${esc(playerName()||viewedKid()||'')} ${de?'zusammenstellt – für':'– for'} ${de?'„':'“'}${PARENT_PRACTICE_NAME}${de?'“':'”'} ${de?'und Übungsblätter.':'and practice sheets.'}</p><div class=\"${done.length&&!manual?'bq-practice':'bq-mode-stack'}\" data-practice-panel><div class=\"bq-row\"><div>${done.length&&!manual?'<strong>':'<h2>'}${PARENT_PRACTICE_NAME}${done.length&&!manual?'</strong>':'</h2>'}<p class=\"bq-muted\">${de?'8 Aufgaben je Runde · eine Einstellung für alle Fächer':'8 questions per round · one setting for all subjects'}</p></div><div class=\"plang bq-segments\" role=\"group\" aria-label=\"${de?'Fokusmodus':'Focus mode'}\">${['auto','manual'].map(m=>`<button type=\"button\" class=\"bq-button bq-button--secondary ${manual===(m==='manual')?'on':''}\" data-fmode=\"${m}\" aria-pressed=\"${manual===(m==='manual')}\"${readonly?' disabled':''}>${m==='auto'?(de?'Automatisch':'Automatic'):(de?'Manuell':'Manual')}</button>`).join('')}</div></div>${done.length||manual?'':`<div class=\"bq-empty bq-empty--compact\">${de?'Noch keine Evaluation übernommen: Big Quest wählt den Fokus nach dem Übungsstand.':'No evaluation brought in yet: Big Quest chooses focus topics from practice progress.'}</div>`}${practiceGroup('1 · '+(de?'Fokusthemen':'Focus topics'),manual?'· '+(de?'von Ihnen gewählt':'chosen by you'):done.length?(de?'Daraus nimmt Big Quest die meisten Aufgaben.':'Most tasks come from these topics.'):'',focusRows||`<p class=\"bq-muted\">${de?'Sie können unten Quests auswählen.':'You can choose quests below.'}</p>`,manualChange)}${done.length||waitingRows?practiceGroup('2 · '+(manual?'Learning goals':de?'Weitere Learning goals zum extra Üben':'More Learning goals for extra practice'),manual?'':(de?'nacheinander · nur Stufe C oder RS':'one at a time · only C or RS'),waitingRows,manualPause):''}${manual?`${done.length||waitingRows?'':manualPause}<div class=\"bq-actions\"><button type=\"button\" class=\"bq-button bq-button--primary\" data-fmode=\"auto\"${readonly?' disabled':''}>${de?'Zu Automatisch wechseln':'Switch to Automatic'}</button></div>`:''}${practiceGroup('3 · '+(de?'Abgeschlossen':'Completed'),'',closedRows)}<p class=\"bq-muted\">${!done.length?(de?'Learning goals entstehen aus Evaluations. Sobald Sie eine übernehmen, erscheinen sie hier. Standards mit M übt Big Quest nicht extra.':'Learning goals come from evaluations. They appear here once you bring one in. Standards rated M do not receive extra practice.'):(de?'Learning goals sind alle bewerteten Standards einer Evaluation. Standards mit M übt Big Quest nicht extra.':'Learning goals are all rated standards in an evaluation. Standards rated M do not receive extra practice.')}</p><div class=\"bq-focus-key bq-muted\"><span>${de?'Warum im Fokus':'Why in focus'}:</span>${practiceBadge('Learning goal','learning')}<span>${de?'Standard mit C oder RS aus einer Evaluation':'Standard rated C or RS in an evaluation'}</span>${practiceBadge('Areas of Development','area')}<span>${de?'nächster Schritt der Lehrkraft':'teacher’s next step'}</span>${practiceBadge(de?'Übungsstand RS/C':'Practice status RS/C')}<span>${de?'Ergebnis in Big Quest':'result in Big Quest'}</span></div><p class=\"bq-muted\">${de?'Automatisch: Big Quest wählt. Manuell: Sie wählen.':'Automatic: Big Quest chooses. Manual: you choose.'}</p><div class=\"bq-actions\" data-practice-help><button type=\"button\" class=\"info-btn\" data-help=\"focusmode\" aria-label=\"Info\">ⓘ</button><button type=\"button\" class=\"info-btn\" data-help=\"focus\" aria-label=\"Info\">ⓘ</button><button type=\"button\" class=\"info-btn\" data-help=\"gaps\" aria-label=\"Info\">ⓘ</button></div></div>`;\n",
           "digest": "57addcde3fd9d5234c174f0f0d003a722074af3a1a9a96dd55aeb9df9b283142"
@@ -123,10 +255,95 @@
     }
   },
   "functions": {
+    "gapJourneyHTML": {
+      "afterSHA256": "ed866017e87f16fc5e7a8bc678f0d193bbc95641e9871a998c990b5d379ea5ba",
+      "length": 3948,
+      "before": "function gapJourneyHTML(s,r,c,quest=null){\n  const T=GAP_TEXT[PL()],d=gapData(),trace=d.journey?.[s],same=trace?.schoolDay===r.day;\n  const eligible=same?trace:c?trace:null,v=quest?(eligible?.quests?.[quest]?{k:quest,...eligible.quests[quest]}:null):gapJourneyBest(eligible),schoolClosed=['M','E'].includes(r.st),closed=schoolClosed||!!(c&&c.schoolDay>=r.day);\n  const source=c?.by==='parents'?T.parentClosed:schoolClosed?T.schoolClosed(PSTAND[PL()][SL[r.st]]||r.st):gapIsHeld(v)?'':T.oldClosed;\n  const count=a=>T.right(a.filter(x=>x.ok).length,a.length);\n  const selected=quest||v?.k||gapQuests(s)[0],currentSecure=selected&&['M','E'].includes(standOf(selected));\n  const recent=(store.get('attempts',[])||[]).filter(a=>a.skill===selected&&a.day>=r.day&&a.attempt===1&&!a.hintShown&&!a.exampleShown&&!a.solutionShown).slice(-6);\n  const practice=v?`${v.complete?T.before:T.missing+'<br>'+T.observed}<br><b>${count(v.first)}</b><br>${T.now}: <b>${count(v.recent)}</b>`:recent.length?`${T.missing}<br>${T.now}: <b>${count(recent)}</b>`:T.noPractice;\n  const reach=v?.reached?`${v.reached.kind==='observed'?T.legacy:T.reached+' '+fmtDay(v.reached.day)}`:currentSecure?T.currentSecure:T.notReached;\n  const checks=v?.checks||[],held=gapIsHeld(v)&&!v.uncertain;\n  const proof=(closed&&source?source+'<br>':'')+(held?T.held(gapIndependentCount(checks)):!closed?T.checking(checks.length,gapIndependentCount(checks))+'<br>'+T.target:'');\n  const prior=(v?.groups||[]).map((group,i)=>T.previous(i+1,gapIndependentCount(group),group.some(x=>typeof x.independent!=='boolean'))).join('<br>');\n  const block=v?.reached?T.group((v.groups||[]).length+1)+'<br>':'';\n  const done=[true,!!v||!!recent.length,!!v?.reached||currentSecure,!!held];\n  const content=[`${esc(PSTAND[PL()][SL[r.st]]||r.st)}<br>Evaluation ${fmtDay(r.day)}`,practice,reach,block+proof+(prior?'<br>'+prior:'')];\n  const dots=Array.from({length:6},(_,i)=>{const a=checks[i],mark=!a?'○':typeof a.independent!=='boolean'?'?':a.independent?'✓':'×';return `<span class=\"gjdot ${a?(a.independent===true?'yes':'no'):''}\" aria-label=\"${i+1}: ${mark}\">${mark}</span>`;}).join('');\n  const shaky=closed&&(v?.later||[]).some(x=>!x.ok);\n  if(quest)return `<details class=\"bq-inline-disclosure\" data-quest-journey=\"${esc(quest)}\"><summary>${T.title}</summary><div class=\"bq-inline-body\"><h3>${T.title} · ${esc(WORLDS[quest]?.name||quest)}</h3><p class=\"gjstate\">${closed?T.closed:T.open}${d.hold[s]?.schoolDay>=r.day?' · '+(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'):''}</p><ol class=\"bq-step-cards bq-journey-stages\" data-journey=\"${esc(s)}\">${T.stages.map((title,i)=>`<li class=\"bq-step-card${done[i]?' done':''}\" data-stage=\"${i+1}\"><strong>${done[i]?'✓':i+1} ${title}</strong><div><p>${content[i]}</p>${i===3?`<div class=\"bq-actions\" aria-label=\"${PL()==='de'?'Gehalten-Nachweis':'Held evidence'}\">${dots}</div><p class=\"bq-muted\">${T.legend}</p>`:''}</div></li>`).join('')}</ol><p class=\"bq-muted\">${T.sample}</p>${v?.uncertain?`<p class=\"bq-muted\">${T.uncertain}</p>`:''}${shaky?`<div class=\"bq-notice bq-notice--warning\">${T.shaky}</div>`:''}</div></details>`;\n  return `<section class=\"pgapjourney\" data-journey=\"${esc(s)}\" aria-label=\"${T.title}\"><h5>${T.title}${selected?` · ${esc(WORLDS[selected]?.name||selected)}`:''}</h5><p class=\"gjstate\">${closed?T.closed:T.open}${d.hold[s]?.schoolDay>=r.day?' · '+(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'):''}</p><ol class=\"gjstations\">${T.stages.map((title,i)=>`<li class=\"${done[i]?'done':''}\" data-stage=\"${i+1}\"><b><span class=\"gjnumber\">${done[i]?'✓':i+1}</span> ${title}</b><p>${content[i]}</p>${i===3?`<div class=\"gjchecks\">${dots}</div><p class=\"small\">${T.legend}</p>`:''}</li>`).join('')}</ol><p class=\"small\">${T.sample}</p>${v?.uncertain?`<p class=\"small\">${T.uncertain}</p>`:''}${shaky?`<p class=\"gjshaky\">${T.shaky}</p>`:''}</section>`;\n}"
+    },
+    "parentFirstAnswer": {
+      "afterSHA256": "cfa4e402684d14dee4933369b79341ccbc4f5f51d1603b632ff36295a220cc51",
+      "length": 115,
+      "before": null
+    },
+    "parentRecordedDay": {
+      "afterSHA256": "fb42ad70a32a2a307b57975232d988a3400ec632ed081a3e6529769c31abf7cd",
+      "length": 233,
+      "before": null
+    },
+    "parentReviewExample": {
+      "afterSHA256": "a7f8a9f7de3b74a3e81b0b0584ccd10b8369be90de385b8afd79f686bd39d542",
+      "length": 1995,
+      "before": null
+    },
+    "stuckHTML": {
+      "afterSHA256": "429b9e36d49d2ebfc8e124c1f0dae8d5d9cbb52035beecc6eee4af17abe778c9",
+      "length": 600,
+      "before": "function stuckHTML(k){\n  // A1: never show a stored copy that still names someone (the right answer and the first answer were shown unchanged before)\n  const L=HQ_T[PL()], due=store.get('due',[]).filter(d=>d.q && d.q.world===k && !isPrivate(d.q)).slice(-2); if(!due.length) return '';\n  const log=store.get('attempts',[]);\n  return `<p class=\"ph\">${L.stuck}</p><ul class=\"pstuck\">`+due.map(d=>{ const f=log.find(a=>a.qid===d.id && a.attempt===1 && !a.ok), fr=f && f.response!=null && f.response!=='' ? responseText(f.response) : '';\n    return `<li>${esc(strip(sheetPrompt(d.q)).slice(0,160))}<br><span class=\"small\">${L.right}: <b>${esc(answerText(d.q))}</b>${fr && !PRIVATE_RE.test(fr)?` · ${L.first}: ${esc(fr)}`:''}</span></li>`; }).join('')+'</ul>';\n}"
+    },
+    "helpHTML": {
+      "afterSHA256": "b98d0392993cf2f0bfdb62480eb5e49ba482d2317ddbe4a5f76dfe73bed4fdfa",
+      "length": 1959,
+      "before": "function helpHTML(a){\n  const k=a.k,h=HELP_Q[k],L=HQ_T[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||PT[PL()].child),need=a.level==='rs'||a.level==='c';\n  if(!h){const tip=qInfo(k,1);return tip&&tip!=='–'?`<p class=\"phelp\">${esc(tip)}</p>`:'';}\n  const [exp,trip,home,avoid,src]=h[PL()],w=SCHOOL_WAY[k]?.[de?'de':'en'],weak=parentWeakestFamily(store.get('attempts',[]),k);\n  const example=weak?.example,question=example?String(example.qid).split('|')[0]:'',answer=example?String(example.qid).split('|').at(-1):'';\n  const familyNames={'missing-part':de?'Fehlende Teile':'Missing parts','place-value':de?'Stellenwert':'Place value',benchmark:de?'Nachbarzahlen':'Benchmark numbers',round:de?'Runden':'Rounding','round-explain':de?'Runden erklären':'Explain rounding'};\n  const measured=weak?helpPart('stuck','🔎',de?`Hier übt ${nm} noch`:`What ${nm} is practicing`, `<p>${esc(familyNames[weak.family]||weak.family)} · ${weak.right} ${de?'von':'of'} ${weak.n} ${de?'beim ersten Versuch richtig':'correct on the first try'}</p>${question?`<p>${de?'Beispiel':'Example'}: ${esc(strip(question))}<br>${L.right}: ${esc(strip(answer))}${example.response!=null?` · ${L.first}: ${esc(responseText(example.response))}`:''}</p>`:''}`):'';\n  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),measured,helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul class=\"bq-bullets\">${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x).replaceAll('[Name]',()=>nm)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul class=\"bq-bullets\">${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p><p class=\"small\">${esc(w.source)}</p>`):'',helpPart('home','💡',L.home,`<ul class=\"bq-bullets\">${home.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)].join('');\n  return `<details class=\"phelpq${need?' need':''}\" open><summary>${de?`So können Sie ${nm} helfen`:`How you can help ${nm}`}</summary><div class=\"phelpq-body\"><div class=\"bq-advice-grid\">${parts}</div><p class=\"small pfoot\">${de?'Quelle':L.src}: ${esc(src)}</p></div></details>`;\n}"
+    },
+    "basisHTML": {
+      "afterSHA256": "756c4e4f4c8aeacd25732e546cf189afc3a1cd24b8b18deb5a8533063814b3f8",
+      "length": 3591,
+      "before": "function basisHTML(a){\n  const T=PT[PL()], de=PL()==='de';\n  const sch=a.schoolBase?schoolStandFor(a.k):null;\n  const source=sch?`${de?'Ausgangspunkt':'Starting point'}: Evaluation ${fmtDay(sch.day)}. ${de?'Gilt, solange noch zu wenige eigene Antworten vorliegen.':'Applies while there are too few own answers.'}`:'';\n  if(!a.n) return `<details class=\"pbasis\" open><summary>${PL()==='de'?'Details zum Übungsstand':'Practice status details'}</summary><p class=\"small\">${source||(a.evidenceN?(de?`${a.evidenceN} gespeicherte Antworten bilden den Quest-Stand.`:`${a.evidenceN} saved answers provide the quest status.`):(de?'Noch keine Aufgaben in dieser Quest.':'Not practiced yet.'))}</p></details>`;\n  const stat=(l,v)=>`<div class=\"bq-stat\"><strong>${v}</strong><span class=\"bq-muted\">${l}</span></div>`;\n  const caption=(l,v)=>`<span><strong>${l}:</strong> ${v}</span>`;\n  return `<details class=\"pbasis\" open><summary>${de?'Details zum Übungsstand':'Practice status details'}</summary>${source?`<p class=\"small\">${source}</p>`:''}<div class=\"bq-stat-grid\">`\n    +stat(de?'Aufgaben (erster Versuch)':'Tasks (first try)',T.tasks(a.n,a.days))+stat(T.self,a.self)+stat(T.hint,a.hint+(a.ex?` (${T.ex(a.ex)})`:''))+stat(T.seen,a.seen+'×')\n    +`</div><div class=\"bq-stat-caption\">`+caption(T.trend,T.tr[a.trend])+caption(T.recent,a.old?`<span class=\"pold\">${T.old}</span>`:T.ago(a.age))+caption(T.sure,PT[PL()].sw[a.sure]+(a.sure!=='confirmed'?`<br><span class=\"small\">${T.when}</span>`:''))+(a.due?caption(de?'Wiederholungen':'Reviews',T.due(a.due)):'')+`</div>${stuckHTML(a.k)}</details>`;\n}"
+    },
+    "assessQuest": {
+      "afterSHA256": "e7fb91ce8adeb9e81c8b48caef34d604d44ca327fc0bc22ee7ebf8b41e4ccde0",
+      "length": 1362,
+      "before": "function assessQuest(k){\n  const log=store.get('attempts',[]).filter(a=>a.skill===k), first=log.filter(a=>a.attempt===1);\n  const isSelf=a=>a.ok && !a.help, n=first.length, self=first.filter(isSelf).length;\n  // with help: right on a second try, or right on the first try after a tip or an example\n  const helped=log.filter(a=>a.ok && (a.attempt>=2 || (a.attempt===1 && a.help))), hint=helped.length, ex=helped.filter(a=>a.example).length, seen=log.filter(a=>a.solutionShown).length;\n  const days=[...new Set(first.map(a=>a.day))].sort(), last=days[days.length-1]||null;\n  const age=last?daysBetween(last,dayKey()):null;\n  const st=standOf(k), evidenceN=((store.get('ev',{})[k])||[]).length, schoolBase=evidenceN<KEY.minAnswers&&!!schoolStandFor(k);\n  const level=st==='NA'?'na':{RS:'rs',C:'c',M:'m',E:'e'}[st];\n  // Evidence quantity is descriptive only; neither it nor dates gate st.\n  const sure=n<8?'few':n>=CONF.n?'confirmed':'provisional';\n  let trend='none';\n  if(n>=16){ const h=Math.floor(n/2), A=first.slice(0,h), B=first.slice(h), r=x=>x.filter(isSelf).length/x.length, d=x=>new Set(x.map(a=>a.day)).size;\n    if(d(A)>=3 && d(B)>=3){ const diff=r(B)-r(A); trend=diff>0.15?'up':diff<-0.15?'down':'flat'; } }\n  const due=store.get('due',[]).filter(x=>x.q && x.q.world===k).length;\n  return {k,n,self,hint,ex,seen,days:days.length,last,age,old:age!==null && age>21,level,sure,schoolBase,evidenceN,trend,due};\n}"
+    },
+    "glanceNow": {
+      "afterSHA256": "237f953d3561bd4a7ef708fa9920606bffc7e7f5ec60b554b3fabc99aecd008d",
+      "length": 265,
+      "before": "function glanceNow(){\n  const b=store.get('badges',{});\n  return {at:dayKey(), n:store.get('attempts',[]).filter(a=>a.attempt===1).length, b:Object.values(b).reduce((s,x)=>s+(+x||0),0), rank:shownRank(store.get('total',0)), closed:Object.keys(gapData().closed)};\n}"
+    },
     "parentHomeHTML": {
       "afterSHA256": "477eaa2fddcb29ed6baed129f06dae4aec095a23ebcc8245e86cbb26d030ee82",
       "length": 3040,
       "before": "function parentHomeHTML(){\n  const T=PT[PL()],de=PL()==='de',focus=focusTopics(),all=[];\n  const tiles=SUBJECTS.map(s=>{const qs=questsIn(s),list=qs.map(assessQuest);all.push(...list);const f=qs.filter(k=>focus.includes(k)).length,other=['learner','events'].includes(s.key);\n    return `<a class=\"psubject\" href=\"#eltern/fach/${s.key}\" data-psubj=\"${s.key}\"><span class=\"pname\"><strong>${esc(s.name)}</strong>${other?'':`<small>${parentCountsText(s)}</small>`}</span><span class=\"pdots\" role=\"img\" aria-label=\"${esc(list.map(a=>WORLDS[a.k].name+': '+PSTAND[PL()][a.level]+(a.schoolBase?' · Evaluation':'')).join('; '))}\">${list.map(a=>`<i class=\"${a.level}${a.schoolBase?' school-base':''}\" title=\"${esc(WORLDS[a.k].name)}\"></i>`).join('')}</span><span class=\"psubject-status\">${pChip(subjectLevel(list))}${(()=>{const sl=schoolSubjectLevel(s.key);return sl?`<span class=\"pschooldot\" title=\"Evaluation · ${esc(PSTAND[PL()][sl])}\"><span class=\"small\">🏫</span><span class=\"pdots\"><i class=\"${sl}\"></i></span></span>`:'';})()}${f?` <span class=\"focus\">${T.focusN(f)}</span>`:''}</span><span class=\"pnav-arrow\" aria-hidden=\"true\">›</span></a>`;});\n  const compactTiles=tiles.map(tile=>tile.replace(/<span class=\"psubject-status\">[\\s\\S]*<\\/span>(<span class=\"pnav-arrow\")/,'$1').replace(/^<a /,'<button type=\"button\" ').replace(/ href=\"[^\"]*\"/,'').replace(/<\\/a>$/,'</button>').replace(/<small>([^<]*)<\\/small>/,'<span class=\"bq-muted\">$1</span>').replace(' class=\"pnav-arrow\"',''));\n  const wait=isTeacher()?[]:waitingSheets(),w=wait[wait.length-1];\n  const note=w?`<p class=\"phow psheet-note\">📄 ${wait.length===1?(de?`${sheetName(w)} ist noch offen.`:`${sheetName(w)} is still open.`):(de?`${wait.length} Übungsblätter sind noch offen.`:`${wait.length} practice sheets are still open.`)} ${de?'Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“.':'Your child enters the answers: start page → “My sheets”.'} <button type=\"button\" class=\"bq-button btn small\" data-opensheet=\"${w.id}\">${de?'Stand ansehen':'See progress'}</button></p>`:'';\n  const noKid=accountsOn()&&!viewedKid()?myKidsNote():'';if(noKid)return noKid;\n  const notices=parentNoticeOrder([{always:true,html:migrLine()},{always:true,html:schoolYearLine()},{kind:'new',html:newHereLine()},{kind:'child',html:parentTopicRequestNotice()},{kind:'backup',html:backupLine()},{kind:'sheets',html:note}]);\n  const nm=esc(playerName()||viewedKid()||T.child),regular=SUBJECTS.filter(s=>!['learner','events'].includes(s.key));\n  const manual=focusManualMode(),hasEvaluation=!!schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn);\n  const quiet=`<div class=\"bq-quiet-lines\"><p>🎯 ${manual?(de?'Aufgaben wählen Sie selbst':'You choose the tasks'):(de?'Aufgaben wählt Big Quest automatisch':'Big Quest picks the tasks automatically')} · <a class=\"bq-inline-link\" href=\"${parentHref('#eltern/steuerung')}\" data-practice-link>${de?'Anpassen ›':'Adjust ›'}</a></p>${!hasEvaluation&&schoolEvaluationTarget()?`<p>${de?'Noch keine Evaluation eingetragen.':'No evaluation added yet.'} <a class=\"bq-inline-link\" href=\"${parentHref('#eltern/evaluations')}\" data-evaluation-new>${de?'Evaluation übernehmen ›':'Bring in an evaluation ›'}</a></p>`:''}</div>`;\n  return notices.map(n=>n.html).join('')+quiet+glanceHTML()+`<section class=\"bq-card pcard pwhere\" id=\"pWhere\"><h2>2 · ${de?`Wo steht ${nm}?`:`How is ${nm} doing?`}</h2><h3>${de?'Fächer':'Subjects'}</h3><div class=\"psubjects\">${regular.map(s=>compactTiles[SUBJECTS.indexOf(s)]).join('')}</div><p class=\"bq-muted pother\">${de?'Weitere':'More'}: ${SUBJECTS.filter(s=>!regular.includes(s)).map(s=>`<a class=\"bq-inline-link\" href=\"#eltern/fach/${s.key}\" data-psubj=\"${s.key}\">${esc(s.name)}</a>`).join(' · ')}</p>${legendHTML()}<p class=\"bq-muted\">${de?'Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.':'Learning goals and Areas of Development from evaluations appear in the subject view.'}</p></section>`+parentContentFeedbackHTML().replace(/<h2>[^<]*<\\/h2>/,()=>`<h2>3 · ${de?`Was ${nm} gefällt`:`What ${nm} likes`}</h2>`)+(extraOn('explain')?dailyUI.explainHTML().replace('<h2>','<h2>4 · '):'');\n}"
+    },
+    "parentGoalProof": {
+      "afterSHA256": "4957ea550e630dd76475e34adf2dcac063dc5926afd11a149f7ee72040b3b6c4",
+      "length": 528,
+      "before": null
+    },
+    "parentLevel": {
+      "afterSHA256": "8879f71483c6e4f06803f02d1f6c245a198d546057e4eedac484fd9308366fec",
+      "length": 130,
+      "before": null
+    },
+    "parentJourneyRow": {
+      "afterSHA256": "4022bc61475217c8818e50138556cbe83198f40da5d51e4d816c6d4b2567b010",
+      "length": 315,
+      "before": null
+    },
+    "parentQuestJourney": {
+      "afterSHA256": "025f6fb99e1dfac64523ff96f66f69525b3af4576ae5f95c84417813d4027228",
+      "length": 1217,
+      "before": "function parentQuestJourney(k){\n  const s=mainStd(k),r=stdRating(s),d=gapData(),trace=d.journey?.[s],v=trace?.quests?.[k];\n  if(!r||(!GAP_WEAK.includes(r.st)&&!v))return '';\n  const de=PL()==='de',held=gapIsHeld(v)&&!v?.uncertain,practiced=!!v?.first?.length,reached=!!v?.reached||['M','E'].includes(standOf(k)),done=[true,practiced,reached,held];\n  const labels=[de?'Evaluation':'Evaluation',de?'Übt':'Practicing',reached?(de?'M erreicht':'Reached M'):(de?'M erreichen':'Reach M'),de?'Gehalten':'Held'];\n  return `<div class=\"pjourney-mini\" aria-label=\"${de?'Lernverlauf':'Learning journey'}\">${labels.map((t,i)=>`<span class=\"bq-learning-step bq-learning-step--${done[i]?'done':practiced&&i===done.findIndex(x=>!x)?'current':'future'}${done[i]?' done':''}\">${t}</span>`).join('')}</div>${held?`<p class=\"small\">${de?`Gehalten: ${gapIndependentCount(v.checks)} von 6 beim ersten Versuch richtig`:`Held: ${gapIndependentCount(v.checks)} of 6 correct on the first try`}</p>`:''}${gapJourneyHTML(s,r,d.closed[s],k)}`;\n}"
+    },
+    "parentQuestAssessmentHTML": {
+      "afterSHA256": "355cb8b7534cbc108f1d0fa3ec431d00408d7c220c6625407cf08fb6f2d3dac9",
+      "length": 1908,
+      "before": "function parentQuestAssessmentHTML(k,std,sch){\n  const de=PL()==='de',area=parentQuestEvaluationRow(k,true),source=area?.t,next=source?.next?.[PL()];\n  const rating=sch?`<div class=\"bq-row\"><div class=\"bq-actions\"><a class=\"pquest-link\" href=\"#eltern/evaluation/${std}\" data-pevaluation=\"${std}\">Evaluation ${fmtDay(sch.day)} ›</a></div>${schoolChip(SL[sch.st]||'rs',true)}</div><p class=\"small bq-quote\">“${esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[std]||std)}”</p>`:'';\n  const areaSource=source&&(!sch||parentEvaluationRow(std)?.i!==area.i)?`<div class=\"bq-row\"><div class=\"bq-actions\"><strong>Areas of Development</strong><a class=\"pquest-link\" href=\"#eltern/evaluation/quest/${k}\" data-pevaluation=\"${std}\">Evaluation ${fmtDay(source.day)} ›</a></div>${!sch?`<span class=\"bq-badge bq-badge--not-practiced\">${de?'ohne Einstufung':'not rated'}</span>`:''}</div>${next?`<p class=\"small bq-quote\">“${esc(next)}”</p>`:''}`:'';\n  return rating+areaSource||`<p class=\"small\">${de?'Noch keine Evaluation zu diesem Thema.':'No evaluation for this topic yet.'}</p>`;\n}"
+    },
+    "parentPauseMoon": {
+      "afterSHA256": "b0287e20c1608659bd936aa127a281b496c1f7882fc8e4b653a11eb40c26bae0",
+      "length": 461,
+      "before": null
+    },
+    "parentPracticeStatus": {
+      "afterSHA256": "dd4785cb4c7cfb282b2d16eda8f0e77aec663212c004f577364187122f81db66",
+      "length": 2958,
+      "before": "function parentPracticeStatus(a){\n  const de=PL()==='de',rows=yearLevelEv(a.k),right=rows.reduce((n,r)=>n+r[2],0),pct=rows.length?Math.round(right/rows.length*100):0;\n  const sch=schoolStandFor(a.k),txt=a.schoolBase?`${de?'noch der Ausgangspunkt aus der Evaluation':'still the starting point from the evaluation'}<br><span class=\"bq-answer-meter\"><span class=\"bq-answer-segments\" aria-hidden=\"true\">${Array.from({length:6},(_,i)=>`<i${i<Math.min(6,a.evidenceN)?' class=\"bq-answer-segment--done\"':''}></i>`).join('')}</span><span>${a.evidenceN} ${de?'von 6 Antworten – dann stuft Big Quest selbst ein':'of 6 answers – then Big Quest uses its own practice evidence'}</span></span>`:rows.length?`${de?'Letzte':'Latest'} ${rows.length} ${de?'Aufgaben auf Klassenniveau':'grade-level tasks'}: ${right} ${de?'beim ersten Versuch richtig':'correct on the first try'} (${pct} %)`:a.n?`${a.n} ${de?'Aufgaben':'tasks'} · ${a.self} ${de?'selbst gelöst':'solved independently'}`:(de?'Noch nicht geübt':'Not practiced yet');\n  return `<div class=\"pstatus-row pq2\"><b>${de?'Übungsstand in Big Quest':'Practice status in Big Quest'}</b><div><div class=\"bq-row\"><p>${a.n?(de?`${a.n} Aufgaben · ${a.self} selbst gelöst`:`${a.n} tasks · ${a.self} on own`)+'<br>':''}${txt}</p><div class=\"pqchips bq-actions\">${a.schoolBase?schoolChip(a.level,true)+(a.sure&&a.level!=='na'?` <span class=\"psure\">${PT[PL()].sw[a.sure]}</span>`:''):pChip(a.level,a.sure)}</div></div>${rows.length&&!a.schoolBase?`<div class=\"paccuracy bq-threshold-progress${['c','rs'].includes(a.level)?' bq-threshold-progress--'+a.level:''}\" style=\"--bq-practice-rating:var(--bq-marker-${['rs','c','m','e'].includes(a.level)?a.level:'e'})\" role=\"img\" aria-label=\"${pct}% · C 50% · M 80%\"><progress max=\"100\" value=\"${pct}\"></progress><span class=\"c bq-threshold-tick bq-threshold-tick--c\">C 50 %</span><span class=\"m bq-threshold-tick bq-threshold-tick--m\">M 80 %</span></div>`:''}</div></div>`;\n}"
+    },
+    "parentSubjectHTML": {
+      "afterSHA256": "43bda4825d15c2d8cd24a90798ca686c351b76a8138c93994fea5abd670b5ef0",
+      "length": 4935,
+      "before": "function parentSubjectHTML(key){\n  if(accountsOn()&&!viewedKid())return parentHomeHTML();\n  const T=PT[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||T.child),s=SUBJECTS.find(x=>x.key===key),focus=focusTopics(),list=questsIn(s).map(assessQuest),teacher=isTeacher(),man=focusManualMode();\n  const cards=list.map(a=>{const k=a.k,sch=schoolStandFor(k),std=mainStd(k),g=openGaps().find(g=>g.quests.includes(k)),on=g&&g.s===activeGap()?.s;\n    return `<details class=\"pquest bq-card bq-detail-card bq-card-disclosure bq-quest-disclosure\" data-parent-quest=\"${k}\" id=\"parent-quest-${k}\"><summary><div class=\"phead bq-row bq-card-head\"><div><h2 class=\"pqn\">${esc(WORLDS[k].name)}</h2><div class=\"small\">${esc(qInfo(k,0))}</div></div><div class=\"pqchips bq-actions\">${focus.includes(k)?`<span class=\"ptag focus\">🎯 ${T.focus}</span>`:''}${parentQuestStatus(k,a)}</div></div></summary>`\n      +`<div class=\"passessment\"><b>Assessment</b><div>${parentQuestAssessmentHTML(k,std,sch)}${g?`<div><span class=\"bq-badge bq-badge--focus-${on?'learning':'neutral'}\">Learning goal · ${on?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')}</span></div>`:gapData().closed[std]?`<div><span class=\"bq-badge bq-badge--focus-done\">Learning goal · ${de?'abgeschlossen':'completed'}</span></div>`:''}${parentQuestJourney(k)}</div></div>`\n      +`<div class=\"ptags\">${classTopics().includes(k)?`<span class=\"ptag school\">${T.school}</span>`:''}${g?`<span class=\"ptag ${on?'gap':'gapwait'}\">${on?'🎯 ':''}${T.gap(fmtDay(g.day),PSTAND[PL()][SL[g.st]])}${on?'':' · '+T.gapWait}</span>`:''}${a.level==='rs'||a.level==='c'?`<span class=\"ptag need\">${T.need}</span>`:''}</div>`+parentPracticeStatus(a)+basisHTML(a)+helpHTML(a)+`<div class=\"pq3 bq-detail-footer\"><div class=\"bq-actions\"><button type=\"button\" class=\"bq-button bq-button--text\" data-ppreview=\"${k}\">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type=\"button\" class=\"bq-button bq-button--text\" data-psheetq=\"${k}\" title=\"${HQ_T[PL()].sheet}\">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></div></details>`;}).join('');\n  const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));\n  const coming=`<details class=\"pcard ppreview bq-card bq-card-disclosure\" open><summary><h2>🔭 Coming up</h2><span class=\"bq-muted\"> · ${locked.length} ${de?'Quests noch nicht freigegeben':'quests not available yet'}</span></summary><div class=\"bq-stack\"><p class=\"small\">${de?`So sieht ${nm} diese Quests: gesperrt, in derselben Reihenfolge. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.`:'These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.'}</p>${locked.map(k=>`<div class=\"bq-locked-row\" data-coming-quest=\"${k}\"><span class=\"bq-lock-symbol\" aria-hidden=\"true\">🔒</span><div class=\"bq-locked-copy\"><b>${esc(WORLDS[k].name)}</b><div class=\"small\">${esc(qInfo(k,0))}</div>${topicRequestHTML(k,de,teacher)}</div>${teacher?`<span class=\"small\">${T.pvOff}</span>`:`<button type=\"button\" class=\"bq-button btn small\" data-punlock=\"${k}\" aria-pressed=\"false\">${de?'Freigeben':'Turn on'}</button>`}</div>`).join('')}<div class=\"bq-actions\"><button type=\"button\" class=\"bq-button bq-button--text pquest-link\" data-all-unlocks>${de?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›'}</button></div></div></details>`;\n  const undo=parentUnlockUndo&&s.items.includes(parentUnlockUndo)?`<p class=\"bq-notice bq-notice--success punlock-confirm\">✓ ${esc(WORLDS[parentUnlockUndo].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'} <button type=\"button\" class=\"bq-button btn small\" data-punlock-undo=\"${parentUnlockUndo}\">${de?'Rückgängig':'Undo'}</button></p>`:'';\n  return `<div class=\"bq-flow-nav\"><a class=\"bq-button bq-button--secondary bq-back\" href=\"#eltern\" id=\"pBack\">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1 class=\"psubjtitle\">${esc(s.name)} <span class=\"small\">· ${parentCountsText(s)}</span></h1><div class=\"pquests\">${cards}</div>${coming}${undo}<div class=\"bq-card pfmode\"><div class=\"bq-row\"><span><strong>${T.fm} · ${man?T.fMan:T.fAuto}</strong> <span class=\"bq-muted\">· ${de?'gilt für alle Fächer':'applies to all subjects'}</span> · </span><a class=\"bq-button bq-button--text\" href=\"#eltern/steuerung\" data-practice-go>${de?'Anpassen unter Evaluations & Aufgabensteuerung ›':'Adjust in Evaluations & Practice Settings ›'}</a></span></div></div>${legendHTML()}<p class=\"small psubject-disclaimer\">${de?'Learning goals stammen aus den Evaluations der Lehrkraft. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.':'Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.'}</p>`;\n}"
     },
     "parentRouteCore": {
       "afterSHA256": "4d9f2b819e0510684f9a494ec45bcf78c25a6d8269d64a23f4086b7fd2949ad0",
