@@ -572,7 +572,16 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 .about{background:transparent;border:0;border-radius:0;padding:0;display:grid;gap:var(--bq-gap)}
 .bq .about h2,.bq .about h3{margin:0}.phdr{background:var(--bq-bg);border-bottom:var(--bq-border) solid var(--bq-line);gap:6px;padding-block:8px}
 .pwhere .psubjects{display:grid}.pwhere .psubject{text-align:start}.pwhere .psubject-status{width:100%;justify-content:start}
-.pwhere .psubject .pnav-arrow{align-self:end}.pdots{flex:1;min-width:80px}
+.pdots{flex:1;min-width:80px}
+/* Stand 7: subject navigation keeps its own column. Only disclosures turn. */
+#pWhere .psubject{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+#pWhere .pname{overflow-wrap:anywhere}
+#pWhere .psubject>.pdots{grid-column:1;min-width:0;width:100%}
+#pWhere .psubject>.pnav-arrow{grid-area:1/2/3/3;align-self:center;font-size:1.25rem}
+#aboutBody :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)>summary{position:relative;padding-inline-end:30px}
+#aboutBody :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)>summary::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-50%) rotate(-45deg)}
+#aboutBody :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)[open]>summary::after{transform:translateY(-65%) rotate(45deg)}
+#aboutBody .bq-plain-disclosure>summary>span[aria-hidden=true]:last-child{display:none}
 .pcard,.pquest{margin-block:0}.psec-body:not([data-settings-body]){padding-top:0}details.bq-card-disclosure:not([open]){gap:0}
 .phelp-section:not([open])>summary{margin-bottom:0}.bq details:not([open]):not(:where(.bq-family-list,#pDataExport,[data-about="lizenzen"])){height:auto;min-height:0}
 .pqmilestone{max-width:100%}
@@ -4567,18 +4576,23 @@ function parentQuestLink(k){const s=SUBJECTS.find(s=>s.items.includes(k));return
 function parentCounts(s){return parentQuestCounts(s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])),k=>!isLocked(k));}
 function parentCountsText(s){const c=parentCounts(s);return PL()==='de'?`${c.free} von ${c.total} Quests frei`:`${c.free} of ${c.total} quests available`;}
 function parentHomeHTML(){
-  const T=PT[PL()],de=PL()==='de',focus=focusTopics(),all=[];
-  const tiles=SUBJECTS.map(s=>{const qs=questsIn(s),list=qs.map(assessQuest);all.push(...list);const f=qs.filter(k=>focus.includes(k)).length,other=['learner','events'].includes(s.key);
-    return `<a class="psubject" href="#eltern/fach/${s.key}" data-psubj="${s.key}"><span class="pname"><strong>${esc(s.name)}</strong>${other?'':`<small>${parentCountsText(s)}</small>`}</span><span class="pdots" role="img" aria-label="${esc(list.map(a=>WORLDS[a.k].name+': '+PSTAND[PL()][a.level]+(a.schoolBase?' · Evaluation':'')).join('; '))}">${list.map(a=>`<i class="${a.level}${a.schoolBase?' school-base':''}" title="${esc(WORLDS[a.k].name)}"></i>`).join('')}</span><span class="psubject-status">${pChip(subjectLevel(list))}${(()=>{const sl=schoolSubjectLevel(s.key);return sl?`<span class="pschooldot" title="Evaluation · ${esc(PSTAND[PL()][sl])}"><span class="small">🏫</span><span class="pdots"><i class="${sl}"></i></span></span>`:'';})()}${f?` <span class="focus">${T.focusN(f)}</span>`:''}</span><span class="pnav-arrow" aria-hidden="true">›</span></a>`;});
-  const compactTiles=tiles.map(tile=>tile.replace(/<span class="psubject-status">[\s\S]*<\/span>(<span class="pnav-arrow")/,'$1').replace(/^<a /,'<button type="button" ').replace(/ href="[^"]*"/,'').replace(/<\/a>$/,'</button>').replace(/<small>([^<]*)<\/small>/,'<span class="bq-muted">$1</span>').replace(' class="pnav-arrow"',''));
+  const T=PT[PL()],de=PL()==='de';
+  const tile=s=>{
+    const list=questsIn(s).map(assessQuest);
+    const description=list.map(a=>WORLDS[a.k].name+': '+PSTAND[PL()][a.level]+(a.schoolBase?' · Evaluation':'')).join('; ');
+    return `<button type="button" class="psubject" data-psubj="${s.key}">
+      <span class="pname"><strong>${esc(s.name)}</strong><span class="bq-muted">${parentCountsText(s)}</span></span>
+      <span class="pdots" role="img" aria-label="${esc(description)}">${list.map(a=>`<i class="${a.level}${a.schoolBase?' school-base':''}" title="${esc(WORLDS[a.k].name)}"></i>`).join('')}</span>
+      <span class="pnav-arrow" aria-hidden="true">›</span></button>`;
+  };
   const wait=isTeacher()?[]:waitingSheets(),w=wait[wait.length-1];
   const note=w?`<p class="phow psheet-note">📄 ${wait.length===1?(de?`${sheetName(w)} ist noch offen.`:`${sheetName(w)} is still open.`):(de?`${wait.length} Übungsblätter sind noch offen.`:`${wait.length} practice sheets are still open.`)} ${de?'Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“.':'Your child enters the answers: start page → “My sheets”.'} <button type="button" class="bq-button btn small" data-opensheet="${w.id}">${de?'Stand ansehen':'See progress'}</button></p>`:'';
   const noKid=accountsOn()&&!viewedKid()?myKidsNote():'';if(noKid)return noKid;
   const notices=parentNoticeOrder([{always:true,html:migrLine()},{always:true,html:schoolYearLine()},{kind:'new',html:newHereLine()},{kind:'child',html:parentTopicRequestNotice()},{kind:'backup',html:backupLine()},{kind:'sheets',html:note}]);
   const nm=esc(playerName()||viewedKid()||T.child),regular=SUBJECTS.filter(s=>!['learner','events'].includes(s.key));
-  const manual=focusManualMode(),hasEvaluation=!!schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn);
-  const quiet=`<div class="bq-quiet-lines"><p>🎯 ${manual?(de?'Aufgaben wählen Sie selbst':'You choose the tasks'):(de?'Aufgaben wählt Big Quest automatisch':'Big Quest picks the tasks automatically')} · <a class="bq-inline-link" href="${parentHref('#eltern/steuerung')}" data-practice-link>${de?'Anpassen ›':'Adjust ›'}</a></p>${!hasEvaluation&&schoolEvaluationTarget()?`<p>${de?'Noch keine Evaluation eingetragen.':'No evaluation added yet.'} <a class="bq-inline-link" href="${parentHref('#eltern/evaluations')}" data-evaluation-new>${de?'Evaluation übernehmen ›':'Bring in an evaluation ›'}</a></p>`:''}</div>`;
-  return notices.map(n=>n.html).join('')+quiet+glanceHTML()+`<section class="bq-card pcard pwhere" id="pWhere"><h2>2 · ${de?`Wo steht ${nm}?`:`How is ${nm} doing?`}</h2><h3>${de?'Fächer':'Subjects'}</h3><div class="psubjects">${regular.map(s=>compactTiles[SUBJECTS.indexOf(s)]).join('')}</div><p class="bq-muted pother">${de?'Weitere':'More'}: ${SUBJECTS.filter(s=>!regular.includes(s)).map(s=>`<a class="bq-inline-link" href="#eltern/fach/${s.key}" data-psubj="${s.key}">${esc(s.name)}</a>`).join(' · ')}</p>${legendHTML()}<p class="bq-muted">${de?'Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.':'Learning goals and Areas of Development from evaluations appear in the subject view.'}</p></section>`+parentContentFeedbackHTML().replace(/<h2>[^<]*<\/h2>/,()=>`<h2>3 · ${de?`Was ${nm} gefällt`:`What ${nm} likes`}</h2>`)+(extraOn('explain')?dailyUI.explainHTML().replace('<h2>','<h2>4 · '):'');
+  const hasEvaluation=!!schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn);
+  const quiet=!hasEvaluation&&schoolEvaluationTarget()?`<div class="bq-quiet-lines"><p>${de?'Noch keine Evaluation eingetragen.':'No evaluation added yet.'} <a class="bq-inline-link" href="${parentHref('#eltern/evaluations')}" data-evaluation-new>${de?'Evaluation übernehmen ›':'Bring in an evaluation ›'}</a></p></div>`:'';
+  return notices.map(n=>n.html).join('')+quiet+glanceHTML()+`<section class="bq-card pcard pwhere" id="pWhere"><h2>2 · ${de?`Wo steht ${nm}?`:`How is ${nm} doing?`}</h2><h3>${de?'Fächer':'Subjects'}</h3><div class="psubjects">${regular.map(tile).join('')}</div><p class="bq-muted pother">${de?'Weitere':'More'}: ${SUBJECTS.filter(s=>!regular.includes(s)).map(s=>`<a class="bq-inline-link" href="#eltern/fach/${s.key}" data-psubj="${s.key}">${esc(s.name)}</a>`).join(' · ')}</p>${legendHTML()}<p class="bq-muted">${de?'Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.':'Learning goals and Areas of Development from evaluations appear in the subject view.'}</p></section>`+parentContentFeedbackHTML().replace(/<h2>[^<]*<\/h2>/,()=>`<h2>3 · ${de?`Was ${nm} gefällt`:`What ${nm} likes`}</h2>`)+(extraOn('explain')?dailyUI.explainHTML().replace('<h2>','<h2>4 · '):'');
 }
 function legendHTML(){
   const de=PL()==='de',mark=(l,outline=false)=>`<i class="bq-quest-mark bq-quest-mark--${l}${outline?' bq-quest-mark--outline':''}" aria-hidden="true"></i>`;

@@ -1,3 +1,4 @@
+import {invertStand7File} from '../stand7-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ test('#436 · exact profile conflict changes, preserving every historical source
   assert.equal(profilePin.baseline,'5bc470fa3eea4372073f5926e19b2351afd71bc1');
   assert.deepEqual(Object.keys(profilePin.files),['index.html']);
   for(const [file,pin] of Object.entries(profilePin.files)){
-    const source=readFileSync(new URL(file,root),'utf8');
+    const source=invertStand7File(file,readFileSync(new URL(file,root),'utf8'));
     const base=execFileSync('git',['show',profilePin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
     assert.ok(invertProfileFile(file,source)===base,file);
     assert.ok(invertProfileFile(file,source+'\n')!==base,'neighbor byte');
