@@ -206,9 +206,14 @@ test('Teil3 parent story choices use the executed Guide text spans while retaini
 test('Teil3 actual grant log has one canonical marker closed/open and folds never write grant data',async t=>{
  const {register}=await import('./paket3-schritt2-hilfen.mjs'),{part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs');const f=await styledFixture(t),p=f.page;
  await p.goto(await f.roleLink('teacher','synthetic-p3-teacher'));await register(p);await p.locator('#recGo').click();await p.locator('#welcomeGo').click();await p.locator('#pMenu').waitFor();await p.evaluate(password=>window.__p3.loginAs('synthetic-parent',password),f.parentPassword);await p.locator('#pMenu').waitFor();await elternSeite(p,'grants');await p.locator('[data-grant-form]').click();await p.locator('#pGrantWho').fill('synthetic-p3-teacher');await p.locator('#pGrantForm button[type="submit"]').click();const log=p.locator('.pgrantlog');await log.waitFor();const g=await part2Guide(t,p.context().browser()),reference=g.locator('[data-l2-step-key="10-1"] .bq-plain-disclosure'),before=await grantState(p);
- const markers=loc=>loc.locator(':scope > summary').evaluate(e=>{const shown=p=>!['none','normal','""',"''"].includes(getComputedStyle(e,p).content),spans=[...e.querySelectorAll('span[aria-hidden="true"]')].filter(s=>s.textContent==='›');return{count:spans.length+Number(shown('::after'))+Number(shown('::before')),after:shown('::after'),before:shown('::before'),spanCount:spans.length,transform:spans[0]?getComputedStyle(spans[0]).transform:null};});
+ const markers=loc=>loc.locator(':scope > summary').evaluate(e=>{
+  const shown=p=>{const s=getComputedStyle(e,p);return !['none','normal','""',"''"].includes(s.content)||s.content==='""'&&s.borderRightStyle==='solid'&&s.borderBottomStyle==='solid';};
+  const spans=[...e.querySelectorAll('span[aria-hidden="true"]')].filter(s=>s.textContent==='›'&&s.checkVisibility());
+  return {count:spans.length+Number(shown('::after'))+Number(shown('::before')),after:shown('::after'),before:shown('::before'),spanCount:spans.length,transform:getComputedStyle(e,'::after').transform};
+ });
  for(const open of[false,true,false]){for(const d of[log,reference])if(await d.evaluate(e=>e.open)!==open)await d.locator(':scope > summary').click();const actual=await markers(log);assert.equal(actual.count,1,'exactly one actual marker in each real fold state');assert.deepEqual(actual,await markers(reference),'same executed Guide plain-disclosure marker recipe');assert.equal(await grantState(p),before,'real log fold writes no grant/event data');}
- await log.evaluate(e=>e.classList.add('bq-disclosure'));assert.equal((await markers(log)).count,2,'the old inherited generic recipe is a failing counterexample');await log.evaluate(e=>e.classList.remove('bq-disclosure'));assert.equal((await markers(log)).count,1);assert.deepEqual(f.errors,[]);
+ const collision=await p.addStyleTag({content:'.pgrantlog>summary>span[aria-hidden=true]{display:inline-block!important}'});
+ assert.equal((await markers(log)).count,2,'a visible legacy marker beside the Stand 7 arrow is rejected');await collision.evaluate(e=>e.remove());assert.equal((await markers(log)).count,1);assert.deepEqual(f.errors,[]);
 });
 
 
