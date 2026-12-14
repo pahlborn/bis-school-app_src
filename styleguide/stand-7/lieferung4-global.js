@@ -1,0 +1,46 @@
+window.bqL4Global=(()=>{
+"use strict";
+/* Lieferung 4 · Inhaltsabgleich G1–4, G7–9 (Meldungen seit Lieferung 6 auf Seite 19, 1.5 auf Seite 20).
+ * Texte: App f61022e, index.html 4271–4319, 4406, 4568, 4905–4923,
+ * 5058–5066, 5437–5450, 5487–5495, 5650ff, 6067ff, 6086ff, 6159, 6564.
+ * Ausschließlich statische Anschauung: keine Anmeldung, kein Passwortspeicher, keine Codes.
+ */
+const example=(id,html,state='')=>'<section class="bq-stack" data-l4-id="'+id+'"'+(state?' data-l4-state="'+state+'"':'')+'>'+html+'</section>';
+const actions=(...html)=>'<div class="bq-actions">'+html.join('')+'</div>';
+const inert=(ui,label,kind='secondary')=>ui.btn(label,kind,'data-demo-action');
+const field=(label,value='',secret=false)=>'<label class="bq-field"><strong>'+label+'</strong><input class="bq-input" type="'+(secret?'password':'text')+'" value="'+(secret?'':value)+'"'+(secret?' placeholder="••••"':'')+' readonly autocomplete="off"></label>';
+const status=(html)=>'<div role="status" class="bq-stack">'+html+'</div>';
+function loadState(ui,state){
+ const error=state==='error'||state==='fehler';
+ return example('G1',window.bqStand7.wait(error),error?'error':'loading');
+}
+function recoveryCode(ui){
+ return ui.card('Ihr Wiederherstellungscode',
+  '<p><strong>✓ Passwort geändert. Sie sind jetzt angemeldet.</strong></p><p class="bq-muted">Bitte sichern Sie jetzt den neuen Wiederherstellungscode oder tippen Sie auf „Später“.</p>'+
+  '<p class="bq-muted">Mit diesem Code wählen Sie ein neues Passwort, falls Sie Ihres vergessen. Er wird nur jetzt angezeigt. Bitte sichern Sie ihn – im Passwortspeicher und zusätzlich als Datei.</p>'+
+  '<p><span class="bq-masked-code" aria-label="Verdeckter Wiederherstellungscode">••••-••••</span></p>'+
+  field('Eintrag im Passwortspeicher','[benutzername] (Wiederherstellungscode)')+
+  field('Wiederherstellungscode','',true)+
+  actions(inert(ui,'🔑 Im Passwortspeicher sichern','primary'),inert(ui,'📄 Als Datei sichern'),inert(ui,'Später')));
+}
+function lostAccess(ui){
+ return ui.card('BQ-2001 · Zugang verloren',
+  '<h3>Was ist passiert?</h3><p>Sie kommen nicht mehr in den Elternbereich: Das Passwort ist vergessen, und der Wiederherstellungscode ist nicht mehr da.</p>'+
+  '<h3>Was bedeutet das für Ihr Kind?</h3><p>Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.</p>'+
+  '<h3>Was Sie tun können</h3><p>Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien. Big Quest hat ihn beim ersten Passwort als Datei angeboten. Ist er nicht mehr da, wenden Sie sich an den Admin. Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.</p>'+
+  '<p class="bq-muted">Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.</p>')+
+  ui.card('Passwort vergessen?','<p class="bq-muted">Geben Sie Ihren Benutzernamen und Ihren Wiederherstellungscode ein. Danach wählen Sie ein neues Passwort. Sie sind sofort wieder angemeldet; den neuen Code sichern Sie im geöffneten Bereich.</p>'+
+  field('Benutzername','[benutzername]')+field('Wiederherstellungscode','',true)+
+  actions(inert(ui,'Weiter','primary'),inert(ui,'‹ Zurück','secondary bq-button--small')))+
+  ui.card('Neues Passwort wählen','<p class="bq-muted">Wählen Sie ein neues Passwort. Es gilt danach auf allen Ihren Geräten. Sie sind sofort wieder angemeldet; den neuen Wiederherstellungscode sichern Sie im geöffneten Bereich.</p>'+
+  '<div class="bq-row"><p>Vorschlag: <strong>••••</strong></p>'+actions(inert(ui,'Übernehmen','secondary bq-button--small'),inert(ui,'Anderer Vorschlag','secondary bq-button--small'))+'</div>'+
+  field('Neues Passwort','',true)+field('Passwort wiederholen','',true)+
+  actions(inert(ui,'Passwort speichern','primary'),inert(ui,'‹ Zurück','secondary bq-button--small')));
+}
+function globalStates(ui){
+ return '<div class="bq-stack" data-l4-global>'+
+  example('G9',lostAccess(ui),'lost-access')+
+ '</div>';
+}
+return {globalStates,loadState,recoveryCode};
+})();
