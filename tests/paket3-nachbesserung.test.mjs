@@ -12,10 +12,13 @@ for(const lang of ['en','de'])test(`${lang}: actual concept route, browser back/
   await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);await page.locator('#pHelp').click();
   assert.deepEqual(await page.locator('.phelp-view > details[open]').evaluateAll(xs=>xs.map(x=>x.id)),['pFirstSteps'],'only the approved First steps starts open');
   await expand(page,'#pQuickAnswers');await expand(page,'[data-faq="colors"]');await expand(page,'#pLearnMore');
-  const link=page.locator('#pLearnMore [data-phelp-concept="rewardTopic"]');assert.equal(await link.evaluate(x=>x.tagName),'A');
+  const link=page.locator('#pLearnMore [data-parent-manual="rewards"]');assert.equal(await link.evaluate(x=>x.tagName),'A');
   await link.scrollIntoViewIfNeeded();const y=await page.evaluate(()=>scrollY);await link.click();
+  assert.match(page.url(),/handbuch\/rewards$/);await page.locator('[data-manual-chapter="rewards"] [href*="/konzept/rewards"]').click();
   assert.match(page.url(),/konzept\/rewards$/);assert.equal(await page.locator('[data-concept-anchor="rewards"]').isVisible(),true);assert.ok(await page.locator('[data-concept-anchor="rewards"]').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.phdr').getBoundingClientRect().bottom),'passage is below the sticky header');
+  await page.goBack();await page.waitForSelector('[data-manual-chapter="rewards"]');
   await page.goBack();await page.waitForSelector('#pLearnMore.bq-card');assert.equal(await page.locator('[data-faq="colors"]').evaluate(x=>x.open),true);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
+  await page.goForward();await page.waitForSelector('[data-manual-chapter="rewards"]');
   await page.goForward();await page.waitForSelector('[data-parent-concept]');await page.locator('#pHelp').click();await page.waitForSelector('#pHelpBack');await page.locator('#pHelpBack').click();await page.waitForSelector('#pWhere');assert.equal(await page.locator('[data-parent-concept]').count(),0,'Overview-labelled link reaches Overview');
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}

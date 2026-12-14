@@ -4,11 +4,12 @@ import {elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 import {konto,kontenServer,oeffnen,anmelden,passwortSetzen} from './konten-hilfen.mjs';
 import {randomBytes} from 'node:crypto';
 const day='2026-11-18';
-export async function evidenceFixture(t,width=530){
+export async function evidenceFixture(t,width=530,{tasks,anpassen}={}){
  const codes=[randomBytes(8).toString('hex'),randomBytes(8).toString('hex')],password=randomBytes(20).toString('hex');
  const users=[await konto('synthetic-proof-kid','student',codes[0]),await konto('synthetic-proof-pa','parent',codes[1],{kinder:['synthetic-proof-kid']})];
  const school={version:1,kinder:{'synthetic-proof-kid':{asOf:day,tasks:[{day,area:'math',title:'Synthetic learning evidence',std:{'M-N1':'C','M-N3':'C','M-N4':'RS'},quests:['numbers','round','combos','wordprob'],next:{de:'Synthetischer nächster Schritt.',en:'Synthetic next step.'},focusNext:['wordprob'],atlHeading:'Synthetic further assessments',atl:{'Synthetic self-management':'Ind.'}}]}}};
- const server=await kontenServer({users},{schule:school});t.after(()=>server.close());const browser=await browserStarten();t.after(()=>browser.close());
+ if(tasks)school.kinder['synthetic-proof-kid']={asOf:tasks[0]?.day||day,tasks};
+ const server=await kontenServer({users},{schule:school,anpassen});t.after(()=>server.close());const browser=await browserStarten();t.after(()=>browser.close());
  const f=await oeffnen(browser,server,{viewport:{width,height:1000},hasTouch:true,isMobile:true}),p=f.page;t.after(()=>f.ctx.close());
  await anmelden(p,'student','synthetic-proof-kid',codes[0]);await passwortSetzen(p,password);await p.locator('#home:not([hidden])').waitFor();
  await p.locator('#profileBtn').click();await p.locator('#pfName').fill('Synthetic Child');await p.locator('#pfSave').click();

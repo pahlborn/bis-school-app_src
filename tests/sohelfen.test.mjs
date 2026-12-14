@@ -82,11 +82,15 @@ test('"where it got stuck" shows an open review with the right answer and the ch
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
   await page.locator('[data-parent-quest="round"] > summary').click();
-  const stuck = page.locator('[data-parent-quest="round"]').locator('.pstuck li');
+  const details = page.locator('[data-parent-quest="round"] .pbasis');
+  const stuck = details.locator('.pstuck li');
   assert.equal(await stuck.count(), 1);
+  assert.equal(await stuck.isVisible(), false);
+  await details.locator(':scope > summary').click();
+  assert.ok(await stuck.isVisible(), 'review appears when the parent opens practice details');
   const t = await stuck.innerText();
-  assert.match(t, /richtig: /);
-  assert.match(t, /erste Antwort: /);
+  assert.match(t, /Richtig ist /);
+  assert.match(t, /erste Antwort (?:von .* )?war /);
   assert.ok(t.includes(String(q.options[falsch]).replace(/<[^>]+>/g, '').trim().slice(0, 10)), 'first answer shown');
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -108,7 +112,7 @@ test('a practice sheet on one topic straight from the quest', async () => {
   await ctx.close();
 });
 
-test('basis line shows how much help was used: with help, of them with an example', async () => {
+test('activity counts only first answers and never infers requests from later attempts or legacy help flags', async () => {
   const { ctx, page } = await appOeffnen(browser, server.url);
   const a = (o) => ({ day: tag(1), skill: 'round', level: 2, attempt: 1, ok: true, help: false, ...o });
   await page.evaluate((log) => localStorage.setItem('bq2_attempts', JSON.stringify(log)),
@@ -118,9 +122,12 @@ test('basis line shows how much help was used: with help, of them with an exampl
   // E1: level 2 is one line, the details are in "ⓘ Worauf beruht das?"
   const k = page.locator('[data-parent-quest="round"]');
   await k.locator(':scope > summary').click();
-  assert.match(await k.locator('.pq2').textContent(), /Übungsstand in Big Quest[\s\S]*\d+ Aufgaben · 2 selbst gelöst/);
-  assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),true,'Guide statistics default open');
-  const stat=label=>k.locator('details.pbasis .bq-stat').filter({has:page.locator('.bq-muted',{hasText:label})});
-  assert.equal(await stat('selbst gelöst').locator('strong').innerText(),'2');assert.equal(await stat('mit Hilfe').locator('strong').innerText(),'3 (davon 1 mit Beispiel)');
+  assert.match(await k.locator('.pq2').textContent(),/Noch keine gewerteten Antworten auf Klassenniveau/);
+  assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),false,'Stand 7 practice details start closed');
+  await k.locator('.pbasis > summary').click();assert.equal(await k.locator('.pcounts').isVisible(),true);
+  const stat=key=>k.locator('details.pbasis [data-practice-count="'+key+'"] td').textContent();
+  assert.equal(await stat('answered'),'5 an 1 Tag');assert.equal(await stat('firstRight'),'4');
+  for(const key of ['hint','example','solution'])assert.equal(await stat(key),'Keine Angabe');
+  assert.doesNotMatch(await k.innerText(),/selbst gelöst|mit Hilfe/);
   await ctx.close();
 });
