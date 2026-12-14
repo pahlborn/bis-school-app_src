@@ -4,7 +4,7 @@
 
 ## 13 Klickfolgen aus #438
 
-Die [ursprüngliche Vorprüfung](../stand7-daten/README.md) wurde vor der Änderung auf `e0ada47` wiederholt. Der Anwendungscode entspricht `f8c32ff`. Die [erweiterte Probe](../stand7-daten/probe.mjs) kontrolliert zusätzlich die tatsächlich ausgegebenen Werte. Jeweils ein frischer Browserkontext und eine synthetische Rundungsaufgabe pro Fall, im normalen Build und in der Testbauart. Beide Bauarten liefern je Spalte dieselben Werte.
+Die [ursprüngliche Vorprüfung](../stand7-daten/README.md) wurde vor der Änderung auf `e0ada47` wiederholt. Der Anwendungscode entspricht `f8c32ff`. Die [erweiterte Probe](../stand7-daten/probe.mjs) kontrolliert zusätzlich die tatsächlich ausgegebenen Werte. Jeweils ein frischer Browserkontext und eine synthetische Rundungsaufgabe pro Fall, im normalen Build und in der Testbauart. Beide Bauarten liefern je Spalte dieselben Werte. Die Werte der neuen Anzeige wurden auf `cfd3a78` nochmals geprüft.
 
 **Alt** und **neu** zählen beantwortete Aufgaben. Bei null blendete die alte Karte die Anzahl aus. **T / B / L** sind die separat gespeicherten Aufrufe von Tipp, Beispiel und Lösungsanzeige. Null bedeutet hier, dass kein Ereignis vorliegt. Die Oberfläche zeigt bei unbekanntem Angebot „Keine Angabe“ oder „Unknown“. **Klasse** zählt Einträge in der Auswertung auf Klassenniveau. **Wertung** gibt für den jeweils einzigen Bewertungseintrag das Paar aus Stufe und Erfolg (1 oder 0) wieder.
 
@@ -30,8 +30,8 @@ Die ursprüngliche Einstufungsprobe ergänzt elf feste, richtige Antworten um di
 
 ## Was die Zahlen aussagen
 
-- **Aktivität** · Der Speicher umfasst maximal 200 Protokollzeilen über alle Themen. Die Anzeige nennt nur den darin belegten Ausschnitt. Bei einem älteren Besuchswert aus der früheren Zählweise lässt sich aus einem kleineren aktuellen Wert keine Übungspause ableiten. Die Besuchszeile bleibt dann neutral.
-- **Umfang und Tendenz** · Vier zusätzliche Lösungszeilen bei derselben Aufgaben-ID ändern die Stichprobe von 7, 15 bzw. 16 Erstantworten nicht. Bei 7 bleiben es erste Belege, bei 15 ist noch keine Tendenz belastbar, bei 16 zeigt die Probe eine steigende Tendenz. Die beiden Hälften benötigen je mindestens drei belegte Tage. Die Quote verwendet weiter richtige Erstversuche ohne Hilfemarkierung. Die Grenze für breitere Belege bleibt bei 20.
+- **Aktivität** · Der Speicher umfasst maximal 200 Protokollzeilen über alle Themen. Die Anzeige nennt nur den darin belegten Ausschnitt. Bei vollständig verdrängten Antwortzeilen lässt sich die Zahl der eigenen Antworten nicht aus den erhaltenen Wertungen ableiten. Die [Probe zu C1](Nacharbeit.md) unterscheidet das von der belegten Null bei TL oder TBL. Bei einem älteren Besuchswert aus der früheren Zählweise lässt sich aus einem kleineren aktuellen Wert keine Übungspause ableiten. Die Besuchszeile bleibt dann neutral.
+- **Tendenz** · Vier zusätzliche Lösungszeilen bei derselben Aufgaben-ID ändern die Stichprobe von 7, 15 bzw. 16 Erstantworten nicht. Bei 7 und 15 erscheint keine Tendenz, bei 16 zeigt die Probe eine steigende Tendenz. Die beiden Hälften benötigen je mindestens drei belegte Tage. Die Quote verwendet weiter richtige Erstversuche ohne Hilfemarkierung. Die Karte verzichtet auf interne Bezeichnungen zum Belegumfang.
 - **Klassenniveau** · Bis zu 20 jüngste Wertungen der Stufe 2 bilden den gemeinsamen Ausschnitt für Zähler, Nenner und Prozent. Bei leerem Ausschnitt gibt es kein erfundenes 0 %. Die Einstufung kommt aus `standOf`. Sie kann auch andere Stufen berücksichtigen.
 - **Quellen und Belege** · Schuldatum, Einstufung und Text bleiben an ihre Quelle gebunden. Ein abweichender Entwicklungsbereich behält sein eigenes Ziel. Geprüft sind u. a. RS, E, mehrere Bewertungen, keine Evaluation, fehlende Namen, unsichere Bestätigung, andere Quest und fehlendes Datum. Ein konkretes Wiederholungsbeispiel erscheint nur bei passender Aufgabe, Erstantwort und Lösung. Die Probe erklärt die gesuchte ungerade Zahl 8.149 und die Eingabe 8.150, mit lokalisierter Schreibweise in beiden Sprachen.
 
@@ -56,7 +56,7 @@ Argus verglich mit [diesem Ablauf](vergleich.mjs) und Zufallsstartwert 440007 je
 | pause22 | C | ja | 18 | 4 | ja |
 | support | RS | ja | 20 | 4 | nein |
 
-Alle 28 Datensätze sind in ihrer jeweiligen Bauart vor und nach der Änderung identisch. Verglichen wurden auch die Zeitpunkte und Belege für Erreichen und Bestätigung, offene Ziele, gespeicherte Antworten, Wertungen und Verlauf, Wiederholungsstufen, Fälligkeitsdaten, Fokus, acht Tagesaufgaben, sechs Blattaufgaben und die angepasste Runde. Der Aufruf der Fachansicht ließ die untersuchten Daten unverändert.
+Alle 28 Datensätze sind in ihrer jeweiligen Bauart auf `e0ada47`, `c693264` und `cfd3a78` identisch. [Argus-Messwerte](argus.json) Verglichen wurden auch die Zeitpunkte und Belege für Erreichen und Bestätigung, offene Ziele, gespeicherte Antworten, Wertungen und Verlauf, Wiederholungsstufen, Fälligkeitsdaten, Fokus, acht Tagesaufgaben, sechs Blattaufgaben und die angepasste Runde. Der Aufruf der Fachansicht ließ die untersuchten Daten unverändert.
 
 | SHA-256 der serialisierten 14 Datensätze | Vorher und nachher |
 |---|---|

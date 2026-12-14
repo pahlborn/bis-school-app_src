@@ -1,203 +1,384 @@
 {
+  "task": "#440 C1/C2",
   "role": "Argus",
-  "scope": "#440 · R4–R7, #438, school sources, roles, grade, goal confirmation, task selection, due dates",
+  "baseline": "c693264ec80edae7bb9bbbc0304a4e375239fd0c",
+  "sha": "cfd3a7888cfaf165cbec3fe1cf45a7e5d9244661",
   "synthetic": true,
-  "serial": true,
-  "sha": "19e9f6877cd5a3173acf340415923311dbd36f74",
-  "baseline": "e0ada473d5e42cc9a87c2b423b99da4683074f63",
-  "node": "v22.24.0",
-  "seed": 440007,
-  "startUtc": "2026-12-14T16:49:30.095Z",
-  "endUtc": "2026-12-14T16:53:51.570Z",
-  "phases": [
-    [
-      "comparison",
-      "both",
-      0,
-      3064
+  "now": "2026-12-14T12:00:00.000Z",
+  "seed": 440108,
+  "builds": [
+    "live",
+    "test"
+  ],
+  "languages": [
+    "de",
+    "en-US"
+  ],
+  "serial": [
+    {
+      "label": "window",
+      "startedUTC": "2026-12-14T20:32:41Z",
+      "endedUTC": "2026-12-14T20:33:03Z",
+      "exit": 0,
+      "ms": 22104
+    },
+    {
+      "label": "comparison",
+      "startedUTC": "2026-12-14T20:33:03Z",
+      "endedUTC": "2026-12-14T20:33:06Z",
+      "exit": 0,
+      "ms": 2646
+    },
+    {
+      "label": "live-roles",
+      "startedUTC": "2026-12-14T20:33:06Z",
+      "endedUTC": "2026-12-14T20:33:18Z",
+      "exit": 0,
+      "ms": 12275
+    },
+    {
+      "label": "live-clicks",
+      "startedUTC": "2026-12-14T20:33:18Z",
+      "endedUTC": "2026-12-14T20:33:31Z",
+      "exit": 0,
+      "ms": 12988
+    },
+    {
+      "label": "test-roles",
+      "startedUTC": "2026-12-14T20:33:31Z",
+      "endedUTC": "2026-12-14T20:33:43Z",
+      "exit": 0,
+      "ms": 11991
+    },
+    {
+      "label": "test-clicks",
+      "startedUTC": "2026-12-14T20:33:43Z",
+      "endedUTC": "2026-12-14T20:33:57Z",
+      "exit": 0,
+      "ms": 13394
+    },
+    {
+      "label": "guard",
+      "startedUTC": "2026-12-14T20:34:04Z",
+      "endedUTC": "2026-12-14T20:34:08Z",
+      "exit": 0,
+      "ms": 4408
+    },
+    {
+      "label": "live-C",
+      "startedUTC": "2026-12-14T20:34:08Z",
+      "endedUTC": "2026-12-14T20:34:19Z",
+      "exit": 0,
+      "ms": 10826
+    },
+    {
+      "label": "test-C",
+      "startedUTC": "2026-12-14T20:34:19Z",
+      "endedUTC": "2026-12-14T20:34:32Z",
+      "exit": 0,
+      "ms": 12886
+    }
+  ],
+  "pins": {
+    "head": "cfd3a7888cfaf165cbec3fe1cf45a7e5d9244661",
+    "baseline": "e0ada473d5e42cc9a87c2b423b99da4683074f63",
+    "orig": "c693264ec80edae7bb9bbbc0304a4e375239fd0c",
+    "edits": 46,
+    "functions": 31,
+    "changed": [
+      "assessQuest",
+      "basisHTML",
+      "parentPracticeGuide",
+      "parentPracticeStatus",
+      "parentSubjectHTML"
     ],
-    [
-      "legacy",
-      "live",
-      0,
-      794
+    "restored": true,
+    "srcUnchanged": true
+  },
+  "window": {
+    "casesPerBuildAndLanguage": 46,
+    "groups": {
+      "goalDateWindow": 36,
+      "return": 2,
+      "hintOrSolution": 4,
+      "undated": 4
+    },
+    "eventsPerBuildAndLanguage": 43,
+    "legacyVariants": 3,
+    "unchangedProjectionHashes": 43,
+    "examples": [
+      [
+        "held-26-0",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-188",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-189",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "11 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "11 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-199",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "1 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "1 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-200",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          null
+        ]
+      ],
+      [
+        "held-26-201",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          null
+        ]
+      ],
+      [
+        "open-22-200",
+        12,
+        "c",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-22",
+          "moon",
+          null
+        ]
+      ],
+      [
+        "open-21-200",
+        12,
+        "c",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-23",
+          null,
+          null
+        ]
+      ],
+      [
+        "returned",
+        13,
+        "m",
+        [
+          "2026-12-14",
+          null,
+          "1 an 1 Tag"
+        ],
+        [
+          "2026-12-14",
+          null,
+          "1 an 1 Tag"
+        ]
+      ],
+      [
+        "onlyTL",
+        1,
+        "c",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon",
+          "0"
+        ]
+      ],
+      [
+        "freshTL-evicted",
+        13,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-12-14",
+          null,
+          "Keine Angabe"
+        ]
+      ],
+      [
+        "fresh-hint-evicted",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "Keine Angabe"
+        ]
+      ],
+      [
+        "noDate",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
     ],
-    [
-      "noanswer",
-      "both",
-      0,
-      1161
+    "columns": [
+      "case",
+      "ratings",
+      "level",
+      "before",
+      "after"
     ],
-    [
-      "roles",
-      "live",
-      0,
-      11883
+    "beforeAfterColumns": [
+      "latestDate",
+      "indicator",
+      "answeredCellDeOrNull"
     ],
-    [
-      "suite",
-      "live",
-      0,
-      110481
+    "sha256": {
+      "window.mjs": "7e1be80c8b93dd4db4e196cc910130fc1fc343dcb834de643747f7c9ce8b9c48",
+      "window-c693264.json": "5a5bfa7d37b829640504877fc1d4885f602e31288752771a73c97c7c6e9326d9",
+      "window-cfd3a78.json": "c88c1bda9ee80cb85281d65e622a51539d451720a48dc2ce07ee5ff27032593c"
+    }
+  },
+  "journeys": {
+    "against": [
+      "e0ada473d5e42cc9a87c2b423b99da4683074f63",
+      "c693264ec80edae7bb9bbbc0304a4e375239fd0c"
     ],
-    [
-      "roles",
-      "test",
-      0,
-      10642
-    ],
-    [
-      "suite",
-      "test",
-      0,
-      123226
+    "identical": {
+      "live": 14,
+      "test": 14
+    },
+    "sha256": {
+      "live": "98350f9a685c0258a4607f6fe68cd70a2bb36101d0cbe0bfd737f87dd167b1bc",
+      "test": "7ba844f4e1787cd1d73aee7d354b16935a4a7af7d683f71873d6153296bd4acc"
+    }
+  },
+  "clicks": {
+    "passedPerBuild": 13,
+    "source": "docs/pruefung/stand7-daten/probe.mjs",
+    "sha256": "35af01923f0633a26f4e0cc5ff51cb4bf9e44350fd46342e512adcf8b11e423c"
+  },
+  "roles": {
+    "capturesPerBuild": 13,
+    "sha256": "d6e9ae9ca126e599494773ce56d61f21436ba6ffd7f7a79097e4047904a0d657",
+    "scenarios": [
+      "parent",
+      "learning + school",
+      "learning only",
+      "revoked"
     ]
-  ],
-  "builds": {
-    "live": {
-      "suite": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "cancelled": 0,
-        "skipped": 0
-      },
-      "failures": [],
-      "#438": 13,
-      "roleCaptures": 13,
-      "identicalStates": 14,
-      "clickRowsSha256": "575dded812bbc6a92f4143791ee7bded32c79a9883ae433bf9d31f85c5051d03"
+  },
+  "targeted": {
+    "guard": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
     },
-    "test": {
-      "suite": {
-        "tests": 11,
-        "pass": 11,
-        "fail": 0,
-        "cancelled": 0,
-        "skipped": 0
-      },
-      "failures": [],
-      "#438": 13,
-      "roleCaptures": 13,
-      "identicalStates": 14,
-      "clickRowsSha256": "575dded812bbc6a92f4143791ee7bded32c79a9883ae433bf9d31f85c5051d03"
+    "live-C": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "test-C": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
     }
   },
-  "sha256": {
-    "comparison-19e9f68-both.log": "5634478379d368d334c710cacd382c361ebc94c6a6f1e2f8cecad999a1438088",
-    "legacy-19e9f68-live.log": "7c5342e2369e87d5da1bb331989cf57b24416b1383184c96f0554dfcc2098b7c",
-    "noanswer-19e9f68-both.log": "ef395fc61e5c78618924c23e2af7500fc8cbbf593457766715b60baca932e5a9",
-    "roles-19e9f68-live.log": "d6e9ae9ca126e599494773ce56d61f21436ba6ffd7f7a79097e4047904a0d657",
-    "suite-19e9f68-live.log": "c3852eed2cd4830df711dddede4e705212c2642e793e6f818a43fa1d8b39d169",
-    "roles-19e9f68-test.log": "d6e9ae9ca126e599494773ce56d61f21436ba6ffd7f7a79097e4047904a0d657",
-    "suite-19e9f68-test.log": "d5fd837c1fd97d178d3f163fe5adbc35a0c8ac2f1b106ca08b8f345c7af353c6",
-    "before.json": "0f5e143e1132dbbe5cc9db735fdd7ceda3a851ab5c283911e489fb2e0c1b11d8",
-    "after-19e9f68.json": "bcf85bc0e1885bd3c0a9c56dff614a40faba468c93a9ac66475789d207c64c10",
-    "measure.mjs": "fe4d3da53749df3574af1fba5c3d0414caec2e3cb908987b29be214ee97b16ad",
-    "role2.mjs": "9ac4ffb8f3c88f2880b99841b6c7d0f92af8224dc63ecf27981582eed7181ee9",
-    "noanswer.mjs": "22ade9ae357edffd3f3acdbd1d4a6e2f62c75cb7971fee8d8044b3ec4f42e4fa",
-    "compareglance.mjs": "807bf9e5cd4e3cd6e84c58193307bc519212305c2f8887b8298d22065ef34683",
-    "checkfinal.py": "e26a5e310ad464175b9d026a095827b826dda38d1498941f063a808dcdd2e423",
-    "runs-19e9f68.json": "f1c81f18756d7ee866f78a3bbdf180e5df17ca2b114e965685611049e169c949",
-    "checkresults.py": "225cde74dcc2f61be026989ed9fb8315224880805ab37fa78b768cea8a365558",
-    "checkpost.py": "693e67356c31452dacc480772ee6b806c319b617a3a7c787dc1754374ed9dfce",
-    "checkpostfinal.py": "36dc5e7d615b2d2275c43f2ce8c51a9da625c27194e9b406e314a9e040c6fc78",
-    "checka1.mjs": "8d3ec62cb6e35311df5f6c7dd68116b1594f2b081c689a302926e483c833d5ea",
-    "legacytest.mjs": "970b10b607fd577629ede6f5e099c48e9e12411b13ac07a89f19999c46094033",
-    "finalize.py": "d0388eeec9beeb0b567cd57ebce1b1e5437a724635c68ff1567ae90316fe7ed9"
-  },
-  "phaseColumns": [
-    "name",
-    "build",
-    "exit",
-    "ms"
-  ],
-  "status": "passed",
-  "postchecks": [
-    {
-      "name": "legacy",
-      "sha": "19e9f6877cd5a3173acf340415923311dbd36f74",
-      "build": "test",
-      "start": "2026-12-14T16:53:51.828Z",
-      "end": "2026-12-14T16:53:52.597Z",
-      "ms": 769,
-      "exit": 0,
-      "log": "legacy-19e9f68-test.log",
-      "sha256": "7c5342e2369e87d5da1bb331989cf57b24416b1383184c96f0554dfcc2098b7c"
-    },
-    {
-      "name": "a1",
-      "sha": "19e9f6877cd5a3173acf340415923311dbd36f74",
-      "build": "test",
-      "start": "2026-12-14T16:53:52.626Z",
-      "end": "2026-12-14T16:53:52.784Z",
-      "ms": 158,
-      "exit": 0,
-      "log": "a1-19e9f68-test.log",
-      "sha256": "4805f0c6bc71c758b03afcce1b37da8d7125f1bd2401c06c0bc74640491cd6eb"
-    }
-  ],
-  "deltaBase": "3cfe1cd8086895cf6bda9a3234e5e04bc821ec46",
-  "review": {
-    "verdict": "PASS",
-    "signal": "RA_AGREED",
-    "R4": "passed",
-    "R5": "passed",
-    "R6": "passed",
-    "R7": "passed",
-    "A1": "passed",
-    "changedPaths": [
-      "tests/elternbereich-d4.test.mjs"
-    ],
-    "productChangesSinceDeltaBase": 0
-  },
-  "endPostUtc": "2026-12-14T16:53:52.784Z",
-  "eventProof": {
-    "sha": "19e9f6877cd5a3173acf340415923311dbd36f74",
-    "originalExpectationsPreserved": true,
-    "expectationsSha256": "04fa48b590fa5b746ac307dd6d6fd00021a59a473fb0123c69a3469481e799c0",
-    "validSchoolImports": 1,
-    "validIndependentAnswers": 6,
-    "stages": [
-      {
-        "answers": 0,
-        "confirmed": false,
-        "independent": 0
-      },
-      {
-        "answers": 1,
-        "confirmed": false,
-        "independent": 1
-      },
-      {
-        "answers": 2,
-        "confirmed": false,
-        "independent": 2
-      },
-      {
-        "answers": 3,
-        "confirmed": false,
-        "independent": 3
-      },
-      {
-        "answers": 4,
-        "confirmed": false,
-        "independent": 4
-      },
-      {
-        "answers": 5,
-        "confirmed": false,
-        "independent": 5
-      },
-      {
-        "answers": 6,
-        "confirmed": true,
-        "independent": 6
-      }
-    ],
-    "withoutSchoolImport": false,
-    "twoAssisted": false,
-    "reversed": true,
-    "duplicated": true
-  }
+  "verdict": "PASS",
+  "exclusions": [
+    "full suite",
+    "physical devices",
+    "VoiceOver",
+    "Safari/WebKit",
+    "release"
+  ]
 }
