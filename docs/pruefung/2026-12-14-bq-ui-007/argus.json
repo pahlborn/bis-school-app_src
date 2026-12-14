@@ -1,0 +1,384 @@
+{
+  "task": "#440 C1/C2",
+  "role": "Argus",
+  "baseline": "c693264ec80edae7bb9bbbc0304a4e375239fd0c",
+  "sha": "cfd3a7888cfaf165cbec3fe1cf45a7e5d9244661",
+  "synthetic": true,
+  "now": "2026-12-14T12:00:00.000Z",
+  "seed": 440108,
+  "builds": [
+    "live",
+    "test"
+  ],
+  "languages": [
+    "de",
+    "en-US"
+  ],
+  "serial": [
+    {
+      "label": "window",
+      "startedUTC": "2026-12-14T20:32:41Z",
+      "endedUTC": "2026-12-14T20:33:03Z",
+      "exit": 0,
+      "ms": 22104
+    },
+    {
+      "label": "comparison",
+      "startedUTC": "2026-12-14T20:33:03Z",
+      "endedUTC": "2026-12-14T20:33:06Z",
+      "exit": 0,
+      "ms": 2646
+    },
+    {
+      "label": "live-roles",
+      "startedUTC": "2026-12-14T20:33:06Z",
+      "endedUTC": "2026-12-14T20:33:18Z",
+      "exit": 0,
+      "ms": 12275
+    },
+    {
+      "label": "live-clicks",
+      "startedUTC": "2026-12-14T20:33:18Z",
+      "endedUTC": "2026-12-14T20:33:31Z",
+      "exit": 0,
+      "ms": 12988
+    },
+    {
+      "label": "test-roles",
+      "startedUTC": "2026-12-14T20:33:31Z",
+      "endedUTC": "2026-12-14T20:33:43Z",
+      "exit": 0,
+      "ms": 11991
+    },
+    {
+      "label": "test-clicks",
+      "startedUTC": "2026-12-14T20:33:43Z",
+      "endedUTC": "2026-12-14T20:33:57Z",
+      "exit": 0,
+      "ms": 13394
+    },
+    {
+      "label": "guard",
+      "startedUTC": "2026-12-14T20:34:04Z",
+      "endedUTC": "2026-12-14T20:34:08Z",
+      "exit": 0,
+      "ms": 4408
+    },
+    {
+      "label": "live-C",
+      "startedUTC": "2026-12-14T20:34:08Z",
+      "endedUTC": "2026-12-14T20:34:19Z",
+      "exit": 0,
+      "ms": 10826
+    },
+    {
+      "label": "test-C",
+      "startedUTC": "2026-12-14T20:34:19Z",
+      "endedUTC": "2026-12-14T20:34:32Z",
+      "exit": 0,
+      "ms": 12886
+    }
+  ],
+  "pins": {
+    "head": "cfd3a7888cfaf165cbec3fe1cf45a7e5d9244661",
+    "baseline": "e0ada473d5e42cc9a87c2b423b99da4683074f63",
+    "orig": "c693264ec80edae7bb9bbbc0304a4e375239fd0c",
+    "edits": 46,
+    "functions": 31,
+    "changed": [
+      "assessQuest",
+      "basisHTML",
+      "parentPracticeGuide",
+      "parentPracticeStatus",
+      "parentSubjectHTML"
+    ],
+    "restored": true,
+    "srcUnchanged": true
+  },
+  "window": {
+    "casesPerBuildAndLanguage": 46,
+    "groups": {
+      "goalDateWindow": 36,
+      "return": 2,
+      "hintOrSolution": 4,
+      "undated": 4
+    },
+    "eventsPerBuildAndLanguage": 43,
+    "legacyVariants": 3,
+    "unchangedProjectionHashes": 43,
+    "examples": [
+      [
+        "held-26-0",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-188",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "12 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-189",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "11 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "11 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-199",
+        12,
+        "m",
+        [
+          "2026-11-18",
+          "moon-star",
+          "1 an 1 Tag"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "1 an 1 Tag"
+        ]
+      ],
+      [
+        "held-26-200",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          null
+        ]
+      ],
+      [
+        "held-26-201",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          null
+        ]
+      ],
+      [
+        "open-22-200",
+        12,
+        "c",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-22",
+          "moon",
+          null
+        ]
+      ],
+      [
+        "open-21-200",
+        12,
+        "c",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-23",
+          null,
+          null
+        ]
+      ],
+      [
+        "returned",
+        13,
+        "m",
+        [
+          "2026-12-14",
+          null,
+          "1 an 1 Tag"
+        ],
+        [
+          "2026-12-14",
+          null,
+          "1 an 1 Tag"
+        ]
+      ],
+      [
+        "onlyTL",
+        1,
+        "c",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon",
+          "0"
+        ]
+      ],
+      [
+        "freshTL-evicted",
+        13,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-12-14",
+          null,
+          "Keine Angabe"
+        ]
+      ],
+      [
+        "fresh-hint-evicted",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          "2026-11-18",
+          "moon-star",
+          "Keine Angabe"
+        ]
+      ],
+      [
+        "noDate",
+        12,
+        "m",
+        [
+          null,
+          null,
+          "0"
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ]
+    ],
+    "columns": [
+      "case",
+      "ratings",
+      "level",
+      "before",
+      "after"
+    ],
+    "beforeAfterColumns": [
+      "latestDate",
+      "indicator",
+      "answeredCellDeOrNull"
+    ],
+    "sha256": {
+      "window.mjs": "7e1be80c8b93dd4db4e196cc910130fc1fc343dcb834de643747f7c9ce8b9c48",
+      "window-c693264.json": "5a5bfa7d37b829640504877fc1d4885f602e31288752771a73c97c7c6e9326d9",
+      "window-cfd3a78.json": "c88c1bda9ee80cb85281d65e622a51539d451720a48dc2ce07ee5ff27032593c"
+    }
+  },
+  "journeys": {
+    "against": [
+      "e0ada473d5e42cc9a87c2b423b99da4683074f63",
+      "c693264ec80edae7bb9bbbc0304a4e375239fd0c"
+    ],
+    "identical": {
+      "live": 14,
+      "test": 14
+    },
+    "sha256": {
+      "live": "98350f9a685c0258a4607f6fe68cd70a2bb36101d0cbe0bfd737f87dd167b1bc",
+      "test": "7ba844f4e1787cd1d73aee7d354b16935a4a7af7d683f71873d6153296bd4acc"
+    }
+  },
+  "clicks": {
+    "passedPerBuild": 13,
+    "source": "docs/pruefung/stand7-daten/probe.mjs",
+    "sha256": "35af01923f0633a26f4e0cc5ff51cb4bf9e44350fd46342e512adcf8b11e423c"
+  },
+  "roles": {
+    "capturesPerBuild": 13,
+    "sha256": "d6e9ae9ca126e599494773ce56d61f21436ba6ffd7f7a79097e4047904a0d657",
+    "scenarios": [
+      "parent",
+      "learning + school",
+      "learning only",
+      "revoked"
+    ]
+  },
+  "targeted": {
+    "guard": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "live-C": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "test-C": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  },
+  "verdict": "PASS",
+  "exclusions": [
+    "full suite",
+    "physical devices",
+    "VoiceOver",
+    "Safari/WebKit",
+    "release"
+  ]
+}
