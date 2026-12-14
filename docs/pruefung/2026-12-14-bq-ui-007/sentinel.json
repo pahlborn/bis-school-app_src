@@ -1,0 +1,1228 @@
+{
+  "synthetic": true,
+  "scope": "#440 C1/C2 · 820 × 1180 · DE light / EN-US dark · 2026-12-14 12:00 UTC",
+  "cases": [
+    {
+      "id": "live-de-full",
+      "fixture": {
+        "attempts": 12,
+        "ev": 12,
+        "log": 12
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "12\nan 1 Tag",
+        "failedChecks": [
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "12\nan 1 Tag",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-de-partial",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 1
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "1\nan 1 Tag",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "1\nan 1 Tag",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-de-missing",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-de-open",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": "18.11.2026",
+        "icon": "moon",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-de-day21",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "explained",
+          "distinct",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-de-day22",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "22.11.2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-de-unknown",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "undated",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": "Übungsdatum unbekannt",
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-de-return",
+      "fixture": {
+        "attempts": 200,
+        "ev": 13,
+        "log": 1
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\nan 1 Tag",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\nan 1 Tag",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-full",
+      "fixture": {
+        "attempts": 12,
+        "ev": 12,
+        "log": 12
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "12\non 1 day",
+        "failedChecks": [
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "12\non 1 day",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-partial",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 1
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "1\non 1 day",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "1\non 1 day",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-missing",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-open",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": "Nov 18, 2026",
+        "icon": "moon",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-day21",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "explained",
+          "distinct",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-day22",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 22, 2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-unknown",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "undated",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": "Practice date unknown",
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "live-en-return",
+      "fixture": {
+        "attempts": 200,
+        "ev": 13,
+        "log": 1
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\non 1 day",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\non 1 day",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-full",
+      "fixture": {
+        "attempts": 12,
+        "ev": 12,
+        "log": 12
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "12\nan 1 Tag",
+        "failedChecks": [
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "12\nan 1 Tag",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-partial",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 1
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "1\nan 1 Tag",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": "1\nan 1 Tag",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-missing",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "18.11.2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-open",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": "18.11.2026",
+        "icon": "moon",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-day21",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "explained",
+          "distinct",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-day22",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": "22.11.2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-unknown",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "undated",
+        "level": "Consolidating (C)",
+        "percent": "75 %",
+        "held": false,
+        "date": "Übungsdatum unbekannt",
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-de-return",
+      "fixture": {
+        "attempts": 200,
+        "ev": 13,
+        "log": 1
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\nan 1 Tag",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92 %",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\nan 1 Tag",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-full",
+      "fixture": {
+        "attempts": 12,
+        "ev": 12,
+        "log": 12
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "12\non 1 day",
+        "failedChecks": [
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "12\non 1 day",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-partial",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 1
+      },
+      "vorher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "1\non 1 day",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": "1\non 1 day",
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-missing",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 18, 2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-open",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": "Nov 18, 2026",
+        "icon": "moon",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-day21",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "explained",
+          "distinct",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-day22",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "moon",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "last",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": "Nov 22, 2026",
+        "icon": "moon-star",
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-unknown",
+      "fixture": {
+        "attempts": 200,
+        "ev": 12,
+        "log": 0
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": null,
+        "icon": null,
+        "count": "0",
+        "failedChecks": [
+          "status",
+          "date",
+          "explained",
+          "distinct",
+          "statusText",
+          "helpTitle",
+          "noFalseZero",
+          "closed",
+          "guide"
+        ]
+      },
+      "nachher": {
+        "id": "undated",
+        "level": "Consolidating (C)",
+        "percent": "75%",
+        "held": false,
+        "date": "Practice date unknown",
+        "icon": null,
+        "count": null,
+        "failedChecks": []
+      }
+    },
+    {
+      "id": "test-en-return",
+      "fixture": {
+        "attempts": 200,
+        "ev": 13,
+        "log": 1
+      },
+      "vorher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\non 1 day",
+        "failedChecks": [
+          "explained",
+          "helpTitle",
+          "closed",
+          "guide",
+          "copy"
+        ]
+      },
+      "nachher": {
+        "id": "current",
+        "level": "Meeting expectations (M)",
+        "percent": "92%",
+        "held": true,
+        "date": null,
+        "icon": null,
+        "count": "1\non 1 day",
+        "failedChecks": []
+      }
+    }
+  ],
+  "vorher": {
+    "head": "c693264ec80edae7bb9bbbc0304a4e375239fd0c",
+    "app": "5ebfcf87c1babbb333e0c51014a23f726cfa93b4bfc495276caa89cf289049ce",
+    "driver": "93d3880168bc165b65158da54f5db2c678be927470c9dcb613cbf611bc9dd15c",
+    "node": "v22.24.0",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37",
+    "started": "2026-12-14T20:30:01.974Z",
+    "finish": "2026-12-14T20:30:41.235Z",
+    "elapsedMs": 39261,
+    "exitCode": 1,
+    "sourceSHA256": "826df540e2593d22ef30c08a590423c8bc6510faf97f497cfd488d2a1aa7289a",
+    "liveAndTestImages": {
+      "initial-de-missing.png": "ea410c50ea0cdd99f7ca3eb6a0b86f00322efca7f6a3014059b5c2bab68f4834",
+      "initial-en-missing.png": "9251102ce828118bbe2ebaca302385388f06f61ad6344cbfdcd2ae41ffde1ca5",
+      "open-de-full.png": "a6c7cd6f9a5ca312ae6b619debc915a5d7d59f6290ea92d1374e84a1d9275abc",
+      "open-de-missing.png": "3fac4de14366e104e92a72161517279bb1ef21895c84cbb087061a9657d4bfc9",
+      "open-de-open.png": "d90a02e293d53666a2d732d1c0d12bbf822344e90a334bf701dcdeea1fc33418",
+      "open-de-partial.png": "7dd2e35efa82c14119ab529ee4fafcd667ad38dbc709d285c6725dc416ecb39e",
+      "open-de-return.png": "4cf17be0cf1168d13a4e71c43c1fac5e589cbad1352eb906d4cc35179938d786",
+      "open-de-unknown.png": "d90a02e293d53666a2d732d1c0d12bbf822344e90a334bf701dcdeea1fc33418",
+      "open-en-full.png": "38b4219b978c59a7ba7ec28ede24d218e222548b24d2dc590ca471e90f86d889",
+      "open-en-missing.png": "aba5a384704bbffcf50979fb56cf985461c64019652b255e5d3fadb706df5a1e",
+      "open-en-open.png": "35c197099697c57a8fdc5edf722bb83c45af1318cd086116e249b0e70844f960",
+      "open-en-partial.png": "8bba6a854f4d7082244be10acb13b945c2bac042348dd4a082ab10b1a788f151",
+      "open-en-return.png": "de82d9abfe644d76497e9c97a4044923bdf79662f970e01a0a02b2a75cc6dbbc",
+      "open-en-unknown.png": "35c197099697c57a8fdc5edf722bb83c45af1318cd086116e249b0e70844f960"
+    }
+  },
+  "nachher": {
+    "head": "cfd3a7888cfaf165cbec3fe1cf45a7e5d9244661",
+    "app": "2688bc7a9e72a37e8f9ae77fa98d8e66c37981354c5a0553d1cbb7e34db5b130",
+    "driver": "93d3880168bc165b65158da54f5db2c678be927470c9dcb613cbf611bc9dd15c",
+    "node": "v22.24.0",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37",
+    "started": "2026-12-14T20:32:36.894Z",
+    "finish": "2026-12-14T20:33:44.777Z",
+    "elapsedMs": 67883,
+    "exitCode": 0,
+    "sourceSHA256": "7a26a8c663ac8d9b5cd59ce6e4966d72ae343398c7aba54fe4f2ca09389e05a5",
+    "liveAndTestImages": {
+      "initial-de-missing.png": "fa9fa1b1167ff2f984d257405d73cfb6461e275ac6fcd414f8ec54e76e5c941c",
+      "initial-en-missing.png": "9ca12e71ebfb09e76abeb7dc0d9db06f19b75e579503fdc3197ce5fb1f7ec23d",
+      "open-de-full.png": "16a85fb32d8301eb3c56445792907b7f466c07a2f306c3b4481964759cf049d3",
+      "open-de-missing.png": "36770f2db121ebcdd970dadbb883ba117b3925b6eb27fd73c3f11d52d984fd36",
+      "open-de-open.png": "0e33d0d35126b2afbd81e4eb9559316fc6d9c738a44ba49a5866d6f6fbdcac50",
+      "open-de-partial.png": "f7a5e6b16e139260a94ba8cd6bff926a9385e4a7aae62991aa883e3923af3b86",
+      "open-de-return.png": "442c36d15a49db2c4ca4405bb508b1567b68601eb23ca00cf610775bc5f3ce56",
+      "open-de-unknown.png": "a979a85b21cad90530ce8ff4d233f01ed8097a77b473d6bd6d608ce50f608b38",
+      "open-en-full.png": "56412e96a411de216373c89b7e60745c79da07ad17b4528078db443d8f89c9eb",
+      "open-en-missing.png": "33d1ed870ab69105bc644ac458faa12bb4809b5bbb3ceccc39ccbcc75f3cc322",
+      "open-en-open.png": "cc90138e9e2acad7dc3500a9ce03353a26534df3766c965da0723b43d1685b79",
+      "open-en-partial.png": "483432a0427a84baee39e1cce107897621329f4b2a49f94cbf629f9d2dcb23af",
+      "open-en-return.png": "6c879875893f9f9723cb7e7d6ba91402fdeb556e4ba0dafa1b144a358e493fa0",
+      "open-en-unknown.png": "cf598b69baae4ab2d1df1e0420ed82b9066b08a87f2ff935b6b27425b753a7b9"
+    }
+  }
+}

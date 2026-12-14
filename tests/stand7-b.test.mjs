@@ -18,12 +18,14 @@ for(const lang of ['de','en'])test('SG-CR-003–006 · '+lang+' · help, chapter
   const helpHash=new URL(p.url()).hash,query=helpHash.split('?')[1];
   assert.ok(new URLSearchParams(query).get('kind'));
   await expand(p,'#pQuickAnswers');await expand(p,'[data-faq="support"]');
+  assert.match(await p.locator('[data-faq="colors"]').textContent(),lang==='de'?/sechs gewertete Einträge/:/six scored entries/);
   for(const key of chapters){
     const link=p.locator('#pLearnMore [data-parent-manual="'+key+'"]');
     assert.equal(await link.getAttribute('href'),'#eltern/handbuch/'+key+'?'+query);
     await link.scrollIntoViewIfNeeded();await link.focus();await p.keyboard.press('Enter');
     const chapter=p.locator('[data-manual-chapter="'+key+'"]');
     await chapter.waitFor();assert.ok(await chapter.locator('p').count()>=3);
+    if(key==='practice-focus')assert.match(await chapter.innerText(),lang==='de'?/sechs gewerteten Einträgen.*ohne eigene Antwort/:/six scored entries.*didn’t answer/);
     assert.ok(await p.locator('#pManualTitle').evaluate(e=>e===document.activeElement));
     await p.goBack();await link.waitFor();
     assert.equal(new URL(p.url()).hash,helpHash);
