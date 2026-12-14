@@ -590,6 +590,8 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 
 .bq .psw:disabled{color:var(--bq-disabled-ink)}
 .bq .bq-inline-link{min-height:0;min-width:0;width:auto;height:auto;display:inline;margin:0;padding:0;font:inherit;vertical-align:baseline}
+/* The sync help action stands alone, outside the notice text. */
+.bq [data-parent-load-notice] a[data-parent-load-help]{display:inline-flex;align-items:center;min-height:46px;min-width:44px}
 @media(max-width:520px){.phdr .phdr-act{margin-left:0}}
 /* The guide has no child subject board: preserve its existing placement, using shared cards/tokens. */
 .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bq .subject{display:flex;flex-direction:column;align-items:flex-start;text-align:start}
@@ -988,7 +990,7 @@ if(!(kontoNeuLink && kontoNeuLink.start)) kontoNeuWeg();
 /* task "Abgleich in der App" (KONTO_UI only): the state of the sync on this device, in memory - letzter: end of the last
    confirmed sync in this account context; versuch: start of the last attempt; wartenBis: the
    storage's hourly limit (wait instead of asking again); neu: own entries since the last sync; timer: the next planned one */
-const kontoStatus={stand:"lokal", lokal:null, letzter:0, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};
+const kontoStatus={stand:"lokal", lokal:null, profil:null, letzter:0, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};
 const $ = s => document.querySelector(s);
 /* SG-CR-007. Presentation timers only. The caller owns the work, the result
    and the right to publish it. No status timer initiates a storage request. */
@@ -1217,7 +1219,8 @@ function eventHook(type, payload, kid){
       personSink=evSchreiber({read:()=>evPersonLog(mine()).liste(), write:l=>evPersonLog(mine()).schreiben(l), device:d, who:eventWho, now});
     }
     const before=eventErrors.length;
-    const r=(own?personSink:eventSink).write(type, payload);
+    const profile=KONTO_UI&&own&&type==='person_set'&&payload?.field==='displayName';
+    const r=profile?kontoProfilSchreiben(payload):(own?personSink:eventSink).write(type,payload);
     // The local log can report a failed write even if the event exists in memory.
     if(type==='answer'&&r.ok&&r.event&&eventErrors.length>before)answerRetry(r.event);
     if(r.ok && !own) evLogs.get('sicht:'+evPre())?.neuLaden();
@@ -2877,7 +2880,7 @@ function show(name,{waitingForParent=false}={}){
   // With accounts, every screen needs a login: children their own, grown-ups only the grown-ups area.
   if(accountsOn() && name!=='login' && !(parentPreview && parentAccess) && !(name==='about' ? (adultUser || studentSession()) : studentSession())) name='login';
   state.screen=name;
-  if(name==='play')refreshAnswerNotices();
+  if(answerNotices.size)refreshAnswerNotices(name);
   document.body.classList.toggle('bq-child-page',name!=='about'&&name!=='login');
   $('#login').hidden=name!=='login';
   if(name==='login' && !$('#loginBody').innerHTML) renderLogin();
@@ -3170,8 +3173,8 @@ function logAttempt(row){
 // A failed local write may already be in the event cache. Keep one retry
 // notice per active child and reuse the original IDs without scoring again.
 const answerNotices=new Set();
-function refreshAnswerNotices(){
-  for(const entry of answerNotices)entry.refresh();
+function refreshAnswerNotices(screen){
+  for(const entry of answerNotices)entry.refresh(screen);
 }
 function answerRetry(answer){
   const pre=evPre(),who=eventWho()?.person,feedback=$('#feedback');
@@ -3194,11 +3197,12 @@ function answerRetry(answer){
       if(Array.isArray(list))for(const e of list)pending.delete(e?.id);
     }
   };
-  const entry={current,refresh(){
+  const entry={current,refresh(screen){
     if(!current())return line.remove();
     prune();
     if(!pending.size)return close();
-    if(!line.isConnected)feedback.after(line);
+    const anchor=screen==='home'?$('#home .me'):feedback;
+    if(anchor.nextElementSibling!==line)anchor.after(line);
     failed();
   },add(event){pending.set(event.id,event);refreshAnswerNotices();}};
   answerNotices.add(entry);
@@ -3215,6 +3219,7 @@ function answerRetry(answer){
     }
     if(pending.size)return failed();
     close();if(KONTO_UI)kontoNeuEintrag();
+    if(pendingUpdate&&state.screen==='home')applyUpdate();
   });
 }
 function hintFeedback(q, response){
@@ -3919,7 +3924,8 @@ async function checkForUpdate(){
   }catch(e){ /* offline or not logged in: try again later */ }
 }
 function applyUpdate(){
-  if(!pendingUpdate||state.screen==='play'||rec||restoreBusy||schoolEvaluationDraft)return;
+  // An update replaces the whole page, including other children's pending answers.
+  if(!pendingUpdate||answerNotices.size||state.screen==='play'||rec||restoreBusy||schoolEvaluationDraft)return;
   if(state.screen==='login'&&($('#loginBody [data-bq-work]')||$('#kontoNeu')||$('#recCode')||
     [...document.querySelectorAll('#loginBody input')].some(field=>field.value)))return;
   const n=pendingUpdate; pendingUpdate=null;
@@ -6671,7 +6677,7 @@ function kontoKontextEnde(){
   for(const op of kontoAuftraege.values())delete op.resume;
   if(kontoOperation){kontoOperation.revoked=true;kontoOperation.abort();}
   kontoBericht=null;
-  Object.assign(kontoStatus,{stand:'lokal',lokal:null,letzter:0,fehler:null,veraltet:[]});
+  Object.assign(kontoStatus,{stand:'lokal',lokal:null,profil:null,letzter:0,fehler:null,veraltet:[]});
 }
 // One writer. A wakeup is not new work. Only a change during the read
 // requires another pass, plus explicitly requested admission/key transitions.
@@ -6779,8 +6785,15 @@ async function kontoAbgleichLauf(operation){
           (k ? anmAbschluss({ablage:localStorage,konto:k,bericht:abschluss,now:Date.now()}) :
             !parentAccess && kontoOffen.size>0 && [...kontoOffen.keys()].every(id=>anmAbschluss({ablage:localStorage,konto:kontoKonto(id),bericht:abschluss,now:Date.now()}))));
       }catch{fehler='unvollstaendig';}
-      if(confirmed)kontoStatus.letzter=Date.now();
-      kontoStatus.stand=confirmed?'bestaetigt':'teilweise';
+      // A complete transport report cannot confirm an unsaved local edit.
+      // Another device may already have saved the submitted value.
+      const draft=kontoStatus.profil;
+      if(confirmed&&draft&&draft.owner===k?.kennung&&kontoEigenerName()===draft.value){
+        kontoProfilErledigt('same',draft.value);
+      }
+      const saved=confirmed&&!kontoStatus.profil;
+      if(saved)kontoStatus.letzter=Date.now();
+      kontoStatus.stand=saved?'bestaetigt':'teilweise';
       kontoStatus.fehler=fehler || (!confirmed?'unvollstaendig':null);
       if(r)kontoBericht=r;
       if(!operation.foreground){
@@ -6930,8 +6943,12 @@ function kontoZeileHTML(){
   }
   if(s.fehler==='zugang'&&!neu)teile.push(`<button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
   if(!parentLoadNotice && s.fehler)teile.push(parentSyncReason(de));
-  if(s.neu&&!s.fehler&&s.stand!=='laeuft'&&parentLoadNotice?.state!=='loading')teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
-  teile.push(s.letzter?(de?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(s.letzter):(de?'Noch nicht geprüft':'Not checked yet'));
+  if(s.profil?.lost)teile.push(de?'Änderung am Anzeigenamen nicht übernommen.':'Display name change not applied.');
+  else if(s.profil)teile.push(de?'Änderung am Anzeigenamen nicht gespeichert.':'Display name change not saved.');
+  else{
+    if(s.neu&&!s.fehler&&s.stand!=='laeuft'&&parentLoadNotice?.state!=='loading')teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
+    teile.push(s.letzter?(de?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(s.letzter):(de?'Noch nicht geprüft':'Not checked yet'));
+  }
   const v=scopedRejectionCount(true);
   if(v) teile.push(`${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
   return teile.join(' · ')+` <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button>`;
@@ -7155,7 +7172,10 @@ function kontoElternStart(user,weiter){
       await parentLoading?.refresh();
       const r=await kontoAbgleich({signal,frisch:true});
       if(!current()||signal.aborted)return;
-      if(!r||kontoStatus.stand!=='bestaetigt')throw new Error('Parent progress loading failed');
+      // A refused local profile edit has its own warning. It does not mean
+      // the children's progress failed to load.
+      const draftOnly=kontoStatus.profil&&kontoStatus.stand==='teilweise'&&!kontoStatus.fehler;
+      if(!r||kontoStatus.stand!=='bestaetigt'&&!draftOnly)throw new Error('Parent progress loading failed');
 
     },
     progress:value=>{
@@ -7186,7 +7206,7 @@ function kontoElternStart(user,weiter){
       if(confirmation){
         const german=PL()==='de';
         confirmation.lang=german?'de':'en-US';
-        confirmation.textContent=value.state==='ready'&&parentLoadNotice&&kontoStatus.letzter?
+        confirmation.textContent=value.state==='ready'&&parentLoadNotice&&!kontoStatus.profil&&kontoStatus.letzter?
           (german?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(kontoStatus.letzter):'';
       }
       const redraw=parentLoadNotice!==null||value.state!=='ready';
@@ -7218,7 +7238,9 @@ function parentLoadingAuffrischen(){
   else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
   const retry=body.querySelector('[data-parent-load-retry]'),work=body.querySelector('[data-parent-work]');
   const help=body.querySelector('[data-parent-load-help]');
-  retry?.addEventListener('click',()=>parentLoading?.start());
+  retry?.addEventListener('click',()=>{
+    if(retry.isConnected&&parentLoadNotice?.state==='error')parentLoading?.start();
+  });
   help?.addEventListener('click',event=>{event.preventDefault();navigateParent('#eltern/hilfe/BQ-3001');});
   if(work)bqActivity.start('retry',work,{deadline:false,busy:body.querySelector('#kSync'),
     next:PL()==='de'?'Sie können diese Seite weiter nutzen.':'You can keep using this page.'});
@@ -7361,16 +7383,124 @@ function kontoProfilSchreibbereit(){
   const log=(evRaw('bq_abgleich')?.['person:'+k.kennung]?.log||[]).map(x=>x.event);
   return log.some(e=>e?.type==='device_added'&&e.author===k.kennung&&e.device===device&&Date.parse(e.at)<=Date.now())&&!log.some(e=>e?.type==='device_removed'&&e.payload.device===device);
 }
+// The writer can return an event even when the browser refused setItem.
+// Always re-read the account log before confirming and before replaying an ID.
+function kontoProfilSchreiben(payload){
+  const k=kontoIch(),device=store.get('evDevice',null);
+  if(!k||!kontoProfilSchreibbereit())return {ok:false};
+  const log=evPersonLog(k.kennung),draft=kontoStatus.profil;
+  const retry=draft?.event;
+  log.neuLaden();
+  const base=kontoEigenerName();
+  let event;
+  if(retry?.author===k.kennung&&retry.device===device&&retry.payload.value===payload.value){
+    event=retry;
+    const list=log.liste();
+    if(!list.some(e=>e.id===event.id))log.schreiben([...list,event]);
+  }else{
+    event=personSink.write('person_set',payload).event;
+  }
+  log.neuLaden();
+  const stored=!!event&&log.liste().some(e=>e.id===event.id&&e.author===k.kennung&&
+    e.type==='person_set'&&e.payload.field==='displayName'&&e.payload.value===payload.value);
+  // The persisted event can lose under the existing last-wins rules.
+  const ok=stored&&kontoEigenerName()===payload.value;
+  kontoStatus.profil=ok?null:{owner:k.kennung,event,value:payload.value,base,lost:stored};
+  if(!ok){
+    if(kontoStatus.stand==='bestaetigt')kontoStatus.stand='teilweise';
+    const confirmation=$('#parentConfirmed');
+    if(confirmation)confirmation.textContent='';
+  }
+  return {ok,event};
+}
+function kontoProfilErledigt(kind,value){
+  kontoStatus.profil=null;
+  if(kontoBlatt?.art!=='meinProfil')return;
+  kontoBlatt.result={kind,value};
+  const field=$('#kDisplayName');
+  if(field)delete field.dataset.dirty;
+}
+function kontoProfilKonflikt(draft,name){
+  return !!draft&&draft.value!==name&&(draft.lost||draft.base!==name);
+}
 function kontoProfilAuffrischen(){
   if(!parentAccess)return;const k=kontoIch();if(!k)return;const name=kontoEigenerName(),de=PL()==='de',label=name?name+' ('+k.anmeldename+')':k.anmeldename;
   const header=$('#kOwnName');if(header)header.textContent=label;
   const menu=$('#kMeinProfil');if(menu)menu.textContent=(de?'Mein Profil':'My profile')+' · '+(name||k.anmeldename);
   if(kontoBlatt?.art!=='meinProfil')return;
   const form=$('#kMeinProfilForm');if(!form)return;const field=form.querySelector('#kDisplayName'),ready=kontoProfilSchreibbereit();
-  form.querySelector('[type="submit"]').disabled=!ready;
-  if(!field.dataset.dirty)field.value=name;
-  const status=form.querySelector('#kDisplayStatus'),text=!ready?(de?'Profil wird geprüft … Bitte nach der Prüfung speichern.':'Checking your profile… Please save after the check.'):kontoBlatt?.saved?(de?'Gespeichert.':'Saved.') : '';
+  const button=form.querySelector('[type="submit"]'),keep=form.querySelector('#kDisplayKeep'),use=form.querySelector('#kDisplayUse');
+  const draft=kontoStatus.profil?.owner===k.kennung?kontoStatus.profil:null;
+  const conflict=kontoProfilKonflikt(draft,name),focused=document.activeElement;
+  if(!field.dataset.dirty)field.value=draft?.value??name;
+  if(draft)draft.presented=conflict?name:null;
+  button.hidden=conflict;button.disabled=conflict||!ready;
+  keep.hidden=use.hidden=!conflict;use.disabled=!ready;
+  const labelSave=draft?(de?'Erneut speichern':'Try saving again'):(de?'Speichern':'Save');
+  if(button.textContent!==labelSave)button.textContent=labelSave;
+  if(conflict)use.textContent=draft.value?(de?'Meine Eingabe übernehmen':'Use my entry'):(de?'Benutzernamen verwenden':'Use my user name');
+  if(kontoBlatt.result?.value!==name)kontoBlatt.result=null;
+  const result=kontoBlatt.result;
+  const status=form.querySelector('#kDisplayStatus');
+  let text='';
+  if(conflict){
+    text=name?(de?'Ihr Anzeigename hat sich geändert. Er lautet jetzt „'+name+'“. Welchen Namen möchten Sie verwenden?':
+      'Your display name has changed. It’s now “'+name+'”. Which name would you like to use?'):
+      (de?'Ihr Anzeigename wurde entfernt. Big Quest zeigt jetzt Ihren Benutzernamen „'+k.anmeldename+'“.':
+      'Your display name was cleared. Big Quest now shows your user name, “'+k.anmeldename+'”.');
+    if(draft.lost)text=(de?'Ihre Eingabe wurde nicht übernommen. ':'Your entry wasn’t applied. ')+text;
+  }else if(draft)text=de?'Big Quest konnte Ihre Änderung auf diesem Gerät nicht speichern. Ihre Eingabe steht noch im Feld.':'Big Quest couldn’t save your change on this device. Your entry is still in the field.';
+  else if(!ready)text=de?'Profil wird geprüft … Bitte nach der Prüfung speichern.':'Checking your profile… Please save after the check.';
+  else if(result){
+    if(result.kind==='kept')text=de?'Aktueller Name beibehalten.':'Current name kept.';
+    else if(result.kind==='same')text=de?'Ihre Eingabe entspricht bereits Ihrem Anzeigenamen.':'Your entry already matches your display name.';
+    else text=de?'Gespeichert.':'Saved.';
+  }
   if(status.textContent!==text)status.textContent=text;
+  if(conflict&&focused===button)keep.focus();
+  if(!conflict&&(focused===keep||focused===use))field.focus();
+}
+function kontoProfilBinden(form){
+  const owner=kontoIch()?.kennung,field=form.querySelector('#kDisplayName');
+  const current=()=>parentAccess&&owner&&kontoIch()?.kennung===owner&&form===$('#kMeinProfilForm')&&kontoBlatt?.art==='meinProfil';
+  const value=()=>field.value.trim().slice(0,40);
+  field.addEventListener('input',()=>{
+    if(!current())return;
+    field.dataset.dirty='true';kontoBlatt.result=null;
+    if(kontoStatus.profil?.owner===owner)kontoStatus.profil.value=value();
+    kontoProfilAuffrischen();
+  });
+  const choose=action=>{
+    if(!current()||action!=='keep'&&!kontoProfilSchreibbereit())return;
+    // A second tab can change storage between painting the choices and clicking.
+    evPersonLog(owner).neuLaden();
+    const name=kontoEigenerName(),draft=kontoStatus.profil,desired=value();
+    if(draft?.owner===owner&&desired===name){
+      kontoProfilErledigt('same',name);
+      kontoZeileAuffrischen();return;
+    }
+    const conflict=kontoProfilKonflikt(draft,name);
+    const stale=action==='save'?conflict:!conflict||draft.presented!==name;
+    if(stale){
+      kontoZeileAuffrischen();return;
+    }
+    const keep=action==='keep';
+    // Only an explicit replacement gets a fresh event instead of a retry.
+    let kind=keep?'kept':'same';
+    if(!keep&&name!==desired){
+      if(action==='use')kontoStatus.profil=null;
+      if(!eventHook('person_set',{field:'displayName',value:desired})){
+        kontoZeileAuffrischen();return;
+      }
+      kind='saved';
+    }
+    kontoProfilErledigt(kind,keep?name:desired);
+    kontoZeileAuffrischen();
+  };
+  form.addEventListener('submit',e=>{e.preventDefault();choose('save');});
+  form.querySelector('#kDisplayKeep').addEventListener('click',()=>choose('keep'));
+  form.querySelector('#kDisplayUse').addEventListener('click',()=>choose('use'));
+  kontoProfilAuffrischen();
 }
 function kontoEigenerName(){const k=kontoIch();if(!k)return '';const v=evPersonLog(k.kennung).wert('displayName');return String((v.da?v.wert:kontoOffen.get(k.kennung)?.displayInitial)||'').trim();}
 const kontoEinladungsName = b => (b && (b.display || b.name || b.login)) || '';
@@ -7378,7 +7508,13 @@ function kontoBlattHTML(){
   const de=PL()==='de', b=kontoBlatt, back=`<div class="bq-flow-nav"><button type="button" class="bq-button btn small" id="kBack">${de?'‹ Zurück':'‹ Back'}</button></div>`, msg='<p id="kMsg" class="bq-muted" role="status"></p>';
   if(b.art==='meinProfil'){
     const k=kontoIch();if(!k)return back;
-    return back+`<h1 class="psubjtitle">${de?'Mein Profil':'My profile'}</h1><section class="bq-card"><form id="kMeinProfilForm" class="bq-stack bq-family-form"><p>${de?'Benutzername':'User name'}: <b>${esc(k.anmeldename)}</b></p><label class="bq-field bq-dialog-field" for="kDisplayName"><strong>${de?'Anzeigename (freiwillig)':'Display name (optional)'}</strong><input class="bq-input" id="kDisplayName" maxlength="40" autocomplete="off" value="${esc(kontoEigenerName())}" aria-describedby="kDisplayHelp"></label><p class="bq-muted" id="kDisplayHelp">${de?'Dieser Name beschriftet Ihr eigenes Profil auf Ihren Geräten. Leer lassen: Big Quest zeigt Ihren Benutzernamen. Mehrere Personen können denselben Anzeigenamen verwenden.':'This name labels your own profile on your devices. Leave it blank to show your user name. Several people can use the same display name.'}</p><div class="bq-actions"><button class="bq-button bq-button--primary" type="submit"${kontoProfilSchreibbereit()?'':' disabled'}>${de?'Speichern':'Save'}</button></div><p id="kDisplayStatus" class="bq-muted" role="status" aria-label="${de?'Profil':'Profile'}" aria-atomic="true">${!kontoProfilSchreibbereit()?(de?'Profil wird geprüft … Bitte nach der Prüfung speichern.':'Checking your profile… Please save after the check.'):b.saved?(de?'Gespeichert.':'Saved.'):''}</p></form></section>`;
+    return back+`<h1 class="psubjtitle">${de?'Mein Profil':'My profile'}</h1><section class="bq-card"><form id="kMeinProfilForm" class="bq-stack bq-family-form"><p>${de?'Benutzername':'User name'}: <b>${esc(k.anmeldename)}</b></p><label class="bq-field bq-dialog-field" for="kDisplayName"><strong>${de?'Anzeigename (freiwillig)':'Display name (optional)'}</strong><input class="bq-input" id="kDisplayName" maxlength="40" autocomplete="off" value="${esc(kontoEigenerName())}" aria-describedby="kDisplayHelp"></label><p class="bq-muted" id="kDisplayHelp">${de?'Dieser Name beschriftet Ihr eigenes Profil auf Ihren Geräten. Leer lassen: Big Quest zeigt Ihren Benutzernamen. Mehrere Personen können denselben Anzeigenamen verwenden.':'This name labels your own profile on your devices. Leave it blank to show your user name. Several people can use the same display name.'}</p>
+      <p id="kDisplayStatus" class="bq-muted" role="status" aria-label="${de?'Profil':'Profile'}" aria-atomic="true"></p>
+      <div class="bq-actions">
+        <button class="bq-button bq-button--primary" type="submit" disabled>${de?'Speichern':'Save'}</button>
+        <button class="bq-button" type="button" id="kDisplayKeep" hidden>${de?'Aktuellen Namen behalten':'Keep current name'}</button>
+        <button class="bq-button bq-button--primary" type="button" id="kDisplayUse" hidden></button>
+      </div></form></section>`;
   }
   const content=()=>{
   if(b.art==='kind1') return back+`<h1 class="psubjtitle">➕ ${de?'Kind anlegen':'Add a child'}</h1><section class="bq-card"><form id="kKindForm" class="bq-stack bq-family-form"><label class="bq-field bq-dialog-field" for="kKindName"><strong>${de?'Vorname des Kindes':'Child’s first name'}</strong><input class="bq-input" id="kKindName" value="${esc(b.anzeige||'')}" maxlength="40" autocomplete="off" required></label><label class="bq-field bq-dialog-field" for="kKindLogin"><strong>${de?'Benutzername':'User name'}</strong><span class="bq-muted">${de?'Mit diesem Benutzernamen meldet sich Ihr Kind an. Sie können ihn ändern.':'Your child uses this user name to log in. You can change it.'}</span><input class="bq-input" id="kKindLogin" value="${esc(b.login||'')}" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-invalid="${!!b.loginTaken}" aria-describedby="kKindLoginErr kKindLoginHelp" required><span class="bq-error-text" id="kKindLoginErr" role="status"${b.loginTaken?'':' hidden'}>${b.loginTaken?(de?'Dieser Benutzername ist schon vergeben. Bitte wählen Sie einen anderen.':'This user name is already taken. Please choose another one.'):''}</span><small class="bq-muted" id="kKindLoginHelp">${kontoHinweisNamen(de)}</small></label><div class="bq-actions"><button class="bq-button bq-button--primary" id="kKindGo" type="submit">${de?'Kind anlegen':'Add child'}</button></div><p id="kMsg" class="bq-muted" role="status" hidden></p></form></section>`;
@@ -7686,8 +7822,8 @@ function kontoBinden(body){
   body.querySelectorAll('[data-account-page-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(parentAccess)navigateParent(b.dataset.accountPageBack);}));
   an('#kBack',closeParentView);
   an('#kMeinProfil',()=>{if(parentAccess&&kontoIch())kontoBlattZeigen({art:'meinProfil'});});
-  q('#kDisplayName')?.addEventListener('input',e=>{e.currentTarget.dataset.dirty='true';if(kontoBlatt)kontoBlatt.saved=false;kontoProfilAuffrischen();});
-  form('#kMeinProfilForm',()=>{if(!parentAccess||!kontoProfilSchreibbereit())return;const value=q('#kDisplayName').value.trim().slice(0,40);if(eventHook('person_set',{field:'displayName',value})){kontoBlatt.saved=true;renderSheets();}});
+  const profileForm=q('#kMeinProfilForm');
+  if(profileForm)kontoProfilBinden(profileForm);
   an('#kKindAnlegen',()=>kontoBlattZeigen({art:'kind1'}));
   an('#kElternEinladen',()=>kontoBlattZeigen({art:'eltern'}));
   an('#kAdminElternEinladen',()=>kontoBlattZeigen({art:'adminEltern'}));

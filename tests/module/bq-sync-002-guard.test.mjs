@@ -1,3 +1,4 @@
+import {invertCorrectionFile} from '../nacharbeit-433-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ test('SYNC-002 · exact presentation changes, preserving every historical source
   assert.equal(presentationPin.baseline,'802e217614085051c7341ad3875d92496fb44a34');
   assert.deepEqual(Object.keys(presentationPin.files),['index.html']);
   for(const [file,pin] of Object.entries(presentationPin.files)){
-    const source=readFileSync(new URL(file,root),'utf8');
+    const source=invertCorrectionFile(file,readFileSync(new URL(file,root),'utf8'));
     const base=execFileSync('git',['show',presentationPin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
     assert.ok(invertPresentationFile(file,source)===base,file);
     assert.ok(invertPresentationFile(file,source+'\n')!==base,'neighbor byte');
