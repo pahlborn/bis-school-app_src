@@ -82,8 +82,12 @@ test('"where it got stuck" shows an open review with the right answer and the ch
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
   await page.locator('[data-parent-quest="round"] > summary').click();
-  const stuck = page.locator('[data-parent-quest="round"]').locator('.pstuck li');
+  const details = page.locator('[data-parent-quest="round"] .pbasis');
+  const stuck = details.locator('.pstuck li');
   assert.equal(await stuck.count(), 1);
+  assert.equal(await stuck.isVisible(), false);
+  await details.locator(':scope > summary').click();
+  assert.ok(await stuck.isVisible(), 'review appears when the parent opens practice details');
   const t = await stuck.innerText();
   assert.match(t, /Richtig ist /);
   assert.match(t, /erste Antwort (?:von .* )?war /);
