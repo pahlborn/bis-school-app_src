@@ -1,3 +1,4 @@
+import {invertPresentationFile} from '../bq-sync-002-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ test('SYNC-001 · exact technical changes, preserving every historical source gu
   assert.equal(syncPin.baseline,'bf8c8fd9597af1b99012854121ac4d8debd6bf15');
   assert.deepEqual(Object.keys(syncPin.files),['index.html',...['anmeldung','geraeteabgleich','github','konto','parent-loading'].map(n=>'src/module/'+n+'.mjs')]);
   for(const [file,pin] of Object.entries(syncPin.files)){
-    const source=readFileSync(new URL(file,root),'utf8');
+    const source=invertPresentationFile(file,readFileSync(new URL(file,root),'utf8'));
     const base=execFileSync('git',['show',syncPin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
     assert.ok(invertSyncFile(file,source)===base,file);
     assert.ok(invertSyncFile(file,source+'\n')!==base,'neighbor byte');

@@ -26,10 +26,14 @@ function appKontenAdapter() {
     assert.ok(begin >= 0 && end > begin); return html.slice(begin, end);
   };
   let idbKopie;
-  const context = vm.createContext({ kontoOperation:null, kontoBericht:null, kontoStatus:{}, kontoOffen: new Map(), kontoAlt: new Map(), kontoListe: () => [], kontoFehlerListe: [],
+  const kontoAuftraege = new Map([['pending', { resume: () => {} }]]);
+  const context = vm.createContext({ kontoAuftraege, kontoOperation:null, kontoBericht:null, kontoStatus:{}, kontoOffen: new Map(), kontoAlt: new Map(), kontoListe: () => [], kontoFehlerListe: [],
     kontoIdbTun: async (_, action) => action({ put: (v) => { idbKopie = structuredClone(v); } }) });
   vm.runInContext(sourceOf('kontoKontextEnde') + '\n' + sourceOf('kontoMerken', 'async ') + '\n' + sourceOf('kontoKonto'), context);
-  return { merken: (k) => context.kontoMerken(k), konto: (id) => context.kontoKonto(id), idbKopie: () => idbKopie };
+  return { merken: async (k) => {
+    await context.kontoMerken(k);
+    assert.equal(kontoAuftraege.get('pending').resume, undefined, 'account transition drops the old invitation callback');
+  }, konto: (id) => context.kontoKonto(id), idbKopie: () => idbKopie };
 }
 function geraet(W, d, konto) {
   const a = ablage(); a.setItem('bq2_evDevice', JSON.stringify(d));

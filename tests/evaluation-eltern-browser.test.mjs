@@ -870,6 +870,12 @@ test('EV4 native guards: cancellation and account logout discard late synthetic 
   await captureSynthetic(P.page);
   await sendSyntheticConsent(P.page,form);
   await P.page.waitForFunction(()=>typeof window.__finishSynthetic==='function');
+  const reviewed=await form.locator('[name="source"]').inputValue();
+  assert.ok(reviewed.length>0);
+  assert.match(await form.locator('[data-eval-work]').textContent(),/Entwurf wird erstellt|Creating draft/);
+  await form.locator('[data-eval-action="cancel"]').click();
+  assert.equal(await form.locator('[name="source"]').inputValue(),reviewed,'stop returns to the local draft');
+  assert.equal(await form.locator('[data-eval-action="ai"]').count(),0,'sending again requires another consent');
   await form.locator('[data-eval-action="cancel"]').click();
   await form.locator('[data-eval-action="open"]').click();
   await form.locator('[name="title"]').fill('Invented replacement manual draft');

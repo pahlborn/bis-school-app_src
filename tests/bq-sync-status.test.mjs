@@ -122,22 +122,62 @@ test('SYNC-001 · an inaccessible repository cannot remove a known account, its 
   assert.deepEqual(await snapshot(),before);
 });
 
-test('SYNC-001 · two retries discard the superseded attempt, including its late write',async t=>{
+test('SYNC-001 · an active retry blocks a second click, expiry allows a new attempt and denies the late writer',async t=>{
   const {page}=await fixture(t);
   await page.evaluate(async()=>{
     syncTest.inject=r=>{r.bericht.bereiche[Object.keys(r.bericht.bereiche)[0]].fehler='ungueltig';};
     await __step2.loading().start();
     syncTest.inject=null;
-    syncTest.hold=()=>new Promise(resolve=>syncTest.release=resolve);
   });
   const button=page.locator('[data-parent-load-retry]');
-  await button.click();
-  await page.waitForFunction(()=>!!syncTest.release);
-  await button.click();
+  await button.waitFor();
+  const now=await page.evaluate(()=>Date.now());
+  await page.clock.install({time:new Date(now)});
+  await page.clock.pauseAt(new Date(now+100));
+  const baseline=await page.evaluate(()=>{
+    const test=syncTest;
+    test.first=document.querySelector('[data-parent-load-retry]');
+    test.arrived=new Promise(resolve=>{
+      test.hold=()=>new Promise(release=>{test.release=release;resolve();});
+    });
+    test.startTime=Date.now();
+    return {passes:test.passes,time:test.status().letzter};
+  });
+  const state=()=>page.evaluate(()=>{
+    const test=syncTest,notice=__step2.notice();
+    return {elapsed:Date.now()-test.startTime,passes:test.passes,loading:__step2.loading().state.state,
+      notice:notice?.state,reason:notice?.reason,active:!!document.querySelector('[data-parent-work]'),
+      retry:!!document.querySelector('[data-parent-load-retry]'),stand:test.status().stand,
+      time:test.status().letzter,late:test.late};
+  });
+  // Never ask Playwright to wait for a new button while testing the first one.
+  await button.evaluate(b=>b.click());
+  await page.evaluate(()=>syncTest.arrived);
+  const running=await state();
+  assert.deepEqual(running,{elapsed:0,passes:baseline.passes+1,loading:'loading',notice:'loading',
+    reason:undefined,active:true,retry:false,stand:'laeuft',time:baseline.time,late:null});
+  assert.equal(await page.evaluate(()=>syncTest.first.isConnected),false);
+  await page.evaluate(()=>syncTest.first.click());
+  await page.clock.fastForward(14999);
+  assert.deepEqual(await state(),{...running,elapsed:14999});
+  await page.clock.fastForward(1);
+  const expired=await state();
+  assert.deepEqual(expired,{...running,elapsed:15000,loading:'error',notice:'error',reason:'frist',
+    active:false,retry:true,stand:'teilweise'});
+  await button.evaluate(b=>b.click());
   await page.waitForFunction(()=>syncTest.idle()&&__step2.notice()===null);
-  const success=await page.evaluate(()=>{const n=syncTest.status().letzter;syncTest.release();return n;});
+  const success=await state();
+  assert.ok(success.time>baseline.time);
+  assert.deepEqual(success,{...expired,passes:running.passes+1,loading:'ready',notice:undefined,
+    reason:undefined,retry:false,stand:'bestaetigt',time:success.time});
+  const visible=()=>page.evaluate(()=>[document.querySelector('#kSync').innerText,
+    document.querySelector('#parentConfirmed').textContent,!!document.querySelector('[data-parent-load-notice]')]);
+  const header=await visible();
+  await page.evaluate(()=>syncTest.release());
   await page.waitForFunction(()=>syncTest.late!==null);
-  assert.deepEqual(await page.evaluate(()=>[syncTest.late,syncTest.status().letzter,!!__step2.notice()]),[false,success,false]);
+  assert.deepEqual(await state(),{...success,late:false});
+  assert.equal(await page.evaluate(()=>localStorage.getItem('test-late')),null);
+  assert.deepEqual(await visible(),header);
 });
 
 test('SYNC-001 · another parent owns the screen and timestamp after account switch',async t=>{

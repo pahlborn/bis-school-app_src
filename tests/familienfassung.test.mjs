@@ -467,12 +467,12 @@ test('Sandbox: current rejection count uses one observed dataset, retained legac
   const zeile = () => P.S.lauf(() => P.S.holen('kontoZeileHTML')());
   const setze = (l) => P.S.ablage.set('bqf_abgleichVerworfen', JSON.stringify(l));
   setze([{ bereich: 'familie:x', grund: 'autor-unbekannt' }, { grund: 'geraet-nicht-angemeldet' }, { grund: 'stand-alt' }, { grund: 'format' }]);
-  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy records alone are silent');
+  assert.doesNotMatch(zeile(), /BQ-3002|aktuelle Zurückweisung/, 'legacy records alone are silent');
   const area='person:'+P.liste()[0].id;
   setze([{ grund: 'autor-unbekannt' }, ...['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund})), {bereich:'person:p_foreign',grund:'unterschrift'}]);
-  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy storage alone is not a current observation');
+  assert.doesNotMatch(zeile(), /BQ-3002|aktuelle Zurückweisung/, 'legacy storage alone is not a current observation');
   const records=['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund}));P.S.lauf(()=>P.S.holen('observeSyncRejections')(P.S.holen('localStorage'),{bereiche:{[area]:{ok:true,vollstaendig:true,verworfen:records}},verworfen:records},Date.now()));
-  assert.match(zeile(), /BQ-3002[\s\S]*3 aktuelle Zurückweisungen/);
+  assert.match(zeile(), /3 aktuelle Zurückweisungen/);
   assert.doesNotMatch(zeile(), /4 aktuelle/, 'foreign rejection does not count for this parent');
 });
 

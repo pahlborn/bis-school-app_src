@@ -258,7 +258,7 @@ async function kindAnmeldenSandbox(S, name, code, { bisPasswort = false } = {}) 
   absenden('#loginGo');
   await warten(() => im('#setPwForm'), '#setPwForm');
   klick('#pwUse'); absenden('#setPwGo');
-  if (bisPasswort) { await warten(() => { const m = im('#setPwMsg'); return m && m.textContent && !/moment/i.test(m.textContent); }, 'Meldung'); return im('#setPwMsg').textContent; }
+  if (bisPasswort) { await warten(() => { const m = im('#setPwMsg'); return m && m.textContent && !m.getAttribute('data-bq-work') && !/moment/i.test(m.textContent); }, 'Meldung'); return im('#setPwMsg').textContent; }
   await warten(() => im('#kidWait') || im('#welcomeGo') || !!JSON.parse(S.ablage.get('bqt_session') || 'null'), '#kidWait oder Startseite');
   await ELTERN.sync();
   if (S.lauf(() => !!im('#kidWait'))) {
@@ -319,7 +319,7 @@ test('Gegenprobe Sandbox: dieselbe Testinstanz mit einem anderen Repo erreicht i
   const im = (sel) => S.lauf(() => S.$('#loginBody').querySelector(sel));
   S.lauf(() => { im('#roleStudent').click(); im('#loginUser').value = 'mia.c'; im('#loginPw').value = CODES['mia.c']; const k = im('#loginGo'); k.click(); const f = k.closest('form'); f.dispatchEvent({ type: 'submit', target: f, currentTarget: f, preventDefault() {}, stopPropagation() {} }); });
   const t0 = Date.now();
-  while (!S.lauf(() => { const m = im('#loginMsg'); return m && m.textContent && !/moment/i.test(m.textContent); })) { if (Date.now() - t0 > 30000) throw new Error('keine Meldung'); await warte(15); }
+  while (!S.lauf(() => { const m = im('#loginMsg'); return m && m.textContent && !m.getAttribute('data-bq-work') && !/moment/i.test(m.textContent); })) { if (Date.now() - t0 > 30000) throw new Error('keine Meldung'); await warte(15); }
   const msg = im('#loginMsg').textContent;
   assert.match(msg, /connected to a different storage/, 'Meldung: ' + msg);
   assert.equal(S.lauf(() => !!S.$('#loginBody').querySelector('#setPwForm')), false, 'kein "Passwort waehlen"');
