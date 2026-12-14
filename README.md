@@ -37,6 +37,12 @@ Das Skript bricht ab und schreibt nichts, wenn
 - **iPad/iPhone:** Die Home-Bildschirm-App hat einen eigenen Speicher – dort einmal extra anmelden.
 - **Neues Passwort:** einfach neu verschlüsseln und veröffentlichen. Geräte fragen dann einmal neu. Sterne bleiben erhalten.
 
+## Entwicklungsdokumentation
+
+[Stand 6 und 7 vergleichen](docs/styleguide/vergleich/README.md)
+
+[Big Quest Styleguide · Stand 7](docs/styleguide/README.md) · [Interaktive HTML-Datei](docs/styleguide/stand-7/Big-Quest-Styleguide-7.html) · [Umsetzung und Abnahme in der App](docs/styleguide/stand-7/UMSETZUNG.md)
+
 ## Aufbau
 
 | Datei | Zweck |

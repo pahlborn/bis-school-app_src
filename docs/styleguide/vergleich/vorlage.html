@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Quest · Styleguide 6 und 7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17233a;background:#f8f2e2;font:16px/1.45 system-ui,sans-serif}
+header,nav,.switch,.pane h2,.mark{display:flex;align-items:center;gap:12px}
+header{background:#fffcf4;justify-content:space-between;padding:15px 2vw;border-bottom:1px solid #ded5bc;flex-wrap:wrap}
+.mark svg{color:#176847}h1{font-size:21px;letter-spacing:-.6px;line-height:1.15;margin:0}small{font-size:13px;color:#516053}
+nav{flex-wrap:wrap;gap:10px}.switch{gap:2px;background:#efe9da;border-radius:13px;padding:4px}
+button,select{min-height:44px;background:transparent;color:inherit;font:inherit;font-size:15px;border-radius:10px;border:0;padding:7px 14px;cursor:pointer}
+select{background:#fffdf6;border:1px solid #c8bfa9;max-width:100%}button:hover{background:#fffdf6}button[aria-pressed=true]{background:#175a43;color:white}button:focus-visible,select:focus-visible{outline:3px solid #2554ce;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:0 1.6vw 14px;flex:1;min-height:0}
+body{display:flex;flex-direction:column;height:100dvh}main[data-view="6"],main[data-view="7"]{grid-template-columns:100%}
+.pane{display:flex;flex-direction:column;min-height:0}.pane[hidden]{display:none}
+.pane h2{justify-content:space-between;margin:9px 5px;font-weight:650;font-size:16px}.pane:last-child h2{color:#175a43}
+iframe{width:100%;flex:1;min-height:0;background:#fffcf4;border:1px solid #d6ccb3;border-radius:14px}
+@media(max-width:850px){header{padding:9px 12px;gap:8px}.mark svg{width:28px;height:28px}h1{font-size:18px}nav{gap:6px;flex:1;justify-content:space-between}.switch{flex:1;justify-content:space-evenly}button{padding:5px 9px;white-space:nowrap}main{grid-template-columns:100%;grid-auto-rows:minmax(0,1fr);gap:5px}main[data-view="beide"]{display:block;overflow:auto}.pane{height:100%}main[data-view="beide"] .pane{height:max(65dvh,460px)}}
+@media(max-width:600px){nav,select{width:100%}nav{flex-basis:100%}header{gap:6px}small{font-size:12px}}
+</style>
+<header>
+<div class="mark"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2" fill="none"/><path d="M30 9 23 23 9 30 16 16Z" fill="currentColor"/><circle cx="19.5" cy="19.5" r="3" fill="#fffcf4"/></svg>
+<div><h1>Big Quest</h1><small>Styleguide · Versionsvergleich</small></div></div>
+<nav aria-label="Ansicht">
+<select id="topic" aria-label="Beide Fassungen öffnen bei">
+<option value="seite-2">Lernverlauf</option><option value="seite-1">Elternübersicht</option><option value="seite-3">Hilfe</option><option value="seite-4">Aufgabensteuerung</option><option value="seite-19">Meldungen</option><option value="home">Gesamter Styleguide</option><option value="katalog">Bausteine</option></select>
+<div class="switch" role="group" aria-label="Version"><button data-id="6">Stand 6</button><button data-id="beide">Vergleich</button><button data-id="7">Stand 7</button></div>
+</nav></header>
+<main>
+<section class="pane"><h2>Stand 6 <small>7. Dezember 2026</small></h2><iframe title="Stand 6"></iframe></section>
+<section class="pane"><h2>Stand 7 <small>13. Dezember 2026</small></h2><iframe title="Stand 7"></iframe></section>
+</main>
+<script>
+const pages=/*STÄNDE*/null;
+const topic=document.querySelector('#topic'),main=document.querySelector('main');
+const frames=[...document.querySelectorAll('iframe')];
+const buttons=[...document.querySelectorAll('button[data-id]')];
+const compact='<style>.sg .sg-compare[data-view="bq"]{grid-template-columns:minmax(0,1fr)}.sg:has([data-sg-page-frame]) .sg-toolbar,.sg [data-sg-page-frame],.sg .sg-mobile-tabs,.sg .sg-mobile-tabs + p,.sg .sg-pane--bq > h2{display:none}.sg #sg-main{display:block}</style>';
+function openTopic(){
+ frames.forEach((frame,i)=>{
+  let page=pages[i].replace("big-quest-styleguide-l1","bq-compare-"+(6+i));
+  if(topic.value.startsWith('seite-')){
+   page=page.replace("compareView='both'","compareView='bq'").replace('</head>',compact+'</head>');
+  }
+  if(i===0&&topic.value==='seite-2'){
+   page=page.replace('</body>',"<script>document.querySelector('[data-l4-quest]')?.setAttribute('open','');<\/script></body>");
+  }
+  const previous=frame.dataset.url;
+  const url=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}));
+  frame.dataset.url=url;
+  frame.src=url+'#'+topic.value;
+  if(previous)URL.revokeObjectURL(previous);
+ });
+}
+function display(id){
+ main.dataset.view=id;
+ frames.forEach((frame,i)=>frame.parentElement.hidden=id!=='beide'&&id!==String(i+6));
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+}
+buttons.forEach(b=>b.onclick=()=>display(b.dataset.id));
+topic.onchange=openTopic;
+display(matchMedia('(max-width:850px)').matches?'7':'beide');
+openTopic();
+</script>
+</html>
