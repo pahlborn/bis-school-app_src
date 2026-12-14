@@ -69,7 +69,7 @@ test('T5/T7/T12 help per role: short, links into ⚙ that exist and open, no str
   assert.deepEqual(await page.locator('#pFirstSteps ol.bq-step-list > li > div').evaluateAll(xs=>xs.map(e=>{const title=e.querySelector(':scope > b:first-child'),note=title?.nextElementSibling;return [title?.textContent,note?.matches('.bq-muted')?note.textContent:''].filter(Boolean).join(' ');})),punkte);
   assert.equal(await page.locator('.pfaq').count(),12,'native-only iPad question excluded');
   await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
-  t=await text(page);assert.match(t,/Startcode/);assert.match(t,/BQ-2001/);assert.match(t,/Start-QR-Code/);
+  t=await text(page);assert.match(t,/Startcode/);assert.match(t,/Zugang verloren/);assert.doesNotMatch(t,/BQ-2001/);assert.match(t,/Start-QR-Code/);
   await pruefen(page, 'parents', ['sicherung', 'freigaben']);
   await hilfe(page, 'frau');
   t = await text(page);

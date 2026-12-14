@@ -607,7 +607,11 @@ export async function kontoStand({ zugang, anmeldename } = {}) {
   const n = kontoName(anmeldename);
   if (!n) return null;
   const lookup = await kontoLookup(n), e = await zugang.directory(lookup);
-  if (!ktoEintragOk(e, lookup)) return null;
+  if (e === null) {
+    if (zugang.kontoAbwesend) await zugang.kontoAbwesend(lookup);
+    return null;
+  }
+  if (!ktoEintragOk(e, lookup)) throw ktoFehler('ungueltig');
   const akt = await ktoAktuell(zugang, e);
   return { kennung: e.kennung, art: e.art, pub: { ...akt.pub }, stand: akt.stand, neu: { ...akt.neu } };
 }

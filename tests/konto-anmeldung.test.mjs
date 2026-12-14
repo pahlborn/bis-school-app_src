@@ -94,7 +94,7 @@ function geraet(t, welt, { name, hash = '', speicher = {}, extra = {}, anpassen,
     for (;;) { if (S.lauf(bed)) return; if (Date.now() - t0 > ms) throw new Error(name + ': wartet vergeblich auf ' + was + ' - Seite: ' + G.text().slice(0, 300)); await warte(15); }
   };
   G.wartenAuf = (sel) => G.warten(() => G.da(sel), sel);
-  G.meldung = async (sel) => { await G.warten(() => { const m = G.im(sel); return m && m.textContent && !/Moment/.test(m.textContent); }, 'Meldung ' + sel); return G.im(sel).textContent; };
+  G.meldung = async (sel) => { await G.warten(() => { const m = G.im(sel); return m && m.textContent && !m.getAttribute('data-bq-work') && !/Moment/.test(m.textContent); }, 'Meldung ' + sel); return G.im(sel).textContent; };
   G.wert = (n) => roh(S.lauf(() => S.holen(n)));
   G.erwachsen = () => G.wert('adultUser');
   G.sitzung = () => JSON.parse(S.ablage.get(praefix + 'session') || 'null');

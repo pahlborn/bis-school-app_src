@@ -60,6 +60,6 @@ test('retained E with its first date wraps inside the requested 320/768 px viewp
 });
 test('BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route',async()=>{
  for(const modern of[false,true]){const server=modern?await appServer({bauart:'test',anpassen:h=>h.replace('/*BQ_SPEICHER*/null',()=>JSON.stringify({art:'github',repo:'synthetic/bq-local-test',basis:'http://127.0.0.1:1'}))}):await kontenServer(accounts);servers.push(server);const{ctx,page,fehler}=await oeffnen(browser,server);try{
-  assert.equal(await page.locator('#parentClose').count(),0,'no parent login needed');await page.locator('.login-help > summary').click();const text=await page.locator('[data-login-issue="BQ-2001"]').innerText();assert.match(text,/BQ-2001 · Lost access/);assert.match(text,/Your child can keep practicing/);assert.match(text,/admin/);assert.match(text,modern?/recovery code in your password manager or files/:/Try your start code/);assert.deepEqual(fehler,[]);
+  assert.equal(await page.locator('#parentClose').count(),0,'no parent login needed');await page.locator('.login-help > summary').click();const text=await page.locator('[data-login-issue="BQ-2001"]').innerText();assert.match(text,/Lost access/);assert.match(text,/Your child can keep practicing/);assert.match(text,/admin/);assert.match(text,modern?/recovery code in your password manager or files/:/Try your start code/);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}}
 });

@@ -341,7 +341,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   await familyCopyBrowser(P, W);
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-familie-kandidat');
   const candidate = await familieBauen(TEST_PW, { ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 5, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 6, 'beta']);
   assert.equal(candidate.pruefungen.length, 19);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate family build passes every existing search check');
   await familyCopyBrowser(P, W, { html: fs.readFileSync(path.join(candidateDir, 'index.html'), 'utf8'), candidate: true });
@@ -467,12 +467,12 @@ test('Sandbox: current rejection count uses one observed dataset, retained legac
   const zeile = () => P.S.lauf(() => P.S.holen('kontoZeileHTML')());
   const setze = (l) => P.S.ablage.set('bqf_abgleichVerworfen', JSON.stringify(l));
   setze([{ bereich: 'familie:x', grund: 'autor-unbekannt' }, { grund: 'geraet-nicht-angemeldet' }, { grund: 'stand-alt' }, { grund: 'format' }]);
-  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy records alone are silent');
+  assert.doesNotMatch(zeile(), /BQ-3002|aktuelle Zurückweisung/, 'legacy records alone are silent');
   const area='person:'+P.liste()[0].id;
   setze([{ grund: 'autor-unbekannt' }, ...['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund})), {bereich:'person:p_foreign',grund:'unterschrift'}]);
-  assert.doesNotMatch(zeile(), /BQ-3002/, 'legacy storage alone is not a current observation');
+  assert.doesNotMatch(zeile(), /BQ-3002|aktuelle Zurückweisung/, 'legacy storage alone is not a current observation');
   const records=['unterschrift','nach-entfernung','rolle-darf-nicht'].map(grund=>({bereich:area,grund}));P.S.lauf(()=>P.S.holen('observeSyncRejections')(P.S.holen('localStorage'),{bereiche:{[area]:{ok:true,vollstaendig:true,verworfen:records}},verworfen:records},Date.now()));
-  assert.match(zeile(), /BQ-3002[\s\S]*3 aktuelle Zurückweisungen/);
+  assert.match(zeile(), /3 aktuelle Zurückweisungen/);
   assert.doesNotMatch(zeile(), /4 aktuelle/, 'foreign rejection does not count for this parent');
 });
 

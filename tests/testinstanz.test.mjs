@@ -258,7 +258,7 @@ async function kindAnmeldenSandbox(S, name, code, { bisPasswort = false } = {}) 
   absenden('#loginGo');
   await warten(() => im('#setPwForm'), '#setPwForm');
   klick('#pwUse'); absenden('#setPwGo');
-  if (bisPasswort) { await warten(() => { const m = im('#setPwMsg'); return m && m.textContent && !/moment/i.test(m.textContent); }, 'Meldung'); return im('#setPwMsg').textContent; }
+  if (bisPasswort) { await warten(() => { const m = im('#setPwMsg'); return m && m.textContent && !m.getAttribute('data-bq-work') && !/moment/i.test(m.textContent); }, 'Meldung'); return im('#setPwMsg').textContent; }
   await warten(() => im('#kidWait') || im('#welcomeGo') || !!JSON.parse(S.ablage.get('bqt_session') || 'null'), '#kidWait oder Startseite');
   await ELTERN.sync();
   if (S.lauf(() => !!im('#kidWait'))) {
@@ -319,7 +319,7 @@ test('Gegenprobe Sandbox: dieselbe Testinstanz mit einem anderen Repo erreicht i
   const im = (sel) => S.lauf(() => S.$('#loginBody').querySelector(sel));
   S.lauf(() => { im('#roleStudent').click(); im('#loginUser').value = 'mia.c'; im('#loginPw').value = CODES['mia.c']; const k = im('#loginGo'); k.click(); const f = k.closest('form'); f.dispatchEvent({ type: 'submit', target: f, currentTarget: f, preventDefault() {}, stopPropagation() {} }); });
   const t0 = Date.now();
-  while (!S.lauf(() => { const m = im('#loginMsg'); return m && m.textContent && !/moment/i.test(m.textContent); })) { if (Date.now() - t0 > 30000) throw new Error('keine Meldung'); await warte(15); }
+  while (!S.lauf(() => { const m = im('#loginMsg'); return m && m.textContent && !m.getAttribute('data-bq-work') && !/moment/i.test(m.textContent); })) { if (Date.now() - t0 > 30000) throw new Error('keine Meldung'); await warte(15); }
   const msg = im('#loginMsg').textContent;
   assert.match(msg, /connected to a different storage/, 'Meldung: ' + msg);
   assert.equal(S.lauf(() => !!S.$('#loginBody').querySelector('#setPwForm')), false, 'kein "Passwort waehlen"');
@@ -357,7 +357,7 @@ async function testBrowserBeenden(browser, ctx, server) {
 test('Browser: die gebaute Testinstanz startet mit der Anmeldung, Zugang einmal eingeben, Kind meldet sich ueber das Test-Repo an, ein Fach oeffnet sich, nur bqt_-Eintraege gelesen und geschrieben', async (t) => {
   const candidateDir = path.join(os.tmpdir(), 'bq-cg-v3-test-kandidat');
   const candidate = await testinstanzBauen({ ziel: candidateDir });
-  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 5, 'beta']);
+  assert.deepEqual([candidate.version.major, candidate.version.minor, candidate.version.patch, candidate.version.kanal], [0, 166, 6, 'beta']);
   assert.equal(candidate.pruefungen.length, 18);
   assert.equal(candidate.pruefungen.every(p => p.ok), true, 'candidate test build passes every existing search check');
   const server = http.createServer((req, res) => {

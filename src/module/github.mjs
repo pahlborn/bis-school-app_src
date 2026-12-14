@@ -108,7 +108,7 @@ export function githubTokenSpeichern(ablage, token) {
 
 /* ---------- the storage ---------- */
 export function githubSpeicher(options={}){return ghsSpeicher(options,{bekannt:new Set(),baeume:new Map(),schluesselOrdner:new Map(),schluesselTexte:new Map(),ordner:{etag:null,bereiche:new Map()},zaehler:{gesamt:0,unveraendert:0,je:{GET:0,PUT:0,DELETE:0}}});}
-function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () => Date.now(), basis = GITHUB_API, zweig = 'main', wurzel = '', signal } = {},cache) {
+function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () => Date.now(), basis = GITHUB_API, zweig = 'main', wurzel = '', signal, sperre } = {},cache) {
   if (typeof repo !== 'string' || !GHS_REPO.test(repo) || repo.includes('..')) throw ghsFehler('ungueltig');
   if (typeof token !== 'string' || !GHS_TOKEN.test(token)) throw ghsFehler('ungueltig');
   if (typeof holer !== 'function' || typeof now !== 'function') throw ghsFehler('ungueltig');
@@ -127,7 +127,7 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
     const nach = Number(r.headers.get('retry-after'));
     if (r.headers.get('retry-after') !== null && Number.isFinite(nach) && nach >= 0) return nach * 1000;
     if (r.headers.get('x-ratelimit-remaining') === '0') {
-      const bis = Number(r.headers.get('x-ratelimit-reset'));
+      const bis = Number(r.headers.get('x-ratelimit-reset') ?? NaN);
       return Number.isFinite(bis) ? Math.max(0, bis * 1000 - now()) : GHS_LIMIT_MS;
     }
     return null;
@@ -136,6 +136,8 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
   /* one request; the token goes only into the Authorization header. Never passes on texts of the answer or of the
      network error (they could name the request). -> { status, daten, etag } */
   async function anfrage(methode, url, { body, etag } = {}) {
+    // Sync, account changes and readiness probes share the same device budget.
+    if (sperre?.wartenBis > now()) throw ghsFehler('limit',{wartezeit:sperre.wartenBis-now()});
     const headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28' };
     if (etag) headers['If-None-Match'] = etag;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -144,15 +146,24 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
     try{
       let r;
       try { r=await request.wait(()=>holer(url,{method:methode,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',signal:request.signal})); }
-      catch { throw ghsFehler('offline'); }
+      catch { throw ghsFehler('offline', { ursache:'offline' }); }
       request.check();const status=r.status;
-      if(status===304){zaehler.unveraendert++;return{status,daten:null,etag};}
+      if(status===429||status===403){
+        const w=ghsWartezeit(r);
+        if(status===403 && w===null)throw ghsFehler('zugang');
+        const wartezeit=w??GHS_LIMIT_MS;
+        if(sperre)sperre.wartenBis=Math.max(sperre.wartenBis||0,now()+Math.max(1000,wartezeit));
+        throw ghsFehler('limit',{wartezeit});
+      }
+      if(status===304){if(!etag)throw ghsFehler('ungueltig');zaehler.unveraendert++;return{status,daten:null,etag};}
       let daten=null;try{daten=await request.wait(()=>r.json());}catch{request.check();}
       request.check();
-      if(status===429||status===403){const w=ghsWartezeit(r);if(status===429||w!==null)throw ghsFehler('limit',{wartezeit:w===null?GHS_LIMIT_MS:w});throw ghsFehler('zugang');}
       if(status===401)throw ghsFehler('zugang');
-      if(status>=500||status===0)throw ghsFehler('offline');
+      if(status>=500||status===0)throw ghsFehler('offline',{ursache:status===0?'offline':'dienst'});
       return{status,daten,etag:r.headers.get('etag')};
+    }catch(error){
+      if(request.signal.aborted)throw ghsFehler('offline',{ursache:'frist'});
+      throw error;
     }finally{request.close();}
   }
 
@@ -167,9 +178,35 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
   async function ordnerHolen(p, etag) {
     const r = await anfrage('GET', inhaltUrl(p) + ref, { etag });
     if (r.status === 304) return { unveraendert: true };
-    if (r.status === 404) return { eintraege: [], etag: null };
-    if (r.status !== 200 || !Array.isArray(r.daten)) throw ghsFehler('ungueltig');
-    return { eintraege: r.daten.filter((e) => ghsObj(e) && typeof e.name === 'string' && typeof e.sha === 'string'), etag: r.etag };
+    if (r.status === 404) return { eintraege: [], etag: null, fehlt: true };
+    // Contents API can cap a directory at 1000 entries. Never treat a partial listing as absence.
+    if (r.status !== 200 || !Array.isArray(r.daten) || r.daten.length >= 1000 ||
+        r.daten.some(e => !ghsObj(e) || !e.name || typeof e.name !== 'string' || !e.sha || typeof e.sha !== 'string' || !e.type) ||
+        new Set(r.daten.map(e=>e.name)).size !== r.daten.length) throw ghsFehler('ungueltig');
+    return { eintraege: r.daten, etag: r.etag };
+  }
+
+  // A direct 404 can hide an inaccessible repository. Confirm negative evidence
+  // against the containing directory before a sync can clear or recreate data.
+  async function ordnerFehlt(ordner) {
+    const root = await ordnerHolen(wurzel);
+    if (root.fehlt || !root.eintraege.length) throw ghsFehler('zugang');
+    if (root.eintraege.some(e=>e.name===ordner)) throw ghsFehler('ungueltig');
+  }
+  async function abwesenheit(ordner, name) {
+    const r = await ordnerHolen(pfad(ordner));
+    if (r.fehlt) {
+      await ordnerFehlt(ordner);
+    } else if (!r.eintraege.length || r.eintraege.some(e=>e.name===name || e.type!==(ordner==='directory'?'file':'dir'))) {
+      throw ghsFehler('ungueltig');
+    }
+  }
+  async function bereichAbwesend(bereich) {
+    await abwesenheit('keys', ghsId(bereich));
+    await abwesenheit('events', bereich);
+  }
+  async function kontoAbwesend(lookup) {
+    await abwesenheit('directory', ghsId(lookup)+'.json');
   }
   const nachricht = (p) => 'bq: ' + p;
   /* creates a file, never overwrites -> true | { vorhanden: text } */
@@ -214,26 +251,44 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
 
   /* bundles per device in an area: Map(device -> count of 1..n without gap). ohneNachfrage (a sitzung, see below): the
      folder events was asked a moment ago - its list is taken as it is */
-  async function standVon(bereich, ohneNachfrage = false) {
+  async function standVon(bereich, ohneNachfrage = false, sitzungsabruf = false) {
     if (!ohneNachfrage || !ordner.etag) {
       const r = await ordnerHolen(pfad('events'), ordner.etag);
-      if (!r.unveraendert) Object.assign(ordner,{ etag: r.etag, bereiche: new Map(r.eintraege.filter((e) => e.type === 'dir').map((e) => [e.name, e.sha])) });
+      if (!r.unveraendert) {
+        if (sitzungsabruf && r.fehlt) await ordnerFehlt('events');
+        if (sitzungsabruf && !r.fehlt && !r.eintraege.length) throw ghsFehler('ungueltig');
+        if (r.eintraege.some(e=>e.type!=='dir'||!GHS_ID.test(e.name))) throw ghsFehler('ungueltig');
+        Object.assign(ordner,{ etag: r.etag, bereiche: new Map(r.eintraege.map(e => [e.name, e.sha])) });
+      }
     }
     const sha = ordner.bereiche.get(bereich);
     if (!sha) return new Map();
     if (baeume.has(sha)) return baeume.get(sha);
     if (!/^[0-9a-f]{40,64}$/.test(sha)) throw ghsFehler('ungueltig');
     const t = await anfrage('GET', api + '/git/trees/' + sha + '?recursive=1');
-    if (t.status !== 200 || !ghsObj(t.daten) || !Array.isArray(t.daten.tree) || t.daten.truncated === true) throw ghsFehler('ungueltig');
-    const nummern = new Map();
+    if (t.status !== 200 || !ghsObj(t.daten) || !Array.isArray(t.daten.tree) || !t.daten.tree.length || t.daten.truncated !== false || t.daten.sha !== sha) throw ghsFehler('ungueltig');
+    const nummern = new Map(), geraete = new Set();
     for (const e of t.daten.tree) {
-      const m = ghsObj(e) && e.type === 'blob' && typeof e.path === 'string' ? GHS_BAUMDATEI.exec(e.path) : null;
-      if (!m) continue;
+      if (!ghsObj(e) || !/^[0-9a-f]{40,64}$/.test(e.sha)) throw ghsFehler('ungueltig');
+      const m = e.type === 'blob' && typeof e.path === 'string' ? GHS_BAUMDATEI.exec(e.path) : null;
+      if (!m) {
+        if (e.type === 'tree' && typeof e.path==='string' && GHS_ID.test(e.path) && !geraete.has(e.path)) {
+          geraete.add(e.path);
+          continue;
+        }
+        throw ghsFehler('ungueltig');
+      }
       if (!nummern.has(m[1])) nummern.set(m[1], new Set());
+      if (nummern.get(m[1]).has(Number(m[2]))) throw ghsFehler('ungueltig');
       nummern.get(m[1]).add(Number(m[2]));
     }
+    if (geraete.size!==nummern.size) throw ghsFehler('ungueltig');
     const anzahl = new Map();
-    for (const [g, s] of nummern) { let n = 0; while (s.has(n + 1)) n++; if (n) anzahl.set(g, n); }
+    for (const [g, s] of nummern) {
+      if (!geraete.has(g)) throw ghsFehler('ungueltig');
+      for (let nr=1; nr<=s.size; nr++) if (!s.has(nr)) throw ghsFehler('ungueltig');
+      anzahl.set(g, s.size);
+    }
     baeume.set(sha, anzahl);
     for (const [g, n] of anzahl) for (let i = 1; i <= n; i++) bekannt.add(bereich + '/' + g + '/' + i);
     return anzahl;
@@ -255,10 +310,10 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
     return g + '/' + b.nr;
   }
 
-  async function list(bereich, seit, ohneNachfrage = false) {
+  async function list(bereich, seit, ohneNachfrage = false, sitzungsabruf = false) {
     ghsId(bereich);
     if (seit !== null && seit !== undefined && (!ghsObj(seit) || seit.bereich !== bereich || !ghsObj(seit.stand))) throw ghsFehler('ungueltig');
-    const anzahl = await standVon(bereich, ohneNachfrage);
+    const anzahl = await standVon(bereich, ohneNachfrage, sitzungsabruf);
     const stand = {};
     if (seit !== null && seit !== undefined) {
       for (const [g, n] of Object.entries(seit.stand)) {
@@ -297,13 +352,14 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
     const eintraege = r.unveraendert ? alt.eintraege : r.eintraege;
     if (!r.unveraendert) { if (r.etag) schluesselOrdner.set(bereich, { etag: r.etag, eintraege }); else schluesselOrdner.delete(bereich); }
     const dateien = eintraege.filter((e) => e.type === 'file' && /\.json$/.test(e.name) && GHS_ID.test(e.name.slice(0, -5)));
+    if (dateien.length !== eintraege.length) throw ghsFehler('ungueltig');
     const out = {};
     for (const e of [...dateien].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
       const h = e.name.slice(0, -5);
       let text = schluesselTexte.get(e.sha);
       if (text === undefined) {
         const f = await dateiHolen(pfad('keys', bereich, h + '.json'));
-        if (!f) continue;
+        if (!f || f.sha !== e.sha) throw ghsFehler('ungueltig');
         text = f.text;
         if (schluesselTexte.size >= 2000) schluesselTexte.clear();
         schluesselTexte.set(f.sha, text);
@@ -432,7 +488,7 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
       if (d) {
         if (!/^[0-9a-f]{40,64}$/.test(d.sha)) throw ghsFehler('ungueltig');
         const t = await anfrage('GET', api + '/git/trees/' + d.sha + '?recursive=1');
-        if (t.status !== 200 || !ghsObj(t.daten) || !Array.isArray(t.daten.tree) || t.daten.truncated === true) throw ghsFehler('ungueltig');
+        if (t.status !== 200 || !ghsObj(t.daten) || !Array.isArray(t.daten.tree) || !t.daten.tree.length || t.daten.truncated !== false) throw ghsFehler('ungueltig');
         for (const e of t.daten.tree) {
           if (!ghsObj(e) || e.type !== 'blob' || typeof e.path !== 'string' || typeof e.sha !== 'string' || e.path.split('/').some((s) => !s || s === '.' || s === '..')) continue;
           dateien.push({ p: pfad('events', bereich, e.path), sha: e.sha, art: GHS_BAUMDATEI.test(e.path) ? 'buendel' : null });
@@ -469,12 +525,12 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
     ghsId(name);
     const zugang = {
       geraet: name,
-      mitSignal: signal=>ghsSpeicher({repo,token,fetch:holer,now,basis,zweig,wurzel,signal},cache).geraet(name),
+      mitSignal: signal=>ghsSpeicher({repo,token,fetch:holer,now,basis,zweig,wurzel,signal,sperre},cache).geraet(name),
       put: (bereich, g, b) => put(name, bereich, g, b),
       list: (bereich, seit) => list(bereich, seit),
       get, keys, putKey, directory, putDirectory,
       invite: { put: invite.put, get: invite.get, delete: invite.delete },
-      exportFile, importFile, verbunden, removeArea, removeDirectory,
+      exportFile, importFile, verbunden, removeArea, removeDirectory, bereichAbwesend, kontoAbwesend,
       sitzung: () => sitzung(zugang),
     };
     return zugang;
@@ -491,7 +547,7 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
       put: async (bereich, g, b) => { geschrieben.add(bereich); return z.put(bereich, g, b); },
       list: async (bereich, seit) => {
         const ohne = gefragt && !geschrieben.has(bereich);
-        const r = await list(bereich, seit, ohne);
+        const r = await list(bereich, seit, ohne, true);
         gefragt = true;
         if (!ohne) geschrieben.clear();
         return r;
