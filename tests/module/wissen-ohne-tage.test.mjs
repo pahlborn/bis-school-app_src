@@ -34,7 +34,21 @@ test('last20 year-level and last12 challenge windows remain exact',()=>{
 test('school M/E applies through five observations, then six wrong own answers override it immediately',()=>{
  for(const rating of['M','E']){const S=school(rating);for(const n of[0,5,6]){
   set(S,rows(n,2,0));const want=n<6?rating:'RS',a=S.holen('assessQuest')('numbers');assert.equal(S.holen('standOf')('numbers'),want);assert.equal(a.level,want.toLowerCase());assert.equal(a.schoolBase,n<6);
-  if(n<6)for(const lang of['de','en']){S.holen('store').set(S.holen('langKey')(),lang);assert.match(S.holen('basisHTML')(a),lang==='de'?/Ausgangspunkt: Evaluation 18\.11\.2026/:/Starting point: Evaluation Nov 18, 2026/);}
+  // Stand 7 keeps the original dated source separate from the current status.
+  for(const lang of['de','en']){
+   S.holen('store').set(S.holen('langKey')(),lang);
+   const schoolRow=S.holen('parentQuestAssessmentHTML')('numbers','M-N1',S.holen('schoolStandFor')('numbers'));
+   assert.match(schoolRow,lang==='de'?/Evaluation 18\.11\.2026/:/Evaluation Nov 18, 2026/);
+   const status=S.holen('parentPracticeStatus')(a);
+   const start=lang==='de'?/Ausgangspunkt aus der Evaluation der Schule/:/Starting point from the school evaluation/;
+   if(n<6){
+    assert.match(status,start);
+    assert.ok(status.includes(n+(lang==='de'?' von 6 gewerteten Einträgen':' of 6 scored entries')));
+   }else{
+    assert.doesNotMatch(status,start);
+    assert.doesNotMatch(status,/bq-answer-meter/);
+   }
+  }
  }}
 });
 test('real assisted answers remain support and cannot manufacture M/E',()=>{
@@ -43,7 +57,12 @@ test('real assisted answers remain support and cannot manufacture M/E',()=>{
 });
 test('parent/gap shares M at six even with few detail records; quantity labels never veto knowledge',()=>{
  const S=school('RS');set(S,rows(5,2));assert.equal(S.holen('openGaps')().length,1);assert.ok(S.holen('questProgress')('numbers').frac<1);assert.ok(!S.holen('focusNeed')().includes('numbers'),'weak school starting point uses the active-gap path');
- set(S,rows(6,2));const a=S.holen('assessQuest')('numbers');assert.equal(a.level,'m');assert.equal(a.sure,'few');assert.equal(a.evidenceN,6);assert.match(S.holen('basisHTML')(a),/6 saved answers|6 gespeicherte Antworten/);
+ set(S,rows(6,2));const a=S.holen('assessQuest')('numbers');assert.equal(a.level,'m');assert.equal(a.sure,'few');assert.equal(a.evidenceN,6);
+ // Six year-level observations survive even when none of their attempts remain in the log.
+ const details=S.holen('basisHTML')(a);
+ assert.match(S.holen('parentPracticeStatus')(a),/6 of 6|6 von 6/);
+ assert.match(details,/data-practice-count="right".*?<td>6<\/td>/);
+ assert.match(details,/data-practice-count="answered".*?<td>0<\/td>/);
  assert.equal(S.holen('questProgress')('numbers').frac,1);assert.equal(S.holen('openGaps')().length,1,'M alone is not the separate held proof');assert.equal(S.holen('store').get('gaps',{}).closed?.['M-N1'],undefined);
  S.setzen(S.holen('storeKey')('gaps'),{closed:{},hold:{'M-N1':{at:DAY,schoolDay:'2026-11-18'}},active:'M-N1'});
  const g=S.holen('openGaps')()[0];assert.equal(g.held,true);assert.equal(S.holen('gapProgress')(g).frac,1);assert.doesNotMatch(S.holen('gapProgressHTML')(g),/more practice days|Übungstage/);
