@@ -7,6 +7,7 @@ import {elternSeite,focusOeffnen,elternMenueAktion,browserStarten,detailsOeffnen
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
+import {newEvent,checkEvent} from '../src/module/ereignisse.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2',admin:'ADMI-N234' };
@@ -84,7 +85,22 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await mathe(page);assert.equal(await karte(page,'numbers').locator('.ptag.gap').count(),1);await focusOeffnen(page);
   // the app closes Time & Numbers after six following answers at the common secure stand → "keep practising"
   await setze(page, uebung('numbers', 24, [1, 3, 5, 8, 12, 16]));
-  await page.evaluate(()=>{for(let i=0;i<6;i++)window.__gapRecord({world:'numbers',level:2},true);});
+  if(process.env.BQ_BAUART==='test'){
+    // In the event-reading build recordAnswer alone cannot produce a journey.
+    // Feed the same school data and six independent answers through its reducer.
+    const data=SCHULE.kinder.mia,at=Date.now()-6;
+    const event=(type,author,payload,i)=>newEvent({type,author:ID(author),device:'d_synthetic',
+      at:new Date(at+i).toISOString(),payload});
+    const rows=[event('school_import','papa',{asOf:data.asOf,data},0),
+      ...versuche('numbers',6,[0]).map((row,i)=>event('answer','mia',{...row,qid:'synthetic-'+i},i+1))];
+    for(const entry of rows)assert.deepEqual(checkEvent(entry),[]);
+    await page.evaluate(([key,events])=>{
+      const log=JSON.parse(localStorage.getItem(key)||'[]');
+      localStorage.setItem(key,JSON.stringify([...log,...events]));
+    },['bq2_'+ID('mia')+'__events',rows]);
+  }else{
+    await page.evaluate(()=>{for(let i=0;i<6;i++)window.__gapRecord({world:'numbers',level:2},true);});
+  }
   await mathe(page);await focusOeffnen(page);
   t = await liste(page);
   assert.match(await goalText(page,'M-N1'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/Gehalten[\s\S]*6 von 6 selbst im ersten Versuch richtig/,'exact six independent answers stay visible at the new location');assert.equal((await lies(page)).closed['M-N1'].by,'app','automatic provenance remains persisted');
