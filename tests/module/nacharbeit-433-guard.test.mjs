@@ -1,3 +1,4 @@
+import {invertProfileFile} from '../profilkonflikt-436-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ test('#433 · exact correction changes, preserving every historical source guard
   assert.equal(correctionPin.baseline,'ce5c64fdfecead6b7fbb2527548d17b4514781fb');
   assert.deepEqual(Object.keys(correctionPin.files),['index.html']);
   for(const [file,pin] of Object.entries(correctionPin.files)){
-    const source=readFileSync(new URL(file,root),'utf8');
+    const source=invertProfileFile(file,readFileSync(new URL(file,root),'utf8'));
     const base=execFileSync('git',['show',correctionPin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
     assert.ok(invertCorrectionFile(file,source)===base,file);
     assert.ok(invertCorrectionFile(file,source+'\n')!==base,'neighbor byte');
