@@ -1,5 +1,7 @@
 # Big Quest · Styleguide und Entwicklungsdokumentation
 
+[Stand 6 und 7 im Browser vergleichen](vergleich/README.md) · Lokale Adressen und Offline-Ausgabe
+
 **[Stand 7 als interaktive HTML-Datei](stand-7/Big-Quest-Styleguide-7.html)** · [Änderungen gegenüber Stand 6](../../styleguide/stand-7/AENDERUNGEN.md) · [Umsetzung in der App](stand-7/UMSETZUNG.md)
 
 Auf GitHub die HTML-Datei über „Download raw file“ herunterladen und lokal im Browser öffnen. Auf der Startseite führt „Lernverlauf ansehen“ zu den fünf Beispielverläufen. Unter „Hilfe“ liegen die fünf Einstiege. „Warteanzeigen“ enthält den Ablauf eines Neuversuchs. Der Vergleich mit den 15 Vorlagen funktioniert offline. Links zu GitHub und Literatur benötigen eine Verbindung.
