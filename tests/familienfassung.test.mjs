@@ -349,7 +349,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
 
 
   // Export: lesbare Seite und JSON
-  P.einstellungen('familie');
+  P.einstellungen('sicherung');
   P.klick(`[data-kexport="${kind}"]`); await P.wartenAuf('#kExHtml');
   for(const [selector,count] of [['#kExHtml',0],['#kExJson',1]]){
     P.klick(selector);await P.wartenAuf('[data-parent-exit-continue]');
@@ -369,6 +369,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   P.klick('#kBack');
 
   // Kind loeschen: falscher Name -> nichts geloescht; richtiger Name -> weg
+  P.einstellungen();
   P.klick(`[data-kloesch="${kind}"]`); await P.wartenAuf('#kLoeschForm');
   P.tippe('#kLoeschName', 'kathi'); P.absenden('#kLoeschGo');
   assert.match(P.im('#kMsg').textContent, /stimmt nicht – es wurde nichts gelöscht/);
@@ -420,7 +421,7 @@ test('Sandbox: gebaute Familienfassung - anmelden, Kind anlegen, ueben, Schulbew
   assert.ok(JSON.parse(P2.S.ablage.get('bqf_' + ben + '__events') || '[]').some((e) => e.type === 'answer'), 'Peters iPhone kennt Bens Stand');
 
   // Mein Konto loeschen (einziger Elternteil): falsches Passwort -> nichts; richtiges -> Familie weg, abgemeldet
-  P.einstellungen('familie');
+  P.einstellungen('profil');
   P.klick('#kKontoLoeschen'); await P.wartenAuf('#kKlForm');
   assert.match(P.eltern(), /Sie sind der einzige Elternteil/);
   P.tippe('#kKlPw', 'falsch-' + P.pw); P.absenden('#kKlGo');
@@ -566,7 +567,7 @@ async function familyCopyBrowser(P, W, { html = HTML, candidate = false } = {}) 
       }
       assert.deepEqual(await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /__events$/.test(k)).map(k => [k, localStorage.getItem(k)]))), records, 'family help navigation preserves every stored child event');
     }
-    assert.deepEqual(errors, []); await ctx.close();
+    assert.deepEqual(errors, []); await ctx.unrouteAll({behavior:'wait'}); await ctx.close();
   } finally { await browser.close(); server.close(); }
 }
 

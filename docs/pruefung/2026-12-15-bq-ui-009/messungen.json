@@ -1,0 +1,2462 @@
+{
+  "vorher": {
+    "commit": "d76439381d68ff1b1a396d4f3200178e6bd34db6",
+    "build_sha256": "245e5a03991d4ffea2b4f6d3dc081a80551ebdedf8ba4e2ce26d5dba3b1d70dd",
+    "audit_sha256": "c166f406d460d89d170a43a4ea0e75f98ef3b50b6f9b4efba9698e3349abcefe",
+    "chromium": "141.0.7390.37",
+    "pruefungen": [
+      {
+        "id": "de-390-light-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-390-light-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-390-dark-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-390-dark-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-light-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-light-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-dark-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-dark-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-light-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-light-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-dark-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-dark-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-light-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-light-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-dark-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-dark-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-light-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-light-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-dark-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-dark-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-light-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-light-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-dark-16",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-dark-24",
+        "status": "passed",
+        "anzahl": 8,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      }
+    ]
+  },
+  "app": {
+    "commit": "745b8ccd7c8e48623c788edf8e9d2136b342cad5",
+    "build_sha256": "5a9b919a1dab97845e9523c0b53b90149ee55af6a0fe46c1877b43352b23016a",
+    "audit_sha256": "65beb7f191b22f2ad02cc04b03cb07b1c26a9acc216a14d804e2bb7ed206d5b7",
+    "chromium": "141.0.7390.37",
+    "pruefungen": [
+      {
+        "id": "de-390-light-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-390-light-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-390-dark-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-390-dark-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-light-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-light-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-dark-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-820-dark-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-light-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-light-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-dark-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "de-1280-dark-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-light-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-light-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-dark-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-390-dark-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 390,
+        "hoehe": 844,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-light-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-light-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-dark-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-820-dark-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 820,
+        "hoehe": 1180,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-light-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-light-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-dark-16",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": false,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      },
+      {
+        "id": "en-1280-dark-24",
+        "status": "passed",
+        "anzahl": 19,
+        "breite": 1280,
+        "hoehe": 900,
+        "erstePrognose": true,
+        "nachRueckkehr": {
+          "profile": true,
+          "activity": true,
+          "forecast": true,
+          "history": 8,
+          "recent": 6,
+          "order": true
+        },
+        "seitenueberlauf": 0,
+        "beschnitt": 0,
+        "verdeckterText": 0
+      }
+    ]
+  },
+  "karten": {
+    "commit": "745b8ccd7c8e48623c788edf8e9d2136b342cad5",
+    "build_sha256": "5a9b919a1dab97845e9523c0b53b90149ee55af6a0fe46c1877b43352b23016a",
+    "audit_sha256": "02e629d8db72af3c7fdcf30cfc800bb0ae23de35d50fd2cda72acfbc63115d5a",
+    "chromium": "141.0.7390.37",
+    "pruefungen": [
+      {
+        "id": "de-390-light-16",
+        "status": "passed",
+        "faelle": [
+          {
+            "stage": "fast",
+            "profile": true,
+            "activity": false,
+            "forecast": false,
+            "history": 8,
+            "recent": 6,
+            "order": true
+          },
+          {
+            "stage": "stable",
+            "profile": true,
+            "activity": true,
+            "forecast": true,
+            "history": 8,
+            "recent": 6,
+            "order": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-dark-16",
+        "status": "passed",
+        "faelle": [
+          {
+            "stage": "fast",
+            "profile": true,
+            "activity": false,
+            "forecast": false,
+            "history": 8,
+            "recent": 6,
+            "order": true
+          },
+          {
+            "stage": "stable",
+            "profile": true,
+            "activity": true,
+            "forecast": true,
+            "history": 8,
+            "recent": 6,
+            "order": true
+          }
+        ]
+      }
+    ]
+  },
+  "bedienung": {
+    "commit": "745b8ccd7c8e48623c788edf8e9d2136b342cad5",
+    "build_sha256": "5a9b919a1dab97845e9523c0b53b90149ee55af6a0fe46c1877b43352b23016a",
+    "audit_sha256": "e53a2339f80e01849b15199e1e2aa18067993244cd0a868c96de39d79bb3e9ea",
+    "chromium": "141.0.7390.37",
+    "pruefungen": [
+      {
+        "id": "de-390-keep",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "empty name falls back to login",
+            "ok": true
+          },
+          {
+            "name": "local failure shown with draft",
+            "ok": true
+          },
+          {
+            "name": "draft and current name visible",
+            "ok": true
+          },
+          {
+            "name": "explicit choice required",
+            "ok": true
+          },
+          {
+            "name": "conflict targets",
+            "ok": true
+          },
+          {
+            "name": "Enter in field inert",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches keep",
+            "ok": true
+          },
+          {
+            "name": "focus back on field",
+            "ok": true
+          },
+          {
+            "name": "choice announced",
+            "ok": true
+          },
+          {
+            "name": "same log of 1",
+            "ok": true
+          },
+          {
+            "name": "same name device 0",
+            "ok": true
+          },
+          {
+            "name": "same name device 1",
+            "ok": true
+          },
+          {
+            "name": "after reload same log of 1",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 0",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 1",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "de-390-use",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "empty name falls back to login",
+            "ok": true
+          },
+          {
+            "name": "local failure shown with draft",
+            "ok": true
+          },
+          {
+            "name": "draft and current name visible",
+            "ok": true
+          },
+          {
+            "name": "explicit choice required",
+            "ok": true
+          },
+          {
+            "name": "conflict targets",
+            "ok": true
+          },
+          {
+            "name": "Enter in field inert",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches keep",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches use",
+            "ok": true
+          },
+          {
+            "name": "focus back on field",
+            "ok": true
+          },
+          {
+            "name": "choice announced",
+            "ok": true
+          },
+          {
+            "name": "same log of 2",
+            "ok": true
+          },
+          {
+            "name": "same name device 0",
+            "ok": true
+          },
+          {
+            "name": "same name device 1",
+            "ok": true
+          },
+          {
+            "name": "after reload same log of 2",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 0",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 1",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "de-390-roles",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "teacher menu boundaries",
+            "ok": true
+          },
+          {
+            "name": "teacher own profile",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family familie",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family mitglieder",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family kind",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family passwort",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family freigaben",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family sicherung",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family sicherung/backup",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family geraete",
+            "ok": true
+          },
+          {
+            "name": "admin menu boundaries",
+            "ok": true
+          },
+          {
+            "name": "admin own profile",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family familie",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family mitglieder",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family kind",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family passwort",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family freigaben",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family sicherung",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family sicherung/backup",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family geraete",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "de-390-paths",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "language switch",
+            "ok": true
+          },
+          {
+            "name": "language switch returns",
+            "ok": true
+          },
+          {
+            "name": "keyboard opens profile item",
+            "ok": true
+          },
+          {
+            "name": "Escape closes and restores menu focus",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches family",
+            "ok": true
+          },
+          {
+            "name": "family title receives focus",
+            "ok": true
+          },
+          {
+            "name": "family member targets Max",
+            "ok": true
+          },
+          {
+            "name": "Max heading",
+            "ok": true
+          },
+          {
+            "name": "Max delete correct kid",
+            "ok": true
+          },
+          {
+            "name": "child popup keyboard focus",
+            "ok": true
+          },
+          {
+            "name": "Escape restores child focus",
+            "ok": true
+          },
+          {
+            "name": "kind Max before switch",
+            "ok": true
+          },
+          {
+            "name": "kind Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "kind returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "freigaben Max before switch",
+            "ok": true
+          },
+          {
+            "name": "freigaben Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "freigaben returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "sicherung Max before switch",
+            "ok": true
+          },
+          {
+            "name": "sicherung Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "sicherung action applies to Mia",
+            "ok": true
+          },
+          {
+            "name": "sicherung returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "passwort Max before switch",
+            "ok": true
+          },
+          {
+            "name": "passwort Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "passwort action applies to Mia",
+            "ok": true
+          },
+          {
+            "name": "passwort returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "backup subroute retained",
+            "ok": true
+          },
+          {
+            "name": "backup returns to Mia data",
+            "ok": true
+          },
+          {
+            "name": "foreign child name does not authorize",
+            "ok": true
+          },
+          {
+            "name": "selected child name enables confirmation",
+            "ok": true
+          },
+          {
+            "name": "switch cancels armed deletion",
+            "ok": true
+          },
+          {
+            "name": "fresh Max guard",
+            "ok": true
+          },
+          {
+            "name": "pre-delete export is for Max",
+            "ok": true
+          },
+          {
+            "name": "export returns to disarmed Max deletion",
+            "ok": true
+          },
+          {
+            "name": "switch cancels new code question",
+            "ok": true
+          },
+          {
+            "name": "old export cannot replace new child view",
+            "ok": true
+          },
+          {
+            "name": "new export recovers",
+            "ok": true
+          },
+          {
+            "name": "export back to Max",
+            "ok": true
+          },
+          {
+            "name": "old link kind opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link freigaben opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link familie opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link geraete opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link extras opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link kalender opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link sicherung opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link sicherung/daten opens for Mia",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "de-390-actions",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "security has one password action",
+            "ok": true
+          },
+          {
+            "name": "renewal explanation before submission",
+            "ok": true
+          },
+          {
+            "name": "password field autocomplete",
+            "ok": true
+          },
+          {
+            "name": "wrong current password rejected",
+            "ok": true
+          },
+          {
+            "name": "separate account groups",
+            "ok": true
+          },
+          {
+            "name": "current device not removable",
+            "ok": true
+          },
+          {
+            "name": "own device warning before submission",
+            "ok": true
+          },
+          {
+            "name": "device scope Mia",
+            "ok": true
+          },
+          {
+            "name": "selected device and warning Mia",
+            "ok": true
+          },
+          {
+            "name": "device scope Max",
+            "ok": true
+          },
+          {
+            "name": "selected device and warning Max",
+            "ok": true
+          },
+          {
+            "name": "development note beside pairing",
+            "ok": true
+          },
+          {
+            "name": "personal device code retained",
+            "ok": true
+          },
+          {
+            "name": "only parent deletion guard",
+            "ok": true
+          },
+          {
+            "name": "wrong password deletion rejected",
+            "ok": true
+          },
+          {
+            "name": "taken child name detected",
+            "ok": true
+          },
+          {
+            "name": "name corrected",
+            "ok": true
+          },
+          {
+            "name": "second-parent invitation created only locally",
+            "ok": true
+          },
+          {
+            "name": "second invitation unavailable while pending",
+            "ok": true
+          },
+          {
+            "name": "pending parent invitation visible",
+            "ok": true
+          },
+          {
+            "name": "withdrawal returns to empty list",
+            "ok": true
+          },
+          {
+            "name": "second invitation available again",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-keep",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "empty name falls back to login",
+            "ok": true
+          },
+          {
+            "name": "local failure shown with draft",
+            "ok": true
+          },
+          {
+            "name": "draft and current name visible",
+            "ok": true
+          },
+          {
+            "name": "explicit choice required",
+            "ok": true
+          },
+          {
+            "name": "conflict targets",
+            "ok": true
+          },
+          {
+            "name": "Enter in field inert",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches keep",
+            "ok": true
+          },
+          {
+            "name": "focus back on field",
+            "ok": true
+          },
+          {
+            "name": "choice announced",
+            "ok": true
+          },
+          {
+            "name": "same log of 1",
+            "ok": true
+          },
+          {
+            "name": "same name device 0",
+            "ok": true
+          },
+          {
+            "name": "same name device 1",
+            "ok": true
+          },
+          {
+            "name": "after reload same log of 1",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 0",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 1",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-use",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "empty name falls back to login",
+            "ok": true
+          },
+          {
+            "name": "local failure shown with draft",
+            "ok": true
+          },
+          {
+            "name": "draft and current name visible",
+            "ok": true
+          },
+          {
+            "name": "explicit choice required",
+            "ok": true
+          },
+          {
+            "name": "conflict targets",
+            "ok": true
+          },
+          {
+            "name": "Enter in field inert",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches keep",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches use",
+            "ok": true
+          },
+          {
+            "name": "focus back on field",
+            "ok": true
+          },
+          {
+            "name": "choice announced",
+            "ok": true
+          },
+          {
+            "name": "same log of 2",
+            "ok": true
+          },
+          {
+            "name": "same name device 0",
+            "ok": true
+          },
+          {
+            "name": "same name device 1",
+            "ok": true
+          },
+          {
+            "name": "after reload same log of 2",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 0",
+            "ok": true
+          },
+          {
+            "name": "after reload same name device 1",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-roles",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "teacher menu boundaries",
+            "ok": true
+          },
+          {
+            "name": "teacher own profile",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family familie",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family mitglieder",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family kind",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family passwort",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family freigaben",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family sicherung",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family sicherung/backup",
+            "ok": true
+          },
+          {
+            "name": "teacher cannot manage family geraete",
+            "ok": true
+          },
+          {
+            "name": "admin menu boundaries",
+            "ok": true
+          },
+          {
+            "name": "admin own profile",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family familie",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family mitglieder",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family kind",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family passwort",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family freigaben",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family sicherung",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family sicherung/backup",
+            "ok": true
+          },
+          {
+            "name": "admin cannot manage family geraete",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-paths",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "language switch",
+            "ok": true
+          },
+          {
+            "name": "language switch returns",
+            "ok": true
+          },
+          {
+            "name": "keyboard opens profile item",
+            "ok": true
+          },
+          {
+            "name": "Escape closes and restores menu focus",
+            "ok": true
+          },
+          {
+            "name": "Tab reaches family",
+            "ok": true
+          },
+          {
+            "name": "family title receives focus",
+            "ok": true
+          },
+          {
+            "name": "family member targets Max",
+            "ok": true
+          },
+          {
+            "name": "Max heading",
+            "ok": true
+          },
+          {
+            "name": "Max delete correct kid",
+            "ok": true
+          },
+          {
+            "name": "child popup keyboard focus",
+            "ok": true
+          },
+          {
+            "name": "Escape restores child focus",
+            "ok": true
+          },
+          {
+            "name": "kind Max before switch",
+            "ok": true
+          },
+          {
+            "name": "kind Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "kind returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "freigaben Max before switch",
+            "ok": true
+          },
+          {
+            "name": "freigaben Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "freigaben returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "sicherung Max before switch",
+            "ok": true
+          },
+          {
+            "name": "sicherung Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "sicherung action applies to Mia",
+            "ok": true
+          },
+          {
+            "name": "sicherung returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "passwort Max before switch",
+            "ok": true
+          },
+          {
+            "name": "passwort Mia after switch",
+            "ok": true
+          },
+          {
+            "name": "passwort action applies to Mia",
+            "ok": true
+          },
+          {
+            "name": "passwort returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "backup subroute retained",
+            "ok": true
+          },
+          {
+            "name": "backup returns to Mia data",
+            "ok": true
+          },
+          {
+            "name": "foreign child name does not authorize",
+            "ok": true
+          },
+          {
+            "name": "selected child name enables confirmation",
+            "ok": true
+          },
+          {
+            "name": "switch cancels armed deletion",
+            "ok": true
+          },
+          {
+            "name": "fresh Max guard",
+            "ok": true
+          },
+          {
+            "name": "pre-delete export is for Max",
+            "ok": true
+          },
+          {
+            "name": "export returns to disarmed Max deletion",
+            "ok": true
+          },
+          {
+            "name": "switch cancels new code question",
+            "ok": true
+          },
+          {
+            "name": "old export cannot replace new child view",
+            "ok": true
+          },
+          {
+            "name": "new export recovers",
+            "ok": true
+          },
+          {
+            "name": "export back to Max",
+            "ok": true
+          },
+          {
+            "name": "old link kind opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link freigaben opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link familie opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link geraete opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link extras opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link kalender opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link sicherung opens for Mia",
+            "ok": true
+          },
+          {
+            "name": "old link sicherung/daten opens for Mia",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-actions",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "security has one password action",
+            "ok": true
+          },
+          {
+            "name": "renewal explanation before submission",
+            "ok": true
+          },
+          {
+            "name": "password field autocomplete",
+            "ok": true
+          },
+          {
+            "name": "wrong current password rejected",
+            "ok": true
+          },
+          {
+            "name": "separate account groups",
+            "ok": true
+          },
+          {
+            "name": "current device not removable",
+            "ok": true
+          },
+          {
+            "name": "own device warning before submission",
+            "ok": true
+          },
+          {
+            "name": "device scope Mia",
+            "ok": true
+          },
+          {
+            "name": "selected device and warning Mia",
+            "ok": true
+          },
+          {
+            "name": "device scope Max",
+            "ok": true
+          },
+          {
+            "name": "selected device and warning Max",
+            "ok": true
+          },
+          {
+            "name": "development note beside pairing",
+            "ok": true
+          },
+          {
+            "name": "personal device code retained",
+            "ok": true
+          },
+          {
+            "name": "only parent deletion guard",
+            "ok": true
+          },
+          {
+            "name": "wrong password deletion rejected",
+            "ok": true
+          },
+          {
+            "name": "taken child name detected",
+            "ok": true
+          },
+          {
+            "name": "name corrected",
+            "ok": true
+          },
+          {
+            "name": "second-parent invitation created only locally",
+            "ok": true
+          },
+          {
+            "name": "second invitation unavailable while pending",
+            "ok": true
+          },
+          {
+            "name": "pending parent invitation visible",
+            "ok": true
+          },
+          {
+            "name": "withdrawal returns to empty list",
+            "ok": true
+          },
+          {
+            "name": "second invitation available again",
+            "ok": true
+          }
+        ]
+      }
+    ]
+  },
+  "fokus": {
+    "commit": "745b8ccd7c8e48623c788edf8e9d2136b342cad5",
+    "build_sha256": "5a9b919a1dab97845e9523c0b53b90149ee55af6a0fe46c1877b43352b23016a",
+    "audit_sha256": "4530ef919615f1c3bb14a9248e950d31c3434ec16ef267c6d3becb453e90f663",
+    "chromium": "141.0.7390.37",
+    "pruefungen": [
+      {
+        "id": "de-390-focus",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "profile dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "profile regained focus",
+            "ok": true
+          },
+          {
+            "name": "profile reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "profile reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "account dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "account regained focus",
+            "ok": true
+          },
+          {
+            "name": "account reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "account reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "renew dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "renew regained focus",
+            "ok": true
+          },
+          {
+            "name": "renew reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "renew reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "pair dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "pair regained focus",
+            "ok": true
+          },
+          {
+            "name": "pair reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "pair reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "add dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "add regained focus",
+            "ok": true
+          },
+          {
+            "name": "add reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "add reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "invite dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "invite regained focus",
+            "ok": true
+          },
+          {
+            "name": "invite reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "invite reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "password dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "password regained focus",
+            "ok": true
+          },
+          {
+            "name": "password reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "password reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "delete dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "delete regained focus",
+            "ok": true
+          },
+          {
+            "name": "delete reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "delete reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "export dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "export regained focus",
+            "ok": true
+          },
+          {
+            "name": "export reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "export reachable next focus",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-focus",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "profile dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "profile regained focus",
+            "ok": true
+          },
+          {
+            "name": "profile reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "profile reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "account dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "account regained focus",
+            "ok": true
+          },
+          {
+            "name": "account reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "account reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "renew dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "renew regained focus",
+            "ok": true
+          },
+          {
+            "name": "renew reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "renew reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "pair dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "pair regained focus",
+            "ok": true
+          },
+          {
+            "name": "pair reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "pair reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "add dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "add regained focus",
+            "ok": true
+          },
+          {
+            "name": "add reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "add reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "invite dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "invite regained focus",
+            "ok": true
+          },
+          {
+            "name": "invite reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "invite reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "password dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "password regained focus",
+            "ok": true
+          },
+          {
+            "name": "password reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "password reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "delete dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "delete regained focus",
+            "ok": true
+          },
+          {
+            "name": "delete reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "delete reachable next focus",
+            "ok": true
+          },
+          {
+            "name": "export dialog receives initial focus",
+            "ok": true
+          },
+          {
+            "name": "export regained focus",
+            "ok": true
+          },
+          {
+            "name": "export reachable previous and return",
+            "ok": true
+          },
+          {
+            "name": "export reachable next focus",
+            "ok": true
+          }
+        ]
+      }
+    ]
+  },
+  "verlauf": {
+    "commit": "745b8ccd7c8e48623c788edf8e9d2136b342cad5",
+    "build_sha256": "5a9b919a1dab97845e9523c0b53b90149ee55af6a0fe46c1877b43352b23016a",
+    "audit_sha256": "39146dcc6e2e0099c29718cf2238a13b018d8edb57faa83cac73400c1818e76c",
+    "chromium": "141.0.7390.37",
+    "pruefungen": [
+      {
+        "id": "de-390-history",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "Back from Max backup returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "Forward to Max backup",
+            "ok": true
+          },
+          {
+            "name": "Max data after history",
+            "ok": true
+          },
+          {
+            "name": "Max settings after history",
+            "ok": true
+          },
+          {
+            "name": "guard enabled for Max",
+            "ok": true
+          },
+          {
+            "name": "switch to Mia cancels Max deletion",
+            "ok": true
+          },
+          {
+            "name": "Back restores disarmed Max deletion",
+            "ok": true
+          },
+          {
+            "name": "Forward to Mia settings",
+            "ok": true
+          },
+          {
+            "name": "unavailable status receives focus",
+            "ok": true
+          },
+          {
+            "name": "no fallback to other account on missing target",
+            "ok": true
+          },
+          {
+            "name": "can reselect available child",
+            "ok": true
+          },
+          {
+            "name": "offline notice receives focus",
+            "ok": true
+          },
+          {
+            "name": "offline cannot show stale export",
+            "ok": true
+          },
+          {
+            "name": "offline problem visible",
+            "ok": true
+          },
+          {
+            "name": "after reconnection fresh export for Max",
+            "ok": true
+          },
+          {
+            "name": "export returns focus to trigger",
+            "ok": true
+          },
+          {
+            "name": "all eight ratings unchanged for Mia",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "en-1280-history",
+        "status": "passed",
+        "faelle": [
+          {
+            "name": "Back from Max backup returns to Mia",
+            "ok": true
+          },
+          {
+            "name": "Forward to Max backup",
+            "ok": true
+          },
+          {
+            "name": "Max data after history",
+            "ok": true
+          },
+          {
+            "name": "Max settings after history",
+            "ok": true
+          },
+          {
+            "name": "guard enabled for Max",
+            "ok": true
+          },
+          {
+            "name": "switch to Mia cancels Max deletion",
+            "ok": true
+          },
+          {
+            "name": "Back restores disarmed Max deletion",
+            "ok": true
+          },
+          {
+            "name": "Forward to Mia settings",
+            "ok": true
+          },
+          {
+            "name": "unavailable status receives focus",
+            "ok": true
+          },
+          {
+            "name": "no fallback to other account on missing target",
+            "ok": true
+          },
+          {
+            "name": "can reselect available child",
+            "ok": true
+          },
+          {
+            "name": "offline notice receives focus",
+            "ok": true
+          },
+          {
+            "name": "offline cannot show stale export",
+            "ok": true
+          },
+          {
+            "name": "offline problem visible",
+            "ok": true
+          },
+          {
+            "name": "after reconnection fresh export for Max",
+            "ok": true
+          },
+          {
+            "name": "export returns focus to trigger",
+            "ok": true
+          },
+          {
+            "name": "all eight ratings unchanged for Mia",
+            "ok": true
+          }
+        ]
+      }
+    ]
+  }
+}

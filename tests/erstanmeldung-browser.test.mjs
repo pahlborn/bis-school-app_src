@@ -123,8 +123,9 @@ test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollen
   await A.page.waitForSelector('#pMenu');
 
   // ⚙ Meine Geraete: "Weiteres Geraet verbinden" zeigt einen QR-Code mit dem Zugangscode (nur Zugangscode, kein Startcode)
-  await elternMenueAktion(A.page,'#pSettings');
-  await A.page.locator('details.psec[data-psec="devices"] > summary').click();
+  await elternMenueAktion(A.page,'#kMeinProfil');
+  await A.page.locator('[data-e8="sicherheit"]').click();
+  await A.page.locator('[data-e8="geraete"]').click();
   await A.page.locator('#kVerbindenQr').click();
   await A.page.waitForSelector('#kVerbQr svg');
   const d = await A.page.locator('#kVerbQr path').getAttribute('d');
@@ -132,8 +133,7 @@ test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollen
   await A.page.locator('#kBack').click();
 
   // zweiter Elternteil: Einladung als Datei (HTML-Datei mit Link und QR-Code)
-  await A.page.locator('details.psec[data-psec="family"] > summary').click();
-  await A.page.locator('[data-focus-setting="family"]').click();
+  await elternMenueAktion(A.page,'#pFamily');
   await A.page.locator('#kElternEinladen').click();
   await A.page.locator('#kElternLogin').fill('jonas.wellenberg');
   await A.page.locator('#kElternGo').click();

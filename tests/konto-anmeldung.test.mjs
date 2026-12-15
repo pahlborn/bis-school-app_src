@@ -644,7 +644,7 @@ test('5 Kathies App und der Testbau mit konten.json bleiben beim alten Weg; kein
     { assert.equal(live.includes(s), false, 'Live-Bau ohne ' + s); assert.equal(testbau.includes(s), true, 'Testbau mit ' + s); }
   // Suchlauf: nicht einmal die Namen der Konto- und GitHub-Funktionen stehen im Live-Bau (index.html ruft nur Modul anmeldung)
   for (const w of ['ersteAnmeldung', 'startcodeAusstellen', 'wiederherstellen', 'kontoLookup', 'kontoName', 'bq-verzeichnis', 'githubSpeicher', 'githubToken', 'api.github.com', 'bqt_'])
-    assert.equal(live.includes(w), false, 'Live-Bau nennt ' + w);
+    assert.equal(live.replaceAll('Sicherung erstellen oder wiederherstellen', '').includes(w), false, 'Live-Bau nennt ' + w);
   // Live-Bau: auch mit einem Speicher an der Marke kein Konto-Modus (die Module fehlen)
   const L = appSandbox({ bauart: 'live', anpassen: (h) => h.replace('/*BQ_SPEICHER*/null', '{art:"github",repo:"x/y"}') });
   assert.equal(L.lauf(() => L.holen('KONTO_UI')), false);

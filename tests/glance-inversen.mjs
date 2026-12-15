@@ -1,3 +1,4 @@
+import {invertSettingsFile,invertSettingsFunctions} from './settings-inversen.mjs';
 // The historical source guards compare whole files, including unrelated bytes.
 // Undo only the individually pinned #446 hunks on the exact authorized input.
 import assert from 'node:assert/strict';
@@ -7,6 +8,7 @@ export const glancePin=JSON.parse(readFileSync(new URL('./fixtures/glance-allowa
 const sha=s=>createHash('sha256').update(s).digest('hex');
 
 export function invertGlanceFile(file,source){
+  source=invertSettingsFile(file,source);
   const pin=glancePin.files[file];
   if(!pin||sha(source)!==pin.afterSHA256)return source;
   const lines=source.match(/[^\n]*\n|[^\n]+$/g);
@@ -20,6 +22,7 @@ export function invertGlanceFile(file,source){
 }
 
 export function invertGlanceFunctions(actual){
+  actual=invertSettingsFunctions(actual);
   const prior={...actual};
   for(const [name,pin] of Object.entries(glancePin.functions)){
     if(typeof actual[name]==='string'&&sha(actual[name])===pin.afterSHA256)prior[name]=pin.before;

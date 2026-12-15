@@ -32,7 +32,7 @@ test('A1: the welcome names an existing chapter, the concept describes the focus
   await page.waitForSelector('#welcomeGo');
 
   // where the welcome's guide line points to (German, the default language of the grown-ups area): a chapter
-  // in „…“ must exist; since B2 it points to the header buttons ? (help) and ⚙️ (settings), which must exist
+  // in „…“ must exist. In E3 the visible link at the top is called Hilfe / Help.
   const genannt = await page.$$eval('.welcome li', (li) => [...(li.find((x) => x.textContent.startsWith('📖'))?.querySelectorAll('b') || [])].map((b) => b.textContent.trim()));
   assert.ok(genannt.length >= 1, 'the welcome says where the guide is');
   await page.locator('#welcomeGo').click();
@@ -42,6 +42,7 @@ test('A1: the welcome names an existing chapter, the concept describes the focus
     for (const n of namen) {
       const kap = n.match(/^[„“]([^”“]+)[”“]$/)?.[1];
       if (kap) assert.ok(k.includes(kap), `chapter named in the welcome exists: ${kap} (chapters: ${k.join(' | ')})`);
+      else if (n === 'Hilfe' || n === 'Help') assert.equal(await page.locator('.phdr #pHelp').innerText(), n);
       else if (n === '?') assert.equal(await page.locator('.phdr #pHelp').count(), 1, '? in the header');
       else if (n.startsWith('⚙')) assert.equal(await page.locator('.phdr #pSettings').count(), 1, '⚙ in the header');
       else assert.fail('unknown target in the welcome: ' + n);
@@ -65,7 +66,7 @@ test('A1: the welcome names an existing chapter, the concept describes the focus
   await page.waitForFunction(() => document.querySelector('#parentClose')?.textContent.includes('Log out'));
   const welcomeEn = await page.evaluate(() => {
     const s = [...document.scripts].map((x) => x.textContent).join('\n');
-    const li = s.match(/<li>📖 Help is at the top[^]*?<\/li>/);
+    const li = s.match(/<li>📖 Choose <b>Help<\/b> at the top[^]*?<\/li>/);
     return li ? [...li[0].matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1].trim()) : null;
   });
   assert.ok(welcomeEn && welcomeEn.length, 'English welcome found');

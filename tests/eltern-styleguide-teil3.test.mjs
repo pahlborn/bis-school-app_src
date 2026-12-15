@@ -16,6 +16,22 @@ const inventoryGroup=loc=>loc.evaluate(e=>Object.fromEntries(['display','flexWra
 const inventoryCaption=loc=>loc.evaluate(e=>{const s=getComputedStyle(e.querySelector(':scope > strong')||e);return Object.fromEntries(['fontFamily','fontSize','fontWeight','lineHeight','color'].map(k=>[k,s[k]]));});
 async function inventoryPlainCaption(actual,reference){assert.deepEqual(await inventoryCaption(actual),await inventoryCaption(reference),'actual plain caption matches original Guide16/normal');assert.equal(await actual.evaluate(e=>e.classList.contains('bq-field')&&!e.classList.contains('bq-dialog-field')&&!e.querySelector(':scope > strong')),true);await actual.evaluate(e=>{const n=document.createElement('strong');n.dataset.inventoryCaption='';for(const text of [...e.childNodes])if(text.nodeType===3)n.append(text);e.prepend(n);e.classList.add('bq-dialog-field');});assert.notDeepEqual(await inventoryCaption(actual),await inventoryCaption(reference),'old dialog-caption variant is rejected');await actual.evaluate(e=>{const n=e.querySelector('[data-inventory-caption]');n.replaceWith(...n.childNodes);e.classList.remove('bq-dialog-field');});assert.deepEqual(await inventoryCaption(actual),await inventoryCaption(reference));}
 async function inventoryPlainAction(actual,reference){assert.deepEqual(await inventoryControl(actual),await inventoryControl(reference),'actual normal one-action control matches Guide');const a=actual.locator('xpath=..'),r=reference.locator('xpath=..');assert.equal(await a.evaluate(e=>e.tagName==='DIV'&&e.classList.length===0),true,'required plain div');assert.deepEqual(await inventoryGroup(a),await inventoryGroup(r));await a.evaluate(e=>e.classList.add('bq-actions'));assert.notDeepEqual(await inventoryGroup(a),await inventoryGroup(r),'old flex-action wrapper is rejected');await a.evaluate(e=>e.classList.remove('bq-actions'));}
+// The frozen Part 3 fixture executes the shared card and control recipes.
+// E3 (#451, 7d7666847e64fd4f66c3a56de94ac0d3755602b4) replaces disclosure
+// ancestry and compact local Back controls with named pages and full-width rows.
+const backReference=g=>g.locator('[data-l2-step-key="11-4"] > .bq-card > .bq-flow-nav > button');
+const e3Back=(p,dialog=false)=>p.locator('.e8 > .bq-flow-nav > '+(dialog?'#kBack':'#pSetBack'));
+async function checkRows(p,keys){
+ const actual=await p.locator('.e8 .e8row').evaluateAll(rows=>rows.map(e=>{
+  const style=getComputedStyle(e),arrow=getComputedStyle(e,'::after'),card=e.closest('.bq-card'),host=getComputedStyle(card);
+  const width=card.clientWidth-parseFloat(host.paddingLeft)-parseFloat(host.paddingRight);
+  return [e.dataset.e8,Math.abs(e.getBoundingClientRect().width-width)<1,style.display,style.gap,style.padding,style.minHeight,
+   style.fontWeight,style.borderRadius,style.borderBottomWidth,arrow.width,arrow.height,arrow.borderTopWidth,arrow.borderRightWidth,arrow.marginRight,arrow.flexShrink];
+ }));
+ const expected=keys.map((group)=>group.map((key,i)=>[key,true,'flex','12px','13px 5px','48px','650','0px',
+  i===group.length-1?'0px':'1px','7px','7px','2px','2px','7px','0'])).flat();
+ assert.deepEqual(actual,expected,'E3 rows fill the card with aligned arrows and full separators except on the last row');
+}
 test('Teil3 real overview → grant form → Cancel/Back never writes grant or event data',async t=>{
  const f=await styledFixture(t),p=f.page;const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs'),g=await part2Guide(t,p.context().browser()),backPaint=loc=>loc.evaluate(e=>Object.fromEntries(['display','fontFamily','fontSize','fontWeight','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','gap','minHeight','borderRadius','borderTopWidth','borderTopStyle','backgroundColor','color'].map(k=>[k,getComputedStyle(e)[k]])));
  await elternSeite(p,'grants');
@@ -25,7 +41,19 @@ test('Teil3 real overview → grant form → Cancel/Back never writes grant or e
   const before=await grantState(p);
   await p.locator('[data-grant-form]').click();await p.locator('#pGrantForm').waitFor();
   assert.equal(await p.locator('[data-grant-form]').count(),0,'form has no overview action');
-  const topBack=p.locator('[data-focused-setting="grants"] > .bq-flow-nav > [data-grant-cancel]'),referenceBack=g.locator('[data-l2-step-key="10-2"] > .bq-card > .bq-flow-nav:first-child > button');for(const width of[390,530,820])for(const mode of['light','dark']){await p.setViewportSize({width,height:1100});await g.setViewportSize({width,height:1100});await p.emulateMedia({colorScheme:mode});await g.emulateMedia({colorScheme:mode});await Promise.all([p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode),g.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode)]);assert.deepEqual(await backPaint(topBack),await backPaint(referenceBack),'Grant top local Back matches small Guide recipe');}assert.equal(await p.locator('#pGrantForm [data-grant-cancel]').evaluate(e=>e.classList.contains('bq-button--small')),false,'bottom Cancel remains normal');await topBack.evaluate(e=>e.classList.remove('bq-button--small'));assert.notDeepEqual(await backPaint(topBack),await backPaint(referenceBack),'old normal top Back is rejected');await topBack.evaluate(e=>e.classList.add('bq-button--small'));
+  const topBack=e3Back(p),referenceBack=backReference(g);
+  assert.equal(await topBack.count(),1);
+  assert.equal(await p.locator('[data-grant-cancel]').count(),1,'only the bottom Cancel remains inside the card');
+  for(const width of[390,530,820])for(const mode of['light','dark']){
+   await p.setViewportSize({width,height:1100});await g.setViewportSize({width,height:1100});
+   await p.emulateMedia({colorScheme:mode});await g.emulateMedia({colorScheme:mode});
+   await Promise.all([p,g].map(page=>page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode)));
+   assert.deepEqual(await backPaint(topBack),await backPaint(referenceBack),'E3 Back uses the normal secondary action recipe');
+  }
+  assert.equal(await p.locator('#pGrantForm [data-grant-cancel]').evaluate(e=>e.classList.contains('bq-button--small')),false,'bottom Cancel remains normal');
+  await topBack.evaluate(e=>e.classList.add('bq-button--small'));
+  assert.notDeepEqual(await backPaint(topBack),await backPaint(referenceBack),'superseded compact Back is rejected');
+  await topBack.evaluate(e=>e.classList.remove('bq-button--small'));
   assert.equal(await p.locator('[data-native-check="pGrantLearn"]').isDisabled(),true);
   assert.equal(await p.locator('[data-native-check="pGrantLearn"]').getAttribute('aria-checked'),'true');assert.equal(await p.locator('#pGrantSchool').isChecked(),false);assert.equal(await p.locator('#pGrantForm > strong').textContent(),lang==='en'?'What the person can see':'Was die Person sehen darf');assert.equal(await p.locator('[data-native-check="pGrantSchool"] .bq-muted').textContent(),lang==='en'?'· imported assessments from the teacher':'· die übernommenen Bewertungen der Lehrkraft');assert.equal(await p.locator('[data-native-check="pGrantLearn"] .bq-muted').textContent(),lang==='en'?'· always included':'· immer dabei');assert.doesNotMatch(await p.locator('[data-native-check="pGrantSchool"]').getAttribute('aria-label'),/[<>]/);
   assert.doesNotMatch(await p.locator('#pGrantForm').innerText(),/Nur Lehrkräfte|Only teachers/);
@@ -37,7 +65,7 @@ test('Teil3 real overview → grant form → Cancel/Back never writes grant or e
   await p.locator('#pGrantForm [data-grant-cancel]').click();await p.locator('[data-grant-form]').waitFor();
   assert.equal(await p.locator('#pGrantForm').count(),0);assert.equal(await grantState(p),before,'Cancel writes nothing');
   await p.locator('[data-grant-form]').click();await p.locator('#pGrantWho').fill('synthetic-discarded');
-  await p.locator('[data-grant-cancel]').first().click();await p.locator('[data-grant-form]').waitFor();
+  await topBack.click();await p.locator('[data-grant-form]').waitFor();
   assert.equal(await grantState(p),before,'Back writes nothing');
   await p.locator('[data-grant-form]').click();assert.equal(await p.locator('#pGrantWho').inputValue(),'','discarded form is fresh');
   await p.goBack();await p.locator('[data-grant-form]').waitFor();assert.equal(await grantState(p),before,'browser Back writes nothing');
@@ -66,7 +94,7 @@ test('Teil3 exact additive inverse restores baseline and rejects old combined st
 
 test('Teil3 full settings and focused frames use the executed Peter Guide card/body/summary recipes in all12 configurations',async t=>{
  const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs');
- const {inspectPresentation,failures,expand}=await import('./paket-s-teil3-schritt1-hilfen.mjs');
+ const {inspectPresentation,failures}=await import('./paket-s-teil3-schritt1-hilfen.mjs');
  const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser());let frames=0;
  const properties=['display','gap','paddingTop','paddingBottom','paddingLeft','paddingRight','fontFamily','fontSize','fontWeight','lineHeight','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','backgroundColor','color','borderRadius','boxShadow','marginTop','marginBottom'];
  const css=loc=>loc.evaluate((e,keys)=>Object.fromEntries(keys.map(k=>[k,getComputedStyle(e)[k]])),properties);
@@ -76,25 +104,47 @@ test('Teil3 full settings and focused frames use the executed Peter Guide card/b
   await elternMenueAktion(p,'[data-plang="'+lang+'"]');await p.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);await g.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
   for(const [scene,n]of[['settings',8],['family',7],['grants',10],['backup',11]]){
    await elternSeite(p,scene);const card=p.locator('[data-focused-setting]'),reference=g.locator('[data-bq-page="'+n+'"] [data-l2-step-key="'+n+'-1"] > .bq-card');
-   const titles={settings:['Profil und Schule','Profile and school'],family:['👪 Familie','👪 Family'],grants:['Zugriff & Freigaben','Access & grants'],backup:['Sicherung & Daten','Backup & data']};assert.equal(await p.locator('#aboutBody > h1').evaluate(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()),titles[scene][lang==='de'?0:1],'exact whole-frame title');const scope=await p.locator('#aboutBody > h1 + p').textContent();assert.equal(scope,scene==='family'?(lang==='de'?'gilt für alle Kinder und Geräte · nur mit Konto':'applies to all children and devices · account required'):(lang==='de'?'Einstellungen für Synthetic Child':'Settings for Synthetic Child')+(scene==='settings'?(lang==='de'?' › Persönliche Einstellungen':' › Personal settings'):scene==='grants'?(lang==='de'?' · nur mit Konto':' · account required'):''),'exact complete scope');if(scene==='grants')assert.equal(await card.locator(':scope > p').first().evaluate(e=>!e.classList.contains('bq-notice')&&!e.classList.contains('phow')),true,'Guide explanation is plain body prose');
-   assert.equal(await card.count(),1);assert.equal(await card.evaluate(e=>e.matches('section.bq-card')&&e.parentElement.id==='aboutBody'),true,'ordinary full-frame canonical card');
+   const titles={settings:['Profil und Schule','Profile and school'],family:['Meine Familie','My family'],grants:['Zugriff und Freigaben','Access and grants'],backup:['Sicherung erstellen oder wiederherstellen','Create or restore a backup']};
+   const title=p.locator('#aboutBody > .e8 > h1.e8head');
+   assert.equal(await title.evaluate(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim()),titles[scene][lang==='de'?0:1],'E3 title');
+   assert.equal(await title.evaluate(e=>e.nextElementSibling.matches('section.bq-card')),true,'no extra scope line');
+   assert.equal(await e3Back(p).count(),1);
+   const childTitle=lang==='de'?'Einstellungen für Synthetic Childs Bereich':'Settings for Synthetic Child';
+   const destination=scene==='family'?(lang==='de'?'Übersicht':'Overview'):scene==='backup'?(lang==='de'?'Sicherung und Daten':'Backup and data'):childTitle;
+   assert.equal(await e3Back(p).textContent(),'‹ '+destination,'explicit return destination');
+   if(scene==='grants')assert.equal(await card.locator(':scope > p + .bq-flow-nav:has([data-grant-form]) + p.bq-muted').count(),1,'status, grant action, then explanation');
+   if(scene==='family')await checkRows(p,[['mitglieder','hinzu','einladen','offen']]);
+   assert.equal(await card.count(),1);
+   assert.equal(await card.evaluate(e=>e.matches('section.bq-card')&&e.parentElement.matches('#aboutBody > .e8.bq-stack')),true,'ordinary full-frame canonical card');
    assert.equal(await card.locator(':scope > details > summary[hidden],:scope > .psec-body').count(),0,'no old hidden-summary/body composition');
    assert.deepEqual(await css(card),await css(reference),scene+' card includes actual padding/borders/typography/shadow');
    assert.deepEqual(failures(await inspectPresentation(p)),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},scene+' actual complete visible frame');frames++;
   }
-  await elternMenueAktion(p,'#pSettings');await expand(p,'[data-psec="reminder"]');
-  const pairs=[['#aboutBody > .bq-card:first-of-type','[data-bq-page="6"] > .bq-card:first-of-type'],['#pSettingsChildGroup','[data-bq-page="6"] > .bq-card:first-of-type > details'],['#pSettingsChildGroup > summary','[data-bq-page="6"] > .bq-card:first-of-type > details > summary'],['#pSettingsChildGroup > .bq-disclosure__body','[data-bq-page="6"] > .bq-card:first-of-type > details > .bq-disclosure__body'],['[data-psec="reminder"]','[data-bq-page="6"] [data-l4-id="6.1"]'],['[data-psec="reminder"] > .bq-disclosure__body','[data-bq-page="6"] [data-l4-id="6.1"] > .bq-disclosure__body']];
-  await g.locator('[data-l4-id="6.1"]').evaluate(e=>e.open=true);
-  for(const [a,b]of pairs)assert.deepEqual(await css(p.locator(a)),await css(g.locator(b)),'actual full settings ancestry slot '+a);
-  assert.equal(await p.locator('#pSettingsChildGroup > .bq-disclosure__body > .psecs').count(),0,'Guide direct section ancestry');
-  assert.equal(await p.locator('[data-extra-description]').count(),5,'all five switch descriptors');for(const action of await p.locator('[data-focus-setting="settings"]').all())assert.equal(await action.evaluate(e=>!e.classList.contains('bq-button--small')),true,'Guide6 normal Change');
+  await elternMenueAktion(p,'#pSettings');
+  assert.equal(await p.locator('#pSettingsChildGroup,#pSettingsFamilyGroup,[data-focus-setting]').count(),0);
+  const groups=[['kind','extras','kalender','passwort','freigaben','sicherung'],['kindweg']];
+  await checkRows(p,groups);
+  const cards=p.locator('[data-settings-page="child"] > .bq-card');
+  assert.equal(await cards.count(),2);
+  assert.equal(await cards.last().locator(':scope > .e8del[data-kloesch]:only-child').count(),1,'deletion is in its own card');
+  for(const card of await cards.all())assert.deepEqual(await css(card),await css(g.locator('[data-bq-page="6"] > .bq-card:first-of-type')),'canonical card');
+  if(width===390&&lang==='de'&&theme==='light'){
+   const narrow=p.locator('[data-e8="extras"]');
+   await narrow.evaluate(e=>e.style.justifySelf='start');
+   await assert.rejects(checkRows(p,groups),assert.AssertionError,'reject content-width rows and displaced arrows');
+   await narrow.evaluate(e=>e.style.removeProperty('justify-self'));
+   await checkRows(p,groups);
+  }
+  await elternSeite(p,'extras');
+  assert.equal(await p.locator('[data-extra-description]').count(),5,'all five switch descriptors');
+  await e3Back(p).click();await p.locator('[data-e8="kalender"]').click();
   assert.equal(await p.locator('#reminderForm fieldset > .bq-actions > .bq-check').count(),7,'seven native backed day controls grouped as Guide');frames++;
  }
  t.diagnostic('Actual safe full-frame comparisons: '+frames+'; 390/530/820, DE/EN, Honey/light and dark; natural App max560 retained.');assert.deepEqual(f.errors,[]);
 });
 
 test('Teil3 direct reset asks before changing anything; Later/Back cancel without writes and real Yes retains one-use QR semantics',async t=>{
- const f=await styledFixture(t),p=f.page;await elternSeite(p,'family');
+ const f=await styledFixture(t),p=f.page;await elternMenueAktion(p,'#pSettings');await p.locator('[data-e8="passwort"]').click();
  for(const lang of['de','en']){
   await elternMenueAktion(p,'[data-plang="'+lang+'"]');const before=await grantState(p);
   await p.locator('[data-kneu]').click();await p.locator('#kNeuJa').waitFor();
@@ -117,11 +167,11 @@ test('Teil3 Page8 summary → separate profile/school editing cards → local Ba
   await p.setViewportSize({width,height:1100});await p.emulateMedia({colorScheme:theme});await elternSeite(p,'settings');await elternMenueAktion(p,'[data-plang="'+lang+'"]');
   const card=p.locator('[data-focused-setting="settings"]');assert.equal(await card.locator(':scope > .bq-table-row').count(),1,'empty school has its own card, profile remains separately');const empty=p.locator('[data-school-empty-card]');assert.equal(await empty.count(),1);assert.deepEqual(await empty.locator(':scope > *').evaluateAll(xs=>xs.map(e=>e.tagName)),['H2','P','P','DIV']);assert.equal(await empty.locator('h2').textContent(),lang==='de'?'Schule und Klasse':'School and class');assert.equal(await empty.locator('#pSchoolLine').textContent(),lang==='de'?'Noch nicht eingetragen.':'Not entered yet.');assert.equal(await empty.locator('[data-profile-edit="school"]').evaluate(e=>!e.classList.contains('bq-button--small')),true,'full-size empty school edit action');assert.equal(await card.locator('#pProfileForm,#pSchoolForm,.pprofile-edit,.pschool-edit').count(),0,'summary contains rows and Change controls, no old inline editing arrangement');
   const before=await grantState(p);
-  await profilBearbeiten(p,'profile');assert.equal(await card.locator(':scope > #pProfileForm').count(),1);assert.equal(await card.locator('#pSchoolForm').count(),0);assert.equal(await p.locator('#ppYear').count(),0);assert.equal(await p.locator('#ppDay').count(),1);assert.equal(await p.locator('#ppMonth').count(),1);assert.equal(await card.locator(':scope > .bq-flow-nav > [data-profile-back]').count(),1);
+  await profilBearbeiten(p,'profile');assert.equal(await card.locator(':scope > #pProfileForm').count(),1);assert.equal(await card.locator('#pSchoolForm').count(),0);assert.equal(await p.locator('#ppYear').count(),0);assert.equal(await p.locator('#ppDay').count(),1);assert.equal(await p.locator('#ppMonth').count(),1);assert.equal(await e3Back(p).count(),1);assert.equal(await card.locator('[data-profile-back],#pSetBack').count(),0);
   if(width===390&&lang==='de'&&theme==='light')await p.locator('#pProfileForm').evaluate(e=>window.__part3OldProfile=e.cloneNode(true));
-  await p.locator('#ppFirst').fill('Synthetic discarded profile');await p.locator('[data-profile-back]').click();await p.locator('[data-profile-edit="profile"]').waitFor();assert.equal(await grantState(p),before,'profile Back saves nothing');
-  await profilBearbeiten(p,'school');assert.equal(await card.locator(':scope > #pSchoolForm').count(),1);assert.equal(await card.locator('#pProfileForm').count(),0);if(width===390&&lang==='de'&&theme==='light')await p.locator('#pSchoolForm').evaluate(e=>window.__part3OldSchool=e.cloneNode(true));await p.locator('#psClass').fill('Synthetic discarded class');await p.locator('[data-profile-back]').click();await p.locator('[data-profile-edit="school"]').waitFor();assert.equal(await grantState(p),before,'school Back saves nothing');if(width===390&&lang==='de'&&theme==='light'){await card.evaluate(e=>{window.__part3OldProfile.dataset.counterexample='';window.__part3OldSchool.dataset.counterexample='';e.append(window.__part3OldProfile,window.__part3OldSchool);});assert.notEqual(await card.locator('#pProfileForm,#pSchoolForm').count(),0,'the original combined form composition fails the summary predicate');await card.locator('[data-counterexample]').evaluateAll(xs=>xs.forEach(e=>e.remove()));assert.equal(await card.locator('#pProfileForm,#pSchoolForm').count(),0);}
-  await profilBearbeiten(p,'profile');assert.notEqual(await p.locator('#ppFirst').inputValue(),'Synthetic discarded profile');await p.locator('[data-profile-back]').click();await profilBearbeiten(p,'school');assert.notEqual(await p.locator('#psClass').inputValue(),'Synthetic discarded class');await p.locator('[data-profile-back]').click();
+  await p.locator('#ppFirst').fill('Synthetic discarded profile');await e3Back(p).click();await p.locator('[data-profile-edit="profile"]').waitFor();await p.locator('[data-profile-edit="profile"]').waitFor();assert.equal(await grantState(p),before,'profile Back saves nothing');
+  await profilBearbeiten(p,'school');assert.equal(await card.locator(':scope > #pSchoolForm').count(),1);assert.equal(await card.locator('#pProfileForm').count(),0);if(width===390&&lang==='de'&&theme==='light')await p.locator('#pSchoolForm').evaluate(e=>window.__part3OldSchool=e.cloneNode(true));await p.locator('#psClass').fill('Synthetic discarded class');await e3Back(p).click();await p.locator('[data-profile-edit="profile"]').waitFor();await p.locator('[data-profile-edit="school"]').waitFor();assert.equal(await grantState(p),before,'school Back saves nothing');if(width===390&&lang==='de'&&theme==='light'){await card.evaluate(e=>{window.__part3OldProfile.dataset.counterexample='';window.__part3OldSchool.dataset.counterexample='';e.append(window.__part3OldProfile,window.__part3OldSchool);});assert.notEqual(await card.locator('#pProfileForm,#pSchoolForm').count(),0,'the original combined form composition fails the summary predicate');await card.locator('[data-counterexample]').evaluateAll(xs=>xs.forEach(e=>e.remove()));assert.equal(await card.locator('#pProfileForm,#pSchoolForm').count(),0);}
+  await profilBearbeiten(p,'profile');assert.notEqual(await p.locator('#ppFirst').inputValue(),'Synthetic discarded profile');await e3Back(p).click();await p.locator('[data-profile-edit="profile"]').waitFor();await profilBearbeiten(p,'school');assert.notEqual(await p.locator('#psClass').inputValue(),'Synthetic discarded class');await e3Back(p).click();await p.locator('[data-profile-edit="profile"]').waitFor();
  }
  assert.deepEqual(f.errors,[]);
 });
@@ -136,19 +186,43 @@ test('Teil3 recovery has one real native form/action group; canonical natural ho
  }});assert.equal(checked,6);assert.deepEqual(f.errors,[]);
 });
 
-test('Teil3 full family substeps retain the page shell, local Back inside the actual card, shared action groups and original real QR graphic',async t=>{
+test('Teil3 E3 family and child substeps retain their page shell, one Back above the title, shared action groups and original real QR graphic',async t=>{
  const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs');const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser());let frames=0;
  const properties=['display','gap','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderTopColor','borderRadius','backgroundColor','fontFamily','fontSize','color'];const paint=loc=>loc.evaluate((e,keys)=>Object.fromEntries(keys.map(k=>[k,getComputedStyle(e)[k]])),properties);
  for(const width of[390,530,820])for(const lang of['de','en'])for(const theme of['light','dark']){
   await p.setViewportSize({width,height:1100});await g.setViewportSize({width,height:1100});await p.emulateMedia({colorScheme:theme});await g.emulateMedia({colorScheme:theme});await elternSeite(p,'family');await elternMenueAktion(p,'[data-plang="'+lang+'"]');
   for(const [trigger,state,step]of[['#kKindAnlegen','kind1',2],['#kElternEinladen','eltern',4],['[data-kexport]','export',8],['[data-kloesch]','loeschkind',9],['[data-kneu]','frageneu',6]]){
    let deletionBefore=null;
-   await p.locator(trigger).click();const card=p.locator('[data-account-panel="'+state+'"]');await card.waitFor();assert.equal(await p.locator('#aboutBody > h1[data-account-title]').textContent(),lang==='de'?'👪 Familie':'👪 Family');assert.equal(await p.locator('[data-account-scope]').textContent(),lang==='de'?'gilt für alle Kinder und Geräte · nur mit Konto':'applies to all children and devices · account required');assert.equal(await card.locator(':scope > .bq-flow-nav > #kBack').count(),1);if(step!==6){const back=card.locator('#kBack'),reference=g.locator('[data-bq-page="7"] [data-l2-step-key="7-'+step+'"] > .bq-card > .bq-flow-nav:first-child > button');assert.deepEqual(await paint(back),await paint(reference),'actual Family local Back uses its own small Guide recipe');if(width===390&&lang==='de'&&theme==='light'&&state==='kind1'){await back.evaluate(e=>e.classList.remove('bq-button--small'));assert.notDeepEqual(await paint(back),await paint(reference),'old normal-size Family Back fails the small recipe');await back.evaluate(e=>e.classList.add('bq-button--small'));}}assert.equal(await card.locator(':scope > h2').count(),1);assert.equal(await p.locator('#aboutBody > h1.psubjtitle').count(),0,'old detached action h1 is absent');assert.deepEqual(await paint(card),await paint(g.locator('[data-bq-page="7"] [data-l2-step-key="7-'+step+'"] > .bq-card')),'complete real family card recipe');
+   const de=lang==='de';
+   if(step<=4)await elternSeite(p,'family');
+   else{
+    await elternMenueAktion(p,'#pSettings');
+    if(step===8)await p.locator('[data-e8="sicherung"]').click();
+    if(step===6)await p.locator('[data-e8="passwort"]').click();
+   }
+   await p.locator(trigger).click();
+   const card=p.locator('[data-account-panel="'+state+'"]');await card.waitFor();
+   const titles={kind1:['Kind hinzufügen','Add a child'],eltern:['Zweiten Elternteil einladen','Invite a second parent'],
+    export:['📄 Daten von Synthetic Child','📄 Data for Synthetic Child'],loeschkind:['Synthetic Childs Konto löschen?','Delete Synthetic Child’s account?'],
+    frageneu:['Jetzt neues Passwort für Synthetic Child?','New password for Synthetic Child now?']};
+   const target=step<=4?['Meine Familie','My family']:step===8?['Sicherung und Daten','Backup and data']:step===6?['Passwort ändern','Change password']:['Einstellungen für Synthetic Childs Bereich','Settings for Synthetic Child'];
+   assert.equal(await p.locator('#aboutBody > .e8 > h1.e8head[data-account-title]').textContent(),titles[state][de?0:1]);
+   assert.equal(await p.locator('[data-account-scope],h1.psubjtitle,.bq-card #kBack').count(),0);
+   const back=e3Back(p,true),reference=backReference(g);
+   assert.equal(await back.textContent(),'‹ '+target[de?0:1]);
+   assert.deepEqual(await paint(back),await paint(reference),'E3 normal secondary Back');
+   if(width===390&&de&&theme==='light'&&state==='kind1'){
+    await back.evaluate(e=>e.classList.add('bq-button--small'));
+    assert.notDeepEqual(await paint(back),await paint(reference),'compact Back fails the E3 recipe');
+    await back.evaluate(e=>e.classList.remove('bq-button--small'));
+   }
+   assert.equal(await card.evaluate(e=>e.previousElementSibling.matches('h1.e8head')&&!e.querySelector(':scope > h2')),true);
+   assert.deepEqual(await paint(card),await paint(g.locator('[data-bq-page="7"] [data-l2-step-key="7-'+step+'"] > .bq-card')),'complete real family card recipe');
    if(state==='loeschkind'){const before=deletionBefore=await grantState(p),field=p.locator('#kLoeschName'),go=p.locator('#kLoeschGo');assert.equal(await go.isDisabled(),true,'empty Delete starts disabled');await field.fill('wrong-child');assert.equal(await go.isDisabled(),true,'wrong Delete remains disabled');await p.locator('#kLoeschForm').evaluate(e=>e.requestSubmit());assert.equal(await p.locator('#kMsg').evaluate(e=>!!e.textContent),true,'original nonempty-wrong submit validator still runs');await field.fill(' SYNTHETIC-CHILD ');assert.equal(await go.isEnabled(),true,'existing normalization enables only the accepted user name');await field.fill('wrong-child');assert.equal(await go.isDisabled(),true,'changing away disables again');assert.equal(await grantState(p),before,'all invalid input/submits write no events/grants');}
-   if(state==='frageneu')assert.equal(await card.locator(':scope > .bq-actions > #kNeuJa + #kNeuSpaeter').count(),1,'one actual Yes/Later group');await p.locator('#kBack').click();await p.locator('#kKindAnlegen').waitFor();if(deletionBefore!==null)assert.equal(await grantState(p),deletionBefore,'actual Delete Back writes no events/grants');frames++;
+   if(state==='frageneu')assert.equal(await card.locator(':scope > .bq-actions > #kNeuJa + #kNeuSpaeter').count(),1,'one actual Yes/Later group');await back.click();await p.locator(trigger).waitFor();if(deletionBefore!==null)assert.equal(await grantState(p),deletionBefore,'actual Delete Back writes no events/grants');frames++;
   }
  }
- await p.locator('#kElternEinladen').click();await p.locator('#kElternLogin').fill('synthetic-second');await p.locator('#kElternGo').click();await p.locator('#kQr svg').waitFor();const qrCard=p.locator('[data-account-panel="qr"]');assert.equal(await qrCard.locator(':scope > h2').count(),1);assert.equal(await qrCard.locator('.bq-qr-row > #kQr > svg').count(),1,'original actual scannable SVG, never a placeholder');assert.equal(await qrCard.locator('.bq-qr-placeholder').count(),0);assert.deepEqual(await qrCard.locator(':scope > .bq-actions > button').evaluateAll(xs=>xs.map(e=>e.id)),['kQrMail','kQrWeg','kQrFertig']);assert.equal(await p.locator('#kCode').evaluate(e=>e.textContent.trim().length>0),true,'private actual value only; no screenshot or value export');const codeStyle=loc=>loc.evaluate(e=>Object.fromEntries(['fontFamily','fontSize','letterSpacing','overflowWrap','backgroundColor','paddingTop','paddingRight','paddingBottom','paddingLeft'].map(k=>[k,getComputedStyle(e)[k]])));assert.deepEqual(await codeStyle(p.locator('#kCode')),await codeStyle(g.locator('[data-bq-page="7"] [data-l2-step-key="7-5"] .bq-masked-code')),'actual start code shares the original Guide recipe without masking the real value');assert.equal(await p.locator('#kQr svg').evaluate(e=>e.getBoundingClientRect().width>=260),true,'existing readable functional graphic size retained');await p.locator('#kQrFertig').click();assert.equal(frames,60);assert.deepEqual(f.errors,[]);
+ await elternSeite(p,'family');await p.locator('#kElternEinladen').click();await p.locator('#kElternLogin').fill('synthetic-second');await p.locator('#kElternGo').click();await p.locator('#kQr svg').waitFor();const qrCard=p.locator('[data-account-panel="qr"]');assert.equal(await qrCard.evaluate(e=>e.previousElementSibling.matches('h1.e8head[data-account-title]')),true);assert.equal(await qrCard.locator('.bq-qr-row > #kQr > svg').count(),1,'original actual scannable SVG, never a placeholder');assert.equal(await qrCard.locator('.bq-qr-placeholder').count(),0);assert.deepEqual(await qrCard.locator(':scope > .bq-actions > button').evaluateAll(xs=>xs.map(e=>e.id)),['kQrMail','kQrWeg','kQrFertig']);assert.equal(await p.locator('#kCode').evaluate(e=>e.textContent.trim().length>0),true,'private actual value only; no screenshot or value export');const codeStyle=loc=>loc.evaluate(e=>Object.fromEntries(['fontFamily','fontSize','letterSpacing','overflowWrap','backgroundColor','paddingTop','paddingRight','paddingBottom','paddingLeft'].map(k=>[k,getComputedStyle(e)[k]])));assert.deepEqual(await codeStyle(p.locator('#kCode')),await codeStyle(g.locator('[data-bq-page="7"] [data-l2-step-key="7-5"] .bq-masked-code')),'actual start code shares the original Guide recipe without masking the real value');assert.equal(await p.locator('#kQr svg').evaluate(e=>e.getBoundingClientRect().width>=260),true,'existing readable functional graphic size retained');await p.locator('#kQrFertig').click();assert.equal(frames,60);assert.deepEqual(f.errors,[]);
 });
 
 test('Teil3 retained admin invitation keeps its ordinary card, original fields and authorization context outside Family',async t=>{
@@ -168,13 +242,24 @@ test('Teil3 private device/renewal/real child QR recipes preserve actual payload
   return{width:r.width,height:r.height,contained:r.left>=pr.left+parseFloat(css.paddingLeft)-.1&&r.right<=pr.right-parseFloat(css.paddingRight)+.1&&r.top>=pr.top&&r.bottom<=pr.bottom,decodedMatchesActualLink:!!decoded&&decoded===expected,actualSvgUnchanged:digest===window.__part3QrDigest};
  },childCodeCopy(de){const b=kontoBlatt,p=document.querySelector('#kCode').parentElement,nodes=[...p.childNodes],first=nodes.slice(0,nodes.findIndex(n=>n.nodeName==='BR')).map(n=>n.textContent).join('');return first===(de?'Ohne Kamera: Benutzername '+b.login+' und Startcode '+b.code+' eintippen.':'Without a camera: type the user name '+b.login+' and start code '+b.code+'.');}};})();</script>`);
  const f=await styledFixture(t,{source}),p=f.page,g=await part2Guide(t,p.context().browser());
- const backPaint=loc=>loc.evaluate(e=>Object.fromEntries(['display','fontFamily','fontSize','fontWeight','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','gap','minHeight','borderRadius','borderTopWidth','borderTopStyle','backgroundColor','color'].map(k=>[k,getComputedStyle(e)[k]]))),deviceBackProof=async panel=>{const section=g.locator('[data-l4-id="6.2"]');if(!await section.evaluate(e=>e.open))await section.locator(':scope > summary').click();await g.locator('[data-l4-open="'+panel+'"]').click();const reference=g.locator('[data-l4-panel="'+panel+'"] > div:first-child > button'),back=p.locator('#kBack');assert.equal(await reference.isVisible(),true);assert.deepEqual(await backPaint(back),await backPaint(reference),'Settings/device normal Back matches real opened Guide');assert.deepEqual(await backPaint(back.locator('xpath=..')),await backPaint(reference.locator('xpath=..')),'Settings/device uses the real plain-div wrapper');await back.evaluate(e=>e.parentElement.classList.add('bq-flow-nav'));assert.notDeepEqual(await backPaint(back),await backPaint(reference),'old flow-wrapper display is rejected');await back.evaluate(e=>e.parentElement.classList.remove('bq-flow-nav'));assert.deepEqual(await backPaint(back),await backPaint(reference));if(panel==='device-connect')await inventoryPlainAction(p.locator('#kVerbCopy'),g.locator('[data-l4-panel="device-connect"] [data-l4-copy]'));else{for(const [i,id]of['kErnAlt','kErnNeu1','kErnNeu2'].entries()){await inventoryPlainCaption(p.locator('label[for="'+id+'"]'),g.locator('[data-l4-panel="device-renew"] > label.bq-field').nth(i));assert.equal(await p.locator('#'+id).getAttribute('type'),'password');assert.equal(await p.locator('#'+id).getAttribute('autocomplete'),i?'new-password':'current-password');assert.equal(await p.locator('#'+id).evaluate(e=>e.labels.length===1&&e.labels[0].htmlFor===e.id),true);}await inventoryPlainAction(p.locator('#kErnGo'),g.locator('[data-l4-panel="device-renew"] > div:last-child > button'));}await reference.click();};
+ const backPaint=loc=>loc.evaluate(e=>Object.fromEntries(['display','fontFamily','fontSize','fontWeight','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','gap','minHeight','borderRadius','borderTopWidth','borderTopStyle','backgroundColor','color'].map(k=>[k,getComputedStyle(e)[k]]))),deviceBackProof=async panel=>{const section=g.locator('[data-l4-id="6.2"]');if(!await section.evaluate(e=>e.open))await section.locator(':scope > summary').click();await g.locator('[data-l4-open="'+panel+'"]').click();const reference=g.locator('[data-l4-panel="'+panel+'"] > div:first-child > button'),back=e3Back(p,true);
+  assert.equal(await reference.isVisible(),true);
+  const normal=backReference(g),nav=p.locator('#kBack').locator('xpath=..');
+  assert.deepEqual(await backPaint(back),await backPaint(normal),'normal secondary Back');
+  assert.deepEqual(await inventoryGroup(nav),await inventoryGroup(normal.locator('xpath=..')),'single E3 flow navigation group');
+  await nav.evaluate(e=>e.classList.remove('bq-flow-nav'));
+  assert.notDeepEqual(await inventoryGroup(nav),await inventoryGroup(normal.locator('xpath=..')),'superseded plain-div wrapper is rejected');
+  await nav.evaluate(e=>e.classList.add('bq-flow-nav'));
+  assert.deepEqual(await backPaint(back),await backPaint(normal));
+  if(panel==='device-connect')await inventoryPlainAction(p.locator('#kVerbCopy'),g.locator('[data-l4-panel="device-connect"] [data-l4-copy]'));else{for(const [i,id]of['kErnAlt','kErnNeu1','kErnNeu2'].entries()){await inventoryPlainCaption(p.locator('label[for="'+id+'"]'),g.locator('[data-l4-panel="device-renew"] > label.bq-field').nth(i));assert.equal(await p.locator('#'+id).getAttribute('type'),'password');assert.equal(await p.locator('#'+id).getAttribute('autocomplete'),i?'new-password':'current-password');assert.equal(await p.locator('#'+id).evaluate(e=>e.labels.length===1&&e.labels[0].htmlFor===e.id),true);}await inventoryPlainAction(p.locator('#kErnGo'),g.locator('[data-l4-panel="device-renew"] > div:last-child > button'));}await reference.click();};
  const props=['fontFamily','fontSize','fontWeight','lineHeight','color','display','gap','paddingTop','paddingRight','paddingBottom','paddingLeft'],paint=l=>l.evaluate((e,props)=>Object.fromEntries(props.map(k=>[k,getComputedStyle(e)[k]])),props);
  for(const lang of['de','en']){
   await elternSeite(p,'devices');await elternMenueAktion(p,'[data-plang="'+lang+'"]');const before=await grantState(p);
   await p.locator('#kVerbindenQr').click();await deviceBackProof('device-connect');assert.equal(await p.locator('#kBack').evaluate(e=>e.classList.contains('bq-button--small')),false,'Settings/device Back stays normal');await p.locator('#kVerbLink').waitFor();
   assert.deepEqual(await paint(p.locator('label[for="kVerbLink"]')),await paint(g.locator('[data-l4-panel="device-connect"] label.bq-field')),'ordinary canonical readonly-link caption');assert.equal(await p.locator('#kVerbLink').evaluate(e=>e.readOnly&&e.autocomplete==='off'),true);await p.locator('#kBack').click();assert.equal(await grantState(p),before,'connection Back writes no events/grants');
-  await p.locator('#kErneuern').click();await deviceBackProof('device-renew');assert.equal(await p.locator('#kBack').evaluate(e=>e.classList.contains('bq-button--small')),false,'Settings/device Back stays normal');const form=p.locator('#kErnForm');await form.waitFor();
+  await p.locator('[data-psec="devices"]').waitFor();
+  assert.equal(await p.locator('#kErneuern').count(),0);
+  await e3Back(p).click();await p.locator('#kErneuern').click();await deviceBackProof('device-renew');assert.equal(await p.locator('#kBack').evaluate(e=>e.classList.contains('bq-button--small')),false,'Settings/device Back stays normal');const form=p.locator('#kErnForm');await form.waitFor();
   assert.deepEqual(await paint(p.locator('#kErnUse')),await paint(g.locator('[data-l4-panel="device-renew"] .bq-actions button').first()),'normal shared suggestion control');assert.equal(await p.locator('#kErnAnother').evaluate(e=>!e.classList.contains('small')&&!e.classList.contains('bq-button--small')),true);
   assert.deepEqual(await paint(form.locator('xpath=preceding-sibling::p[1]')),await paint(g.locator('[data-l4-panel="device-renew"] > p').first()),'plain renewal explanation');
   assert.equal(await p.locator('#kErnAlt').getAttribute('autocomplete'),'current-password');assert.equal(await p.locator('#kErnNeu1').getAttribute('autocomplete'),'new-password');await p.locator('#kErnAlt').fill(f.parentPassword);await p.locator('#kErnNeu1').fill('Synthetic-Private-Renewal-4271');await p.locator('#kErnNeu2').fill('Synthetic-Private-Different-4271');await p.locator('#kErnGo').click();assert.equal(await p.locator('#kMsg').evaluate(e=>e.classList.contains('bq-error-text')&&!!e.textContent),true,'real mismatch is a shared error');assert.equal(await p.locator('#recCode').count(),0,'mismatch never rotates credentials');assert.equal(await grantState(p),before,'mismatch writes no events/grants');await p.locator('#kBack').click();
@@ -197,7 +282,7 @@ test('Teil3 private device/renewal/real child QR recipes preserve actual payload
 });
 
 test('Teil3 parent story choices use the executed Guide text spans while retaining native values, selection and child labels',async t=>{
- const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs'),{expand}=await import('./paket-s-teil3-schritt1-hilfen.mjs');const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser());await elternMenueAktion(p,'#pSettings');await expand(p,'[data-psec="extras"]');const selected=await p.locator('#storyCap').inputValue(),guide=g.locator('[data-bq-page="6"] .bq-radio-group');
+ const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs');const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser());await elternSeite(p,'extras');const selected=await p.locator('#storyCap').inputValue(),guide=g.locator('[data-bq-page="6"] .bq-radio-group');
  const original={de:['🌙 gemütlich','⭐ ein bisschen spannend','⚡ abenteuerlich'],en:['🌙 cozy','⭐ a bit exciting','⚡ adventurous']};
  for(const lang of['de','en']){await elternMenueAktion(p,'[data-plang="'+lang+'"]');assert.equal(await p.locator('.bq-radio-group > legend').textContent(),lang==='de'?await guide.locator('legend').textContent():'Stories may be at most:');const text=await p.locator('.bq-radio-option > input[name="storyCapChoice"] + span').allTextContents();assert.deepEqual(text,lang==='de'?await guide.locator('.bq-radio-option > span').allTextContents():['cozy','a bit exciting','adventurous']);assert.deepEqual(await p.locator('[name="storyCapChoice"]').evaluateAll(xs=>xs.map(e=>e.value)),['1','2','3']);assert.equal(await p.locator('[name="storyCapChoice"]:checked').inputValue(),selected);assert.equal(await p.locator('#storyCap').inputValue(),selected);assert.deepEqual(await p.locator('#storyCap option').allTextContents(),original[lang],'hidden native select retains original labels and semantics');}
  assert.ok(raw.includes("const EXCITE={1:'🌙 cozy', 2:'⭐ a bit exciting', 3:'⚡ adventurous'};"));assert.ok(raw.includes("const EXCITE_DE={1:'🌙 gemütlich', 2:'⭐ ein bisschen spannend', 3:'⚡ abenteuerlich'};"));assert.deepEqual(f.errors,[]);
@@ -231,14 +316,24 @@ test('Teil3 real restore success precedes its original once-only Undo action',as
 
 
 test('Teil3 complete primary control groups retain native fields and sinks while rejecting old field/group variants',async t=>{
- const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs'),{expand}=await import('./paket-s-teil3-schritt1-hilfen.mjs'),{profilBearbeiten}=await import('./app-hilfen.mjs'),{retainedActualSync}=await import('./lieferung6-e1-hilfen.mjs');const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser()),page6=g.locator('[data-bq-page="6"]'),step=(n,i)=>g.locator('[data-l2-step-key="'+n+'-'+i+'"] > .bq-card'),open=async d=>{if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click();};
+ const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs'),{profilBearbeiten}=await import('./app-hilfen.mjs'),{retainedActualSync}=await import('./lieferung6-e1-hilfen.mjs');const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser()),page6=g.locator('[data-bq-page="6"]'),step=(n,i)=>g.locator('[data-l2-step-key="'+n+'-'+i+'"] > .bq-card'),open=async d=>{if(!await d.evaluate(e=>e.open))await d.locator(':scope > summary').click();};
  await p.emulateMedia({colorScheme:'light'});await g.emulateMedia({colorScheme:'light'});await Promise.all([p.waitForFunction(()=>document.documentElement.dataset.theme==='light'),g.waitForFunction(()=>document.documentElement.dataset.theme==='light')]);
  await elternSeite(p,'reminder');const cal=page6.locator('[data-l4-id="6.1"]');await open(cal);for(const [id,type]of[['reminderTime','time'],['reminderText','text']]){const field=p.locator('#'+id),caption=p.locator('#reminderForm > label[for="'+id+'"]');assert.equal(await field.getAttribute('type'),type);assert.equal(await field.evaluate(e=>e.labels.length===1&&e.labels[0].htmlFor===e.id),true);await inventoryPlainCaption(caption,cal.locator('input[type="'+type+'"]').locator('xpath=..'));}assert.equal(await p.locator('#reminderTime').getAttribute('required'),'');assert.equal(await p.locator('#reminderText').getAttribute('maxlength'),'100');
- await elternSeite(p,'settings');await profilBearbeiten(p,'profile');const emoji=p.locator('#pProfileForm > strong').filter({hasText:/^Emoji$/}),referenceEmoji=step(8,2).locator(':scope > strong').filter({hasText:/^Emoji$/});assert.equal(await emoji.count(),1);assert.equal(await p.locator('#pProfileForm > strong + .bq-language + #ppEmoji[hidden]').count(),1,'caption/picker direct siblings with unchanged hidden backing select');assert.deepEqual(await inventoryCaption(emoji),await inventoryCaption(referenceEmoji));const gap=loc=>loc.evaluate(e=>getComputedStyle(e.parentElement).gap);assert.equal(await gap(emoji),await gap(referenceEmoji));await emoji.evaluate(e=>{const box=document.createElement('div');box.className='field bq-field';box.dataset.inventoryEmoji='';e.before(box);const lang=e.nextElementSibling,select=lang.nextElementSibling;box.append(e,lang,select);});assert.notEqual(await gap(p.locator('[data-inventory-emoji] > strong')),await gap(referenceEmoji),'old extra field grid is rejected');await p.locator('[data-inventory-emoji]').evaluate(e=>{e.before(...e.childNodes);e.remove();});assert.equal(await emoji.count(),1);await p.locator('[data-profile-back]').click();
- await elternMenueAktion(p,'#pSettings');await expand(p,'[data-psec="backup"]');const gb=page6.locator('summary').filter({hasText:/Sicherung & Daten/}).locator('xpath=..');await open(gb);const direct=loc=>loc.evaluate(e=>e.classList.contains('bq-actions')&&!e.querySelector(':scope > .bq-actions')&&e.querySelectorAll(':scope > button,:scope > label[for]').length===2);const summary=p.locator('[data-psec="backup"] > .bq-disclosure__body > .bq-actions');assert.equal(await direct(summary),true);assert.deepEqual(await inventoryGroup(summary),await inventoryGroup(gb.locator('.bq-actions')));
+ await elternSeite(p,'settings');await profilBearbeiten(p,'profile');const emoji=p.locator('#pProfileForm > strong').filter({hasText:/^Emoji$/}),referenceEmoji=step(8,2).locator(':scope > strong').filter({hasText:/^Emoji$/});assert.equal(await emoji.count(),1);assert.equal(await p.locator('#pProfileForm > strong + .bq-language + #ppEmoji[hidden]').count(),1,'caption/picker direct siblings with unchanged hidden backing select');assert.deepEqual(await inventoryCaption(emoji),await inventoryCaption(referenceEmoji));const gap=loc=>loc.evaluate(e=>getComputedStyle(e.parentElement).gap);assert.equal(await gap(emoji),await gap(referenceEmoji));await emoji.evaluate(e=>{const box=document.createElement('div');box.className='field bq-field';box.dataset.inventoryEmoji='';e.before(box);const lang=e.nextElementSibling,select=lang.nextElementSibling;box.append(e,lang,select);});assert.notEqual(await gap(p.locator('[data-inventory-emoji] > strong')),await gap(referenceEmoji),'old extra field grid is rejected');await p.locator('[data-inventory-emoji]').evaluate(e=>{e.before(...e.childNodes);e.remove();});assert.equal(await emoji.count(),1);await e3Back(p).click();await p.locator('[data-profile-edit="profile"]').waitFor();
+ await elternMenueAktion(p,'#pSettings');await p.locator('[data-e8="sicherung"]').click();
+ await checkRows(p,[['sicherung/backup','daten']]);
+ assert.equal(await p.locator('#pDataExport > [data-kexport]').count(),1);
+ assert.equal(await p.locator('#pRestoreFile').count(),0,'file picker appears only on page 11');
+ const direct=loc=>loc.evaluate(e=>e.classList.contains('bq-actions')&&!e.querySelector(':scope > .bq-actions')&&e.querySelectorAll(':scope > button,:scope > label[for]').length===2);
  await elternSeite(p,'backup');const actions=p.locator('[data-focused-setting="backup"] > .bq-actions');assert.equal(await direct(actions),true);assert.equal(await p.locator('#pRestoreFile').getAttribute('type'),'file');assert.equal(await p.locator('#pRestoreFile').isHidden(),true);assert.deepEqual(await inventoryGroup(actions),await inventoryGroup(step(11,1).locator('.bq-actions')));await actions.locator(':scope > button').evaluate(e=>{const inner=document.createElement('div');inner.className='bq-actions';e.before(inner);inner.append(e);});assert.equal(await direct(actions),false,'old per-control nested action wrapper is rejected');await actions.locator(':scope > .bq-actions').evaluate(e=>{e.before(...e.childNodes);e.remove();});assert.equal(await direct(actions),true);
  const file=await p.evaluate(async()=>{const data=window.__p3.backupData(),audio=[],body={format:'bq-sicherung-1',child:window.__step2.selectedId(),createdAt:'2026-12-01T12:00:00Z',data,audio};body.sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({data,audio}))))).map(n=>n.toString(16).padStart(2,'0')).join('');return JSON.stringify(body);}),before=await grantState(p);await p.locator('#pRestoreFile').setInputFiles({name:'synthetic-group-proof.json',mimeType:'application/json',buffer:Buffer.from(file)});await p.locator('#pRestoreGo').waitFor();const preview=p.locator('#pRestorePreview .bq-actions');assert.equal(await direct(preview),true);assert.deepEqual(await inventoryGroup(preview),await inventoryGroup(step(11,3).locator('.bq-inset .bq-actions')));await p.locator('#pRestoreCancel').click();assert.equal(await grantState(p),before,'preview/cancel does not write grant/event data');
- await open(p.locator('#pDataExport'));const family=p.locator('[data-backup-data] .bq-disclosure__body > .bq-flow-nav'),familyReference=step(11,5).locator('.bq-flow-nav');assert.equal(await family.locator(':scope > [data-parent-data]').count(),1);assert.deepEqual(await inventoryGroup(family),await inventoryGroup(familyReference));await family.evaluate(e=>e.classList.remove('bq-flow-nav'));assert.notDeepEqual(await inventoryGroup(p.locator('[data-parent-data]').locator('xpath=..')),await inventoryGroup(familyReference),'old plain Family-action wrapper is rejected');await p.locator('[data-parent-data]').evaluate(e=>e.parentElement.classList.add('bq-flow-nav'));
+ const links=p.locator('[data-backup-data] > .bq-actions'),reference=step(11,1).locator('.bq-actions');
+ assert.equal(await links.locator(':scope > button[data-kexport] + a[data-e8="profil"]').count(),1);
+ assert.deepEqual(await inventoryGroup(links),await inventoryGroup(reference));
+ const wrapper=p.locator('[data-backup-data] [data-kexport]').locator('xpath=..');
+ await links.evaluate(e=>e.classList.remove('bq-actions'));
+ assert.notDeepEqual(await inventoryGroup(wrapper),await inventoryGroup(reference),'plain wrapper is rejected');
+ await wrapper.evaluate(e=>e.classList.add('bq-actions'));
  await retainedActualSync(f.K.page);await retainedActualSync(p);await elternSeite(p,'devices');const dev=page6.locator('[data-l4-id="6.2"]');await open(dev);await p.locator('[data-kweg]').first().click();await dev.locator('[data-l4-open="device-child-remove"]').click();const ref=dev.locator('[data-l4-panel="device-child-remove"] [data-l4-open="device-child-removed"]');await inventoryPlainAction(p.locator('#kWegJa'),ref);const unchanged=await grantState(p);await p.locator('#kBack').click();assert.equal(await grantState(p),unchanged,'device confirmation Back invokes no removal');assert.deepEqual(f.errors,[]);
 });
 
@@ -257,7 +352,7 @@ test('Family invitations keep the optional label, distinct login and selected ex
   await elternSeite(p,'family');
   await elternMenueAktion(p,'[data-plang="'+ui+'"]');
   await p.locator('#kElternEinladen').click();
-  const panel=p.locator('[data-account-page="family"][data-account-panel="eltern"]');
+  const panel=p.locator('.e8 > [data-account-panel="eltern"]');
   const label=panel.locator('#kElternDisplay');
   assert.equal(await label.isVisible(),true);
   assert.equal(await label.evaluate(e=>!e.required && e.maxLength===40 && e.labels.length===1),true);
@@ -272,9 +367,11 @@ test('Family invitations keep the optional label, distinct login and selected ex
   await p.locator('[data-parent-exit-continue]').click();
   await p.waitForFunction(lang=>window.__exportLanguage===lang,language);
   await p.locator('#kQrFertig').click();
+  await p.locator('[data-e8="offen"]').click();
   const row=p.locator('.bq-table-row:has([data-kzurueck])');
   assert.equal(await row.evaluate((e,{login,display})=>e.textContent.includes(display?display+' ('+login+')':login),{login,display}),true);
   await row.locator('[data-kzurueck]').click();
+  await row.waitFor({state:'detached'});await e3Back(p).click();
   await p.locator('#kElternEinladen').waitFor();
  }
  assert.deepEqual(f.errors,[]);

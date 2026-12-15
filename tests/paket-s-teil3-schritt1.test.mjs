@@ -47,7 +47,13 @@ test('STEP1 all matching real surfaces: 390/1280, both modes, composite text con
  await surfaces(f,async(n,name,p)=>{for(const width of[390,1280])for(const mode of['light','dark']){
   await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);
   const m=await inspectPresentation(p),bad=failures(m),roles=await presentationRoles(n,name,p);rows.push({page:n,state:name,width,mode,bad,roles});assert.deepEqual(roles.filter(x=>!x.valid),[],name+' canonical roles');assert.deepEqual((await decorativeOrdinals(p)).filter(x=>!x.valid),[],name+' exact decorative ordinals');
-  if(width===390&&mode==='light'&&!familyBackCounter&&await p.locator('[data-account-page="family"] #kBack').count()){const back=p.locator('[data-account-page="family"] #kBack');await back.evaluate(e=>e.classList.remove('bq-button--small'));assert.ok((await presentationRoles(n,name,p)).some(x=>x.role==='family-small-intrinsic-back'&&!x.valid),'countercheck rejects normal Family Back while other Back roles remain normal');await back.evaluate(e=>e.classList.add('bq-button--small'));familyBackCounter=true;}
+  if(width===390&&mode==='light'&&!familyBackCounter&&name==='family-name'){
+   const back=p.locator('.e8 > .bq-flow-nav > #kBack');
+   assert.equal(await back.count(),1);
+   await back.evaluate(e=>e.classList.add('bq-button--small'));
+   assert.ok((await presentationRoles(n,name,p)).some(x=>x.role==='normal-intrinsic-back'&&!x.valid),'E3 rejects the former small Back on the family page');
+   await back.evaluate(e=>e.classList.remove('bq-button--small'));familyBackCounter=true;
+  }
   if(width===390&&mode==='light'&&name==='subject'){const fault=await p.addStyleTag({content:'#aboutBody h1{font-size:20px!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>!x.valid),'countercheck catches a page title retaining the h2 size');await fault.evaluate(e=>e.remove());
    const weightFault=await p.addStyleTag({content:'#pBack{font-weight:800!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>x.role==='canonical-secondary-typography'&&!x.valid),'countercheck catches the base800 weight overriding canonical secondary700');await weightFault.evaluate(e=>e.remove());
    const compactFault=await p.addStyleTag({content:'details.pquest:not([open]){padding-bottom:40px!important}'});assert.ok((await presentationRoles(n,name,p)).some(x=>x.role==='compact-closed-disclosure'&&!x.valid),'countercheck catches empty space retained in a closed disclosure');await compactFault.evaluate(e=>e.remove());

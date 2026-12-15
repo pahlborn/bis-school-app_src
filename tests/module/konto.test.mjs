@@ -491,6 +491,9 @@ test('Reinheit: kein Netz, kein Browser-Speicher, keine Uhr, kein Math.random; I
   assert.equal(mod.bau, 'test');
   assert.ok(liste.indexOf(mod) > liste.findIndex((x) => x.name === 'geraeteabgleich'), 'nach geraeteabgleich');
   const live = appLesen('utf8', { bauart: 'live' }), testbau = appLesen('utf8', { bauart: 'test' });
-  for (const w of ['ersteAnmeldung', 'startcodeAusstellen', 'wiederherstellen', 'kontoLookup', 'bq-verzeichnis']) assert.equal(live.includes(w), false, 'nicht im Live-Bau: ' + w);
+  // E3 uses the verb in a visible backup label. Only this complete UI phrase
+  // is exempt from the legacy substring check, never the JS helper itself.
+  const source = live.replaceAll('Sicherung erstellen oder wiederherstellen', '');
+  for (const w of ['ersteAnmeldung', 'startcodeAusstellen', 'wiederherstellen', 'kontoLookup', 'bq-verzeichnis']) assert.equal(source.includes(w), false, 'nicht im Live-Bau: ' + w);
   assert.equal(testbau.includes('async function ersteAnmeldung('), true, 'im Testbau');
 });

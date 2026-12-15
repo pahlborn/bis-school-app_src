@@ -78,8 +78,9 @@ test('T5/T7/T12 help per role: short, links into ⚙ that exist and open, no str
   await hilfe(page, 'chef');
   t = await text(page);
   assert.match(t, /Erste Schritte[\s\S]*Für den Admin[\s\S]*🧪 Testkinder/);
-  // backup/grants come from the parent help; the admin part explains the new administration chapter in words.
-  await pruefen(page, 'admin', ['sicherung', 'freigaben'], []);
+  // The admin chapter is retained. The parent-only actions require an owned child.
+  await pruefen(page, 'admin', []);
+  assert.equal(await page.locator('.phelp-view [data-help-go=grants],.phelp-view [data-help-go=backupFile]').count(),0);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

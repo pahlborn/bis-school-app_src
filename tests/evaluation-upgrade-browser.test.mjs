@@ -123,9 +123,7 @@ test('upgrade recovers an assessment rejected by the exact legacy app without re
   await P.page.locator('#recGo').click();
   await P.page.locator('#welcomeGo').click();
   await P.page.locator('#pMenu').waitFor();
-  await elternMenueAktion(P.page,'#pSettings');
-  await P.page.locator('details.psec[data-psec="family"] > summary').click();
-  await P.page.locator('[data-focus-setting="family"]').click();
+  await elternMenueAktion(P.page,'#pFamily');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill(CHILD);
   await P.page.locator('#kKindLogin').fill(LOGIN);

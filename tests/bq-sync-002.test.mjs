@@ -37,6 +37,7 @@ function instrument(html){
           kontoBlatt={art:'qr',id};kontoBinden(root);
           root.querySelector('#kQrWeg').click();kontoBlatt=null;
           const other=root.querySelector('[data-kzurueck]');
+          kontoBinden(root);
           other.click();
           const inFlight=writes;
           gate.resolve();await new Promise(r=>setTimeout(r,0));

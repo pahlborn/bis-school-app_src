@@ -1,3 +1,4 @@
+import {invertSettingsFile} from '../settings-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ test('#446 · exact overview changes, preserving every historical source guard',
   assert.equal(glancePin.baseline,'9f874e806b111b8c13f437592e08d940b7363095');
   assert.deepEqual(Object.keys(glancePin.files),['index.html','src/module/inhaltsfeedback.mjs']);
   for(const [file,pin] of Object.entries(glancePin.files)){
-    const source=readFileSync(new URL(file,root),'utf8');
+    const source=invertSettingsFile(file,readFileSync(new URL(file,root),'utf8'));
     const base=execFileSync('git',['show',glancePin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
     assert.ok(invertGlanceFile(file,source)===base,file);
     assert.ok(invertGlanceFile(file,source+'\n')!==base,'neighbor byte');

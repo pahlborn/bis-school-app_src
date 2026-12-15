@@ -39,7 +39,7 @@ async function profile(p){
   await p.locator('#pMenu').waitFor();
   if(!await p.locator(input).isVisible()){
     await p.locator('#pMenu').click();
-    await p.locator('#kMeinProfil').click();
+    await p.locator('#kMeinProfil').click();await p.locator('#kPersonal').click();
   }
   await p.locator(input).waitFor();
   await p.waitForFunction(()=>names.ready());

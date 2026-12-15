@@ -199,7 +199,7 @@ test('EV-1.3: parent reconnect keeps fast and late save failures visible after t
       assert.equal(await d.page.locator('#login').isVisible(), false);
       assert.equal(await d.page.evaluate(() => localStorage.getItem('bqt_gh')), TOKEN);
       assert.equal(d.native(), OLD, 'failed save does not become a native success');
-      await elternMenueAktion(d.page,'#pSettings');
+      await elternMenueAktion(d.page,'#kMeinProfil');
       await notice.waitFor({ state: 'visible', timeout: 5000 });
       assert.deepEqual(d.errors, []);
     } finally { release(); await d.context.close(); }
