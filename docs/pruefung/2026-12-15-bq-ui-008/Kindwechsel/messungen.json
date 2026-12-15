@@ -1,0 +1,3612 @@
+[
+  {
+    "source": "d76439381d68ff1b1a396d4f3200178e6bd34db6",
+    "version": {
+      "n": 398,
+      "major": 0,
+      "minor": 166,
+      "patch": 8,
+      "kanal": "beta",
+      "hash": "d764393",
+      "date": "15.12.2026 11:23",
+      "draft": false
+    },
+    "driver": "05de3b7fdb7c53e807ecbdd267f11c1e1144e1f4728037087d7e62fb908f8fe0",
+    "started": "2026-12-15T10:33:43.228Z",
+    "ended": "2026-12-15T10:34:39.378Z",
+    "node": "v22.24.0",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37",
+    "synthetic": true,
+    "physical": false,
+    "run": "vorher",
+    "htmlSHA256": "96dadada94b3b145333005c7e636d34728bb5c4b15e0092e10c3740eb3fcc8c6",
+    "auditSHA256": "7a5d72cd2ee7e08381ea59221344108e9bfb164e51b60fd1cb27a15283f1cfa5",
+    "cases": [
+      {
+        "id": "de-390-clean",
+        "switchDuration": 277,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 782,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-de-390-clean-confirmed.png",
+        "imageSHA256": "4c091d2113861e68dc3d9cffdf38e4bae91124bc8633078b3e149f269cdeb3df"
+      },
+      {
+        "id": "de-1280-clean",
+        "switchDuration": 265,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 779,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-de-1280-clean-confirmed.png",
+        "imageSHA256": "a95b2f36a5d120536633651693c7c8226753d1684a88903d6a262fca52c9758b"
+      },
+      {
+        "id": "en-390-clean",
+        "switchDuration": 231,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 780,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-en-390-clean-confirmed.png",
+        "imageSHA256": "444ac32a06c9ed69ff210441df85fe78360a65acfa72f89e261024d7728ecfe6"
+      },
+      {
+        "id": "en-1280-clean",
+        "switchDuration": 253,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 781,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-en-1280-clean-confirmed.png",
+        "imageSHA256": "150d4f3466da8dbb79dbcecb7e84c7f23e68922ff717e2ef5c2c8e7ab534d97e"
+      },
+      {
+        "id": "de-390-offline",
+        "switchDuration": 234,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 800,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-de-390-offline-confirmed.png",
+        "imageSHA256": "06ae4bde622765d7d59d9d0c6a6e354b0800895a4d0d07faabfb5909116e36f0"
+      },
+      {
+        "id": "de-1280-offline",
+        "switchDuration": 224,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 794,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-de-1280-offline-confirmed.png",
+        "imageSHA256": "648103dea56d00dde495dc05b3d7167b7ebbfd8c58637ba64cbefd371672ed4c"
+      },
+      {
+        "id": "en-390-offline",
+        "switchDuration": 243,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 797,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-en-390-offline-confirmed.png",
+        "imageSHA256": "82de242e227ba0287bb28d1806fc331cb3c464897aaf42ee6e8668cd7002b8f7"
+      },
+      {
+        "id": "en-1280-offline",
+        "switchDuration": 249,
+        "status": "failed",
+        "issues": [
+          "missing automatic update after confirmed sync",
+          "stale after first two frames"
+        ],
+        "heldMs": 779,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "vorher-en-1280-offline-confirmed.png",
+        "imageSHA256": "1faf367e3ae8b74853e5edeadf58439993460f21baeaad7c6978b3513f8a0d7e"
+      }
+    ]
+  },
+  {
+    "source": "5c81d69356284d2f8b903cfd360f4c51b5cee649",
+    "version": {
+      "n": 399,
+      "major": 0,
+      "minor": 166,
+      "patch": 8,
+      "kanal": "beta",
+      "hash": "5c81d69",
+      "date": "15.12.2026 11:32",
+      "draft": false
+    },
+    "driver": "05de3b7fdb7c53e807ecbdd267f11c1e1144e1f4728037087d7e62fb908f8fe0",
+    "started": "2026-12-15T10:32:47.707Z",
+    "ended": "2026-12-15T10:33:42.566Z",
+    "node": "v22.24.0",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37",
+    "synthetic": true,
+    "physical": false,
+    "run": "nachher",
+    "htmlSHA256": "2342038bcb125be4604864005c5c5238f5f593a71ee6e712a3e834beaffc5362",
+    "auditSHA256": "6e0966b6c51d3d3ec6b6a6dabf41a372b3e9d0b2e0248e70d321ace276c46ec0",
+    "cases": [
+      {
+        "id": "de-390-clean",
+        "switchDuration": 237,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 787,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-de-390-clean-confirmed.png",
+        "imageSHA256": "abdf62a4daf5eb877a582955225e9f1de579a248a404c7862ef83c4a8fe5b104"
+      },
+      {
+        "id": "de-1280-clean",
+        "switchDuration": 293,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 779,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-de-1280-clean-confirmed.png",
+        "imageSHA256": "e9829d25ef6b967cacea744090ddff2dde296b9f97304e2b3c40c4b65bcbbce6"
+      },
+      {
+        "id": "en-390-clean",
+        "switchDuration": 229,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 780,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-en-390-clean-confirmed.png",
+        "imageSHA256": "935d6c7507f7584337b896c4fbae35923dfed92d331d5a6333ef922bcaa1c24c"
+      },
+      {
+        "id": "en-1280-clean",
+        "switchDuration": 226,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 780,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-en-1280-clean-confirmed.png",
+        "imageSHA256": "1edccc46691b4ac39752ae5eb648bfa735a948b239007c4eef94356ef8493628"
+      },
+      {
+        "id": "de-390-offline",
+        "switchDuration": 224,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 810,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-de-390-offline-confirmed.png",
+        "imageSHA256": "f0c411acddfac9d943746ca23790df0126057ba8f9e576996a7235e4e5aa5e15"
+      },
+      {
+        "id": "de-1280-offline",
+        "switchDuration": 232,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 783,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-de-1280-offline-confirmed.png",
+        "imageSHA256": "b2aa9c98342a9df70622b94cc7d7bccaa4eb9f019333a944696ef67948619a74"
+      },
+      {
+        "id": "en-390-offline",
+        "switchDuration": 229,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 780,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-en-390-offline-confirmed.png",
+        "imageSHA256": "119acb3e1f764c28eb7a3178d99c5068e4b4910758e8ff3bccdc7751ffb8a8ea"
+      },
+      {
+        "id": "en-1280-offline",
+        "switchDuration": 226,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 779,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ],
+        "image": "nachher-en-1280-offline-confirmed.png",
+        "imageSHA256": "619ecfcb8f36ce191b684cd6be5483d0fd024e9b318d48cf596db99855e1d603"
+      }
+    ]
+  },
+  {
+    "source": "5c81d69356284d2f8b903cfd360f4c51b5cee649",
+    "version": {
+      "n": 399,
+      "major": 0,
+      "minor": 166,
+      "patch": 8,
+      "kanal": "beta",
+      "hash": "5c81d69",
+      "date": "15.12.2026 11:32",
+      "draft": false
+    },
+    "driver": "7617ea0c71f97d2edf4bc90d57384b2d5d7621cf986e77c3fa54459e5dd18a93",
+    "started": "2026-12-15T10:34:40.039Z",
+    "ended": "2026-12-15T10:35:39.267Z",
+    "node": "v22.24.0",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37",
+    "synthetic": true,
+    "physical": false,
+    "run": "weiterwechsel",
+    "htmlSHA256": "2342038bcb125be4604864005c5c5238f5f593a71ee6e712a3e834beaffc5362",
+    "auditSHA256": "904fa9e44664a819102c79241e45fe8dacaf9822841a0d1d443d584a40d2ad48",
+    "cases": [
+      {
+        "id": "de-390-other",
+        "switchDuration": 236,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 884,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "to-Ada",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "de-1280-other",
+        "switchDuration": 231,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 887,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "to-Ada",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "en-390-other",
+        "switchDuration": 241,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 904,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "to-Ada",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "en-1280-other",
+        "switchDuration": 258,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 915,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "to-Ada",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 1,
+            "minimum": false,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "de-390-help",
+        "switchDuration": 248,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 815,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "help": {
+          "name": "settled",
+          "focus": true,
+          "visits": 2,
+          "routeStable": true,
+          "sameDocument": true,
+          "noGlanceCard": true
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "de-1280-help",
+        "switchDuration": 228,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 804,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "help": {
+          "name": "settled",
+          "focus": true,
+          "visits": 2,
+          "routeStable": true,
+          "sameDocument": true,
+          "noGlanceCard": true
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "en-390-help",
+        "switchDuration": 279,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 857,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "help": {
+          "name": "settled",
+          "focus": true,
+          "visits": 2,
+          "routeStable": true,
+          "sameDocument": true,
+          "noGlanceCard": true
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "en-1280-help",
+        "switchDuration": 381,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 796,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "help": {
+          "name": "settled",
+          "focus": true,
+          "visits": 2,
+          "routeStable": true,
+          "sameDocument": true,
+          "noGlanceCard": true
+        },
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "back",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "source": "5c81d69356284d2f8b903cfd360f4c51b5cee649",
+    "version": {
+      "n": 399,
+      "major": 0,
+      "minor": 166,
+      "patch": 8,
+      "kanal": "beta",
+      "hash": "5c81d69",
+      "date": "15.12.2026 11:32",
+      "draft": false
+    },
+    "driver": "930d047a625bbf6cd5f33df5eb7952d6725eebc41980522637d2d0fbac243c41",
+    "started": "2026-12-15T10:37:07.454Z",
+    "ended": "2026-12-15T10:38:16.190Z",
+    "node": "v22.24.0",
+    "playwright": "1.56.1",
+    "chromium": "141.0.7390.37",
+    "synthetic": true,
+    "physical": false,
+    "run": "Wiederholung und Timer",
+    "htmlSHA256": "2342038bcb125be4604864005c5c5238f5f593a71ee6e712a3e834beaffc5362",
+    "auditSHA256": "eaae115bcc2c349f5be9e137564dd006ac61f59a0bbc9e2101fabfeef02164ae",
+    "cases": [
+      {
+        "id": "de-390-retry",
+        "switchDuration": 373,
+        "action": "Erneut versuchen",
+        "elapsedMs": 1080,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 815,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "de-1280-retry",
+        "switchDuration": 381,
+        "action": "Erneut versuchen",
+        "elapsedMs": 1021,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 807,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "en-390-retry",
+        "switchDuration": 245,
+        "action": "Try again",
+        "elapsedMs": 1027,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 810,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "en-1280-retry",
+        "switchDuration": 246,
+        "action": "Try again",
+        "elapsedMs": 1030,
+        "status": "passed",
+        "issues": [],
+        "heldMs": 819,
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0,
+          "simulatedOffline": 10
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "offline",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 0,
+            "focusGoal": false,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      },
+      {
+        "id": "de-390-timer",
+        "switchDuration": 234,
+        "action": "regular timer, no simulated wake-up after return",
+        "elapsedMs": 29522,
+        "status": "passed",
+        "issues": [],
+        "requests": {
+          "loopback": 133,
+          "loopbackWrites": 12,
+          "blocked": 0,
+          "documents": 1,
+          "externalWrites": 0,
+          "errors": 0
+        },
+        "enteredCorrectTopicAfterSnapshot": true,
+        "states": [
+          {
+            "name": "login",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              0
+            ],
+            "visits": 1,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "return",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": -1,
+            "focusGoal": false,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "delayed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": true,
+            "full": false,
+            "forecast": false,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "confirmed",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          },
+          {
+            "name": "settled",
+            "selected": 0,
+            "date": "2026-12-14",
+            "minimum": false,
+            "full": true,
+            "forecast": true,
+            "perChild": [
+              1,
+              1
+            ],
+            "visits": 2,
+            "focus": 2,
+            "focusGoal": true,
+            "sameRoute": true,
+            "sameDocument": true,
+            "rejections": 0,
+            "over": false
+          }
+        ]
+      }
+    ]
+  }
+]

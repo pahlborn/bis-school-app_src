@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {settingsPin,invertSettingsFile,invertSettingsFunctions} from '../settings-inversen.mjs';
+import {glancePin,invertGlanceFile,invertGlanceFunctions} from '../glance-inversen.mjs';
 const root=new URL('../../',import.meta.url);
 test('#451 · exact settings and help changes, preserving every historical source guard',()=>{
-  assert.equal(settingsPin.baseline,'d76439381d68ff1b1a396d4f3200178e6bd34db6');
+  assert.equal(settingsPin.baseline,'b29b0fdebcd28fd5d2c619e681191988c8228691');
   assert.deepEqual(Object.keys(settingsPin.files),['index.html']);
   for(const [file,pin] of Object.entries(settingsPin.files)){
     const source=readFileSync(new URL(file,root),'utf8');
@@ -26,4 +27,29 @@ test('#451 · exact settings and help changes, preserving every historical sourc
       assert.ok(invertSettingsFunctions({[name]:fn+' '})[name]!==info.before,name+' mutated');
     }
   }
+});
+
+test('#451 + #453 · removing the menu preserves the confirmed forecast until the overview is reversed',()=>{
+  const file='index.html';
+  const source=readFileSync(new URL(file,root),'utf8');
+  const historical=execFileSync('git',['show',glancePin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
+  assert.equal(settingsPin.files[file].beforeSHA256,glancePin.files[file].afterSHA256);
+  assert.ok(invertGlanceFile(file,source)===historical,'both inverses on the combined file');
+
+  // Both changes touch renderSheets. The first inverse must keep the visit binding.
+  const start=source.indexOf('function renderSheets(){');
+  assert.ok(start>=0);
+  const renderSheets=source.slice(start,start+settingsPin.functions.renderSheets.length);
+  const binding='pendingGlances.set(pending,glanceVisit.base[glanceId()])';
+  const withoutMenu=invertSettingsFunctions({renderSheets}).renderSheets;
+  assert.ok(renderSheets.includes(binding)&&withoutMenu.includes(binding));
+  assert.ok(invertGlanceFunctions({renderSheets}).renderSheets===glancePin.functions.renderSheets.before);
+
+  // A foreign edit inside the shared function must survive both guards unchanged.
+  const corrupt=text=>text.replace(binding,'pendingGlances.set(pending,null)');
+  const changed=corrupt(source);
+  assert.ok(changed!==source);
+  assert.ok(invertSettingsFile(file,changed)===changed);
+  assert.ok(invertGlanceFile(file,changed)===changed);
+  assert.ok(invertGlanceFunctions({renderSheets:corrupt(renderSheets)}).renderSheets===corrupt(renderSheets));
 });

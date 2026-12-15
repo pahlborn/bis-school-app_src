@@ -2,7 +2,7 @@
 
 15. Dezember 2026 · Atlas1-BQ für die unabhängige Abnahme durch Atlas0-BQ
 
-[Auftrag #446](https://github.com/pahlborn/bis-school-app_src/issues/446) · [Nachtrag zu den Inhaltsbewertungen](https://github.com/pahlborn/bis-school-app_src/issues/446#issuecomment-7724284941) · [Änderungsvermerk und Belegquellen](../../planung/2026-12-15-bq-ui-008.md) · [Alle 80 Bilder](Bilder.md)
+[Auftrag #446](https://github.com/pahlborn/bis-school-app_src/issues/446) · [Nachtrag zu den Inhaltsbewertungen](https://github.com/pahlborn/bis-school-app_src/issues/446#issuecomment-7724284941) · [Änderungsvermerk und Belegquellen](../../planung/2026-12-15-bq-ui-008.md) · [Alle 80 Bilder](Bilder.md) · [Nachprüfung zum Kindwechsel](Kindwechsel/README.md)
 
 | Ausgangslage | Nachtrag im eigenen Commit | Integrierte App und Tests |
 | --- | --- | --- |
