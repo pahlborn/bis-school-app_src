@@ -249,6 +249,7 @@ test('V4 R2 six exact parent navigation consumers are real child-scoped anchors 
  }
  assert.equal(await p.locator('#pWhere > .psubjects > [data-psubj]').first().evaluate(e=>e.tagName),'BUTTON');
  const wrong=await styledFixture(t,{source:r2WrongRaw}),old=wrong.page;assert.equal(await old.locator('#pWhere').count(),1,'valid exact R1 overview, not setup failure');
- for(const[control]of targets){assert.equal(await old.locator('#'+control).evaluate(e=>e.tagName),'BUTTON','actual wrong R1 native consumer is detected');assert.equal(await old.locator('#'+control).getAttribute('href'),null);}
+ assert.equal(await old.locator('#kMeinProfil,#pFamily').count(),0,'R1 predates the two new menu anchors');
+ for(const control of ['pHelp','pPractice','pSettings','pAbout']){assert.equal(await old.locator('#'+control).evaluate(e=>e.tagName),'BUTTON','actual wrong R1 native consumer is detected');assert.equal(await old.locator('#'+control).getAttribute('href'),null);}
  assert.deepEqual(f.errors,[]);assert.deepEqual(wrong.errors,[]);
 });

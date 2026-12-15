@@ -29,6 +29,7 @@ async function addMax(f){
   await p.waitForFunction(()=>/signed in|is logged in|ist angemeldet/.test(document.querySelector('#kQrStatus')?.textContent||''));
   await p.locator('#kQrFertig').click();
   await p.locator('#kKindAnlegen').waitFor();
+  return sibling;
 }
 
 test('#451 · E3 profile, family, devices and direct help paths in DE and EN-US',async t=>{
@@ -85,7 +86,8 @@ test('#451 · Mia and Max have distinct controls, guarded deletion, export, hist
   await p.locator('#ppFirst').fill('Mia');
   await p.locator('#pProfileForm button[type=submit]').click();
   await sync(p);
-  await addMax(f);
+  const sibling=await addMax(f);
+  await sync(sibling.page);await sync(p);
   await elternKindWaehlen(p,'synthetic-child');
   await elternMenueAktion(p,'#pSettings');
   assert.equal(await p.locator('.e8head').textContent(),'Einstellungen für Mias Bereich');
@@ -119,7 +121,11 @@ test('#451 · Mia and Max have distinct controls, guarded deletion, export, hist
   await p.locator('#pDataExport').waitFor();
   assert.equal(urlChild(p),mia);
   await elternSeite(p,'devices');
-  await p.locator('[data-kweg^="'+max+'|"]').first().click();
+  const device=await sibling.page.evaluate(()=>window.__step2.read('evDevice'));
+  const remove=p.locator('[data-kweg="'+max+'|'+device+'"]');
+  assert.equal(await remove.count(),1);
+  await remove.focus();
+  await remove.press('Enter');
   await p.locator('#kWegJa').waitFor();
   assert.equal(urlChild(p),max);
   assert.match(await p.locator('.e8').innerText(),/Max/);
@@ -180,4 +186,55 @@ test('#451 · a confirmed adult renewal survives a child switch while the respon
   await p.locator('#kCodeHinweisBox #recGo').click();
   assert.equal(await p.locator('#kCodeHinweis').count(),0);
   assert.deepEqual(f.errors,[]);
+});
+
+test('#451 · a late renewal cannot restore the first parent’s key or code after a change of account',async t=>{
+  const {modern}=await import('../paket3-schritt2-hilfen.mjs');
+  // Observe completion of the original request, including the application's async handler.
+  const decorate=html=>html.replace(/\}\)\(\);\s*<\/script>/,()=>`
+    window.__renewing=()=>Array.from(kontoAuftraege).some(([key,op])=>op.running&&JSON.parse(key)[2]==='renew');
+    })();</script>`);
+  const f=await modern(t,{decorate}),p=f.page,other=await f.newDevice();
+  await other.page.goto(f.otherLink);
+  const pw=await register(other.page);
+  await other.page.locator('#recGo').click();
+  await other.page.locator('#welcomeGo').click();
+  await other.page.locator('#pMenu').waitFor();
+  await sync(p);
+  const old=await p.evaluate(()=>window.__step2.kontoIch().kennung);
+  await elternMenueAktion(p,'#kMeinProfil');
+  await p.locator('[data-e8="sicherheit"]').click();
+  await p.locator('#kErneuern').click();
+  await p.locator('#kErnAlt').fill(f.parentPassword);
+  await p.locator('#kErnUse').click();
+  const next=await p.locator('#kErnNeu1').inputValue();
+  const written=Promise.withResolvers(),release=Promise.withResolvers();
+  assert.ok(['127.0.0.1','localhost'].includes(new URL(f.storage.basis).hostname));
+  await p.route('**/*',async r=>{
+    const req=r.request();
+    if(req.method()!=='PUT'||!req.url().startsWith(f.storage.basis)||
+       !/\/directory\/[^/]+-2\.json$/.test(new URL(req.url()).pathname))return r.fallback();
+    const response=await r.fetch();
+    written.resolve(response.ok());
+    await release.promise;
+    await r.fulfill({response});
+  });
+  const deadline=setTimeout(()=>written.reject(Error('Missing local renewal write')),30000);
+  try{
+    await p.locator('#kErnGo').click();
+    assert.ok(await written.promise);
+    await elternMenueAktion(p,'#parentClose');
+    await p.evaluate(pw=>window.__p3.loginAs('other-parent',pw),pw);
+    await p.waitForFunction(()=>window.__p3.account()?.user==='other-parent');
+    assert.ok(await p.evaluate(()=>window.__renewing()));
+  }finally{clearTimeout(deadline);release.resolve();}
+  await p.waitForFunction(()=>!window.__renewing());
+  const {anmelden}=await import('../../src/module/konto.mjs');
+  assert.equal((await anmelden({zugang:f.access,anmeldename:'synthetic-parent',passwort:next})).kennung,old);
+  await elternMenueAktion(p,'#kMeinProfil');
+  await p.locator('#kPersonal').waitFor();
+  assert.equal(await p.evaluate(()=>window.__step2.kontoIch().anmeldename),'other-parent');
+  assert.equal(await p.evaluate(id=>window.__p3.openKeys().includes(id),old),false);
+  assert.equal(await p.locator('#kCodeHinweis,#kCodeBox,#recCode').count(),0);
+  assert.deepEqual([...f.errors,...other.errors],[]);
 });

@@ -21,8 +21,12 @@ for(const phase of ['headers','body'])test('F011 native '+phase+' hang: deadline
  await start(p);await p.waitForFunction(()=>window.__f011.held===1);await p.clock.fastForward(await p.evaluate(()=>window.__f011Probe.deadline+1));await p.waitForFunction(()=>document.querySelector('[data-parent-load-notice]')?.dataset.syncError==='BQ-3001');
  assert.equal(await p.evaluate(()=>window.__f011Probe.status().running),false,'old native finally completed before retry');assert.equal(await p.evaluate(()=>window.__f011.active),0);assert.ok(await p.evaluate(()=>window.__f011.aborts>=1));
  assert.equal(await p.evaluate(()=>document.querySelector('[data-parent-load-notice]').previousElementSibling.matches('.bq-parent-head')),true,'canonical notice follows the current parent header');
+ // The short E3 family page still needs a scrollable viewport, even while
+ // the temporarily smaller progress message replaces the error notice.
+ await p.setViewportSize({width:820,height:460});
  await elternSeite(p,'family');
- await p.evaluate(()=>{window.scrollTo(0,200);window.__f011.savedURL=location.href;window.__f011.savedFamily=document.querySelector('[data-psec="family"]');window.__f011.savedScroll=scrollY;});
+ await p.evaluate(()=>{window.scrollTo(0,120);window.__f011.savedURL=location.href;window.__f011.savedFamily=document.querySelector('[data-psec="family"]');window.__f011.savedScroll=scrollY;});
+ assert.equal(await p.evaluate(()=>window.__f011.savedScroll),120,'real scrolled family card');
  const before=await p.evaluate(()=>window.__f011.requests);await p.locator('[data-parent-load-retry]').click();await p.waitForFunction(n=>window.__f011.requests>n,before);await p.clock.fastForward(await p.evaluate(()=>window.__f011Probe.deadline+1));await p.waitForFunction(()=>document.querySelector('[data-parent-load-notice]')?.dataset.syncError==='BQ-3001');
  assert.equal(await p.evaluate(()=>location.href===window.__f011.savedURL),true);assert.equal(await p.evaluate(()=>document.querySelector('[data-psec="family"]')===window.__f011.savedFamily&&window.__f011.savedFamily.checkVisibility()&&!!window.__f011.savedFamily.querySelector('#kKindAnlegen')),true,'retry/deadline never replace the current chapters');assert.equal(await p.evaluate(()=>Math.abs(scrollY-window.__f011.savedScroll)<2),true);
  await p.evaluate(()=>window.__f011.mode='normal');const failedRequests=await p.evaluate(()=>window.__f011.requests);await p.locator('[data-parent-load-retry]').click();await p.locator('[data-parent-load-notice]').waitFor({state:'detached'});assert.equal(await p.evaluate(()=>window.__step2.loading().state.state),'ready','new unpractised synthetic child is loaded after genuine successful sync');
