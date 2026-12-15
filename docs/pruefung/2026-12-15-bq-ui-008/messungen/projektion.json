@@ -1,0 +1,108 @@
+{
+  "phase": "after",
+  "head": "0cf781c5f47733455abc403e79fb44f13a6e7bef",
+  "tree": "5cff74b50e94260f1ffa5602bc776cc8a95701b0",
+  "branch": "",
+  "driver": "c9191c98ef169ae4d0fd05263b7c3c054a41755b3b84d605f05fa2d20a90a6a0",
+  "app": "21b284e24e80a18279f0e17e2ce1be5ccf8c3f63b6fbec7f1f420529db1f8bf8",
+  "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
+  "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
+  "started": "2026-12-15T05:36:17.042Z",
+  "synthetic": true,
+  "physical": false,
+  "scope": "#446 BQ-UI-008",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "cases": [
+    {
+      "n": 1,
+      "scored": 1,
+      "logLength": 1,
+      "markerVisible": true,
+      "historyMarker": false,
+      "differentKeys": [
+        "attempts"
+      ],
+      "sameProjection": false,
+      "hash": {
+        "normal": {
+          "log": "a4dc2c4081c3b06173123b48c975a6a067af0dbd6c2f6a3dc94fc29f7f4fcd0e",
+          "allDerived": "6c1a2a829e9081fd4ddc7754460a671f5c9bbf9639672496bb627ceb865822bd",
+          "local": "406958f860b16af2688099ca9a6f7a88bdc105025497928c2a1c46f704e196cb"
+        },
+        "marked": {
+          "log": "2efcf0cfa51ae038add34128279e14d5d1a90649f8cb51a2a4b2575ac753c30c",
+          "allDerived": "29db28bcf9b11b4d2c9a2ed0f0fcf773b6aef2b5a521ee17618c6e2d34c0f6e6",
+          "local": "b2892ce6be993cba7778d94bb189e3db77073d223a89b26ffe7166df23f28cb7"
+        }
+      }
+    },
+    {
+      "n": 200,
+      "scored": 1,
+      "logLength": 200,
+      "markerVisible": true,
+      "historyMarker": false,
+      "differentKeys": [
+        "attempts"
+      ],
+      "sameProjection": false,
+      "hash": {
+        "normal": {
+          "log": "0b85b9efdca5929451e2da0983c5549ce47a2ca0d76ecdf3d9004c303bd93280",
+          "allDerived": "81c0fc1a4f156514d0e1fababef850bd00d9ace0af18122263665ce7387f9374",
+          "local": "5f2f70e6ac605fc89dc6e72ddc9833257cac7bcee122d9974b9a84a5e66d093b"
+        },
+        "marked": {
+          "log": "3bce7727aefd3dd6383597f9def4070a76aa417b75760eb049f828e324b59267",
+          "allDerived": "711e3feef4d0dbab16853feaf5a0f5d333b1ba7063a291583ccd9dd0f088d9ee",
+          "local": "e81dbb86c57ede7990eb7e39e5aa37ed501d8f6af85f7768553bab8cd812d774"
+        }
+      }
+    },
+    {
+      "n": 201,
+      "scored": 1,
+      "logLength": 200,
+      "markerVisible": false,
+      "historyMarker": false,
+      "differentKeys": [],
+      "sameProjection": true,
+      "hash": {
+        "normal": {
+          "log": "0a450f4d8d50585e498d4111d8cebfe095c90453fb9c76a0cd43978c048e494a",
+          "allDerived": "5cd2d18792f175ef5225cfa19f4844253aaeb07829fe5b5709de677bad9b7bd5",
+          "local": "88639890bbd6b4a48631ed3053599489e53bd01d2ce8fd8ed294b2ee936b6add"
+        },
+        "marked": {
+          "log": "64c07f3b8f6ffa9579ed482702fc5540a6887d4abc81b5a224a6f399b56f5b6d",
+          "allDerived": "5cd2d18792f175ef5225cfa19f4844253aaeb07829fe5b5709de677bad9b7bd5",
+          "local": "88639890bbd6b4a48631ed3053599489e53bd01d2ce8fd8ed294b2ee936b6add"
+        }
+      },
+      "allKeys": [
+        "attempts",
+        "ev",
+        "due",
+        "total",
+        "badges",
+        "tried",
+        "treeStage",
+        "sheets",
+        "sheetNo",
+        "_days",
+        "gaps"
+      ]
+    }
+  ],
+  "control": {
+    "type": "sheet_created + sheet_result + 200 answers",
+    "attemptLength": 200,
+    "activeMarker": false,
+    "historyMarker": true
+  },
+  "finish": "2026-12-15T05:36:18.097Z",
+  "elapsedMs": 1055,
+  "clean": true
+}

@@ -15,6 +15,13 @@ const currentApprovedCopy=structuredClone(approvedCopy);
 assert.equal(currentApprovedCopy.en['Quest combos helpful 2'],'let [Name] find their own ways; every correct way counts.','exact historical EN expectation before one explicit B4 projection');
 currentApprovedCopy.en['Quest combos helpful 2']='let [Name] find different ways; every correct way counts.';
 const mathsKeys=['numbers','round','combos','wordprob','detective'];
+// Keep the historical Guide comparison. Only the rotating ideas have been
+// replaced by #446. Compare their rendered wording against the pinned HELP_Q.
+import {invertGlanceFile} from './glance-inversen.mjs';
+const source=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const ideasOf=text=>JSON.parse(JSON.stringify(runInNewContext('('+text.match(/const HELP_Q=(\{[\s\S]*?\n\});/)[1]+')')));
+const historical=ideasOf(invertGlanceFile('index.html',source)),current=ideasOf(source);
+const homeIdeas=(k,lang)=>current[k][lang][2].map(idea=>idea.replaceAll('@',lang==='de'?'Ihrem Kind':'your child'));
 function mathsReference(q,lang){const k=q.k,g=guideQuests[mathsKeys.indexOf(k)],copy=currentApprovedCopy[lang],helpful=lang==='de'?g.helpful.map(x=>x.replaceAll('[Name]','Ihr Kind')):Object.keys(copy).filter(x=>x.startsWith('Quest '+k+' helpful ')).map(x=>copy[x].replaceAll('[Name]','your child'));return{helpful,school:copy['Quest '+k+' school method']||'',guide:g};}
 import {appServer,browserStarten,appOeffnen,elternOeffnen,elternMenueAktion} from './app-hilfen.mjs';
 
@@ -59,7 +66,7 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   await elternOeffnen(page);
   const de = await teile(page, 'maths');
   assert.deepEqual(de.map((q) => q.k).sort(), ['combos', 'detective', 'numbers', 'round', 'wordprob']);
-  for(const q of de){const r=mathsReference(q,'de');regeln(q,'Besser nicht:',r);assert.deepEqual(q.ideen,r.guide.home,'actual DE home ideas equal primary Guide');assert.equal(q.source,'Quelle: '+r.guide.source,'actual DE source equals primary Guide');if(r.guide.school)assert.equal(q.schule,r.guide.school,'actual DE school method equals primary Guide');}
+  for(const q of de){const r=mathsReference(q,'de');regeln(q,'Besser nicht:',r);assert.deepEqual(historical[q.k].de[2],r.guide.home,'prior DE ideas still match the approved Guide');assert.deepEqual(q.ideen,homeIdeas(q.k,'de'),'rendered DE ideas match #446');assert.equal(q.source,'Quelle: '+r.guide.source,'actual DE source equals primary Guide');if(r.guide.school)assert.equal(q.schule,r.guide.school,'actual DE school method equals primary Guide');}
   // Real rendered counterexample: restoring a negative stumbling-block line
   // must fail even though section, item count and all other data stay present.
   const item=page.locator('#parent-quest-numbers .phpart.trip li').first(),original=await item.innerHTML();await item.evaluate(e=>e.textContent='Die Null als Platzhalter fehlt.');const changed=(await helpSnapshot(page)).find(q=>q.k==='numbers');assert.throws(()=>regeln(changed,'Besser nicht:',mathsReference(changed,'de')),assert.AssertionError);await item.evaluate((e,html)=>e.innerHTML=html,original);const restored=(await helpSnapshot(page)).find(q=>q.k==='numbers');regeln(restored,'Besser nicht:',mathsReference(restored,'de'));
@@ -71,7 +78,7 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   for (const s of alt) assert.ok(!de.some((q) => q.alles.includes(s)), 'old long text gone: ' + s);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const en = await teile(page, 'maths');
-  for(const q of en)regeln(q,'Better not:',mathsReference(q,'en'));
+  for(const q of en){regeln(q,'Better not:',mathsReference(q,'en'));assert.deepEqual(q.ideen,homeIdeas(q.k,'en'),'rendered EN ideas match #446');}
   const combo=en.find(q=>q.k==='combos'),oldHelpful=approvedCopy.en['Quest combos helpful 2'].replaceAll('[Name]','your child');assert.throws(()=>regeln({...combo,stolper:combo.stolper.map((line,i)=>i===1?oldHelpful:line)},'Better not:',mathsReference(combo,'en')),assert.AssertionError,'old pronoun-bearing B4 line is rejected with all other rendered fields unchanged');
   assert.equal(en.find((q) => q.k === 'wordprob').ideen.length, 1);
   assert.ok(!en.some((q) => /[äöüß]|„/.test(q.alles)), 'English only');

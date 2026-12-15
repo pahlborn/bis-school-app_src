@@ -228,8 +228,10 @@ test('11 December addendum: exact scoped inverse restores a072 and rejects text,
  const pin=JSON.parse(await readFile(new URL('./fixtures/eltern-styleguide-nachtrag-20261211.json',import.meta.url),'utf8'));
  const {invertStand7File}=await import('./stand7-inversen.mjs');
  for(const edit of pin.edits){
-  // B3 is the superseded Stand 6 subtitle. Keep mutating its exact historical bytes.
-  const source=edit.name==='B3 canonical handbook subtitle'?invertStand7File('index.html',raw):raw;
+  // The ratings heading (#446) and Stand 6 subtitle (#440) have been
+  // superseded. Mutate the exact prior bytes for both historical guards.
+  const replaced=['B1 named escaped feedback heading','B3 canonical handbook subtitle'];
+  const source=replaced.includes(edit.name)?invertStand7File('index.html',raw):raw;
   const altered=source.replace(edit.after,()=>edit.after+'/* unauthorized mutation */');assert.notEqual(altered,source);assert.throws(()=>invertLieferung6Source(altered),assert.AssertionError,edit.name+' mutation remains rejected by unchanged original chain');}
  for(const value of['function schoolSubjectLevel(key){','function buildNumbers(){','if(parentPreview)return null;']){assert.equal(raw.split(value).length,2);assert.throws(()=>invertLieferung6Source(raw.replace(value,value+'/* protected mutation */')),assert.AssertionError);}
 });
@@ -244,7 +246,7 @@ test('11 December addendum: named escaped feedback, complete existing destinatio
  await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());
  for(const lang of['de','en']){
   await setName(name);await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await elternSeite(p,'home');
-  assert.equal(await p.locator('#pContentFeedback h2').innerText(),lang==='de'?`3 · Was ${name} gefällt`:`3 · What ${name} likes`);
+  assert.equal(await p.locator('#pContentFeedback h2').innerText(),lang==='de'?`3 · Was ${name} gefällt – und was nicht`:`3 · What ${name} likes and dislikes`);
   assert.equal(await p.locator('#pContentFeedback h2 img,#pContentFeedback h2 b').count(),0,'actual name with literal replacement tokens is escaped rather than parsed as markup');
   await p.locator('[data-psubj="maths"]').click();
   assert.equal(await p.locator('[data-all-unlocks]').innerText(),lang==='de'?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›');

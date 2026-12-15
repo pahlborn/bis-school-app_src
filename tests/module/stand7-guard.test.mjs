@@ -1,3 +1,4 @@
+import {invertGlanceFile} from '../glance-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -8,7 +9,7 @@ test('#440 · exact Stand 7 changes, preserving every historical source guard',(
   assert.equal(stand7Pin.baseline,'e0ada473d5e42cc9a87c2b423b99da4683074f63');
   assert.deepEqual(Object.keys(stand7Pin.files),['index.html']);
   for(const [file,pin] of Object.entries(stand7Pin.files)){
-    const source=readFileSync(new URL(file,root),'utf8');
+    const source=invertGlanceFile(file,readFileSync(new URL(file,root),'utf8'));
     const base=execFileSync('git',['show',stand7Pin.baseline+':'+file],{cwd:root,encoding:'utf8',maxBuffer:12e6});
     assert.ok(invertStand7File(file,source)===base,file);
     assert.ok(invertStand7File(file,source+'\n')!==base,'neighbor byte');

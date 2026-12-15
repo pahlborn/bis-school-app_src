@@ -1,0 +1,2231 @@
+{
+  "phase": "before",
+  "head": "9f874e806b111b8c13f437592e08d940b7363095",
+  "tree": "720198ed9ed168befdfda0fe21599278a0eb5f2f",
+  "branch": "",
+  "driver": "3cb7590295236a40a05d849af0b462928d028db4e951368c1ec5c707cdff5181",
+  "app": "2688bc7a9e72a37e8f9ae77fa98d8e66c37981354c5a0553d1cbb7e34db5b130",
+  "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
+  "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
+  "started": "2026-12-15T05:16:40.844Z",
+  "synthetic": true,
+  "physical": false,
+  "scope": "#446 BQ-UI-008 addendum 7724284941",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "cases": [
+    {
+      "id": "390-16-de-light-0",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 0,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": true,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\nHier sind noch keine Inhaltsdaumen gespeichert.",
+        "heading": "3 · Was Mia gefällt",
+        "items": [],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              33,
+              1346,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "Hier sind noch keine Inhaltsdaumen gespeichert.",
+            "box": [
+              33,
+              1382,
+              324,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-de-light-0.png",
+        "size": [
+          362,
+          121
+        ],
+        "sha256": "7f4cf1c942e7bdc07a114045f1d5f01c682e3f260580da88281cc902ee34e0d6"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "390-16-de-light-1",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 1,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\n👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+        "heading": "3 · Was Mia gefällt",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1382,
+              324,
+              46
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              33,
+              1346,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1382,
+              324,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-de-light-1.png",
+        "size": [
+          362,
+          121
+        ],
+        "sha256": "fca6178cea6824821601dfe424c1013399efad03a79957f7ff907dfed753373e"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "390-16-de-light-6",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 6,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.\n\n👎 📖 Word of the Day curious\n\n👍 🌙 Pisolala Pisolala und die kichernden Kürbisse\n\n👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+        "heading": "3 · Was Mia gefällt",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1382,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              33,
+              1417,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1452,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1534,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala und die kichernden Kürbisse",
+            "box": [
+              33,
+              1569,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1628,
+              324,
+              46
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              33,
+              1346,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1382,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              33,
+              1417,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1452,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1534,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala und die kichernden Kürbisse",
+            "box": [
+              33,
+              1569,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1628,
+              324,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-de-light-6.png",
+        "size": [
+          362,
+          366
+        ],
+        "sha256": "71e801c95b5ce246538b733d764938346239c6ed3512c21446ee1aa0ff29bf3c"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "390-16-de-light-8",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 8,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.\n\n👎 📖 Word of the Day curious",
+        "heading": "3 · Was Mia gefällt",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+            "box": [
+              33,
+              1382,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Witz How do you stop a goat from charging?",
+            "box": [
+              33,
+              1417,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1476,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              33,
+              1511,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1546,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1628,
+              324,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              33,
+              1346,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+            "box": [
+              33,
+              1382,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Witz How do you stop a goat from charging?",
+            "box": [
+              33,
+              1417,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1476,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              33,
+              1511,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              33,
+              1546,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1628,
+              324,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-de-light-8.png",
+        "size": [
+          362,
+          343
+        ],
+        "sha256": "3a4f8b67abfc805ece15407265f5c475940ab34790ae77aa506ae52cf2571dc6"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "390-16-en-light-0",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 0,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": true,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\nNo content choices are saved here yet.",
+        "heading": "3 · What Mia likes",
+        "items": [],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              33,
+              1323,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "No content choices are saved here yet.",
+            "box": [
+              33,
+              1359,
+              324,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-en-light-0.png",
+        "size": [
+          362,
+          99
+        ],
+        "sha256": "9f6eb2ae8e6cb21393275a21b24439d42a3a576c36a69e42ed0c5b81b7372ba5"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "390-16-en-light-1",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 1,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\n👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+        "heading": "3 · What Mia likes",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              33,
+              1359,
+              324,
+              46
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              33,
+              1323,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              33,
+              1359,
+              324,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-en-light-1.png",
+        "size": [
+          362,
+          122
+        ],
+        "sha256": "95aaab86a09e742aa50b17f29017cacf0eb1ffbef371282887d5a9b469337cd8"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "390-16-en-light-6",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 6,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.\n\n👎 📖 Word of the Day curious\n\n👍 🌙 Pisolala Pisolala and the Giggling Pumpkins\n\n👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+        "heading": "3 · What Mia likes",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1359,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              33,
+              1394,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              33,
+              1429,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1511,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala and the Giggling Pumpkins",
+            "box": [
+              33,
+              1546,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              33,
+              1604,
+              324,
+              46
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              33,
+              1323,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1359,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              33,
+              1394,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              33,
+              1429,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1511,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala and the Giggling Pumpkins",
+            "box": [
+              33,
+              1546,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              33,
+              1604,
+              324,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-en-light-6.png",
+        "size": [
+          362,
+          367
+        ],
+        "sha256": "385ea16778ed6f9ac268df5b62d6d4e14ffa16d466a6f6fa932ab15496c5245e"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "390-16-en-light-8",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 8,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.\n\n👎 📖 Word of the Day curious",
+        "heading": "3 · What Mia likes",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Rocco's Wish List",
+            "box": [
+              33,
+              1359,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Joke How do you stop a goat from charging?",
+            "box": [
+              33,
+              1394,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1452,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              33,
+              1488,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              33,
+              1523,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1604,
+              324,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              33,
+              1323,
+              324,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Rocco's Wish List",
+            "box": [
+              33,
+              1359,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Joke How do you stop a goat from charging?",
+            "box": [
+              33,
+              1394,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              33,
+              1452,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              33,
+              1488,
+              324,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              33,
+              1523,
+              324,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              33,
+              1604,
+              324,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-en-light-8.png",
+        "size": [
+          362,
+          344
+        ],
+        "sha256": "504e8e4cb4ffaf989f187ececa73c750a901c4f00265e5af9973a7e573d2349a"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-de-light-0",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 0,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": true,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\nHier sind noch keine Inhaltsdaumen gespeichert.",
+        "heading": "3 · Was Mia gefällt",
+        "items": [],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "Hier sind noch keine Inhaltsdaumen gespeichert.",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-de-light-0.png",
+        "size": [
+          832,
+          106
+        ],
+        "sha256": "b092029e4bd1f0ca4b063084f0aa0a28c708424f27627bc7db9b6a45d16c34f8"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-de-light-1",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 1,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\n👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+        "heading": "3 · Was Mia gefällt",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-de-light-1.png",
+        "size": [
+          832,
+          106
+        ],
+        "sha256": "cf26513b434734a025d72c8e61ea7837b7aa481405d71f233f367123af11daa3"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-de-light-6",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 6,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.\n\n👎 📖 Word of the Day curious\n\n👍 🌙 Pisolala Pisolala und die kichernden Kürbisse\n\n👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+        "heading": "3 · Was Mia gefällt",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala und die kichernden Kürbisse",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala und die kichernden Kürbisse",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the bored goat say? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-de-light-6.png",
+        "size": [
+          832,
+          282
+        ],
+        "sha256": "ca68c72fcd5d91df48766e01a7a6fee14a809318e8ea3d7278d2b3fd5d8877d9"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-de-light-8",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "n": 8,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · Was Mia gefällt\ndie letzten Daumen\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.\n\n👎 📖 Word of the Day curious",
+        "heading": "3 · Was Mia gefällt",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Witz How do you stop a goat from charging?",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · Was Mia gefälltdie letzten Daumen",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Witz How do you stop a goat from charging?",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala Das erste Türchen",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Witz What did the goat say when it pranked the cow? · Dieser Witz wird nicht noch einmal gezeigt.",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-de-light-8.png",
+        "size": [
+          832,
+          282
+        ],
+        "sha256": "353f2041fc850b5360e84f04a98f3ee365c09d2f4b6adc6355182396b401fa8a"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-en-light-0",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 0,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": true,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\nNo content choices are saved here yet.",
+        "heading": "3 · What Mia likes",
+        "items": [],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "No content choices are saved here yet.",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-en-light-0.png",
+        "size": [
+          832,
+          106
+        ],
+        "sha256": "2d170cda32e0af9238109b5d4310fe68c3cae913df8c4d64edd31e5d071fa2fc"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-en-light-1",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 1,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\n👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+        "heading": "3 · What Mia likes",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-en-light-1.png",
+        "size": [
+          832,
+          106
+        ],
+        "sha256": "a3acb78449915432ad18ae11f8657373c2ae0737220888baff7acca97e01c496"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-en-light-6",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 6,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.\n\n👎 📖 Word of the Day curious\n\n👍 🌙 Pisolala Pisolala and the Giggling Pumpkins\n\n👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+        "heading": "3 · What Mia likes",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala and the Giggling Pumpkins",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Pisolala and the Giggling Pumpkins",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the bored goat say? · This joke will not be shown again.",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-en-light-6.png",
+        "size": [
+          832,
+          282
+        ],
+        "sha256": "0eb08d7a6fe5c9dc76332f567bb7b91d1f8ebb4fbb97c2be4981e24e3b7b7983"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-en-light-8",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "n": 8,
+      "checks": {
+        "config": true,
+        "heading": false,
+        "hint": false,
+        "quantity": true,
+        "order": true,
+        "symbols": true,
+        "actions": true,
+        "noChildNotice": false,
+        "empty": true,
+        "layout": true,
+        "sameAfterReopen": true,
+        "noDeletion": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "3 · What Mia likes\nrecent thumbs\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.\n\n👎 📖 Word of the Day curious",
+        "heading": "3 · What Mia likes",
+        "items": [
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Rocco's Wish List",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Joke How do you stop a goat from charging?",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "actions": 0,
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "3 · What Mia likesrecent thumbs",
+            "box": [
+              247,
+              1062,
+              786,
+              24
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 🌙 Pisolala Rocco's Wish List",
+            "box": [
+              247,
+              1098,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 😄 Joke How do you stop a goat from charging?",
+            "box": [
+              247,
+              1133,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👍 📖 Word of the Day honest",
+            "box": [
+              247,
+              1168,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 🌙 Pisolala The First Little Door",
+            "box": [
+              247,
+              1203,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 😄 Joke What did the goat say when it pranked the cow? · This joke will not be shown again.",
+            "box": [
+              247,
+              1238,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "👎 📖 Word of the Day curious",
+            "box": [
+              247,
+              1274,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-en-light-8.png",
+        "size": [
+          832,
+          282
+        ],
+        "sha256": "de93275edce2a02904b5dc6e45dacdeb01e3da7c2c1204a08ef76b46e0e80495"
+      },
+      "status": "failed"
+    }
+  ],
+  "fixture": {
+    "today": "2026-12-15",
+    "time": "12 UTC",
+    "profile": "Mia",
+    "votes": [
+      {
+        "kind": "joke",
+        "item": "gb-bored-goat",
+        "value": "down",
+        "de": "What did the bored goat say?",
+        "en": "What did the bored goat say?"
+      },
+      {
+        "kind": "story",
+        "item": "halloween-2026",
+        "value": "up",
+        "de": "Pisolala und die kichernden Kürbisse",
+        "en": "Pisolala and the Giggling Pumpkins"
+      },
+      {
+        "kind": "word",
+        "item": "3",
+        "value": "down",
+        "de": "curious",
+        "en": "curious"
+      },
+      {
+        "kind": "joke",
+        "item": "gb-just-kidding",
+        "value": "down",
+        "de": "What did the goat say when it pranked the cow?",
+        "en": "What did the goat say when it pranked the cow?"
+      },
+      {
+        "kind": "story",
+        "item": "advent-erstes-tuerchen",
+        "value": "down",
+        "de": "Das erste Türchen",
+        "en": "The First Little Door"
+      },
+      {
+        "kind": "word",
+        "item": "4",
+        "value": "up",
+        "de": "honest",
+        "en": "honest"
+      },
+      {
+        "kind": "joke",
+        "item": "gb-goat-charging",
+        "value": "up",
+        "de": "How do you stop a goat from charging?",
+        "en": "How do you stop a goat from charging?"
+      },
+      {
+        "kind": "story",
+        "item": "advent-roccos-wunschzettel",
+        "value": "up",
+        "de": "Roccos Wunschzettel",
+        "en": "Rocco's Wish List"
+      }
+    ],
+    "counts": [
+      0,
+      1,
+      6,
+      8
+    ],
+    "catalogs": {
+      "jokes": "c3db97f93372129d28b97d8eadc854f332275afcc82f348fee7e4139db2cd08d",
+      "stories": "f78da192c04ac57a40603e61f93719b6e1422d863e18041a1bff9362683e84d1",
+      "words": "4b9229be994537f71b2d9ce682ba10dacab4ec1a2a5bd27fc64a79ca6d9b7819"
+    }
+  },
+  "ui": "c0d62ca73ee97a5b7334950fee4c47fe4215a065d3809a2597100192bc4e0d23",
+  "chromium": "141.0.7390.37",
+  "clean": true,
+  "finish": "2026-12-15T05:17:06.745Z",
+  "elapsedMs": 25901,
+  "exitCode": 1
+}

@@ -59,7 +59,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await mathe(page);await focusOeffnen(page);
   let t = await liste(page);
   const development=page.locator('.bq-focus-row').filter({hasText:'Forces'});assert.match(await development.innerText(),/Areas of Development/,'configured teacher focusNext retains actual development provenance');
-  assert.match(await goalText(page,'M-N1'),/Stellenwert/);await elternSeite(page,'home');assert.match(await page.locator('#pGlance').innerText(),/noch 1 Aufgabe auf Klassenniveau richtig/,'the active standard progress stays reachable on the overview (five of six)');await focusOeffnen(page);
+  assert.match(await goalText(page,'M-N1'),/Stellenwert/);await elternSeite(page,'home');assert.match(await page.locator('#pGlance').innerText(),/die nächste Aufgabe auf Klassenniveau beim ersten Versuch ohne Hilfe richtig/,'the active standard progress stays reachable on the overview (five of six)');await focusOeffnen(page);
   assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/kommt danach dran/);
   assert.equal(await page.locator('.pfmode .pgapbar').count(),0,'compact rows do not duplicate the detailed bar');await mathe(page);await detailsOeffnen(page,'#parent-quest-numbers');assert.equal(await page.locator('#parent-quest-numbers [data-quest-journey]').count(),1,'full evidence is now in the correct Quest');await focusOeffnen(page);
   for (const w of ['fällig', 'Rückstand', 'verpasst', 'Tage bis', 'noch 3 Tage']) assert.ok(!t.includes(w), 'no time words: ' + w);

@@ -1,0 +1,207 @@
+{
+  "phase": "after",
+  "head": "0cf781c5f47733455abc403e79fb44f13a6e7bef",
+  "tree": "5cff74b50e94260f1ffa5602bc776cc8a95701b0",
+  "branch": "",
+  "driver": "2364c880efb6e5f7522003c109c64412a2446dd4b61521456963763238592c77",
+  "app": "21b284e24e80a18279f0e17e2ce1be5ccf8c3f63b6fbec7f1f420529db1f8bf8",
+  "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
+  "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
+  "started": "2026-12-15T05:36:18.304Z",
+  "synthetic": true,
+  "physical": false,
+  "scope": "#446 BQ-UI-008",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "cases": [
+    {
+      "id": "full200-marked-sheet",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-only2": false,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-only2": false,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nIn den letzten 7 Tagen sind mindestens 3 Übungstage erfasst.\nLetzte erfasste Übung am 15. Dezember\n\n⭐\nAm 15. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.\n\n⭐\nAm 14. Dezember hat Mia im Thema Word Building eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.\n\n🎯\nAls Nächstes bietet sich das Thema Time & Numbers an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t1 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "week": "In den letzten 7 Tagen sind mindestens 3 Übungstage erfasst.",
+          "when": "Letzte erfasste Übung am 15. Dezember",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              572
+            ],
+            [
+              49,
+              576,
+              341,
+              622
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 15. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "⭐\nAm 14. Dezember hat Mia im Thema Word Building eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Time & Numbers an.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "1 von 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "words",
+            "numbers"
+          ],
+          "last": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "overflow": false
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPractice was recorded on at least 3 of the last 7 days.\nLast recorded practice on December 15\n\n⭐\nOn December 15, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.\n\n⭐\nOn December 14, Mia answered a question correctly on the first try in Word Building. This topic covers using word parts and clues in a text to figure out meaning.\n\n🎯\nA good topic to practice next is Time & Numbers.\n\n🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t1 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "week": "Practice was recorded on at least 3 of the last 7 days.",
+          "when": "Last recorded practice on December 15",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 15, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "⭐\nOn December 14, Mia answered a question correctly on the first try in Word Building. This topic covers using word parts and clues in a text to figure out meaning.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nA good topic to practice next is Time & Numbers.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "1 of 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "words",
+            "numbers"
+          ],
+          "last": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "overflow": false
+        }
+      ],
+      "setup": {
+        "attempts": 200,
+        "evidence": {
+          "round": 1,
+          "words": 60,
+          "numbers": 1
+        }
+      },
+      "status": "failed"
+    }
+  ],
+  "chromium": "141.0.7390.37",
+  "fixture": {
+    "today": "2026-12-15",
+    "mode": "live (loopback only)",
+    "login": "UI",
+    "schoolDay": "2026-11-25"
+  },
+  "clean": true,
+  "finish": "2026-12-15T05:36:22.521Z",
+  "elapsedMs": 4217,
+  "exitCode": 1
+}

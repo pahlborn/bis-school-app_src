@@ -1,0 +1,2158 @@
+{
+  "phase": "after",
+  "head": "0cf781c5f47733455abc403e79fb44f13a6e7bef",
+  "tree": "5cff74b50e94260f1ffa5602bc776cc8a95701b0",
+  "branch": "",
+  "driver": "495635ee6e6ebc107c7f81185a6dc730a88cd7b01e19ddec8ebed07766fecab8",
+  "app": "21b284e24e80a18279f0e17e2ce1be5ccf8c3f63b6fbec7f1f420529db1f8bf8",
+  "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
+  "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
+  "started": "2026-12-15T05:34:53.820Z",
+  "synthetic": true,
+  "physical": false,
+  "scope": "#446 BQ-UI-008",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "cases": [
+    {
+      "id": "same-score-198",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-twoDays": true,
+        "de-topicAndDate": true,
+        "de-firstOnlyIfKept": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-twoDays": true,
+        "en-topicAndDate": true,
+        "en-firstOnlyIfKept": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nIn den letzten 7 Tagen sind mindestens 2 Übungstage erfasst.\nLetzte erfasste Übung am 15. Dezember\n\n⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.\n\n⭐\nAm 11. Dezember hat Mia im Thema Word Building eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.\n\n🎯\nAls Nächstes bietet sich das Thema Rounding Road an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t1 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "week": "In den letzten 7 Tagen sind mindestens 2 Übungstage erfasst.",
+          "when": "Letzte erfasste Übung am 15. Dezember",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              572
+            ],
+            [
+              49,
+              576,
+              341,
+              622
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "⭐\nAm 11. Dezember hat Mia im Thema Word Building eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Rounding Road an.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "1 von 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "words",
+            "round"
+          ],
+          "last": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "overflow": false
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPractice was recorded on at least 2 of the last 7 days.\nLast recorded practice on December 15\n\n⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.\n\n⭐\nOn December 11, Mia answered a question correctly on the first try in Word Building. This topic covers using word parts and clues in a text to figure out meaning.\n\n🎯\nA good topic to practice next is Rounding Road.\n\n🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t1 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "week": "Practice was recorded on at least 2 of the last 7 days.",
+          "when": "Last recorded practice on December 15",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "⭐\nOn December 11, Mia answered a question correctly on the first try in Word Building. This topic covers using word parts and clues in a text to figure out meaning.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nA good topic to practice next is Rounding Road.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "1 of 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "words",
+            "round"
+          ],
+          "last": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "overflow": false
+        }
+      ],
+      "setup": {
+        "attempts": 200,
+        "evidence": {
+          "words": 2,
+          "round": 60
+        }
+      },
+      "history": {
+        "matching": [
+          {
+            "skill": "words",
+            "day": "2026-12-11",
+            "qid": "qwords",
+            "level": 2,
+            "attempt": 1,
+            "ok": true,
+            "help": false,
+            "example": false
+          },
+          {
+            "day": "2026-12-11",
+            "skill": "words",
+            "level": 2,
+            "attempt": 1,
+            "ok": true,
+            "help": false,
+            "sheet": "sheet-x:0"
+          }
+        ],
+        "retained": [
+          [
+            "2026-12-11",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-11",
+            2,
+            1,
+            true
+          ]
+        ],
+        "anchor": [
+          {
+            "row": [
+              "2026-12-11",
+              2,
+              1,
+              true
+            ],
+            "originalLevel": 2,
+            "seq": 1
+          },
+          {
+            "row": [
+              "2026-12-11",
+              2,
+              1,
+              true
+            ],
+            "originalLevel": 2,
+            "seq": 2,
+            "sheet": "sheet-x:0"
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "same-score-199",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-twoDays": true,
+        "de-topicAndDate": true,
+        "de-firstOnlyIfKept": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-twoDays": true,
+        "en-topicAndDate": true,
+        "en-firstOnlyIfKept": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nIn den letzten 7 Tagen sind mindestens 2 Übungstage erfasst.\nLetzte erfasste Übung am 15. Dezember\n\n⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.\n\n📖\nAm 11. Dezember hat Mia im Thema Word Building geübt. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.\n\n🎯\nAls Nächstes bietet sich das Thema Rounding Road an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t1 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "week": "In den letzten 7 Tagen sind mindestens 2 Übungstage erfasst.",
+          "when": "Letzte erfasste Übung am 15. Dezember",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              572
+            ],
+            [
+              49,
+              576,
+              341,
+              622
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "📖\nAm 11. Dezember hat Mia im Thema Word Building geübt. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Rounding Road an.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "1 von 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "words",
+            "round"
+          ],
+          "last": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "overflow": false
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPractice was recorded on at least 2 of the last 7 days.\nLast recorded practice on December 15\n\n⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.\n\n📖\nOn December 11, Mia practiced Word Building. This topic covers using word parts and clues in a text to figure out meaning.\n\n🎯\nA good topic to practice next is Rounding Road.\n\n🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t1 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "week": "Practice was recorded on at least 2 of the last 7 days.",
+          "when": "Last recorded practice on December 15",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "📖\nOn December 11, Mia practiced Word Building. This topic covers using word parts and clues in a text to figure out meaning.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nA good topic to practice next is Rounding Road.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "1 of 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "words",
+            "round"
+          ],
+          "last": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "overflow": false
+        }
+      ],
+      "setup": {
+        "attempts": 200,
+        "evidence": {
+          "words": 2,
+          "round": 60
+        }
+      },
+      "history": {
+        "matching": [
+          {
+            "day": "2026-12-11",
+            "skill": "words",
+            "level": 2,
+            "attempt": 1,
+            "ok": true,
+            "help": false,
+            "sheet": "sheet-x:0"
+          }
+        ],
+        "retained": [
+          [
+            "2026-12-11",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-11",
+            2,
+            1,
+            true
+          ]
+        ],
+        "anchor": [
+          {
+            "row": [
+              "2026-12-11",
+              2,
+              1,
+              true
+            ],
+            "originalLevel": 2,
+            "seq": 1
+          },
+          {
+            "row": [
+              "2026-12-11",
+              2,
+              1,
+              true
+            ],
+            "originalLevel": 2,
+            "seq": 2,
+            "sheet": "sheet-x:0"
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "same-score-200",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-twoDays": true,
+        "de-topicAndDate": true,
+        "de-firstOnlyIfKept": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-twoDays": true,
+        "en-topicAndDate": true,
+        "en-firstOnlyIfKept": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nIn den letzten 7 Tagen sind mindestens 2 Übungstage erfasst.\nLetzte erfasste Übung am 15. Dezember\n\n⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.\n\n📖\nAm 11. Dezember hat Mia im Thema Word Building geübt. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.\n\n🎯\nAls Nächstes bietet sich das Thema Rounding Road an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t1 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "week": "In den letzten 7 Tagen sind mindestens 2 Übungstage erfasst.",
+          "when": "Letzte erfasste Übung am 15. Dezember",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              572
+            ],
+            [
+              49,
+              576,
+              341,
+              622
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "📖\nAm 11. Dezember hat Mia im Thema Word Building geübt. Hier geht es darum, aus Wortbausteinen und Hinweisen im Text auf die Bedeutung zu schließen.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Rounding Road an.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "1 von 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "words",
+            "round"
+          ],
+          "last": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "overflow": false
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPractice was recorded on at least 2 of the last 7 days.\nLast recorded practice on December 15\n\n⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.\n\n📖\nOn December 11, Mia practiced Word Building. This topic covers using word parts and clues in a text to figure out meaning.\n\n🎯\nA good topic to practice next is Rounding Road.\n\n🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t1 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "week": "Practice was recorded on at least 2 of the last 7 days.",
+          "when": "Last recorded practice on December 15",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "📖\nOn December 11, Mia practiced Word Building. This topic covers using word parts and clues in a text to figure out meaning.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🎯\nA good topic to practice next is Rounding Road.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "1 of 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "words",
+            "round"
+          ],
+          "last": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "overflow": false
+        }
+      ],
+      "setup": {
+        "attempts": 200,
+        "evidence": {
+          "words": 2,
+          "round": 60
+        }
+      },
+      "history": {
+        "matching": [],
+        "retained": [
+          [
+            "2026-12-11",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-11",
+            2,
+            1,
+            true
+          ]
+        ],
+        "anchor": [
+          {
+            "row": [
+              "2026-12-11",
+              2,
+              1,
+              true
+            ],
+            "originalLevel": 2,
+            "seq": 1
+          },
+          {
+            "row": [
+              "2026-12-11",
+              2,
+              1,
+              true
+            ],
+            "originalLevel": 2,
+            "seq": 2,
+            "sheet": "sheet-x:0"
+          }
+        ]
+      },
+      "status": "passed"
+    },
+    {
+      "id": "same-score-sheet-only-199",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-oneDay": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-oneDay": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nIn den letzten 7 Tagen ist mindestens ein Übungstag erfasst.\nLetzte erfasste Übung am 15. Dezember\n\n⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.\n\n🎯\nAls Nächstes bietet sich das Thema Rounding Road an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t1 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "week": "In den letzten 7 Tagen ist mindestens ein Übungstag erfasst.",
+          "when": "Letzte erfasste Übung am 15. Dezember",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              572
+            ],
+            [
+              49,
+              576,
+              341,
+              622
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Rounding Road an.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "1 von 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "round"
+          ],
+          "last": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "overflow": false
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPractice was recorded on at least 1 of the last 7 days.\nLast recorded practice on December 15\n\n⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.\n\n🎯\nA good topic to practice next is Rounding Road.\n\n🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t1 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "week": "Practice was recorded on at least 1 of the last 7 days.",
+          "when": "Last recorded practice on December 15",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🎯\nA good topic to practice next is Rounding Road.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "1 of 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "round"
+          ],
+          "last": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "overflow": false
+        }
+      ],
+      "setup": {
+        "attempts": 200,
+        "evidence": {
+          "words": 1,
+          "round": 60
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "same-score-sheet-only-200",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-oneDay": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-oneDay": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nIn den letzten 7 Tagen ist mindestens ein Übungstag erfasst.\nLetzte erfasste Übung am 15. Dezember\n\n⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.\n\n🎯\nAls Nächstes bietet sich das Thema Rounding Road an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t1 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "week": "In den letzten 7 Tagen ist mindestens ein Übungstag erfasst.",
+          "when": "Letzte erfasste Übung am 15. Dezember",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              572
+            ],
+            [
+              49,
+              576,
+              341,
+              622
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 15. Dezember hat Mia im Thema Rounding Road eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Rounding Road an.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "1 von 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "round"
+          ],
+          "last": "💡\nIdee für zu Hause · Rounding Road\nMarkieren Sie 300, 350 und 400 auf einem Zahlenstrahl. Fragen Sie: „Wo liegt 347? Ist 300 oder 400 näher?“",
+          "overflow": false
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPractice was recorded on at least 1 of the last 7 days.\nLast recorded practice on December 15\n\n⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.\n\n🎯\nA good topic to practice next is Rounding Road.\n\n🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t1 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "week": "Practice was recorded on at least 1 of the last 7 days.",
+          "when": "Last recorded practice on December 15",
+          "date": "2026-12-15",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 15, Mia answered a question correctly on the first try in Rounding Road. This topic covers rounding to the nearest ten, hundred, or thousand and explaining why.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🎯\nA good topic to practice next is Rounding Road.",
+              "links": [
+                "round"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 2 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "1 of 3"
+            ]
+          ],
+          "links": [
+            "round",
+            "round"
+          ],
+          "last": "💡\nIdea for home · Rounding Road\nMark 300, 350, and 400 on a number line. Ask, “Where does 347 go? Is it closer to 300 or 400?”",
+          "overflow": false
+        }
+      ],
+      "setup": {
+        "attempts": 200,
+        "evidence": {
+          "words": 1,
+          "round": 60
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ratings-neutral",
+      "mode": "goal",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-separateTip": true,
+        "de-ratingCount": true,
+        "de-name": true,
+        "de-hint": true,
+        "de-content": true,
+        "de-untouched": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-separateTip": true,
+        "en-ratingCount": true,
+        "en-name": true,
+        "en-hint": true,
+        "en-content": true,
+        "en-untouched": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · one",
+          "text": "1 · Auf einen Blick · one\nAn einem der letzten 7 Tage geübt\nZuletzt am 14. Dezember\n\n⭐\nAm 14. Dezember hat Ihr Kind im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.\n\n🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Ihr Kind im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.\n\n🧭\nIhr Kind trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "week": "An einem der letzten 7 Tage geübt",
+          "when": "Zuletzt am 14. Dezember",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 14. Dezember hat Ihr Kind im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Ihr Kind im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nIhr Kind trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "0 von 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · Bewertungen",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Bewertungen\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 😄 Witz How do you stop a goat from charging?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Gefällt nicht"
+              }
+            ],
+            "after": true
+          }
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · one",
+          "text": "1 · At a glance · one\nPracticed on 1 of the last 7 days\nLast practiced on December 14\n\n⭐\nOn December 14, your child answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.\n\n🎯\nLearning goal · School rating Consolidating (C)\nIf your child answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.\n\n🧭\nYour child holds the title of Explorer. Your child needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "week": "Practiced on 1 of the last 7 days",
+          "when": "Last practiced on December 14",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              526
+            ],
+            [
+              49,
+              530,
+              341,
+              553
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 14, your child answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLearning goal · School rating Consolidating (C)\nIf your child answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nYour child holds the title of Explorer. Your child needs 3 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "0 of 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · Ratings",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · Ratings\n\nThe six most recent ratings are shown here.\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 😄 Joke How do you stop a goat from charging?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 😄 Joke What did the goat say when it pranked the cow?",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Disliked"
+              }
+            ],
+            "after": true
+          }
+        }
+      ],
+      "setup": {
+        "attempts": 4,
+        "evidence": {
+          "numbers": 4
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ratings-no-jokes",
+      "mode": "goal",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-separateTip": true,
+        "de-ratingCount": true,
+        "de-name": true,
+        "de-hint": true,
+        "de-content": true,
+        "de-untouched": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-separateTip": true,
+        "en-ratingCount": true,
+        "en-name": true,
+        "en-hint": true,
+        "en-content": true,
+        "en-untouched": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nAn einem der letzten 7 Tage geübt\nZuletzt am 14. Dezember\n\n⭐\nAm 14. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.\n\n🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Mia im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "week": "An einem der letzten 7 Tage geübt",
+          "when": "Zuletzt am 14. Dezember",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 14. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Mia im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "0 von 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 📖 Word of the Day curious\n\n👍 🌙 Pisolala Pisolala und die kichernden Kürbisse",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👍 🌙 Pisolala Pisolala und die kichernden Kürbisse",
+                "thumb": "Gefällt"
+              }
+            ],
+            "after": true
+          }
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPracticed on 1 of the last 7 days\nLast practiced on December 14\n\n⭐\nOn December 14, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.\n\n🎯\nLearning goal · School rating Consolidating (C)\nIf Mia answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "week": "Practiced on 1 of the last 7 days",
+          "when": "Last practiced on December 14",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              526
+            ],
+            [
+              49,
+              530,
+              341,
+              553
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 14, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLearning goal · School rating Consolidating (C)\nIf Mia answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "0 of 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · What Mia likes and dislikes",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · What Mia likes and dislikes\n\nThe six most recent ratings are shown here.\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 📖 Word of the Day curious\n\n👍 🌙 Pisolala Pisolala and the Giggling Pumpkins",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👍 🌙 Pisolala Pisolala and the Giggling Pumpkins",
+                "thumb": "Liked"
+              }
+            ],
+            "after": true
+          }
+        }
+      ],
+      "setup": {
+        "attempts": 4,
+        "evidence": {
+          "numbers": 4
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ratings-only-legacy",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-separateTip": true,
+        "de-ratingCount": true,
+        "de-name": true,
+        "de-hint": true,
+        "de-content": true,
+        "de-untouched": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-separateTip": true,
+        "en-ratingCount": true,
+        "en-name": true,
+        "en-hint": true,
+        "en-content": true,
+        "en-untouched": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Word Building an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Word Building\nVergleichen Sie „heat“ mit „preheat“ und „care“ mit „careless“. Fragen Sie: „Wie ändert sich die Bedeutung? Kannst du mit jedem Wort einen Satz bilden?“",
+          "week": "Für die letzten 7 Tage ist die Zahl der Übungstage unbekannt.",
+          "when": "Noch kein Übungsdatum verfügbar.",
+          "layout": [
+            [
+              49,
+              407,
+              341,
+              454
+            ],
+            [
+              49,
+              458,
+              341,
+              481
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Word Building an.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Word Building\nVergleichen Sie „heat“ mit „preheat“ und „care“ mit „careless“. Fragen Sie: „Wie ändert sich die Bedeutung? Kannst du mit jedem Wort einen Satz bilden?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "0 von 3"
+            ]
+          ],
+          "links": [
+            "words"
+          ],
+          "last": "💡\nIdee für zu Hause · Word Building\nVergleichen Sie „heat“ mit „preheat“ und „care“ mit „careless“. Fragen Sie: „Wie ändert sich die Bedeutung? Kannst du mit jedem Wort einen Satz bilden?“",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sind noch keine Bewertungen zu sehen.",
+            "rows": [],
+            "after": true
+          }
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Word Building.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Word Building\nCompare “heat” with “preheat” and “care” with “careless.” Ask, “How does the meaning change? Can you use each word in a sentence?”",
+          "week": "The number of practice days in the last 7 days is unknown.",
+          "when": "No practice date is available yet.",
+          "layout": [
+            [
+              49,
+              407,
+              341,
+              454
+            ],
+            [
+              49,
+              458,
+              341,
+              481
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "🎯\nA good topic to practice next is Word Building.",
+              "links": [
+                "words"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Word Building\nCompare “heat” with “preheat” and “care” with “careless.” Ask, “How does the meaning change? Can you use each word in a sentence?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "0 of 3"
+            ]
+          ],
+          "links": [
+            "words"
+          ],
+          "last": "💡\nIdea for home · Word Building\nCompare “heat” with “preheat” and “care” with “careless.” Ask, “How does the meaning change? Can you use each word in a sentence?”",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · What Mia likes and dislikes",
+            "text": "3 · What Mia likes and dislikes\n\nThere are no ratings to show yet.",
+            "rows": [],
+            "after": true
+          }
+        }
+      ],
+      "setup": {
+        "evidence": {}
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ratings-mixed-legacy",
+      "mode": "goal",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-separateTip": true,
+        "de-ratingCount": true,
+        "de-name": true,
+        "de-hint": true,
+        "de-content": true,
+        "de-untouched": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-separateTip": true,
+        "en-ratingCount": true,
+        "en-name": true,
+        "en-hint": true,
+        "en-content": true,
+        "en-untouched": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nAn einem der letzten 7 Tage geübt\nZuletzt am 14. Dezember\n\n⭐\nAm 14. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.\n\n🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Mia im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "week": "An einem der letzten 7 Tage geübt",
+          "when": "Zuletzt am 14. Dezember",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 14. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Mia im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "0 von 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 😄 Witz How do you stop a goat from charging?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Gefällt nicht"
+              }
+            ],
+            "after": true
+          }
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPracticed on 1 of the last 7 days\nLast practiced on December 14\n\n⭐\nOn December 14, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.\n\n🎯\nLearning goal · School rating Consolidating (C)\nIf Mia answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "week": "Practiced on 1 of the last 7 days",
+          "when": "Last practiced on December 14",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              526
+            ],
+            [
+              49,
+              530,
+              341,
+              553
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 14, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLearning goal · School rating Consolidating (C)\nIf Mia answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "0 of 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "overflow": false,
+          "feedback": {
+            "heading": "3 · What Mia likes and dislikes",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · What Mia likes and dislikes\n\nThe six most recent ratings are shown here.\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 😄 Joke How do you stop a goat from charging?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 😄 Joke What did the goat say when it pranked the cow?",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Disliked"
+              }
+            ],
+            "after": true
+          }
+        }
+      ],
+      "setup": {
+        "attempts": 4,
+        "evidence": {
+          "numbers": 4
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ratings-all-extras-off",
+      "mode": "goal",
+      "width": 390,
+      "checks": {
+        "de-lang": true,
+        "de-safe": true,
+        "de-layout": true,
+        "de-positions": true,
+        "de-tipLast": true,
+        "de-cardGone": true,
+        "en-lang": true,
+        "en-safe": true,
+        "en-layout": true,
+        "en-positions": true,
+        "en-tipLast": true,
+        "en-cardGone": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "de",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nAn einem der letzten 7 Tage geübt\nZuletzt am 14. Dezember\n\n⭐\nAm 14. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.\n\n🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Mia im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "week": "An einem der letzten 7 Tage geübt",
+          "when": "Zuletzt am 14. Dezember",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              526,
+              341,
+              549
+            ],
+            [
+              49,
+              553,
+              341,
+              576
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "⭐\nAm 14. Dezember hat Mia im Thema Time & Numbers eine Aufgabe auf Anhieb richtig gelöst. Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLernziel · Schuleinstufung Consolidating (C)\nWenn Mia im Thema Time & Numbers die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe Meeting expectations (M) erfüllt.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "0 von 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "overflow": false
+        },
+        {
+          "id": "en",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nPracticed on 1 of the last 7 days\nLast practiced on December 14\n\n⭐\nOn December 14, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.\n\n🎯\nLearning goal · School rating Consolidating (C)\nIf Mia answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "week": "Practiced on 1 of the last 7 days",
+          "when": "Last practiced on December 14",
+          "date": "2026-12-14",
+          "layout": [
+            [
+              49,
+              502,
+              341,
+              526
+            ],
+            [
+              49,
+              530,
+              341,
+              553
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "⭐\nOn December 14, Mia answered a question correctly on the first try in Time & Numbers. This topic covers reading clocks, placing numbers on a number line, and understanding place value.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🎯\nLearning goal · School rating Consolidating (C)\nIf Mia answers the next 2 grade-level questions in Time & Numbers correctly on the first try without help, the grade-level requirement for Meeting expectations (M) will be met in this topic.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "0 of 3"
+            ]
+          ],
+          "links": [
+            "numbers",
+            "numbers"
+          ],
+          "last": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "overflow": false
+        }
+      ],
+      "setup": {
+        "attempts": 4,
+        "evidence": {
+          "numbers": 4
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ratings-roles",
+      "mode": "goal",
+      "width": 390,
+      "checks": {
+        "parent": true,
+        "isolated": true,
+        "unchanged": true,
+        "grantNoRatings": true,
+        "adminNoRatings": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "heading": "3 · Was Mia gefällt – und was nicht",
+          "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+          "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+          "rows": [
+            {
+              "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+              "thumb": "Gefällt"
+            },
+            {
+              "text": "👍 😄 Witz How do you stop a goat from charging?",
+              "thumb": "Gefällt"
+            },
+            {
+              "text": "👍 📖 Word of the Day honest",
+              "thumb": "Gefällt"
+            },
+            {
+              "text": "👎 🌙 Pisolala Das erste Türchen",
+              "thumb": "Gefällt nicht"
+            },
+            {
+              "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+              "thumb": "Gefällt nicht"
+            },
+            {
+              "text": "👎 📖 Word of the Day curious",
+              "thumb": "Gefällt nicht"
+            }
+          ],
+          "after": true
+        },
+        {
+          "heading": "3 · Was Ada gefällt – und was nicht",
+          "text": "3 · Was Ada gefällt – und was nicht\n\nHier sind noch keine Bewertungen zu sehen.",
+          "rows": [],
+          "after": true
+        },
+        {
+          "heading": "3 · Was Mia gefällt – und was nicht",
+          "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+          "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+          "rows": [
+            {
+              "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+              "thumb": "Gefällt"
+            },
+            {
+              "text": "👍 😄 Witz How do you stop a goat from charging?",
+              "thumb": "Gefällt"
+            },
+            {
+              "text": "👍 📖 Word of the Day honest",
+              "thumb": "Gefällt"
+            },
+            {
+              "text": "👎 🌙 Pisolala Das erste Türchen",
+              "thumb": "Gefällt nicht"
+            },
+            {
+              "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+              "thumb": "Gefällt nicht"
+            },
+            {
+              "text": "👎 📖 Word of the Day curious",
+              "thumb": "Gefällt nicht"
+            }
+          ],
+          "after": true
+        }
+      ],
+      "setup": {
+        "attempts": 4,
+        "evidence": {
+          "numbers": 4
+        }
+      },
+      "status": "passed"
+    }
+  ],
+  "chromium": "141.0.7390.37",
+  "fixture": {
+    "today": "2026-12-15",
+    "mode": "live (loopback only)",
+    "login": "UI",
+    "schoolDay": "2026-11-25"
+  },
+  "clean": true,
+  "finish": "2026-12-15T05:35:22.503Z",
+  "elapsedMs": 28683,
+  "exitCode": 0
+}
