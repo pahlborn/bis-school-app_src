@@ -4,11 +4,13 @@
 
 [Auftrag #446](https://github.com/pahlborn/bis-school-app_src/issues/446) · [Nachtrag zu den Inhaltsbewertungen](https://github.com/pahlborn/bis-school-app_src/issues/446#issuecomment-7724284941) · [Änderungsvermerk und Belegquellen](../../planung/2026-12-15-bq-ui-008.md) · [Alle 80 Bilder](Bilder.md)
 
-| Ausgangslage | Integrierte App | Integrierte Tests |
+| Ausgangslage | Nachtrag im eigenen Commit | Integrierte App und Tests |
 | --- | --- | --- |
-| [9f874e8](https://github.com/pahlborn/bis-school-app_src/commit/9f874e806b111b8c13f437592e08d940b7363095) | [b99e5a4](https://github.com/pahlborn/bis-school-app_src/commit/b99e5a4f5003aa3b66166298809d88b7fa41db4c) | [2d5df73](https://github.com/pahlborn/bis-school-app_src/commit/2d5df7340446b494ad48b53fba2239c0e3349056) |
+| [9f874e8](https://github.com/pahlborn/bis-school-app_src/commit/9f874e806b111b8c13f437592e08d940b7363095) | [b99e5a4](https://github.com/pahlborn/bis-school-app_src/commit/b99e5a4f5003aa3b66166298809d88b7fa41db4c) | [f09e0d2](https://github.com/pahlborn/bis-school-app_src/commit/f09e0d2e08ea24f47ed47efd86e2ea5f71f70082) |
 
-Die beiden letzten Stände haben identischen App-Code. Der letzte Testcommit passt die Mutationsprobe der abgelösten Überschrift an. Der [separate Nachtrag](https://github.com/pahlborn/bis-school-app_src/commit/b99e5a4f5003aa3b66166298809d88b7fa41db4c) ist im Bildvergleich bereits enthalten. Die verbindlichen Summen der gezielten und vollständigen Testläufe stehen im PR und in der Rückgabe zu #446.
+Die beiden Bildreihen und der Rotationstest stammen vom Schlussstand [f09e0d2](https://github.com/pahlborn/bis-school-app_src/commit/f09e0d2e08ea24f47ed47efd86e2ea5f71f70082). Die weiteren Messdateien beziehen sich auf [0cf781c](https://github.com/pahlborn/bis-school-app_src/commit/0cf781c5f47733455abc403e79fb44f13a6e7bef). Die einzige nachfolgende App-Änderung ist die englische Frage nach der häufigeren Farbe im zweiten Diagrammtipp.
+
+Der Schlussstand bezieht den Nachtrag und die Nacharbeiten aus der ersten Gesamtsuite ein. Die exakten Modulvergleiche decken nun auch das Inhaltsfeedback ab. Der Zugriff auf ältere Versuche erfolgt über den vorhandenen Ereignisleser. Sieben Ideen wurden auf höchstens 24 Wörter gekürzt. Die übrigen Texte der historischen Hilfen bleiben gegen die bisherigen Referenzen geprüft. Die verbindlichen Summen der gezielten und vollständigen Testläufe stehen im [PR #449](https://github.com/pahlborn/bis-school-app_src/pull/449) und in der Rückgabe zu #446.
 
 ## Kurze Sichtprüfung
 
@@ -27,7 +29,7 @@ Die beiden letzten Stände haben identischen App-Code. Der letzte Testcommit pas
 | „Auf einen Blick“ in DE und EN-US, 390/820/1280 px, 16/24 px, hell/dunkel | 24/24 | [Vorher](blick/vorher/audit.json) · [Nachher](blick/nachher/audit.json) |
 | Erstbesuch, Tagesgrenzen, Erfolge, Hilfe, Rollen, Kindwechsel, Titel, Prognosen | 44/44 | [Grenzfälle](messungen/grenzen.json) |
 | Ereignisprotokoll, echte und markierte Blattwerte, Rücksicherung und Sperren | 9/9 | [Ereignisse](messungen/ereignisse.json) |
-| 27 Ideen und Münzbeispiel ohne Namen, je DE und EN-US in Karte und Hilfe | 28/28 | [Rotation](messungen/ideen.json) |
+| 27 Ideen und Münzbeispiel ohne Namen, je DE und EN-US in Karte und Hilfe | 28/28 | [Rotation](messungen/ideen.json) · [Wortzahlen](messungen/wortzahlen.json) |
 | Berlin und Los Angeles, lokale Mitternacht, Tab-Reihenfolge und zugängliche Struktur | 5/5 | [Kalender und Bedienung](messungen/kalender.json) |
 | Nachtrag mit 0/1/6/8 Bewertungen in DE und EN-US, 390/1280 px | 16/16 | [Vorher](bewertungen/vorher/audit.json) · [Nachher](bewertungen/nachher/audit.json) |
 | Gleiche Blatt- und App-Werte nach 198/199/200 Antworten, Rollen und deaktivierte Inhalte | 11/11 | [Integration](messungen/integration.json) |
@@ -43,7 +45,7 @@ Die beiden letzten Stände haben identischen App-Code. Der letzte Testcommit pas
 
 ## Reproduktion
 
-Die Messung verwendet Node 22.24.0, Playwright 1.56.1 und Chromium 141.0.7390.37 mit synthetischen Konten und lokalem Testserver. Im Beispiel ist `$basis` ein sauberer Checkout von `9f874e8` und `$app` ein sauberer Checkout von `b99e5a4`. Die Repository-Abhängigkeiten und Chromium müssen für beide verfügbar sein. Die Skripte schreiben neben ihre eigene Datei, deshalb zuerst an einen freien Ort kopieren.
+Die Messung verwendet Node 22.24.0, Playwright 1.56.1 und Chromium 141.0.7390.37 mit synthetischen Konten und lokalem Testserver. Im Beispiel ist `$basis` ein sauberer Checkout von `9f874e8` und `$app` ein sauberer Checkout von `f09e0d2`. Die Repository-Abhängigkeiten und Chromium müssen für beide verfügbar sein. Die Skripte schreiben neben ihre eigene Datei, deshalb zuerst an einen freien Ort kopieren.
 
 ```bash
 proof=$(mktemp -d)
@@ -60,8 +62,8 @@ Die gezielte Suite läuft im Repository mit Bash und Node 22.
 
 ```bash
 node --test --test-concurrency=1 \
-  tests/module/{glance,glance-guard,stand7-guard,wissen-ohne-tage,ratings,inhaltsfeedback,adventgeschichte}.test.mjs \
-  tests/{inhalte,eltern-styleguide-teil1,styleguide-ui-korrektur,elternansicht,elternbereich-e3,elternbereich-f6,elternbereich-d4,auftrag2-bestaetigt,sohelfen,lieferung6,stand7-a,stand7-b,stand7-c,ui-korrektur-erhalt,paket3-nachbesserung-modern,titel}.test.mjs
+  tests/module/{glance,glance-guard,stand7-guard,wissen-ohne-tage,ratings,inhaltsfeedback,adventgeschichte,rahmen,eltern-styleguide-teil1-guard,eltern-styleguide-teil2-guard}.test.mjs \
+  tests/{inhalte,elternbereich-e2,eltern-styleguide-teil3,paket-s-teil3-schritt1,eltern-styleguide-teil1,styleguide-ui-korrektur,elternansicht,elternbereich-e3,elternbereich-f6,elternbereich-d4,auftrag2-bestaetigt,sohelfen,lieferung6,stand7-a,stand7-b,stand7-c,ui-korrektur-erhalt,paket3-nachbesserung-modern,titel}.test.mjs
 ```
 
 Für die Gesamtsuite wurde die vollständige Testauswahl aus `package.json` mit drei parallelen Testdateien ausgeführt. Die Testdateien und Testfälle wurden nicht gefiltert. Die [Quellprüfung](../../../tests/module/glance-guard.test.mjs) stellt bytegenau die beiden geänderten Produktdateien von `9f874e8` wieder her und prüft auf unerlaubte Änderungen. Die historischen Stand-7-Dateien bleiben unverändert.

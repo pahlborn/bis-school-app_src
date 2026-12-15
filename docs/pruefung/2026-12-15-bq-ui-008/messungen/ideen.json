@@ -1,14 +1,14 @@
 {
   "phase": "after",
-  "head": "b99e5a4f5003aa3b66166298809d88b7fa41db4c",
-  "tree": "06a0ca6d7be3ed325f39cb5bb4aaa0a752722e5c",
+  "head": "f09e0d2e08ea24f47ed47efd86e2ea5f71f70082",
+  "tree": "f936b518fcec2bb716d2d32721906cb19bdfd049",
   "branch": "",
   "driver": "120f05f82514f259735ba2a9339b90995fa365d5cd446c3dec030ac4da53b75d",
-  "app": "b241c364e60bdb86013402b968c0ef5dbdcfb2f84ded5bab1b62124b540ef008",
+  "app": "f94851861921d0e09ec08aac1bee10b8c6b6d6627b04072c0bcef185943f4565",
   "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
   "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
-  "started": "2026-12-15T05:20:35.290Z",
+  "started": "2026-12-15T05:37:00.931Z",
   "synthetic": true,
   "physical": false,
   "scope": "#446 BQ-UI-008",
@@ -1268,7 +1268,7 @@
         {
           "id": "de",
           "heading": "1 · Auf einen Blick · Mia",
-          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Word Problems an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Word Problems\nMalen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt? Wie kannst du das prüfen?“",
+          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Word Problems an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Word Problems\nMalen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt?“",
           "week": "Für die letzten 7 Tage ist die Zahl der Übungstage unbekannt.",
           "when": "Noch kein Übungsdatum verfügbar.",
           "layout": [
@@ -1303,7 +1303,7 @@
               "links": []
             },
             {
-              "text": "💡\nIdee für zu Hause · Word Problems\nMalen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt? Wie kannst du das prüfen?“",
+              "text": "💡\nIdee für zu Hause · Word Problems\nMalen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt?“",
               "links": []
             }
           ],
@@ -1320,16 +1320,16 @@
           "links": [
             "wordprob"
           ],
-          "last": "💡\nIdee für zu Hause · Word Problems\nMalen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt? Wie kannst du das prüfen?“",
+          "last": "💡\nIdee für zu Hause · Word Problems\nMalen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt?“",
           "overflow": false,
           "shared": {
             "k": "wordprob",
             "i": 0,
             "actual": [
-              "Malen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt? Wie kannst du das prüfen?“"
+              "Malen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt?“"
             ],
             "expected": [
-              "Malen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt? Wie kannst du das prüfen?“"
+              "Malen Sie 12 Äpfel, streichen Sie 5 durch und malen Sie 3 dazu. Fragen Sie: „Wie viele Äpfel sind es jetzt?“"
             ]
           }
         },
@@ -1497,11 +1497,11 @@
             "i": 0,
             "actual": [
               "Suchen Sie zwei Dinge mit unterschiedlichen Preisen aus. Fragen Sie: „Was kostet mehr? Wie viel mehr?“",
-              "Tragen Sie die Preise von zwei Snacks in eine Tabelle ein. Fragen Sie: „Was kostet jeder Snack? Was kosten beide zusammen? Wie groß ist der Unterschied?“"
+              "Notieren Sie zwei Snackpreise in einer Tabelle. Fragen Sie: „Was kosten beide Snacks zusammen? Wie groß ist der Preisunterschied?“"
             ],
             "expected": [
               "Suchen Sie zwei Dinge mit unterschiedlichen Preisen aus. Fragen Sie: „Was kostet mehr? Wie viel mehr?“",
-              "Tragen Sie die Preise von zwei Snacks in eine Tabelle ein. Fragen Sie: „Was kostet jeder Snack? Was kosten beide zusammen? Wie groß ist der Unterschied?“"
+              "Notieren Sie zwei Snackpreise in einer Tabelle. Fragen Sie: „Was kosten beide Snacks zusammen? Wie groß ist der Preisunterschied?“"
             ]
           }
         },
@@ -1612,7 +1612,7 @@
         {
           "id": "de",
           "heading": "1 · Auf einen Blick · Mia",
-          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Data Detective an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Data Detective\nTragen Sie die Preise von zwei Snacks in eine Tabelle ein. Fragen Sie: „Was kostet jeder Snack? Was kosten beide zusammen? Wie groß ist der Unterschied?“",
+          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Data Detective an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Data Detective\nNotieren Sie zwei Snackpreise in einer Tabelle. Fragen Sie: „Was kosten beide Snacks zusammen? Wie groß ist der Preisunterschied?“",
           "week": "Für die letzten 7 Tage ist die Zahl der Übungstage unbekannt.",
           "when": "Noch kein Übungsdatum verfügbar.",
           "layout": [
@@ -1647,7 +1647,7 @@
               "links": []
             },
             {
-              "text": "💡\nIdee für zu Hause · Data Detective\nTragen Sie die Preise von zwei Snacks in eine Tabelle ein. Fragen Sie: „Was kostet jeder Snack? Was kosten beide zusammen? Wie groß ist der Unterschied?“",
+              "text": "💡\nIdee für zu Hause · Data Detective\nNotieren Sie zwei Snackpreise in einer Tabelle. Fragen Sie: „Was kosten beide Snacks zusammen? Wie groß ist der Preisunterschied?“",
               "links": []
             }
           ],
@@ -1664,18 +1664,18 @@
           "links": [
             "detective"
           ],
-          "last": "💡\nIdee für zu Hause · Data Detective\nTragen Sie die Preise von zwei Snacks in eine Tabelle ein. Fragen Sie: „Was kostet jeder Snack? Was kosten beide zusammen? Wie groß ist der Unterschied?“",
+          "last": "💡\nIdee für zu Hause · Data Detective\nNotieren Sie zwei Snackpreise in einer Tabelle. Fragen Sie: „Was kosten beide Snacks zusammen? Wie groß ist der Preisunterschied?“",
           "overflow": false,
           "shared": {
             "k": "detective",
             "i": 1,
             "actual": [
               "Suchen Sie zwei Dinge mit unterschiedlichen Preisen aus. Fragen Sie: „Was kostet mehr? Wie viel mehr?“",
-              "Tragen Sie die Preise von zwei Snacks in eine Tabelle ein. Fragen Sie: „Was kostet jeder Snack? Was kosten beide zusammen? Wie groß ist der Unterschied?“"
+              "Notieren Sie zwei Snackpreise in einer Tabelle. Fragen Sie: „Was kosten beide Snacks zusammen? Wie groß ist der Preisunterschied?“"
             ],
             "expected": [
               "Suchen Sie zwei Dinge mit unterschiedlichen Preisen aus. Fragen Sie: „Was kostet mehr? Wie viel mehr?“",
-              "Tragen Sie die Preise von zwei Snacks in eine Tabelle ein. Fragen Sie: „Was kostet jeder Snack? Was kosten beide zusammen? Wie groß ist der Unterschied?“"
+              "Notieren Sie zwei Snackpreise in einer Tabelle. Fragen Sie: „Was kosten beide Snacks zusammen? Wie groß ist der Preisunterschied?“"
             ]
           }
         },
@@ -1845,11 +1845,11 @@
             "i": 0,
             "actual": [
               "Sortieren Sie Sockenpaare nach Farben. Zeichnen Sie ein Balkendiagramm mit einem Kästchen pro Paar. Fragen Sie: „Für wie viele Socken steht ein Kästchen?“",
-              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele sind rot? Wie viele sind es zusammen? Um wie viel ist der rote Balken länger?“"
+              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele Stifte sind es zusammen? Welche Farbe kommt häufiger vor?“"
             ],
             "expected": [
               "Sortieren Sie Sockenpaare nach Farben. Zeichnen Sie ein Balkendiagramm mit einem Kästchen pro Paar. Fragen Sie: „Für wie viele Socken steht ein Kästchen?“",
-              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele sind rot? Wie viele sind es zusammen? Um wie viel ist der rote Balken länger?“"
+              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele Stifte sind es zusammen? Welche Farbe kommt häufiger vor?“"
             ]
           }
         },
@@ -1915,11 +1915,11 @@
             "i": 0,
             "actual": [
               "Sort pairs of socks by color. Draw a bar graph with one square per pair. Ask, “How many socks does each square stand for?”",
-              "Draw bars for 6 red and 4 blue pencils. Ask, “How many are red? How many are there in all? How much longer is the red bar?”"
+              "Draw bars for 6 red and 4 blue pencils. Ask, “How many pencils are there in all? Which color is more common?”"
             ],
             "expected": [
               "Sort pairs of socks by color. Draw a bar graph with one square per pair. Ask, “How many socks does each square stand for?”",
-              "Draw bars for 6 red and 4 blue pencils. Ask, “How many are red? How many are there in all? How much longer is the red bar?”"
+              "Draw bars for 6 red and 4 blue pencils. Ask, “How many pencils are there in all? Which color is more common?”"
             ]
           }
         }
@@ -1960,7 +1960,7 @@
         {
           "id": "de",
           "heading": "1 · Auf einen Blick · Mia",
-          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Bar Graphs & Worksheets an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Bar Graphs & Worksheets\nZeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele sind rot? Wie viele sind es zusammen? Um wie viel ist der rote Balken länger?“",
+          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Bar Graphs & Worksheets an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Bar Graphs & Worksheets\nZeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele Stifte sind es zusammen? Welche Farbe kommt häufiger vor?“",
           "week": "Für die letzten 7 Tage ist die Zahl der Übungstage unbekannt.",
           "when": "Noch kein Übungsdatum verfügbar.",
           "layout": [
@@ -1995,7 +1995,7 @@
               "links": []
             },
             {
-              "text": "💡\nIdee für zu Hause · Bar Graphs & Worksheets\nZeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele sind rot? Wie viele sind es zusammen? Um wie viel ist der rote Balken länger?“",
+              "text": "💡\nIdee für zu Hause · Bar Graphs & Worksheets\nZeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele Stifte sind es zusammen? Welche Farbe kommt häufiger vor?“",
               "links": []
             }
           ],
@@ -2012,25 +2012,25 @@
           "links": [
             "graphs"
           ],
-          "last": "💡\nIdee für zu Hause · Bar Graphs & Worksheets\nZeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele sind rot? Wie viele sind es zusammen? Um wie viel ist der rote Balken länger?“",
+          "last": "💡\nIdee für zu Hause · Bar Graphs & Worksheets\nZeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele Stifte sind es zusammen? Welche Farbe kommt häufiger vor?“",
           "overflow": false,
           "shared": {
             "k": "graphs",
             "i": 1,
             "actual": [
               "Sortieren Sie Sockenpaare nach Farben. Zeichnen Sie ein Balkendiagramm mit einem Kästchen pro Paar. Fragen Sie: „Für wie viele Socken steht ein Kästchen?“",
-              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele sind rot? Wie viele sind es zusammen? Um wie viel ist der rote Balken länger?“"
+              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele Stifte sind es zusammen? Welche Farbe kommt häufiger vor?“"
             ],
             "expected": [
               "Sortieren Sie Sockenpaare nach Farben. Zeichnen Sie ein Balkendiagramm mit einem Kästchen pro Paar. Fragen Sie: „Für wie viele Socken steht ein Kästchen?“",
-              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele sind rot? Wie viele sind es zusammen? Um wie viel ist der rote Balken länger?“"
+              "Zeichnen Sie Balken für 6 rote und 4 blaue Stifte. Fragen Sie: „Wie viele Stifte sind es zusammen? Welche Farbe kommt häufiger vor?“"
             ]
           }
         },
         {
           "id": "en",
           "heading": "1 · At a glance · Mia",
-          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Bar Graphs & Worksheets.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Bar Graphs & Worksheets\nDraw bars for 6 red and 4 blue pencils. Ask, “How many are red? How many are there in all? How much longer is the red bar?”",
+          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Bar Graphs & Worksheets.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Bar Graphs & Worksheets\nDraw bars for 6 red and 4 blue pencils. Ask, “How many pencils are there in all? Which color is more common?”",
           "week": "The number of practice days in the last 7 days is unknown.",
           "when": "No practice date is available yet.",
           "layout": [
@@ -2065,7 +2065,7 @@
               "links": []
             },
             {
-              "text": "💡\nIdea for home · Bar Graphs & Worksheets\nDraw bars for 6 red and 4 blue pencils. Ask, “How many are red? How many are there in all? How much longer is the red bar?”",
+              "text": "💡\nIdea for home · Bar Graphs & Worksheets\nDraw bars for 6 red and 4 blue pencils. Ask, “How many pencils are there in all? Which color is more common?”",
               "links": []
             }
           ],
@@ -2082,18 +2082,18 @@
           "links": [
             "graphs"
           ],
-          "last": "💡\nIdea for home · Bar Graphs & Worksheets\nDraw bars for 6 red and 4 blue pencils. Ask, “How many are red? How many are there in all? How much longer is the red bar?”",
+          "last": "💡\nIdea for home · Bar Graphs & Worksheets\nDraw bars for 6 red and 4 blue pencils. Ask, “How many pencils are there in all? Which color is more common?”",
           "overflow": false,
           "shared": {
             "k": "graphs",
             "i": 1,
             "actual": [
               "Sort pairs of socks by color. Draw a bar graph with one square per pair. Ask, “How many socks does each square stand for?”",
-              "Draw bars for 6 red and 4 blue pencils. Ask, “How many are red? How many are there in all? How much longer is the red bar?”"
+              "Draw bars for 6 red and 4 blue pencils. Ask, “How many pencils are there in all? Which color is more common?”"
             ],
             "expected": [
               "Sort pairs of socks by color. Draw a bar graph with one square per pair. Ask, “How many socks does each square stand for?”",
-              "Draw bars for 6 red and 4 blue pencils. Ask, “How many are red? How many are there in all? How much longer is the red bar?”"
+              "Draw bars for 6 red and 4 blue pencils. Ask, “How many pencils are there in all? Which color is more common?”"
             ]
           }
         }
@@ -2611,11 +2611,11 @@
             "i": 0,
             "actual": [
               "Before sliding the same box across a table and a towel, ask, “Where will it slide farther? Why?” Measure both distances.",
-              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”"
+              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What must stay the same to test only the surface?”"
             ],
             "expected": [
               "Before sliding the same box across a table and a towel, ask, “Where will it slide farther? Why?” Measure both distances.",
-              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”"
+              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What must stay the same to test only the surface?”"
             ]
           }
         }
@@ -2726,7 +2726,7 @@
         {
           "id": "en",
           "heading": "1 · At a glance · Mia",
-          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Forces & Friction.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Forces & Friction\nDraw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”",
+          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Forces & Friction.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Forces & Friction\nDraw a steep, smooth ramp and a gentle, rough ramp. Ask, “What must stay the same to test only the surface?”",
           "week": "The number of practice days in the last 7 days is unknown.",
           "when": "No practice date is available yet.",
           "layout": [
@@ -2761,7 +2761,7 @@
               "links": []
             },
             {
-              "text": "💡\nIdea for home · Forces & Friction\nDraw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”",
+              "text": "💡\nIdea for home · Forces & Friction\nDraw a steep, smooth ramp and a gentle, rough ramp. Ask, “What must stay the same to test only the surface?”",
               "links": []
             }
           ],
@@ -2778,18 +2778,18 @@
           "links": [
             "forces"
           ],
-          "last": "💡\nIdea for home · Forces & Friction\nDraw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”",
+          "last": "💡\nIdea for home · Forces & Friction\nDraw a steep, smooth ramp and a gentle, rough ramp. Ask, “What must stay the same to test only the surface?”",
           "overflow": false,
           "shared": {
             "k": "forces",
             "i": 1,
             "actual": [
               "Before sliding the same box across a table and a towel, ask, “Where will it slide farther? Why?” Measure both distances.",
-              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”"
+              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What must stay the same to test only the surface?”"
             ],
             "expected": [
               "Before sliding the same box across a table and a towel, ask, “Where will it slide farther? Why?” Measure both distances.",
-              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”"
+              "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What must stay the same to test only the surface?”"
             ]
           }
         }
@@ -4044,7 +4044,7 @@
         {
           "id": "de",
           "heading": "1 · Auf einen Blick · Mia",
-          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Anleitung schreiben an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Anleitung schreiben\nLassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
+          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Anleitung schreiben an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Anleitung schreiben\nLassen Sie sich erklären, wie man einen Umschlag faltet. Folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
           "week": "Für die letzten 7 Tage ist die Zahl der Übungstage unbekannt.",
           "when": "Noch kein Übungsdatum verfügbar.",
           "layout": [
@@ -4079,7 +4079,7 @@
               "links": []
             },
             {
-              "text": "💡\nIdee für zu Hause · Anleitung schreiben\nLassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
+              "text": "💡\nIdee für zu Hause · Anleitung schreiben\nLassen Sie sich erklären, wie man einen Umschlag faltet. Folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
               "links": []
             }
           ],
@@ -4096,17 +4096,17 @@
           "links": [
             "anleitung"
           ],
-          "last": "💡\nIdee für zu Hause · Anleitung schreiben\nLassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
+          "last": "💡\nIdee für zu Hause · Anleitung schreiben\nLassen Sie sich erklären, wie man einen Umschlag faltet. Folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
           "overflow": false,
           "shared": {
             "k": "anleitung",
             "i": 0,
             "actual": [
-              "Lassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
+              "Lassen Sie sich erklären, wie man einen Umschlag faltet. Folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
               "Schreiben Sie den Satz „Danach schneidet man den Stern aus.“ Fragen Sie: „Welche beiden Teile des Verbs ‚ausschneiden‘ kannst du unterstreichen?“"
             ],
             "expected": [
-              "Lassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
+              "Lassen Sie sich erklären, wie man einen Umschlag faltet. Folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
               "Schreiben Sie den Satz „Danach schneidet man den Stern aus.“ Fragen Sie: „Welche beiden Teile des Verbs ‚ausschneiden‘ kannst du unterstreichen?“"
             ]
           }
@@ -4276,11 +4276,11 @@
             "k": "anleitung",
             "i": 1,
             "actual": [
-              "Lassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
+              "Lassen Sie sich erklären, wie man einen Umschlag faltet. Folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
               "Schreiben Sie den Satz „Danach schneidet man den Stern aus.“ Fragen Sie: „Welche beiden Teile des Verbs ‚ausschneiden‘ kannst du unterstreichen?“"
             ],
             "expected": [
-              "Lassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
+              "Lassen Sie sich erklären, wie man einen Umschlag faltet. Folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“",
               "Schreiben Sie den Satz „Danach schneidet man den Stern aus.“ Fragen Sie: „Welche beiden Teile des Verbs ‚ausschneiden‘ kannst du unterstreichen?“"
             ]
           }
@@ -4462,7 +4462,7 @@
         {
           "id": "en",
           "heading": "1 · At a glance · Mia",
-          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Library & Research.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Library & Research\nUse the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”",
+          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Library & Research.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Library & Research\nFind an animal in a book’s index. Read the page and ask, “How would you describe this animal in your own words?”",
           "week": "The number of practice days in the last 7 days is unknown.",
           "when": "No practice date is available yet.",
           "layout": [
@@ -4497,7 +4497,7 @@
               "links": []
             },
             {
-              "text": "💡\nIdea for home · Library & Research\nUse the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”",
+              "text": "💡\nIdea for home · Library & Research\nFind an animal in a book’s index. Read the page and ask, “How would you describe this animal in your own words?”",
               "links": []
             }
           ],
@@ -4514,17 +4514,17 @@
           "links": [
             "library"
           ],
-          "last": "💡\nIdea for home · Library & Research\nUse the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”",
+          "last": "💡\nIdea for home · Library & Research\nFind an animal in a book’s index. Read the page and ask, “How would you describe this animal in your own words?”",
           "overflow": false,
           "shared": {
             "k": "library",
             "i": 0,
             "actual": [
-              "Use the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”",
+              "Find an animal in a book’s index. Read the page and ask, “How would you describe this animal in your own words?”",
               "Look up a book in the library catalog. Ask, “How can you use the call number to find this book on the shelf?”"
             ],
             "expected": [
-              "Use the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”",
+              "Find an animal in a book’s index. Read the page and ask, “How would you describe this animal in your own words?”",
               "Look up a book in the library catalog. Ask, “How can you use the call number to find this book on the shelf?”"
             ]
           }
@@ -4694,11 +4694,11 @@
             "k": "library",
             "i": 1,
             "actual": [
-              "Use the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”",
+              "Find an animal in a book’s index. Read the page and ask, “How would you describe this animal in your own words?”",
               "Look up a book in the library catalog. Ask, “How can you use the call number to find this book on the shelf?”"
             ],
             "expected": [
-              "Use the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”",
+              "Find an animal in a book’s index. Read the page and ask, “How would you describe this animal in your own words?”",
               "Look up a book in the library catalog. Ask, “How can you use the call number to find this book on the shelf?”"
             ]
           }
@@ -4888,7 +4888,7 @@
     "schoolDay": "2026-11-25"
   },
   "clean": true,
-  "finish": "2026-12-15T05:21:59.774Z",
-  "elapsedMs": 84484,
+  "finish": "2026-12-15T05:37:52.274Z",
+  "elapsedMs": 51343,
   "exitCode": 0
 }

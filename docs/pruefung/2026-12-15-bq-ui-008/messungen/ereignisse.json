@@ -1,14 +1,14 @@
 {
   "phase": "after",
-  "head": "b99e5a4f5003aa3b66166298809d88b7fa41db4c",
-  "tree": "06a0ca6d7be3ed325f39cb5bb4aaa0a752722e5c",
+  "head": "0cf781c5f47733455abc403e79fb44f13a6e7bef",
+  "tree": "5cff74b50e94260f1ffa5602bc776cc8a95701b0",
   "branch": "",
   "driver": "4162149d592d1fdd9dd362eed833c94029047bf1e806933c07e3ca253eae3315",
-  "app": "b241c364e60bdb86013402b968c0ef5dbdcfb2f84ded5bab1b62124b540ef008",
+  "app": "21b284e24e80a18279f0e17e2ce1be5ccf8c3f63b6fbec7f1f420529db1f8bf8",
   "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
   "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
-  "started": "2026-12-15T05:21:09.559Z",
+  "started": "2026-12-15T05:35:53.579Z",
   "synthetic": true,
   "physical": false,
   "scope": "#446 BQ-UI-008",
@@ -1564,7 +1564,7 @@
     "schoolDay": "2026-11-25"
   },
   "clean": true,
-  "finish": "2026-12-15T05:21:36.336Z",
-  "elapsedMs": 26777,
+  "finish": "2026-12-15T05:36:16.766Z",
+  "elapsedMs": 23187,
   "exitCode": 0
 }

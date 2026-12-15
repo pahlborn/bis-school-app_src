@@ -1,14 +1,14 @@
 {
   "phase": "after",
-  "head": "b99e5a4f5003aa3b66166298809d88b7fa41db4c",
-  "tree": "06a0ca6d7be3ed325f39cb5bb4aaa0a752722e5c",
+  "head": "f09e0d2e08ea24f47ed47efd86e2ea5f71f70082",
+  "tree": "f936b518fcec2bb716d2d32721906cb19bdfd049",
   "branch": "",
   "driver": "cb1bd3303afd793eb51d2258fd85568563075233f3b34b58121143f3b99b486f",
-  "app": "b241c364e60bdb86013402b968c0ef5dbdcfb2f84ded5bab1b62124b540ef008",
+  "app": "f94851861921d0e09ec08aac1bee10b8c6b6d6627b04072c0bcef185943f4565",
   "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
   "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
-  "started": "2026-12-15T05:18:30.875Z",
+  "started": "2026-12-15T05:34:20.307Z",
   "synthetic": true,
   "physical": false,
   "scope": "#446 BQ-UI-008",
@@ -8113,7 +8113,7 @@
   },
   "chromium": "141.0.7390.37",
   "clean": true,
-  "finish": "2026-12-15T05:20:29.792Z",
-  "elapsedMs": 118917,
+  "finish": "2026-12-15T05:35:45.189Z",
+  "elapsedMs": 84882,
   "exitCode": 0
 }
