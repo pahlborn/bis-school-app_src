@@ -228,8 +228,10 @@ test('11 December addendum: exact scoped inverse restores a072 and rejects text,
  const pin=JSON.parse(await readFile(new URL('./fixtures/eltern-styleguide-nachtrag-20261211.json',import.meta.url),'utf8'));
  const {invertStand7File}=await import('./stand7-inversen.mjs');
  for(const edit of pin.edits){
-  // B3 is the superseded Stand 6 subtitle. Keep mutating its exact historical bytes.
-  const source=edit.name==='B3 canonical handbook subtitle'?invertStand7File('index.html',raw):raw;
+  // The ratings heading (#446) and Stand 6 subtitle (#440) have been
+  // superseded. Mutate the exact prior bytes for both historical guards.
+  const replaced=['B1 named escaped feedback heading','B3 canonical handbook subtitle'];
+  const source=replaced.includes(edit.name)?invertStand7File('index.html',raw):raw;
   const altered=source.replace(edit.after,()=>edit.after+'/* unauthorized mutation */');assert.notEqual(altered,source);assert.throws(()=>invertLieferung6Source(altered),assert.AssertionError,edit.name+' mutation remains rejected by unchanged original chain');}
  for(const value of['function schoolSubjectLevel(key){','function buildNumbers(){','if(parentPreview)return null;']){assert.equal(raw.split(value).length,2);assert.throws(()=>invertLieferung6Source(raw.replace(value,value+'/* protected mutation */')),assert.AssertionError);}
 });
