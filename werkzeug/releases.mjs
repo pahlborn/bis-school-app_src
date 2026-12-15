@@ -10,6 +10,14 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [],
+    bugfixes: [
+      {en: "If you switch between children quickly, the learning goal forecast in “At a glance” now updates automatically once the sync succeeds.", de: "Wenn Sie schnell zwischen Kindern wechseln, aktualisiert sich die Prognose zum Lernziel unter „Auf einen Blick“ jetzt automatisch, sobald der Abgleich erfolgreich ist."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.8 (Betaversion)",
+    epics: [],
     stories: [
       {en: "“At a glance” shows the number of practice days recorded in the last seven days and the last recorded practice date.", de: "Unter „Auf einen Blick“ sehen Sie die Zahl der erfassten Übungstage in den letzten sieben Tagen und das letzte erfasste Übungsdatum."},
       {en: "The parent view shows up to six recent ratings for jokes, Pisolala stories, and Word of the Day. If your child changes a rating, it moves to the top.", de: "Im Elternbereich sehen Sie bis zu sechs der jüngsten Bewertungen für Witze, Pisolala-Geschichten und Word of the Day. Ändert Ihr Kind eine Bewertung, rückt sie an die erste Stelle."}
@@ -17,8 +25,7 @@ export const RELEASE_NOTES = {
     bugfixes: [
       {en: "If your child changes a joke’s rating from thumbs down to thumbs up, Big Quest can show that joke again.", de: "Ändert Ihr Kind die Bewertung eines Witzes von „Daumen runter“ zu „Daumen hoch“, kann Big Quest den Witz wieder zeigen."}
     ]
-  },
-  history: [{
+  }, {
     version: "V 0.166.7 (Betaversion)",
     epics: [],
     stories: [
