@@ -1,221 +1,366 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="980" viewBox="0 0 1300 980" role="group" aria-label="Startprozess in fünf Bahnen" font-family="Arial,sans-serif">
-<rect x="0" y="0" width="1300" height="980" rx="7" fill="#f5f7fa"/>
-<text x="18" y="34" font-size="27" fill="#122e44" font-weight="700">Big Quest   /   Vom Aufruf zum geprüften Lernstand</text>
-<text x="988" y="32" font-size="18" fill="#123248" font-weight="400">TEST   0.166.7-beta    •    #447</text>
-<text x="18" y="65" font-size="17" fill="#123248" font-weight="400">→ automatisch     M manuell     ? Entscheidung     II parallel     + zusammengeführt     R wiederholt     * Peters Pfad     &gt; Nebenpfad</text>
-<rect x="10" y="82" width="74" height="38" rx="7" fill="#133449"/>
-<text x="20" y="108" font-size="18" fill="white" font-weight="700">ID</text>
-<rect x="87" y="82" width="225" height="38" rx="7" fill="#133449"/>
-<text x="97" y="108" font-size="18" fill="white" font-weight="700">Nutzer</text>
-<rect x="315" y="82" width="272" height="38" rx="7" fill="#133449"/>
-<text x="325" y="108" font-size="18" fill="white" font-weight="700">Oberfläche</text>
-<rect x="590" y="82" width="240" height="38" rx="7" fill="#133449"/>
-<text x="600" y="108" font-size="18" fill="white" font-weight="700">App-Steuerung</text>
-<rect x="833" y="82" width="214" height="38" rx="7" fill="#133449"/>
-<text x="843" y="108" font-size="18" fill="white" font-weight="700">Gerät</text>
-<rect x="1050" y="82" width="237" height="38" rx="7" fill="#133449"/>
-<text x="1060" y="108" font-size="18" fill="white" font-weight="700">Externe Dienste</text>
-<a href="index.html#P01"><title>P01 · Einzelheiten</title>
-<rect x="10" y="124" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="154" font-size="18" fill="white" font-weight="700">P01</text>
-<rect x="87" y="124" width="225" height="48" rx="7" fill="white"/>
-<text x="97" y="154" font-size="16" fill="#143347" font-weight="400">M URL öffnen</text>
-<rect x="315" y="124" width="272" height="48" rx="7" fill="white"/>
-<text x="325" y="154" font-size="16" fill="#143347" font-weight="400">Vor HTML keine Anzeige</text>
-<rect x="590" y="124" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="154" font-size="16" fill="#143347" font-weight="700">→ HTML anfordern</text>
-<rect x="833" y="124" width="214" height="48" rx="7" fill="white"/>
-<text x="843" y="154" font-size="16" fill="#143347" font-weight="400">Cache möglich</text>
-<rect x="1050" y="124" width="237" height="48" rx="7" fill="white"/>
-<text x="1060" y="154" font-size="16" fill="#143347" font-weight="400">Pages • HTML + Stil</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="2140" viewBox="0 0 1680 2140" font-family="Arial, sans-serif" aria-label="Ablaufdiagramm zum Start von Big Quest"><defs>
+<marker id="arr0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#244965"/></marker>
+<marker id="arr1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#05725e"/></marker>
+<marker id="arr2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#a24611"/></marker>
+<marker id="arr3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#634699"/></marker>
+</defs>
+<rect x="0" y="0" width="1680" height="2140" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="26" y="46" font-size="37" fill="#123549" font-weight="700" text-anchor="start">Wie startet Big Quest auf dem PC?</text>
+<text x="1652" y="42" font-size="19" fill="#385974" font-weight="700" text-anchor="end">ELTERN   /   TEST 0.166.7-beta   /   BQ-START-001</text>
+<text x="27" y="85" font-size="22" fill="#34556f" font-weight="400" text-anchor="start">Folge den Pfeilen. Die Rauten zeigen Entscheidungen. Gestrichelte Pfeile führen zu parallelen Vorgängen und Nebenwegen.</text>
+<rect x="15" y="107" width="326" height="1894" rx="9" fill="#edf4fa" stroke="none" stroke-width="2"/>
+<rect x="15" y="107" width="326" height="51" rx="9" fill="#183b56" stroke="none" stroke-width="2"/>
+<text x="178" y="141" font-size="22" fill="white" font-weight="700" text-anchor="middle">Was du tust</text>
+<rect x="345" y="107" width="326" height="1894" rx="9" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="345" y="107" width="326" height="51" rx="9" fill="#183b56" stroke="none" stroke-width="2"/>
+<text x="508" y="141" font-size="22" fill="white" font-weight="700" text-anchor="middle">Was du siehst</text>
+<rect x="675" y="107" width="326" height="1894" rx="9" fill="#edf4fa" stroke="none" stroke-width="2"/>
+<rect x="675" y="107" width="326" height="51" rx="9" fill="#183b56" stroke="none" stroke-width="2"/>
+<text x="838" y="141" font-size="22" fill="white" font-weight="700" text-anchor="middle">Was die App macht</text>
+<rect x="1005" y="107" width="326" height="1894" rx="9" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="1005" y="107" width="326" height="51" rx="9" fill="#183b56" stroke="none" stroke-width="2"/>
+<text x="1168" y="141" font-size="22" fill="white" font-weight="700" text-anchor="middle">Auf deinem Gerät</text>
+<rect x="1335" y="107" width="326" height="1894" rx="9" fill="#edf4fa" stroke="none" stroke-width="2"/>
+<rect x="1335" y="107" width="326" height="51" rx="9" fill="#183b56" stroke="none" stroke-width="2"/>
+<text x="1498" y="141" font-size="22" fill="white" font-weight="700" text-anchor="middle">Bei externen Diensten</text>
+<a href="index.html#P01"><title>P01 · Start</title>
+<rect x="34.0" y="203.0" width="292" height="104" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="180" y="234" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">P01  ·  Start</text>
+<text x="180" y="265" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Du öffnest die Adresse</text>
+<text x="180" y="290" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">oder einen Link.</text>
 </a>
-<a href="index.html#P02"><title>P02 · Einzelheiten</title>
-<rect x="10" y="175" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="205" font-size="18" fill="white" font-weight="700">P02</text>
-<rect x="87" y="175" width="225" height="48" rx="7" fill="#edf1f5"/>
-<text x="97" y="205" font-size="16" fill="#143347" font-weight="400">Warten</text>
-<rect x="315" y="175" width="272" height="48" rx="7" fill="#edf1f5"/>
-<text x="325" y="205" font-size="16" fill="#143347" font-weight="400">Home → „Big Quest startet …“</text>
-<rect x="590" y="175" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="205" font-size="16" fill="#143347" font-weight="700">→ Skript → boot()</text>
-<rect x="833" y="175" width="214" height="48" rx="7" fill="#edf1f5"/>
-<text x="843" y="205" font-size="16" fill="#143347" font-weight="400">Einstellungen</text>
-<rect x="1050" y="175" width="237" height="48" rx="7" fill="#edf1f5"/>
-<text x="1060" y="205" font-size="16" fill="#143347" font-weight="400">Module eingebettet</text>
+<a href="index.html#P01"><title>P01 · Erste Wartezeit</title>
+<rect x="364.0" y="189.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="510" y="221" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P01  ·  Erste Wartezeit</text>
+<text x="510" y="252" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Bis der erste Inhalt da ist,</text>
+<text x="510" y="277" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">siehst du höchstens das</text>
+<text x="510" y="302" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ladesymbol des Browsers.</text>
 </a>
-<a href="index.html#P03"><title>P03 · Einzelheiten</title>
-<rect x="10" y="226" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="256" font-size="18" fill="white" font-weight="700">P03</text>
-<rect x="87" y="226" width="225" height="48" rx="7" fill="white"/>
-<text x="97" y="256" font-size="16" fill="#143347" font-weight="400">? Link / Sitzung?</text>
-<rect x="315" y="226" width="272" height="48" rx="7" fill="white"/>
-<text x="325" y="256" font-size="16" fill="#143347" font-weight="400">kein eigener Status</text>
-<rect x="590" y="226" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="256" font-size="16" fill="#143347" font-weight="700">Eltern ja → P05</text>
-<rect x="833" y="226" width="214" height="48" rx="7" fill="white"/>
-<text x="843" y="256" font-size="16" fill="#143347" font-weight="400">II Schlüssel lesen</text>
-<rect x="1050" y="226" width="237" height="48" rx="7" fill="white"/>
-<text x="1060" y="256" font-size="16" fill="#143347" font-weight="400">II ggf. Abgleich P12</text>
+<a href="index.html#P01"><title>P01 · Webseite</title>
+<rect x="1354.0" y="189.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1500" y="221" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P01  ·  Webseite</text>
+<text x="1500" y="252" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">GitHub Pages liefert</text>
+<text x="1500" y="277" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">die App. Der Browser kann</text>
+<text x="1500" y="302" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">eine Kopie nutzen.</text>
 </a>
-<a href="index.html#P04"><title>P04 · Einzelheiten</title>
-<rect x="10" y="277" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="307" font-size="18" fill="white" font-weight="700">P04</text>
-<rect x="87" y="277" width="225" height="48" rx="7" fill="#edf1f5"/>
-<text x="97" y="307" font-size="16" fill="#143347" font-weight="400">M ohne Sitzung</text>
-<rect x="315" y="277" width="272" height="48" rx="7" fill="#edf1f5"/>
-<text x="325" y="307" font-size="16" fill="#143347" font-weight="400">„Gerät verbinden“</text>
-<rect x="590" y="277" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="307" font-size="16" fill="#143347" font-weight="700">Elternlogin ok → P05</text>
-<rect x="833" y="277" width="214" height="48" rx="7" fill="#edf1f5"/>
-<text x="843" y="307" font-size="16" fill="#143347" font-weight="400">Zugang + Konto</text>
-<rect x="1050" y="277" width="237" height="48" rx="7" fill="#edf1f5"/>
-<text x="1060" y="307" font-size="16" fill="#143347" font-weight="400">? Fehler R P04</text>
+<path d="M326 255 H364" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="none"/>
+<path d="M656 255 H1354" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<rect x="822.6" y="236" width="354.8" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="1000" y="257" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">Der Browser fordert die Seite an</text>
+<a href="index.html#P01"><title>P01 · Kein Start</title>
+<rect x="1354.0" y="374.0" width="292" height="132" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="1500" y="406" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P01  ·  Kein Start</text>
+<text x="1500" y="437" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ohne Seite und ohne</text>
+<text x="1500" y="462" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">nutzbare Kopie bleibt der</text>
+<text x="1500" y="487" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Browser beim Fehler.</text>
 </a>
-<a href="index.html#P05"><title>P05 · Einzelheiten</title>
-<rect x="10" y="328" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="358" font-size="18" fill="white" font-weight="700">P05</text>
-<rect x="87" y="328" width="225" height="48" rx="7" fill="white"/>
-<text x="97" y="358" font-size="16" fill="#143347" font-weight="400">M Abmelden möglich</text>
-<rect x="315" y="328" width="272" height="48" rx="7" fill="white"/>
-<text x="325" y="348" font-size="16" fill="#143347" font-weight="400">„Wir prüfen den Lernstand</text>
-<text x="325" y="367" font-size="16" fill="#143347" font-weight="400">Ihrer Kinder …“</text>
-<rect x="590" y="328" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="358" font-size="16" fill="#143347" font-weight="700">→ 15 s starten</text>
-<rect x="833" y="328" width="214" height="48" rx="7" fill="white"/>
-<text x="843" y="358" font-size="16" fill="#143347" font-weight="400">II Kinder zählen</text>
-<rect x="1050" y="328" width="237" height="48" rx="7" fill="white"/>
-<text x="1060" y="358" font-size="16" fill="#143347" font-weight="400">Altversuch stoppen</text>
+<path d="M1500 321 V374" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="10 8"/>
+<rect x="1411.0" y="331" width="178.0" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="1500" y="352" font-size="18" fill="#a24611" font-weight="700" text-anchor="middle">nicht verfügbar</text>
+<a href="index.html#P02"><title>P02 · Erstes Bild</title>
+<rect x="364.0" y="374.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="510" y="406" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P02  ·  Erstes Bild</text>
+<text x="510" y="437" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kurz kann „Big Quest“</text>
+<text x="510" y="462" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">erscheinen. Die App ist</text>
+<text x="510" y="487" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">noch nicht einsatzbereit.</text>
 </a>
-<a href="index.html#P06"><title>P06 · Einzelheiten</title>
-<rect x="10" y="379" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="409" font-size="18" fill="white" font-weight="700">P06</text>
-<rect x="87" y="379" width="225" height="48" rx="7" fill="#edf1f5"/>
-<text x="97" y="409" font-size="16" fill="#143347" font-weight="400">Warten</text>
-<rect x="315" y="379" width="272" height="48" rx="7" fill="#edf1f5"/>
-<text x="325" y="409" font-size="16" fill="#143347" font-weight="400">Spinner¹ ab P05 + 0,3 s</text>
-<rect x="590" y="379" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="409" font-size="16" fill="#143347" font-weight="700">→ Liste neu prüfen</text>
-<rect x="833" y="379" width="214" height="48" rx="7" fill="#edf1f5"/>
-<text x="843" y="409" font-size="16" fill="#143347" font-weight="400">Schlüssel + Familie</text>
-<rect x="1050" y="379" width="237" height="48" rx="7" fill="#edf1f5"/>
-<text x="1060" y="409" font-size="16" fill="#143347" font-weight="400">Noch kein Nachweis</text>
+<path d="M1354 290 H1280 V344 H510 V374" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<rect x="820.0" y="326" width="178.0" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="909" y="347" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">Seite verfügbar</text>
+<a href="index.html#P03"><title>P03 · Einstieg</title>
+<rect x="694.0" y="374.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="840" y="406" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P03  ·  Einstieg</text>
+<text x="840" y="437" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App liest den Link</text>
+<text x="840" y="462" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">und prüft, wer auf diesem</text>
+<text x="840" y="487" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Gerät angemeldet ist.</text>
 </a>
-<a href="index.html#P07"><title>P07 · Einzelheiten</title>
-<rect x="10" y="430" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="460" font-size="18" fill="white" font-weight="700">P07</text>
-<rect x="87" y="430" width="225" height="48" rx="7" fill="white"/>
-<text x="97" y="460" font-size="16" fill="#143347" font-weight="400">Warten</text>
-<rect x="315" y="430" width="272" height="48" rx="7" fill="white"/>
-<text x="325" y="460" font-size="16" fill="#143347" font-weight="400">Zusatz ab P05 + 5 s</text>
-<rect x="590" y="430" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="460" font-size="16" fill="#143347" font-weight="700">→ Frisch abgleichen</text>
-<rect x="833" y="430" width="214" height="48" rx="7" fill="white"/>
-<text x="843" y="460" font-size="16" fill="#143347" font-weight="400">Ereignisse einlesen</text>
-<rect x="1050" y="430" width="237" height="48" rx="7" fill="white"/>
-<text x="1060" y="460" font-size="16" fill="#143347" font-weight="400">Pakete nacheinander</text>
+<path d="M656 440 H694" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P03"><title>P03 · Schlüssel</title>
+<rect x="1024.0" y="374.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1170" y="406" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P03  ·  Schlüssel</text>
+<text x="1170" y="437" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Parallel liest die App die</text>
+<text x="1170" y="462" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">gespeicherten Zugänge.</text>
+<text x="1170" y="487" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ein Abgleich kann starten.</text>
 </a>
-<a href="index.html#P08"><title>P08 · Einzelheiten</title>
-<rect x="10" y="481" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="511" font-size="18" fill="white" font-weight="700">P08</text>
-<rect x="87" y="481" width="225" height="48" rx="7" fill="#edf1f5"/>
-<text x="97" y="511" font-size="16" fill="#143347" font-weight="400">Bericht + Scan ok?</text>
-<rect x="315" y="481" width="272" height="48" rx="7" fill="#edf1f5"/>
-<text x="325" y="511" font-size="16" fill="#143347" font-weight="400">Noch Warteseite²</text>
-<rect x="590" y="481" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="511" font-size="16" fill="#143347" font-weight="700">? ja → P09</text>
-<rect x="833" y="481" width="214" height="48" rx="7" fill="#edf1f5"/>
-<text x="843" y="511" font-size="16" fill="#143347" font-weight="400">Pflichtdaten + Scan</text>
-<rect x="1050" y="481" width="237" height="48" rx="7" fill="#edf1f5"/>
-<text x="1060" y="511" font-size="16" fill="#143347" font-weight="400">nein / Frist → P10</text>
+<path d="M986 440 H1024" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<a href="index.html#P03"><path d="M840 560l155 85 -155 85 -155 -85Z" fill="#fff9dc" stroke="#987235" stroke-width="2"/>
+<text x="840" y="615" font-size="17" fill="#805d1e" font-weight="700" text-anchor="middle">P03</text>
+<text x="840" y="644" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">Eltern bereits</text>
+<text x="840" y="669" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">angemeldet?</text>
 </a>
-<a href="index.html#P09"><title>P09 · Einzelheiten</title>
-<rect x="10" y="532" width="74" height="48" rx="7" fill="#00675e"/>
-<text x="20" y="562" font-size="18" fill="white" font-weight="700">P09</text>
-<rect x="87" y="532" width="225" height="48" rx="7" fill="#dcf4ea"/>
-<text x="97" y="562" font-size="16" fill="#143347" font-weight="400">M Kind wählen³</text>
-<rect x="315" y="532" width="272" height="48" rx="7" fill="#dcf4ea"/>
-<text x="325" y="562" font-size="16" fill="#143347" font-weight="400">„Zuletzt geprüft um …“</text>
-<rect x="590" y="532" width="240" height="48" rx="7" fill="#dcf4ea"/>
-<text x="600" y="562" font-size="16" fill="#143347" font-weight="700">+ bestätigt → P12</text>
-<rect x="833" y="532" width="214" height="48" rx="7" fill="#dcf4ea"/>
-<text x="843" y="562" font-size="16" fill="#143347" font-weight="400">Profilwarnung? → D18</text>
-<rect x="1050" y="532" width="237" height="48" rx="7" fill="#dcf4ea"/>
-<text x="1060" y="562" font-size="16" fill="#143347" font-weight="400">Weitere Daten möglich</text>
+<path d="M840 506 V560" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P04"><title>P04 · Anmeldung</title>
+<rect x="364.0" y="579.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="510" y="611" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P04  ·  Anmeldung</text>
+<text x="510" y="642" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Gerät verbinden“ oder</text>
+<text x="510" y="667" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Anmeldung. Ein Link kann</text>
+<text x="510" y="692" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Schritte überspringen.</text>
 </a>
-<a href="index.html#P10"><title>P10 · Einzelheiten</title>
-<rect x="10" y="583" width="74" height="48" rx="7" fill="#99500a"/>
-<text x="20" y="613" font-size="18" fill="white" font-weight="700">P10</text>
-<rect x="87" y="583" width="225" height="48" rx="7" fill="#fff1d9"/>
-<text x="97" y="613" font-size="16" fill="#143347" font-weight="400">* Kinder sichtbar³</text>
-<rect x="315" y="583" width="272" height="48" rx="7" fill="#fff1d9"/>
-<text x="325" y="613" font-size="16" fill="#143347" font-weight="400">„Noch nicht geprüft“⁴</text>
-<rect x="590" y="583" width="240" height="48" rx="7" fill="#fff1d9"/>
-<text x="600" y="613" font-size="16" fill="#143347" font-weight="700">Hilfecode BQ-3001</text>
-<rect x="833" y="583" width="214" height="48" rx="7" fill="#fff1d9"/>
-<text x="843" y="613" font-size="16" fill="#143347" font-weight="400">Auch Teilstand</text>
-<rect x="1050" y="583" width="237" height="48" rx="7" fill="#fff1d9"/>
-<text x="1060" y="613" font-size="16" fill="#143347" font-weight="400">Fehler / 15 s</text>
+<path d="M685 645 H656" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<rect x="642.2" y="591" width="63.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="674" y="612" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">Nein</text>
+<a href="index.html#P04"><title>P04 · Zugang öffnen</title>
+<rect x="34.0" y="579.0" width="292" height="132" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="180" y="611" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">P04  ·  Zugang öffnen</text>
+<text x="180" y="642" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Falls nötig QR scannen</text>
+<text x="180" y="667" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">oder Code eingeben.</text>
+<text x="180" y="692" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Dann anmelden.</text>
 </a>
-<a href="index.html#P11"><title>P11 · Einzelheiten</title>
-<rect x="10" y="634" width="74" height="48" rx="7" fill="#99500a"/>
-<text x="20" y="664" font-size="18" fill="white" font-weight="700">P11</text>
-<rect x="87" y="634" width="225" height="48" rx="7" fill="#fff1d9"/>
-<text x="97" y="664" font-size="16" fill="#143347" font-weight="400">M „Erneut versuchen“</text>
-<rect x="315" y="634" width="272" height="48" rx="7" fill="#fff1d9"/>
-<text x="325" y="654" font-size="16" fill="#143347" font-weight="400">„Wir prüfen den Lernstand</text>
-<text x="325" y="673" font-size="16" fill="#143347" font-weight="400">erneut …“</text>
-<rect x="590" y="634" width="240" height="48" rx="7" fill="#fff1d9"/>
-<text x="600" y="664" font-size="16" fill="#143347" font-weight="700">R Klick → P05⁵</text>
-<rect x="833" y="634" width="214" height="48" rx="7" fill="#fff1d9"/>
-<text x="843" y="664" font-size="16" fill="#143347" font-weight="400">Stand bleibt nutzbar</text>
-<rect x="1050" y="634" width="237" height="48" rx="7" fill="#fff1d9"/>
-<text x="1060" y="664" font-size="16" fill="#143347" font-weight="400">ohne Klick → P12</text>
+<path d="M364 645 H326" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="none"/>
+<path d="M180 579 V539 H510 V579" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="none"/>
+<rect x="212.2" y="521" width="271.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="348" y="542" font-size="18" fill="#a24611" font-weight="700" text-anchor="middle">Eingabe nicht akzeptiert</text>
+<a href="index.html#P13"><title>P13 · Andere Rollen</title>
+<rect x="1024.0" y="579.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1170" y="611" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P13  ·  Andere Rollen</text>
+<text x="1170" y="642" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kinder und Lehrkräfte</text>
+<text x="1170" y="667" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">haben eigene Startwege.</text>
+<text x="1170" y="692" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Admin wie Eltern.</text>
 </a>
-<a href="index.html#P12"><title>P12 · Einzelheiten</title>
-<rect x="10" y="685" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="715" font-size="18" fill="white" font-weight="700">P12</text>
-<rect x="87" y="685" width="225" height="48" rx="7" fill="#edf1f5"/>
-<text x="97" y="715" font-size="16" fill="#143347" font-weight="400">M Rückkehr / warten</text>
-<rect x="315" y="685" width="272" height="48" rx="7" fill="#edf1f5"/>
-<text x="325" y="715" font-size="16" fill="#143347" font-weight="400">Fehler oder Uhrzeit</text>
-<rect x="590" y="685" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="715" font-size="16" fill="#143347" font-weight="700">R Takt • 30 s</text>
-<rect x="833" y="685" width="214" height="48" rx="7" fill="#edf1f5"/>
-<text x="843" y="715" font-size="16" fill="#143347" font-weight="400">Bericht aktualisieren</text>
-<rect x="1050" y="685" width="237" height="48" rx="7" fill="#edf1f5"/>
-<text x="1060" y="715" font-size="16" fill="#143347" font-weight="400">ggf. → P09 oder P10</text>
+<path d="M910 506 V536 H1170 V579" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<rect x="1058.6" y="517" width="146.8" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="1132" y="538" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">andere Rolle</text>
+<a href="index.html#P05"><title>P05 · Prüfung startet</title>
+<rect x="694.0" y="789.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="840" y="821" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P05  ·  Prüfung startet</text>
+<text x="840" y="852" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Jetzt beginnen 15 Sekunden</text>
+<text x="840" y="877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">für die gesamte Prüfung.</text>
+<text x="840" y="902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ein alter Lauf wird beendet.</text>
 </a>
-<a href="index.html#P13"><title>P13 · Einzelheiten</title>
-<rect x="10" y="736" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="766" font-size="18" fill="white" font-weight="700">P13</text>
-<rect x="87" y="736" width="225" height="48" rx="7" fill="white"/>
-<text x="97" y="766" font-size="16" fill="#143347" font-weight="400">M Andere Rolle</text>
-<rect x="315" y="736" width="272" height="48" rx="7" fill="white"/>
-<text x="325" y="766" font-size="16" fill="#143347" font-weight="400">„Noch mal prüfen“⁶</text>
-<rect x="590" y="736" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="766" font-size="16" fill="#143347" font-weight="700">&gt; Kind / Lehrkraft</text>
-<rect x="833" y="736" width="214" height="48" rx="7" fill="white"/>
-<text x="843" y="766" font-size="16" fill="#143347" font-weight="400">Anderer Umfang</text>
-<rect x="1050" y="736" width="237" height="48" rx="7" fill="white"/>
-<text x="1060" y="766" font-size="16" fill="#143347" font-weight="400">→ D14 / D15</text>
+<path d="M840 730 V789" fill="none" stroke="#05725e" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr1)" stroke-dasharray="none"/>
+<rect x="818.6" y="742" width="42.8" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="840" y="763" font-size="18" fill="#05725e" font-weight="700" text-anchor="middle">Ja</text>
+<path d="M180 711 V769 H770 V789" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="none"/>
+<rect x="274.2" y="727" width="323.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="436" y="748" font-size="18" fill="#634699" font-weight="700" text-anchor="middle">Eltern erfolgreich angemeldet</text>
+<a href="index.html#P05"><title>P05 · Beim ersten Öffnen</title>
+<rect x="364.0" y="789.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="510" y="821" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P05  ·  Beim ersten Öffnen</text>
+<text x="510" y="852" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Wir prüfen den Lernstand</text>
+<text x="510" y="877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ihrer Kinder …“ Du kannst</text>
+<text x="510" y="902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">dich abmelden.</text>
 </a>
-<a href="index.html#P14"><title>P14 · Einzelheiten</title>
-<rect x="10" y="787" width="74" height="48" rx="7" fill="#235779"/>
-<text x="20" y="817" font-size="18" fill="white" font-weight="700">P14</text>
-<rect x="87" y="787" width="225" height="48" rx="7" fill="#edf1f5"/>
-<text x="97" y="817" font-size="16" fill="#143347" font-weight="400">II Kein Eingriff</text>
-<rect x="315" y="787" width="272" height="48" rx="7" fill="#edf1f5"/>
-<text x="325" y="807" font-size="16" fill="#143347" font-weight="400">ggf. „Big Quest wird</text>
-<text x="325" y="826" font-size="16" fill="#143347" font-weight="400">aktualisiert …“</text>
-<rect x="590" y="787" width="240" height="48" rx="7" fill="#e0edfa"/>
-<text x="600" y="817" font-size="16" fill="#143347" font-weight="700">R neue Version → P01</text>
-<rect x="833" y="787" width="214" height="48" rx="7" fill="#edf1f5"/>
-<text x="843" y="817" font-size="16" fill="#143347" font-weight="400">Sitzungsmarke</text>
-<rect x="1050" y="787" width="237" height="48" rx="7" fill="#edf1f5"/>
-<text x="1060" y="817" font-size="16" fill="#143347" font-weight="400">Pages • ab 3 s</text>
+<path d="M694 855 H656" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P05"><title>P05 · Abmelden</title>
+<rect x="34.0" y="789.0" width="292" height="132" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="180" y="821" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">P05  ·  Abmelden</text>
+<text x="180" y="852" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Du beendest die Sitzung.</text>
+<text x="180" y="877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Der alte Versuch darf die</text>
+<text x="180" y="902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ansicht nicht mehr öffnen.</text>
 </a>
-<text x="20" y="865" font-size="17" fill="#244860" font-weight="400">¹ Bei reduzierter Bewegung kein Spinner.   ² Fehler öffnet ebenfalls die Übersicht.   ³ Nur bei lokal auswählbaren Kindern.</text>
-<text x="20" y="893" font-size="17" fill="#244860" font-weight="400">⁴ Ohne frühere Bestätigung und ohne Profilwarnung.   ⁵ Die Übersicht bleibt offen.   ⁶ Beispiel aus dem Kinderpfad.</text>
-<text x="20" y="921" font-size="17" fill="#244860" font-weight="400">P03 gültige Elternsitzung überspringt P04. Andere Rollen → P13. P14 läuft unabhängig. Abmeldung → P04.</text>
-<text x="20" y="949" font-size="17" fill="#244860" font-weight="700">P09 ist ein Prüfzeitpunkt. Für die spätere Bestätigung in P12 genügt der Bericht ohne neuen Öffnungsscan.</text>
+<path d="M364 855 H326" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="10 8"/>
+<a href="index.html#P06"><title>P06 · Kinderliste</title>
+<rect x="1024.0" y="789.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1170" y="821" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P06  ·  Kinderliste</text>
+<text x="1170" y="852" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App liest die Schlüssel</text>
+<text x="1170" y="877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">erneut. Sie prüft, welche</text>
+<text x="1170" y="902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kinder zur Familie gehören.</text>
+</a>
+<path d="M986 855 H1024" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P07"><title>P07 · Datenabruf</title>
+<rect x="1354.0" y="984.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1500" y="1016" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P07  ·  Datenabruf</text>
+<text x="1500" y="1047" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Für jedes Kind ruft die App</text>
+<text x="1500" y="1072" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Lernstand, Profil und</text>
+<text x="1500" y="1097" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Schuldaten einzeln ab.</text>
+</a>
+<path d="M1316 855 H1500 V984" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P07"><title>P07 · Übernahme</title>
+<rect x="1024.0" y="984.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1170" y="1016" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P07  ·  Übernahme</text>
+<text x="1170" y="1047" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Neue Einträge kommen zu</text>
+<text x="1170" y="1072" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">den gespeicherten hinzu.</text>
+<text x="1170" y="1097" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ein Teil kann noch fehlen.</text>
+</a>
+<path d="M1354 1050 H1316" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P07"><title>P07 · Abgleich</title>
+<rect x="694.0" y="984.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="840" y="1016" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P07  ·  Abgleich</text>
+<text x="840" y="1047" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App prüft, ob für jedes</text>
+<text x="840" y="1072" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kind alle erforderlichen</text>
+<text x="840" y="1097" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Daten vorliegen.</text>
+</a>
+<path d="M1024 1050 H986" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P05"><title>P05 · Beim Warten</title>
+<rect x="364.0" y="984.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="510" y="1016" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P05  ·  Beim Warten</text>
+<text x="510" y="1047" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Nach 0,3 s kann sich ein</text>
+<text x="510" y="1072" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kreis drehen. Nach 5 s folgt</text>
+<text x="510" y="1097" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">der Hinweis zur Abmeldung.</text>
+</a>
+<path d="M510 921 V984" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<rect x="426.2" y="933" width="167.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="510" y="954" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">seit Prüfstart</text>
+<a href="index.html#P14"><title>P14 · Versionsprüfung</title>
+<rect x="1354.0" y="579.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1500" y="611" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P14  ·  Versionsprüfung</text>
+<text x="1500" y="642" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ab 3 s nach App-Start</text>
+<text x="1500" y="667" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">prüft die App auf Updates.</text>
+<text x="1500" y="692" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Neuladen führt zu P01.</text>
+</a>
+<path d="M910 506 V515 H1337 V554 H1500 V579" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<rect x="1421.0" y="536" width="126.0" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="1484" y="557" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">unabhängig</text>
+<a href="index.html#P08"><path d="M840 1175l155 85 -155 85 -155 -85Z" fill="#fff9dc" stroke="#987235" stroke-width="2"/>
+<text x="840" y="1230" font-size="17" fill="#805d1e" font-weight="700" text-anchor="middle">P08</text>
+<text x="840" y="1259" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">Prüfung</text>
+<text x="840" y="1284" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">erfolgreich?</text>
+</a>
+<path d="M840 1116 V1175" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P09"><title>P09 · Stand geprüft</title>
+<rect x="364.0" y="1194.0" width="292" height="132" rx="16" fill="#ddf6ee" stroke="#05725e" stroke-width="2"/>
+<text x="510" y="1226" font-size="20" fill="#05725e" font-weight="700" text-anchor="middle">P09  ·  Stand geprüft</text>
+<text x="510" y="1257" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Zuletzt geprüft um …“</text>
+<text x="510" y="1282" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">zeigt die letzte Bestätigung.</text>
+<text x="510" y="1307" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Profilwarnungen gehen vor.</text>
+</a>
+<path d="M685 1260 H656" fill="none" stroke="#05725e" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr1)" stroke-dasharray="none"/>
+<rect x="652.6" y="1207" width="42.8" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="674" y="1228" font-size="18" fill="#05725e" font-weight="700" text-anchor="middle">Ja</text>
+<a href="index.html#P09"><title>P09 · Übersicht</title>
+<rect x="34.0" y="1194.0" width="292" height="132" rx="16" fill="#ddf6ee" stroke="#05725e" stroke-width="2"/>
+<text x="180" y="1226" font-size="20" fill="#05725e" font-weight="700" text-anchor="middle">P09  ·  Übersicht</text>
+<text x="180" y="1257" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Bei mehreren verfügbaren</text>
+<text x="180" y="1282" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kindern kannst du zwischen</text>
+<text x="180" y="1307" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">ihnen wechseln.</text>
+</a>
+<path d="M364 1260 H326" fill="none" stroke="#05725e" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr1)" stroke-dasharray="none"/>
+<a href="index.html#P08"><title>P08 · Leerer Lernstand</title>
+<rect x="1024.0" y="1194.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1170" y="1226" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P08  ·  Leerer Lernstand</text>
+<text x="1170" y="1257" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ein Kind ohne Übungen</text>
+<text x="1170" y="1282" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">zählt mit, wenn die Quelle</text>
+<text x="1170" y="1307" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">den leeren Stand bestätigt.</text>
+</a>
+<path d="M1170 1116 V1194" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<path d="M1024 1260 H995" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<a href="index.html#P08"><title>P08 · Grenze</title>
+<rect x="1354.0" y="1194.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1500" y="1226" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P08  ·  Grenze</text>
+<text x="1500" y="1257" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Eine Änderung kann erst</text>
+<text x="1500" y="1282" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">später abrufbar sein, auch</text>
+<text x="1500" y="1307" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">wenn die Uhrzeit schon da ist.</text>
+</a>
+<path d="M1500 1116 V1194" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<a href="index.html#P10"><title>P10 · Fehler oder Frist</title>
+<rect x="694.0" y="1404.0" width="292" height="132" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="840" y="1436" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P10  ·  Fehler oder Frist</text>
+<text x="840" y="1467" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Bei einem Fehler oder nach</text>
+<text x="840" y="1492" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">15 s ohne Erfolg zeigt die</text>
+<text x="840" y="1517" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Übersicht eine Warnung.</text>
+</a>
+<path d="M840 1345 V1404" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="none"/>
+<rect x="808.2" y="1355" width="63.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="840" y="1376" font-size="18" fill="#a24611" font-weight="700" text-anchor="middle">Nein</text>
+<a href="index.html#P10"><title>P10 · Peters Fall</title>
+<rect x="364.0" y="1404.0" width="292" height="132" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="510" y="1436" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P10  ·  Peters Fall</text>
+<text x="510" y="1467" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Noch nicht geprüft“ und</text>
+<text x="510" y="1492" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Die Prüfung hat zu lange</text>
+<text x="510" y="1517" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">gedauert.“ stehen zusammen.</text>
+</a>
+<path d="M694 1470 H656" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="none"/>
+<a href="index.html#P10"><title>P10 · Lokaler Stand</title>
+<rect x="1024.0" y="1404.0" width="292" height="132" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="1170" y="1436" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P10  ·  Lokaler Stand</text>
+<text x="1170" y="1467" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die Kinder können schon</text>
+<text x="1170" y="1492" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">sichtbar sein. Ihre Daten</text>
+<text x="1170" y="1517" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">können noch veraltet sein.</text>
+</a>
+<path d="M986 1470 H1024" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="10 8"/>
+<a href="index.html#P11"><title>P11 · Hilfe</title>
+<rect x="34.0" y="1404.0" width="292" height="132" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="180" y="1436" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">P11  ·  Hilfe</text>
+<text x="180" y="1467" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Meldungen und Lösungen“</text>
+<text x="180" y="1492" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">erklärt die Warnung. Zurück</text>
+<text x="180" y="1517" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">geht es zur Übersicht.</text>
+</a>
+<path d="M364 1470 H326" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="10 8"/>
+<a href="index.html#P11"><path d="M510 1595l155 85 -155 85 -155 -85Z" fill="#fff9dc" stroke="#987235" stroke-width="2"/>
+<text x="510" y="1650" font-size="17" fill="#805d1e" font-weight="700" text-anchor="middle">P11</text>
+<text x="510" y="1679" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">Klick auf</text>
+<text x="510" y="1704" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">„Erneut versuchen“?</text>
+</a>
+<path d="M510 1536 V1595" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="none"/>
+<a href="index.html#P11"><title>P11 · Neuer Versuch</title>
+<rect x="34.0" y="1614.0" width="292" height="132" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="180" y="1646" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">P11  ·  Neuer Versuch</text>
+<text x="180" y="1677" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die Übersicht bleibt offen.</text>
+<text x="180" y="1702" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ein laufender Abgleich</text>
+<text x="180" y="1727" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">wird abgebrochen.</text>
+</a>
+<path d="M355 1680 H326" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="none"/>
+<rect x="320.6" y="1626" width="42.8" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="342" y="1647" font-size="18" fill="#634699" font-weight="700" text-anchor="middle">Ja</text>
+<a href="index.html#P11"><title>P11 · Neuer Hinweis</title>
+<rect x="34.0" y="1814.0" width="292" height="132" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="180" y="1846" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">P11  ·  Neuer Hinweis</text>
+<text x="180" y="1877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Wir prüfen den Lernstand</text>
+<text x="180" y="1902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">erneut …“ ersetzt die</text>
+<text x="180" y="1927" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Warnung sofort.</text>
+</a>
+<path d="M180 1746 V1814" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="none"/>
+<path d="M34 1880 H9 V769 H180" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr3)" stroke-dasharray="none"/>
+<a href="index.html#P12"><title>P12 · Automatisch</title>
+<rect x="694.0" y="1614.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="840" y="1646" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P12  ·  Automatisch</text>
+<text x="840" y="1677" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App prüft bei Rückkehr</text>
+<text x="840" y="1702" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">oder meist 30 s nach dem</text>
+<text x="840" y="1727" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">letzten Prüfstart erneut.</text>
+</a>
+<path d="M665 1680 H694" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<rect x="648.2" y="1626" width="63.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="680" y="1647" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">Nein</text>
+<a href="index.html#P12"><path d="M840 1795l155 85 -155 85 -155 -85Z" fill="#fff9dc" stroke="#987235" stroke-width="2"/>
+<text x="840" y="1850" font-size="17" fill="#805d1e" font-weight="700" text-anchor="middle">P12</text>
+<text x="840" y="1879" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">Abgleich jetzt</text>
+<text x="840" y="1904" font-size="20" fill="#17354b" font-weight="700" text-anchor="middle">bestätigt?</text>
+</a>
+<path d="M840 1746 V1795" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="none"/>
+<a href="index.html#P12"><title>P12 · Warnung weg</title>
+<rect x="364.0" y="1814.0" width="292" height="132" rx="16" fill="#ddf6ee" stroke="#05725e" stroke-width="2"/>
+<text x="510" y="1846" font-size="20" fill="#05725e" font-weight="700" text-anchor="middle">P12  ·  Warnung weg</text>
+<text x="510" y="1877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Nach der Bestätigung</text>
+<text x="510" y="1902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">verschwindet die Warnung</text>
+<text x="510" y="1927" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">auch ohne deinen Klick.</text>
+</a>
+<path d="M685 1880 H656" fill="none" stroke="#05725e" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr1)" stroke-dasharray="none"/>
+<rect x="652.6" y="1826" width="42.8" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="674" y="1847" font-size="18" fill="#05725e" font-weight="700" text-anchor="middle">Ja</text>
+<a href="index.html#P12"><title>P12 · Weiter offen</title>
+<rect x="1024.0" y="1814.0" width="292" height="132" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="1170" y="1846" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P12  ·  Weiter offen</text>
+<text x="1170" y="1877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die Warnung kann bleiben.</text>
+<text x="1170" y="1902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App wartet auf die</text>
+<text x="1170" y="1927" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">nächste Prüfung.</text>
+</a>
+<path d="M995 1880 H1024" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="none"/>
+<rect x="978.2" y="1826" width="63.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="1010" y="1847" font-size="18" fill="#a24611" font-weight="700" text-anchor="middle">Nein</text>
+<path d="M1170 1814 V1680 H986" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="none"/>
+<rect x="1031.4" y="1661" width="157.20000000000002" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="1110" y="1682" font-size="18" fill="#a24611" font-weight="700" text-anchor="middle">nächster Takt</text>
+<a href="index.html#P10"><title>P10 · Kein Knopf?</title>
+<rect x="1354.0" y="1614.0" width="292" height="132" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="1500" y="1646" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P10  ·  Kein Knopf?</text>
+<text x="1500" y="1677" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Der Dienst kann eine</text>
+<text x="1500" y="1702" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Wartezeit vorgeben. Dann</text>
+<text x="1500" y="1727" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">fehlt der Knopf vorerst.</text>
+</a>
+<path d="M1170 1536 V1570 H1500 V1614" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr2)" stroke-dasharray="10 8"/>
+<text x="25" y="1140" font-size="18" fill="#634699" font-weight="700" text-anchor="start">Zurück zum Prüfstart</text>
+<a href="index.html#P12"><title>P12 · Spätere Daten</title>
+<rect x="1354.0" y="1814.0" width="292" height="132" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="1500" y="1846" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P12  ·  Spätere Daten</text>
+<text x="1500" y="1877" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Der Dienst kann beim</text>
+<text x="1500" y="1902" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">nächsten Abruf weitere</text>
+<text x="1500" y="1927" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Änderungen liefern.</text>
+</a>
+<path d="M1500 1746 V1814" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<rect x="1395.4" y="1763" width="209.20000000000002" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="1500" y="1784" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">nach der Wartezeit</text>
+<path d="M1354 1880 H1332 V1680 H1200" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#arr0)" stroke-dasharray="10 8"/>
+<text x="30" y="2046" font-size="25" fill="#056b59" font-weight="700" text-anchor="start">Was die Uhrzeit bedeutet</text>
+<text x="30" y="2082" font-size="22" fill="#203c55" font-weight="400" text-anchor="start">Die App hat geprüft, was die Quelle zu diesem Zeitpunkt angeboten hat. Im Test waren das einmal erst 15 von 16 Änderungen.</text>
+<text x="30" y="2117" font-size="21" fill="#45647b" font-weight="400" text-anchor="start">Die Messungen stammen aus isolierten Tests. Warum es auf Peters PC so lange dauerte, ist weiter offen.</text>
 </svg>

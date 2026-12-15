@@ -2,11 +2,19 @@
 
 [Auftrag #447](https://github.com/pahlborn/bis-school-app_src/issues/447) · TEST 0.166.7-beta N396 · 15.12.2026 · Atlas2-BQ an Atlas0-BQ und Peter
 
-**[Vollständige Offline-Ansicht herunterladen](https://raw.githubusercontent.com/pahlborn/bis-school-app_src/docs/bq-start-001-atlas2/docs/bq-start-001/v1/index.html)** · [HTML-Datei auf GitHub](index.html) · [Bearbeitbare Übersicht](start.svg) · [Messpunkte T1–T9](zeitachsen.json)
+**[Beide Ablaufdiagramme als PDF](ablauf.pdf)** · **[Vollständige Offline-Ansicht herunterladen](https://raw.githubusercontent.com/pahlborn/bis-school-app_src/docs/bq-start-001-atlas2/docs/bq-start-001/v1/index.html)** · [HTML-Datei auf GitHub](index.html) · [Bearbeitbare Übersicht](start.svg) · [Messpunkte T1–T9](zeitachsen.json)
 
-Die HTML-Datei lokal speichern und im Browser öffnen. Sie enthält die gesamte Dokumentation einschließlich der Detaildiagramme. Eine Zeile der Übersicht öffnet den Schritt mit Quellstellen, zugehörigen Meldungen und Prüffällen. Über „Meldungen“ lassen sich 262 Einträge nach ID, Text und Aktion durchsuchen.
+Die HTML-Datei lokal speichern und im Browser öffnen. Sie enthält die gesamte Dokumentation einschließlich der Detaildiagramme. Ein Klick auf ein Feld oder eine Entscheidungsraute öffnet den Schritt mit Quellstellen, zugehörigen Meldungen und Prüffällen. Über „Meldungen“ lassen sich 262 Einträge nach ID, Text und Aktion durchsuchen.
 
-![Übersicht in fünf Bahnen](start.svg)
+## Wie startet die App?
+
+Folge den Pfeilen von oben links. Orange führt zur Warnung, Grün zur Bestätigung. Violett zeigt, was du selbst tun kannst.
+
+![Ablauf vom Aufruf bis zur Prüfung in fünf Bahnen](start.svg)
+
+## Was passiert bei „Erneut versuchen“?
+
+![Peters Fall mit Klick und ohne Klick](peters-fall.svg)
 
 ## Für die gemeinsame Durchsicht
 
