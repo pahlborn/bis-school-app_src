@@ -244,7 +244,7 @@ test('11 December addendum: named escaped feedback, complete existing destinatio
  await f.K.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());
  for(const lang of['de','en']){
   await setName(name);await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await elternSeite(p,'home');
-  assert.equal(await p.locator('#pContentFeedback h2').innerText(),lang==='de'?`3 · Was ${name} gefällt`:`3 · What ${name} likes`);
+  assert.equal(await p.locator('#pContentFeedback h2').innerText(),lang==='de'?`3 · Was ${name} gefällt – und was nicht`:`3 · What ${name} likes and dislikes`);
   assert.equal(await p.locator('#pContentFeedback h2 img,#pContentFeedback h2 b').count(),0,'actual name with literal replacement tokens is escaped rather than parsed as markup');
   await p.locator('[data-psubj="maths"]').click();
   assert.equal(await p.locator('[data-all-unlocks]').innerText(),lang==='de'?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›');

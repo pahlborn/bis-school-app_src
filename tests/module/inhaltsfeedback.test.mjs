@@ -15,9 +15,9 @@ import{titleApp,titlePlain as plain,TITLE_PRE,TITLE_KID}from'./titel-fixtures.mj
 import{stellbareUhr}from'../app-sandbox.mjs';
 const words=JSON.parse(fs.readFileSync(new URL('../../docs/inhalte/words-trivia-365.json',import.meta.url))),explainFile=fs.readFileSync(new URL('../../docs/inhalte/explain-it-daily-365.json',import.meta.url)),explain=JSON.parse(explainFile);
 const hash=x=>createHash('sha256').update(x).digest('hex');
-test('joke rejection is permanent across a later upvote, duplicate events, rotation and the 200-entry seen boundary',()=>{
+test('joke rejection follows the current thumb, without resetting rotation or the seen boundary',()=>{
  const rejected=JOKE_LIST[0].id,p={kind:'joke',item:rejected,value:'down'};let s=contentVoteState({},[],p);
- s=contentVoteState(s.votes,s.rejected,{...p,value:'up'});s=contentVoteState(s.votes,s.rejected,p);
+ s=contentVoteState(s.votes,s.rejected,{...p,value:'up'});assert.deepEqual(s.rejected,[]);s=contentVoteState(s.votes,s.rejected,p);
  assert.deepEqual(s.rejected,[rejected]);let seen=Array.from({length:200},(_,i)=>'old'+i);
  for(let i=0;i<600;i++){const r=jokeNext('en',null,seen,()=>0,s.rejected);assert.notEqual(r.joke?.id,rejected);seen=r.seen.slice(-200);}
  assert.equal(jokeNext('en',null,[],()=>0,JOKE_LIST.map(j=>j.id)).joke,null);
@@ -39,7 +39,7 @@ for(const bauart of['live','test'])test(`${bauart}: actual word and story/joke t
  const box=S.$('#treatBody'),joke=S.holen('JOKE_LIST')[0];box.innerHTML=S.holen('contentFeedbackHTML')('joke',joke.id);S.holen('bindContentFeedback')(box);S.klick('#treatBody [data-content-vote="down"]');S.klick('#treatBody [data-content-vote="up"]');
  S.holen('showTreat')('story','content-proof');S.klick('[data-story]');assert.equal(S.$('#storyText').querySelectorAll('[data-content-vote]').length,2);S.klick('#storyText [data-content-vote="down"]');
  assert.deepEqual(plain({ev:store.get('ev',{}),total:store.get('total',0),tried:store.get('tried',[])}),before);
- assert.ok(store.get('jokeRejected',[]).includes(joke.id));assert.equal(S.$('#home').querySelectorAll('#pDailyExplain').length,0);
+ assert.ok(!store.get('jokeRejected',[]).includes(joke.id));assert.equal(S.$('#home').querySelectorAll('#pDailyExplain').length,0);
  S.holen('loginDone')(S.holen('APP_ACCOUNTS').users.find(u=>u.user==='papa'));
  const beforeRead=JSON.stringify([...S.ablage]),html=S.holen('parentHomeHTML')();
  assert.ok(html.includes('pContentFeedback'));assert.ok(html.includes(joke.q));assert.ok(html.includes('pDailyExplain'));assert.ok(html.includes(dailyContent(explain.items,S.holen('dayKey')()).question));
@@ -52,7 +52,7 @@ test('actual ChildWriter votes survive replay, base, snapshot/new device and a m
  const now=Date.parse(vote.at)+10000,full=derive(all,{now}),base=altStand(full),snapshot=await makeSnapshot(all,{now,author:'p_parent',device:'d_parent'});
  assert.deepEqual(base.jokeRejected,[id]);assert.deepEqual(derive([],{now,base:{upTo:snapshot.payload.upTo,state:base}}).jokeRejected,[id]);
  assert.deepEqual((await stateFrom([],snapshot,{now:now+1000})).state.jokeRejected,[id]);
- // A valid known snapshot retains its monotonic ban even if raw replacement forces full derivation.
+ // A valid known snapshot retains its unresolved ban even if raw replacement forces full derivation.
  const replacements=all.map((e,i)=>({...e,id:e.id.slice(0,-1)+(e.id.endsWith('0')?'1':'0'),type:'joke_seen',payload:{joke:'other'+i}}));
  const fallback=await stateFrom(replacements,snapshot,{now:now+1000});assert.equal(fallback.weg,'voll');assert.deepEqual(fallback.state.jokeRejected,[id]);
  assert.deepEqual(plain(S.holen('eventErrors')),[]);

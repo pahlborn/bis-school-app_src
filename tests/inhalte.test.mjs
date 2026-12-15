@@ -35,10 +35,15 @@ for(const bauart of['live','test'])test(`${bauart}: daily word has no learning c
   await page.locator('[data-treat="story"]').tap();await page.locator('[data-story]').first().tap();await page.locator('#storyText [data-content-vote="down"]').tap();
   const story=await page.locator('#storyText [data-content-vote]').first().getAttribute('data-content-item');
   await page.locator('[data-treat="joke"]').tap();const rejected=await page.locator('#treatBody [data-content-vote]').first().getAttribute('data-content-item');
-  await page.locator('#treatBody [data-content-vote="down"]').tap();await page.locator('#treatBody [data-content-vote="up"]').tap();await page.locator('[data-treat="joke"]').tap();
-  assert.notEqual(await page.locator('#treatBody [data-content-vote]').first().getAttribute('data-content-item'),rejected);
-  await page.reload();await page.waitForSelector('#home:not([hidden])');
+  await page.locator('#treatBody [data-content-vote="down"]').tap();
   assert.ok((await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected));
+  assert.match(await page.locator('#treatBody .content-feedback').innerText(),/This joke will not be shown again/);
+  await page.locator('#treatBody [data-content-vote="up"]').tap();
+  assert.doesNotMatch(await page.locator('#treatBody .content-feedback').innerText(),/This joke will not be shown again/);
+  await page.locator('[data-treat="joke"]').tap();
+  assert.equal(await page.locator('#treatBody [data-content-vote]').first().getAttribute('data-content-item'),rejected,'same round keeps its joke');
+  await page.reload();await page.waitForSelector('#home:not([hidden])');
+  assert.ok(!(await page.evaluate(()=>window.__contentTest.read('jokeRejected',[]))).includes(rejected));
   assert.equal((await page.evaluate(()=>window.__contentTest.read('contentFeedback',{})))['story:'+story].value,'down');
   await page.locator('[data-open-word]').tap();assert.equal(await page.locator('#dailyWord h3').textContent(),word.word);assert.equal(await page.locator('#dailyWord [data-content-vote="up"]').getAttribute('aria-pressed'),'true');
   await parent(page);assert.equal(await page.locator('#pContentFeedback').count(),1);assert.ok((await page.locator('#pContentFeedback').innerText()).includes('👍'));assert.ok((await page.locator('#pContentFeedback').innerText()).includes('Pisolala'));
@@ -47,7 +52,7 @@ for(const bauart of['live','test'])test(`${bauart}: daily word has no learning c
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
-test('live: real file backup/restore and undo keep permanent joke rejection; event restore has separate unwrapped modern coverage',async()=>{
+test('live: real file backup/restore and undo keep a still-active joke rejection; event restore has separate unwrapped modern coverage',async()=>{
  const{ctx,page,fehler,server,id,pre}=await setup('live');try{
   // Actual child UI creates the ban before entering the existing parent restore route.
   await page.evaluate(()=>window.__contentTest.start('numbers'));for(let i=0;i<8;i++){const s=await zustand(page);await frageBeantworten(page,s.round[s.idx]);await klick(page,'#nextBtn');}
