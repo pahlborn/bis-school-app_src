@@ -1,0 +1,1107 @@
+{
+  "before": "d76439381d68ff1b1a396d4f3200178e6bd34db6",
+  "after": "745b8ccd7c8e48623c788edf8e9d2136b342cad5",
+  "cases": 24,
+  "evaluated": {
+    "before_images": 192,
+    "images": 456,
+    "mappedBefore": 192,
+    "cards": 1056,
+    "menu_items": 120,
+    "headers": 432,
+    "settings_rows": 480,
+    "secondary_text": 192,
+    "device_rows": 96
+  },
+  "checks": {
+    "states": 24,
+    "before_hash": 192,
+    "after_hash": 456,
+    "E3_hash": 456,
+    "horizontal": 456,
+    "hiddenText": 456,
+    "clipped": 456,
+    "card-grid-padding-radius-border": 1056,
+    "card-limits": 1056,
+    "menu-order": 24,
+    "menu-de": 12,
+    "row-count": 456,
+    "row-styles": 600,
+    "full-width": 600,
+    "row-radius": 600,
+    "row-color": 552,
+    "gap6": 96,
+    "gap12": 1728,
+    "heading-return": 432,
+    "title-font-line": 432,
+    "back-bounds": 432,
+    "back-de": 216,
+    "line": 480,
+    "row-label-de": 240,
+    "separate-delete": 48,
+    "small-font-line-color": 192,
+    "device-groups": 24,
+    "device-rows": 24,
+    "device-padding": 96,
+    "grants-order": 24,
+    "backup-secondary": 24,
+    "backup-actions-gap": 24,
+    "back-en": 216
+  },
+  "failures": {},
+  "examples": {},
+  "knownInnerOverflow": {
+    "kSync P 6 px": 456,
+    " P 4 px": 2
+  },
+  "menu": [
+    [
+      "de-390-light-16",
+      [
+        [
+          "Hilfe",
+          44
+        ],
+        [
+          "Abmelden",
+          44
+        ],
+        [
+          "Mein Profil · alex.demo",
+          44
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          44
+        ],
+        [
+          "⚙ Einstellungen",
+          44
+        ],
+        [
+          "Über Big Quest",
+          44
+        ]
+      ],
+      [
+        [
+          "Hilfe",
+          44
+        ],
+        [
+          "Abmelden",
+          44
+        ],
+        [
+          "Mein Profil",
+          44
+        ],
+        [
+          "Meine Familie",
+          44
+        ],
+        [
+          "Einstellungen für Mias Bereich",
+          44
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          44
+        ],
+        [
+          "Über Big Quest",
+          44
+        ]
+      ]
+    ],
+    [
+      "de-390-light-24",
+      [
+        [
+          "Hilfe",
+          88
+        ],
+        [
+          "Abmelden",
+          88
+        ],
+        [
+          "Mein Profil · alex.demo",
+          53
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          88
+        ],
+        [
+          "⚙ Einstellungen",
+          53
+        ],
+        [
+          "Über Big Quest",
+          53
+        ]
+      ],
+      [
+        [
+          "Hilfe",
+          53
+        ],
+        [
+          "Abmelden",
+          53
+        ],
+        [
+          "Mein Profil",
+          53
+        ],
+        [
+          "Meine Familie",
+          53
+        ],
+        [
+          "Einstellungen für Mias Bereich",
+          88
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          88
+        ],
+        [
+          "Über Big Quest",
+          53
+        ]
+      ]
+    ],
+    [
+      "de-820-light-16",
+      [
+        [
+          "Hilfe",
+          44
+        ],
+        [
+          "Abmelden",
+          44
+        ],
+        [
+          "Mein Profil · alex.demo",
+          44
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          44
+        ],
+        [
+          "⚙ Einstellungen",
+          44
+        ],
+        [
+          "Über Big Quest",
+          44
+        ]
+      ],
+      [
+        [
+          "Hilfe",
+          44
+        ],
+        [
+          "Abmelden",
+          44
+        ],
+        [
+          "Mein Profil",
+          44
+        ],
+        [
+          "Meine Familie",
+          44
+        ],
+        [
+          "Einstellungen für Mias Bereich",
+          44
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          44
+        ],
+        [
+          "Über Big Quest",
+          44
+        ]
+      ]
+    ],
+    [
+      "de-820-light-24",
+      [
+        [
+          "Hilfe",
+          53
+        ],
+        [
+          "Abmelden",
+          53
+        ],
+        [
+          "Mein Profil · alex.demo",
+          53
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          53
+        ],
+        [
+          "⚙ Einstellungen",
+          53
+        ],
+        [
+          "Über Big Quest",
+          53
+        ]
+      ],
+      [
+        [
+          "Hilfe",
+          53
+        ],
+        [
+          "Abmelden",
+          53
+        ],
+        [
+          "Mein Profil",
+          53
+        ],
+        [
+          "Meine Familie",
+          53
+        ],
+        [
+          "Einstellungen für Mias Bereich",
+          53
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          53
+        ],
+        [
+          "Über Big Quest",
+          53
+        ]
+      ]
+    ],
+    [
+      "de-1280-light-16",
+      [
+        [
+          "Hilfe",
+          44
+        ],
+        [
+          "Abmelden",
+          44
+        ],
+        [
+          "Mein Profil · alex.demo",
+          44
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          44
+        ],
+        [
+          "⚙ Einstellungen",
+          44
+        ],
+        [
+          "Über Big Quest",
+          44
+        ]
+      ],
+      [
+        [
+          "Hilfe",
+          44
+        ],
+        [
+          "Abmelden",
+          44
+        ],
+        [
+          "Mein Profil",
+          44
+        ],
+        [
+          "Meine Familie",
+          44
+        ],
+        [
+          "Einstellungen für Mias Bereich",
+          44
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          44
+        ],
+        [
+          "Über Big Quest",
+          44
+        ]
+      ]
+    ],
+    [
+      "de-1280-light-24",
+      [
+        [
+          "Hilfe",
+          53
+        ],
+        [
+          "Abmelden",
+          53
+        ],
+        [
+          "Mein Profil · alex.demo",
+          53
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          53
+        ],
+        [
+          "⚙ Einstellungen",
+          53
+        ],
+        [
+          "Über Big Quest",
+          53
+        ]
+      ],
+      [
+        [
+          "Hilfe",
+          53
+        ],
+        [
+          "Abmelden",
+          53
+        ],
+        [
+          "Mein Profil",
+          53
+        ],
+        [
+          "Meine Familie",
+          53
+        ],
+        [
+          "Einstellungen für Mias Bereich",
+          53
+        ],
+        [
+          "Evaluations & Aufgabensteuerung",
+          53
+        ],
+        [
+          "Über Big Quest",
+          53
+        ]
+      ]
+    ],
+    [
+      "en-390-light-16",
+      [
+        [
+          "Help",
+          44
+        ],
+        [
+          "Log out",
+          44
+        ],
+        [
+          "My profile · alex.demo",
+          44
+        ],
+        [
+          "Evaluations & Practice Settings",
+          44
+        ],
+        [
+          "⚙ Settings",
+          44
+        ],
+        [
+          "About Big Quest",
+          44
+        ]
+      ],
+      [
+        [
+          "Help",
+          44
+        ],
+        [
+          "Log out",
+          44
+        ],
+        [
+          "My profile",
+          44
+        ],
+        [
+          "My family",
+          44
+        ],
+        [
+          "Settings for Mia",
+          44
+        ],
+        [
+          "Evaluations & Practice Settings",
+          44
+        ],
+        [
+          "About Big Quest",
+          44
+        ]
+      ]
+    ],
+    [
+      "en-390-light-24",
+      [
+        [
+          "Help",
+          53
+        ],
+        [
+          "Log out",
+          53
+        ],
+        [
+          "My profile · alex.demo",
+          53
+        ],
+        [
+          "Evaluations & Practice Settings",
+          88
+        ],
+        [
+          "⚙ Settings",
+          53
+        ],
+        [
+          "About Big Quest",
+          53
+        ]
+      ],
+      [
+        [
+          "Help",
+          53
+        ],
+        [
+          "Log out",
+          53
+        ],
+        [
+          "My profile",
+          53
+        ],
+        [
+          "My family",
+          53
+        ],
+        [
+          "Settings for Mia",
+          53
+        ],
+        [
+          "Evaluations & Practice Settings",
+          88
+        ],
+        [
+          "About Big Quest",
+          53
+        ]
+      ]
+    ],
+    [
+      "en-820-light-16",
+      [
+        [
+          "Help",
+          44
+        ],
+        [
+          "Log out",
+          44
+        ],
+        [
+          "My profile · alex.demo",
+          44
+        ],
+        [
+          "Evaluations & Practice Settings",
+          44
+        ],
+        [
+          "⚙ Settings",
+          44
+        ],
+        [
+          "About Big Quest",
+          44
+        ]
+      ],
+      [
+        [
+          "Help",
+          44
+        ],
+        [
+          "Log out",
+          44
+        ],
+        [
+          "My profile",
+          44
+        ],
+        [
+          "My family",
+          44
+        ],
+        [
+          "Settings for Mia",
+          44
+        ],
+        [
+          "Evaluations & Practice Settings",
+          44
+        ],
+        [
+          "About Big Quest",
+          44
+        ]
+      ]
+    ],
+    [
+      "en-820-light-24",
+      [
+        [
+          "Help",
+          53
+        ],
+        [
+          "Log out",
+          53
+        ],
+        [
+          "My profile · alex.demo",
+          53
+        ],
+        [
+          "Evaluations & Practice Settings",
+          53
+        ],
+        [
+          "⚙ Settings",
+          53
+        ],
+        [
+          "About Big Quest",
+          53
+        ]
+      ],
+      [
+        [
+          "Help",
+          53
+        ],
+        [
+          "Log out",
+          53
+        ],
+        [
+          "My profile",
+          53
+        ],
+        [
+          "My family",
+          53
+        ],
+        [
+          "Settings for Mia",
+          53
+        ],
+        [
+          "Evaluations & Practice Settings",
+          53
+        ],
+        [
+          "About Big Quest",
+          53
+        ]
+      ]
+    ],
+    [
+      "en-1280-light-16",
+      [
+        [
+          "Help",
+          44
+        ],
+        [
+          "Log out",
+          44
+        ],
+        [
+          "My profile · alex.demo",
+          44
+        ],
+        [
+          "Evaluations & Practice Settings",
+          44
+        ],
+        [
+          "⚙ Settings",
+          44
+        ],
+        [
+          "About Big Quest",
+          44
+        ]
+      ],
+      [
+        [
+          "Help",
+          44
+        ],
+        [
+          "Log out",
+          44
+        ],
+        [
+          "My profile",
+          44
+        ],
+        [
+          "My family",
+          44
+        ],
+        [
+          "Settings for Mia",
+          44
+        ],
+        [
+          "Evaluations & Practice Settings",
+          44
+        ],
+        [
+          "About Big Quest",
+          44
+        ]
+      ]
+    ],
+    [
+      "en-1280-light-24",
+      [
+        [
+          "Help",
+          53
+        ],
+        [
+          "Log out",
+          53
+        ],
+        [
+          "My profile · alex.demo",
+          53
+        ],
+        [
+          "Evaluations & Practice Settings",
+          53
+        ],
+        [
+          "⚙ Settings",
+          53
+        ],
+        [
+          "About Big Quest",
+          53
+        ]
+      ],
+      [
+        [
+          "Help",
+          53
+        ],
+        [
+          "Log out",
+          53
+        ],
+        [
+          "My profile",
+          53
+        ],
+        [
+          "My family",
+          53
+        ],
+        [
+          "Settings for Mia",
+          53
+        ],
+        [
+          "Evaluations & Practice Settings",
+          53
+        ],
+        [
+          "About Big Quest",
+          53
+        ]
+      ]
+    ]
+  ],
+  "transitions": [
+    [
+      "menu",
+      "#eltern",
+      "#eltern",
+      "#seite-1"
+    ],
+    [
+      "21-profil",
+      "#eltern/dialog/meinProfil",
+      "#eltern/einstellungen/profil",
+      "#seite-21"
+    ],
+    [
+      "21-geraete",
+      "#eltern/einstellungen",
+      "#eltern/einstellungen/geraete",
+      "#seite-21?weg=geraete"
+    ],
+    [
+      "7-familie",
+      "#eltern/einstellungen/familie",
+      "#eltern/einstellungen/familie",
+      "#seite-7"
+    ],
+    [
+      "6-kind",
+      "#eltern/einstellungen",
+      "#eltern/einstellungen",
+      "#seite-6"
+    ],
+    [
+      "8-schule",
+      "#eltern/einstellungen/kind",
+      "#eltern/einstellungen/kind",
+      "#seite-6?weg=schule"
+    ],
+    [
+      "10-zugriff",
+      "#eltern/einstellungen/freigaben",
+      "#eltern/einstellungen/freigaben",
+      "#seite-6?weg=zugriff"
+    ],
+    [
+      "11-sicherung",
+      "#eltern/einstellungen/sicherung",
+      "#eltern/einstellungen/sicherung/backup",
+      "#seite-11"
+    ]
+  ],
+  "routing": [
+    [
+      "de",
+      "21-profil",
+      "#seite-21",
+      "#eltern/einstellungen/profil",
+      "Mein Profil",
+      "‹ Übersicht"
+    ],
+    [
+      "de",
+      "21-angaben",
+      "#seite-21?weg=angaben",
+      "#eltern/dialog/meinProfil",
+      "Persönliche Angaben",
+      "‹ Mein Profil"
+    ],
+    [
+      "de",
+      "21-sicherheit",
+      "#seite-21?weg=sicherheit",
+      "#eltern/einstellungen/sicherheit",
+      "Zugang und Sicherheit",
+      "‹ Mein Profil"
+    ],
+    [
+      "de",
+      "21-geraete",
+      "#seite-21?weg=geraete",
+      "#eltern/einstellungen/geraete",
+      "Geräte",
+      "‹ Zugang und Sicherheit"
+    ],
+    [
+      "de",
+      "7-familie",
+      "#seite-7",
+      "#eltern/einstellungen/familie",
+      "Meine Familie",
+      "‹ Übersicht"
+    ],
+    [
+      "de",
+      "7-mitglieder",
+      "#seite-7?weg=mitglieder",
+      "#eltern/einstellungen/mitglieder",
+      "Familienmitglieder",
+      "‹ Meine Familie"
+    ],
+    [
+      "de",
+      "7-offen",
+      "#seite-7?weg=offen",
+      "#eltern/einstellungen/offen",
+      "Offene Einladungen",
+      "‹ Meine Familie"
+    ],
+    [
+      "de",
+      "7-hinzu",
+      "#seite-7?weg=hinzu",
+      "#eltern/dialog/kind1",
+      "Kind hinzufügen",
+      "‹ Meine Familie"
+    ],
+    [
+      "de",
+      "7-einladen",
+      "#seite-7?weg=einladen",
+      "#eltern/dialog/eltern",
+      "Zweiten Elternteil einladen",
+      "‹ Meine Familie"
+    ],
+    [
+      "de",
+      "6-kind",
+      "#seite-6",
+      "#eltern/einstellungen",
+      "Einstellungen für Mias Bereich",
+      "‹ Übersicht"
+    ],
+    [
+      "de",
+      "8-schule",
+      "#seite-6?weg=schule",
+      "#eltern/einstellungen/kind",
+      "Profil und Schule ⓘ",
+      "‹ Einstellungen für Mias Bereich"
+    ],
+    [
+      "de",
+      "10-zugriff",
+      "#seite-6?weg=zugriff",
+      "#eltern/einstellungen/freigaben",
+      "Zugriff und Freigaben",
+      "‹ Einstellungen für Mias Bereich"
+    ],
+    [
+      "de",
+      "6-extras",
+      "#seite-6?weg=extras",
+      "#eltern/einstellungen/extras",
+      "Extras",
+      "‹ Einstellungen für Mias Bereich"
+    ],
+    [
+      "de",
+      "6-kalender",
+      "#seite-6?weg=kalender",
+      "#eltern/einstellungen/kalender",
+      "Kalender-Erinnerung",
+      "‹ Einstellungen für Mias Bereich"
+    ],
+    [
+      "de",
+      "6-passwort",
+      "#seite-6?weg=kindpass",
+      "#eltern/einstellungen/passwort",
+      "Passwort für Mia ändern",
+      "‹ Einstellungen für Mias Bereich"
+    ],
+    [
+      "de",
+      "6-daten",
+      "#seite-6?weg=sicherung",
+      "#eltern/einstellungen/sicherung",
+      "Sicherung und Daten",
+      "‹ Einstellungen für Mias Bereich"
+    ],
+    [
+      "de",
+      "11-sicherung",
+      "#seite-11",
+      "#eltern/einstellungen/sicherung/backup",
+      "Sicherung erstellen oder wiederherstellen",
+      "‹ Sicherung und Daten"
+    ],
+    [
+      "de",
+      "6-kindweg",
+      "#seite-6?weg=kindweg",
+      "#eltern/dialog/loeschkind",
+      "Mias Konto löschen?",
+      "‹ Einstellungen für Mias Bereich"
+    ],
+    [
+      "en",
+      "21-profil",
+      "#seite-21",
+      "#eltern/einstellungen/profil",
+      "My profile",
+      "‹ Overview"
+    ],
+    [
+      "en",
+      "21-angaben",
+      "#seite-21?weg=angaben",
+      "#eltern/dialog/meinProfil",
+      "Personal details",
+      "‹ My profile"
+    ],
+    [
+      "en",
+      "21-sicherheit",
+      "#seite-21?weg=sicherheit",
+      "#eltern/einstellungen/sicherheit",
+      "Access and security",
+      "‹ My profile"
+    ],
+    [
+      "en",
+      "21-geraete",
+      "#seite-21?weg=geraete",
+      "#eltern/einstellungen/geraete",
+      "Devices",
+      "‹ Access and security"
+    ],
+    [
+      "en",
+      "7-familie",
+      "#seite-7",
+      "#eltern/einstellungen/familie",
+      "My family",
+      "‹ Overview"
+    ],
+    [
+      "en",
+      "7-mitglieder",
+      "#seite-7?weg=mitglieder",
+      "#eltern/einstellungen/mitglieder",
+      "Family members",
+      "‹ My family"
+    ],
+    [
+      "en",
+      "7-offen",
+      "#seite-7?weg=offen",
+      "#eltern/einstellungen/offen",
+      "Open invitations",
+      "‹ My family"
+    ],
+    [
+      "en",
+      "7-hinzu",
+      "#seite-7?weg=hinzu",
+      "#eltern/dialog/kind1",
+      "Add a child",
+      "‹ My family"
+    ],
+    [
+      "en",
+      "7-einladen",
+      "#seite-7?weg=einladen",
+      "#eltern/dialog/eltern",
+      "Invite a second parent",
+      "‹ My family"
+    ],
+    [
+      "en",
+      "6-kind",
+      "#seite-6",
+      "#eltern/einstellungen",
+      "Settings for Mia",
+      "‹ Overview"
+    ],
+    [
+      "en",
+      "8-schule",
+      "#seite-6?weg=schule",
+      "#eltern/einstellungen/kind",
+      "Profile and school ⓘ",
+      "‹ Settings for Mia"
+    ],
+    [
+      "en",
+      "10-zugriff",
+      "#seite-6?weg=zugriff",
+      "#eltern/einstellungen/freigaben",
+      "Access and grants",
+      "‹ Settings for Mia"
+    ],
+    [
+      "en",
+      "6-extras",
+      "#seite-6?weg=extras",
+      "#eltern/einstellungen/extras",
+      "Extras",
+      "‹ Settings for Mia"
+    ],
+    [
+      "en",
+      "6-kalender",
+      "#seite-6?weg=kalender",
+      "#eltern/einstellungen/kalender",
+      "Calendar reminder",
+      "‹ Settings for Mia"
+    ],
+    [
+      "en",
+      "6-passwort",
+      "#seite-6?weg=kindpass",
+      "#eltern/einstellungen/passwort",
+      "Change Mia’s password",
+      "‹ Settings for Mia"
+    ],
+    [
+      "en",
+      "6-daten",
+      "#seite-6?weg=sicherung",
+      "#eltern/einstellungen/sicherung",
+      "Backup and data",
+      "‹ Settings for Mia"
+    ],
+    [
+      "en",
+      "11-sicherung",
+      "#seite-11",
+      "#eltern/einstellungen/sicherung/backup",
+      "Create or restore a backup",
+      "‹ Backup and data"
+    ],
+    [
+      "en",
+      "6-kindweg",
+      "#seite-6?weg=kindweg",
+      "#eltern/dialog/loeschkind",
+      "Delete Mia’s account?",
+      "‹ Settings for Mia"
+    ]
+  ]
+}
