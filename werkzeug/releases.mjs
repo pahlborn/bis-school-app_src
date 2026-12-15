@@ -11,14 +11,24 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [
+      {en: "“At a glance” shows the number of practice days recorded in the last seven days and the last recorded practice date.", de: "Unter „Auf einen Blick“ sehen Sie die Zahl der erfassten Übungstage in den letzten sieben Tagen und das letzte erfasste Übungsdatum."},
+      {en: "The parent view shows up to six recent ratings for jokes, Pisolala stories, and Word of the Day. If your child changes a rating, it moves to the top.", de: "Im Elternbereich sehen Sie bis zu sechs der jüngsten Bewertungen für Witze, Pisolala-Geschichten und Word of the Day. Ändert Ihr Kind eine Bewertung, rückt sie an die erste Stelle."}
+    ],
+    bugfixes: [
+      {en: "If your child changes a joke’s rating from thumbs down to thumbs up, Big Quest can show that joke again.", de: "Ändert Ihr Kind die Bewertung eines Witzes von „Daumen runter“ zu „Daumen hoch“, kann Big Quest den Witz wieder zeigen."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.7 (Betaversion)",
+    epics: [],
+    stories: [
       {en: "In the Grown-ups menu, open “Evaluations & Practice Settings” to choose focus topics. Help links directly to chapters in the user manual.", de: "Im Elternmenü wählen Sie unter „Evaluations & Aufgabensteuerung“ die Fokusthemen aus. Die Hilfe führt direkt zu den Kapiteln im Anwenderhandbuch."},
       {en: "The quest card shows your child’s learning journey. You can open the practice details and the explanation of grade-level questions separately.", de: "Die Quest-Karte zeigt den Lernverlauf Ihres Kindes. Sie können die Übungsdetails und die Erklärung zum Klassenniveau getrennt öffnen."}
     ],
     bugfixes: [
       {en: "Big Quest counts first answers separately from hints, examples, and answers shown. After a break of more than 21 days, the last known practice date stays visible even if other topics fill the activity log.", de: "Big Quest zählt Erstantworten getrennt von Tipps, Beispielen und angezeigten Lösungen. Nach mehr als 21 Tagen Pause bleibt das letzte bekannte Übungsdatum sichtbar, auch wenn andere Themen das Protokoll füllen."}
     ]
-  },
-  history: [{
+  }, {
     version: "V 0.166.6 (Betaversion)",
     epics: [],
     stories: [],
