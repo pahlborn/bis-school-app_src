@@ -1,0 +1,132 @@
+// #451 · Actual managed accounts and isolated storage. No real GitHub request.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {styledFixture} from '../paket-s-teil3-schritt1-hilfen.mjs';
+import {register} from '../paket3-schritt2-hilfen.mjs';
+import {elternKindWaehlen,elternSeite,elternMenueAktion,profilBearbeiten} from '../app-hilfen.mjs';
+import {retainedActualSync as sync} from '../lieferung6-e1-hilfen.mjs';
+import {anmEinladungslink} from '../../src/module/anmeldung.mjs';
+
+const rows=p=>p.locator('.e8 [data-e8]').evaluateAll(list=>list.map(e=>e.dataset.e8));
+const active=p=>p.evaluate(()=>document.activeElement?.id);
+const id=p=>p.evaluate(()=>window.__step2.selectedId());
+const urlChild=p=>new URLSearchParams(new URL(p.url()).hash.split('?')[1]).get('kind');
+
+async function addMax(f){
+  const p=f.page;
+  await elternSeite(p,'family');
+  await p.locator('#kKindAnlegen').click();
+  await p.locator('#kKindName').fill('Max');
+  await p.locator('#kKindLogin').fill('synthetic-max');
+  await p.locator('#kKindGo').click();
+  await p.locator('#kQr svg').waitFor();
+  const code=(await p.locator('#kCode').textContent()).trim();
+  const sibling=await f.newDevice();
+  await sibling.page.goto(anmEinladungslink(f.baseUrl,{zugang:'synthetic-local-p3-fix-access',
+    anmeldename:'synthetic-max',code,fingerabdruck:f.parentFingerprint}));
+  await register(sibling.page);
+  await sibling.page.waitForSelector('#home:not([hidden])');
+  await p.waitForFunction(()=>/signed in|is logged in|ist angemeldet/.test(document.querySelector('#kQrStatus')?.textContent||''));
+  await p.locator('#kQrFertig').click();
+  await p.locator('#kKindAnlegen').waitFor();
+}
+
+test('#451 · E3 profile, family, devices and direct help paths in DE and EN-US',async t=>{
+  const f=await styledFixture(t),p=f.page,kid=await id(p);
+  for(const de of [true,false]){
+    await elternMenueAktion(p,de?'[data-plang="de"]':'[data-plang="en"]');
+    await p.locator('#pHelp').click();
+    await p.locator('#pFirstSteps [data-help-go="family"]').click();
+    await p.locator('#kKindName').waitFor();
+    assert.equal(urlChild(p),kid);
+    await p.locator('#kBack').click();
+    await p.locator('#kKindAnlegen').waitFor();
+    assert.deepEqual(await rows(p),['mitglieder','hinzu','einladen','offen']);
+    assert.equal(await p.locator('#kVerbindenQr,[data-kweg],[data-kloesch],#kKontoLoeschen').count(),0);
+    await p.locator('#pMenu').press('Enter');
+    assert.equal(await active(p),'kMeinProfil');
+    assert.deepEqual(await p.locator('#pMenuPopup [data-e8-menu]').allTextContents(),
+      de?['Mein Profil','Meine Familie','Einstellungen für Synthetic Childs Bereich']:['My profile','My family','Settings for Synthetic Child']);
+    await p.keyboard.press('Enter');
+    await p.locator('#kPersonal').waitFor();
+    assert.deepEqual(await rows(p),['angaben','sicherheit','kontoweg']);
+    assert.equal(await p.locator('#kPersonal small').textContent(),'synthetic-parent');
+    await p.locator('#kPersonal').press('Enter');
+    assert.equal(await p.locator('#kDisplayName').inputValue(),'');
+    await p.locator('#kBack').press('Enter');
+    await p.locator('#kPersonal:focus').waitFor();
+    await p.locator('#kKontoLoeschen').click();
+    assert.match(await p.locator('[data-account-panel]').innerText(),de?/einzige Elternteil/:/only parent/);
+    assert.equal(await p.locator('#kKlPw').getAttribute('type'),'password');
+    await p.locator('#kBack').click();
+    await p.locator('[data-e8="sicherheit"]').click();
+    assert.deepEqual(await rows(p),['erneuern','geraete']);
+    const list=de?'(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt diese Geräteverwaltung.)':
+      '(Required only during development with GitHub. These device controls won’t be needed in the App Store version.)';
+    const step=de?list.replace('diese Geräteverwaltung','dieser Schritt'):list.replace('These device controls','This step');
+    assert.equal(await p.locator('[data-e8="geraete"] small').textContent(),list);
+    assert.doesNotMatch(await p.locator('#kErneuern').innerText(),/GitHub/);
+    await p.locator('[data-e8="geraete"]').click();
+    assert.equal(await p.locator('[data-device-group]').count(),2);
+    assert.equal(await p.locator('#kVerbindenQr small').textContent(),step);
+    assert.match(await p.locator('[data-device-time]').first().textContent(),de?/Letzte erfasste Aktivität/:/Last recorded activity/);
+    await elternSeite(p,'home');
+  }
+  await p.evaluate(()=>location.hash='#eltern/einstellungen/sicherung/backup?kind=synthetic-unavailable');
+  await p.locator('#pRouteUnavailable:focus').waitFor();
+  assert.equal(await p.locator('#pRestoreFile,[data-kexport],[data-kloesch]').count(),0);
+  assert.deepEqual(f.errors,[]);
+});
+
+test('#451 · Mia and Max have distinct controls, guarded deletion, export, history and device context',async t=>{
+  const f=await styledFixture(t),p=f.page,mia=await id(p);
+  await elternSeite(p,'settings');
+  await profilBearbeiten(p);
+  await p.locator('#ppFirst').fill('Mia');
+  await p.locator('#pProfileForm button[type=submit]').click();
+  await sync(p);
+  await addMax(f);
+  await elternKindWaehlen(p,'synthetic-child');
+  await elternMenueAktion(p,'#pSettings');
+  assert.equal(await p.locator('.e8head').textContent(),'Einstellungen für Mias Bereich');
+  assert.deepEqual(await rows(p),['kind','extras','kalender','passwort','freigaben','sicherung','kindweg']);
+  assert.equal(await p.locator('.e8 > section:last-child > .e8del').textContent(),'Mias Konto löschen');
+  await p.locator('[data-kloesch]').click();
+  await p.locator('#kLoeschName').fill('synthetic-child');
+  assert.ok(await p.locator('#kLoeschGo').isEnabled());
+  const old=await p.locator('#kLoeschForm').elementHandle();
+  await elternKindWaehlen(p,'synthetic-max');
+  const max=await id(p);
+  assert.notEqual(mia,max);
+  assert.equal(urlChild(p),max);
+  assert.equal(await p.locator('.e8head').textContent(),'Einstellungen für Max');
+  assert.equal(await p.locator('[data-kloesch]').getAttribute('data-kloesch'),max);
+  await old.evaluate(form=>form.dispatchEvent(new Event('submit',{cancelable:true})));
+  assert.equal(await p.locator('#kLoeschForm').count(),0);
+  await p.locator('[data-kloesch]').click();
+  assert.ok(await p.locator('#kLoeschGo').isDisabled());
+  await p.locator('[data-kexport]').click();
+  await p.locator('#kExHtml').waitFor();
+  assert.match(await p.locator('.e8head').innerText(),/Daten von Max/);
+  await p.locator('#kBack').click();
+  await p.locator('#kLoeschForm').waitFor();
+  assert.equal(urlChild(p),max);
+  assert.ok(await p.locator('#kLoeschGo').isDisabled());
+  await elternSeite(p,'backup');
+  await elternKindWaehlen(p,'synthetic-child');
+  assert.equal(await p.locator('[data-kexport]').getAttribute('data-kexport'),mia);
+  await p.locator('#pSetBack').click();
+  await p.locator('#pDataExport').waitFor();
+  assert.equal(urlChild(p),mia);
+  await elternSeite(p,'devices');
+  await p.locator('[data-kweg^="'+max+'|"]').first().click();
+  await p.locator('#kWegJa').waitFor();
+  assert.equal(urlChild(p),max);
+  assert.match(await p.locator('.e8').innerText(),/Max/);
+  await p.locator('#kBack').click();
+  await p.locator('[data-device-group]').first().waitFor();
+  assert.equal(urlChild(p),mia);
+  assert.equal(await id(p),mia);
+  assert.equal(await p.evaluate(()=>window.__step2.verb().kinder.length),2);
+  assert.deepEqual(f.errors,[]);
+});

@@ -3,7 +3,7 @@
   "files": {
     "index.html": {
       "beforeSHA256": "f94851861921d0e09ec08aac1bee10b8c6b6d6627b04072c0bcef185943f4565",
-      "afterSHA256": "36a80706dfd42318a9601a57a98cfec3b3184610bcffa424556e79787eefefdf",
+      "afterSHA256": "1885efbf6c538134747fe2c5d530db3c2d50f51105a52710af88db71951f214c",
       "edits": [
         {
           "start": 178,
@@ -18,280 +18,334 @@
           "digest": "e7c78bff71775ec34dd728ce1ead23594be801f80fe9e08fc136a434cc1705cc"
         },
         {
-          "start": 1034,
+          "start": 1015,
+          "count": 0,
+          "before": "  const familyBack=e.matches('#kBack')&&!!e.closest('[data-account-page=\"family\"]');\n",
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start": 1018,
+          "count": 1,
+          "before": "  e.classList.toggle('bq-button--small',!primary&&(!back||familyBack)&&(e.classList.contains('small')||e.classList.contains('bq-button--small')));\n",
+          "digest": "020ef73bec7517c5444bbe909cd2d3f9a86d817bb4d17d9a327d5d776b718766"
+        },
+        {
+          "start": 1033,
           "count": 1,
           "before": "  if(e.matches('.ptopic,.bq-guide-tile,.psubject,#pFirstSteps .pfirststeps > li > a.bq-button--text,a.bq-button--text[data-focus-setting]'))return;\n",
           "digest": "7da5f2d7c4474c5876d9cc8a615b57d32f61b260dd5db50c1031316a42774dc4"
         },
         {
-          "start": 4044,
+          "start": 4043,
           "count": 1,
           "before": "  return `<form id=\"pProfileForm\" class=\"bq-stack\"><div class=\"bq-form-grid\"><label class=\"bq-field bq-dialog-field\" for=\"ppFirst\"><strong>${de?'Vorname':'First name'}</strong><input id=\"ppFirst\" maxlength=\"20\" autocomplete=\"off\"></label><label class=\"bq-field bq-dialog-field\" for=\"ppLast\"><strong>${de?'Nachname':'Last name'}</strong><input id=\"ppLast\" maxlength=\"30\" autocomplete=\"off\"><small class=\"bq-muted\">${de?'freiwillig':'optional'}</small></label></div><strong>${de?'Geburtstag':'Birthday'}</strong><div class=\"bq-actions\"><label class=\"bq-field bq-dialog-field\"><strong>${de?'Tag':'Day'}</strong><select id=\"ppDay\" aria-label=\"${de?'Tag':'Day'}\">${o.day}</select></label><label class=\"bq-field bq-dialog-field\"><strong>${de?'Monat':'Month'}</strong><select id=\"ppMonth\" aria-label=\"${de?'Monat':'Month'}\">${o.month}</select></label><span class=\"bq-muted\">${de?'nur Tag und Monat, für den Geburtstagsgruß':'Only day and month, for the birthday greeting.'}</span></div><strong>Emoji</strong><div class=\"bq-language\" role=\"group\" aria-label=\"Emoji\">${PROFILE_EMOJIS.includes(emoji)?`<button type=\"button\" class=\"bq-button bq-button--secondary\" data-select-field=\"ppEmoji\" data-select-value=\"${emoji}\" aria-pressed=\"true\">${emoji}</button>`:''}<button type=\"button\" class=\"bq-button bq-button--secondary\" data-select-field=\"ppEmoji\" data-select-value=\"\" aria-pressed=\"${!emoji}\">${de?'kein Emoji':'no emoji'}</button></div><select hidden id=\"ppEmoji\"><option value=\"\">${de?'kein Emoji':'no emoji'}</option>${PROFILE_EMOJIS.includes(emoji)?`<option value=\"${emoji}\" selected>${emoji}</option>`:''}</select><p class=\"small\">${de?'Das Emoji wählt Ihr Kind unter „My profile“; hier können Sie es entfernen.':'Your child chooses an emoji in My profile; you can remove it here.'}</p><p class=\"small\">${de?'Jedes Feld lässt sich leeren. Alle Daten zusammen löschen Sie unter Familie › 🗑️ Löschen oder unter <a class=\"bq-inline-link\" href=\"#eltern/einstellungen/sicherung\" data-profile-data>Sicherung & Daten › Daten exportieren und löschen</a>.':'Each field can be cleared. Delete all data under Family › 🗑️ Delete or under <a class=\"bq-inline-link\" href=\"#eltern/einstellungen/sicherung\" data-profile-data>Backup & data › Export and delete data</a>.'}</p><div class=\"bq-flow-nav\"><button class=\"bq-button btn primary\" type=\"submit\">${de?'Speichern':'Save'}</button></div><p id=\"pProfileMsg\" class=\"bq-error-text\" role=\"status\"></p></form>`;\n",
           "digest": "ef247af7bf2d6f2b7c4c3c5c4b203b8a9264197717f942c794791f498b000073"
         },
         {
-          "start": 4093,
+          "start": 4092,
           "count": 1,
           "before": "  schoolYearDone=up?(de?`Gespeichert: Jahrgangsstufe ${grade}. Die neue Klasse können Sie unter ⚙ bei „Schule und Klasse“ eintragen.`:`Saved: grade ${grade}. You can enter the new class under ⚙ in “School and class”.`):(de?`Gespeichert: Jahrgangsstufe ${grade}.`:`Saved: grade ${grade}.`);\n",
           "digest": "5b743a664056005d65cf81d96c305422c9001c37eb44588d5096afa4d462789b"
         },
         {
-          "start": 5140,
+          "start": 5139,
           "count": 1,
           "before": "  return `<p class=\"phow pmigr-line\">⚠️ ${de?'Datenumzug nicht abgeschlossen':'Data move not finished'} <button type=\"button\" class=\"bq-button btn small\" data-pgoto=\"sicherung\">${de?'Ansehen':'View'}</button></p>`;\n",
           "digest": "859dde193100260266052bd935f1845013b085f504cfcfcc24808916245bc6c7"
         },
         {
-          "start": 5181,
+          "start": 5180,
           "count": 1,
           "before": "  const list=gs.length?`<ul class=\"pgrants bq-stack\">${gs.slice().reverse().map(g=>`<li class=\"bq-table-row\"><span><b>${esc(name(g.grantee))}</b> · ${sc(g.scope)} · ${state(g)}</span>${grantActive(g)?` <button type=\"button\" class=\"bq-button btn small\" data-grantrevoke=\"${esc(g.id)}\">${de?'Beenden':'End'}</button>`:''}</li>`).join('')}</ul>`:`<p class=\"small\">${de?'Bisher hat niemand Einblick.':'Nobody has access so far.'}</p>`;\n",
           "digest": "bfabf2cfdd012776bf14394d0b76fd83fb73281e40a8befe920aebcfadeffb17"
         },
         {
-          "start": 5185,
+          "start": 5184,
           "count": 2,
           "before": "    <p>${de?'Eine Lehrkraft oder der Admin sieht den Lernstand, Namen, Geburtstag (Tag und Monat), Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben – befristet, nur lesend, jederzeit beendbar.':'A teacher or the admin sees your child’s progress, name, birthday (day and month), class and school only if you allow it here – for a limited time, read-only, and you can end it any time.'}</p>\n    ${list}${protokoll}${gs.length?`<p class=\"bq-muted\" data-grant-replacement-note>${de?'Gibt es für dieselbe Person schon eine laufende Freigabe, ersetzt die neue sie.':'If the same person already has an active grant, the new one replaces it.'}</p>`:''}<div class=\"bq-flow-nav\"><a class=\"bq-button bq-button--primary\" href=\"${parentHref('#eltern/einstellungen/freigaben/erteilen')}\" data-grant-form>${de?'Freigabe erteilen':'Grant access'}</a></div>`;\n",
           "digest": "960c0e56e91bc17f89b5b697b3ad930a58046ae1f22f2cb4380e7e800339e85c"
         },
         {
-          "start": 5309,
+          "start": 5308,
           "count": 5,
           "before": "  const de=PL()==='de';\n  return `${KONTO_UI&&kontoIch()?.art==='parent'?`<section class=\"bq-card\" data-backup-data><details class=\"bq-disclosure bq-disclosure--flush\" id=\"pDataExport\"><summary><h2>${de?'Daten exportieren und löschen':'Export and delete data'}</h2></summary><div class=\"bq-disclosure__body\">${kontoLoeschenInfoHTML(de)}<div class=\"bq-flow-nav\"><a class=\"bq-button bq-button--text\" href=\"${parentHref('#eltern/einstellungen/familie')}\" data-parent-data>${de?'Familie › Daten exportieren und löschen':'Family › Export and delete data'}</a></div></div></details></section>`:''}`;\n",
           "digest": "d5151b3fa2697d5aa85aadb457011e14a6216437e779697c4f1ef648be74ae39"
         },
         {
-          "start": 5518,
+          "start": 5507,
+          "count": 0,
+          "before": "function familySettingsSummary(){const de=PL()==='de';return `<div class=\"bq-row\"><p>${de?'Kind hinzufügen, zweiten Elternteil einladen':'Add a child, invite a second parent'}</p>${settingDialogButton('family',de?'Öffnen':'Open','text')}</div>`;}\n",
+          "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "start": 5516,
           "count": 0,
           "before": "  if(KONTO_UI&&kontoIch()){\n    if(kontoIch().art==='parent')s.push(['family',de?'Familie (nur mit Konto)':'Family (account required)',full?kontoFamilieHTML():familySettingsSummary()]);\n    if(!(adultUser&&adultUser.admin))s.push(['devices',de?'Meine Geräte (nur mit Konto)':'My devices (account required)',kontoGeraeteHTML()]);\n  }\n",
           "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {
-          "start": 5537,
+          "start": 5535,
           "count": 1,
           "before": "  return `<div class=\"bq-flow-nav\"><button type=\"button\" class=\"bq-button bq-button--secondary bq-back\" id=\"pAboutBack\">${de?'‹ Zurück':'‹ Back'}</button></div><h1 data-parent-about>${de?'Über Big Quest':'About Big Quest'}</h1><section class=\"bq-card\">${paragraphs[0]||''}</section><section class=\"bq-card\"><h2>${de?'Leitgedanken':'Principles'}</h2><p>Be curious. Be brave. Keep growing.</p><p>${de?'Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.':'Big Quest helps families practice. Decisions stay with the school, parents, and children.'}</p><div><a class=\"bq-button bq-button--text\" href=\"${parentHref('#eltern/konzept/principles')}\" data-phelp-concept=\"principles\">${de?'Leitgedanken lesen ›':'Read the principles ›'}</a></div></section><section class=\"bq-card\" data-about-version>${(paragraphs[1]||'').replace(/^<p>([^:]+:)/,'<p><strong>$1</strong>')}${versionAdminHTML({title:false,inline:true})}</section><div class=\"bq-about-links\"><div class=\"bq-actions\">${privacy?button('privacy',privacy.title):''}${button('imprint',de?'Impressum':'Legal notice')}${button('notice',de?'Hinweis zu Big Quest':'Big Quest notice')}${KONTO_UI&&kontoIch()?.art==='parent'?`<a class=\"bq-button bq-button--text\" href=\"${parentHref('#eltern/einstellungen/sicherung/daten')}\" data-parent-data>${de?'Daten exportieren und löschen ›':'Export and delete data ›'}</a>`:''}</div></div>${privacy?panel('privacy',privacy.title,privacy.body):''}${panel('imprint',de?'Impressum':'Legal notice',`<p>${de?'Wird ergänzt.':'To be added.'}</p>`)}${panel('notice',de?'Hinweis zu Big Quest':'Big Quest notice',`<p>${notice}</p>`)}${licence}`;\n",
           "digest": "80d73ef3aee931cacad53d4909ccd793801beb84c1b4c529fbe678aecef8a27f"
         },
         {
-          "start": 5544,
+          "start": 5542,
           "count": 2,
           "before": "    ? `<p>Eltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen.</p><p>Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: <a href=\"${KONTO_LOESCHEN_ANLEITUNG}\" target=\"_blank\" rel=\"noopener\">Anleitung für den Admin</a>.</p>`\n    : `<p>Parents save and delete a child’s data under ⚙ → “👪 Family” (📄 Data, 🗑️ Delete); “Delete my account” is there, too. It is deleted in the storage and on every device of the family, recordings included.</p><p>Older, encrypted versions stay in the storage’s history at GitHub; without the keys nobody can read them. On request the admin removes them, too: <a href=\"${KONTO_LOESCHEN_ANLEITUNG}\" target=\"_blank\" rel=\"noopener\">guide for the admin</a>.</p>`;\n",
           "digest": "0026f1e8ec75d4cc85bd1455ffc92665ec0f50acbce5d04c81b85831b6eea272"
         },
         {
-          "start": 5551,
+          "start": 5549,
           "count": 128,
           "before": "",
           "digest": "93dc7d32f03d15cc6b8c65f7b9de799c473f9e0c9cfecff7691a6355c0c75664"
         },
         {
-          "start": 5680,
+          "start": 5678,
           "count": 1,
           "before": "",
           "digest": "8fbac49f587443ff23e9549aaeb6727232e584271b1c47e54efb476732a0e980"
         },
         {
-          "start": 5689,
+          "start": 5681,
+          "count": 1,
+          "before": "  const child=secs.filter(x=>['settings','extras','reminder','backup','grants'].includes(x[0])),family=secs.filter(x=>['family','devices'].includes(x[0]));\n",
+          "digest": "9743e4b80b79bc554d7243343c747ca5671149946ffb61939793140250b3a6b3"
+        },
+        {
+          "start": 5683,
+          "count": 1,
+          "before": "    +(child.length?`<section class=\"bq-card pcard\">${!accountsOn()||viewedKid()?`<details class=\"bq-disclosure bq-disclosure--flush bq-disclosure--major\" id=\"pSettingsChildGroup\" open><summary><span class=\"bq-major-title\">${de?'Einstellungen für':'Settings for'} ${esc(playerName()||viewedKid()||(de?'Ihr Kind':'your child'))}</span></summary><div class=\"bq-disclosure__body\">${secHTML(child)}</div></details>`:secHTML(child)}</section>`:'')\n    +(family.length?`<section class=\"bq-card pcard\"><details class=\"bq-disclosure bq-disclosure--flush bq-disclosure--major\" id=\"pSettingsFamilyGroup\" open><summary><span class=\"bq-major-title\">${de?'Einstellungen für die Familie':'Family settings'}</span><span class=\"bq-muted\">${de?'gilt für alle Kinder und Geräte':'applies to all children and devices'}</span></summary><div class=\"bq-disclosure__body\">${secHTML(family)}</div></details></section>`:'');\n",
+          "digest": "0e94db97a16deae46caef77c21ba0ec04ace2c410ddd24cbf2b7a081df74242a"
+        },
+        {
+          "start": 5686,
           "count": 1,
           "before": "const SET_ROUTES={extras:'extras', kalender:'reminder',kind:'settings', sicherung:'backup', freigaben:'grants', konten:'accounts', ueber:'aboutapp', familie:'family', geraete:'devices'};\n",
           "digest": "2a9d91437555403fd35535054c41a0bcd00694798c1a506a1ecd1048ff2ec502"
         },
         {
-          "start": 5750,
-          "count": 1,
+          "start": 5747,
+          "count": 2,
           "before": "  if(parts[1]==='einstellungen')return {view:'settings',sec:parts[2]||null,detail:parts[2]==='sicherung'&&parts[3]==='daten'?'data':parts[2]==='freigaben'&&parts[3]==='erteilen'?'grant':parts[2]==='kind'&&parts[3]==='profil'?'profile':parts[2]==='kind'&&parts[3]==='schule'?'school':null};\n",
-          "digest": "ab27a70d19fd2b2724042143c13be788c42b9cc14a86bb951156dddc7a352ecc"
+          "digest": "eb5929db4f7643beec9af733f313320f2c3b4047b2d7def4bd337cd71963daf3"
         },
         {
-          "start": 5752,
+          "start": 5750,
           "count": 4,
           "before": "  if(parts[1]==='dialog')return {view:'settings',sec:'familie'};\n",
           "digest": "cfb75adc7bf4f1742e21189aa871036ffb95682900244d1cd8eaaf95d659bb49"
         },
         {
-          "start": 5774,
+          "start": 5772,
           "count": 1,
           "before": "  state.pview=isTeacher()&&r.view==='settings'?null:r.view;state.psubj=r.subject||null;\n",
           "digest": "c3f5f16cf23f4826728ddb77207bc073a8d0c467e932c32c70e0dd9724f54e4f"
         },
         {
-          "start": 5785,
+          "start": 5774,
+          "count": 1,
+          "before": "",
+          "digest": "b761f4bf69b93c015b11a3d3059207e5ea3fcc791336d375153e766786b82507"
+        },
+        {
+          "start": 5784,
           "count": 1,
           "before": "",
           "digest": "ad466c9f63c800d16537948511044ba32023d3c352c5b32761ab867bb983a0f8"
         },
         {
-          "start": 5805,
+          "start": 5804,
           "count": 2,
           "before": "    if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();window.scrollTo(0,0);parentRestoring=false;return true;\n",
           "digest": "af1c3c8b31be959bc041d8ae909a2456248289c9ba9935e1cb9747c32b495225"
         },
         {
-          "start": 5829,
+          "start": 5828,
           "count": 3,
           "before": "",
           "digest": "6ca1ec21c7244854d42af2afb3d1c9d8ffe632ec8d0dd0614e152407d02e482e"
         },
         {
-          "start": 5853,
+          "start": 5852,
           "count": 2,
           "before": "  return VIEW_HASH.settings+'/'+({family:'familie',profile:'kind',calendar:'kalender',grants:'freigaben',backup:'sicherung',devices:'geraete'}[target]||'kind');\n",
           "digest": "5b8773b5a3dbece63cc61dc2fb0c00b904777afaa75c3c83cb2f76303a7cd547"
         },
         {
-          "start": 6055,
+          "start": 6054,
           "count": 7,
           "before": "        \"Um den Lernstand eines Kindes zu sichern, öffnen Sie die Einstellungen. Wählen Sie „Sicherung & Daten“ und dann „Jetzt sichern“. Bewahren Sie die Datei sicher auf. Prüfen Sie vor dem Zurückspielen das ausgewählte Profil und das Datum der Sicherung.\",\n        \"Unter „Zugriff & Freigaben“ können Eltern einer Lehrkraft befristet Lesezugriff geben. Sie wählen, welche Daten Sie freigeben. Die Freigabe können Sie jederzeit beenden.\"\n",
           "digest": "fd83ceb64bf8246f65a8145b25eface40667c027cd2b7175108f948795ef5f05"
         },
         {
-          "start": 6068,
+          "start": 6067,
           "count": 7,
           "before": "        \"To back up a child’s progress, open Settings and choose “Backup & data,” then “Back up now.” Keep the file in a safe place. Before restoring it, check the selected profile and the date of the backup.\",\n        \"Parents can give a teacher temporary read-only access under “Access & grants.” Choose what to share. You can end access at any time.\"\n",
           "digest": "3910da8944ab9dd1c549210a1c55ffa1e8bc86d42af04ac0d9d575a66c6af2a4"
         },
         {
-          "start": 6079,
+          "start": 6078,
           "count": 5,
           "before": "",
           "digest": "43dca7d29bda9cfd1957d5ebe379587ce33831d3f26019bde16b4ae481522129"
         },
         {
-          "start": 6085,
+          "start": 6084,
           "count": 2,
           "before": "        \"Sicherung & Daten\",\n        \"Backup & data\"\n",
           "digest": "ae1d5e7c870ca908ed0ffa08755257985099b577e28156646889276b148cae41"
         },
         {
-          "start": 6090,
+          "start": 6089,
           "count": 2,
           "before": "        \"Zugriff & Freigaben\",\n        \"Access & grants\"\n",
           "digest": "22e1701c2f872ef93765ad5463772e530912295a74863f4247deb949f27d4623"
         },
         {
-          "start": 6120,
+          "start": 6119,
           "count": 1,
           "before": "",
           "digest": "33346d1cb5b6661fa996fefef0d3e2a43452b4b9fe288093bdd9ad264766cac3"
         },
         {
-          "start": 6138,
+          "start": 6137,
           "count": 1,
           "before": "  const de=PL()==='de',native=!!window.bigQuestNativeImport,name=esc(playerName()||viewedKid()||PT[PL()].child),practice=esc(PARENT_PRACTICE_NAME);\n",
           "digest": "aee70c07c0518099de75cb1d5b7dd1b82bbad7cd90639ef82901359b93ecdc51"
         },
         {
-          "start": 6141,
+          "start": 6140,
           "count": 1,
           "before": "    ['Kind anlegen','Erstellen Sie ein Profil für Ihr Kind. Auf einem eigenen Gerät scannen Sie den Start-QR-Code oder geben Benutzername und Startcode ein. Für dieses Gerät wählen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an. Sie können auch einen zweiten Elternteil einladen.','family','Familie'],\n",
           "digest": "e622da9fabbeae402c16a77ceef03ba297411726945ec3fe2ccbc9ccd18b13c2"
         },
         {
-          "start": 6146,
+          "start": 6145,
           "count": 2,
           "before": "    ['Lehrkraft freigeben (freiwillig)','Wenn eine Lehrkraft mitschauen soll, geben Sie der Lehrkraft Einblick: befristet, nur lesend und jederzeit beendbar. Das geht mit einem Konto.','grants','Zugriff & Freigaben'],\n    ['Regelmäßig sichern','Eine Sicherung als Datei schützt den Lernstand, zum Beispiel bei einem Gerätewechsel. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt.','backup','Sicherung & Daten']\n",
           "digest": "e6121f6e01ac78d23e15a803548d6023b5c164036fa34ceb038b90bea20f1b6f"
         },
         {
-          "start": 6149,
+          "start": 6148,
           "count": 1,
           "before": "    ['Add your child','Create a profile for your child. On a separate device, scan the start QR code or enter the user name and start code. To use this device, choose “Log in on this device.” You can add more children the same way and invite a second parent.','family','Family'],\n",
           "digest": "8413cf885552427d8461dee5025ed67a68ef339886a8bf6f6b243d400795ea45"
         },
         {
-          "start": 6154,
+          "start": 6153,
           "count": 2,
           "before": "    ['Give a teacher access (optional)','If a teacher should follow along, grant access for a limited time, with read-only permission that you can end at any time. This requires an account.','grants','Access & grants'],\n    ['Back up regularly','A backup file protects the learning record, for example when changing devices. It is best to make the backup on the device your child uses.','backup','Backup & data']\n",
           "digest": "fc7ca4767a298429aac4fb04b830339b3472962ee1a30d024f7f6595b585b92c"
         },
         {
-          "start": 6167,
+          "start": 6166,
           "count": 1,
           "before": "    ['devices','Wie verbinde ich ein weiteres Gerät?',`${faqGo('devices','⚙️ Einstellungen › Einstellungen für die Familie › Meine Geräte')} › „Weiteres Gerät verbinden“. Dann den QR-Code scannen oder den Link auf dem neuen Gerät öffnen.`],\n",
           "digest": "38eca60087ca0d89478f05f3d81a78c7693652845b27821fe21ee63bb18ea336"
         },
         {
-          "start": 6169,
+          "start": 6168,
           "count": 3,
           "before": "    ['backup','Wie sichere ich den Lernstand meines Kindes?',`${faqGo('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“. Die Datei können Sie zum Beispiel in „Dateien“ aufbewahren.`],\n    ['privacy','Wer sieht den Lernstand meines Kindes?',`Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ${faqGo('grants','⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben')}.`],\n    ['password','Passwort vergessen?',KONTO_UI?`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Für Ihr Kind: ${faqGo('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`:'Melden Sie sich mit Ihrem Startcode an. Ist er nicht mehr vorhanden oder funktioniert er nicht, hilft der Admin mit einem neuen Startcode. Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Der Lernstand Ihres Kindes bleibt erhalten.']\n",
           "digest": "f402919a86e778af2572f659c8d8b4706bb92da9b876dd7f9ff2bfb14dc2b26a"
         },
         {
-          "start": 6181,
+          "start": 6180,
           "count": 1,
           "before": "    ['devices','How do I connect another device?',`${faqGo('devices','⚙️ Settings › Family settings › My devices')} › “Connect another device.” Scan the QR code or open the link on the new device.`],\n",
           "digest": "832c7fb02b9230c9b7a6410da4d8f17f1f7997d29566d7e23dc2440693dc34e9"
         },
         {
-          "start": 6183,
+          "start": 6182,
           "count": 3,
           "before": "    ['backup','How do I back up my child’s learning record?',`${faqGo('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.” You can keep the file in Files, for example.`],\n    ['privacy','Who can see my child’s learning record?',`Your family. A teacher or the admin can see your child only with your permission: for a limited time, read-only, and revocable at any time. ${faqGo('grants','⚙️ Settings › Settings for your child › Access & grants')}`],\n    ['password','Forgot your password?',KONTO_UI?`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See “Lost access” under “Messages and solutions.” For your child: ${faqGo('family','⚙️ Settings › Family settings › Family')} › “🔑 New password.” The learning record stays.`:'Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See “Lost access” under “Messages and solutions.” Your child’s learning record stays.']\n",
           "digest": "4d6bba6e1388b47247c6b8d4b901dee76a91e88d7fc6c1e0994172999a8a41ef"
         },
         {
-          "start": 6191,
+          "start": 6190,
           "count": 1,
           "before": "  const issue=(code,title,parts)=>`<details class=\"pissue\" data-issue=\"${code}\"><summary>${issueSummary(code,title)}</summary>${parts.map((p,i)=>`<h4>${(de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'])[i]}</h4>${issuePart(code,p,i)}`).join('')}${code==='BQ-1001'?`<p>${goto(canBackup()?'backup':'migration',de?(canBackup()?'Zum aktuellen Hinweis unter Sicherung & Daten':'Zum aktuellen Hinweis in der Übersicht'):(canBackup()?'Open the current notice under Backup & data':'Open the current notice on the overview'))}</p>`:''}${BQ_SUPPORT_EMAIL?`<button type=\"button\" class=\"bq-button btn small\" data-support-mail=\"${code}\">${de?'✉️ Per E-Mail melden':'✉️ Report by email'}</button><p class=\"small\">${de?'Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie können den Text vor dem Absenden ändern.':'The email includes the code, version, device, browser, and date, with no child data. You can edit it before sending.'}</p>`:''}${code==='BQ-2001'?`<p class=\"small\">${de?'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.':'This information is also on the login page under “❓ Help.”'}</p>`:''}</details>`;\n",
           "digest": "152cf49eec1431bf70e651524e6f118903c13ea6bf84f747c51798cb494df6e8"
         },
         {
-          "start": 6196,
+          "start": 6195,
           "count": 1,
           "before": "      `Big Quest nur in einem Fenster öffnen und nicht im privaten Modus des Browsers. Auf dem Gerät Speicherplatz freigeben, zum Beispiel nicht mehr benötigte Fotos oder Apps löschen. ${canBackup()?`Den Lernstand sichern: ${faqGo('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“.`:'Falls Sicherung & Daten hier nicht verfügbar ist, können Sie den Admin um Hilfe bei einer Sicherung bitten.'} Falls dort der Hinweis zur Datenaktualisierung steht und Sie die Berechtigung haben, können Sie dort „Erneut versuchen“ wählen.`]),\n",
           "digest": "35e287ce1a5bcb1efff7e5995bfd6dda293cce3bf6f1250eed3b1e31fa20aee9"
         },
         {
-          "start": 6202,
+          "start": 6201,
           "count": 1,
           "before": "      `Open Big Quest in only one window and avoid private browsing. Free up storage on the device, for example, by removing photos or apps you no longer need. ${canBackup()?`Back up the learning record: ${faqGo('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.”`:'If Backup & data is unavailable here, you can ask the admin for help with a backup.'} If the data update notice is there and you have permission, you can choose “Try again” there.`]),\n",
           "digest": "95141dceefd737f1f3d8603960244ec43a0bece4cea48cd70c45185079bb14c2"
         },
         {
-          "start": 6250,
+          "start": 6205,
+          "count": 1,
+          "before": "  return `<details class=\"phelp-section\" id=\"pFirstSteps\" open><summary>${parentHelpHeading(0)}</summary><div class=\"bq-stack\"><ol class=\"steps pfirststeps bq-step-list\">${steps.map(([title,text,target,label],i)=>`<li class=\"bq-step-row\"><span class=\"bq-step-number\" data-bq-ordinal aria-hidden=\"true\">${i+1}</span><div><b>${title.replace(/\\s+\\((freiwillig|optional)\\)$/,'')}</b>${title.match(/\\((freiwillig|optional)\\)$/)?` <span class=\"bq-muted\">${title.match(/\\((freiwillig|optional)\\)$/)[0]}</span>`:''}<p>${text}</p></div><a class=\"bq-button bq-button--text\" href=\"${helpGoHash(target)}\" ${target==='evaluationNew'?'data-evaluation-new':`data-help-go=\"${target}\"`}>${target==='evaluationNew'&&de?'Evaluations':label} ›</a></li>`).join('')}</ol></div></details><details class=\"phelp-section\" id=\"pQuickAnswers\"><summary>${parentHelpHeading(1)}</summary><div class=\"bq-faq\">${faq.filter(([key])=>key!=='ipad'||native).map(([key,title,text])=>`<details class=\"pfaq\" data-faq=\"${key}\"${key==='colors'?' open':''}><summary>${title}</summary><div class=\"bq-inline-body\">${key==='support'?supportGuideHTML():`<p>${key==='colors'?colorFAQ(text):text}</p>`}${key==='goal'?GAP_TEXT[PL()].help.text:''}${key==='evaluation'?schoolStandardCatalogHTML():''}${parentLearnMore(key)}</div></details>`).join('')}</div></details><details class=\"pissues phelp-section\" id=\"pMessages\"><summary>${parentHelpHeading(2)}</summary><div class=\"bq-stack\"><p>${de?'Zeigt Big Quest eine Meldung mit Nummer (BQ-…), finden Sie hier, was sie bedeutet und was Sie tun können.':'If Big Quest shows a message with a code (BQ-…), find its meaning and what you can do here.'}</p>${issues.join('')}${parentLoadingHelpHTML()}${syncRejectionsHTML()}</div></details>\n",
+          "digest": "bcc177cdf6c0f44120d3731a8d5852a53eef729b975c8812f63b1eccf60ee028"
+        },
+        {
+          "start": 6249,
           "count": 1,
           "before": "  if(state.routeKidUnavailable)html+=`<p class=\"phow\" role=\"status\" id=\"pRouteUnavailable\">${de?'Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.':'This child is not available in your current view. Choose a child you can access.'}</p>`;\n",
           "digest": "b012f9a63672478c5e3cb7df54960086ae11be51b5e85aa0730cb9fac899269c"
         },
         {
-          "start": 6252,
+          "start": 6251,
           "count": 1,
           "before": "  else if(state.pview==='settings'&&!teacher) html+=settingsViewHTML(secHTML);\n",
           "digest": "ac7a0842149dcfdd641eab052f29f6eb609212f6b3bc69d16f3396a82b49d8da"
         },
         {
-          "start": 6273,
+          "start": 6272,
           "count": 13,
           "before": "",
           "digest": "a26512e8b8089ed5c3f59d8fdd8a31a6ee3617e9df1e912e0269731379502b24"
         },
         {
-          "start": 6312,
+          "start": 6311,
           "count": 1,
           "before": "",
           "digest": "ea70de8e634e94d1ebff76ebb620c98170b2e22acbaaea4f90e8c0e48ac209de"
         },
         {
-          "start": 6316,
+          "start": 6315,
           "count": 2,
           "before": "  [['#pSettings','settings'],['#pHelp','help'],['#pPractice','practice'],['#pAbout','aboutapp']].forEach(([sel,view])=>{ const b=$(sel); if(b) b.addEventListener('click',e=>{ if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();} if(!parentAccess) return; closeParentPopup(false);if(view==='settings'&&isTeacher())return;openParentView(view); }); });\n  ['#pSetBack','#pHelpBack','#pPracticeBack','#pAboutBack','#pConceptBack','#pManualBack'].forEach(sel=>{const b=$(sel);if(b)b.addEventListener('click',e=>{if(b.tagName==='A'){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();}if(b.hasAttribute('data-settings-back')){const previous=parentReadings.get(parentEntry?.previous);if(previous?.hash.split('?')[0]==='#eltern/einstellungen'){rememberParent();history.back();}else{rememberParent();const previous=parentEntry?.previous||null;history.replaceState(null,'',parentHref('#eltern/einstellungen'));startParentEntry(previous);applyParentRoute();}}else if(sel==='#pHelpBack')returnToParentOverview();\n",
           "digest": "78e92ab76fad1d322535d063fe805e5de863c04b0e0ec96819286bf569ff97fd"
         },
         {
-          "start": 6660,
+          "start": 6659,
           "count": 1,
           "before": "    const k=b.dataset.parentChild;if(!parentAccess||!kidChoices().includes(k))return;closeParentPopup(false);rememberParent();const session=studentSession();viewUser=(session&&session.user===k)?null:k;state.routeKidUnavailable=false;state.routeKidId=null;state.psubj=null;state.sopen=[];schoolEvaluationCancel();const r=parentRoute(),hash=state.pview?(VIEW_HASH[state.pview]+(r?.sec?'/'+r.sec:'')):'#eltern';navigateParent(hash,false);$('#pKidTrigger')?.focus({preventScroll:true});\n",
           "digest": "4c7e035243baf0dca32dadf8180c3df56082daf69caf2c2c7a4d2dd9f921f557"
         },
         {
-          "start": 6678,
+          "start": 6677,
           "count": 1,
           "before": "  const menu=`<nav class=\"bq-parent-popup bq-parent-menu\" id=\"pMenuPopup\" hidden aria-label=\"${de?'Elternmenü':'Grown-ups menu'}\">${KONTO_UI&&kontoIch()?`<button type=\"button\" class=\"bq-button bq-button--secondary bq-parent-item\" id=\"kMeinProfil\">${de?'Mein Profil':'My profile'} · ${esc(kontoEigenerName()||kontoIch().anmeldename)}</button>`:''}<a class=\"bq-button bq-button--secondary bq-parent-item\" id=\"pPractice\" href=\"${esc(parentHref(VIEW_HASH.practice))}\"${state.pview==='practice'?' aria-current=\"page\"':''}>${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'}</a>${isTeacher()?'':`<a class=\"bq-button bq-button--secondary bq-parent-item\" id=\"pSettings\" href=\"${esc(parentHref(VIEW_HASH.settings))}\"${state.pview==='settings'?' aria-current=\"page\"':''}>${de?'⚙ Einstellungen':'⚙ Settings'}</a>`}<a class=\"bq-button bq-button--secondary bq-parent-item\" id=\"pAbout\" href=\"${esc(parentHref(VIEW_HASH.aboutapp))}\"${state.pview==='aboutapp'?' aria-current=\"page\"':''}>${de?'Über Big Quest':'About Big Quest'}</a>${accountsOn()&&adultUser?.admin?`<a class=\"bq-button bq-button--secondary bq-parent-item\" id=\"pAdmin\" href=\"${esc(parentHref('#eltern/kapitel/administration'))}\">🛠 Administration</a>`:''}</nav>`;\n",
           "digest": "a98c4375e1d91408dbdd9cbdac8e59f4f59f907ab58cccd952aac86f83f5b50e"
         },
         {
-          "start": 6911,
+          "start": 6910,
           "count": 2,
           "before": "    ? `<h2>Willkommen, ${esc(u.user)}!</h2><ul class=\"welcome\"><li>📱 ${KONTO_UI?'<b>Auf allen Ihren Geräten:</b> Der Lernstand Ihrer Kinder kommt nach dem Abgleich auf jedes Gerät, auf dem Sie angemeldet sind.'+(u.role==='parent' && !u.admin?' Kinder legen Sie unter <b>⚙️ → „👪 Familie“</b> an.':''):'<b>Daten nur auf diesem Gerät:</b> Den Lernstand des Kindes sehen Sie auf dem Gerät, auf dem es übt.'}</li><li>🔑 ${KONTO_UI?'Ihr Passwort gilt auf allen Ihren Geräten: dort mit Benutzername und Passwort anmelden. Passwort vergessen? Dann hilft Ihr Wiederherstellungscode.':'Ihr Passwort gilt nur auf diesem Gerät. Auf einem weiteren Gerät einmal mit dem Startcode anmelden.'}</li><li>🚪 Sie bleiben angemeldet, bis Sie <b>Abmelden</b> tippen. Auf dem Gerät des Kindes nach dem Nachsehen bitte abmelden.</li><li>📖 Die Hilfe finden Sie oben unter <b>?</b>, Sicherung und Freigaben unter <b>⚙️</b>. ⓘ erklärt einzelne Abschnitte.</li></ul><button class=\"bq-button btn primary\" id=\"welcomeGo\" type=\"button\">Los geht’s</button>`\n    : `<h2>Welcome, ${esc(u.user)}!</h2><ul class=\"welcome\"><li>📱 ${KONTO_UI?'<b>On all your devices:</b> after the sync your children’s progress is on every device where you are logged in.'+(u.role==='parent' && !u.admin?' Add children under <b>⚙️ → “👪 Family”</b>.':''):'<b>Data only on this device:</b> you see your child’s progress on the device where they practice.'}</li><li>🔑 ${KONTO_UI?'Your password works on all your devices: log in there with your user name and password. Forgot it? Your recovery code helps.':'Your password works only on this device. On another device, log in once with the start code.'}</li><li>🚪 You stay logged in until you tap <b>Log out</b>. On your child’s device, please log out when you are done.</li><li>📖 Help is at the top under <b>?</b>, backup and grants under <b>⚙️</b>. ⓘ explains each section.</li></ul><button class=\"bq-button btn primary\" id=\"welcomeGo\" type=\"button\">Let’s go</button>`;\n",
           "digest": "44c4c74961d0f9909736b18f9c29287f16890bc4a27d4da56705a380a2a6aaf4"
+        },
+        {
+          "start": 7465,
+          "count": 1,
+          "before": "",
+          "digest": "ff3be901869199b30b661fea09f24835f3d7c7a86b7d7a927d8598d911400385"
+        },
+        {
+          "start": 7470,
+          "count": 1,
+          "before": "  if(!box || !kontoCodeHinweis || !adultUser || adultUser.user!==kontoCodeHinweis.user) return;\n",
+          "digest": "2adddb4fc1e7fbd0a99e9586935a1762b94691e069908f24b93ee819f009d890"
         },
         {
           "start": 8169,
@@ -390,145 +444,169 @@
           "digest": "2c1ad9d902651ff55ed487a9bfc81c4472d2b51c30b5f48d1c27eca1460dfdff"
         },
         {
-          "start": 8502,
-          "count": 2,
-          "before": "  const current=()=>parentAccess&&epoch===parentEpoch&&owner===kontoIch()?.kennung&&panel===kontoBlatt;\n",
-          "digest": "afb87572de511a61a0ab7c7ed92fe8f82605db04d77e41648196e555a958f9d4"
+          "start": 8501,
+          "count": 4,
+          "before": "    kind==='withdraw'?null:panel?.geraet||null]);\n  const current=()=>parentAccess&&epoch===parentEpoch&&owner===kontoIch()?.kennung&&panel===kontoBlatt;\n",
+          "digest": "793f57da372aae045507f8f8728bef0966f79c27748cf46a2d46b7393cd4ac5e"
         },
         {
-          "start": 8575,
+          "start": 8510,
+          "count": 1,
+          "before": "  const op={running:true,current,started:write&&kind!=='invite'&&kind!=='remove'};\n",
+          "digest": "56e617dca1d9384cdc5fe4cab9bfcd3e115e9b809eae06eced3a2f7fd7e451c0"
+        },
+        {
+          "start": 8576,
           "count": 7,
           "before": "",
           "digest": "d0c8ca3339b16ed8c5b5f5b08417d50244bf513e0f05e7c12ba7bca76f86ef86"
         },
         {
-          "start": 8584,
+          "start": 8585,
           "count": 3,
           "before": "    else if(m2){m2.hidden=false;m2.className='bq-notice bq-notice--error';m2.textContent=kontoFehler(err);}\n",
           "digest": "079d84b540908659db793af6011310e0de5ae8dab660bbe7552bfa605cab781e"
         },
         {
-          "start": 8620,
+          "start": 8621,
           "count": 2,
           "before": "  const k=kontoIch(), c=k && kontoVerb(k).kinder.find(x=>x.id===kind); if(!c) return;\n",
           "digest": "758bfc50e50eca29709713b48af122609df4df7765b366550879c57a0d38bc4c"
         },
         {
-          "start": 8624,
+          "start": 8625,
           "count": 1,
           "before": "",
           "digest": "37e493863e8d05fae406744931efc757b3d3a481f964f27fbb6b921c3f28938b"
         },
         {
-          "start": 8626,
+          "start": 8627,
           "count": 1,
           "before": "    if(!op.current()||!kontoVerb(kontoIch()).kinder.some(x=>x.id===kind))return;\n",
           "digest": "aab24bd58f685288af70b01d38d606528550e5f3cfcc2b2762046a9bbf4e1e35"
         },
         {
-          "start": 8688,
+          "start": 8689,
           "count": 5,
           "before": "  const de=PL()==='de', q=s=>body.querySelector(s), an=(s,f)=>{ const e=q(s); if(e) e.addEventListener('click',f); }, form=(s,f)=>{ const e=q(s); if(e) e.addEventListener('submit',ev=>{ ev.preventDefault(); if(parentAccess) f(); }); };\n",
           "digest": "8e5b10303b7859766ba8a3cae50c76c367ac833362c486cb9624ac05e78a398a"
         },
         {
-          "start": 8710,
-          "count": 1,
-          "before": "  an('#kMeinProfil',()=>{if(parentAccess&&kontoIch())kontoBlattZeigen({art:'meinProfil'});});\n",
-          "digest": "d1a19723bad91dd4e182273393062aef47a30e775602ccdd363a5c0bae1650d7"
+          "start": 8709,
+          "count": 5,
+          "before": "  body.querySelectorAll('[data-account-page-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(parentAccess)navigateParent(b.dataset.accountPageBack);}));\n  an('#kBack',closeParentView);\n  an('#kMeinProfil',()=>{if(parentAccess&&kontoIch())kontoBlattZeigen({art:'meinProfil'});});\n",
+          "digest": "1897d7c37d96c35ab522ddbfe22b6fcafaf2b1a82f9ff0419b6d4bd525325a72"
         },
         {
-          "start": 8727,
+          "start": 8730,
           "count": 2,
           "before": "  body.querySelectorAll('[data-kneu]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const c=kontoVerb(kontoIch()).kinder.find(c=>c.id===b.dataset.kneu);if(c)kontoBlattZeigen({art:'frageneu',kind:c.id,name:kontoKindName(c.id,c.name),geraetEntfernt:false});}));\n  body.querySelectorAll('[data-kzurueck]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess) return; const id=b.dataset.kzurueck; kontoSchritt(b, async op=>{ const z=kontoZugang(); await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id, now:Date.now()}); await kontoNachweis(op); renderSheets(); },null,'withdraw',id); }));\n",
           "digest": "2844782063f87a09e35070c742bcfb29be7444bb36d1424cb7e5519af2f530ae"
         },
         {
-          "start": 8730,
+          "start": 8733,
           "count": 1,
           "before": "    if(!parentAccess) return;\n",
           "digest": "ee868e1d93e76afb9597ef765296f960387f3c54193febc624c50f9bb1761918"
         },
         {
-          "start": 8733,
+          "start": 8736,
           "count": 1,
           "before": "",
           "digest": "dd1da14c7147322e52ba56e30e4ab5ad6668f636f05fb4a952bfcd177565544d"
         },
         {
-          "start": 8750,
+          "start": 8753,
           "count": 2,
           "before": "  an('#kWegJa',()=>{ const b=kontoBlatt; kontoSchritt('#kWegJa', async op=>{ const z=kontoZugang(); await anmGeraetEntfernen({ablage:localStorage, zugang:z, konto:kontoIch(), person:b.kind, geraet:b.geraet, now:Date.now()}); await kontoNachweis(op); kontoBlattZeigen({art:'frageneu', kind:b.kind, name:b.name}); }); });\n  body.querySelectorAll('[data-kexport]').forEach(b=>b.addEventListener('click',()=>{ if(parentAccess) kontoExport(b.dataset.kexport,b); }));\n",
           "digest": "42a7c18eae6f01363a6197f943f9b7c36542302a8468556040c2dfbff2ec8742"
         },
         {
-          "start": 8753,
+          "start": 8756,
           "count": 1,
           "before": "    if(!parentAccess) return;\n",
           "digest": "9825e9ce8638149a85046ac598392f7b93160fdddfd63a71088757f18c810d29"
         },
         {
-          "start": 8765,
+          "start": 8768,
           "count": 1,
           "before": "",
           "digest": "e0d77d2a905454a6157fda3cee0503d0265500a211b28ca7498ed524dfed603a"
         },
         {
-          "start": 8781,
+          "start": 8784,
           "count": 5,
           "before": "      const familie=kontoVerb(me).familie;\n",
           "digest": "fce519e6a4503a6d5cd20cd68efb8399e56a204cd544b9695550c04816a54375"
         },
         {
-          "start": 9830,
+          "start": 8812,
+          "count": 3,
+          "before": "      if(!op.current())return;\n",
+          "digest": "9778335fe7317d8c495503105e00fe6f8358b64d57030d51f359218fa4309cbb"
+        },
+        {
+          "start": 8816,
+          "count": 2,
+          "before": "      if(!op.current())return;\n      kontoCodeHinweis={user,code:neu.wiederherstellungscode};\n",
+          "digest": "7d788b8c0c245635eff1715c459c2f6e9dc7c823d6944c94f1ffcd979a666037"
+        },
+        {
+          "start": 8819,
+          "count": 10,
+          "before": "      if(!op.current())return;\n",
+          "digest": "3f1bf4187828624509ff61a143fc5289bd77191547524508c37fad7f230c5c28"
+        },
+        {
+          "start": 9844,
           "count": 1,
           "before": "  adultDe:[['Einmal einrichten:','den Link Ihrer Einladung öffnen oder ihren QR-Code mit der Kamera scannen: Das Gerät wird verbunden („✅ Gerät verbunden“), Ihr Benutzername steht schon da. Dann ein eigenes Passwort festlegen – Ihr Gerät schlägt ein starkes vor und merkt es sich. Danach den Wiederherstellungscode sichern: im Passwortspeicher und als Datei. Freiwillig: Teilen → „Zum Home-Bildschirm“. Big Quest dort hat einen eigenen Speicher und fragt einmal nach dem Zugangscode: „📷 QR-Code scannen“ (Einladung, oder ⚙️ → „📱 Meine Geräte“ → „Weiteres Gerät verbinden“) oder den Link einfügen.'],\n",
           "digest": "25808b9870352b35f5d7c2d641dde01883e23783b12f389d4d50407dcbad371d"
         },
         {
-          "start": 9832,
+          "start": 9846,
           "count": 1,
           "before": "    ['Kind anmelden:','unter ⚙️ → „👪 Familie“ → „Kind anlegen“: Big Quest zeigt einen Start-QR-Code. Auf dem Gerät des Kindes die Kamera darauf richten (oder in Big Quest „📷 QR-Code scannen“) und zusammen ein Merkpasswort wählen. Auf weiteren Geräten: Benutzername und Passwort. Passwort vergessen? Dort „Neues Passwort“ – der Lernstand bleibt. Geschwister am selben Gerät wählen sich unter „Who\\'s here?“ aus. Geräte entfernen und den Zugang neu absichern: ⚙️ → „📱 Meine Geräte“.'],\n",
           "digest": "377c43e2fbb18038359f4a829cb90c23ba67eec71935883f03470c5c8f697e3e"
         },
         {
-          "start": 9834,
+          "start": 9848,
           "count": 1,
           "before": "  adultEn:[['Set up once:','open the link of your invitation or scan its QR code with the camera: the device gets connected (“✅ Device connected”) and your user name is already there. Then choose your own password – your device suggests a strong one and remembers it. Next, save the recovery code: in the password manager and as a file. Optional: Share → “Add to Home Screen”. Big Quest there has its own storage and asks once for the access code: “📷 Scan QR code” (the invitation, or ⚙️ → “📱 My devices” → “Connect another device”) or paste the link.'],\n",
           "digest": "5b7c081413fb55ca35fb40d1fc61b96b83c435c9eb91f004b28aadbb39aeb190"
         },
         {
-          "start": 9836,
+          "start": 9850,
           "count": 1,
           "before": "    ['Log in your child:','under ⚙️ → “👪 Family” → “Add a child”: Big Quest shows a start QR code. On your child’s device, point the camera at it (or tap “📷 Scan QR code” in Big Quest) and choose a memorable password together. On other devices: user name and password. Forgot the password? There, “New password” – the progress stays. Siblings on the same device pick themselves under “Who\\'s here?”. Remove devices and secure access again: ⚙️ → “📱 My devices”.'],\n",
           "digest": "b5d5a7fcd0ce02c976823bd02bb375e644c95a820e6d6290cf09b06f2398053d"
         },
         {
-          "start": 9867,
+          "start": 9881,
           "count": 2,
           "before": "const GO = (sec, label) => `<a class=\"pgo\" href=\"#eltern/einstellungen/${sec}\" data-pgoto=\"${sec}\">⚙️ → „${label}“</a>`;\nconst GO_EN = (sec, label) => `<a class=\"pgo\" href=\"#eltern/einstellungen/${sec}\" data-pgoto=\"${sec}\">⚙️ → “${label}”</a>`;\n",
           "digest": "a84879f949ea3fd3fdd0ed7badd10427d446ea40b554cacf528baf1bf47a5e37"
         },
         {
-          "start": 9874,
+          "start": 9888,
           "count": 2,
           "before": "<li><b>Sichern:</b> einmal im Monat, auf dem Gerät des Kindes: ${GO('sicherung','💾 Sicherung & Daten')}.</li>\n<li><b>Freigaben:</b> Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – dann mit Vor- und Nachnamen, Geburtstag (Tag und Monat), Klasse und Schule, aber ohne Emoji und Einstellungen: ${GO('freigaben','🔐 Zugriff & Freigaben')}.</li>\n",
           "digest": "bb6d6d935541bfc778d4adf25a8f30a25a669446c012196f9e02a9e441e08dc5"
         },
         {
-          "start": 9883,
+          "start": 9897,
           "count": 2,
           "before": "<li><b>Back up:</b> once a month, on your child’s device: ${GO_EN('sicherung','💾 Backup & data')}.</li>\n<li><b>Grants:</b> a teacher or the admin sees your child only with your grant – then with first and last name, birthday (day and month), class and school, but without emoji and settings: ${GO_EN('freigaben','🔐 Access & grants')}.</li>\n",
           "digest": "2ed7822184598f21c337d93a2219f9ae660c2b139f758a49a5c70f65a698c42e"
         },
         {
-          "start": 10011,
+          "start": 10025,
           "count": 1,
           "before": "<p><b>Konten und Rechte:</b> Jede Person hat ein eigenes Konto mit einer festen, zufälligen Kennung; Passwörter und Startcodes speichert Big Quest nur als Prüfwert, nie im Klartext. Eltern sehen nur ihre eigenen Kinder, eine Lehrkraft oder der Admin ein Kind nur mit Freigabe der Eltern (Einzelheiten im Elternbereich unter ⚙ → „🔐 Zugriff & Freigaben“).</p>\n",
           "digest": "fcfbf9efea63b7d8f61ef8605ebbf0b8c471f68190f69b0e7ae823028848fc26"
         },
         {
-          "start": 10106,
+          "start": 10120,
           "count": 1,
           "before": "<p><b>Accounts and rights:</b> every person has their own account with a fixed, random ID; passwords and start codes are stored only as check values, never in plain text. Parents see only their own children, a teacher or the admin sees a child only with a grant from the parents (details in the grown-ups area under ⚙ → “🔐 Access & grants”).</p>\n",
           "digest": "b33668728978d61c23063c903b9f1308e3531fd4656342878b95ecfe64f4c359"
@@ -538,8 +616,8 @@
   },
   "functions": {
     "bqPresent": {
-      "afterSHA256": "8c6acf19ea74ca2b834973f50bdfa606d052ab376959812746abc4bfa26bc0f2",
-      "length": 8565,
+      "afterSHA256": "e1808675ae5d5833c6dc973828dd7d6012fd9a3bcb7c6b0aaffdce35bbf3e525",
+      "length": 8466,
       "before": "function bqPresent(root) {\n if(typeof Element==='undefined'||!(root instanceof Element))return;\n root.querySelectorAll('[data-native-check]').forEach(b=>{if(b.dataset.checkBound)return;b.dataset.checkBound='1';b.addEventListener('click',()=>{const input=root.querySelector('#'+b.dataset.nativeCheck);if(!input||input.disabled)return;input.click();b.setAttribute('aria-checked',String(input.checked));});});\n root.querySelectorAll('[data-select-field]').forEach(b=>{if(b.dataset.selectBound)return;b.dataset.selectBound='1';b.addEventListener('click',()=>{const field=root.querySelector('#'+b.dataset.selectField);if(!field)return;field.value=b.dataset.selectValue;root.querySelectorAll('[data-select-field=\"'+b.dataset.selectField+'\"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.selectValue===field.value)));field.dispatchEvent(new Event('change',{bubbles:true}));});});\n const each=(selector,fn)=>{if(root.matches(selector))fn(root);root.querySelectorAll(selector).forEach(fn);};\n for(const [selector,classes]of bqRecipes)each(selector,e=>{if(e.matches('.pschool .dt .pst,.psrub .pst')&&classes.startsWith('bq-badge'))return;for(const c of classes.split(' '))if(!e.classList.contains(c))e.classList.add(c);});\n each('#pEvaluations .pseval-effect [data-pquest],#pEvaluations [data-psdetrow] [data-pquest]',e=>{const name=WORLDS[e.dataset.pquest]?.name;if(name&&e.textContent===name+' ›')e.textContent=name;});\n each('.pschool .dt .pst,.psrub .pst',e=>{const stage=['rs','c','m','e'].find(k=>e.classList.contains(k));if(stage)e.classList.add('bq-rating-text--'+stage);});\n each('details.pcard:not(.bq-card-disclosure),.ppractice-subject,.ppractice-group,#pManualFocus,#pAllUnlocks',e=>{\n  if(e.querySelector(':scope > .bq-disclosure__body'))return;\n  const body=document.createElement('div');body.className='bq-disclosure__body';\n  for(const n of [...e.childNodes])if(!(n instanceof Element&&n.tagName==='SUMMARY'))body.append(n);\n  e.append(body);\n });\n each('#aboutBody .pissue,#aboutBody .pbasis',e=>{\n  if(e.querySelector(':scope > .bq-inline-body'))return;\n  const body=document.createElement('div');body.className='bq-inline-body';\n  for(const node of [...e.childNodes])if(!(node instanceof Element&&node.tagName==='SUMMARY'))body.append(node);\n  e.append(body);\n });\n each('#aboutBody label',e=>{\n  if(e.closest('[data-eval-remap-context]')||e.matches('[for=\"kVerbLink\"],#reminderForm label[for=\"reminderTime\"],#reminderForm label[for=\"reminderText\"],[data-account-panel=\"erneuern\"] label[for=\"kErnAlt\"],[data-account-panel=\"erneuern\"] label[for=\"kErnNeu1\"],[data-account-panel=\"erneuern\"] label[for=\"kErnNeu2\"]')){e.classList.add('bq-field');return;}\n  if(e.matches('.btn')||e.closest('.psfilters')||e.querySelector('input[type=\"checkbox\"],input[type=\"radio\"]'))return;\n  e.classList.add('bq-field','bq-dialog-field');\n  if(!e.querySelector(':scope > strong')){const title=document.createElement('strong');for(const n of [...e.childNodes])if(n.nodeType===3)title.append(n);if(title.textContent.trim())e.prepend(title);}\n });\n const wrapAction=e=>{const parent=e.parentElement;if(!e.closest('.phdr')&&e.matches('#aboutBody .btn')&&parent.matches('.bq-card,.login-form,.pseval-fields,#pSchoolEvaluation,.pseval-document fieldset,.row')){const actions=document.createElement('div');actions.className='bq-actions';parent.insertBefore(actions,e);actions.append(e);}};\n each('#aboutBody label.btn',wrapAction);\n each('button',e=>{\n  if(e.classList.contains('bq-button')&&!e.matches('.btn,.info-btn,.iconbtn,.pw-toggle,.linkbtn')&&e.matches('.bq-parent-header button,.bq-family-form button,.bq-exit-question button,[data-about-toggle],#pAboutBack'))return;\n  // Canonical switches/checks are independent controls, never button variants.\n  if(e.matches('.bq-check,.bq-switch,.psw')){e.classList.remove('bq-button','bq-button--primary','bq-button--secondary','bq-button--small','bq-button--text');return;}\n  const special=e.matches('.subject,.psubject,.world,.today,.door,.badge-chip,.tree-open');\n  if(!special)e.classList.add('bq-button');\n  const inline=e.matches('.pquest-link')&&!!e.closest('p,li,.bq-detail-table');\n  if(inline){e.classList.remove('bq-button');e.classList.add('bq-inline-link');}\n  else if(e.matches('.info-btn,.iconbtn,.pw-toggle'))e.classList.add('bq-button','bq-button--icon','bq-button--text');\n  if(e.matches('#kLoeschGo,#kKlGo'))e.classList.add('bq-button--danger');\n  const primary=e.matches('[data-evaluation-new],[data-eval-action=\"open\"],#kKindAnlegen,[data-backup],#pSchoolEvaluation button[type=\"submit\"],[data-eval-action=\"ai\"],[data-eval-action=\"review\"],[data-eval-action=\"import\"],#kKindHier,[data-punlock],[data-request-enable]')&&!e.matches('[data-eval-remap-context] [data-eval-editor-actions] button[type=\"submit\"]');\n  const back=e.matches('#pBack,#pSetBack,#pHelpBack,#pPracticeBack,#pAboutBack,#kBack,[data-settings-back],[data-practice-go]');\n  const familyBack=e.matches('#kBack')&&!!e.closest('[data-account-page=\"family\"]');\n  e.classList.toggle('bq-button--primary',!special&&!e.matches('.bq-button--danger,.danger')&&(primary||e.classList.contains('primary')||e.classList.contains('bq-button--primary')));\n  e.classList.toggle('bq-back',back);\n  e.classList.toggle('bq-button--text',!special&&(e.classList.contains('bq-button--text')||e.classList.contains('ghost')||e.matches('.info-btn,.iconbtn,.pw-toggle,.linkbtn')));\n  e.classList.toggle('bq-button--small',!primary&&(!back||familyBack)&&(e.classList.contains('small')||e.classList.contains('bq-button--small')));\n  e.classList.toggle('bq-button--secondary',!special&&!e.closest('.phdr')&&!e.matches('.bq-button--primary,.bq-button--text,.bq-button--danger,.danger')&&(e.classList.contains('bq-button--secondary')||back||e.matches('#aboutBody .btn,#aboutBody .pfmode [data-fmode]')));\n  if(!special)wrapAction(e);\n });\n each('[data-preview-answer=\"mc\"]',e=>{const value=e.classList.contains('correct')?'✓':e.classList.contains('wrong')?'×':'';let mark=e.querySelector('[data-preview-result]');if(value&&!mark){mark=document.createElement('span');mark.dataset.previewResult='';e.append(mark);}if(mark){const cls='bq-badge '+(value==='✓'?'bq-badge--secure':'bq-badge--assessment bq-badge--rs');if(mark.className!==cls)mark.className=cls;if(mark.textContent!==value)mark.textContent=value;}});\n each('input:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"file\"]),textarea',e=>e.classList.add('bq-input'));\n each('input[type=\"file\"],input[type=\"checkbox\"],input[type=\"radio\"]',e=>e.classList.add('bq-control'));\n each('select',e=>e.classList.add('bq-select'));\n each('#loginMsg',e=>e.classList.toggle('bq-error-text',e.textContent===LOGIN_TXT.wrong||e.textContent===LOGIN_DE.wrong));\n each('#sheetMsg',e=>e.classList.toggle('bq-error-text',['Das PDF ließ sich nicht erstellen.','The PDF could not be created.'].includes(e.textContent)));\n each('#pProfileMsg',e=>e.classList.add('bq-error-text'));\n each('#forgotMsg',e=>e.classList.toggle('bq-error-text',['Benutzername oder Wiederherstellungscode stimmt nicht.','User name or recovery code is not right.'].includes(e.textContent)));\n each('p#pBackupMsg',e=>{const error=!!e.dataset.backupError||['Prüfen Sie den Speicherplatz und sichern Sie erneut.','Check your storage space and try backing up again.'].includes(e.textContent),saved=/^(Gesichert: |Saved: |✓ )/.test(e.textContent);e.classList.toggle('bq-notice',error||saved);e.classList.toggle('bq-notice--error',error);e.classList.toggle('bq-notice--success',saved);e.classList.toggle('small',!error&&!saved);e.classList.toggle('bq-muted',!error&&!saved);});\n each('a[href]',e=>{\n  if(e.matches('.bq-button.bq-button--primary,.bq-button.bq-button--secondary'))return;\n  if(e.matches('.ptopic,.bq-guide-tile,.psubject,#pFirstSteps .pfirststeps > li > a.bq-button--text,a.bq-button--text[data-focus-setting]'))return;\n  const context=e.closest('p,li'),copy=context?.cloneNode(true);copy?.querySelectorAll('a,button').forEach(n=>n.remove());\n  const prose=copy&&/[\\p{L}\\p{N}]/u.test(copy.textContent)&&!e.matches('.btn,.linkbtn,.ptopic');\n  e.classList.add(prose?'bq-inline-link':'bq-button');\n  if(!prose&&!e.matches('.btn'))e.classList.add('bq-button--text');\n });\n each('.psw',e=>{e.classList.add(['switch','checkbox'].includes(e.getAttribute('role'))?'bq-switch':'bq-control');e.classList.toggle('bq-switch--quest',e.hasAttribute('data-quest-available'));const track=e.querySelector('i');if(track&&['switch','checkbox'].includes(e.getAttribute('role')))track.classList.add('bq-switch__track');});\n}"
     },
     "profileAdminHTML": {
@@ -638,18 +716,18 @@
       "before": null
     },
     "settingsViewHTML": {
-      "afterSHA256": "fa77c6e4eb8149d3ff4a59dc00ec972a02344333c25256623e45c3486cb8c503",
-      "length": 2824,
+      "afterSHA256": "4283eac3290cab9eee93e113ec9eda344ddd49619274f913e2473390b01f39a1",
+      "length": 2309,
       "before": "function settingsViewHTML(secHTML){\n  const de=PL()==='de',focus=SET_ROUTES[parentRoute()?.sec],focused=Object.hasOwn(FOCUSED_SETTING_ROUTES,focus||''),secs=settingsSecs({full:focused});\n  if(focused){const entry=secs.find(x=>x[0]===focus);if(!entry)return `<p>${de?'Diese Ansicht ist hier nicht verfügbar.':'This view is not available here.'}</p>`;const title={settings:de?'Profil und Schule':'Profile and school',family:de?'👪 Familie':'👪 Family',grants:de?'Zugriff & Freigaben':'Access & grants',backup:de?'Sicherung & Daten':'Backup & data'}[focus],body=entry[2].replace(focus==='backup'?/<h2>[^<]*<\\/h2>/:/^<h2>[^<]*<\\/h2>/,'');return `<div class=\"bq-flow-nav\"><a class=\"bq-button bq-button--secondary bq-back\" href=\"#eltern/einstellungen\" id=\"pSetBack\" data-settings-back>${de?'‹ Einstellungen':'‹ Settings'}</a></div><h1 class=\"psubjtitle\">${title}</h1>${focus==='backup'&&!viewedKid()?'':`<p class=\"small\">${focus==='family'?(de?'gilt für alle Kinder und Geräte · nur mit Konto':'applies to all children and devices · account required'):(de?'Einstellungen für ':'Settings for ')+esc(playerName()||viewedKid()||'')+(focus==='settings'?(de?' › Persönliche Einstellungen':' › Personal settings'):focus==='grants'?(de?' · nur mit Konto':' · account required'):'' )}</p>`}${focus==='backup'&&!canBackup()?'':`<section class=\"bq-card\" data-psec=\"${focus}\" data-focused-setting=\"${focus}\">${body}</section>`}${focus==='settings'?emptySchoolSettingsHTML():''}${focus==='backup'?backupDataHTML():''}`;}\n  const child=secs.filter(x=>['settings','extras','reminder','backup','grants'].includes(x[0])),family=secs.filter(x=>['family','devices'].includes(x[0]));\n  return `<div class=\"bq-flow-nav\"><a class=\"bq-button bq-button--secondary bq-back\" href=\"#eltern\" id=\"pSetBack\">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1 class=\"psubjtitle\">⚙️ ${de?'Einstellungen':'Settings'}</h1>`\n    +(child.length?`<section class=\"bq-card pcard\">${!accountsOn()||viewedKid()?`<details class=\"bq-disclosure bq-disclosure--flush bq-disclosure--major\" id=\"pSettingsChildGroup\" open><summary><span class=\"bq-major-title\">${de?'Einstellungen für':'Settings for'} ${esc(playerName()||viewedKid()||(de?'Ihr Kind':'your child'))}</span></summary><div class=\"bq-disclosure__body\">${secHTML(child)}</div></details>`:secHTML(child)}</section>`:'')\n    +(family.length?`<section class=\"bq-card pcard\"><details class=\"bq-disclosure bq-disclosure--flush bq-disclosure--major\" id=\"pSettingsFamilyGroup\" open><summary><span class=\"bq-major-title\">${de?'Einstellungen für die Familie':'Family settings'}</span><span class=\"bq-muted\">${de?'gilt für alle Kinder und Geräte':'applies to all children and devices'}</span></summary><div class=\"bq-disclosure__body\">${secHTML(family)}</div></details></section>`:'');\n}"
     },
     "parentRouteCore": {
-      "afterSHA256": "ee4bfe7fad2f3d77793ef5ecc8a3c15b236dbdc288776a59571a233f98621b77",
-      "length": 2501,
+      "afterSHA256": "53c39153ab952c9b93a1163a0e635c047b3433d874f3648d935e10542bde7c41",
+      "length": 2609,
       "before": "function parentRouteCore(path){\n  const parts=path.split('/');if(parts[0]!=='#eltern')return null;\n  if(parts.length===1)return {view:null};\n  if(parts[1]==='ueber')return {view:'aboutapp'};\n  if(parts[1]==='steuerung')return {view:'practice'};\n  if(parts[1]==='evaluations')return {view:'evaluations'};\n  if(parts[1]==='einstellungen'&&['ueber','aboutapp'].includes(parts[2]))return {view:'aboutapp',detail:parts[3]==='privacy'?'privacy':null};\n  if(parts[1]==='einstellungen')return {view:'settings',sec:parts[2]||null,detail:parts[2]==='sicherung'&&parts[3]==='daten'?'data':parts[2]==='freigaben'&&parts[3]==='erteilen'?'grant':parts[2]==='kind'&&parts[3]==='profil'?'profile':parts[2]==='kind'&&parts[3]==='schule'?'school':null};\n  if(parts[1]==='vorschau'&&WORLDS[parts[2]]){const subject=SUBJECTS.find(s=>s.items.includes(parts[2]));return subject?{view:null,subject:subject.key,quest:parts[2],preview:true}:null;}\n  if(parts[1]==='dialog')return {view:'settings',sec:'familie'};\n  if(parts[1]==='hilfe')return {view:'help',issue:/^BQ-[0-9]{4}$/.test(parts[2]||'')?parts[2]:null,catalog:parts[2]==='zuordnung',faq:parts[2]==='unterstuetzen'?'support':null};\n  if(parts[1]==='fach'&&SUBJECTS.some(s=>s.key===parts[2]))return {view:null,subject:parts[2],quest:WORLDS[parts[3]]?parts[3]:null};\n  if(parts[1]==='evaluation'&&parts[2]==='quest'&&WORLDS[parts[3]])return {view:'evaluations',evaluationQuest:parts[3]};\n  if(parts[1]==='evaluation'&&STANDARD_TEXT[parts[2]])return {view:'evaluations',evaluation:parts[2]};\n  if(parts[1]==='handbuch')return {view:'manual',manual:parts.length===3&&Object.hasOwn(PARENT_MANUAL,parts[2])?parts[2]:null};\n  if(parts[1]==='konzept'&&(!parts[2]||Object.values(PARENT_HELP_TARGETS).includes(parts[2])))return {view:'concept',concept:parts[2]||'principles'};\n  if(parts[1]==='kapitel'&&parts[2]==='concept')return {view:'concept',concept:'principles'};\n  if(parts[1]==='kapitel'&&parts[2]==='support')return {view:'help',faq:'support'};\n  if(parts[1]==='kapitel'&&['school','sheets'].includes(parts[2]))return {view:parts[2]==='school'?'evaluations':'practice'};\n  if(parts[1]==='kapitel'&&['administration'].includes(parts[2]))return {view:null,chapter:parts[2]};\n  return null;\n}"
     },
     "setParentView": {
-      "afterSHA256": "2fdaf52175fb4efc6919db0e1d8af3b400d607e32c39238f28d299aa07ee0dd3",
-      "length": 619,
+      "afterSHA256": "7b85c98cc06d5dcf3f72a3ec8e8125d0b3c0d1cc1e4a1a409380a99f4df8dc6d",
+      "length": 724,
       "before": "function setParentView(r){\n  if(!resolveParentRouteKid(r))return;\n  state.pview=isTeacher()&&r.view==='settings'?null:r.view;state.psubj=r.subject||null;\n  if(r.evaluation||r.evaluationQuest){const row=r.evaluationQuest?parentQuestEvaluationRow(r.evaluationQuest,true):parentEvaluationRow(r.evaluation);if(row){state.sfilt={...SCHOOL_FILTER0};state.sopen=[row.i];}}\n  if(r.view==='settings'){const id=SET_ROUTES[r.sec],o=state.popen||(state.popen=[]);if(id&&!o.includes(id))o.push(id);}\n  if(r.chapter){const o=state.popen||(state.popen=[]);if(!o.includes(r.chapter))o.push(r.chapter);}\n}"
     },
     "scrollToRouteSec": {
@@ -673,8 +751,8 @@
       "before": "function manualLinkAllowed(href){\n  if(href==='#eltern/evaluations')return !viewerGrant()||viewerGrant().scope.includes('school');\n  if(href.startsWith('#eltern/einstellungen/'))return !isTeacher()&&canBackup();\n  if(href==='#eltern/hilfe/zuordnung')return !isTeacher();\n  return true;\n}"
     },
     "parentHelpBody": {
-      "afterSHA256": "5477b7f34c5c7113121dcf7540d962a797f02962a0c03c1525035728220155b4",
-      "length": 21279,
+      "afterSHA256": "daa05bfc69d7ffe74bddb2e9e2aa19f5de01ebbc3201d9d3c1014f9aa09ac88f",
+      "length": 21335,
       "before": "function parentHelpBody(){\n  const de=PL()==='de',native=!!window.bigQuestNativeImport,name=esc(playerName()||viewedKid()||PT[PL()].child),practice=esc(PARENT_PRACTICE_NAME);\n  const goto=(target,text)=>parentTopic(helpGoHash(target),text,'',target==='evaluationNew'?'data-evaluation-new':`data-help-go=\"${target}\"`);\n  const steps=de?[\n    ['Kind anlegen','Erstellen Sie ein Profil für Ihr Kind. Auf einem eigenen Gerät scannen Sie den Start-QR-Code oder geben Benutzername und Startcode ein. Für dieses Gerät wählen Sie „Auf diesem Gerät anmelden“. Weitere Kinder legen Sie genauso an. Sie können auch einen zweiten Elternteil einladen.','family','Familie'],\n    ['Profil und Schule (freiwillig)','Das trägt Ihr Kind meist selbst ein (My profile, My school). Der Name erscheint in der Begrüßung, zum Geburtstag gibt es einen Gruß, und nach der Jahrgangsstufe richten sich die Aufgaben. Klasse und Schule sind freiwillig; eine Lehrkraft sieht diese Angaben nur mit Ihrer Freigabe.','profile','Persönliche Einstellungen'],\n    ['Evaluation übernehmen (freiwillig)','Ihr Kind kann sofort loslegen. Wenn Sie eine Evaluation aus Toddle übernehmen, richtet Big Quest Schwierigkeit und Fokus nach der Bewertung der Lehrkraft aus.','evaluationNew','Evaluation übernehmen'],\n    ['Fokus ansehen (freiwillig)',`Hier sehen Sie, woraus „${practice}“ die meisten Aufgaben nimmt. Sie können weitere Quests freigeben und den Fokus auch selbst wählen.`,'practice','Aufgabensteuerung'],\n    ['Kalender-Erinnerung (freiwillig)','Sie wählen Wochentage und Uhrzeit, Big Quest erstellt daraus eine Kalenderdatei. Die Erinnerung kommt dann aus Ihrem eigenen Kalender.','calendar','Kalender-Erinnerung'],\n    ['Lehrkraft freigeben (freiwillig)','Wenn eine Lehrkraft mitschauen soll, geben Sie der Lehrkraft Einblick: befristet, nur lesend und jederzeit beendbar. Das geht mit einem Konto.','grants','Zugriff & Freigaben'],\n    ['Regelmäßig sichern','Eine Sicherung als Datei schützt den Lernstand, zum Beispiel bei einem Gerätewechsel. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt.','backup','Sicherung & Daten']\n  ]:[\n    ['Add your child','Create a profile for your child. On a separate device, scan the start QR code or enter the user name and start code. To use this device, choose “Log in on this device.” You can add more children the same way and invite a second parent.','family','Family'],\n    ['Profile and school (optional)','Your child usually enters these details in My profile and My school. Your child’s name appears in the greeting, the birthday brings a greeting, and the grade determines the tasks. Class and school are optional; a teacher sees these details only with your permission.','profile','Personal settings'],\n    ['Import an evaluation (optional)','Your child can start right away. If you import an evaluation from Toddle, Big Quest uses the teacher’s assessment to choose difficulty and focus.','evaluationNew','Bring in an evaluation'],\n    ['Check the focus (optional)',`See where “${practice}” gets most of its tasks. You can make more quests available and choose the focus yourself.`,'practice','Practice settings'],\n    ['Calendar reminder (optional)','Choose weekdays and a time. Big Quest creates a calendar file; the reminder then comes from your own calendar.','calendar','Calendar reminder'],\n    ['Give a teacher access (optional)','If a teacher should follow along, grant access for a limited time, with read-only permission that you can end at any time. This requires an account.','grants','Access & grants'],\n    ['Back up regularly','A backup file protects the learning record, for example when changing devices. It is best to make the backup on the device your child uses.','backup','Backup & data']\n  ];\n  const faqGo=(target,text)=>`<a class=\"bq-inline-link\" href=\"${helpGoHash(target)}\" ${target==='evaluationNew'?'data-evaluation-new':`data-help-go=\"${target}\"`}>${text}</a>`;\n  const faq=de?[\n    ['colors','Was bedeuten die Farben?','Sie zeigen den Übungsstand in Big Quest, in denselben Stufen wie die Evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · grau noch nicht geübt. Umrandet ist der Ausgangspunkt aus der Evaluation, bis in dieser Quest sechs gewertete Einträge vorliegen. Die Bewertung macht die Schule.'],\n    ['selection','Wie wählt Big Quest die Aufgaben aus?',`„${practice}“ nimmt die meisten Aufgaben aus dem Fokus: aus den Areas of Development der Lehrkraft, dem aktuellen Learning goal und den Quests, in denen Üben hilft. Unter ${faqGo('practice','Evaluations & Aufgabensteuerung')} können Sie die Fokusthemen auch selbst wählen (Manuell). Dann passt Big Quest sie nicht mehr an und übt Learning goals nicht extra; Wiederholungen, Neuland und die Herausforderung stellt Big Quest weiter zusammen.`],\n    ['locked','Warum kann mein Kind manche Quests noch nicht üben?',`Zum Start sind die ersten Quests jedes Fachs freigegeben. Weitere geben Sie unter ${faqGo('unlocks','Evaluations & Aufgabensteuerung › „Quests freigeben“')} frei, wenn sie in der Schule drankommen. Ihr Kind sieht gesperrte Quests unter „Coming up“ und kann Ihnen mit „We did this at school!“ melden, dass ein Thema schon dran war.`],\n    ['goal','Was ist ein Learning goal?','Ein Standard, den die Lehrkraft mit Consolidating (C) oder Requires support (RS) bewertet hat. Big Quest übt immer eines davon gezielt mit, bis Ihr Kind es sicher kann und hält (5 von 6 Aufgaben selbst richtig).'],\n    ['rewards','Wofür gibt es Sterne, Titel und Abzeichen?','Sterne gibt es für Aufgaben, bei denen Üben lohnt. Titel zeigen, wie viele Quests Ihr Kind sicher kann. Abzeichen würdigen Mut, Ausdauer und Neugier, auch wenn etwas nicht klappt. Der Wissensbaum wächst mit jeder sicheren Quest: Every quest makes you grow. Gewürdigt werden Ausdauer, Mut und Wachstum. Erreichtes bleibt.'],\n    ['evaluation','Wie übernehme ich eine Evaluation?',`Unter ${faqGo('school','Evaluations & Aufgabensteuerung › „Evaluation übernehmen“')}: Text aus Toddle einfügen${native?' oder auf dem iPad „Aus Toddle“ holen':''}, Vorschau prüfen, bestätigen. Gespeichert wird erst beim Bestätigen. Korrigieren und zurückziehen können Sie jederzeit in den Details. ${faqGo('catalog','Welche Quest übt welchen Standard?')}`],\n    ['support','Wie kann ich mein Kind unterstützen?',`Oft und kurz wirkt am besten. Hilfreich ist oft, zuerst zu fragen, wie es in der Klasse gemacht wird, und genau dort weiterzuhelfen, zum Beispiel mit „Zeig mir deinen ersten Schritt.“ Ideen je Thema finden Sie in jedem Fach unter „So können Sie ${name} helfen“.`],\n    ['login','Wie melde ich mich an?','„I’m a parent or teacher“, dann Benutzername und Startcode oder Startlink, danach ein eigenes Passwort. Ihr Kind meldet sich mit „I’m a student“ und dem eigenen Startcode an.'],\n    ['devices','Wie verbinde ich ein weiteres Gerät?',`${faqGo('devices','⚙️ Einstellungen › Einstellungen für die Familie › Meine Geräte')} › „Weiteres Gerät verbinden“. Dann den QR-Code scannen oder den Link auf dem neuen Gerät öffnen.`],\n    ['ipad','Big Quest auf dem iPad mit Swift Playgrounds','Nach einem Update verbinden Sie das iPad einmal neu; danach bleibt die Verbindung erhalten. Nur in dieser iPad-Fassung kann Big Quest eine Evaluation direkt aus Toddle übernehmen.'],\n    ['backup','Wie sichere ich den Lernstand meines Kindes?',`${faqGo('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“. Die Datei können Sie zum Beispiel in „Dateien“ aufbewahren.`],\n    ['privacy','Wer sieht den Lernstand meines Kindes?',`Ihre Familie. Eine Lehrkraft oder der Admin sieht Ihr Kind nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar: ${faqGo('grants','⚙️ Einstellungen › Einstellungen für Ihr Kind › Zugriff & Freigaben')}.`],\n    ['password','Passwort vergessen?',KONTO_UI?`Tippen Sie auf der Anmeldeseite auf „Forgot your password?“ und wählen Sie mit Ihrem Wiederherstellungscode ein neues Passwort. Code nicht mehr da? Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Für Ihr Kind: ${faqGo('family','⚙️ Einstellungen › Einstellungen für die Familie › Familie')} › „🔑 Neues Passwort“. Der Lernstand bleibt erhalten.`:'Melden Sie sich mit Ihrem Startcode an. Ist er nicht mehr vorhanden oder funktioniert er nicht, hilft der Admin mit einem neuen Startcode. Siehe „Zugang verloren“ unter „Meldungen und Lösungen“. Der Lernstand Ihres Kindes bleibt erhalten.']\n  ]:[\n    ['colors','What do the colors mean?','They show practice status in Big Quest using the same levels as the evaluation: Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS) · gray for not practiced yet. An outline marks the starting point from the evaluation until that quest has six scored entries. The school makes the assessment.'],\n    ['selection','How does Big Quest choose tasks?',`“${practice}” takes most tasks from the focus: the teacher’s Areas of Development, the current Learning goal, and quests where practice helps. Under ${faqGo('practice','Evaluations & Practice Settings')}, you can choose focus topics yourself (Manual). Big Quest then stops adjusting them and pauses extra Learning goal practice; it still selects reviews, discovery tasks, and the challenge.`],\n    ['locked','Why are some quests not available yet?',`The first quests in each subject are available at the start. Under ${faqGo('unlocks','Evaluations & Practice Settings › “Turn on quests”')}, you can make more available when they come up at school. Your child sees locked quests under “Coming up” and can use “We did this at school!” to tell you that a topic has come up in class.`],\n    ['goal','What is a Learning goal?','A standard that the teacher assessed as Consolidating (C) or Requires support (RS). Big Quest practices one at a time until your child reaches and retains it (5 of 6 tasks correct independently).'],\n    ['rewards','What are stars, titles, and badges for?','Stars reward tasks where practice helps. Titles show how many quests your child can do securely. Badges recognize courage, perseverance, and curiosity, even when something does not work out. The knowledge tree grows with each secure quest: Every quest makes you grow. Perseverance, courage, and growth are recognized. Achievements stay.'],\n    ['evaluation','How do I import an evaluation?',`${faqGo('school','Evaluations & Practice Settings › Bring in an evaluation')}: paste text from Toddle${native?' or choose “From Toddle” on the iPad':''}, check the preview, and confirm. Nothing is saved until you confirm. You can correct or withdraw an evaluation in its details. ${faqGo('catalog','Which quest practices which standard?')}`],\n    ['support','How can I support my child?',`Short, frequent practice works best. It often helps to ask how the class does it and continue from there, for example, “Show me your first step.” Each subject has ideas under “How you can help ${name}.”`],\n    ['login','How do I log in?','Choose “I’m a parent or teacher,” enter your user name and start code or open your start link, and then choose your own password. Your child uses “I’m a student” and your child’s own start code.'],\n    ['devices','How do I connect another device?',`${faqGo('devices','⚙️ Settings › Family settings › My devices')} › “Connect another device.” Scan the QR code or open the link on the new device.`],\n    ['ipad','Big Quest on the iPad with Swift Playgrounds','After an update, reconnect the iPad once; the connection then stays. Only this iPad edition can import an evaluation directly from Toddle.'],\n    ['backup','How do I back up my child’s learning record?',`${faqGo('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.” You can keep the file in Files, for example.`],\n    ['privacy','Who can see my child’s learning record?',`Your family. A teacher or the admin can see your child only with your permission: for a limited time, read-only, and revocable at any time. ${faqGo('grants','⚙️ Settings › Settings for your child › Access & grants')}`],\n    ['password','Forgot your password?',KONTO_UI?`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See “Lost access” under “Messages and solutions.” For your child: ${faqGo('family','⚙️ Settings › Family settings › Family')} › “🔑 New password.” The learning record stays.`:'Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See “Lost access” under “Messages and solutions.” Your child’s learning record stays.']\n  ];\n  const colorFAQ=text=>text.replace(de?'Übungsstand in Big Quest':'practice status in Big Quest',m=>`<strong>${m}</strong>`).replace(/(Extending \\(E\\)|Meeting expectations \\(M\\)|Consolidating \\(C\\)|Requires support \\(RS\\))/g,m=>`<strong class=\"bq-rating-text--${m.endsWith('(E)')?'e':m.endsWith('(M)')?'m':m.endsWith('(C)')?'c':'rs'}\">${m}</strong>`).replace(de?'grau':'gray',m=>`<strong class=\"bq-muted\">${m}</strong>`);\n  const sentences=text=>text.replace(/([.!?][”\"»]?)\\s+(?=[A-ZÄÖÜ])/g,'$1\\u0000').split('\\u0000').filter(Boolean);\n  const issueList=text=>`<ul>${sentences(text).map(line=>`<li>${line}</li>`).join('')}</ul>`;\n  const issuePart=(code,text,i)=>code==='BQ-1001'&&i===1&&text.includes(':')?`<p>${text.slice(0,text.indexOf(':')+1)}</p>${issueList(text.slice(text.indexOf(':')+1).trim().replace(/, (?=teacher grants|and [“\"]Who)/g,',\\u0000'))}`:(code==='BQ-1001'||code==='BQ-2001')&&i===2?issueList(text):`<p>${text}</p>`;\n  const issue=(code,title,parts)=>`<details class=\"pissue\" data-issue=\"${code}\"><summary>${issueSummary(code,title)}</summary>${parts.map((p,i)=>`<h4>${(de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'])[i]}</h4>${issuePart(code,p,i)}`).join('')}${code==='BQ-1001'?`<p>${goto(canBackup()?'backup':'migration',de?(canBackup()?'Zum aktuellen Hinweis unter Sicherung & Daten':'Zum aktuellen Hinweis in der Übersicht'):(canBackup()?'Open the current notice under Backup & data':'Open the current notice on the overview'))}</p>`:''}${BQ_SUPPORT_EMAIL?`<button type=\"button\" class=\"bq-button btn small\" data-support-mail=\"${code}\">${de?'✉️ Per E-Mail melden':'✉️ Report by email'}</button><p class=\"small\">${de?'Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie können den Text vor dem Absenden ändern.':'The email includes the code, version, device, browser, and date, with no child data. You can edit it before sending.'}</p>`:''}${code==='BQ-2001'?`<p class=\"small\">${de?'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.':'This information is also on the login page under “❓ Help.”'}</p>`:''}</details>`;\n  const issues=de?[\n    issue('BQ-1001','Datenaktualisierung konnte nicht vollständig durchgeführt werden',[\n      'Big Quest ordnet die gespeicherten Daten auf jedem Gerät einmal neu. Dabei wird alles kopiert und Wert für Wert geprüft. Hat das nicht geklappt, macht Big Quest die Änderung vollständig rückgängig und arbeitet mit der bisherigen Ablage weiter.',\n      'Es geht nichts verloren. Ihr Kind kann normal weiter üben; Übungsstand, Sterne, Abzeichen und Titel sind aktuell. Bis die Aktualisierung geklappt hat, ist auf diesem Gerät einiges eingeschränkt: Im Elternbereich sehen Sie nur das Kind, das gerade angemeldet ist. Freigaben für eine Lehrkraft lassen sich nicht nutzen. Bei der Anmeldung fehlt die Auswahl „Who’s here?“.',\n      `Big Quest nur in einem Fenster öffnen und nicht im privaten Modus des Browsers. Auf dem Gerät Speicherplatz freigeben, zum Beispiel nicht mehr benötigte Fotos oder Apps löschen. ${canBackup()?`Den Lernstand sichern: ${faqGo('backup','⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten')} › „Jetzt sichern“.`:'Falls Sicherung & Daten hier nicht verfügbar ist, können Sie den Admin um Hilfe bei einer Sicherung bitten.'} Falls dort der Hinweis zur Datenaktualisierung steht und Sie die Berechtigung haben, können Sie dort „Erneut versuchen“ wählen.`]),\n    issue('BQ-2001','Zugang verloren',lostAccessParts(true))\n  ]:[\n    issue('BQ-1001','Data update could not be completed',[\n      'Big Quest reorganizes the saved data once on each device. It copies everything and checks each value. If that fails, Big Quest undoes the entire change and keeps using the previous storage.',\n      'Nothing is lost. Your child can keep practicing; practice status, stars, badges, and titles are up to date. Until the update succeeds, some features on this device are limited: the grown-ups area shows only the child currently logged in, teacher grants cannot be used, and “Who’s here?” is unavailable at login.',\n      `Open Big Quest in only one window and avoid private browsing. Free up storage on the device, for example, by removing photos or apps you no longer need. ${canBackup()?`Back up the learning record: ${faqGo('backup','⚙️ Settings › Settings for your child › Backup & data')} › “Back up now.”`:'If Backup & data is unavailable here, you can ask the admin for help with a backup.'} If the data update notice is there and you have permission, you can choose “Try again” there.`]),\n    issue('BQ-2001','Lost access',lostAccessParts(false))\n  ];\n  for(const [code,en,deTitle]of [['BQ-5001','Not a Big Quest backup','Keine Sicherung von Big Quest'],['BQ-5002','Backup belongs to a different child','Sicherung gehört zu einem anderen Kind'],['BQ-5003','Backup is damaged or changed','Sicherung ist beschädigt oder verändert']])issues.push(issue(code,de?deTitle:en,de?[code==='BQ-5001'?'Die ausgewählte Datei ist keine Sicherung von Big Quest.':code==='BQ-5002'?'Die Sicherung gehört zu einem anderen Kind als dem hier ausgewählten.':'Big Quest konnte die Prüfsumme oder den Inhalt dieser Datei nicht bestätigen.','Der aktuelle Lernstand Ihres Kindes bleibt erhalten. Es wurde nichts zurückgespielt.',code==='BQ-5001'?'Wählen Sie die JSON-Datei, die Sie mit „Jetzt sichern“ erstellt haben.':code==='BQ-5002'?'Wählen Sie das passende Kind und öffnen Sie die Sicherung dort erneut.':'Wählen Sie eine unveränderte Kopie der Sicherung oder erstellen Sie auf dem Gerät Ihres Kindes eine neue Sicherung.']: [code==='BQ-5001'?'The selected file is not a Big Quest backup.':code==='BQ-5002'?'The backup belongs to a different child from the one selected here.':'Big Quest could not verify this file’s checksum or contents.','Your child’s current learning record stays. Nothing was restored.',code==='BQ-5001'?'Choose the JSON file created with “Back up now.”':code==='BQ-5002'?'Select the matching child and open the backup there again.':'Choose an unchanged copy of the backup, or create a new backup on your child’s device.']));\n  return `<details class=\"phelp-section\" id=\"pFirstSteps\" open><summary>${parentHelpHeading(0)}</summary><div class=\"bq-stack\"><ol class=\"steps pfirststeps bq-step-list\">${steps.map(([title,text,target,label],i)=>`<li class=\"bq-step-row\"><span class=\"bq-step-number\" data-bq-ordinal aria-hidden=\"true\">${i+1}</span><div><b>${title.replace(/\\s+\\((freiwillig|optional)\\)$/,'')}</b>${title.match(/\\((freiwillig|optional)\\)$/)?` <span class=\"bq-muted\">${title.match(/\\((freiwillig|optional)\\)$/)[0]}</span>`:''}<p>${text}</p></div><a class=\"bq-button bq-button--text\" href=\"${helpGoHash(target)}\" ${target==='evaluationNew'?'data-evaluation-new':`data-help-go=\"${target}\"`}>${target==='evaluationNew'&&de?'Evaluations':label} ›</a></li>`).join('')}</ol></div></details><details class=\"phelp-section\" id=\"pQuickAnswers\"><summary>${parentHelpHeading(1)}</summary><div class=\"bq-faq\">${faq.filter(([key])=>key!=='ipad'||native).map(([key,title,text])=>`<details class=\"pfaq\" data-faq=\"${key}\"${key==='colors'?' open':''}><summary>${title}</summary><div class=\"bq-inline-body\">${key==='support'?supportGuideHTML():`<p>${key==='colors'?colorFAQ(text):text}</p>`}${key==='goal'?GAP_TEXT[PL()].help.text:''}${key==='evaluation'?schoolStandardCatalogHTML():''}${parentLearnMore(key)}</div></details>`).join('')}</div></details><details class=\"pissues phelp-section\" id=\"pMessages\"><summary>${parentHelpHeading(2)}</summary><div class=\"bq-stack\"><p>${de?'Zeigt Big Quest eine Meldung mit Nummer (BQ-…), finden Sie hier, was sie bedeutet und was Sie tun können.':'If Big Quest shows a message with a code (BQ-…), find its meaning and what you can do here.'}</p>${issues.join('')}${parentLoadingHelpHTML()}${syncRejectionsHTML()}</div></details>\n  <section class=\"bq-card\" id=\"pLearnMore\">${parentHelpHeading(3)}\n    <h3>${de?'Mehr erfahren':'Learn more'}</h3>${parentManualTopics()}\n  </section>\n  <section class=\"bq-card\" id=\"pHelpConcept\">${parentHelpHeading(4)}\n    <a class=\"bq-button bq-button--text\" id=\"pReadConcept\" data-phelp-concept=\"principles\" href=\"#eltern/konzept/principles\">${de?'Das Konzept lesen':'Read about the Big Quest concept'} ›</a>\n  </section>`;\n}"
     },
     "renderSheets": {
@@ -696,6 +774,16 @@
       "afterSHA256": "83825a96efb9ad334a333d1ccda7a0fe0a48d02fd19a292d82d4e4626f977483",
       "length": 2954,
       "before": "function renderWelcome(u){\n  const kid=u.role==='student', de=store.get('parentLang','de')!=='en';\n  $('#loginBody').innerHTML=kid\n    ? `<h2>Welcome to Big Quest! 🎉</h2><ul class=\"welcome\"><li>🎯 <b>Practise Today</b> gives you 8 questions. Or pick a subject.</li><li>💡 <b>A mistake?</b> You get a tip and try again. “Show me how” gives you a tip any time.</li><li>⭐ Look at the task to see whether you can earn a star. Your <b>knowledge tree</b>: Every quest makes you grow. A flower marks a solved discovery.</li><li>❓ <b>Help</b> is at the bottom of the start page. ⓘ explains things.</li><li>🔒 You stay logged in on this iPad. Tap <b>Log out</b> if someone else wants to use it.</li></ul><button class=\"bq-button btn primary\" id=\"welcomeGo\" type=\"button\">Let’s go!</button>`\n    : de\n    ? `<h2>Willkommen, ${esc(u.user)}!</h2><ul class=\"welcome\"><li>📱 ${KONTO_UI?'<b>Auf allen Ihren Geräten:</b> Der Lernstand Ihrer Kinder kommt nach dem Abgleich auf jedes Gerät, auf dem Sie angemeldet sind.'+(u.role==='parent' && !u.admin?' Kinder legen Sie unter <b>⚙️ → „👪 Familie“</b> an.':''):'<b>Daten nur auf diesem Gerät:</b> Den Lernstand des Kindes sehen Sie auf dem Gerät, auf dem es übt.'}</li><li>🔑 ${KONTO_UI?'Ihr Passwort gilt auf allen Ihren Geräten: dort mit Benutzername und Passwort anmelden. Passwort vergessen? Dann hilft Ihr Wiederherstellungscode.':'Ihr Passwort gilt nur auf diesem Gerät. Auf einem weiteren Gerät einmal mit dem Startcode anmelden.'}</li><li>🚪 Sie bleiben angemeldet, bis Sie <b>Abmelden</b> tippen. Auf dem Gerät des Kindes nach dem Nachsehen bitte abmelden.</li><li>📖 Die Hilfe finden Sie oben unter <b>?</b>, Sicherung und Freigaben unter <b>⚙️</b>. ⓘ erklärt einzelne Abschnitte.</li></ul><button class=\"bq-button btn primary\" id=\"welcomeGo\" type=\"button\">Los geht’s</button>`\n    : `<h2>Welcome, ${esc(u.user)}!</h2><ul class=\"welcome\"><li>📱 ${KONTO_UI?'<b>On all your devices:</b> after the sync your children’s progress is on every device where you are logged in.'+(u.role==='parent' && !u.admin?' Add children under <b>⚙️ → “👪 Family”</b>.':''):'<b>Data only on this device:</b> you see your child’s progress on the device where they practice.'}</li><li>🔑 ${KONTO_UI?'Your password works on all your devices: log in there with your user name and password. Forgot it? Your recovery code helps.':'Your password works only on this device. On another device, log in once with the start code.'}</li><li>🚪 You stay logged in until you tap <b>Log out</b>. On your child’s device, please log out when you are done.</li><li>📖 Help is at the top under <b>?</b>, backup and grants under <b>⚙️</b>. ⓘ explains each section.</li></ul><button class=\"bq-button btn primary\" id=\"welcomeGo\" type=\"button\">Let’s go</button>`;\n  $('#welcomeGo').addEventListener('click',()=>loginDone(u,true));\n  $('#welcomeGo').focus();\n}"
+    },
+    "kontoCodeHinweisHTML": {
+      "afterSHA256": "3cdcfefc4a60ce61f0488d4d11b2c586b6038c2fda23e7631a275ae192ac158a",
+      "length": 365,
+      "before": "function kontoCodeHinweisHTML(){\n  if(!kontoCodeHinweis || !adultUser || adultUser.user!==kontoCodeHinweis.user) return '';\n  return '<section class=\"bq-card\" id=\"kCodeHinweis\"><div class=\"bq-stack\" id=\"kCodeHinweisBox\"></div></section>';\n}"
+    },
+    "kontoCodeHinweisBinden": {
+      "afterSHA256": "ab766bfc85613e3c004f86903473cf41165c4fde44856cc923c050eaa7db273a",
+      "length": 595,
+      "before": "function kontoCodeHinweisBinden(){\n  const box=$('#kCodeHinweisBox');\n  if(!box || !kontoCodeHinweis || !adultUser || adultUser.user!==kontoCodeHinweis.user) return;\n  const de=PL()==='de';\n  renderKontoCode(adultUser, kontoCodeHinweis.code, ()=>{ kontoCodeHinweis=null; renderSheets(); }, box,\n    `<p class=\"kverb\">✓ ${de?'Passwort geändert. Sie sind jetzt angemeldet.':'Password changed. You are now logged in.'}</p><p class=\"small\">${de?'Bitte sichern Sie jetzt den neuen Wiederherstellungscode oder tippen Sie auf „Später“.':'Please save the new recovery code now or tap “Later”.'}</p>`,\n    {weiterText:de?'Später':'Later', focus:false});\n}"
     },
     "kontoFamilieHTML": {
       "afterSHA256": "4abc0d9494e0d6149c7ebf1d2f7ce774d842f2d2ed23ff42d17ad0c04660677c",
@@ -728,8 +816,8 @@
       "before": "function kontoBlattZeigen(b){\n  if(!parentAccess)return;\n  rememberParent();\n  if(!b){\n    let entry=parentEntry,n=0;const obsolete=[];\n    while(entry?.context.kontoBlatt&&entry.previous){obsolete.push(entry.id);entry=parentReadings.get(entry.previous);n++;}\n    kontoBlatt=null;\n    if(entry&&!entry.context.kontoBlatt&&n){obsolete.forEach(id=>parentReadings.delete(id));history.go(-n);return;}\n    renderSheets();return;\n  }\n  if(b.art==='code')kontoCodeHinweis=null;\n  const previous=parentEntry?.id||null;kontoBlatt=b;\n  history.pushState({bqReading:null},'',parentHref('#eltern/dialog/'+b.art));startParentEntry(previous);renderSheets();window.scrollTo(0,0);\n  if(b.art==='qr'){void kontoQrStatus();kontoQrTakt(b.id);}\n}"
     },
     "kontoSchritt": {
-      "afterSHA256": "7a53c16fc56cbd5745806bb73a398d00f001b4149fbfe63841a0b20b5c9c98c3",
-      "length": 5244,
+      "afterSHA256": "418baf6fdbd9f7710e72d47f8347dafa86f23f395536360bd0e1146f4260065f",
+      "length": 5320,
       "before": "async function kontoSchritt(knopf,tun,beiFehler,kind='access',ziel=''){\n  const body=$('#aboutBody'),de=PL()==='de',owner=kontoIch()?.kennung,epoch=parentEpoch,panel=kontoBlatt;\n  if(!parentAccess||!owner)return;\n  const k=typeof knopf==='string'?body.querySelector(knopf):knopf;\n  let m=body.querySelector('#kMsg');\n  if(!m&&k){k.insertAdjacentHTML?.('afterend','<span role=\"status\" data-account-work></span>');m=k.nextElementSibling;}\n  const write=kind!=='export'&&knopf!=='#kTokenGo';\n  // Both the QR panel and the family list address the same invitation.\n  // Never identify a write by the DOM button that happened to start it.\n  const key=JSON.stringify([owner,kind,panel?.art==='erneuern'?'renew':null,ziel||panel?.kind||null,\n    kind==='withdraw'?null:panel?.geraet||null]);\n  const current=()=>parentAccess&&epoch===parentEpoch&&owner===kontoIch()?.kennung&&panel===kontoBlatt;\n  const prior=kontoAuftraege.get(key);\n  if(prior?.running||kind==='remove'&&kontoLoeschtGerade){\n    if(m&&!bqActivity.active(m))m.textContent=de?'Die Bestätigung steht noch aus. Bitte warten Sie.':'Confirmation is still pending. Please wait.';\n    return;\n  }\n  const op={running:true,current,started:write&&kind!=='invite'&&kind!=='remove'};\n  kontoAuftraege.set(key,op);\n  if(k)k.disabled=true;\n  if(m){m.hidden=false;m.className='bq-notice';}\n  const back=kind==='remove'?body.querySelector('#kBack'):null;\n  if(back)back.disabled=true;\n  const job=bqActivity.start(prior?'sync':kind,m,{busy:k,write:write&&!prior,onStall:()=>{\n    if(!current())return;\n    if(!write||!op.started){\n      op.current=()=>false;\n      if(kontoAuftraege.get(key)===op){\n        if(prior)kontoAuftraege.set(key,prior);else kontoAuftraege.delete(key);\n      }\n      if(k)k.disabled=false;\n      if(back)back.disabled=false;\n      job.stop();\n    }else{\n      // The write is still in flight. Inspect this operation only. No\n      // second writer or concurrent sync may be started by this control.\n      const check=document.createElement('button');\n      check.type='button';check.className='bq-button btn small';\n      check.textContent=de?'Ergebnis prüfen':'Check result';\n      check.addEventListener('click',()=>{\n        if(!current()||kontoAuftraege.get(key)!==op)return;\n        m.textContent=de?'Die Bestätigung steht noch aus. Bitte warten Sie oder kehren Sie später zurück.':'Confirmation is still pending. Please wait or come back later.';\n        m.appendChild(check);check.focus();\n      });\n      m.appendChild(check);\n    }\n  }});\n  const pending=()=>{\n    if(!current())return;\n    const message=de?'Die Bestätigung fehlt. Prüfen Sie das Ergebnis vor dem nächsten Schritt.':'Confirmation is missing. Check the result before continuing.';\n    const node=body.querySelector('#kMsg')||m;\n    if(!node){kontoMeldungen.push({art:'warn',text:message});return;}\n    node.hidden=false;node.className='bq-notice bq-notice--error';node.textContent=message+' ';\n    const check=document.createElement('button');\n    check.type='button';check.className='bq-button btn small';check.textContent=de?'Ergebnis prüfen':'Check result';\n    check.addEventListener('click',()=>{if(current())kontoSchritt(knopf,tun,beiFehler,kind,ziel);});\n    node.appendChild(check);\n  };\n  try{\n    if(prior){\n      const checked=await kontoAbgleich();\n      if(kontoAuftraege.get(key)!==op)return;\n      if(!current()){kontoAuftraege.set(key,prior);return;}\n      if(checked&&kontoStatus.stand==='bestaetigt'&&prior.resume?.()){\n        kontoAuftraege.delete(key);return;\n      }\n      kontoAuftraege.set(key,prior);\n      if(checked&&kontoStatus.stand==='bestaetigt'&&m){\n        m.textContent=de?'Prüfen Sie die Änderung in der Übersicht. Bei unklarem Ergebnis bitten Sie die Administration um Hilfe.':'Review the change in the overview. If the result is unclear, contact your administrator.';\n      }else pending();\n      return;\n    }\n    await tun(op);\n    if(kontoAuftraege.get(key)===op)kontoAuftraege.delete(key);\n  }catch(err){\n    if(kontoAuftraege.get(key)!==op)return;\n    const uncertain=op.started&&kontoUnklar(err);\n    if(uncertain||prior){\n      kontoAuftraege.set(key,prior||{running:false,resume:current()?op.resume:null});\n      pending();return;\n    }\n    kontoAuftraege.delete(key);\n    if(!current())return;\n    const m2=body.querySelector('#kMsg')||m;\n    if(beiFehler?.(err)===true){if(m2){m2.textContent='';m2.hidden=true;}}\n    else if(m2){m2.hidden=false;m2.className='bq-notice bq-notice--error';m2.textContent=kontoFehler(err);}\n    else {kontoMeldungen.push({art:'warn',text:kontoFehler(err)});if(!kontoBlatt)renderSheets();}\n  }finally{\n    job.finish();\n    if(back&&current()&&!kontoLoeschtGerade)back.disabled=false;\n    if(k&&current()&&!kontoAuftraege.has(key))k.disabled=false;\n  }\n}"
     },
     "kontoExport": {
@@ -738,8 +826,8 @@
       "before": "function kontoExport(kind,button){\n  const k=kontoIch(), c=k && kontoVerb(k).kinder.find(x=>x.id===kind); if(!c) return;\n  return kontoSchritt(button,async op=>{\n    await kontoNachweis(op);\n    const r=await anmKindExport({ablage:localStorage, konto:kontoIch(), kind, now:Date.now(), heute:dayKey(), sprache:PL()==='de'?'de':'en'});\n    if(!op.current()||!kontoVerb(kontoIch()).kinder.some(x=>x.id===kind))return;\n    kontoBlattZeigen({art:'export', kind, name:kontoKindName(c.id, c.name), html:r.html, json:r.json, dateiname:r.dateiname});\n  },null,'export',kind);\n}"
     },
     "kontoBinden": {
-      "afterSHA256": "d32de69123089e11bda6ecae66b15033e4cfc3d7b43af20f4b2f51c4b250dabd",
-      "length": 15368,
+      "afterSHA256": "b38cb53ff0f4a87e36e2f543a07b8057362dd30006b857ddcbca54d4cfeb429f",
+      "length": 15880,
       "before": "function kontoBinden(body){\n  const de=PL()==='de', q=s=>body.querySelector(s), an=(s,f)=>{ const e=q(s); if(e) e.addEventListener('click',f); }, form=(s,f)=>{ const e=q(s); if(e) e.addEventListener('submit',ev=>{ ev.preventDefault(); if(parentAccess) f(); }); };\n  bindPasswordToggles(body);\n  const zs=q('#kSync'); if(zs) kontoZeileBinden(zs);\n  form('#kTokenForm',()=>{\n    const m=q('#kMsg'), e=anmEingefuegt(q('#kTokenNeuWert').value, location.href);\n    if(!e || e.fremd || !e.zugang){ m.textContent=e && e.fremd?(de?'❌ Dieser Link gehört zu einer anderen Fassung von Big Quest.':'❌ This link belongs to another version of Big Quest.'):(de?'❌ Das ist kein Link von Big Quest und kein Zugangscode.':'❌ That is not a Big Quest link or access code.'); return; }\n    kontoSchritt('#kTokenGo', async op=>{\n      const r=await anmZugangPruefen({speicher:KONTO_SPEICHER, token:e.zugang, fetch:(a,o)=>fetch(a,o), geraet:kontoGeraet()});\n      if(!op.current())return;\n      if(r==='ok'&&KONTO_SPEICHER.art==='github')anmTokenSpeichern(localStorage,e.zugang.trim());\n      if(r!=='ok'){ const m2=$('#aboutBody').querySelector('#kMsg'), k2=$('#aboutBody').querySelector('#kTokenGo'); if(m2) m2.textContent=r==='offline'?(de?'❌ Kein Netz – bitte später noch einmal versuchen.':'❌ No connection – please try again later.'):r==='limit'?(de?'❌ Gerade zu viele Anfragen – bitte in einer Stunde noch einmal versuchen.':'❌ Too many requests right now – please try again in an hour.'):(de?'❌ Der Zugangscode passt nicht oder ist abgelaufen.':'❌ The access code does not work or has expired.'); if(k2) k2.disabled=false; return; }\n      kontoNativeMerken(e.zugang);\n      kontoZug=null; kontoStatus.fehler=null; kontoMeldungen.push({art:'info', text:de?'✅ Gerät verbunden.':'✅ Device connected.'});\n      await kontoAbgleich();if(op.current())kontoBlattZeigen(null);\n    },null,'inviteCheck');\n  });\n  body.querySelectorAll('[data-account-page-back]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(parentAccess)navigateParent(b.dataset.accountPageBack);}));\n  an('#kBack',closeParentView);\n  an('#kMeinProfil',()=>{if(parentAccess&&kontoIch())kontoBlattZeigen({art:'meinProfil'});});\n  const profileForm=q('#kMeinProfilForm');\n  if(profileForm)kontoProfilBinden(profileForm);\n  an('#kKindAnlegen',()=>kontoBlattZeigen({art:'kind1'}));\n  an('#kElternEinladen',()=>kontoBlattZeigen({art:'eltern'}));\n  an('#kAdminElternEinladen',()=>kontoBlattZeigen({art:'adminEltern'}));\n  an('#kErneuern',()=>kontoBlattZeigen({art:'erneuern'}));\n  an('#kVerbindenQr',()=>kontoBlattZeigen({art:'verbinden'}));\n  an('#kVerbCopy',()=>{\n    const input=body.querySelector('#kVerbLink'), status=body.querySelector('#kVerbCopyStatus');\n    if(!input) return;\n    input.focus(); input.select();\n    if(navigator.clipboard && navigator.clipboard.writeText){\n      navigator.clipboard.writeText(input.value).then(()=>{ if(status) status.textContent=PL()==='de'?'Link kopiert.':'Link copied.'; },\n        ()=>{ if(status) status.textContent=PL()==='de'?'Link ist markiert: Kopieren wählen.':'Link selected: choose Copy.'; });\n    } else if(status) status.textContent=PL()==='de'?'Link ist markiert: Kopieren wählen.':'Link selected: choose Copy.';\n  });\n  body.querySelectorAll('[data-kneu]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess)return;const c=kontoVerb(kontoIch()).kinder.find(c=>c.id===b.dataset.kneu);if(c)kontoBlattZeigen({art:'frageneu',kind:c.id,name:kontoKindName(c.id,c.name),geraetEntfernt:false});}));\n  body.querySelectorAll('[data-kzurueck]').forEach(b=>b.addEventListener('click',()=>{ if(!parentAccess) return; const id=b.dataset.kzurueck; kontoSchritt(b, async op=>{ const z=kontoZugang(); await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id, now:Date.now()}); await kontoNachweis(op); renderSheets(); },null,'withdraw',id); }));\n  body.querySelectorAll('[data-kweg]').forEach(b=>b.addEventListener('click',()=>{\n    if(!parentAccess) return;\n    const [pid, geraet]=b.dataset.kweg.split('|'), k=kontoIch(); if(!k) return;\n    const d=(()=>{ try{ return anmGeraete({ablage:localStorage, person:pid, now:Date.now()}).find(x=>x.geraet===geraet); }catch(e){ return null; } })(), gname=(d && d.name)||(de?'Gerät ohne Namen':'Unnamed device');\n    if(pid===k.kennung) kontoBlattZeigen({art:'erneuern', geraet, gname});\n    else { const c=kontoVerb(k).kinder.find(x=>x.id===pid); if(c) kontoBlattZeigen({art:'wegkind', kind:pid, geraet, gname, name:kontoKindName(c.id, c.name)}); }\n  }));\n  const first=q('#kKindName'),loginField=q('#kKindLogin');\n  if(first&&loginField){\n    first.addEventListener('input',()=>{const b=kontoBlatt;b.anzeige=first.value;if(!b.loginEdited){b.login=first.value.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'').slice(0,20);loginField.value=b.login;}});\n    loginField.addEventListener('input',()=>{const b=kontoBlatt;b.loginEdited=true;b.login=loginField.value;b.loginTaken=false;loginField.setAttribute('aria-invalid','false');const error=q('#kKindLoginErr');error.hidden=true;error.textContent='';});\n  }\n  form('#kKindForm',()=>{const b=kontoBlatt,anzeige=first.value.trim(),login=anmName(loginField.value);b.anzeige=anzeige;b.login=loginField.value;if(!anzeige)return;if(!login){q('#kMsg').hidden=false;q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de);return;}kontoSchritt('#kKindGo',op=>kontoEinladen(op,(z,me)=>anmKindAnlegen({zugang:z,ablage:localStorage,konto:me,anmeldename:login,anzeigename:anzeige,now:Date.now()}),{zweck:'kind',name:anzeige}),err=>{if(err?.code!=='name-vergeben')return false;b.loginTaken=true;const field=q('#kKindLogin');field.setAttribute('aria-invalid','true');const error=q('#kKindLoginErr');error.hidden=false;error.textContent=de?'Dieser Benutzername ist schon vergeben. Bitte wählen Sie einen anderen.':'This user name is already taken. Please choose another one.';field.focus();return true;}, 'invite',login);});\n  form('#kElternForm',()=>{ const login=anmName(q('#kElternLogin').value),display=q('#kElternDisplay').value.trim().slice(0,40); if(!login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kElternGo', op=>kontoEinladen(op,(z,me)=>anmElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'eltern', name:display||login, display, sprache:q('#kElternLang').value==='en'?'en':'de'}),null,'invite',login); });\n  form('#kAdminForm',()=>{ const login=anmName(q('#kAdminLogin').value), display=q('#kAdminDisplay').value.trim().slice(0,40), sprache=q('#kAdminLang').value==='en'?'en':'de'; if(!login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=kontoHinweisNamen(de); return; } kontoSchritt('#kAdminGo', op=>kontoEinladen(op,(z,me)=>anmAdminElternEinladen({zugang:z, ablage:localStorage, konto:me, anmeldename:login, anzeigename:display, now:Date.now()}), {zweck:'adminEltern', name:display||login, display, sprache}),null,'invite',login); });\n  an('#kKindHier',async()=>{const b=kontoBlatt;if(!parentAccess||!b||b.art!=='qr'||b.zweck!=='kind'||b.fertig)return;const start={anmeldename:b.login,code:b.code,fingerabdruck:b.fp},T=loginTxt(true),removed=parentAbmelden(),epoch=parentEpoch;const ok=await removed;if(parentEpoch!==epoch)return;if(!ok){showLogin('adult',{meldung:T.noStore});return;}kontoLinkOeffnen({start,zugang:null});});\n  an('#kQrFertig',()=>kontoBlattZeigen(null));\n  // Parent invitation file: an HTML file with QR code and link, saved or shared by the grown-up.\n  an('#kQrMail',async e=>{ const b=kontoBlatt,trigger=e.currentTarget; if(!b || b.art!=='qr') return; const link=anmEinladungslink(location.href, {zugang:anmZugangscode(KONTO_SPEICHER, localStorage), anmeldename:b.login, code:b.code, fingerabdruck:b.fp}); const m=anmEinladungMail({link, qr:anmQr(link, b.zweck==='adminEltern'?'Invitation for parent':'Invitation'), anmeldename:b.login, bis:b.bis, sprache:b.sprache||(de?'de':'en')}); if(!await askParentExit(trigger,'invitation'))return; kontoDateiSichern(m.html, m.dateiname, 'text/html', de, q('#kMsg'),trigger,true); });\n  an('#kQrWeg',()=>{ const b=kontoBlatt; if(!b || b.art!=='qr') return; kontoSchritt('#kQrWeg', async op=>{ const z=kontoZugang(); const r=await anmZurueckziehen({zugang:z, ablage:localStorage, konto:kontoIch(), id:b.id, now:Date.now()}); await kontoNachweis(op); kontoMeldungen.push({art:'info', text:r.zurueckgezogen?(de?`Die Einladung für ${kontoEinladungsName(b)} ist zurückgezogen.`:`The invitation for ${kontoEinladungsName(b)} is withdrawn.`):(de?'Die Einladung war schon eingelöst oder abgelaufen.':'The invitation was already used or had expired.')}); kontoBlattZeigen(null); },null,'withdraw',b.id); });\n  an('#kWegJa',()=>{ const b=kontoBlatt; kontoSchritt('#kWegJa', async op=>{ const z=kontoZugang(); await anmGeraetEntfernen({ablage:localStorage, zugang:z, konto:kontoIch(), person:b.kind, geraet:b.geraet, now:Date.now()}); await kontoNachweis(op); kontoBlattZeigen({art:'frageneu', kind:b.kind, name:b.name}); }); });\n  body.querySelectorAll('[data-kexport]').forEach(b=>b.addEventListener('click',()=>{ if(parentAccess) kontoExport(b.dataset.kexport,b); }));\n  body.querySelectorAll('[data-kloesch]').forEach(b=>b.addEventListener('click',()=>{\n    if(!parentAccess) return;\n    const k=kontoIch(), c=k && kontoVerb(k).kinder.find(x=>x.id===b.dataset.kloesch); if(!c) return;\n    kontoBlattZeigen({art:'loeschkind', kind:c.id, login:c.name, name:kontoKindName(c.id, c.name)});\n  }));\n  an('#kKontoLoeschen',()=>{ if(!parentAccess) return; const k=kontoIch(); if(!k) return; const v=kontoVerb(k); kontoBlattZeigen({art:'loeschkonto', letzter:!v.eltern.some(p=>p!==k.kennung)}); });\n  an('#kExHtml',()=>{ const b=kontoBlatt; if(b && b.art==='export') kontoDateiSichern(b.html, b.dateiname.html, 'text/html', de, q('#kMsg'),q('#kExHtml')); });\n  an('#kExJson',()=>{ const b=kontoBlatt; if(b && b.art==='export') kontoDateiSichern(b.json, b.dateiname.json, 'application/json', de, q('#kMsg'),q('#kExJson')); });\n  const loeschName=q('#kLoeschName'),loeschGo=q('#kLoeschGo'),loeschLogin=kontoBlatt?.login;let loeschBusy=false;\n  const loeschKnopfAuffrischen=()=>{if(loeschName&&loeschGo)loeschGo.disabled=loeschBusy||anmName(loeschName.value)!==loeschLogin;};\n  if(loeschName){loeschName.addEventListener('input',loeschKnopfAuffrischen);loeschName.addEventListener('change',loeschKnopfAuffrischen);loeschKnopfAuffrischen();}\n  form('#kLoeschForm',()=>{\n    const b=kontoBlatt; if(!b || b.art!=='loeschkind') return;\n    if(anmName(q('#kLoeschName').value)!==b.login){ q('#kMsg').className='bq-error-text';q('#kMsg').textContent=de?'Der Benutzername stimmt nicht – es wurde nichts gelöscht.':'The user name does not match – nothing was deleted.'; return; }\n    loeschBusy=true;loeschKnopfAuffrischen();\n    kontoSchritt('#kLoeschGo', op=>kontoLoeschenLauf(op,async(z,me)=>{\n      await anmKindLoeschen({ablage:localStorage, zugang:z, konto:me, kind:b.kind, now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName()});\n      kontoLokalWeg(b.kind);\n      if(!op.current())return;\n      kontoMeldungen.push({art:'ok', text:de?`✓ ${b.name} ist gelöscht.`:`✓ ${b.name} is deleted.`});\n      kontoKontenAuffrischen(); evNeuLaden();\n      // This completed action returns to the parent's family; old deleted-child URLs stay invalid.\n      kontoBlatt=null; navigateParent('#eltern/einstellungen/familie');\n    }),null,'remove').finally(()=>{loeschBusy=false;loeschKnopfAuffrischen();});\n  });\n  form('#kKlForm',()=>{\n    const b=kontoBlatt, pw=q('#kKlPw').value; if(!b || b.art!=='loeschkonto' || !pw) return;\n    kontoSchritt('#kKlGo', op=>kontoLoeschenLauf(op,async(z,me)=>{\n      const familie=kontoVerb(me).familie;\n      const r=await anmKontoLoeschen({ablage:localStorage, zugang:z, konto:me, passwort:pw, now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName()});\n      const same=op.current();\n      for(const k of r.kinder||[]) kontoLokalWeg(k.kind);\n      kontoLokalWeg(me.kennung, r.familieGeloescht ? familie : null);\n      if(!same)return;\n      kontoKontenAuffrischen(); evNeuLaden();\n      parentAbmelden();\n      const lb=$('#loginBody'); if(lb && !$('#login').hidden) lb.insertAdjacentHTML('afterbegin', `<p class=\"kmeld kmeld-ok\" id=\"kKontoWeg\">✓ ${de?'Ihr Konto ist gelöscht.':'Your account is deleted.'}</p>`);\n    }),null,'remove');\n  });\n  an('#kNeuJa',()=>kontoKindNeuStarten(kontoBlatt.kind));\n  an('#kNeuSpaeter',()=>kontoBlattZeigen(null));\n  an('#kErnUse',()=>{ const v=q('#kErnSugg').textContent; q('#kErnNeu1').value=v; q('#kErnNeu2').value=v; q('#kErnNeu1').type='text'; pwToggleSetzen(q('[data-pw-toggle=\"kErnNeu1\"]'), q('#kErnNeu1')); });\n  an('#kErnAnother',()=>{ q('#kErnSugg').textContent=pwSuggest(); });\n  form('#kErnForm',()=>{\n    const b=kontoBlatt, alt=q('#kErnAlt').value, p1=q('#kErnNeu1').value, p2=q('#kErnNeu2').value, m=q('#kMsg'), user=adultUser.user;\n    if(pwWeak(p1, user)){ m.className='bq-error-text'; m.textContent=pwStrongText(true); return; }\n    if(p1!==p2){ m.className='bq-error-text'; m.textContent=loginTxt(true).diff; return; }\n    kontoSchritt('#kErnGo', async op=>{\n      const z=kontoZugang(), k=kontoIch(); if(!z || !k) throw Object.assign(new Error('kein Zugang'),{code:'offline'});\n      let neu;\n      if(b.geraet){ const r=await anmGeraetEntfernen({ablage:localStorage, zugang:z, konto:k, geraet:b.geraet, passwort:alt, neuesPasswort:p1, now:Date.now()}); neu=r.konto; }\n      else neu={...k, ...(await anmErneuern({zugang:z, anmeldename:k.anmeldename, passwort:alt, neuesPasswort:p1}))};\n      if(!op.current())return;\n      await kontoMerken(neu);\n      if(!op.current())return;\n      kontoCodeHinweis={user,code:neu.wiederherstellungscode};\n      await kontoAbgleich();\n      if(!op.current())return;\n      if(kontoStatus.stand!=='bestaetigt')kontoMeldungen.push({art:'warn',text:de?'Bitte sichern Sie den Code. Die Verteilung des neuen Zugangs ist noch offen.':'Save the code. Your new access is still syncing.'});\n      kontoBlattZeigen({art:'code', code:neu.wiederherstellungscode, fp:neu.fingerabdruck});\n    });\n  });\n  const cb=q('#kCodeBox');\n  if(cb && kontoBlatt && kontoBlatt.art==='code'){\n    const b=kontoBlatt;\n    renderKontoCode(adultUser, b.code, ()=>kontoBlattZeigen(null), cb, `<p class=\"small\">✓ ${de?'Neuer Schlüssel. Ihre Prüfwörter jetzt':'New key. Your check words now'}: <b id=\"kFpNeu\">${esc(b.fp||'')}</b></p>`);\n  }\n}"
     }
   }
