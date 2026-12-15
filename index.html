@@ -4913,23 +4913,51 @@ function glanceTitle(rank,progress){
     <tbody>${rows.map(([label,current,required])=>`<tr><th scope="row">${label}</th><td>${current} ${de?'von':'of'} ${required}</td></tr>`).join('')}</tbody>
   </table><p class="bq-muted">${definition}</p>`;
 }
-function glanceHTML(){
+function glanceHTML(visit){
   const grant=viewerGrant();
   if(grant&&!grant.scope.includes('learning'))return '';
   const de=PL()==='de',nm=(grant?grantKidLabel(viewedKid()):'')||playerName()||viewedKid()||PT[PL()].child;
   const visible=new Set(SUBJECTS.flatMap(questsIn)),activity=glanceActivity(visible);
-  const g=activeGap(),base=glanceBase(),now=glanceNow();
+  // During a refresh reuse the original visit, even after a new projection arrived.
+  if(visit&&activity.pending)return '';
+  const g=activeGap(),base=visit||glanceBase(),now=glanceNow();
   const focus=focusTopics().filter(k=>visible.has(k));
   const qs=g?g.quests:[classTopics().find(k=>focus.includes(k))||focus[0]||glanceConfirmed(visible)||activity.topics[0]?.k].filter(Boolean);
   const ideas=qs.flatMap(k=>(HELP_Q[k]?.[PL()][2]||[]).map(idea=>({k,idea})));
   const pick=ideas.length?ideas[base.idea%ideas.length]:null;
   const tip=pick?glanceLine('💡',`<b>${de?'Idee für zu Hause':'Idea for home'} · ${esc(WORLDS[pick.k].name)}</b><br>${parentHomeIdea(pick.idea)}`):'';
-  return `<div class="bq-card pcard pglance" id="pGlance">
+  return `<div class="bq-card pcard pglance" id="pGlance"${activity.pending?' data-glance-pending':''}>
     <div class="pglance-head bq-row"><h2 class="bq-title-large">1 · ${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2></div>
     ${glanceActivityHTML(activity)}${glanceNews(base,now)}
     ${activity.topics.map(glanceRecent).join('')}${glanceGoal(g,qs,activity.pending)}
     ${glanceTitle(now.rank,rankProgress())}${tip}
   </div>`;
+}
+// The visit object is unique to this adult, child and opening of the parent area.
+// Retain it only for the card that was actually shown while sync was pending.
+const pendingGlances=new WeakMap();
+function refreshPendingGlance(){
+  if(!KONTO_UI||!parentAccess||parentLoadNotice||state.screen!=='about'||state.aboutTab!=='sheets'||
+     state.pview||state.psubj||state.routeKidUnavailable||glanceVisit.epoch!==parentEpoch)return;
+  const card=$('#aboutBody #pGlance[data-glance-pending]'),visit=pendingGlances.get(card);
+  if(!visit||kontoStatus.stand!=='bestaetigt')return;
+  const kid=childNs(),access=kid&&parentKidAccess(kid);
+  if(!access||(!access.owner&&!access.grant?.scope.includes('learning'))||
+     kid!==glanceKid()||visit!==glanceVisit.base[glanceId()])return;
+  const container=document.createElement('div');
+  container.innerHTML=glanceHTML(visit);
+  const next=container.firstElementChild;
+  if(!next)return;
+  // The same topic may appear both as a recent success and in the forecast.
+  const active=document.activeElement;
+  const matchingLinks=root=>[...root.querySelectorAll('[data-pquest]')].filter(a=>a.dataset.pquest===active?.dataset.pquest);
+  const occurrence=card.contains(active)?matchingLinks(card).indexOf(active):-1;
+  card.replaceWith(next);
+  bqPresent(next);qualifyParentLinks(next);bindParentTopicLinks(next);
+  if(occurrence>=0)matchingLinks(next)[occurrence]?.focus({preventScroll:true});
+}
+function bindParentTopicLinks(body){
+  body.querySelectorAll('[data-psubj],[data-pmore],[data-pquest]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault(); navigateParent('#eltern/fach/'+(b.dataset.psubj||b.dataset.pmore||b.dataset.pquestSubject)+(b.dataset.pquest?'/'+b.dataset.pquest:'')); }));
 }
 function parentQuestLink(k,inline=false){const s=SUBJECTS.find(s=>s.items.includes(k));return s?`<a class="pquest-link" href="#eltern/fach/${s.key}/${k}" data-pquest-subject="${s.key}" data-pquest="${k}">${esc(WORLDS[k].name)}${inline?'':' ›'}</a>`:esc(WORLDS[k]?.name||k);}
 function parentCounts(s){return parentQuestCounts(s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])),k=>!isLocked(k));}
@@ -6133,7 +6161,9 @@ function renderSheets(){
   body.querySelectorAll('[data-focus-setting]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(!parentAccess||isTeacher())return;const route=FOCUSED_SETTING_ROUTES[b.dataset.focusSetting];if(route){navigateParent('#eltern/einstellungen/'+route);}}));
   const real=$('#pRealData'); if(real) real.addEventListener('click',()=>{ if(!parentAccess) return; restoreRealChild(); renderSheets(); });
   const play=$('#pPlayTest'); if(play) play.addEventListener('click',playTest);
-  body.querySelectorAll('[data-psubj],[data-pmore],[data-pquest]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault(); navigateParent('#eltern/fach/'+(b.dataset.psubj||b.dataset.pmore||b.dataset.pquestSubject)+(b.dataset.pquest?'/'+b.dataset.pquest:'')); }));
+  const pending=body.querySelector('#pGlance[data-glance-pending]');
+  if(pending)pendingGlances.set(pending,glanceVisit.base[glanceId()]);
+  bindParentTopicLinks(body);
   const back=$('#pBack'); if(back) back.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();returnToParentOverview();});
   body.querySelectorAll('[data-pfocus]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; if(await toggleFocus(b.dataset.pfocus)){renderHome();renderSheets();} }));
   body.querySelectorAll('[data-ppreview]').forEach(b=>b.addEventListener('click',()=>startParentPreview(b.dataset.ppreview)));
@@ -7595,6 +7625,7 @@ function kontoZeileAuffrischen(){
   const body=$('#aboutBody'), z=body.querySelector('#kSync');
   if(z){ z.innerHTML=kontoZeileHTML(); kontoZeileBinden(z); }
   const issue=body.querySelector('[data-issue="BQ-3002"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();bindSyncRejectionAck(body.querySelector('[data-issue="BQ-3002"]'));restoreReading(body,window,reading);}
+  refreshPendingGlance();
   const labels=body.querySelectorAll('[data-eval-sync]');
   if(!labels.length) return;
   const synced=anmSchuleAbgeglicheneRevisionen(localStorage, schoolKid()), de=PL()==='de';
@@ -7866,6 +7897,8 @@ function parentLoadingAuffrischen(){
   if(!parentAccess||state.aboutTab!=='sheets')return;
   const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
   if(!old&&!html)return;
+  // In a foreground retry the status line can finish before the load notice clears.
+  if(old&&!html)refreshPendingGlance();
   const hadFocus=old?.contains?.(document.activeElement);
   bqActivity.finish(old?.querySelector('[data-parent-work]'));
   if(old){if(html)old.outerHTML=html;else old.remove();}
