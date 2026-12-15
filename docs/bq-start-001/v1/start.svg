@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="980" viewBox="0 0 1300 980" role="group" aria-label="Startprozess in fünf Bahnen" font-family="Arial,sans-serif">
+<rect x="0" y="0" width="1300" height="980" rx="7" fill="#f5f7fa"/>
+<text x="18" y="34" font-size="27" fill="#122e44" font-weight="700">Big Quest   /   Vom Aufruf zum geprüften Lernstand</text>
+<text x="988" y="32" font-size="18" fill="#123248" font-weight="400">TEST   0.166.7-beta    •    #447</text>
+<text x="18" y="65" font-size="17" fill="#123248" font-weight="400">→ automatisch     M manuell     ? Entscheidung     II parallel     + zusammengeführt     R wiederholt     * Peters Pfad     &gt; Nebenpfad</text>
+<rect x="10" y="82" width="74" height="38" rx="7" fill="#133449"/>
+<text x="20" y="108" font-size="18" fill="white" font-weight="700">ID</text>
+<rect x="87" y="82" width="225" height="38" rx="7" fill="#133449"/>
+<text x="97" y="108" font-size="18" fill="white" font-weight="700">Nutzer</text>
+<rect x="315" y="82" width="272" height="38" rx="7" fill="#133449"/>
+<text x="325" y="108" font-size="18" fill="white" font-weight="700">Oberfläche</text>
+<rect x="590" y="82" width="240" height="38" rx="7" fill="#133449"/>
+<text x="600" y="108" font-size="18" fill="white" font-weight="700">App-Steuerung</text>
+<rect x="833" y="82" width="214" height="38" rx="7" fill="#133449"/>
+<text x="843" y="108" font-size="18" fill="white" font-weight="700">Gerät</text>
+<rect x="1050" y="82" width="237" height="38" rx="7" fill="#133449"/>
+<text x="1060" y="108" font-size="18" fill="white" font-weight="700">Externe Dienste</text>
+<a href="index.html#P01"><title>P01 · Einzelheiten</title>
+<rect x="10" y="124" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="154" font-size="18" fill="white" font-weight="700">P01</text>
+<rect x="87" y="124" width="225" height="48" rx="7" fill="white"/>
+<text x="97" y="154" font-size="16" fill="#143347" font-weight="400">M URL öffnen</text>
+<rect x="315" y="124" width="272" height="48" rx="7" fill="white"/>
+<text x="325" y="154" font-size="16" fill="#143347" font-weight="400">Vor HTML keine Anzeige</text>
+<rect x="590" y="124" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="154" font-size="16" fill="#143347" font-weight="700">→ HTML anfordern</text>
+<rect x="833" y="124" width="214" height="48" rx="7" fill="white"/>
+<text x="843" y="154" font-size="16" fill="#143347" font-weight="400">Cache möglich</text>
+<rect x="1050" y="124" width="237" height="48" rx="7" fill="white"/>
+<text x="1060" y="154" font-size="16" fill="#143347" font-weight="400">Pages • HTML + Stil</text>
+</a>
+<a href="index.html#P02"><title>P02 · Einzelheiten</title>
+<rect x="10" y="175" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="205" font-size="18" fill="white" font-weight="700">P02</text>
+<rect x="87" y="175" width="225" height="48" rx="7" fill="#edf1f5"/>
+<text x="97" y="205" font-size="16" fill="#143347" font-weight="400">Warten</text>
+<rect x="315" y="175" width="272" height="48" rx="7" fill="#edf1f5"/>
+<text x="325" y="205" font-size="16" fill="#143347" font-weight="400">Home → „Big Quest startet …“</text>
+<rect x="590" y="175" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="205" font-size="16" fill="#143347" font-weight="700">→ Skript → boot()</text>
+<rect x="833" y="175" width="214" height="48" rx="7" fill="#edf1f5"/>
+<text x="843" y="205" font-size="16" fill="#143347" font-weight="400">Einstellungen</text>
+<rect x="1050" y="175" width="237" height="48" rx="7" fill="#edf1f5"/>
+<text x="1060" y="205" font-size="16" fill="#143347" font-weight="400">Module eingebettet</text>
+</a>
+<a href="index.html#P03"><title>P03 · Einzelheiten</title>
+<rect x="10" y="226" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="256" font-size="18" fill="white" font-weight="700">P03</text>
+<rect x="87" y="226" width="225" height="48" rx="7" fill="white"/>
+<text x="97" y="256" font-size="16" fill="#143347" font-weight="400">? Link / Sitzung?</text>
+<rect x="315" y="226" width="272" height="48" rx="7" fill="white"/>
+<text x="325" y="256" font-size="16" fill="#143347" font-weight="400">kein eigener Status</text>
+<rect x="590" y="226" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="256" font-size="16" fill="#143347" font-weight="700">Eltern ja → P05</text>
+<rect x="833" y="226" width="214" height="48" rx="7" fill="white"/>
+<text x="843" y="256" font-size="16" fill="#143347" font-weight="400">II Schlüssel lesen</text>
+<rect x="1050" y="226" width="237" height="48" rx="7" fill="white"/>
+<text x="1060" y="256" font-size="16" fill="#143347" font-weight="400">II ggf. Abgleich P12</text>
+</a>
+<a href="index.html#P04"><title>P04 · Einzelheiten</title>
+<rect x="10" y="277" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="307" font-size="18" fill="white" font-weight="700">P04</text>
+<rect x="87" y="277" width="225" height="48" rx="7" fill="#edf1f5"/>
+<text x="97" y="307" font-size="16" fill="#143347" font-weight="400">M ohne Sitzung</text>
+<rect x="315" y="277" width="272" height="48" rx="7" fill="#edf1f5"/>
+<text x="325" y="307" font-size="16" fill="#143347" font-weight="400">„Gerät verbinden“</text>
+<rect x="590" y="277" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="307" font-size="16" fill="#143347" font-weight="700">Elternlogin ok → P05</text>
+<rect x="833" y="277" width="214" height="48" rx="7" fill="#edf1f5"/>
+<text x="843" y="307" font-size="16" fill="#143347" font-weight="400">Zugang + Konto</text>
+<rect x="1050" y="277" width="237" height="48" rx="7" fill="#edf1f5"/>
+<text x="1060" y="307" font-size="16" fill="#143347" font-weight="400">? Fehler R P04</text>
+</a>
+<a href="index.html#P05"><title>P05 · Einzelheiten</title>
+<rect x="10" y="328" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="358" font-size="18" fill="white" font-weight="700">P05</text>
+<rect x="87" y="328" width="225" height="48" rx="7" fill="white"/>
+<text x="97" y="358" font-size="16" fill="#143347" font-weight="400">M Abmelden möglich</text>
+<rect x="315" y="328" width="272" height="48" rx="7" fill="white"/>
+<text x="325" y="348" font-size="16" fill="#143347" font-weight="400">„Wir prüfen den Lernstand</text>
+<text x="325" y="367" font-size="16" fill="#143347" font-weight="400">Ihrer Kinder …“</text>
+<rect x="590" y="328" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="358" font-size="16" fill="#143347" font-weight="700">→ 15 s starten</text>
+<rect x="833" y="328" width="214" height="48" rx="7" fill="white"/>
+<text x="843" y="358" font-size="16" fill="#143347" font-weight="400">II Kinder zählen</text>
+<rect x="1050" y="328" width="237" height="48" rx="7" fill="white"/>
+<text x="1060" y="358" font-size="16" fill="#143347" font-weight="400">Altversuch stoppen</text>
+</a>
+<a href="index.html#P06"><title>P06 · Einzelheiten</title>
+<rect x="10" y="379" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="409" font-size="18" fill="white" font-weight="700">P06</text>
+<rect x="87" y="379" width="225" height="48" rx="7" fill="#edf1f5"/>
+<text x="97" y="409" font-size="16" fill="#143347" font-weight="400">Warten</text>
+<rect x="315" y="379" width="272" height="48" rx="7" fill="#edf1f5"/>
+<text x="325" y="409" font-size="16" fill="#143347" font-weight="400">Spinner¹ ab P05 + 0,3 s</text>
+<rect x="590" y="379" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="409" font-size="16" fill="#143347" font-weight="700">→ Liste neu prüfen</text>
+<rect x="833" y="379" width="214" height="48" rx="7" fill="#edf1f5"/>
+<text x="843" y="409" font-size="16" fill="#143347" font-weight="400">Schlüssel + Familie</text>
+<rect x="1050" y="379" width="237" height="48" rx="7" fill="#edf1f5"/>
+<text x="1060" y="409" font-size="16" fill="#143347" font-weight="400">Noch kein Nachweis</text>
+</a>
+<a href="index.html#P07"><title>P07 · Einzelheiten</title>
+<rect x="10" y="430" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="460" font-size="18" fill="white" font-weight="700">P07</text>
+<rect x="87" y="430" width="225" height="48" rx="7" fill="white"/>
+<text x="97" y="460" font-size="16" fill="#143347" font-weight="400">Warten</text>
+<rect x="315" y="430" width="272" height="48" rx="7" fill="white"/>
+<text x="325" y="460" font-size="16" fill="#143347" font-weight="400">Zusatz ab P05 + 5 s</text>
+<rect x="590" y="430" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="460" font-size="16" fill="#143347" font-weight="700">→ Frisch abgleichen</text>
+<rect x="833" y="430" width="214" height="48" rx="7" fill="white"/>
+<text x="843" y="460" font-size="16" fill="#143347" font-weight="400">Ereignisse einlesen</text>
+<rect x="1050" y="430" width="237" height="48" rx="7" fill="white"/>
+<text x="1060" y="460" font-size="16" fill="#143347" font-weight="400">Pakete nacheinander</text>
+</a>
+<a href="index.html#P08"><title>P08 · Einzelheiten</title>
+<rect x="10" y="481" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="511" font-size="18" fill="white" font-weight="700">P08</text>
+<rect x="87" y="481" width="225" height="48" rx="7" fill="#edf1f5"/>
+<text x="97" y="511" font-size="16" fill="#143347" font-weight="400">Bericht + Scan ok?</text>
+<rect x="315" y="481" width="272" height="48" rx="7" fill="#edf1f5"/>
+<text x="325" y="511" font-size="16" fill="#143347" font-weight="400">Noch Warteseite²</text>
+<rect x="590" y="481" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="511" font-size="16" fill="#143347" font-weight="700">? ja → P09</text>
+<rect x="833" y="481" width="214" height="48" rx="7" fill="#edf1f5"/>
+<text x="843" y="511" font-size="16" fill="#143347" font-weight="400">Pflichtdaten + Scan</text>
+<rect x="1050" y="481" width="237" height="48" rx="7" fill="#edf1f5"/>
+<text x="1060" y="511" font-size="16" fill="#143347" font-weight="400">nein / Frist → P10</text>
+</a>
+<a href="index.html#P09"><title>P09 · Einzelheiten</title>
+<rect x="10" y="532" width="74" height="48" rx="7" fill="#00675e"/>
+<text x="20" y="562" font-size="18" fill="white" font-weight="700">P09</text>
+<rect x="87" y="532" width="225" height="48" rx="7" fill="#dcf4ea"/>
+<text x="97" y="562" font-size="16" fill="#143347" font-weight="400">M Kind wählen³</text>
+<rect x="315" y="532" width="272" height="48" rx="7" fill="#dcf4ea"/>
+<text x="325" y="562" font-size="16" fill="#143347" font-weight="400">„Zuletzt geprüft um …“</text>
+<rect x="590" y="532" width="240" height="48" rx="7" fill="#dcf4ea"/>
+<text x="600" y="562" font-size="16" fill="#143347" font-weight="700">+ bestätigt → P12</text>
+<rect x="833" y="532" width="214" height="48" rx="7" fill="#dcf4ea"/>
+<text x="843" y="562" font-size="16" fill="#143347" font-weight="400">Profilwarnung? → D18</text>
+<rect x="1050" y="532" width="237" height="48" rx="7" fill="#dcf4ea"/>
+<text x="1060" y="562" font-size="16" fill="#143347" font-weight="400">Weitere Daten möglich</text>
+</a>
+<a href="index.html#P10"><title>P10 · Einzelheiten</title>
+<rect x="10" y="583" width="74" height="48" rx="7" fill="#99500a"/>
+<text x="20" y="613" font-size="18" fill="white" font-weight="700">P10</text>
+<rect x="87" y="583" width="225" height="48" rx="7" fill="#fff1d9"/>
+<text x="97" y="613" font-size="16" fill="#143347" font-weight="400">* Kinder sichtbar³</text>
+<rect x="315" y="583" width="272" height="48" rx="7" fill="#fff1d9"/>
+<text x="325" y="613" font-size="16" fill="#143347" font-weight="400">„Noch nicht geprüft“⁴</text>
+<rect x="590" y="583" width="240" height="48" rx="7" fill="#fff1d9"/>
+<text x="600" y="613" font-size="16" fill="#143347" font-weight="700">Hilfecode BQ-3001</text>
+<rect x="833" y="583" width="214" height="48" rx="7" fill="#fff1d9"/>
+<text x="843" y="613" font-size="16" fill="#143347" font-weight="400">Auch Teilstand</text>
+<rect x="1050" y="583" width="237" height="48" rx="7" fill="#fff1d9"/>
+<text x="1060" y="613" font-size="16" fill="#143347" font-weight="400">Fehler / 15 s</text>
+</a>
+<a href="index.html#P11"><title>P11 · Einzelheiten</title>
+<rect x="10" y="634" width="74" height="48" rx="7" fill="#99500a"/>
+<text x="20" y="664" font-size="18" fill="white" font-weight="700">P11</text>
+<rect x="87" y="634" width="225" height="48" rx="7" fill="#fff1d9"/>
+<text x="97" y="664" font-size="16" fill="#143347" font-weight="400">M „Erneut versuchen“</text>
+<rect x="315" y="634" width="272" height="48" rx="7" fill="#fff1d9"/>
+<text x="325" y="654" font-size="16" fill="#143347" font-weight="400">„Wir prüfen den Lernstand</text>
+<text x="325" y="673" font-size="16" fill="#143347" font-weight="400">erneut …“</text>
+<rect x="590" y="634" width="240" height="48" rx="7" fill="#fff1d9"/>
+<text x="600" y="664" font-size="16" fill="#143347" font-weight="700">R Klick → P05⁵</text>
+<rect x="833" y="634" width="214" height="48" rx="7" fill="#fff1d9"/>
+<text x="843" y="664" font-size="16" fill="#143347" font-weight="400">Stand bleibt nutzbar</text>
+<rect x="1050" y="634" width="237" height="48" rx="7" fill="#fff1d9"/>
+<text x="1060" y="664" font-size="16" fill="#143347" font-weight="400">ohne Klick → P12</text>
+</a>
+<a href="index.html#P12"><title>P12 · Einzelheiten</title>
+<rect x="10" y="685" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="715" font-size="18" fill="white" font-weight="700">P12</text>
+<rect x="87" y="685" width="225" height="48" rx="7" fill="#edf1f5"/>
+<text x="97" y="715" font-size="16" fill="#143347" font-weight="400">M Rückkehr / warten</text>
+<rect x="315" y="685" width="272" height="48" rx="7" fill="#edf1f5"/>
+<text x="325" y="715" font-size="16" fill="#143347" font-weight="400">Fehler oder Uhrzeit</text>
+<rect x="590" y="685" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="715" font-size="16" fill="#143347" font-weight="700">R Takt • 30 s</text>
+<rect x="833" y="685" width="214" height="48" rx="7" fill="#edf1f5"/>
+<text x="843" y="715" font-size="16" fill="#143347" font-weight="400">Bericht aktualisieren</text>
+<rect x="1050" y="685" width="237" height="48" rx="7" fill="#edf1f5"/>
+<text x="1060" y="715" font-size="16" fill="#143347" font-weight="400">ggf. → P09 oder P10</text>
+</a>
+<a href="index.html#P13"><title>P13 · Einzelheiten</title>
+<rect x="10" y="736" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="766" font-size="18" fill="white" font-weight="700">P13</text>
+<rect x="87" y="736" width="225" height="48" rx="7" fill="white"/>
+<text x="97" y="766" font-size="16" fill="#143347" font-weight="400">M Andere Rolle</text>
+<rect x="315" y="736" width="272" height="48" rx="7" fill="white"/>
+<text x="325" y="766" font-size="16" fill="#143347" font-weight="400">„Noch mal prüfen“⁶</text>
+<rect x="590" y="736" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="766" font-size="16" fill="#143347" font-weight="700">&gt; Kind / Lehrkraft</text>
+<rect x="833" y="736" width="214" height="48" rx="7" fill="white"/>
+<text x="843" y="766" font-size="16" fill="#143347" font-weight="400">Anderer Umfang</text>
+<rect x="1050" y="736" width="237" height="48" rx="7" fill="white"/>
+<text x="1060" y="766" font-size="16" fill="#143347" font-weight="400">→ D14 / D15</text>
+</a>
+<a href="index.html#P14"><title>P14 · Einzelheiten</title>
+<rect x="10" y="787" width="74" height="48" rx="7" fill="#235779"/>
+<text x="20" y="817" font-size="18" fill="white" font-weight="700">P14</text>
+<rect x="87" y="787" width="225" height="48" rx="7" fill="#edf1f5"/>
+<text x="97" y="817" font-size="16" fill="#143347" font-weight="400">II Kein Eingriff</text>
+<rect x="315" y="787" width="272" height="48" rx="7" fill="#edf1f5"/>
+<text x="325" y="807" font-size="16" fill="#143347" font-weight="400">ggf. „Big Quest wird</text>
+<text x="325" y="826" font-size="16" fill="#143347" font-weight="400">aktualisiert …“</text>
+<rect x="590" y="787" width="240" height="48" rx="7" fill="#e0edfa"/>
+<text x="600" y="817" font-size="16" fill="#143347" font-weight="700">R neue Version → P01</text>
+<rect x="833" y="787" width="214" height="48" rx="7" fill="#edf1f5"/>
+<text x="843" y="817" font-size="16" fill="#143347" font-weight="400">Sitzungsmarke</text>
+<rect x="1050" y="787" width="237" height="48" rx="7" fill="#edf1f5"/>
+<text x="1060" y="817" font-size="16" fill="#143347" font-weight="400">Pages • ab 3 s</text>
+</a>
+<text x="20" y="865" font-size="17" fill="#244860" font-weight="400">¹ Bei reduzierter Bewegung kein Spinner.   ² Fehler öffnet ebenfalls die Übersicht.   ³ Nur bei lokal auswählbaren Kindern.</text>
+<text x="20" y="893" font-size="17" fill="#244860" font-weight="400">⁴ Ohne frühere Bestätigung und ohne Profilwarnung.   ⁵ Die Übersicht bleibt offen.   ⁶ Beispiel aus dem Kinderpfad.</text>
+<text x="20" y="921" font-size="17" fill="#244860" font-weight="400">P03 gültige Elternsitzung überspringt P04. Andere Rollen → P13. P14 läuft unabhängig. Abmeldung → P04.</text>
+<text x="20" y="949" font-size="17" fill="#244860" font-weight="700">P09 ist ein Prüfzeitpunkt. Für die spätere Bestätigung in P12 genügt der Bericht ohne neuen Öffnungsscan.</text>
+</svg>
