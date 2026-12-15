@@ -385,6 +385,18 @@ Erst nach den laufenden UI-Umbauten (Entwurf #396). V2 soll die App Store-App we
 - **Speichergrenze:** localStorage ist auf etwa 5 MB je Website begrenzt. Belegung je Kind und Wachstum je Übungstag messen, in der Admin-Diagnose zeigen, ab 70 % warnen. Ereignisverlauf nach IndexedDB umziehen (auch in WKWebView verfügbar), alte Ereignisse über den Schnappschuss zusammenfassen.
 - **Übergang bis V2 (Web-App):** Abgleich über GitHub bleibt; dauerhaften Speicher anfordern (`navigator.storage.persist()`); Anleitung „Zum Home-Bildschirm“, damit Safaris 7-Tage-Löschung nicht greift; Sicherungserinnerung bleibt.
 
+### BQ-V2-ZUGANG-001 · Neues Gerät durch Anmeldung einrichten · Peter, 15.12.2026
+
+**Produktentscheidung** – Wer bereits ein Big-Quest-Konto hat, installiert die App auf einem neuen Gerät und meldet sich an. Big Quest richtet den Zugang im Hintergrund ein. Der bisherige separate Schritt „Gerät verbinden“ mit GitHub-Zugangscode, Link oder QR-Code entfällt in der App-Store-Version. Die GitHub-spezifische Geräteverwaltung und ihre Übergangshinweise entfallen ebenfalls.
+
+**Abnahme**
+
+- Bei einer frischen Installation und nach Neuinstallation ist für bestehende Konten kein zweites Gerät zur Übertragung eines GitHub-Zugangs erforderlich. Nach der Anmeldung sind die jeweils berechtigten Daten abrufbar. Am gemeinsam genutzten Gerät bleiben Konten und Berechtigungen getrennt.
+- Eltern, Kinder und Lehrkräfte mit bestehenden Freigaben prüfen, auch bei verschiedenen Apple-Accounts. Erforderliche Familien- oder Schulfreigaben bleiben eigenständige Vorgänge. Ein optionaler QR-Code als Anmeldehilfe für Kinder ist davon unabhängig.
+- Im Architekturversuch zur oben beschriebenen Speicherumstellung nachweisen, wie die App die Daten nach der Anmeldung wiederfindet und was bei fehlender Freigabe angezeigt wird. Keine Vorfestlegung einer technischen Lösung.
+
+**Übergang** – Bis zur Umstellung bleiben die nötigen Funktionen im GitHub-Entwicklungsbetrieb erreichbar. Nur dort den befristeten Zweck in Klammern erläutern. Passwort, Wiederherstellung und weitere Kontofunktionen erhalten diesen Hinweis nicht.
+
 ## Elternbereich · Bildnachweise Teile 1–4 (Peter, 11.12.2026)
 
 Verbindlich für alle vier nacheinander beauftragten Styleguide-Teile: höchstens40 Bilder je Teil im aktuellen Git-Dateibaum. Je tatsächlich geänderter Seite App neben unverändertem nativen Styleguide bei390/820px, DE, Honig hell/dunkel; zusätzliche gezielte Belege nach Bedarf (z.B.530px Hilfe-Schildchen). Seite20 ist ein Zustand der Übersicht, keine zusätzliche Route. JPEG/WebP ungefähr Qualität80; nur der sichtbare native Browser-Viewport, keine langen Vollseiten und keine bearbeiteten Referenzen.
