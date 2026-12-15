@@ -130,3 +130,54 @@ test('#451 · Mia and Max have distinct controls, guarded deletion, export, hist
   assert.equal(await p.evaluate(()=>window.__step2.verb().kinder.length),2);
   assert.deepEqual(f.errors,[]);
 });
+
+test('#451 · a confirmed adult renewal survives a child switch while the response is pending',async t=>{
+  const f=await styledFixture(t),p=f.page;
+  await addMax(f);
+  await elternKindWaehlen(p,'synthetic-child');
+  await sync(p);
+  await elternMenueAktion(p,'#kMeinProfil');
+  await p.locator('[data-e8="sicherheit"]').click();
+  await p.locator('#kErneuern').click();
+  await p.locator('#kErnAlt').fill(f.parentPassword);
+  await p.locator('#kErnUse').click();
+  const next=await p.locator('#kErnNeu1').inputValue();
+  const key=()=>p.evaluate(()=>window.__step2.kontoIch().pub);
+  const old=await key(),written=Promise.withResolvers(),release=Promise.withResolvers();
+  let delayed=false;
+  assert.ok(['127.0.0.1','localhost'].includes(new URL(f.storage.basis).hostname));
+  await p.route('**/*',async route=>{
+    const req=route.request();
+    if(delayed||req.method()!=='PUT'||!req.url().startsWith(f.storage.basis)||
+       !/\/directory\/[^/]+-2\.json$/.test(new URL(req.url()).pathname))return route.fallback();
+    delayed=true;
+    const response=await route.fetch();
+    written.resolve(response.ok());
+    await release.promise;
+    await route.fulfill({response});
+  });
+  let max;
+  const deadline=setTimeout(()=>written.reject(Error('Missing local write')),30000);
+  try{
+    await p.locator('#kErnGo').click();
+    assert.ok(await written.promise);
+    await elternKindWaehlen(p,'synthetic-max');
+    max=await id(p);
+    await p.locator('[data-kloesch]').click();
+    await p.locator('#kLoeschName').fill('partial');
+  }finally{clearTimeout(deadline);release.resolve();}
+  await p.locator('#kCodeHinweisBox #recCode').waitFor();
+  assert.equal(await id(p),max);
+  assert.equal(urlChild(p),max);
+  assert.equal(await p.locator('#kLoeschName').inputValue(),'partial');
+  assert.equal(await active(p),'kLoeschName');
+  assert.ok(await p.locator('#kLoeschGo').isDisabled());
+  const {anmelden}=await import('../../src/module/konto.mjs');
+  const changed=await anmelden({zugang:f.access,anmeldename:'synthetic-parent',passwort:next});
+  const current=await key();
+  assert.notDeepEqual(current,old);
+  assert.deepEqual(current,changed.pub);
+  await p.locator('#kCodeHinweisBox #recGo').click();
+  assert.equal(await p.locator('#kCodeHinweis').count(),0);
+  assert.deepEqual(f.errors,[]);
+});

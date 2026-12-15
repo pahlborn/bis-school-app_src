@@ -24,7 +24,8 @@ const groups=[
 export async function canonicalStep2Slots(page){
  const arrows=(await readFile(root+'styleguide/stand-7/stand7.css','utf8')).split('\n').filter(line=>line.startsWith('.bq :is(.bq-inline-disclosure,'));
  if(arrows.length!==3)throw Error('Stand 7 disclosure reference changed');
- const css=await readFile(root+'styleguide/bausteine.css','utf8')+'\n'+arrows.join('\n');
+ // Stand 8 E3 at 7d766684, line 886 adds wrapping to the parent header.
+ const css=await readFile(root+'styleguide/bausteine.css','utf8')+'\n'+arrows.join('\n')+'\n.bq .bq-parent-bar{flex-wrap:wrap}';
  return page.evaluate(async({css,groups})=>{
  const f=document.createElement('iframe');f.style.cssText='position:absolute;left:-20000px;top:0;width:'+innerWidth+'px;height:900px';document.body.append(f);const d=f.contentDocument;d.open();d.write('<!doctype html><html><head></head><body class="bq bq-stack"></body></html>');d.close();for(const a of document.documentElement.attributes)d.documentElement.setAttribute(a.name,a.value);const style=d.createElement('style');style.textContent=css;d.head.append(style);
  const properties=['display','boxSizing','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textTransform','color','backgroundColor','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','borderRadius','boxShadow','paddingTop','paddingRight','paddingBottom','paddingLeft','marginTop','marginRight','marginBottom','marginLeft','rowGap','columnGap','alignItems','justifyContent','gridTemplateColumns','flexWrap','minWidth','minHeight','maxWidth','textAlign','after:content','after:fontSize','after:fontWeight','after:marginLeft','after:transform'],read=e=>{const view=e.ownerDocument.defaultView,s=view.getComputedStyle(e),after=view.getComputedStyle(e,'::after');return Object.fromEntries(properties.map(k=>[k,k.startsWith('after:')?after[k.slice(6)]:s[k]]));},rows=[];
