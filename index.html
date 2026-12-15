@@ -4746,7 +4746,14 @@ function glanceActivity(visible){
     read(attempts.filter(a=>Object.hasOwn(a,'sheet')));
   }else read(attempts);
   const history=source?null:store.get('gaps',{}).history;
-  const marked=new Set(sheets.values());
+  // A worksheet and an independent answer can have identical scores.
+  // Match known sheet IDs first. Only unmatched markers cast doubt on an
+  // otherwise unmarked row (e.g. data imported without its source log).
+  const unmatched=new Map(sheets);
+  for(const k of visible)for(const item of history?.[k]?.rows||[]){
+    if(item.sheet&&item.row&&unmatched.get(item.sheet)===JSON.stringify([k,...item.row.slice(0,3)]))unmatched.delete(item.sheet);
+  }
+  const marked=new Set(unmatched.values());
   for(const k of visible){
     const scores=ev[k]||[],h=history?.[k];
     // In local storage a matching entire suffix anchors older observations.

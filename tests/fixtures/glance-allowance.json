@@ -3,7 +3,7 @@
   "files": {
     "index.html": {
       "beforeSHA256": "2688bc7a9e72a37e8f9ae77fa98d8e66c37981354c5a0553d1cbb7e34db5b130",
-      "afterSHA256": "323ff575ec0735b268a20239f929a8b77eaed77c30cc8648d5a96a5f459467f6",
+      "afterSHA256": "eac89dbf0c7cc1ddceda3045c4b5e596baaa74a7562f9239bf46f4aa00eb6a5b",
       "edits": [
         {
           "start": 175,
@@ -25,18 +25,18 @@
         },
         {
           "start": 4691,
-          "count": 214,
+          "count": 221,
           "before": "",
-          "digest": "881a6a8f23265ae01e01897b6968d8eb1c0576ca17bded0d8bbbfb9a720823a9"
+          "digest": "9809d7405b4e7aca129e85e624c751c856b569147496f821e78ded9c18f87783"
         },
         {
-          "start": 4906,
+          "start": 4913,
           "count": 16,
           "before": "  const de=PL()==='de', T=PT[PL()], teacher=isTeacher(), nm=(viewerGrant() ? grantKidLabel(viewedKid()) : '')||(playerName()||viewedKid())||T.child;   // with a grant: name, last name (+ birthday, task 04.11.)\n  openGaps();   // closes gaps at the common secure stand, before counting\n  const base=glanceBase(), now=glanceNow(), rows=[];\n  const std=s=>esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s);\n  // 🌱 since your last visit (not on the first visit, not for teachers)\n  if(!base.first && !teacher){\n    const n=Math.max(0,now.n-(base.n||0)), b=Math.max(0,now.b-(base.b||0)), r=now.rank!==base.rank && rankIdx(now.rank)>rankIdx(base.rank), cl=now.closed.filter(s=>!(base.closed||[]).includes(s));\n    if(!n && !b && !r && !cl.length) rows.push(`🌱 ${de?'Kein Zuwachs im erfassten Zeitraum.':'No increase in recorded activity.'}`);\n    else { const p=[];\n      if(n) p.push(de?`${n} ${n===1?'Aufgabe':'Aufgaben'}`:`${n} ${n===1?'task':'tasks'}`);\n      if(b) p.push(de?`${b} ${b===1?'neues Abzeichen':'neue Abzeichen'}`:`${b} new ${b===1?'badge':'badges'}`);\n      if(r) p.push(de?`neuer Titel: ${esc(now.rank)}`:`new title: ${esc(now.rank)}`);\n      for(const s of cl) p.push(`${de?'Learning goal geschlossen':'Learning goal closed'} ✓ ${std(s)}`);\n      rows.push(`🌱 <b>${de?'Seit Ihrem letzten Besuch':'Since your last visit'}:</b> ${p.join(', ')}`); }\n  }\n  const progress=rankProgress(),next=RANKS[rankIdx(now.rank)+1],dots=next?` <span class=\"bq-dots\" role=\"img\" aria-label=\"${esc(TITLE_TEXT[PL()].current(progress))}\">${Array.from({length:next[0]},(_,i)=>`<span class=\"bq-dot bq-dot--${i<progress.secure?'m':'na'}\" aria-hidden=\"true\"></span>`).join('')}</span>`:'';\n  rows.push(`${RANK_META[now.rank].icon} <b>${de?'Titel':'Title'}: ${now.rank}</b> · ${esc(titleNext(now.rank,progress,PL()))}${dots}`);\n  // ⭐ what works: up to 2 quests practiced last with secure or beyond\n  const all=SUBJECTS.flatMap(questsIn).map(assessQuest);\n  const good=all.filter(a=>(a.level==='m'||a.level==='e') && a.last).sort((x,y)=>x.last<y.last?1:x.last>y.last?-1:y.n-x.n).slice(0,2);\n  if(good.length) rows.push(`⭐ <b>${de?'Das gelingt':'Going well'}:</b> ${good.map(a=>parentQuestLink(a.k)).join(', ')}`);\n  // 🎯 what we work on: the active gap with its bar, otherwise the first current class topic in the focus\n  const g=activeGap(), focus=focusTopics();\n  const qs=g ? g.quests : [classTopics().find(k=>focus.includes(k)) || focus[0]].filter(k=>k && WORLDS[k]);\n  if(qs.length) rows.push(`🎯 <b>${de?'Daran arbeiten wir':'What we work on'}:</b> ${qs.map(k=>parentQuestLink(k)).join(', ')}${g?` <span class=\"small\">(Learning goal · ${esc(PSTAND[PL()][SL[g.st]])})</span> ${gapProgressHTML(g)}`:''}`);\n  // 💡 an idea for home from \"How you can help\" of that quest - the next one on every visit\n  const ideas=qs.flatMap(k=>HELP_Q[k]?HELP_Q[k][PL()][2]:[]);\n  if(ideas.length) rows.push(`💡 <b>${de?'Idee für zu Hause':'Idea for home'}:</b> ${esc(ideas[base.idea%ideas.length])}`);\n  if(!rows.length) return '';\n  const subj=qs.length ? SUBJECTS.find(s=>questsIn(s).includes(qs[0])) : null;\n  return `<div class=\"bq-card pcard pglance\" id=\"pGlance\"><div class=\"pglance-head bq-row\"><h2 class=\"bq-title-large\">1 · ${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2><small>${de?'Ihr letzter Besuch':'Your last visit'}: ${base.at?new Date(base.at+'T12:00:00').toLocaleDateString(de?'de-DE':'en-US',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):(de?'erster Besuch':'first visit')}</small></div>${rows.map(r=>{const split=r.indexOf(' ');return `<p class=\"bq-icon-line\"><span aria-hidden=\"true\">${r.slice(0,split)}</span><span>${r.slice(split+1)}</span></p>`;}).join('')}</div>`;\n",
           "digest": "58fbb906b9060f3d6279789a1f66faa2b663fb79550ca2aacc6ecdb022e51475"
         },
         {
-          "start": 4923,
+          "start": 4930,
           "count": 1,
           "before": "function parentQuestLink(k){const s=SUBJECTS.find(s=>s.items.includes(k));return s?`<a class=\"pquest-link\" href=\"#eltern/fach/${s.key}/${k}\" data-pquest-subject=\"${s.key}\" data-pquest=\"${k}\">${esc(WORLDS[k].name)} ›</a>`:esc(WORLDS[k]?.name||k);}\n",
           "digest": "32ef2db06fe15be1a4d81bc4915054fe72980b27a23ed05ab9a99adb231fd7c1"
@@ -66,8 +66,8 @@
       "before": null
     },
     "glanceActivity": {
-      "afterSHA256": "65a2b06782dcd307e0fff0b2259d2773433f5b1cdf3c69bf684854497d3e66f3",
-      "length": 3969,
+      "afterSHA256": "b89b72774c09415f4bba4eb6391f9ffd02ababc505f6d55e5ef68c45c2449101",
+      "length": 4426,
       "before": null
     },
     "glanceActivityHTML": {

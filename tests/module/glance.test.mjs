@@ -188,6 +188,12 @@ test('mixed legacy events, complete local history beyond 60 and overlapping work
   const local=app({attempts:Array.from({length:200},()=>answer(today,'round')),ev:{numbers:rows(60)},
     gaps:{history:{numbers:{rows:[...values.ev.numbers,...rows(60)].map((row,seq)=>({row,seq:seq+1,originalLevel:2}))}}}});
   assert.equal(activity(local).count,2);
+  const same=[yesterday,2,1,true],paper=answer(yesterday,'numbers',{sheet:'s01:0'});
+  const both=app({attempts:[paper,...Array.from({length:199},()=>answer(today,'round'))],
+    ev:{numbers:[same,same]},gaps:{history:{numbers:{rows:[
+      {row:same,seq:1,originalLevel:2},{row:same,seq:2,originalLevel:2,sheet:paper.sheet}
+    ]}}}});
+  assert.equal(activity(both).count,2,'a worksheet cannot mask the independent answer just displaced');
   for(const bauart of ['live','test']){
     const S=app({attempts:[answer(seven,'round'),answer(today,'numbers',{sheet:'x:0'})],
       ev:{numbers:rows(2)},gaps:{history:{numbers:{rows:[{row:rows(1)[0],seq:1,originalLevel:2}]}}}},{bauart});
