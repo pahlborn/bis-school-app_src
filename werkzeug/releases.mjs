@@ -10,12 +10,22 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [
+      {en: "The Grown-ups menu now has separate entries for your profile, your family, and the selected child’s settings.", de: "Im Elternmenü gibt es jetzt eigene Einträge für Ihr Profil, Ihre Familie und die Einstellungen für das ausgewählte Kind."},
+      {en: "To find your devices and your children’s devices, go to “My profile › Access and security › Devices.”", de: "Ihre Geräte und die Ihrer Kinder finden Sie unter „Mein Profil › Zugang und Sicherheit › Geräte“."}
+    ],
+    bugfixes: [
+      {en: "If you switch between children while changing your password, Big Quest now shows your new recovery code once the password change succeeds.", de: "Wenn Sie während der Passwortänderung zwischen Kindern wechseln, zeigt Big Quest nach erfolgreicher Änderung jetzt Ihren neuen Wiederherstellungscode an."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.9 (Betaversion)",
+    epics: [],
     stories: [],
     bugfixes: [
       {en: "If you switch between children quickly, the learning goal forecast in “At a glance” now updates automatically once the sync succeeds.", de: "Wenn Sie schnell zwischen Kindern wechseln, aktualisiert sich die Prognose zum Lernziel unter „Auf einen Blick“ jetzt automatisch, sobald der Abgleich erfolgreich ist."}
     ]
-  },
-  history: [{
+  }, {
     version: "V 0.166.8 (Betaversion)",
     epics: [],
     stories: [
