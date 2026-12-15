@@ -2,6 +2,8 @@
 
 Stand: 10.12.2026 · Dokumentrevision V12 · Eigenständiges Lernlabor und Grundlage für spätere Programmdokumentation.
 
+Quellenablage ergänzt am 15.12.2026: Die [drei Original-PDFs](../quellen/lernlabor/README.md) sind jetzt im Produkt-Repo hinterlegt. Fachlicher Stand und datierter Codeabgleich bleiben vom 10.12.2026.
+
 ## 1. Status und Geltung
 
 **Ein Lernziel, eine gemeinsame Aufgabe, verschiedene Bedienungen.** Das [Lernlabor](../prototypen/lernaufgaben-ui-agnostisch.html) macht diesen Vergleich auf einer zusammenhängenden Arbeitsfläche möglich. Die Empfehlung gilt jeweils für das gewählte Lernziel. Quellen und technische Einzelheiten stehen hinter aufklappbaren Details.
@@ -232,6 +234,8 @@ Der TXT-Export ergänzt Umsetzungsstand und Codebelege für die ausgewählten Se
 ## 6. Quellen, Belege und Grenzen
 
 Quellenprüfung: 30.11.2026. Quellen aus V5 sind zusätzlich mit ihren Laufzeit-IDs in [Quellenregister und Profilzuordnung](../prototypen/bedienlabor-alternativen.mjs) dokumentiert. Fundstellen beziehen sich auf die genannte Ausgabe; Seitenzahlen sind gedruckte Seiten, sofern nicht ausdrücklich als PDF-Seiten bezeichnet.
+
+Die tatsächlich verwendeten [Ontario- und Oxford-Originaldateien mit Downloadlinks](../quellen/lernlabor/README.md) sind seit dem 15.12.2026 im selben Produkt-Repo abgelegt. Ihre Prüfsummen und Seitenzahlen stimmen mit dem bestehenden Quellenregister überein; die Quellen-PDFs und die selbst erstellte Laboroberfläche bleiben getrennte Dateien.
 
 ### Bereits verwendete fachliche Grundlagen
 

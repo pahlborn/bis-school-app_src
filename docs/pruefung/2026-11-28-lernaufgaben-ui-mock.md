@@ -1,5 +1,13 @@
 # Lernlabor · aktueller Stand und Prüfnachweise
 
+## Quellenablage ergänzt am 15.12.2026
+
+**Auftrag und Ergebnis:** Peter beauftragt zusätzlich die Hinterlegung der Original-PDFs auf GitHub. Atlas/Codex `/root` legt die drei tatsächlich verwendeten Dateien unverändert unter [docs/quellen/lernlabor](../quellen/lernlabor/README.md) ab und verknüpft sie aus der bestehenden Programmdokumentation. Ausgangsstand des Laborzweigs: `57c882e8d660a9a11910ecb285d633c468279634`. Keine neue Delegation oder unabhängige QA behauptet.
+
+**Gezielte Dateiüberprüfung:** Alle drei SHA256 stimmen mit dem seit V11 bestehenden kanonischen Quellenregister überein: Ontario Teil 1 mit 148 Seiten / 16.774.125 Byte, Ontario Teil 2 mit 143 Seiten / 15.764.984 Byte, Oxford 2019 mit 160 Seiten / 14.865.738 Byte. Die PDFs lassen sich ohne Passwort öffnen; erste und letzte Seite können geladen werden. Die Kopien wurden erneut auf identische Bytes geprüft. Die nachfolgend dokumentierten Softwareprüfungen gelten weiterhin ihren exakten V11-/V12-Artefakten; die Dateiablage erzeugt keine neue fachliche Quellenprüfung oder Geräteabnahme.
+
+Das Labor-HTML und seine eingebetteten Daten, der BQ-Produktcode und die App-Version werden für die Hinterlegung nicht geändert. Die Originalanhänge bleiben erhalten. Die drei Quellen liegen einmal im Produkt-Repo, ohne Agentarium-/Archivkopie. Die frühere Aussage in den historischen V11-Nachweisen, dass die PDFs nicht im Repo liegen, beschreibt den damaligen Stand und wird durch diese ausdrücklich beauftragte Hinterlegung ergänzt. Kein main-Merge und keine App-Veröffentlichung.
+
 ## Aktuell: V12 · Umsetzungsstand je Aufgabe und Variante vom 10.12.2026
 
 **Zweckfrage:** Peter möchte im Lernlabor erkennen, was jeweils schon in Big Quest umgesetzt ist. Ein A/B-Buchstabe, ein Literaturbeleg oder ein historischer Bestandsstatus konnte diese Frage bisher nicht beantworten. V12 ergänzt genau diesen getrennten Stand auf der bestehenden Arbeitsfläche; Big Quest selbst bleibt unverändert.
