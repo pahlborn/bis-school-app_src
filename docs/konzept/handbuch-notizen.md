@@ -5,6 +5,29 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Profile, family, and child settings · Profil, Familie und Kinderbereich · BQ-UI-009
+
+15.12.2026 · [Auftrag #451](https://github.com/pahlborn/bis-school-app_src/issues/451) · [Styleguide 8 E3](https://github.com/pahlborn/bis-school-app_src/blob/7d7666847e64fd4f66c3a56de94ac0d3755602b4/docs/styleguide/stand-8/Big-Quest-Styleguide-8-E3.html) · Arbeitsstand zur Abnahme · Leitbild, Grundsatz 12
+
+Die Menüwege für Eltern ersetzen die bisherigen Verweise auf das gemeinsame Einstellungsmenü in der Anleitung. Die älteren Versionsnotizen dokumentieren den jeweils damaligen Stand.
+
+| Action | EN-US | Deutsch |
+| --- | --- | --- |
+| Display name | My profile › Personal details | Mein Profil › Persönliche Angaben |
+| Password and recovery code | My profile › Access and security | Mein Profil › Zugang und Sicherheit |
+| Devices | My profile › Access and security › Devices | Mein Profil › Zugang und Sicherheit › Geräte |
+| Family members and invitations | My family | Meine Familie |
+| Profile, school, extras, calendar, password and grants for a child | Settings for the selected child | Einstellungen für das ausgewählte Kind |
+| Backup | Backup and data › Create or restore a backup › Back up now | Sicherung und Daten › Sicherung erstellen oder wiederherstellen › Jetzt sichern |
+| Export | Backup and data in the selected child’s settings | Sicherung und Daten in den Einstellungen für das ausgewählte Kind |
+| Delete a child’s account | Bottom of the selected child’s settings | Am Ende der Einstellungen für das ausgewählte Kind |
+| Delete a parent’s account | My profile › Delete my account | Mein Profil › Mein Konto löschen |
+
+- **EN-US** · Check the selected child before making changes. Use a backup to restore progress. An export is for reading. If you delete the only parent account, this also deletes the family and all child accounts and their data. Other devices apply the deletion at their next sync.
+- **DE** · Prüfen Sie vor Änderungen, welches Kind ausgewählt ist. Zum Zurückspielen des Lernstands benötigen Sie eine Sicherung. Ein Export dient zum Nachlesen. Mit dem einzigen Elternkonto löschen Sie auch die Familie und alle Kinderkonten mit ihren Daten. Andere Geräte übernehmen die Löschung beim nächsten Abgleich.
+- **EN-US** · Multiple people can share a device connection. Separate browsers on one device can appear separately. Removing a connection does not remotely erase local data. When you change your password, save your new recovery code and log in again on your other devices.
+- **DE** · Mehrere Personen können dieselbe Geräteverbindung nutzen. Verschiedene Browser auf demselben Gerät können getrennt aufgeführt sein. Das Entfernen einer Verbindung löscht keine lokalen Daten aus der Ferne. Wenn Sie Ihr Passwort ändern, sichern Sie den neuen Wiederherstellungscode und melden Sie sich auf Ihren anderen Geräten erneut an.
+
 ## Display names · Anzeigenamen · 0.166.5-beta (12.12.2026, draft)
 
 - EN: Parents, teachers, and admins open Menu › My profile, enter an optional display name, and Save. Leave it blank to display the user name. The name syncs to your other signed-in devices. A parent invitation can suggest this initial name for the recipient’s profile; the recipient can edit or clear it.
