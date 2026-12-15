@@ -1,0 +1,4879 @@
+{
+  "phase": "before",
+  "head": "9f874e806b111b8c13f437592e08d940b7363095",
+  "tree": "720198ed9ed168befdfda0fe21599278a0eb5f2f",
+  "branch": "",
+  "driver": "cb1bd3303afd793eb51d2258fd85568563075233f3b34b58121143f3b99b486f",
+  "app": "2688bc7a9e72a37e8f9ae77fa98d8e66c37981354c5a0553d1cbb7e34db5b130",
+  "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
+  "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
+  "started": "2026-12-15T05:02:15.636Z",
+  "synthetic": true,
+  "physical": false,
+  "scope": "#446 BQ-UI-008",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "cases": [
+    {
+      "id": "390-16-de-light",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              161,
+              616,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              67,
+              639,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              214,
+              674,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              33,
+              446,
+              324,
+              53
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              33,
+              511,
+              324,
+              93
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              616,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              33,
+              674,
+              324,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              33,
+              766,
+              324,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-de-light.png",
+        "size": [
+          362,
+          428
+        ],
+        "sha256": "ab03dc7a948bfd03b3d6b7383fe8af11ac3a2912ae60f75df9daa8b6eaa46224"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "390-16-de-dark",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "de",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              161,
+              616,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              67,
+              639,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              214,
+              674,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              33,
+              446,
+              324,
+              53
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              33,
+              511,
+              324,
+              93
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              616,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              33,
+              674,
+              324,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              33,
+              766,
+              324,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-de-dark.png",
+        "size": [
+          362,
+          428
+        ],
+        "sha256": "d42d473560a8e440e3c4139908c80c8a9ed7d5e4e6fa8de48f7a4aa339bac4f8"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "390-16-en-light",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              156,
+              593,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              67,
+              616,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              209,
+              651,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              33,
+              423,
+              324,
+              53
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              33,
+              488,
+              324,
+              93
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              593,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              33,
+              651,
+              324,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              33,
+              743,
+              324,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-en-light.png",
+        "size": [
+          362,
+          428
+        ],
+        "sha256": "a12faabe9d58250270ac88ebe33b2fd80f6c52c0c96d57ea60e374575427d623"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "390-16-en-dark",
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "lang": "en",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              156,
+              593,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              67,
+              616,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              209,
+              651,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              33,
+              423,
+              324,
+              53
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              33,
+              488,
+              324,
+              93
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              593,
+              324,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              33,
+              651,
+              324,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              33,
+              743,
+              324,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-16-en-dark.png",
+        "size": [
+          362,
+          428
+        ],
+        "sha256": "b3183019a8d33f56ddb7b175b9b784cb9fe695c72aafa814b34980502696369f"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "390-24-de-light",
+      "width": 390,
+      "height": 844,
+      "font": 24,
+      "lang": "de",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 24,
+        "body": 24,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              83,
+              929,
+              236,
+              67
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              83,
+              964,
+              268,
+              67
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              83,
+              1080,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              33,
+              632,
+              324,
+              63
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              33,
+              707,
+              324,
+              209
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              928,
+              324,
+              104
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              33,
+              1044,
+              324,
+              219
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              33,
+              1275,
+              324,
+              174
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-24-de-light.png",
+        "size": [
+          362,
+          856
+        ],
+        "sha256": "f629b6d5bd8862195a8b85604169cfc7dc3df95429e19ef8836f5c65484a7683"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "390-24-de-dark",
+      "width": 390,
+      "height": 844,
+      "font": 24,
+      "lang": "de",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 24,
+        "body": 24,
+        "language": "de",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              83,
+              929,
+              236,
+              67
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              83,
+              964,
+              268,
+              67
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              83,
+              1080,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              33,
+              632,
+              324,
+              63
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              33,
+              707,
+              324,
+              209
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              928,
+              324,
+              104
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              33,
+              1044,
+              324,
+              219
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              33,
+              1275,
+              324,
+              174
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-24-de-dark.png",
+        "size": [
+          362,
+          856
+        ],
+        "sha256": "dafdbbde140388fe43e7b0d5fb3069100bb99884e25c64b6c4dd6833456fcb76"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "390-24-en-light",
+      "width": 390,
+      "height": 844,
+      "font": 24,
+      "lang": "en",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 24,
+        "body": 24,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              83,
+              825,
+              229,
+              67
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              83,
+              859,
+              268,
+              67
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              83,
+              941,
+              269,
+              67
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              33,
+              563,
+              324,
+              63
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              33,
+              638,
+              324,
+              174
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              824,
+              324,
+              104
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              33,
+              940,
+              324,
+              184
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              33,
+              1136,
+              324,
+              139
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-24-en-light.png",
+        "size": [
+          362,
+          752
+        ],
+        "sha256": "bcf14f77cd9a4ce61b453a8702871ea8fcc3c6dc75a0004faa0122cf26d8c964"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "390-24-en-dark",
+      "width": 390,
+      "height": 844,
+      "font": 24,
+      "lang": "en",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 390,
+        "root": 24,
+        "body": 24,
+        "language": "en-US",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              83,
+              825,
+              229,
+              67
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              83,
+              859,
+              268,
+              67
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              83,
+              941,
+              269,
+              67
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              33,
+              563,
+              324,
+              63
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              33,
+              638,
+              324,
+              174
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              33,
+              824,
+              324,
+              104
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              33,
+              940,
+              324,
+              184
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              33,
+              1136,
+              324,
+              139
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "390-24-en-dark.png",
+        "size": [
+          362,
+          752
+        ],
+        "sha256": "27c6f2d0eb9a8e15d65d5fa7fe943f2f6b16746a301e0f7f874b4c09de5c96c9"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-16-de-light",
+      "width": 820,
+      "height": 1180,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              295,
+              555,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              432,
+              555,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              348,
+              590,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              167,
+              435,
+              486,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              167,
+              474,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              555,
+              486,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              167,
+              590,
+              486,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              167,
+              682,
+              486,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-16-de-light.png",
+        "size": [
+          532,
+          340
+        ],
+        "sha256": "aaa8cb853570053f81abdc40254b01413617a16c80169d60110f0e78a5bc0884"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-16-de-dark",
+      "width": 820,
+      "height": 1180,
+      "font": 16,
+      "lang": "de",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              295,
+              555,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              432,
+              555,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              348,
+              590,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              167,
+              435,
+              486,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              167,
+              474,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              555,
+              486,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              167,
+              590,
+              486,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              167,
+              682,
+              486,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-16-de-dark.png",
+        "size": [
+          532,
+          340
+        ],
+        "sha256": "921b703e4217aa22e6e5a04622b0152aecb795eecdf503f66dece397c19645eb"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-16-en-light",
+      "width": 820,
+      "height": 1180,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              290,
+              555,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              427,
+              555,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              343,
+              590,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              167,
+              435,
+              486,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              167,
+              474,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              555,
+              486,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              167,
+              590,
+              486,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              167,
+              682,
+              486,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-16-en-light.png",
+        "size": [
+          532,
+          340
+        ],
+        "sha256": "55f7cbc37b40b36d526b86c85195e0759172beb3fcf86125e54946fcf3363d86"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-16-en-dark",
+      "width": 820,
+      "height": 1180,
+      "font": 16,
+      "lang": "en",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              290,
+              555,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              427,
+              555,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              343,
+              590,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              167,
+              435,
+              486,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              167,
+              474,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              555,
+              486,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              167,
+              590,
+              486,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              167,
+              682,
+              486,
+              46
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-16-en-dark.png",
+        "size": [
+          532,
+          340
+        ],
+        "sha256": "426b89d3c9bb715e5c31d5b3619614531d4a4ad7862b07ecd64257c8d6348048"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-24-de-light",
+      "width": 820,
+      "height": 1180,
+      "font": 24,
+      "lang": "de",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 24,
+        "body": 24,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              359,
+              737,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              217,
+              772,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              436,
+              819,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              167,
+              510,
+              486,
+              63
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              167,
+              585,
+              486,
+              139
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              736,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              167,
+              818,
+              486,
+              114
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              167,
+              944,
+              486,
+              104
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-24-de-light.png",
+        "size": [
+          532,
+          585
+        ],
+        "sha256": "3446506bb7a43fb0af85e467084c9e04c094070c811eba69bdb4e41b52c89298"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-24-de-dark",
+      "width": 820,
+      "height": 1180,
+      "font": 24,
+      "lang": "de",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 24,
+        "body": 24,
+        "language": "de",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              359,
+              737,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              217,
+              772,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              436,
+              819,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              167,
+              510,
+              486,
+              63
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              167,
+              585,
+              486,
+              139
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              736,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              167,
+              818,
+              486,
+              114
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              167,
+              944,
+              486,
+              104
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-24-de-dark.png",
+        "size": [
+          532,
+          585
+        ],
+        "sha256": "9394695f2be0ae7523fd9b931dedef50447b46d3faa0fce2a7122e92dccf71fa"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-24-en-light",
+      "width": 820,
+      "height": 1180,
+      "font": 24,
+      "lang": "en",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 24,
+        "body": 24,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              352,
+              670,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              217,
+              705,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              431,
+              752,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              167,
+              510,
+              486,
+              30
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              167,
+              553,
+              486,
+              104
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              669,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              167,
+              751,
+              486,
+              114
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              167,
+              877,
+              486,
+              104
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-24-en-light.png",
+        "size": [
+          532,
+          518
+        ],
+        "sha256": "74b219d42f95f8224c6824feab00f73bc60cc32082cb3e1a2b5dfc72305b428b"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "820-24-en-dark",
+      "width": 820,
+      "height": 1180,
+      "font": 24,
+      "lang": "en",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 820,
+        "root": 24,
+        "body": 24,
+        "language": "en-US",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              352,
+              670,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              217,
+              705,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              431,
+              752,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              167,
+              510,
+              486,
+              30
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              167,
+              553,
+              486,
+              104
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              167,
+              669,
+              486,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              167,
+              751,
+              486,
+              114
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              167,
+              877,
+              486,
+              104
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "820-24-en-dark.png",
+        "size": [
+          532,
+          518
+        ],
+        "sha256": "f032c7a798b4f094f3c873e1d937a52b3f9c9030054e200ca8111f0260b396c4"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-de-light",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "de",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              375,
+              509,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              512,
+              509,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              428,
+              544,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              247,
+              412,
+              786,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              247,
+              450,
+              786,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              509,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              247,
+              544,
+              786,
+              56
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              247,
+              612,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-de-light.png",
+        "size": [
+          832,
+          270
+        ],
+        "sha256": "4fd831c2f6b54a42de83f3eaef18a3e5ab40df299473f481818b28702779b7b3"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-de-dark",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "de",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "de",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              375,
+              509,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              512,
+              509,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              428,
+              544,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              247,
+              412,
+              786,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              247,
+              450,
+              786,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              509,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              247,
+              544,
+              786,
+              56
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              247,
+              612,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-de-dark.png",
+        "size": [
+          832,
+          270
+        ],
+        "sha256": "4ddf987b3d939472daed03e8f89e09d1c37e976543f5b8d3ce25103a7f7a71a3"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-en-light",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "en",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              370,
+              509,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              507,
+              509,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              423,
+              544,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              247,
+              412,
+              786,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              247,
+              450,
+              786,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              509,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              247,
+              544,
+              786,
+              56
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              247,
+              612,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-en-light.png",
+        "size": [
+          832,
+          270
+        ],
+        "sha256": "52616b640d8ea1c1d3a87f0f6db3d2d53645b2086cea337a7517b5a3c6649cdb"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-16-en-dark",
+      "width": 1280,
+      "height": 900,
+      "font": 16,
+      "lang": "en",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 16,
+        "body": 16,
+        "language": "en-US",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              370,
+              509,
+              129,
+              22
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              507,
+              509,
+              118,
+              22
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              423,
+              544,
+              131,
+              22
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              247,
+              412,
+              786,
+              26
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              247,
+              450,
+              786,
+              46
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              509,
+              786,
+              23
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              247,
+              544,
+              786,
+              56
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              247,
+              612,
+              786,
+              23
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-16-en-dark.png",
+        "size": [
+          832,
+          270
+        ],
+        "sha256": "4de427591188580c5232f9b3ec55e0bb158c8217e20cb3d9c04ffa5ec3dcc3a4"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-24-de-light",
+      "width": 1280,
+      "height": 900,
+      "font": 24,
+      "lang": "de",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 24,
+        "body": 24,
+        "language": "de",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              439,
+              635,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              641,
+              635,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              516,
+              682,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              247,
+              510,
+              786,
+              30
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              247,
+              553,
+              786,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              634,
+              786,
+              35
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              247,
+              681,
+              786,
+              114
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              247,
+              808,
+              786,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-24-de-light.png",
+        "size": [
+          832,
+          414
+        ],
+        "sha256": "bff9fdb62d53129aa9a65066f2a77bc971c11db947db618b7b50a26b77f007a7"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-24-de-dark",
+      "width": 1280,
+      "height": 900,
+      "font": 24,
+      "lang": "de",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 24,
+        "body": 24,
+        "language": "de",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch\n\n🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E \n\n⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›\n\n🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig\n\n💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+        "heading": "1 · Auf einen Blick · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              439,
+              635,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              641,
+              635,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              516,
+              682,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 sichere Quests · 3 Fächer · 0 auf E",
+          "noch 2 Aufgaben auf Klassenniveau richtig"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · Auf einen Blick · Mia\nIhr letzter Besuch: erster Besuch",
+            "box": [
+              247,
+              510,
+              786,
+              30
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitel: Professor · Nächstes Ziel: Legend · Noch 13 sichere Quests · Noch 2 Fächer · Noch 5 auf E ",
+            "box": [
+              247,
+              553,
+              786,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nDas gelingt: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              634,
+              786,
+              35
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nDaran arbeiten wir: Time & Numbers › (Learning goal · Consolidating (C))\nnoch 2 Aufgaben auf Klassenniveau richtig",
+            "box": [
+              247,
+              681,
+              786,
+              114
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdee für zu Hause: 4.006 und 4.060 zerlegen: „Welche ist größer? Fang bei der größten Stelle an.“",
+            "box": [
+              247,
+              808,
+              786,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-24-de-dark.png",
+        "size": [
+          832,
+          414
+        ],
+        "sha256": "778cde53eb3ffe42b0d593b4af8c589b20d4bf482bd7e35a49da10018aa2a0ee"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-24-en-light",
+      "width": 1280,
+      "height": 900,
+      "font": 24,
+      "lang": "en",
+      "theme": "light",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 24,
+        "body": 24,
+        "language": "en-US",
+        "theme": "light",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              432,
+              635,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              634,
+              635,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              511,
+              682,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              247,
+              510,
+              786,
+              30
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              247,
+              553,
+              786,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              634,
+              786,
+              35
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              247,
+              681,
+              786,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              247,
+              773,
+              786,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-24-en-light.png",
+        "size": [
+          832,
+          379
+        ],
+        "sha256": "3f8ba414de7aca802f1176eb628af1781b8545b30175bbb86031d23f42940fa1"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "id": "1280-24-en-dark",
+      "width": 1280,
+      "height": 900,
+      "font": 24,
+      "lang": "en",
+      "theme": "dark",
+      "checks": {
+        "config": true,
+        "heading": true,
+        "activity": false,
+        "visit": false,
+        "title": true,
+        "table": false,
+        "tableCounts": false,
+        "expanded": false,
+        "goal": false,
+        "success": false,
+        "plain": false,
+        "tip": true,
+        "layout": true,
+        "navigation": true,
+        "focus": true,
+        "noErrors": true
+      },
+      "environment": {
+        "width": 1280,
+        "root": 24,
+        "body": 24,
+        "language": "en-US",
+        "theme": "dark",
+        "profile": true
+      },
+      "card": {
+        "text": "1 · At a glance · Mia\nYour last visit: first visit\n\n🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E \n\n⭐\nGoing well: Forces & Friction ›, Rounding Road ›\n\n🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right\n\n💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+        "heading": "1 · At a glance · Mia",
+        "dots": 18,
+        "details": 0,
+        "links": [
+          {
+            "tag": "A",
+            "text": "Forces & Friction ›",
+            "box": [
+              432,
+              635,
+              191,
+              32
+            ],
+            "key": "forces",
+            "subject": "science",
+            "path": "#eltern/fach/science/forces"
+          },
+          {
+            "tag": "A",
+            "text": "Rounding Road ›",
+            "box": [
+              634,
+              635,
+              178,
+              32
+            ],
+            "key": "round",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/round"
+          },
+          {
+            "tag": "A",
+            "text": "Time & Numbers ›",
+            "box": [
+              511,
+              682,
+              196,
+              32
+            ],
+            "key": "numbers",
+            "subject": "maths",
+            "path": "#eltern/fach/maths/numbers"
+          }
+        ],
+        "tables": [],
+        "labels": [
+          "5 secure quests · 3 subjects · 0 on E",
+          "2 more grade-level tasks right"
+        ],
+        "children": [
+          {
+            "tag": "DIV",
+            "text": "1 · At a glance · Mia\nYour last visit: first visit",
+            "box": [
+              247,
+              510,
+              786,
+              30
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎓\nTitle: Professor · Next: Legend · 13 more secure quests · 2 more subjects · 5 more on E ",
+            "box": [
+              247,
+              553,
+              786,
+              70
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "⭐\nGoing well: Forces & Friction ›, Rounding Road ›",
+            "box": [
+              247,
+              634,
+              786,
+              35
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "🎯\nWhat we work on: Time & Numbers › (Learning goal · Consolidating (C))\n2 more grade-level tasks right",
+            "box": [
+              247,
+              681,
+              786,
+              80
+            ]
+          },
+          {
+            "tag": "P",
+            "text": "💡\nIdea for home: Break apart 4,006 and 4,060: “Which is bigger? Start with the biggest place.”",
+            "box": [
+              247,
+              773,
+              786,
+              70
+            ]
+          }
+        ],
+        "overflow": {
+          "page": 0,
+          "body": 0,
+          "card": 0,
+          "children": []
+        }
+      },
+      "image": {
+        "image": "1280-24-en-dark.png",
+        "size": [
+          832,
+          379
+        ],
+        "sha256": "2be61d49265136217c354efa587adc08638ec67ec751d02c991449f8002b4427"
+      },
+      "nav": [
+        {
+          "key": "forces",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/science/forces",
+          "open": true,
+          "name": "Forces & Friction",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "round",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/round",
+          "open": true,
+          "name": "Rounding Road",
+          "match": true,
+          "back": true,
+          "restored": false
+        },
+        {
+          "key": "numbers",
+          "focus": {
+            "focused": true,
+            "visible": true,
+            "outline": "3px",
+            "style": "solid"
+          },
+          "route": "#eltern/fach/maths/numbers",
+          "open": true,
+          "name": "Time & Numbers",
+          "match": true,
+          "back": true,
+          "restored": false
+        }
+      ],
+      "status": "failed"
+    }
+  ],
+  "fixture": {
+    "today": "2026-12-15",
+    "time": "12 UTC",
+    "profile": "Mia",
+    "groups": [
+      [
+        "words",
+        6,
+        6
+      ],
+      [
+        "units",
+        6,
+        6
+      ],
+      [
+        "round",
+        6,
+        4
+      ],
+      [
+        "combos",
+        6,
+        4
+      ],
+      [
+        "numbers",
+        4,
+        1
+      ],
+      [
+        "forces",
+        6,
+        1
+      ]
+    ],
+    "schoolDay": "2026-11-25",
+    "expected": {
+      "datedDays": [
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-14"
+      ],
+      "count": 3,
+      "last": "2026-12-14",
+      "title": "Professor",
+      "secure": 5,
+      "subjects": 3,
+      "extending": 0,
+      "next": "Legend",
+      "goal": "Time & Numbers",
+      "nextM": 2
+    },
+    "projectedSHA": "265a235dbebb6324f907b7393a6b840bc33bed8164d3a1565c4b65e48b03de6d"
+  },
+  "chromium": "141.0.7390.37",
+  "clean": true,
+  "finish": "2026-12-15T05:02:43.540Z",
+  "elapsedMs": 27904,
+  "exitCode": 1
+}

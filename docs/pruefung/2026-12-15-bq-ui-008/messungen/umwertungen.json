@@ -1,0 +1,1070 @@
+{
+  "phase": "after",
+  "head": "b99e5a4f5003aa3b66166298809d88b7fa41db4c",
+  "tree": "06a0ca6d7be3ed325f39cb5bb4aaa0a752722e5c",
+  "branch": "",
+  "driver": "23d36d78d96b65d16e0ca2a8fc145692bd5cf909c4c0de5bae28c12258c12591",
+  "app": "b241c364e60bdb86013402b968c0ef5dbdcfb2f84ded5bab1b62124b540ef008",
+  "guide": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "appHelpers": "53f46385d0acc65456d557ad8b7b41afb50c3579f32dfe301fd3b11dc18be65f",
+  "accountHelpers": "6277123700adfb15a252040d04b1e6dafd895f8f50eb46f8651070431b9e9374",
+  "started": "2026-12-15T05:21:08.449Z",
+  "synthetic": true,
+  "physical": false,
+  "scope": "#446 BQ-UI-008",
+  "node": "v22.24.0",
+  "playwright": "1.56.1",
+  "cases": [
+    {
+      "id": "ratings-sequence-de",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "8-retention": true,
+        "8-visible": true,
+        "8-no-op": true,
+        "8-ban": true,
+        "8-seen": true,
+        "8-consistency": true,
+        "8-glance": true,
+        "9-retention": true,
+        "9-visible": true,
+        "9-no-op": true,
+        "9-ban": true,
+        "9-seen": true,
+        "9-consistency": true,
+        "9-glance": true,
+        "10-retention": true,
+        "10-visible": true,
+        "10-no-op": true,
+        "10-ban": true,
+        "10-seen": true,
+        "10-consistency": true,
+        "10-glance": true,
+        "11-retention": true,
+        "11-visible": true,
+        "11-no-op": true,
+        "11-ban": true,
+        "11-seen": true,
+        "11-consistency": true,
+        "11-glance": true,
+        "12-retention": true,
+        "12-visible": true,
+        "12-no-op": true,
+        "12-ban": true,
+        "12-seen": true,
+        "12-consistency": true,
+        "12-glance": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "glance",
+          "heading": "1 · Auf einen Blick · Mia",
+          "text": "1 · Auf einen Blick · Mia\nFür die letzten 7 Tage ist die Zahl der Übungstage unbekannt.\nNoch kein Übungsdatum verfügbar.\n\n🎯\nAls Nächstes bietet sich das Thema Time & Numbers an.\n\n🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.\n\nFür Investigator nötig\tAktueller Stand\nSichere Quests\t0 von 3\n\nEine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.\n\n💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "week": "Für die letzten 7 Tage ist die Zahl der Übungstage unbekannt.",
+          "when": "Noch kein Übungsdatum verfügbar.",
+          "layout": [
+            [
+              49,
+              407,
+              341,
+              454
+            ],
+            [
+              49,
+              458,
+              341,
+              481
+            ]
+          ],
+          "lang": "de",
+          "aria": "Für Investigator nötig",
+          "lines": [
+            {
+              "text": "🎯\nAls Nächstes bietet sich das Thema Time & Numbers an.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia trägt den Titel Explorer. Für Investigator fehlen noch 3 sichere Quests.",
+              "links": []
+            },
+            {
+              "text": "Eine Quest zählt als sicher, wenn sie die Stufe Meeting expectations (M) oder Extending (E) erreicht hat.",
+              "links": []
+            },
+            {
+              "text": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Für Investigator nötig",
+              "Aktueller Stand"
+            ],
+            [
+              "Sichere Quests",
+              "0 von 3"
+            ]
+          ],
+          "links": [
+            "numbers"
+          ],
+          "last": "💡\nIdee für zu Hause · Time & Numbers\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“",
+          "overflow": false
+        },
+        {
+          "id": 8,
+          "shown": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 😄 Witz How do you stop a goat from charging?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Gefällt nicht"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "down"
+              },
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-bored-goat",
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 9,
+          "shown": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 😄 Witz How do you stop a goat from charging?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Gefällt nicht"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "down"
+              },
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-bored-goat",
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 10,
+          "shown": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 😄 Witz What did the bored goat say?\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?",
+            "rows": [
+              {
+                "text": "👍 😄 Witz What did the bored goat say?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 😄 Witz How do you stop a goat from charging?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+                "thumb": "Gefällt nicht"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              },
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 11,
+          "shown": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👍 😄 Witz What did the bored goat say?\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?",
+            "rows": [
+              {
+                "text": "👍 😄 Witz What did the bored goat say?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 😄 Witz How do you stop a goat from charging?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+                "thumb": "Gefällt nicht"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              },
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 12,
+          "shown": {
+            "heading": "3 · Was Mia gefällt – und was nicht",
+            "hint": "Hier sehen Sie die letzten sechs Bewertungen.",
+            "text": "3 · Was Mia gefällt – und was nicht\n\nHier sehen Sie die letzten sechs Bewertungen.\n\n👎 😄 Witz What did the bored goat say?\n\n👍 🌙 Pisolala Roccos Wunschzettel\n\n👍 😄 Witz How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala Das erste Türchen\n\n👎 😄 Witz What did the goat say when it pranked the cow?",
+            "rows": [
+              {
+                "text": "👎 😄 Witz What did the bored goat say?",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👍 🌙 Pisolala Roccos Wunschzettel",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 😄 Witz How do you stop a goat from charging?",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Gefällt"
+              },
+              {
+                "text": "👎 🌙 Pisolala Das erste Türchen",
+                "thumb": "Gefällt nicht"
+              },
+              {
+                "text": "👎 😄 Witz What did the goat say when it pranked the cow?",
+                "thumb": "Gefällt nicht"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              },
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "down"
+              }
+            },
+            "rejected": [
+              "gb-just-kidding",
+              "gb-bored-goat"
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "evidence": {}
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ratings-sequence-en",
+      "mode": "none",
+      "width": 390,
+      "checks": {
+        "8-retention": true,
+        "8-visible": true,
+        "8-no-op": true,
+        "8-ban": true,
+        "8-seen": true,
+        "8-consistency": true,
+        "8-glance": true,
+        "9-retention": true,
+        "9-visible": true,
+        "9-no-op": true,
+        "9-ban": true,
+        "9-seen": true,
+        "9-consistency": true,
+        "9-glance": true,
+        "10-retention": true,
+        "10-visible": true,
+        "10-no-op": true,
+        "10-ban": true,
+        "10-seen": true,
+        "10-consistency": true,
+        "10-glance": true,
+        "11-retention": true,
+        "11-visible": true,
+        "11-no-op": true,
+        "11-ban": true,
+        "11-seen": true,
+        "11-consistency": true,
+        "11-glance": true,
+        "12-retention": true,
+        "12-visible": true,
+        "12-no-op": true,
+        "12-ban": true,
+        "12-seen": true,
+        "12-consistency": true,
+        "12-glance": true,
+        "noBrowserError": true
+      },
+      "observations": [
+        {
+          "id": "glance",
+          "heading": "1 · At a glance · Mia",
+          "text": "1 · At a glance · Mia\nThe number of practice days in the last 7 days is unknown.\nNo practice date is available yet.\n\n🎯\nA good topic to practice next is Time & Numbers.\n\n🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.\n\nRequirements for Investigator\tCurrent progress\nSecure quests\t0 of 3\n\nA quest counts as secure when it reaches Meeting expectations (M) or Extending (E).\n\n💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "week": "The number of practice days in the last 7 days is unknown.",
+          "when": "No practice date is available yet.",
+          "layout": [
+            [
+              49,
+              407,
+              341,
+              454
+            ],
+            [
+              49,
+              458,
+              341,
+              481
+            ]
+          ],
+          "lang": "en-US",
+          "aria": "Requirements for Investigator",
+          "lines": [
+            {
+              "text": "🎯\nA good topic to practice next is Time & Numbers.",
+              "links": [
+                "numbers"
+              ]
+            },
+            {
+              "text": "🧭\nMia holds the title of Explorer. Mia needs 3 more secure quests to reach Investigator.",
+              "links": []
+            },
+            {
+              "text": "A quest counts as secure when it reaches Meeting expectations (M) or Extending (E).",
+              "links": []
+            },
+            {
+              "text": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+              "links": []
+            }
+          ],
+          "table": [
+            [
+              "Requirements for Investigator",
+              "Current progress"
+            ],
+            [
+              "Secure quests",
+              "0 of 3"
+            ]
+          ],
+          "links": [
+            "numbers"
+          ],
+          "last": "💡\nIdea for home · Time & Numbers\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”",
+          "overflow": false
+        },
+        {
+          "id": 8,
+          "shown": {
+            "heading": "3 · What Mia likes and dislikes",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · What Mia likes and dislikes\n\nThe six most recent ratings are shown here.\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 😄 Joke How do you stop a goat from charging?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 😄 Joke What did the goat say when it pranked the cow?",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Disliked"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "down"
+              },
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-bored-goat",
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 9,
+          "shown": {
+            "heading": "3 · What Mia likes and dislikes",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · What Mia likes and dislikes\n\nThe six most recent ratings are shown here.\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow?\n\n👎 📖 Word of the Day curious",
+            "rows": [
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 😄 Joke How do you stop a goat from charging?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 😄 Joke What did the goat say when it pranked the cow?",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 📖 Word of the Day curious",
+                "thumb": "Disliked"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "down"
+              },
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-bored-goat",
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 10,
+          "shown": {
+            "heading": "3 · What Mia likes and dislikes",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · What Mia likes and dislikes\n\nThe six most recent ratings are shown here.\n\n👍 😄 Joke What did the bored goat say?\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow?",
+            "rows": [
+              {
+                "text": "👍 😄 Joke What did the bored goat say?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 😄 Joke How do you stop a goat from charging?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 😄 Joke What did the goat say when it pranked the cow?",
+                "thumb": "Disliked"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              },
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 11,
+          "shown": {
+            "heading": "3 · What Mia likes and dislikes",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · What Mia likes and dislikes\n\nThe six most recent ratings are shown here.\n\n👍 😄 Joke What did the bored goat say?\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow?",
+            "rows": [
+              {
+                "text": "👍 😄 Joke What did the bored goat say?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 😄 Joke How do you stop a goat from charging?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 😄 Joke What did the goat say when it pranked the cow?",
+                "thumb": "Disliked"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              },
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "up"
+              }
+            },
+            "rejected": [
+              "gb-just-kidding"
+            ]
+          }
+        },
+        {
+          "id": 12,
+          "shown": {
+            "heading": "3 · What Mia likes and dislikes",
+            "hint": "The six most recent ratings are shown here.",
+            "text": "3 · What Mia likes and dislikes\n\nThe six most recent ratings are shown here.\n\n👎 😄 Joke What did the bored goat say?\n\n👍 🌙 Pisolala Rocco's Wish List\n\n👍 😄 Joke How do you stop a goat from charging?\n\n👍 📖 Word of the Day honest\n\n👎 🌙 Pisolala The First Little Door\n\n👎 😄 Joke What did the goat say when it pranked the cow?",
+            "rows": [
+              {
+                "text": "👎 😄 Joke What did the bored goat say?",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👍 🌙 Pisolala Rocco's Wish List",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 😄 Joke How do you stop a goat from charging?",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👍 📖 Word of the Day honest",
+                "thumb": "Liked"
+              },
+              {
+                "text": "👎 🌙 Pisolala The First Little Door",
+                "thumb": "Disliked"
+              },
+              {
+                "text": "👎 😄 Joke What did the goat say when it pranked the cow?",
+                "thumb": "Disliked"
+              }
+            ],
+            "after": true
+          },
+          "actual": {
+            "votes": {
+              "story:halloween-2026": {
+                "kind": "story",
+                "item": "halloween-2026",
+                "value": "up"
+              },
+              "word:3": {
+                "kind": "word",
+                "item": "3",
+                "value": "down"
+              },
+              "joke:gb-just-kidding": {
+                "kind": "joke",
+                "item": "gb-just-kidding",
+                "value": "down"
+              },
+              "story:advent-erstes-tuerchen": {
+                "kind": "story",
+                "item": "advent-erstes-tuerchen",
+                "value": "down"
+              },
+              "word:4": {
+                "kind": "word",
+                "item": "4",
+                "value": "up"
+              },
+              "joke:gb-goat-charging": {
+                "kind": "joke",
+                "item": "gb-goat-charging",
+                "value": "up"
+              },
+              "story:advent-roccos-wunschzettel": {
+                "kind": "story",
+                "item": "advent-roccos-wunschzettel",
+                "value": "up"
+              },
+              "joke:gb-bored-goat": {
+                "kind": "joke",
+                "item": "gb-bored-goat",
+                "value": "down"
+              }
+            },
+            "rejected": [
+              "gb-just-kidding",
+              "gb-bored-goat"
+            ]
+          }
+        }
+      ],
+      "setup": {
+        "evidence": {}
+      },
+      "status": "passed"
+    }
+  ],
+  "chromium": "141.0.7390.37",
+  "fixture": {
+    "today": "2026-12-15",
+    "mode": "test raw events, loopback only",
+    "login": "UI",
+    "schoolDay": "2026-11-25"
+  },
+  "clean": true,
+  "finish": "2026-12-15T05:21:26.597Z",
+  "elapsedMs": 18148,
+  "exitCode": 0
+}
