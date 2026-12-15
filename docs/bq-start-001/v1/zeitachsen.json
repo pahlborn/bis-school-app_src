@@ -1,0 +1,684 @@
+{
+  "T1": {
+    "FCP_ms": 972,
+    "Frames_und_Marken_ms": [
+      [
+        927,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac undefined/0"
+      ],
+      [
+        1554,
+        "Welcome to Big Quest\n\nChecking invitation…\n\nCancel undefined/0"
+      ],
+      [
+        1665,
+        "#roleAdult I'm a parent or teacher undefined/0"
+      ],
+      [
+        1726,
+        "click I'm a parent or teacher"
+      ],
+      [
+        1762,
+        "#loginGo Anmelden undefined/0"
+      ],
+      [
+        1883,
+        "click Anmelden"
+      ],
+      [
+        2120,
+        "sync"
+      ],
+      [
+        2123,
+        "#parentLoadProgress Wir prüfen den Lernstand Ihrer Kinder … undefined/0"
+      ],
+      [
+        5382,
+        "received"
+      ],
+      [
+        5495,
+        "#kSync Last checked at 06:07\nⓘ | #pKidTrigger Example 2\n▾ 1/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 5534,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 1,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T2": {
+    "FCP_ms": 332,
+    "Frames_und_Marken_ms": [
+      [
+        317,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        806,
+        "#parentLoadProgress Checking your children’s progress… 1/16"
+      ],
+      [
+        843,
+        "sync"
+      ],
+      [
+        2351,
+        "received"
+      ],
+      [
+        2452,
+        "#kSync Last checked at 06:07\nⓘ | #pKidTrigger Example 2\n▾ 2/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 2508,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T3": {
+    "FCP_ms": 452,
+    "Frames_und_Marken_ms": [
+      [
+        360,
+        " 1/16"
+      ],
+      [
+        439,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        952,
+        "#parentLoadProgress Checking your children’s progress… 1/16"
+      ],
+      [
+        996,
+        "sync"
+      ],
+      [
+        1049,
+        "hold"
+      ],
+      [
+        4226,
+        "release"
+      ],
+      [
+        5815,
+        "#parentLoadProgress Checking your children’s progress… You can sign out and come back later. 1/16"
+      ],
+      [
+        6154,
+        "received"
+      ],
+      [
+        6293,
+        "#kSync Last checked at 06:07\nⓘ | #pKidTrigger Example 2\n▾ 2/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 6364,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T4": {
+    "FCP_ms": 1292,
+    "Frames_und_Marken_ms": [
+      [
+        1182,
+        " 1/16"
+      ],
+      [
+        1229,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        2235,
+        "#parentLoadProgress Checking your children’s progress… 1/16"
+      ],
+      [
+        2417,
+        "sync"
+      ],
+      [
+        2801,
+        "hold"
+      ],
+      [
+        6891,
+        "#parentLoadProgress Checking your children’s progress… You can sign out and come back later. 1/16"
+      ],
+      [
+        17206,
+        "#kSync Not checked yet\nⓘ | [data-parent-load-notice] The check took too long. This device may show older progress.\nTry again\nMessages and solutions › | #pKidTrigger Example 2\n▾ 1/16"
+      ],
+      [
+        17568,
+        "click Try again"
+      ],
+      [
+        17596,
+        "#kSync Not checked yet\nⓘ | [data-parent-load-notice] Checking progress again… | #pKidTrigger Example 2\n▾ 1/16"
+      ],
+      [
+        17631,
+        "sync"
+      ],
+      [
+        20913,
+        "release"
+      ],
+      [
+        22200,
+        "received"
+      ],
+      [
+        22594,
+        "#kSync Last checked at 06:07\nⓘ | #pKidTrigger Example 2\n▾ 2/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": false,
+        "done": 16,
+        "duplicates": 0,
+        "error": "frist",
+        "imported": 0,
+        "missing": 16,
+        "ms": 17453,
+        "offline": false,
+        "profiles": 0,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 1,
+        "stored": 0,
+        "success": false,
+        "warning": true
+      },
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 26679,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T5": {
+    "FCP_ms": 1948,
+    "Frames_und_Marken_ms": [
+      [
+        1915,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        3704,
+        "#parentLoadProgress Checking your children’s progress… 1/16"
+      ],
+      [
+        3870,
+        "sync"
+      ],
+      [
+        4147,
+        "hold"
+      ],
+      [
+        8033,
+        "#parentLoadProgress Checking your children’s progress… You can sign out and come back later. 1/16"
+      ],
+      [
+        18341,
+        "#kSync Not checked yet\nⓘ | [data-parent-load-notice] The check took too long. This device may show older progress.\nTry again\nMessages and solutions › | #pKidTrigger Example 2\n▾ 1/16"
+      ],
+      [
+        22153,
+        "release"
+      ],
+      [
+        33883,
+        "sync"
+      ],
+      [
+        38919,
+        "received"
+      ],
+      [
+        39071,
+        "#kSync Last checked at 06:08\nⓘ | #pKidTrigger Example 2\n▾ 2/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": false,
+        "done": 16,
+        "duplicates": 0,
+        "error": "frist",
+        "imported": 0,
+        "missing": 16,
+        "ms": 18466,
+        "offline": false,
+        "profiles": 0,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 1,
+        "stored": 0,
+        "success": false,
+        "warning": true
+      },
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 39149,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T6": {
+    "FCP_ms": 1768,
+    "Frames_und_Marken_ms": [
+      [
+        1472,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        2922,
+        "#parentLoadProgress Checking your children’s progress… 1/16"
+      ],
+      [
+        3172,
+        "sync"
+      ],
+      [
+        4318,
+        "received"
+      ],
+      [
+        4946,
+        "#kSync Not checked yet\nⓘ | [data-parent-load-notice] No connection. Check your internet connection. We’ll try again later. This device may show older progress.\nTry again\nMessages and solutions › | #pKidTrigger Example 2\n▾ 2/0"
+      ],
+      [
+        7898,
+        "online"
+      ],
+      [
+        33178,
+        "sync"
+      ],
+      [
+        39768,
+        "received"
+      ],
+      [
+        39899,
+        "#kSync Last checked at 06:08\nⓘ | #pKidTrigger Example 2\n▾ 3/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": false,
+        "done": 0,
+        "duplicates": 0,
+        "error": "offline",
+        "imported": 0,
+        "missing": 16,
+        "ms": 5373,
+        "offline": true,
+        "profiles": 0,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 0,
+        "success": false,
+        "warning": true
+      },
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 40004,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 3,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T7": {
+    "FCP_ms": 600,
+    "Frames_und_Marken_ms": [
+      [
+        553,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        1259,
+        "#parentLoadProgress Wir prüfen den Lernstand Ihrer Kinder … 1/16"
+      ],
+      [
+        1415,
+        "sync"
+      ],
+      [
+        6111,
+        "#parentLoadProgress Wir prüfen den Lernstand Ihrer Kinder … Sie können sich abmelden und später zurückkehren. 1/16"
+      ],
+      [
+        9340,
+        "received"
+      ],
+      [
+        9567,
+        "#kSync Zuletzt geprüft um 06:07\nⓘ | #pKidTrigger Example 2\n▾ 2/16"
+      ],
+      [
+        9896,
+        "resume"
+      ],
+      [
+        9914,
+        "sync"
+      ],
+      [
+        12867,
+        "received"
+      ],
+      [
+        12976,
+        "#kSync Zuletzt geprüft um 06:07\nⓘ | #pKidTrigger Example 2\n▾ 3/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 15,
+        "missing": 1,
+        "ms": 9853,
+        "offline": false,
+        "profiles": 3,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 15,
+        "success": true,
+        "warning": false
+      },
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 13019,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 3,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T8": {
+    "FCP_ms": 544,
+    "Frames_und_Marken_ms": [
+      [
+        453,
+        " 1/16"
+      ],
+      [
+        513,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        1226,
+        "#parentLoadProgress Wir prüfen den Lernstand Ihrer Kinder … 1/16"
+      ],
+      [
+        1343,
+        "sync"
+      ],
+      [
+        6083,
+        "#parentLoadProgress Wir prüfen den Lernstand Ihrer Kinder … Sie können sich abmelden und später zurückkehren. 1/16"
+      ],
+      [
+        7035,
+        "received"
+      ],
+      [
+        7194,
+        "#kSync Noch nicht geprüft\nⓘ | [data-parent-load-notice] Der Dienst ist vorübergehend nicht verfügbar. Wir versuchen es später erneut. Die Anzeige auf diesem Gerät kann älter sein.\nErneut versuchen\nMeldungen und Lösungen › | #pKidTrigger Example 2\n▾ 2/15"
+      ],
+      [
+        7327,
+        "click Erneut versuchen"
+      ],
+      [
+        7342,
+        "#kSync Noch nicht geprüft\nⓘ | [data-parent-load-notice] Wir prüfen den Lernstand erneut … | #pKidTrigger Example 2\n▾ 2/15"
+      ],
+      [
+        7359,
+        "sync"
+      ],
+      [
+        9037,
+        "received"
+      ],
+      [
+        9169,
+        "#kSync Zuletzt geprüft um 06:08\nⓘ | #pKidTrigger Example 2\n▾ 3/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": false,
+        "done": 15,
+        "duplicates": 0,
+        "error": "dienst",
+        "imported": 15,
+        "missing": 1,
+        "ms": 7270,
+        "offline": false,
+        "profiles": 3,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 15,
+        "success": false,
+        "warning": true
+      },
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 9251,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 3,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  },
+  "T9": {
+    "FCP_ms": 380,
+    "Frames_und_Marken_ms": [
+      [
+        355,
+        "Big Quest\nBe curious. Be brave. Keep growing.\n\n👤\nMy profile\n0\nstars\n🧭\nExplorer\nPrac 1/16"
+      ],
+      [
+        1727,
+        "#parentLoadProgress Wir prüfen den Lernstand Ihrer Kinder … 1/16"
+      ],
+      [
+        1838,
+        "sync"
+      ],
+      [
+        1952,
+        "hold"
+      ],
+      [
+        5910,
+        "#parentLoadProgress Wir prüfen den Lernstand Ihrer Kinder … Sie können sich abmelden und später zurückkehren. 1/16"
+      ],
+      [
+        16390,
+        "#kSync Noch nicht geprüft\nⓘ | [data-parent-load-notice] Die Prüfung hat zu lange gedauert. Die Anzeige auf diesem Gerät kann älter sein.\nErneut versuchen\nMeldungen und Lösungen › | #pKidTrigger Example 2\n▾ 1/16"
+      ],
+      [
+        17196,
+        "click Erneut versuchen"
+      ],
+      [
+        17325,
+        "#kSync Noch nicht geprüft\nⓘ | [data-parent-load-notice] Wir prüfen den Lernstand erneut … | #pKidTrigger Example 2\n▾ 1/16"
+      ],
+      [
+        17353,
+        "sync"
+      ],
+      [
+        19978,
+        "release"
+      ],
+      [
+        22261,
+        "#kSync Noch nicht geprüft\nⓘ | [data-parent-load-notice] Wir prüfen den Lernstand erneut … Sie können diese Seite weiter nutzen. | #pKidTrigger Example 2\n▾ 1/16"
+      ],
+      [
+        25558,
+        "received"
+      ],
+      [
+        26077,
+        "#kSync Zuletzt geprüft um 06:08\nⓘ | #pKidTrigger Example 2\n▾ 2/16"
+      ]
+    ],
+    "Proben": [
+      {
+        "displayed": false,
+        "done": 16,
+        "duplicates": 0,
+        "error": "frist",
+        "imported": 0,
+        "missing": 16,
+        "ms": 16640,
+        "offline": false,
+        "profiles": 0,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 1,
+        "stored": 0,
+        "success": false,
+        "warning": true
+      },
+      {
+        "displayed": true,
+        "done": 16,
+        "duplicates": 0,
+        "error": null,
+        "imported": 16,
+        "missing": 0,
+        "ms": 30215,
+        "offline": false,
+        "profiles": 4,
+        "queued": 0,
+        "rejected": 0,
+        "seq": 2,
+        "stored": 16,
+        "success": true,
+        "warning": false
+      }
+    ]
+  }
+}

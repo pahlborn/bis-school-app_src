@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1140" viewBox="0 0 1280 1140" font-family="Arial, sans-serif" aria-label="Peters Fall mit Klick und ohne Klick"><defs>
+<marker id="casemarker0" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#244965"/></marker>
+<marker id="casemarker1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#05725e"/></marker>
+<marker id="casemarker2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#a24611"/></marker>
+<marker id="casemarker3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9Z" fill="#634699"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="1140" rx="0" fill="#f6f9fc" stroke="none" stroke-width="2"/>
+<text x="640" y="48" font-size="33" fill="#244965" font-weight="700" text-anchor="middle">Warum sehe ich meine Kinder und trotzdem eine Warnung?</text>
+<text x="640" y="86" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die Liste stammt vom Gerät. Die App hat noch nicht bestätigt, dass die Daten auf dem neuesten verfügbaren Stand sind.</text>
+<a href="index.html#P10"><title>P10 · Die Prüfung dauert länger als 15 Sekunden</title>
+<rect x="240.0" y="126.0" width="800" height="114" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="640" y="162" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P10  ·  Die Prüfung dauert länger als 15 Sekunden</text>
+<text x="640" y="193" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Noch nicht geprüft“   ·   „Die Prüfung hat zu lange gedauert.“</text>
+<text x="640" y="218" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Die Anzeige auf diesem Gerät kann älter sein.“</text>
+</a>
+<path d="M640 240 V275" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker2)" stroke-dashcasemarkeray="none"/>
+<path d="M640 275 L866 350 640 425 414 350Z" fill="#fff9dc" stroke="#987235" stroke-width="2"/>
+<text x="640" y="342" font-size="22" fill="#244965" font-weight="700" text-anchor="middle">Klickst du auf</text>
+<text x="640" y="371" font-size="22" fill="#244965" font-weight="700" text-anchor="middle">„Erneut versuchen“?</text>
+<path d="M414 350 H315 V456" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker3)" stroke-dashcasemarkeray="none"/>
+<rect x="235.39999999999998" y="306" width="157.20000000000002" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="314" y="327" font-size="18" fill="#634699" font-weight="700" text-anchor="middle">Ja, mit Klick</text>
+<path d="M866 350 H965 V456" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker0)" stroke-dashcasemarkeray="none"/>
+<rect x="870.8" y="306" width="188.4" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="965" y="327" font-size="18" fill="#244965" font-weight="700" text-anchor="middle">Nein, ohne Klick</text>
+<a href="index.html#P11"><title>P11 · Die Warnung wird sofort ersetzt</title>
+<rect x="70.0" y="456.0" width="490" height="114" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="315" y="492" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">P11  ·  Die Warnung wird sofort ersetzt</text>
+<text x="315" y="523" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Wir prüfen den Lernstand erneut …“ erscheint.</text>
+<text x="315" y="548" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Noch nicht geprüft“ kann weiter sichtbar sein.</text>
+</a>
+<a href="index.html#P12"><title>P12 · Die Warnung bleibt zunächst</title>
+<rect x="720.0" y="456.0" width="490" height="114" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="965" y="492" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">P12  ·  Die Warnung bleibt zunächst</text>
+<text x="965" y="523" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App wartet auf den nächsten Abgleich.</text>
+<text x="965" y="548" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die Übersicht bleibt währenddessen nutzbar.</text>
+</a>
+<path d="M315 570 V632" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker3)" stroke-dashcasemarkeray="none"/>
+<path d="M965 570 V632" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker0)" stroke-dashcasemarkeray="none"/>
+<a href="index.html#T9"><title>T9 · Neuer Versuch nach dem Klick</title>
+<rect x="70.0" y="632.0" width="490" height="114" rx="16" fill="#f2eaff" stroke="#634699" stroke-width="2"/>
+<text x="315" y="668" font-size="20" fill="#634699" font-weight="700" text-anchor="middle">T9  ·  Neuer Versuch nach dem Klick</text>
+<text x="315" y="699" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die Frist beginnt von vorn. Im Test kam</text>
+<text x="315" y="724" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">die Bestätigung 8,88 s nach dem Klick.</text>
+</a>
+<a href="index.html#T5"><title>T5 · Automatischer Versuch</title>
+<rect x="720.0" y="632.0" width="490" height="114" rx="16" fill="#ffffff" stroke="#244965" stroke-width="2"/>
+<text x="965" y="668" font-size="20" fill="#244965" font-weight="700" text-anchor="middle">T5  ·  Automatischer Versuch</text>
+<text x="965" y="699" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Im Test begann der nächste Abgleich bei 33,88 s.</text>
+<text x="965" y="724" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Bei 39,07 s war die Warnung weg.</text>
+</a>
+<path d="M315 746 V832 H414" fill="none" stroke="#634699" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker3)" stroke-dashcasemarkeray="none"/>
+<path d="M965 746 V832 H866" fill="none" stroke="#244965" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker0)" stroke-dashcasemarkeray="none"/>
+<path d="M640 757 L866 832 640 907 414 832Z" fill="#fff9dc" stroke="#987235" stroke-width="2"/>
+<text x="640" y="826" font-size="22" fill="#244965" font-weight="700" text-anchor="middle">Prüfung diesmal</text>
+<text x="640" y="855" font-size="22" fill="#244965" font-weight="700" text-anchor="middle">erfolgreich?</text>
+<path d="M550 877 V929 H315 V962" fill="none" stroke="#05725e" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker1)" stroke-dashcasemarkeray="none"/>
+<rect x="416.6" y="911" width="42.8" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="438" y="932" font-size="18" fill="#05725e" font-weight="700" text-anchor="middle">Ja</text>
+<path d="M730 877 V929 H965 V962" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker2)" stroke-dashcasemarkeray="none"/>
+<rect x="810.2" y="911" width="63.6" height="29" rx="8" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="842" y="932" font-size="18" fill="#a24611" font-weight="700" text-anchor="middle">Nein</text>
+<a href="index.html#P09"><title>P09 · Der Ladehinweis verschwindet</title>
+<rect x="70.0" y="962.0" width="490" height="114" rx="16" fill="#ddf6ee" stroke="#05725e" stroke-width="2"/>
+<text x="315" y="998" font-size="20" fill="#05725e" font-weight="700" text-anchor="middle">P09  ·  Der Ladehinweis verschwindet</text>
+<text x="315" y="1029" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Zuletzt geprüft um …“ zeigt den Prüfzeitpunkt.</text>
+<text x="315" y="1054" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Später können weitere Daten eintreffen.</text>
+</a>
+<a href="index.html#P10"><title>P10 · Die Warnung bleibt oder kehrt zurück</title>
+<rect x="720.0" y="962.0" width="490" height="114" rx="16" fill="#fff0dc" stroke="#a24611" stroke-width="2"/>
+<text x="965" y="998" font-size="20" fill="#a24611" font-weight="700" text-anchor="middle">P10  ·  Die Warnung bleibt oder kehrt zurück</text>
+<text x="965" y="1029" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Der Grund kann sich ändern. Je nach Meldung</text>
+<text x="965" y="1054" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">wartest du oder meldest dich erneut an.</text>
+</a>
+<path d="M1210 1019 H1248 V183 H1040" fill="none" stroke="#a24611" stroke-width="3.1" stroke-linejoin="round" marker-end="url(#casemarker2)" stroke-dashcasemarkeray="10 8"/>
+<text x="640" y="1114" font-size="18" fill="#17354b" font-weight="400" text-anchor="middle">T9 und T5 sind getrennte Testläufe. Alle Zeitpunkte zählen ab dem Öffnen der App, Zeitspannen ab dem genannten Ereignis.</text>
+</svg>
