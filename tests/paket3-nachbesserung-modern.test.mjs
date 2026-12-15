@@ -1,4 +1,5 @@
 // Actual modern account directory, admission, encrypted storage reader and local sync.
+import {retainedActualSync} from './lieferung6-e1-hilfen.mjs';
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {appServer,browserStarten,elternSeite,elternMenueAktion,elternKindWaehlen} from './app-hilfen.mjs';
 import {githubNachbau} from './module/github-nachbau.mjs';import {githubSpeicher} from '../src/module/github.mjs';
@@ -43,11 +44,13 @@ test('modern sync rejection runs through the actual reader to BQ-3002; a later s
  const{page,errors,storage,otherLink}=await modern(t);const access=githubSpeicher({repo:REPO,token:TOKEN,basis:storage.basis}).geraet('d_SyntheticRejected');const parent=await page.evaluate(()=>window.__fixModern.kontoIch().kennung);
  assert.equal(await page.locator('[data-sync-details]').count(),0);
  const area='person:'+parent;await access.put(area,'d_SyntheticRejected',{nr:1,inhalt:{v:1,kv:1,eintraege:[{id:'e_bad',iv:'AAAA',ct:'AAAA'}]}});
- await page.evaluate(()=>window.__fixModern.kontoAbgleich());await page.waitForSelector('[data-sync-details]');
+ // Reuse the E1 test bridge so Chromium retains the real sync promise until it settles.
+ await page.evaluate(()=>{window.__step2={kontoAbgleich:window.__fixModern.kontoAbgleich};});
+ await retainedActualSync(page);await page.waitForSelector('[data-sync-details]');
  const rejection=await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen')));assert.ok(rejection.some(x=>x.grund==='entschluesseln'&&x.bereich===area&&x.am));
  await page.locator('[data-sync-details]').click();await page.waitForSelector('[data-issue="BQ-3002"][open]');const issue=page.locator('[data-issue="BQ-3002"]');assert.match(await issue.innerText(),/could not be decrypted|nicht entschlüsselt/);assert.match(await issue.innerText(),/last observed|zuletzt beobachteten/);assert.equal(await issue.locator('dd,[data-sync-history]').count(),0,'technical history is absent from parent DOM');assert.equal(await issue.locator('button').count(),1);assert.equal(await issue.locator('[data-sync-ack]').count(),1,'L6 only adds the authorized reading receipt');
  const shown=await issue.textContent();assert.ok(!shown.includes(TOKEN));assert.ok(!shown.includes('Synthetic Child'));assert.ok(!shown.includes('AAAA'));
- await page.evaluate(()=>window.__fixModern.kontoAbgleich());assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen'))),rejection);
+ await retainedActualSync(page);assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen'))),rejection);
  assert.equal(await page.locator('[data-sync-details],[data-sync-current]').count(),0,'actual later clean same-area report resolves alert');await page.reload();await page.waitForSelector('#pMenu');await page.evaluate(()=>location.hash='#eltern/hilfe/BQ-3002');await page.waitForSelector('[data-issue="BQ-3002"][open]');assert.equal(await page.locator('[data-sync-current],[data-sync-history]').count(),0,'parent does not receive retained Admin history');
  await elternMenueAktion(page,'#parentClose');await page.goto(otherLink);await register(page);await page.locator('#recGo').click();await page.locator('#welcomeGo').click();await page.waitForSelector('#pMenu');assert.equal(await page.locator('[data-sync-details]').count(),0,'other actual parent has no access to the first parent’s diagnostic');
  await page.evaluate(()=>location.hash='#eltern/hilfe/BQ-3002');await page.waitForSelector('[data-issue="BQ-3002"][open]');assert.equal(await page.locator('.pdiag').count(),0,'direct route rechecks the current actor');assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen'))),rejection,'account switch does not erase the existing record');assert.deepEqual(errors,[]);
