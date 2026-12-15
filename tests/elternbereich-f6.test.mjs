@@ -4,7 +4,7 @@ import {elternSeite,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 //  ? Hilfe) und aller ⓘ-Texte, je Sprache.
 //  T5:  jeder Ortsname in „…“ mit Symbol (📖 ⚙️ 💡 🎯 🔐 💾 🤝 🏫 👧 🛠 ℹ️ 📄) in Hilfe- und ⓘ-Texten gibt es auf den Seiten.
 //  T12: die Sätze der Streichliste kommen nicht vor (Kennungen und Prüfwerte nur im Datenschutz).
-//  T17: keine Zeitwörter; Lücken-Fortschritt in Aufgaben. Dazu: „Das gelingt“ einmal in der Übersicht; „?“ gedrückt lesbar.
+//  T17: keine Zeitwörter; Lücken-Fortschritt in Aufgaben. Dazu: Konkrete Aktivität in der Übersicht; „?“ gedrückt lesbar.
 //   node --test tests/elternbereich-f6.test.mjs
 
 import { test, before, after } from 'node:test';
@@ -65,7 +65,7 @@ async function allesSammeln(page) {
   return { seiten: seiten.join('\n'), infos, hilfe, datenschutz };
 }
 
-test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); "what works" once; pressed ? readable', async () => {
+test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary once; pressed ? readable', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, 'Tiger-Lamp-River-4271');
   await page.waitForSelector('#home:not([hidden])');
@@ -82,7 +82,7 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); "what works" once;
     assert.ok(infos.length >= 8, `${lang}: ⓘ texts collected (${infos.length})`);
     // T17
     const z = alles.match(ZEIT); assert.equal(z, null, `${lang}: time word: ${z && z[0]}`);
-    assert.match(alles, lang === 'de' ? /noch \d+ Aufgaben? auf Klassenniveau richtig/ : /\d+ more grade-level tasks? right/, `${lang}: gap progress in tasks`);
+    assert.match(alles, lang === 'de' ? /die nächsten \d+ Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig/ : /next \d+ grade-level questions in .*correctly on the first try without help/, `${lang}: gap progress in tasks`);
     // T12
     for (const w of STREICHEN) assert.ok(!alles.includes(w), `${lang}: struck out: ${w}`);
     for (const w of NUR_DATENSCHUTZ) assert.ok(!alles.includes(w), `${lang}: only in privacy: ${w}`);
@@ -93,8 +93,9 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); "what works" once;
     for (const o of new Set(orte)) assert.ok(seiten.includes(o), `${lang}: place named in help/ⓘ exists: „${o}“; actual start: ${seiten.slice(0,800)}`);
   }
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
-  // "what works" once on the overview (E3/F6)
-  assert.equal((await page.locator('#aboutBody').innerText()).split('Das gelingt').length - 1, 1, '"Das gelingt" once on the overview');
+  // A single activity summary replaces the generic success heading (#446).
+  assert.equal(await page.locator('#pGlance .pglance-activity').count(),1);
+  assert.doesNotMatch(await page.locator('#aboutBody').innerText(),/Das gelingt/);
   // pressed ? readable: white on blue
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
   const farbe = await page.evaluate(() => getComputedStyle(document.querySelector('#pHelp')).color);

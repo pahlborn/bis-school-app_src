@@ -40,8 +40,8 @@ test('overview: same subjects as the child, summary in words, colours explained,
   await elternOeffnen(page);
   assert.deepEqual(await page.$$eval('#aboutBody [data-psubj]', (n) => n.map((x) => x.querySelector('strong')?.textContent||x.textContent)), kinderFaecher);
   assert.equal(await page.locator('#pSummary').count(),0,'approved duplicate removed');
-  assert.match(await page.locator('#pGlance').innerText(),/⭐\s+Das gelingt:[^\n]*Rounding Road/);
-  await page.locator('[data-psubj="science"]').click();await page.locator('[data-parent-quest="units"] > summary').click();assert.match(await page.locator('[data-parent-quest="units"]').innerText(),/Requires support \(RS\)|Consolidating \(C\)/);assert.ok((await page.locator('[data-parent-quest="units"]').textContent()).includes('Zwei 500-g-Packungen ergeben 1 kg'));await page.locator('#pBack').click();
+  assert.match(await page.locator('#pGlance').innerText(),/⭐\s+Am .*? im Thema Rounding Road.*?auf Anhieb richtig gelöst/);
+  await page.locator('[data-psubj="science"]').click();await page.locator('[data-parent-quest="units"] > summary').click();assert.match(await page.locator('[data-parent-quest="units"]').innerText(),/Requires support \(RS\)|Consolidating \(C\)/);assert.ok((await page.locator('[data-parent-quest="units"]').textContent()).includes('Wie viel wiegen beide zusammen in Kilogramm?'));await page.locator('#pBack').click();
   await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('[data-parent-quest="combos"] .pbasis').textContent());assert.equal(await page.locator('[data-parent-quest="graphs"] .pstatus-row').count(),0,'Bar Graphs belongs to Science, not Maths');assert.match(await page.locator('[data-parent-quest="combos"] .pbasis').textContent(),/Details zum letzten Übungsstand/);await page.locator('#pBack').click();
   assert.doesNotMatch(await page.textContent('#aboutBody'), /So lesen Sie diese Seite/, 'no self-explanation (B4)');
   assert.deepEqual(await page.$$eval('#aboutBody .bq-legend-items > .bq-legend-item', (l) => l.map((x) => x.textContent.trim())),
@@ -126,7 +126,7 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   await elternOeffnen(page);
   await elternMenueAktion(page,'[data-plang="en"]');
   const s = await page.textContent('#aboutBody');
-  assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Going well/); assert.equal(await page.locator('#pSummary').count(),0);assert.match(s,/Practice status in Big Quest/);
+  assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /answered a question correctly on the first try in Rounding Road/); assert.equal(await page.locator('#pSummary').count(),0);assert.match(s,/Practice status in Big Quest/);
   await page.locator('[data-psubj="science"]').click();
   assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Current practice details/s);
   await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#pMenu');

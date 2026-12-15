@@ -174,7 +174,9 @@ button{font:inherit;color:inherit}
 .about-sub{margin:8px 0}.about-sub>summary{cursor:pointer;font-weight:700}
 .pguide-h{margin:4px 0 6px}a.pgo{font-weight:700;white-space:normal;overflow-wrap:anywhere}
 .pglance{margin:10px 0;overflow-wrap:anywhere}
-#pGlance p{margin:12px 0 0}
+#pGlance p{margin:12px 0 0;text-wrap:pretty}
+#pGlance th,#pGlance b{ text-wrap:balance }
+#pGlance .pglance-grade{display:inline-block;max-width:100%;text-wrap:balance}
 #pGlance .pglance-activity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;align-items:baseline;background:var(--bq-soft);border-radius:12px;padding:12px 16px;margin-top:8px}
 #pGlance .bq-data-table{margin-top:8px}
 #pGlance .bq-data-table thead{background:var(--bq-soft)}
@@ -4467,15 +4469,15 @@ const HELP_Q={
   forces:{de:["Reibung an Beispielen erklären und einen fairen Versuch planen: nur eine Sache ändern.", ["Mehrere Dinge gleichzeitig geändert.", "Ungenaue Vermutung („es rollt anders“)."], ["Fragen Sie: „Wo rutscht die Schachtel weiter, auf dem Tisch oder auf einem Handtuch? Warum?“ Probieren Sie beides aus und messen Sie nach.", "Zeichnen Sie eine steile, glatte und eine flache, raue Rampe. Fragen Sie: „Was muss gleich bleiben, wenn wir nur den Belag testen?“"], "das erwartete Ergebnis erzwingen oder eine falsche Vermutung als Fehler werten.", "Standard der Schule (Forces and Energy); Lehrplan England Year 3"],
     en:["Explain friction with examples and plan a fair test: change only one thing.", ["Changing several things at once.", "A vague prediction (“it rolls differently”)."], ["Before sliding the same box across a table and a towel, ask, “Where will it slide farther? Why?” Measure both distances.", "Draw a steep, smooth ramp and a gentle, rough ramp. Ask, “What needs to stay the same if we want to test just the surface?”"], "forcing the expected result, or treating a wrong prediction as a mistake.", "School standard (Forces and Energy); England National Curriculum, Year 3"]},
   opinion:{de:["Meinung, Grund, Beispiel, Schluss: das Gerüst OREO der Klasse.", ["Begründung im Kreis („weil es das Beste ist“) oder ein Beispiel, das nicht zum Grund passt.", "Text fertig, aber nicht überarbeitet."], ["Lassen Sie sich ein Spiel empfehlen. Fragen Sie: „Was macht daran Spaß? Was hast du beim Spielen erlebt?“"], "die Meinung des Kindes umschreiben.", "Standard der Schule (Writing); Common Core W.3.1; IES-Leitfaden Schreiben"],
-    en:["Opinion, reason, example, closing: the class framework OREO.", ["Circular reasons (“because it’s the best”) or an example that doesn’t fit the reason.", "A finished text that was never revised."], ["Have your child recommend a game. Ask, “What makes it fun? Can you describe a time you played it?”"], "rewriting your child’s opinion.", "School standard (Writing); Common Core W.3.1; IES writing practice guide"]},
+    en:["Opinion, reason, example, closing: the class framework OREO.", ["Circular reasons (“because it’s the best”) or an example that doesn’t fit the reason.", "A finished text that was never revised."], ["Ask for a game recommendation. Then ask, “What makes it fun? Can you describe a time you played it?”"], "rewriting your child’s opinion.", "School standard (Writing); Common Core W.3.1; IES writing practice guide"]},
   sentences:{de:["Großbuchstaben am Satzanfang und bei Namen, ein Satzzeichen am Ende.", ["Namen klein; lange Sätze ohne Satzzeichen.", "Am Schluss nicht geprüft."], ["Lesen Sie einen Text und besprechen Sie den Inhalt. Fragen Sie bei jedem Satz: „Was schreibst du groß? Welches Satzzeichen gehört ans Ende?“", "Lesen Sie einen Satz vor. Fragen Sie: „Gehört ans Ende ein Punkt, ein Fragezeichen oder ein Ausrufezeichen?“"], "nur die Zeichensetzung korrigieren und den Inhalt übergehen.", "Standard der Schule (Writing); Common Core L.3.2"],
     en:["Capital letters at the start of a sentence and for names, punctuation at the end.", ["Names in lowercase; long sentences with no end punctuation.", "No check at the end."], ["Read a short passage together and discuss its meaning. For each sentence, ask, “What do you capitalize? What punctuation goes at the end?”", "Read a sentence aloud. Ask, “Does it end with a period, a question mark, or an exclamation point?”"], "correcting only the punctuation and skipping the message.", "School standard (Writing); Common Core L.3.2"]},
   examples:{de:["Genaue, persönliche Beispiele mit wer, wann, wo; in Science genauere Vermutungen.", ["Allgemeine Aussagen („man kann dort spielen“) oder ein Beispiel ohne Bezug zum Grund."], ["Sprechen Sie über ein Erlebnis von heute. Fragen Sie: „Wer war dabei? Wann und wo war das? Was genau ist passiert?“", "Beginnen Sie mit „Wir hatten Spaß“. Fragen Sie: „Was haben wir gemacht? Welche Einzelheiten helfen anderen, sich das vorzustellen?“"], "das Beispiel vorsagen.", "Standard der Schule (Writing)"],
     en:["Specific, personal examples: who, when, where; in science, more precise predictions.", ["General statements (“you can play there”) or an example with nothing to do with the reason."], ["Talk about something that happened today. Ask, “Who was there? When and where did it happen? What exactly happened?”", "Start with “We had fun.” Ask, “What did we do? Which details would help someone picture it?”"], "giving your child the example.", "School standard (Writing)"]},
   words:{de:["Vor- und Nachsilben verstehen und damit neue Wörter erschließen; zwischen den Zeilen lesen, mit Textstelle.", ["Vorsilbe benannt, aber nicht ihre Bedeutung; Schreibänderung beim Anhängen übersehen.", "Vermutung ohne Textbeleg."], ["Vergleichen Sie „heat“ mit „preheat“ und „care“ mit „careless“. Fragen Sie: „Wie ändert sich die Bedeutung? Kannst du mit jedem Wort einen Satz bilden?“", "Lesen Sie gemeinsam eine Geschichte. Fragen Sie: „Wie fühlt sich die Figur? An welchen Wörtern erkennst du das?“"], "Silbenlisten ohne Bedeutung auswendig lernen.", "Standard der Schule (Reading); Common Core RF.3.3, L.3.4, RL.3.1"],
     en:["Understand prefixes and suffixes and use them to figure out new words; read between the lines, with evidence.", ["Naming a prefix but not its meaning; missing a spelling change when adding an ending.", "A guess without evidence from the text."], ["Compare “heat” with “preheat” and “care” with “careless.” Ask, “How does the meaning change? Can you use each word in a sentence?”", "Read a story together. Ask, “How does the character feel? Which words tell you that?”"], "memorizing lists of prefixes without their meaning.", "School standard (Reading); Common Core RF.3.3, L.3.4, RL.3.1"]},
-  anleitung:{de:["Eine vollständige Anleitung in richtiger Reihenfolge schreiben und selbst prüfen.", ["Ein Schritt fehlt oder die Reihenfolge ist durcheinander.", "„du“ und „man“ wechseln; Vorsilbe vergessen („Dann schneidet man das Papier.“ statt „… aus.“)."], ["Falten Sie einen Briefumschlag genau nach der Anleitung Ihres Kindes. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“", "Schreiben Sie den Satz „Danach schneidet man den Stern aus.“ Fragen Sie: „Welche beiden Teile des Verbs ‚ausschneiden‘ kannst du unterstreichen?“"], "eine funktionierende Anleitung in schönere Worte umschreiben.", "Unterrichtsaufgabe „Anleitung schreiben“ (Lernplattform); LehrplanPLUS Deutsch 3/4"],
-    en:["Write complete instructions in the right order and check them yourself.", ["A step is missing or the steps are out of order.", "Switching between “du” and “man”; a forgotten prefix (“Dann schneidet man das Papier.” instead of “… aus.”)."], ["Follow your child’s instructions for folding an envelope. Ask, “Which step could you describe more clearly?”", "Write “Danach schneidet man den Stern aus.” Ask, “Which two parts of the verb ausschneiden can you underline?”"], "rewording instructions that already work.", "Class assignment “Anleitung schreiben” (learning platform); LehrplanPLUS German, grades 3/4"]},
+  anleitung:{de:["Eine vollständige Anleitung in richtiger Reihenfolge schreiben und selbst prüfen.", ["Ein Schritt fehlt oder die Reihenfolge ist durcheinander.", "„du“ und „man“ wechseln; Vorsilbe vergessen („Dann schneidet man das Papier.“ statt „… aus.“)."], ["Lassen Sie sich Schritt für Schritt erklären, wie Sie einen Briefumschlag falten, und folgen Sie der Anleitung. Fragen Sie: „Welchen Schritt könntest du genauer beschreiben?“", "Schreiben Sie den Satz „Danach schneidet man den Stern aus.“ Fragen Sie: „Welche beiden Teile des Verbs ‚ausschneiden‘ kannst du unterstreichen?“"], "eine funktionierende Anleitung in schönere Worte umschreiben.", "Unterrichtsaufgabe „Anleitung schreiben“ (Lernplattform); LehrplanPLUS Deutsch 3/4"],
+    en:["Write complete instructions in the right order and check them yourself.", ["A step is missing or the steps are out of order.", "Switching between “du” and “man”; a forgotten prefix (“Dann schneidet man das Papier.” instead of “… aus.”)."], ["Ask for step-by-step directions for folding an envelope. Follow them and ask, “Which step could you describe more clearly?”", "Write “Danach schneidet man den Stern aus.” Ask, “Which two parts of the verb ausschneiden can you underline?”"], "rewording instructions that already work.", "Class assignment “Anleitung schreiben” (learning platform); LehrplanPLUS German, grades 3/4"]},
   library:{de:["Informationen in Quellen finden, ordnen und darstellen; Bücher über Signaturen finden.", ["Abgeschrieben, was die Frage nicht beantwortet; Signatursystem nicht genutzt."], ["Suchen Sie im Inhaltsverzeichnis oder Register eines Sachbuchs nach einem Tier. Fragen Sie: „Was kannst du mit eigenen Worten über das Tier erzählen?“", "Suchen Sie ein Buch im Katalog der Bücherei. Fragen Sie: „Wie findest du mit der Signatur das Buch im Regal?“"], "die Antwort für das Kind im Internet suchen.", "Standard der Schule (Writing: sources); LehrplanPLUS Deutsch 3/4"],
     en:["Find information in sources, organize it and present it; find books by their call numbers.", ["Copying what doesn’t answer the question; not using the call number system."], ["Use the table of contents or index to find an animal in a nonfiction book. Ask, “What can you tell me about this animal in your own words?”", "Look up a book in the library catalog. Ask, “How can you use the call number to find this book on the shelf?”"], "looking up the answer online for your child.", "School standard (Writing: sources); LehrplanPLUS German, grades 3/4"]},
   finish:{de:["Aufgaben vollständig erledigen, Einheiten aufschreiben, vor dem Abgeben prüfen.", ["„Ich habe etwas geschrieben“ wird mit „alles erledigt und geprüft“ verwechselt."], ["Prüfen Sie gemeinsam ein fertiges Arbeitsblatt. Fragen Sie: „Hast du jede Frage beantwortet? Stehen die Einheiten dabei? Passen die Ergebnisse?“"], "nur „Prüf das nochmal“ sagen, ohne zu zeigen, wie.", "Rückmeldungen der Schule zu Aufgaben; EEF Metakognition"],
@@ -4697,8 +4699,13 @@ function glanceDate(day){
 }
 function glanceActivity(visible){
   const attempts=store.get('attempts',[]),ev=store.get('ev',{}),days=new Set(),recent=new Map();
-  const full=attempts.length>=200,known=new Set();
-  const pending=!!parentLoadNotice||KONTO_UI&&(!kontoStatus.letzter||kontoStatus.fehler||kontoStatus.stand==='laeuft'||kontoStatus.wartenBis>Date.now()||scopedRejectionCount()>0);
+  const full=attempts.length>=200,known=new Set(),sheets=new Map();
+  function sheet(id,k,row){
+    if(id)sheets.set(id,JSON.stringify([k,...row.slice(0,3)]));
+  }
+  const pending=!!parentLoadNotice||KONTO_UI&&(!kontoStatus.letzter||!!kontoStatus.fehler||
+    kontoStatus.stand!=='bestaetigt'||kontoStatus.wartenBis>Date.now()||
+    currentSyncRejections(localStorage,new Set(['kind:lern:'+glanceKid()])).length>0);
   let unclear=false;
   function record(k,day,first){
     if(!glanceDay(day)){unclear=true;return;}
@@ -4711,7 +4718,10 @@ function glanceActivity(visible){
     const assisted=new Set();
     for(const a of rows){
       if(!visible.has(a?.skill))continue;
-      if(Object.hasOwn(a,'sheet')){known.add(a.skill+a.day);continue;}
+      if(Object.hasOwn(a,'sheet')){
+        sheet(a.sheet,a.skill,[a.day,a.help?1:a.level,a.ok?1:0]);
+        continue;
+      }
       const id=a.skill+'|'+(a.qid||'');
       if(a.hintShown||a.exampleShown||a.solutionShown){
         if(a.attempt===0)assisted.add(id);
@@ -4723,32 +4733,48 @@ function glanceActivity(visible){
       assisted.delete(id);
     }
   }
-  read(attempts);
   // A full rolling window can lose an entire day. Only replay visible answer
   // events since the last learning restore, never pre-restore gap history.
   const source=evQuelle('attempts');
   if(source&&full){
     const events=mergeLog([source.log.liste()],Date.now()).events;
     const cut=events.findLastIndex(e=>e.type==='restore_state'&&e.payload.field==='learning');
-    const base=events[cut]?.payload.state?.attempts;
-    read([...(Array.isArray(base)?base:[]),...events.slice(cut+1).filter(e=>e.type==='answer').map(e=>e.payload)]);
-  }
+    const base=cut<0?evKindBasis(evPre())?.attempts:events[cut].payload.state.attempts;
+    const answers=events.slice(cut+1).filter(e=>e.type==='answer').map(e=>e.payload);
+    read([...(Array.isArray(base)?base:[]),...answers]);
+    // Worksheet results are separate events. Their current IDs are in the projection.
+    read(attempts.filter(a=>Object.hasOwn(a,'sheet')));
+  }else read(attempts);
   const history=source?null:store.get('gaps',{}).history;
+  const marked=new Set(sheets.values());
   for(const k of visible){
     const scores=ev[k]||[],h=history?.[k];
-    // Local gapRemember records the worksheet marker. Require a matching
-    // current score as well. The unmarked seed is never a practice source.
-    if(h&&!h.uncertain)for(const item of h.rows||[]){
-      const row=item.row;
-      if(!Array.isArray(row)||!scores.some(r=>r[0]===row[0]&&r[1]===row[1]&&r[2]===row[2]))continue;
-      if(Object.hasOwn(item,'sheet'))known.add(k+row[0]);
-      else record(k,row[0],false);
+    // In local storage a matching entire suffix anchors older observations.
+    // The unmarked seed can verify continuity but never proves practice.
+    if(h?.rows?.length&&!h.uncertain&&scores.length){
+      const suffix=[...(h.seed||[]),...h.rows.map(item=>item.row)].slice(-EVIDENCE_MAX);
+      const consistent=JSON.stringify(suffix)===JSON.stringify(scores);
+      for(const item of h.rows){
+        const row=item.row;
+        if(!Array.isArray(row)||!consistent&&!scores.some(r=>JSON.stringify(r)===JSON.stringify(row)))continue;
+        if(Object.hasOwn(item,'sheet'))sheet(item.sheet,k,row);
+        else if(!marked.has(JSON.stringify([k,...row.slice(0,3)])))record(k,row[0],false);
+      }
     }
-    if(scores.some(r=>!known.has(k+r[0])))unclear=true;
+  }
+  // Each attributed sheet item explains at most one observation, even if
+  // several identical scores occur in the same topic on the same day.
+  const remaining=new Map();
+  for(const key of sheets.values())remaining.set(key,(remaining.get(key)||0)+1);
+  for(const k of visible)for(const row of ev[k]||[]){
+    if(known.has(k+row[0]))continue;
+    const key=JSON.stringify([k,...row.slice(0,3)]);
+    if(remaining.get(key))remaining.set(key,remaining.get(key)-1);
+    else unclear=true;
   }
   const start=addDays(dayKey(),-6),count=[...days].filter(d=>d>=start).length;
   const topics=[...recent.values()].sort((a,b)=>b.day.localeCompare(a.day)||Number(b.first)-Number(a.first)).slice(0,2);
-  return {count,last:topics[0]?.day,topics,unclear,partial:!!pending||full||unclear};
+  return {count,last:topics[0]?.day,topics,unclear,pending,partial:pending||full||unclear};
 }
 function glanceActivityHTML({count:n,last,partial,unclear}){
   const de=PL()==='de';
@@ -4761,7 +4787,7 @@ function glanceActivityHTML({count:n,last,partial,unclear}){
     :`Practice was recorded on at least ${n} of the last 7 days.`;
   const label=partial||!n?(de?'Letzte erfasste Übung am':'Last recorded practice on'):(de?'Zuletzt am':'Last practiced on');
   const date=last?`${label} <time datetime="${last}">${glanceDate(last)}</time>`:(de?'Noch kein Übungsdatum verfügbar.':'No practice date is available yet.');
-  const note=unclear?`<p class="bq-muted">${de?'Nicht alle Einträge lassen sich eindeutig einer Übung in Big Quest und einem Datum zuordnen.':'Some records cannot be linked to a practice date in Big Quest.'}</p>`:'';
+  const note=unclear?`<p class="bq-muted">${de?'Bei einigen Einträgen ist unklar, ob oder wann in Big Quest geübt wurde.':'For some records, it’s unclear whether or when practice took place in Big Quest.'}</p>`:'';
   return `<div class="pglance-activity"><strong>${week}</strong><span>${date}</span></div>${note}`;
 }
 function glanceLine(icon,body){
@@ -4773,10 +4799,10 @@ function glanceChild(start=false){
   return isTeacher()?(start?'The student':'the student'):(start?'Your child':'your child');
 }
 function glanceRecent({k,day,first}){
-  const date=glanceDate(day),link=parentQuestLink(k),name=glanceChild();
+  const date=glanceDate(day),link=parentQuestLink(k,true),name=glanceChild();
   const sentence=PL()==='de'
     ?`Am ${date} hat ${name} im Thema ${link} ${first?'eine Aufgabe auf Anhieb richtig gelöst':'geübt'}.`
-    :`On ${date}, ${name} ${first?'got a question right on the first try in':'practiced'} ${link}.`;
+    :`On ${date}, ${name} ${first?'answered a question correctly on the first try in':'practiced'} ${link}.`;
   return glanceLine(first?'⭐':'📖',sentence+' '+esc(GLANCE_TOPICS[k][PL()]));
 }
 function glanceNews(base,now){
@@ -4799,39 +4825,54 @@ function glanceForecast(p){
   const next=Array.from({length:p.right},()=>[dayKey(),2,1,true]);
   return secureEvidence(rows.concat(next).slice(-EVIDENCE_MAX));
 }
-function glanceGoal(g,qs){
+function glanceGrade(key){
+  return `<span class="pglance-grade">${PSTAND[PL()][key]}</span>`;
+}
+function glanceConfirmed(visible){
+  if(!schoolData())return null;
+  const closed=Object.values(gapVisibleClosures(gapData())).filter(c=>c.by==='app'&&visible.has(c.quest)&&glanceDay(c.at));
+  return closed.sort((a,b)=>b.at.localeCompare(a.at)).find(c=>parentGoalProof(c.quest)?.held)?.quest;
+}
+function glanceGoal(g,qs,pending){
   if(!qs.length)return '';
-  const de=PL()==='de',p=g&&gapProgress(g),k=p?p.k:qs[0],link=parentQuestLink(k);
-  const proof=parentGoalProof(k),v=proof?.v,levels=PSTAND[PL()];
-  const confirmed=proof?.held&&glanceDay(v.held.day);
+  const de=PL()==='de',p=g&&gapProgress(g),k=p?p.k:qs[0],link=parentQuestLink(k,true);
+  const proof=parentGoalProof(k),v=proof?.v;
+  const confirmed=proof?.held&&glanceDay(v.held.day)&&glanceDay(proof.r.day)&&v.held.day>=proof.r.day;
   let text=de?`Als Nächstes bietet sich das Thema ${link} an.`:`A good topic to practice next is ${link}.`;
   if(confirmed){
     const date=glanceDate(v.held.day);
-    text=de?`Am ${date} hat ${glanceChild()} das Lernziel im Thema ${link} bestätigt.`
-      :`On ${date}, ${glanceChild()} confirmed the learning goal in ${link}.`;
+    text=de?`Am ${date} wurde das Lernziel im Thema ${link} bestätigt.`
+      :`On ${date}, the learning goal in ${link} was confirmed.`;
   }else if(g){
-    const goal=de?`Lernziel · ${levels[SL[g.st]]}`:`Learning goal · ${levels[SL[g.st]]}`;
-    const valid=proof?.s===g.s&&proof.r.day===g.day&&glanceDay(g.day)&&!v?.uncertain;
+    const goal=de?`Lernziel · Schuleinstufung ${glanceGrade(SL[g.st])}`:`Learning goal · School rating ${glanceGrade(SL[g.st])}`;
+    const valid=proof?.s===g.s&&proof.r.day===g.day&&glanceDay(g.day)&&!v?.uncertain&&!pending&&
+      (store.get('ev',{})[k]||[]).every(row=>glanceDay(row[0]));
     text=de?`Zum Lernziel gehört das Thema ${link}.`:`This learning goal includes ${link}.`;
     if(valid&&(v?.reached||!p.right)){
-      const level=levels[SL[standOf(k)]]||levels.m;
-      if(['M','E'].includes(standOf(k)))text=de
+      const current=standOf(k),level=glanceGrade(SL[current]);
+      if(['M','E'].includes(current))text=de
         ?`Im Thema ${link} hat ${glanceChild()} die Stufe ${level} erreicht. Die Bestätigung des Lernziels steht noch aus.`
         :`In ${link}, ${glanceChild()} reached ${level}. The learning goal still needs confirmation.`;
+      else if(v?.reached?.kind==='reached'&&glanceDay(v.reached.day))text=de
+        ?`Am ${glanceDate(v.reached.day)} hat ${glanceChild()} im Thema ${link} die Stufe ${glanceGrade('m')} erreicht. Die Bestätigung des Lernziels steht noch aus.`
+        :`On ${glanceDate(v.reached.day)}, ${glanceChild()} reached ${glanceGrade('m')} in ${link}. The learning goal still needs confirmation.`;
     }else if(valid&&glanceForecast(p)){
       const n=p.right,bar=`<span class="pgapbar" aria-hidden="true"><i style="width:${Math.floor(p.frac*100+1e-9)}%"></i></span>`;
       text=(de
-        ?`Wenn ${glanceChild()} im Thema ${link} ${n===1?'die nächste Aufgabe':'die nächsten '+n+' Aufgaben'} auf Klassenniveau beim ersten Versuch richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe ${levels.m} erfüllt.`
-        :`If ${glanceChild()} answers the next ${n===1?'grade-level question':n+' grade-level questions'} in ${link} correctly on the first try, the grade-level requirement for ${levels.m} will be met in this topic.`)+` ${bar}`;
+        ?`Wenn ${glanceChild()} im Thema ${link} ${n===1?'die nächste Aufgabe':'die nächsten '+n+' Aufgaben'} auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe ${glanceGrade('m')} erfüllt.`
+        :`If ${glanceChild()} answers the next ${n===1?'grade-level question':n+' grade-level questions'} in ${link} correctly on the first try without help, the grade-level requirement for ${glanceGrade('m')} will be met in this topic.`)+` ${bar}`;
     }
     text=`<b>${goal}</b><br>${text}`;
   }
-  const others=qs.filter(q=>q!==k).map(parentQuestLink);
-  if(others.length)text+=` ${de?'Auch diese Themen gehören dazu':'Other topics in this goal'}: ${others.join(', ')}.`;
+  const others=qs.filter(q=>q!==k).map(q=>parentQuestLink(q,true));
+  if(others.length){
+    const links=new Intl.ListFormat(de?'de':'en-US').format(others);
+    text+=de?` Zu diesem Lernziel ${others.length===1?'gehört':'gehören'} auch ${links}.`:` This learning goal also includes ${links}.`;
+  }
   return glanceLine('🎯',text);
 }
 function glanceTitle(rank,progress){
-  const de=PL()==='de',levels=PSTAND[PL()],next=RANKS[rankIdx(rank)+1],icon=RANK_META[rank].icon;
+  const de=PL()==='de',next=RANKS[rankIdx(rank)+1],icon=RANK_META[rank].icon;
   const name=glanceChild(true);
   let text=de?`${name} trägt den Titel <b>${rank}</b>.`:`${name} holds the title of <b>${rank}</b>.`;
   if(!next)return glanceLine(icon,text);
@@ -4839,19 +4880,24 @@ function glanceTitle(rank,progress){
   const rows=[
     [de?'Sichere Quests':'Secure quests',progress.secure,secure],
     [de?'Vertretene Fächer':'Subjects represented',progress.subjects,subjects],
-    [de?`Davon Quests auf Stufe ${levels.e}`:`Of those, quests at ${levels.e}`,progress.extending,extending]
+    [de?`Davon Quests auf Stufe ${glanceGrade('e')}`:`Of those, quests at ${glanceGrade('e')}`,progress.extending,extending]
   ].filter(([, ,required])=>required>0);
   const missing=rows.findIndex(([,current,required])=>current<required);
   if(missing>=0){
     const n=rows[missing][2]-rows[missing][1];
-    const what=de
-      ?[n===1?'eine sichere Quest':n+' sichere Quests',n===1?'ein weiteres Fach':n+' weitere Fächer',(n===1?'eine Quest':n+' Quests')+' auf Stufe '+levels.e]
-      :[n+' more secure quest'+(n===1?'':'s'),n+' more subject'+(n===1?'':'s'),n+' more quest'+(n===1?'':'s')+' at '+levels.e];
-    text+=de?` Für <b>${target}</b> ${n===1?'fehlt':'fehlen'} noch ${what[missing]}.`:` ${name} needs ${what[missing]} to reach <b>${target}</b>.`;
+    if(missing===1){
+      text+=de?` Für <b>${target}</b> ist ${n===1?'in einem weiteren Fach eine sichere Quest':'in '+n+' weiteren Fächern jeweils eine sichere Quest'} nötig.`
+        :` To reach <b>${target}</b>, ${glanceChild()} needs a secure quest in ${n===1?'one more subject':'each of '+n+' more subjects'}.`;
+    }else{
+      const what=missing===0?(de?'sichere Quest':'secure quest'):(de?'Quest':'quest');
+      const level=missing===0?'':(de?' auf Stufe ':' at ')+glanceGrade('e');
+      text+=de?` Für <b>${target}</b> ${n===1?'fehlt noch eine '+what:'fehlen noch '+n+' '+what+'s'}${level}.`
+        :` ${name} needs ${n} more ${what}${n===1?'':'s'}${level} to reach <b>${target}</b>.`;
+    }
   }
-  const head=de?`Voraussetzungen für ${target}`:`Requirements for ${target}`;
-  const definition=de?`Eine Quest zählt als sicher, wenn sie die Stufe ${levels.m} oder ${levels.e} erreicht hat.`
-    :`A quest counts as secure when it reaches ${levels.m} or ${levels.e}.`;
+  const head=de?`Für ${target} nötig`:`Requirements for ${target}`;
+  const definition=de?`Eine Quest zählt als sicher, wenn sie die Stufe ${glanceGrade('m')} oder ${glanceGrade('e')} erreicht hat.`
+    :`A quest counts as secure when it reaches ${glanceGrade('m')} or ${glanceGrade('e')}.`;
   return glanceLine(icon,text)+`<table class="bq-data-table" aria-label="${head}">
     <thead><tr><th scope="col">${head}</th><th scope="col">${de?'Aktueller Stand':'Current progress'}</th></tr></thead>
     <tbody>${rows.map(([label,current,required])=>`<tr><th scope="row">${label}</th><td>${current} ${de?'von':'of'} ${required}</td></tr>`).join('')}</tbody>
@@ -4864,18 +4910,18 @@ function glanceHTML(){
   const visible=new Set(SUBJECTS.flatMap(questsIn)),activity=glanceActivity(visible);
   const g=activeGap(),base=glanceBase(),now=glanceNow();
   const focus=focusTopics().filter(k=>visible.has(k));
-  const qs=g?g.quests:[classTopics().find(k=>focus.includes(k))||focus[0]||activity.topics[0]?.k].filter(Boolean);
+  const qs=g?g.quests:[classTopics().find(k=>focus.includes(k))||focus[0]||glanceConfirmed(visible)||activity.topics[0]?.k].filter(Boolean);
   const ideas=qs.flatMap(k=>(HELP_Q[k]?.[PL()][2]||[]).map(idea=>({k,idea})));
-  const pick=ideas[base.idea%ideas.length];
+  const pick=ideas.length?ideas[base.idea%ideas.length]:null;
   const tip=pick?glanceLine('💡',`<b>${de?'Idee für zu Hause':'Idea for home'} · ${esc(WORLDS[pick.k].name)}</b><br>${parentHomeIdea(pick.idea)}`):'';
   return `<div class="bq-card pcard pglance" id="pGlance">
     <div class="pglance-head bq-row"><h2 class="bq-title-large">1 · ${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2></div>
     ${glanceActivityHTML(activity)}${glanceNews(base,now)}
-    ${activity.topics.map(glanceRecent).join('')}${glanceGoal(g,qs)}
+    ${activity.topics.map(glanceRecent).join('')}${glanceGoal(g,qs,activity.pending)}
     ${glanceTitle(now.rank,rankProgress())}${tip}
   </div>`;
 }
-function parentQuestLink(k){const s=SUBJECTS.find(s=>s.items.includes(k));return s?`<a class="pquest-link" href="#eltern/fach/${s.key}/${k}" data-pquest-subject="${s.key}" data-pquest="${k}">${esc(WORLDS[k].name)} ›</a>`:esc(WORLDS[k]?.name||k);}
+function parentQuestLink(k,inline=false){const s=SUBJECTS.find(s=>s.items.includes(k));return s?`<a class="pquest-link" href="#eltern/fach/${s.key}/${k}" data-pquest-subject="${s.key}" data-pquest="${k}">${esc(WORLDS[k].name)}${inline?'':' ›'}</a>`:esc(WORLDS[k]?.name||k);}
 function parentCounts(s){return parentQuestCounts(s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])),k=>!isLocked(k));}
 function parentCountsText(s){const c=parentCounts(s);return PL()==='de'?`${c.free} von ${c.total} Quests frei`:`${c.free} of ${c.total} quests available`;}
 function parentHomeHTML(){

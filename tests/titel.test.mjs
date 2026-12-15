@@ -175,7 +175,7 @@ for(const user of['papa','frau','chef'])test(`${user}: adult/grant view reads th
  const{ctx,page,fehler}=await oeffnen(browser,family);await child(page);
  await page.evaluate(([pre,grantee,parent])=>{localStorage.setItem(pre+'total','130');localStorage.removeItem(pre+'rankPolicy');localStorage.setItem(pre+'grants',JSON.stringify([{id:'g-title',grantee,by:parent,scope:['learning','school'],from:new Date().toISOString().slice(0,10),until:new Date(Date.now()+14*864e5).toISOString().slice(0,10)}]));},[familyPrefix(),familyID(user),familyID('papa')]);
  const before=await rawTitle(page);await grownup(page,user);assert.match(await page.locator('#pGlance').innerText(),/Professor/);
- await elternMenueAktion(page,'.phdr [data-plang="en"]');assert.match(await page.locator('#pGlance').innerText(),/Next: Legend/);
+ await elternMenueAktion(page,'.phdr [data-plang="en"]');assert.match(await page.locator('#pGlance').innerText(),/Requirements for Legend/);
  await page.evaluate(()=>window.__titleTest.render());assert.deepEqual(await rawTitle(page),before);assert.equal(await feiern(page),0);assert.equal(await page.locator('#rankNote:visible').count(),0);
  await page.locator('[data-psubj="maths"]').click();await page.locator('#pBack').click();await page.reload();await page.waitForSelector('#pMenu');assert.deepEqual(await rawTitle(page),before);assert.equal(await feiern(page),0);assert.deepEqual(fehler,[]);await ctx.close();
 });

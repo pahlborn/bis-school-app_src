@@ -63,10 +63,10 @@ const breite = async (page, wo) => +(/width:(\d+)%/.exec(await page.locator(wo +
 
 // Synthetic non-secure cases: exact quantity/accuracy, no descriptive20/day gate.
 const FAELLE = [
-  {name:'five correct L2, weak school fallback until six',a:mal(5,[0]),de:/noch 1 Aufgabe auf Klassenniveau richtig/,en:/1 more grade-level task right/,w:83},
-  {name:'70 percent L2: two sliding-window successes needed',a:mal(6,[0],false).concat(mal(14,[0])),de:/noch 2 Aufgaben auf Klassenniveau richtig/,en:/2 more grade-level tasks right/,w:90},
-  {name:'20 successful foundations are not year-level mastery',a:mal(20,[0],true,1),de:/noch 6 Aufgaben auf Klassenniveau richtig/,en:/6 more grade-level tasks right/,w:0},
-  {name:'five L2 plus foundations still needs one relevant L2',a:mal(5,[0]).concat(mal(12,[0],true,1)),de:/noch 1 Aufgabe auf Klassenniveau richtig/,en:/1 more grade-level task right/,w:83},
+  {name:'five correct L2, weak school fallback until six',a:mal(5,[0]),de:/die nächste Aufgabe auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next grade-level question in Time & Numbers.*correctly on the first try/,w:83},
+  {name:'70 percent L2: two sliding-window successes needed',a:mal(6,[0],false).concat(mal(14,[0])),de:/die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next 2 grade-level questions in Time & Numbers.*correctly on the first try/,w:90},
+  {name:'20 successful foundations are not year-level mastery',a:mal(20,[0],true,1),de:/die nächsten 6 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next 6 grade-level questions in Time & Numbers.*correctly on the first try/,w:0},
+  {name:'five L2 plus foundations still needs one relevant L2',a:mal(5,[0]).concat(mal(12,[0],true,1)),de:/die nächste Aufgabe auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next grade-level question in Time & Numbers.*correctly on the first try/,w:83},
 ];
 
 test('Auftrag 2: Balken unter 100 % und der passende Text, wenn genau eine Bedingung fehlt (DE/EN, Fachansicht und Auf einen Blick)', async () => {
@@ -88,7 +88,7 @@ test('Auftrag 2: Balken unter 100 % und der passende Text, wenn genau eine Bedin
     t = await mathe(page, 'en');
     assert.match(t,/Learning goal still open/,f.name+': English full evidence');
     for (const z of [/overdue/, /behind/, /weeks/, /days until/, /\bdue\b/, /until the/]) assert.ok(!z.test(t), f.name + ': no ' + z);
-    // "At a glance" uses the same function
+    // "At a glance" explains the same simulation in full sentences
     const enGlance=await blick(page,'en');assert.match(enGlance,f.en,f.name+': retained English progress text at its overview destination');assert.equal(await breite(page,'#pGlance'),f.w);
     t = await blick(page);
     assert.match(t, f.de, f.name + ': same text at a glance');

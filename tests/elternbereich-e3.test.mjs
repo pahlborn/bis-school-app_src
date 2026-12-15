@@ -1,5 +1,5 @@
 // Paket E3 (Konzept Elternbereich 5.10, R10, R11): „Auf einen Blick“ oben in der Übersicht. Erfundene Schuldaten, keine echten.
-//  T15: Zählung seit dem letzten Besuch je Erwachsenem; Satz ohne Übung; Idee wechselt; Lehrkraft ohne erste Zeile.
+//  T15: Belegte Neuigkeiten je Erwachsenem und Aktivität des Kindes; Idee wechselt; Lehrkraft ohne erste Zeile.
 //   node --test tests/elternbereich-e3.test.mjs
 
 import { test, before, after } from 'node:test';
@@ -38,9 +38,9 @@ async function besuch(page, wer) {
   return blick(page);
 }
 async function raus(page) { await elternMenueAktion(page,'#parentClose'); await page.locator('#parentClose').waitFor({ state: 'detached' }).catch(() => {}); }
-const idee = (t) => (t.match(/💡\s+[^\n]*/) || [''])[0];
+const idee = t => t.includes('💡')?t.slice(t.indexOf('💡')):'';
 
-test('T15 at a glance: counted since the last visit of each grown-up; sentence without practice; the idea changes; teacher without the first line', async () => {
+test('T15 at a glance: only proven news for each grown-up; dated activity; the idea changes; teacher without the first line', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, PW.mia);
   await page.waitForSelector('#home:not([hidden])');
@@ -49,28 +49,29 @@ test('T15 at a glance: counted since the last visit of each grown-up; sentence w
   let t = await besuch(page, 'papa');
   assert.match(t, /Auf einen Blick · mia/);
   assert.ok(!t.includes('🌱'), 'first visit: no first line');
-  assert.match(t, /⭐\s+Das gelingt: Forces/);
-  assert.match(t, /🎯\s+Daran arbeiten wir: Time & Numbers[\s\S]*noch 6 Aufgaben auf Klassenniveau richtig/);
+  assert.match(t, /⭐\s+Am .*? im Thema Forces.*?auf Anhieb richtig gelöst/);
+  assert.match(t, /Wenn Ihr Kind im Thema Time & Numbers.*die nächsten 6 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/);
   assert.equal(await page.locator('#pGlance .pgapbar').count(), 1, 'the active gap with its bar');
   const idee1 = idee(t); assert.ok(idee1.length > 20, 'an idea for home');
   for (const w of ['fällig', 'Rückstand', 'verpasst', 'Tage bis']) assert.ok(!t.includes(w), 'no time words: ' + w);
   await raus(page);
-  // mia practices 5 tasks and earns a badge; papa's second visit counts them
+  // mia practices 5 tasks and earns a badge; papa's second visit only reports the earned badge
   await setze(page, { attempts: versuche('numbers', 11, [1, 2, 3]).concat(versuche('forces', 12, [1, 2, 3, 4])), badges: { thinker: 1 } });
   t = await besuch(page, 'papa');
-  assert.match(t, /🌱\s+Seit Ihrem letzten Besuch: 5 Aufgaben, 1 neues Abzeichen/);
+  assert.match(t, /🌱\s+Seit Ihrem letzten Besuch · Ihr Kind hat ein neues Abzeichen erhalten\./);
   const idee2 = idee(t); assert.notEqual(idee2, idee1, 'the next idea on every visit');
   // rendering again inside the same visit keeps the count and the idea
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.match(await blick(page), /🌱\s+Since your last visit: 5 tasks, 1 new badge/);
+  assert.match(await blick(page), /🌱\s+Since your last visit · Your child earned one new badge\./);
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
   assert.equal(idee(await blick(page)), idee2);
   // "More" opens the subject of what we work on
-  await page.locator('#pGlance [data-pquest="numbers"]').click(); await page.waitForSelector('#parent-quest-numbers');
+  await page.locator('#pGlance [data-pquest="numbers"]').last().click(); await page.waitForSelector('#parent-quest-numbers');
   await raus(page);
-  // nothing practised: the calm sentence
+  // no new badges or goals, practice summary stays
   t = await besuch(page, 'papa');
-  assert.match(t, /🌱\s+Kein Zuwachs im erfassten Zeitraum\./);
+  assert.doesNotMatch(t, /🌱|Kein Zuwachs|Seit Ihrem letzten Besuch/);
+  assert.match(t,/An 4 der letzten 7 Tage geübt/);
   await raus(page);
   // mama's first visit: her own last visit, so no first line
   t = await besuch(page, 'mama');
@@ -93,7 +94,7 @@ test('T15 a teacher with a grant: no line "since your last visit", the rest is s
   await setze(page, { attempts: versuche('numbers', 10, [1, 2, 3]) });
   const t = await besuch(page, 'frau');
   assert.ok(!t.includes('🌱'), 'no first line for the teacher');
-  assert.match(t, /🎯\s+Daran arbeiten wir: Time & Numbers/);
+  assert.match(t, /🎯\s+Lernziel[\s\S]*Wenn das Kind im Thema Time & Numbers/);
   assert.equal(await page.locator('#pGlance [data-gapact]').count(), 0);
   assert.deepEqual(fehler, []);
   await ctx.close();
