@@ -3,7 +3,7 @@
   "files": {
     "index.html": {
       "beforeSHA256": "2688bc7a9e72a37e8f9ae77fa98d8e66c37981354c5a0553d1cbb7e34db5b130",
-      "afterSHA256": "40dcc656b102ff59c899f2a412a4bca83fd10eebf7bf51b2a056a28a118ac9e2",
+      "afterSHA256": "3b378e469c2e24489cab6551491eea9be056f25700e14ed19ffafd4c09c39dff",
       "edits": [
         {
           "start": 175,
@@ -39,7 +39,7 @@
           "start": 4788,
           "count": 174,
           "before": "function parentQuestLink(k){const s=SUBJECTS.find(s=>s.items.includes(k));return s?`<a class=\"pquest-link\" href=\"#eltern/fach/${s.key}/${k}\" data-pquest-subject=\"${s.key}\" data-pquest=\"${k}\">${esc(WORLDS[k].name)} ›</a>`:esc(WORLDS[k]?.name||k);}\n",
-          "digest": "334c2b42d52487a14c7716b2f8ee0c7f7eb3cebe68d0ab0286ca2ae2c5fc07e1"
+          "digest": "051648e3d499241f543ecd2cd0cc7189e6604a3d68db28221800939e47326489"
         },
         {
           "start": 4981,
@@ -180,8 +180,8 @@
       "before": "function glanceHTML(){\n  const de=PL()==='de', T=PT[PL()], teacher=isTeacher(), nm=(viewerGrant() ? grantKidLabel(viewedKid()) : '')||(playerName()||viewedKid())||T.child;   // with a grant: name, last name (+ birthday, task 04.11.)\n  openGaps();   // closes gaps at the common secure stand, before counting\n  const base=glanceBase(), now=glanceNow(), rows=[];\n  const std=s=>esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s);\n  // 🌱 since your last visit (not on the first visit, not for teachers)\n  if(!base.first && !teacher){\n    const n=Math.max(0,now.n-(base.n||0)), b=Math.max(0,now.b-(base.b||0)), r=now.rank!==base.rank && rankIdx(now.rank)>rankIdx(base.rank), cl=now.closed.filter(s=>!(base.closed||[]).includes(s));\n    if(!n && !b && !r && !cl.length) rows.push(`🌱 ${de?'Kein Zuwachs im erfassten Zeitraum.':'No increase in recorded activity.'}`);\n    else { const p=[];\n      if(n) p.push(de?`${n} ${n===1?'Aufgabe':'Aufgaben'}`:`${n} ${n===1?'task':'tasks'}`);\n      if(b) p.push(de?`${b} ${b===1?'neues Abzeichen':'neue Abzeichen'}`:`${b} new ${b===1?'badge':'badges'}`);\n      if(r) p.push(de?`neuer Titel: ${esc(now.rank)}`:`new title: ${esc(now.rank)}`);\n      for(const s of cl) p.push(`${de?'Learning goal geschlossen':'Learning goal closed'} ✓ ${std(s)}`);\n      rows.push(`🌱 <b>${de?'Seit Ihrem letzten Besuch':'Since your last visit'}:</b> ${p.join(', ')}`); }\n  }\n  const progress=rankProgress(),next=RANKS[rankIdx(now.rank)+1],dots=next?` <span class=\"bq-dots\" role=\"img\" aria-label=\"${esc(TITLE_TEXT[PL()].current(progress))}\">${Array.from({length:next[0]},(_,i)=>`<span class=\"bq-dot bq-dot--${i<progress.secure?'m':'na'}\" aria-hidden=\"true\"></span>`).join('')}</span>`:'';\n  rows.push(`${RANK_META[now.rank].icon} <b>${de?'Titel':'Title'}: ${now.rank}</b> · ${esc(titleNext(now.rank,progress,PL()))}${dots}`);\n  // ⭐ what works: up to 2 quests practiced last with secure or beyond\n  const all=SUBJECTS.flatMap(questsIn).map(assessQuest);\n  const good=all.filter(a=>(a.level==='m'||a.level==='e') && a.last).sort((x,y)=>x.last<y.last?1:x.last>y.last?-1:y.n-x.n).slice(0,2);\n  if(good.length) rows.push(`⭐ <b>${de?'Das gelingt':'Going well'}:</b> ${good.map(a=>parentQuestLink(a.k)).join(', ')}`);\n  // 🎯 what we work on: the active gap with its bar, otherwise the first current class topic in the focus\n  const g=activeGap(), focus=focusTopics();\n  const qs=g ? g.quests : [classTopics().find(k=>focus.includes(k)) || focus[0]].filter(k=>k && WORLDS[k]);\n  if(qs.length) rows.push(`🎯 <b>${de?'Daran arbeiten wir':'What we work on'}:</b> ${qs.map(k=>parentQuestLink(k)).join(', ')}${g?` <span class=\"small\">(Learning goal · ${esc(PSTAND[PL()][SL[g.st]])})</span> ${gapProgressHTML(g)}`:''}`);\n  // 💡 an idea for home from \"How you can help\" of that quest - the next one on every visit\n  const ideas=qs.flatMap(k=>HELP_Q[k]?HELP_Q[k][PL()][2]:[]);\n  if(ideas.length) rows.push(`💡 <b>${de?'Idee für zu Hause':'Idea for home'}:</b> ${esc(ideas[base.idea%ideas.length])}`);\n  if(!rows.length) return '';\n  const subj=qs.length ? SUBJECTS.find(s=>questsIn(s).includes(qs[0])) : null;\n  return `<div class=\"bq-card pcard pglance\" id=\"pGlance\"><div class=\"pglance-head bq-row\"><h2 class=\"bq-title-large\">1 · ${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2><small>${de?'Ihr letzter Besuch':'Your last visit'}: ${base.at?new Date(base.at+'T12:00:00').toLocaleDateString(de?'de-DE':'en-US',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):(de?'erster Besuch':'first visit')}</small></div>${rows.map(r=>{const split=r.indexOf(' ');return `<p class=\"bq-icon-line\"><span aria-hidden=\"true\">${r.slice(0,split)}</span><span>${r.slice(split+1)}</span></p>`;}).join('')}</div>`;\n}"
     },
     "refreshPendingGlance": {
-      "afterSHA256": "e23498c85511d4d3ecb19460798ed4c670956ba7369b63e1e980281cbd9def38",
-      "length": 1240,
+      "afterSHA256": "0d85c3a1c87f8cec4184a15da04ad58b76444981b03fde2673b776a37b52d4ce",
+      "length": 1230,
       "before": null
     },
     "bindParentTopicLinks": {

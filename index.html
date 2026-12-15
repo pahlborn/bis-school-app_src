@@ -4944,9 +4944,9 @@ function refreshPendingGlance(){
   const kid=childNs(),access=kid&&parentKidAccess(kid);
   if(!access||(!access.owner&&!access.grant?.scope.includes('learning'))||
      kid!==glanceKid()||visit!==glanceVisit.base[glanceId()])return;
-  const template=document.createElement('template');
-  template.innerHTML=glanceHTML(visit);
-  const next=template.content.firstElementChild;
+  const container=document.createElement('div');
+  container.innerHTML=glanceHTML(visit);
+  const next=container.firstElementChild;
   if(!next)return;
   // The same topic may appear both as a recent success and in the forecast.
   const active=document.activeElement;
