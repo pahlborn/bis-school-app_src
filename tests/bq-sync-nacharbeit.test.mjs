@@ -40,7 +40,7 @@ const decorate=html=>html.replace(/\}\)\(\);\s*<\/script>/,()=>`
 
 async function profile(p){
   await p.locator('#pMenu').click();
-  await p.locator('#kMeinProfil').click();
+  await p.locator('#kMeinProfil').click();await p.locator('#kPersonal').click();
   await p.locator('#kDisplayName').waitFor();
   await p.waitForFunction(()=>correction.profileReady());
 }

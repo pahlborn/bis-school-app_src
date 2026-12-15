@@ -503,7 +503,7 @@ test('6 Schluessel woanders erneuert -> Hinweis; entferntes Geraet -> Hinweis, n
   P2.einstellungen();
   assert.doesNotMatch(P2.zeile(), /⚠️/);
   // Peter sichert seinen Zugang auf dem Laptop neu ab
-  P.einstellungen('geraete'); P.klick('#kErneuern'); await P.wartenAuf('#kErnForm');
+  P.einstellungen('sicherheit'); P.klick('#kErneuern'); await P.wartenAuf('#kErnForm');
   P.tippe('#kErnAlt', P.pw); P.klick('#kErnUse'); const pw2 = P.im('#kErnNeu1').value; P.absenden('#kErnGo');
   await P.wartenAuf('#kCodeBox #recCode'); P.klick('#recGo');
   await W.uhr.vor(30000);
@@ -548,10 +548,10 @@ test('6 Schluessel woanders erneuert -> Hinweis; entferntes Geraet -> Hinweis, n
   await P2.sync(); await P.sync();
   assert.ok(P.log(K.kennung).some((e) => e.payload && e.payload.value === 'Vom-Neuen-iPhone'), 'nach der Neuanmeldung zaehlt es');
   P.einstellungen('geraete');
-  assert.match(P.abschnitt('devices').split('Geräte von')[0], /iPhone \(Safari\)[\s\S]*entfernt am[\s\S]*iPhone \(Safari\)/, 'altes iPhone entfernt, neues in der Liste');
+  assert.match(P.abschnitt('devices').split('Kathies Geräte')[0], /iPhone \(Safari\)[\s\S]*entfernt am[\s\S]*iPhone \(Safari\)/, 'altes iPhone entfernt, neues in der Liste');
 
   // Kind: neues Passwort von Peter -> das alte iPad zeigt nichts davon (die Eltern sehen es)
-  P.einstellungen('familie'); P.klick(`[data-kneu="${K.kennung}"]`); await P.wartenAuf('#kNeuJa'); P.klick('#kNeuJa'); await P.wartenAuf('#kQr');
+  P.einstellungen('passwort'); P.klick(`[data-kneu="${K.kennung}"]`); await P.wartenAuf('#kNeuJa'); P.klick('#kNeuJa'); await P.wartenAuf('#kQr');
   const code = P.im('#kCode').textContent;
   const K3 = geraet(t, W, { name: 'Kathies neues iPad' });
   K3.klick('#roleStudent'); K3.tippe('#loginUser', 'kathie'); K3.tippe('#loginPw', code); K3.absenden('#loginGo');

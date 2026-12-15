@@ -86,10 +86,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   await P.page.locator('#welcomeGo').click();
   await P.page.waitForSelector('#pMenu');
 
-  // ⚙ -> Abschnitt "Familie" aufklappen -> Kind anlegen
-  await elternMenueAktion(P.page,'#pSettings');
-  await P.page.locator('details.psec[data-psec="family"] > summary').click();
-  await P.page.locator('[data-focus-setting="family"]').click();
+  await elternSeite(P.page,'family');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill('Kathie');
   await P.page.waitForSelector('#kKindLogin');
@@ -117,7 +114,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
 
   // ⚙ "Meine Geraete" -> Zugang neu absichern: Felder fuer den Passwortspeicher
   await elternSeite(P.page,'devices');
-  assert.match(await P.page.locator('details.psec[data-psec="devices"]').textContent(), /Meine Geräte[\s\S]*\(dieses Gerät\)[\s\S]*Zugang neu absichern[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/);
+  assert.match(await P.page.locator('[data-psec="devices"]').textContent(), /Meine Geräte[\s\S]*Letzte erfasste Aktivität[\s\S]*Dieses Gerät/);
   // Device handoff shows a copyable link AND the same exact URL inside its QR graphic.
   // This works for another browser/WebView on the same tablet, not only a second screen.
   await P.page.locator('#kVerbindenQr').click();
@@ -152,6 +149,7 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   }
   await P.page.locator('#kBack').click();
 
+  await P.page.locator('#pSetBack').click();
   await P.page.locator('#kErneuern').click();
   await P.page.waitForSelector('#kErnForm');
   assert.match(await P.page.locator('#aboutBody').textContent(), /Zugang neu absichern[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/);
@@ -164,8 +162,8 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   await P.page.locator('#kBack').click();
 
   // Konto loeschen: Passwortfeld hat denselben Schalter
-  await elternSeite(P.page,'family');
-  await P.page.locator('#pDeleteMyAccount > summary').click();await P.page.locator('#kKontoLoeschen').click();
+  await elternMenueAktion(P.page,'#kMeinProfil');
+  await P.page.locator('#kKontoLoeschen').click();
   await P.page.waitForSelector('#kKlForm');
   await togglePruefen(P.page, 'kKlPw', 'Werkzeug-Eltern-Passwort-1', 'current-password');
   await P.page.locator('#kBack').click();

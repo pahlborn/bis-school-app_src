@@ -5803,7 +5803,8 @@ function applyParentRoute(){
   if(!parentAccess){pendingRoute={...r,hash:location.hash};if(!(accountsOn()&&!adultUser&&adultResume()))openAbout('sheets');return true;}
   if(!resolveParentRouteKid(r)){
     parentRestoring=true;if(!parentEntry||parentEntry.hash!==location.hash)startParentEntry();
-    if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();window.scrollTo(0,0);parentRestoring=false;return true;
+    if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();
+    window.scrollTo(0,0);$('#pRouteUnavailable')?.focus({preventScroll:true});parentRestoring=false;return true;
   }
   if(r.preview){
     if(parentPreview)return true;
@@ -5827,7 +5828,7 @@ function applyParentRoute(){
   }
   else{window.scrollTo(0,0);scrollToRouteSec(r);}
   if(document.activeElement===document.body){
-    $('#aboutBody #pRouteUnavailable, #aboutBody .e8head')?.focus({preventScroll:true});
+    $('#aboutBody .e8head')?.focus({preventScroll:true});
   }
   parentRendered=parentContext();parentRestoring=false;return true;
 }

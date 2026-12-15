@@ -171,8 +171,9 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
 
   // ⚙ Familie: noch kein Kind, Knopf "Kind anlegen", "Zweiten Elternteil einladen"
   P.einstellungen('familie');
-  assert.match(P.abschnitt('family'), /Noch kein Kind angelegt\./);
+  assert.ok(P.da('[data-e8="mitglieder"]'));
   assert.ok(P.da('#kElternEinladen'));
+  P.einstellungen('mitglieder');assert.match(P.eltern(), /Noch kein Kind angelegt\./);
 
   // Kind anlegen: Vorname -> Vorschlag -> Start-QR-Code; das Elterngeraet hat vorher und nachher abgeglichen
   const kq = await kindAnlegen(P, 'Kathie', 'kathie');
@@ -192,7 +193,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   assert.equal(P.da('#kQrWeg'), false, 'eingeloest: nichts mehr zurueckzuziehen');
   P.klick('#kQrFertig');
   assert.match(P.abschnitt('family'), /✓ Kathie ist angemeldet und gehört zur Familie\./);
-  assert.match(P.abschnitt('family'), /Kathie\s*· Benutzername kathie/);
+  P.einstellungen('mitglieder');assert.match(P.eltern(), /Kathie\s*· kathie/);
 
   // Kathie uebt; nach dem Abgleich sieht Peter ihren Stand
   ueben(K, 3);
@@ -220,7 +221,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   assert.deepEqual(A.wert('kidChoices()'), ['kathie'], 'Anna sieht dasselbe Kind');
   assert.deepEqual(A.antworten(K.sitzung().id), antwortenK, 'mit demselben Stand');
   A.einstellungen('familie');
-  assert.match(A.abschnitt('family'), /Kathie\s*· Benutzername kathie/);
+  A.einstellungen('mitglieder');assert.match(A.eltern(), /Kathie\s*· kathie/);
 
   // zurueckziehen: im QR-Code ...
   P.einstellungen('familie');
@@ -231,10 +232,10 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   // ... und in der Liste der offenen Einladungen
   const lq = await kindAnlegen(P, 'Lena', 'lena');
   P.klick('#kQrFertig');
-  assert.match(P.abschnitt('family'), /Offene Einladungen[\s\S]*Lena \(lena\) – Kind, gültig bis/);
+  P.einstellungen('offen');assert.match(P.eltern(), /Offene Einladungen[\s\S]*Lena \(lena\) – Kind, gültig bis/);
   const knopf = P.S.lauf(() => P.S.$('#aboutBody').querySelector('[data-kzurueck]').dataset.kzurueck);
   P.klick(`[data-kzurueck="${knopf}"]`);
-  await P.warten(() => !/Offene Einladungen/.test(P.abschnitt('family') || ''), 'Liste leer');
+  await P.warten(() => /Keine offenen Einladungen/.test(P.eltern()), 'Liste leer');
   for (const [q, n] of [[bq, 'ben'], [lq, 'lena']]) {
     const X = geraet(t, W.w, { name: 'Geraet ' + n, hash: link(q.link) });
     // (seit "Erstanmeldung per QR-Code" gleich beim Oeffnen des Links, vor jedem Passwort; Geraetesprache Deutsch)
@@ -243,7 +244,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   }
 
   // Passwort des Kindes neu setzen: neuer Start-QR-Code, Kathie meldet sich auf einem neuen Geraet an - alles noch da
-  P.einstellungen('familie');
+  P.einstellungen('passwort');
   P.klick(`[data-kneu="${K.sitzung().id}"]`);
   await P.wartenAuf('#kNeuJa'); P.klick('#kNeuJa');
   await P.wartenAuf('#kQr');
@@ -271,8 +272,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
 
   // Zugang neu absichern (Peter): falsches/gleiches Passwort -> Meldung; dann neuer Code und neue Pruefwoerter
   P.klick('#kQrFertig');
-  P.einstellungen('geraete');
-  assert.match(P.abschnitt('devices'), /Zugang neu absichern[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/);
+  P.einstellungen('sicherheit');assert.match(P.eltern(), /Passwort ändern und Zugang neu absichern/);
   P.klick('#kErneuern');
   await P.wartenAuf('#kErnForm');
   assert.equal(/Zugang neu absichern[\s\S]*Sie setzen ein neues Passwort[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/.test(P.eltern()), true, 'existing account explanation matches');
@@ -329,8 +329,8 @@ test('2 Meine Geraete: Liste; Kindergeraet entfernen -> "Jetzt neues Passwort fu
   P.einstellungen('geraete');
   const g = P.abschnitt('devices');
   // Geraetenamen (Aufgabe "Erstanmeldung per QR-Code"): Browser und Home-Bildschirm-App verstaendlich getrennt
-  assert.match(g, /Meine Geräte[\s\S]*Windows \(Chrome\) \(dieses Gerät\)[\s\S]*iPhone \(Safari\)/, g);
-  assert.match(g, /Geräte von Kathie[\s\S]*iPad \(Safari\)[\s\S]*iPhone \(Safari\)/, g);
+  assert.match(g, /Meine Geräte[\s\S]*Windows \(Chrome\)[\s\S]*Letzte erfasste Aktivität[\s\S]*Dieses Gerät[\s\S]*iPhone \(Safari\)/, g);
+  assert.match(g, /Kathies Geräte[\s\S]*iPad \(Safari\)[\s\S]*iPhone \(Safari\)/, g);
   const d = (G) => JSON.parse(G.S.ablage.get('bq2_evDevice'));
   assert.equal(P.da(`[data-kweg="${P.kennung}|${d(P)}"]`), false, 'dieses Geraet: kein "Entfernen" (das ist "Abmelden")');
 
@@ -353,7 +353,7 @@ test('2 Meine Geraete: Liste; Kindergeraet entfernen -> "Jetzt neues Passwort fu
   assert.equal(/Neues Passwort für Kathie/.test(P.eltern()), true, 'existing account explanation matches');
   P.klick('#kQrFertig');
   P.einstellungen('geraete');
-  assert.match(P.abschnitt('devices'), /Geräte von Kathie[\s\S]*iPhone \(Safari\)[\s\S]*entfernt am/);
+  assert.match(P.abschnitt('devices'), /Kathies Geräte[\s\S]*iPhone \(Safari\)[\s\S]*entfernt am/);
 
   // eigenes Geraet entfernen: aktuelles + neues Passwort -> Zugang neu abgesichert, neuer Code
   P.klick(`[data-kweg="${P.kennung}|${d(P2)}"]`);
@@ -364,7 +364,7 @@ test('2 Meine Geraete: Liste; Kindergeraet entfernen -> "Jetzt neues Passwort fu
   P.klick('#recGo');
   await P.sync();
   P.einstellungen('geraete');
-  assert.match(P.abschnitt('devices').split('Geräte von')[0], /Meine Geräte[\s\S]*iPhone \(Safari\)[\s\S]*entfernt am/);
+  assert.match(P.abschnitt('devices').split('Kathies Geräte')[0], /Meine Geräte[\s\S]*iPhone \(Safari\)[\s\S]*entfernt am/);
   // das entfernte iPhone sieht nichts Neues mehr
   ueben(K1, 1); await K1.sync(); await P.sync(); await P2.sync();
   assert.equal(P.antworten(kid).length, vorher.length + 2);
@@ -473,7 +473,7 @@ async function familieMitZweiElternGeraeten(t) {
   return { W, P, P2, A, K, kid };
 }
 async function kontoLoeschen(G) {
-  G.einstellungen('familie');
+  G.einstellungen('profil');
   G.klick('#kKontoLoeschen'); await G.wartenAuf('#kKlForm');
   G.tippe('#kKlPw', G.pw); G.absenden('#kKlGo');
   await G.wartenAuf('#kKontoWeg');

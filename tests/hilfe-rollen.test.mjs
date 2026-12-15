@@ -42,12 +42,12 @@ test('Eltern, Lehrkraft und Admin sehen je ihre eigene Anleitung (DE und EN)', a
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, PW.mia);
   await page.waitForSelector('#home:not([hidden])');
   const eltern = await anleitung(page, 'papa');
-  for (const s of ['Erste Schritte', 'Kind anlegen', 'Zugriff & Freigaben', 'Sicherung', 'Startcode', 'Startlink', 'Admin']) assert.ok(eltern.includes(s), 'parents: ' + s);
+  for (const s of ['Erste Schritte', 'Kind anlegen', 'Zugriff und Freigaben', 'Sicherung', 'Startcode', 'Startlink', 'Admin']) assert.ok(eltern.includes(s), 'parents: ' + s);
   for (const s of ['Hilfe für Lehrkräfte', 'Für den Admin']) assert.ok(!eltern.includes(s), 'parents not: ' + s);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
   const parentsEn = await page.locator('.phelp-view').innerText();
-  assert.ok(parentsEn.includes('First steps') && parentsEn.includes('Access & grants'));
+  assert.ok(parentsEn.includes('First steps') && parentsEn.includes('Access and grants'));
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
   const lehrkraft = await anleitung(page, 'frau');
   for (const s of ['Hilfe für Lehrkräfte', 'Einblick nur mit Freigabe', 'nicht für den dienstlichen Einsatz', 'Protokoll']) assert.ok(lehrkraft.includes(s), 'teacher: ' + s);
@@ -68,7 +68,7 @@ test('Datenschutz (B3: in ⚙ → Über die App) beschreibt Konten, Freigaben un
   const sec=page.locator('#pAbout-privacy');assert.ok(await sec.isVisible());
   const t = await sec.innerText();
   assert.match(t, /festen, zufälligen Kennung/); assert.match(t, /nur mit Freigabe der Eltern/); assert.match(t, /Sicherungsdatei/);
-  assert.match(t, /⚙ → „🔐 Zugriff & Freigaben“/, 'points to the grants instead of repeating them');
+  assert.match(t, /„Zugriff und Freigaben“ in den Einstellungen für das ausgewählte Kind/, 'points to the grants instead of repeating them');
   assert.doesNotMatch(t, /PIN/);
   await ctx.close();
 });

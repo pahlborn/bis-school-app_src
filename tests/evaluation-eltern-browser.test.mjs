@@ -163,7 +163,6 @@ async function evaluationFamily(t, options = {}) {
   await P.page.locator('#recGo').click();
   await P.page.locator('#welcomeGo').click();
   await P.page.locator('#pMenu').waitFor();
-  await elternMenueAktion(P.page,'#pSettings');
   await elternSeite(P.page, 'family');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill(CHILD);
@@ -942,7 +941,6 @@ test('EV4 revisions: document correction, sync conflict guard, resolution and wi
 test('EV4 child guard: changing the actual child selection invalidates capture and a pending native reply', {timeout:120000},async t=>{
   const {P,K,browser,allowed}=await evaluationFamily(t);
   await elternSeite(P.page,'school');
-  await elternMenueAktion(P.page,'#pSettings');
   await elternSeite(P.page, 'family');
   await P.page.locator('#kKindAnlegen').click();
   await P.page.locator('#kKindName').fill('Lina Sonnenweg');

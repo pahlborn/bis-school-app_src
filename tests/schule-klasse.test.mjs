@@ -217,7 +217,7 @@ for (const [antwort, erwartet, knopf] of [['Ja', { grade: 4, school: 'Sunny Hill
     await page.waitForFunction(() => /Neues Schuljahr/.test(document.querySelector('#aboutBody')?.textContent || ''));
     await page.locator('#aboutBody [data-pyear]', { hasText: knopf }).click();
     assert.deepEqual(await lies(page, 'mia', 'mySchool'), { ...erwartet, year: schuljahr() });
-    assert.match((await frage.textContent()).trim(), antwort === 'Ja' ? /^✓ Gespeichert: Jahrgangsstufe 4\. Die neue Klasse können Sie unter ⚙ bei „Schule und Klasse“ eintragen\.$/ : /^✓ Gespeichert: Jahrgangsstufe 3\.$/);
+    assert.match((await frage.textContent()).trim(), antwort === 'Ja' ? /^✓ Gespeichert: Jahrgangsstufe 4\. Die neue Klasse können Sie in den Einstellungen für das ausgewählte Kind unter „Profil und Schule“ eintragen\.$/ : /^✓ Gespeichert: Jahrgangsstufe 3\.$/);
     // die Frage kommt nicht wieder (auch nicht nach dem Neuladen)
     await page.reload(); await page.waitForSelector('#pMenu');
     await kindWaehlen(page, 'mia').catch(() => {});
