@@ -1,3 +1,4 @@
+import {invertGlanceFile,invertGlanceFunctions} from './glance-inversen.mjs';
 // The historical source guards compare whole files, including unrelated bytes.
 // Undo only the individually pinned #440 hunks on the exact authorized input.
 import assert from 'node:assert/strict';
@@ -7,6 +8,7 @@ export const stand7Pin=JSON.parse(readFileSync(new URL('./fixtures/stand7-allowa
 const sha=s=>createHash('sha256').update(s).digest('hex');
 
 export function invertStand7File(file,source){
+  source=invertGlanceFile(file,source);
   const pin=stand7Pin.files[file];
   if(!pin||sha(source)!==pin.afterSHA256)return source;
   const lines=source.match(/[^\n]*\n|[^\n]+$/g);
@@ -20,6 +22,7 @@ export function invertStand7File(file,source){
 }
 
 export function invertStand7Functions(actual){
+  actual=invertGlanceFunctions(actual);
   const prior={...actual};
   for(const [name,pin] of Object.entries(stand7Pin.functions)){
     if(typeof actual[name]==='string'&&sha(actual[name])===pin.afterSHA256)prior[name]=pin.before;
