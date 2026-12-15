@@ -159,6 +159,20 @@ export async function elternSeite(page, seite) {
     else{await detailsOeffnen(page,'#pQuickAnswers');await detailsOeffnen(page,'[data-faq="support"]');}
     return;
   }
+  // E3 splits the former disclosure groups. Exercise the visible controls on the
+  // current app while retaining the historical paths for comparison checkouts.
+  if(EINSTELLUNGEN.includes(seite)&&await page.locator('#kMeinProfil[data-e8-menu]').count()){
+    const paths={family:['#pFamily'],devices:['#kMeinProfil','sicherheit','geraete'],settings:['#pSettings','kind'],
+      backup:['#pSettings','sicherung','sicherung/backup'],grants:['#pSettings','freigaben'],extras:['#pSettings','extras'],reminder:['#pSettings','kalender']};
+    if(paths[seite]){
+      const [root,...steps]=paths[seite];
+      if(await page.locator(`[data-psec="${seite}"]`).count())return;
+      await elternMenueAktion(page,root);
+      for(const path of steps)await page.locator(`[data-e8="${path}"]`).click();
+      await page.locator(`[data-psec="${seite}"]`).waitFor();
+      return;
+    }
+  }
   await elternAnsichtOeffnen(page, EINSTELLUNGEN.includes(seite) ? 'settings' : null);
   if(!await page.locator(`#aboutBody details.psec[data-psec="${seite}"]`).count()&&await page.locator('[data-settings-back]').count()){await page.locator('[data-settings-back]').click();await page.waitForSelector(`#aboutBody details.psec[data-psec="${seite}"]`);}
   const d = page.locator(`#aboutBody details.psec[data-psec="${seite}"]`);
@@ -259,6 +273,7 @@ export async function evaluationsListeNachBestaetigung(page){
 export async function profilBearbeiten(page,kind='profile'){
  const id=kind==='profile'?'pProfileForm':'pSchoolForm',old=kind==='profile'?'.pprofile-edit':'.pschool-edit';
  if(await page.locator('#'+id).isVisible().catch(()=>false))return;
+ if(await page.locator('.e8 #pProfileForm,.e8 #pSchoolForm').count()){await page.locator('#pSetBack').click();await page.locator('[data-profile-edit]').first().waitFor();}
  if(await page.locator('[data-profile-back]').count())await page.locator('[data-profile-back]').click();
  const action=page.locator('[data-profile-edit="'+kind+'"]');
  if(await action.count()){await action.click();await page.locator('#'+id).waitFor();return;}
