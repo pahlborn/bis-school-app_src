@@ -1,0 +1,709 @@
+Reihe,Fall,Schritt,Scroll_vor,Scroll_nach,Bezug_vor,Bezug_nach,BezugY_vor,BezugY_nach,Fokus_vor,Fokus_nach,Oben_vor,Oben_nach,Unten_vor,Unten_nach,Sichtbar_vor,Sichtbar_nach,Ueberlauf_vor,Ueberlauf_nach
+Matrix,en-390-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,en-390-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,498,498,562.3,562.3,True,True,0,0
+Matrix,en-390-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Matrix,en-390-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,498,498,562.3,562.3,True,True,0,0
+Matrix,en-390-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Matrix,en-390-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Matrix,en-390-32-retry,focus,1378,1378,Last recorded practice on,Last recorded practice on,39.3,39.3,numbers,numbers,400.1,400.1,443.1,443.1,True,True,0,0
+Matrix,en-390-32-retry,moveNext,1958,1958,"on a number line, and understanding place v","on a number line, and understanding place v",5.6,5.6,forces,forces,400.8,400.8,443.8,443.8,True,True,0,0
+Matrix,en-390-32-retry,afterTab,1378,1378,Last recorded practice on,Last recorded practice on,39.3,39.3,numbers,numbers,400.1,400.1,443.1,443.1,True,True,0,0
+Matrix,en-390-32-retry,offline,1245,1245,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,27.1,27.1,numbers,numbers,918.7,918.7,961.7,961.7,False,False,0,0
+Matrix,en-390-32-retry,retryFocus,542,542,Last checked at 05:55,Last checked at 06:11,1.5,1.5,retry,retry,391.5,391.5,452.9,452.9,True,True,0,0
+Matrix,en-390-32-retry,retryEnter,542,542,Last checked at 05:55,Last checked at 06:11,1.5,1.5,work,work,85.9,85.9,185.1,185.1,True,True,0,0
+Matrix,en-390-32-retry,refocus,1388,1388,Last recorded practice on,Last recorded practice on,40,40,numbers,numbers,400.8,400.8,443.8,443.8,True,True,0,0
+Matrix,en-390-32-retry,delayed,1388,1388,Last recorded practice on,Last recorded practice on,40,40,numbers,numbers,400.8,400.8,443.8,443.8,True,True,0,0
+Matrix,en-390-32-retry,confirmed,1388,1388,question correctly on the first try in,question correctly on the first try in,25.6,25.6,numbers,numbers,118.4,118.4,161.4,161.4,True,True,0,0
+Matrix,en-390-32-retry,settled,1388,1388,question correctly on the first try in,question correctly on the first try in,25.6,25.6,numbers,numbers,118.4,118.4,161.4,161.4,True,True,0,0
+Matrix,en-390-32-retry,extras,0,0,☰,☰,40.7,40.7,H1,H1,495.1,495.1,521.2,521.2,True,True,0,0
+Matrix,en-390-32-stay,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,en-390-32-stay,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,498,498,562.3,562.3,True,True,0,0
+Matrix,en-390-32-stay,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Matrix,en-390-32-stay,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,498,498,562.3,562.3,True,True,0,0
+Matrix,en-390-32-stay,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Matrix,en-390-32-stay,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Matrix,en-390-32-stay,focus,2516,2516,changing one thing at a time.,changing one thing at a time.,28.3,28.3,numbers,numbers,377.1,377.1,466.5,466.5,True,True,0,0
+Matrix,en-390-32-stay,moveBack,1958,1958,"on a number line, and understanding place v","on a number line, and understanding place v",5.6,5.6,forces,forces,400.8,400.8,443.8,443.8,True,True,0,0
+Matrix,en-390-32-stay,afterTab,2516,2516,changing one thing at a time.,changing one thing at a time.,28.3,28.3,numbers,numbers,377.1,377.1,466.5,466.5,True,True,0,0
+Matrix,en-390-32-stay,delayed,2516,2516,changing one thing at a time.,changing one thing at a time.,28.3,28.3,numbers,numbers,377.1,377.1,466.5,466.5,True,True,0,0
+Matrix,en-390-32-stay,confirmed,2383,2383,Learning goal · School rating,Learning goal · School rating,6.4,6.4,numbers,numbers,331.2,331.2,374.2,374.2,True,True,0,0
+Matrix,en-390-32-stay,settled,2383,2383,Learning goal · School rating,Learning goal · School rating,6.4,6.4,numbers,numbers,331.2,331.2,374.2,374.2,True,True,0,0
+Matrix,en-390-32-stay,extras,0,0,☰,☰,40.7,40.7,H1,H1,495.1,495.1,521.2,521.2,True,True,0,0
+Matrix,de-390-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,de-390-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,472.4,472.4,536.8,536.8,True,True,0,0
+Matrix,de-390-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Matrix,de-390-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,472.4,472.4,536.8,536.8,True,True,0,0
+Matrix,de-390-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Matrix,de-390-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Matrix,de-390-32-retry,focus,1392,1392,erfasst.,erfasst.,36.1,36.1,numbers,numbers,400.9,400.9,443.9,443.9,True,True,0,0
+Matrix,de-390-32-retry,moveNext,2112,2112,Zahlenstrahl einzuordnen und den Wert einze,Zahlenstrahl einzuordnen und den Wert einze,5.6,5.6,forces,forces,400.7,400.7,443.7,443.7,True,True,0,0
+Matrix,de-390-32-retry,afterTab,1392,1392,erfasst.,erfasst.,36.1,36.1,numbers,numbers,400.9,400.9,443.9,443.9,True,True,0,0
+Matrix,de-390-32-retry,offline,1219,1219,Erste Schritte,Erste Schritte,45.2,45.2,numbers,numbers,968,968,1011,1011,False,False,0,0
+Matrix,de-390-32-retry,retryFocus,612,612,Keine Verbindung. Prüfen Sie die Internetve,Keine Verbindung. Prüfen Sie die Internetve,39.1,39.1,retry,retry,391.2,391.2,452.6,452.6,True,True,0,0
+Matrix,de-390-32-retry,retryEnter,612,612,Wir prüfen den Lernstand erneut …,Wir prüfen den Lernstand erneut …,39.1,39.1,work,work,36.1,36.1,135.3,135.3,True,True,0,0
+Matrix,de-390-32-retry,refocus,1362,1362,erfasst.,erfasst.,35.8,35.8,numbers,numbers,400.5,400.5,443.5,443.5,True,True,0,0
+Matrix,de-390-32-retry,delayed,1362,1362,erfasst.,erfasst.,35.8,35.8,numbers,numbers,400.5,400.5,443.5,443.5,True,True,0,0
+Matrix,de-390-32-retry,confirmed,1362,1362,Mia im Thema,Mia im Thema,25.4,25.4,numbers,numbers,71.8,71.8,114.8,114.8,True,True,0,0
+Matrix,de-390-32-retry,settled,1362,1362,Mia im Thema,Mia im Thema,25.4,25.4,numbers,numbers,71.8,71.8,114.8,114.8,True,True,0,0
+Matrix,de-390-32-retry,extras,529,529,Extras,Extras,32.7,32.7,H1,H1,32.7,32.7,58.7,58.7,True,True,0,0
+Matrix,de-390-32-stay,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,de-390-32-stay,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,472.4,472.4,536.8,536.8,True,True,0,0
+Matrix,de-390-32-stay,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Matrix,de-390-32-stay,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,472.4,472.4,536.8,536.8,True,True,0,0
+Matrix,de-390-32-stay,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Matrix,de-390-32-stay,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Matrix,de-390-32-stay,focus,2855,2855,Sache verändert.,Sache verändert.,28.9,28.9,numbers,numbers,377.6,377.6,467,467,True,True,0,0
+Matrix,de-390-32-stay,moveBack,2112,2112,Zahlenstrahl einzuordnen und den Wert einze,Zahlenstrahl einzuordnen und den Wert einze,5.6,5.6,forces,forces,400.7,400.7,443.7,443.7,True,True,0,0
+Matrix,de-390-32-stay,afterTab,2855,2855,Sache verändert.,Sache verändert.,28.9,28.9,numbers,numbers,377.6,377.6,467,467,True,True,0,0
+Matrix,de-390-32-stay,delayed,2855,2855,Sache verändert.,Sache verändert.,28.9,28.9,numbers,numbers,377.6,377.6,467,467,True,True,0,0
+Matrix,de-390-32-stay,confirmed,2681,2681,Consolidating (C),Consolidating (C),6.9,6.9,numbers,numbers,146.1,146.1,235.5,235.5,True,True,0,0
+Matrix,de-390-32-stay,settled,2681,2681,Consolidating (C),Consolidating (C),6.9,6.9,numbers,numbers,146.1,146.1,235.5,235.5,True,True,0,0
+Matrix,de-390-32-stay,extras,529,529,Extras,Extras,32.7,32.7,H1,H1,32.7,32.7,58.7,58.7,True,True,0,0
+Matrix,en-820-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,en-820-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-820-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-820-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-820-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-820-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-820-32-retry,focus,712,712,progress to keep every achievement.,progress to keep every achievement.,1.6,1.6,numbers,numbers,568.5,568.5,611.5,611.5,True,True,0,0
+Matrix,en-820-32-retry,moveNext,712,712,progress to keep every achievement.,progress to keep every achievement.,1.6,1.6,forces,forces,963.7,963.7,1006.7,1006.7,True,True,0,0
+Matrix,en-820-32-retry,afterTab,712,712,progress to keep every achievement.,progress to keep every achievement.,1.6,1.6,numbers,numbers,568.5,568.5,611.5,611.5,True,True,0,0
+Matrix,en-820-32-retry,offline,623,623,progress.,progress.,27.3,27.3,numbers,numbers,937.8,937.8,980.8,980.8,True,True,0,0
+Matrix,en-820-32-retry,retryFocus,623,623,progress.,progress.,27.3,27.3,retry,retry,81.9,81.9,143.3,143.3,True,True,0,0
+Matrix,en-820-32-retry,retryEnter,623,623,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,48.7,48.7,work,work,-124.5,-124.5,-74.9,-74.9,False,False,0,0
+Matrix,en-820-32-retry,refocus,623,623,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,48.7,48.7,numbers,numbers,662,662,705,705,True,True,0,0
+Matrix,en-820-32-retry,delayed,623,623,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,48.7,48.7,numbers,numbers,662,662,705,705,True,True,0,0
+Matrix,en-820-32-retry,confirmed,623,623,progress to keep every achievement.,progress to keep every achievement.,1.5,1.5,numbers,numbers,522,522,565,565,True,True,0,0
+Matrix,en-820-32-retry,settled,623,623,progress to keep every achievement.,progress to keep every achievement.,1.5,1.5,numbers,numbers,522,522,565,565,True,True,0,0
+Matrix,en-820-32-retry,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,435.6,435.6,True,True,0,0
+Matrix,en-820-32-stay,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,en-820-32-stay,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-820-32-stay,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-820-32-stay,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-820-32-stay,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-820-32-stay,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-820-32-stay,focus,1456,1456,understanding place value.,understanding place value.,10.1,10.1,numbers,numbers,568.4,568.4,611.4,611.4,True,True,0,0
+Matrix,en-820-32-stay,moveBack,1456,1456,understanding place value.,understanding place value.,10.1,10.1,forces,forces,219.7,219.7,262.7,262.7,True,True,0,0
+Matrix,en-820-32-stay,afterTab,1456,1456,understanding place value.,understanding place value.,10.1,10.1,numbers,numbers,568.4,568.4,611.4,611.4,True,True,0,0
+Matrix,en-820-32-stay,delayed,1456,1456,understanding place value.,understanding place value.,10.1,10.1,numbers,numbers,568.4,568.4,611.4,611.4,True,True,0,0
+Matrix,en-820-32-stay,confirmed,1366,1366,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",35,35,numbers,numbers,569.3,569.3,612.3,612.3,True,True,0,0
+Matrix,en-820-32-stay,settled,1366,1366,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",35,35,numbers,numbers,569.3,569.3,612.3,612.3,True,True,0,0
+Matrix,en-820-32-stay,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,435.6,435.6,True,True,0,0
+Matrix,de-820-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,de-820-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-820-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-820-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-820-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-820-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-820-32-retry,focus,709,709,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,1.6,1.6,numbers,numbers,568.5,568.5,611.5,611.5,True,True,0,0
+Matrix,de-820-32-retry,moveNext,709,709,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,1.6,1.6,forces,forces,1010,1010,1053,1053,True,True,0,0
+Matrix,de-820-32-retry,afterTab,709,709,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,1.6,1.6,numbers,numbers,568.5,568.5,611.5,611.5,True,True,0,0
+Matrix,de-820-32-retry,offline,577,577,es später erneut. Die Anzeige auf diesem Ge,es später erneut. Die Anzeige auf diesem Ge,23.7,23.7,numbers,numbers,937.4,937.4,980.4,980.4,True,True,0,0
+Matrix,de-820-32-retry,retryFocus,577,577,es später erneut. Die Anzeige auf diesem Ge,es später erneut. Die Anzeige auf diesem Ge,23.7,23.7,retry,retry,127.9,127.9,189.3,189.3,True,True,0,0
+Matrix,de-820-32-retry,retryEnter,577,577,👋 Neu hier?,👋 Neu hier?,62.7,62.7,work,work,-78.5,-78.5,20.7,20.7,True,True,0,0
+Matrix,de-820-32-retry,refocus,577,577,👋 Neu hier?,👋 Neu hier?,62.7,62.7,numbers,numbers,711.2,711.2,754.2,754.2,True,True,0,0
+Matrix,de-820-32-retry,delayed,577,577,👋 Neu hier?,👋 Neu hier?,62.7,62.7,numbers,numbers,711.2,711.2,754.2,754.2,True,True,0,0
+Matrix,de-820-32-retry,confirmed,577,577,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,1.1,1.1,numbers,numbers,475.2,475.2,518.2,518.2,True,True,0,0
+Matrix,de-820-32-retry,settled,577,577,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,1.1,1.1,numbers,numbers,475.2,475.2,518.2,518.2,True,True,0,0
+Matrix,de-820-32-retry,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,435.6,435.6,True,True,0,0
+Matrix,de-820-32-stay,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,de-820-32-stay,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-820-32-stay,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-820-32-stay,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-820-32-stay,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-820-32-stay,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-820-32-stay,focus,1592,1592,bestimmen.,bestimmen.,10.3,10.3,numbers,numbers,568.6,568.6,611.6,611.6,True,True,0,0
+Matrix,de-820-32-stay,moveBack,1592,1592,bestimmen.,bestimmen.,10.3,10.3,forces,forces,127,127,170,170,True,True,0,0
+Matrix,de-820-32-stay,afterTab,1592,1592,bestimmen.,bestimmen.,10.3,10.3,numbers,numbers,568.6,568.6,611.6,611.6,True,True,0,0
+Matrix,de-820-32-stay,delayed,1592,1592,bestimmen.,bestimmen.,10.3,10.3,numbers,numbers,568.6,568.6,611.6,611.6,True,True,0,0
+Matrix,de-820-32-stay,confirmed,1459,1459,Thema,Thema,34.8,34.8,numbers,numbers,429.9,429.9,519.3,519.3,True,True,0,0
+Matrix,de-820-32-stay,settled,1459,1459,Thema,Thema,34.8,34.8,numbers,numbers,429.9,429.9,519.3,519.3,True,True,0,0
+Matrix,de-820-32-stay,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,435.6,435.6,True,True,0,0
+Matrix,en-1280-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,en-1280-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-1280-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-1280-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-1280-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-1280-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-1280-32-retry,focus,666,666,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,1.2,1.2,numbers,numbers,429,429,472,472,True,True,0,0
+Matrix,en-1280-32-retry,moveNext,666,666,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,1.2,1.2,forces,forces,638.5,638.5,681.5,681.5,True,True,0,0
+Matrix,en-1280-32-retry,afterTab,666,666,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,1.2,1.2,numbers,numbers,429,429,472,472,True,True,0,0
+Matrix,en-1280-32-retry,offline,577,577,may show older progress.,may show older progress.,23.7,23.7,numbers,numbers,679.2,679.2,722.2,722.2,True,True,0,0
+Matrix,en-1280-32-retry,retryFocus,542,542,connection. We’ll try again later. This dev,connection. We’ll try again later. This dev,9.1,9.1,retry,retry,0.2,0.2,61.6,61.6,True,True,0,0
+Matrix,en-1280-32-retry,retryEnter,542,542,👋 New here?,👋 New here?,48.1,48.1,work,work,-43.5,-43.5,6.1,6.1,True,True,0,0
+Matrix,en-1280-32-retry,refocus,542,542,👋 New here?,👋 New here?,48.1,48.1,numbers,numbers,557.4,557.4,600.4,600.4,True,True,0,0
+Matrix,en-1280-32-retry,delayed,542,542,👋 New here?,👋 New here?,48.1,48.1,numbers,numbers,557.4,557.4,600.4,600.4,True,True,0,0
+Matrix,en-1280-32-retry,confirmed,542,542,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,36.1,36.1,numbers,numbers,417.5,417.5,460.5,460.5,True,True,0,0
+Matrix,en-1280-32-retry,settled,542,542,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,36.1,36.1,numbers,numbers,417.5,417.5,460.5,460.5,True,True,0,0
+Matrix,en-1280-32-retry,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,438.6,438.6,True,True,0,0
+Matrix,en-1280-32-stay,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,en-1280-32-stay,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-1280-32-stay,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-1280-32-stay,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,en-1280-32-stay,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-1280-32-stay,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,en-1280-32-stay,focus,1086,1086,correctly on the first try in,correctly on the first try in,9,9,numbers,numbers,428.1,428.1,471.1,471.1,True,True,0,0
+Matrix,en-1280-32-stay,moveBack,1086,1086,correctly on the first try in,correctly on the first try in,9,9,forces,forces,218.5,218.5,261.5,261.5,True,True,0,0
+Matrix,en-1280-32-stay,afterTab,1086,1086,correctly on the first try in,correctly on the first try in,9,9,numbers,numbers,428.1,428.1,471.1,471.1,True,True,0,0
+Matrix,en-1280-32-stay,delayed,1086,1086,correctly on the first try in,correctly on the first try in,9,9,numbers,numbers,428.1,428.1,471.1,471.1,True,True,0,0
+Matrix,en-1280-32-stay,confirmed,996,996,"topic covers reading clocks, placing number","topic covers reading clocks, placing number",9.8,9.8,numbers,numbers,429,429,472,472,True,True,0,0
+Matrix,en-1280-32-stay,settled,996,996,"topic covers reading clocks, placing number","topic covers reading clocks, placing number",9.8,9.8,numbers,numbers,429,429,472,472,True,True,0,0
+Matrix,en-1280-32-stay,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,438.6,438.6,True,True,0,0
+Matrix,de-1280-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,de-1280-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-1280-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-1280-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-1280-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-1280-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-1280-32-retry,focus,643,643,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,24.2,24.2,numbers,numbers,405.6,405.6,495,495,True,True,0,0
+Matrix,de-1280-32-retry,moveNext,643,643,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,24.2,24.2,forces,forces,661.5,661.5,750.9,750.9,True,True,0,0
+Matrix,de-1280-32-retry,afterTab,643,643,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,24.2,24.2,numbers,numbers,405.6,405.6,495,495,True,True,0,0
+Matrix,de-1280-32-retry,offline,554,554,es später erneut. Die Anzeige auf diesem Ge,es später erneut. Die Anzeige auf diesem Ge,46.7,46.7,numbers,numbers,705.4,705.4,794.8,794.8,True,True,0,0
+Matrix,de-1280-32-retry,retryFocus,554,554,es später erneut. Die Anzeige auf diesem Ge,es später erneut. Die Anzeige auf diesem Ge,46.7,46.7,retry,retry,13,13,74.4,74.4,True,True,0,0
+Matrix,de-1280-32-retry,retryEnter,554,554,👋 Neu hier?,👋 Neu hier?,36.1,36.1,work,work,-55.5,-55.5,-5.9,-5.9,False,False,0,0
+Matrix,de-1280-32-retry,refocus,554,554,👋 Neu hier?,👋 Neu hier?,36.1,36.1,numbers,numbers,499,499,588.4,588.4,True,True,0,0
+Matrix,de-1280-32-retry,delayed,554,554,👋 Neu hier?,👋 Neu hier?,36.1,36.1,numbers,numbers,499,499,588.4,588.4,True,True,0,0
+Matrix,de-1280-32-retry,confirmed,554,554,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,24.1,24.1,numbers,numbers,359.1,359.1,448.5,448.5,True,True,0,0
+Matrix,de-1280-32-retry,settled,554,554,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,24.1,24.1,numbers,numbers,359.1,359.1,448.5,448.5,True,True,0,0
+Matrix,de-1280-32-retry,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,438.6,438.6,True,True,0,0
+Matrix,de-1280-32-stay,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Matrix,de-1280-32-stay,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-1280-32-stay,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-1280-32-stay,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Matrix,de-1280-32-stay,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-1280-32-stay,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Matrix,de-1280-32-stay,focus,1132,1132,"Hier geht es darum, die Uhr zu lesen, Zahle","Hier geht es darum, die Uhr zu lesen, Zahle",9.4,9.4,numbers,numbers,428.5,428.5,471.5,471.5,True,True,0,0
+Matrix,de-1280-32-stay,moveBack,1132,1132,"Hier geht es darum, die Uhr zu lesen, Zahle","Hier geht es darum, die Uhr zu lesen, Zahle",9.4,9.4,forces,forces,172.5,172.5,261.9,261.9,True,True,0,0
+Matrix,de-1280-32-stay,afterTab,1132,1132,"Hier geht es darum, die Uhr zu lesen, Zahle","Hier geht es darum, die Uhr zu lesen, Zahle",9.4,9.4,numbers,numbers,428.5,428.5,471.5,471.5,True,True,0,0
+Matrix,de-1280-32-stay,delayed,1132,1132,"Hier geht es darum, die Uhr zu lesen, Zahle","Hier geht es darum, die Uhr zu lesen, Zahle",9.4,9.4,numbers,numbers,428.5,428.5,471.5,471.5,True,True,0,0
+Matrix,de-1280-32-stay,confirmed,1042,1042,dem Zahlenstrahl einzuordnen und den Wert e,dem Zahlenstrahl einzuordnen und den Wert e,10.2,10.2,numbers,numbers,383,383,426,426,True,True,0,0
+Matrix,de-1280-32-stay,settled,1042,1042,dem Zahlenstrahl einzuordnen und den Wert e,dem Zahlenstrahl einzuordnen und den Wert e,10.2,10.2,numbers,numbers,383,383,426,426,True,True,0,0
+Matrix,de-1280-32-stay,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,438.6,438.6,True,True,0,0
+Matrix,en-390-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,en-390-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,335,335,387.8,387.8,True,True,0,0
+Matrix,en-390-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Matrix,en-390-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,335,335,387.8,387.8,True,True,0,0
+Matrix,en-390-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Matrix,en-390-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Matrix,en-390-24-retry,focus,738,738,1 · At a glance · Mia,1 · At a glance · Mia,28.7,28.7,numbers,numbers,406.4,406.4,438.4,438.4,True,True,0,0
+Matrix,en-390-24-retry,moveNext,738,738,1 · At a glance · Mia,1 · At a glance · Mia,28.7,28.7,forces,forces,743.6,743.6,775.6,775.6,True,True,0,0
+Matrix,en-390-24-retry,afterTab,738,738,1 · At a glance · Mia,1 · At a glance · Mia,28.7,28.7,numbers,numbers,406.4,406.4,438.4,438.4,True,True,0,0
+Matrix,en-390-24-retry,offline,639,639,Messages and solutions ›,Messages and solutions ›,26.7,26.7,numbers,numbers,711.8,711.8,743.8,743.8,True,True,0,0
+Matrix,en-390-24-retry,retryFocus,601,601,Try again,Try again,10.7,10.7,retry,retry,-0.3,-0.3,50.3,50.3,True,True,0,0
+Matrix,en-390-24-retry,retryEnter,601,601,progress to keep every achievement.,progress to keep every achievement.,28.4,28.4,work,work,-157,-157,-119.9,-119.9,False,False,0,0
+Matrix,en-390-24-retry,refocus,601,601,progress to keep every achievement.,progress to keep every achievement.,28.4,28.4,numbers,numbers,525.7,525.7,557.7,557.7,True,True,0,0
+Matrix,en-390-24-retry,delayed,601,601,progress to keep every achievement.,progress to keep every achievement.,28.4,28.4,numbers,numbers,525.7,525.7,557.7,557.7,True,True,0,0
+Matrix,en-390-24-retry,confirmed,601,601,1 · At a glance · Mia,1 · At a glance · Mia,66.8,66.8,numbers,numbers,409.8,409.8,441.8,441.8,True,True,0,0
+Matrix,en-390-24-retry,settled,601,601,1 · At a glance · Mia,1 · At a glance · Mia,66.8,66.8,numbers,numbers,409.8,409.8,441.8,441.8,True,True,0,0
+Matrix,en-390-24-retry,extras,0,0,☰,☰,41.3,41.3,H1,H1,341.4,341.4,367.4,367.4,True,True,0,0
+Matrix,en-390-24-stay,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,en-390-24-stay,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,335,335,387.8,387.8,True,True,0,0
+Matrix,en-390-24-stay,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Matrix,en-390-24-stay,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,335,335,387.8,387.8,True,True,0,0
+Matrix,en-390-24-stay,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Matrix,en-390-24-stay,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Matrix,en-390-24-stay,focus,1395,1395,answered a question correctly on the first ,answered a question correctly on the first ,17,17,numbers,numbers,389,389,455.8,455.8,True,True,0,0
+Matrix,en-390-24-stay,moveBack,1395,1395,answered a question correctly on the first ,answered a question correctly on the first ,17,17,forces,forces,86.6,86.6,118.6,118.6,True,True,0,0
+Matrix,en-390-24-stay,afterTab,1395,1395,answered a question correctly on the first ,answered a question correctly on the first ,17,17,numbers,numbers,389,389,455.8,455.8,True,True,0,0
+Matrix,en-390-24-stay,delayed,1395,1395,answered a question correctly on the first ,answered a question correctly on the first ,17,17,numbers,numbers,389,389,455.8,455.8,True,True,0,0
+Matrix,en-390-24-stay,confirmed,1296,1296,correctly on the first try in,correctly on the first try in,17.1,17.1,numbers,numbers,389.1,389.1,421.1,421.1,True,True,0,0
+Matrix,en-390-24-stay,settled,1296,1296,correctly on the first try in,correctly on the first try in,17.1,17.1,numbers,numbers,389.1,389.1,421.1,421.1,True,True,0,0
+Matrix,en-390-24-stay,extras,0,0,☰,☰,41.3,41.3,H1,H1,341.4,341.4,367.4,367.4,True,True,0,0
+Matrix,de-390-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,de-390-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,395.8,395.8,448.6,448.6,True,True,0,0
+Matrix,de-390-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,322,322,374.8,374.8,True,True,0,0
+Matrix,de-390-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,395.8,395.8,448.6,448.6,True,True,0,0
+Matrix,de-390-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,322,322,374.8,374.8,True,True,0,0
+Matrix,de-390-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,322,322,374.8,374.8,True,True,0,0
+Matrix,de-390-24-retry,focus,782,782,Jetzt sichern,Jetzt sichern,3.5,3.5,numbers,numbers,388.4,388.4,455.2,455.2,True,True,0,0
+Matrix,de-390-24-retry,moveNext,782,782,Jetzt sichern,Jetzt sichern,3.5,3.5,forces,forces,760.4,760.4,827.2,827.2,True,True,0,0
+Matrix,de-390-24-retry,afterTab,782,782,Jetzt sichern,Jetzt sichern,3.5,3.5,numbers,numbers,388.4,388.4,455.2,455.2,True,True,0,0
+Matrix,de-390-24-retry,offline,683,683,Erneut versuchen,Erneut versuchen,26.7,26.7,numbers,numbers,731,731,797.8,797.8,True,True,0,0
+Matrix,de-390-24-retry,retryFocus,683,683,Erneut versuchen,Erneut versuchen,26.7,26.7,retry,retry,15.7,15.7,66.2,66.2,True,True,0,0
+Matrix,de-390-24-retry,retryEnter,683,683,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,9.6,9.6,work,work,-178.2,-178.2,-103.9,-103.9,False,False,0,0
+Matrix,de-390-24-retry,refocus,683,683,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,9.6,9.6,numbers,numbers,506.9,506.9,573.7,573.7,True,True,0,0
+Matrix,de-390-24-retry,delayed,683,683,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,9.6,9.6,numbers,numbers,506.9,506.9,573.7,573.7,True,True,0,0
+Matrix,de-390-24-retry,confirmed,683,683,Jetzt sichern,Jetzt sichern,3.6,3.6,numbers,numbers,319,319,385.8,385.8,True,True,0,0
+Matrix,de-390-24-retry,settled,683,683,Jetzt sichern,Jetzt sichern,3.6,3.6,numbers,numbers,319,319,385.8,385.8,True,True,0,0
+Matrix,de-390-24-retry,extras,0,0,☰,☰,41.3,41.3,H1,H1,437,437,463,463,True,True,0,0
+Matrix,de-390-24-stay,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,de-390-24-stay,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,395.8,395.8,448.6,448.6,True,True,0,0
+Matrix,de-390-24-stay,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,322,322,374.8,374.8,True,True,0,0
+Matrix,de-390-24-stay,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,395.8,395.8,448.6,448.6,True,True,0,0
+Matrix,de-390-24-stay,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,322,322,374.8,374.8,True,True,0,0
+Matrix,de-390-24-stay,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,322,322,374.8,374.8,True,True,0,0
+Matrix,de-390-24-stay,focus,1543,1543,Friction,Friction,34.2,34.2,numbers,numbers,406.2,406.2,438.2,438.2,True,True,0,0
+Matrix,de-390-24-stay,moveBack,1542,1542,Mia im Thema,Mia im Thema,0.4,0.4,forces,forces,0.4,0.4,67.2,67.2,True,True,0,0
+Matrix,de-390-24-stay,afterTab,1542,1542,Mia im Thema,Mia im Thema,0.4,0.4,numbers,numbers,407.2,407.2,439.2,439.2,True,True,0,0
+Matrix,de-390-24-stay,delayed,1542,1542,Mia im Thema,Mia im Thema,0.4,0.4,numbers,numbers,407.2,407.2,439.2,439.2,True,True,0,0
+Matrix,de-390-24-stay,confirmed,1443,1443,Anhieb richtig gelöst. Hier geht es um Reib,Anhieb richtig gelöst. Hier geht es um Reib,0.5,0.5,numbers,numbers,337.7,337.7,369.7,369.7,True,True,0,0
+Matrix,de-390-24-stay,settled,1443,1443,Anhieb richtig gelöst. Hier geht es um Reib,Anhieb richtig gelöst. Hier geht es um Reib,0.5,0.5,numbers,numbers,337.7,337.7,369.7,369.7,True,True,0,0
+Matrix,de-390-24-stay,extras,0,0,☰,☰,41.3,41.3,H1,H1,437,437,463,463,True,True,0,0
+Matrix,en-820-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,en-820-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-820-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-820-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-820-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-820-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-820-24-retry,focus,0,0,Big Quest,Big Quest,16,16,numbers,numbers,985.9,985.9,1017.9,1017.9,True,True,0,0
+Matrix,en-820-24-retry,moveNext,645,645,1 · At a glance · Mia,1 · At a glance · Mia,36.7,36.7,forces,forces,573.7,573.7,605.7,605.7,True,True,0,0
+Matrix,en-820-24-retry,afterTab,645,645,1 · At a glance · Mia,1 · At a glance · Mia,36.7,36.7,numbers,numbers,340.9,340.9,372.9,372.9,True,True,0,0
+Matrix,en-820-24-retry,offline,579,579,👋 New here?,👋 New here?,56.5,56.5,numbers,numbers,554.7,554.7,586.7,586.7,True,True,0,0
+Matrix,en-820-24-retry,retryFocus,542,542,Try again,Try again,10.9,10.9,retry,retry,-0.1,-0.1,50.5,50.5,True,True,0,0
+Matrix,en-820-24-retry,retryEnter,542,542,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,31,31,work,work,-119.6,-119.6,-82.4,-82.4,False,False,0,0
+Matrix,en-820-24-retry,refocus,542,542,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,31,31,numbers,numbers,458.8,458.8,490.8,490.8,True,True,0,0
+Matrix,en-820-24-retry,delayed,542,542,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,31,31,numbers,numbers,458.8,458.8,490.8,490.8,True,True,0,0
+Matrix,en-820-24-retry,confirmed,542,542,1 · At a glance · Mia,1 · At a glance · Mia,73.4,73.4,numbers,numbers,308,308,340,340,True,True,0,0
+Matrix,en-820-24-retry,settled,542,542,1 · At a glance · Mia,1 · At a glance · Mia,73.4,73.4,numbers,numbers,308,308,340,340,True,True,0,0
+Matrix,en-820-24-retry,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,379.9,379.9,True,True,0,0
+Matrix,en-820-24-stay,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,en-820-24-stay,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-820-24-stay,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-820-24-stay,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-820-24-stay,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-820-24-stay,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-820-24-stay,focus,860,860,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",56.3,56.3,numbers,numbers,556.7,556.7,623.5,623.5,True,True,0,0
+Matrix,en-820-24-stay,moveBack,860,860,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",56.3,56.3,forces,forces,358.7,358.7,390.7,390.7,True,True,0,0
+Matrix,en-820-24-stay,afterTab,860,860,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",56.3,56.3,numbers,numbers,556.7,556.7,623.5,623.5,True,True,0,0
+Matrix,en-820-24-stay,delayed,860,860,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",56.3,56.3,numbers,numbers,556.7,556.7,623.5,623.5,True,True,0,0
+Matrix,en-820-24-stay,confirmed,794,794,question correctly on the first try in,question correctly on the first try in,21.2,21.2,numbers,numbers,521.5,521.5,553.5,553.5,True,True,0,0
+Matrix,en-820-24-stay,settled,794,794,question correctly on the first try in,question correctly on the first try in,21.2,21.2,numbers,numbers,521.5,521.5,553.5,553.5,True,True,0,0
+Matrix,en-820-24-stay,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,379.9,379.9,True,True,0,0
+Matrix,de-820-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,de-820-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-820-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-820-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-820-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-820-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-820-24-retry,focus,0,0,Big Quest,Big Quest,16,16,numbers,numbers,985.9,985.9,1017.9,1017.9,True,True,0,0
+Matrix,de-820-24-retry,moveNext,645,645,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,36.7,36.7,forces,forces,573.7,573.7,605.7,605.7,True,True,0,0
+Matrix,de-820-24-retry,afterTab,645,645,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,36.7,36.7,numbers,numbers,340.9,340.9,372.9,372.9,True,True,0,0
+Matrix,de-820-24-retry,offline,579,579,Erneut versuchen,Erneut versuchen,11.1,11.1,numbers,numbers,645.9,645.9,677.9,677.9,True,True,0,0
+Matrix,de-820-24-retry,retryFocus,579,579,Erneut versuchen,Erneut versuchen,11.1,11.1,retry,retry,0.1,0.1,50.7,50.7,True,True,0,0
+Matrix,de-820-24-retry,retryEnter,579,579,alle Erfolge erhalten.,alle Erfolge erhalten.,36.8,36.8,work,work,-156.6,-156.6,-119.4,-119.4,False,False,0,0
+Matrix,de-820-24-retry,refocus,579,579,alle Erfolge erhalten.,alle Erfolge erhalten.,36.8,36.8,numbers,numbers,421.8,421.8,453.8,453.8,True,True,0,0
+Matrix,de-820-24-retry,delayed,579,579,alle Erfolge erhalten.,alle Erfolge erhalten.,36.8,36.8,numbers,numbers,421.8,421.8,453.8,453.8,True,True,0,0
+Matrix,de-820-24-retry,confirmed,579,579,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,36.4,36.4,numbers,numbers,236.2,236.2,268.2,268.2,True,True,0,0
+Matrix,de-820-24-retry,settled,579,579,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,36.4,36.4,numbers,numbers,236.2,236.2,268.2,268.2,True,True,0,0
+Matrix,de-820-24-retry,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,379.9,379.9,True,True,0,0
+Matrix,de-820-24-stay,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,de-820-24-stay,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-820-24-stay,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-820-24-stay,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-820-24-stay,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-820-24-stay,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-820-24-stay,focus,895,895,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,56.1,56.1,numbers,numbers,556.5,556.5,623.3,623.3,True,True,0,0
+Matrix,de-820-24-stay,moveBack,895,895,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,56.1,56.1,forces,forces,323.7,323.7,355.7,355.7,True,True,0,0
+Matrix,de-820-24-stay,afterTab,895,895,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,56.1,56.1,numbers,numbers,556.5,556.5,623.3,623.3,True,True,0,0
+Matrix,de-820-24-stay,delayed,895,895,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,56.1,56.1,numbers,numbers,556.5,556.5,623.3,623.3,True,True,0,0
+Matrix,de-820-24-stay,confirmed,829,829,"Anhieb richtig gelöst. Hier geht es darum, ","Anhieb richtig gelöst. Hier geht es darum, ",21,21,numbers,numbers,451.8,451.8,483.8,483.8,True,True,0,0
+Matrix,de-820-24-stay,settled,829,829,"Anhieb richtig gelöst. Hier geht es darum, ","Anhieb richtig gelöst. Hier geht es darum, ",21,21,numbers,numbers,451.8,451.8,483.8,483.8,True,True,0,0
+Matrix,de-820-24-stay,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,379.9,379.9,True,True,0,0
+Matrix,en-1280-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,en-1280-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-1280-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-1280-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-1280-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-1280-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-1280-24-retry,focus,0,0,Big Quest,Big Quest,16,16,numbers,numbers,815.2,815.2,847.2,847.2,True,True,0,0
+Matrix,en-1280-24-retry,moveNext,510,510,Back up now,Back up now,24.6,24.6,forces,forces,433.6,433.6,465.6,465.6,True,True,0,0
+Matrix,en-1280-24-retry,afterTab,510,510,Back up now,Back up now,24.6,24.6,numbers,numbers,305.2,305.2,337.2,337.2,True,True,0,0
+Matrix,en-1280-24-retry,offline,510,510,progress.,progress.,25.9,25.9,numbers,numbers,497.9,497.9,529.9,529.9,True,True,0,0
+Matrix,en-1280-24-retry,retryFocus,471,471,This device may show older progress.,This device may show older progress.,27.8,27.8,retry,retry,0.5,0.5,51,51,True,True,0,0
+Matrix,en-1280-24-retry,retryEnter,471,471,👋 New here?,👋 New here?,31.6,31.6,work,work,-48.6,-48.6,-11.4,-11.4,False,False,0,0
+Matrix,en-1280-24-retry,refocus,471,471,👋 New here?,👋 New here?,31.6,31.6,numbers,numbers,425.4,425.4,457.4,457.4,True,True,0,0
+Matrix,en-1280-24-retry,delayed,471,471,👋 New here?,👋 New here?,31.6,31.6,numbers,numbers,425.4,425.4,457.4,457.4,True,True,0,0
+Matrix,en-1280-24-retry,confirmed,471,471,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,20.8,20.8,numbers,numbers,309.4,309.4,341.4,341.4,True,True,0,0
+Matrix,en-1280-24-retry,settled,471,471,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,20.8,20.8,numbers,numbers,309.4,309.4,341.4,341.4,True,True,0,0
+Matrix,en-1280-24-retry,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,382.8,382.8,True,True,0,0
+Matrix,en-1280-24-stay,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,en-1280-24-stay,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-1280-24-stay,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-1280-24-stay,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,en-1280-24-stay,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-1280-24-stay,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,en-1280-24-stay,focus,638,638,Practice was recorded on at least 3 of the ,Practice was recorded on at least 3 of the ,36.8,36.8,numbers,numbers,434,434,466,466,True,True,0,0
+Matrix,en-1280-24-stay,moveBack,638,638,Practice was recorded on at least 3 of the ,Practice was recorded on at least 3 of the ,36.8,36.8,forces,forces,305.6,305.6,337.6,337.6,True,True,0,0
+Matrix,en-1280-24-stay,afterTab,638,638,Practice was recorded on at least 3 of the ,Practice was recorded on at least 3 of the ,36.8,36.8,numbers,numbers,434,434,466,466,True,True,0,0
+Matrix,en-1280-24-stay,delayed,638,638,Practice was recorded on at least 3 of the ,Practice was recorded on at least 3 of the ,36.8,36.8,numbers,numbers,434,434,466,466,True,True,0,0
+Matrix,en-1280-24-stay,confirmed,638,638,Practiced on 3 of the last 7 days,Practiced on 3 of the last 7 days,36.8,36.8,numbers,numbers,399.2,399.2,431.2,431.2,True,True,0,0
+Matrix,en-1280-24-stay,settled,638,638,Practiced on 3 of the last 7 days,Practiced on 3 of the last 7 days,36.8,36.8,numbers,numbers,399.2,399.2,431.2,431.2,True,True,0,0
+Matrix,en-1280-24-stay,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,382.8,382.8,True,True,0,0
+Matrix,de-1280-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,de-1280-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-1280-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-1280-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-1280-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-1280-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-1280-24-retry,focus,14,14,Big Quest,Big Quest,2,2,numbers,numbers,867.5,867.5,899.5,899.5,True,True,0,0
+Matrix,de-1280-24-retry,moveNext,611,611,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,70.7,70.7,forces,forces,433.7,433.7,465.7,465.7,True,True,0,0
+Matrix,de-1280-24-retry,afterTab,611,611,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,70.7,70.7,numbers,numbers,270.5,270.5,302.5,302.5,True,True,0,0
+Matrix,de-1280-24-retry,offline,544,544,Meldungen und Lösungen ›,Meldungen und Lösungen ›,4.3,4.3,numbers,numbers,480.8,480.8,512.8,512.8,True,True,0,0
+Matrix,de-1280-24-retry,retryFocus,28,28,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,66.2,66.2,retry,retry,424.9,424.9,475.4,475.4,True,True,0,0
+Matrix,de-1280-24-retry,retryEnter,28,28,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,66.2,66.2,work,work,394.4,394.4,431.6,431.6,True,True,0,0
+Matrix,de-1280-24-retry,refocus,28,28,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,66.2,66.2,numbers,numbers,868.4,868.4,900.4,900.4,True,True,0,0
+Matrix,de-1280-24-retry,delayed,28,28,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,66.2,66.2,numbers,numbers,868.4,868.4,900.4,900.4,True,True,0,0
+Matrix,de-1280-24-retry,confirmed,28,28,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,66.2,66.2,numbers,numbers,717.6,717.6,749.6,749.6,True,True,0,0
+Matrix,de-1280-24-retry,settled,28,28,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,66.2,66.2,numbers,numbers,717.6,717.6,749.6,749.6,True,True,0,0
+Matrix,de-1280-24-retry,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,382.8,382.8,True,True,0,0
+Matrix,de-1280-24-stay,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Matrix,de-1280-24-stay,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-1280-24-stay,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-1280-24-stay,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Matrix,de-1280-24-stay,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-1280-24-stay,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Matrix,de-1280-24-stay,focus,774,774,mindestens 3 Übungstage erfasst.,mindestens 3 Übungstage erfasst.,1.9,1.9,numbers,numbers,433.9,433.9,465.9,465.9,True,True,0,0
+Matrix,de-1280-24-stay,moveBack,774,774,mindestens 3 Übungstage erfasst.,mindestens 3 Übungstage erfasst.,1.9,1.9,forces,forces,270.7,270.7,302.7,302.7,True,True,0,0
+Matrix,de-1280-24-stay,afterTab,774,774,mindestens 3 Übungstage erfasst.,mindestens 3 Übungstage erfasst.,1.9,1.9,numbers,numbers,433.9,433.9,465.9,465.9,True,True,0,0
+Matrix,de-1280-24-stay,delayed,774,774,mindestens 3 Übungstage erfasst.,mindestens 3 Übungstage erfasst.,1.9,1.9,numbers,numbers,433.9,433.9,465.9,465.9,True,True,0,0
+Matrix,de-1280-24-stay,confirmed,708,708,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,37.6,37.6,numbers,numbers,364,364,396,396,True,True,0,0
+Matrix,de-1280-24-stay,settled,708,708,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,37.6,37.6,numbers,numbers,364,364,396,396,True,True,0,0
+Matrix,de-1280-24-stay,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,382.8,382.8,True,True,0,0
+Matrix,en-390-16-retry,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,en-390-16-retry,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,en-390-16-retry,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,en-390-16-retry,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,en-390-16-retry,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,en-390-16-retry,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,en-390-16-retry,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,776,776,798,798,True,True,0,0
+Matrix,en-390-16-retry,moveNext,528,528,1 · At a glance · Mia,1 · At a glance · Mia,33.7,33.7,forces,forces,411.2,411.2,433.2,433.2,True,True,0,0
+Matrix,en-390-16-retry,afterTab,528,528,1 · At a glance · Mia,1 · At a glance · Mia,33.7,33.7,numbers,numbers,248,248,270,270,True,True,0,0
+Matrix,en-390-16-retry,offline,478,478,👋 New here?,👋 New here?,42.4,42.4,numbers,numbers,421.1,421.1,443.1,443.1,True,True,0,0
+Matrix,en-390-16-retry,retryFocus,30,30,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,41.2,41.2,retry,retry,399.5,399.5,443.5,443.5,True,True,0,0
+Matrix,en-390-16-retry,retryEnter,30,30,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,41.2,41.2,work,work,316.2,316.2,341,341,True,True,0,0
+Matrix,en-390-16-retry,refocus,30,30,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,41.2,41.2,numbers,numbers,765.5,765.5,787.5,787.5,True,True,0,0
+Matrix,en-390-16-retry,delayed,30,30,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,41.2,41.2,numbers,numbers,765.5,765.5,787.5,787.5,True,True,0,0
+Matrix,en-390-16-retry,confirmed,30,30,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,41.2,41.2,numbers,numbers,673.5,673.5,695.5,695.5,True,True,0,0
+Matrix,en-390-16-retry,settled,30,30,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,41.2,41.2,numbers,numbers,673.5,673.5,695.5,695.5,True,True,0,0
+Matrix,en-390-16-retry,extras,0,0,☰,☰,42.3,42.3,H1,H1,296.3,296.3,322.3,322.3,True,True,0,0
+Matrix,en-390-16-stay,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,en-390-16-stay,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,en-390-16-stay,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,en-390-16-stay,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,en-390-16-stay,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,en-390-16-stay,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,en-390-16-stay,focus,680,680,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",49.7,49.7,numbers,numbers,399.1,399.1,444.3,444.3,True,True,0,0
+Matrix,en-390-16-stay,moveBack,680,680,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",49.7,49.7,forces,forces,259.2,259.2,281.2,281.2,True,True,0,0
+Matrix,en-390-16-stay,afterTab,680,680,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",49.7,49.7,numbers,numbers,399.1,399.1,444.3,444.3,True,True,0,0
+Matrix,en-390-16-stay,delayed,680,680,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",49.7,49.7,numbers,numbers,399.1,399.1,444.3,444.3,True,True,0,0
+Matrix,en-390-16-stay,confirmed,632,632,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",25.1,25.1,numbers,numbers,397.7,397.7,419.7,419.7,True,True,0,0
+Matrix,en-390-16-stay,settled,632,632,"On December 15, Mia answered a question cor","On December 15, Mia answered a question cor",25.1,25.1,numbers,numbers,397.7,397.7,419.7,419.7,True,True,0,0
+Matrix,en-390-16-stay,extras,0,0,☰,☰,42.3,42.3,H1,H1,296.3,296.3,322.3,322.3,True,True,0,0
+Matrix,de-390-16-retry,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,de-390-16-retry,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,de-390-16-retry,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,de-390-16-retry,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,de-390-16-retry,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,de-390-16-retry,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,de-390-16-retry,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,799.2,799.2,821.2,821.2,True,True,0,0
+Matrix,de-390-16-retry,moveNext,551,551,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,33.9,33.9,forces,forces,411.4,411.4,433.4,433.4,True,True,0,0
+Matrix,de-390-16-retry,afterTab,551,551,1 · Auf einen Blick · Mia,1 · Auf einen Blick · Mia,33.9,33.9,numbers,numbers,248.2,248.2,270.2,270.2,True,True,0,0
+Matrix,de-390-16-retry,offline,501,501,Meldungen und Lösungen ›,Meldungen und Lösungen ›,15.9,15.9,numbers,numbers,498,498,520,520,True,True,0,0
+Matrix,de-390-16-retry,retryFocus,53,53,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,18.2,18.2,retry,retry,400.3,400.3,444.3,444.3,True,True,0,0
+Matrix,de-390-16-retry,retryEnter,53,53,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,18.2,18.2,work,work,293.2,293.2,318,318,True,True,0,0
+Matrix,de-390-16-retry,refocus,53,53,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,18.2,18.2,numbers,numbers,765.7,765.7,787.7,787.7,True,True,0,0
+Matrix,de-390-16-retry,delayed,53,53,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,18.2,18.2,numbers,numbers,765.7,765.7,787.7,787.7,True,True,0,0
+Matrix,de-390-16-retry,confirmed,53,53,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,18.2,18.2,numbers,numbers,650.5,650.5,672.5,672.5,True,True,0,0
+Matrix,de-390-16-retry,settled,53,53,Be curious. Be brave. Keep growing.,Be curious. Be brave. Keep growing.,18.2,18.2,numbers,numbers,650.5,650.5,672.5,672.5,True,True,0,0
+Matrix,de-390-16-retry,extras,0,0,☰,☰,42.3,42.3,H1,H1,296.3,296.3,322.3,322.3,True,True,0,0
+Matrix,de-390-16-stay,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,de-390-16-stay,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,de-390-16-stay,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,de-390-16-stay,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Matrix,de-390-16-stay,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,de-390-16-stay,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Matrix,de-390-16-stay,focus,726,726,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,50,50,numbers,numbers,399.5,399.5,444.7,444.7,True,True,0,0
+Matrix,de-390-16-stay,moveBack,726,726,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,50,50,forces,forces,236.4,236.4,258.4,258.4,True,True,0,0
+Matrix,de-390-16-stay,afterTab,726,726,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,50,50,numbers,numbers,399.5,399.5,444.7,444.7,True,True,0,0
+Matrix,de-390-16-stay,delayed,726,726,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,50,50,numbers,numbers,399.5,399.5,444.7,444.7,True,True,0,0
+Matrix,de-390-16-stay,confirmed,676,676,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,4.3,4.3,numbers,numbers,353.7,353.7,375.7,375.7,True,True,0,0
+Matrix,de-390-16-stay,settled,676,676,Am 15. Dezember hat Mia im Thema,Am 15. Dezember hat Mia im Thema,4.3,4.3,numbers,numbers,353.7,353.7,375.7,375.7,True,True,0,0
+Matrix,de-390-16-stay,extras,0,0,☰,☰,42.3,42.3,H1,H1,296.3,296.3,322.3,322.3,True,True,0,0
+Matrix,en-820-16-retry,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,en-820-16-retry,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-820-16-retry,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-820-16-retry,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-820-16-retry,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-820-16-retry,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-820-16-retry,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,688.3,688.3,710.3,710.3,True,True,0,0
+Matrix,en-820-16-retry,moveNext,0,0,Big Quest,Big Quest,17,17,forces,forces,805,805,827,827,True,True,0,0
+Matrix,en-820-16-retry,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,688.3,688.3,710.3,710.3,True,True,0,0
+Matrix,en-820-16-retry,offline,0,0,Big Quest,Big Quest,17,17,numbers,numbers,835.9,835.9,857.9,857.9,True,True,0,0
+Matrix,en-820-16-retry,retryFocus,0,0,Big Quest,Big Quest,17,17,retry,retry,357,357,401,401,True,True,0,0
+Matrix,en-820-16-retry,retryEnter,0,0,Big Quest,Big Quest,17,17,work,work,354.2,354.2,379,379,True,True,0,0
+Matrix,en-820-16-retry,refocus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,757.1,757.1,779.1,779.1,True,True,0,0
+Matrix,en-820-16-retry,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,757.1,757.1,779.1,779.1,True,True,0,0
+Matrix,en-820-16-retry,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,688.3,688.3,710.3,710.3,True,True,0,0
+Matrix,en-820-16-retry,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,688.3,688.3,710.3,710.3,True,True,0,0
+Matrix,en-820-16-retry,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,334.8,334.8,True,True,0,0
+Matrix,en-820-16-stay,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,en-820-16-stay,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-820-16-stay,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-820-16-stay,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-820-16-stay,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-820-16-stay,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-820-16-stay,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,898.6,898.6,920.6,920.6,True,True,0,0
+Matrix,en-820-16-stay,moveBack,0,0,Big Quest,Big Quest,17,17,forces,forces,805,805,827,827,True,True,0,0
+Matrix,en-820-16-stay,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,898.6,898.6,920.6,920.6,True,True,0,0
+Matrix,en-820-16-stay,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,898.6,898.6,920.6,920.6,True,True,0,0
+Matrix,en-820-16-stay,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,898.6,898.6,943.8,943.8,True,True,0,0
+Matrix,en-820-16-stay,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,898.6,898.6,943.8,943.8,True,True,0,0
+Matrix,en-820-16-stay,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,334.8,334.8,True,True,0,0
+Matrix,de-820-16-retry,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,de-820-16-retry,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-820-16-retry,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-820-16-retry,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-820-16-retry,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-820-16-retry,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-820-16-retry,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,737.7,737.7,759.7,759.7,True,True,0,0
+Matrix,de-820-16-retry,moveNext,0,0,Big Quest,Big Quest,17,17,forces,forces,854.4,854.4,876.4,876.4,True,True,0,0
+Matrix,de-820-16-retry,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,737.7,737.7,759.7,759.7,True,True,0,0
+Matrix,de-820-16-retry,offline,0,0,Big Quest,Big Quest,17,17,numbers,numbers,885.5,885.5,907.5,907.5,True,True,0,0
+Matrix,de-820-16-retry,retryFocus,0,0,Big Quest,Big Quest,17,17,retry,retry,381.8,381.8,425.8,425.8,True,True,0,0
+Matrix,de-820-16-retry,retryEnter,0,0,Big Quest,Big Quest,17,17,work,work,354.2,354.2,379,379,True,True,0,0
+Matrix,de-820-16-retry,refocus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,757.1,757.1,779.1,779.1,True,True,0,0
+Matrix,de-820-16-retry,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,757.1,757.1,779.1,779.1,True,True,0,0
+Matrix,de-820-16-retry,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,665.1,665.1,687.1,687.1,True,True,0,0
+Matrix,de-820-16-retry,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,665.1,665.1,687.1,687.1,True,True,0,0
+Matrix,de-820-16-retry,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,334.8,334.8,True,True,0,0
+Matrix,de-820-16-stay,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,de-820-16-stay,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-820-16-stay,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-820-16-stay,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-820-16-stay,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-820-16-stay,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-820-16-stay,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,994.4,994.4,1016.4,1016.4,True,True,0,0
+Matrix,de-820-16-stay,moveBack,0,0,Big Quest,Big Quest,17,17,forces,forces,854.4,854.4,876.4,876.4,True,True,0,0
+Matrix,de-820-16-stay,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,994.4,994.4,1016.4,1016.4,True,True,0,0
+Matrix,de-820-16-stay,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,994.4,994.4,1016.4,1016.4,True,True,0,0
+Matrix,de-820-16-stay,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,921.8,921.8,943.8,943.8,True,True,0,0
+Matrix,de-820-16-stay,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,921.8,921.8,943.8,943.8,True,True,0,0
+Matrix,de-820-16-stay,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,334.8,334.8,True,True,0,0
+Matrix,en-1280-16-retry,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,en-1280-16-retry,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-1280-16-retry,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-1280-16-retry,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-1280-16-retry,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-1280-16-retry,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-1280-16-retry,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,641.9,641.9,663.9,663.9,True,True,0,0
+Matrix,en-1280-16-retry,moveNext,0,0,Big Quest,Big Quest,17,17,forces,forces,712.3,712.3,734.3,734.3,True,True,0,0
+Matrix,en-1280-16-retry,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,641.9,641.9,663.9,663.9,True,True,0,0
+Matrix,en-1280-16-retry,offline,0,0,Big Quest,Big Quest,17,17,numbers,numbers,735.5,735.5,757.5,757.5,True,True,0,0
+Matrix,en-1280-16-retry,retryFocus,0,0,Big Quest,Big Quest,17,17,retry,retry,357,357,401,401,True,True,0,0
+Matrix,en-1280-16-retry,retryEnter,0,0,Big Quest,Big Quest,17,17,work,work,354.2,354.2,379,379,True,True,0,0
+Matrix,en-1280-16-retry,refocus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,710.7,710.7,732.7,732.7,True,True,0,0
+Matrix,en-1280-16-retry,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,710.7,710.7,732.7,732.7,True,True,0,0
+Matrix,en-1280-16-retry,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,618.7,618.7,640.7,640.7,True,True,0,0
+Matrix,en-1280-16-retry,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,618.7,618.7,640.7,640.7,True,True,0,0
+Matrix,en-1280-16-retry,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,337.8,337.8,True,True,0,0
+Matrix,en-1280-16-stay,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,en-1280-16-stay,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-1280-16-stay,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-1280-16-stay,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,en-1280-16-stay,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-1280-16-stay,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,en-1280-16-stay,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,805.9,805.9,827.9,827.9,True,True,0,0
+Matrix,en-1280-16-stay,moveBack,0,0,Big Quest,Big Quest,17,17,forces,forces,712.3,712.3,734.3,734.3,True,True,0,0
+Matrix,en-1280-16-stay,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,805.9,805.9,827.9,827.9,True,True,0,0
+Matrix,en-1280-16-stay,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,805.9,805.9,827.9,827.9,True,True,0,0
+Matrix,en-1280-16-stay,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,782.7,782.7,804.7,804.7,True,True,0,0
+Matrix,en-1280-16-stay,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,782.7,782.7,804.7,804.7,True,True,0,0
+Matrix,en-1280-16-stay,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,337.8,337.8,True,True,0,0
+Matrix,de-1280-16-retry,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,de-1280-16-retry,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-1280-16-retry,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-1280-16-retry,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-1280-16-retry,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-1280-16-retry,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-1280-16-retry,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,641.9,641.9,663.9,663.9,True,True,0,0
+Matrix,de-1280-16-retry,moveNext,0,0,Big Quest,Big Quest,17,17,forces,forces,735.5,735.5,757.5,757.5,True,True,0,0
+Matrix,de-1280-16-retry,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,641.9,641.9,663.9,663.9,True,True,0,0
+Matrix,de-1280-16-retry,offline,0,0,Big Quest,Big Quest,17,17,numbers,numbers,760.3,760.3,782.3,782.3,True,True,0,0
+Matrix,de-1280-16-retry,retryFocus,0,0,Big Quest,Big Quest,17,17,retry,retry,369.3,369.3,413.3,413.3,True,True,0,0
+Matrix,de-1280-16-retry,retryEnter,0,0,Big Quest,Big Quest,17,17,work,work,354.2,354.2,379,379,True,True,0,0
+Matrix,de-1280-16-retry,refocus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,710.7,710.7,732.7,732.7,True,True,0,0
+Matrix,de-1280-16-retry,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,710.7,710.7,732.7,732.7,True,True,0,0
+Matrix,de-1280-16-retry,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,618.7,618.7,640.7,640.7,True,True,0,0
+Matrix,de-1280-16-retry,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,618.7,618.7,640.7,640.7,True,True,0,0
+Matrix,de-1280-16-retry,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,337.8,337.8,True,True,0,0
+Matrix,de-1280-16-stay,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Matrix,de-1280-16-stay,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-1280-16-stay,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-1280-16-stay,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,259.9,259.9,303.9,303.9,True,True,0,0
+Matrix,de-1280-16-stay,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-1280-16-stay,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,194.9,194.9,238.9,238.9,True,True,0,0
+Matrix,de-1280-16-stay,focus,0,0,Big Quest,Big Quest,17,17,numbers,numbers,829,829,851,851,True,True,0,0
+Matrix,de-1280-16-stay,moveBack,0,0,Big Quest,Big Quest,17,17,forces,forces,735.5,735.5,757.5,757.5,True,True,0,0
+Matrix,de-1280-16-stay,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,829,829,851,851,True,True,0,0
+Matrix,de-1280-16-stay,delayed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,829,829,851,851,True,True,0,0
+Matrix,de-1280-16-stay,confirmed,0,0,Big Quest,Big Quest,17,17,numbers,numbers,805.9,805.9,827.9,827.9,True,True,0,0
+Matrix,de-1280-16-stay,settled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,805.9,805.9,827.9,827.9,True,True,0,0
+Matrix,de-1280-16-stay,extras,0,0,☰,☰,46.3,46.3,H1,H1,304.3,304.3,337.8,337.8,True,True,0,0
+Tab,de-390-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Tab,de-390-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,472.4,472.4,536.8,536.8,True,True,0,0
+Tab,de-390-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Tab,de-390-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,472.4,472.4,536.8,536.8,True,True,0,0
+Tab,de-390-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Tab,de-390-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,387,387,451.4,451.4,True,True,0,0
+Tab,de-390-32-retry,forward1,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,728.9,728.9,788.6,788.6,True,True,0,0
+Tab,de-390-32-retry,forward2,467,467,Auf diesem Gerät gespeichert. Wir versuchen,Auf diesem Gerät gespeichert. Wir versuchen,51,51,BUTTON,BUTTON,393,393,451.6,451.6,True,True,0,0
+Tab,de-390-32-retry,forward3,467,467,Auf diesem Gerät gespeichert. Wir versuchen,Auf diesem Gerät gespeichert. Wir versuchen,51,51,BUTTON,BUTTON,618.8,618.8,681.2,681.2,True,True,0,0
+Tab,de-390-32-retry,forward4,1392,1392,erfasst.,erfasst.,36.1,36.1,numbers,numbers,400.9,400.9,443.9,443.9,True,True,0,0
+Tab,de-390-32-retry,afterTab,1392,1392,erfasst.,erfasst.,36.1,36.1,numbers,numbers,400.9,400.9,443.9,443.9,True,True,0,0
+Tab,de-390-32-retry,offline,1219,1219,Erste Schritte,Erste Schritte,45.2,45.2,numbers,numbers,968,968,1011,1011,False,False,0,0
+Tab,de-390-32-retry,offlineSettled,1219,1219,Erste Schritte,Erste Schritte,45.2,45.2,numbers,numbers,968,968,1011,1011,False,False,0,0
+Tab,de-390-32-retry,reverse1,1219,1219,Erste Schritte,Erste Schritte,45.2,45.2,BUTTON,BUTTON,261,261,323.4,323.4,True,True,0,0
+Tab,de-390-32-retry,reverse2,1219,1219,Erste Schritte,Erste Schritte,45.2,45.2,BUTTON,BUTTON,35.2,35.2,93.8,93.8,True,True,0,0
+Tab,de-390-32-retry,reverse3,700,700,Prüfen Sie die Internetverbindung. Wir vers,Prüfen Sie die Internetverbindung. Wir vers,0.7,0.7,A,A,372.6,372.6,471.8,471.8,True,True,0,0
+Tab,de-390-32-retry,reverse4,700,700,Prüfen Sie die Internetverbindung. Wir vers,Prüfen Sie die Internetverbindung. Wir vers,0.7,0.7,retry,retry,303.2,303.2,364.6,364.6,True,True,0,0
+Tab,de-390-32-retry,retryFocus,700,700,Prüfen Sie die Internetverbindung. Wir vers,Prüfen Sie die Internetverbindung. Wir vers,0.7,0.7,retry,retry,303.2,303.2,364.6,364.6,True,True,0,0
+Tab,de-390-32-retry,retryEnter,700,700,Lernstand erneut …,Lernstand erneut …,0.7,0.7,work,work,-51.9,-51.9,47.3,47.3,True,True,0,0
+Tab,de-390-32-retry,delayed,700,700,Lernstand erneut …,Lernstand erneut …,0.7,0.7,work,work,-51.9,-51.9,47.3,47.3,True,True,0,0
+Tab,de-390-32-retry,confirmed,700,700,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,74.1,74.1,pMenu,pMenu,-473.1,-473.1,-410.1,-410.1,False,False,0,0
+Tab,de-390-32-retry,settled,700,700,Tipp: Sichern Sie Mias Lernstand – so bleib,Tipp: Sichern Sie Mias Lernstand – so bleib,74.1,74.1,pMenu,pMenu,-473.1,-473.1,-410.1,-410.1,False,False,0,0
+Tab,de-390-32-retry,next,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,236.4,236.4,280.4,280.4,True,True,0,0
+Tab,de-390-32-retry,extras,529,529,Extras,Extras,32.7,32.7,H1,H1,32.7,32.7,58.7,58.7,True,True,0,0
+Tab,de-390-32-retry,centeredExtras,529,529,Extras,Extras,32.7,32.7,H1,H1,32.7,32.7,58.7,58.7,True,True,0,0
+Tab,en-390-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Tab,en-390-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,498,498,562.3,562.3,True,True,0,0
+Tab,en-390-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Tab,en-390-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,498,498,562.3,562.3,True,True,0,0
+Tab,en-390-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Tab,en-390-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,412.6,412.6,477,477,True,True,0,0
+Tab,en-390-32-retry,forward1,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,667.7,667.7,727.5,727.5,True,True,0,0
+Tab,en-390-32-retry,forward2,13,13,Big Quest,Big Quest,2,2,BUTTON,BUTTON,785.8,785.8,844.4,844.4,True,True,0,0
+Tab,en-390-32-retry,forward3,680,680,👋 New here?,👋 New here?,73.5,73.5,BUTTON,BUTTON,391,391,453.4,453.4,True,True,0,0
+Tab,en-390-32-retry,forward4,1378,1378,Last recorded practice on,Last recorded practice on,39.3,39.3,numbers,numbers,400.1,400.1,443.1,443.1,True,True,0,0
+Tab,en-390-32-retry,afterTab,1378,1378,Last recorded practice on,Last recorded practice on,39.3,39.3,numbers,numbers,400.1,400.1,443.1,443.1,True,True,0,0
+Tab,en-390-32-retry,offline,1245,1245,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,27.1,27.1,numbers,numbers,918.7,918.7,961.7,961.7,False,False,0,0
+Tab,en-390-32-retry,offlineSettled,1245,1245,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,27.1,27.1,numbers,numbers,918.7,918.7,961.7,961.7,False,False,0,0
+Tab,en-390-32-retry,reverse1,1245,1245,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,27.1,27.1,BUTTON,BUTTON,211.6,211.6,274,274,True,True,0,0
+Tab,en-390-32-retry,reverse2,792,792,may show older progress.,may show older progress.,37.3,37.3,BUTTON,BUTTON,392.5,392.5,451.1,451.1,True,True,0,0
+Tab,en-390-32-retry,reverse3,792,792,may show older progress.,may show older progress.,37.3,37.3,A,A,210.9,210.9,310.1,310.1,True,True,0,0
+Tab,en-390-32-retry,reverse4,792,792,may show older progress.,may show older progress.,37.3,37.3,retry,retry,141.5,141.5,202.9,202.9,True,True,0,0
+Tab,en-390-32-retry,retryFocus,792,792,may show older progress.,may show older progress.,37.3,37.3,retry,retry,141.5,141.5,202.9,202.9,True,True,0,0
+Tab,en-390-32-retry,retryEnter,792,792,First steps,First steps,27.5,27.5,work,work,-164.1,-164.1,-64.9,-64.9,False,False,0,0
+Tab,en-390-32-retry,delayed,792,792,First steps,First steps,27.5,27.5,work,work,-164.1,-164.1,-64.9,-64.9,False,False,0,0
+Tab,en-390-32-retry,confirmed,792,792,learning progress to keep every achievement,learning progress to keep every achievement,8.3,8.3,pMenu,pMenu,-565.1,-565.1,-502.1,-502.1,False,False,0,0
+Tab,en-390-32-retry,settled,792,792,learning progress to keep every achievement,learning progress to keep every achievement,8.3,8.3,pMenu,pMenu,-565.1,-565.1,-502.1,-502.1,False,False,0,0
+Tab,en-390-32-retry,next,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,236.4,236.4,280.4,280.4,True,True,0,0
+Tab,en-390-32-retry,extras,0,0,☰,☰,40.7,40.7,H1,H1,495.1,495.1,521.2,521.2,True,True,0,0
+Tab,en-390-32-retry,centeredExtras,375,375,‹ Settings for Mia,‹ Settings for Mia,53.8,53.8,H1,H1,120.1,120.1,146.2,146.2,True,True,0,0
+Tab,en-820-32-retry,stable,0,0,Big Quest,Big Quest,15,15,BODY,BODY,,,,,,,0,0
+Tab,en-820-32-retry,openMax,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Tab,en-820-32-retry,toMax,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Tab,en-820-32-retry,openMia,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,364.5,364.5,428.9,428.9,True,True,0,0
+Tab,en-820-32-retry,toMia,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Tab,en-820-32-retry,pending,0,0,Big Quest,Big Quest,15,15,pKidTrigger,pKidTrigger,279.1,279.1,343.5,343.5,True,True,0,0
+Tab,en-820-32-retry,forward1,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,490.9,490.9,550.6,550.6,True,True,0,0
+Tab,en-820-32-retry,forward2,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,579.6,579.6,638.2,638.2,True,True,0,0
+Tab,en-820-32-retry,forward3,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,759,759,821.4,821.4,True,True,0,0
+Tab,en-820-32-retry,forward4,712,712,progress to keep every achievement.,progress to keep every achievement.,1.6,1.6,numbers,numbers,568.5,568.5,611.5,611.5,True,True,0,0
+Tab,en-820-32-retry,afterTab,712,712,progress to keep every achievement.,progress to keep every achievement.,1.6,1.6,numbers,numbers,568.5,568.5,611.5,611.5,True,True,0,0
+Tab,en-820-32-retry,offline,623,623,progress.,progress.,27.3,27.3,numbers,numbers,937.8,937.8,980.8,980.8,True,True,0,0
+Tab,en-820-32-retry,offlineSettled,623,623,progress.,progress.,27.3,27.3,numbers,numbers,937.8,937.8,980.8,980.8,True,True,0,0
+Tab,en-820-32-retry,reverse1,623,623,progress.,progress.,27.3,27.3,BUTTON,BUTTON,416.3,416.3,478.6,478.6,True,True,0,0
+Tab,en-820-32-retry,reverse2,623,623,progress.,progress.,27.3,27.3,BUTTON,BUTTON,236.9,236.9,295.5,295.5,True,True,0,0
+Tab,en-820-32-retry,reverse3,623,623,progress.,progress.,27.3,27.3,A,A,151.3,151.3,200.9,200.9,True,True,0,0
+Tab,en-820-32-retry,reverse4,623,623,progress.,progress.,27.3,27.3,retry,retry,81.9,81.9,143.3,143.3,True,True,0,0
+Tab,en-820-32-retry,retryFocus,623,623,progress.,progress.,27.3,27.3,retry,retry,81.9,81.9,143.3,143.3,True,True,0,0
+Tab,en-820-32-retry,retryEnter,623,623,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,48.7,48.7,work,work,-124.5,-124.5,-74.9,-74.9,False,False,0,0
+Tab,en-820-32-retry,delayed,623,623,Tip: Back up Mia’s learning progress to kee,Tip: Back up Mia’s learning progress to kee,48.7,48.7,work,work,-124.5,-124.5,-74.9,-74.9,False,False,0,0
+Tab,en-820-32-retry,confirmed,623,623,progress to keep every achievement.,progress to keep every achievement.,1.5,1.5,pMenu,pMenu,-431.6,-431.6,-368.5,-368.5,False,False,0,0
+Tab,en-820-32-retry,settled,623,623,progress to keep every achievement.,progress to keep every achievement.,1.5,1.5,pMenu,pMenu,-431.6,-431.6,-368.5,-368.5,False,False,0,0
+Tab,en-820-32-retry,next,0,0,Big Quest,Big Quest,15,15,BUTTON,BUTTON,200.9,200.9,244.9,244.9,True,True,0,0
+Tab,en-820-32-retry,extras,0,0,☰,☰,44.7,44.7,H1,H1,405.2,405.2,435.6,435.6,True,True,0,0
+Tab,en-820-32-retry,centeredExtras,39,39,☰,☰,5.7,5.7,H1,H1,366.2,366.2,396.6,396.6,True,True,0,0
+Tab,de-390-16-retry,stable,0,0,Big Quest,Big Quest,17,17,BODY,BODY,,,,,,,0,0
+Tab,de-390-16-retry,openMax,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Tab,de-390-16-retry,toMax,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Tab,de-390-16-retry,openMia,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,255.9,255.9,299.9,299.9,True,True,0,0
+Tab,de-390-16-retry,toMia,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Tab,de-390-16-retry,pending,0,0,Big Quest,Big Quest,17,17,pKidTrigger,pKidTrigger,190.9,190.9,234.9,234.9,True,True,0,0
+Tab,de-390-16-retry,forward1,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,318.5,318.5,362.5,362.5,True,True,0,0
+Tab,de-390-16-retry,forward2,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,387.5,387.5,431.5,431.5,True,True,0,0
+Tab,de-390-16-retry,forward3,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,505.9,505.9,549.9,549.9,True,True,0,0
+Tab,de-390-16-retry,forward4,0,0,Big Quest,Big Quest,17,17,numbers,numbers,799.2,799.2,821.2,821.2,True,True,0,0
+Tab,de-390-16-retry,afterTab,0,0,Big Quest,Big Quest,17,17,numbers,numbers,799.2,799.2,821.2,821.2,True,True,0,0
+Tab,de-390-16-retry,offline,0,0,Big Quest,Big Quest,17,17,numbers,numbers,999,999,1021,1021,False,False,0,0
+Tab,de-390-16-retry,offlineSettled,0,0,Big Quest,Big Quest,17,17,numbers,numbers,999,999,1021,1021,False,False,0,0
+Tab,de-390-16-retry,reverse1,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,705.7,705.7,749.7,749.7,True,True,0,0
+Tab,de-390-16-retry,reverse2,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,587.3,587.3,631.3,631.3,True,True,0,0
+Tab,de-390-16-retry,reverse3,0,0,Big Quest,Big Quest,17,17,A,A,505.3,505.3,551.3,551.3,True,True,0,0
+Tab,de-390-16-retry,reverse4,0,0,Big Quest,Big Quest,17,17,retry,retry,453.3,453.3,497.3,497.3,True,True,0,0
+Tab,de-390-16-retry,retryFocus,0,0,Big Quest,Big Quest,17,17,retry,retry,453.3,453.3,497.3,497.3,True,True,0,0
+Tab,de-390-16-retry,retryEnter,0,0,Big Quest,Big Quest,17,17,work,work,346.2,346.2,371,371,True,True,0,0
+Tab,de-390-16-retry,delayed,0,0,Big Quest,Big Quest,17,17,work,work,346.2,346.2,371,371,True,True,0,0
+Tab,de-390-16-retry,confirmed,0,0,Big Quest,Big Quest,17,17,pMenu,pMenu,122.9,122.9,166.9,166.9,True,True,0,0
+Tab,de-390-16-retry,settled,0,0,Big Quest,Big Quest,17,17,pMenu,pMenu,122.9,122.9,166.9,166.9,True,True,0,0
+Tab,de-390-16-retry,next,0,0,Big Quest,Big Quest,17,17,BUTTON,BUTTON,122.9,122.9,166.9,166.9,True,True,0,0
+Tab,de-390-16-retry,extras,0,0,☰,☰,42.3,42.3,H1,H1,296.3,296.3,322.3,322.3,True,True,0,0
+Tab,de-390-16-retry,centeredExtras,15,15,☰,☰,27.3,27.3,H1,H1,281.3,281.3,307.3,307.3,True,True,0,0
+Tab,en-390-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Tab,en-390-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,335,335,387.8,387.8,True,True,0,0
+Tab,en-390-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Tab,en-390-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,335,335,387.8,387.8,True,True,0,0
+Tab,en-390-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Tab,en-390-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,261.2,261.2,314,314,True,True,0,0
+Tab,en-390-24-retry,forward1,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,462,462,509.8,509.8,True,True,0,0
+Tab,en-390-24-retry,forward2,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,534.8,534.8,583.3,583.3,True,True,0,0
+Tab,en-390-24-retry,forward3,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,680.9,680.9,731.7,731.7,True,True,0,0
+Tab,en-390-24-retry,forward4,738,738,1 · At a glance · Mia,1 · At a glance · Mia,28.7,28.7,numbers,numbers,406.4,406.4,438.4,438.4,True,True,0,0
+Tab,en-390-24-retry,afterTab,738,738,1 · At a glance · Mia,1 · At a glance · Mia,28.7,28.7,numbers,numbers,406.4,406.4,438.4,438.4,True,True,0,0
+Tab,en-390-24-retry,offline,639,639,Messages and solutions ›,Messages and solutions ›,26.7,26.7,numbers,numbers,711.8,711.8,743.8,743.8,True,True,0,0
+Tab,en-390-24-retry,offlineSettled,639,639,Messages and solutions ›,Messages and solutions ›,26.7,26.7,numbers,numbers,711.8,711.8,743.8,743.8,True,True,0,0
+Tab,en-390-24-retry,reverse1,639,639,Messages and solutions ›,Messages and solutions ›,26.7,26.7,BUTTON,BUTTON,248.3,248.3,299.1,299.1,True,True,0,0
+Tab,en-390-24-retry,reverse2,639,639,Messages and solutions ›,Messages and solutions ›,26.7,26.7,BUTTON,BUTTON,102.3,102.3,150.7,150.7,True,True,0,0
+Tab,en-390-24-retry,reverse3,639,639,Messages and solutions ›,Messages and solutions ›,26.7,26.7,A,A,20.3,20.3,66.3,66.3,True,True,0,0
+Tab,en-390-24-retry,reverse4,601,601,Try again,Try again,10.7,10.7,retry,retry,-0.3,-0.3,50.3,50.3,True,True,0,0
+Tab,en-390-24-retry,retryFocus,601,601,Try again,Try again,10.7,10.7,retry,retry,-0.3,-0.3,50.3,50.3,True,True,0,0
+Tab,en-390-24-retry,retryEnter,601,601,progress to keep every achievement.,progress to keep every achievement.,28.4,28.4,work,work,-157,-157,-119.9,-119.9,False,False,0,0
+Tab,en-390-24-retry,delayed,601,601,progress to keep every achievement.,progress to keep every achievement.,28.4,28.4,work,work,-157,-157,-119.9,-119.9,False,False,0,0
+Tab,en-390-24-retry,confirmed,601,601,1 · At a glance · Mia,1 · At a glance · Mia,66.8,66.8,pMenu,pMenu,-415.4,-415.4,-365.1,-365.1,False,False,0,0
+Tab,en-390-24-retry,settled,601,601,1 · At a glance · Mia,1 · At a glance · Mia,66.8,66.8,pMenu,pMenu,-415.4,-415.4,-365.1,-365.1,False,False,0,0
+Tab,en-390-24-retry,next,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,188.8,188.8,232.8,232.8,True,True,0,0
+Tab,en-390-24-retry,extras,0,0,☰,☰,41.3,41.3,H1,H1,341.4,341.4,367.4,367.4,True,True,0,0
+Tab,en-390-24-retry,centeredExtras,98,98,👪 Grown-ups area,👪 Grown-ups area,26.4,26.4,H1,H1,243.4,243.4,269.4,269.4,True,True,0,0
+Tab,de-820-24-retry,stable,0,0,Big Quest,Big Quest,16,16,BODY,BODY,,,,,,,0,0
+Tab,de-820-24-retry,openMax,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Tab,de-820-24-retry,toMax,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Tab,de-820-24-retry,openMia,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,309.4,309.4,362.2,362.2,True,True,0,0
+Tab,de-820-24-retry,toMia,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Tab,de-820-24-retry,pending,0,0,Big Quest,Big Quest,16,16,pKidTrigger,pKidTrigger,235.6,235.6,288.4,288.4,True,True,0,0
+Tab,de-820-24-retry,forward1,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,403.9,403.9,451.7,451.7,True,True,0,0
+Tab,de-820-24-retry,forward2,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,480.7,480.7,529.1,529.1,True,True,0,0
+Tab,de-820-24-retry,forward3,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,591.9,591.9,642.7,642.7,True,True,0,0
+Tab,de-820-24-retry,forward4,0,0,Big Quest,Big Quest,16,16,numbers,numbers,985.9,985.9,1017.9,1017.9,True,True,0,0
+Tab,de-820-24-retry,afterTab,0,0,Big Quest,Big Quest,16,16,numbers,numbers,985.9,985.9,1017.9,1017.9,True,True,0,0
+Tab,de-820-24-retry,offline,0,0,Big Quest,Big Quest,16,16,numbers,numbers,1224.9,1224.9,1256.9,1256.9,False,False,0,0
+Tab,de-820-24-retry,offlineSettled,0,0,Big Quest,Big Quest,16,16,numbers,numbers,1224.9,1224.9,1256.9,1256.9,False,False,0,0
+Tab,de-820-24-retry,reverse1,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,830.9,830.9,881.7,881.7,True,True,0,0
+Tab,de-820-24-retry,reverse2,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,719.7,719.7,768.1,768.1,True,True,0,0
+Tab,de-820-24-retry,reverse3,0,0,Big Quest,Big Quest,16,16,A,A,637.7,637.7,683.7,683.7,True,True,0,0
+Tab,de-820-24-retry,reverse4,0,0,Big Quest,Big Quest,16,16,retry,retry,579.1,579.1,629.7,629.7,True,True,0,0
+Tab,de-820-24-retry,retryFocus,0,0,Big Quest,Big Quest,16,16,retry,retry,579.1,579.1,629.7,629.7,True,True,0,0
+Tab,de-820-24-retry,retryEnter,0,0,Big Quest,Big Quest,16,16,work,work,422.4,422.4,459.6,459.6,True,True,0,0
+Tab,de-820-24-retry,delayed,0,0,Big Quest,Big Quest,16,16,work,work,422.4,422.4,459.6,459.6,True,True,0,0
+Tab,de-820-24-retry,confirmed,0,0,Big Quest,Big Quest,16,16,pMenu,pMenu,160,160,210.3,210.3,True,True,0,0
+Tab,de-820-24-retry,settled,0,0,Big Quest,Big Quest,16,16,pMenu,pMenu,160,160,210.3,210.3,True,True,0,0
+Tab,de-820-24-retry,next,0,0,Big Quest,Big Quest,16,16,BUTTON,BUTTON,163.2,163.2,207.2,207.2,True,True,0,0
+Tab,de-820-24-retry,extras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,379.9,379.9,True,True,0,0
+Tab,de-820-24-retry,centeredExtras,0,0,☰,☰,45.3,45.3,H1,H1,349.4,349.4,379.9,379.9,True,True,0,0
+Kontrolle,de-390-16-retry,stable,0,,Big Quest,,17,,BODY,,,,,,,,0,
+Kontrolle,de-390-16-retry,openMax,0,,Big Quest,,17,,BUTTON,,255.9,,299.9,,True,,0,
+Kontrolle,de-390-16-retry,toMax,0,,Big Quest,,17,,pKidTrigger,,190.9,,234.9,,True,,0,
+Kontrolle,de-390-16-retry,openMia,0,,Big Quest,,17,,BUTTON,,255.9,,299.9,,True,,0,
+Kontrolle,de-390-16-retry,toMia,0,,Big Quest,,17,,pKidTrigger,,190.9,,234.9,,True,,0,
+Kontrolle,de-390-16-retry,pending,0,,Big Quest,,17,,pKidTrigger,,190.9,,234.9,,True,,0,
+Kontrolle,de-390-16-retry,afterLegacyShot,570,,1 · Auf einen Blick · Mia,,14.9,,pKidTrigger,,-379.1,,-335.1,,False,,0,
+Kontrolle,de-390-16-retry,focus,570,,1 · Auf einen Blick · Mia,,14.9,,numbers,,229.2,,251.2,,True,,0,
+Kontrolle,de-390-16-retry,moveNext,570,,1 · Auf einen Blick · Mia,,14.9,,forces,,392.4,,414.4,,True,,0,
+Kontrolle,de-390-16-retry,afterTab,570,,1 · Auf einen Blick · Mia,,14.9,,numbers,,229.2,,251.2,,True,,0,
+Kontrolle,de-390-16-retry,offline,521,,👋 Neu hier?,,76.2,,numbers,,478,,500,,True,,0,
+Kontrolle,de-390-16-retry,retryFocus,53,,Be curious. Be brave. Keep growing.,,18.2,,retry,,400.3,,444.3,,True,,0,
+Kontrolle,de-390-16-retry,retryEnter,53,,Be curious. Be brave. Keep growing.,,18.2,,work,,293.2,,318,,True,,0,
+Kontrolle,de-390-16-retry,refocus,53,,Be curious. Be brave. Keep growing.,,18.2,,numbers,,765.7,,787.7,,True,,0,
+Kontrolle,de-390-16-retry,delayed,53,,Be curious. Be brave. Keep growing.,,18.2,,numbers,,765.7,,787.7,,True,,0,
+Kontrolle,de-390-16-retry,confirmed,53,,Be curious. Be brave. Keep growing.,,18.2,,numbers,,650.5,,672.5,,True,,0,
+Kontrolle,de-390-16-retry,settled,53,,Be curious. Be brave. Keep growing.,,18.2,,numbers,,650.5,,672.5,,True,,0,
+Kontrolle,de-390-16-retry,extras,0,,☰,,42.3,,H1,,296.3,,322.3,,True,,0,
