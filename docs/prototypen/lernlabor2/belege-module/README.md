@@ -24,3 +24,15 @@ Autor: tatsächlicher nativer Codex-Entwickler `dev_ll2_raum_20261216`, Task `BQ
 - [Polygon-Delta](raum-polygon-delta.json): vier normale und vier gekreuzte Kantenfolgen nach der letzten Kantendarstellungskorrektur.
 
 Die breiteren Prüfungen liegen vor diesen letzten beiden isolierten Änderungen. Reine Werkzeugwege prüfen konkrete Modellhandlungen; eine zusätzliche Antworteingabe wird nur dort gefordert, wo die tatsächliche Aufgabe sie verlangt. Offene Erklärung, Realmessung und Tätigkeit bleiben menschlich zu besprechen. Keine Geräte-, Kinder- oder Wirkungsabnahme.
+
+## Numerik/Geld/Muster
+
+Autor: tatsächlicher nativer Codex-Entwickler `dev_ll2_numerik_20261216`, Task `BQ-LL-G3-MOCK-20261216-06`, Ziel V2 unverändert. [Eigene Endrückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784135174), Commit `55d92174ff6cf34360963cff3aea65fcfda0d589`. [Atlas-Dateimanifest](numerik-manifest.json) bindet die übernommenen vier Dateien und die unverändert kopierten Originalzusammenfassungen.
+
+- [Isolation/Serialisierung/Initialzustände](numerik-audit.json)
+- [Normal- und Undo-Fälle](numerik-normal.json)
+- [Fachliche Fehler-/Grenzfälle](numerik-error.json)
+- [Chromium-Bedienung](numerik-browser.json)
+- [Gezielte späte Änderungen](numerik-focused.json)
+
+Das sind eigene zusammengefasste Prüfergebnisse, kein vollständiger Rohaktionslog. Zwei frühere temporäre Browseradapterläufe waren abgebrochen; erst der nachfolgende Bedienlauf wurde beendet. Die letzte API-/Fact-family-/Paritätskorrektur ist im eigenen Handback als gezielt nachgeprüft abgegrenzt. Keine unabhängige oder integrierte Gesamtprüfung daraus ableiten. Zwei feste Varianten je Art sind kein universeller Generator.

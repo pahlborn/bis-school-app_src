@@ -1,0 +1,15 @@
+{
+  "keyboardStartChoice": true,
+  "alternateStartPath": [
+    100,
+    30,
+    7
+  ],
+  "negativeCompensation": true,
+  "widths": [
+    390,
+    820
+  ],
+  "workedViews": 120,
+  "pageErrors": []
+}
