@@ -25,6 +25,8 @@ Autor: tatsächlicher nativer Codex-Entwickler `dev_ll2_raum_20261216`, Task `BQ
 
 Die breiteren Prüfungen liegen vor diesen letzten beiden isolierten Änderungen. Reine Werkzeugwege prüfen konkrete Modellhandlungen; eine zusätzliche Antworteingabe wird nur dort gefordert, wo die tatsächliche Aufgabe sie verlangt. Offene Erklärung, Realmessung und Tätigkeit bleiben menschlich zu besprechen. Keine Geräte-, Kinder- oder Wirkungsabnahme.
 
+Spätere notwendige API-Ergänzung: `d1c0e0d2969ade3adc26e46e1ff14c56fadd37b2` ergänzt ausschließlich den Rendererexport `paper(task)` als lokalisierten Klartext aus dem vorhandenen Materialauftrag; auch die eigene Papierroute verwendet ihn. [Eigene tatsächliche Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784689109) mit sechs gezielten DE/EN-Aufrufen. Die darüber aufgeführten breiten Belege bleiben an `324c48e` gebunden. Gemeinsames Papierpanel und endgültige Bytes werden durch den Owner und die unabhängige Gesamtprüfung zusätzlich geprüft.
+
 ## Numerik/Geld/Muster
 
 Autor: tatsächlicher nativer Codex-Entwickler `dev_ll2_numerik_20261216`, Task `BQ-LL-G3-MOCK-20261216-06`, Ziel V2 unverändert. [Eigene Endrückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784135174), Commit `55d92174ff6cf34360963cff3aea65fcfda0d589`. [Atlas-Dateimanifest](numerik-manifest.json) bindet die übernommenen vier Dateien und die unverändert kopierten Originalzusammenfassungen.
