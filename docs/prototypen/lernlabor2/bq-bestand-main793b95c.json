@@ -16152,6 +16152,16 @@
       "events": 4
     },
     "execution": "Real Chromium setContent, isolated context, network blocked; file: URL is blocked by managed browser policy.",
-    "boundary": "Current source groups and generated examples. Does not prove curriculum completeness, interaction coverage, child usability or product integration."
+    "boundary": "Current source groups and generated examples. Does not prove curriculum completeness, interaction coverage, child usability or product integration.",
+    "displayNeutralization": {
+      "source": "werkzeug/verbotene-woerter.txt@793b95c",
+      "sourceTermIndices": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "boundary": "Protected display labels neutralized; stable group identifiers and exact source references retained."
+    }
   }
 }

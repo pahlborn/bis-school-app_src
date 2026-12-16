@@ -1,4 +1,72 @@
-# Lernlabor2 · begrenzte Zwischenprobe R1b
+# Lernlabor 2 · Integration R2
+
+Tatsächlicher technischer Codex-Owner · Auftrag `BQ-LL-G3-MOCK-20261216-04-R2` · Ziel V2 unverändert gemäß [kanonischem Ziel](../../konzept/lernlabor2-grade3.md). Originalauftrag, ATLAS-EL R03@6b321cdf, Nova und LEXA L1 wurden selbst gelesen; ihre Links stehen im erhaltenen R1-Archiv unten. Kein Claude-/Forge-Lauf oder unabhängiges Abnahmeurteil wird behauptet.
+
+Die [eigenständige EinzelHTML](../lernlabor2.html) enthält sämtliche Daten, Schriften, BQ-Bausteine und Skripte: 3329868 Byte, SHA256 `ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441`. Exakte Eingangsrefs und Dateihashes stehen im [Buildmanifest](build-manifest.json). Das Manifest belegt seine Bauassertionen, keine Funktionsabnahme. Produktdateien und das alte V12-Labor wurden nicht geändert.
+
+## Verschiedene Zählgrößen und Herkunft
+
+| Auswahlangebote | Tatsächlicher Umfang |
+| --- | --- |
+| 129 Quellenarten | 60 Numerik/Geld/Muster, 40 Raum/Messen/Uhr, 29 Daten/Logik/Coding; je zwei explizite synthetische Beispiele der Modulautoren |
+| 177 technische BQ-Gruppen | 708 aktuelle Quellbeispiele: 603 Auswahl-, 89 Zahl- und 16 Reihenfolgeantworten |
+| 3 BQ-Studios | Konkrete Checklisten und eigene Planung zu Tätigkeiten; Besprechung, keine behauptete Aufnahme-/Uploadintegration |
+| 309 Katalogeinträge | Summe verschiedener Auswahlangebote, keine Zahl pädagogischer Aufgabenarten |
+
+BQ wurde frisch aus `793b95c5291056023b617595c33992253082731e`/0.166.12-beta inventarisiert: sieben Fächer, 25 Quests, 154 reguläre Gruppen, 21 Vorschaugruppen und zwei Archivgruppen; Studios separat. 40 Gruppen haben nur ein festes Quellbeispiel. Dort bleibt „anderes Beispiel“ deaktiviert; keine weiteren BQ-Fixtures werden erfunden. Geschützte Anzeigetitel sind neutralisiert, Gruppencodes und genaue Quellenrefs bleiben erhalten. [Bestand](bq-bestand-main793b95c.json), [Studios](bq-studios-main793b95c.json), [Inventurhelfer](bq-inventar.mjs).
+
+Der Herkunftsfilter `BQ` gilt ausschließlich für tatsächliche BQ-Fixtures und Studios. Die neuen 129 Beispiele beruhen auf Oxford/Ontario. „Laborbeispiel“ bedeutet nicht „diese Art fehlt in BQ“. Scout hat 16 konkrete Funktionsnachbarn geprüft; der vollständige technische Census ist keine vollständige pädagogische Zuordnung. Diese Grenze bleibt in den geschlossenen Erwachsenendetails. BQ-Aufträge behalten ihre Quellsprache; DE/EN-Bedienung ist keine curriculare Übersetzungsabnahme.
+
+Die [Quellenmatrix](../../konzept/lernlabor2-grade3-quellenmatrix.json) stammt aus Scouts Originalcommit `67839f6e88d696050d56482d8cf29f525782607d`, mit separat übernommener Korrektur `d4929a2b561efdb13ba15e55bbe304e671d98049`. Aktuelle JSON-SHA256: `7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8`. Die Korrektur wahrt dieselben 129 IDs und präzisiert Summanden-Umordnung, Einheiteninvarianz sowie Vorhersagen zu Mittelwert/Modalwert. Konkrete Exemplare belegen keine universellen Generatoren für alle Zahlen-, Einheiten- oder Schwierigkeitsvarianten.
+
+## Integrierte Bedienung und Paketprovenienz
+
+Fach → Bereich/Quest → Art/BQ-Gruppe → Beispiel ist der gemeinsame Weg. Suche, Herkunftsfilter und vollständige Eintragsliste ergänzen ihn. Die Kinderkarte erscheint sofort; Quellen, Bewertungsgrenzen, Implementierungsstand und Wegdaten bleiben geschlossen unter „Für Erwachsene“. Die Honig-Oberfläche nutzt unveränderte BQ-Bausteine mit Fredoka/Nunito vom festgelegten aktuellen Quellstand.
+
+Der [Dispatcher](dispatcher.mjs) verbindet Typ-ID und Familie. Eine Instanz bleibt beim Wegwechsel gleich; jeder Weg behält eigene Werte, Modellhandlungen, Rückschritte und Prüfungen. Sprache, Papieransicht und Hilfe ersetzen keine Antwort. Aufträge stammen aus `Renderer.prompt(task)` beziehungsweise den tatsächlichen Instanztexten. Der Beispielwähler nutzt die konkreten Modulmetadaten `examples`, `exemplarVariants` oder `variants`.
+
+Denkanstoß, anderes Beispiel und angeforderte Lösung werden getrennt protokolliert. Offene/reale Tätigkeiten setzen `discussionShown`, kein erfundenes `solutionShown`. Die zweite Modellgruppe bleibt vor beiden Wahrscheinlichkeitsvorhersagen mit zwei Gründen verborgen; auch die allgemeine Lösungsansicht respektiert die drei kanonischen Freigabebedingungen. JSON exportiert sichtbaren Auftrag und gegebene Darstellung statt privater Prüfdaten. HTML-Download liefert eine frische App; „Meine Wege als JSON speichern“ ist separat erreichbar.
+
+BQ-Hilfetexte stammen aus `guidance`/`q.tip` von `index.html:2205–2244` am Quellstand `793b95c`. 674 der 708 Beispiele haben einen offenen Text nach konservativer Antwortprüfung. Das ist keine vollständige unabhängige semantische Prüfung aller Hilfen und kein erfundener universeller Kopfrechenweg. Vorhandenes Antwortprinzip und neues Laborwerkzeug werden nicht gleichgesetzt.
+
+| Paket | Originalcommit / tatsächlich gesicherte eigene Rückgabe |
+| --- | --- |
+| Numerik | `55d92174ff6cf34360963cff3aea65fcfda0d589` · [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784135174) |
+| Raum | `324c48e1e7ee272da5184d782553b7f69b22647e` · [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783869671) |
+| Daten | `d489266ff53fcc4019d50911361eb12d44687067` · [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783761352) |
+
+Die Originalcommits sind als Vorfahren integriert; ihre Komponentenbelege sind eigene Entwicklerprüfungen. Der [Familienvertrag](vertrag.md) nennt konkrete Exporte und Actionattribute. Owner-Integrationsdeltas erhalten `board:0`, führen gemeinsame Button-Klassen korrekt zusammen, injizieren tatsächliche Browserzeit für Timer und schützen Vorhersagefreigabe/Export. Drei Numerik-Randfarben verwenden `--bq-line` statt der BQ-Breitenvariable `--bq-border`; 1 px berechnete Randbreite wurde gezielt in Chromium belegt.
+
+Das begrenzte Raum-API-Delta `d1c0e0d2969ade3adc26e46e1ff14c56fadd37b2` wurde nach [eigener gesicherter Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784689109) als Originalcommit integriert: `Renderer.paper(task)` liefert denselben konkreten Materialtext für eigenen Papierweg und gemeinsamen Papierpanel. Raum-Aufträge werden korrekt durch `Renderer.prompt(task)` erzeugt; `task.prompt` ist dort kein Pflichtfeld.
+
+## Eigene Prüfbelege
+
+| Beleg | Tatsächlich geprüfter Umfang |
+| --- | --- |
+| [BQ-Antwortprobe](belege-r2/bq-pruefergebnis.json) | HTML-SHA `0426e0714ad625b8c5c3024e539ad8108e1c21f88c02af4f35aba9fcb21c254c`: alle 708 Beispiele mit DOM-Bedienung bis zur sichtbaren Antwortprüfung; drei Antwortformen, drei Studios, 390/820/1280 px. Keine unabhängige Quellenantwort- oder Curriculumabnahme. |
+| [Gesamtintegration](belege-r2/integration-pruefergebnis.json) | HTML-SHA `64818b4a4b4cb58df5556400805472bd9a01f58a207c9195eb1f4426f6bce2ae`: alle 129 Quellenarten und 344 angebotenen Wege bei 390 DE / 820 DE / 1280 EN, insgesamt 1032 Anfangsansichten ohne horizontalen Überlauf/JS-Fehler. Dazu neun konkrete Bedienfälle. Anfangsansichten belegen keine Lösung jedes Wegs. |
+| Neun konkrete Fälle | Stellenwert mit `board:0`/getrennte Tafel; Kompensation 58+29 mit +30−1/Fehler/Hilfe/anderes Beispiel/Lösung; Code-Zwischenwerte; Venn mit separatem Weg/Papier-Rückkehr; beide Wahrscheinlichkeitsvorhersagen plus zwei Gründe vor Gruppe B/geschützter JSON-Export; ungültige→korrigierte Uhrzeit; tatsächliche Timerzeit/Besprechung; Netz mit Rückschritt/Korrektur; globale Eintragsliste/EN-Marke. |
+| [Begrenzte Abschlussprobe](belege-r2/abschluss-pruefergebnis.json) | Exakter End-SHA im Bericht: gezielte Prüfung der letzten Varianten-/Papierintegration, aktuelle Bilder, drei BQ-Antwortformen, Studio und echter Browser-HTML-Download. Keine erneute breite Serie. |
+
+Zwei Gesamtläufe brachen im Prüfadapter ab: er suchte zunächst `.ll2-way` statt `[data-way]`, danach Raumfelder nur unter `data-extra.key` statt auch `data-input=hour`. Die 1032 bereits bestandenen Anfangsansichten wurden am identischen SHA ausdrücklich wiederverwendet; [ursprünglicher Bericht](belege-r2/integration-initialansichten.json). Kein Produktfehler oder bestandener Gesamtlauf wird aus diesen Abbrüchen behauptet. Die Abschlussprobe fand den echten Katalogfehler „nur ein Beispiel auswählbar“. Beim anschließenden Adapterlauf zeigte sich außerdem, dass Raum Aufträge über den vereinbarten Renderer statt `task.prompt.de` liefert; dieser Abbruch zählt nicht als bestanden. Der Abschlussbericht belegt nur seinen später tatsächlich ausgeführten Endstand.
+
+Alle Browserbelege verwenden echten Chromium, identische HTML-Bytes über `page.setContent`, frische Offline-Kontexte und vorhandenes Playwright. Tatsächliche `file:`-Öffnung war mit `ERR_BLOCKED_BY_ADMINISTRATOR` blockiert; die verwaltete URL-Policy wurde nur gelesen. Browserdownload/erneute Darstellung seiner gespeicherten Bytes sind kein bestandener Nachweis der Dateiöffnung auf Nutzergeräten. Kein Hosting oder Installation. CI, Safari/iPad, Screenreader, Kindtest und Lernwirkung bleiben ungeprüft. Unabhängige UI-/Sprach-/Funktionsprüfungen am finalen Stand bleiben offen; der Owner bleibt für echte Reviewfunde zuständig.
+
+Aktuelle Bilder: [Material 390](belege-r2/integrated-material-390-de.png), [820](belege-r2/integrated-material-820-de.png), [1280](belege-r2/integrated-material-1280-de.png). Frühere Bilder gehören zum SHA des Gesamtintegrationsberichts: [Kompensation](belege-r2/integrated-compensation-support-1280.png), [Vorhersagen nach Offenlegung](belege-r2/integrated-population-revealed-1280.png), [gefaltetes Netz](belege-r2/integrated-net-worked-1280.png).
+
+## Reproduzieren ohne Installation oder Server
+
+```bash
+node docs/prototypen/lernlabor2/bauen.mjs --require-all
+node docs/prototypen/lernlabor2/integration-pruefen.mjs --all
+node docs/prototypen/lernlabor2/abschluss-pruefen.mjs
+```
+
+Das sind nachvollziehbare Werkzeuge, keine Aufforderung zu unbegründeten Wiederholungsschleifen. `bq-pruefen.mjs` enthält die vollständige BQ-Antwortprobe. Alte R1-Prüfskripte unten sind historische Belege, nicht die Prüfschnittstelle der neuen Integration.
+
+## Archivierter Checkpoint R1b
+
+Der folgende Text bleibt als historischer Bericht zum Commit `d18f402b9a8600862724aabcbf04edfc44f69408` erhalten. Seine zweitypige HTML und seine Aussagen zum noch offenen Ausbau beschreiben ausschließlich R1, nicht die aktuelle oben dokumentierte Integration.
 
 Tatsächlicher technischer Codex-Owner · Auftrag BQ-LL-G3-MOCK-20261216-04 · Epic BQ-LL-G3-E1 · Ziel V2 unverändert. [Originalauftrag](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7781093481), [ATLAS-EL R03@6b321cdf](https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/ATLAS-ENTWICKLUNGSLEITFADEN.md), [Nova](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7781321104) und [LEXA L1](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7781512921) wurden tatsächlich gelesen. Keine Claude-/Forge-Identität, Fachabnahme oder Monitorveröffentlichung behauptet.
 

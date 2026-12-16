@@ -1,0 +1,102 @@
+{
+  "source": "793b95c5291056023b617595c33992253082731e",
+  "path": "index.html",
+  "line": 2859,
+  "studios": {
+    "grow": {
+      "name": "My Work Checklist",
+      "sub": "Tick what you did in your work this week",
+      "color": "var(--w-grow)",
+      "icon": "grow",
+      "intro": "The teachers asked for these habits. Tick each one when you did it in your work this week. Start with one.",
+      "checks": [
+        "I wrote the unit after every measurement (cm, m, g).",
+        "I finished my bar graph: title, labels and numbers on the side.",
+        "I answered EVERY question on the worksheet.",
+        "My hypothesis says what will happen AND why.",
+        "Every sentence starts with a capital letter.",
+        "Names, places, days and months have a capital letter.",
+        "Every sentence ends with . ? or !",
+        "My examples are specific and personal (who, when, where).",
+        "I explained HOW I know (distances, halfway point).",
+        "I tried more than one combination, not just the same number.",
+        "I checked that my answer is reasonable (estimate first).",
+        "I read the word problem twice and underlined the numbers.",
+        "In a two-step problem I wrote down the middle result."
+      ],
+      "extraTitle": "How to use it",
+      "extra": [
+        "Choose one habit for this week and tell a grown-up which one.",
+        "After each piece of work, read the list and tick what you did.",
+        "When all are ticked, celebrate and pick a new focus!"
+      ],
+      "tips": [
+        "Show your thinking, label your work and try a second way to check."
+      ]
+    },
+    "read": {
+      "name": "Lese-Studio (Deutsch)",
+      "sub": "Leseaufnahme Herbst: üben, dann aufnehmen",
+      "color": "var(--w-read)",
+      "icon": "read",
+      "intro": "Suche dir eine Seite aus deinem Lesebuch aus. Lies den Text zwei- bis dreimal laut vor. Wenn du ihn flüssig lesen kannst, nimm dich hier auf und hör dich an. Die beste Aufnahme lädst du dann auf die Lernplattform deiner Klasse hoch.",
+      "recorder": true,
+      "checks": [
+        "Eine Seite aus meinem Lesebuch ausgesucht",
+        "1. Mal laut gelesen",
+        "2. Mal laut gelesen",
+        "3. Mal laut gelesen, jetzt flüssig!",
+        "Aufgenommen, angehört und auf die Lernplattform hochgeladen"
+      ],
+      "extraTitle": "Aufwärmen: Zungenbrecher",
+      "extra": [
+        "Fischers Fritz fischt frische Fische, frische Fische fischt Fischers Fritz.",
+        "Blaukraut bleibt Blaukraut und Brautkleid bleibt Brautkleid.",
+        "Zwischen zwei Zwetschgenzweigen zwitschern zwei Schwalben.",
+        "Acht alte Ameisen aßen am Abend Ananas."
+      ],
+      "tips": [
+        "Lies langsam und deutlich, nicht schnell.",
+        "Mach bei Punkten eine kleine Pause.",
+        "Stolperst du über ein Wort? Lies den Satz noch einmal."
+      ]
+    },
+    "stage": {
+      "name": "the Peter Pan stage show Rehearsal",
+      "sub": "Songs for the Primary Production",
+      "color": "var(--w-stage)",
+      "icon": "stage",
+      "intro": "the Peter Pan stage show is a Peter Pan story. Learn the words and melody of each song, a little every day. Tick a song once you can sing it without looking.",
+      "timer": true,
+      "checks": [
+        "Nobody Wants To Grow Old (everyone’s audition song)",
+        "Higher and Higher (solo audition song)",
+        "Tick-Tock Crocodile",
+        "Here In Neverland",
+        "I know my lines",
+        "I know my dance moves"
+      ],
+      "extraTitle": "Production rules",
+      "extra": [
+        "Learn your lines, songs and dances.",
+        "Come to every rehearsal ready to work.",
+        "Listen to the directors and help your cast mates."
+      ],
+      "tips": [
+        "Sing along with the recording first, then without it.",
+        "Practise the hard line five times in a row.",
+        "Record yourself and listen back, just like the Leseaufnahme!"
+      ]
+    }
+  },
+  "displayNeutralization": {
+    "source": "werkzeug/verbotene-woerter.txt@793b95c",
+    "sourceTermIndices": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "boundary": "Only protected display wording neutralized; stable original source reference and studio identifiers retained."
+  }
+}
