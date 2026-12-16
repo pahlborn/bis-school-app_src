@@ -609,7 +609,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Vergleiche bei beiden Paaren Eingabe und Ausgabe. Welche Additionszahl könnte zu beiden passen?",
      "Prüfe deinen Vorschlag zuerst an beiden gegebenen Paaren. Für eine gesuchte Eingabe kannst du deine Additionsregel rückgängig machen."
     ],
-    "paper": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+    "paper": "Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
     "assessmentBoundary": "Die Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen."
    },
    "G3-PAT-GROW": {
