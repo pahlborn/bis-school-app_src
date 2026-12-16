@@ -53,7 +53,7 @@ export function createDatenLogikRenderer(M,H,C){
   if(t.kind==='code-create')return `${grid(t,s.path)}${program(t,r,s)}${r==='code-blocks'?`<div class="dlc-controls">${b(r,{type:'step'},L.step)}${b(r,{type:'run'},L.run)}</div>`:''}<p>${e(L.start)}: ${String.fromCharCode(65+t.seed.start[0])}${t.seed.start[1]+1}</p>`;
   if(t.kind==='code-concurrent'){
    const serialA=Math.min(s.sequential,t.seed.beats)*t.seed.rates[0],serialB=Math.max(0,s.sequential-t.seed.beats)*t.seed.rates[1];
-   return `<div class="dlc-table"><div class="dlc-table-row dlc-row3"><strong>${e(L.beat)}</strong><strong>A</strong><strong>B</strong></div>${s.table.map((row,i)=>`<div class="dlc-table-row dlc-row3"><span>${i+1}</span>${row.map((v,j)=>numeric(t,r,'beat-value',v,`beat-${i}-${j}`,`${L.trace} ${i+1}, ${j?'B':'A'}`,{index:i,track:j})).join('')}</div>`).join('')}</div>${r==='parallel-tracks'?`${b(r,{type:'tick'},L.sharedTick,'',s.tick===t.seed.beats)}<p>${e(L.shared)} · ${e(L.beat)} ${s.tick}: A ${s.tick*t.seed.rates[0]}, B ${s.tick*t.seed.rates[1]}</p>`:''}${b(r,{type:'serial-tick'},L.serialTick,'',s.sequential===t.seed.beats*2)}<p>${e(L.serial)} · ${e(L.beat)} ${s.sequential}: A ${serialA}, B ${serialB}</p>${note(t,r,s)}`;
+   return `<p class="bq-muted">${e(L.concurrentTraceBoundary)}</p><div class="dlc-table"><div class="dlc-table-row dlc-row3"><strong>${e(L.beat)}</strong><strong>A</strong><strong>B</strong></div>${s.table.map((row,i)=>`<div class="dlc-table-row dlc-row3"><span>${i+1}</span>${row.map((v,j)=>numeric(t,r,'beat-value',v,`beat-${i}-${j}`,`${L.trace} ${i+1}, ${j?'B':'A'}`,{index:i,track:j})).join('')}</div>`).join('')}</div>${r==='parallel-tracks'?`${b(r,{type:'tick'},L.sharedTick,'',s.tick===t.seed.beats)}<p>${e(L.shared)} · ${e(L.beat)} ${s.tick}: A ${s.tick*t.seed.rates[0]}, B ${s.tick*t.seed.rates[1]}</p>`:''}${b(r,{type:'serial-tick'},L.serialTick,'',s.sequential===t.seed.beats*2)}<p>${e(L.serial)} · ${e(L.beat)} ${s.sequential}: A ${serialA}, B ${serialB}</p>${note(t,r,s)}`;
   }
   return `${t.kind==='code-alter'?`${input(t,r,'prediction',s.prediction,'prediction',L.prediction,s.originalSeen?'readonly':'')}${b(r,{type:'run-original'},L.original,'',s.originalSeen)}${turtlePath(s.originalPath,L.originalPath)}`:''}${r!=='unfold'?numeric(t,r,'repeat',s.repeat,'repeat',L.repeat):''}${program(t,r,s)}${b(r,{type:'run'},L.run)}${turtlePath(s.path,L.newPath)}${note(t,r,s)}`;
  }
@@ -231,8 +231,13 @@ export function createDatenLogikRenderer(M,H,C){
  }
  const hintCount=task=>C.types[task.typeId].hints.length;
  const hint=(task,index)=>`<p>${e(C.types[task.typeId].hints[Math.max(0,Math.min(hintCount(task)-1,index))])}</p>`;
+ function paper(task){
+  if(task.typeId!=='G3-CODE-CONCURRENT')return task.paper?.[lang]||'';
+  const [a,b]=task.seed.rates,unit=n=>lang==='de'?(n===1?'Feld':'Felder'):(n===1?'cell':'cells');
+  return format(C.types[task.typeId].paper,{a,b,beats:task.seed.beats,unitA:unit(a),unitB:unit(b)});
+ }
  const prompt=task=>lang==='de'&&task.typeId==='G3-CHANCE-NOREPLACE'?task.prompt.de.replace(`zwei ${w(task.seed.target)} Karten`,`zwei ${L.cardAdjective[task.seed.target]} Karten`):task.prompt[lang];
- return {given,route,worked,hint,hintCount,prompt};
+ return {given,route,worked,hint,hintCount,prompt,paper};
 }
 export const DATEN_LOGIK_STYLE = `
 .dlc-mean-pool{border:1px solid #b8a98d;border-radius:10px;padding:10px;margin-block:10px}.dlc-worked-share{border:2px solid #946a0b;background:#fff8e4}.dlc-worked-frequency{width:100%;border-collapse:collapse;table-layout:fixed;margin-block:12px}.dlc-worked-frequency caption{text-align:left;font-weight:700;margin-block:6px}.dlc-worked-frequency th,.dlc-worked-frequency td{padding:8px 4px;border-bottom:1px solid #c8bba5;text-align:left;vertical-align:middle;font-size:.9em;overflow-wrap:normal;hyphens:auto}.dlc-worked-frequency th:first-child{width:22%}.dlc-worked-frequency th:nth-child(2){width:43%}.dlc-worked-mode{background:#fff0be}.dlc-worked-mode th[scope=row]{border-inline-start:4px solid #946a0b}.dlc-mode-badge{display:block;font-size:.85em;font-weight:700}
