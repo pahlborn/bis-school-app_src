@@ -4869,6 +4869,8 @@ function glanceNews(base,now){
 function glanceForecast(p){
   if(!(p.right>0&&p.right<=20))return false;
   const rows=store.get('ev',{})[p.k]||[];
+  // A school rating without a recorded score cannot support a task count.
+  if(!rows.length)return false;
   const next=Array.from({length:p.right},()=>[dayKey(),2,1,true]);
   return secureEvidence(rows.concat(next).slice(-EVIDENCE_MAX));
 }
@@ -4964,7 +4966,9 @@ function glanceHTML(visit){
   const g=activeGap(),base=visit||glanceBase(),now=glanceNow(),progress=rankProgress();
   const hasStand=activity.last||progress.secure||rankIdx(now.rank)>0;
   // Do not turn the automatic starter set into an observed focus.
-  const focus=hasStand||focusManualMode()||schoolData()?focusTopics().filter(k=>visible.has(k)):[];
+  const hasFocusData=focusManualMode()||activity.last||progress.secure||
+    schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn);
+  const focus=hasFocusData?focusTopics().filter(k=>visible.has(k)):[];
   const qs=g?g.quests:[classTopics().find(k=>focus.includes(k))||focus[0]].filter(Boolean);
   const p=g&&gapProgress(g),k=p?p.k:qs[0];
   const ideas=(HELP_Q[k]?.[PL()][2]||[]).map(parentHomeIdea);
@@ -5000,7 +5004,11 @@ function refreshPendingGlance(){
   const occurrence=card.contains(active)?matchingLinks(card).indexOf(active):-1;
   card.replaceWith(next);
   bqPresent(next);qualifyParentLinks(next);bindParentTopicLinks(next);
-  if(occurrence>=0)matchingLinks(next)[occurrence]?.focus({preventScroll:true});
+  if(occurrence>=0){
+    // If the secure row disappears, retain focus on the same Quest in the goal.
+    const remaining=matchingLinks(next);
+    (remaining[occurrence]||remaining[0])?.focus({preventScroll:true});
+  }
 }
 function bindParentTopicLinks(body){
   body.querySelectorAll('[data-psubj],[data-pmore],[data-pquest]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault(); navigateParent('#eltern/fach/'+(b.dataset.psubj||b.dataset.pmore||b.dataset.pquestSubject)+(b.dataset.pquest?'/'+b.dataset.pquest:'')); }));
