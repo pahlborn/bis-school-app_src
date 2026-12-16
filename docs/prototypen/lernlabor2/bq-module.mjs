@@ -49,9 +49,9 @@ export function createBqModule(stock,studioData){
  return {generate,initial,reduce,evaluate,solution,parallel};
 }
 
+// Candidate text only: not an editorial approval or a runtime display decision.
 // Text branches from guidance(q), main793b95c index.html:2205–2244.
-// The former place-value visual is deliberately not copied: it can expose the answer.
-export function currentBqHint(q){
+export function candidateBqHint(q){
  const c=q.coach,de=q.world==='anleitung';let text;
  if(c&&['round','round-explain','benchmark'].includes(c.family)){
   const lo=Math.floor(c.n/c.step)*c.step,hi=lo+c.step,mid=lo+c.step/2;
@@ -71,6 +71,9 @@ export function currentBqHint(q){
  if(q.kind==='type'&&new RegExp('(^|[^0-9])'+String(q.answer)+'([^0-9]|$)').test(normalized))return null;
  return text;
 }
+
+// Only exact, editorially approved finite fixtures receive this field at build time.
+export function currentBqHint(q){return typeof q.mockOpenHint==='string'?q.mockOpenHint:null;}
 
 export function createBqRenderer(M,H,C,hintFunction){
  const {esc,button,input}=H,de=H.language==='de';
@@ -106,7 +109,7 @@ export function createBqRenderer(M,H,C,hintFunction){
 }
 
 export const BQ_TEXTS={
- de:{routes:{'bq-answer':'BQ-Antwortform','bq-real':'Tatsächlich bearbeiten','bq-plan':'Planen und besprechen'},feedback:{'bq-empty':'Ergänze deine Antwort oder die vollständige Reihenfolge.','bq-match':'Deine Antwort passt zu diesem Quellbeispiel.','bq-revise':'Prüfe die Frage und deinen Schritt noch einmal. Du kannst deine Antwort ändern.','bq-discuss':'Zur Besprechung festgehalten. Ob die Tätigkeit gelungen ist, wird gemeinsam beobachtet.'}},
- en:{routes:{'bq-answer':'BQ response form','bq-real':'Do the activity','bq-plan':'Plan and discuss'},feedback:{'bq-empty':'Add your answer or complete the order.','bq-match':'Your answer matches this source example.','bq-revise':'Check the question and your step again. You can change your response.','bq-discuss':'Kept for discussion. Observe together whether the activity worked.'}}
+ de:{routes:{'bq-answer':'Meine Antwort','bq-real':'Tatsächlich bearbeiten','bq-plan':'Planen und besprechen'},feedback:{'bq-empty':'Ergänze deine Antwort oder die vollständige Reihenfolge.','bq-match':'Deine Antwort passt zu diesem Quellbeispiel.','bq-revise':'Prüfe die Frage und deinen Schritt noch einmal. Du kannst deine Antwort ändern.','bq-discuss':'Zur Besprechung festgehalten. Ob die Tätigkeit gelungen ist, wird gemeinsam beobachtet.'}},
+ en:{routes:{'bq-answer':'My answer','bq-real':'Do the activity','bq-plan':'Plan and discuss'},feedback:{'bq-empty':'Add your answer or complete the order.','bq-match':'Your answer matches this source example.','bq-revise':'Check the question and your step again. You can change your response.','bq-discuss':'Kept for discussion. Observe together whether the activity worked.'}}
 };
 export const BQ_STYLE=`:root{--ink:var(--bq-ink);--surface:var(--bq-surface);--soft:var(--bq-soft);--world:var(--bq-accent);--sun:#f4c45e;--display:var(--bq-heading)}.bqs-visual{min-width:0;text-align:center}.bqs-visual:empty{display:none}.bqs-visual svg,.bqs-option svg{max-width:100%;height:auto}.bqs-visual .quote{text-align:left;line-height:1.6;padding:14px;background:var(--bq-soft);border-radius:10px}.bqs-visual .itemcard{font-family:var(--bq-heading);font-size:24px;padding:14px;background:var(--bq-soft);border-radius:10px}.bqs-visual .tablewrap{max-width:100%;overflow:auto}.bqs-visual .dt{width:100%;border-collapse:collapse;font-size:14px}.bqs-visual .dt th,.bqs-visual .dt td{padding:7px;border:1px solid var(--bq-line)}.bqs-visual .dt .num{text-align:right;font-variant-numeric:tabular-nums}.bqs-options{display:grid;gap:9px}.bqs-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bqs-option{justify-content:start;text-align:left;min-height:52px}.bqs-option[aria-pressed=true]{outline:2px solid var(--bq-accent);background:var(--bq-soft)}.bqs-option>svg{margin:auto}`;
