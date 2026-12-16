@@ -1,0 +1,6 @@
+{
+  "normal": 4,
+  "negative": 4,
+  "scope": "Only connected polygon edge drawing, actual vertex order, crossed-edge rejection, DE/EN both variants at 390px",
+  "errors": []
+}

@@ -12,3 +12,15 @@ Autor: tatsächlicher nativer Codex-Entwickler `dev_ll2_daten_20261216`, Task `B
 - [Letztes Papierparameter-Delta](daten-papier-delta.json): abschließende gezielte Prüfung beider Varianten auf 390 Pixel. Die breiteren Belege liegen vor dieser letzten isolierten Bindung von `task.paper`; kein umfassender Wiederholungslauf behauptet.
 
 Kein iPad-, Safari-, Screenreader-, Kinder-, Realmessen- oder Lernwirkungsnachweis. `file:`-Öffnung durch Cloud-Policy blockiert; geprüft wurde echter Chromium mit `page.setContent` und gesperrtem Netzwerk. Die spätere Gesamtprüfung muss die Integration und den fachlichen Ablauf über die Modulgrenzen hinweg zusätzlich belegen.
+
+## Raum/Messen/Uhr
+
+Autor: tatsächlicher nativer Codex-Entwickler `dev_ll2_raum_20261216`, Task `BQ-LL-G3-MOCK-20261216-07`, Ziel V2 unverändert. [Eigene Endrückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783869671), Commit `324c48e1e7ee272da5184d782553b7f69b22647e`. Atlas hat alle vier Datei-Hashes gegen die übernommenen Module geprüft.
+
+- [Manifest und Grenzen](raum-manifest.json)
+- [Modellprüfung](raum-modell.json): 208 Wege, 1193 Übergänge, 416 DE/EN-Renderings, isoliert serialisierte Fabriken.
+- [Chromium-Komponentenprüfung](raum-chromium.json): 624 Initialansichten auf drei Breiten und tatsächliche Bedienketten. Kein Gesamt-HTML-Nachweis.
+- [Netz-Delta](raum-netz-delta.json): zwölf gezielte Fälle nach der letzten Beschriftungskorrektur.
+- [Polygon-Delta](raum-polygon-delta.json): vier normale und vier gekreuzte Kantenfolgen nach der letzten Kantendarstellungskorrektur.
+
+Die breiteren Prüfungen liegen vor diesen letzten beiden isolierten Änderungen. Reine Werkzeugwege prüfen konkrete Modellhandlungen; eine zusätzliche Antworteingabe wird nur dort gefordert, wo die tatsächliche Aufgabe sie verlangt. Offene Erklärung, Realmessung und Tätigkeit bleiben menschlich zu besprechen. Keine Geräte-, Kinder- oder Wirkungsabnahme.
