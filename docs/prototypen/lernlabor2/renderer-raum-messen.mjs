@@ -45,6 +45,41 @@ export function createRaumMessenRenderer(M,H,C){
   const cx=240,cy=184,r=145,point=(angle,length)=>[cx+Math.sin(angle)*length,cy-Math.cos(angle)*length],hp=point((minutes%720)/720*2*Math.PI,82),mp=point((minutes%60)/60*2*Math.PI,121);
   return svg(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf4" stroke="currentColor" stroke-width="3"/>${Array.from({length:60},(_,i)=>{const p=point(i/60*2*Math.PI,140),q=point(i/60*2*Math.PI,i%5?134:128);return line(...p,...q,i%5?'stroke-width="1"':'stroke-width="3"');}).join('')}${Array.from({length:12},(_,i)=>{const p=point((i+1)/12*2*Math.PI,112);return text(p[0],p[1]+6,i+1);}).join('')}${line(cx,cy,...hp,'stroke-width="9" stroke-linecap="round"')}${onlyHour?'':line(cx,cy,...mp,'stroke="#2d6596" stroke-width="5" stroke-linecap="round"')}<circle cx="${cx}" cy="${cy}" r="8" fill="currentColor"/>`,onlyHour?T.hourOnly:T.clock,370);
  }
+ function readWorked(task){
+  const minutes=task.seed.time%60,hour=Math.floor(task.seed.time/60)%12||12,groupsOfFive=Math.floor(minutes/5),groupMinutes=groupsOfFive*5,extra=minutes%5;
+  const data={hour,nextHour:hour%12+1,groupsOfFive,groupMinutes,extra,minutes,answer:M.clockText(task.seed.time)};
+  const point=(n,r)=>[240+Math.sin(n/60*2*Math.PI)*r,184-Math.cos(n/60*2*Math.PI)*r];
+  const countText=(p,n,color)=>`<text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="20" font-weight="700" fill="${color}">${esc(n)}</text>`;
+  const arc=(from,to,r,attrs)=>{const a=point(from,r),b=point(to,r);return `<path d="M${a.join(' ')} A${r} ${r} 0 0 1 ${b.join(' ')}" fill="none" ${attrs}/>`;};
+  const picture=stage=>{
+   let marks='';
+   if(stage==='hour'){
+    const passed=point(hour%12*5,112),tip=point((task.seed.time%720)/12,82);
+    marks=`<circle cx="${passed[0]}" cy="${passed[1]}" r="18" fill="none" stroke="#922d3d" stroke-width="3" data-read-hour="${hour}"/><line x1="240" y1="184" x2="${tip[0]}" y2="${tip[1]}" stroke="#922d3d" stroke-width="9" stroke-linecap="round"/>`;
+   }else{
+    marks=Array.from({length:groupsOfFive},(_,i)=>arc(i*5,(i+1)*5,151,`stroke="${stage==='groups'?'#2d6596':'#a6b5c2'}" stroke-width="7" data-read-group="${i+1}"`)+(stage==='groups'?countText(point((i+1)*5,171),(i+1)*5,'#244e77'):'')).join('');
+    if(stage==='extra')marks+=countText(point(groupMinutes,174),groupMinutes,'#244e77')+Array.from({length:extra},(_,i)=>{const n=groupMinutes+i+1,a=point(n,127),b=point(n,146);return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#922d3d" stroke-width="5" data-read-extra="${i+1}"/>`+arc(n-1,n,153,'stroke="#922d3d" stroke-width="5"');}).join('')+countText(point(minutes,174),minutes,'#922d3d');
+   }
+   return clock(task.seed.time).replace('</svg>',`<g data-read-stage="${stage}" aria-hidden="true">${marks}</g></svg>`);
+  };
+  return `<div class="rmm-stack"><ol class="rmm-list">${['hour','groups','extra'].map((stage,i)=>`<li><p>${esc(format(T.worked.readSteps[i],data))}</p>${picture(stage)}</li>`).join('')}</ol><p>${esc(format(T.worked.readAnswer,data))}</p><p class="rmm-note">${esc(T.solutionBoundary)}</p></div>`;
+ }
+ function scaleWorked(task){
+  const s=task.seed,lower=0,upper=s.maximum,gaps=s.divisions,step=(upper-lower)/gaps,pointerCount=s.pointer,mass=lower+pointerCount*step;
+  const data={lower,upper,gaps,span:upper-lower,step,pointerCount,mass,pointerGaps:pointerCount===1?T.oneMarkedGap:`${pointerCount} ${T.markedGaps}`};
+  const point=(n,r)=>{const a=(-180+n/gaps*180)*Math.PI/180;return [240+r*Math.cos(a),210+r*Math.sin(a)];};
+  const countText=(p,n,color)=>`<text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="20" font-weight="700" fill="${color}">${esc(n)}</text>`;
+  const picture=stage=>{
+   const paths=Array.from({length:gaps},(_,i)=>{const a=point(i,174),b=point(i+1,174),active=stage==='gaps'||(stage==='unit'?i===0:i<pointerCount),color=active?'#9b6100':'#bac6d1';
+    return `<path d="M${a.join(' ')} A174 174 0 0 1 ${b.join(' ')}" fill="none" stroke="${color}" stroke-width="${active?7:3}" data-scale-gap="${i+1}"${stage==='unit'&&i===0?` data-scale-step="${step}"`:''}${stage==='pointer'&&i<pointerCount?' data-scale-counted="true"':''}/>`+(stage==='gaps'?countText(point(i+.5,196),i+1,'#825000'):'');
+   }).join('');
+   let marks=paths;
+   if(stage==='unit')marks+=countText(point(.5,196),`${step} g`,'#825000');
+   if(stage==='pointer')marks+=Array.from({length:pointerCount},(_,i)=>{const p=point(i+1,165);return `<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#922d3d"/>`+countText(point(i+1,191),`${lower+(i+1)*step} g`,'#922d3d');}).join('');
+   return scale(task).replace('</svg>',`<g data-scale-stage="${stage}" aria-hidden="true">${marks}</g></svg>`);
+  };
+  return `<div class="rmm-stack"><ol class="rmm-list">${['gaps','unit','pointer'].map((stage,i)=>`<li><p>${esc(format(T.worked.scaleSteps[i],data))}</p>${picture(stage)}</li>`).join('')}</ol><p class="rmm-note">${esc(T.solutionBoundary)}</p></div>`;
+ }
  function clockControls(r,st){return `<p class="rmm-note">${esc(T.coupled)}</p>${clock(st.model.minutes)}${buttons(r,[-60,-5,-1,1,5,60].map(n=>[{type:'clock-step',minutes:n},`${n>0?'+':''}${n} min`]))}`;}
  function angle(degrees,turn=0,length=130,benchmark=0){
   const p=(d,l=length)=>[210+Math.cos((d+turn)*Math.PI/180)*l,190-Math.sin((d+turn)*Math.PI/180)*l],a=p(0),b=p(degrees),arcStart=p(0,60),arcEnd=p(degrees,60),large=degrees>180?1:0;
@@ -95,6 +130,8 @@ export function createRaumMessenRenderer(M,H,C){
  }
  function prompt(task){
   const s=task.seed,data={...s,time:s.time===undefined?'':M.clockText(s.time),start:s.start===undefined?'':M.clockText(s.start),object:T.objects[s.object],words:T.words[s.word],sw:s.source?.[0],sh:s.source?.[1],tw:s.target?.[0],th:s.target?.[1],aDims:s.a?.join?.('×'),bDims:s.b?.join?.('×'),train:s.train?.map(ref).join(', '),tree:s.tree===undefined?'':ref(s.tree),startCell:Array.isArray(s.start)?ref(M.cell(...s.start)):''};
+  if(task.kind==='time-units')data.quarterAmount=s.quarters===1?T.oneQuarter:`${s.quarters} ${T.quarterHours}`;
+  if(task.kind==='transform-build')data.cellWord=s.dx===1?T.oneCell:T.cells;
   return format(T.prompts[task.kind],data);
  }
  function paper(task){return format(T.paper[task.kind],task.seed);}
@@ -211,6 +248,8 @@ export function createRaumMessenRenderer(M,H,C){
  }
  function hintGroup(task){
   const k=task.kind;
+  if(k==='read')return 'read';
+  if(k==='scale')return 'scale';
   if(['estimate','capacity','balance','timer'].includes(k))return 'real';
   if(['hour','read','set','translate'].includes(k))return 'clock';
   if(['elapsed','time-units'].includes(k))return 'elapsed';
@@ -223,6 +262,8 @@ export function createRaumMessenRenderer(M,H,C){
  function hint(task,index){const hints=T.hints[hintGroup(task)];return esc(hints[Math.max(0,Math.min(hints.length-1,Number.isInteger(index)?index:0))]);}
  function hintCount(task){return T.hints[hintGroup(task)].length;}
  function worked(task){
+  if(task.kind==='read')return readWorked(task);
+  if(task.kind==='scale')return scaleWorked(task);
   const s=task.seed,result=M.solution(task),data={...s,...result,parts:result.steps?.join(' + ')||result.path?.join(' + ')||(Array.isArray(result.answer)&&result.answer.every(x=>typeof x==='number')?result.answer.join(' + '):''),start:s.start===undefined?'':M.clockText(s.start)};
   let image='',key=result.kind;
   if(key==='length')image=ruler(task,s.a);
