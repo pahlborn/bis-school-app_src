@@ -19,7 +19,7 @@ Der aktuelle BQ-Referenzstand wurde zuletzt per `git ls-remote origin refs/heads
 | LEXA, eigene getrennte Instanz | [Erstredaktion L1](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7781512921) | DE/EN-Auswahl, getrennte Hilfen und fünf konkrete Hilfsfolgen; tatsächliche Endredaktion offen. Brand auf Peters Wunsch auch in EN „Lernlabor 2“. |
 | Technischer Codex-Owner, R1 | `d18f402b9a8600862724aabcbf04edfc44f69408`; [eigene Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782769829); [README](../prototypen/lernlabor2/README.md) | Zwei echte interaktive Proben, aktuelle BQ-Quelleninventur, modularer Vertrag. Kein fertiger 129-Arten-Mock. |
 | Drei Codex-Modulentwickler | [vollständige tatsächliche Startbestätigungen](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782912966) | 60 Numerik/Geld/Muster, 40 Raum/Messen/Uhr, 29 Daten/Logik/Coding; Umsetzung und Endbelege noch offen. |
-| Argus, unabhängige Codex-Instanz | [Auftrag mit Zweckfrage/§7a](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782900286), [eigener Empfang](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782937593) | Quellen-/Zielprüfung läuft am exakten Scout-R1; kein vorweggenommener PASS. |
+| Argus, unabhängige Codex-Instanz | [Auftrag mit Zweckfrage/§7a](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782900286), [eigene Endrückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783246020) | PASS_WITH_NOTES am exakten Scout-R1: gesamte semantische Matrix und vollständige Verweisstruktur geprüft; Primärquerprobe aller zehn Oxford-Units und Ontario A–F, 20 Seiten selbst visuell. Zwei MINOR-Befunde für drei Seed-/Wegekorrekturen offen; keine UI-Abnahme. |
 
 Die R1-EinzelHTML hat 284676 Byte, SHA256 `ee83f12f5ddf1b1f2a6dc15288e94c49278c19cd1cb90fc33e135212aea6d67a`. Nicht alle eigenen Erstprüfungen wurden auf diesen endgültigen Footerbytes wiederholt: Der Owner benennt getrennt ursprüngliche 25 Checks, fünf gezielte Nachprüfungen und den letzten gezielten JSON-Exportcheck. Atlas hat die vorherige Fassung `ed2020ef…2c4e4` tatsächlich auf 1280 und 390 Pixel gesehen und bedient; [genauer Umfang](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782475623). Kein unabhängiger Gesamtbeleg.
 
@@ -27,7 +27,7 @@ Die R1-EinzelHTML hat 284676 Byte, SHA256 `ee83f12f5ddf1b1f2a6dc15288e94c49278c1
 
 | Kriterium | Tatsächlicher Zwischenstand | Nächster Nachweis / Halter |
 |---|---|---|
-| LL2-COV-1 | Quellenmatrix geliefert, eigene Checks bestanden | unabhängige Quellen-/Zielprüfung Argus |
+| LL2-COV-1 | Argus: Struktur/Traceability bestanden im genannten Umfang, keine zusätzlich fehlende Art festgestellt | begrenzte Seed-/Wegekohärenz ARGUS-LL2-01/02 korrigieren, unabhängig nachprüfen |
 | LL2-COV-2 | 177 technische BQ-Gruppen / 708 Beispiele / 25 Quests / 7 Fächer / 3 Studios frisch erfasst | tatsächliche Zugänglichkeit im vollständigen Mock, Owner/Sentinel |
 | LL2-WAY | Zwei Probeaufgaben bedienbar | alle 129 Arten mit konkreten sinnvollen Werkzeugen oder begründetem Real-/Papierauftrag; Owner und unabhängige Prüfung |
 | LL2-HELP | Hilfe, anderes Beispiel und ausdrückliche Lösung in der Probe getrennt | gleiche Trennung und keine Antwortleaks am Gesamtstand, LEXA/Sentinel |
