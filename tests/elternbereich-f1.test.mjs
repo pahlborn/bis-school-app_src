@@ -39,6 +39,11 @@ async function pruefen(page, rolle, links, oeffnen = links) {
   for (const lang of ['de', 'en']) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
     await page.waitForFunction(({l,role}) => document.querySelector('.phelp-view')?.innerText.includes(role==='teacher'?(l==='de'?'Hilfe für':'Help for'):(l==='de'?'Erste Schritte':'First steps')), {l:lang,role:rolle});
+    const heading=page.locator('#pQuickAnswers > summary h2');
+    assert.equal(await heading.locator('span[aria-hidden="true"]').textContent(),'❓');
+    const label=lang==='de'?'Kurz beantwortet':'Quick answers';
+    assert.equal(await page.getByRole('heading',{name:label,exact:true,level:2}).count(),1);
+    if(rolle==='teacher')assert.deepEqual(await page.locator('#pQuickAnswers [data-faq]').evaluateAll(xs=>xs.map(x=>x.dataset.faq)),['support']);
     const t = await text(page);
     // Paket 3 replaces the short guide with seven steps and thirteen accordion answers.
     // Each individual step/answer stays short; the unchanged teacher guide retains its bound.
