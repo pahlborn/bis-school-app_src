@@ -244,7 +244,7 @@ export const NUMERIK_GELD_TEXTS = {
     "prompt": "Addiere 268+157. Zeige mit Material, wo Überträge entstehen.",
     "hints": [
      "Richte gleiche Einheiten untereinander aus.",
-     "Wenn eine Einheit fehlt, tausche zuerst wertgleich aus der nächsten Spalte. Notiere den Tausch."
+     "Addiere die Mengen derselben Spalte. Kannst du zehn Stücke zu einem Stück der nächsthöheren Stelle bündeln?"
     ],
     "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
@@ -887,7 +887,7 @@ export const NUMERIK_GELD_TEXTS = {
    "paperBoundary": "Zeige Material, Zeichnung und Begründung einer erwachsenen Person. Die reale Tätigkeit wird hier nicht automatisch bewertet.",
    "paperTask": "Bearbeite denselben Auftrag mit denselben Ausgangsdaten.",
    "workedReason": "Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
-   "chosenState": "Von dir aufgebauter Zustand",
+   "chosenState": "Darstellung mit Stellenwertmaterial",
    "empty": "Noch keine eigenen Schritte.",
    "roundCoins": "Lege beide Nachbarbeträge in getrennte Schalen.",
    "plot": "Meine Position markieren",
@@ -906,7 +906,7 @@ export const NUMERIK_GELD_TEXTS = {
    "equations": "Build number sentences",
    "jumps": "My own jumps",
    "sequence": "Sequence table",
-   "round-line": "Neighbours and midpoint",
+   "round-line": "Neighbors and midpoint",
    "round-material": "Compare bundles",
    "pairing": "Make pairs",
    "pair-grid": "Pairs on ten-frames",
@@ -1016,9 +1016,9 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-NUM-ROUND": {
     "title": "Round numbers",
     "goal": "Round numbers",
-    "prompt": "Round 364 to the nearest ten and hundred. Show the neighbours and midpoint for each.",
+    "prompt": "Round 364 to the nearest ten and hundred. Show the neighbors and midpoint for each.",
     "hints": [
-     "First find the two neighbouring multiples of the requested unit.",
+     "First find the two neighboring multiples of the requested unit.",
      "The midpoint helps compare the two distances. At a tie, use the stated rule."
     ],
     "paper": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
@@ -1140,7 +1140,7 @@ export const NUMERIK_GELD_TEXTS = {
     "prompt": "Add 268+157. Show where regrouping occurs using materials.",
     "hints": [
      "Align equal units in the same columns.",
-     "If a unit is missing, exchange from the next column without changing the value. Record the exchange."
+     "Add the quantities in the same column. Can you exchange ten pieces for one in the next place?"
     ],
     "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
@@ -1436,7 +1436,7 @@ export const NUMERIK_GELD_TEXTS = {
     "goal": "Round cash amounts",
     "prompt": "In this example, the total is rounded to the nearest 5 cents. How is 1.87 rounded?",
     "hints": [
-     "First find the two neighbouring multiples of the requested unit.",
+     "First find the two neighboring multiples of the requested unit.",
      "The midpoint helps compare the two distances. At a tie, use the stated rule."
     ],
     "paper": "Cut out play coins with exactly the denominations stated here. Keep amounts separate, count them and draw two different combinations.",
@@ -1653,8 +1653,8 @@ export const NUMERIK_GELD_TEXTS = {
    "ascending": "Least to greatest",
    "nearest": "Closer to the benchmark",
    "distance": "Distance",
-   "lower": "Lower neighbour",
-   "upper": "Upper neighbour",
+   "lower": "Lower neighbor",
+   "upper": "Upper neighbor",
    "midpoint": "Midpoint",
    "rounded": "Rounded value",
    "precision": "Bundle size / rounding unit",
@@ -1783,9 +1783,9 @@ export const NUMERIK_GELD_TEXTS = {
    "paperBoundary": "Show your materials, drawing and explanation to a grown-up. Real work is not automatically assessed here.",
    "paperTask": "Work on the same task with the same starting data.",
    "workedReason": "The model shows one possible method. Other suitable methods are possible.",
-   "chosenState": "State you have built",
+   "chosenState": "Place-value model",
    "empty": "No steps yet.",
-   "roundCoins": "Build both neighbouring amounts in separate trays.",
+   "roundCoins": "Build both neighboring amounts in separate trays.",
    "plot": "Mark my position",
    "explain": "Why does it fit?",
    "descending": "Greatest to least",
