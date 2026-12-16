@@ -1,0 +1,22 @@
+const a='2026-12-10',b='2026-12-11',c='2026-12-16';
+const trials=(k,n,day,l=2)=>Array.from({length:n},(_,i)=>answer(day,k,{level:l,qid:k+l+i}));
+const A=trials('round',6,a),B=[...trials('units',6,b),...trials('units',4,b,3)],C=[...trials('wordprob',5,c).map((x,i)=>({...x,ok:i<3})),...trials('wordprob',1,c).map(x=>({...x,qid:'single'}))];
+const abc=[...A,...B,...C], levels=Object.fromEntries(['round','units','wordprob'].map(k=>[k,abc.filter(x=>x.skill===k).map(x=>[x.day,x.level,+x.ok,true])]));
+const render=(name,S)=>{for(const lang of ['de','en']){
+  set(S,S.holen('langKey')(),lang); const h=view(S);
+  console.log(name,lang,words(h),JSON.stringify([...h.matchAll(/data-pquest="([^"]+)"/g)].map(m=>m[1])),h.includes('pgapbar'));
+}};
+const Q=app({attempts:abc,ev:levels});
+console.log('ABC',Object.keys(levels).map(k=>[k,Q.holen('standOf')(k)]));
+render('ABC',Q);
+render('empty',app());render('one',app({attempts:[answer()]}));
+render('legacy',app({attempts:[answer('2027-01-04'),answer('2026-02-29'),answer(null),answer('')]}));
+render('lastDay',app({attempts:[answer(seven),answer(six),answer(six,'forces'),answer(today),answer(today,'numbers',{attempt:2})]}));
+const G=makeSchool('M-N4','RS','combos');
+set(G,'ev',{combos:rows(1),wordprob:rows(5)});render('multi',G);
+G.holen("parentLoadNotice={state:'error'}");render('offline',G);
+const P=makeSchool();set(P,'attempts',A);set(P,'ev',{round:levels.round});render('pause+goal',P);
+const R=makeSchool();set(R,'ev',{numbers:rows(6)});set(R,'gaps',{hold:{'M-N1':{at:today,schoolDay:'2026-12-01'}}});render('held',R);
+const H=makeSchool();for(let i=0;i<12;i++)H.holen('recordAnswer')({world:'numbers',level:2},true);render('confirmed',H);
+render('highest',app({rankSeen:'Legend'}));
+render('several',app({rankSeen:'Professor',name:'Mia',attempts:abc,ev:levels}));

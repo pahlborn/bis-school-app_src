@@ -1,0 +1,123 @@
+ABC [ [ 'round', 'M' ], [ 'units', 'E' ], [ 'wordprob', 'C' ] ]
+ABC de 1 · Auf einen Blick · Ihr Kind Zuletzt am 16. Dezember 2026 geübt ⭐Zuletzt geübte Themen mit sicherem ÜbungsstandUnits & Measuring › · Längen vergleichenRounding Road › · Auf Zehner und Hunderter runden🎯Als Nächstes bietet sich das Thema Word Problems › an. 🧭Ihr Kind trägt den Titel Explorer. Für Investigator fehlt noch eine sichere Quest.Sichere Quests2 von 3Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E).💡Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Ihr Kind zuerst: „Woran erkennst du, welche Rechnung passt?“ ["units","round","wordprob"] false
+ABC en 1 · At a glance · Your child Last practiced on December 16, 2026 ⭐Most recently practiced topics rated secureUnits & Measuring › · Comparing lengthsRounding Road › · Rounding to the nearest ten or hundred🎯A good topic to practice next is Word Problems ›. 🧭Your child is an Explorer. To become an Investigator, your child needs one more secure quest.Secure quests2 of 3Quests rated Meeting expectations (M) or Extending (E) count as secure.💡Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask your child, “How do you know which operation to use?” ["units","round","wordprob"] false
+empty de 1 · Auf einen Blick · Ihr Kind Noch kein Übungsdatum verfügbar. [] false
+empty en 1 · At a glance · Your child No practice date available yet. [] false
+one de 1 · Auf einen Blick · Ihr Kind An einem der letzten 7 Tage geübt · zuletzt am 3. Januar 🧭Ihr Kind trägt den Titel Explorer. Für Investigator fehlen noch drei sichere Quests.Sichere Quests0 von 3Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). [] false
+one en 1 · At a glance · Your child Practiced on 1 of the last 7 days · most recently on January 3 🧭Your child is an Explorer. To become an Investigator, your child needs three more secure quests.Secure quests0 of 3Quests rated Meeting expectations (M) or Extending (E) count as secure. [] false
+legacy de 1 · Auf einen Blick · Ihr Kind Das Übungsdatum lässt sich nicht sicher bestimmen. [] false
+legacy en 1 · At a glance · Your child No reliable practice date is available. [] false
+lastDay de 1 · Auf einen Blick · Ihr Kind An 2 der letzten 7 Tage geübt · zuletzt am 3. Januar 🧭Ihr Kind trägt den Titel Explorer. Für Investigator fehlen noch drei sichere Quests.Sichere Quests0 von 3Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). [] false
+lastDay en 1 · At a glance · Your child Practiced on 2 of the last 7 days · most recently on January 3 🧭Your child is an Explorer. To become an Investigator, your child needs three more secure quests.Secure quests0 of 3Quests rated Meeting expectations (M) or Extending (E) count as secure. [] false
+multi de 1 · Auf einen Blick · Ihr Kind Das Übungsdatum lässt sich nicht sicher bestimmen. 🎯Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden.Einstufung der Schule · Requires support (RS)Löst Ihr Kind die nächste Aufgabe auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest hier die Stufe Meeting expectations (M) erreicht.Zu diesem Lernziel gehört auch Number Combinations ›. 💡Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Ihr Kind zuerst: „Woran erkennst du, welche Rechnung passt?“ ["wordprob","combos"] false
+multi en 1 · At a glance · Your child No reliable practice date is available. 🎯Learning goal · Word Problems › · Choosing the right operation for a word problem.School assessment · Requires support (RS)If your child answers the next grade-level question correctly on the first try without help, your child will reach Meeting expectations (M) in Big Quest for this topic.This learning goal also includes Number Combinations ›. 💡Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask your child, “How do you know which operation to use?” ["wordprob","combos"] false
+offline de 1 · Auf einen Blick · Ihr Kind Übungsdaten sind noch nicht bestätigt. 🎯Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden.Einstufung der Schule · Requires support (RS)Zu diesem Lernziel gehört auch Number Combinations ›. 💡Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Ihr Kind zuerst: „Woran erkennst du, welche Rechnung passt?“ ["wordprob","combos"] false
+offline en 1 · At a glance · Your child Practice data hasn’t been confirmed yet. 🎯Learning goal · Word Problems › · Choosing the right operation for a word problem.School assessment · Requires support (RS)This learning goal also includes Number Combinations ›. 💡Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask your child, “How do you know which operation to use?” ["wordprob","combos"] false
+pause+goal de 1 · Auf einen Blick · Ihr Kind Zuletzt am 10. Dezember 2026 geübt ⭐Zuletzt geübtes Thema mit sicherem ÜbungsstandRounding Road › · Auf Zehner und Hunderter runden🎯Lernziel · Time & Numbers › · Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.Einstufung der Schule · Consolidating (C) 🧭Ihr Kind trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.Sichere Quests1 von 3Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E).💡Idee für zu Hause · Schreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“ ["round","numbers"] false
+pause+goal en 1 · At a glance · Your child Last practiced on December 10, 2026 ⭐Most recently practiced topic rated secureRounding Road › · Rounding to the nearest ten or hundred🎯Learning goal · Time & Numbers › · This topic covers reading clocks, placing numbers on a number line, and understanding place value.School assessment · Consolidating (C) 🧭Your child is an Explorer. To become an Investigator, your child needs 2 more secure quests.Secure quests1 of 3Quests rated Meeting expectations (M) or Extending (E) count as secure.💡Try this at home · Write 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?” ["round","numbers"] false
+held de 1 · Auf einen Blick · Ihr Kind Das Übungsdatum lässt sich nicht sicher bestimmen. 🎯Lernziel · Time & Numbers › · Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.Einstufung der Schule · Consolidating (C)In Big Quest hat Ihr Kind in diesem Thema die Stufe Meeting expectations (M) erreicht. Die Bestätigung des Lernziels steht noch aus. 🧭Ihr Kind trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.Sichere Quests1 von 3Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E).💡Idee für zu Hause · Schreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“ ["numbers"] false
+held en 1 · At a glance · Your child No reliable practice date is available. 🎯Learning goal · Time & Numbers › · This topic covers reading clocks, placing numbers on a number line, and understanding place value.School assessment · Consolidating (C)In Big Quest, your child has reached Meeting expectations (M) in this topic. The learning goal still needs confirmation. 🧭Your child is an Explorer. To become an Investigator, your child needs 2 more secure quests.Secure quests1 of 3Quests rated Meeting expectations (M) or Extending (E) count as secure.💡Try this at home · Write 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?” ["numbers"] false
+confirmed de 1 · Auf einen Blick · Ihr Kind An einem der letzten 7 Tage geübt · zuletzt am 3. Januar ⭐Zuletzt geübtes Thema mit sicherem ÜbungsstandTime & Numbers › · Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen. 🧭Ihr Kind trägt den Titel Explorer. Für Investigator fehlen noch 2 sichere Quests.Sichere Quests1 von 3Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). ["numbers"] false
+confirmed en 1 · At a glance · Your child Practiced on 1 of the last 7 days · most recently on January 3 ⭐Most recently practiced topic rated secureTime & Numbers › · This topic covers reading clocks, placing numbers on a number line, and understanding place value. 🧭Your child is an Explorer. To become an Investigator, your child needs 2 more secure quests.Secure quests1 of 3Quests rated Meeting expectations (M) or Extending (E) count as secure. ["numbers"] false
+highest de 1 · Auf einen Blick · Ihr Kind Noch kein Übungsdatum verfügbar. 🌟Ihr Kind trägt den Titel Legend. [] false
+highest en 1 · At a glance · Your child No practice date available yet. 🌟Your child is a Legend. [] false
+several de 1 · Auf einen Blick · Mia Zuletzt am 16. Dezember 2026 geübt ⭐Zuletzt geübte Themen mit sicherem ÜbungsstandUnits & Measuring › · Längen vergleichenRounding Road › · Auf Zehner und Hunderter runden🎯Als Nächstes bietet sich das Thema Word Problems › an. 🎓Mia trägt den Titel Professor. Für Legend fehlen noch 16 sichere Quests, davon mindestens eine in 3 weiteren Fächern je Fach. Für Legend fehlen noch 4 Quests auf Stufe Extending (E).Sichere Quests2 von 18Fächer mit sicheren Quests2 von 5Quests auf Stufe Extending (E)1 von 5Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E).💡Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“ ["units","round","wordprob"] false
+several en 1 · At a glance · Mia Last practiced on December 16, 2026 ⭐Most recently practiced topics rated secureUnits & Measuring › · Comparing lengthsRounding Road › · Rounding to the nearest ten or hundred🎯A good topic to practice next is Word Problems ›. 🎓Mia is a Professor. To become a Legend, Mia needs 16 more secure quests, including at least one in each of 3 more subjects. To become a Legend, Mia needs 4 more quests at Extending (E).Secure quests2 of 18Subjects with secure quests2 of 5Quests at Extending (E)1 of 5Quests rated Meeting expectations (M) or Extending (E) count as secure.💡Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?” ["units","round","wordprob"] false
+school-no-ev de 1 · Auf einen Blick · Ihr Kind Noch kein Übungsdatum verfügbar. 🎯Lernziel · Time & Numbers › · Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.Einstufung der Schule · Consolidating (C) 💡Idee für zu Hause · Schreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“
+de one {
+  noBar: true,
+  neutral: true,
+  secure: false,
+  keys: [],
+  title: '1 · Auf einen Blick · Ihr Kind',
+  stars: undefined
+}
+de abc {
+  noBar: true,
+  neutral: true,
+  secure: true,
+  keys: [ 'units', 'round' ],
+  title: '1 · Auf einen Blick · Ihr Kind',
+  stars: '⭐\n' +
+    '\n' +
+    'Zuletzt geübte Themen mit sicherem Übungsstand\n' +
+    'Units & Measuring › · Längen vergleichen\n' +
+    'Rounding Road › · Auf Zehner und Hunderter runden'
+}
+de bar {
+  noBar: false,
+  neutral: true,
+  secure: false,
+  keys: [],
+  title: '1 · Auf einen Blick · Ihr Kind',
+  stars: undefined
+}
+de name {
+  noBar: true,
+  neutral: false,
+  secure: false,
+  keys: [],
+  title: '1 · Auf einen Blick · zz-test-id',
+  stars: undefined
+}
+de single {
+  noBar: true,
+  neutral: true,
+  secure: false,
+  keys: [ 'wordprob', 'round' ],
+  title: '1 · Auf einen Blick · Ihr Kind',
+  stars: '⭐\n' +
+    '\n' +
+    'Auf Anhieb richtig gelöst · Word Problems\n' +
+    'Units & Measuring › · Längen vergleichen\n' +
+    'Rounding Road › · Auf Zehner und Hunderter runden'
+}
+school-no-ev en 1 · At a glance · Your child No practice date available yet. 🎯Learning goal · Time & Numbers › · This topic covers reading clocks, placing numbers on a number line, and understanding place value.School assessment · Consolidating (C) 💡Try this at home · Write 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”
+en one {
+  noBar: true,
+  neutral: true,
+  secure: false,
+  keys: [],
+  title: '1 · At a glance · Your child',
+  stars: undefined
+}
+en abc {
+  noBar: true,
+  neutral: true,
+  secure: true,
+  keys: [ 'units', 'round' ],
+  title: '1 · At a glance · Your child',
+  stars: '⭐\n' +
+    '\n' +
+    'Most recently practiced topics rated secure\n' +
+    'Units & Measuring › · Comparing lengths\n' +
+    'Rounding Road › · Rounding to the nearest ten or hundred'
+}
+en bar {
+  noBar: false,
+  neutral: true,
+  secure: false,
+  keys: [],
+  title: '1 · At a glance · Your child',
+  stars: undefined
+}
+en name {
+  noBar: true,
+  neutral: false,
+  secure: false,
+  keys: [],
+  title: '1 · At a glance · zz-test-id',
+  stars: undefined
+}
+en single {
+  noBar: true,
+  neutral: true,
+  secure: false,
+  keys: [ 'wordprob', 'round' ],
+  title: '1 · At a glance · Your child',
+  stars: '⭐\n' +
+    '\n' +
+    'Auf Anhieb richtig gelöst · Word Problems\n' +
+    'Units & Measuring › · Comparing lengths\n' +
+    'Rounding Road › · Rounding to the nearest ten or hundred'
+}

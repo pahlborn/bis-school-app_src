@@ -1,0 +1,3 @@
+before 2 <a href="#goal" data-pquest="numbers">Numbers</a>
+after 1 <a href="#goal" data-pquest="numbers">Numbers</a>
+enter about:blank#goal

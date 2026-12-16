@@ -1,0 +1,16 @@
+import {chromium} from 'playwright';
+import fs from 'node:fs';
+const source=fs.readFileSync('index.html','utf8');
+const fn=source.slice(source.indexOf('function refreshPendingGlance()'),source.indexOf('function bindParentTopicLinks('));
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium'});
+const p=await browser.newPage();
+await p.setContent('<div id="aboutBody"><div id="pGlance" data-glance-pending><a href="#secure" data-pquest="numbers">Numbers</a><a href="#goal" data-pquest="numbers">Numbers</a></div></div>');
+await p.addScriptTag({content:`
+const KONTO_UI=true,parentAccess=true,parentLoadNotice=false,state={screen:'about',aboutTab:'sheets'},parentEpoch=1,visit={},glanceVisit={epoch:1,base:{current:visit}},glanceId=()=>'current',kontoStatus={stand:'bestaetigt'},$=s=>document.querySelector(s),pendingGlances=new WeakMap([[$('#pGlance'),visit]]),childNs=()=>'kid',glanceKid=childNs,parentKidAccess=()=>({owner:true}),glanceHTML=()=>'<div id="pGlance"><a href="#goal" data-pquest="numbers">Numbers</a></div>',bqPresent=()=>{},qualifyParentLinks=()=>{},bindParentTopicLinks=()=>{};
+`+fn});
+await p.locator('a').last().focus();
+console.log('before',await p.locator('a').count(), await p.evaluate(()=>document.activeElement.outerHTML));
+await p.evaluate(()=>refreshPendingGlance());
+console.log('after',await p.locator('a').count(), await p.evaluate(()=>document.activeElement.outerHTML));
+await p.keyboard.press('Enter');console.log('enter',p.url());
+await browser.close();
