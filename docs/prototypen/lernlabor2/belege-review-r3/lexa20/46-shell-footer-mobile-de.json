@@ -1,0 +1,157 @@
+{
+  "language": "de",
+  "typeId": "G3-CODE-CONCURRENT",
+  "taskId": "G3-CODE-CONCURRENT:0",
+  "variant": 0,
+  "route": "parallel-tracks",
+  "title": "Gleichzeitig oder nacheinander",
+  "prompt": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+  "taskText": "Gleichzeitige Abläufe von nacheinander ausgeführten Ereignissen unterscheiden.\n\nGleichzeitig oder nacheinander\nA geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nGemeinsamer Takt\nTakttabelle\nWege vergleichen\nAuf Papier / mit echtem Material\n\nHier verfolgst du die vorgegebenen Folgen. Eigene Befehlsfolgen schreibst und änderst du im Papier-/Partnerauftrag.\n\nTakt\nA\nB\n1\nEigene Vorhersage für den Zwischenwert 1, A\nEigene Vorhersage für den Zwischenwert 1, B\n2\nEigene Vorhersage für den Zwischenwert 2, A\nEigene Vorhersage für den Zwischenwert 2, B\n3\nEigene Vorhersage für den Zwischenwert 3, A\nEigene Vorhersage für den Zwischenwert 3, B\nEinen gemeinsamen Takt ausführen\n\nGleichzeitig · Takt 0: A 0, B 0\n\nEinen Takt nacheinander ausführen\n\nNacheinander: erst A, dann B · Takt 0: A 0, B 0\n\nMeine Erklärung · gemeinsam besprechen\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+  "support": null,
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-0-parallel-tracks-beat-0-0",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-0-parallel-tracks-beat-0-1",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-0-parallel-tracks-beat-1-0",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-0-parallel-tracks-beat-1-1",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-0-parallel-tracks-beat-2-0",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-0-parallel-tracks-beat-2-1",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "dlc-G3-CODE-CONCURRENT-0-parallel-tracks-note",
+      "type": "textarea",
+      "value": "",
+      "input": "note",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "open-paper",
+  "buttons": [
+    {
+      "text": "Gemeinsamer Takt",
+      "id": "route-switch-parallel-tracks",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Takttabelle",
+      "id": "route-switch-beat-table",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Wege vergleichen",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Auf Papier / mit echtem Material",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "Einen gemeinsamen Takt ausführen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Einen Takt nacheinander ausführen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Letzte eigene Aktion zurück",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    }
+  ]
+}

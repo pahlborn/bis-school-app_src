@@ -1,0 +1,57 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-20",
+  "reviewer": "Actual native Codex LEXA; /root/lexa_lernlabor2_copy_20261216",
+  "goal": "V2 unchanged",
+  "root": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "htmlBytes": 3393554,
+  "htmlSha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b",
+  "verdict": "PASS_WITH_MINOR within the bounded LL2-TEXT R3 re-review; not overall approval",
+  "findings": [
+    {
+      "id": "LEXA-LL2-R3-01",
+      "severity": "MINOR",
+      "typeId": "G3-CODE-CONCURRENT",
+      "where": "Starting prompt, digital task and repeated paper introduction; variants 0/1",
+      "observed": ["A geht je Takt 1 Feld(er), B geht 2.", "A moves 2 cell(s) per beat and B moves 3."],
+      "minimal_en_us": ["A moves 1 cell per beat, and B moves 2 cells.", "A moves 2 cells per beat, and B moves 3 cells."],
+      "minimal_de": ["A geht je Takt 1 Feld, B geht 2 Felder.", "A geht je Takt 2 Felder, B geht 3 Felder."],
+      "evidence": ["32-concurrent-before-de.json", "33-concurrent-paper-de.json", "35-concurrent-paper-en.json", "45-concurrent-paper-mobile-de.png"],
+      "limit": "The new five-step paper body already uses correct singular/plural forms. No model/source change proposed."
+    },
+    {
+      "id": "LEXA-LL2-R3-02",
+      "severity": "MINOR",
+      "typeId": "G3-PAT-FUNCTION",
+      "where": "German paper instruction",
+      "observed": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren.",
+      "minimal_de": "Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren.",
+      "en_us_reference": "Draw an input–output table with the two given pairs.",
+      "english_change_required": false,
+      "evidence": ["28-function-paper-de.json", "text-delta.json"]
+    }
+  ],
+  "oldR1": {
+    "LEXA-LL2-01": "Closed in the read changes and opened ADD/scale help sequences.",
+    "LEXA-LL2-02": "Closed in opened clock, scale, mean, and mode requested explanations for both variants.",
+    "LEXA-LL2-03": "Closed for known fair-test countercase by exact finite withhold binding and visibly disabled open hint.",
+    "LEXA-LL2-04": "Addressed in changed copy; observed central labels, no-hint/no-parallel labels, export boundary and fresh HTML boundary. Small grammar/US-spelling changes read statically."
+  },
+  "scope": {
+    "changedCopyLeavesRead": 128,
+    "additionalChangedCopyRead": "BQ answer label, function solution text and renderer/runtime wiring",
+    "browserCatalogEntries": 12,
+    "browserInstancesCaptured": 20,
+    "stateCaptures": 58,
+    "screenshotsCaptured": 18,
+    "screenshotsActuallyViewed": 13,
+    "semanticBqCasesRevisited": ["BQ:forces:foundation:GRUNDLAGE:6@0", "BQ:poetry:foundation:neuland@1", "BQ:numbers:generator:placeValue@0", "BQ:numbers:generator:placeValue@1"],
+    "structuralBqAnnotationsCompared": 708,
+    "semantic674ReviewRepeated": false,
+    "primaryPageRequests": 0,
+    "primaryPageErrors": 0,
+    "realPartnerActivityPerformed": false
+  },
+  "stoppedAfter": "One focused independent pass. No fixes, repository writes, publication, server, install, CI, monitor or merge.",
+  "browserClosed": "2026-12-16T22:29:43.146Z",
+  "clockCheckpoint": "2026-12-16 22:29:47 UTC"
+}

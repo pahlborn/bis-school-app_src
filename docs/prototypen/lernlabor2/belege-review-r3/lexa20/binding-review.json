@@ -1,0 +1,145 @@
+{
+  "ref": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "source": "793b95c5291056023b617595c33992253082731e",
+  "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+  "reviewSha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219",
+  "moduleSha256": "3d64042b66b3052f051dfa1109d63cd4948277683f877170021fe61d2a73d385",
+  "bindingSha256": "79a57cb5a73c51448b5856e1d3328effc196ad1b4cd4060407a455f38b840e18",
+  "validAudit": {
+    "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+    "openSafe": 307,
+    "withheldOrMissing": 401,
+    "boundary": "Only finite exact editorial open-safe decisions are displayed. Missing decisions stay closed."
+  },
+  "missingReviewAudit": {
+    "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+    "openSafe": 0,
+    "withheldOrMissing": 708,
+    "boundary": "Only finite exact editorial open-safe decisions are displayed. Missing decisions stay closed."
+  },
+  "harnessCorrection": "Initial own probe used id instead of caseId for selection; empty countercases and zero-open missing-decision result were harness artifacts. Corrected before interpretation.",
+  "decisions": 708,
+  "approvedExamples": [
+    {
+      "caseId": "BQ:numbers:generator:placeValue@0",
+      "questionSha256": "baa82fbf8a1921bc82b2582c367cfb80598304637baa15543df9f17945f43fec",
+      "hintSha256": "b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0",
+      "decision": "open-safe",
+      "reason": "Stellenwerte prüfen ist ein nächster Schritt beim Tausenderzuwachs; kein Ergebnis genannt."
+    },
+    {
+      "caseId": "BQ:numbers:generator:placeValue@1",
+      "questionSha256": "6675043040d251a18b5db5731a237bc3762e9305bfc91340c043ad6b9e28ab8f",
+      "hintSha256": "991b3b16cc9c65ae7686041f9d7f69c3088b37e1eac6051dc7b0ab89c5b9a97b",
+      "decision": "open-safe",
+      "reason": "Spalten von rechts zuordnen lässt den Wert der 2 selbst bestimmen; 200 wird nicht vorgegeben."
+    },
+    {
+      "caseId": "BQ:numbers:generator:placeValue@2",
+      "questionSha256": "ca5b843fccba12f1ed6be3d6db3f5c67b3659bcf25d1bc5f40b124351ae2dca6",
+      "hintSha256": "b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0",
+      "decision": "open-safe",
+      "reason": "Stellenwerte prüfen hilft beim Größenvergleich; keine der vier Zahlen wird ausgewählt."
+    },
+    {
+      "caseId": "BQ:numbers:generator:placeValue@3",
+      "questionSha256": "6630a2dda5b221dfd31abea7cebab2c1a56afca8437dc22daacf1a1db19063c2",
+      "hintSha256": "b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0",
+      "decision": "open-safe",
+      "reason": "Stellenwerte prüfen ist ein nächster Schritt beim Tausenderzuwachs; kein Ergebnis genannt."
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@0",
+      "questionSha256": "9e1da6dec2116da8ffafbfc6b21e95570085f60b54c7db034ef4ac979878b7f8",
+      "hintSha256": "b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0",
+      "decision": "open-safe",
+      "reason": "Stellenwerte prüfen unterstützt die Zerlegung oder Zusammensetzung; keine fertige Zahl vorgegeben."
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@1",
+      "questionSha256": "ba70bc89cade42430f3095b008a5dda315d7a458c95faee11b1cdda73428fd8b",
+      "hintSha256": "b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0",
+      "decision": "open-safe",
+      "reason": "Stellenwerte prüfen unterstützt die Zerlegung oder Zusammensetzung; keine fertige Zahl vorgegeben."
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@2",
+      "questionSha256": "9dd206429b007b0a5260e3252170f73e579a6f1609b1facdd09788dd48263b4c",
+      "hintSha256": "b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0",
+      "decision": "open-safe",
+      "reason": "Stellenwerte prüfen unterstützt die Zerlegung oder Zusammensetzung; keine fertige Zahl vorgegeben."
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@3",
+      "questionSha256": "41e2afa2a974c99e7234e73e15505057263204b84b0160032a98c523349be3b2",
+      "hintSha256": "b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0",
+      "decision": "open-safe",
+      "reason": "Stellenwerte prüfen unterstützt die Zerlegung oder Zusammensetzung; keine fertige Zahl vorgegeben."
+    }
+  ],
+  "countercases": [
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:6@0",
+      "questionSha256": "85ef21bea2590209b9b8d5c2ee6fdbf8d7dfda54b675c43dd15fa17fcffeef72",
+      "hintSha256": "150f9e4066282602f53299a1da4c652f7b4603aec2650f091152ae27dea8c864",
+      "decision": "withhold",
+      "reason": "Except the one thing paraphrasiert exakt only one thing; bekannter Fair-Test-Gegenfall."
+    },
+    {
+      "caseId": "BQ:poetry:foundation:neuland@1",
+      "questionSha256": "79ad7d6048c6a70d29ec31445eb5ad16f1163cc73e5200e9e9c3b52d7c6eda0a",
+      "hintSha256": "d5c3c82dd3de46c85a42e09441fd72186da15c45cacf032c847c2b89388712fa",
+      "decision": "withhold",
+      "reason": "Three lines schreibt die richtige Zählantwort 3 ausdrücklich aus; bekannter Gedicht-Gegenfall."
+    }
+  ],
+  "missingDecisionAudit": {
+    "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+    "openSafe": 306,
+    "withheldOrMissing": 402,
+    "boundary": "Only finite exact editorial open-safe decisions are displayed. Missing decisions stay closed."
+  },
+  "probes": [
+    {
+      "name": "sourceCommit",
+      "rejected": true,
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "name": "inventorySha256",
+      "rejected": true,
+      "error": "Expected values to be strictly equal:"
+    },
+    {
+      "name": "questionSha256",
+      "rejected": true,
+      "error": "BQ:numbers:generator:clockRead@0 changed or missing question fingerprint"
+    },
+    {
+      "name": "hintSha256",
+      "rejected": true,
+      "error": "BQ:numbers:generator:placeValue@0 changed or missing candidate fingerprint"
+    }
+  ],
+  "noFallback": {
+    "rawTip": null,
+    "rawCandidate": null,
+    "approvedAnnotation": "Finite approved annotation"
+  },
+  "embedded": {
+    "count": 708,
+    "open": 307,
+    "allExact": true,
+    "reviewSha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219",
+    "countercases": [
+      {
+        "caseId": "BQ:forces:foundation:GRUNDLAGE:6@0",
+        "hint": null
+      },
+      {
+        "caseId": "BQ:poetry:foundation:neuland@1",
+        "hint": null
+      }
+    ]
+  }
+}

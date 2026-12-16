@@ -1,0 +1,198 @@
+{
+  "startedAt": "2026-12-16T22:26:03.523Z",
+  "tests": [
+    {
+      "id": "G3-TIME-SET",
+      "language": "de",
+      "status": "PASS",
+      "task": {
+        "id": "G3-TIME-SET:0",
+        "typeId": "G3-TIME-SET",
+        "variant": 0,
+        "goalId": "G3-TIME-SET",
+        "kind": "set",
+        "seed": {
+          "time": 347
+        },
+        "routes": [
+          "clock-set",
+          "time-fields",
+          "paper"
+        ],
+        "defaultRoute": "clock-set"
+      },
+      "modelMinutes": 5,
+      "prompt": "Stelle die Uhr auf 5:47. Beobachte auch den kurzen Zeiger.",
+      "visiblePrompt": {
+        "x": 25,
+        "y": 125,
+        "width": 340,
+        "height": 62.375
+      },
+      "screenshot": "/tmp/sentinel-ll2-21-r3/regression-G3-TIME-SET-de.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "language": "en",
+      "status": "PASS",
+      "task": {
+        "id": "G3-TIME-READ:0",
+        "typeId": "G3-TIME-READ",
+        "variant": 0,
+        "goalId": "G3-TIME-READ",
+        "kind": "read",
+        "seed": {
+          "time": 398
+        },
+        "routes": [
+          "clock-read",
+          "clock-copy",
+          "paper"
+        ],
+        "defaultRoute": "clock-read"
+      },
+      "hint": "Your next step\nFind the last hour the short hand passed.\nNext step\nBack to my task",
+      "worked": "Answer shown\n\nThe short hand has passed 6 and lies between 6 and 7. The highlighted hour is the last hour it passed.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nFollow the long hand from 12 in groups of five minutes. The 7 marked groups make 35 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n20\n25\n30\n35\n\nThen count the 3 individual minute marks highlighted in red: 35 + 3 = 38 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n35\n38\n\nCombine the hour and minutes: the clock shows 6:38.\n\nThis is one possible complete method. It does not enter an answer in your work.\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+      "independentExpected": {
+        "h": 6,
+        "m": 38,
+        "hourAngle": 199,
+        "minuteAngle": 228
+      },
+      "screenshot": "/tmp/sentinel-ll2-21-r3/regression-G3-TIME-READ-en.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "language": "de",
+      "status": "PASS",
+      "task": {
+        "id": "G3-MEASURE-SCALE:0",
+        "typeId": "G3-MEASURE-SCALE",
+        "variant": 0,
+        "goalId": "G3-MEASURE-SCALE",
+        "kind": "scale",
+        "seed": {
+          "maximum": 100,
+          "divisions": 4,
+          "pointer": 3,
+          "unit": "g"
+        },
+        "routes": [
+          "scale-dial",
+          "scale-line",
+          "paper"
+        ],
+        "defaultRoute": "scale-dial"
+      },
+      "hint": "Dein nächster Schritt\nSuche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?\nNächster Schritt\nZurück zu meiner Aufgabe",
+      "worked": "Lösung angezeigt\n\nSuche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.\n\n0\n100\ng\n1\n2\n3\n4\n\nVerteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.\n\n0\n100\ng\n25 g\n\nZähle von 0 g bis zum Zeiger 3 markierte Abstände. Rechne 0 + 3 × 25 = 75 g. Die Modellwaage zeigt 75 g.\n\n0\n100\ng\n25 g\n50 g\n75 g\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+      "independentExpected": {
+        "gap": 25,
+        "result": 75
+      },
+      "screenshot": "/tmp/sentinel-ll2-21-r3/regression-G3-MEASURE-SCALE-de.png"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "language": "de",
+      "status": "PASS",
+      "task": {
+        "id": "G3-DATA-MEAN:0",
+        "typeId": "G3-DATA-MEAN",
+        "variant": 0,
+        "goalId": "G3-DATA-MEAN",
+        "kind": "mean",
+        "seed": {
+          "values": [
+            2,
+            4,
+            9
+          ]
+        },
+        "routes": [
+          "statistics-counters",
+          "pool"
+        ],
+        "defaultRoute": "statistics-counters",
+        "prompt": {
+          "de": "Verteile die Modellwürfel der Gruppen 2, 4, 9 um, bis alle Gruppen gleich viel haben. Die Gesamtmenge bleibt erhalten. Trage dann den Mittelwert ein.",
+          "en": "Redistribute the model cubes from groups 2, 4, 9 until all groups have the same amount. Keep the total unchanged. Then record the mean."
+        },
+        "synthetic": true,
+        "paper": {
+          "de": "Übertrage dieselben Ausgangsdaten auf Karten und Papier. Ordne bzw. zeichne selbst und notiere deine Begründung. Vergleicht den Papierweg mit deinem gespeicherten digitalen Weg.",
+          "en": "Put the same source data on cards and paper. Sort or draw them yourself and record your reasoning. Compare the paper activity with your saved digital work."
+        }
+      },
+      "hint": "Dein nächster Schritt\n\nNimm einen Würfel aus einer großen Gruppe und gib ihn einer kleinen.\n\nNächster Schritt\nZurück zu meiner Aufgabe",
+      "worked": "Lösung angezeigt\n\nDie ursprünglichen Gruppen enthalten 2 + 4 + 9 Würfel: insgesamt 15.\n\nFasse alle 15 Würfel zusammen, bevor du sie verteilst.\n\nGruppe A: 5 Würfel, gleicher Anteil\nGruppe B: 5 Würfel, gleicher Anteil\nGruppe C: 5 Würfel, gleicher Anteil\n\nVerteile alle 15 Würfel gleichmäßig auf die 3 Gruppen. Jede Gruppe hat dann 5 Würfel. Diese Anzahl ist der Mittelwert.\n\n15 ÷ 3 = 5\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+      "independentExpected": {
+        "sum": 15,
+        "groups": 3,
+        "mean": 5
+      },
+      "screenshot": "/tmp/sentinel-ll2-21-r3/regression-G3-DATA-MEAN-de.png"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "language": "en",
+      "status": "PASS",
+      "task": {
+        "id": "G3-DATA-MODE:0",
+        "typeId": "G3-DATA-MODE",
+        "variant": 0,
+        "goalId": "G3-DATA-MODE",
+        "kind": "mode",
+        "seed": {
+          "values": [
+            1,
+            2,
+            2,
+            4,
+            4,
+            5
+          ],
+          "categories": [
+            1,
+            2,
+            4,
+            5
+          ]
+        },
+        "routes": [
+          "tally-table",
+          "data-strips"
+        ],
+        "defaultRoute": "tally-table",
+        "prompt": {
+          "de": "Ordne die Modellliste nach Werten, erfasse ihre Häufigkeiten und markiere alle Modalwerte. Erkläre den Unterschied zwischen einem Wert und seiner Häufigkeit.",
+          "en": "Sort the model list by value, record frequencies and mark every mode. Explain the difference between a value and its frequency."
+        },
+        "synthetic": true,
+        "paper": {
+          "de": "Übertrage dieselben Ausgangsdaten auf Karten und Papier. Ordne bzw. zeichne selbst und notiere deine Begründung. Vergleicht den Papierweg mit deinem gespeicherten digitalen Weg.",
+          "en": "Put the same source data on cards and paper. Sort or draw them yourself and record your reasoning. Compare the paper activity with your saved digital work."
+        }
+      },
+      "hint": "Your next step\n\nGroup identical values, then compare their frequencies.\n\nNext step\nBack to my task",
+      "worked": "Answer shown\n\nCompare how often each original value occurs. The value or values with the highest frequency are the modes.\n\nOriginal values and their frequencies\nOriginal value\tTallies\tFrequency\n1\t\t1\n2\t\t2\nHighest frequency\n\n4\t\t2\nHighest frequency\n\n5\t\t1\n\nThe original values 2 and 4 each occur 2 times. They share the highest frequency, so they are the modes.\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+      "independentExpected": {
+        "counts": {
+          "1": 1,
+          "2": 2,
+          "4": 2,
+          "5": 1
+        },
+        "highest": 2,
+        "modes": [
+          2,
+          4
+        ]
+      },
+      "screenshot": "/tmp/sentinel-ll2-21-r3/regression-G3-DATA-MODE-en.png"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "finishedAt": "2026-12-16T22:26:07.749Z"
+}

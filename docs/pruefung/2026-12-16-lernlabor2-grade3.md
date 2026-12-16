@@ -1,8 +1,29 @@
 # Lernlabor 2 · Grade 3 · Liefer- und Prüfnachweis
 
-Initiative **BQ-LL-G3** · Epic **BQ-LL-G3-E1** · Zielrevision **V2 unverändert** · begonnen 16.12.2026 · Bericht durch Atlas. **R3 integriert; unabhängige Nachprüfung ausstehend, keine Gesamtfreigabe.**
+Initiative **BQ-LL-G3** · Epic **BQ-LL-G3-E1** · Zielrevision **V2 unverändert** · begonnen 16.12.2026 · Bericht durch Atlas. **R3 unabhängig nachgeprüft; letzter Textdelta integriert, gezielte Nachsicht ausstehend.**
 
-## Aktueller Stand R3
+## Aktueller Textabschluss nach den R3-Rückgaben
+
+Owner `c4cc5bde468a50476b8f3719decc62981ba89eff`, intern übernommen als `0ea990e4a30a325a6f5ac277f5bc8cc11a4ebe05`; HTML3393919Byte/SHA256 `b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28`. [Eigene vollständige Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7788248375), [versionierte Details](../prototypen/lernlabor2/rueckgabe-textdelta-24-25.md). Nur drei ursprüngliche Moduldateien ändern Anzeige-/Papierwörter; keine Modelle/Seeds/Wege/Steuerung/Quellenänderung. Originale24=`663c0f3d` mit45d99abd als Vorfahr,25=`1ef7d6ca`; je vor Integration gesichert. Vier integrierte Kontexte lokal bestanden, acht Bilder vom Owner wirklich angesehen, Atlas prüfte HTML und12 Moduldateihashes. Eng begrenzte unabhängige Text-/Anzeige-Nachsicht folgt an diesem endgültigen Stand, keine breite R3-Wiederholung.
+
+## Tatsächliche unabhängige R3-Ergebnisse und fortgeführte Kriterien
+
+Alle folgenden eigenen R3-Urteile gelten für ROOT61bb39d2/HTML214904b0…f0a71b. Die [unveränderten vollständigen Berichte/Rohbelege](../prototypen/lernlabor2/belege-review-r3/README.md) sind übernommen. Keine Umdeutung auf die späteren Textbytes.
+
+| Kriterium | Tatsächlicher Nachweis und Grenze |
+|---|---|
+| COV-1 / WAY | Argus22 PASS_WITH_NOTES: F01/F02 geschlossen; Source-R2 und sämtliche Seeds/Ziele/Wege verglichen,16 eigene neue Fälle+2 wirksame Altgegenproben. Übrige127 Arten qualifiziert aus vollständigem129er-Audit und vorhandenen Autorenbelegen fortgeführt; kein pauschaler129-WAY-UI-PASS. |
+| COV-2 | Sentinel21: Rohbestand/alle708 kompilierten Fragen außer genehmigten Hintannotation unverändert; BQ-Antwortfunktionen exaktgleich. Betroffene Auswahl-/Antwortformen neu ausgeführt. Frühere708Antwort-/1376Initialserie bleibt historische Evidenz. |
+| HELP | LEXA20 und Sentinel21 schließen die benannten Hilfefehler/Leaks im erklärten Umfang. Endliche separate Redaktion307/401 bleibt Grundlage; eigene Bindergegenfälle und bekannte Sperren neu geprüft, keine erneute674-Semantikredaktion. |
+| STATE / E2E | Sentinel21 PASS:14 eigene Delta-Browserfälle+5 Herleitungsregressionen, echte Suche/Caret, Normal-/Fehler-/Korrekturweg, getrennte Zustände, Papier-/Hilferückkehr und echte JSON/HTML-Downloads. Wirksame Caret-/Binder-Mutanten; unabhängiger Build bytegleich. |
+| UI | Nova19 PASS: Kartenfolge390/820/1280, Papier/Retour390+1280, konkrete Hilfe, mobiles Uhrziel und F01-Schritte tatsächlich gesehen/bedient.19 eigene Bilder gesehen. Keine Geräte-/Kinderabnahme. |
+| TEXT | LEXA20 PASS mit2MINOR:128 geänderte Textblätter gelesen,12 Einträge/20 Instanzen erfasst. Substantielle R1-Befunde geschlossen; nur Klammerplural und „Eingabe-Ausgabe-Tabelle“ nachfolgend korrigiert, deren Nachsicht noch offen. |
+
+[Cadence23](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7788151843) bestätigte die tatsächliche Übernahme und den Effekt der früheren Statuskorrektur03f4544. Empfehlung nur Sprachdeltas abschließen; kein neuer Breitlauf, Werkzeugauftrag oder Gate. Globale Versuchsstände bleiben ungeprüft; unterschiedliche eigene Adapterfehler sind dokumentiert, nicht pauschal dasselbe Produktproblem.
+
+## Historischer Aufbau des R3-Integrationsstands
+
+### R3-Integration vor unabhängigen Rückgaben
 
 Owner `d8fcb7c49c937e2c9625c8feb6fa5a819a0cf105`, intern übernommen als `761d17397fb8e8014d6724ad32c19eac2797f42f`; HTML3393554 Byte, SHA256 `214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b`. [Eigene vollständige Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7787491506), [versionierter Ownerbericht](../prototypen/lernlabor2/rueckgabe-r3.md). Alle sechs begrenzten Originalbeiträge integriert, keine fremde Autorenschaft behauptet. Atlas hat identische HTML-Bytes, unveränderten Matrixhash und alle12 tatsächlichen Moduldateihashes gegen das Manifest geprüft.
 
@@ -48,7 +69,7 @@ Der aktuelle BQ-Referenzstand wurde zuletzt per `git ls-remote origin refs/heads
 
 Die R1-EinzelHTML hat 284676 Byte, SHA256 `ee83f12f5ddf1b1f2a6dc15288e94c49278c19cd1cb90fc33e135212aea6d67a`. Nicht alle eigenen Erstprüfungen wurden auf diesen endgültigen Footerbytes wiederholt: Der Owner benennt getrennt ursprüngliche 25 Checks, fünf gezielte Nachprüfungen und den letzten gezielten JSON-Exportcheck. Atlas hat die vorherige Fassung `ed2020ef…2c4e4` tatsächlich auf 1280 und 390 Pixel gesehen und bedient; [genauer Umfang](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782475623). Kein unabhängiger Gesamtbeleg.
 
-## Aktueller Kriterienstand und nächste Nachweise
+## Historischer R1-Kriterienstand vor den R3-Nachprüfungen
 
 | Kriterium | Tatsächlicher Zwischenstand | Nächster Nachweis / Halter |
 |---|---|---|

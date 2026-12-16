@@ -1,0 +1,139 @@
+{
+  "language": "de",
+  "typeId": "G3-DATA-MEAN",
+  "taskId": "G3-DATA-MEAN:0",
+  "variant": 0,
+  "route": "statistics-counters",
+  "title": "Den Mittelwert umverteilen",
+  "prompt": "Verteile die Modellwürfel der Gruppen 2, 4, 9 um, bis alle Gruppen gleich viel haben. Die Gesamtmenge bleibt erhalten. Trage dann den Mittelwert ein.",
+  "taskText": "Den Mittelwert als gleichmäßiges Umverteilen verstehen.\n\nDen Mittelwert umverteilen\nVerteile die Modellwürfel der Gruppen 2, 4, 9 um, bis alle Gruppen gleich viel haben. Die Gesamtmenge bleibt erhalten. Trage dann den Mittelwert ein.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nUrsprüngliche Modellwerte: 2, 4, 9\n\nWürfel umverteilen\nVerteilen über einen Vorrat\nWege vergleichen\nAuf Papier / mit echtem Material\nA: 2\nDiese Gruppe als Herkunft wählen A\nHier einen Würfel hinlegen A\nB: 4\nDiese Gruppe als Herkunft wählen B\nHier einen Würfel hinlegen B\nC: 9\nDiese Gruppe als Herkunft wählen C\nHier einen Würfel hinlegen C\nMein Mittelwert\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie\nZeig mir ein Beispiel\nZeig mir die Lösung\nLösung angezeigt\n\nDie ursprünglichen Gruppen enthalten 2 + 4 + 9 Würfel: insgesamt 15.\n\nFasse alle 15 Würfel zusammen, bevor du sie verteilst.\n\nGruppe A: 5 Würfel, gleicher Anteil\nGruppe B: 5 Würfel, gleicher Anteil\nGruppe C: 5 Würfel, gleicher Anteil\n\nVerteile alle 15 Würfel gleichmäßig auf die 3 Gruppen. Jede Gruppe hat dann 5 Würfel. Diese Anzahl ist der Mittelwert.\n\n15 ÷ 3 = 5\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+  "support": "Lösung angezeigt\n\nDie ursprünglichen Gruppen enthalten 2 + 4 + 9 Würfel: insgesamt 15.\n\nFasse alle 15 Würfel zusammen, bevor du sie verteilst.\n\nGruppe A: 5 Würfel, gleicher Anteil\nGruppe B: 5 Würfel, gleicher Anteil\nGruppe C: 5 Würfel, gleicher Anteil\n\nVerteile alle 15 Würfel gleichmäßig auf die 3 Gruppen. Jede Gruppe hat dann 5 Würfel. Diese Anzahl ist der Mittelwert.\n\n15 ÷ 3 = 5\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-DATA-MEAN-0-statistics-counters-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "statistics-counters",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "solution",
+    "hintIndex": 1,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": true,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Würfel umverteilen",
+      "id": "route-switch-statistics-counters",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Verteilen über einen Vorrat",
+      "id": "route-switch-pool",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Wege vergleichen",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Auf Papier / mit echtem Material",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "Diese Gruppe als Herkunft wählen A",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Hier einen Würfel hinlegen A",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diese Gruppe als Herkunft wählen B",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Hier einen Würfel hinlegen B",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diese Gruppe als Herkunft wählen C",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Hier einen Würfel hinlegen C",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Letzte eigene Aktion zurück",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir ein Beispiel",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir die Lösung",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Zurück zu meiner Aufgabe",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

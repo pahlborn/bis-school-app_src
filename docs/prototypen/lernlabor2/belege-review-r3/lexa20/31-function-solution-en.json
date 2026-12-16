@@ -1,0 +1,165 @@
+{
+  "language": "en",
+  "typeId": "G3-PAT-FUNCTION",
+  "taskId": "G3-PAT-FUNCTION:1",
+  "variant": 1,
+  "route": "equations",
+  "title": "Function machine",
+  "prompt": "A machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47.",
+  "taskText": "Represent input–output relationships in tables and function machines.\n\nFunction machine\nA machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47.\nValue table\nBuild number sentences\nOn paper / with real materials\nCompare ways\nInput\t→\tOutput\n10\t→\t16\n20\t→\t26\nMy proposed addition number\nWhy does your proposed rule fit both pairs?\n\nThe addition number and your calculation values can be checked. Discuss your written explanation together.\n\nInput\t→\tOutput\n32\t→\t\nOutput\n\n\nInput\n\t→\t47\n\n32 + 6 = ?; 47 − 6 = ?\n\nForward chain\nBackward chain\nUndo a step\nRestart this way\nCheck my answer\nThe addition number fits both pairs, and your inputs and outputs agree with it. Discuss your explanation with a grown-up.\nShow me how\nShow me an example\nShow me the answer\nAnswer shown\n\nA machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47.\n\n16 − 10 = 6; so 10 + 6 = 16.\n26 − 20 = 6; so 20 + 6 = 26.\nBoth pairs add the same number. One matching addition rule is +6.\n32 + 6 = 38. This is the missing output.\n47 − 6 = 41. The inverse removes the added number to find the input.\nCheck: 41 + 6 = 47.\n\nThe model shows one possible method. Other suitable methods are possible.\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+  "support": "Answer shown\n\nA machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47.\n\n16 − 10 = 6; so 10 + 6 = 16.\n26 − 20 = 6; so 20 + 6 = 26.\nBoth pairs add the same number. One matching addition rule is +6.\n32 + 6 = 38. This is the missing output.\n47 − 6 = 41. The inverse removes the added number to find the input.\nCheck: 41 + 6 = 47.\n\nThe model shows one possible method. Other suitable methods are possible.\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-rule",
+      "type": "text",
+      "value": "6",
+      "input": "field",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-notes",
+      "type": "textarea",
+      "value": "16 minus 10 and 26 minus 20 are both 6.",
+      "input": "notes",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-out",
+      "type": "text",
+      "value": "38",
+      "input": "field",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-in",
+      "type": "text",
+      "value": "41",
+      "input": "field",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-forward",
+      "type": "text",
+      "value": "38",
+      "input": "field",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-backward",
+      "type": "text",
+      "value": "41",
+      "input": "field",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "solution",
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": true,
+    "discussionShown": false
+  },
+  "checks": {
+    "equations": {
+      "status": "discuss",
+      "code": "nmg-function-discuss",
+      "evidence": "addition-rule-and-values-checked-explanation-unassessed",
+      "support": {
+        "hintUsed": false,
+        "exampleShown": false,
+        "solutionShown": false,
+        "discussionShown": false
+      }
+    }
+  },
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Value table",
+      "id": "route-switch-function-table",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Build number sentences",
+      "id": "route-switch-equations",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "On paper / with real materials",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Undo a step",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Show me an example",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Back to my task",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

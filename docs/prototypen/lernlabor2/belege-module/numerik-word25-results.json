@@ -1,0 +1,41 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-25",
+  "baseline": "b93a288c14fe28af936a4c9f345e9f709aa8dd89",
+  "checks": "Two exact single-expression file deltas; unchanged model/renderer bytes; four paper-renderer cases only",
+  "cases": [
+    {
+      "variant": 0,
+      "language": "de",
+      "exactExpectedPaperDelta": true
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "exactExpectedPaperDelta": true
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "exactExpectedPaperDelta": true
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "exactExpectedPaperDelta": true
+    }
+  ],
+  "englishAndOtherBytesUnchanged": true,
+  "modelRendererUnchanged": true,
+  "browserRun": false,
+  "failures": [],
+  "sourceCopiesWritten": false,
+  "bytes": {
+    "arten-numerik-geld.mjs": 73341,
+    "texte-numerik-geld.mjs": 97805
+  },
+  "hashes": {
+    "arten-numerik-geld.mjs": "da7218aeab3a04b092a6e9e9c4f01e808295843ca4c72dd88f14bd650434f491",
+    "texte-numerik-geld.mjs": "bee2991fa2c3a94c9f68180d4fbfed4f226aa86352e478773a5bfd82103c4f2c"
+  },
+  "commit": "1ef7d6ca3bb2bb5c3ca91ab0e2be1c0b55ee2d00"
+}

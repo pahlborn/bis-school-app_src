@@ -1,0 +1,109 @@
+{
+  "language": "en",
+  "typeId": "G3-TIME-READ",
+  "taskId": "G3-TIME-READ:1",
+  "variant": 1,
+  "route": "clock-read",
+  "title": "Read an analog clock",
+  "prompt": "What time does the clock show? Record the hour and minutes.",
+  "taskText": "Read analog and digital time in hours, minutes and seconds.\n\nRead an analog clock\nWhat time does the clock show? Record the hour and minutes.\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nRecord the time\nRecreate the hand positions\nUse paper or real materials\nCompare ways\nMy answer\n\nPrevious step\nRestart this way\nCheck my answer\nShow me how\nShow me an example\nShow me the answer\nYour next step\nFind the last hour the short hand passed.\nNext step\nBack to my task",
+  "support": "Your next step\nFind the last hour the short hand passed.\nNext step\nBack to my task",
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "rmm-clock-read-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "clock-read",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "hint",
+    "hintIndex": 0,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Record the time",
+      "id": "route-switch-clock-read",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Recreate the hand positions",
+      "id": "route-switch-clock-copy",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Use paper or real materials",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Previous step",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Show me an example",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Next step",
+      "id": "next-hint",
+      "action": "next-hint",
+      "disabled": false
+    },
+    {
+      "text": "Back to my task",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

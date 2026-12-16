@@ -1,0 +1,589 @@
+{
+  "ref": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "html": {
+    "bytes": 3393554,
+    "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b"
+  },
+  "started": "2026-12-16T22:24:08.266Z",
+  "requests": [],
+  "pageErrors": [],
+  "captures": [
+    {
+      "name": "01-shell-initial-de",
+      "file": "01-shell-initial-de.json",
+      "typeId": "G3-NUM-READ",
+      "variant": 0,
+      "language": "de",
+      "image": "01-shell-initial-de.png"
+    },
+    {
+      "name": "02-column-add-de-hint1",
+      "file": "02-column-add-de-hint1.json",
+      "typeId": "G3-OPS-COLUMN-ADD",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "02-column-add-de-hint2",
+      "file": "02-column-add-de-hint2.json",
+      "typeId": "G3-OPS-COLUMN-ADD",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "03-column-add-en-hint1",
+      "file": "03-column-add-en-hint1.json",
+      "typeId": "G3-OPS-COLUMN-ADD",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "03-column-add-en-hint2",
+      "file": "03-column-add-en-hint2.json",
+      "typeId": "G3-OPS-COLUMN-ADD",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "04-clock-before-de",
+      "file": "04-clock-before-de.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "04-clock-de-hint1",
+      "file": "04-clock-de-hint1.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "04-clock-de-hint2",
+      "file": "04-clock-de-hint2.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "05-clock-solution-de",
+      "file": "05-clock-solution-de.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "image": "05-clock-solution-de.png"
+    },
+    {
+      "name": "06-clock-en-hint1",
+      "file": "06-clock-en-hint1.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "06-clock-en-hint2",
+      "file": "06-clock-en-hint2.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "07-clock-solution-en",
+      "file": "07-clock-solution-en.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "08-clock-extra-visible-en",
+      "file": "08-clock-extra-visible-en.json",
+      "typeId": "G3-TIME-READ",
+      "variant": 1,
+      "language": "en",
+      "image": "08-clock-extra-visible-en.png"
+    },
+    {
+      "name": "09-scale-de-hint1",
+      "file": "09-scale-de-hint1.json",
+      "typeId": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "09-scale-de-hint2",
+      "file": "09-scale-de-hint2.json",
+      "typeId": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "10-scale-solution-de",
+      "file": "10-scale-solution-de.json",
+      "typeId": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "image": "10-scale-solution-de.png"
+    },
+    {
+      "name": "11-scale-pointer-visible-de",
+      "file": "11-scale-pointer-visible-de.json",
+      "typeId": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "image": "11-scale-pointer-visible-de.png"
+    },
+    {
+      "name": "12-scale-en-hint1",
+      "file": "12-scale-en-hint1.json",
+      "typeId": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "12-scale-en-hint2",
+      "file": "12-scale-en-hint2.json",
+      "typeId": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "13-scale-solution-en",
+      "file": "13-scale-solution-en.json",
+      "typeId": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "en",
+      "image": "13-scale-solution-en.png"
+    },
+    {
+      "name": "14-mean-de-hint1",
+      "file": "14-mean-de-hint1.json",
+      "typeId": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "14-mean-de-hint2",
+      "file": "14-mean-de-hint2.json",
+      "typeId": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "15-mean-solution-de",
+      "file": "15-mean-solution-de.json",
+      "typeId": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "de",
+      "image": "15-mean-solution-de.png"
+    },
+    {
+      "name": "16-mean-en-hint1",
+      "file": "16-mean-en-hint1.json",
+      "typeId": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "16-mean-en-hint2",
+      "file": "16-mean-en-hint2.json",
+      "typeId": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "17-mean-solution-en",
+      "file": "17-mean-solution-en.json",
+      "typeId": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "18-mode-de-hint1",
+      "file": "18-mode-de-hint1.json",
+      "typeId": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "18-mode-de-hint2",
+      "file": "18-mode-de-hint2.json",
+      "typeId": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "19-mode-solution-de",
+      "file": "19-mode-solution-de.json",
+      "typeId": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "de",
+      "image": "19-mode-solution-de.png"
+    },
+    {
+      "name": "20-mode-en-hint1",
+      "file": "20-mode-en-hint1.json",
+      "typeId": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "20-mode-en-hint2",
+      "file": "20-mode-en-hint2.json",
+      "typeId": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "21-mode-solution-en",
+      "file": "21-mode-solution-en.json",
+      "typeId": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "en",
+      "image": "21-mode-solution-en.png"
+    },
+    {
+      "name": "22-population-de",
+      "file": "22-population-de.json",
+      "typeId": "G3-DATA-POPULATION",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "23-function-before-de",
+      "file": "23-function-before-de.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "language": "de",
+      "image": "23-function-before-de.png"
+    },
+    {
+      "name": "24-function-de-hint1",
+      "file": "24-function-de-hint1.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "24-function-de-hint2",
+      "file": "24-function-de-hint2.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "25-function-wrong-proposal-de",
+      "file": "25-function-wrong-proposal-de.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "26-function-wrong-feedback-de",
+      "file": "26-function-wrong-feedback-de.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "27-function-discuss-de",
+      "file": "27-function-discuss-de.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "language": "de",
+      "image": "27-function-discuss-de.png"
+    },
+    {
+      "name": "28-function-paper-de",
+      "file": "28-function-paper-de.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "29-function-before-en",
+      "file": "29-function-before-en.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "30-function-discuss-en",
+      "file": "30-function-discuss-en.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 1,
+      "language": "en"
+    },
+    {
+      "name": "31-function-solution-en",
+      "file": "31-function-solution-en.json",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 1,
+      "language": "en",
+      "image": "31-function-solution-en.png"
+    },
+    {
+      "name": "32-concurrent-before-de",
+      "file": "32-concurrent-before-de.json",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "33-concurrent-paper-de",
+      "file": "33-concurrent-paper-de.json",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "language": "de",
+      "image": "33-concurrent-paper-de.png"
+    },
+    {
+      "name": "34-concurrent-return-de",
+      "file": "34-concurrent-return-de.json",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "35-concurrent-paper-en",
+      "file": "35-concurrent-paper-en.json",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "language": "en",
+      "image": "35-concurrent-paper-en.png"
+    },
+    {
+      "name": "36-bq-fair-test-de",
+      "file": "36-bq-fair-test-de.json",
+      "typeId": "BQ:forces:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "language": "de",
+      "image": "36-bq-fair-test-de.png"
+    },
+    {
+      "name": "37-bq-poetry-en",
+      "file": "37-bq-poetry-en.json",
+      "typeId": "BQ:poetry:foundation:neuland",
+      "variant": 1,
+      "language": "en",
+      "image": "37-bq-poetry-en.png"
+    },
+    {
+      "name": "38-bq-place-value-before-en",
+      "file": "38-bq-place-value-before-en.json",
+      "typeId": "BQ:numbers:generator:placeValue",
+      "variant": 0,
+      "language": "en"
+    },
+    {
+      "name": "39-bq-place-value-en-hint1",
+      "file": "39-bq-place-value-en-hint1.json",
+      "typeId": "BQ:numbers:generator:placeValue",
+      "variant": 0,
+      "language": "en"
+    },
+    {
+      "name": "40-bq-place-value-parallel-en",
+      "file": "40-bq-place-value-parallel-en.json",
+      "typeId": "BQ:numbers:generator:placeValue",
+      "variant": 0,
+      "language": "en"
+    },
+    {
+      "name": "41-bq-place-value-before-de",
+      "file": "41-bq-place-value-before-de.json",
+      "typeId": "BQ:numbers:generator:placeValue",
+      "variant": 1,
+      "language": "de"
+    },
+    {
+      "name": "42-bq-place-value-de-hint1",
+      "file": "42-bq-place-value-de-hint1.json",
+      "typeId": "BQ:numbers:generator:placeValue",
+      "variant": 1,
+      "language": "de"
+    },
+    {
+      "name": "43-bq-single-example-de",
+      "file": "43-bq-single-example-de.json",
+      "typeId": "BQ:forces:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "language": "de"
+    },
+    {
+      "name": "44-bq-single-example-en",
+      "file": "44-bq-single-example-en.json",
+      "typeId": "BQ:forces:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "language": "en"
+    },
+    {
+      "name": "45-concurrent-paper-mobile-de",
+      "file": "45-concurrent-paper-mobile-de.json",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "language": "de",
+      "image": "45-concurrent-paper-mobile-de.png"
+    },
+    {
+      "name": "46-shell-footer-mobile-de",
+      "file": "46-shell-footer-mobile-de.json",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "language": "de",
+      "image": "46-shell-footer-mobile-de.png"
+    }
+  ],
+  "actions": [
+    {
+      "select": "G3-OPS-COLUMN-ADD",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "G3-OPS-COLUMN-ADD",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "G3-TIME-READ",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "G3-TIME-READ",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "G3-DATA-MEAN",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "G3-DATA-MEAN",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "G3-DATA-MODE",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "G3-DATA-MODE",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "G3-DATA-POPULATION",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "harnessAbort": "Tried #open-paper before selecting paper route; 30000ms timeout, remaining chain not executed. No product exception."
+    },
+    {
+      "select": "G3-PAT-FUNCTION",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "BQ:forces:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "select": "BQ:poetry:foundation:neuland",
+      "variant": 1,
+      "lang": "en"
+    },
+    {
+      "select": "BQ:numbers:generator:placeValue",
+      "variant": 0,
+      "lang": "en"
+    },
+    {
+      "select": "BQ:numbers:generator:placeValue",
+      "variant": 1,
+      "lang": "de"
+    },
+    {
+      "select": "BQ:forces:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "lang": "de"
+    },
+    {
+      "harnessAbort": "Mobile chooser is collapsed; own helper attempted hidden #example-choice. 6000ms timeout, later mobile capture steps not executed."
+    }
+  ],
+  "shell": {
+    "adultText": "For grown-ups\n\nIndependent mock for goal V2. No BQ account, evaluation, or product integration.\n\nSources and exact locations\n\nBQ:forces:foundation:GRUNDLAGE:6 · Original BQ source example · regular\n\nsrc/module/grundlage.mjs:13\n\nTask in its original language; controls in DE/EN.\n\nWhat is checked, and what needs discussion?\n\nOriginal BQ response type. It checks this choice, number, or order, not a new model method or curriculum equivalence.\n\nOpen hints, a different example, and the requested answer stay separate. Stored ways are not equivalent learning evidence.\n\nInteraction note, separate from the task response\nCatalog and actual implementation status\n\n129 source task types · 177 technical BQ groups · 708 source examples · 3 studios\n\nExample available · bq-stock\n\nA source reference or module alone is not independent verification. The source matrix is research evidence; actual interaction checks are documented separately.\n\nSeparate way data from this session\n\nYou can read your answers, steps, paper notes, and the adult comment in this file. It cannot be loaded into Lernlabor 2. The download you choose stays on this device; checking keys and private starting data are not exported.\n\n{\n  \"taskId\": \"BQ:forces:foundation:GRUNDLAGE:6@0\",\n  \"selectedRoute\": \"bq-answer\",\n  \"lastUsedRoute\": \"bq-answer\",\n  \"checks\": {\n    \"bq-answer\": {\n      \"status\": \"incomplete\",\n      \"code\": \"bq-empty\",\n      \"evidence\": \"none\",\n      \"support\": {\n        \"hintUsed\": false,\n        \"exampleShown\": false,\n        \"solutionShown\": false,\n        \"discussionShown\": false\n      }\n    }\n  },\n  \"support\": {\n    \"kind\": null,\n    \"hintIndex\": 0,\n    \"hintUsed\": false,\n    \"exampleShown\": false,\n    \"solutionShown\": false,\n    \"discussionShown\": false\n  },\n  \"actions\": 1,\n  \"paperDone\": false\n}\nSave my answers and steps (JSON)\nEvidence and limits\n\nAll runtime data, fonts, and scripts are embedded. Cloud browser policy blocks file: opening. Identical HTML bytes are displayed in offline Chromium.\n\nNo learning-effect claim. Source, visual, language, and functional checks remain tied to the scope and version actually examined.\n\nPrevious Lernlabor V12 in the repository\nFonts and license",
+    "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+    "exportSummary": {
+      "format": "lernlabor2-way-evidence-r3",
+      "records": 21,
+      "taskKeys": [
+        "id",
+        "typeId",
+        "variant",
+        "goalId",
+        "prompt",
+        "givenHtml"
+      ],
+      "paper0": {
+        "open": false,
+        "note": "R3 Testnotiz; keine tatsächliche Partnerdurchführung.",
+        "done": false,
+        "instruction": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 1 cell forward per signal and B moves 2 cells. There are 3 shared signals.\n\n1. Write: Label one strip A and the other B. Write 3 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 1 cell forward; each B instruction should move 2 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 3 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs."
+      },
+      "adultNote": "R3 adult comment: test data only."
+    },
+    "freshHtml": {
+      "initial": "G3-NUM-READ",
+      "language": "en",
+      "recordCount": 1,
+      "hasTestNotes": false
+    }
+  },
+  "imagesActuallyViewed": [
+    "01-shell-initial-de.png",
+    "05-clock-solution-de.png",
+    "11-scale-pointer-visible-de.png",
+    "19-mode-solution-de.png",
+    "08-clock-extra-visible-en.png",
+    "15-mean-solution-de.png",
+    "23-function-before-de.png",
+    "33-concurrent-paper-de.png",
+    "37-bq-poetry-en.png",
+    "45-concurrent-paper-mobile-de.png",
+    "46-shell-footer-mobile-de.png",
+    "31-function-solution-en.png",
+    "36-bq-fair-test-de.png"
+  ],
+  "ended": "2026-12-16T22:29:43.146Z"
+}

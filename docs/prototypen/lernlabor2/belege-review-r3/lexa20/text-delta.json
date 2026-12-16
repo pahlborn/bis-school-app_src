@@ -1,0 +1,837 @@
+{
+  "before": "13f900b1e0d36d622b03c1b2accce6d821ca7516",
+  "after": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "files": [
+    {
+      "file": "texte-numerik-geld.mjs",
+      "beforeSha256": "4a7395b93b2cc96ac5421e99e1e0431f8485485f419096fdcd19d10b110eb29f",
+      "afterSha256": "2b31d3fd03cbdd4d28323314193d38dcc4e883fc2b0666703f14e71aceb53c7b"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "beforeSha256": "b820e6fad0352369fa5b2c27ca82e36750ac9a0b5c996b3bae47641da14cd543",
+      "afterSha256": "e636547577cf03f3007a41d200f371bdba245b7b024a39516df6843aa8a4bcde"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "beforeSha256": "42615d7698bb016d015aad5b51cb3f4565b26095253676a042a298cde95663c9",
+      "afterSha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "beforeSha256": "b319ad68c5fe7960327a054ef1234339fa6c23af99ee2d86a12ac3d6a9c60408",
+      "afterSha256": "a53fca392deeedd6c89d8d1ceab2c0c4d03742c0bd6b927832bd7d9d5a4f06f6"
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "beforeSha256": "54586628fa9a1b6faead64170afe9e0e7450ca0501b23e6905c84868d1435a02",
+      "afterSha256": "8b7d90ee537d0704fd7edcbf10370f2722f0f52e6d1751e5c01fb0658f3ea180"
+    },
+    {
+      "file": "arten-daten-logik.mjs",
+      "beforeSha256": "157818f15a399b8415f727013b423af1d96f8e1b5a730198f5a97210d9d5d4f0",
+      "afterSha256": "e661414611b16c7f26614d078f58c0de431899d793f02ff85001364d67c314c0"
+    }
+  ],
+  "changes": [
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.types.G3-OPS-COLUMN-ADD.hints.1",
+      "before": "Wenn eine Einheit fehlt, tausche zuerst wertgleich aus der nächsten Spalte. Notiere den Tausch.",
+      "after": "Addiere die Mengen derselben Spalte. Kannst du zehn Stücke zu einem Stück der nächsthöheren Stelle bündeln?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.types.G3-PAT-FUNCTION.prompt",
+      "before": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Nutze die Regel +7 für Eingabe 35 und Ausgabe 48.",
+      "after": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.types.G3-PAT-FUNCTION.hints.0",
+      "before": "Die vorgegebene Regel gilt für jede Zeile.",
+      "after": "Vergleiche bei beiden Paaren Eingabe und Ausgabe. Welche Additionszahl könnte zu beiden passen?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.types.G3-PAT-FUNCTION.hints.1",
+      "before": "Bei einer gesuchten Eingabe gehst du die Regel rückwärts.",
+      "after": "Prüfe deinen Vorschlag zuerst an beiden gegebenen Paaren. Für eine gesuchte Eingabe kannst du deine Additionsregel rückgängig machen."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.types.G3-PAT-FUNCTION.paper",
+      "before": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
+      "after": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.types.G3-PAT-FUNCTION.assessmentBoundary",
+      "before": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen.",
+      "after": "Die Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-rule-needed",
+      "before": null,
+      "after": "Trage zuerst deinen Vorschlag für eine passende Additionszahl ein."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-rule-revise",
+      "before": null,
+      "after": "Prüfe beide Paare: Passt dieselbe Additionszahl jeweils von der Eingabe zur Ausgabe?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-reason-needed",
+      "before": null,
+      "after": "Erkläre, warum dein Regelvorschlag zu beiden Paaren passt. Deine Begründung wird gemeinsam besprochen."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-values-needed",
+      "before": null,
+      "after": "Nutze deinen Regelvorschlag für die fehlende Ausgabe und die fehlende Eingabe."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-values-revise",
+      "before": null,
+      "after": "Die Additionszahl passt zu beiden Paaren. Prüfe jetzt deine fehlende Ausgabe und Eingabe mit dieser Regel."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-inverse-needed",
+      "before": null,
+      "after": "Ergänze auch die Vorwärts- und Umkehrrechnung."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-inverse-revise",
+      "before": null,
+      "after": "Die Regel und die Ein- und Ausgaben passen. Prüfe noch deine Vorwärts- und Umkehrrechnung."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.feedback.nmg-function-discuss",
+      "before": null,
+      "after": "Die Additionszahl passt zu beiden Paaren, und deine Ein- und Ausgaben stimmen damit überein. Besprich deine Begründung mit einer erwachsenen Person."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.nmg.chosenState",
+      "before": "Von dir aufgebauter Zustand",
+      "after": "Darstellung mit Stellenwertmaterial"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.nmg.functionRuleNumber",
+      "before": null,
+      "after": "Meine passende Additionszahl"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.nmg.functionRuleReason",
+      "before": null,
+      "after": "Warum passt dein Regelvorschlag zu beiden Paaren?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.nmg.functionRuleFirst",
+      "before": null,
+      "after": "Trage zuerst eine passende Additionszahl ein und begründe deinen Vorschlag. Danach kannst du die fehlenden Werte eintragen."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.de.nmg.functionRuleBoundary",
+      "before": null,
+      "after": "Die Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.routes.round-line",
+      "before": "Neighbours and midpoint",
+      "after": "Neighbors and midpoint"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-NUM-ROUND.prompt",
+      "before": "Round 364 to the nearest ten and hundred. Show the neighbours and midpoint for each.",
+      "after": "Round 364 to the nearest ten and hundred. Show the neighbors and midpoint for each."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-NUM-ROUND.hints.0",
+      "before": "First find the two neighbouring multiples of the requested unit.",
+      "after": "First find the two neighboring multiples of the requested unit."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-OPS-COLUMN-ADD.hints.1",
+      "before": "If a unit is missing, exchange from the next column without changing the value. Record the exchange.",
+      "after": "Add the quantities in the same column. Can you exchange ten pieces for one in the next place?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-MONEY-ROUND.hints.0",
+      "before": "First find the two neighbouring multiples of the requested unit.",
+      "after": "First find the two neighboring multiples of the requested unit."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-PAT-FUNCTION.prompt",
+      "before": "A machine maps 12 to 19 and 20 to 27. Use the rule +7 for input 35 and output 48.",
+      "after": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-PAT-FUNCTION.hints.0",
+      "before": "The stated rule applies to every row.",
+      "after": "Compare the input and output in both pairs. What addition number could fit both?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-PAT-FUNCTION.hints.1",
+      "before": "For a missing input, work through the rule backwards.",
+      "after": "Check your proposal against both given pairs first. For a missing input, you can undo your addition rule."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-PAT-FUNCTION.paper",
+      "before": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
+      "after": "Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.types.G3-PAT-FUNCTION.assessmentBoundary",
+      "before": "The number and model can be checked. Discuss your explanation together.",
+      "after": "The addition number and your calculation values can be checked. Discuss your written explanation together."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-rule-needed",
+      "before": null,
+      "after": "First enter your proposed addition number."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-rule-revise",
+      "before": null,
+      "after": "Check both pairs: does the same addition number take each input to its output?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-reason-needed",
+      "before": null,
+      "after": "Explain why your proposed rule fits both pairs. Discuss your explanation together."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-values-needed",
+      "before": null,
+      "after": "Use your proposed rule to find the missing output and input."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-values-revise",
+      "before": null,
+      "after": "The addition number fits both pairs. Now check your missing output and input using that rule."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-inverse-needed",
+      "before": null,
+      "after": "Complete the forward and inverse calculations too."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-inverse-revise",
+      "before": null,
+      "after": "The rule and the inputs and outputs fit. Check your forward and inverse calculations."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.feedback.nmg-function-discuss",
+      "before": null,
+      "after": "The addition number fits both pairs, and your inputs and outputs agree with it. Discuss your explanation with a grown-up."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.lower",
+      "before": "Lower neighbour",
+      "after": "Lower neighbor"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.upper",
+      "before": "Upper neighbour",
+      "after": "Upper neighbor"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.chosenState",
+      "before": "State you have built",
+      "after": "Place-value model"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.roundCoins",
+      "before": "Build both neighbouring amounts in separate trays.",
+      "after": "Build both neighboring amounts in separate trays."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.functionRuleNumber",
+      "before": null,
+      "after": "My proposed addition number"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.functionRuleReason",
+      "before": null,
+      "after": "Why does your proposed rule fit both pairs?"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.functionRuleFirst",
+      "before": null,
+      "after": "First enter a matching addition number and explain your proposal. Then you can enter the missing values."
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TEXTS.en.nmg.functionRuleBoundary",
+      "before": null,
+      "after": "The addition number and your calculation values can be checked. Discuss your written explanation together."
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.prompts.time-units",
+      "before": "Wie viele Minuten sind {hours} Stunde und {quarters} Viertelstunden? Zeige deine Zerlegung.",
+      "after": "Wie viele Minuten sind {hours} Stunde und {quarterAmount}? Zeige deine Zerlegung."
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.prompts.transform-build",
+      "before": "Schiebe das Dreieck {dx} Felder nach rechts. Drehe es danach eine Vierteldrehung im Uhrzeigersinn um den mitbewegten markierten Eckpunkt.",
+      "after": "Schiebe das Dreieck {dx} {cellWord} nach rechts. Drehe es danach eine Vierteldrehung im Uhrzeigersinn um den mitbewegten markierten Eckpunkt."
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.hints.read",
+      "before": null,
+      "after": [
+        "Welche Stunde hat der kurze Zeiger zuletzt passiert?",
+        "Zähle beim langen Zeiger die Minuten in Fünferschritten und dann die übrigen Minutenstriche."
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.hints.scale",
+      "before": null,
+      "after": [
+        "Suche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?",
+        "Verteile den Unterschied der beiden Zahlen gleichmäßig auf die Abstände. Welchen Wert hat ein Abstand?"
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.worked.scale",
+      "before": "Ein Abstand steht für {gap} g. Die Zeigerlage ergibt {answer} g.",
+      "after": null
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.worked.scaleSteps",
+      "before": null,
+      "after": [
+        "Suche die beschrifteten Marken {lower} g und {upper} g. Zähle die markierten gleich großen Abstände dazwischen: Es sind {gaps}.",
+        "Verteile den Unterschied {upper} − {lower} = {span} g gleichmäßig auf {gaps} Abstände: {span} ÷ {gaps} = {step}. Jeder Abstand steht deshalb für {step} g.",
+        "Zähle von {lower} g bis zum Zeiger {pointerGaps}. Rechne {lower} + {pointerCount} × {step} = {mass} g. Die Modellwaage zeigt {mass} g."
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.worked.readSteps",
+      "before": null,
+      "after": [
+        "Der kurze Zeiger ist an der {hour} vorbei und steht zwischen {hour} und {nextHour}. Die markierte Stunde ist die zuletzt passierte Stunde.",
+        "Verfolge den langen Zeiger von der 12 aus in Fünferschritten. {groupsOfFive} markierte Fünferschritte ergeben {groupMinutes} Minuten.",
+        "Zähle danach die {extra} einzelnen rot markierten Minutenstriche weiter: {groupMinutes} + {extra} = {minutes} Minuten."
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.worked.readAnswer",
+      "before": null,
+      "after": "Verbinde Stunde und Minuten: Die Uhr zeigt {answer}."
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.oneQuarter",
+      "before": null,
+      "after": "eine Viertelstunde"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.quarterHours",
+      "before": null,
+      "after": "Viertelstunden"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.oneCell",
+      "before": null,
+      "after": "Feld"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.cells",
+      "before": null,
+      "after": "Felder"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.oneMarkedGap",
+      "before": null,
+      "after": "einen markierten Abstand"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.de.rmm.markedGaps",
+      "before": null,
+      "after": "markierte Abstände"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.prompts.time-units",
+      "before": "How many minutes are {hours} hour and {quarters} quarter-hours? Show your decomposition.",
+      "after": "How many minutes are {hours} hour and {quarterAmount}? Show your decomposition."
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.prompts.transform-build",
+      "before": "Slide the triangle {dx} cells right. Then turn it a quarter turn clockwise about its marked vertex, which moves with the shape.",
+      "after": "Slide the triangle {dx} {cellWord} right. Then turn it a quarter turn clockwise about its marked vertex, which moves with the shape."
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.hints.read",
+      "before": null,
+      "after": [
+        "Find the last hour the short hand passed.",
+        "Count the long hand’s minutes in fives, then count any extra minute marks."
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.hints.scale",
+      "before": null,
+      "after": [
+        "Find two numbered marks. How many equal gaps are between them?",
+        "Share the difference between those numbers equally across the gaps. What is one gap worth?"
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.worked.scale",
+      "before": "One gap represents {gap} g. The pointer position gives {answer} g.",
+      "after": null
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.worked.scaleSteps",
+      "before": null,
+      "after": [
+        "Find the numbered marks {lower} g and {upper} g. Count the marked equal gaps between them: there are {gaps}.",
+        "Share the difference {upper} − {lower} = {span} g equally across {gaps} gaps: {span} ÷ {gaps} = {step}. Each gap therefore represents {step} g.",
+        "Count {pointerGaps} from {lower} g to the pointer. Work out {lower} + {pointerCount} × {step} = {mass} g. The model scale shows {mass} g."
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.worked.readSteps",
+      "before": null,
+      "after": [
+        "The short hand has passed {hour} and lies between {hour} and {nextHour}. The highlighted hour is the last hour it passed.",
+        "Follow the long hand from 12 in groups of five minutes. The {groupsOfFive} marked groups make {groupMinutes} minutes.",
+        "Then count the {extra} individual minute marks highlighted in red: {groupMinutes} + {extra} = {minutes} minutes."
+      ]
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.worked.readAnswer",
+      "before": null,
+      "after": "Combine the hour and minutes: the clock shows {answer}."
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.oneQuarter",
+      "before": null,
+      "after": "one quarter-hour"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.quarterHours",
+      "before": null,
+      "after": "quarter-hours"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.oneCell",
+      "before": null,
+      "after": "cell"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.cells",
+      "before": null,
+      "after": "cells"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.oneMarkedGap",
+      "before": null,
+      "after": "one marked gap"
+    },
+    {
+      "file": "texte-raum-messen.mjs",
+      "key": "RAUM_MESSEN_TEXTS.en.rmm.markedGaps",
+      "before": null,
+      "after": "marked gaps"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.types.G3-CODE-CONCURRENT.paper",
+      "before": "Lege dieselben Befehle als Papierkarten. Spiele sie mit einer Figur aus und notiere Zwischenzustände. Vergleiche Planung und Ausführung; der Bildschirm bestätigt keine körperliche Durchführung.",
+      "after": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal {a} {unitA} vorwärts, B {b} {unitB}. Es gibt {beats} gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen {beats} einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll {a} {unitA} vorwärtsführen, jeder B-Befehl {b} {unitB}. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit {beats} gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedMean",
+      "before": null,
+      "after": "Verteile alle {total} Würfel gleichmäßig auf die {groups} Gruppen. Jede Gruppe hat dann {mean} Würfel. Diese Anzahl ist der Mittelwert."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedMeanTotal",
+      "before": null,
+      "after": "Die ursprünglichen Gruppen enthalten {values} Würfel: insgesamt {total}."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedCollectCubes",
+      "before": null,
+      "after": "Fasse alle {total} Würfel zusammen, bevor du sie verteilst."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedEqualShares",
+      "before": null,
+      "after": "Gleich große Würfelgruppen"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedShare",
+      "before": null,
+      "after": "Gruppe {group}: {mean} Würfel, gleicher Anteil"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedMode",
+      "before": null,
+      "after": "Vergleiche, wie oft jeder ursprüngliche Wert vorkommt. Die Werte mit der höchsten Häufigkeit sind die Modalwerte."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedOriginalFrequencies",
+      "before": null,
+      "after": "Ursprüngliche Werte und ihre Häufigkeiten"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedHighestFrequency",
+      "before": null,
+      "after": "Höchste Häufigkeit"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedModeOne",
+      "before": null,
+      "after": "Der ursprüngliche Wert {values} kommt {frequency}-mal vor. Er hat die größte Häufigkeit und ist der Modalwert."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedModeMany",
+      "before": null,
+      "after": "Die ursprünglichen Werte {values} kommen jeweils {frequency}-mal vor. Sie teilen die größte Häufigkeit und sind die Modalwerte."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.cardAdjective",
+      "before": null,
+      "after": {
+        "red": "rote",
+        "blue": "blaue"
+      }
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedOriginalValue",
+      "before": null,
+      "after": "Ursprünglicher Wert"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedTallies",
+      "before": null,
+      "after": "Strichliste"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.workedFrequency",
+      "before": null,
+      "after": "Häufigkeit"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.de.dlc.concurrentTraceBoundary",
+      "before": null,
+      "after": "Hier verfolgst du die vorgegebenen Folgen. Eigene Befehlsfolgen schreibst und änderst du im Papier-/Partnerauftrag."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.types.G3-CODE-CONCURRENT.paper",
+      "before": "Make paper cards for the same instructions. Act them out with a figure and record intermediate states. Compare the plan with the execution; the screen cannot verify a physical activity.",
+      "after": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves {a} {unitA} forward per signal and B moves {b} {unitB}. There are {beats} shared signals.\n\n1. Write: Label one strip A and the other B. Write {beats} separate, numbered movement instructions on each strip yourselves. Each A instruction should move {a} {unitA} forward; each B instruction should move {b} {unitB}. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with {beats} shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedMean",
+      "before": null,
+      "after": "Share all {total} cubes equally among the {groups} groups. Each group then has {mean} cubes. That amount is the mean."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedMeanTotal",
+      "before": null,
+      "after": "The original groups contain {values} cubes: {total} in all."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedCollectCubes",
+      "before": null,
+      "after": "Collect all {total} cubes before sharing them."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedEqualShares",
+      "before": null,
+      "after": "Equal groups of cubes"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedShare",
+      "before": null,
+      "after": "Group {group}: {mean} cubes, an equal share"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedMode",
+      "before": null,
+      "after": "Compare how often each original value occurs. The value or values with the highest frequency are the modes."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedOriginalFrequencies",
+      "before": null,
+      "after": "Original values and their frequencies"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedHighestFrequency",
+      "before": null,
+      "after": "Highest frequency"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedModeOne",
+      "before": null,
+      "after": "The original value {values} occurs {frequency} times. Its frequency is the highest, so it is the mode."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedModeMany",
+      "before": null,
+      "after": "The original values {values} each occur {frequency} times. They share the highest frequency, so they are the modes."
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedOriginalValue",
+      "before": null,
+      "after": "Original value"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedTallies",
+      "before": null,
+      "after": "Tallies"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.workedFrequency",
+      "before": null,
+      "after": "Frequency"
+    },
+    {
+      "file": "texte-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TEXTS.en.dlc.concurrentTraceBoundary",
+      "before": null,
+      "after": "Here you trace the given sequences. Write and change your own instruction sequences in the paper/partner activity."
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.de.mock",
+      "before": "Mock · R2",
+      "after": "Mock · R3"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.de.noHint",
+      "before": "Kein offener Quellhinweis verfügbar",
+      "after": "Kein Tipp zu diesem Beispiel"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.de.noParallel",
+      "before": "Kein anderes Quellbeispiel verfügbar",
+      "after": "Hier kein weiteres Beispiel"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.de.moreFilters",
+      "before": null,
+      "after": "Suchen und Quellen filtern"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.de.downloadEvidence",
+      "before": null,
+      "after": "Meine Antworten und Schritte speichern (JSON)"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.de.exportBoundary",
+      "before": null,
+      "after": "In dieser Datei kannst du deine Antworten, Schritte, Papiernotizen und den Erwachsenenkommentar nachlesen. Sie lässt sich nicht in Lernlabor 2 laden. Der bewusste Download bleibt auf diesem Gerät; Prüfschlüssel und private Ausgangsdaten werden nicht exportiert."
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.de.htmlDownloadBoundary",
+      "before": null,
+      "after": "Eine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten."
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.en.mock",
+      "before": "Mock · R2",
+      "after": "Mock · R3"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.en.noHint",
+      "before": "No open source hint available",
+      "after": "No hint in this example"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.en.noParallel",
+      "before": "No other source example available",
+      "after": "No other example here"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.en.moreFilters",
+      "before": null,
+      "after": "Search and source filters"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.en.downloadEvidence",
+      "before": null,
+      "after": "Save my answers and steps (JSON)"
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.en.exportBoundary",
+      "before": null,
+      "after": "You can read your answers, steps, paper notes, and the adult comment in this file. It cannot be loaded into Lernlabor 2. The download you choose stays on this device; checking keys and private starting data are not exported."
+    },
+    {
+      "file": "texte-shell.mjs",
+      "key": "SHELL_TEXTS.en.htmlDownloadBoundary",
+      "before": null,
+      "after": "A fresh copy of Lernlabor 2. Your current entries are not included."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-NUM-ROUND.examples.0.prompt.en",
+      "before": "Round 364 to the nearest ten and hundred. Show the neighbours and midpoint for each.",
+      "after": "Round 364 to the nearest ten and hundred. Show the neighbors and midpoint for each."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-NUM-ROUND.examples.1.prompt.en",
+      "before": "Round 627 to the nearest ten and hundred. Show each pair of neighbours and its midpoint. At a tie, round up.",
+      "after": "Round 627 to the nearest ten and hundred. Show each pair of neighbors and its midpoint. At a tie, round up."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-PAT-FUNCTION.examples.0.prompt.de",
+      "before": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Nutze die Regel +7 für Eingabe 35 und Ausgabe 48.",
+      "after": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-PAT-FUNCTION.examples.0.prompt.en",
+      "before": "A machine maps 12 to 19 and 20 to 27. Use the rule +7 for input 35 and output 48.",
+      "after": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-PAT-FUNCTION.examples.1.prompt.de",
+      "before": "Eine Maschine macht aus 10 die 16 und aus 20 die 26. Nutze +6 für Eingabe 32 und Ausgabe 47.",
+      "after": "Eine Maschine macht aus 10 die 16 und aus 20 die 26. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 32 und die Eingabe zu Ausgabe 47."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-PAT-FUNCTION.examples.1.prompt.en",
+      "before": "A machine maps 10 to 16 and 20 to 26. Use +6 for input 32 and output 47.",
+      "after": "A machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-PAT-FUNCTION.paper.de",
+      "before": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
+      "after": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person."
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "key": "NUMERIK_GELD_TYPES.G3-PAT-FUNCTION.paper.en",
+      "before": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
+      "after": "Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up."
+    },
+    {
+      "file": "arten-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TYPES.G3-CODE-CONCURRENT.paper.de",
+      "before": "Lege dieselben Befehle als Papierkarten. Spiele sie mit einer Figur aus und notiere Zwischenzustände. Vergleiche Planung und Ausführung; der Bildschirm bestätigt keine körperliche Durchführung.",
+      "after": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal {a} {unitA} vorwärts, B {b} {unitB}. Es gibt {beats} gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen {beats} einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll {a} {unitA} vorwärtsführen, jeder B-Befehl {b} {unitB}. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit {beats} gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme."
+    },
+    {
+      "file": "arten-daten-logik.mjs",
+      "key": "DATEN_LOGIK_TYPES.G3-CODE-CONCURRENT.paper.en",
+      "before": "Make paper cards for the same instructions. Act them out with a figure and record intermediate states. Compare the plan with the execution; the screen cannot verify a physical activity.",
+      "after": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves {a} {unitA} forward per signal and B moves {b} {unitB}. There are {beats} shared signals.\n\n1. Write: Label one strip A and the other B. Write {beats} separate, numbered movement instructions on each strip yourselves. Each A instruction should move {a} {unitA} forward; each B instruction should move {b} {unitB}. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with {beats} shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs."
+    }
+  ]
+}

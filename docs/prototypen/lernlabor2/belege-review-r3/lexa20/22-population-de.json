@@ -1,0 +1,127 @@
+{
+  "language": "de",
+  "typeId": "G3-DATA-POPULATION",
+  "taskId": "G3-DATA-POPULATION:0",
+  "variant": 0,
+  "route": "statistics-counters",
+  "title": "Zwei Modellgruppen vergleichen",
+  "prompt": "Modellfiguren zählen Würfel. Gruppe A hat die Werte 2, 2, 4, 4. Wie wahrscheinlich hältst du denselben Mittelwert bei Gruppe B? Wie wahrscheinlich dieselben Modalwerte? Halte beide Einschätzungen mit je einem Grund fest, bevor du B ansiehst.",
+  "taskText": "Mittelwert und Modalwert für verschiedene Populationen vorhersagen und prüfen.\n\nZwei Modellgruppen vergleichen\nModellfiguren zählen Würfel. Gruppe A hat die Werte 2, 2, 4, 4. Wie wahrscheinlich hältst du denselben Mittelwert bei Gruppe B? Wie wahrscheinlich dieselben Modalwerte? Halte beide Einschätzungen mit je einem Grund fest, bevor du B ansiehst.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nWürfel je Modellfigur · je vier Figuren pro Gruppe\n\nGruppe A · Ursprüngliche Modellwerte: 2, 2, 4, 4\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nWürfel umverteilen\nGruppen in Tabellen\nWege vergleichen\nAuf Papier / mit echtem Material\nWie wahrscheinlich: gleicher Mittelwert bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Mittelwert-Vorhersage\nWie wahrscheinlich: gleiche Modalwerte bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Modalwert-Vorhersage\nMeine Vorhersage festhalten\nVorbereitete Modellwerte von B aufdecken\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+  "support": null,
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [
+    {
+      "tag": "SELECT",
+      "id": "dlc-G3-DATA-POPULATION-0-statistics-counters-predict-mean-likelihood",
+      "type": "select-one",
+      "value": "",
+      "input": "prediction-value",
+      "route": "statistics-counters",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-DATA-POPULATION-0-statistics-counters-predict-mean-reason",
+      "type": "text",
+      "value": "",
+      "input": "prediction-value",
+      "route": "statistics-counters",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "SELECT",
+      "id": "dlc-G3-DATA-POPULATION-0-statistics-counters-predict-mode-likelihood",
+      "type": "select-one",
+      "value": "",
+      "input": "prediction-value",
+      "route": "statistics-counters",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-DATA-POPULATION-0-statistics-counters-predict-mode-reason",
+      "type": "text",
+      "value": "",
+      "input": "prediction-value",
+      "route": "statistics-counters",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "",
+  "buttons": [
+    {
+      "text": "Würfel umverteilen",
+      "id": "route-switch-statistics-counters",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Gruppen in Tabellen",
+      "id": "route-switch-population-table",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Wege vergleichen",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Auf Papier / mit echtem Material",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "Meine Vorhersage festhalten",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Vorbereitete Modellwerte von B aufdecken",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Letzte eigene Aktion zurück",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    }
+  ]
+}

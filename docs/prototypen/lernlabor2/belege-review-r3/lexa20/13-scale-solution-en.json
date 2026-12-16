@@ -1,0 +1,143 @@
+{
+  "language": "en",
+  "typeId": "G3-MEASURE-SCALE",
+  "taskId": "G3-MEASURE-SCALE:1",
+  "variant": 1,
+  "route": "scale-dial",
+  "title": "Read a weighing scale",
+  "prompt": "What mass does the model scale show? Also determine the value of one gap between marks.",
+  "taskText": "Read a weighing scale and infer equal-item masses from a total.\n\nRead a weighing scale\nWhat mass does the model scale show? Also determine the value of one gap between marks.\n0\n200\ng\nExplore a circular scale\nExplore a linear scale\nUse paper or real materials\nCompare ways\n0\n200\ng\n1\n2\n3\n4\n5\nValue of one scale gap\nMy answer (g)\n\nPrevious step\nRestart this way\nCheck my answer\nShow me how\nShow me an example\nShow me the answer\nAnswer shown\n\nFind the numbered marks 0 g and 200 g. Count the marked equal gaps between them: there are 4.\n\n0\n200\ng\n1\n2\n3\n4\n\nShare the difference 200 − 0 = 200 g equally across 4 gaps: 200 ÷ 4 = 50. Each gap therefore represents 50 g.\n\n0\n200\ng\n50 g\n\nCount one marked gap from 0 g to the pointer. Work out 0 + 1 × 50 = 50 g. The model scale shows 50 g.\n\n0\n200\ng\n50 g\n\nThis is one possible complete method. It does not enter an answer in your work.\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+  "support": "Answer shown\n\nFind the numbered marks 0 g and 200 g. Count the marked equal gaps between them: there are 4.\n\n0\n200\ng\n1\n2\n3\n4\n\nShare the difference 200 − 0 = 200 g equally across 4 gaps: 200 ÷ 4 = 50. Each gap therefore represents 50 g.\n\n0\n200\ng\n50 g\n\nCount one marked gap from 0 g to the pointer. Work out 0 + 1 × 50 = 50 g. The model scale shows 50 g.\n\n0\n200\ng\n50 g\n\nThis is one possible complete method. It does not enter an answer in your work.\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "rmm-scale-dial-gap",
+      "type": "text",
+      "value": "",
+      "input": "gap",
+      "route": "scale-dial",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "rmm-scale-dial-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "scale-dial",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "solution",
+    "hintIndex": 1,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": true,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Explore a circular scale",
+      "id": "route-switch-scale-dial",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Explore a linear scale",
+      "id": "route-switch-scale-line",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Use paper or real materials",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "1",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "2",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "3",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "4",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "5",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Previous step",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Show me an example",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Back to my task",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

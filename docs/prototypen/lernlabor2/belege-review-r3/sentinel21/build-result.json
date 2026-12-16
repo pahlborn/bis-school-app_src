@@ -1,0 +1,9 @@
+{
+  "bytes": 3393554,
+  "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b",
+  "freezeBytes": 3393554,
+  "freezeSha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b",
+  "identical": true,
+  "buildWorktree": "/workspace/work/bq-ui-mock-sentinel-r3-build-21",
+  "statusAfterBuild": ""
+}

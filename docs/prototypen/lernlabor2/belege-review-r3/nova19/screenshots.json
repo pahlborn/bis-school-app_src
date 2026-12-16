@@ -1,0 +1,401 @@
+[
+  {
+    "file": "01-initial-1280.png",
+    "note": "fresh initial G3-NUM-READ example0",
+    "sha256": "207bc76c81bc92d314886d8b04daa8962a0879ad922aa9524181eaa7cb25410b",
+    "bytes": 111252,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "",
+      "activeText": "Das Lernlabor braucht JavaScript. Lernlabor requires JavaScript.Lernlabor 2Mock · R3DeutschEnglish› ",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    }
+  },
+  {
+    "file": "02-initial-390.png",
+    "note": "fresh initial same G3-NUM-READ example0",
+    "sha256": "beb1463bdff21a9ee4d33369ecab5c4f163c5cde80ca3fef8fa1fcc79a26343e",
+    "bytes": 61293,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "",
+      "activeText": "Das Lernlabor braucht JavaScript. Lernlabor requires JavaScript.Lernlabor 2Mock · R3DeutschEnglish› ",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "03-initial-820.png",
+    "note": "fresh initial same G3-NUM-READ example0",
+    "sha256": "39fc09be71da7d069c0a5a5ad702b24f4a316e6a2b02c85e858d771f72cc2a24",
+    "bytes": 96188,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "",
+      "activeText": "Das Lernlabor braucht JavaScript. Lernlabor requires JavaScript.Lernlabor 2Mock · R3DeutschEnglish› ",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 820,
+      "viewportWidth": 820
+    }
+  },
+  {
+    "file": "04-subject-cards-390.png",
+    "note": "seven-subject menu opened in existing chooser",
+    "sha256": "0d3c655c308d4c426e061f7977d028c0131f65079f325624655d7e9b190b762f",
+    "bytes": 54319,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "current-subject",
+      "activeText": "MathsTime, rounding, problems, data›",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "05-subject-cards-1280.png",
+    "note": "same seven-subject menu at broad width",
+    "sha256": "1a379d7f713f19a13fbbbff9264d5dc249675855eed1a1f3692cf1d5db12f7e0",
+    "bytes": 115461,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "current-subject",
+      "activeText": "MathsTime, rounding, problems, data›",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    }
+  },
+  {
+    "file": "06-bq-card-sequence-820.png",
+    "note": "after same Fach English > Opinion Writing > Meinungen begründen > example2 sequence",
+    "sha256": "e77c4675c21075cf873a13fa80446ed732b565ff984a40b5b540135fc9d60e78",
+    "bytes": 82934,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "task-title",
+      "activeText": "Meinungen begründen",
+      "prompt": "Which sentence restates the opinion at the end?",
+      "title": "Meinungen begründen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 820,
+      "viewportWidth": 820
+    }
+  },
+  {
+    "file": "07-area-cards-820.png",
+    "note": "English area choices opened within same chooser",
+    "sha256": "36f0b255adce9ac4d64776f340c353e43a7248439f2785f195f0bb947daa06cd",
+    "bytes": 84283,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "current-area",
+      "activeText": "Opinion WritingBQ›",
+      "prompt": "Which sentence restates the opinion at the end?",
+      "title": "Meinungen begründen",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 820,
+      "viewportWidth": 820
+    }
+  },
+  {
+    "file": "08-support-focus-820.png",
+    "note": "same BQ opinion example2, explicit hint opening focused support heading",
+    "sha256": "0d3c5f086ee6687ed7beba5af013694150b6e19546c0b50207df386bb46d1ea9",
+    "bytes": 104079,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "state": {
+      "scrollY": 7,
+      "activeId": "support-title",
+      "activeText": "Dein nächster Schritt",
+      "prompt": "Which sentence restates the opinion at the end?",
+      "title": "Meinungen begründen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 820,
+      "viewportWidth": 820
+    }
+  },
+  {
+    "file": "09-support-return-820.png",
+    "note": "hint closed by its return button, original hint trigger restored",
+    "sha256": "7745cc9efe554f13e45fdc5486876030b4001dc9005901bf61a16963ba42a25c",
+    "bytes": 85820,
+    "viewport": {
+      "width": 820,
+      "height": 1180
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "show-hint",
+      "activeText": "Zeig mir, wie",
+      "prompt": "Which sentence restates the opinion at the end?",
+      "title": "Meinungen begründen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 820,
+      "viewportWidth": 820
+    }
+  },
+  {
+    "file": "10-paper-focus-390.png",
+    "note": "same G3-NUM-READ example0 material H1Z1E0; explicit common paper opening in comparison",
+    "sha256": "5bd128513a87e325db751e597cad1c5530fdccf448fabdc7185bcda5015a973d",
+    "bytes": 63029,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 2983,
+      "activeId": "paper-title",
+      "activeText": "Dieselbe Aufgabe auf Papier",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "11-paper-return-390.png",
+    "note": "same task and comparison after paper return to original trigger",
+    "sha256": "291ff04a21e08cc3acc613b8d9b430c5d3a0ff215e4c384e72310d2460ade613",
+    "bytes": 59846,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "open-paper",
+      "activeText": "Auf Papier / mit echtem Material",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "12-paper-focus-1280.png",
+    "note": "same G3-NUM-READ example0 material H1Z1E0; explicit common paper opening in comparison",
+    "sha256": "5fc0793fae2cc02dacbf7edfd319f7812c6a2030419a8f8a4aa627d84c62c6b4",
+    "bytes": 107551,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "state": {
+      "scrollY": 1819,
+      "activeId": "paper-title",
+      "activeText": "Dieselbe Aufgabe auf Papier",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    }
+  },
+  {
+    "file": "13-paper-return-1280.png",
+    "note": "same task and comparison after paper return to original trigger",
+    "sha256": "c9b33b64c150b501b4794aa22f3c7618d657fa5662f1d753c2035115fb65f9d9",
+    "bytes": 115786,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "state": {
+      "scrollY": 0,
+      "activeId": "open-paper",
+      "activeText": "Auf Papier / mit echtem Material",
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+      "title": "Zahlen lesen",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    }
+  },
+  {
+    "file": "14-clock-target-at-action-390.png",
+    "note": "same G3-TIME-SET example0 target5:47 after actual +5min action, compact prompt stays in view",
+    "sha256": "c86544722fc24a43bae2f8049e8472f1c941b8fcfba2de0421fad54397d1f490",
+    "bytes": 59408,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 149,
+      "activeId": "",
+      "activeText": "+5 min",
+      "prompt": "Stelle die Uhr auf 5:47. Beobachte auch den kurzen Zeiger.",
+      "title": "Eine Uhr stellen",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "15-f01-paper-start-390.png",
+    "note": "G3-CODE-CONCURRENT example0 common partner paper panel immediately after explicit open; no sticky overlay",
+    "sha256": "997626e55cc2f3a31ec8408986c5d5efba0a30ae1ff8fc68c17ef4b364108c47",
+    "bytes": 83822,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 1638,
+      "activeId": "paper-title",
+      "activeText": "Dieselbe Aufgabe auf Papier",
+      "prompt": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "title": "Gleichzeitig oder nacheinander",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "18-f01-paper-start-1280.png",
+    "note": "G3-CODE-CONCURRENT example0 common partner paper panel immediately after explicit open; no sticky overlay",
+    "sha256": "29e2cc13a2cfa62b4b6a1c2b70b66e66d8a14722cfefab90a7fc3da424099bad",
+    "bytes": 170549,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "state": {
+      "scrollY": 1405,
+      "activeId": "paper-title",
+      "activeText": "Dieselbe Aufgabe auf Papier",
+      "prompt": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "title": "Gleichzeitig oder nacheinander",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    }
+  },
+  {
+    "file": "16-f01-steps3-4-390.png",
+    "note": "same F01 paper instruction; scrolled to step3, no prompt overlay",
+    "sha256": "119b1562a1ad97d81b7067a47614aad247c4d2161f043562a29bdd8b57cabe31",
+    "bytes": 85440,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 2418,
+      "activeId": "paper-title",
+      "activeText": "Dieselbe Aufgabe auf Papier",
+      "prompt": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "title": "Gleichzeitig oder nacheinander",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "17-f01-step5-390.png",
+    "note": "same F01 paper instruction; scrolled to step5 and discussion boundary",
+    "sha256": "5123b86e4636e308e3366d8bc44135e6e5354b4592494ec7796d5b66831cd221",
+    "bytes": 71038,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "state": {
+      "scrollY": 2789,
+      "activeId": "paper-title",
+      "activeText": "Dieselbe Aufgabe auf Papier",
+      "prompt": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "title": "Gleichzeitig oder nacheinander",
+      "chooserOpen": false,
+      "adultOpen": false,
+      "documentWidth": 390,
+      "viewportWidth": 390
+    }
+  },
+  {
+    "file": "19-f01-step5-1280.png",
+    "note": "same F01 example0, last numbered step and discussion boundary",
+    "sha256": "329c99d9331b6aab0a6dc33fab964f82b68d48e02601accd7cb1a1cf406b8fc0",
+    "bytes": 130255,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "state": {
+      "scrollY": 2118,
+      "activeId": "paper-title",
+      "activeText": "Dieselbe Aufgabe auf Papier",
+      "prompt": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "title": "Gleichzeitig oder nacheinander",
+      "chooserOpen": true,
+      "adultOpen": false,
+      "documentWidth": 1280,
+      "viewportWidth": 1280
+    }
+  }
+]

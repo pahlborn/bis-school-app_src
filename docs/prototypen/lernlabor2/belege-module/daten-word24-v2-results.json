@@ -1,0 +1,111 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-24 / Ergänzung B-Einheit",
+  "baseline": "45d99abd5a6114fa27c381cfc13051cdbd74181e",
+  "frozenConsumer": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "frozenHtmlSha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b",
+  "modifiedFile": {
+    "path": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+    "bytes": 44838,
+    "sha256": "ede1c9376b66a571ebf802a910d14aea64e20e906e4ea7c7431ef7c8f72b4ab6"
+  },
+  "unchangedFiles": [
+    "familie-daten-logik.mjs",
+    "texte-daten-logik.mjs",
+    "arten-daten-logik.mjs"
+  ],
+  "unchangedOtherRendererSource": "All source before/after the prompt function is byte-identical; the pre-existing non-Concurrent return branch is retained",
+  "environment": "Installed Chromium / Playwright page.setContent; network blocked; 390×844 desktop viewport",
+  "oldProbeHtmlSha256": "fb04edfe7e94d1614256b43b62ffa92052e69db9127d58801286883d65f225d9",
+  "probeHtmlSha256": "bc697cc1930565180aecbbefa3d887945cb3cc881504c7cdd16a4f295ffb9e1a",
+  "visible": [
+    {
+      "variant": 0,
+      "language": "de",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "before": "A geht je Takt 1 Feld, B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "expected": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "taskId": "G3-CODE-CONCURRENT:0",
+      "originalVisible": true,
+      "paperIntroductionVisible": true,
+      "jsonPrompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "ownNoteUnchanged": true,
+      "taskAndWaysUnchanged": true,
+      "paperActivityTextUnchanged": true
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "before": "A moves 1 cell per beat and B moves 2. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "expected": "A moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "taskId": "G3-CODE-CONCURRENT:0",
+      "originalVisible": true,
+      "paperIntroductionVisible": true,
+      "jsonPrompt": "A moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "ownNoteUnchanged": true,
+      "taskAndWaysUnchanged": true,
+      "paperActivityTextUnchanged": true
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "before": "A geht je Takt 2 Felder, B geht 3. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "expected": "A geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "taskId": "G3-CODE-CONCURRENT:1",
+      "originalVisible": true,
+      "paperIntroductionVisible": true,
+      "jsonPrompt": "A geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "ownNoteUnchanged": true,
+      "taskAndWaysUnchanged": true,
+      "paperActivityTextUnchanged": true
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "before": "A moves 2 cells per beat and B moves 3. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "expected": "A moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "taskId": "G3-CODE-CONCURRENT:1",
+      "originalVisible": true,
+      "paperIntroductionVisible": true,
+      "jsonPrompt": "A moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "ownNoteUnchanged": true,
+      "taskAndWaysUnchanged": true,
+      "paperActivityTextUnchanged": true
+    }
+  ],
+  "pageErrors": [],
+  "automaticRequests": [],
+  "scope": "Four visible B-unit additions with visible predecessor omissions; original prompt, paper introduction and JSON prompt only. Not final integrated build, device, broad catalog, learning or independent approval.",
+  "imagesActuallyReviewed": [
+    "/tmp/dlc-24b-main-v0-de.png",
+    "/tmp/dlc-24b-main-v0-en.png",
+    "/tmp/dlc-24b-main-v1-de.png",
+    "/tmp/dlc-24b-main-v1-en.png"
+  ]
+}

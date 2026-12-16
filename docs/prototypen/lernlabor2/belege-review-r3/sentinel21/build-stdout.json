@@ -1,0 +1,95 @@
+{
+  "version": "R3-review-fixes",
+  "goal": "V2",
+  "sourceMatrix": {
+    "file": "docs/konzept/lernlabor2-grade3-quellenmatrix.json",
+    "sha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+    "originalR1": "67839f6e88d696050d56482d8cf29f525782607d",
+    "correctionR2": "d4929a2b561efdb13ba15e55bbe304e671d98049"
+  },
+  "bqSource": "793b95c5291056023b617595c33992253082731e",
+  "catalog": {
+    "sourceTaskTypes": 129,
+    "bqTechnicalGroups": 177,
+    "bqExamples": 708,
+    "studios": 3
+  },
+  "loadedPackages": [
+    "numerik-geld",
+    "raum-messen",
+    "daten-logik"
+  ],
+  "pendingPackages": [],
+  "moduleSourceHashes": [
+    {
+      "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+      "sha256": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+      "sha256": "1169c245b1a530a0f22e7f38792804d04fa2156110619393082cadf700a287a9"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+      "sha256": "2b31d3fd03cbdd4d28323314193d38dcc4e883fc2b0666703f14e71aceb53c7b"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+      "sha256": "8b7d90ee537d0704fd7edcbf10370f2722f0f52e6d1751e5c01fb0658f3ea180"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
+      "sha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
+      "sha256": "411bb585e299bd13b5f9a80b72749cb093c40e50129e7f98a0ee0e99f09ee7e2"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
+      "sha256": "e636547577cf03f3007a41d200f371bdba245b7b024a39516df6843aa8a4bcde"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-raum-messen.mjs",
+      "sha256": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+      "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+      "sha256": "fb585aa724932b8782f017f0715708839353ba6051de56c7140bfe45cc53bffa"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+      "sha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+      "sha256": "e661414611b16c7f26614d078f58c0de431899d793f02ff85001364d67c314c0"
+    }
+  ],
+  "boundary": "Module presence is not independent approval or proof of learning.",
+  "bqOpenHints": {
+    "reviewFile": "docs/prototypen/lernlabor2/bq-hinweis-freigaben.json",
+    "reviewSha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219",
+    "reviewRef": "BQ-LL-G3-MOCK-20261216-15; docs/prototypen/lernlabor2/bq-hinweis-redaktion.md, R1",
+    "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+    "openSafe": 307,
+    "withheldOrMissing": 401,
+    "boundary": "Only finite exact editorial open-safe decisions are displayed. Missing decisions stay closed."
+  },
+  "html": {
+    "file": "docs/prototypen/lernlabor2.html",
+    "bytes": 3393554,
+    "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b"
+  },
+  "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "checks": {
+    "catalogIds": "PASS",
+    "sourceOriginSeparation": "PASS",
+    "protectedDisplayWording": "PASS"
+  },
+  "functionalVerification": "NOT_YET_RUN for this generated artifact"
+}

@@ -1,0 +1,145 @@
+{
+  "language": "de",
+  "typeId": "G3-NUM-READ",
+  "taskId": "G3-NUM-READ:0",
+  "variant": 0,
+  "route": "material",
+  "title": "Zahlen lesen",
+  "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+  "taskText": "Zahlen zwischen Wort, Ziffern und Darstellung übersetzen.\n\nZahlen lesen\nSchreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.\nMit Stellenwertmaterial\nStellenwerttafel\nAuf Papier / mit Material\nWege vergleichen\nDarstellung mit Stellenwertmaterial\n\nHunderter: 0\n\nHinzufügen Hunderter\nWegnehmen Hunderter\n1 entbündeln\n\nZehner: 0\n\nHinzufügen Zehner\nWegnehmen Zehner\n10 bündeln\n1 entbündeln\n\nEiner: 0\n\nHinzufügen Einer\nWegnehmen Einer\n10 bündeln\nMeine Antwort\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+  "support": null,
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-NUM-READ-0-material-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "material",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "",
+  "buttons": [
+    {
+      "text": "Mit Stellenwertmaterial",
+      "id": "route-switch-material",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Stellenwerttafel",
+      "id": "route-switch-chart",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Auf Papier / mit Material",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Wege vergleichen",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Hinzufügen Hunderter",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Wegnehmen Hunderter",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "1 entbündeln",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Hinzufügen Zehner",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Wegnehmen Zehner",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "10 bündeln",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "1 entbündeln",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Hinzufügen Einer",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Wegnehmen Einer",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "10 bündeln",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Schritt zurück",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    }
+  ]
+}
