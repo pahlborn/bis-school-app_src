@@ -210,3 +210,15 @@ Epic-Nummer offen. Die Zuordnungen folgen dem Planungsstand von [#457](https://g
 
 **PI 01 · Zugang und Konten · Epic „Identität und Profil“ · T-009**  
 Doppelter Klammerzusatz im Elternkopf. [#458](https://github.com/pahlborn/bis-school-app_src/pull/458) dokumentiert die Gegenprobe. Eine Klammer kann im Anzeigenamen stehen, die Anwendung ergänzt den Login. Kein automatischer doppelter Zusatz nachgewiesen. Keine Bereinigung gespeicherter Werte. Referenz #456 A, Abnahme offen.
+
+## F-014 · Elternbereich · „Zuletzt geprüft“ lässt offen, was geprüft wurde
+
+**Offen · P2 · TXT / UX · R01 · 16.12.2026**  
+Anwenderabnahme, erfasst durch Atlas-4-Test-BQ. TEST 0.166.10-beta. Die unklare Zeitangabe erschwert Eltern die Einschätzung, wie aktuell die angezeigten Daten sind.
+
+- **Zuordnung** · [PI 08 „Betrieb und Daten“](https://github.com/pahlborn/bis-school-app_src/issues/459) · Epic „Start und Abgleich“ · Datenaktualität im Elternkopf, Seite 1 · Bezug [#447](https://github.com/pahlborn/bis-school-app_src/issues/447). Epic- und Story-Code sowie Zielrevision offen. Redaktionelle Prüfung durch LEXA vorgesehen.
+- **Fund** · Elternbereich öffnen und nach abgeschlossenem Abgleich die Statuszeile unter dem Kontonamen lesen. [Originalaufnahme aus TEST](pruefung/2026-12-16-f014/elternkopf.webp). Gerät und Browser unbekannt.
+- **Ist** · „Zuletzt geprüft um 10:06“ nennt nur die Uhrzeit. Aus der Zeile geht weder hervor, dass es um den Datenabgleich geht, noch welche Aussage sich daraus über die Aktualität des Lernstands ableiten lässt.
+- **Technischer Befund** · [TEST setzt den Zeitstempel](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L27525-L27537) beim bestätigten Abgleich ohne ausstehende Profiländerung. [Die Anzeige](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L27684-L27696) bezieht sich auf diese Sitzung. Der [Infotext](https://github.com/pahlborn/bis-school-app_src/blob/c50767ae9bfdd3bc10b642752b7f8e8e25633d9b/index.html#L6806) erläutert die Grenze. Noch nicht übermittelte Änderungen anderer Geräte können fehlen. Kein fehlerhafter Abgleich nachgewiesen.
+- **Soll und Nachprüfung** · Eltern erkennen bereits am Status, worauf sich die Uhrzeit bezieht. Sie können den letzten bestätigten Abgleich von einer Übung oder Bewertung unterscheiden. Bei einem späteren unvollständigen Abgleich darf ein früherer Zeitpunkt keine vollständige Aktualität suggerieren. Kopf, Info und Handbuch auf übereinstimmende Bedeutung prüfen.
+- **Stand** · Screenshot und Code geprüft. Keine Laufzeitprüfung des Datenaustauschs. Keine Umsetzung beauftragt. Korrektur, Veröffentlichung, Nachprüfung und Abnahme offen.
