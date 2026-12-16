@@ -22,11 +22,23 @@ export function assertC20ProtectedGuide(root,baseline){
  const seven='e0ada473d5e42cc9a87c2b423b99da4683074f63';
  const approved=git('ls-tree','-r','--name-only',seven,'--','styleguide/','docs/styleguide/').trim().split('\n');
  const additions=approved.filter(file=>!paths.includes(file));
- assert.deepEqual(actual,[...paths,...additions].sort(),'every protected guide path retained, no extra path');
+ // #452 changed only two introductions and added five files in the protected
+ // directories. Require those exact bytes before replaying the Stand 7 checks.
+ const eight='7ba372e9250c1e6944e6f737a20435bc40d36671';
+ const newFiles=['AENDERUNGEN.md','Big-Quest-Styleguide-8.html',...['E1','E2','E3'].map(draft=>'Big-Quest-Styleguide-8-'+draft+'.html')]
+  .map(name=>'docs/styleguide/stand-8/'+name);
+ assert.deepEqual(actual,[...paths,...additions,...newFiles].sort(),'every protected guide path retained, no extra path');
  const bytes=(ref,file)=>execFileSync('git',['show',ref+':'+file],{cwd:root,maxBuffer:12e6});
- for(const file of additions)assert.ok(readFileSync(new URL(file,root)).equals(bytes(seven,file)),file+' exact Stand 7 file');
+ const stand7Bytes=file=>{
+  const current=readFileSync(new URL(file,root));
+  if(file!=='docs/styleguide/README.md'&&file!=='styleguide/README.md')return current;
+  assert.ok(current.equals(bytes(eight,file)),file+' exact Stand 8 introduction');
+  return bytes(seven,file);
+ };
+ for(const file of newFiles)assert.ok(readFileSync(new URL(file,root)).equals(bytes(eight,file)),file+' exact Stand 8 file');
+ for(const file of additions)assert.ok(stand7Bytes(file).equals(bytes(seven,file)),file+' exact Stand 7 file');
  for(const file of paths){
-  let current=readFileSync(new URL(file,root));
+  let current=stand7Bytes(file);
   const prior=bytes(baseline,file);
   if(file==='styleguide/README.md'){
    assert.ok(current.equals(bytes(seven,file)),'exact Stand 7 introduction');
