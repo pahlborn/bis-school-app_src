@@ -236,3 +236,13 @@ Anwenderabnahme unter Windows mit Google Chrome. Erfasst durch Atlas-4-Test-BQ. 
 - **Technischer Befund** · [TEST](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L176-L178) definiert für jeden Bewertungsabsatz oben und unten je 8 CSS-Pixel Außenabstand. Der gesamte sichtbare Abstand und seine Ursache wurden am gemeldeten Gerät nicht nachgemessen.
 - **Soll und Nachprüfung** · Alle sechs Bewertungen lassen sich kompakt überblicken und bleiben einzeln gut unterscheidbar. NOVA-Prüfpunkt für den Vergleich mit der gültigen Vorlage bei identischen Daten und gleicher Breite. Unter Windows und Chrome auch umgebrochene Inhalte und größere Schrift berücksichtigen. Keine konkrete Pixelvorgabe beschlossen.
 - **Stand** · Screenshot und Code gesichtet. Keine unabhängige Windows-Reproduktion. Korrektur, Veröffentlichung, Nachprüfung und Abnahme offen.
+
+## F-016 · Elternübersicht · „Explain it to me“ fehlt eine kurze Einführung
+
+**Offen · P2 · TXT / UX · R01 · 16.12.2026**  
+Anwenderabnahme, erfasst durch Atlas-4-Test-BQ. TEST 0.166.10-beta. Eltern müssen den Zweck des Lerngesprächs bisher aus dem jeweiligen Beispiel erschließen.
+
+- **Zuordnung** · [PI 03 „Lernentwicklung verstehen“](https://github.com/pahlborn/bis-school-app_src/issues/459) · Epic „Lerngespräch“ · Kapitel „Explain it to me“ in der Elternansicht, Seite 1, Karte 4 · Referenz V197. Epic-Code, User-Story-Code und Zielrevision offen. Redaktionelle Prüfung durch LEXA vorgesehen.
+- **Ist** · In der [Elternübersicht](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L2249-L2253) folgt auf die Überschrift direkt die Tagesfrage. Die [Aufforderung darunter](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L2232-L2233) regt zum gemeinsamen Erkunden an. Eine kurze Erklärung der Grundidee fehlt.
+- **Soll und Nachprüfung** · Direkt unter der Überschrift vor der Tagesfrage erklärt genau **ein kurzer Satz** den Eltern die Idee von „Explain it to me“. Auch bei wechselnden Fragen ist der Zweck auf Anhieb verständlich. Den vorhandenen Hinweis auf inhaltliche Dopplung prüfen. Kein Wortlaut vorgegeben.
+- **Stand** · Meldung und ausgelieferte Textstruktur abgeglichen. Keine Umsetzung beauftragt. Korrektur, Veröffentlichung, Nachprüfung und Abnahme offen.
