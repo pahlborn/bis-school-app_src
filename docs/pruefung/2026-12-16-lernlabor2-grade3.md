@@ -15,6 +15,7 @@ Der aktuelle BQ-Referenzstand wurde zuletzt per `git ls-remote origin refs/heads
 | Beitrag | Unveränderliche Quelle / eigener Beleg | Aussage und Grenze |
 |---|---|---|
 | Scout/RKA, nativer Codex | Original `67839f6e88d696050d56482d8cf29f525782607d`; [eigene Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782771101); [Matrix](../konzept/lernlabor2-grade3-quellenmatrix.md) | 129 Arten, 32 Oxford-Themen/104 Facetten, 46 spezifische Ontario-Codes plus C4/A1/120 Facetten; eigene Struktur-/14 Seedchecks. Keine UI-Abnahme. |
+| Scout/RKA, begrenzte R2 | Original `d4929a2b561efdb13ba15e55bbe304e671d98049`; [eigene Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783434816) | Nur drei Seed-/Wegepunkte korrigiert, übrige 126 Arten/129 IDs/Quellfacetten/Parameter unverändert. Drei eigene gezielte Checks; Renderer-/unabhängige R2-Prüfung offen. |
 | Nova, eigene getrennte Instanz | [Gestaltungsbeitrag](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7781321104) | BQ-Bausteine und eine Auswahlfolge; tatsächliche Endsicht offen. |
 | LEXA, eigene getrennte Instanz | [Erstredaktion L1](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7781512921) | DE/EN-Auswahl, getrennte Hilfen und fünf konkrete Hilfsfolgen; tatsächliche Endredaktion offen. Brand auf Peters Wunsch auch in EN „Lernlabor 2“. |
 | Technischer Codex-Owner, R1 | `d18f402b9a8600862724aabcbf04edfc44f69408`; [eigene Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782769829); [README](../prototypen/lernlabor2/README.md) | Zwei echte interaktive Proben, aktuelle BQ-Quelleninventur, modularer Vertrag. Kein fertiger 129-Arten-Mock. |
@@ -27,7 +28,7 @@ Die R1-EinzelHTML hat 284676 Byte, SHA256 `ee83f12f5ddf1b1f2a6dc15288e94c49278c1
 
 | Kriterium | Tatsächlicher Zwischenstand | Nächster Nachweis / Halter |
 |---|---|---|
-| LL2-COV-1 | Argus: Struktur/Traceability bestanden im genannten Umfang, keine zusätzlich fehlende Art festgestellt | begrenzte Seed-/Wegekohärenz ARGUS-LL2-01/02 korrigieren, unabhängig nachprüfen |
+| LL2-COV-1 | Argus-R1: Struktur/Traceability bestanden im genannten Umfang, keine zusätzlich fehlende Art festgestellt; begrenzte Seed-/Wegekohärenz ARGUS-LL2-01/02 durch Scout-R2 korrigiert | R2-Diff und Übernahme am Build unabhängig nachprüfen |
 | LL2-COV-2 | 177 technische BQ-Gruppen / 708 Beispiele / 25 Quests / 7 Fächer / 3 Studios frisch erfasst | tatsächliche Zugänglichkeit im vollständigen Mock, Owner/Sentinel |
 | LL2-WAY | Zwei Probeaufgaben bedienbar | alle 129 Arten mit konkreten sinnvollen Werkzeugen oder begründetem Real-/Papierauftrag; Owner und unabhängige Prüfung |
 | LL2-HELP | Hilfe, anderes Beispiel und ausdrückliche Lösung in der Probe getrennt | gleiche Trennung und keine Antwortleaks am Gesamtstand, LEXA/Sentinel |
