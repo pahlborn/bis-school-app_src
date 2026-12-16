@@ -5,6 +5,30 @@ Stand 28.11.2026 · gesammelt für das spätere Handbuch (siehe Leitbild, Grunds
 
 Wird am Ende der Durchsicht zu nummerierten Punkten je Seite ausgearbeitet.
 
+## Wie Big Quest Aufgaben gestaltet · Forschungsgrundlage · 16.12.2026
+
+Peter 16.12.2026: Die Forschungsergebnisse werden aufbewahrt, im Handbuch zitiert und bei allen Aufgaben beachtet. Grundlage ist die [unabhängige Prüfung des Lernlabors](https://github.com/pahlborn/bis-school-app_src/pull/455). Die Ergebnisse stammen aus Zusammenfassungen und Übersichten; die Volltexte der Verlagsseiten waren nicht zugänglich.
+
+**Gestaltungsregeln für Aufgaben**
+
+1. **Mehrere Lösungswege zeigen und vergleichen lassen.** Kinder werden flexibler, wenn sie verschiedene Wege nebeneinander vergleichen, nicht nur nacheinander sehen (Rittle-Johnson & Star 2007; Rittle-Johnson, Star & Durkin 2020).
+2. **Rechenwege gemischt statt in Blöcken üben.** Eine Studie mit 236 Drittklässlern verglich gemischtes und blockweises Üben von Subtraktionsstrategien. Folgearbeiten berichten, dass gemischtes Üben den passenden Einsatz der Strategien fördert (Nemeth et al. 2019).
+3. **Mehrere Darstellungen nur mit Verbindung.** Mehrere Darstellungen helfen nur, wenn das Kind sie aufeinander beziehen kann. Dieses Übersetzen ist der schwierige Teil und braucht Unterstützung (Ainsworth 2006; Rau 2017).
+4. **Uhr: Der Stundenzeiger ist die Hauptschwierigkeit.** Kinder der Klassen 2 und 4 stellten den Stundenzeiger deutlich schlechter als den Minutenzeiger (Earnest, Gonzales & Plant 2018). Kinder mit Rechenschwierigkeiten lesen Uhren deutlich schlechter (Burny, Valcke & Desoete 2012). Folgerung: Zeiger gekoppelt bewegen. Stellen, Ablesen und das Übersetzen zwischen Zeiger- und Digitaluhr als eigene Stufen anbieten.
+5. **Gleiche Aufgaben dürfen verschieden bedient werden.** Die App merkt sich, welcher Weg benutzt wurde, damit der Lernnachweis vergleichbar bleibt. Das ist eine eigene Folgerung, keine Studie: Zu wechselnden Bedienungen bei Achtjährigen wurde keine Untersuchung gefunden.
+
+**Quellen**
+
+- Ainsworth, S. (2006). DeFT: A conceptual framework for considering learning with multiple representations. *Learning and Instruction*, 16(3), 183–198. https://doi.org/10.1016/j.learninstruc.2006.03.001
+- Burny, E., Valcke, M., & Desoete, A. (2012). Clock reading: An underestimated topic in children with mathematics difficulties. *Journal of Learning Disabilities*.
+- Earnest, D., Gonzales, A. C., & Plant, A. M. (2018). Time as a measure: Elementary students positioning the hands of an analog clock. *Journal of Numerical Cognition*.
+- Nemeth, L., Werker, K., Arend, J., Vogel, S., & Lipowsky, F. (2019). Interleaved learning in elementary school mathematics: Effects on the flexible and adaptive use of subtraction strategies. *Frontiers in Psychology*, 10. https://doi.org/10.3389/fpsyg.2019.00086
+- Rau, M. A. (2017). Conditions for the effectiveness of multiple visual representations in enhancing STEM learning. *Educational Psychology Review*, 29(4), 717–761. https://doi.org/10.1007/s10648-016-9365-3
+- Rittle-Johnson, B., & Star, J. R. (2007). Does comparing solution methods facilitate conceptual and procedural knowledge? *Journal of Educational Psychology*, 99(3).
+- Rittle-Johnson, B., Star, J. R., & Durkin, K. (2020). How can cognitive-science research help improve education? The case of comparing multiple strategies to improve mathematics learning and teaching. *Current Directions in Psychological Science*, 29, 599–609. https://doi.org/10.1177/0963721420969365
+
+**Noch zu lesen** (nur als Treffer gesehen, Inhalt nicht geprüft): Übersichtsarbeit zum flexiblen Strategieeinsatz, *ZDM* 2023, https://doi.org/10.1007/s11858-023-01491-6. Meta-Analyse zu mehr als zwei Darstellungen, *Educational Psychology Review* 2024, https://doi.org/10.1007/s10648-024-09958-y.
+
 ## Profile, family, and child settings · Profil, Familie und Kinderbereich · BQ-UI-009
 
 15.12.2026 · [Auftrag #451](https://github.com/pahlborn/bis-school-app_src/issues/451) · [Styleguide 8 E3](https://github.com/pahlborn/bis-school-app_src/blob/7d7666847e64fd4f66c3a56de94ac0d3755602b4/docs/styleguide/stand-8/Big-Quest-Styleguide-8-E3.html) · Arbeitsstand zur Abnahme · Leitbild, Grundsatz 12
