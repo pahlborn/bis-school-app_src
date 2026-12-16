@@ -604,13 +604,13 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-PAT-FUNCTION": {
     "title": "Zahlenmaschine",
     "goal": "Zahlenmaschine",
-    "prompt": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Nutze die Regel +7 für Eingabe 35 und Ausgabe 48.",
+    "prompt": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
     "hints": [
-     "Die vorgegebene Regel gilt für jede Zeile.",
-     "Bei einer gesuchten Eingabe gehst du die Regel rückwärts."
+     "Vergleiche bei beiden Paaren Eingabe und Ausgabe. Welche Additionszahl könnte zu beiden passen?",
+     "Prüfe deinen Vorschlag zuerst an beiden gegebenen Paaren. Für eine gesuchte Eingabe kannst du deine Additionsregel rückgängig machen."
     ],
-    "paper": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
-    "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
+    "paper": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+    "assessmentBoundary": "Die Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen."
    },
    "G3-PAT-GROW": {
     "title": "Wachsende Figuren",
@@ -720,7 +720,15 @@ export const NUMERIK_GELD_TEXTS = {
    "nmg-minimal": "Vergleiche auch die Anzahl der Münzen. Mit diesem Münzsatz ist eine kürzere Darstellung möglich.",
    "nmg-sequence": "Wende dieselbe angegebene Regel an jedem Schritt an.",
    "nmg-method": "Ergänze deine Begründung. Eine passende Endzahl allein prüft den Rechenweg nicht.",
-   "nmg-paper": "Besprich deine tatsächliche Zeichnung oder Materialhandlung mit einer erwachsenen Person."
+   "nmg-paper": "Besprich deine tatsächliche Zeichnung oder Materialhandlung mit einer erwachsenen Person.",
+   "nmg-function-rule-needed": "Trage zuerst deinen Vorschlag für eine passende Additionszahl ein.",
+   "nmg-function-rule-revise": "Prüfe beide Paare: Passt dieselbe Additionszahl jeweils von der Eingabe zur Ausgabe?",
+   "nmg-function-reason-needed": "Erkläre, warum dein Regelvorschlag zu beiden Paaren passt. Deine Begründung wird gemeinsam besprochen.",
+   "nmg-function-values-needed": "Nutze deinen Regelvorschlag für die fehlende Ausgabe und die fehlende Eingabe.",
+   "nmg-function-values-revise": "Die Additionszahl passt zu beiden Paaren. Prüfe jetzt deine fehlende Ausgabe und Eingabe mit dieser Regel.",
+   "nmg-function-inverse-needed": "Ergänze auch die Vorwärts- und Umkehrrechnung.",
+   "nmg-function-inverse-revise": "Die Regel und die Ein- und Ausgaben passen. Prüfe noch deine Vorwärts- und Umkehrrechnung.",
+   "nmg-function-discuss": "Die Additionszahl passt zu beiden Paaren, und deine Ein- und Ausgaben stimmen damit überein. Besprich deine Begründung mit einer erwachsenen Person."
   },
   "nmg": {
    "answer": "Meine Antwort",
@@ -893,7 +901,11 @@ export const NUMERIK_GELD_TEXTS = {
    "plot": "Meine Position markieren",
    "explain": "Warum passt das?",
    "descending": "Von groß nach klein",
-   "between": "Zwischen den anderen beiden"
+   "between": "Zwischen den anderen beiden",
+   "functionRuleNumber": "Meine passende Additionszahl",
+   "functionRuleReason": "Warum passt dein Regelvorschlag zu beiden Paaren?",
+   "functionRuleFirst": "Trage zuerst eine passende Additionszahl ein und begründe deinen Vorschlag. Danach kannst du die fehlenden Werte eintragen.",
+   "functionRuleBoundary": "Die Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen."
   }
  },
  "en": {
@@ -1500,13 +1512,13 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-PAT-FUNCTION": {
     "title": "Function machine",
     "goal": "Function machine",
-    "prompt": "A machine maps 12 to 19 and 20 to 27. Use the rule +7 for input 35 and output 48.",
+    "prompt": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.",
     "hints": [
-     "The stated rule applies to every row.",
-     "For a missing input, work through the rule backwards."
+     "Compare the input and output in both pairs. What addition number could fit both?",
+     "Check your proposal against both given pairs first. For a missing input, you can undo your addition rule."
     ],
-    "paper": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
-    "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
+    "paper": "Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.",
+    "assessmentBoundary": "The addition number and your calculation values can be checked. Discuss your written explanation together."
    },
    "G3-PAT-GROW": {
     "title": "Growing figures",
@@ -1616,7 +1628,15 @@ export const NUMERIK_GELD_TEXTS = {
    "nmg-minimal": "Compare the number of coins too. This coin set allows a shorter representation.",
    "nmg-sequence": "Apply the stated rule at every step.",
    "nmg-method": "Add your explanation. A matching final number alone does not assess the method.",
-   "nmg-paper": "Discuss your actual drawing or material work with a grown-up."
+   "nmg-paper": "Discuss your actual drawing or material work with a grown-up.",
+   "nmg-function-rule-needed": "First enter your proposed addition number.",
+   "nmg-function-rule-revise": "Check both pairs: does the same addition number take each input to its output?",
+   "nmg-function-reason-needed": "Explain why your proposed rule fits both pairs. Discuss your explanation together.",
+   "nmg-function-values-needed": "Use your proposed rule to find the missing output and input.",
+   "nmg-function-values-revise": "The addition number fits both pairs. Now check your missing output and input using that rule.",
+   "nmg-function-inverse-needed": "Complete the forward and inverse calculations too.",
+   "nmg-function-inverse-revise": "The rule and the inputs and outputs fit. Check your forward and inverse calculations.",
+   "nmg-function-discuss": "The addition number fits both pairs, and your inputs and outputs agree with it. Discuss your explanation with a grown-up."
   },
   "nmg": {
    "answer": "My answer",
@@ -1789,7 +1809,11 @@ export const NUMERIK_GELD_TEXTS = {
    "plot": "Mark my position",
    "explain": "Why does it fit?",
    "descending": "Greatest to least",
-   "between": "Between the other two"
+   "between": "Between the other two",
+   "functionRuleNumber": "My proposed addition number",
+   "functionRuleReason": "Why does your proposed rule fit both pairs?",
+   "functionRuleFirst": "First enter a matching addition number and explain your proposal. Then you can enter the missing values.",
+   "functionRuleBoundary": "The addition number and your calculation values can be checked. Discuss your written explanation together."
   }
  }
 };

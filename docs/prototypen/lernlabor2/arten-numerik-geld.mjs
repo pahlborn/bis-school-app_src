@@ -2386,8 +2386,8 @@ export const NUMERIK_GELD_TYPES = [
      "output": 48
     },
     "prompt": {
-     "de": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Nutze die Regel +7 für Eingabe 35 und Ausgabe 48.",
-     "en": "A machine maps 12 to 19 and 20 to 27. Use the rule +7 for input 35 and output 48."
+     "de": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
+     "en": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48."
     }
    },
    {
@@ -2407,8 +2407,8 @@ export const NUMERIK_GELD_TYPES = [
      "output": 47
     },
     "prompt": {
-     "de": "Eine Maschine macht aus 10 die 16 und aus 20 die 26. Nutze +6 für Eingabe 32 und Ausgabe 47.",
-     "en": "A machine maps 10 to 16 and 20 to 26. Use +6 for input 32 and output 47."
+     "de": "Eine Maschine macht aus 10 die 16 und aus 20 die 26. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 32 und die Eingabe zu Ausgabe 47.",
+     "en": "A machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47."
     }
    }
   ],
@@ -2417,8 +2417,8 @@ export const NUMERIK_GELD_TYPES = [
    "en": "Function machine"
   },
   "paper": {
-   "de": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
-   "en": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change."
+   "de": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+   "en": "Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up."
   },
   "solutionMode": "worked"
  },
