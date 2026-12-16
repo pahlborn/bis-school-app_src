@@ -1,0 +1,8 @@
+{
+  "change": "Bind task.paper people parameter to the immutable actual model instance",
+  "modelVariants": 2,
+  "browserViews": 2,
+  "environment": "Chromium setContent, network blocked, 390px",
+  "htmlSha256": "46bdbee7d60db0f6caaf789f52cca364e686bbaceda94d6e214f5bc9bcb286a0",
+  "limit": "Targeted final delta check; 232-view action/layout probe and 116 model-path probe precede only this task.paper binding change."
+}

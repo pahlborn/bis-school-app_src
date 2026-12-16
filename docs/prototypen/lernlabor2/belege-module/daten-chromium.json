@@ -1,0 +1,2340 @@
+{
+  "environment": "Actual installed Chromium via Playwright, page.setContent, all network requests aborted",
+  "htmlSha256": "c599b3e7ff696d02916561fdc4407c96eaf3c69eaccbf71dc40d5a1b279b9758",
+  "checks": [
+    "Code creation: append/run via rendered buttons produces D3",
+    "Code debugging: original test, invalid fractional repeat rejected, corrected run closes square",
+    "Venn/table route switch and DE/EN preserve independent own work",
+    "Scale reading: no bar value label; wrong interval rejected; 1-per-gap and answer 7 accepted",
+    "Mean counters: four real moves keep total and produce equal groups",
+    "Pictograph: user-set half pictures, custom labels applied; label meaning remains discuss",
+    "Population: B hidden; one prediction cannot unlock; two likelihoods with separate reasons unlock B and lock original predictions",
+    "Without replacement: selected first card disabled in remaining-card palette",
+    "232 initial browser views: 29 types × 2 variants × 2 routes × widths 390/1280; no document overflow, duplicate IDs, unlabeled inputs, or buttons under 44 px"
+  ],
+  "pageErrors": [],
+  "layoutViews": 232,
+  "scope": "Component rendering and interactions only. Not integrated owner shell, device/Safari, screen-reader, or learning-impact evidence.",
+  "scans": [
+    {
+      "width": 1280,
+      "id": "G3-CODE-TRACE",
+      "variant": 0,
+      "route": "code-trace",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-TRACE",
+      "variant": 0,
+      "route": "trace-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-TRACE",
+      "variant": 1,
+      "route": "code-trace",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-TRACE",
+      "variant": 1,
+      "route": "trace-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CREATE",
+      "variant": 0,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CREATE",
+      "variant": 0,
+      "route": "grid-route",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CREATE",
+      "variant": 1,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CREATE",
+      "variant": 1,
+      "route": "grid-route",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-LOOP",
+      "variant": 0,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-LOOP",
+      "variant": 0,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-LOOP",
+      "variant": 1,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-LOOP",
+      "variant": 1,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "route": "parallel-tracks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "route": "beat-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "route": "parallel-tracks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "route": "beat-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-ALTER",
+      "variant": 0,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-ALTER",
+      "variant": 0,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-ALTER",
+      "variant": 1,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CODE-ALTER",
+      "variant": 1,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 0,
+      "route": "model-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 0,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 1,
+      "route": "model-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 1,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-QUESTION",
+      "variant": 0,
+      "route": "data-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-QUESTION",
+      "variant": 0,
+      "route": "table-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-QUESTION",
+      "variant": 1,
+      "route": "data-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-QUESTION",
+      "variant": 1,
+      "route": "table-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COLLECT",
+      "variant": 0,
+      "route": "data-collector",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COLLECT",
+      "variant": 0,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COLLECT",
+      "variant": 1,
+      "route": "data-collector",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COLLECT",
+      "variant": 1,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TALLY",
+      "variant": 0,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TALLY",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TALLY",
+      "variant": 1,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TALLY",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 0,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 0,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 1,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 1,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-CARROLL",
+      "variant": 0,
+      "route": "carroll",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-CARROLL",
+      "variant": 0,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-CARROLL",
+      "variant": 1,
+      "route": "carroll",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-CARROLL",
+      "variant": 1,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TREE",
+      "variant": 0,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TREE",
+      "variant": 0,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TREE",
+      "variant": 1,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TREE",
+      "variant": 1,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 0,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 1,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 0,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 1,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COMPARE",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COMPARE",
+      "variant": 0,
+      "route": "frequency-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COMPARE",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-COMPARE",
+      "variant": 1,
+      "route": "frequency-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 0,
+      "route": "evidence-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 1,
+      "route": "evidence-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MEAN",
+      "variant": 0,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MEAN",
+      "variant": 0,
+      "route": "pool",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MEAN",
+      "variant": 1,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MEAN",
+      "variant": 1,
+      "route": "pool",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MODE",
+      "variant": 0,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MODE",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MODE",
+      "variant": 1,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-MODE",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "route": "population-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "route": "population-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 0,
+      "route": "likelihood-line",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 0,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 1,
+      "route": "likelihood-line",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 1,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 0,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 1,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 0,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 1,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 0,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 1,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 0,
+      "route": "spinner-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 0,
+      "route": "bag-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 1,
+      "route": "spinner-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 1,
+      "route": "bag-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 0,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 0,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 1,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 1,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 0,
+      "route": "expected-groups",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 1280,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 1,
+      "route": "expected-groups",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-TRACE",
+      "variant": 0,
+      "route": "code-trace",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-TRACE",
+      "variant": 0,
+      "route": "trace-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-TRACE",
+      "variant": 1,
+      "route": "code-trace",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-TRACE",
+      "variant": 1,
+      "route": "trace-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CREATE",
+      "variant": 0,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CREATE",
+      "variant": 0,
+      "route": "grid-route",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CREATE",
+      "variant": 1,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CREATE",
+      "variant": 1,
+      "route": "grid-route",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-LOOP",
+      "variant": 0,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-LOOP",
+      "variant": 0,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-LOOP",
+      "variant": 1,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-LOOP",
+      "variant": 1,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "route": "parallel-tracks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "route": "beat-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "route": "parallel-tracks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "route": "beat-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-ALTER",
+      "variant": 0,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-ALTER",
+      "variant": 0,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-ALTER",
+      "variant": 1,
+      "route": "code-blocks",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CODE-ALTER",
+      "variant": 1,
+      "route": "unfold",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 0,
+      "route": "model-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 0,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 1,
+      "route": "model-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-MODEL-CYCLE",
+      "variant": 1,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-QUESTION",
+      "variant": 0,
+      "route": "data-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-QUESTION",
+      "variant": 0,
+      "route": "table-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-QUESTION",
+      "variant": 1,
+      "route": "data-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-QUESTION",
+      "variant": 1,
+      "route": "table-plan",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COLLECT",
+      "variant": 0,
+      "route": "data-collector",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COLLECT",
+      "variant": 0,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COLLECT",
+      "variant": 1,
+      "route": "data-collector",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COLLECT",
+      "variant": 1,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TALLY",
+      "variant": 0,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TALLY",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TALLY",
+      "variant": 1,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TALLY",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 0,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 0,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 1,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TWOWAY",
+      "variant": 1,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "route": "two-way-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-CARROLL",
+      "variant": 0,
+      "route": "carroll",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-CARROLL",
+      "variant": 0,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-CARROLL",
+      "variant": 1,
+      "route": "carroll",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-CARROLL",
+      "variant": 1,
+      "route": "venn",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TREE",
+      "variant": 0,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TREE",
+      "variant": 0,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TREE",
+      "variant": 1,
+      "route": "classification-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TREE",
+      "variant": 1,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 0,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 1,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 0,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 1,
+      "route": "pictograph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COMPARE",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COMPARE",
+      "variant": 0,
+      "route": "frequency-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COMPARE",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-COMPARE",
+      "variant": 1,
+      "route": "frequency-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 0,
+      "route": "evidence-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 0,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 1,
+      "route": "evidence-board",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 1,
+      "route": "bar-graph",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MEAN",
+      "variant": 0,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MEAN",
+      "variant": 0,
+      "route": "pool",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MEAN",
+      "variant": 1,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MEAN",
+      "variant": 1,
+      "route": "pool",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MODE",
+      "variant": 0,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MODE",
+      "variant": 0,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MODE",
+      "variant": 1,
+      "route": "tally-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-MODE",
+      "variant": 1,
+      "route": "data-strips",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "route": "population-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "route": "statistics-counters",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "route": "population-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 0,
+      "route": "likelihood-line",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 0,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 1,
+      "route": "likelihood-line",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 1,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 0,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 1,
+      "route": "combination-table",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 0,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 1,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 0,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 1,
+      "route": "outcome-list",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 0,
+      "route": "spinner-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 0,
+      "route": "bag-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 1,
+      "route": "spinner-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 1,
+      "route": "bag-builder",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 0,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 0,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 1,
+      "route": "chance-experiment",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 1,
+      "route": "real-material",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 0,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 0,
+      "route": "expected-groups",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 1,
+      "route": "outcome-tree",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    },
+    {
+      "width": 390,
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 1,
+      "route": "expected-groups",
+      "overflow": false,
+      "duplicates": [],
+      "unlabeled": [],
+      "undersized": []
+    }
+  ]
+}
