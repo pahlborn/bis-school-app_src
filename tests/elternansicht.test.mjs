@@ -128,7 +128,9 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   const s = await page.textContent('#aboutBody');
   assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Most recently practiced topics rated secureRounding Road › · Rounding to the nearest ten or hundred/); assert.equal(await page.locator('#pSummary').count(),0);assert.match(s,/Practice status in Big Quest/);
   await page.locator('[data-psubj="science"]').click();
-  assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Current practice details/s);
+  const topic=page.locator('#parent-quest-units');
+  await topic.locator(':scope > summary').click();
+  assert.match(await topic.innerText(),/LEARNING JOURNEY.*Current practice level.*Based on practice in Big Quest.*Requires support \(RS\).*Practice details/s);
   await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#pMenu');
   assert.match(await page.textContent('#aboutBody'), /Grown-ups area/);
   await ctx.close();

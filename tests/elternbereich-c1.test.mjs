@@ -77,7 +77,7 @@ test('T13 teacher: with "learning" only no school data anywhere; with "school da
   assert.ok(await page.locator('.psubject .pdots i.school-base').count(),'school data: actual per-Quest source markers');
   await toggleEvaluations(page);assert.equal(await page.locator('#pEvaluations .pstab').count(),1,'school grant: actual evaluations route contains history');await toggleEvaluations(page);
   await fach(page, 'maths');
-  assert.equal(await page.locator('#pSchool').count(),0,'approved duplicate removed even with school access');await detailsOeffnen(page,'#parent-quest-round');await page.locator('#parent-quest-round [data-pevaluation]').click();assert.ok(await page.locator('[data-psdetrow]:not([hidden])').isVisible(),'authorized source details remain reachable');
+  assert.equal(await page.locator('#pSchool').count(),0,'approved duplicate removed even with school access');await detailsOeffnen(page,'#parent-quest-round');await detailsOeffnen(page,'#parent-quest-round [data-part=school]');await page.locator('#parent-quest-round [data-pevaluation]').click();assert.ok(await page.locator('[data-psdetrow]:not([hidden])').isVisible(),'authorized source details remain reachable');
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

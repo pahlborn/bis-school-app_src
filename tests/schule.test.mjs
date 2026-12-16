@@ -86,19 +86,21 @@ test('school data in the grown-ups area (C1): correct Quest plus Evaluation deta
   // the school rating next to the app status at the quest
   await page.locator('[data-parent-quest="round"] > summary').click();
   const round = await page.locator('[data-parent-quest="round"]').innerText();
-  assert.match(round, /Evaluation 27\.10\.2026[\s\S]*Meeting expectations \(M\)/);
+  assert.match(round, /Evaluation der Schule\s+27\.10\.2026[\s\S]*Meeting expectations \(M\)/);
   // automatic focus = the teacher's next steps (Peter 01.11.): word problems yes, data detective no
   assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true');
   assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false');
   assert.match(round, /Areas of Development \(Lehrkraft\)/);
   // ATL remains reachable from the original Evaluation, rather than a second subject table.
+  await page.locator('#parent-quest-round [data-part=school] > summary').click();
   await page.locator('#parent-quest-round a[href^="#eltern/evaluation/M-N3"]').click();assert.match(await page.locator('[data-psdetrow]:not([hidden])').innerText(),/Runden auf Zehner, Hunderter und Tausender[\s\S]*Meeting expectations \(M\)/,'the Quest opens its original rating source');
   const atlDetail=async()=>{await elternSeite(page,'school');const row=page.locator('.psrow',{hasText:'Friction Frenzy'});const toggle=row.locator('[data-psdet]');if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();return row.locator('[data-psdetrow]');};assert.match(await (await atlDetail()).innerText(),/Weitere Einschätzungen[\s\S]*Responsibility: mit Unterstützung/,'ATL remains with its original science Evaluation, not the unrelated Maths source');
   // English
   await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await page.locator('[data-parent-quest="round"] > summary').click();
-  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /Evaluation Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
+  assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /School evaluation\s+Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
+  await page.locator('#parent-quest-round [data-part=school] > summary').click();
   await page.locator('#parent-quest-round a[href^="#eltern/evaluation/M-N3"]').click();assert.match(await (await atlDetail()).innerText(),/Further assessments[\s\S]*Responsibility: emerging with support/);
   assert.deepEqual(fehler, []);
   await ctx.close();

@@ -129,14 +129,21 @@ test('T14 a teacher looking through a grant writes nothing; parents see the gap 
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pBack');
   await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
-  assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /🎯 Learning goal · Requires support \(RS\) · Evaluation \d\d\.\d\d\.\d{4}/);
-  assert.match(await karte('detective').locator('.ptag.gapwait').innerText(), /Learning goal · Consolidating \(C\) · Evaluation \d\d\.\d\d\.\d{4} · wartet/);
+  assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /🎯 Learning goal · wird extra geübt/);
+  assert.match(await karte('detective').locator('.ptag.gapwait').innerText(), /Learning goal · kommt danach dran/);
+  for(const [k,rating] of [['numbers','Requires support (RS)'],['detective','Consolidating (C)']]){
+    const school=karte(k).locator('[data-milestone=school]');
+    assert.equal(await school.locator('.qh-level').innerText(),rating);
+    assert.match(await school.innerText(), /Evaluation der Schule\s+\d\d\.\d\d\.\d{4}/);
+    assert.ok(!(await karte(k).locator('.ptags').innerText()).includes(rating),'school value appears once');
+  }
   for (const k of ['combos', 'wordprob']) assert.equal(await karte(k).locator('.ptag.gapwait').count(), 1, 'both quests of a waiting gap marked: ' + k);
   assert.equal(await karte('round').locator('.ptag.gap, .ptag.gapwait').count(), 0, 'no gap tag without a gap');
   assert.equal(String(await page.locator('[data-parent-quest=\"numbers\"] .ptag.focus').count()>0), 'true', 'active gap switched on in the automatic focus');
   assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false', 'waiting gap not in the focus');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /Learning goal · Requires support \(RS\) · Evaluation/);
+  assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /Learning goal · extra practice/);
+  assert.match(await karte('numbers').locator('[data-milestone=school]').innerText(),/School evaluation[\s\S]*Requires support \(RS\)/);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });
