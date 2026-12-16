@@ -1,4 +1,10 @@
-# Lernlabor 2 · Review-Nacharbeit R3
+# Lernlabor 2 · Textabschluss 24/25 auf R3
+
+Die aktuelle [EinzelHTML](../lernlabor2.html) enthält die beiden begrenzten Sprachkorrekturen nach der unabhängigen R3-Nachprüfung: beide F01-Schrittzahlen zeigen die passende Einheit Feld/Felder beziehungsweise cell/cells; der deutsche F02-Papiertext nennt die „Eingabe-Ausgabe-Tabelle“. Originale `663c0f3` (mit `45d99ab`) und `1ef7d6c` sind integriert. Zahlen, Modelle, Wege, Quellen und Shell bleiben unverändert. **3393919 Byte**, HTML-SHA256 **`b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28`**.
+
+Vier neue integrierte Text-/Layout-/Exportkontexte DE/EN, v0/v1 und 390/1280 px haben lokal bestanden; alle acht Bilder wurden tatsächlich angesehen. [Prüfergebnis](belege-textdelta-24-25/pruefergebnis.json), [vollständige kleine Rückgabe](rueckgabe-textdelta-24-25.md), [aktuelles Manifest](build-manifest.json). Kein erneuter 25er-/708-Lauf. Die unabhängigen R3-Berichte und die eigenen früheren Prüfungen behalten ihre ursprünglichen Commit-/Hashbindungen; eine unabhängige Nachsicht dieses Textdeltas ist damit nicht vorweggenommen.
+
+## Historischer R3-Freeze · 214904b0
 
 Gleicher tatsächlicher technischer Codex-Owner, Ziel V2 unverändert. [Vollständiger R3-Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785281485). Die ursprünglichen unabhängigen Berichte bleiben unverändert an ROOT `13f900b1e0d36d622b03c1b2accce6d821ca7516` / HTML-SHA `ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441` gebunden und heißen dort weiterhin FAIL: [Nova](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785204648), [LEXA](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785515261), [Sentinel](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785516495), [Argus](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786568439). Alle vier vollständigen Endberichte wurden vom Owner selbst gelesen. R03@6b321cdf wurde bei R3-Start erneut vollständig geladen.
 

@@ -31,11 +31,11 @@
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
-      "sha256": "2b31d3fd03cbdd4d28323314193d38dcc4e883fc2b0666703f14e71aceb53c7b"
+      "sha256": "bee2991fa2c3a94c9f68180d4fbfed4f226aa86352e478773a5bfd82103c4f2c"
     },
     {
       "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
-      "sha256": "8b7d90ee537d0704fd7edcbf10370f2722f0f52e6d1751e5c01fb0658f3ea180"
+      "sha256": "246f47095e49d1e021f737e251d2101e8b0306b255f578ed8449520e2123f6dc"
     },
     {
       "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
@@ -59,7 +59,7 @@
     },
     {
       "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
-      "sha256": "fb585aa724932b8782f017f0715708839353ba6051de56c7140bfe45cc53bffa"
+      "sha256": "ede1c9376b66a571ebf802a910d14aea64e20e906e4ea7c7431ef7c8f72b4ab6"
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
@@ -82,8 +82,8 @@
   },
   "html": {
     "file": "docs/prototypen/lernlabor2.html",
-    "bytes": 3393554,
-    "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b"
+    "bytes": 3393919,
+    "sha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28"
   },
   "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "checks": {
