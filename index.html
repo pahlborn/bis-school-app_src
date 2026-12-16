@@ -612,8 +612,11 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #pWhere .pname{overflow-wrap:anywhere}
 #pWhere .psubject>.pdots{grid-column:1;min-width:0;width:100%}
 #pWhere .psubject>.pnav-arrow{grid-area:1/2/3/3;align-self:center;font-size:1.25rem}
+:is(.login-help,.archive,#advent .advent-credits,#sheetDlg [data-parent-sheet-help],#aboutBody :is(.psrc,[data-sync-history],.pdiag>details))>summary,
 #aboutBody :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)>summary{position:relative;padding-inline-end:30px}
+:is(.login-help,.archive,#advent .advent-credits,#sheetDlg [data-parent-sheet-help],#aboutBody :is(.psrc,[data-sync-history],.pdiag>details))>summary::after,
 #aboutBody :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)>summary::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-50%) rotate(-45deg)}
+:is(.login-help,.archive,#advent .advent-credits,#sheetDlg [data-parent-sheet-help],#aboutBody :is(.psrc,[data-sync-history],.pdiag>details))[open]>summary::after,
 #aboutBody :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)[open]>summary::after{transform:translateY(-65%) rotate(45deg)}
 #aboutBody .bq-plain-disclosure>summary>span[aria-hidden=true]:last-child{display:none}
 .pcard,.pquest{margin-block:0}.psec-body:not([data-settings-body]){padding-top:0}details.bq-card-disclosure:not([open]){gap:0}
@@ -6254,7 +6257,7 @@ function parentConceptHTML(){
 }
 function helpViewHTML(){
   const de=PL()==='de';
-  return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pHelpBack">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1 class="psubjtitle">${de?'Hilfe':'Help'}</h1><div class="phelp-view">${isTeacher()?(de?GUIDE_TEACHER_DE:GUIDE_TEACHER_EN)+`<details class="phelp-section" id="pQuickAnswers"><summary><h2>${de?'Kurz beantwortet':'Quick answers'}</h2></summary><div class="bq-faq"><details class="pfaq" data-faq="support"><summary>${de?'Wie kann ich mein Kind unterstützen?':'How can I support my child?'}</summary><div class="bq-inline-body">${supportGuideHTML()}${parentLearnMore('support')}</div></details></div></details><details class="pissues phelp-section" id="pMessages"><summary><h2>🛠️ ${de?'Meldungen und Lösungen':'Messages and solutions'}</h2></summary>${syncRejectionsHTML()}</details>`:parentHelpBody()}${accountsOn()&&adultUser?.admin?(de?GUIDE_ADMIN_DE:GUIDE_ADMIN_EN):''}</div>`;
+  return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pHelpBack">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1 class="psubjtitle">${de?'Hilfe':'Help'}</h1><div class="phelp-view">${isTeacher()?(de?GUIDE_TEACHER_DE:GUIDE_TEACHER_EN)+`<details class="phelp-section" id="pQuickAnswers"><summary><h2><span aria-hidden="true">❓</span> ${de?'Kurz beantwortet':'Quick answers'}</h2></summary><div class="bq-faq"><details class="pfaq" data-faq="support"><summary>${de?'Wie kann ich mein Kind unterstützen?':'How can I support my child?'}</summary><div class="bq-inline-body">${supportGuideHTML()}${parentLearnMore('support')}</div></details></div></details><details class="pissues phelp-section" id="pMessages"><summary><h2>🛠️ ${de?'Meldungen und Lösungen':'Messages and solutions'}</h2></summary>${syncRejectionsHTML()}</details>`:parentHelpBody()}${accountsOn()&&adultUser?.admin?(de?GUIDE_ADMIN_DE:GUIDE_ADMIN_EN):''}</div>`;
 }
 
 /* Grown-ups area (Peter, 31.10.): fixed header (language flags, version, log out); overview on top;
