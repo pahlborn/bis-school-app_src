@@ -59,17 +59,22 @@ async function blick(page, l = 'de') {
   await sprache(page, l);
   return page.locator('#pGlance').innerText();
 }
-const breite = async (page, wo) => +(/width:(\d+)%/.exec(await page.locator(wo + ' .pgapbar i').getAttribute('style'))[1]);
+async function checkProgress(page,expected){
+  const progress=await page.evaluate(()=>window.__g.questProgress('numbers'));
+  assert.equal(Math.floor(progress.frac*100+1e-9),expected);
+  assert.equal(await page.locator('#pGlance .pgapbar').count(),0,'R06.1 · text instead of a second bar');
+  assert.equal(await page.locator('#pGlance [data-pquest="numbers"]').count(),1);
+}
 
 // Synthetic non-secure cases: exact quantity/accuracy, no descriptive20/day gate.
 const FAELLE = [
-  {name:'five correct L2, weak school fallback until six',a:mal(5,[0]),de:/die nächste Aufgabe auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next grade-level question in Time & Numbers.*correctly on the first try/,w:83},
-  {name:'70 percent L2: two sliding-window successes needed',a:mal(6,[0],false).concat(mal(14,[0])),de:/die nächsten 2 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next 2 grade-level questions in Time & Numbers.*correctly on the first try/,w:90},
-  {name:'20 successful foundations are not year-level mastery',a:mal(20,[0],true,1),de:/die nächsten 6 Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next 6 grade-level questions in Time & Numbers.*correctly on the first try/,w:0},
-  {name:'five L2 plus foundations still needs one relevant L2',a:mal(5,[0]).concat(mal(12,[0],true,1)),de:/die nächste Aufgabe auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet/,en:/the next grade-level question in Time & Numbers.*correctly on the first try/,w:83},
+  {name:'five correct L2, weak school fallback until six',a:mal(5,[0]),de:/die nächste Aufgabe auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest/,en:/the next grade-level question correctly on the first try/,w:83},
+  {name:'70 percent L2: two sliding-window successes needed',a:mal(6,[0],false).concat(mal(14,[0])),de:/die nächsten beiden Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest/,en:/the next two grade-level questions correctly on the first try/,w:90},
+  {name:'20 successful foundations are not year-level mastery',a:mal(20,[0],true,1),de:/die nächsten 6 Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest/,en:/the next 6 grade-level questions correctly on the first try/,w:0},
+  {name:'five L2 plus foundations still needs one relevant L2',a:mal(5,[0]).concat(mal(12,[0],true,1)),de:/die nächste Aufgabe auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest/,en:/the next grade-level question correctly on the first try/,w:83},
 ];
 
-test('Auftrag 2: Balken unter 100 % und der passende Text, wenn genau eine Bedingung fehlt (DE/EN, Fachansicht und Auf einen Blick)', async () => {
+test('Auftrag 2: Fortschritt unter 100 % und der passende Text, wenn genau eine Bedingung fehlt (DE/EN, Fachansicht und Auf einen Blick)', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, 'Tiger-Lamp-River-4271');
   await page.waitForSelector('#home:not([hidden])');
@@ -89,10 +94,10 @@ test('Auftrag 2: Balken unter 100 % und der passende Text, wenn genau eine Bedin
     assert.match(t,/Learning goal still open/,f.name+': English full evidence');
     for (const z of [/overdue/, /behind/, /weeks/, /days until/, /\bdue\b/, /until the/]) assert.ok(!z.test(t), f.name + ': no ' + z);
     // "At a glance" explains the same simulation in full sentences
-    const enGlance=await blick(page,'en');assert.match(enGlance,f.en,f.name+': retained English progress text at its overview destination');assert.equal(await breite(page,'#pGlance'),f.w);
+    const enGlance=await blick(page,'en');assert.match(enGlance,f.en,f.name+': retained English progress text at its overview destination');await checkProgress(page,f.w);
     t = await blick(page);
     assert.match(t, f.de, f.name + ': same text at a glance');
-    assert.equal(await breite(page, '#pGlance'), f.w, f.name + ': same bar at a glance');
+    await checkProgress(page,f.w);
   }
   assert.deepEqual(fehler, []);
   await ctx.close();

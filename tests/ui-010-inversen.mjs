@@ -1,3 +1,4 @@
+import {invertUI011File,invertUI011Functions} from './ui-011-inversen.mjs';
 // #456 precedes #451 in the historical guard chain. Only undo the exact
 // reviewed CSS selectors and decorative icon, never a partial or foreign edit.
 import {createHash} from 'node:crypto';
@@ -7,6 +8,7 @@ const selectors=':is(.login-help,.archive,#advent .advent-credits,#sheetDlg [dat
 const icon='<span aria-hidden="true">❓</span> ';
 
 export function invertUI010File(file,source){
+  source=invertUI011File(file,source);
   if(file!=='index.html'||sha(source)!=='a626d081812ab09b84624b395812df029607d74672209805f8143bac142e0ef7')return source;
   for(const suffix of ['>summary','>summary::after','[open]>summary::after']){
     source=source.replace(selectors+suffix+',\n','');
@@ -17,6 +19,7 @@ export function invertUI010File(file,source){
 }
 
 export function invertUI010Functions(actual){
+  actual=invertUI011Functions(actual);
   const help=actual.helpViewHTML;
   if(typeof help!=='string'||sha(help)!=='3acba45bf3c5c95b7e0c13867c7762f9a303435f427d19331f3f63613e41721a')return actual;
   const prior=help.replace(icon,'');

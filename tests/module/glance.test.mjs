@@ -1,4 +1,4 @@
-// BQ-UI-008 · synthetic local days and the real bounded projections, never live profiles.
+// BQ-UI-008 and BQ-UI-011 (#457, R06.1-F01) · synthetic local days and the real bounded projections, never live profiles.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {appSandbox,stellbareUhr} from '../app-sandbox.mjs';
@@ -34,19 +34,58 @@ const makeSchool=(standard='M-N1',rating='C',quest='numbers')=>{
 test('first visit counts local days including day six, never day seven, across topics and retries',()=>{
   const S=app({attempts:[answer(seven),answer(six),answer(six,'forces'),answer(yesterday),answer(yesterday,'numbers',{attempt:2})]});
   const html=view(S),text=words(html);
-  assert.match(text,/An 2 der letzten 7 Tage geübt.*Zuletzt am 2\. Januar/);
+  assert.match(text,/An 2 der letzten 7 Tage geübt.*zuletzt am 2\. Januar/);
   assert.doesNotMatch(text,/letzten Besuch|Zuwachs|erster Besuch/);
-  assert.equal((text.match(/auf Anhieb/g)||[]).length,2);
-  assert.match(text,/Am 28\. Dezember 2026.*Forces/);
+  assert.doesNotMatch(text,/auf Anhieb|⭐/);
+  assert.equal(activity(S).last,yesterday);
   assert.doesNotMatch(text,/analogen Uhr abgelesen/);
-  english(S);assert.match(words(view(S)),/Practiced on 2 of the last 7 days.*Last practiced on January 2.*December 28, 2026/);
+  english(S);assert.match(words(view(S)),/Practiced on 2 of the last 7 days.*most recently on January 2/);
   set(S,'attempts',[answer(six)]);assert.match(words(view(S)),/Practiced on 1 of the last 7 days.*December 28, 2026/);
+});
+test('457-US1-Z · first visit without data provides exactly one message and no claims',()=>{
+  const S=app();
+  for(const message of ['Noch kein Übungsdatum verfügbar.','No practice date available yet.']){
+    const html=view(S);
+    assert.equal(words(html.slice(html.indexOf('</h2>'))),message);
+    assert.doesNotMatch(html,/🌱|⭐|🎯|🔍|💡|<table/);
+    english(S);
+  }
+});
+test('457-US2-Z · a newer C answer cannot displace either practiced M/E topic, even beyond seven days',()=>{
+  const a='2026-12-10',b='2026-12-11';
+  const scores=(day,n,l=2)=>rows(n,l).map(r=>[day,...r.slice(1)]);
+  const S=app({focusMode:'manual',focusManual:[],attempts:[answer(a,'round'),answer(b,'units'),answer(today,'numbers')],
+    ev:{round:scores(a,6),units:scores(b,6).concat(scores(b,4,3)),numbers:rows(5).concat(rows(1,1))}});
+  assert.deepEqual(['round','units','numbers'].map(k=>S.holen('standOf')(k)),['M','E','C']);
+  assert.equal(activity(S).last,today);
+  assert.equal(activity(S).count,1);
+  const html=view(S);
+  assert.match(html,/⭐[^]*data-pquest="units"[^]*Längen vergleichen[^]*data-pquest="round"[^]*Auf Zehner und Hunderter runden/);
+  assert.doesNotMatch(html,/auf Anhieb|data-pquest="numbers"/);
+  assert.doesNotMatch(html,/🎯|💡/,'a recent attempt is not a focus');
+  set(S,'locked',['units']);
+  assert.match(view(S),/⭐[^]*data-pquest="round"/);
+  assert.doesNotMatch(view(S),/data-pquest="units"/);
+  set(S,'locked',['units','round']);
+  assert.doesNotMatch(view(S),/⭐/);
+});
+test('457-US4-Z · real subject totals for secure round, units and numbers drive the Scientist table',()=>{
+  const S=app({attempts:[answer(today,'round'),answer(today,'units'),answer()],
+    ev:{round:rows(6),units:rows(6),numbers:rows(6)}});
+  const progress=S.holen('rankProgress')();
+  assert.equal(progress.secure,3);
+  assert.equal(progress.subjects,2);
+  assert.match(words(view(S)),/Investigator.*Scientist.*3 von 6.*2 von 2/);
+  assert.doesNotMatch(words(view(S)),/weiteren Fach/);
+  english(S);
+  assert.match(words(view(S)),/Investigator.*Scientist.*3 of 6.*2 of 2/);
+  assert.doesNotMatch(words(view(S)),/another subject/);
 });
 test('old, invalid, future or missing dates and loading never invent activity or a false zero',()=>{
   const S=app({attempts:[answer('2026-04-04')]});
-  assert.match(words(view(S)),/kein Übungstag erfasst.*Letzte erfasste Übung am 4\. April 2026/);
+  assert.match(words(view(S)),/Zuletzt am 4\. April 2026 geübt/);
   set(S,'attempts',[answer('2027-01-04'),answer('2026-02-29'),answer(null),answer('')]);
-  const text=words(view(S));assert.match(text,/unbekannt.*Noch kein Übungsdatum verfügbar/);
+  const text=words(view(S));assert.match(text,/Übungsdatum lässt sich nicht sicher bestimmen/);
   assert.doesNotMatch(text,/auf Anhieb|0 der letzten|Invalid Date/);
   for(const state of ['loading','error']){
     const B=app();B.holen(`parentLoadNotice={state:'${state}'}`);
@@ -55,25 +94,25 @@ test('old, invalid, future or missing dates and loading never invent activity or
     set(B,'attempts',[answer()]);assert.match(words(view(B)),/mindestens ein Übungstag erfasst/);
   }
 });
-test('first correct answer requires explicit independence, not a hint, worked example, later try or solution',()=>{
+test('457-US2-Z · hints, retries, solutions and first correct answers cannot replace secure topics',()=>{
   const S=app();
   for(const changes of [{help:true},{help:undefined},{example:true},{attempt:2},{ok:false},{solutionShown:true,beforeTry:true,attempt:0,ok:false}]){
     set(S,'attempts',[answer(today,'numbers',changes)]);
-    const text=words(view(S));assert.match(text,/im Thema Time & Numbers.*geübt/);
-    assert.doesNotMatch(text,/auf Anhieb/);
+    const text=words(view(S));assert.match(text,/An einem der letzten 7 Tage geübt/);
+    assert.doesNotMatch(text,/auf Anhieb|⭐/);
   }
   for(const flag of ['hintShown','exampleShown','solutionShown']){
     const hint=answer(today,'numbers',{attempt:0,ok:false,help:true,[flag]:true});
     set(S,'attempts',[hint]);assert.equal(activity(S).count,0);
     set(S,'attempts',[hint,answer()]);assert.doesNotMatch(words(view(S)),/auf Anhieb/);
-    set(S,'attempts',[hint,answer(),answer()]);assert.match(words(view(S)),/auf Anhieb richtig gelöst/);
+    set(S,'attempts',[hint,answer(),answer()]);assert.doesNotMatch(words(view(S)),/auf Anhieb|⭐/);
   }
 });
 test('a worksheet, isolated score, locked topic, login, visits and school rating are not app activity',()=>{
   const S=app({attempts:[answer(today,'numbers',{sheet:'paper'}),answer(today,'round')],locked:['round'],
     ev:{numbers:rows(1),forces:rows(6),round:rows(6)},tried:['forces'],_days:[today],sheets:[{day:today,items:[{res:'ok'}]}]});
   const text=words(view(S));assert.equal(activity(S).count,0);
-  assert.match(text,/Noch kein Übungsdatum verfügbar.*Bei einigen Einträgen/);
+  assert.match(text,/Übungsdatum lässt sich nicht sicher bestimmen/);
   assert.doesNotMatch(text,/Rounding Road|auf Anhieb|als Letztes|Forces & Friction/);
   const B=makeSchool('M-N1','M');assert.equal(activity(B).count,0);
   assert.doesNotMatch(words(view(B)),/auf Anhieb|Am .* geübt|Zuletzt am/);
@@ -87,7 +126,7 @@ test('full local log recovers attributable displaced dates, not a seed, sheet or
     set(S,'gaps',{history:{numbers:history}});assert.equal(activity(S).count,0);
   }
   set(S,'gaps',{history:{numbers:{rows:[entry]}}});
-  assert.equal(activity(S).count,1);assert.equal(activity(S).topics[0].first,false);
+  assert.equal(activity(S).count,1);assert.equal(activity(S).topics.length,0);
   set(S,'attempts',[...older.slice(1),answer(yesterday)]);
   assert.match(words(view(S)),/mindestens 2 Übungstage erfasst.*Letzte erfasste Übung am 3\. Januar/);
   english(S);assert.match(words(view(S)),/at least 2 of the last 7 days.*Last recorded practice on January 3/);
@@ -113,12 +152,15 @@ test('event reader handles 200 rows, multiple devices, a marked answer and a lea
 test('multiple quests name the simulated quest, and one or two correct answers never promise closure',()=>{
   const S=makeSchool('M-N4','RS','combos');
   set(S,'ev',{combos:rows(1),wordprob:rows(5)});
-  const first=view(S);assert.match(first,/Requires support \(RS\)[\s\S]*Wenn Ihr Kind im Thema <a [^>]+data-pquest="wordprob".*die nächste Aufgabe auf Klassenniveau/);
-  assert.match(first,/data-pquest="combos"/);assert.match(first,/Meeting expectations \(M\)/);
+  const first=view(S);assert.match(first,/data-pquest="wordprob"[^]*Einstufung der Schule[^]*Requires support \(RS\)[^]*Löst Ihr Kind die nächste Aufgabe auf Klassenniveau/);
+  assert.match(first,/data-pquest="combos"/);
+  assert.doesNotMatch(first,/pgapbar/);
+  assert.match(first,/💡[^]*Im Bus sitzen 12 Kinder[^]*welche Rechnung passt/);
+ assert.match(first,/Meeting expectations \(M\)/);
   assert.doesNotMatch(first,/noch 0|Lernziel geschlossen/);
   set(S,'name','Mia');set(S,'ev',{combos:rows(4),wordprob:rows(2)});
-  assert.match(view(S),/Wenn Mia im Thema <a [^>]+data-pquest="combos".*nächsten 2 Aufgaben/);
-  english(S);assert.match(words(view(S)),/If Mia answers the next 2 grade-level questions.*first try/);
+  assert.match(view(S),/data-pquest="combos"[^]*Löst Mia die nächsten beiden Aufgaben/);
+  english(S);assert.match(words(view(S)),/If Mia answers the next two grade-level questions.*first try/);
   set(S,'ev',{combos:rows(5).concat(rows(55,1))});
   assert.doesNotMatch(view(S),/If Mia answers|pgapbar/,'oldest qualifying score would be lost');
 });
@@ -129,25 +171,34 @@ test('M reached, parent hold and genuine confirmation are distinct',()=>{
   assert.match(words(view(S)),/Meeting expectations \(M\) erreicht.*Bestätigung des Lernziels steht noch aus/);
   assert.doesNotMatch(words(view(S)),/Lernziel .*bestätigt|noch 0/);
   const B=makeSchool();
+  const prior={at:yesterday,idea:0,b:0,rank:'Explorer',closed:[]};
   for(let i=0;i<12;i++)B.holen('recordAnswer')({world:'numbers',level:2},true);
   assert.equal(B.holen('parentGoalProof')('numbers').held,true);
-  assert.match(words(view(B)),/wurde das Lernziel im Thema Time & Numbers.*bestätigt/);
-  english(B);assert.match(words(view(B)),/the learning goal in Time & Numbers was confirmed/);
+  assert.doesNotMatch(view(B),/🌱/,'first visit cannot compare');
+  const compare=()=>words(B.holen('glanceHTML')(prior));
+  assert.match(compare(),/Seit Ihrem letzten Besuch hat Ihr Kind das Lernziel „Stellenwert.*“ erreicht/);
+  english(B);assert.match(compare(),/Since your last visit, your child has met the learning goal “Place value/);
+  assert.doesNotMatch(B.holen('glanceHTML')({...prior,closed:['M-N1']}),/🌱/);
+  const C=makeSchool();
+  set(C,'gaps',{closed:{'M-N1':{at:today,by:'parents',schoolDay:'2026-12-01'}}});
+  assert.doesNotMatch(C.holen('glanceHTML')(prior),/🌱|Lernziel .*erreicht/);
 });
 test('rank retention, direct table, actual open criterion and highest title, in both languages',()=>{
-  const S=app({rankSeen:'Professor',name:'Mia',attempts:[answer()],ev:{numbers:rows(6),round:rows(6),words:rows(6),units:rows(6),forces:rows(6)}});
+  const S=app({rankSeen:'Professor',name:'Mia',focusMode:'manual',focusManual:['numbers'],attempts:[answer()],ev:{numbers:rows(6),round:rows(6),words:rows(6),units:rows(6),forces:rows(6)}});
   const html=view(S);assert.doesNotMatch(html,/<details|<summary|bq-dots|bq-dot--/);
   assert.match(words(html),/Professor.*Legend fehlen noch 13 sichere Quests.*5 von 18.*3 von 5.*0 von 5/);
-  assert.equal((html.match(/scope="col"/g)||[]).length,2);
-  assert.equal((html.match(/scope="row"/g)||[]).length,3);
+  assert.match(html,/<table [^>]*aria-label="Voraussetzungen für Legend"/);
+  const ids=[...html.matchAll(/<th [^>]*id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,3);
+  assert.deepEqual([...html.matchAll(/<td [^>]*headers="([^"]+)"/g)].map(m=>m[1]),ids);
   assert.ok(html.indexOf('🎯')<html.indexOf('<table')&&html.indexOf('</table>')<html.indexOf('💡'));
-  assert.match(html,/💡[^]*\?[^?]*<\/p>\s*<\/div>$/);
+  assert.match(html,/💡[^]*\?[^?]*(?:<\/div>\s*)+$/);
   for(const lang of ['de','en']){
     if(lang==='en')english(S);
     const title=(rank,secure,subjects,extending)=>words(S.holen('glanceTitle')(rank,{secure,subjects,extending}));
     assert.match(title('Professor',18,4,0),lang==='de'?/in einem weiteren Fach eine sichere Quest/:/one more subject/);
-    assert.match(title('Professor',18,5,4),lang==='de'?/eine Quest auf Stufe Extending \(E\)/:/1 more quest at Extending \(E\)/);
-    assert.match(title('Professor',17,5,4),lang==='de'?/eine sichere Quest/:/1 more secure quest/);
+    assert.match(title('Professor',18,5,4),lang==='de'?/eine Quest auf Stufe Extending \(E\)/:/one more quest at Extending \(E\)/);
+    assert.match(title('Professor',17,5,4),lang==='de'?/eine sichere Quest/:/one more secure quest/);
     assert.doesNotMatch(title('Legend',18,5,5),/Professor|Requirements|Voraussetzungen|Extending/);
     assert.doesNotMatch(title('Explorer',1,1,1),/Vertretene Fächer|Subjects represented|Of those|Davon/);
   }
@@ -164,7 +215,7 @@ test('all rotating home questions are shared, correctly attributed and escaped, 
         const rendered=S.holen('parentHomeIdea')(tip);
         assert.match(rendered,/\?/);assert.doesNotMatch(rendered,/@|\[Name\]/);
         assert.ok(help.includes(rendered),k);
-        const base=S.holen('glanceBase')();base.idea=i;
+        const base=S.holen('glanceBase')();base.idea=k==='wordprob'?i+1:i;
         const html=view(S);assert.ok(html.includes(rendered),k+' '+i);
         if(k==='combos'&&i===1){
           assert.match(rendered,lang==='de'?/mit Mia 50 Cent.*anderen Münzen/:/50 cents.*with Mia.*different coins/);
@@ -199,17 +250,30 @@ test('mixed legacy events, complete local history beyond 60 and overlapping work
       ev:{numbers:rows(2)},gaps:{history:{numbers:{rows:[{row:rows(1)[0],seq:1,originalLevel:2}]}}}},{bauart});
     assert.equal(activity(S).count,0);
     assert.equal(activity(S).unclear,true);
-    assert.match(words(view(S)),/unbekannt/);
+    assert.match(words(view(S)),/Letzte erfasste Übung am 27\. Dezember 2026/);
+    assert.doesNotMatch(words(view(S)),/kein Übungstag erfasst|0 der letzten/);
   }
+});
+test('457-US3-Z · a school assessment without practice evidence cannot support a forecast',()=>{
+  const S=makeSchool();
+  assert.match(view(S),/Einstufung der Schule/);
+  assert.doesNotMatch(view(S),/Löst |pgapbar/);
+  set(S,'attempts',[answer()]);
+  assert.doesNotMatch(view(S),/Löst |pgapbar/);
+});
+test('457-US4-Z · retained Legend alone cannot imply an active practice topic or a new target',()=>{
+  const S=app({rankSeen:'Legend'});
+  assert.match(words(view(S)),/trägt den Titel Legend/);
+  assert.doesNotMatch(view(S),/🎯|💡|<table|Voraussetzungen/);
 });
 test('out-of-date projections do not support a precise prediction',()=>{
   const S=makeSchool();
   set(S,'ev',{numbers:rows(5).map(r=>['2027-02-01',...r.slice(1)])});
-  assert.doesNotMatch(view(S),/Wenn |pgapbar/);
+  assert.doesNotMatch(view(S),/Löst |pgapbar/);
   set(S,'ev',{numbers:rows(5)});
-  assert.match(view(S),/beim ersten Versuch ohne Hilfe richtig/);
+  assert.match(view(S),/im ersten Versuch ohne Hilfe richtig/);
   S.holen("parentLoadNotice={state:'error'}");
-  assert.doesNotMatch(view(S),/Wenn |pgapbar/);
+  assert.doesNotMatch(view(S),/Löst |pgapbar/);
 });
 test('progress belongs to the selected child and requires a learning grant',()=>{
   const users=['mia','tom','papa','teacher'].map((user,i)=>({user,role:['student','student','parent','teacher'][i],

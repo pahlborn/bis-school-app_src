@@ -1,0 +1,62 @@
+{
+  "baseline": "955e9748323b9f2dcf8836f659a9fbcb032f8c3a",
+  "beforeSHA256": "a626d081812ab09b84624b395812df029607d74672209805f8143bac142e0ef7",
+  "afterSHA256": "62d0d02e7cebcaed553563fe6ad96e5e25b21ff38656ffbee55d5bd09d197e25",
+  "functions": {
+    "glanceActivity": {
+      "afterSHA256": "bbcc00b161d2cca69d119baf4913d5cf5b7f5b8bd2b1cdfc15d5c2e1b9a40525",
+      "start": 423759,
+      "length": 4437
+    },
+    "glanceActivityHTML": {
+      "afterSHA256": "d8c9fde995558e91cb89a29ede7ea0cc755723ffc7c7d56d93caf80b00883738",
+      "start": 428197,
+      "length": 1275
+    },
+    "glanceLine": {
+      "afterSHA256": "6169b2a0c1fbe2760a2390d6789f92171f0e749a1dff38836dddd4e68a726d9d",
+      "start": 429473,
+      "length": 133
+    },
+    "glanceRecent": {
+      "afterSHA256": "b4ce02bcc613deccc1cdc4024840651354527952e1f9452a40bf6c7fe93d056a",
+      "start": 429858,
+      "length": 440
+    },
+    "glanceNews": {
+      "afterSHA256": "7006e68db07e68cb8ac47636b45db16e3982f0e520e7337a78fffd19c69fb89f",
+      "start": 430299,
+      "length": 933
+    },
+    "glanceForecast": {
+      "afterSHA256": "8fcea49ca8457bb9a0eab3ae1bb0b54acbaab560809866595864ef31896b06fa",
+      "start": 431382,
+      "length": 248
+    },
+    "glanceConfirmed": {
+      "afterSHA256": "342a88264604ebdb097c1043c7bdbcb947d2645a3e17dfc1f89baf94dfd05cf0",
+      "start": 431728,
+      "length": 294
+    },
+    "glanceGoal": {
+      "afterSHA256": "d2e502f77deccd3ddda8914038276faebc76a5b20d3e2aed1a4c73b35ebf3a32",
+      "start": 432023,
+      "length": 2839
+    },
+    "glanceTitle": {
+      "afterSHA256": "9696fed9ed76e9a4d546357d509e32a4aa10eb4a5a3f2cb1e2e9fdc844f651a0",
+      "start": 434863,
+      "length": 2218
+    },
+    "glanceHTML": {
+      "afterSHA256": "f7d556d1bdb618b873e044d062c72bbf929348042cae53763c63e9f3ef82cfc2",
+      "start": 437082,
+      "length": 1426
+    },
+    "refreshPendingGlance": {
+      "afterSHA256": "d9df749c738380a451972779462e71ca85872cfd7afe1626f36183d94618e98c",
+      "start": 438707,
+      "length": 1230
+    }
+  }
+}

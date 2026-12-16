@@ -44,8 +44,8 @@ test('#446 · confirmed sync refreshes the current child’s forecast in place a
   // Start one fresh visit on the first child, then create the sibling's visit event.
   await p.evaluate(id=>location.hash='#eltern?kind='+id,first);
   await p.waitForFunction(()=>document.querySelector('#pKidTrigger')?.dataset.selectedChild==='synthetic-child');
-  const card=p.locator('#pGlance'),activity=card.locator('.pglance-activity');
-  const forecast=/next 2 grade-level questions|nächsten 2 Aufgaben/;
+  const card=p.locator('#pGlance'),activity=card.locator('.gl6date');
+  const forecast=/next two grade-level questions|nächsten beiden Aufgaben/;
   const visits=()=>p.evaluate(()=>Object.values(JSON.parse(localStorage.getItem('bq2_personEvents'))).flat()
     .filter(e=>e.type==='glance_set').map(e=>e.id).sort());
   async function switchBack(){
@@ -63,9 +63,11 @@ test('#446 · confirmed sync refreshes the current child’s forecast in place a
     return pending;
   }
   const pending=await switchBack();
-  const tip=await card.locator('p').last().innerText(),url=p.url();
+  const tip=await card.locator('.gl6row').last().innerText(),url=p.url();
   const links=card.locator('[data-pquest="numbers"]');
-  assert.equal(await links.count(),2);
+  // #457: four answers cannot establish a second, secure-topic link.
+  assert.equal(await links.count(),1);
+  assert.match(tip,/💡/);
   await links.last().focus();
   const otherCard=await p.locator('#pWhere').elementHandle();
   await sync(p);
@@ -73,7 +75,7 @@ test('#446 · confirmed sync refreshes the current child’s forecast in place a
   assert.match(await activity.innerText(),/Practiced on 1 of|An einem der/);
   assert.equal(p.url(),url);
   assert.equal(await otherCard.evaluate(el=>el.isConnected),true);
-  assert.equal(await card.locator('p').last().innerText(),tip);
+  assert.equal(await card.locator('.gl6row').last().innerText(),tip);
   assert.equal(await links.last().evaluate(a=>document.activeElement===a),true);
   assert.equal(new URLSearchParams((await links.last().getAttribute('href')).split('?')[1]).get('kind'),first);
   const confirmed=await card.elementHandle();
@@ -99,5 +101,26 @@ test('#446 · confirmed sync refreshes the current child’s forecast in place a
   assert.match(await card.innerText(),forecast);
   assert.match(await activity.innerText(),/Practiced on 1 of|An einem der/);
   assert.deepEqual(await visits(),retryVisits);
+  // #453 · once M is reached but still awaiting confirmation the same topic
+  // is linked from both the secure list and the goal. Keep the second focus.
+  await child.evaluate(()=>{
+    const day=new Date().toISOString().slice(0,10);
+    for(let i=4;i<6;i++)window.__step2.eventHook('answer',{day,skill:'numbers',level:2,qid:'synthetic-'+i,
+      attempt:1,ok:true,help:false,example:false});
+  });
+  await sync(child);await sync(p);
+  await p.reload();await card.waitFor();await sync(p);
+  assert.equal(await links.count(),2);
+  assert.doesNotMatch(await card.innerText(),forecast);
+  await elternKindWaehlen(p,'synthetic-sibling');
+  await elternKindWaehlen(p,'synthetic-child');
+  assert.equal(await links.count(),2);
+  await links.last().focus();
+  const prior=await card.elementHandle();
+  await sync(p);
+  assert.equal(await prior.evaluate(el=>el.isConnected),false);
+  assert.equal(await links.count(),2);
+  assert.equal(await links.last().evaluate(a=>document.activeElement===a),true);
+  assert.equal(new URLSearchParams((await links.last().getAttribute('href')).split('?')[1]).get('kind'),first);
   assert.deepEqual(f.errors,[]);
 });

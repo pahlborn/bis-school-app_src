@@ -1,3 +1,4 @@
+import {selectRoundingFocus} from './glance-focus.mjs';
 import {step2OwnProfile} from './paket-s-teil3-schritt2-hilfen.mjs';
 import {e1Fixture,observeOnPage} from './lieferung6-e1-hilfen.mjs';
 // Authorized L6 product states, synthetic local transport only. No private accounts or child data.
@@ -30,7 +31,7 @@ test('L6 all parent routes retain sync; named scope, icon indent and two actual 
    assert.equal(await p.locator('#kSync').evaluate(el=>el.closest('[role="status"],[aria-live]')===null),true,hash);
    assert.equal(await p.locator('#parentConfirmed[role="status"][aria-atomic="true"]').count(),1,hash);
    assert.equal(await p.locator('#pMenuPopup #parentClose,#pMenuPopup [data-plang]').count(),0,hash);}
- await elternSeite(p,'home');for(const width of[820,390]){await p.setViewportSize({width,height:1000});const boxes=await p.locator('#pWhere .psubjects > .psubject').evaluateAll(es=>es.slice(0,4).map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width};}));assert.equal(boxes.length,4);assert.equal(boxes[0].y,boxes[1].y);assert.ok(boxes[1].x>boxes[0].x+boxes[0].w-1);assert.equal(boxes[2].y,boxes[3].y);assert.ok(boxes[2].y>boxes[0].y);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);const lines=p.locator('#pGlance p.bq-icon-line');assert.ok(await lines.count()>=2);assert.equal(await lines.first().locator(':scope > span').count(),2);assert.equal(await lines.first().evaluate(e=>getComputedStyle(e).display),'grid');}
+ await elternSeite(p,'home');await selectRoundingFocus(p);for(const width of[820,390]){await p.setViewportSize({width,height:1000});const boxes=await p.locator('#pWhere .psubjects > .psubject').evaluateAll(es=>es.slice(0,4).map(e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width};}));assert.equal(boxes.length,4);assert.equal(boxes[0].y,boxes[1].y);assert.ok(boxes[1].x>boxes[0].x+boxes[0].w-1);assert.equal(boxes[2].y,boxes[3].y);assert.ok(boxes[2].y>boxes[0].y);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);const lines=p.locator('#pGlance .gl6row');assert.ok(await lines.count()>=2);assert.equal(await lines.first().locator(':scope > span[aria-hidden], :scope > div, :scope > p').count(),2);assert.equal(await lines.first().evaluate(e=>getComputedStyle(e).display),'grid');}
  await elternMenueAktion(p,'#pPractice');assert.equal(await p.locator('#pPracticeBack').evaluate(e=>e.parentElement.nextElementSibling.nextElementSibling.textContent),'Gilt nur für Synthetic Child.');await elternMenueAktion(p,'#pSettings');assert.equal(await p.locator('.e8 > h1').textContent(),'Einstellungen für Synthetic Childs Bereich');assert.equal(await p.locator('.e8 > h1 .bq-muted').count(),0);assert.deepEqual(f.errors,[]);
 });
 
