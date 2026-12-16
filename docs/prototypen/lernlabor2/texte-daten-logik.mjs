@@ -78,7 +78,7 @@ export const DATEN_LOGIK_TEXTS = {
           "Ein gemeinsamer Takt gehört zu beiden Figuren. Halte beide Positionen in derselben Zeile fest.",
           "Beim nacheinander Ausführen arbeitet zuerst nur A. Was bleibt währenddessen bei B unverändert?"
         ],
-        "paper": "Lege dieselben Befehle als Papierkarten. Spiele sie mit einer Figur aus und notiere Zwischenzustände. Vergleiche Planung und Ausführung; der Bildschirm bestätigt keine körperliche Durchführung.",
+        "paper": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal {a} {unitA} vorwärts, B {b} {unitB}. Es gibt {beats} gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen {beats} einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll {a} {unitA} vorwärtsführen, jeder B-Befehl {b} {unitB}. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit {beats} gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
         "assessmentBoundary": "Geprüft werden nur die benannten Modellhandlungen und geschlossenen Antworten. Freie Begründungen, Planung, reale Erhebung und SEL werden gemeinsam besprochen, ohne Richtig-/Falschbewertung."
       },
       "G3-CODE-ALTER": {
@@ -685,7 +685,8 @@ export const DATEN_LOGIK_TEXTS = {
       },
       "workedOriginalValue": "Ursprünglicher Wert",
       "workedTallies": "Strichliste",
-      "workedFrequency": "Häufigkeit"
+      "workedFrequency": "Häufigkeit",
+      "concurrentTraceBoundary": "Hier verfolgst du die vorgegebenen Folgen. Eigene Befehlsfolgen schreibst und änderst du im Papier-/Partnerauftrag."
     }
   },
   "en": {
@@ -766,7 +767,7 @@ export const DATEN_LOGIK_TEXTS = {
           "One shared beat belongs to both figures. Record both positions in the same row.",
           "When taking turns, only A works first. What stays unchanged for B during that time?"
         ],
-        "paper": "Make paper cards for the same instructions. Act them out with a figure and record intermediate states. Compare the plan with the execution; the screen cannot verify a physical activity.",
+        "paper": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves {a} {unitA} forward per signal and B moves {b} {unitB}. There are {beats} shared signals.\n\n1. Write: Label one strip A and the other B. Write {beats} separate, numbered movement instructions on each strip yourselves. Each A instruction should move {a} {unitA} forward; each B instruction should move {b} {unitB}. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with {beats} shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.",
         "assessmentBoundary": "Only the named model actions and closed answers are checked. Open reasoning, planning, real data collection and SEL are discussed without right/wrong grading."
       },
       "G3-CODE-ALTER": {
@@ -1369,7 +1370,8 @@ export const DATEN_LOGIK_TEXTS = {
       "workedModeMany": "The original values {values} each occur {frequency} times. They share the highest frequency, so they are the modes.",
       "workedOriginalValue": "Original value",
       "workedTallies": "Tallies",
-      "workedFrequency": "Frequency"
+      "workedFrequency": "Frequency",
+      "concurrentTraceBoundary": "Here you trace the given sequences. Write and change your own instruction sequences in the paper/partner activity."
     }
   }
 };
