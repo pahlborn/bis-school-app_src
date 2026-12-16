@@ -38,3 +38,15 @@ Autor: tatsächlicher nativer Codex-Entwickler `dev_ll2_numerik_20261216`, Task 
 - [Gezielte späte Änderungen](numerik-focused.json)
 
 Das sind eigene zusammengefasste Prüfergebnisse, kein vollständiger Rohaktionslog. Zwei frühere temporäre Browseradapterläufe waren abgebrochen; erst der nachfolgende Bedienlauf wurde beendet. Die letzte API-/Fact-family-/Paritätskorrektur ist im eigenen Handback als gezielt nachgeprüft abgegrenzt. Keine unabhängige oder integrierte Gesamtprüfung daraus ableiten. Zwei feste Varianten je Art sind kein universeller Generator.
+
+## Begrenzte Korrekturbelege nach den unabhängigen R1-Befunden
+
+Diese Original-JSONs sind unverändert gesichert; frühere breite Belege bleiben an ihre früheren Bytes gebunden. Kein erneuter Gesamt-PASS.
+
+| Eigener Beitrag | Dauerhafter Rohbeleg | Byte / SHA256 |
+|---|---|---|
+| Daten-Hilfefix `1853aee6`, [eigene Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786888447) | [Modell-/Text- und Gegenfälle](daten-r2-results.json) | 2991 / `c7dec2ec9686b13c8c9875b751411e3704e8a93f9fe43d94e98147ae18faa78f` |
+| Derselbe Daten-Hilfefix | [16 Chromium-Mean-/Modefälle und vier Populationfälle](daten-r2-browser-results.json) | 4497 / `2140fdd22a00ba46da78ba113b98b145fb66a108a0437be0dcf6e8d2b596d792` |
+| Raum-Hilfefix `e544e355`, [eigene abschließende Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786965392) | [16 READ-/SCALE-Komponentenfälle und gezielte Regression](raum-r3-results.json) | 23686 / `841e28d2b09227b835c16aa359bc0c4f1c1a50277bf7646c33f184831a311f7f` |
+
+Temporäre HTML-/Bildpfade in diesen Rohdaten sind nicht als dauerhafte Archive ausgegeben. Die Module und Hashes liegen im Produkt-Repo, die tatsächlichen integrierten Auslieferungsbytes prüft der technische Owner und danach die unabhängige Nachprüfung. Keine `file:`-, Geräte-, Screenreader-, Kinder-, Realhandlungs- oder Lernwirkungsabnahme.

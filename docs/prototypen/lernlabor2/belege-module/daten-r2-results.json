@@ -1,0 +1,107 @@
+{
+  "scope": "Author focused R2 checks only, no broad repeat or independent approval",
+  "baseline": "d489266ff53fcc4019d50911361eb12d44687067",
+  "changedWorkedCases": 8,
+  "focused": [
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "de",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "de",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "de",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "de",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "en",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "en",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "en",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "en",
+      "worked": true,
+      "parallelOtherVariant": true,
+      "openHintsIdenticalToBase": true,
+      "ownStateUnchanged": true
+    }
+  ],
+  "counterexamples": [
+    {
+      "type": "G3-DATA-MEAN",
+      "baseline": "d489266ff53fcc4019d50911361eb12d44687067",
+      "expectedAssertionFailure": "original cubes not explained"
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "baseline": "d489266ff53fcc4019d50911361eb12d44687067",
+      "expectedAssertionFailure": "mode explanation missing"
+    }
+  ],
+  "populationCountercases": "Both variants and DE/EN; missing/partial predictions rejected, both likelihoods and separate reasons release B; rendering equal to baseline before/after gate; divergent predictions still discuss",
+  "cards": "DE red→rote / blue→blaue in rendered prompt; EN prompt and color enums unchanged",
+  "unchangedFiles": [
+    "familie-daten-logik.mjs",
+    "arten-daten-logik.mjs"
+  ],
+  "files": [
+    {
+      "name": "renderer-daten-logik.mjs",
+      "sha256": "0e7275c3ed30c8a2a004816791db4804580797cfd53a4cc8e70c66be756251a9"
+    },
+    {
+      "name": "texte-daten-logik.mjs",
+      "sha256": "6126fea6172c0cdc91f448940265c8462caf01933a20df8bece5a1f1583c6d48"
+    }
+  ]
+}
