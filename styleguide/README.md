@@ -1,6 +1,10 @@
-# Big Quest · [Gesamtstyleguide Stand 7](stand-7/index.html)
+# Big Quest · [Aktueller Gesamtstyleguide 8](../docs/styleguide/README.md)
 
-[Änderungsprotokoll](stand-7/AENDERUNGEN.md) · 13.12.2026. Start über `styleguide/stand-7/index.html`. Die Vorversion in diesem Verzeichnis bleibt als Referenz für bestehende App-Tests erhalten. Die gemeinsame Datei `bausteine.css` und die unveränderten Seitenmodule werden weiterverwendet. Der neue Stand beschreibt den Zielzustand. Die App-Freigabe erfolgt gesondert.
+[Freigegebene HTML-Datei](../docs/styleguide/stand-8/Big-Quest-Styleguide-8.html) · [Änderungsprotokoll](../docs/styleguide/stand-8/AENDERUNGEN.md)
+
+## Archiv · [Gesamtstyleguide Stand 7](stand-7/index.html)
+
+[Änderungsprotokoll](stand-7/AENDERUNGEN.md) · 13.12.2026. Start über `styleguide/stand-7/index.html`. Die Vorversion in diesem Verzeichnis bleibt als Referenz für bestehende App-Tests erhalten. Die gemeinsame Datei `bausteine.css` und die unveränderten Seitenmodule werden weiterverwendet. Stand 7 dokumentiert den damaligen Zielzustand.
 
 # Big Quest Styleguide · Lieferungen 1–3
 
