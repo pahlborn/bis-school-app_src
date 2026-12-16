@@ -1,0 +1,21 @@
+# PI 03 · Lernentwicklung verstehen · Zielrevision 1
+
+16.12.2026 · Freigegeben durch Peter im Projektchat mit „ja“ auf die Frage zur PI 03. Wortlaut aus [R06.3](Big-Quest-Styleguide-8-Doku-R06.3.html) und [Zielentwurf 1](Quest-Karte-Teststeuerung-R02.md). Dokumentiert durch Atlas0-BQ.
+
+> Eltern sollen verstehen, wie sich ihr Kind beim Lernen entwickelt und was es interessiert. So können sie mit ihrem Kind über seine Erfahrungen und Lösungswege sprechen und einschätzen, wie sie es beim weiteren Lernen unterstützen können.
+
+Die Freigabe betrifft die Initiative. Das Epic „Fach und Lernverlauf“ bleibt im Entwurf. Die bestehende Freigabe „Auf einen Blick“ bleibt gültig. [#459 R03](https://github.com/pahlborn/bis-school-app_src/blob/466b3a73f5a292b681e748f5fc5ea5b560772/docs/konzept/entscheidungen/459/R03.md) ordnet fünf Epics zu. Die Frage zur Abgrenzung von Initiative und Prozess ist keine Änderung des Strukturmodells.
+
+## Abgleich der deutschen Hilfetexte · TEST 0.166.10-beta
+
+Quellprüfung am Stand 3719513e4ff30ac4062f14164d1aa67fd6212b36. Keine Änderung der Hilfe, keine Browser- oder Kontenprüfung.
+
+| Epic | Befund |
+|---|---|
+| Auf einen Blick | [Handbuch](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L25871-L25942) erläutert Belohnungen und Übungsstand. Die Trennung von sieben Tagen Nutzung und Neuigkeiten seit dem letzten Elternbesuch fehlt dort. Freigabestand #457 und TEST unterscheiden. |
+| Wo steht das Kind? | [FAQ](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L26075-L26079) erklärt Farben, Ausgangspunkt und Freigabe von Quests. |
+| Fach und Lernverlauf | [Handbuch](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L25871-L25876) trennt Schulbewertung und Übungsstand. Zielbestätigung bleibt bei späterer Änderung sichtbar. Die Pause allein stuft nicht zurück. [Konzept](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L29938) und [Infotext](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L26683) enthalten alte Belegbegriffe. [Quest-Karte](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L24930-L24998) zeigt den letzten Übungsstand mit Datum. |
+| Interessen des Kindes | Der Zweck der sechs jüngsten Inhaltsbewertungen wird in den untersuchten FAQ und Handbuchabschnitten nicht erläutert. |
+| Lerngespräch | [Unterstützung](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L29670-L29675) bietet Gesprächsimpulse. Die Verbindung zur Funktion „Explain it to me“ fehlt dort. |
+
+Klärung für die spätere redaktionelle Prüfung · „sechs eigene Antworten“ im Infotext ist enger als „sechs gewertete Einträge“ im Handbuch, das auch eine aufgerufene Lösung ohne eigene Antwort berücksichtigt. Kein Nachweis einer fehlerhaften Berechnung.
