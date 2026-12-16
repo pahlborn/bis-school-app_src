@@ -38,18 +38,25 @@ Der aktuelle BQ-Referenzstand wurde zuletzt per `git ls-remote origin refs/heads
 
 Die R1-EinzelHTML hat 284676 Byte, SHA256 `ee83f12f5ddf1b1f2a6dc15288e94c49278c19cd1cb90fc33e135212aea6d67a`. Nicht alle eigenen Erstprüfungen wurden auf diesen endgültigen Footerbytes wiederholt: Der Owner benennt getrennt ursprüngliche 25 Checks, fünf gezielte Nachprüfungen und den letzten gezielten JSON-Exportcheck. Atlas hat die vorherige Fassung `ed2020ef…2c4e4` tatsächlich auf 1280 und 390 Pixel gesehen und bedient; [genauer Umfang](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782475623). Kein unabhängiger Gesamtbeleg.
 
-## Kriterien und noch erforderliche Nachweise
+## Aktueller Kriterienstand und nächste Nachweise
 
 | Kriterium | Tatsächlicher Zwischenstand | Nächster Nachweis / Halter |
 |---|---|---|
-| LL2-COV-1 | Argus-R1: Struktur/Traceability bestanden im genannten Umfang, keine zusätzlich fehlende Art festgestellt; begrenzte Seed-/Wegekohärenz ARGUS-LL2-01/02 durch Scout-R2 korrigiert | R2-Diff und Übernahme am Build unabhängig nachprüfen |
-| LL2-COV-2 | 177 technische BQ-Gruppen / 708 Beispiele / 25 Quests / 7 Fächer / 3 Studios frisch erfasst | tatsächliche Zugänglichkeit im vollständigen Mock, Owner/Sentinel |
-| LL2-WAY | Alle 129 Arten in den drei Modulen geliefert und durch Autoren lokal bedient; eigene [Beleggrenzen](../prototypen/lernlabor2/belege-module/README.md) | vollständige Shellintegration und unabhängige Prüfung der konkreten Werkzeuge/Realaufträge |
-| LL2-HELP | Hilfe, anderes Beispiel und ausdrückliche Lösung in der Probe getrennt | gleiche Trennung und keine Antwortleaks am Gesamtstand, LEXA/Sentinel |
-| LL2-STATE | Probe: gleiche Instanz, getrennte Wegzustände, JSON tatsächlich heruntergeladen | Normal-, Fehler-, Sprach-, Auswahl-, Vergleichs- und Rückwege am Gesamtstand, Sentinel |
-| LL2-UI | Nova-Konzept geliefert, Atlas-Erstsicht tatsächlich erfolgt | Nova-Sichtprüfung breit/schmal am exakten Gesamtstand |
-| LL2-TEXT | LEXA L1 von Owner und Entwicklern konsumiert | tatsächliche geänderte DE/EN-Aufgaben-/Hilfe-/Fehler-/Papiertexte, LEXA |
-| LL2-E2E | Gesamtprüfung noch nicht begonnen | unabhängig tatsächlicher Gesamtablauf und aussagekräftige Gegenkontrollen, Sentinel |
+| LL2-COV-1 | Argus …-14: alle129 IDs/258 Instanzen statisch fachlich abgeglichen, Source-R2-Diff und drei korrigierte Zusammenhänge bestätigt;14 eigene UI-Proben an13 Arten. Vollständige Freigabe FAIL wegen F01, kein allgemeiner WAY-PASS | F01 am neuen Freeze gezielt fachlich nachprüfen, unveränderten übrigen Quellenbestand abgleichen |
+| LL2-COV-2 | Sentinel …-13 PASS am Freeze13f900b:177 Gruppen/708 Antworten erreichbar, regulär/Vorschau/Archiv getrennt;272 nichtleere BQ-Stimuli geometrisch sichtbar | unveränderte Inventur/Beispiele beim neuen Build binden und geänderte Auswahl gezielt regressionsprüfen; keine pauschale Wiederholung |
+| LL2-WAY | Alle129 Angebote integriert; Argus dokumentiert pro Art Handlung und Grenzen. F01 BLOCKER parallele Folgen schreiben/ändern, F02 MINOR Regel schon vorgegeben | konkrete Korrekturen17/18 liefern und unabhängig ausführen; reale Partnerhandlung bleibt menschlich zu besprechen |
+| LL2-HELP | LEXA/Sentinel R1 FAIL: falsche/zu knappe Hilfen und zwei semantische BQ-Leaks. Redaktion708 fertig:307 open-safe/401 withhold. Autorenfix96fe2aa und1853aee geliefert | geänderte Hilfen/Lösungen sowie fail-closed-Hinweisbindung am neuen Build prüfen, bekannte Leaks und Fingerprint-Gegenfälle ausführen |
+| LL2-STATE | Sentinel R1: Weg-/Instanztrennung in eigenen Fällen belegt, Suche kehrt echte Tastenfolge um; Notizexport fehlt (MINOR); Papier erhält Daten, aber Rückfokus fehlt | echte Tastenfolge/Caret, Exportinhalt, Hin-/Rückfokus und betroffene Regel-/Sprachwege am neuen Build prüfen |
+| LL2-UI | Nova R1 FAIL: Fach-/Questkarten fehlen, Papierübergang unsichtbar; konkrete Designklärung geliefert, noch keine neue Sichtabnahme | Nova prüft den neuen tatsächlichen Freeze breit/schmal gegen BQ-Bausteine und gleiche Zustände |
+| LL2-TEXT | LEXA R1 FAIL mit vollständiger Typtextlektüre und17 echten Einträgen. Begrenzte Autorenkorrekturen laufen; freie Begründung wird nicht automatisch fachlich bewertet | geänderte DE/EN-Aufgaben-/Hilfe-/Lösungs-/Papier-/Shelltexte am neuen Freeze fokussiert redaktionell prüfen |
+| LL2-E2E | Sentinel …-13 durchgeführt, FAIL für betroffene Kriterien;1376 Quellen-Initial-/Leer-/Fehlproben,708 BQ-Antwortpfade,14 manuelle Folgen und vier wirksame Gegenkontrollen. Eigene Grenzen bleiben | geänderten Gesamtablauf mit relevanter Regression unabhängig nachprüfen; alte und neue HTML-Hashes getrennt halten |
+
+## Korrekturlieferungen nach der ersten unabhängigen Prüfung
+
+- **Numerik …-06-R2:** Original `96fe2aa7a8ba309af39b677ea73e92632d88b849`, passender Additionshinweis/neutraler Modelltext und amerikanische Schreibweise in elf Textwerten; [eigene Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785792023). Kein unabhängiger Gesamtbeleg.
+- **Daten …-08-R2:** Original `1853aee60ad5f50b687c1d275d48841fd012f195`, ausschließlich Renderer/Texte: sichtbares Sammeln/Gleichverteilen für Mittelwert und Originalhäufigkeiten für Modalwerte. [Eigene vollständige Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786888447) mit gezielten Modell-/Textchecks,16 echten Komponentenfällen und vier Population-Gegenfällen. Keine integrierte R3-/unabhängige Abnahme. Original intern im Mockzweig übernommen.
+- **F01/F02:** [17](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786812503) und [18](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786813692) korrigieren das vorhandene V2-/Quellenziel nach tatsächlicher technischer Ownerprüfung, keine neue Editorplattform oder stillschweigende Reduktion.
+- **Prozess …-16:** nach den fünf verschiedenen Rückgaben Nova11/LEXA12/Sentinel13/Hinweis15/Argus14 [beauftragt](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786783481), [tatsächlich gestartet](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786807569). Globale Zähler unbekannt. Der erste beobachtete Aufnahmepunkt war die veraltete Kriterienmatrix im bisherigen Bericht; sie ist hier anhand der tatsächlichen Originalreturns fortgeschrieben. Kein Prozessurteil ersetzt die neuen Fach-/UI-/Funktionsnachweise.
 
 Die Zahlen 129 Arten, 177 technische Gruppen und 708 Beispiele messen verschiedene Dinge. Zahlenräume, Einheiten und Schwierigkeitsvarianten sind dokumentierte Grenzen, kein Auftrag zur Implementierung jeder Parameterkombination. Die 64 semantischen Handlungsfamilien verlangen nicht 64 separate Softwarewerkzeuge. Die Mathematikbücher bestätigen keine BQ-Sprach- oder Science-Aufgaben.
 
