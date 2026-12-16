@@ -10,6 +10,15 @@ export const MARKE = '/*BQ_RELEASES*/null';
 export const RELEASE_NOTES = {
   current: {
     epics: [],
+    stories: [],
+    bugfixes: [
+      {en: "Arrows now stay on the right even when a section heading wraps. They point down when the section is open.", de: "Die Pfeile zum Aufklappen bleiben jetzt auch bei mehrzeiligen Überschriften am rechten Rand. Ist der Abschnitt geöffnet, zeigen sie nach unten."},
+      {en: "A question mark now appears next to “Quick answers” in the help section for teachers.", de: "In der Hilfe für Lehrkräfte steht jetzt ein Fragezeichen neben „Kurz beantwortet“."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.10 (Betaversion)",
+    epics: [],
     stories: [
       {en: "The Grown-ups menu now has separate entries for your profile, your family, and the selected child’s settings.", de: "Im Elternmenü gibt es jetzt eigene Einträge für Ihr Profil, Ihre Familie und die Einstellungen für das ausgewählte Kind."},
       {en: "To find your devices and your children’s devices, go to “My profile › Access and security › Devices.”", de: "Ihre Geräte und die Ihrer Kinder finden Sie unter „Mein Profil › Zugang und Sicherheit › Geräte“."}
@@ -17,8 +26,7 @@ export const RELEASE_NOTES = {
     bugfixes: [
       {en: "If you switch between children while changing your password, Big Quest now shows your new recovery code once the password change succeeds.", de: "Wenn Sie während der Passwortänderung zwischen Kindern wechseln, zeigt Big Quest nach erfolgreicher Änderung jetzt Ihren neuen Wiederherstellungscode an."}
     ]
-  },
-  history: [{
+  }, {
     version: "V 0.166.9 (Betaversion)",
     epics: [],
     stories: [],
