@@ -1,0 +1,1 @@
+{"status":"INVALID","exitCode":1,"stage":"before-browser-static-manifest-check","error":"TypeError: Cannot read properties of undefined (reading 'find')","cause":"Own harness assumed manifest.moduleFiles; exact manifest key is moduleSourceHashes.","productFinding":false,"browserContextsStarted":0,"preservedHarness":"textdelta-check-v1.mjs"}

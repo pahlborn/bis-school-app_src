@@ -1,3 +1,36 @@
+# Lernlabor 2
+
+[Die eigenständige HTML-Datei](../lernlabor2.html) ist der Mock zum Ausprobieren. **Big Quest selbst wurde nicht geändert.** Alles für die Darstellung ist eingebettet; es gibt keine Anmeldung und keinen Zugriff auf ein Kinderkonto.
+
+## So findest du dich zurecht
+
+1. **Aufgabe wählen** öffnen, ein Fach und einen Bereich beziehungsweise eine Quest auswählen.
+2. Eine Aufgabenart/BQ-Gruppe und ein vorhandenes Beispiel wählen.
+3. Aufgabe bearbeiten; über die benannten Wege dieselben Ausgangsdaten anders darstellen. Die Eingaben bleiben je Weg getrennt.
+4. Hilfe, anderes Beispiel und vollständige Lösung ausdrücklich öffnen. Mit **Auf Papier / mit Material** die reale Tätigkeit ansehen und zur Bearbeitung zurückkehren.
+5. Unter **Für Erwachsene** Herkunft, BQ-Bezug, Nachweisgrenzen und den lokalen JSON-Export ansehen. Ein gespeicherter Weg oder ein gesetztes Papierhäkchen beweist keine reale Durchführung oder gleichen Lernstand.
+
+**BQ-Bestand** bezeichnet tatsächliche Beispiele aus dem aktuellen Produktcode. **Oxford/Ontario** bezeichnet eigene Laborbeispiele aus der Quellenmatrix. Eine Laborart kann inhaltlich bereits in BQ vorkommen; Herkunft ist keine pauschale Aussage, was in BQ fehlt.
+
+| Inhalt | Bedeutung |
+|---|---|
+|129 Quellenarten|Je zwei feste exemplarische Aufgaben, mit sinnvollen digitalen Wegen und begründeten Papier-/Realaufträgen. Keine Abschrift aller Buchteilaufgaben.|
+|177 technische BQ-Gruppen /708 Beispiele|BQ-Bestand aus sieben Fächern, getrennt nach regulär/Vorschau/Archiv. Das sind keine177 pädagogischen Aufgabenarten.|
+|Drei Studios|Eigene Planung/Tätigkeit mit menschlicher Besprechung, keine Aufnahme-/Uploadintegration.|
+
+## Stand und Nachweise
+
+HTML **3393919 Byte**, SHA256 **b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28**; Quellenartefakt ROOT **411533255ea4ae2c1c93da5d4ff53181321e0c7c**. [Ziel V2](../../konzept/lernlabor2-grade3.md), [Lieferbericht](../../pruefung/2026-12-16-lernlabor2-grade3.md), [Quellenmatrix](../../konzept/lernlabor2-grade3-quellenmatrix.md), [Buildmanifest](build-manifest.json).
+
+Vier unabhängige [R3-Nachprüfungen](belege-review-r3/README.md) schließen die benannten fachlichen, sprachlichen und Bedienbefunde in ihrem jeweiligen Umfang. Die beiden letzten kleinen Sprachreste sind durch [LEXA26 und Sentinel27](belege-review-textdelta/README.md) am endgültigen Artefakt geschlossen. Autorenbelege, unabhängige Stichproben und historische Breittests bleiben getrennt; kein neuer vollständiger129-/708-/1376-Testlauf behauptet.
+
+Geprüft wurde im echten installierten Chromium mit eingefrorenen HTML-Bytes und gesperrtem Netzwerk. Safari/iPad, Screenreader, tatsächliche Kinder-/Partnerhandlungen und Lernwirkung sind ungeprüft. Die Cloudpolicy blockiert file:-Öffnung; setContent ist kein bestandener Dateiöffnungsnachweis. [Das frühere LernlaborV12](../lernaufgaben-ui-agnostisch.html) und die Original-PDFs bleiben unverändert. Kein Main-Merge und keine App-Veröffentlichung.
+
+<details>
+<summary>Frühere technische Checkpoints und vollständige Provenienz</summary>
+
+Die folgenden Originaltexte bleiben als historische Dokumentation erhalten. Ihre früheren Status-/Hashaussagen werden durch den aktuellen Stand oben fortgeschrieben. Relative Links auf die Labor-HTML oder das Manifest können inzwischen die aktuelle Datei zeigen; historische Urteile gelten nur für ihre ausdrücklich genannten Gitrefs und Hashes.
+
 # Lernlabor 2 · Textabschluss 24/25 auf R3
 
 Die aktuelle [EinzelHTML](../lernlabor2.html) enthält die beiden begrenzten Sprachkorrekturen nach der unabhängigen R3-Nachprüfung: beide F01-Schrittzahlen zeigen die passende Einheit Feld/Felder beziehungsweise cell/cells; der deutsche F02-Papiertext nennt die „Eingabe-Ausgabe-Tabelle“. Originale `663c0f3` (mit `45d99ab`) und `1ef7d6c` sind integriert. Zahlen, Modelle, Wege, Quellen und Shell bleiben unverändert. **3393919 Byte**, HTML-SHA256 **`b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28`**.
@@ -152,3 +185,6 @@ Der [Familienvertrag](vertrag.md) beschreibt die tatsächliche reine Modell- und
 4. Eigene Bildsicht nach dieser Prüfung: breites natives `details` war trotz CSS geschlossen. Die breite Auswahl wird jetzt ausdrücklich geöffnet; die gezielte Nachprüfung und die fünf `-r1a`-Bilder belegen die Korrektur. Keine weiteren Darstellungskorrekturen oder Vollserien. Nach der tatsächlichen Atlas-Sichtung folgte nur die beauftragte Footer-/JSON-Präzisierung.
 
 Monitor-Producer laut Originalauftrag bereits im Preflight `URL is not defined` blockiert. Von dieser Rolle wurden weder Ereignisse gepostet noch Monitor/Relay/CI geändert. Eigene echte Start-, Fortschritts- und Probe-Rückgaben gingen direkt an Atlas; Veröffentlichung des Checkpoints bleibt bei Atlas.
+
+
+</details>

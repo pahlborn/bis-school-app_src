@@ -1,0 +1,266 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-27",
+  "ref": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+  "baseline": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "startedAt": "2026-12-16T22:51:54.580Z",
+  "node": "v24.22.1",
+  "artifact": {
+    "bytes": 3393919,
+    "sha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28"
+  },
+  "static": [
+    {
+      "id": "unchanged:familie-numerik-geld.mjs",
+      "sha256": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:familie-daten-logik.mjs",
+      "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:familie-raum-messen.mjs",
+      "sha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:runtime.mjs",
+      "sha256": "b3adf8ca81dcd0ed1ea0fca7ef2786b062aa117900ee9fd024dea9286c69e3b9",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:dispatcher.mjs",
+      "sha256": "063ece09e80993e205c94af23daf4cf4f9e6c4c5babc793d4564f75f88c9b2e8",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:html-helfer.mjs",
+      "sha256": "d652fd278e8752e58e6b1466ca5e8918c31bc5bd014b95a26bac70fc0a5fc5de",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:oberflaeche.css",
+      "sha256": "5cb5ec35180045708df02f2bf831e4b7c628981fe7ea26a7629b913f3cfd6d15",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:bq-module.mjs",
+      "sha256": "3d64042b66b3052f051dfa1109d63cd4948277683f877170021fe61d2a73d385",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:bq-hinweisbindung.mjs",
+      "sha256": "79a57cb5a73c51448b5856e1d3328effc196ad1b4cd4060407a455f38b840e18",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:bq-hinweis-freigaben.json",
+      "sha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:bq-bestand-main793b95c.json",
+      "sha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:bq-studios-main793b95c.json",
+      "sha256": "3cd6314cd5a038a285d5cf7e3f8799efa5caa9fcc8fd663e5a0e10390883328f",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:texte-daten-logik.mjs",
+      "sha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:texte-raum-messen.mjs",
+      "sha256": "e636547577cf03f3007a41d200f371bdba245b7b024a39516df6843aa8a4bcde",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:texte-shell.mjs",
+      "sha256": "a53fca392deeedd6c89d8d1ceab2c0c4d03742c0bd6b927832bd7d9d5a4f06f6",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:bauen.mjs",
+      "sha256": "0aa85c680e4cd640f74fb2496186429118c8bdf08d28d08b2e725d1dfba00f06",
+      "status": "PASS"
+    },
+    {
+      "id": "unchanged:Source-R2",
+      "sha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+      "status": "PASS"
+    },
+    {
+      "id": "single-German-word-only:arten-numerik-geld.mjs",
+      "status": "PASS",
+      "oldSha256": "8b7d90ee537d0704fd7edcbf10370f2722f0f52e6d1751e5c01fb0658f3ea180",
+      "newSha256": "246f47095e49d1e021f737e251d2101e8b0306b255f578ed8449520e2123f6dc"
+    },
+    {
+      "id": "single-German-word-only:texte-numerik-geld.mjs",
+      "status": "PASS",
+      "oldSha256": "2b31d3fd03cbdd4d28323314193d38dcc4e883fc2b0666703f14e71aceb53c7b",
+      "newSha256": "bee2991fa2c3a94c9f68180d4fbfed4f226aa86352e478773a5bfd82103c4f2c"
+    },
+    {
+      "id": "compiled-matrix-inventory-studios-and-css-identical",
+      "status": "PASS"
+    },
+    {
+      "id": "source-renderer-and-two-text-fields-exactly-embedded-and-manifest-bound",
+      "status": "PASS"
+    },
+    {
+      "id": "only-data-renderer-prompt-changed-all-other-renderer-methods-identical",
+      "status": "PASS"
+    }
+  ],
+  "contexts": [
+    {
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "status": "PASS",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "prompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "mainImage": "/tmp/sentinel-ll2-27/F01-v0-de-390-main.png",
+      "paperPrompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+      "paperImage": "/tmp/sentinel-ll2-27/F01-v0-de-390-paper.png",
+      "jsonPath": "/tmp/sentinel-ll2-27/F01-v0-de-390.json",
+      "literalNoteUnchanged": true,
+      "selfReportDidNotAssess": true,
+      "f02PaperWay": "Bearbeite denselben Auftrag mit denselben Ausgangsdaten.\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\n\nZeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.\n\nZeige Material, Zeichnung und Begründung einer erwachsenen Person. Die reale Tätigkeit wird hier nicht automatisch bewertet.\n\nMeine Notizen oder Skizzenbeschreibung\n\nZahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen.\n\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen",
+      "f02Instruction": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+      "paperFocus": {
+        "top": 16.1875,
+        "active": "paper-title",
+        "viewport": 844
+      }
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "width": 1280,
+      "status": "PASS",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "prompt": "A moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "mainImage": "/tmp/sentinel-ll2-27/F01-v0-en-1280-main.png",
+      "paperPrompt": "A moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "instruction": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 1 cell forward per signal and B moves 2 cells. There are 3 shared signals.\n\n1. Write: Label one strip A and the other B. Write 3 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 1 cell forward; each B instruction should move 2 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 3 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.",
+      "paperImage": "/tmp/sentinel-ll2-27/F01-v0-en-1280-paper.png",
+      "jsonPath": "/tmp/sentinel-ll2-27/F01-v0-en-1280.json",
+      "literalNoteUnchanged": true,
+      "selfReportDidNotAssess": true,
+      "f02PaperWay": "Work on the same task with the same starting data.\n\nA machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.\n\nDraw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.\n\nShow your materials, drawing and explanation to a grown-up. Real work is not automatically assessed here.\n\nMy notes or description of my sketch\n\nThe number and model can be checked. Discuss your explanation together.\n\nUndo a step\nRestart this way\nCheck my answer",
+      "f02Instruction": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48. Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.",
+      "paperFocus": {
+        "top": 16.140625,
+        "active": "paper-title",
+        "viewport": 844
+      }
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "status": "PASS",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "prompt": "A geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "mainImage": "/tmp/sentinel-ll2-27/F01-v1-de-1280-main.png",
+      "paperPrompt": "A geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 2 Felder vorwärts, B 3 Felder. Es gibt 2 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 2 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 2 Felder vorwärtsführen, jeder B-Befehl 3 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 2 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+      "paperImage": "/tmp/sentinel-ll2-27/F01-v1-de-1280-paper.png",
+      "jsonPath": "/tmp/sentinel-ll2-27/F01-v1-de-1280.json",
+      "literalNoteUnchanged": true,
+      "selfReportDidNotAssess": true,
+      "f02PaperWay": "Bearbeite denselben Auftrag mit denselben Ausgangsdaten.\n\nEine Maschine macht aus 10 die 16 und aus 20 die 26. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 32 und die Eingabe zu Ausgabe 47.\n\nZeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.\n\nZeige Material, Zeichnung und Begründung einer erwachsenen Person. Die reale Tätigkeit wird hier nicht automatisch bewertet.\n\nMeine Notizen oder Skizzenbeschreibung\n\nZahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen.\n\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen",
+      "f02Instruction": "Eine Maschine macht aus 10 die 16 und aus 20 die 26. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 32 und die Eingabe zu Ausgabe 47. Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+      "paperFocus": {
+        "top": 15.765625,
+        "active": "paper-title",
+        "viewport": 844
+      }
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "status": "PASS",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "prompt": "A moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "mainImage": "/tmp/sentinel-ll2-27/F01-v1-en-390-main.png",
+      "paperPrompt": "A moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "instruction": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.\n\n1. Write: Label one strip A and the other B. Write 2 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 2 cells forward; each B instruction should move 3 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 2 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.",
+      "paperImage": "/tmp/sentinel-ll2-27/F01-v1-en-390-paper.png",
+      "jsonPath": "/tmp/sentinel-ll2-27/F01-v1-en-390.json",
+      "literalNoteUnchanged": true,
+      "selfReportDidNotAssess": true,
+      "f02PaperWay": "Work on the same task with the same starting data.\n\nA machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47.\n\nDraw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.\n\nShow your materials, drawing and explanation to a grown-up. Real work is not automatically assessed here.\n\nMy notes or description of my sketch\n\nThe number and model can be checked. Discuss your explanation together.\n\nUndo a step\nRestart this way\nCheck my answer",
+      "f02Instruction": "A machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47. Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.",
+      "paperFocus": {
+        "top": 16.15625,
+        "active": "paper-title",
+        "viewport": 844
+      }
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "old-F01-v0-de",
+      "oldText": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "detected": true
+    },
+    {
+      "id": "old-F01-v0-en",
+      "oldText": "A moves 1 cell(s) per beat and B moves 2. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "detected": true
+    },
+    {
+      "id": "old-F01-v1-de",
+      "oldText": "A geht je Takt 2 Feld(er), B geht 3. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "detected": true
+    },
+    {
+      "id": "old-F01-v1-en",
+      "oldText": "A moves 2 cell(s) per beat and B moves 3. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "detected": true
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "statusBefore": "",
+  "browser": "156.0.8078.79",
+  "finishedAt": "2026-12-16T22:51:59.645Z",
+  "statusAfter": "",
+  "htmlHashAfter": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28",
+  "verdict": "PASS"
+}

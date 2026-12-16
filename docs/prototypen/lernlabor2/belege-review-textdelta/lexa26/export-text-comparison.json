@@ -1,0 +1,84 @@
+{
+  "root": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+  "before": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "checks": [
+    {
+      "case": "F01-v0-de",
+      "paperInstructionMatchesDisplay": true,
+      "exportPromptMatchesDisplay": true,
+      "paperNotMarkedDone": true,
+      "humanBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.",
+      "ratesMatchSeed": true,
+      "beatsMatchSeed": true,
+      "paperStart": "Ausgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.",
+      "humanProofBoundary": "Beim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+      "noBracketPluralInExport": true
+    },
+    {
+      "case": "F01-v0-en",
+      "paperInstructionMatchesDisplay": true,
+      "exportPromptMatchesDisplay": true,
+      "paperNotMarkedDone": true,
+      "humanBoundary": "Your observations are kept for discussion. This is not an automatic correctness judgment.",
+      "ratesMatchSeed": true,
+      "beatsMatchSeed": true,
+      "paperStart": "Starting task: Both figures start at 0. A moves 1 cell forward per signal and B moves 2 cells. There are 3 shared signals.",
+      "humanProofBoundary": "Acting together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.",
+      "noBracketPluralInExport": true
+    },
+    {
+      "case": "F01-v1-de",
+      "paperInstructionMatchesDisplay": true,
+      "exportPromptMatchesDisplay": true,
+      "paperNotMarkedDone": true,
+      "humanBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.",
+      "ratesMatchSeed": true,
+      "beatsMatchSeed": true,
+      "paperStart": "Ausgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 2 Felder vorwärts, B 3 Felder. Es gibt 2 gemeinsame Signale.",
+      "humanProofBoundary": "Beim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+      "noBracketPluralInExport": true
+    },
+    {
+      "case": "F01-v1-en",
+      "paperInstructionMatchesDisplay": true,
+      "exportPromptMatchesDisplay": true,
+      "paperNotMarkedDone": true,
+      "humanBoundary": "Your observations are kept for discussion. This is not an automatic correctness judgment.",
+      "ratesMatchSeed": true,
+      "beatsMatchSeed": true,
+      "paperStart": "Starting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.",
+      "humanProofBoundary": "Acting together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.",
+      "noBracketPluralInExport": true
+    },
+    {
+      "case": "F02-v0-de",
+      "paperInstructionMatchesDisplay": true,
+      "exportPromptMatchesDisplay": true,
+      "paperNotMarkedDone": true,
+      "humanBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.",
+      "paperInstruction": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person."
+    },
+    {
+      "case": "F02-v0-en",
+      "paperInstructionMatchesDisplay": true,
+      "exportPromptMatchesDisplay": true,
+      "paperNotMarkedDone": true,
+      "humanBoundary": "Your observations are kept for discussion. This is not an automatic correctness judgment.",
+      "paperInstruction": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48. Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up."
+    }
+  ],
+  "f02Comparison": {
+    "metadataEnglishUnchanged": true,
+    "copyEnglishUnchanged": true,
+    "metadataGermanOnlyWordFix": true,
+    "copyGermanOnlyWordFix": true
+  },
+  "imagesActuallyViewed": [
+    "F01-v0-de-paper.png",
+    "F01-v0-en-paper.png",
+    "F01-v1-de-paper.png",
+    "F01-v1-en-paper.png",
+    "F02-v0-de-paper.png",
+    "F02-v0-en-paper.png"
+  ]
+}

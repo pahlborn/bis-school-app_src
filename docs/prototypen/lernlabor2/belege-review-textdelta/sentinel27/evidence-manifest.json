@@ -1,0 +1,105 @@
+{
+  "createdAt": "2026-12-16T22:54:38.307335+00:00",
+  "files": [
+    {
+      "file": "F01-v0-de-390-main.png",
+      "bytes": 67743,
+      "sha256": "497d367856ce95d77c9eb29ce2e1fc02b7a5479dcea16658ba281f1b2939d842"
+    },
+    {
+      "file": "F01-v0-de-390-paper.png",
+      "bytes": 74463,
+      "sha256": "90e50213154e170019804e687334e4728bc082c2d5bc23ed620c7bd16a160eaa"
+    },
+    {
+      "file": "F01-v0-de-390.json",
+      "bytes": 6678,
+      "sha256": "69f85d219b9277f250a4e4c515bf522cd066c595d1b85a19847a2e7095c18129"
+    },
+    {
+      "file": "F01-v0-en-1280-main.png",
+      "bytes": 122558,
+      "sha256": "a0da7dd76df571ba8832c7641dffae68a064b8dbf11bbb5ee9c136d999a78bfd"
+    },
+    {
+      "file": "F01-v0-en-1280-paper.png",
+      "bytes": 145458,
+      "sha256": "4322b006bc4574c692099d0d4e03a1dcbc8dbf4dcef1617b53f32f79d1d400f1"
+    },
+    {
+      "file": "F01-v0-en-1280.json",
+      "bytes": 6445,
+      "sha256": "1edac20af469762a0b96054731ad40a80559d6d4803d2dc3194ee457da906372"
+    },
+    {
+      "file": "F01-v1-de-1280-main.png",
+      "bytes": 124428,
+      "sha256": "464cdc429d011db74c2634723c91336a24d385ee2171d264d009b17cfc069df4"
+    },
+    {
+      "file": "F01-v1-de-1280-paper.png",
+      "bytes": 146371,
+      "sha256": "2fa77c4bb3cdc09f249a3d30a26cc8452b99d590aae904ea393d91110fc44a6c"
+    },
+    {
+      "file": "F01-v1-de-1280.json",
+      "bytes": 10243,
+      "sha256": "76d6bdfef6f2f76b48737b9481e81f5a65d2bc1b24cba1f275320bd7c42abeaa"
+    },
+    {
+      "file": "F01-v1-en-390-main.png",
+      "bytes": 69135,
+      "sha256": "cb69215d981f64392d56ba735b6ab3f6b05095d1d8b6bebf91cecf4559223556"
+    },
+    {
+      "file": "F01-v1-en-390-paper.png",
+      "bytes": 71887,
+      "sha256": "0fb33b31df9ab6123ebbcacd3489244a36cecbc1d443cace1d7eaa12d18ea8c6"
+    },
+    {
+      "file": "F01-v1-en-390.json",
+      "bytes": 9808,
+      "sha256": "d2f2b00f4aca1931ff26007467d0f5e7877bcafcdae562fbe0923012c821e2af"
+    },
+    {
+      "file": "QA_REPORT_27.md",
+      "bytes": 8906,
+      "sha256": "734ed5b920f239c5e958155f2aa94481756ed797ef8d73ba82b02333a57ece4f"
+    },
+    {
+      "file": "aborted-harness-v1.json",
+      "bytes": 343,
+      "sha256": "1a628d64f7449eb3753596fbf5b8242f9c8b2a76403d7b9a16ea77b7effa16c6"
+    },
+    {
+      "file": "integrity.json",
+      "bytes": 313,
+      "sha256": "5feec8a9b5c3d18c8f9e9562cd43dc545269ab56aaabc8160bc1796a924681ec"
+    },
+    {
+      "file": "result.json",
+      "bytes": 21546,
+      "sha256": "306d24f0801cb6993d9559c59bd2b49a5854dd7ba66543220d22e55e071671a5"
+    },
+    {
+      "file": "source-artifact-check.mjs",
+      "bytes": 2893,
+      "sha256": "fa4211b65d103345601f257cc678c6d1059358659c6979417aa217387340dcea"
+    },
+    {
+      "file": "source-artifact-result.json",
+      "bytes": 590,
+      "sha256": "d2756fb2194f1a11d3a0ad5044362238d4de266436a4e637ef4ebf9b68a46ca4"
+    },
+    {
+      "file": "textdelta-check-v1.mjs",
+      "bytes": 11193,
+      "sha256": "9fa44aeacae8d3d15c2f8fad1a117c6145bc58fdc33c8be83ff0435f6a0bd567"
+    },
+    {
+      "file": "textdelta-check.mjs",
+      "bytes": 11200,
+      "sha256": "582c31ebf40025acd07d27f195c635a359874bc7064cf91a5dd394cae776eae5"
+    }
+  ]
+}

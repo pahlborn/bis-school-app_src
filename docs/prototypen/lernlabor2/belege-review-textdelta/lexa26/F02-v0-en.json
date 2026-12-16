@@ -1,0 +1,34 @@
+{
+  "label": "F02-v0-en",
+  "taskId": "G3-PAT-FUNCTION:0",
+  "typeId": "G3-PAT-FUNCTION",
+  "variant": 0,
+  "rates": null,
+  "beats": null,
+  "prompt": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.",
+  "language": "en",
+  "taskText": "Represent input–output relationships in tables and function machines.\n\nFunction machine\nA machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.\nValue table\nBuild number sentences\nOn paper / with real materials\nCompare ways\nInput\t→\tOutput\n12\t→\t19\n20\t→\t27\nMy proposed addition number\nWhy does your proposed rule fit both pairs?\n\nThe addition number and your calculation values can be checked. Discuss your written explanation together.\n\nFirst enter a matching addition number and explain your proposal. Then you can enter the missing values.\n\nUndo a step\nRestart this way\nCheck my answer\nShow me how",
+  "paper": "The same task on paper\n\nA machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.\n\nMaterials and activity\n\nA machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48. Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.\n\nMy note about the actual activity\nWorked with paper or real materials\n\nYour observations are kept for discussion. This is not an automatic correctness judgment.\n\nDownload the paper task\nBack to my work",
+  "exported": {
+    "format": "lernlabor2-way-evidence-r3",
+    "taskId": "G3-PAT-FUNCTION:0",
+    "typeId": "G3-PAT-FUNCTION",
+    "variant": 0,
+    "prompt": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.",
+    "paperInstruction": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48. Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.",
+    "paperDone": false,
+    "adultBoundary": "Your observations are kept for discussion. This is not an automatic correctness judgment."
+  },
+  "expectations": [
+    "input–output table"
+  ],
+  "checks": {
+    "exportPromptMatches": true,
+    "visiblePaperContainsPrompt": true,
+    "correctParameters": true,
+    "noBracketPlural": true,
+    "noDoubleSpaces": true,
+    "paperTaskMatches": true
+  },
+  "image": "F02-v0-en-paper.png"
+}

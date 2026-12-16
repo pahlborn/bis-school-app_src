@@ -1,0 +1,91 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-26",
+  "root": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+  "files": [
+    {
+      "file": "F01-v0-de-paper.png",
+      "bytes": 191025,
+      "sha256": "f2d07241b1820e8110aad0e4020462a7db3b6b89a27fe087a84c53dc06ce264f"
+    },
+    {
+      "file": "F01-v0-de.json",
+      "bytes": 6628,
+      "sha256": "700446b7e477db30f824a9cad491efbe1cd770ce8f948c15113f2b5e85e6c9ad"
+    },
+    {
+      "file": "F01-v0-en-paper.png",
+      "bytes": 179495,
+      "sha256": "4dbc8efccca409cd0a113ed024131002075bba5c3a787e00063f70eb4202c7a6"
+    },
+    {
+      "file": "F01-v0-en.json",
+      "bytes": 5982,
+      "sha256": "3c51abbde9801e3bcdecddd94c9b3e8d3bae6d2e8b8b9000704e26f48252f283"
+    },
+    {
+      "file": "F01-v1-de-paper.png",
+      "bytes": 191932,
+      "sha256": "d5dd61a7b4cac18b342df01bb86f132b5a8c53d03ad36dff6aac6e6f2d5da410"
+    },
+    {
+      "file": "F01-v1-de.json",
+      "bytes": 6551,
+      "sha256": "3d1d8974199849f3a5714b21a0b66664642fae72d85159ac8ac1e84693a9f58b"
+    },
+    {
+      "file": "F01-v1-en-paper.png",
+      "bytes": 181272,
+      "sha256": "7b8d4948e6e44691595d91005c2dfa0e7e99f3dd427be98ca7cd70c467063cf2"
+    },
+    {
+      "file": "F01-v1-en.json",
+      "bytes": 5912,
+      "sha256": "5b74d63d0b83e14c2b1705361f4de09659321c7d6f616bd5cdacefdeba0cae0d"
+    },
+    {
+      "file": "F02-v0-de-paper.png",
+      "bytes": 145955,
+      "sha256": "13de3a94b27da1ee57bf85fffcf5bc6181463532f290fbd92320c1b90b5a542b"
+    },
+    {
+      "file": "F02-v0-de.json",
+      "bytes": 3528,
+      "sha256": "3f4b2b7d4d125c3b2dba5530a4690d33d5fac99f1cd4aac2f534e550590978e2"
+    },
+    {
+      "file": "F02-v0-en-paper.png",
+      "bytes": 133189,
+      "sha256": "eb436e8035e08f9d4795f001b8fe0f3c17cd62eb0535ff200a0db260c76bc71c"
+    },
+    {
+      "file": "F02-v0-en.json",
+      "bytes": 3177,
+      "sha256": "3271d8265aa7915f7bed74863f6acc8199527dfd63db71477800440ad7730cfa"
+    },
+    {
+      "file": "LEXA-MINOR26-411533-report.md",
+      "bytes": 6898,
+      "sha256": "53f11505009e17fc01cc64ee511eca2b1934fe280f970c4757ce399e1693d475"
+    },
+    {
+      "file": "check-minors.mjs",
+      "bytes": 5277,
+      "sha256": "e600d7d88e04900b48a3759841aeab5518e997e0953201e87dfc4452585a3055"
+    },
+    {
+      "file": "export-text-comparison.json",
+      "bytes": 4951,
+      "sha256": "ccf24315c91887ee5c2e4c5b6e05c7e20a8dc51405ac93be132d9fa387a08386"
+    },
+    {
+      "file": "minor26-observations.json",
+      "bytes": 33865,
+      "sha256": "368cdf086245239fdcab83aad3996a286963cd1c7257ea7659931d5ebcebf1f5"
+    },
+    {
+      "file": "three-file-delta.txt",
+      "bytes": 4967,
+      "sha256": "15d6b27da7959082faa898041e8cfb565062f638db44e68f8dba694d4f77a668"
+    }
+  ]
+}
