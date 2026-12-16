@@ -1,0 +1,447 @@
+{
+  "id": "U03b",
+  "typeId": "G3-DATA-POPULATION",
+  "variant": 1,
+  "route": "statistics-counters",
+  "freeze": "13f900b1e0d36d622b03c1b2accce6d821ca7516",
+  "startedAt": "2026-12-16T21:28:29.156Z",
+  "requests": [],
+  "errors": [],
+  "steps": [
+    {
+      "label": "empty lock attempt rejected",
+      "locked": false,
+      "revealed": false,
+      "bCounts": null,
+      "error": "prediction-needed",
+      "canReveal": false,
+      "visibleText": "Mittelwert und Modalwert für verschiedene Populationen vorhersagen und prüfen.\n\nZwei Modellgruppen vergleichen\nModellfiguren zählen Würfel. Gruppe A hat die Werte 2, 4, 4, 6. Wie wahrscheinlich hältst du denselben Mittelwert bei Gruppe B? Wie wahrscheinlich dieselben Modalwerte? Halte beide Einschätzungen mit je einem Grund fest, bevor du B ansiehst.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nWürfel je Modellfigur · je vier Figuren pro Gruppe\n\nGruppe A · Ursprüngliche Modellwerte: 2, 4, 4, 6\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nWürfel umverteilen\nGruppen in Tabellen\nWege vergleichen\nAuf Papier / mit echtem Material\nWürfel umverteilen\nWie wahrscheinlich: gleicher Mittelwert bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Mittelwert-Vorhersage\nWie wahrscheinlich: gleiche Modalwerte bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Modalwert-Vorhersage\nMeine Vorhersage festhalten\nVorbereitete Modellwerte von B aufdecken\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nHalte zuerst eine vollständige Vorhersage fest. Erst danach kannst du den Modellschritt öffnen.\n\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie"
+    },
+    {
+      "label": "one reason missing lock attempt rejected",
+      "locked": false,
+      "revealed": false,
+      "bCounts": null,
+      "error": "prediction-needed",
+      "canReveal": false,
+      "visibleText": "Mittelwert und Modalwert für verschiedene Populationen vorhersagen und prüfen.\n\nZwei Modellgruppen vergleichen\nModellfiguren zählen Würfel. Gruppe A hat die Werte 2, 4, 4, 6. Wie wahrscheinlich hältst du denselben Mittelwert bei Gruppe B? Wie wahrscheinlich dieselben Modalwerte? Halte beide Einschätzungen mit je einem Grund fest, bevor du B ansiehst.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nWürfel je Modellfigur · je vier Figuren pro Gruppe\n\nGruppe A · Ursprüngliche Modellwerte: 2, 4, 4, 6\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nWürfel umverteilen\nGruppen in Tabellen\nWege vergleichen\nAuf Papier / mit echtem Material\nWürfel umverteilen\nWie wahrscheinlich: gleicher Mittelwert bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Mittelwert-Vorhersage\nWie wahrscheinlich: gleiche Modalwerte bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Modalwert-Vorhersage\nMeine Vorhersage festhalten\nVorbereitete Modellwerte von B aufdecken\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nHalte zuerst eine vollständige Vorhersage fest. Erst danach kannst du den Modellschritt öffnen.\n\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie"
+    },
+    {
+      "label": "both predictions and reasons locked",
+      "locked": true,
+      "revealed": false,
+      "bCounts": null,
+      "error": null,
+      "canReveal": true,
+      "visibleText": "Mittelwert und Modalwert für verschiedene Populationen vorhersagen und prüfen.\n\nZwei Modellgruppen vergleichen\nModellfiguren zählen Würfel. Gruppe A hat die Werte 2, 4, 4, 6. Wie wahrscheinlich hältst du denselben Mittelwert bei Gruppe B? Wie wahrscheinlich dieselben Modalwerte? Halte beide Einschätzungen mit je einem Grund fest, bevor du B ansiehst.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nWürfel je Modellfigur · je vier Figuren pro Gruppe\n\nGruppe A · Ursprüngliche Modellwerte: 2, 4, 4, 6\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nWürfel umverteilen\nGruppen in Tabellen\nWege vergleichen\nAuf Papier / mit echtem Material\nWürfel umverteilen\nWie wahrscheinlich: gleicher Mittelwert bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Mittelwert-Vorhersage\nWie wahrscheinlich: gleiche Modalwerte bei B?\nNoch nicht gewählt\nunmöglich\nunwahrscheinlich\nOhne weitere Daten ungewiss\nwahrscheinlich\nsicher\nMein Grund zur Modalwert-Vorhersage\n\nVorhersage festgehalten; sie wird nicht auf richtig oder falsch geprüft.\n\nVorbereitete Modellwerte von B aufdecken\n\nB bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.\n\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie"
+    }
+  ],
+  "chromium": "156.0.8078.79",
+  "final": {
+    "task": {
+      "id": "G3-DATA-POPULATION:1",
+      "typeId": "G3-DATA-POPULATION",
+      "variant": 1,
+      "goalId": "G3-DATA-POPULATION",
+      "kind": "population",
+      "seed": {
+        "a": [
+          2,
+          4,
+          4,
+          6
+        ],
+        "b": [
+          1,
+          1,
+          3,
+          7
+        ]
+      },
+      "routes": [
+        "statistics-counters",
+        "population-table"
+      ],
+      "defaultRoute": "statistics-counters",
+      "prompt": {
+        "de": "Modellfiguren zählen Würfel. Gruppe A hat die Werte 2, 4, 4, 6. Wie wahrscheinlich hältst du denselben Mittelwert bei Gruppe B? Wie wahrscheinlich dieselben Modalwerte? Halte beide Einschätzungen mit je einem Grund fest, bevor du B ansiehst.",
+        "en": "Model figures count cubes. Group A has the values 2, 4, 4, 6. How likely do you think group B is to have the same mean? What about the same mode or modes? Record both predictions with a reason for each before you see B."
+      },
+      "synthetic": true,
+      "paper": {
+        "de": "Verwende zwei getrennte Gruppen oder Zeiträume mit derselben Frage und derselben Einheit. Notiere deine Vorhersage vor der zweiten Erhebung. Erhebe echte Daten freiwillig, kennzeichne Quellen und besprecht Mittelwert/Modalwerte. Die Modellwerte belegen keine echte Befragung.",
+        "en": "Use two separate groups or time periods with the same question and unit. Record a prediction before the second collection. Collect real data voluntarily, label the sources and discuss means and modes. The model values do not prove a real survey."
+      }
+    },
+    "route": "statistics-counters",
+    "ways": {
+      "statistics-counters": {
+        "answer": "",
+        "note": "",
+        "fields": {
+          "aMean": "",
+          "aModes": "",
+          "bMean": "",
+          "bModes": "",
+          "comparison": ""
+        },
+        "history": [
+          {
+            "answer": "",
+            "note": "",
+            "fields": {
+              "aMean": "",
+              "aModes": "",
+              "bMean": "",
+              "bModes": "",
+              "comparison": ""
+            },
+            "error": "prediction-needed",
+            "prediction": {
+              "meanLikelihood": "",
+              "modeLikelihood": "",
+              "meanReason": "",
+              "modeReason": ""
+            },
+            "meanLikelihoodPredictionRecorded": false,
+            "modeLikelihoodPredictionRecorded": false,
+            "predictionReasonsRecorded": false,
+            "locked": false,
+            "revealed": false,
+            "aCounts": [
+              2,
+              4,
+              4,
+              6
+            ],
+            "bCounts": null,
+            "from": null,
+            "fromGroup": null
+          },
+          {
+            "answer": "",
+            "note": "",
+            "fields": {
+              "aMean": "",
+              "aModes": "",
+              "bMean": "",
+              "bModes": "",
+              "comparison": ""
+            },
+            "error": null,
+            "prediction": {
+              "meanLikelihood": "unknown",
+              "modeLikelihood": "",
+              "meanReason": "",
+              "modeReason": ""
+            },
+            "meanLikelihoodPredictionRecorded": false,
+            "modeLikelihoodPredictionRecorded": false,
+            "predictionReasonsRecorded": false,
+            "locked": false,
+            "revealed": false,
+            "aCounts": [
+              2,
+              4,
+              4,
+              6
+            ],
+            "bCounts": null,
+            "from": null,
+            "fromGroup": null
+          },
+          {
+            "answer": "",
+            "note": "",
+            "fields": {
+              "aMean": "",
+              "aModes": "",
+              "bMean": "",
+              "bModes": "",
+              "comparison": ""
+            },
+            "error": null,
+            "prediction": {
+              "meanLikelihood": "unknown",
+              "modeLikelihood": "unknown",
+              "meanReason": "",
+              "modeReason": ""
+            },
+            "meanLikelihoodPredictionRecorded": false,
+            "modeLikelihoodPredictionRecorded": false,
+            "predictionReasonsRecorded": false,
+            "locked": false,
+            "revealed": false,
+            "aCounts": [
+              2,
+              4,
+              4,
+              6
+            ],
+            "bCounts": null,
+            "from": null,
+            "fromGroup": null
+          },
+          {
+            "answer": "",
+            "note": "",
+            "fields": {
+              "aMean": "",
+              "aModes": "",
+              "bMean": "",
+              "bModes": "",
+              "comparison": ""
+            },
+            "error": "prediction-needed",
+            "prediction": {
+              "meanLikelihood": "unknown",
+              "modeLikelihood": "unknown",
+              "meanReason": "Andere Gruppe, also kein garantierter gleicher Mittelwert.",
+              "modeReason": ""
+            },
+            "meanLikelihoodPredictionRecorded": false,
+            "modeLikelihoodPredictionRecorded": false,
+            "predictionReasonsRecorded": false,
+            "locked": false,
+            "revealed": false,
+            "aCounts": [
+              2,
+              4,
+              4,
+              6
+            ],
+            "bCounts": null,
+            "from": null,
+            "fromGroup": null
+          },
+          {
+            "answer": "",
+            "note": "",
+            "fields": {
+              "aMean": "",
+              "aModes": "",
+              "bMean": "",
+              "bModes": "",
+              "comparison": ""
+            },
+            "error": null,
+            "prediction": {
+              "meanLikelihood": "unknown",
+              "modeLikelihood": "unknown",
+              "meanReason": "Andere Gruppe, also kein garantierter gleicher Mittelwert.",
+              "modeReason": "Die häufigsten Werte können sich ebenfalls unterscheiden."
+            },
+            "meanLikelihoodPredictionRecorded": false,
+            "modeLikelihoodPredictionRecorded": false,
+            "predictionReasonsRecorded": false,
+            "locked": false,
+            "revealed": false,
+            "aCounts": [
+              2,
+              4,
+              4,
+              6
+            ],
+            "bCounts": null,
+            "from": null,
+            "fromGroup": null
+          },
+          {
+            "answer": "",
+            "note": "",
+            "fields": {
+              "aMean": "",
+              "aModes": "",
+              "bMean": "",
+              "bModes": "",
+              "comparison": ""
+            },
+            "error": null,
+            "prediction": {
+              "meanLikelihood": "unknown",
+              "modeLikelihood": "unknown",
+              "meanReason": "Andere Gruppe, also kein garantierter gleicher Mittelwert.",
+              "modeReason": "Die häufigsten Werte können sich ebenfalls unterscheiden."
+            },
+            "meanLikelihoodPredictionRecorded": true,
+            "modeLikelihoodPredictionRecorded": true,
+            "predictionReasonsRecorded": true,
+            "locked": true,
+            "revealed": false,
+            "aCounts": [
+              2,
+              4,
+              4,
+              6
+            ],
+            "bCounts": null,
+            "from": null,
+            "fromGroup": null
+          }
+        ],
+        "error": null,
+        "prediction": {
+          "meanLikelihood": "unknown",
+          "modeLikelihood": "unknown",
+          "meanReason": "Andere Gruppe, also kein garantierter gleicher Mittelwert.",
+          "modeReason": "Die häufigsten Werte können sich ebenfalls unterscheiden."
+        },
+        "meanLikelihoodPredictionRecorded": true,
+        "modeLikelihoodPredictionRecorded": true,
+        "predictionReasonsRecorded": true,
+        "locked": true,
+        "revealed": true,
+        "aCounts": [
+          2,
+          4,
+          4,
+          6
+        ],
+        "bCounts": [
+          1,
+          1,
+          3,
+          7
+        ],
+        "from": null,
+        "fromGroup": null
+      },
+      "population-table": {
+        "answer": "",
+        "note": "",
+        "fields": {
+          "aMean": "",
+          "aModes": "",
+          "bMean": "",
+          "bModes": "",
+          "comparison": ""
+        },
+        "history": [],
+        "error": null,
+        "prediction": {
+          "meanLikelihood": "",
+          "modeLikelihood": "",
+          "meanReason": "",
+          "modeReason": ""
+        },
+        "meanLikelihoodPredictionRecorded": false,
+        "modeLikelihoodPredictionRecorded": false,
+        "predictionReasonsRecorded": false,
+        "locked": false,
+        "revealed": false,
+        "aCounts": [
+          2,
+          4,
+          4,
+          6
+        ],
+        "bCounts": null,
+        "from": null,
+        "fromGroup": null
+      }
+    },
+    "checks": {},
+    "compare": false,
+    "support": {
+      "kind": null,
+      "hintIndex": 0,
+      "hintUsed": false,
+      "exampleShown": false,
+      "solutionShown": false,
+      "discussionShown": false
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "type": "lock-prediction"
+        }
+      },
+      {
+        "sequence": 2,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "key": "meanLikelihood",
+          "type": "prediction-value",
+          "value": "unknown"
+        }
+      },
+      {
+        "sequence": 3,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "key": "modeLikelihood",
+          "type": "prediction-value",
+          "value": "unknown"
+        }
+      },
+      {
+        "sequence": 4,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "key": "meanReason",
+          "type": "prediction-value",
+          "value": "Andere Gruppe, also kein garantierter gleicher Mittelwert."
+        }
+      },
+      {
+        "sequence": 5,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "type": "lock-prediction"
+        }
+      },
+      {
+        "sequence": 6,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "key": "modeReason",
+          "type": "prediction-value",
+          "value": "Die häufigsten Werte können sich ebenfalls unterscheiden."
+        }
+      },
+      {
+        "sequence": 7,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "type": "lock-prediction"
+        }
+      },
+      {
+        "sequence": 8,
+        "taskId": "G3-DATA-POPULATION:1",
+        "routeId": "statistics-counters",
+        "kind": "model-action",
+        "action": {
+          "type": "reveal"
+        }
+      }
+    ],
+    "note": "",
+    "judgment": "",
+    "adultOpen": false,
+    "lastUsedRoute": "statistics-counters",
+    "paper": {
+      "open": false,
+      "note": "",
+      "done": false
+    }
+  },
+  "status": "observed",
+  "finishedAt": "2026-12-16T21:28:30.580Z"
+}
