@@ -69,7 +69,7 @@ export function createNumerikGeldModule(typesSubset){
   if(k==='money')return {...b,trays:[[],[]],counted:[],sorted:false,fields:fields(['fewest',...p.denoms.flatMap((_,i)=>['c0_'+i,'c1_'+i])])};
   if(k==='basket')return {...b,piles:p.prices.map(()=>0),reserve:p.budget,fields:fields(['total','enough','left'])};
   if(k==='pattern')return {...b,tiles:Array(p.pattern.length).fill(null),core:0,repeated:false,fields:fields(['core'])};
-  if(k==='function')return {...b,fields:fields(['out','in','forward','backward'])};
+  if(k==='function')return {...b,fields:fields(['rule','out','in','forward','backward'])};
   if(k==='growth')return {...b,figures:Array(p.count).fill(0),fields:fields(Array.from({length:p.count},(_,i)=>'v'+i))};
   if(k==='predict')return {...b,blocks:0,offset:0,fields:fields(['blocks','offset','symbol'])};
   if(k==='relation')return {...b,left:p.a,right:p.b,records:[],fields:fields(['a0','b0','a1','b1','total'])};
@@ -538,7 +538,18 @@ export function createNumerikGeldModule(typesSubset){
    if(s.tiles.some(x=>x===null))return out('incomplete','need');
    for(let i=0;i<s.tiles.length;i++)for(let j=0;j<s.tiles.length;j++)if((p.pattern[i]===p.pattern[j])!==(s.tiles[i]===s.tiles[j]))return out('revise','sequence');return ok(true);
   }
-  if(k==='function')return N('out')===p.input+p.rule&&N('in')===p.output-p.rule&&(r!=='equations'||N('forward')===p.input+p.rule&&N('backward')===p.output-p.rule)?ok():out('revise','revise');
+  if(k==='function'){
+   if(f.rule==='')return out('incomplete','function-rule-needed','no-rule-entered');
+   if(N('rule')!==p.rule)return out('revise','function-rule-revise','entered-rule-does-not-fit-both-pairs');
+   if(!note())return out('incomplete','function-reason-needed','addition-rule-checked-explanation-missing');
+   if(!all(['out','in']))return out('incomplete','function-values-needed','addition-rule-checked-application-incomplete');
+   if(N('out')!==p.input+p.rule||N('in')!==p.output-p.rule)return out('revise','function-values-revise','addition-rule-checked-application-mismatch');
+   if(r==='equations'){
+    if(!all(['forward','backward']))return out('incomplete','function-inverse-needed','addition-rule-and-values-checked-inverse-incomplete');
+    if(N('forward')!==p.input+p.rule||N('backward')!==p.output-p.rule)return out('revise','function-inverse-revise','addition-rule-and-values-checked-inverse-mismatch');
+   }
+   return out('discuss','function-discuss','addition-rule-and-values-checked-explanation-unassessed');
+  }
   if(k==='growth'){
    const want=Array.from({length:p.count},(_,i)=>(i+1)*p.step);
    return want.every((n,i)=>N('v'+i)===n)&&(r!=='tiles'||eq(s.figures,want))?ok(true):out('revise','sequence');
@@ -612,7 +623,13 @@ export function createNumerikGeldModule(typesSubset){
    else {const dp=Array(p.amount+1).fill(null);dp[0]=[];for(let n=1;n<=p.amount;n++)for(const d of p.denoms)if(n>=d&&dp[n-d]&&(dp[n]===null||dp[n-d].length+1<dp[n].length))dp[n]=[...dp[n-d],d];push(`${p.amount} = ${dp[p.amount].join(' + ')} Cent mit ${dp[p.amount].length} Münzen. Ein anderes Beispiel ist ${Array(p.amount/p.denoms[0]).fill(p.denoms[0]).join(' + ')}.`,`${p.amount} = ${dp[p.amount].join(' + ')} cents using ${dp[p.amount].length} coins. Another combination is ${Array(p.amount/p.denoms[0]).fill(p.denoms[0]).join(' + ')}.`);}
   }else if(k==='basket')push(`${p.prices.join(' + ')} = ${sum(p.prices)}; ${p.budget} − ${sum(p.prices)} = ${result}. Das Budget reicht, es bleibt der Unterschied.`,`${p.prices.join(' + ')} = ${sum(p.prices)}; ${p.budget} − ${sum(p.prices)} = ${result}. The budget is enough; the difference remains.`);
   else if(k==='pattern'){if(p.mode==='core')push('Die ersten drei Zeichen sind der kleinste Kern. Wiederhole ihn und vergleiche jede Position.','The first three symbols are the shortest core. Repeat it and compare every position.');else{const mapping=new Map([...new Set(p.pattern)].map((x,i)=>[x,['○','△'][i]]));push(`${[...mapping].map(([x,y])=>`${x} → ${y}`).join('; ')}; ${p.pattern.map(x=>mapping.get(x)).join(' ')}. Gleiche Zeichen behalten dieselbe Zuordnung.`,`${[...mapping].map(([x,y])=>`${x} → ${y}`).join('; ')}; ${p.pattern.map(x=>mapping.get(x)).join(' ')}. Equal symbols keep the same mapping.`);}}
-  else if(k==='function')push(`${p.input}+${p.rule}=${p.input+p.rule}; ${p.output}−${p.rule}=${p.output-p.rule}. Die Umkehrung findet die fehlende Eingabe.`,`${p.input}+${p.rule}=${p.input+p.rule}; ${p.output}−${p.rule}=${p.output-p.rule}. The inverse finds the missing input.`);
+  else if(k==='function'){
+   for(const [input,output]of p.given)push(`${output} − ${input} = ${output-input}; also ${input} + ${output-input} = ${output}.`,`${output} − ${input} = ${output-input}; so ${input} + ${output-input} = ${output}.`);
+   push(`Bei beiden Paaren wird dieselbe Zahl addiert. Eine passende Additionsregel ist +${p.rule}.`,`Both pairs add the same number. One matching addition rule is +${p.rule}.`);
+   push(`${p.input} + ${p.rule} = ${p.input+p.rule}. Das ist die fehlende Ausgabe.`,`${p.input} + ${p.rule} = ${p.input+p.rule}. This is the missing output.`);
+   push(`${p.output} − ${p.rule} = ${p.output-p.rule}. Die Umkehrung nimmt die addierte Zahl zurück und findet die Eingabe.`,`${p.output} − ${p.rule} = ${p.output-p.rule}. The inverse removes the added number to find the input.`);
+   push(`Probe: ${p.output-p.rule} + ${p.rule} = ${p.output}.`,`Check: ${p.output-p.rule} + ${p.rule} = ${p.output}.`);
+  }
   else if(k==='growth'){push(Array.from({length:p.count},(_,i)=>`${i+1} → ${(i+1)*p.step}`).join('; '));push(`Jede neue Figur ergänzt ${p.step} Plättchen. Die Position zählt Figuren, der Wert zählt Plättchen.`,`Each new figure adds ${p.step} tiles. Position counts figures; value counts tiles.`);}
   else if(k==='predict'){const index=(p.position-1)%p.core.length,shape=p.core[index];push(`${p.position} = ${Math.floor(p.position/p.core.length)}×${p.core.length}+${p.position%p.core.length}. Das Restglied ist Position ${p.position%p.core.length} im Kern.`,`${p.position} = ${Math.floor(p.position/p.core.length)}×${p.core.length}+${p.position%p.core.length}. Use position ${p.position%p.core.length} in the core.`);push(`Das Zeichen ist ${['Kreis','Dreieck','Stern','Quadrat'][shape]}.`,`The symbol is ${['circle','triangle','star','square'][shape]}.`);}
   else if(k==='relation')push(`${p.a+2}+${p.b-2}=${p.a+p.b}; ${p.a+3}+${p.b-3}=${p.a+p.b}. Ein Teil wächst um eins, der andere sinkt um eins.`,`${p.a+2}+${p.b-2}=${p.a+p.b}; ${p.a+3}+${p.b-3}=${p.a+p.b}. One part increases by one; the other decreases by one.`);
