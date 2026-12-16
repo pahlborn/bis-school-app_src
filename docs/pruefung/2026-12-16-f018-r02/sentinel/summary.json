@@ -1,0 +1,1404 @@
+{
+  "index": "11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3",
+  "checkoutHead": "227c78e954d4f44bb9a4774f4573ce4f2c462e39",
+  "browser": "141.0.7390.37",
+  "node": "v22.24.0",
+  "fixture": "88148e093576526402542b19f9f7f01228176d6a547d1f9d94aade6cabfa5e30",
+  "started": "2026-12-16T15:34:13.050Z",
+  "finished": "2026-12-16T15:39:40.048Z",
+  "out": [
+    {
+      "id": "Z01",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 72,
+      "crossSections": 6540,
+      "missing": 0,
+      "partsOpened": 96,
+      "overflow": 0,
+      "levels": [
+        [
+          "school",
+          "Consolidating (C)"
+        ],
+        [
+          "reached",
+          "Meeting expectations (M)"
+        ],
+        [
+          "held",
+          "Meeting expectations (M)"
+        ],
+        [
+          "current",
+          "Meeting expectations (M)"
+        ]
+      ],
+      "percentages": [
+        "92 %"
+      ],
+      "sentence": "Mia hat 11 von 12 Aufgaben beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z02",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 72,
+      "crossSections": 6540,
+      "missing": 0,
+      "partsOpened": 96,
+      "overflow": 0,
+      "levels": [
+        [
+          "school",
+          "Consolidating (C)"
+        ],
+        [
+          "reached",
+          "Meeting expectations (M)"
+        ],
+        [
+          "held",
+          "Meeting expectations (M)"
+        ],
+        [
+          "current",
+          "Consolidating (C)"
+        ]
+      ],
+      "percentages": [
+        "79 %"
+      ],
+      "sentence": "Mia hat 11 von 14 Aufgaben beim ersten Versuch richtig beantwortet. Für M sind mindestens 80 % nötig.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z03",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 72,
+      "crossSections": 6540,
+      "missing": 0,
+      "partsOpened": 96,
+      "overflow": 0,
+      "levels": [
+        [
+          "school",
+          "Consolidating (C)"
+        ],
+        [
+          "reached",
+          "Meeting expectations (M)"
+        ],
+        [
+          "held",
+          "Meeting expectations (M)"
+        ],
+        [
+          "current",
+          "Meeting expectations (M)"
+        ]
+      ],
+      "percentages": [
+        "80 %"
+      ],
+      "sentence": "Mia hat 12 von 15 Aufgaben beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z04",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 72,
+      "crossSections": 6324,
+      "missing": 0,
+      "partsOpened": 96,
+      "overflow": 0,
+      "levels": [
+        [
+          "school",
+          "Consolidating (C)"
+        ],
+        [
+          "reached",
+          "Meeting expectations (M)"
+        ],
+        [
+          "held",
+          "Meeting expectations (M)"
+        ],
+        [
+          "last",
+          "Meeting expectations (M)"
+        ]
+      ],
+      "percentages": [
+        "92 %"
+      ],
+      "sentence": "Damals hat Mia 11 von 12 Aufgaben beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z05",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 24,
+      "crossSections": 1968,
+      "missing": 0,
+      "partsOpened": 96,
+      "overflow": 0,
+      "levels": [
+        [
+          "school",
+          "Consolidating (C)"
+        ],
+        [
+          "last",
+          "Consolidating (C)"
+        ]
+      ],
+      "percentages": [
+        "69 %"
+      ],
+      "sentence": "Damals hat Mia 9 von 13 Aufgaben beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z07",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 0,
+      "crossSections": 0,
+      "missing": 0,
+      "partsOpened": 24,
+      "overflow": 0,
+      "levels": [],
+      "percentages": [],
+      "sentence": null,
+      "dims": [
+        [
+          390,
+          1,
+          []
+        ],
+        [
+          390,
+          1.5,
+          []
+        ],
+        [
+          820,
+          1,
+          []
+        ],
+        [
+          820,
+          1.5,
+          []
+        ],
+        [
+          1280,
+          1,
+          []
+        ],
+        [
+          1280,
+          1.5,
+          []
+        ]
+      ]
+    },
+    {
+      "id": "Z08",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 0,
+      "crossSections": 0,
+      "missing": 0,
+      "partsOpened": 48,
+      "overflow": 0,
+      "levels": [
+        [
+          "first",
+          "Noch nicht einschätzbar"
+        ]
+      ],
+      "percentages": [],
+      "sentence": "Mia hat 2 von 3 Aufgaben auf Klassenniveau beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z09",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 0,
+      "crossSections": 0,
+      "missing": 0,
+      "partsOpened": 48,
+      "overflow": 0,
+      "levels": [
+        [
+          "current",
+          "Meeting expectations (M)"
+        ]
+      ],
+      "percentages": [
+        "83 %"
+      ],
+      "sentence": "Mia hat 5 von 6 Aufgaben beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z10",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 0,
+      "crossSections": 0,
+      "missing": 0,
+      "partsOpened": 72,
+      "overflow": 0,
+      "levels": [
+        [
+          "school",
+          "Meeting expectations (M)"
+        ]
+      ],
+      "percentages": [],
+      "sentence": "Mia hat 4 von 5 Aufgaben auf Klassenniveau beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z11",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 24,
+      "crossSections": 2212,
+      "missing": 0,
+      "partsOpened": 72,
+      "overflow": 0,
+      "levels": [
+        [
+          "school",
+          "Meeting expectations (M)"
+        ],
+        [
+          "current",
+          "Consolidating (C)"
+        ]
+      ],
+      "percentages": [
+        "67 %"
+      ],
+      "sentence": "Mia hat 4 von 6 Aufgaben beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ],
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ],
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ],
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ],
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "Z12",
+      "zPassed": 24,
+      "sPassed": 24,
+      "variants": 24,
+      "connectedPaths": 0,
+      "crossSections": 0,
+      "missing": 0,
+      "partsOpened": 48,
+      "overflow": 0,
+      "levels": [
+        [
+          "undated",
+          "Meeting expectations (M)"
+        ]
+      ],
+      "percentages": [
+        "83 %"
+      ],
+      "sentence": "Mia hat 5 von 6 Aufgaben beim ersten Versuch richtig beantwortet.",
+      "dims": [
+        [
+          390,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          390,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          820,
+          1,
+          [
+            [
+              208,
+              38
+            ]
+          ]
+        ],
+        [
+          820,
+          1.5,
+          [
+            [
+              208,
+              71
+            ]
+          ]
+        ],
+        [
+          1280,
+          1,
+          [
+            [
+              224,
+              38
+            ]
+          ]
+        ],
+        [
+          1280,
+          1.5,
+          [
+            [
+              224,
+              71
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "total": {
+    "zPassed": 264,
+    "sPassed": 264,
+    "variants": 264,
+    "connectedPaths": 336,
+    "crossSections": 30124,
+    "missing": 0,
+    "partsOpened": 792
+  },
+  "exceptionsStarted": "2026-12-16T15:35:16.254Z",
+  "exceptionsFinished": "2026-12-16T15:36:25.919Z",
+  "exceptions": [
+    {
+      "name": "unrelated",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "unrelated",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "advice",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "advice",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "pending",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "pending",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "unnamed",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "unnamed",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "mixed",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "mixed",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "solution",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "solution",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "truncated",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "truncated",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "day21",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "day21",
+      "lang": "en",
+      "concerns": []
+    },
+    {
+      "name": "day22",
+      "lang": "de",
+      "concerns": []
+    },
+    {
+      "name": "day22",
+      "lang": "en",
+      "concerns": []
+    }
+  ],
+  "controls": [
+    {
+      "key": "original",
+      "failure": null
+    },
+    {
+      "key": "text",
+      "failure": "Unterbrochene Stationsfolge: {\"shared\":true,\"contents\":[\"school\",\"reached\",\"held\",\"#text Eingeschobener Schultext\",\"current\"]}"
+    },
+    {
+      "key": "paragraph",
+      "failure": "Unterbrochene Stationsfolge: {\"shared\":true,\"contents\":[\"school\",\"reached\",\"held\",\"P Eingeschobener Schulabsatz\",\"current\"]}"
+    },
+    {
+      "key": "line",
+      "failure": "Unterbrochene sichtbare Verbindung: [[3,394]]"
+    },
+    {
+      "key": "gap",
+      "failure": "Unterbrochene sichtbare Verbindung: [[3,406]]"
+    },
+    {
+      "key": "restored",
+      "failure": null
+    }
+  ]
+}

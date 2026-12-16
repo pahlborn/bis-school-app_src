@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 1 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1277.136073
+  type: 'test'
+  ...
+# Subtest: F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px
+ok 2 - F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px
+  ---
+  duration_ms: 14572.41181
+  type: 'test'
+  ...
+# Subtest: F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+ok 3 - F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+  ---
+  duration_ms: 8024.12129
+  type: 'test'
+  ...
+# Subtest: every quest with an assessment has help in German and English (4 parts and a basis)
+ok 4 - every quest with an assessment has help in German and English (4 parts and a basis)
+  ---
+  duration_ms: 668.82757
+  type: 'test'
+  ...
+# Subtest: help sits inside each initially closed quest: closed by default, highlighted where support helps; German and English
+ok 5 - help sits inside each initially closed quest: closed by default, highlighted where support helps; German and English
+  ---
+  duration_ms: 5931.195641
+  type: 'test'
+  ...
+# Subtest: "where it got stuck" shows an open review with the right answer and the child’s first answer
+ok 6 - "where it got stuck" shows an open review with the right answer and the child’s first answer
+  ---
+  duration_ms: 3641.989377
+  type: 'test'
+  ...
+# Subtest: a practice sheet on one topic straight from the quest
+ok 7 - a practice sheet on one topic straight from the quest
+  ---
+  duration_ms: 2307.611924
+  type: 'test'
+  ...
+# Subtest: activity counts only first answers and never infers requests from later attempts or legacy help flags
+ok 8 - activity counts only first answers and never infers requests from later attempts or legacy help flags
+  ---
+  duration_ms: 2144.356916
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42320.738463

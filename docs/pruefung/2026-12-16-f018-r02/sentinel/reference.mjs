@@ -1,0 +1,34 @@
+import {chromium} from 'playwright';
+import {resolve,join} from 'node:path';
+import {readFileSync,mkdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const [root,reference,out]=process.argv.slice(2).map(p=>resolve(p));
+mkdirSync(out,{recursive:true});
+const source=readFileSync(join(root,'tests/module/f018-verlauf.test.mjs'),'utf8');
+const sha=value=>createHash('sha256').update(value).digest('hex');
+assert.equal(sha(source),'23f287353dec865a276b1c079aca13e807e7da0134ba5ac16737a2151706d674');
+assert.equal(sha(readFileSync(reference)),'d359759254f789220e7c543daefd2a3eb869a5c5c4d7bf684b550e9305d1cca2');
+const body=source.slice(source.indexOf('async function connection'),source.indexOf("test('F-018-")).replaceAll('[data-milestone]','ol > li');
+const connection=Function('assert','return ('+body+')')(assert);
+const browser=await chromium.launch();
+try{
+ const page=await browser.newPage({viewport:{width:820,height:1200},locale:'de-DE',timezoneId:'UTC'});
+ console.log('Node',process.versions.node,'Chromium',browser.version());
+ await page.goto('file://'+reference+'#seite-2');
+ await page.locator('iframe[data-seven]').first().waitFor({state:'attached'});
+ const frame=page.frames().find(f=>f.url()==='about:srcdoc');
+ const card=frame.locator('#cards > article.card');
+ await frame.locator('[data-i="0"]').click();
+ await frame.evaluate(()=>document.fonts.ready);
+ console.log('R07.2',await card.innerText(),await card.boundingBox());
+ await card.screenshot({path:join(out,'guide-Z01.png'),animations:'disabled'});
+ await connection(card);
+ console.log('Connection intact');
+ const style=await frame.addStyleTag({content:'ol > li:nth-child(3)::after{visibility:hidden!important}'});
+ await card.screenshot({path:join(out,'guide-Z01-broken.png'),animations:'disabled'});
+ await assert.rejects(connection(card),err=>{console.log('Fault correctly detected',err.message);return /Unterbrochene sichtbare Verbindung/.test(err.message)});
+ await style.evaluate(e=>e.remove());
+ await connection(card);
+ console.log('Connection restored');
+}finally{await browser.close()}

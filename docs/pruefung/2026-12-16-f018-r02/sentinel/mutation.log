@@ -1,0 +1,6 @@
+original passed
+text Unterbrochene Stationsfolge: {"shared":true,"contents":["school","reached","held","#text Eingeschobener Schultext","current"]}
+paragraph Unterbrochene Stationsfolge: {"shared":true,"contents":["school","reached","held","P Eingeschobener Schulabsatz","current"]}
+line Unterbrochene sichtbare Verbindung: [[3,394]]
+gap Unterbrochene sichtbare Verbindung: [[3,406]]
+restored passed

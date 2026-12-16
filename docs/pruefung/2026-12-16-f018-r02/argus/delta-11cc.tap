@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+ok 1 - F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+  ---
+  duration_ms: 3826.165585
+  type: 'test'
+  ...
+# Subtest: F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+ok 2 - F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+  ---
+  duration_ms: 3739.063506
+  type: 'test'
+  ...
+# Subtest: F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+ok 3 - F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+  ---
+  duration_ms: 1979.77421
+  type: 'test'
+  ...
+# Subtest: F-018 Z01 · 011111111111 → M · 11/12
+ok 4 - F-018 Z01 · 011111111111 → M · 11/12
+  ---
+  duration_ms: 835.961735
+  type: 'test'
+  ...
+# Subtest: F-018 Z02 · 01111111111100 → C · 11/14
+ok 5 - F-018 Z02 · 01111111111100 → C · 11/14
+  ---
+  duration_ms: 659.784905
+  type: 'test'
+  ...
+# Subtest: F-018 Z03 · 011111111111001 → M · 12/15
+ok 6 - F-018 Z03 · 011111111111001 → M · 12/15
+  ---
+  duration_ms: 403.561642
+  type: 'test'
+  ...
+# Subtest: F-018 Z04 · 011111111111 → M · 11/12
+ok 7 - F-018 Z04 · 011111111111 → M · 11/12
+  ---
+  duration_ms: 464.491264
+  type: 'test'
+  ...
+# Subtest: F-018 Z05 · 0011110011111 → C · 9/13
+ok 8 - F-018 Z05 · 0011110011111 → C · 9/13
+  ---
+  duration_ms: 577.182131
+  type: 'test'
+  ...
+# Subtest: F-018 Z07 · leer → NA · ohne Quote
+ok 9 - F-018 Z07 · leer → NA · ohne Quote
+  ---
+  duration_ms: 576.059007
+  type: 'test'
+  ...
+# Subtest: F-018 Z08 · 110 → NA · 2/3
+ok 10 - F-018 Z08 · 110 → NA · 2/3
+  ---
+  duration_ms: 1027.175541
+  type: 'test'
+  ...
+# Subtest: F-018 Z09 · 111110 → M · 5/6
+ok 11 - F-018 Z09 · 111110 → M · 5/6
+  ---
+  duration_ms: 561.60148
+  type: 'test'
+  ...
+# Subtest: F-018 Z10 · 11110 → M · 4/5
+ok 12 - F-018 Z10 · 11110 → M · 4/5
+  ---
+  duration_ms: 908.962839
+  type: 'test'
+  ...
+# Subtest: F-018 Z11 · 111100 → C · 4/6
+ok 13 - F-018 Z11 · 111100 → C · 4/6
+  ---
+  duration_ms: 444.127471
+  type: 'test'
+  ...
+# Subtest: F-018 Z12 · 111110 → M · 5/6
+ok 14 - F-018 Z12 · 111110 → M · 5/6
+  ---
+  duration_ms: 352.942722
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.1 · 11111s → C · 5/5
+ok 15 - F-018 Z06.1 · 11111s → C · 5/5
+  ---
+  duration_ms: 952.311225
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.2 · 11111h → C · 5/5
+ok 16 - F-018 Z06.2 · 11111h → C · 5/5
+  ---
+  duration_ms: 528.908525
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.3 · 11111e → C · 5/5
+ok 17 - F-018 Z06.3 · 11111e → C · 5/5
+  ---
+  duration_ms: 444.931391
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.4 · 11111 → NA · 5/5
+ok 18 - F-018 Z06.4 · 11111 → NA · 5/5
+  ---
+  duration_ms: 514.489781
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.5 · 111111 → M · 6/6
+ok 19 - F-018 Z06.5 · 111111 → M · 6/6
+  ---
+  duration_ms: 365.899861
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.6 · 111111111100 → M · 10/12
+ok 20 - F-018 Z06.6 · 111111111100 → M · 10/12
+  ---
+  duration_ms: 349.41668
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.7 · 111111111110 → M · 11/12
+ok 21 - F-018 Z06.7 · 111111111110 → M · 11/12
+  ---
+  duration_ms: 541.946901
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.8 · 11111111111h → M · 11/11
+ok 22 - F-018 Z06.8 · 11111111111h → M · 11/11
+  ---
+  duration_ms: 337.318881
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.9 · 1111111111hh → M · 10/10
+ok 23 - F-018 Z06.9 · 1111111111hh → M · 10/10
+  ---
+  duration_ms: 393.785931
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.10 · 111111111000111111 → M · 15/18
+ok 24 - F-018 Z06.10 · 111111111000111111 → M · 15/18
+  ---
+  duration_ms: 351.05974
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.11 · 111111111000111110 → C · 14/18
+ok 25 - F-018 Z06.11 · 111111111000111110 → C · 14/18
+  ---
+  duration_ms: 326.608281
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.12 · 1111111110001111hh → M · 13/16
+ok 26 - F-018 Z06.12 · 1111111110001111hh → M · 13/16
+  ---
+  duration_ms: 309.927335
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.13 · 11111111100011111h → M · 14/17
+ok 27 - F-018 Z06.13 · 11111111100011111h → M · 14/17
+  ---
+  duration_ms: 883.508647
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.14 · 111111111111eeee → E · 12/12
+ok 28 - F-018 Z06.14 · 111111111111eeee → E · 12/12
+  ---
+  duration_ms: 612.684179
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.15 · 111111100000000000000000 → RS · 3/20
+ok 29 - F-018 Z06.15 · 111111100000000000000000 → RS · 3/20
+  ---
+  duration_ms: 733.578685
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.16 · 111111111111 → M · 12/12
+ok 30 - F-018 Z06.16 · 111111111111 → M · 12/12
+  ---
+  duration_ms: 816.384677
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.17 · 111111111111 → M · 12/12
+ok 31 - F-018 Z06.17 · 111111111111 → M · 12/12
+  ---
+  duration_ms: 655.112468
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 32 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 822.711019
+  type: 'test'
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 33 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 1300.540267
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 34 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1312.843941
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30205.713155

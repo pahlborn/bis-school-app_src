@@ -1,0 +1,86 @@
+TAP version 13
+# Subtest: F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+not ok 1 - F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+  ---
+  duration_ms: 809.32724
+  type: 'test'
+  location: '/workspace/work/f018/argus/f018-argus.mjs:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /Jetzt Meeting expectations|Meeting expectations \(M\) now/. Input:
+
+    '<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="numbers"><summary>Wie ist der Stand des Lernziels?</summary><div class="bq-inline-body"><div class="pjourney-mini" aria-label="Lernverlauf"><span class="bq-learning-step bq-learning-step--done done">Evaluation</span><span class="bq-learning-step bq-learning-step--done done">Übt</span><span class="bq-learning-step bq-learning-step--done done">M erreicht</span><span class="bq-learning-step bq-learning-step--current">Gehalten</span></div><h3>Lernverlauf zum Thema · Time &amp; Numbers</h3><p class="gjstate">Learning goal noch offen</p><ol class="bq-step-cards bq-journey-stages" data-journey="M-N1"><li class="bq-step-card done" data-stage="1"><strong>✓ Evaluation</strong><div><p>Evaluation 27.10.2026</p></div></li><li class="bq-step-card done" data-stage="2"><strong>✓ Übt</strong><div><p>Erste Antworten nach der Evaluation<br><b>0 von 2 richtig</b><br>Letzte Antworten: <b>0 von 2 richtig</b></p></div></li><li class="bq-step-card done" data-stage="3"><strong>✓ Meeting expectations (M) erreicht</strong><div><p>Jetzt Meeting expectations (M) · Übungsstand in Big Quest. Früherer Verlauf nicht gespeichert.</p></div></li><li class="bq-step-card" data-stage="4"><strong>4 Gehalten</strong><div><p>Gruppe 1<br>2 von 6 bearbeitet · 0 selbst im ersten Versuch richtig<br>Mindestens 5 von 6 selbstständig im ersten Versuch richtig. Hilfe bleibt erlaubt; Sterne bleiben.</p><div class="bq-actions" aria-label="Gehalten-Nachweis"><span class="gjdot no" aria-label="1: ×">×</span><span class="gjdot no" aria-label="2: ×">×</span><span class="gjdot " aria-label="3: ○">○</span><span class="gjdot " aria-label="4: ○">○</span><span class="gjdot " aria-label="5: ○">○</span><span class="gjdot " aria-label="6: ○">○</span></div><p class="bq-muted">✓ selbstständig im ersten Versuch richtig · × kein unabhängiger Erfolg · ? früherer Beleg fehlt</p></div></li></ol><p class="bq-muted">Verglichen werden bis zu 6 frühe und 6 aktuelle Antworten in diesem Thema.</p></div></details>'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="numbers"><summary>Wie ist der Stand des Lernziels?</summary><div class="bq-inline-body"><div class="pjourney-mini" aria-label="Lernverlauf"><span class="bq-learning-step bq-learning-step--done done">Evaluation</span><span class="bq-learning-step bq-learning-step--done done">Übt</span><span class="bq-learning-step bq-learning-step--done done">M erreicht</span><span class="bq-learning-step bq-learning-step--current">Gehalten</span></div><h3>Lernverlauf zum Thema · Time &amp; Numbers</h3><p class="gjstate">Learning goal noch offen</p><ol class="bq-step-cards bq-journey-stages" data-journey="M-N1"><li class="bq-step-card done" data-stage="1"><strong>✓ Evaluation</strong><div><p>Evaluation 27.10.2026</p></div></li><li class="bq-step-card done" data-stage="2"><strong>✓ Übt</strong><div><p>Erste Antworten nach der Evaluation<br><b>0 von 2 richtig</b><br>Letzte Antworten: <b>0 von 2 richtig</b></p></div></li><li class="bq-step-card done" data-stage="3"><strong>✓ Meeting expectations (M) erreicht</strong><div><p>Jetzt Meeting expectations (M) · Übungsstand in Big Quest. Früherer Verlauf nicht gespeichert.</p></div></li><li class="bq-step-card" data-stage="4"><strong>4 Gehalten</strong><div><p>Gruppe 1<br>2 von 6 bearbeitet · 0 selbst im ersten Versuch richtig<br>Mindestens 5 von 6 selbstständig im ersten Versuch richtig. Hilfe bleibt erlaubt; Sterne bleiben.</p><div class="bq-actions" aria-label="Gehalten-Nachweis"><span class="gjdot no" aria-label="1: ×">×</span><span class="gjdot no" aria-label="2: ×">×</span><span class="gjdot " aria-label="3: ○">○</span><span class="gjdot " aria-label="4: ○">○</span><span class="gjdot " aria-label="5: ○">○</span><span class="gjdot " aria-label="6: ○">○</span></div><p class="bq-muted">✓ selbstständig im ersten Versuch richtig · × kein unabhängiger Erfolg · ? früherer Beleg fehlt</p></div></li></ol><p class="bq-muted">Verglichen werden bis zu 6 frühe und 6 aktuelle Antworten in diesem Thema.</p></div></details>'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/f018/argus/f018-argus.mjs:76:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+not ok 2 - F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+  ---
+  duration_ms: 580.044819
+  type: 'test'
+  location: '/workspace/work/f018/argus/f018-argus.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /class="[^"]*\bdone\b[^"]*" data-stage="3"|M erreicht|Reached M/. Input:
+
+    '<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="numbers"><summary>Wie ist der Stand des Lernziels?</summary><div class="bq-inline-body"><div class="pjourney-mini" aria-label="Lernverlauf"><span class="bq-learning-step bq-learning-step--done done">Evaluation</span><span class="bq-learning-step bq-learning-step--future">Übt</span><span class="bq-learning-step bq-learning-step--done done">M erreicht</span><span class="bq-learning-step bq-learning-step--future">Gehalten</span></div><h3>Lernverlauf zum Thema · Time &amp; Numbers</h3><p class="gjstate">Learning goal noch offen</p><ol class="bq-step-cards bq-journey-stages" data-journey="M-N1"><li class="bq-step-card done" data-stage="1"><strong>✓ Evaluation</strong><div><p>Evaluation 27.10.2026</p></div></li><li class="bq-step-card" data-stage="2"><strong>2 Übt</strong><div><p>Für diesen Verlauf sind noch keine Antworten gespeichert.</p></div></li><li class="bq-step-card done" data-stage="3"><strong>✓ Meeting expectations (M) erreicht</strong><div><p>Jetzt Meeting expectations (M) · Übungsstand in Big Quest. Früherer Verlauf nicht gespeichert.</p></div></li><li class="bq-step-card" data-stage="4"><strong>4 Gehalten</strong><div><p>0 von 6 bearbeitet · 0 selbst im ersten Versuch richtig<br>Mindestens 5 von 6 selbstständig im ersten Versuch richtig. Hilfe bleibt erlaubt; Sterne bleiben.</p><div class="bq-actions" aria-label="Gehalten-Nachweis"><span class="gjdot " aria-label="1: ○">○</span><span class="gjdot " aria-label="2: ○">○</span><span class="gjdot " aria-label="3: ○">○</span><span class="gjdot " aria-label="4: ○">○</span><span class="gjdot " aria-label="5: ○">○</span><span class="gjdot " aria-label="6: ○">○</span></div><p class="bq-muted">✓ selbstständig im ersten Versuch richtig · × kein unabhängiger Erfolg · ? früherer Beleg fehlt</p></div></li></ol><p class="bq-muted">Verglichen werden bis zu 6 frühe und 6 aktuelle Antworten in diesem Thema.</p></div></details>'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="numbers"><summary>Wie ist der Stand des Lernziels?</summary><div class="bq-inline-body"><div class="pjourney-mini" aria-label="Lernverlauf"><span class="bq-learning-step bq-learning-step--done done">Evaluation</span><span class="bq-learning-step bq-learning-step--future">Übt</span><span class="bq-learning-step bq-learning-step--done done">M erreicht</span><span class="bq-learning-step bq-learning-step--future">Gehalten</span></div><h3>Lernverlauf zum Thema · Time &amp; Numbers</h3><p class="gjstate">Learning goal noch offen</p><ol class="bq-step-cards bq-journey-stages" data-journey="M-N1"><li class="bq-step-card done" data-stage="1"><strong>✓ Evaluation</strong><div><p>Evaluation 27.10.2026</p></div></li><li class="bq-step-card" data-stage="2"><strong>2 Übt</strong><div><p>Für diesen Verlauf sind noch keine Antworten gespeichert.</p></div></li><li class="bq-step-card done" data-stage="3"><strong>✓ Meeting expectations (M) erreicht</strong><div><p>Jetzt Meeting expectations (M) · Übungsstand in Big Quest. Früherer Verlauf nicht gespeichert.</p></div></li><li class="bq-step-card" data-stage="4"><strong>4 Gehalten</strong><div><p>0 von 6 bearbeitet · 0 selbst im ersten Versuch richtig<br>Mindestens 5 von 6 selbstständig im ersten Versuch richtig. Hilfe bleibt erlaubt; Sterne bleiben.</p><div class="bq-actions" aria-label="Gehalten-Nachweis"><span class="gjdot " aria-label="1: ○">○</span><span class="gjdot " aria-label="2: ○">○</span><span class="gjdot " aria-label="3: ○">○</span><span class="gjdot " aria-label="4: ○">○</span><span class="gjdot " aria-label="5: ○">○</span><span class="gjdot " aria-label="6: ○">○</span></div><p class="bq-muted">✓ selbstständig im ersten Versuch richtig · × kein unabhängiger Erfolg · ? früherer Beleg fehlt</p></div></li></ol><p class="bq-muted">Verglichen werden bis zu 6 frühe und 6 aktuelle Antworten in diesem Thema.</p></div></details>'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/f018/argus/f018-argus.mjs:88:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+not ok 3 - F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+  ---
+  duration_ms: 605.021683
+  type: 'test'
+  location: '/workspace/work/f018/argus/f018-argus.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input was expected to not match the regular expression /Erste Antworten|Letzte Antworten|First answers|Latest answers/. Input:
+
+    '<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="numbers"><summary>Was war das Lernziel?</summary><div class="bq-inline-body"><p>Ziel war es, beim Stellenwert die Stufe M zu erreichen.</p><div class="pjourney-mini" aria-label="Lernverlauf"><span class="bq-learning-step bq-learning-step--done done">Evaluation</span><span class="bq-learning-step bq-learning-step--done done">Übt</span><span class="bq-learning-step bq-learning-step--current">M erreichen</span><span class="bq-learning-step bq-learning-step--future">Gehalten</span></div><h3>Lernverlauf zum Thema · Time &amp; Numbers</h3><p class="gjstate">Learning goal noch offen</p><ol class="bq-step-cards bq-journey-stages" data-journey="M-N1"><li class="bq-step-card done" data-stage="1"><strong>✓ Evaluation</strong><div><p>Evaluation 27.10.2026</p></div></li><li class="bq-step-card done" data-stage="2"><strong>✓ Übt</strong><div><p>Erste Antworten nach der Evaluation<br><b>0 von 1 richtig</b><br>Letzte Antworten: <b>0 von 1 richtig</b></p></div></li><li class="bq-step-card" data-stage="3"><strong>3 Meeting expectations (M) erreicht</strong><div><p>Noch nicht Meeting expectations (M) · Übungsstand in Big Quest.</p></div></li><li class="bq-step-card" data-stage="4"><strong>4 Gehalten</strong><div><p>0 von 6 bearbeitet · 0 selbst im ersten Versuch richtig<br>Mindestens 5 von 6 selbstständig im ersten Versuch richtig. Hilfe bleibt erlaubt; Sterne bleiben.</p><div class="bq-actions" aria-label="Gehalten-Nachweis"><span class="gjdot " aria-label="1: ○">○</span><span class="gjdot " aria-label="2: ○">○</span><span class="gjdot " aria-label="3: ○">○</span><span class="gjdot " aria-label="4: ○">○</span><span class="gjdot " aria-label="5: ○">○</span><span class="gjdot " aria-label="6: ○">○</span></div><p class="bq-muted">✓ selbstständig im ersten Versuch richtig · × kein unabhängiger Erfolg · ? früherer Beleg fehlt</p></div></li></ol><p class="bq-muted">Verglichen werden bis zu 6 frühe und 6 aktuelle Antworten in diesem Thema.</p></div></details>'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="numbers"><summary>Was war das Lernziel?</summary><div class="bq-inline-body"><p>Ziel war es, beim Stellenwert die Stufe M zu erreichen.</p><div class="pjourney-mini" aria-label="Lernverlauf"><span class="bq-learning-step bq-learning-step--done done">Evaluation</span><span class="bq-learning-step bq-learning-step--done done">Übt</span><span class="bq-learning-step bq-learning-step--current">M erreichen</span><span class="bq-learning-step bq-learning-step--future">Gehalten</span></div><h3>Lernverlauf zum Thema · Time &amp; Numbers</h3><p class="gjstate">Learning goal noch offen</p><ol class="bq-step-cards bq-journey-stages" data-journey="M-N1"><li class="bq-step-card done" data-stage="1"><strong>✓ Evaluation</strong><div><p>Evaluation 27.10.2026</p></div></li><li class="bq-step-card done" data-stage="2"><strong>✓ Übt</strong><div><p>Erste Antworten nach der Evaluation<br><b>0 von 1 richtig</b><br>Letzte Antworten: <b>0 von 1 richtig</b></p></div></li><li class="bq-step-card" data-stage="3"><strong>3 Meeting expectations (M) erreicht</strong><div><p>Noch nicht Meeting expectations (M) · Übungsstand in Big Quest.</p></div></li><li class="bq-step-card" data-stage="4"><strong>4 Gehalten</strong><div><p>0 von 6 bearbeitet · 0 selbst im ersten Versuch richtig<br>Mindestens 5 von 6 selbstständig im ersten Versuch richtig. Hilfe bleibt erlaubt; Sterne bleiben.</p><div class="bq-actions" aria-label="Gehalten-Nachweis"><span class="gjdot " aria-label="1: ○">○</span><span class="gjdot " aria-label="2: ○">○</span><span class="gjdot " aria-label="3: ○">○</span><span class="gjdot " aria-label="4: ○">○</span><span class="gjdot " aria-label="5: ○">○</span><span class="gjdot " aria-label="6: ○">○</span></div><p class="bq-muted">✓ selbstständig im ersten Versuch richtig · × kein unabhängiger Erfolg · ? früherer Beleg fehlt</p></div></li></ol><p class="bq-muted">Verglichen werden bis zu 6 frühe und 6 aktuelle Antworten in diesem Thema.</p></div></details>'
+  operator: 'doesNotMatch'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/f018/argus/f018-argus.mjs:99:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2259.107051
