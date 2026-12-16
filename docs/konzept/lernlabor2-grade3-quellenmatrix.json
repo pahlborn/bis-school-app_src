@@ -6,8 +6,12 @@
     "initiative": "BQ-LL-G3",
     "epic": "BQ-LL-G3-E1",
     "story": "S1",
-    "datasetRevision": "R1",
-    "predecessor": null,
+    "datasetRevision": "R2",
+    "predecessor": {
+      "revision": "R1",
+      "commit": "67839f6e88d696050d56482d8cf29f525782607d",
+      "jsonSha256": "36a3965962783d4bcfb4be36965e5879712bff521321fc34833a67036fd2ba25"
+    },
     "goalRevision": "V2",
     "goalStatus": "Ziel unverändert gemäß freigegebenem Originalauftrag",
     "goalSource": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7781086579",
@@ -56,8 +60,44 @@
       "deliveryTarget": "Jede fachlich unterschiedliche Aufgabenart exemplarisch mit mindestens einem passenden eigenen Seed und mehreren sinnvollen Wegen, soweit fachlich sinnvoll. Quellenparameter belegen die Grenzen; nicht jede Zahlen-/Einheiten-/Schwierigkeitskombination ist eigener Implementierungsumfang.",
       "exclusions": "Keine Abschrift aller Buchteilaufgaben und keine vollständige Produktaufgabengenerierung; keine neue Konzeptphase bei dieser Finalisierung."
     },
-    "finalizedAtUtc": "2026-12-16T19:14:12+00:00",
-    "finalizationRecord": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782553731"
+    "finalizedAtUtc": "2026-12-16T19:40:24+00:00",
+    "finalizationRecord": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783247541",
+    "revisionHistory": [
+      {
+        "revision": "R1",
+        "commit": "67839f6e88d696050d56482d8cf29f525782607d",
+        "jsonSha256": "36a3965962783d4bcfb4be36965e5879712bff521321fc34833a67036fd2ba25",
+        "authorRole": "Scout / Research & Knowledge Agent",
+        "checkedAtUtc": "2026-12-16T18:53:49+00:00",
+        "finalizedAtUtc": "2026-12-16T19:14:12+00:00",
+        "finalizationRecord": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7782553731",
+        "preservation": "Original im Vorgängercommit erhalten. Quellen, Hashes, Facetten und die ursprünglichen Eigenprüfungen werden in R2 unverändert weitergeführt."
+      },
+      {
+        "revision": "R2",
+        "predecessorCommit": "67839f6e88d696050d56482d8cf29f525782607d",
+        "authorRole": "Scout / Research & Knowledge Agent",
+        "actualExecutor": "same native Codex instance",
+        "finalizedAtUtc": "2026-12-16T19:40:24+00:00",
+        "assignment": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783247541",
+        "reviewInput": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7783246020",
+        "reason": "Begrenzte Korrektur der bestätigten Befunde ARGUS-LL2-01 und ARGUS-LL2-02.",
+        "changedTaskTypeIds": [
+          "G3-OPS-REORDER",
+          "G3-MEASURE-UNIT-INVARIANCE",
+          "G3-DATA-POPULATION"
+        ],
+        "impact": "Drei Seeds/Wegevorschläge und ihre Familienrückverweise korrigiert; keine neue Aufgabenart, Quelle, Facette oder Parametervariante, keine Produktimplementierung.",
+        "reviewBoundary": "Originaler Argusbericht betrifft R1; unabhängige Prüfung des R2-Diffs und des gebauten Produkts bleibt offen."
+      }
+    ],
+    "correctionScope": {
+      "revision": "R2",
+      "governance": "ATLAS-EL R03@6b321cdfbfd12bd53513593101fe8397f84bbdff in dieser Fortsetzung erneut vollständig gelesen und weitergeltend bestätigt.",
+      "skill": "build-research-knowledge wie R1; maintenance.md zusätzlich für die nachvollziehbare Korrektur gelesen.",
+      "reviewEvidenceState": "Originalbericht selbst gelesen; PASS_WITH_NOTES und zwei bestätigte Befunde sind der berichtete R1-Befund von Argus, keine R2-Abnahme.",
+      "sourceReadingBoundary": "Keine neue Quellenrecherche, Vollbuchlektüre oder Erratasuche; nur beauftragte R2-Korrekturen am unverändert abgegrenzten R1-Stand."
+    }
   },
   "sources": [
     {
@@ -706,7 +746,6 @@
         "G3-MEASURE-AREA-TILE",
         "G3-MEASURE-AREA-GRID",
         "G3-MEASURE-AREA-BUILD",
-        "G3-MEASURE-UNIT-INVARIANCE",
         "G3-GEO-COMPOSE-2D"
       ],
       "boundary": "Semantische Handlungsfamilie, kein notwendiger separater Renderer und keine Behauptung vorhandener Implementierung. Gleiche fachliche Ausgangsdaten bleiben beim Wegwechsel erhalten."
@@ -716,7 +755,6 @@
       "labelDe": "Selbst konstruierte Reihen und Spalten",
       "mode": "model-or-construction-proposal",
       "taskTypeIds": [
-        "G3-OPS-REORDER",
         "G3-OPS-INVERSE-MULT",
         "G3-OPS-FACT-MULT",
         "G3-OPS-GROUP-MULT",
@@ -761,6 +799,7 @@
         "G3-NUM-ROUND",
         "G3-OPS-FACT-EXTEND",
         "G3-OPS-PARTITION",
+        "G3-OPS-REORDER",
         "G3-OPS-LINE-ADD",
         "G3-OPS-COLUMN-ADD",
         "G3-OPS-COLUMN-SUB",
@@ -1241,7 +1280,8 @@
         "G3-FRAC-SHARE-COMPARE",
         "G3-MEASURE-LENGTH-UNITS",
         "G3-MEASURE-CAPACITY-METRIC",
-        "G3-MEASURE-MASS-METRIC"
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-UNIT-INVARIANCE"
       ],
       "boundary": "Semantische Handlungsfamilie, kein notwendiger separater Renderer und keine Behauptung vorhandener Implementierung. Gleiche fachliche Ausgangsdaten bleiben beim Wegwechsel erhalten."
     },
@@ -3583,17 +3623,28 @@
         },
         "expectedEvidence": "(18+2)+(7+3)=30; alle Summanden genau einmal.",
         "answerVisibility": "Nur Forschungs-/Prüfmetadaten; nicht im ungelösten Kinderauftrag anzeigen.",
-        "sourceScope": "Exemplar der hier belegten Aufgabenart; genaue formale Ontario-Grenzen und Oxford-Erweiterungen stehen an den sourceRefs. Die Quellenzuordnung bestätigt nicht automatisch jeden Parameter dieses einen Seeds für beide Quellen."
+        "sourceScope": "Exemplar der hier belegten Aufgabenart; genaue formale Ontario-Grenzen und Oxford-Erweiterungen stehen an den sourceRefs. Die Quellenzuordnung bestätigt nicht automatisch jeden Parameter dieses einen Seeds für beide Quellen.",
+        "fixture": {
+          "kind": "addition-with-four-addends",
+          "operation": "addition",
+          "addends": [
+            18,
+            7,
+            2,
+            3
+          ],
+          "invariant": "Dieselben vier Summanden je genau einmal; nur Reihenfolge und Klammerung ändern sich."
+        }
       },
       "interactionRoutes": [
         {
           "familyId": "equation-builder",
-          "taskAction": "Summanden oder Faktoren gruppieren und gleichwertige Rechnung bauen.",
+          "taskAction": "Dieselben vier Summanden 18, 7, 2 und 3 selbst umordnen und klammern, ohne einen Summanden auszulassen oder zu wiederholen; die Wertgleichheit begründen.",
           "status": "proposal-not-implemented"
         },
         {
-          "familyId": "array",
-          "taskAction": "Faktorvertauschung und gleiche Produktmenge durch gedrehte Anordnung zeigen.",
+          "familyId": "base-ten",
+          "taskAction": "Vier getrennte Materialmengen zu 18, 7, 2 und 3 legen; dieselben Stücke zu selbst gewählten günstigen Summandengruppen zusammenführen und die Wertgleichheit zeigen.",
           "status": "proposal-not-implemented"
         }
       ],
@@ -14224,17 +14275,36 @@
         },
         "expectedEvidence": "Nein; Länge unverändert, Einheiten halb so lang und Anzahl doppelt.",
         "answerVisibility": "Nur Forschungs-/Prüfmetadaten; nicht im ungelösten Kinderauftrag anzeigen.",
-        "sourceScope": "Exemplar der hier belegten Aufgabenart; genaue formale Ontario-Grenzen und Oxford-Erweiterungen stehen an den sourceRefs. Die Quellenzuordnung bestätigt nicht automatisch jeden Parameter dieses einen Seeds für beide Quellen."
+        "sourceScope": "Exemplar der hier belegten Aufgabenart; genaue formale Ontario-Grenzen und Oxford-Erweiterungen stehen an den sourceRefs. Die Quellenzuordnung bestätigt nicht automatisch jeden Parameter dieses einen Seeds für beide Quellen.",
+        "fixture": {
+          "kind": "same-length-with-two-measurement-strips",
+          "attribute": "length",
+          "objectId": "same-model-table-edge",
+          "sameStartAndEnd": true,
+          "measurementStrips": [
+            {
+              "id": "long-units",
+              "relativeUnitLength": 1,
+              "unitCount": 8
+            },
+            {
+              "id": "half-sized-units",
+              "relativeUnitLength": 0.5,
+              "unitCount": 16
+            }
+          ],
+          "unitMeaning": "Relative Modelllänge; keine behauptete reale Tischmessung."
+        }
       },
       "interactionRoutes": [
         {
           "familyId": "ruler",
-          "taskAction": "Zwei verschieden große Einheiten an derselben Strecke wiederholen.",
+          "taskAction": "Dieselbe Tischkante mit acht langen Einheiten auslegen; dieselbe Kante danach mit sechzehn halb so langen Einheiten messen.",
           "status": "proposal-not-implemented"
         },
         {
-          "familyId": "area-tiles",
-          "taskAction": "Gleiche Fläche mit großen und kleinen flächengleichen Einheiten messen und vergleichen.",
+          "familyId": "ratio-lines",
+          "taskAction": "Zwei Messstreifen mit identischem Start und Ende übereinanderlegen: acht lange Abschnitte auf dem einen, sechzehn halb so lange auf dem anderen; je zwei kurze Abschnitte einem langen zuordnen.",
           "status": "proposal-not-implemented"
         }
       ],
@@ -20170,22 +20240,56 @@
       "syntheticSeed": {
         "kind": "authorized-synthetic-product-example",
         "prompt": {
-          "de": "Modellgruppe A hat Werte 2,2,4,4. Sage Mittelwert/Modalwerte für Gruppe B vorher. Prüfe danach mit B=1,3,3,5.",
-          "en": "Model group A has values 2, 2, 4, 4. Predict the mean/modes for group B, then check using B=1, 3, 3, 5."
+          "de": "Modellgruppe A hat die Werte 2, 2, 4, 4. Wie wahrscheinlich hältst du denselben Mittelwert bei Gruppe B? Wie wahrscheinlich dieselben Modalwerte? Halte beide Vorhersagen mit deinen Gründen fest, bevor du B ansiehst.",
+          "en": "Model group A has the values 2, 2, 4, 4. How likely do you think group B is to have the same mean? What about the same mode or modes? Record both predictions and your reasons before you see B."
         },
-        "expectedEvidence": "A Mittel 3, Moden 2/4; B Mittel 3, Mode 3; gleicher Mittelwert garantiert keine gleiche Mode; Vorhersage begründet statt nachträglich erfunden.",
+        "expectedEvidence": "Vor der Freigabe von B: zwei festgehaltene Vorhersagen zur Wahrscheinlichkeit gleicher Mittelwerte beziehungsweise Modalwerte mit Gründen, noch kein Vergleich mit B. Danach: A hat Mittelwert 3 und Modalwerte 2/4; B hat Mittelwert 3 und Modalwert 3. Beide Vorhersagen mit dem Ergebnis vergleichen; gleicher Mittelwert garantiert keine gleichen Modalwerte. Beide Datensätze sind synthetisch, keine Erhebung ist behauptet.",
         "answerVisibility": "Nur Forschungs-/Prüfmetadaten; nicht im ungelösten Kinderauftrag anzeigen.",
-        "sourceScope": "Exemplar der hier belegten Aufgabenart; genaue formale Ontario-Grenzen und Oxford-Erweiterungen stehen an den sourceRefs. Die Quellenzuordnung bestätigt nicht automatisch jeden Parameter dieses einen Seeds für beide Quellen."
+        "sourceScope": "Exemplar der hier belegten Aufgabenart; genaue formale Ontario-Grenzen und Oxford-Erweiterungen stehen an den sourceRefs. Die Quellenzuordnung bestätigt nicht automatisch jeden Parameter dieses einen Seeds für beide Quellen.",
+        "fixture": {
+          "kind": "synthetic-population-values",
+          "populationId": "A",
+          "values": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "dataOrigin": "authorized-synthetic-model-values",
+          "isObservedCollection": false,
+          "availableAtStart": true
+        },
+        "checkFixture": {
+          "kind": "synthetic-population-values",
+          "populationId": "B",
+          "values": [
+            1,
+            3,
+            3,
+            5
+          ],
+          "dataOrigin": "authorized-synthetic-model-values",
+          "isObservedCollection": false,
+          "availableAtStart": false,
+          "releaseAfter": {
+            "allOf": [
+              "meanLikelihoodPredictionRecorded",
+              "modeLikelihoodPredictionRecorded",
+              "predictionReasonsRecorded"
+            ]
+          },
+          "assessmentBoundary": "Erst nach den festgehaltenen Vorhersagen freigeben. Die begründete Vorhersage wird nicht wegen einer Abweichung vom späteren Modellwert als falsch bewertet."
+        }
       },
       "interactionRoutes": [
         {
           "familyId": "statistics-counters",
-          "taskAction": "Zwei Datenmengen umverteilen und Häufigkeiten gegenüberstellen.",
+          "taskAction": "Vorhersagen und Gründe zuerst festhalten; erst nach Freigabe von B beide synthetischen Gruppen umverteilen und ihre Häufigkeiten vergleichen.",
           "status": "proposal-not-implemented"
         },
         {
           "familyId": "data-collector",
-          "taskAction": "Vorhersage vor zweiter Erhebung festhalten, dann reale oder klar synthetische Daten getrennt prüfen.",
+          "taskAction": "Modellwerte von A ansehen, zwei begründete Vorhersagen festhalten, dann die getrennte Prüffixture B freigeben und vergleichen; keine tatsächlich erfolgte Erhebung behaupten.",
           "status": "proposal-not-implemented"
         }
       ],
@@ -30716,6 +30820,40 @@
       "Nicht jede Art braucht zwei digitale Konstruktionen: echtes Messen/Falten/Erheben/Modelltesten und offene Begründung brauchen Material und/oder menschliche Besprechung. Eine zusätzliche Zahlen- oder MC-Eingabe gilt nicht allein als zweiter fachlicher Weg.",
       "A1/SEL ist integrierte Unterstützung ohne automatisch bewertetes SEL-Quiz; mathematische Prozesse sind begleitende Anforderungen, keine Diagnose von Persönlichkeit oder Verhalten."
     ],
-    "nextOwner": "Atlas verbindet dieses Dataset mit dem separat erhobenen aktuellen BQ-Bestand; Umsetzung/Renderer und unabhängige Fach-/Text-/Funktionsprüfungen folgen im bestehenden Produktauftrag. Keine neue Zielentscheidung benötigt."
+    "nextOwner": "Atlas verbindet dieses Dataset mit dem separat erhobenen aktuellen BQ-Bestand; Umsetzung/Renderer und unabhängige Fach-/Text-/Funktionsprüfungen folgen im bestehenden Produktauftrag. Keine neue Zielentscheidung benötigt.",
+    "correctionChecksR2": {
+      "revision": "R2",
+      "reviewer": "Scout / same author, not independent",
+      "checkedAtUtc": "2026-12-16T19:40:24+00:00",
+      "baselineCommit": "67839f6e88d696050d56482d8cf29f525782607d",
+      "scope": "Nur drei Seed-/Wegevorschläge, zugehörige Familienrückverweise und Erhaltung der Matrix.",
+      "unchangedMatrixAnd129Ids": "PASS",
+      "originalSourceFacetsConstraintsHashesAndR1SelfChecksPreserved": "PASS",
+      "allInteractionFamilyReverseLinks": "PASS",
+      "cases": [
+        {
+          "taskTypeId": "G3-OPS-REORDER",
+          "findingId": "ARGUS-LL2-01",
+          "expected": "Beide Wege verwenden dieselbe Addition 18+7+2+3, alle Summanden je einmal.",
+          "observed": "Gleichungsweg und Basismaterialweg mit gemeinsamem Additionsfixture; Summe beider Gruppierungen 30.",
+          "status": "PASS-static-contract-and-arithmetic"
+        },
+        {
+          "taskTypeId": "G3-MEASURE-UNIT-INVARIANCE",
+          "findingId": "ARGUS-LL2-01",
+          "expected": "Dieselbe Tischlänge mit acht langen und sechzehn halb so langen Einheiten.",
+          "observed": "Beide Messstreifen haben denselben Start/Ende und relative Gesamtlänge 8; zweite Route nutzt Messstreifen, keine Fläche.",
+          "status": "PASS-static-contract-and-arithmetic"
+        },
+        {
+          "taskTypeId": "G3-DATA-POPULATION",
+          "findingId": "ARGUS-LL2-02",
+          "expected": "A zuerst; begründete Vorhersagen zur Wahrscheinlichkeit gleicher Mittel-/Modalwerte festhalten, B erst danach.",
+          "observed": "DE/EN-Prompt enthält keine B-Werte; A im Startfixture, synthetisches B im getrennten bedingt freizugebenden Prüffixture; Vergleichswerte rechnerisch korrekt.",
+          "status": "PASS-static-contract-and-arithmetic"
+        }
+      ],
+      "limits": "Keine Ausführung eines Renderers oder technische Prüfung der Freigabesperre; keine neue Quellenabdeckung, unabhängige R2-Prüfung oder Gesamtproduktabnahme behauptet."
+    }
   }
 }
