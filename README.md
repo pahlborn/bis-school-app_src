@@ -39,9 +39,9 @@ Das Skript bricht ab und schreibt nichts, wenn
 
 ## Entwicklungsdokumentation
 
-[Stand 6 und 7 vergleichen](docs/styleguide/vergleich/README.md)
+[Big Quest · Gesamtstyleguide 8](docs/styleguide/README.md) · [Interaktive HTML-Datei](docs/styleguide/stand-8/Big-Quest-Styleguide-8.html) · [Änderungen und Abnahme](docs/styleguide/stand-8/AENDERUNGEN.md)
 
-[Big Quest Styleguide · Stand 7](docs/styleguide/README.md) · [Interaktive HTML-Datei](docs/styleguide/stand-7/Big-Quest-Styleguide-7.html) · [Umsetzung und Abnahme in der App](docs/styleguide/stand-7/UMSETZUNG.md)
+[Historischer Vergleich der Stände 6 und 7](docs/styleguide/vergleich/README.md)
 
 ## Aufbau
 

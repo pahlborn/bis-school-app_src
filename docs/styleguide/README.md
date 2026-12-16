@@ -1,26 +1,34 @@
-# Big Quest · Styleguide und Entwicklungsdokumentation
+# Big Quest · Gesamtstyleguide 8
 
-[Stand 6 und 7 im Browser vergleichen](vergleich/README.md) · Lokale Adressen und Offline-Ausgabe
+**[Freigegebene HTML-Fassung öffnen](stand-8/Big-Quest-Styleguide-8.html)** · [Änderungsprotokoll und Prüfbelege](stand-8/AENDERUNGEN.md) · [Seitenzuordnung zur App](../planung/2026-12-15-bq-ui-009.md)
 
-**[Stand 7 als interaktive HTML-Datei](stand-7/Big-Quest-Styleguide-7.html)** · [Änderungen gegenüber Stand 6](../../styleguide/stand-7/AENDERUNGEN.md) · [Umsetzung in der App](stand-7/UMSETZUNG.md)
+Peter hat Stand 8 E3 am 15. Dezember 2026 freigegeben. Die Einzeldatei enthält das gemeinsame Verzeichnis, die Seiten, ihre Unterseiten und die historischen Vergleiche. Auf GitHub über „Download raw file“ herunterladen und lokal im Browser öffnen. Für die Beispiele ist keine Anmeldung erforderlich.
 
-Auf GitHub die HTML-Datei über „Download raw file“ herunterladen und lokal im Browser öffnen. Auf der Startseite führt „Lernverlauf ansehen“ zu den fünf Beispielverläufen. Unter „Hilfe“ liegen die fünf Einstiege. „Warteanzeigen“ enthält den Ablauf eines Neuversuchs. Der Vergleich mit den 15 Vorlagen funktioniert offline. Links zu GitHub und Literatur benötigen eine Verbindung.
+## Wo finde ich was?
 
-## Welche Fassung gilt?
+| Bereich | Einstieg im Styleguide | Umsetzung |
+|---|---|---|
+| Übersicht, Titel und sechs Bewertungen | Seiten 1 und 20 | [#446](https://github.com/pahlborn/bis-school-app_src/issues/446) |
+| Einstellungen für das ausgewählte Kind | Seite 6 | [Seiten und Rückwege](../planung/2026-12-15-bq-ui-009.md) |
+| Meine Familie | Seite 7 | [Prüfbericht](../pruefung/2026-12-15-bq-ui-009/README.md) |
+| Mein Profil, Zugang und Geräte | Seite 21 | [Geräteprüfung](../pruefung/2026-12-15-bq-ui-009/geraete/README.md) |
+| Lernverlauf, Hilfe und Warteanzeigen | Verzeichnis und Beispiele aus Stand 7 | [Umsetzung Stand 7](stand-7/UMSETZUNG.md) |
 
-| Zweck | Fundstelle |
-|---|---|
-| Gestaltungsziel für die App | [Stand 7, bearbeitbare Quellen](../../styleguide/stand-7/) aus [PR #432](https://github.com/pahlborn/bis-school-app_src/pull/432) |
-| Prüfbare Einzeldatei | [Big-Quest-Styleguide-7.html](stand-7/Big-Quest-Styleguide-7.html), automatisch erzeugt aus den Quellen desselben Git-Stands |
-| Umsetzung und Abnahme | [Arbeitspakete, Codebezug und Prüffälle](stand-7/UMSETZUNG.md) |
-| Bisherige Referenz für bestehende App-Tests | [Stand 6](../../styleguide/index.html) und [bisherige Lieferungen](../../styleguide/README.md) |
-| Vorgeschichte | [Bestandsaufnahme](bestandsaufnahme.md), [Inhaltsabgleich](../konzept/inhaltsabgleich-styleguide.md), [Abgleich Lieferung 5](lieferung5-abgleich.md) |
+Die Freigabe betrifft die Gestaltung. Den tatsächlichen Auslieferungsstand dokumentieren die jeweiligen Aufträge und Prüfberichte. [#456](https://github.com/pahlborn/bis-school-app_src/issues/456) führt die offenen Prüfpunkte separat.
 
-Stand 7 beschreibt das Ziel. Welche Teile die App bereits erfüllt, wird je Arbeitspaket durch Commit und Abnahme belegt. Die Nummer des Styleguides ist unabhängig von der App-Version. Die im historischen Vergleich angegebene Grundlage 0.165.2 bezeichnet den damaligen Referenzstand.
+## Frühere Fassungen
+
+[Stand 6 und 7 vergleichen](vergleich/README.md) · [Stand 7 als HTML](stand-7/Big-Quest-Styleguide-7.html) · [Änderungen zu Stand 7](../../styleguide/stand-7/AENDERUNGEN.md) · [Quellen Stand 7](../../styleguide/stand-7/) · [Stand 6](../../styleguide/index.html) · [Frühere Lieferungen](../../styleguide/README.md)
+
+[Bestandsaufnahme](bestandsaufnahme.md) · [Inhaltsabgleich](../konzept/inhaltsabgleich-styleguide.md) · [Abgleich Lieferung 5](lieferung5-abgleich.md)
 
 ## Pflege
 
-Änderungen in den Quelldateien vornehmen. Bei jeder inhaltlichen Änderung im Änderungsprotokoll Datum, Anlass, bisheriges und neues Verhalten, betroffene Seiten, Entscheidung und Prüfnachweis ergänzen. Bei einer neuen Version die vorige Fassung einschließlich ihrer Vergleichsbasis erhalten. Gemeinsame Bausteine vor Änderungen auf Auswirkungen auf frühere Fassungen prüfen.
+Vor einer Änderung den aktuellen Code, neuere Entscheidungen und TEST abgleichen. Neue Gestaltungen in einer eigenen Version des Gesamtstyleguides vorlegen. Datum, Anlass, bisheriges und neues Verhalten, Seiten, Entscheidung und Prüfung dokumentieren. Frühere Fassungen und Vergleichsbilder erhalten. Erst nach Freigabe der konkreten Vorschau und eigenem Auftrag in der App umsetzen. Der Styleguide bleibt interne Entwicklungsdokumentation.
+
+### Historische Exportanleitung für Stand 7
+
+Die folgenden Befehle gelten ausschließlich für Stand 7. Stand 8 ist als eigenständige HTML-Datei versioniert.
 
 Vom Repository-Stamm aus mit Node.js und für die Browserprüfung mit Playwright ausführen. Bei Bedarf CHROMIUM_PATH auf den vorhandenen Browser setzen.
 
