@@ -42,7 +42,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   assert.equal(await page.locator('#pSummary').count(),0,'approved duplicate removed');
   assert.match(await page.locator('#pGlance').innerText(),/⭐\s+Zuletzt geübte Themen mit sicherem Übungsstand\s+Rounding Road[^]*Capital Letters & Full Stops/);
   await page.locator('[data-psubj="science"]').click();await page.locator('[data-parent-quest="units"] > summary').click();assert.match(await page.locator('[data-parent-quest="units"]').innerText(),/Requires support \(RS\)|Consolidating \(C\)/);assert.ok((await page.locator('[data-parent-quest="units"]').textContent()).includes('Wie viel wiegen beide zusammen in Kilogramm?'));await page.locator('#pBack').click();
-  await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('[data-parent-quest="combos"] .pbasis').textContent());assert.equal(await page.locator('[data-parent-quest="graphs"] .pstatus-row').count(),0,'Bar Graphs belongs to Science, not Maths');assert.match(await page.locator('[data-parent-quest="combos"] .pbasis').textContent(),/Details zum letzten Übungsstand/);await page.locator('#pBack').click();
+  await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('[data-parent-quest="combos"] .pbasis').textContent());assert.equal(await page.locator('[data-parent-quest="graphs"] .qh-history').count(),0,'Bar Graphs belongs to Science, not Maths');assert.match(await page.locator('[data-parent-quest="combos"] .pbasis').textContent(),/Details zum letzten Übungsstand/);await page.locator('#pBack').click();
   assert.doesNotMatch(await page.textContent('#aboutBody'), /So lesen Sie diese Seite/, 'no self-explanation (B4)');
   assert.deepEqual(await page.$$eval('#aboutBody .bq-legend-items > .bq-legend-item', (l) => l.map((x) => x.textContent.trim())),
     ['Extending (E)', 'Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'noch nicht geübt'], 'colours explained in one line');
@@ -137,6 +137,6 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
 test('without any practice the summary says so and every quest is "not yet possible to judge"', async () => {
   const { ctx, page } = await appOeffnen(browser, server.url);
   await elternOeffnen(page);
-  assert.equal(await page.locator('#pSummary').count(),0);await page.locator('[data-psubj="maths"]').click();const cards=page.locator('[data-parent-quest]');assert.ok(await cards.count()>0);for(const card of await cards.all()){await card.locator(':scope > summary').click();assert.match(await card.locator('.pstatus-row').innerText(),/Noch nicht geübt/);}
+  assert.equal(await page.locator('#pSummary').count(),0);await page.locator('[data-psubj="maths"]').click();const cards=page.locator('[data-parent-quest]');assert.ok(await cards.count()>0);for(const card of await cards.all()){await card.locator(':scope > summary').click();assert.match(await card.locator('.qh-history').innerText(),/Für dieses Thema liegen noch keine Übungsergebnisse vor/);}
   await ctx.close();
 });

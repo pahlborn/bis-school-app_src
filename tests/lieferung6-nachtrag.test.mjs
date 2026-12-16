@@ -42,7 +42,9 @@ test('L6 addendum real five scenes without container support at390/820 light/dar
    if(scene==='first-steps')await firstSteps(p);if(scene==='subject')await subject(p);if(scene==='forms')await profileForms(p);if(scene==='locked'){await subject(p);await expand(p,'.ppreview');}
    if(scene==='forms'){await expand(p,'.pschool-edit');const school=await geometry(p,'forms');assert.ok(school.columns.length>0,'separate actual school form columns');assert.deepEqual(geometryFailures(school),{columns:[],buttons:[],overflow:false},'separate school form');await expand(p,'.pprofile-edit');}const page=scene==='child-practice'?k:p,g=await geometry(page,scene);assert.ok(g.columns.length>0,scene);assert.deepEqual(geometryFailures(g),{columns:[],buttons:[],overflow:false},scene+' '+width+' '+theme);
    if(scene==='subject'){
-    assert.equal(await p.locator('#parent-quest-round .pjourney-mini > span:visible').count(),4);assert.equal(await p.locator('#parent-quest-round [data-pevaluation]:visible').count(),1);
+    const round=p.locator('#parent-quest-round');
+    assert.equal(await round.locator('[data-part=proof][open] .pjourney-mini > span:visible').count(),4);
+    assert.equal(await round.locator('[data-part=school][open] [data-pevaluation]:visible').count(),1);
     assert.equal(await p.locator('#parent-quest-round .pjourney-mini').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
     assert.equal(await p.locator('#pSchool').count(),0,'Teil1 removes the duplicate school table after migration; actual Evaluation reachability is tested separately');
     await p.locator('[data-ppreview="round"]').click();await p.locator('#play:not([hidden])').waitFor();

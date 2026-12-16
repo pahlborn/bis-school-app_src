@@ -33,9 +33,9 @@ test('BQ-1001 stale handler cannot remove the marker after recovery or permissio
 });
 test('quest cards expose only the existing head while closed, keyboard opens nested information; language keeps reading',async()=>{
  const{ctx,page,fehler}=await open({width:320,height:740});try{
-  await page.locator('[data-psubj="maths"]').click();assert.equal(await page.locator('.pquest[open]').count(),0);assert.equal(await page.locator('.pquest .passessment:visible').count(),0);
-  const q=page.locator('[data-parent-quest="round"]');await q.locator(':scope > summary').focus();await page.keyboard.press('Enter');assert.equal(await q.evaluate(d=>d.open),true);await expand(page,'[data-parent-quest="round"] .pbasis');
-  await page.locator('[data-parent-quest="round"] .pbasis > summary').scrollIntoViewIfNeeded();await page.locator('.phdr [data-plang="en"]').evaluate(b=>b.click());assert.equal(await q.evaluate(d=>d.open),true);assert.equal(await q.locator('.pbasis').evaluate(d=>d.open),true);
+  await page.locator('[data-psubj="maths"]').click();assert.equal(await page.locator('.pquest[open]').count(),0);assert.equal(await page.locator('.pquest .qh-history:visible').count(),0);
+  const q=page.locator('[data-parent-quest="round"]');await q.locator(':scope > summary').focus();await page.keyboard.press('Enter');assert.equal(await q.evaluate(d=>d.open),true);await expand(page,'[data-parent-quest="round"] [data-part=guide]');
+  await page.locator('[data-parent-quest="round"] [data-part=guide] > summary').scrollIntoViewIfNeeded();await page.locator('.phdr [data-plang="en"]').evaluate(b=>b.click());assert.equal(await q.evaluate(d=>d.open),true);assert.equal(await q.locator('[data-part=guide]').evaluate(d=>d.open),true);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });

@@ -1,0 +1,87 @@
+{
+  "baseline": "227c78e954d4f44bb9a4774f4573ce4f2c462e39",
+  "beforeSHA256": "c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8",
+  "afterSHA256": "11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3",
+  "functions": {
+    "gapJourneyHTML": {
+      "afterSHA256": "cc461679ca71b5f92cd40d8efa9f45681c56fbad42d0bbdb8d9381d64a7651e2",
+      "start": 210909,
+      "length": 3948
+    },
+    "helpHTML": {
+      "afterSHA256": "51ceb89d088c212ffae49843a87b5ca67e364af07b1bf5f58a4a6ecd1fba5fa9",
+      "start": 410704,
+      "length": 1970
+    },
+    "basisHTML": {
+      "afterSHA256": "13c3975fb1fe4ac0015f6a19deeb776ac4adc21ae504aecb9af71777579a421b",
+      "start": 412756,
+      "length": 3175
+    },
+    "parentPracticeGuide": {
+      "afterSHA256": "6953e94940f6c9d964e21612b26480ee8e1de3c736b3529e7414a0304fbe165e",
+      "start": 415932,
+      "length": 951
+    },
+    "parentLevel": {
+      "afterSHA256": null,
+      "start": 446852,
+      "length": 130
+    },
+    "parentJourneyRow": {
+      "afterSHA256": "b7753a71d0754d7f7e29dbb4dc49609e269dd710685c4c321c7f04b5cc0f62f2",
+      "start": 446983,
+      "length": 315
+    },
+    "parentQuestJourney": {
+      "afterSHA256": null,
+      "start": 447299,
+      "length": 1217
+    },
+    "parentQuestAssessmentHTML": {
+      "afterSHA256": "545375e3ad9932da920d6430a0501cffbc542af4b027f587385bd42e197cee47",
+      "start": 448517,
+      "length": 1955
+    },
+    "parentPauseMoon": {
+      "afterSHA256": "a76a71b199e816ba8f78d9cc21fa05bf7c6439fc4e0949a51c33102f2d5d5873",
+      "start": 450473,
+      "length": 461
+    },
+    "parentPracticeStatus": {
+      "afterSHA256": null,
+      "start": 450935,
+      "length": 3262
+    },
+    "parentSubjectHTML": {
+      "afterSHA256": "f0ef00ad07146a17835716f36a9d71c42c9504e46b199807eca963ca5e530a2c",
+      "start": 454225,
+      "length": 4957
+    },
+    "parentProofText": {
+      "afterSHA256": "57be5c866bd2af3e8de57f1033f29417d319251d3793463d2457e2f339843137",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestResult": {
+      "afterSHA256": "af5d5532db1a16bbe13878607039b1f56f19e5798534df423ef9ccb7a2527e36",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestHistory": {
+      "afterSHA256": "9cbad7caa5ec869353ec9dccf4bd19776c39f4a598a80dd07bdd62299b68a2ac",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestDetail": {
+      "afterSHA256": "91f26ec304b00543170672acfedb00933e7a4fa27ee8a5e72d574ca9c4bf58bf",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestProof": {
+      "afterSHA256": "62557272b8efa4afc6c72f8a5e9a28cf58dc4b614c3cd1110eff17327e4bc8d1",
+      "start": 0,
+      "length": 0
+    }
+  }
+}

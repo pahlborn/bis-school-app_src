@@ -86,9 +86,9 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  await p.locator('[data-psubj=maths]').first().click();
  for(const [standard,quest]of[['M-N1','numbers'],['M-N3','round']]){await expand(p,'#parent-quest-'+quest);await expand(p,'#parent-quest-'+quest+' [data-quest-journey]');assert.ok(await p.locator('#parent-quest-'+quest+' [data-journey="'+standard+'"]').isVisible(),'complete evidence in correct Quest '+standard);}
  await expand(p,'#parent-quest-numbers');
- assert.equal(await p.locator('#parent-quest-numbers > .passessment > *').count(),2);
- assert.equal(await p.locator('#parent-quest-numbers > .passessment > .bq-detail-content > .bq-row .bq-rating-outline').count(),1);
- assert.equal(await p.locator('#parent-quest-numbers .pstatus-row > *').count(),2);
+ assert.equal(await p.locator('#parent-quest-numbers > [data-part=school] > *').count(),2);
+ assert.equal(await p.locator('#parent-quest-numbers > .qh-history [data-milestone=school] .bq-rating-outline').count(),1);
+ assert.equal(await p.locator('#parent-quest-numbers .qh-history [data-milestone=school] > *').count(),2);
  assert.equal(await p.locator('[data-ppreview=numbers]').evaluate(e=>getComputedStyle(e).fontSize),'16px');
  const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.equal((await quietStatus.innerText()).match(/🎯/g)?.length,1);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
  await elternSeite(p,'school');const summary=p.locator('[data-psdet]').first();
