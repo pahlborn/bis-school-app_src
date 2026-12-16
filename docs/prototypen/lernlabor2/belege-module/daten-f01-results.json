@@ -1,0 +1,110 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-17",
+  "baseline": "1853aee60ad5f50b687c1d275d48841fd012f195",
+  "scope": "Author focused paper/partner instruction checks; physical execution NOT_TESTED",
+  "cases": [
+    {
+      "variant": 0,
+      "language": "de",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "requiredActionChecks": 17,
+      "paperSha256": "931d0aa9f3712a27292a3b3850ecdf6d0a8d0a48b8f4a64c4f1529e52728fc0d",
+      "taskGoalSeedUnchanged": true,
+      "digitalModelAndControlsUnchanged": true
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "requiredActionChecks": 17,
+      "paperSha256": "45b7d8b6ec4ad72b8f4a27440d21829d03440d89f17ca600286a2301e2c29ff6",
+      "taskGoalSeedUnchanged": true,
+      "digitalModelAndControlsUnchanged": true
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "requiredActionChecks": 17,
+      "paperSha256": "125247377cc4c095e7f1d188b343de732ce56843b2f6982e0ac889b56442956a",
+      "taskGoalSeedUnchanged": true,
+      "digitalModelAndControlsUnchanged": true
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "requiredActionChecks": 17,
+      "paperSha256": "19e8357e6b8cce7b84d5ed14ede620ca90e9ded94b85a5e912c12f9ae068068a",
+      "taskGoalSeedUnchanged": true,
+      "digitalModelAndControlsUnchanged": true
+    }
+  ],
+  "counterchecks": [
+    {
+      "variant": 0,
+      "language": "de",
+      "baseline": "1853aee60ad5f50b687c1d275d48841fd012f195",
+      "expectedFailure": "missing action: Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle"
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "baseline": "1853aee60ad5f50b687c1d275d48841fd012f195",
+      "expectedFailure": "missing action: Write 3 separate, numbered movement instructions on each strip yourselves"
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "baseline": "1853aee60ad5f50b687c1d275d48841fd012f195",
+      "expectedFailure": "missing action: Schreibt selbst auf jeden Streifen 2 einzelne, nummerierte Bewegungsbefehle"
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "baseline": "1853aee60ad5f50b687c1d275d48841fd012f195",
+      "expectedFailure": "missing action: Write 2 separate, numbered movement instructions on each strip yourselves"
+    }
+  ],
+  "files": [
+    {
+      "name": "arten-daten-logik.mjs",
+      "sha256": "e661414611b16c7f26614d078f58c0de431899d793f02ff85001364d67c314c0"
+    },
+    {
+      "name": "renderer-daten-logik.mjs",
+      "sha256": "fb585aa724932b8782f017f0715708839353ba6051de56c7140bfe45cc53bffa"
+    },
+    {
+      "name": "texte-daten-logik.mjs",
+      "sha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3"
+    }
+  ],
+  "modelFileUnchanged": true,
+  "noNewDigitalEditorOrReducer": true,
+  "api": "Existing optional renderer.paper(task) -> seed-bound plain text; other task.paper strings unchanged"
+}

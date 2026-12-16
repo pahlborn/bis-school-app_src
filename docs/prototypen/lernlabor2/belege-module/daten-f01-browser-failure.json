@@ -1,0 +1,10 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-17",
+  "firstRunObservedFailure": "locator.click: Timeout 30000ms exceeded waiting for #task-chooser>summary at variant reload",
+  "diagnostic": "Same in-memory unwrapped bootstrap loaded twice into one page; no physical activity or app success claim",
+  "firstRoot": 1,
+  "secondRoot": 0,
+  "pageErrors": [
+    "Failed to execute 'write' on 'Document': Identifier 'DATA' has already been declared"
+  ]
+}

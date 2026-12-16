@@ -1,0 +1,230 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-18 / F02",
+  "baseline": "96fe2aa7a8ba309af39b677ea73e92632d88b849",
+  "environment": "Chromium 156.0.8078.79; page.setContent; no server or file-policy change",
+  "counterCases": 8,
+  "modelChecks": 44,
+  "regressionViews": 12,
+  "browserCases": 8,
+  "browserChecks": 56,
+  "widths": [
+    390,
+    1280
+  ],
+  "languages": [
+    "de",
+    "en"
+  ],
+  "variants": [
+    0,
+    1
+  ],
+  "seedAndOther59MetadataUnchanged": true,
+  "sourceCopiesWritten": false,
+  "pageErrors": [],
+  "networkRequests": [],
+  "hashes": {
+    "arten-numerik-geld.mjs": "ed3ab2d891e9e1a487c4430851109dcb7ae2393dedfe8e84ebc66fc4c8595bcc",
+    "texte-numerik-geld.mjs": "2b31d3fd03cbdd4d28323314193d38dcc4e883fc2b0666703f14e71aceb53c7b",
+    "familie-numerik-geld.mjs": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be",
+    "renderer-numerik-geld.mjs": "ecb89eebca7bf3d869d21f9c082bf6f41fa6b74199bea245de797607f3a99a59"
+  },
+  "counter": [
+    {
+      "variant": 0,
+      "language": "de",
+      "route": "function-table",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    },
+    {
+      "variant": 0,
+      "language": "de",
+      "route": "equations",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "route": "function-table",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "route": "equations",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "route": "function-table",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "route": "equations",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "route": "function-table",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "route": "equations",
+      "ruleVisibleBeforeAttempt": true,
+      "acceptedWithoutRuleOrReason": "match",
+      "desiredAcceptance": false
+    }
+  ],
+  "afterCases": [
+    {
+      "variant": 0,
+      "language": "de",
+      "route": "function-table",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    },
+    {
+      "variant": 0,
+      "language": "de",
+      "route": "equations",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "route": "function-table",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "route": "equations",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "route": "function-table",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "route": "equations",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "route": "function-table",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "route": "equations",
+      "hiddenInitialRule": true,
+      "ruleAndReasonRequired": true,
+      "wrongProposalOpenedApplication": true,
+      "closedValuesChecked": true,
+      "finalStatus": "discuss",
+      "languageAndWayAndPaperPreserved": true,
+      "solutionDerivedBothPairs": true,
+      "resetIndependent": true
+    }
+  ],
+  "abortedProbe": {
+    "phase": "First component-harness browser initialization before any browser case",
+    "observedError": "TypeError: next?.focus is not a function",
+    "cause": "Empty focus id produced an empty string instead of a DOM element",
+    "correction": "Resolve an empty focus id to null before optional focus()",
+    "outcome": "aborted; not counted as a completed probe"
+  },
+  "blockedReads": {
+    "phase": "Pre-edit Argus/file reading",
+    "observedError": "exec-server transport disconnected; recovery timed out after45s",
+    "outcome": "Read requests failed during reconnect; no file changes had begun; later reads completed"
+  },
+  "screenshots": {
+    "initialDE": "/tmp/nmg-f02-initial-de.png",
+    "initialEN": "/tmp/nmg-f02-initial-en.png",
+    "solutionAfterDEtoEN": "/tmp/nmg-f02-solution-after-de-to-en-390.png",
+    "solutionAfterENtoDE": "/tmp/nmg-f02-solution-after-en-to-de-1280.png",
+    "inspectedAsImages": true
+  },
+  "commit": "b93a288c14fe28af936a4c9f345e9f709aa8dd89",
+  "bytes": {
+    "arten-numerik-geld.mjs": 73337,
+    "texte-numerik-geld.mjs": 97801,
+    "familie-numerik-geld.mjs": 61197,
+    "renderer-numerik-geld.mjs": 45382
+  }
+}
