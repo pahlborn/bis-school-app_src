@@ -1,6 +1,16 @@
 # Lernlabor 2 · Grade 3 · Liefer- und Prüfnachweis
 
-Initiative **BQ-LL-G3** · Epic **BQ-LL-G3-E1** · Zielrevision **V2 unverändert** · begonnen 16.12.2026 · Bericht durch Atlas. **R1-Gesamtstand benötigt Nacharbeit, keine Abnahme.**
+Initiative **BQ-LL-G3** · Epic **BQ-LL-G3-E1** · Zielrevision **V2 unverändert** · begonnen 16.12.2026 · Bericht durch Atlas. **R3 integriert; unabhängige Nachprüfung ausstehend, keine Gesamtfreigabe.**
+
+## Aktueller Stand R3
+
+Owner `d8fcb7c49c937e2c9625c8feb6fa5a819a0cf105`, intern übernommen als `761d17397fb8e8014d6724ad32c19eac2797f42f`; HTML3393554 Byte, SHA256 `214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b`. [Eigene vollständige Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7787491506), [versionierter Ownerbericht](../prototypen/lernlabor2/rueckgabe-r3.md). Alle sechs begrenzten Originalbeiträge integriert, keine fremde Autorenschaft behauptet. Atlas hat identische HTML-Bytes, unveränderten Matrixhash und alle12 tatsächlichen Moduldateihashes gegen das Manifest geprüft.
+
+Die [25 fokussierten Endfälle](../prototypen/lernlabor2/belege-r3/nachpruefergebnis.json) des Owners sind lokal bestanden;18 Endbilder tatsächlich vom Owner gesehen. Der [End-Hinweisabgleich](../prototypen/lernlabor2/belege-r3/finaler-hinweisabgleich.json) bindet alle708 Entscheidungen an diese Endbytes und identische Anzeigehelper. Der frühere708-UI-Hinweislauf bleibt ausdrücklich am früheren Zwischen-SHA. Kein neuer708-Antwortbreitlauf behauptet.
+
+Nächster Schritt: vier getrennte, gezielte unabhängige Nachprüfungen am exakten R3-Artifact — Nova Gestaltung, LEXA geänderte Texte/Hilfen, Sentinel Normal-/Fehler-/Rückweg und relevante Regression, Argus F01/F02 samt Ziel-/Quellenbelegen. Reale Partnerhandlung, Geräte, Safari, Screenreader und Lernwirkung bleiben ungeprüft. Die Kriterienmatrix unten dokumentiert R1-Ergebnisse und den daraus abgeleiteten Prüfbedarf; R3-Autorenprüfungen schließen diese Befunde nicht unabhängig.
+
+## Historischer erster Gesamtprüfstand R1
 
 Der vollständige erste Prüfstand ist ROOT `13f900b1e0d36d622b03c1b2accce6d821ca7516` / Owner `786bc3edb7332a98a5b2530b45b4e9975df5d506`, HTML 3329868 Byte, SHA256 `ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441`. [Eigene Owner-Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784792312), [standgebundener Bericht](../prototypen/lernlabor2/rueckgabe-r2.md). Frühere Tabellen unten dokumentieren den Aufbau und ersetzen die folgenden unabhängigen R1-Urteile nicht.
 
