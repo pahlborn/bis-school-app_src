@@ -1,0 +1,61 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04-R3",
+  "reviewer": "Actual technical Codex owner; technical editorial-binding checks",
+  "htmlSha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b",
+  "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+  "reviewSha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219",
+  "checks": [
+    {
+      "id": "EXACT-307-401",
+      "status": "PASS"
+    },
+    {
+      "id": "MISSING-REVIEW-CLOSED",
+      "status": "PASS"
+    },
+    {
+      "id": "MISSING-CASE-CLOSED",
+      "status": "PASS"
+    },
+    {
+      "id": "MISSING-questionSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-questionSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "MISSING-hintSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-hintSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-sourceCommit",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-inventorySha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "NULL-CANDIDATE-REJECTED",
+      "status": "PASS"
+    }
+  ],
+  "cases": [],
+  "limits": [
+    "Editorial semantics remain the separate LEXA decision",
+    "No repeated original response or learning-effect checks"
+  ],
+  "ci": "NOT_RUN",
+  "mode": "COMPILED_BINDING_ONLY_NO_REPEATED_UI_RUN",
+  "actualCompiledCases": 708,
+  "openSafe": 307,
+  "withheld": 401,
+  "readerAndRendererSerializedExactly": true,
+  "status": "LOCALLY_PASSED: final artifact contains exact 307/401 bindings and serialized gated renderer"
+}

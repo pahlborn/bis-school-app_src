@@ -1,4 +1,28 @@
-# Lernlabor 2 · Integration R2
+# Lernlabor 2 · Review-Nacharbeit R3
+
+Gleicher tatsächlicher technischer Codex-Owner, Ziel V2 unverändert. [Vollständiger R3-Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785281485). Die ursprünglichen unabhängigen Berichte bleiben unverändert an ROOT `13f900b1e0d36d622b03c1b2accce6d821ca7516` / HTML-SHA `ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441` gebunden und heißen dort weiterhin FAIL: [Nova](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785204648), [LEXA](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785515261), [Sentinel](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785516495), [Argus](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7786568439). Alle vier vollständigen Endberichte wurden vom Owner selbst gelesen. R03@6b321cdf wurde bei R3-Start erneut vollständig geladen.
+
+R3 ist für die fokussierten unabhängigen Nachprüfungen gebaut: **3393554 Byte**, HTML-SHA256 **`214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b`**. Das [Manifest](build-manifest.json) bindet die Eingänge. Unverändert 129 Quellenarten, 177 technische BQ-Gruppen mit 708 Beispielen und drei Studios; 309 bezeichnet Katalogeinträge. Noch keine unabhängige R3-Abnahme.
+
+Kartenführung ist mit Nova konkret abgestimmt und umgesetzt: dieselben BQ-Fach-/Questkarten, kompakte aktuelle Auswahl, Typ/Beispiel direkt darunter, ergänzende Quelle/Suche. Suchselektion bleibt bei echtem Tippen erhalten. Papier-/Supporttitel bekommen Fokus und werden sichtbar; Rückkehr stellt Auslöser/Scrollstelle wieder her. Der kurze mobile Auftrag bleibt beim Werkzeug sichtbar und fließt während offener Panels normal, damit er keine Schritte überlagert. Erwachsenenkommentar sowie tatsächlich sichtbarer Papierauftrag/Notiz werden bewusst lokal als JSON exportiert; kein Import oder privater Taskseed wird versprochen.
+
+Die [endliche BQ-Redaktion](bq-hinweis-redaktion.md) ist ein eigener Originalbeitrag: 307 freigegebene und 401 zurückgehaltene Fälle, keine automatische Bedeutungsprüfung. Nur exakt gebundene `open-safe`-Fälle werden angezeigt; fehlende/veraltete Bindungen werden gesperrt beziehungsweise zurückgewiesen. Ihre Bild-/Semantikgrenzen bleiben im Originalbericht erhalten.
+
+Fachliche Originalkorrekturen sind integriert: passende Additionshilfe, Uhr-/Skalenherleitung, Mittel-/Modalwerterklärung und begrenzte Sprache. F01 hat jetzt den konkreten Partner-/Papierauftrag zum eigenen Schreiben/Ausführen/Ändern zweier paralleler Befehlsfolgen mit selben Seedwerten, fünf lesbaren Schritten und menschlicher Besprechung. Physische Durchführung ist nicht behauptet. F02 verlangt vor dem Anwenden eine passende Additionsregel mit eigener Begründung; quantitative Prüfung und unbewertete Erklärung enden `discuss`. Kein neuer Editor, keine neue Art, kein Produkt-/Quellen-/Versions-/Hostingumbau.
+
+Eigene begrenzte Belege: [25 tatsächliche End-SHA-Fälle](belege-r3/nachpruefergebnis.json), [307 angezeigte / 401 gesperrte Hinweise und zehn Bindungsgegenfälle an früheren R3-Zwischenbytes](belege-r3/bq-hinweisbindung-pruefergebnis.json), [exakter End-SHA-Abgleich der 708 kompilierten Bindungen ohne UI-Wiederholung](belege-r3/finaler-hinweisabgleich.json). Alle 18 Bilder der Endprobe wurden tatsächlich angesehen, darunter [390](belege-r3/initial-390.png), [820](belege-r3/initial-820.png), [1280](belege-r3/initial-1280.png), [Fachkarten](belege-r3/subject-cards-390.png), [Papierfokus](belege-r3/paper-focused-390.png), [Uhrziel beim Bedienen](belege-r3/clock-context-after-step-390.png) und der vollständig sichtbare [Partnerauftrag 390](belege-r3/concurrent-paper-all-steps-390-de.png) / [1280](belege-r3/concurrent-paper-all-steps-1280-en.png). [Vollständige tatsächliche R3-Rückgabe](rueckgabe-r3.md).
+
+Reproduzierbare R3-Werkzeuge, keine Aufforderung zur Wiederholung bestandener Serien:
+
+```bash
+node docs/prototypen/lernlabor2/bauen.mjs --require-all
+node docs/prototypen/lernlabor2/review-nacharbeit-pruefen.mjs
+node docs/prototypen/lernlabor2/bq-hinweise-pruefen.mjs --data-only
+```
+
+Die nachstehenden R2-/R1-Aussagen sind ausdrücklich historische Checkpoints. Ihre Bytezahlen und Prüfberichte werden nicht auf R3 umdatiert. Die dortige Zahl 674 bezeichnet frühere Kandidaten, keine aktuelle Offenfreigabe.
+
+## Archivierter Integrationscheckpoint R2
 
 Tatsächlicher technischer Codex-Owner · Auftrag `BQ-LL-G3-MOCK-20261216-04-R2` · Ziel V2 unverändert gemäß [kanonischem Ziel](../../konzept/lernlabor2-grade3.md). Originalauftrag, ATLAS-EL R03@6b321cdf, Nova und LEXA L1 wurden selbst gelesen; ihre Links stehen im erhaltenen R1-Archiv unten. Kein Claude-/Forge-Lauf oder unabhängiges Abnahmeurteil wird behauptet.
 

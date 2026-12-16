@@ -346,7 +346,7 @@ export const NUMERIK_GELD_TYPES = [
     },
     "prompt": {
      "de": "Runde 364 auf Zehner und Hunderter. Zeige beide Nachbarn und den Mittelpunkt.",
-     "en": "Round 364 to the nearest ten and hundred. Show the neighbours and midpoint for each."
+     "en": "Round 364 to the nearest ten and hundred. Show the neighbors and midpoint for each."
     }
    },
    {
@@ -359,7 +359,7 @@ export const NUMERIK_GELD_TYPES = [
     },
     "prompt": {
      "de": "Runde 627 auf Zehner und Hunderter. Zeige jeweils beide Nachbarn und die Mitte. Bei gleicher Nähe runde auf.",
-     "en": "Round 627 to the nearest ten and hundred. Show each pair of neighbours and its midpoint. At a tie, round up."
+     "en": "Round 627 to the nearest ten and hundred. Show each pair of neighbors and its midpoint. At a tie, round up."
     }
    }
   ],
