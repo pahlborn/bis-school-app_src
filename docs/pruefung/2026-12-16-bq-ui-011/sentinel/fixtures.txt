@@ -1,0 +1,29 @@
+import {appSandbox,stellbareUhr} from './tests/app-sandbox.mjs';
+import {appLesen} from './werkzeug/module.mjs';
+import {ausV1,kontenEinsetzen} from './werkzeug/konten.mjs';
+import {schuleEinsetzen} from './werkzeug/schule.mjs';
+import {newEvent,checkEvent} from './src/module/ereignisse.mjs';
+
+const today='2027-01-03',yesterday='2027-01-02',six='2026-12-28',seven='2026-12-27';
+const clock=()=>stellbareUhr(new Date(today+'T12:00:00').getTime());
+const app=(values={},options={})=>appSandbox({seed:446,bauart:'live',uhr:clock(),...options,
+  speicher:Object.fromEntries(Object.entries(values).map(([k,v])=>['bq2_'+k,JSON.stringify(v)]))});
+const answer=(day=today,skill='numbers',extra={})=>({day,skill,qid:'synthetic',attempt:1,level:2,ok:true,help:false,example:false,...extra});
+const rows=(n,level=2)=>Array.from({length:n},()=>[today,level,1,true]);
+const view=S=>S.holen('glanceHTML')();
+const words=html=>html.replace(/<[^>]+>/g,'').replaceAll('&amp;','&').replace(/\s+/g,' ').trim();
+const set=(S,k,v)=>S.holen('store').set(k,v);
+const english=S=>set(S,S.holen('langKey')(),'en');
+const activity=S=>S.holen('glanceActivity')(new Set(S.holen('SUBJECTS').flatMap(S.holen('questsIn'))));
+const makeSchool=(standard='M-N1',rating='C',quest='numbers')=>{
+  const users=[{user:'mia',role:'student',start:{salt:Array(16).fill(1),hash:'00'.repeat(32)}},
+    {user:'papa',role:'parent',kinder:['mia'],start:{salt:Array(16).fill(2),hash:'11'.repeat(32)}}];
+  const accounts=ausV1({users}),schoolDay='2026-12-01';
+  const data={version:1,kinder:{mia:{asOf:schoolDay,tasks:[{day:schoolDay,area:'math',title:'Synthetic',
+    std:{[standard]:rating},quests:[quest],focusNext:[],good:{de:'',en:''},next:{de:'',en:''}}]}}};
+  const html=schuleEinsetzen(kontenEinsetzen(appLesen('utf8'),accounts),data,accounts).toString('utf8');
+  const S=app({},{anpassen:()=>html});
+  set(S,'session',{user:'mia',id:accounts.users.find(u=>u.user==='mia').id});
+  set(S,S.holen('langKey')(),'de');
+  return S;
+};

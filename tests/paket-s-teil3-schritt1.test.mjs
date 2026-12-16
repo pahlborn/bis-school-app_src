@@ -1,3 +1,4 @@
+import {selectRoundingFocus} from './glance-focus.mjs';
 import {historicalModuleRoot} from './ui-korrektur-erhalt-hilfen.mjs';
 import{approvedStep2Projection}from'./paket-s-teil3-schritt2-hilfen.mjs';
 import {elternMenueAktion} from './app-hilfen.mjs';
@@ -31,8 +32,9 @@ test('STEP1 real assembled app: canonical bytes/fonts, live system paint, retain
  // Actual product control geometry is measured, not inferred from CSS declarations.
  await p.locator('#pMenu').click();const sizeFault=await p.addStyleTag({content:'#pSettings{width:20px!important;min-width:0!important;max-width:20px!important;height:20px!important;min-height:0!important;padding:0!important;overflow:hidden!important}'});
  assert.ok((await inspectPresentation(p)).targets.some(x=>x.id==='#pSettings'&&!x.valid));await sizeFault.evaluate(e=>e.remove());await p.keyboard.press('Escape');
- const inkFault=await p.addStyleTag({content:'.pglance-head h2{color:#c0c0c0!important;background:white!important}'});
+ const inkFault=await p.addStyleTag({content:'#pGlance h2{color:#c0c0c0!important;background:white!important}'});
  assert.ok((await inspectPresentation(p)).text.some(x=>!x.valid&&x.sample.includes('Synthetic')));await inkFault.evaluate(e=>e.remove());
+ await selectRoundingFocus(p);
  const inline=p.locator('a.bq-inline-link').first();assert.ok(await inline.count(),'real overview prose includes the inline exception');
  const inlineFault=await p.addStyleTag({content:'.bq .bq-inline-link{display:inline-block!important;min-height:44px!important;padding-top:10px!important}'});
  assert.ok((await inspectPresentation(p)).inline.some(x=>!x.valid));await inlineFault.evaluate(e=>e.remove());

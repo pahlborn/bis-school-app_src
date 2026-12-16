@@ -1,0 +1,19 @@
+import {chromium} from 'playwright';
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium'});
+const page=await browser.newPage();
+for(const lang of ['de','en']){
+ const N=makeSchool();set(N,N.holen('langKey')(),lang);set(Q,Q.holen('langKey')(),lang);
+ const O=app({attempts:[answer()]});set(O,O.holen('langKey')(),lang);
+ const sole=view(O),abcHTML=view(Q);
+ console.log('school-no-ev',lang,words(view(N)));
+ for(const [name,html] of [['one',sole],['abc',abcHTML],['bar',sole.replace('</h2>','</h2><progress class="pgapbar" value="60" max="100"></progress>')],['name',sole.replace(/Ihr Kind|Your child/,'zz-test-id')],['single',abcHTML.replace('data-pquest="units"','data-pquest="wordprob"').replace(/<strong>[^<]+<\/strong><br><a /,'<strong>Auf Anhieb richtig gelöst · Word Problems</strong><br><a ')]]){
+  await page.setContent(html);
+  console.log(lang,name,await page.evaluate(()=>{
+    const card=document.querySelector('#pGlance');
+    const text=card.innerText,stars=[...card.querySelectorAll('.gl6row')].find(e=>e.innerText.includes('⭐'));
+    const keys=stars?[...stars.querySelectorAll('[data-pquest]')].map(e=>e.dataset.pquest):[];
+    return {noBar:!card.querySelector('progress,.pgapbar,[role="progressbar"]'),neutral:!/zz-test-id/.test(text)&&/Ihr Kind|Your child/.test(text),secure:keys.join(',')==='units,round'&&!/auf Anhieb|first try/i.test(stars.innerText),keys,title:card.querySelector('h2').innerText,stars:stars?.innerText};
+  }));
+ }
+}
+await browser.close();

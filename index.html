@@ -196,18 +196,22 @@ button{font:inherit;color:inherit}
 #aboutBody .e8 .e8row>span,#aboutBody .e8 .e8item>div{min-width:0;overflow-wrap:anywhere}
 #aboutBody .e8 .e8row:focus-visible{outline:2px solid var(--bq-focus);outline-offset:-2px}
 #aboutBody .e8 .bq-back{white-space:normal;overflow-wrap:anywhere;text-align:start}
-.pglance{margin:10px 0;overflow-wrap:anywhere}
-#pGlance p{margin:12px 0 0;text-wrap:pretty}
-#pGlance th,#pGlance b{ text-wrap:balance }
-#pGlance .pglance-grade{display:inline-block;max-width:100%;text-wrap:balance}
-#pGlance .pglance-activity{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;align-items:baseline;background:var(--bq-soft);border-radius:12px;padding:12px 16px;margin-top:8px}
-#pGlance .bq-data-table{margin-top:8px}
-#pGlance .bq-data-table thead{background:var(--bq-soft)}
-#pGlance .bq-data-table th:first-child{width:62%}
-#pGlance .bq-data-table th[scope="row"]{font-weight:inherit}
-#pGlance .bq-data-table :is(th,td):last-child{text-align:end;font-variant-numeric:tabular-nums}
-#pGlance .pgapbar{max-width:100%}
-@media(max-width:639px){#pGlance .pglance-activity{grid-template-columns:minmax(0,1fr)}}
+#pGlance{display:block;margin:10px 0;line-height:1.36;overflow-wrap:anywhere;container-type:inline-size}
+#pGlance h2,#pGlance p{margin:0}
+#pGlance .gl6date{font-size:.92em;color:inherit;margin-top:3px}
+#pGlance .gl6row{display:grid;grid-template-columns:1.25em minmax(0,1fr);gap:.65em;margin-top:10px}
+#pGlance .gl6row>span{text-align:center}
+#pGlance strong{font-weight:650}
+#pGlance .bq-stats{border-collapse:collapse;margin:4px 0 0;width:auto;font-size:.95em}
+#pGlance .bq-stats :is(th,td){padding:3px 12px 3px 0;text-align:left;background:transparent;vertical-align:top}
+#pGlance .bq-stats td{white-space:nowrap;font-weight:650}
+#pGlance .bq-stats tr>*:nth-child(3){padding-left:12px;border-left:1px solid #d5cfba}
+#pGlance small{font-size:.9em}
+@container(max-width:33rem){
+  #pGlance .bq-stats tr{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  #pGlance .bq-stats tr>*:nth-child(3){padding-left:0;border:0}
+  #pGlance .bq-stats td{padding-right:0}
+}
 .ph{font-weight:800;margin:10px 0 2px}
 .pdisc{border-top:1px solid var(--line);margin-top:10px;padding-top:6px}
 .pleg{margin:4px 0;display:inline-flex;gap:6px;align-items:center}
@@ -4516,9 +4520,9 @@ function parentHomeIdea(idea){
 // These descriptions name the topic, never an inferred task or response.
 const GLANCE_TOPICS={
   numbers:{de:"Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einzelner Ziffern zu bestimmen.",en:"This topic covers reading clocks, placing numbers on a number line, and understanding place value."},
-  round:{de:"Hier geht es darum, auf Zehner, Hunderter oder Tausender zu runden und das Ergebnis zu begründen.",en:"This topic covers rounding to the nearest ten, hundred, or thousand and explaining why."},
+  round:{de:"Auf Zehner und Hunderter runden",en:"Rounding to the nearest ten or hundred"},
   combos:{de:"Hier geht es darum, eine Zahl auf verschiedene Arten als Summe zu schreiben.",en:"This topic explores different ways to add up to the same number."},
-  wordprob:{de:"Hier geht es darum, in einer Sachaufgabe die passenden Zahlen zu finden und Schritt für Schritt zu rechnen.",en:"This topic covers choosing the right numbers in a word problem and solving it step by step."},
+  wordprob:{de:"Zu Sachaufgaben die passende Rechnung finden.",en:"Choosing the right operation for a word problem."},
   detective:{de:"Hier geht es darum, Tabellen zu lesen, Werte zu schätzen und Zahlen zu vergleichen.",en:"This topic covers reading tables, estimating values, and comparing numbers."},
   times:{de:"Hier geht es darum, die Multiplikation mit gleich großen Gruppen und Punktereihen zu verstehen.",en:"This topic explores multiplication using equal groups and rows of dots."},
   fractions:{de:"Hier geht es darum, ein Ganzes in Hälften, Drittel oder Viertel zu teilen.",en:"This topic explores how to divide a whole into halves, thirds, and fourths."},
@@ -4526,7 +4530,7 @@ const GLANCE_TOPICS={
   elapsed:{de:"Hier geht es darum, die Dauer zwischen zwei Uhrzeiten in Stunden und Minuten zu bestimmen.",en:"This topic covers working out how many hours and minutes an activity takes."},
   mass:{de:"Hier geht es darum, Gegenstände zu wiegen und zu messen, wie viel Flüssigkeit in ein Gefäß passt.",en:"This topic covers weighing objects and measuring how much liquid a container holds."},
   forces:{de:"Hier geht es um Reibung und darum, wie man bei einem Versuch nur eine Sache verändert.",en:"This topic covers friction and how to test it by changing one thing at a time."},
-  units:{de:"Hier geht es darum, Längen und Gewichte zu messen und die passenden Einheiten zu wählen.",en:"This topic covers measuring lengths and weights and choosing the right units."},
+  units:{de:"Längen vergleichen",en:"Comparing lengths"},
   graphs:{de:"Hier geht es darum, Diagramme zu ergänzen und Werte an der Skala abzulesen.",en:"This topic covers reading and completing graphs and using the scale to find values."},
   opinion:{de:"Hier geht es darum, eine Meinung zu begründen und mit einem Beispiel zu belegen.",en:"This topic covers stating an opinion and supporting it with a reason and an example."},
   sentences:{de:"Hier geht es um Großbuchstaben am Satzanfang und bei Namen sowie um das passende Satzzeichen am Ende.",en:"This topic covers capital letters at the start of sentences and in names, plus punctuation at the end of sentences."},
@@ -4733,30 +4737,29 @@ function glanceActivity(visible){
     kontoStatus.stand!=='bestaetigt'||kontoStatus.wartenBis>Date.now()||
     currentSyncRejections(localStorage,new Set(['kind:lern:'+glanceKid()])).length>0);
   let unclear=false;
-  function record(k,day,first){
+  function record(k,day){
     if(!glanceDay(day)){unclear=true;return;}
     known.add(k+day);
     days.add(day);
-    const prev=recent.get(k);
-    if(!prev||day>prev.day||day===prev.day&&first)recent.set(k,{k,day,first});
+    if(!recent.has(k)||day>=recent.get(k).day){
+      // For a tie retain the last occurrence in the recorded sequence.
+      recent.delete(k);
+      recent.set(k,{k,day});
+    }
   }
   function read(rows){
-    const assisted=new Set();
     for(const a of rows){
       if(!visible.has(a?.skill))continue;
       if(Object.hasOwn(a,'sheet')){
         sheet(a.sheet,a.skill,[a.day,a.help?1:a.level,a.ok?1:0]);
         continue;
       }
-      const id=a.skill+'|'+(a.qid||'');
       if(a.hintShown||a.exampleShown||a.solutionShown){
-        if(a.attempt===0)assisted.add(id);
-        if(a.solutionShown&&a.beforeTry===true)record(a.skill,a.day,false);
+        if(a.solutionShown&&a.beforeTry===true)record(a.skill,a.day);
         continue;
       }
       if(!Number.isInteger(a.attempt)||a.attempt<1||typeof a.ok!=='boolean'){unclear=true;continue;}
-      record(a.skill,a.day,parentFirstAnswer(a)&&a.ok&&a.help===false&&!a.example&&!assisted.has(id));
-      assisted.delete(id);
+      record(a.skill,a.day);
     }
   }
   // A full rolling window can lose an entire day. Only replay visible answer
@@ -4791,7 +4794,7 @@ function glanceActivity(visible){
         const row=item.row;
         if(!Array.isArray(row)||!consistent&&!scores.some(r=>JSON.stringify(r)===JSON.stringify(row)))continue;
         if(Object.hasOwn(item,'sheet'))sheet(item.sheet,k,row);
-        else if(!marked.has(JSON.stringify([k,...row.slice(0,3)])))record(k,row[0],false);
+        else if(!marked.has(JSON.stringify([k,...row.slice(0,3)])))record(k,row[0]);
       }
     }
   }
@@ -4806,154 +4809,178 @@ function glanceActivity(visible){
     else unclear=true;
   }
   const start=addDays(dayKey(),-6),count=[...days].filter(d=>d>=start).length;
-  const topics=[...recent.values()].sort((a,b)=>b.day.localeCompare(a.day)||Number(b.first)-Number(a.first)).slice(0,2);
-  return {count,last:topics[0]?.day,topics,unclear,pending,partial:pending||full||unclear};
+  const last=[...days].sort().at(-1);
+  const topics=[...recent.values()].reverse().filter(({k})=>['M','E'].includes(standOf(k)))
+    .sort((a,b)=>b.day.localeCompare(a.day)).slice(0,2);
+  return {count,last,topics,unclear,pending,partial:pending||full||unclear};
 }
-function glanceActivityHTML({count:n,last,partial,unclear}){
-  const de=PL()==='de';
-  let week=de?`An ${n===1?'einem':n} der letzten 7 Tage geübt`:`Practiced on ${n} of the last 7 days`;
-  if(!n)week=partial||!last
-    ?(de?'Für die letzten 7 Tage ist die Zahl der Übungstage unbekannt.':'The number of practice days in the last 7 days is unknown.')
-    :(de?'Für die letzten 7 Tage ist kein Übungstag erfasst.':'No practice days were recorded in the last 7 days.');
-  else if(partial)week=de
-    ?`In den letzten 7 Tagen ${n===1?'ist mindestens ein Übungstag':'sind mindestens '+n+' Übungstage'} erfasst.`
-    :`Practice was recorded on at least ${n} of the last 7 days.`;
-  const label=partial||!n?(de?'Letzte erfasste Übung am':'Last recorded practice on'):(de?'Zuletzt am':'Last practiced on');
-  const date=last?`${label} <time datetime="${last}">${glanceDate(last)}</time>`:(de?'Noch kein Übungsdatum verfügbar.':'No practice date is available yet.');
-  const note=unclear?`<p class="bq-muted">${de?'Bei einigen Einträgen ist unklar, ob oder wann in Big Quest geübt wurde.':'For some records, it’s unclear whether or when practice took place in Big Quest.'}</p>`:'';
-  return `<div class="pglance-activity"><strong>${week}</strong><span>${date}</span></div>${note}`;
+function glanceActivityHTML({count:n,last,partial,unclear,pending}){
+  const de=PL()==='de',date=last&&`<time datetime="${last}">${glanceDate(last)}</time>`;
+  let text;
+  if(!last){
+    if(pending)text=de?'Übungsdaten sind noch nicht bestätigt.':'Practice data hasn’t been confirmed yet.';
+    else if(unclear)text=de?'Das Übungsdatum lässt sich nicht sicher bestimmen.':'No reliable practice date is available.';
+    else text=de?'Noch kein Übungsdatum verfügbar.':'No practice date available yet.';
+  }else if(partial){
+    const week=!n?'':de?`In den letzten 7 Tagen ${n===1?'ist mindestens ein Übungstag':'sind mindestens '+n+' Übungstage'} erfasst. `
+      :`Practice was recorded on at least ${n} of the last 7 days. `;
+    text=week+(de?`Letzte erfasste Übung am ${date}.`:`Last recorded practice on ${date}.`);
+  }else if(!n)text=de?`Zuletzt am ${date} geübt`:`Last practiced on ${date}`;
+  else text=de?`An ${n===1?'einem':n} der letzten 7 Tage geübt · zuletzt am ${date}`
+    :`Practiced on ${n} of the last 7 days · most recently on ${date}`;
+  return `<div class="gl6date">${text}</div>`;
 }
-function glanceLine(icon,body){
-  return `<p class="bq-icon-line"><span aria-hidden="true">${icon}</span><span>${body}</span></p>`;
+function glanceLine(icon,body,tag='div'){
+  // Place linked prose in a paragraph so the presentation adapter keeps links inline.
+  return `<div class="gl6row"><span aria-hidden="true">${icon}</span><${tag}>${body}</${tag}></div>`;
 }
 function glanceChild(start=false){
   if(playerName())return esc(playerName());
   if(PL()==='de')return isTeacher()?(start?'Das Kind':'das Kind'):'Ihr Kind';
   return isTeacher()?(start?'The student':'the student'):(start?'Your child':'your child');
 }
-function glanceRecent({k,day,first}){
-  const date=glanceDate(day),link=parentQuestLink(k,true),name=glanceChild();
-  const sentence=PL()==='de'
-    ?`Am ${date} hat ${name} im Thema ${link} ${first?'eine Aufgabe auf Anhieb richtig gelöst':'geübt'}.`
-    :`On ${date}, ${name} ${first?'answered a question correctly on the first try in':'practiced'} ${link}.`;
-  return glanceLine(first?'⭐':'📖',sentence+' '+esc(GLANCE_TOPICS[k][PL()]));
+function glanceRecent(topics){
+  if(!topics.length)return '';
+  const de=PL()==='de',one=topics.length===1;
+  const heading=de?(one?'Zuletzt geübtes Thema mit sicherem Übungsstand':'Zuletzt geübte Themen mit sicherem Übungsstand')
+    :(one?'Most recently practiced topic rated secure':'Most recently practiced topics rated secure');
+  return glanceLine('⭐',`<strong>${heading}</strong>`+topics.map(({k})=>
+    `<br>${parentQuestLink(k)} · ${esc(GLANCE_TOPICS[k][PL()])}`).join(''),'p');
 }
 function glanceNews(base,now){
-  if(base.first||isTeacher())return '';
-  const de=PL()==='de',news=[],n=now.b-base.b,name=glanceChild(true);
-  if(Number.isInteger(base.b)&&n>0)news.push(de?`${name} hat ${n===1?'ein neues Abzeichen':n+' neue Abzeichen'} erhalten.`:`${name} earned ${n===1?'one new badge':n+' new badges'}.`);
-  if(rankIdx(base.rank)>=0&&rankIdx(now.rank)>rankIdx(base.rank))news.push(de?`${name} hat den Titel ${now.rank} erreicht.`:`${name} earned the title ${now.rank}.`);
+  if(base.first||isTeacher()||!glanceDay(base.at))return '';
+  const de=PL()==='de',news=[],n=now.b-base.b;
   if(schoolData()&&Array.isArray(base.closed))for(const s of now.closed){
-    if(base.closed.includes(s)||!gapQuests(s).length)continue;
-    const label=esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||s);
-    news.push(de?`Das Lernziel „${label}“ wurde geschlossen.`:`The learning goal “${label}” was closed.`);
+    if(base.closed.includes(s)||!glanceConfirmed(s,base.at))continue;
+    const label=esc((de?STANDARD_TEXT:STANDARD_TEXT_EN)[s]||'');
+    if(label)news.push(de?`das Lernziel „${s==='M-N3'?'Zahlen runden':label}“ erreicht`
+      :s==='M-N3'?'met the rounding goal':`met the learning goal “${label}”`);
   }
-  return news.length?glanceLine('🌱',`<b>${de?'Seit Ihrem letzten Besuch':'Since your last visit'}</b> · ${news.join(' ')}`):'';
+  if(Number.isInteger(base.b)&&base.b>=0&&n>0)news.push(de?`${n===1?'ein':n===2?'zwei':n} Abzeichen erhalten`
+    :`earned ${n===1?'one badge':n===2?'two badges':n+' badges'}`);
+  if(rankIdx(base.rank)>=0&&rankIdx(now.rank)>rankIdx(base.rank))news.push(de?`den Titel ${now.rank} erreicht`:`earned the title of ${now.rank}`);
+  if(!news.length)return '';
+  const list=new Intl.ListFormat(de?'de':'en-US').format(news);
+  return glanceLine('🌱',de?`<strong>Seit Ihrem letzten Besuch</strong> hat ${glanceChild()} ${list}.`
+    :`<strong>Since your last visit</strong>, ${glanceChild()} has ${list}.`);
 }
 // Check the simulation against the actual bounded score window. A correct
 // answer can itself push an older grade-level answer out of that window.
 function glanceForecast(p){
   if(!(p.right>0&&p.right<=20))return false;
   const rows=store.get('ev',{})[p.k]||[];
+  // A school rating without a recorded score cannot support a task count.
+  if(!rows.length)return false;
   const next=Array.from({length:p.right},()=>[dayKey(),2,1,true]);
   return secureEvidence(rows.concat(next).slice(-EVIDENCE_MAX));
 }
 function glanceGrade(key){
   return `<span class="pglance-grade">${PSTAND[PL()][key]}</span>`;
 }
-function glanceConfirmed(visible){
-  if(!schoolData())return null;
-  const closed=Object.values(gapVisibleClosures(gapData())).filter(c=>c.by==='app'&&visible.has(c.quest)&&glanceDay(c.at));
-  return closed.sort((a,b)=>b.at.localeCompare(a.at)).find(c=>parentGoalProof(c.quest)?.held)?.quest;
+function glanceConfirmed(s,since){
+  const c=gapData().closed[s];
+  if(c?.by!=='app'||!gapQuests(s).includes(c.quest)||!glanceDay(c.at)||c.at<since)return false;
+  const proof=parentGoalProof(c.quest);
+  return proof?.s===s&&proof.held&&proof.closed?.by==='app'&&proof.closed.quest===c.quest&&
+    glanceDay(proof.r.day)&&glanceDay(proof.v.held.day)&&proof.v.held.day>=proof.r.day&&
+    proof.v.held.day>=since&&proof.v.held.day<=c.at;
 }
-function glanceGoal(g,qs,pending){
+function glanceGoal(g,qs,pending,p){
   if(!qs.length)return '';
-  const de=PL()==='de',p=g&&gapProgress(g),k=p?p.k:qs[0],link=parentQuestLink(k,true);
+  const de=PL()==='de',k=p?p.k:qs[0],link=parentQuestLink(k);
   const proof=parentGoalProof(k),v=proof?.v;
-  const confirmed=proof?.held&&glanceDay(v.held.day)&&glanceDay(proof.r.day)&&v.held.day>=proof.r.day;
+  const confirmed=!pending&&proof?.held&&glanceDay(v.held.day)&&glanceDay(proof.r.day)&&v.held.day>=proof.r.day;
   let text=de?`Als Nächstes bietet sich das Thema ${link} an.`:`A good topic to practice next is ${link}.`;
   if(confirmed){
     const date=glanceDate(v.held.day);
     text=de?`Am ${date} wurde das Lernziel im Thema ${link} bestätigt.`
       :`On ${date}, the learning goal in ${link} was confirmed.`;
   }else if(g){
-    const goal=de?`Lernziel · Schuleinstufung ${glanceGrade(SL[g.st])}`:`Learning goal · School rating ${glanceGrade(SL[g.st])}`;
     const valid=proof?.s===g.s&&proof.r.day===g.day&&glanceDay(g.day)&&!v?.uncertain&&!pending&&
       (store.get('ev',{})[k]||[]).every(row=>glanceDay(row[0]));
-    text=de?`Zum Lernziel gehört das Thema ${link}.`:`This learning goal includes ${link}.`;
+    text=`<strong>${de?'Lernziel':'Learning goal'}</strong> · ${link} · ${esc(GLANCE_TOPICS[k][PL()])}`
+      +`<br><small>${de?'Einstufung der Schule':'School assessment'} · ${glanceGrade(SL[g.st])}</small>`;
     if(valid&&(v?.reached||!p.right)){
       const current=standOf(k),level=glanceGrade(SL[current]);
-      if(['M','E'].includes(current))text=de
-        ?`Im Thema ${link} hat ${glanceChild()} die Stufe ${level} erreicht. Die Bestätigung des Lernziels steht noch aus.`
-        :`In ${link}, ${glanceChild()} reached ${level}. The learning goal still needs confirmation.`;
-      else if(v?.reached?.kind==='reached'&&glanceDay(v.reached.day))text=de
-        ?`Am ${glanceDate(v.reached.day)} hat ${glanceChild()} im Thema ${link} die Stufe ${glanceGrade('m')} erreicht. Die Bestätigung des Lernziels steht noch aus.`
-        :`On ${glanceDate(v.reached.day)}, ${glanceChild()} reached ${glanceGrade('m')} in ${link}. The learning goal still needs confirmation.`;
+      if(['M','E'].includes(current))text+=de
+        ?`<br>In Big Quest hat ${glanceChild()} in diesem Thema die Stufe ${level} erreicht. Die Bestätigung des Lernziels steht noch aus.`
+        :`<br>In Big Quest, ${glanceChild()} has reached ${level} in this topic. The learning goal still needs confirmation.`;
+      else if(v?.reached?.kind==='reached'&&glanceDay(v.reached.day))text+=de
+        ?`<br>Am ${glanceDate(v.reached.day)} hat ${glanceChild()} in diesem Thema die Stufe ${glanceGrade('m')} erreicht. Die Bestätigung des Lernziels steht noch aus.`
+        :`<br>On ${glanceDate(v.reached.day)}, ${glanceChild()} reached ${glanceGrade('m')} in this topic. The learning goal still needs confirmation.`;
     }else if(valid&&glanceForecast(p)){
-      const n=p.right,bar=`<span class="pgapbar" aria-hidden="true"><i style="width:${Math.floor(p.frac*100+1e-9)}%"></i></span>`;
-      text=(de
-        ?`Wenn ${glanceChild()} im Thema ${link} ${n===1?'die nächste Aufgabe':'die nächsten '+n+' Aufgaben'} auf Klassenniveau beim ersten Versuch ohne Hilfe richtig beantwortet, ist in diesem Thema die Anforderung für die Stufe ${glanceGrade('m')} erfüllt.`
-        :`If ${glanceChild()} answers the next ${n===1?'grade-level question':n+' grade-level questions'} in ${link} correctly on the first try without help, the grade-level requirement for ${glanceGrade('m')} will be met in this topic.`)+` ${bar}`;
+      const n=p.right;
+      text+=de
+        ?`<br>Löst ${glanceChild()} ${n===1?'die nächste Aufgabe':n===2?'die nächsten beiden Aufgaben':'die nächsten '+n+' Aufgaben'} auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest hier die Stufe ${glanceGrade('m')} erreicht.`
+        :`<br>If ${glanceChild()} answers the next ${n===1?'grade-level question':(n===2?'two':n)+' grade-level questions'} correctly on the first try without help, ${glanceChild()} will reach ${glanceGrade('m')} in Big Quest for this topic.`;
     }
-    text=`<b>${goal}</b><br>${text}`;
   }
-  const others=qs.filter(q=>q!==k).map(q=>parentQuestLink(q,true));
+  const others=qs.filter(q=>q!==k).map(q=>parentQuestLink(q));
   if(others.length){
     const links=new Intl.ListFormat(de?'de':'en-US').format(others);
-    text+=de?` Zu diesem Lernziel ${others.length===1?'gehört':'gehören'} auch ${links}.`:` This learning goal also includes ${links}.`;
+    text+=de?`<br>Zu diesem Lernziel ${others.length===1?'gehört':'gehören'} auch ${links}.`:`<br>This learning goal also includes ${links}.`;
   }
-  return glanceLine('🎯',text);
+  return glanceLine('🎯',text,'p');
 }
 function glanceTitle(rank,progress){
   const de=PL()==='de',next=RANKS[rankIdx(rank)+1],icon=RANK_META[rank].icon;
-  const name=glanceChild(true);
-  let text=de?`${name} trägt den Titel <b>${rank}</b>.`:`${name} holds the title of <b>${rank}</b>.`;
+  const article=r=>/^[AEIOU]/.test(r)?'an':'a';
+  let text=de?`${glanceChild(true)} trägt den Titel <strong>${rank}</strong>.`
+    :`${glanceChild(true)} is ${article(rank)} <strong>${rank}</strong>.`;
   if(!next)return glanceLine(icon,text);
   const [secure,target,subjects,extending]=next;
   const rows=[
     [de?'Sichere Quests':'Secure quests',progress.secure,secure],
-    [de?'Vertretene Fächer':'Subjects represented',progress.subjects,subjects],
-    [de?`Davon Quests auf Stufe ${glanceGrade('e')}`:`Of those, quests at ${glanceGrade('e')}`,progress.extending,extending]
+    [de?'Fächer mit sicheren Quests':'Subjects with secure quests',progress.subjects,subjects],
+    [de?`Quests auf Stufe ${glanceGrade('e')}`:`Quests at ${glanceGrade('e')}`,progress.extending,extending]
   ].filter(([, ,required])=>required>0);
-  const missing=rows.findIndex(([,current,required])=>current<required);
-  if(missing>=0){
-    const n=rows[missing][2]-rows[missing][1];
-    if(missing===1){
-      text+=de?` Für <b>${target}</b> ist ${n===1?'in einem weiteren Fach eine sichere Quest':'in '+n+' weiteren Fächern jeweils eine sichere Quest'} nötig.`
-        :` To reach <b>${target}</b>, ${glanceChild()} needs a secure quest in ${n===1?'one more subject':'each of '+n+' more subjects'}.`;
-    }else{
-      const what=missing===0?(de?'sichere Quest':'secure quest'):(de?'Quest':'quest');
-      const level=missing===0?'':(de?' auf Stufe ':' at ')+glanceGrade('e');
-      text+=de?` Für <b>${target}</b> ${n===1?'fehlt noch eine '+what:'fehlen noch '+n+' '+what+'s'}${level}.`
-        :` ${name} needs ${n} more ${what}${n===1?'':'s'}${level} to reach <b>${target}</b>.`;
-    }
+  const n=secure-progress.secure,m=subjects-progress.subjects,e=extending-progress.extending;
+  const more=de?(m===1?'in einem weiteren Fach':`in ${m} weiteren Fächern`)
+    :(m===1?'in another subject':`in ${m} more subjects`);
+  const intro=de?` Für <strong>${target}</strong>`:` To become ${article(target)} <strong>${target}</strong>, ${glanceChild()} needs`;
+  if(n>0){
+    text+=intro+(de?(n===1?' fehlt noch eine sichere Quest':` fehlen noch ${n===3?'drei':n} sichere Quests`)
+      :(n===1?' one more secure quest':` ${n===3?'three':n} more secure quests`));
+    if(m>0&&m<=n)text+=de?`, davon mindestens eine ${more}${m>1?' je Fach':''}`
+      :`, including at least one ${m>1?'in each of '+m+' more subjects':more}`;
+    text+='.';
   }
-  const head=de?`Für ${target} nötig`:`Requirements for ${target}`;
-  const definition=de?`Eine Quest zählt als sicher, wenn sie die Stufe ${glanceGrade('m')} oder ${glanceGrade('e')} erreicht hat.`
-    :`A quest counts as secure when it reaches ${glanceGrade('m')} or ${glanceGrade('e')}.`;
-  return glanceLine(icon,text)+`<table class="bq-data-table" aria-label="${head}">
-    <thead><tr><th scope="col">${head}</th><th scope="col">${de?'Aktueller Stand':'Current progress'}</th></tr></thead>
-    <tbody>${rows.map(([label,current,required])=>`<tr><th scope="row">${label}</th><td>${current} ${de?'von':'of'} ${required}</td></tr>`).join('')}</tbody>
-  </table><p class="bq-muted">${definition}</p>`;
+  if(m>0&&m>n)text+=intro+(de?` ist noch ${more} ${m>1?'jeweils ':''}eine sichere Quest nötig.`
+    :` a secure quest ${m===1?'in one more subject':'in each of '+m+' more subjects'}.`);
+  if(e>0)text+=intro+(de?` ${e===1?'fehlt noch eine Quest':'fehlen noch '+e+' Quests'} auf Stufe ${glanceGrade('e')}.`
+    :` ${e===1?'one more quest':e+' more quests'} at ${glanceGrade('e')}.`);
+  const head=de?`Voraussetzungen für ${target}`:`Requirements for ${target}`;
+  const definition=de?'Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E).'
+    :'Quests rated Meeting expectations (M) or Extending (E) count as secure.';
+  const cells=rows.map(([label,current,required],i)=>
+    `<th id="glance-rank-${i}">${label}</th><td headers="glance-rank-${i}">${current} ${de?'von':'of'} ${required}</td>`);
+  return glanceLine(icon,text+`<table class="bq-stats" aria-label="${head}"><tbody><tr>${cells.join('')}</tr></tbody></table><small>${definition}</small>`);
 }
 function glanceHTML(visit){
   const grant=viewerGrant();
   if(grant&&!grant.scope.includes('learning'))return '';
-  const de=PL()==='de',nm=(grant?grantKidLabel(viewedKid()):'')||playerName()||viewedKid()||PT[PL()].child;
+  const de=PL()==='de',nm=(grant?esc(grantKidLabel(viewedKid())):'')||glanceChild(true);
   const visible=new Set(SUBJECTS.flatMap(questsIn)),activity=glanceActivity(visible);
   // During a refresh reuse the original visit, even after a new projection arrived.
   if(visit&&activity.pending)return '';
-  const g=activeGap(),base=visit||glanceBase(),now=glanceNow();
-  const focus=focusTopics().filter(k=>visible.has(k));
-  const qs=g?g.quests:[classTopics().find(k=>focus.includes(k))||focus[0]||glanceConfirmed(visible)||activity.topics[0]?.k].filter(Boolean);
-  const ideas=qs.flatMap(k=>(HELP_Q[k]?.[PL()][2]||[]).map(idea=>({k,idea})));
-  const pick=ideas.length?ideas[base.idea%ideas.length]:null;
-  const tip=pick?glanceLine('💡',`<b>${de?'Idee für zu Hause':'Idea for home'} · ${esc(WORLDS[pick.k].name)}</b><br>${parentHomeIdea(pick.idea)}`):'';
-  return `<div class="bq-card pcard pglance" id="pGlance"${activity.pending?' data-glance-pending':''}>
-    <div class="pglance-head bq-row"><h2 class="bq-title-large">1 · ${de?'Auf einen Blick':'At a glance'} · ${esc(nm)}</h2></div>
-    ${glanceActivityHTML(activity)}${glanceNews(base,now)}
-    ${activity.topics.map(glanceRecent).join('')}${glanceGoal(g,qs,activity.pending)}
-    ${glanceTitle(now.rank,rankProgress())}${tip}
+  const g=activeGap(),base=visit||glanceBase(),now=glanceNow(),progress=rankProgress();
+  const hasStand=activity.last||progress.secure||rankIdx(now.rank)>0;
+  // Do not turn the automatic starter set into an observed focus.
+  const hasFocusData=focusManualMode()||activity.last||progress.secure||
+    schoolData()?.tasks.some(t=>!t.pending&&!t.manual?.withdrawn);
+  const focus=hasFocusData?focusTopics().filter(k=>visible.has(k)):[];
+  const qs=g?g.quests:[classTopics().find(k=>focus.includes(k))||focus[0]].filter(Boolean);
+  const p=g&&gapProgress(g),k=p?p.k:qs[0];
+  const ideas=(HELP_Q[k]?.[PL()][2]||[]).map(parentHomeIdea);
+  if(k==='wordprob')ideas.unshift(de
+    ?`„Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie ${glanceChild()} zuerst: „Woran erkennst du, welche Rechnung passt?“`
+    :`“There are 12 kids on a bus. Five get off. How many are left?” First ask ${glanceChild()}, “How do you know which operation to use?”`);
+  const tip=ideas.length?glanceLine('💡',`<strong>${de?'Idee für zu Hause':'Try this at home'}</strong> · ${ideas[base.idea%ideas.length]}`):'';
+  return `<div class="bq-card pcard pglance" id="pGlance" lang="${de?'de':'en-US'}"${activity.pending?' data-glance-pending':''}>
+    <h2>1 · ${de?'Auf einen Blick':'At a glance'} · ${nm}</h2>
+    ${glanceActivityHTML(activity)}${activity.pending?'':glanceNews(base,now)}
+    ${glanceRecent(activity.topics)}${glanceGoal(g,qs,activity.pending,p)}
+    ${hasStand?glanceTitle(now.rank,progress):''}${tip}
   </div>`;
 }
 // The visit object is unique to this adult, child and opening of the parent area.
@@ -4977,7 +5004,11 @@ function refreshPendingGlance(){
   const occurrence=card.contains(active)?matchingLinks(card).indexOf(active):-1;
   card.replaceWith(next);
   bqPresent(next);qualifyParentLinks(next);bindParentTopicLinks(next);
-  if(occurrence>=0)matchingLinks(next)[occurrence]?.focus({preventScroll:true});
+  if(occurrence>=0){
+    // If the secure row disappears, retain focus on the same Quest in the goal.
+    const remaining=matchingLinks(next);
+    (remaining[occurrence]||remaining[0])?.focus({preventScroll:true});
+  }
 }
 function bindParentTopicLinks(body){
   body.querySelectorAll('[data-psubj],[data-pmore],[data-pquest]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault(); navigateParent('#eltern/fach/'+(b.dataset.psubj||b.dataset.pmore||b.dataset.pquestSubject)+(b.dataset.pquest?'/'+b.dataset.pquest:'')); }));

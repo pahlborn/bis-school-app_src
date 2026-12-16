@@ -71,7 +71,7 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
   await page.waitForSelector('#home:not([hidden])');
   const v = (skill, n, t) => Array.from({ length: n }, (_, i) => ({ day: tag(-t[i % t.length]), skill, level: 2, attempt: 1, ok: true, help: false }));
   const f = v('forces', 12, [1, 2, 3, 4]);
-  await page.evaluate(([id, d]) => { for (const [k, x] of Object.entries(d)) localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(x)); }, [ID('mia'), { attempts: v('numbers', 6, [1, 2, 3]).concat(f), ev: { forces: f.map((x) => [x.day, 2, 1]) } }]);
+  await page.evaluate(([id, d]) => { for (const [k, x] of Object.entries(d)) localStorage.setItem('bq2_' + id + '__' + k, JSON.stringify(x)); }, [ID('mia'), { attempts: v('numbers', 3, [1, 2, 3]).concat(f), ev: { numbers: v('numbers', 3, [1, 2, 3]).map(x => [x.day, 2, 1]), forces: f.map((x) => [x.day, 2, 1]) } }]);
   await page.locator('#adultBtn').click();
   await anmelden(page, 'adult', 'papa', C.papa); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#pMenu');
@@ -82,7 +82,7 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
     assert.ok(infos.length >= 8, `${lang}: ⓘ texts collected (${infos.length})`);
     // T17
     const z = alles.match(ZEIT); assert.equal(z, null, `${lang}: time word: ${z && z[0]}`);
-    assert.match(alles, lang === 'de' ? /die nächsten \d+ Aufgaben auf Klassenniveau beim ersten Versuch ohne Hilfe richtig/ : /next \d+ grade-level questions in .*correctly on the first try without help/, `${lang}: gap progress in tasks`);
+    assert.match(alles, lang === 'de' ? /die nächsten \d+ Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig/ : /next \d+ grade-level questions correctly on the first try without help/, `${lang}: gap progress in tasks`);
     // T12
     for (const w of STREICHEN) assert.ok(!alles.includes(w), `${lang}: struck out: ${w}`);
     for (const w of NUR_DATENSCHUTZ) assert.ok(!alles.includes(w), `${lang}: only in privacy: ${w}`);
@@ -94,7 +94,7 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
   }
   await elternMenueAktion(page,'.phdr [data-plang="de"]');
   // A single activity summary replaces the generic success heading (#446).
-  assert.equal(await page.locator('#pGlance .pglance-activity').count(),1);
+  assert.equal(await page.locator('#pGlance .gl6date').count(),1);
   assert.doesNotMatch(await page.locator('#aboutBody').innerText(),/Das gelingt/);
   // pressed ? readable: white on blue
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
