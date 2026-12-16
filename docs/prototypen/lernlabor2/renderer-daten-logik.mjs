@@ -238,8 +238,8 @@ export function createDatenLogikRenderer(M,H,C){
  }
  function prompt(task){
   if(task.typeId==='G3-CODE-CONCURRENT'){
-   const one=task.seed.rates[0]===1,unit=lang==='de'?(one?'Feld':'Felder'):(one?'cell':'cells');
-   return task.prompt[lang].replace(lang==='de'?'Feld(er)':'cell(s)',unit);
+   const [a,b]=task.seed.rates,unit=n=>lang==='de'?(n===1?'Feld':'Felder'):(n===1?'cell':'cells');
+   return task.prompt[lang].replace(lang==='de'?'Feld(er)':'cell(s)',unit(a)).replace(lang==='de'?`B geht ${b}.`:`B moves ${b}.`,lang==='de'?`B geht ${b} ${unit(b)}.`:`B moves ${b} ${unit(b)}.`);
   }
   return lang==='de'&&task.typeId==='G3-CHANCE-NOREPLACE'?task.prompt.de.replace(`zwei ${w(task.seed.target)} Karten`,`zwei ${L.cardAdjective[task.seed.target]} Karten`):task.prompt[lang];
  }
