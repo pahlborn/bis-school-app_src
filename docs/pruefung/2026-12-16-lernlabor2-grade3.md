@@ -1,6 +1,16 @@
 # Lernlabor 2 · Grade 3 · Liefer- und Prüfnachweis
 
-Initiative **BQ-LL-G3** · Epic **BQ-LL-G3-E1** · Zielrevision **V2 unverändert** · begonnen 16.12.2026 · Bericht durch Atlas. **Zwischenstand: Gesamtprüfung offen.**
+Initiative **BQ-LL-G3** · Epic **BQ-LL-G3-E1** · Zielrevision **V2 unverändert** · begonnen 16.12.2026 · Bericht durch Atlas. **R1-Gesamtstand benötigt Nacharbeit, keine Abnahme.**
+
+Der vollständige erste Prüfstand ist ROOT `13f900b1e0d36d622b03c1b2accce6d821ca7516` / Owner `786bc3edb7332a98a5b2530b45b4e9975df5d506`, HTML 3329868 Byte, SHA256 `ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441`. [Eigene Owner-Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784792312), [standgebundener Bericht](../prototypen/lernlabor2/rueckgabe-r2.md). Frühere Tabellen unten dokumentieren den Aufbau und ersetzen die folgenden unabhängigen R1-Urteile nicht.
+
+| Tatsächliche unabhängige Prüfung | Ergebnis und notwendige Folge |
+|---|---|
+| [Nova …-11](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785204648) | LL2-UI FAIL: BQ-Fach-/Questkarten fehlen, Papierübergang/Rückkehr nicht sichtbar; mobile Redundanz als MINOR. Vier Punkte mit tatsächlichen Bildern, kein neuer Funktions-/Kindnachweis. |
+| [LEXA …-12](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785515261) | HELP/TEXT FAIL: falsche Additions-/Skalenhinweise, Lösungen ohne hinreichenden Uhr-/Skalen-/Mittel-/Modalwertweg, semantisches BQ-Antwortleck. 129 Typtexte/258 Instanzen statisch gelesen, 17 Einträge tatsächlich im Chromium; keine Abnahme aller 674 BQ-Hinweise. |
+| [Sentinel …-13](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7785516495) | COV-2 PASS; HELP/STATE/UI/E2E FAIL: Suche tippt rückwärts, BQ-Hinweis nennt gesuchte 3, Papier-/Rückweg außerhalb Sicht; Notizexport MINOR. 708 BQ-Fälle, 1376 Source-Proben, 691 Hinweisschritte und vier wirksame Gegenkontrollen mit Grenzen; vollständige WAY-Semantik ausdrücklich offen. |
+
+Nacharbeit läuft an separaten Autoren-/Ownerzweigen. Root-Freeze und Originalberichte werden nicht umdatiert. Sichere BQ-Hinweise werden endlich redaktionell entschieden und per Quelle/Inventur/Fingerprints gebunden; kein weiterer heuristischer Freigabeversuch. Argus prüft die exemplarischen Handlungen zusätzlich gegen die Quellenmatrix. Erst am neuen tatsächlichen Stand können betroffene Kriterien gezielt nachgeprüft werden.
 
 Maßgeblich ist der [freigegebene Auftrag mit Abnahmekriterien](../konzept/lernlabor2-grade3.md). Dieser Bericht verknüpft tatsächliche Lieferungen und unabhängige Prüfungen; er ersetzt weder deren Rohbelege noch Peters spätere Anwenderabnahme. Keine App-Veröffentlichung und keine BQ-Änderung.
 
