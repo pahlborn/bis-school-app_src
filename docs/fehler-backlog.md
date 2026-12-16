@@ -176,3 +176,37 @@ Peter berichtet die anhaltende Anzeige nach jedem Neuladen und bereits sichtbare
 - **Fund (Peter, 10.12.2026, Testsystem, Elternbereich › Einstellungen):** Die Pfeile der Listeneinträge (z. B. „Extras ›“, „Kalender-Erinnerung (freiwillig) ›“) stehen direkt hinter dem Text statt an einer festen Stelle.
 - **Entscheidung (Peter, 10.12.2026):** Prüfen, sobald Atlas 1 mit der UI-Umsetzung komplett durch ist. Pfeil rechts außen; erlaubt der Styleguide das nicht, ganz links. In jedem Fall einheitlich in der gesamten App.
 - **Stand:** offen, Prüfung nach Abschluss der UI-Umsetzung.
+
+## F-013 · Geräte · Zweck fehlt und Angaben zur Aktivität sind missverständlich
+
+**Offen · P2 · TXT / UX / DOC · T-011 · R01 · 16.12.2026**  
+Anwenderabnahme, erfasst durch Atlas-4-Test-BQ. [TEST 0.166.10-beta](https://github.com/big-quest-test/big-quest-test.github.io/commit/3719513e4ff30ac4062f14164d1aa67fd6212b36). Gerät und Browser der Meldung unbekannt. Die Unklarheit erschwert Eltern die Entscheidung, welche Verbindung sie entfernen können.
+
+- **Zuordnung** · [PI 01 „Zugang und Konten“](https://github.com/pahlborn/bis-school-app_src/issues/459#issuecomment-7763793876) · Epic „Geräteverbindungen“ · Kapitel „Gerät hinzufügen, ansehen und entfernen“ · Seite 21 · [#451](https://github.com/pahlborn/bis-school-app_src/issues/451). Epic-Code, Zielrevision und User-Story-Code offen. T-011 bleibt die ursprüngliche Meldungs-ID. Redaktionelle Prüfung durch LEXA vorgesehen.
+- **Reproduktion** · Als Elternteil „Mein Profil › Zugang und Sicherheit › Geräte“ öffnen. Einführung und Hinweise lesen. In der Elternhilfe „Wie verbinde ich ein weiteres Gerät?“ und den zugehörigen Handbuchabschnitt vergleichen.
+- **Ist** · Die [Seite](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L28134-L28136) beginnt mit dem Entfernen einer Verbindung. Der Zweck der Liste fehlt. Das Verhältnis von Person, Gerät, Browser, App und Verbindung bleibt schwer verständlich. „Die Aktivität kann auch die Aufnahme des Geräts sein“ lässt offen, was man aus dem Datum über die tatsächliche Nutzung schließen kann. Der Entwicklungshinweis beantwortet diese Fragen nicht.
+- **Hilfe geprüft** · Die [FAQ](https://github.com/pahlborn/bis-school-app_src/blob/7ba372e9250c1e6944e6f737a20435bc40d36671/index.html#L6195) erklärt das Verbinden. Das [Handbuch](https://github.com/pahlborn/bis-school-app_src/blob/7ba372e9250c1e6944e6f737a20435bc40d36671/index.html#L6084) erwähnt Anzeigen und Hinzufügen. In diesen Passagen fehlen Zweck, Mehrfacheinträge, Aussagekraft der Aktivität und Bedeutung des Entfernens. Ergänzungsbedarf bestätigt.
+- **Soll und Nachprüfung R-011** · Ein sehr kurzer Einleitungsabsatz erklärt den Nutzen direkt auf der Seite. Eltern können bei einem gemeinsam genutzten Gerät die Einträge unterscheiden, das Aktivitätsdatum einordnen und entscheiden, wann sie eine Verbindung entfernen sollten. Verständlichkeit und Übereinstimmung von Seite, Hilfe und Handbuch prüfen. Keine konkrete Formulierung vorgegeben.
+- **Prüfgrenze** · Textabgleich am ausgelieferten Stand. Kein Funktionsfehler gemeldet. Keine Umsetzung beauftragt. Korrektur-Commit, Zielversion, Nachprüfung und Abnahme offen.
+
+## Bereits erfasste Abnahmebefunde · 16.12.2026 · R01
+
+Bestehende IDs bleiben erhalten. Die folgenden Verweise bündeln den Bearbeitungsstand ohne doppelte Tickets. Maßgeblich sind [#457 R02](https://github.com/pahlborn/bis-school-app_src/blob/ed4372031f962ae00507e34935c0c628d8a5dc07/docs/konzept/entscheidungen/457/R02.md) und [#456 A](https://github.com/pahlborn/bis-school-app_src/issues/456). Stand wie F-013. Prüfgrundlage [ATLAS-EL R02](https://github.com/pahlborn/agentarium/blob/0dfc67139e541221f3686f68c33b159e82002b89/ATLAS-ENTWICKLUNGSLEITFADEN.md). Keine Startfreigabe.
+
+**PI 03 · Lernentwicklung verstehen · Epic „Auf einen Blick“ · Kapitel 5.10**  
+Epic-Nummer offen. Die Zuordnungen folgen dem Planungsstand von [#457](https://github.com/pahlborn/bis-school-app_src/issues/457). Bei den Prüfungen fachliche Wirkung und Darstellung getrennt bewerten.
+
+| Meldung | Befund und aktueller Status | Prüfreferenz |
+| --- | --- | --- |
+| T-010 | P1 offen. Zuletzt bearbeitete Themen verdrängen belegte Stärken. Zwei Verläufe mit identischem letztem Treffer und unterschiedlichem Lernstand vergleichen. Nur tatsächlich geübte, berechtigte M/E-Themen dürfen als sicher erscheinen. | 457-US2-Z |
+| T-001 | Frühere P1-Bewertung korrigiert. Symbole gehören zu V197. Konsistenz der Vorlage und kompakte Darstellung prüfen. Kein pauschaler Entfernungsauftrag. | 457-US1-S bis 457-US5-S |
+| T-002 | Frühere P1-Bewertung korrigiert. Balken im Kontext eines aktiven Lernziels prüfen. Seine bloße Existenz ist kein bestätigter Fehler. | 457-US3-S |
+| T-003 | Offen. Gewichtung der Aktivitätsangaben, Tabellenkopf und Ausrichtung weichen von E3 ab. Mit konsolidierter Freigabe und gleichen Daten vergleichen. | 457-US1-S, 457-US4-S |
+| T-004 | P2 offen. Zwei Erfolge am selben Tag erzeugen nahezu identische Sätze. Zusammen mit T-010 prüfen. | 457-US2-S |
+| T-005 | P2 bedingt reproduziert. Technischer Profilwert gelangt in Erfolgstext. Bei leerem Namen greift dort die neutrale Anrede. Herkunft im gemeldeten Fall offen. | 457-US2-Z/S |
+| T-006 | P2 offen. Ohne gesichertes Datum ist die Aussage zu unbekannten Übungstagen unverständlich. | 457-US1-Z/S |
+| T-007 | P2 offen. Mehrere Hinweise beschreiben dieselbe Datenlücke. Beliebige Überschneidungen mit Ladezustand, Pause und Lücken prüfen. | 457-US1-Z/S |
+| T-008 | P2 offen. Verschachtelte Lernzielprognose erschwert das Verständnis der Bedingungen. Verständlichkeit und fachliche Gültigkeit getrennt prüfen. | 457-US3-Z/S |
+
+**PI 01 · Zugang und Konten · Epic „Identität und Profil“ · T-009**  
+Doppelter Klammerzusatz im Elternkopf. [#458](https://github.com/pahlborn/bis-school-app_src/pull/458) dokumentiert die Gegenprobe. Eine Klammer kann im Anzeigenamen stehen, die Anwendung ergänzt den Login. Kein automatischer doppelter Zusatz nachgewiesen. Keine Bereinigung gespeicherter Werte. Referenz #456 A, Abnahme offen.
