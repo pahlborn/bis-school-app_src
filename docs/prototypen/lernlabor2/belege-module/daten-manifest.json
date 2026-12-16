@@ -1,0 +1,50 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-08",
+  "epic": "BQ-LL-G3-E1",
+  "goalRevision": "V2 unverändert",
+  "role": "Actual native Codex module developer",
+  "baseline": "0deb79efc1ba9e62c3f98850f039b24fc403c560",
+  "commit": "d489266ff53fcc4019d50911361eb12d44687067",
+  "worktree": "/workspace/work/bq-grade3-daten-20261216",
+  "clean": true,
+  "files": [
+    {
+      "path": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+      "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+      "sha256": "acebf6a54eff09ae881a41c7aeee6cd6bdfe9dda4673fe63ea5008fc545b6ea8"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+      "sha256": "42615d7698bb016d015aad5b51cb3f4565b26095253676a042a298cde95663c9"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+      "sha256": "157818f15a399b8415f727013b423af1d96f8e1b5a730198f5a97210d9d5d4f0"
+    }
+  ],
+  "modelNormalFailureRecoveryEvidence": "/tmp/dlc-model-results.json",
+  "chromiumComponentEvidence": "/tmp/dlc-browser-results.json",
+  "finalDeltaEvidence": "/tmp/dlc-paper-results.json",
+  "proofBoundaries": [
+    "116 route model checks and 232 Chromium initial views cover the final action/render behavior; they precede only the final generate(task.paper) parameter binding",
+    "Final task.paper delta independently checked for both fixed model variants and both real-material component views in 390px Chromium",
+    "No owner-shell integration, device, Safari, screen reader, real pupil activity or learning impact proof"
+  ],
+  "artifacts": [
+    "/tmp/dlc-checks.mjs",
+    "/tmp/dlc-browser.mjs",
+    "/tmp/dlc-paper-check.mjs",
+    "/tmp/dlc-components.html",
+    "/tmp/dlc-components-final.html",
+    "/tmp/dlc-code-wide.png",
+    "/tmp/dlc-population-wide.png",
+    "/tmp/dlc-carroll-narrow.png",
+    "/tmp/dlc-scale-narrow.png",
+    "/tmp/dlc-model-narrow.png",
+    "/tmp/dlc-model-paper-final-narrow.png"
+  ],
+  "sourceR2": "d4929a2b561efdb13ba15e55bbe304e671d98049; Population semantics read, no local source JSON change"
+}

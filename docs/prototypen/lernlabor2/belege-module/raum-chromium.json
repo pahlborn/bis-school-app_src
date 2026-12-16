@@ -1,0 +1,13 @@
+{
+  "browser": "156.0.8078.79",
+  "layouts": 624,
+  "actionButtons": 5214,
+  "sizes": [
+    390,
+    820,
+    1280
+  ],
+  "errors": [],
+  "timerObservedMilliseconds": 31.600000001490116,
+  "scope": "Actual page.setContent component UI with network blocked; no complete shell, file opening, device, child, screen-reader or real activity evidence"
+}

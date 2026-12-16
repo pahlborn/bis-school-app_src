@@ -1,0 +1,18 @@
+{
+  "cases": 12,
+  "widths": [
+    390,
+    820,
+    1280
+  ],
+  "languages": [
+    "de",
+    "en"
+  ],
+  "variants": [
+    0,
+    1
+  ],
+  "scope": "Only changed visible net labels, attachment actions, 3 actual fold geometries and overflow rechecked",
+  "errors": []
+}

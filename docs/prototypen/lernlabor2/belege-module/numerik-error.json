@@ -1,0 +1,7 @@
+{
+  "invalidBoundaryCases": 11,
+  "semanticErrorCases": 13,
+  "taskAndWayIsolation": 60,
+  "wrongClosedAnswers": 104,
+  "negativeCompensation": true
+}
