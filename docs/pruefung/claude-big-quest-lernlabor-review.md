@@ -6,24 +6,33 @@ Auftrag `BQ-LL-CLAUDE-EINDRUCK-20261215` · Prüfdatum 15.12.2026 · Nur Prüfun
 
 - **erledigt:** Ich habe alle 7 Bedienwege, 6 Bestandsbeispiele mit Hilfen und 2 Werkzeuge im Browser durchgespielt. Dazu kamen der Hilfe-Code des Labors, die BQ-Hilfen auf `main` und 4 Buchseiten.
 - **als Nächstes:** Vor jeder Übernahme muss die Labor-Hilfe so umgebaut werden, dass sie das Ergebnis nicht vorwegnimmt.
-- **brauche von dir:** Nur eine Sache: Die drei Original-PDFs (Oxford-Schulbuch, zwei Ontario-Teile) liegen seit heute im **öffentlichen** Repo (Abschnitt 1).
+- **brauche von dir:** nichts.
 - **Gesamteindruck:** Das Labor ist sorgfältig gebaut und ehrlich beschriftet, aber didaktisch ungleich. Einige Bausteine lassen ein Kind wirklich selbst denken. Viele andere sagen ihm die Lösung, bevor es denkt.
 - **Stärkster Nutzen:** Hunderter, Zehner und Einer tauschen, ohne dass sich der Wert ändert (D1). Dazu kommen eigene Sprünge am Zahlenstrahl (D3), Belegsätze markieren (D5) und echtes Messen ohne vorgetäuschte Bewertung.
 - **Größtes Problem:** „Zeig mir, wie“ verrät im Labor oft schon im 2. bis 4. Schritt das Ergebnis. In BQ heißt das „Zeig mir die Lösung“ und wird als Hilfe protokolliert. Eine 1:1-Übernahme würde also Lösungen verraten und den Lernnachweis verfälschen.
 - **Empfehlung:** Nichts gesammelt übernehmen. Erst die Hilfe-Regel klären, dann D1 und D3 als einen kleinen BQ-Versuch mit Kind testen.
 
-## 1. Vorab: öffentliche Original-PDFs
+## 1. Zielsetzung des Lernlabors (mein Verständnis)
 
-- [Sicher] `e0cbc18` („docs: retain original Ontario and Oxford PDFs for the learning lab“, 15.12.2026) legt auf `mock/lernaufgaben-ui-20261128` drei Dateien unter `docs/quellen/lernlabor/` ab:
-  - das vollständige Schulbuch *Oxford Mathematics PYP 3* (2019, 14,9 MB);
-  - zwei Teile des Ontario-Grade-3-Auszugs (16,8 MB und 15,8 MB).
-- [Sicher] Das Repository ist öffentlich.
-- [Sicher] Die README nennt deinen Auftrag vom 15.12.2026 als Grund.
-- [Wahrscheinlich] Das Oxford-Buch ist ein urheberrechtlich geschütztes Verlagswerk. Eine Veröffentlichung im Volltext ist ohne Lizenz nicht gedeckt.
-- [Vermutung] Die Lizenz der Ontario-Dateien habe ich nicht geprüft.
-- [Sicher] Das widerspricht der bisher geltenden Regel: keine geschützten PDFs im öffentlichen Repo.
-- [Sicher] Ein späteres Löschen der Dateien entfernt sie **nicht** aus der Git-Historie. Das kann nur der Zweigverantwortliche durch Neuschreiben des Zweigs erledigen. Ich habe nichts davon angefasst.
-- [Sicher] Für diesen Bericht reichen Quellenregister, Seitenangaben und kurze Zitate. Die PDFs selbst braucht der Bericht nicht.
+Das Lernlabor ist ein Erprobungsraum **vor** BQ. Dort werden Aufgaben, digitale Bedienungen, Erklärhilfen und analoge Alternativen ausprobiert, bevor etwas übernommen wird. Ich messe es an fünf Zielen:
+
+1. **Denken sichtbar machen, nicht nur richtig/falsch.** Gemeint sind Zerlegung, Stellenwertbeziehungen, gewählte Zwischenschritte, Textbelege und kontrollierte Vergleiche. Eine aufwendigere Eingabe ist nicht automatisch besser.
+2. **„Show me how“ soll verständlich sein.** Handlung, Darstellung, ein kurzer Satz und die Begründung passen zusammen. Eine dichte Zahlenfolge hilft einem Achtjährigen nicht.
+3. **Mental Maths ist ein Strategierepertoire.** Dazu gehören Zerlegen, Ergänzen, Ableiten, Umordnen, Ausgleichen und Gegenprobe, gewählt nach Zahlenstruktur. Es heißt nicht schnell rechnen, und es gibt nicht eine Erklärung je Familie.
+4. **Digital nur, wo es dem Verstehen hilft.** Sonst kommen echtes Material, echte Tätigkeit oder ein Übungsblatt zum Einsatz. Ergebnisse werden nicht digital erfunden.
+5. **An BQ anschließen, ohne eine zweite Steuerung zu erfinden.** Anschlussstellen sind Aufgabensteuerung, Practice of the day, Übungsblätter und Evaluationen. Oxford und Ontario begründen oder hinterfragen Entwürfe, sie sind keine Produktregeln.
+
+Die Befunde unten prüfen das Labor gegen genau diese Ziele:
+
+| Ziel | Befunde |
+|---|---|
+| Ziel 1 | 2, 4, 5 |
+| Ziel 2 | 1, 7 |
+| Ziel 3 | 3 |
+| Ziel 4 | Stärken |
+| Ziel 5 | 1 und Abschnitt 5 |
+
+Die drei Original-PDFs bleiben laut Peter bewusst im Repo.
 
 ## 2. Zweckfrage in eigenen Worten und Antwort
 
@@ -103,7 +112,7 @@ Die Stichprobe umfasst 6 von 177 Familien. Aussagen über „alle Hilfen“ sind
   - „Show me the answer“ = `showWorked`, Z. 3513: protokolliert `solutionShown:true` (Z. 3523) und zählt die Aufgabe als unterstützt.
   - „Show me an example“ = `bridgeFor`, Z. 2260: eine leichtere Parallelaufgabe mit anderen Zahlen.
   - Die Lernnachweis-Auswertung unterscheidet danach (Z. 4548, 4642).
-- **Bedeutung für das Kind:** [Hypothese] Wer nach dem ersten Stocken Hilfe öffnet, liest das Ergebnis ab, statt den nächsten eigenen Schritt zu finden.
+- **Bedeutung für das Kind:** [Hypothese] Wer nach dem ersten Stocken Hilfe öffnet, liest das Ergebnis ab, statt den nächsten eigenen Schritt zu finden. Peters Kritik an der Verständlichkeit wird dadurch nicht gelöst, sondern umgangen: Die Hilfe ist kürzer, nimmt aber das Denken ab.
 - **Bedeutung für BQ:** [Sicher] Würde die Labor-Hilfe als BQ-„Show me how“ übernommen, gäbe es Lösungen ohne `solutionShown`-Eintrag. Der Lernnachweis würde dann „ohne Hilfe gelöst“ melden, obwohl das Kind die Lösung gesehen hat.
 - **Empfehlung:**
   - Nur der erste, wirklich offene Schritt der Labor-Pläne passt zu BQ-„Show me how“. Beispiel: „Wie weit ist es von 24 bis zur nächsten Zehnerzahl?“
