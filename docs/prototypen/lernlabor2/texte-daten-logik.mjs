@@ -668,7 +668,24 @@ export const DATEN_LOGIK_TEXTS = {
       "tool": "Mein gewähltes Werkzeug",
       "modelQuestion": "Welche Frage wollen wir lösen?",
       "paperScale": "Unsere gewählten Maße und die Einheit",
-      "discussButton": "Arbeitsstand besprechen"
+      "discussButton": "Arbeitsstand besprechen",
+      "workedMean": "Verteile alle {total} Würfel gleichmäßig auf die {groups} Gruppen. Jede Gruppe hat dann {mean} Würfel. Diese Anzahl ist der Mittelwert.",
+      "workedMeanTotal": "Die ursprünglichen Gruppen enthalten {values} Würfel: insgesamt {total}.",
+      "workedCollectCubes": "Fasse alle {total} Würfel zusammen, bevor du sie verteilst.",
+      "workedEqualShares": "Gleich große Würfelgruppen",
+      "workedShare": "Gruppe {group}: {mean} Würfel, gleicher Anteil",
+      "workedMode": "Vergleiche, wie oft jeder ursprüngliche Wert vorkommt. Die Werte mit der höchsten Häufigkeit sind die Modalwerte.",
+      "workedOriginalFrequencies": "Ursprüngliche Werte und ihre Häufigkeiten",
+      "workedHighestFrequency": "Höchste Häufigkeit",
+      "workedModeOne": "Der ursprüngliche Wert {values} kommt {frequency}-mal vor. Er hat die größte Häufigkeit und ist der Modalwert.",
+      "workedModeMany": "Die ursprünglichen Werte {values} kommen jeweils {frequency}-mal vor. Sie teilen die größte Häufigkeit und sind die Modalwerte.",
+      "cardAdjective": {
+        "red": "rote",
+        "blue": "blaue"
+      },
+      "workedOriginalValue": "Ursprünglicher Wert",
+      "workedTallies": "Strichliste",
+      "workedFrequency": "Häufigkeit"
     }
   },
   "en": {
@@ -1339,7 +1356,20 @@ export const DATEN_LOGIK_TEXTS = {
       "tool": "The tool I chose",
       "modelQuestion": "Which question do we want to solve?",
       "paperScale": "Our chosen dimensions and unit",
-      "discussButton": "Discuss my work"
+      "discussButton": "Discuss my work",
+      "workedMean": "Share all {total} cubes equally among the {groups} groups. Each group then has {mean} cubes. That amount is the mean.",
+      "workedMeanTotal": "The original groups contain {values} cubes: {total} in all.",
+      "workedCollectCubes": "Collect all {total} cubes before sharing them.",
+      "workedEqualShares": "Equal groups of cubes",
+      "workedShare": "Group {group}: {mean} cubes, an equal share",
+      "workedMode": "Compare how often each original value occurs. The value or values with the highest frequency are the modes.",
+      "workedOriginalFrequencies": "Original values and their frequencies",
+      "workedHighestFrequency": "Highest frequency",
+      "workedModeOne": "The original value {values} occurs {frequency} times. Its frequency is the highest, so it is the mode.",
+      "workedModeMany": "The original values {values} each occur {frequency} times. They share the highest frequency, so they are the modes.",
+      "workedOriginalValue": "Original value",
+      "workedTallies": "Tallies",
+      "workedFrequency": "Frequency"
     }
   }
 };
