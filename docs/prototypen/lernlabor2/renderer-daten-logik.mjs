@@ -236,7 +236,13 @@ export function createDatenLogikRenderer(M,H,C){
   const [a,b]=task.seed.rates,unit=n=>lang==='de'?(n===1?'Feld':'Felder'):(n===1?'cell':'cells');
   return format(C.types[task.typeId].paper,{a,b,beats:task.seed.beats,unitA:unit(a),unitB:unit(b)});
  }
- const prompt=task=>lang==='de'&&task.typeId==='G3-CHANCE-NOREPLACE'?task.prompt.de.replace(`zwei ${w(task.seed.target)} Karten`,`zwei ${L.cardAdjective[task.seed.target]} Karten`):task.prompt[lang];
+ function prompt(task){
+  if(task.typeId==='G3-CODE-CONCURRENT'){
+   const one=task.seed.rates[0]===1,unit=lang==='de'?(one?'Feld':'Felder'):(one?'cell':'cells');
+   return task.prompt[lang].replace(lang==='de'?'Feld(er)':'cell(s)',unit);
+  }
+  return lang==='de'&&task.typeId==='G3-CHANCE-NOREPLACE'?task.prompt.de.replace(`zwei ${w(task.seed.target)} Karten`,`zwei ${L.cardAdjective[task.seed.target]} Karten`):task.prompt[lang];
+ }
  return {given,route,worked,hint,hintCount,prompt,paper};
 }
 export const DATEN_LOGIK_STYLE = `
