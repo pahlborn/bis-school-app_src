@@ -97,6 +97,7 @@ export function createRaumMessenRenderer(M,H,C){
   const s=task.seed,data={...s,time:s.time===undefined?'':M.clockText(s.time),start:s.start===undefined?'':M.clockText(s.start),object:T.objects[s.object],words:T.words[s.word],sw:s.source?.[0],sh:s.source?.[1],tw:s.target?.[0],th:s.target?.[1],aDims:s.a?.join?.('×'),bDims:s.b?.join?.('×'),train:s.train?.map(ref).join(', '),tree:s.tree===undefined?'':ref(s.tree),startCell:Array.isArray(s.start)?ref(M.cell(...s.start)):''};
   return format(T.prompts[task.kind],data);
  }
+ function paper(task){return format(T.paper[task.kind],task.seed);}
  function given(task){
   const s=task.seed,k=task.kind;
   switch(k){
@@ -135,7 +136,7 @@ export function createRaumMessenRenderer(M,H,C){
   const numeric=(key,title)=>input(r,key,f[key],title,'inputmode="decimal"');
   const ans=(title=T.answer)=>input(r,'answer',st.answer,title,k==='read'||k==='hour'||k==='elapsed'?'inputmode="text" placeholder="h:mm"':'inputmode="decimal"');
   const choose=(values,key='choice')=>buttons(r,values.map(([value,t])=>[{type:key,value},t,f[key==='choose-unit'?'unit':key]===value]));
-  if(r==='paper')return `<h4>${esc(T.paperTitle)}</h4><p>${esc(prompt(task))}</p><p>${esc(T.paper[k])}</p><p class="rmm-note">${esc(T.paperReason)}</p>${['estimate','capacity','balance','timer'].includes(k)?`<div class="rmm-row">${numeric('estimate',T.estimate)}${numeric('observed',T.observed)}${k==='capacity'?numeric('observedB',T.observedB):''}</div>${choose((k==='timer'?['s','min']:k==='capacity'?['mL','L']:k==='balance'?['g','kg']:['mm','cm','m']).map(v=>[v,v]),'choose-unit')}`:''}${note(r,st)}<p class="rmm-note">${esc(T.paperBoundary)}</p>`;
+  if(r==='paper')return `<h4>${esc(T.paperTitle)}</h4><p>${esc(prompt(task))}</p><p>${esc(paper(task))}</p><p class="rmm-note">${esc(T.paperReason)}</p>${['estimate','capacity','balance','timer'].includes(k)?`<div class="rmm-row">${numeric('estimate',T.estimate)}${numeric('observed',T.observed)}${k==='capacity'?numeric('observedB',T.observedB):''}</div>${choose((k==='timer'?['s','min']:k==='capacity'?['mL','L']:k==='balance'?['g','kg']:['mm','cm','m']).map(v=>[v,v]),'choose-unit')}`:''}${note(r,st)}<p class="rmm-note">${esc(T.paperBoundary)}</p>`;
   switch(k){
    case 'estimate':return `${numeric('estimate',T.estimate)}${choose(['mm','cm','m','km'].map(v=>[v,v]),'choose-unit')}<p>1 cm · ${esc(T.model)}</p>${note(r,st)}`;
    case 'length':return `${ruler(task,r==='ruler'?m.offset:0,r==='distance'?m.cursor:null)}${buttons(r,[-1,1].map(delta=>[{type:r==='ruler'?'ruler-shift':'distance-step',delta},`${delta<0?T.left:T.right} 1`]))}${r==='distance'?`<p>${m.path.map(n=>n>0?'+1':'−1').join(' → ')}</p>`:''}${ans()}`;
@@ -248,5 +249,5 @@ export function createRaumMessenRenderer(M,H,C){
   if(key==='route'){data.cell=ref(M.cell(result.answer[0],result.answer[1]));image=gridPicture(6,6,[],{[M.cell(result.answer[0],result.answer[1])]:'→'});}
   return `<div class="rmm-stack"><p>${esc(format(T.worked[key]||T.worked.open,data))}</p>${image}<p class="rmm-note">${esc(T.solutionBoundary)}</p></div>`;
  }
- return {given,route,worked,hint,hintCount,prompt,esc,format};
+ return {given,route,worked,hint,hintCount,prompt,paper,esc,format};
 }
