@@ -1,0 +1,237 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-R2-20261217 V1 Part A",
+  "executor": "native Codex technical author",
+  "recordedAt": "2026-12-17T11:47:26.045493+00:00",
+  "sourceSha256": "264c2881956e772fa9f92bac358cc154334d1f8586b11eb8b5e4b57b16b92560",
+  "html": {
+    "file": "docs/prototypen/lernlabor2.html",
+    "bytes": 3439943,
+    "sha256": "d0c926fe9930f10d6a50b457c0eef9979adace6a3d5133a6da506536c7ce2cb6"
+  },
+  "checks": {
+    "model": {
+      "command": "node docs/prototypen/lernlabor2/R2A-modell-pruefen.mjs",
+      "startedAt": "2026-12-17T11:47:25.828418+00:00",
+      "result": {
+        "status": "PASS",
+        "instances": 24,
+        "blankWays": 68,
+        "moneyRows": 8,
+        "changedValues": [
+          {
+            "type": "G3-MEASURE-SCALE",
+            "variant": 0,
+            "own": {
+              "maximum": 100,
+              "divisions": 4,
+              "pointer": 3,
+              "unit": "g"
+            },
+            "other": {
+              "maximum": 300,
+              "divisions": 4,
+              "pointer": 2,
+              "unit": "g"
+            }
+          },
+          {
+            "type": "G3-MEASURE-SCALE",
+            "variant": 1,
+            "own": {
+              "maximum": 200,
+              "divisions": 4,
+              "pointer": 1,
+              "unit": "g"
+            },
+            "other": {
+              "maximum": 400,
+              "divisions": 4,
+              "pointer": 2,
+              "unit": "g"
+            }
+          },
+          {
+            "type": "G3-TIME-READ",
+            "variant": 0,
+            "own": {
+              "time": 398
+            },
+            "other": {
+              "time": 553
+            }
+          },
+          {
+            "type": "G3-TIME-READ",
+            "variant": 1,
+            "own": {
+              "time": 137
+            },
+            "other": {
+              "time": 352
+            }
+          },
+          {
+            "type": "G3-TIME-SET",
+            "variant": 0,
+            "own": {
+              "time": 347
+            },
+            "other": {
+              "time": 502
+            }
+          },
+          {
+            "type": "G3-TIME-SET",
+            "variant": 1,
+            "own": {
+              "time": 195
+            },
+            "other": {
+              "time": 390
+            }
+          },
+          {
+            "type": "G3-TIME-TRANSLATE",
+            "variant": 0,
+            "own": {
+              "time": 1180,
+              "word": "twenty-to-eight-evening"
+            },
+            "other": {
+              "time": 1245,
+              "word": "generated-from-time"
+            }
+          },
+          {
+            "type": "G3-TIME-TRANSLATE",
+            "variant": 1,
+            "own": {
+              "time": 1095,
+              "word": "quarter-past-six-evening"
+            },
+            "other": {
+              "time": 1165,
+              "word": "generated-from-time"
+            }
+          },
+          {
+            "type": "G3-DATA-VENN",
+            "variant": 0,
+            "own": {
+              "numbers": [
+                6,
+                9,
+                10,
+                15
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            },
+            "other": {
+              "numbers": [
+                17,
+                16,
+                18,
+                24
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            }
+          },
+          {
+            "type": "G3-DATA-VENN",
+            "variant": 1,
+            "own": {
+              "numbers": [
+                4,
+                6,
+                7,
+                12
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            },
+            "other": {
+              "numbers": [
+                21,
+                16,
+                18,
+                17
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            }
+          },
+          {
+            "type": "G3-DATA-GRAPH-READ",
+            "variant": 0,
+            "own": {
+              "name": "mint",
+              "pictures": 3.5,
+              "key": 2
+            },
+            "other": {
+              "name": "mint",
+              "pictures": 4.5,
+              "key": 6
+            }
+          },
+          {
+            "type": "G3-DATA-GRAPH-READ",
+            "variant": 1,
+            "own": {
+              "name": "basil",
+              "pictures": 2.5,
+              "key": 4
+            },
+            "other": {
+              "name": "basil",
+              "pictures": 3.5,
+              "key": 8
+            }
+          }
+        ],
+        "limits": "Author model/renderer-string checks only. No pointer, touch, iPad, child or complete acceptance run."
+      }
+    },
+    "retainedChecks": {
+      "command": "node docs/prototypen/lernlabor2/auswahl12-modell-pruefen.mjs",
+      "observedExitCode": 0,
+      "parallelCases": 24,
+      "blankCases": 68,
+      "focusedChecks": 7
+    },
+    "build": {
+      "command": "node docs/prototypen/lernlabor2/bauen.mjs --require-all",
+      "observedExitCode": 0
+    },
+    "mouseReadback": {
+      "command": "node docs/prototypen/lernlabor2/R2A-autoren-bedienung-pruefen.mjs",
+      "scriptSha256": "56ae4290ec4ab25f28a27e189f8f7e2b7d2b2a4d7d85399b5e8b111f0995f890",
+      "result": {
+        "status": "PASS",
+        "browser": "156.0.8078.79",
+        "graphViews": 16,
+        "moneyViews": 8,
+        "vennViews": 4,
+        "copyCases": 16,
+        "narrowViews": 12,
+        "pageErrors": []
+      }
+    }
+  },
+  "limits": [
+    "Author checks only, no complete acceptance or final review claim",
+    "Mouse readback, no touch emulation or pointer-drag proof",
+    "iPad, touch and child tests require Peters feedback and were not performed",
+    "Part B not started; PR465/470 not changed; historical runs unchanged"
+  ]
+}
