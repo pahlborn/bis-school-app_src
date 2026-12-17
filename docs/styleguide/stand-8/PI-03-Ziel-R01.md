@@ -41,3 +41,7 @@ Der Entwurf betrifft das Lerngespräch. Das übergeordnete Ziel der PI 03 bleibt
 [Eltern- und Kinderperspektive zur Entscheidung](PI-03-Lerngespraech-R03.md) · Die Tagesfrage soll Kinder neugierig machen und zum Weiterfragen anregen. Sie können selbst oder gemeinsam mit ihren Eltern beobachten, ausprobieren oder recherchieren. Was sie dabei entdecken, können sie ihren Eltern in eigenen Worten erklären. Auch eine offene Frage kann der Anfang eines gemeinsamen Gesprächs sein.
 
 Die Erweiterung auf die Kinderseite ist offen. Der bisherige Elternzugang bleibt bestehen.
+
+### V1-Entscheidung · 17.12.2026 · [Lerngespräch R04](PI-03-Lerngespraech-R04.md)
+
+Die gemeinsame Tagesfrage wird für Kinder und Eltern mit dem Hinweis „In Entwicklung“ vorgesehen. Ziel und Umfang aus R04 ersetzen den offenen Stand von R03 für diese Entscheidung. Texte und Symbol sind in R07.17 zur Durchsicht.
