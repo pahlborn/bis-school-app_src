@@ -592,6 +592,8 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 [data-bq-spin]::before{content:"";display:inline-block;width:.92em;height:.92em;box-sizing:border-box;border:.13em solid currentColor;border-inline-end-color:transparent;border-radius:50%;vertical-align:-.08em;margin-inline-end:.55em;animation:bq-work 1.15s linear infinite}
 @keyframes bq-work{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){[data-bq-spin]::before{display:none}}
+#kSync{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#kSync>.info-btn{margin-inline-end:0}
 #parentLoadProgress,[data-parent-load-notice],#kSync,[data-bq-spin]{overflow-wrap:anywhere;white-space:normal;line-height:1.55;min-width:0}
 #parentLoadProgress{max-width:34em;margin:1em auto}
 [data-parent-load-notice] [role=status]{flex:1 1 16rem;min-width:0}
@@ -6431,7 +6433,7 @@ const PARENT_MANUAL={
     "de": {
       "title": "Daten und Sicherheit",
       "paragraphs": [
-        "„Zuletzt geprüft“ nennt die letzte bestätigte Prüfung in dieser Sitzung. Wenn Daten fehlen, kann die Anzeige veraltet sein. Wählen Sie „Erneut versuchen“, sobald die Schaltfläche erscheint.",
+        "„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund und zeigt, was Sie tun können.",
         "Unter „Mein Profil“ › „Persönliche Angaben“ sehen Sie Ihren Benutzernamen und können Ihren Anzeigenamen ändern. Wenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an.",
         "Eltern können ihr Passwort unter „Mein Profil“ › „Zugang und Sicherheit“ ändern. Bewahren Sie den neuen Wiederherstellungscode sicher auf. Melden Sie sich auf Ihren anderen Geräten mit dem neuen Passwort an. Unter „Geräte“ sehen Sie Ihre Verbindungen und können ein weiteres Gerät verbinden, wenn diese Option verfügbar ist.",
         "Unter „Meine Familie“ können Eltern ein Kind hinzufügen, einen zweiten Elternteil einladen und offene Einladungen ansehen. Wählen Sie unter „Familienmitglieder“ ein Kind aus, um die Einstellungen für dieses Kind zu öffnen.",
@@ -6444,7 +6446,7 @@ const PARENT_MANUAL={
     "en": {
       "title": "Data and security",
       "paragraphs": [
-        "“Last checked” shows the most recent confirmed check in this session. If any data is missing, the information on screen may be out of date. Choose “Try again” when the option appears.",
+        "“Last synced” shows when Big Quest last synced your data successfully in this session. “Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why and what you can do.",
         "In “My profile,” choose “Personal details” to see your user name and edit your display name. Leave the field blank to show your user name.",
         "Parents can change their password under “My profile” › “Access and security.” Save the new recovery code and log in again on your other devices with the new password. Under “Devices,” you can review your connections and connect another device if that option is available.",
         "In “My family,” parents can add a child, invite a second parent, and review open invitations. Choose a child under “Family members” to open that child’s settings.",
@@ -7073,7 +7075,7 @@ function parentHeaderHTML(){
   const brand=overview?`<div class="bq-parent-head-child"><div class="bq-child-brand"><h1><span class="bq-child-brand-title">Big Quest</span></h1><p class="bq-child-motto">Be curious. Be brave. Keep growing. <span aria-hidden="true">🕯️</span></p></div></div>`:'';
   let h=`<div class="bq-parent-head">${brand}<header class="phdr bq-card bq-parent-header"><div class="bq-parent-bar"><button type="button" class="bq-button bq-button--icon bq-parent-trigger" id="pMenu" data-parent-trigger="menu" aria-label="${de?'Menü':'Menu'}" aria-expanded="false" aria-controls="pMenuPopup">☰</button>${language}<a class="bq-button bq-button--secondary" id="pHelp" href="${esc(parentHref(VIEW_HASH.help))}"${state.pview==='help'?' aria-current="page"':''}>${de?'Hilfe':'Help'}</a><span class="bq-parent-spacer"></span><button type="button" class="bq-button bq-button--secondary" id="parentClose">${close}</button></div>${menu}<div class="bq-parent-title"><h2>👪 ${de?'Elternbereich':'Grown-ups area'}</h2><span class="bq-parent-spacer"></span><span class="bq-parent-kid">${childName?`<span class="bq-muted">${de?'Kind':'Child'}</span>`:''}${selected}</span></div>${children}${KONTO_UI&&kontoIch()?`<p class="bq-muted" id="kOwnName">${esc(kontoEigenerName()||kontoIch().anmeldename)}${kontoEigenerName()?` (${esc(kontoIch().anmeldename)})`:''}</p>`:''}`;
   if(accountsOn()&&kid&&isTestUser(kid))h+=`<div class="phdr-test bq-notice bq-notice--warning">🧪 <b>${de?'Hier stehen Testdaten.':'You are looking at test data.'}</b><button type="button" class="bq-button bq-button--primary" id="pPlayTest">▶ ${de?'Als Testkind spielen':'Play as test child'}</button>${store.get('sessionPrev',null)?`<button type="button" class="bq-button bq-button--secondary" id="pRealData">${de?'Zurück zu echten Daten':'Back to real data'}</button>`:''}</div>`;
-  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync">${kontoZeileHTML()}</p>`;
+  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync"><span data-sync-line>${kontoZeileHTML()}</span> <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button></p>`;
   if(isTeacher()&&viewerGrant())h+=`<p class="phow" data-teacher-banner>${de?'Lehrkraft-Ansicht · nur lesend · Freigabe bis':'Teacher view · read-only · access until'} ${fmtDay(viewerGrant().until).slice(0,5)}</p>`;
   return h+'</header></div>';
 }
@@ -7166,7 +7168,7 @@ const HELP={
     sheets:{title:'Übungsblätter',text:'<p>Ihr Kind trägt seine Antworten vom Papier selbst ein: Startseite → „My sheets“. Big Quest prüft wie gewohnt, mit Tipp und zweitem Versuch.</p><p>Hier sehen Sie je Aufgabe „Richtig“, „Mit Hilfe“ oder „Noch nicht“. „Mit Hilfe“ und „Noch nicht“ sind gut so: Big Quest bietet dann leichtere Schritte an und wiederholt die Aufgabe später. Ein Blatt, das nicht eingetragen wird, zählt einfach nicht.</p>'},
   testday:{noGuide:true,title:'Testkonto: +1 Tag',text:'<p><b>+1 Tag</b> stellt die Uhr von Big Quest nur für dieses Testkonto einen Tag vor. So sehen Sie sofort, was sonst erst morgen passiert:</p><ul><li>Fehler kommen als Wiederholung zurück.</li><li>Im Elternbereich bleibt sichtbar, wann geübt wurde.</li></ul><p>Die Daten des Kindes bleiben unberührt. <b>Testdaten löschen</b> setzt das Testkonto ganz zurück (auch den Tag).</p>'},
   guidance:{title:'So unterstützen Sie Ihr Kind',text:'<p>Ein Vorschlag, wie oft geübt wird, und die wichtigsten Regeln. Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.</p>'},
-  abgleich:{noGuide:true,title:'Abgleich',text:'<p>„Zuletzt geprüft“ nennt den letzten bestätigten Abgleich in dieser Sitzung. Was auf dem Gerät sichtbar ist, kann älter sein. Änderungen, die ein anderes Gerät noch nicht gesendet hat, können erst später erscheinen.</p><p>Big Quest prüft beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p>'}
+  abgleich:{noGuide:true,title:'Abgleich',text:'<p>„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Ihr Kind kann zu einer anderen Zeit geübt haben. Änderungen von einem anderen Gerät können später erscheinen.</p><p>Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund.</p><p>Big Quest gleicht die Daten beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund ab. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p>'}
 };
 /* Grown-ups help in English: meaning-based, American English (Peter, 31.10.). */
 const HELP_EN={
@@ -7182,7 +7184,7 @@ const HELP_EN={
     sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. Big Quest checks them as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
   testday:{title:'Test account: +1 day',text:'<p><b>+1 day</b> moves Big Quest’s clock one day ahead, for this test account only. You see right away what would otherwise happen tomorrow:</p><ul><li>Mistakes come back as reviews.</li><li>The grown-ups area still shows when practice took place.</li></ul><p>Your child’s data is not touched. <b>Delete test data</b> resets the test account completely (including the day).</p>'},
   guidance:{title:'How to support your child',text:'<p>A suggestion for how often to practice, and the key rules. Concrete help for each topic is at every quest under “💡 How you can help”.</p>'},
-  abgleich:{title:'Sync',text:'<p>“Last checked” shows the last confirmed sync in this session. What you see on this device may be older. Changes that another device has not sent yet may appear later.</p><p>Big Quest checks when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p>'}
+  abgleich:{title:'Sync',text:'<p>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p>'}
 };
 const ADULT_H2=[['Evaluations','school'],['Evaluations','school'],['Einschätzung','overview'],['Summary','overview'],['Pisolala','storycap'],['Freiwillige Kalender','calendar'],['Optional calendar','calendar'],['Profil','profile'],['Profile','profile'],['Big Quest-Version','version'],['Big Quest version','version'],['Übungsblätter','sheets'],['Practice sheets','sheets'],['So unterstützen','guidance'],['How to support','guidance']];
 function addAdultInfo(root){ root.querySelectorAll('h1,h2:not([data-bq-card-title])').forEach(h=>{ const m=ADULT_H2.find(([t])=>h.textContent.trim().startsWith(t)); if(m && !h.querySelector('.info-btn')) h.insertAdjacentHTML('beforeend',` <button type="button" class="info-btn" data-help="${m[1]}" aria-label="Info">ⓘ</button>`); }); }
@@ -7926,6 +7928,11 @@ function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
   operation.zugang=base?.mitSignal?base.mitSignal(operation.signal):base;
   kontoOperation=operation;const p=kontoAbgleichLauf(operation);kontoLauf=p;
   const done=()=>{if(kontoLauf===p){kontoLauf=null;if(kontoOperation===operation)kontoOperation=null;}kontoPlanen();};p.then(done,done);
+  // Background passes have no foreground loading callback. Update only the visible status.
+  if(!signal && parentAccess && state.screen==='about' && state.aboutTab==='sheets'){
+    kontoKopfAuffrischen();
+    if(parentLoadNotice?.state==='error')parentLoadingAuffrischen();
+  }
   return p;
 }
 /* a child in the middle of a round: nothing new goes into the app now (values never change under its hands) */
@@ -8016,7 +8023,7 @@ async function kontoAbgleichLauf(operation){
         parentLoading?.settle(confirmed);
         if(previous && previous===parentLoadNotice && previous.state==='error' && state.screen==='about'){
           const notice=$('[data-parent-load-notice]');
-          if(notice && !notice.textContent.includes(parentSyncReason(PL()==='de')))parentLoadingAuffrischen();
+          if(!notice || !notice.textContent.includes(parentSyncReason(PL()==='de')))parentLoadingAuffrischen();
         }
       }
       kontoZeileAuffrischen();
@@ -8148,33 +8155,50 @@ function kontoNeuAnmelden(){
   if(k.art!=='child' && kontoStatus.veraltet.includes(k.kennung)) return 'erneuert';
   return null;
 }
+function kontoLetzterSync(de){
+  const ms=kontoStatus.letzter;
+  if(!Number.isFinite(ms)||ms<=0||kontoStatus.profil)return '';
+  const d=new Date(ms),h=d.getHours();
+  return de?'Zuletzt synchronisiert um '+kontoUhrzeit(ms)+' Uhr':
+    'Last synced at '+(h%12||12)+':'+pad(d.getMinutes())+(h<12?' AM':' PM');
+}
 function kontoZeileHTML(){
   const de=PL()==='de', s=kontoStatus, teile=[];
   const neu=kontoNeuAnmelden();
+  const running=s.stand==='laeuft'||parentLoadNotice?.state==='loading';
+  const failed=neu||s.fehler||parentLoadNotice?.state==='error';
+  if(running)teile.push(de?'Daten werden synchronisiert …':'Syncing data…');
+  else if(failed)teile.push(de?'Synchronisierung fehlgeschlagen':'Sync failed');
   if(neu) teile.push(`<b>⚠️ ${neu==='entfernt'?(de?'Dieses Gerät wurde entfernt.':'This device was removed.'):(de?'Ihr Zugang wurde auf einem anderen Gerät neu abgesichert.':'Your access was secured again on another device.')} ${de?'Bitte melden Sie sich hier neu an.':'Please log in again here.'}</b> <button type="button" class="bq-button btn small primary" id="kNeuAnmelden">${de?'Neu anmelden':'Log in again'}</button>`);
   for(const h of kontoKindPendingHinweise()){
     if(h.status==='error') teile.push(`⚠️ ${esc(h.name)}: ${h.selbst?(de?'Aufnahme fehlgeschlagen.':'Admission failed.'):(de?'Aufnahme fehlgeschlagen. Bitte Elternteil fragen.':'Admission failed. Please ask the parent.')} ${h.selbst?`<button type="button" class="bq-button btn small" data-kgoto="familie">${de?'Familie öffnen':'Open family'}</button>`:''}`);
     else teile.push(`⏳ ${esc(h.name)}: ${h.selbst?(de?'Aufnahme noch offen.':'Admission still open.'):(de?'Ein Elternteil muss die Aufnahme fertigstellen.':'A parent needs to finish the admission.')} ${h.selbst?`<button type="button" class="bq-button btn small" data-kgoto="familie">${de?'Familie öffnen':'Open family'}</button>`:''}`);
   }
-  if(s.fehler==='zugang'&&!neu)teile.push(`<button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
-  if(!parentLoadNotice && s.fehler)teile.push(parentSyncReason(de));
+  if(!running&&s.fehler==='zugang'&&!neu)teile.push(`<button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
+  if(!running&&!parentLoadNotice&&s.fehler)teile.push(parentSyncReason(de));
   if(s.profil?.lost)teile.push(de?'Änderung am Anzeigenamen nicht übernommen.':'Display name change not applied.');
   else if(s.profil)teile.push(de?'Änderung am Anzeigenamen nicht gespeichert.':'Display name change not saved.');
-  else{
-    if(s.neu&&!s.fehler&&s.stand!=='laeuft'&&parentLoadNotice?.state!=='loading')teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
-    teile.push(s.letzter?(de?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(s.letzter):(de?'Noch nicht geprüft':'Not checked yet'));
+  else if(!running){
+    if(s.neu&&!failed)teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
+    const last=kontoLetzterSync(de);
+    if(last)teile.push(last);
+    else if(!failed&&!s.neu)teile.push(de?'Noch nicht synchronisiert':'Not synced yet');
   }
   const v=scopedRejectionCount(true);
   if(v) teile.push(`${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
-  return teile.join(' · ')+` <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button>`;
+  return teile.join(' · ');
 }
 const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };
 /* Refresh sync labels in place so a form being filled in stays as it is. */
+function kontoKopfAuffrischen(){
+  const line=$('#aboutBody').querySelector('[data-sync-line]');
+  if(line){line.innerHTML=kontoZeileHTML();kontoZeileBinden(line);}
+}
 function kontoZeileAuffrischen(){
   if(!KONTO_UI || !parentAccess) return;
   kontoProfilAuffrischen();
-  const body=$('#aboutBody'), z=body.querySelector('#kSync');
-  if(z){ z.innerHTML=kontoZeileHTML(); kontoZeileBinden(z); }
+  const body=$('#aboutBody');
+  kontoKopfAuffrischen();
   const issue=body.querySelector('[data-issue="BQ-3002"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();bindSyncRejectionAck(body.querySelector('[data-issue="BQ-3002"]'));restoreReading(body,window,reading);}
   refreshPendingGlance();
   const labels=body.querySelectorAll('[data-eval-sync]');
@@ -8422,12 +8446,14 @@ function kontoElternStart(user,weiter){
       if(confirmation){
         const german=PL()==='de';
         confirmation.lang=german?'de':'en-US';
-        confirmation.textContent=value.state==='ready'&&parentLoadNotice&&!kontoStatus.profil&&kontoStatus.letzter?
-          (german?'Zuletzt geprüft um ':'Last checked at ')+kontoUhrzeit(kontoStatus.letzter):'';
+        confirmation.textContent=value.state==='ready'&&parentLoadNotice?kontoLetzterSync(german):'';
       }
       const redraw=parentLoadNotice!==null||value.state!=='ready';
       parentLoadNotice=value.state==='ready'?null:value;
-      if(redraw&&state.screen==='about'&&state.aboutTab==='sheets')parentLoadingAuffrischen();
+      if(redraw&&state.screen==='about'&&state.aboutTab==='sheets'){
+        kontoKopfAuffrischen();
+        parentLoadingAuffrischen();
+      }
     }
   });
   parentLoading.start();
@@ -8437,7 +8463,7 @@ function parentSyncReason(de){
   if(s.wartenBis>Date.now())return de?`Wir versuchen es ab ${kontoUhrzeit(s.wartenBis)} erneut.`:`We’ll try again after ${kontoUhrzeit(s.wartenBis)}.`;
   if(kontoNeuAnmelden())return de?'Bitte melden Sie sich erneut an.':'Please sign in again.';
   switch(s.fehler){
-    case 'frist':return de?'Die Prüfung hat zu lange gedauert.':'The check took too long.';
+    case 'frist':return de?'Die Synchronisierung hat zu lange gedauert.':'The sync took too long.';
     case 'dienst':return de?'Der Dienst ist vorübergehend nicht verfügbar. Wir versuchen es später erneut.':'The service is temporarily unavailable. We’ll try again later.';
     case 'zugang':return de?'Der Zugriff fehlt. Bitte lassen Sie die Freigabe in der Familie prüfen.':'Access is unavailable. Ask your family to check sharing.';
     case 'offline':return de?'Keine Verbindung. Prüfen Sie die Internetverbindung. Wir versuchen es später erneut.':'No connection. Check your internet connection. We’ll try again later.';
@@ -8472,6 +8498,7 @@ function parentLoadingAuffrischen(){
 function parentLoadingHTML(){
   if(!parentAccess||!parentLoadNotice)return '';
   const de=PL()==='de',error=parentLoadNotice.state==='error',limited=kontoStatus.wartenBis>Date.now();
+  if(error&&kontoStatus.stand==='laeuft')return '';
   const partial=kontoStatus.fehler==='unvollstaendig';
   const action=partial?(de?'Erneut prüfen':'Check again'):(de?'Erneut versuchen':'Try again');
   const message=error?parentSyncReason(de)+' '+(de?'Die Anzeige auf diesem Gerät kann älter sein.':'This device may show older progress.'):'';
@@ -8482,13 +8509,13 @@ function parentLoadingHTML(){
 }
 function parentLoadingHelpHTML(){
   const de=PL()==='de';
-  return `<details class="pissue" data-issue="BQ-3001"><summary>${issueSummary('BQ-3001',de?'Lernstand noch nicht vollständig geprüft':'Progress check incomplete')}</summary>
+  return `<details class="pissue" data-issue="BQ-3001"><summary>${issueSummary('BQ-3001',de?'Synchronisierung fehlgeschlagen':'Sync failed')}</summary>
     <h4>${de?'Was ist passiert?':'What happened?'}</h4>
-    <p>${de?'Big Quest konnte die Prüfung nicht abschließen. Die Meldung unter der Kopfzeile nennt den Grund.':'Big Quest could not complete the check. The message below the header explains why.'}</p>
+    <p>${de?'Big Quest konnte die Daten nicht vollständig synchronisieren. Die Meldung unter der Kopfzeile nennt den Grund.':'Big Quest couldn’t sync all your data. The message below the header explains why.'}</p>
     <h4>${de?'Was bedeutet das für Ihr Kind?':'What does this mean for your child?'}</h4>
-    <p>${de?'Der lokale Speicher kann ältere Daten enthalten. „Zuletzt geprüft“ nennt den letzten bestätigten Abgleich. Neue Einträge anderer Geräte können später eintreffen.':'Local storage may contain older progress. “Last checked” shows the last confirmed sync. New entries from other devices may arrive later.'}</p>
+    <p>${de?'„Zuletzt synchronisiert“ zeigt den letzten erfolgreichen Abgleich in dieser Sitzung. Der angezeigte Stand kann älter sein. Neue Einträge anderer Geräte können später eintreffen.':'“Last synced” shows the last successful sync in this session. This device may show older progress. New entries from other devices may arrive later.'}</p>
     <h4>${de?'Was Sie tun können':'What you can do'}</h4>
-    <p>${de?'Versuchen Sie es erneut. Steht dort eine Uhrzeit, wartet Big Quest bis dahin und prüft dann automatisch. Bei fehlendem Zugriff prüfen Sie die Freigabe mit Ihrer Familie. Bei anhaltenden Problemen wenden Sie sich an die Administration.':'Try again. If a time is shown, Big Quest waits until then and checks again automatically. If you have no access, check sharing with your family. If the problem persists, contact your administrator.'}</p>
+    <p>${de?'Wählen Sie „Erneut versuchen“ oder „Erneut prüfen“, sobald die Schaltfläche erscheint. Nennt die Meldung eine Uhrzeit für den nächsten Versuch, startet Big Quest ihn automatisch. Bei fehlendem Zugriff prüfen Sie die Freigabe mit Ihrer Familie. Bei anhaltenden Problemen wenden Sie sich an die Administration.':'Choose “Try again” or “Check again” when the button appears. If the message gives a time for the next attempt, Big Quest will try again automatically. If you have no access, check sharing with your family. If the problem persists, contact your administrator.'}</p>
     ${BQ_SUPPORT_EMAIL?`<button type="button" class="bq-button btn small" data-support-mail="BQ-3001">${de?'Problem melden':'Report a problem'}</button>`:''}</details>`;
 }
 async function kontoKindStart(a,id,weiter){
