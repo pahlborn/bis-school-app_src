@@ -1,0 +1,14 @@
+Index Basis 11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3
+Index Paket A auf Basis 16d56549bd15d9752be5426b74ca1a1199ef913a4cdc4804f12399d3a84880d6
+Index N01 41157b3ee2311e964b467ea693c3ed79174ef81fa688a98f6097c4de4167d598
+Index N01 mit Paket A 4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d
+Änderungszeilen N01 85 gemeinsam 83 Differenz
+-+  const grant=viewerGrant();
+-+  if(grant&&!grant.scope.includes('learning'))return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pBack">${PL()==='de'?'‹ Übersicht':'‹ Overview'}</a></div>`;
+replay N01 = gemeinsam ab Zeile 2 · SHA-256 gemeinsame vollständige Ausgabe acb76b91667884b91d5bd9f8c80f9bffc2558a8b04aab04c5959cd44983b46ec
+einzahl N01 = gemeinsam ab Zeile 2 · SHA-256 gemeinsame vollständige Ausgabe c4b77d463fc947d931b4861aaa78baf3465fa4c01d6cfaa0ea9da95934bc67b2
+hinweis N01 = gemeinsam ab Zeile 2 · SHA-256 gemeinsame vollständige Ausgabe 9978f814be4db1cbc46a941489cf85ea1996ba2649fd36f1390a3cd2125627c5
+loesung N01 = gemeinsam ab Zeile 2 · SHA-256 gemeinsame vollständige Ausgabe 3bda10ab0ae25c087450cc250987f8668ec9badce81f4f647f80ee8714a135f9
+14 Gegenfälle ab gleich unverändert, je vier Ansichten. Zustand und Ziele unverändert.
+14 zeitliche Fälle, je vier Ansichten, Kriterien folgen den einzelnen Zeilen.
+Je 22 Fragmente unverändert.
