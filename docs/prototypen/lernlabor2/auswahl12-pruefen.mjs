@@ -11,11 +11,12 @@ const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'
 const base='be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3';
 const selected=['G3-TIME-READ','G3-TIME-SET','G3-TIME-TRANSLATE','G3-NUM-READ','G3-OPS-COMPENSATE','G3-OPS-COLUMN-SUB','G3-FRAC-READ','G3-MONEY-CHANGE','G3-MEASURE-SCALE','G3-DATA-GRAPH-READ','G3-DATA-VENN','G3-DATA-POPULATION'];
 const english=new Set(['G3-TIME-TRANSLATE','G3-OPS-COLUMN-SUB','G3-DATA-GRAPH-READ']);
-const out=path.join(here,'belege-auswahl12');await fs.mkdir(out,{recursive:true});
+const startedAt=new Date().toISOString(),runId='lauf-'+startedAt.replace(/[-:.]/g,'');
+const out=path.join(here,'belege-auswahl12',runId);await fs.mkdir(out,{recursive:true});
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const old=p=>execFileSync('git',['show',base+':'+p],{cwd:root,encoding:'utf8',maxBuffer:12e6});
 const html=await fs.readFile(path.join(here,'../lernlabor2.html'),'utf8');
-const run={task:'BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1',executor:'Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad',startedAt:new Date().toISOString(),command:'node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),base,htmlSha256:hash(html),node:process.version,cases:[],checks:[],screenshots:[],limits:['No iPad/Safari/physical touch device or child test','No learning-effect evidence','Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review','Nonselected model regression is not a full visual or interaction re-test of all catalog entries','No CI, merge, publishing, or external Claude review claimed']};
+const run={task:'BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1',executor:'Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad',runId,startedAt,command:'node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),worktreeChangesAtStart:execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),base,htmlSha256:hash(html),node:process.version,cases:[],checks:[],screenshots:[],limits:['No iPad/Safari/physical touch device or child test','No learning-effect evidence','Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review','Nonselected model regression is not a full visual or interaction re-test of all catalog entries','No CI, merge, publishing, or external Claude review claimed']};
 const record=(id,observed)=>run.checks.push({id,status:'LOCALLY_PASSED',observed});
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});run.browser=browser.version();
 async function pageAt(width=1280,touch=false,source=html){
@@ -172,4 +173,4 @@ try{
  await scopeRegression();await selectedCases();await specialInteractions();
  run.status='LOCALLY_PASSED: requested bounded Chromium acceptance; external Claude and iPad not tested';
 }catch(error){run.status='FAIL';run.error=error.stack;process.exitCode=1;}
-finally{run.finishedAt=new Date().toISOString();await fs.writeFile(path.join(out,'pruefergebnis.json'),JSON.stringify(run,null,2)+'\n');await browser.close();console.log(JSON.stringify({status:run.status,checks:run.checks.length,cases:run.cases.length,screenshots:run.screenshots.length,htmlSha256:run.htmlSha256,error:run.error},null,2));}
+finally{run.finishedAt=new Date().toISOString();await fs.writeFile(path.join(out,'pruefergebnis.json'),JSON.stringify(run,null,2)+'\n');await browser.close();console.log(JSON.stringify({status:run.status,runDirectory:path.relative(root,out),checks:run.checks.length,cases:run.cases.length,screenshots:run.screenshots.length,htmlSha256:run.htmlSha256,error:run.error},null,2));}
