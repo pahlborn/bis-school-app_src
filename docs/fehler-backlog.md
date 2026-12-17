@@ -278,3 +278,18 @@ Anwenderabnahme, Atlas-4-Test-BQ mit ARGUS und NOVA. TEST 0.166.10-beta, 3719513
 
 - **Zuordnung** · PI 02 „Familie und Zusammenarbeit“, „Einstellungen des Kindes“, Extras. Bezug zu PI 06 „Motivation und Entdecken“, „Tages- und Sonderinhalte“. Keine eigene Paket- oder US-Nummer für die Abschaltung nachgewiesen.
 - **Abgrenzung** · [Paket 3, Schritt 3, Punkt 3.9](konzept/auftrag-atlas-paket3-schritt3.md) umfasste fünf andere Extras, [#357](https://github.com/pahlborn/bis-school-app_src/pull/357) erschien am 02.12. In TEST 0.166.10-beta fehlen in [Extras](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L25399-L25403) entsprechende Bedienelemente. Die [Kinderansicht](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L23698-L23704) steuert den Kalender saisonal. Kein belegter Ausführungsfehler von #357. V2 sieht eine übergreifende Steuerung für Ereignisse und Jahreszeiten vor. Kein neuer Auftrag oder Termin.
+
+## PI 03 · Offene Befunde und Prüfaufgaben · 17.12.2026
+
+Die IDs gelten unabhängig von der Sortierung. [Abgleich R01](https://github.com/pahlborn/bis-school-app_src/blob/491c792b07548bf21d584dd349ceddc9fa639554/docs/styleguide/stand-8/PI-03-Abgleich-R01.md) enthält die Nachweise. 03-D wird nach Fachansicht und Freigabeablauf getrennt. 03-F und 03-G bleiben Abnahmeaufgaben in #477. Eine Prüfaufgabe bezeichnet keinen bestätigten App-Fehler. Bestehende Aufträge und Freigaben bleiben unverändert.
+
+| ID | Kapitel | Befund oder Prüffrage | Bezug |
+|---|---|---|---|
+| F-019 | 03.03 Lernverlauf | „Extending seit …“ kann einen früheren Erfolg als aktuellen Stand ausweisen. Historisches Datum und aktuelle Einstufung getrennt darstellen. | 03-A · F-018-US01 |
+| F-020 | 03.03 Übungsstand und Elternhilfe | Prüfen, ob dieselbe Wiederholungsaufgabe doppelt erscheint. Bei Dopplung die Platzierung entscheiden. | 03-B · F-018-US02/US03 · #474 |
+| F-021 | 03.01–03.03 Übersicht bis Lernverlauf | Beispieldaten und Direktlinks im Styleguide angleichen. „Units & Measuring“ fehlt in der gezeigten Fachliste. | 03-C · #457 · F-017 |
+| F-022 | 03.03 Fachansicht | Fokus, wartende Lernziele, Übungsbedarf und Aufgabenmodus im Gesamtbild der Fachansicht prüfen und ergänzen. | 03-D · F-017 |
+| F-023 | 03.03 Coming up | Meldung des Kindes, Freigabe und Rücknahme durch Eltern als zusammenhängenden Ablauf prüfen. | 03-D · Schnittstelle PI 04 |
+| F-024 | 03.02–03.03 Weitere Fachansichten | Library & Reading ohne freigegebene Quest, Me as a Learner und Events mit passenden Inhalten und Rückwegen prüfen. | 03-E · F-017 |
+| F-025 | 03.04 Interessen des Kindes | Abgeleitetes Kapitelziel bestätigen. Leere Liste, wenige Bewertungen, deaktivierte Angebote und Wirkung einer negativen Witzbewertung prüfen. | 03-H · F-015 · F-001 |
+| F-026 | 03.05 Explain it to me | An verschiedenen Tagen prüfen, ob der Einstiegstipp zur Frage passt. Überarbeitung der 365 Fragen bleibt V2. | 03-I · F-016 |
