@@ -258,7 +258,17 @@ test('V4 R2 exact original footer nesting and compact arrow paint match equal co
     el.parentElement.style.width=query+'px';
     el.style.containerType='normal';el.style.boxSizing='content-box';el.style.width=inner+'px';
   },sizes);
-  const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);
+  const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');
+  // #477 · preserve V4 nesting, containers and mutation checks. Only the
+  // footer spacing and typography follow the later R07.18 topic reference.
+  await sourceFooter.evaluate(el=>{
+    Object.assign(el.style,{marginTop:'4px',paddingTop:'9px'});
+    const row=el.querySelector(':scope > .bq-actions');
+    row.style.gap='2px 20px';
+    for(const button of row.querySelectorAll('button'))
+      Object.assign(button.style,{padding:'5px 3px',fontSize:'15px',fontWeight:'650'});
+  });
+  const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);
   assert.ok(Math.abs(actual.width-sizes.inner)<.15,'footer fills the inner card');
   assert.ok(Math.abs(actual.containers[0].width-sizes.query)<.15,'query uses the outer Quest');
   assert.ok(Math.abs(actual.containers[0].width-expected.containers[0].width)<.15,'same relevant footer query width');r2CloseGeometry(actual,expected,width+'/'+theme);

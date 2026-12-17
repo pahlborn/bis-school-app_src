@@ -1,0 +1,160 @@
+{
+  "baseline": "3967a661cf022ccc6b5e02f78a620fac4f1bfd63",
+  "files": {
+    "index.html": {
+      "beforeSHA256": "8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d",
+      "afterSHA256": "0c093c85b40c3c58288cfe1e93374be15524b8da3e088394485f076275176d79"
+    },
+    "src/module/tagesinhalte.mjs": {
+      "beforeSHA256": "b07b802f5c2e8df5b21619fedf233a6dffdb94f2e5a0a9ee9768d13d802eedfd",
+      "afterSHA256": "16dff90fb2c859911967da45ff00ad83a8e31034f79718ed2c3add2efc48e4a8"
+    }
+  },
+  "functions": {
+    "show": {
+      "afterSHA256": "a0399d5e545906745cd51362b1acdfc2c51615b842a141f1bf531f0d50abdec4",
+      "start": 247423,
+      "length": 1273
+    },
+    "renderHome": {
+      "afterSHA256": "d9798757342192848df935894f3ddd8ff131a81aee344841adf4e427ef255cbb",
+      "start": 250596,
+      "length": 1265
+    },
+    "startParentPreview": {
+      "afterSHA256": "15386eac3ba7733d073325ec665b10de5854b19949378578d0a31af7bba543d6",
+      "start": 253503,
+      "length": 877
+    },
+    "endParentPreview": {
+      "afterSHA256": "19c081de1ef4d82cf4222373093f85c5508a16a44a37b6dd28039bed05e03a93",
+      "start": 254381,
+      "length": 605
+    },
+    "basisHTML": {
+      "afterSHA256": "ca74979e669c544131ea58b6ec7c7a966f7977a54ad6d6ed504b5a52f7457588",
+      "start": 422798,
+      "length": 5018
+    },
+    "bindParentTopicLinks": {
+      "afterSHA256": "afb2ccd5a44cf3352289b3b3fce5913433648183571c17f9ffb3d521de891ec8",
+      "start": 453417,
+      "length": 421
+    },
+    "parentHomeHTML": {
+      "afterSHA256": "9bd60434a38c6ebabd9b79bbd125bf9411afbda0dca8def168892d51753b9718",
+      "start": 455272,
+      "length": 3005
+    },
+    "parentSubjectHTML": {
+      "afterSHA256": "11afeb807c2fa1999e9930221554a3dd48fa7cc34b5b2c418c0e3192583f2e78",
+      "start": 474170,
+      "length": 5240
+    },
+    "extrasHTML": {
+      "afterSHA256": "fd8d6324cf5b183930badd87137a6023ba5e0cf40798174637afc998684d33e6",
+      "start": 518932,
+      "length": 1590
+    },
+    "parentManualTopics": {
+      "afterSHA256": "8617ad53b313286706c71003bf07d1e981141fa2a1fe55fe1b426a0ee3edde93",
+      "start": 581364,
+      "length": 950
+    },
+    "manualLinkAllowed": {
+      "afterSHA256": "a833685f82abdd71a3cbb9de3cb7dcc0df2b9b04c582d37d08559b05670c3fcf",
+      "start": 582315,
+      "length": 363
+    },
+    "parentManualHTML": {
+      "afterSHA256": "e8174e663c7545edcd0351a8a08947bfb1a43257a3bf101f6bec32a87fdd1550",
+      "start": 582679,
+      "length": 1164
+    },
+    "parentHelpBody": {
+      "afterSHA256": "4f5b1ea6a13f24a201184ffb42b5e379526683ad7647ede0adb7cb5133a1eb17",
+      "start": 583844,
+      "length": 21428
+    },
+    "renderSheets": {
+      "afterSHA256": "e2076c9f863792a4bd1b45bd6dbca1c89083dd08de70e45a4490247fdacdb1b2",
+      "start": 608050,
+      "length": 14468
+    },
+    "parentHeaderHTML": {
+      "afterSHA256": "a16a2650cd08ac38e240bc545345748bff143c1708241a8d799faeaaa61cc7a4",
+      "start": 668404,
+      "length": 5269
+    },
+    "kontoAbgleich": {
+      "afterSHA256": "1f917e682268313c9cd909130ced186850ec8b532a24101bde821a631ec6d8f1",
+      "start": 755378,
+      "length": 1891
+    },
+    "kontoAbgleichLauf": {
+      "afterSHA256": "22d8abbb43d0a6bc713464d04c1b6d28281dfd1c8f10f9975cc8a8c5a11b2d54",
+      "start": 758351,
+      "length": 4569
+    },
+    "kontoZeileHTML": {
+      "afterSHA256": "3c0ac71296d0b1a6f5fed6a4c6d12ad70dc0abcb08f00224410cd813ada88e72",
+      "start": 771761,
+      "length": 2531
+    },
+    "kontoZeileAuffrischen": {
+      "afterSHA256": "c178866b523ea5be66d8776a56b3c320d5b292c449ef34c31dfd4987a7f4b341",
+      "start": 774474,
+      "length": 854
+    },
+    "kontoElternStart": {
+      "afterSHA256": "c4be752d2688dff3b6b126edb817d942730d4f06c9b680921814660854fa3f10",
+      "start": 783626,
+      "length": 3779
+    },
+    "parentSyncReason": {
+      "afterSHA256": "49b6744b5c056cdb2b9013b08ebf37999ddb92d269b3aef115b522eb132fce11",
+      "start": 787406,
+      "length": 1037
+    },
+    "parentLoadingHTML": {
+      "afterSHA256": "290601697f3a6ad4af63e1d41a06004976d21a78d9e23dfee32d78e4794bce1b",
+      "start": 790043,
+      "length": 1069
+    },
+    "parentLoadingHelpHTML": {
+      "afterSHA256": "f78225dc7834c550d6995f869df3e41b7588b7434d932094f1af6e402c685ec5",
+      "start": 791113,
+      "length": 1583
+    },
+    "parentTaskAccess": {
+      "afterSHA256": "ae48fa3f07af02236dc8cf53a285e027411ca9f1445308d32e56eb31dc8e320d",
+      "start": 0,
+      "length": 0
+    },
+    "unavailableParentTask": {
+      "afterSHA256": "b830dd692bef3075e80626317784306460f832b96f7c7dd1ff74b33f4fa8b3bd",
+      "start": 0,
+      "length": 0
+    },
+    "refreshDailyQuestion": {
+      "afterSHA256": "d09eea7f1aa3b7a2c57ee7246211ea4c0023ad76e3fe7fbb50cd741d9a1ca956",
+      "start": 0,
+      "length": 0
+    },
+    "explainHelpHTML": {
+      "afterSHA256": "b4f20596816202827c44cca8a29f80064c02287d691a69ccfd62247311ee440f",
+      "start": 0,
+      "length": 0
+    },
+    "kontoLetzterSync": {
+      "afterSHA256": "c0dc0316764e541713d9a3e00ed8744a18ac0258ec8acf02053ceecc28d1a837",
+      "start": 0,
+      "length": 0
+    },
+    "kontoKopfAuffrischen": {
+      "afterSHA256": "10960c011abda14636b76c297abdef0012244e0a4b32d92bc95c3f3f9360e590",
+      "start": 0,
+      "length": 0
+    }
+  }
+}

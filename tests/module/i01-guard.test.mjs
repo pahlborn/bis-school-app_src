@@ -1,4 +1,5 @@
 // I01 · Both changes start at the same application bytes and share one renderer.
+import {invertU01File} from '../u01-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -16,7 +17,7 @@ test('I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sicht
   assert.equal(pin017.beforeSHA256,pin011.afterSHA256);
   assert.equal(pin018.beforeSHA256,pin011.afterSHA256);
   const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
-  assert.equal(sha(html),joint);
+  assert.equal(sha(invertU01File('index.html',html)),joint);
   for(const inverse of [invertF017File,invertF018File]){
     assert.equal(sha(inverse('index.html',html)),pin011.afterSHA256);
     assert.ok(inverse('other.html',html)===html);
