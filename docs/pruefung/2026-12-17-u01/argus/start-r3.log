@@ -1,0 +1,14 @@
+HEAD 3bf91a5b9a60051e4ad24611a45b1fd99c2f9345 index c1ec040b771def7b41b2b44d5a5435e0dd7f85ee736c6b6e21e5efadd9ce1342 Chromium 141.0.7390.37 v22.24.0
+de 390 school-first-login OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+de 390 school/hilfe OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+de 390 school/handbuch/entdecken OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+de 390 school/vorschau/numbers OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+de 390 learning-preview OK {"task":true,"grade":true,"subject":false,"sheet":false,"daily":false,"help":false}
+de 390 revoked-during-preview OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false,"denied":true}
+en 1280 school-first-login OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+en 1280 school/hilfe OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+en 1280 school/handbuch/entdecken OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+en 1280 school/vorschau/numbers OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false}
+en 1280 learning-preview OK {"task":true,"grade":true,"subject":false,"sheet":false,"daily":false,"help":false}
+en 1280 revoked-during-preview OK {"task":false,"grade":false,"subject":false,"sheet":false,"daily":false,"help":false,"denied":true}
+checks 12 gaps 0 page errors 0

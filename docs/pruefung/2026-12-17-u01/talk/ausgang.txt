@@ -1,0 +1,34 @@
+Thu Dec 17 12:46:15 UTC 2026
+
+F016 Ausgangsstand
+3967a661cf022ccc6b5e02f78a620fac4f1bfd63
+## HEAD (no branch)
+8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d  index.html
+b07b802f5c2e8df5b21619fedf233a6dffdb94f2e5a0a9ee9768d13d802eedfd  src/module/tagesinhalte.mjs
+a1776e0f4b33cff612d91aa39ff8f12ded299f2fbf0cd7c6feff0f1476440505  docs/inhalte/explain-it-daily-365.json
+b984eedf9871c2d25bf95e8c49e42481ce526cc8d430725966920788635afd35  ../atlas/test.html
+index.html 793b95
+c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8  -
+src/module/tagesinhalte.mjs 793b95
+b07b802f5c2e8df5b21619fedf233a6dffdb94f2e5a0a9ee9768d13d802eedfd  -
+docs/inhalte/explain-it-daily-365.json 793b95
+a1776e0f4b33cff612d91aa39ff8f12ded299f2fbf0cd7c6feff0f1476440505  -
+ function explainHTML(){
+  if(!canParentRead())return '';
+  const T=DAILY_TEXT[parentLanguage()],q=dailyContent(DAILY_EXPLAIN_DATA.items,day());
+  return `<section class="pcard" id="pDailyExplain"><h2>${T.explain}</h2><div class="bq-explain-box"><strong lang="en">${esc(q.question)}</strong><p class="small">${T.conversation}</p></div></section>`;
+ }
+ return{wordHTML,bindWord,explainHTML};
+  $('#dailyContent').innerHTML=(extraOn('word')?dailyUI.wordHTML():'');dailyUI.bindWord($('#dailyContent'));
+const dailyUI=createDailyContentUI({day:dayKey,language:contentLanguage,parentLanguage:()=>PL(),canParentRead:()=>contentParentCanRead()&&(!adultUser||adultUser.role==='parent'&&!adultUser.admin),feedbackHTML:contentFeedbackHTML,bindFeedback:bindContentFeedback,escape:esc});
+  $('#dailyContent').innerHTML=(extraOn('word')?dailyUI.wordHTML():'');dailyUI.bindWord($('#dailyContent'));
+const dailyUI=createDailyContentUI({day:dayKey,language:contentLanguage,parentLanguage:()=>PL(),canParentRead:()=>contentParentCanRead()&&(!adultUser||adultUser.role==='parent'&&!adultUser.admin),feedbackHTML:contentFeedbackHTML,bindFeedback:bindContentFeedback,escape:esc});
+  return notices.map(n=>n.html).join('')+quiet+glanceHTML()+`<section class="bq-card pcard pwhere" id="pWhere"><h2>2 · ${de?`Wo steht ${nm}?`:`How is ${nm} doing?`}</h2><h3>${de?'Fächer':'Subjects'}</h3><div class="psubjects">${regular.map(tile).join('')}</div><p class="bq-muted pother">${de?'Weitere':'More'}: ${SUBJECTS.filter(s=>!regular.includes(s)).map(s=>`<a class="bq-inline-link" href="#eltern/fach/${s.key}" id="parent-subject-${s.key}" data-psubj="${s.key}">${esc(s.name)}</a>`).join(' · ')}</p>${legendHTML()}<p class="bq-muted">${de?'Learning goals und Areas of Development aus den Evaluations stehen in der Fachansicht.':'Learning goals and Areas of Development from evaluations appear in the subject view.'}</p></section>`+parentContentFeedbackHTML(playerName())+(extraOn('explain')?dailyUI.explainHTML().replace('<h2>','<h2>4 · '):'');
+ function explainHTML(){
+  if(!canParentRead())return '';
+  const T=DAILY_TEXT[parentLanguage()],q=dailyContent(DAILY_EXPLAIN_DATA.items,day());
+  return `<section class="pcard" id="pDailyExplain"><h2>${T.explain}</h2><div class="bq-explain-box"><strong lang="en">${esc(q.question)}</strong><p class="small">${T.conversation}</p></div></section>`;
+ }
+ return{wordHTML,bindWord,explainHTML};
+}
+Referenzsummen geprüft

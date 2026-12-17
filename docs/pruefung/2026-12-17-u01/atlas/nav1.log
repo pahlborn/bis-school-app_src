@@ -1,0 +1,43 @@
+rueckweg
+HEAD 4f8c1efc820bcc31aeaf9f78ab96475297b57212 index 890922706b2a276137b5b623eab15845aa0433e609323892c9aa0fcddedcc646 Chromium 141.0.7390.37 v22.24.0
+de 390 history-preview OK {"fromButton":{"y":1245,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":1245,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+de 390 history-storage OK {"stable":true}
+de 390 history-glance OK {"fromLink":{"y":24,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":24,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"}}
+de 390 quit-preview OK {"fromButton":{"y":1245,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":1245,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+de 390 quit-storage OK {"stable":true}
+de 390 quit-glance OK {"fromLink":{"y":24,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":24,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"}}
+en 1280 history-preview OK {"fromButton":{"y":925,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":925,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+en 1280 history-storage OK {"stable":true}
+en 1280 history-glance OK {"fromLink":{"y":16,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":16,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"}}
+en 1280 quit-preview OK {"fromButton":{"y":925,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":925,"focus":true,"focused":"pPreview-numbers","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+en 1280 quit-storage OK {"stable":true}
+en 1280 quit-glance OK {"fromLink":{"y":16,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":16,"focus":true,"focused":"pGlance-numbers-0","visible":true,"open":false,"kid":"schule-eins"}}
+checks 12 gaps 0 page errors 0
+rollen
+HEAD 4f8c1efc820bcc31aeaf9f78ab96475297b57212 index 890922706b2a276137b5b623eab15845aa0433e609323892c9aa0fcddedcc646 Chromium 141.0.7390.37 v22.24.0
+de 390 parent-a OK {"kid":"schule-eins","card":true,"preview":true,"sheet":1,"teacherSheets":5,"play":false}
+Glance [ [ 'pGlance-numbers-0', 'numbers' ] ]
+de 390 teacher-school-a OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+de 390 teacher-school-a-url OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+de 390 teacher-learning-b OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+de 390 teacher-learning-b-preview OK {"kid":"lernen-zwei","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":true}
+de 390 teacher-learning-b-return OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 parent-a OK {"kid":"schule-eins","card":true,"preview":true,"sheet":1,"teacherSheets":5,"play":false}
+Glance [ [ 'pGlance-numbers-0', 'numbers' ] ]
+en 1280 teacher-school-a OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 teacher-school-a-url OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 teacher-learning-b OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 teacher-learning-b-preview OK {"kid":"lernen-zwei","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":true}
+en 1280 teacher-learning-b-return OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+checks 12 gaps 0 page errors 0
+ablauf
+HEAD 4f8c1efc820bcc31aeaf9f78ab96475297b57212 index 890922706b2a276137b5b623eab15845aa0433e609323892c9aa0fcddedcc646 Chromium 141.0.7390.37 v22.24.0
+de 390 revoked-at-click OK {"played":false,"card":false}
+de 390 revoked-url OK {"denied":true,"directPlay":false}
+de 390 expired-at-click OK {"played":false,"card":false}
+de 390 expired-url OK {"denied":true,"directPlay":false}
+en 1280 revoked-at-click OK {"played":false,"card":false}
+en 1280 revoked-url OK {"denied":true,"directPlay":false}
+en 1280 expired-at-click OK {"played":false,"card":false}
+en 1280 expired-url OK {"denied":true,"directPlay":false}
+checks 8 gaps 0 page errors 0

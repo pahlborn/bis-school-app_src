@@ -1,0 +1,33 @@
+HEAD d837b838803395cc0a1678465649fa75a6deac1d index 0c093c85b40c3c58288cfe1e93374be15524b8da3e088394485f076275176d79 v22.24.0
+365 Fragen a1776e0f4b33cff612d91aa39ff8f12ded299f2fbf0cd7c6feff0f1476440505 Tagesauswahl 85459109d7f9642224ea9a17e455f787d6c5f5c5f84fc6d31e0247a6c877ea3a src außer tagesinhalte.mjs, werkzeug und docs/inhalte gleich
+Lernen 25 assessQuest standOf yearLevelEv schoolStandFor schoolData schoolRatings questsIn isArchived isLocked gapVisibleClosures parentFirstAnswer daysBetween parentGoalProof parentQuestStatus setQuestAvailable focusTopics focusAuto adaptRound score observeAttempt showExample showHint showWorked classTopics gapProgress
+Rollen 14 parentKidAccess parentKidContentAvailable viewerGrant myGrantFor syncViewUser resolveParentRouteKid grantsExpire grantLog kidChoices kidHasData isTeacher contentCanVote contentParentCanRead extraOn
+Speicher 12 kidRead kidWrite evKindLog evKindSichtLog evKindZielLog evKindPendingLog evKindNeuLaden evNeuLaden evLesen eventWho eventHook childStoreKeys
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Abgleich kontoAbgleich,kontoAbgleichLauf
++ actual - expected
+
++ [
++   'kontoAbgleich',
++   'kontoAbgleichLauf'
++ ]
+- []
+
+    at ./[eval1]:35:9
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:282:26)
+    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:278:20)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ 'kontoAbgleich', 'kontoAbgleichLauf' ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

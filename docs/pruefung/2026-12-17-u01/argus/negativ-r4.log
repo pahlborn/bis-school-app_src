@@ -1,0 +1,13 @@
+NEGATIVKONTROLLE · im RAM App-Funktionen aus 3bf91a5b9a60051e4ad24611a45b1fd99c2f9345 index c1ec040b771def7b41b2b44d5a5435e0dd7f85ee736c6b6e21e5efadd9ce1342 globale Prüfungen ohne Rückführung
+HEAD c1f9c37518fe4d9a7ed665f64efb16584de57266 index 944271e66c86bbedd570a79dbd8ccaffc707d0c6f7cf940ea91c534e1cc50f81 Chromium 141.0.7390.37 v22.24.0
+de 390 valid-return OK {"legacy":true,"kid":"schule-eins","focus":"pPreview-numbers","card":true,"grade":true,"play":false,"denied":false,"sheet":false}
+de 390 forward-valid OK {"legacy":false,"kid":"schule-eins","focus":"","card":true,"grade":true,"play":true,"denied":false,"sheet":false}
+de 390 expired-return GAP {"legacy":true,"kid":"lernen-zwei","focus":"","card":true,"grade":true,"play":false,"denied":false,"sheet":false}
+de 390 expired-forward OK {"legacy":false,"kid":"","focus":"pRouteUnavailable","card":false,"grade":false,"play":false,"denied":true,"sheet":false}
+de 390 explicit-B OK {"legacy":false,"kid":"lernen-zwei","focus":"","card":true,"grade":true,"play":false,"denied":false,"sheet":false}
+en 1280 valid-return OK {"legacy":true,"kid":"schule-eins","focus":"pPreview-numbers","card":true,"grade":true,"play":false,"denied":false,"sheet":false}
+en 1280 forward-valid OK {"legacy":false,"kid":"schule-eins","focus":"","card":true,"grade":true,"play":true,"denied":false,"sheet":false}
+en 1280 expired-return GAP {"legacy":true,"kid":"lernen-zwei","focus":"","card":true,"grade":true,"play":false,"denied":false,"sheet":false}
+en 1280 expired-forward OK {"legacy":false,"kid":"","focus":"pRouteUnavailable","card":false,"grade":false,"play":false,"denied":true,"sheet":false}
+en 1280 explicit-B OK {"legacy":false,"kid":"lernen-zwei","focus":"","card":true,"grade":true,"play":false,"denied":false,"sheet":false}
+checks 10 gaps 2 page errors 0

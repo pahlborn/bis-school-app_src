@@ -1,0 +1,13 @@
+HEAD e880f9f0180929f444e2126b09d107650d2be556 index 4987988b811aa44da5835f7357c7ffac67459b046884b9fd8467d2cda3ffb722 Chromium 141.0.7390.37 v22.24.0
+de 390 direct-without-id OK {"kid":"schule-eins","hash":"#eltern/fach/maths/numbers","card":"Alpha hat 6 von 6 Aufgaben beim ersten Versuch richtig beantwortet."}
+de 390 revoked-no-id OK {"played":false,"target":"-","note":"","unavailable":true}
+en 1280 direct-without-id OK {"kid":"schule-eins","hash":"#eltern/fach/maths/numbers","card":"Alpha answered 6 of 6 questions correctly on the first try."}
+en 1280 revoked-no-id OK {"played":false,"target":"-","note":"","unavailable":true}
+file:///workspace/work/u01/app/[eval1]:75
+ if(index!==hash())throw Error('Quelle während der Prüfung verändert');
+                         ^
+
+Error: Quelle während der Prüfung verändert
+    at file:///workspace/work/u01/app/[eval1]:75:26
+
+Node.js v22.24.0

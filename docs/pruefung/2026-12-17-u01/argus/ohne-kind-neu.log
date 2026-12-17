@@ -1,0 +1,6 @@
+HEAD d837b838803395cc0a1678465649fa75a6deac1d index 0c093c85b40c3c58288cfe1e93374be15524b8da3e088394485f076275176d79 Chromium 141.0.7390.37 v22.24.0
+de 390 direct-without-id OK {"kid":"schule-eins","hash":"#eltern/fach/maths/numbers","card":"Alpha hat 6 von 6 Aufgaben beim ersten Versuch richtig beantwortet."}
+de 390 revoked-no-id GAP {"played":true,"target":"B","note":"So sieht Alpha diese Aufgaben. Ihre Antworten werden nicht gespeichert.","unavailable":false}
+en 1280 direct-without-id OK {"kid":"schule-eins","hash":"#eltern/fach/maths/numbers","card":"Alpha answered 6 of 6 questions correctly on the first try."}
+en 1280 revoked-no-id GAP {"played":true,"target":"B","note":"This is how Alpha sees these tasks. Your answers are not saved.","unavailable":false}
+checks 4 gaps 2 page errors 0

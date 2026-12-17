@@ -1,0 +1,4 @@
+home 5 [ [ 5, 2000 ], [ 6, 3000 ] ] 2026-12-31 undefined
+login null [ [ 6, 3000 ] ] undefined undefined
+login null [ [ 6, 900 ] ] undefined undefined
+home 7 [ [ 6, 900 ], [ 7, 86399900 ] ] 2027-01-01 undefined

@@ -1,0 +1,10 @@
+HEAD d837b838803395cc0a1678465649fa75a6deac1d index 0c093c85b40c3c58288cfe1e93374be15524b8da3e088394485f076275176d79 Chromium 141.0.7390.37 v22.24.0
+de 390 revoked-at-click OK {"played":false,"card":false}
+de 390 revoked-url OK {"denied":true,"directPlay":false}
+de 390 expired-at-click OK {"played":false,"card":false}
+de 390 expired-url OK {"denied":true,"directPlay":false}
+en 1280 revoked-at-click OK {"played":false,"card":false}
+en 1280 revoked-url OK {"denied":true,"directPlay":false}
+en 1280 expired-at-click OK {"played":false,"card":false}
+en 1280 expired-url OK {"denied":true,"directPlay":false}
+checks 8 gaps 0 page errors 0

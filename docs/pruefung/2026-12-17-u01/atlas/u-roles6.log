@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 1 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 1417.58622
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 2 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 551.613111
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 3 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 231.768535
+  type: 'test'
+  ...
+# Subtest: \#477 · real child context, six ratings, grade vs help, return paths and revoked legacy links
+ok 4 - \#477 · real child context, six ratings, grade vs help, return paths and revoked legacy links
+  ---
+  duration_ms: 4088.57394
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4759.14992

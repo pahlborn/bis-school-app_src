@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+ok 1 - F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 3020.631271
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 2 - F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 1420.23214
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 3 - F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 1660.760758
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+ok 4 - F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 1184.740582
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+ok 5 - F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 1179.457319
+  type: 'test'
+  ...
+# Subtest: F-016 · live · per-child switch, logout, teacher grant and direct manual route
+ok 6 - F-016 · live · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 2551.142753
+  type: 'test'
+  ...
+# Subtest: F-016 · test · per-child switch, logout, teacher grant and direct manual route
+ok 7 - F-016 · test · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 2605.27363
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14075.280987
