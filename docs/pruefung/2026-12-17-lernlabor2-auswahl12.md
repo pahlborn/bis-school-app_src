@@ -1,6 +1,6 @@
 erledigt: Die zwölf ausgewählten Arten sind nachgearbeitet und im benannten Chromium-Umfang lokal bestanden.<br>
 als Nächstes: Claude prüft gegen Befunde 1–5 aus PR465; danach kann Peter den Papiertest planen.<br>
-brauche von dir: Derzeit nichts; kein Merge und keine Veröffentlichung.
+brauche von dir: Den veröffentlichten Prüfauftrag an den externen Claude weitergeben; in diesem Chat fehlt der direkte Startkanal. Kein Merge-Ja jetzt nötig.
 
 54 vollständige Prüfkontexte, 152 leere UI-Prüfungen und 120 Hilfebilder aus zwei Läufen am identischen HTML. Die drei früheren Gesamt-FAILs bleiben erhalten; ein einzelner durchgehend bestandener Gesamtlauf wird nicht behauptet.
 [Auftrag V1](../konzept/auftrag-lernlabor2-auswahl12.md) · [PR468](https://github.com/pahlborn/bis-school-app_src/pull/468) · [Lauf-/Bildindex](../prototypen/lernlabor2/belege-auswahl12/README.md) · [maschinenlesbarer Abnahmeindex](../prototypen/lernlabor2/belege-auswahl12/abnahme-index.json).
@@ -40,3 +40,5 @@ Stand, Autorschaft und Prüfumfang:
 - ZielV2/BQ-LL-G3-E1 unverändert; A/B→LL2-S3, C→LL2-S2, Nachweis→LL2-S4. ATLAS-EL R03@6b321cdf wurde durch die eingesetzten Rollen tatsächlich gelesen. BQ-Bezug bleibt eingefroren auf main793b95c/0.166.12-beta; keine Produktänderung.
 
 Die automatischen Ergebnisfilter prüfen vollständige explizite Antwortformen. Datengebundene Teilzahlen wie 4 Einer in 604 sind keine Ergebnisnennung. Code-/Textprüfung ergänzt die Automatik; daraus folgt kein belegtes Kinderverständnis. Die drei Gesamt-FAILs dokumentieren Fehler bzw. einen fehlenden vorgeschriebenen Schritt der Prüfroutine und werden nicht als Produktfehler oder als bestanden umbenannt.
+
+Transport der Nachprüfung: [Prüfauftrag an Claude im Original-PR465](https://github.com/pahlborn/bis-school-app_src/pull/465#issuecomment-7800619199). Er ist auf GitHub veröffentlicht, nicht ausgeführt. In den verfügbaren Werkzeugen gibt es keinen direkten Claude-Aufruf; auch kein bestehendes `claude`-Kommando wurde gefunden. Kein neuer Startkanal oder Relay wird dafür gebaut. Peters Weitergabe startet die externe Sitzung; eine weitere Entwicklungsfreigabe ist dafür nicht nötig.
