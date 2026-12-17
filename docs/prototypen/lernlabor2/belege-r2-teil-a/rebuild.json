@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-17T11:55:39.008Z",
+  "executor": "Atlas/native Codex",
+  "command": "node docs/prototypen/lernlabor2/bauen.mjs --require-all",
+  "source": "f5cf4e2b3c0bb6067761b9d59ae87dcaf585697e",
+  "htmlSha256": "d0c926fe9930f10d6a50b457c0eef9979adace6a3d5133a6da506536c7ce2cb6",
+  "byteIdentical": true,
+  "buildChecks": {
+    "catalogIds": "PASS",
+    "sourceOriginSeparation": "PASS",
+    "protectedDisplayWording": "PASS"
+  }
+}

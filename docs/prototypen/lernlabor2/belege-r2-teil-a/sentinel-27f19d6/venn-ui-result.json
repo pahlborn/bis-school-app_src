@@ -1,0 +1,26 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-R2-20261217 V1 Part A",
+  "source": "27f19d66a6cedeece39bbf4d4a9e8d0b22169df6",
+  "artifact": "d0c926fe9930f10d6a50b457c0eef9979adace6a3d5133a6da506536c7ce2cb6",
+  "start": "2026-12-17T11:51:51.651Z",
+  "invalidPriorTest": "probe.mjs required a region-1 output line even though the other example has no region-1 cards. result.json/probe.mjs remain unchanged.",
+  "scope": "Supplement only: corrected Venn region/rule UI oracle; mouse, no touch",
+  "otherText": "Ein anderes Beispiel\n\nEin anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.\n\nSortiere 17, 16, 18, 24: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?\n\nSynthetische Modellwerte · keine echte Erhebung\n\n17\n16\n18\n24\n17 → weder gerade noch durch 3 teilbar\n16 → nur gerade\n18 → gerade und durch 3 teilbar\n24 → gerade und durch 3 teilbar\n\nPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.\n\nZurück zu meiner Aufgabe",
+  "ownText": "Lösung angezeigt\n6 → gerade und durch 3 teilbar\n9 → nur durch 3 teilbar\n10 → nur gerade\n15 → nur durch 3 teilbar\n\nPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+  "errors": [],
+  "status": "passed",
+  "clockFeedbackComponent": {
+    "status": "passed",
+    "result": {
+      "status": "match",
+      "code": "model-match",
+      "evidence": "this-representation-only",
+      "message": {
+        "de": "Deine Uhr zeigt die gesuchte Zeit.",
+        "en": "Your clock shows the requested time."
+      }
+    },
+    "note": "Pure model evaluation using existing fine-step actions, no pointer/touch interaction."
+  },
+  "end": "2026-12-17T11:51:52.089Z"
+}

@@ -1,0 +1,48 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "correctionInput": "f4f069c; four consolidated LEXA findings from Atlas",
+  "executor": "native Codex technical author",
+  "recordedAt": "2026-12-17T08:39:08.447861+00:00",
+  "sourceSha256": "eb7a6629601a6d9c4039e3966e4bd4af7c7811b0156c382b0e6774239992120d",
+  "htmlSha256": "a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2",
+  "checks": {
+    "syntax": {
+      "command": "node --check docs/prototypen/lernlabor2/auswahl12.mjs",
+      "exitCode": 0
+    },
+    "build": {
+      "command": "node docs/prototypen/lernlabor2/bauen.mjs --require-all",
+      "exitCode": 0
+    },
+    "model": {
+      "command": "node docs/prototypen/lernlabor2/auswahl12-modell-pruefen.mjs",
+      "status": "PASS",
+      "parallelCases": 24,
+      "blankCases": 68,
+      "focusedChecks": 7
+    },
+    "browserTextReadback": {
+      "command": "node /workspace/scratch/ll2-author-correction-smoke.mjs",
+      "scriptSha256": "f9fce69315f9101af738b389bec3594216250f5c8e6dfbd684325faec92c0c5f",
+      "status": "PASS",
+      "browser": "Chromium 156.0.8078.79",
+      "viewport": "1280 x 900",
+      "graphCases": 4,
+      "clockCases": 12,
+      "fractionCases": 12,
+      "errors": []
+    }
+  },
+  "changes": [
+    "Neutral graph prompt and separate picture-value/scale-gap wording",
+    "Singular plant for one scale unit",
+    "Clock help follows drag/buttons/fields route",
+    "Fraction area feedback uses parts, set route retains dots"
+  ],
+  "limits": [
+    "Focused author text readback only, not a new complete acceptance run",
+    "No changes or new check of pointer mechanics",
+    "No iPad, child or learning-effect proof",
+    "Original f4f069c author log is preserved unchanged"
+  ]
+}

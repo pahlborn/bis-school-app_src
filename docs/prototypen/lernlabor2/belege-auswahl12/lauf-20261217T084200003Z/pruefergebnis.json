@@ -1,0 +1,3206 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "executor": "Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad",
+  "runId": "lauf-20261217T084200003Z",
+  "startedAt": "2026-12-17T08:42:00.003Z",
+  "command": "node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs",
+  "sourceCommit": "49a3794c4c0b9cdcc7e59cdfd1eca8aab848f909",
+  "worktreeChangesAtStart": [
+    "?? docs/prototypen/lernlabor2/belege-auswahl12/"
+  ],
+  "base": "be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3",
+  "htmlSha256": "a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2",
+  "node": "v24.22.1",
+  "cases": [
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-READ-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-READ-v0-de-1280-tip2.png",
+        "other": "G3-TIME-READ-v0-de-1280-other.png",
+        "solution": "G3-TIME-READ-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 398
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 6 und 7. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 458
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 7 vorbei und steht zwischen 7 und 8. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 7:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 6:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 398
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 6 und 7. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 458
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 7 vorbei und steht zwischen 7 und 8. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 7:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 6:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-READ-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-READ-v1-de-1280-tip2.png",
+        "other": "G3-TIME-READ-v1-de-1280-other.png",
+        "solution": "G3-TIME-READ-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 137
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 2 und 3. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 197
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 3 vorbei und steht zwischen 3 und 4. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 3:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 2:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 137
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 2 und 3. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 197
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 3 vorbei und steht zwischen 3 und 4. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 3:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 2:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-SET-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-SET-v0-de-1280-tip2.png",
+        "other": "G3-TIME-SET-v0-de-1280-other.png",
+        "solution": "G3-TIME-SET-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 347
+      },
+      "prompt": "Stelle 5:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 47 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 407
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 6:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 6.Die Zeit heißt 6:47 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 5.Die Zeit heißt 5:47 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 347
+      },
+      "prompt": "Stelle 5:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 47 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 407
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 6:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 6.Die Zeit heißt 6:47 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 5.Die Zeit heißt 5:47 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-SET-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-SET-v1-de-1280-tip2.png",
+        "other": "G3-TIME-SET-v1-de-1280-other.png",
+        "solution": "G3-TIME-SET-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 195
+      },
+      "prompt": "Stelle 3:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 15 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 255
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 4:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 4.Die Zeit heißt 4:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 3.Die Zeit heißt 3:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 195
+      },
+      "prompt": "Stelle 3:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 15 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 255
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 4:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 4.Die Zeit heißt 4:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 3.Die Zeit heißt 3:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v0-de-1280-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v0-de-1280-other.png",
+        "solution": "G3-TIME-TRANSLATE-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "prompt": "„20 vor 8 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„20 vor“ heißt: Die nächste Stunde ist noch nicht erreicht. Gehe von ihr 20 Minuten zurück.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1240,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„20 vor 9 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 8.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 20:40 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:40 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "prompt": "„20 vor 8 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„20 vor“ heißt: Die nächste Stunde ist noch nicht erreicht. Gehe von ihr 20 Minuten zurück.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1240,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„20 vor 9 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 8.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 20:40 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:40 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v0-en-390-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v0-en-390-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v0-en-390-other.png",
+        "solution": "G3-TIME-TRANSLATE-v0-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "day-line",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "paper",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "prompt": "“20 to 8 in the evening.” Show the time on the clock and write it in 24-hour time.",
+      "hints": [
+        "“20 to” means the next hour has not started yet. Go back 20 minutes from it.",
+        "“In the evening” matters. Add 12 to the hour number to write 24-hour time."
+      ],
+      "otherSeed": {
+        "time": 1240,
+        "word": "generated-from-time"
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.“20 to 9 in the evening.” Show the time on the clock and write it in 24-hour time.Drawn model — not a real measurement.123456789101112The long hand shows 40 minutes.The short hand is past 8.In the evening, add 12 to the hour. The time is 20:40.",
+      "solution": "123456789101112The long hand shows 40 minutes.The short hand is past 7.In the evening, add 12 to the hour. The time is 19:40.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Read the time words in the task. 2. Draw what “to” or “past” means on a clock. 3. Write the time using 12 hours first. 4. Check morning or evening and write 24-hour time.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v1-de-1280-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v1-de-1280-other.png",
+        "solution": "G3-TIME-TRANSLATE-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1095,
+        "word": "quarter-past-six-evening"
+      },
+      "prompt": "„Viertel nach 6 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„15 nach“ heißt: Die Stunde hat schon begonnen. Gehe von ihr 15 Minuten weiter.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1155,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„Viertel nach 7 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 6.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 18:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1095,
+        "word": "quarter-past-six-evening"
+      },
+      "prompt": "„Viertel nach 6 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„15 nach“ heißt: Die Stunde hat schon begonnen. Gehe von ihr 15 Minuten weiter.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1155,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„Viertel nach 7 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 6.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 18:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v1-en-390-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v1-en-390-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v1-en-390-other.png",
+        "solution": "G3-TIME-TRANSLATE-v1-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "day-line",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "paper",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "time": 1095,
+        "word": "quarter-past-six-evening"
+      },
+      "prompt": "“quarter past 6 in the evening.” Show the time on the clock and write it in 24-hour time.",
+      "hints": [
+        "“15 past” means the hour has started. Move 15 minutes on from it.",
+        "“In the evening” matters. Add 12 to the hour number to write 24-hour time."
+      ],
+      "otherSeed": {
+        "time": 1155,
+        "word": "generated-from-time"
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.“quarter past 7 in the evening.” Show the time on the clock and write it in 24-hour time.Drawn model — not a real measurement.123456789101112The long hand shows 15 minutes.The short hand is past 7.In the evening, add 12 to the hour. The time is 19:15.",
+      "solution": "123456789101112The long hand shows 15 minutes.The short hand is past 6.In the evening, add 12 to the hour. The time is 18:15.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Read the time words in the task. 2. Draw what “to” or “past” means on a clock. 3. Write the time using 12 hours first. 4. Check morning or evening and write 24-hour time.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-NUM-READ-v0-de-1280-tip1.png",
+        "tip2": "G3-NUM-READ-v0-de-1280-tip2.png",
+        "other": "G3-NUM-READ-v0-de-1280-other.png",
+        "solution": "G3-NUM-READ-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 607
+      },
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 6 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 7 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 101
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 1Zehner: 0Einer: 1101 = 100 + 0 + 1. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 6Zehner: 0Einer: 7607 = 600 + 0 + 7. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 607
+      },
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 6 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 7 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 101
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 1Zehner: 0Einer: 1101 = 100 + 0 + 1. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 6Zehner: 0Einer: 7607 = 600 + 0 + 7. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-NUM-READ-v1-de-1280-tip1.png",
+        "tip2": "G3-NUM-READ-v1-de-1280-tip2.png",
+        "other": "G3-NUM-READ-v1-de-1280-other.png",
+        "solution": "G3-NUM-READ-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 805
+      },
+      "prompt": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 8 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 5 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 308
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 3Zehner: 0Einer: 8308 = 300 + 0 + 8. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 8Zehner: 0Einer: 5805 = 800 + 0 + 5. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 805
+      },
+      "prompt": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 8 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 5 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 308
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 3Zehner: 0Einer: 8308 = 300 + 0 + 8. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 8Zehner: 0Einer: 5805 = 800 + 0 + 5. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-OPS-COMPENSATE-v0-de-1280-tip1.png",
+        "tip2": "G3-OPS-COMPENSATE-v0-de-1280-tip2.png",
+        "other": "G3-OPS-COMPENSATE-v0-de-1280-other.png",
+        "solution": "G3-OPS-COMPENSATE-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 58,
+        "b": 29
+      },
+      "prompt": "Rechne 58 + 29 über 58 + 30. Was kommt danach?",
+      "hints": [
+        "29 ist fast 30. Rechne zuerst 58 + 30.",
+        "Du hast mehr als 29 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 53,
+        "b": 39
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 53 + 39 über 53 + 40. Was kommt danach?53 + 39 = ?Rechne 53 + 39 über 53 + 40. Was kommt danach?5060708090100110+40−1539392Rechne zuerst 53 + 40. Das ergibt 93.Du hast 1 zu viel dazugetan. Nimm das wieder weg.93 − 1 = 92.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 58 + 29 über 58 + 30. Was kommt danach?5060708090100+30−1588887Rechne zuerst 58 + 30. Das ergibt 88.Du hast 1 zu viel dazugetan. Nimm das wieder weg.88 − 1 = 87.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 58. 2. Zeichne einen Sprung für plus 30. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 58,
+        "b": 29
+      },
+      "prompt": "Rechne 58 + 29 über 58 + 30. Was kommt danach?",
+      "hints": [
+        "29 ist fast 30. Rechne zuerst 58 + 30.",
+        "Du hast mehr als 29 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 53,
+        "b": 39
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 53 + 39 über 53 + 40. Was kommt danach?53 + 39 = ?Rechne 53 + 39 über 53 + 40. Was kommt danach?5060708090100110+40−1539392Rechne zuerst 53 + 40. Das ergibt 93.Du hast 1 zu viel dazugetan. Nimm das wieder weg.93 − 1 = 92.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 58 + 29 über 58 + 30. Was kommt danach?5060708090100+30−1588887Rechne zuerst 58 + 30. Das ergibt 88.Du hast 1 zu viel dazugetan. Nimm das wieder weg.88 − 1 = 87.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 58. 2. Zeichne einen Sprung für plus 30. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-OPS-COMPENSATE-v1-de-1280-tip1.png",
+        "tip2": "G3-OPS-COMPENSATE-v1-de-1280-tip2.png",
+        "other": "G3-OPS-COMPENSATE-v1-de-1280-other.png",
+        "solution": "G3-OPS-COMPENSATE-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 47,
+        "b": 19
+      },
+      "prompt": "Rechne 47 + 19 über 47 + 20. Was kommt danach?",
+      "hints": [
+        "19 ist fast 20. Rechne zuerst 47 + 20.",
+        "Du hast mehr als 19 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 42,
+        "b": 29
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 42 + 29 über 42 + 30. Was kommt danach?42 + 29 = ?Rechne 42 + 29 über 42 + 30. Was kommt danach?405060708090+30−1427271Rechne zuerst 42 + 30. Das ergibt 72.Du hast 1 zu viel dazugetan. Nimm das wieder weg.72 − 1 = 71.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 47 + 19 über 47 + 20. Was kommt danach?4050607080+20−1476766Rechne zuerst 47 + 20. Das ergibt 67.Du hast 1 zu viel dazugetan. Nimm das wieder weg.67 − 1 = 66.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 47. 2. Zeichne einen Sprung für plus 20. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 47,
+        "b": 19
+      },
+      "prompt": "Rechne 47 + 19 über 47 + 20. Was kommt danach?",
+      "hints": [
+        "19 ist fast 20. Rechne zuerst 47 + 20.",
+        "Du hast mehr als 19 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 42,
+        "b": 29
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 42 + 29 über 42 + 30. Was kommt danach?42 + 29 = ?Rechne 42 + 29 über 42 + 30. Was kommt danach?405060708090+30−1427271Rechne zuerst 42 + 30. Das ergibt 72.Du hast 1 zu viel dazugetan. Nimm das wieder weg.72 − 1 = 71.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 47 + 19 über 47 + 20. Was kommt danach?4050607080+20−1476766Rechne zuerst 47 + 20. Das ergibt 67.Du hast 1 zu viel dazugetan. Nimm das wieder weg.67 − 1 = 66.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 47. 2. Zeichne einen Sprung für plus 20. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-OPS-COLUMN-SUB-v0-de-1280-tip1.png",
+        "tip2": "G3-OPS-COLUMN-SUB-v0-de-1280-tip2.png",
+        "other": "G3-OPS-COLUMN-SUB-v0-de-1280-other.png",
+        "solution": "G3-OPS-COLUMN-SUB-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "columns",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "op": "sub",
+        "a": 604,
+        "b": 278
+      },
+      "prompt": "Rechne 604 − 278. Zeige jeden Tausch in der Tafel oder mit Material.",
+      "hints": [
+        "Schau auf die Einer. Kannst du von 4 Einern 8 Einer wegnehmen?",
+        "Es sind noch keine Zehner zum Tauschen da. Tausche zuerst einen Hunderter in Zehner. Tausche dann einen Zehner in Einer."
+      ],
+      "otherSeed": {
+        "op": "sub",
+        "a": 702,
+        "b": 345
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 702 − 345. Zeige jeden Tausch in der Tafel oder mit Material.702 − 345 = ?Rechne 702 − 345. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 7Zehner: 0Einer: 2Zweite DarstellungHunderter: 6Zehner: 10Einer: 2Zweite DarstellungHunderter: 6Zehner: 9Einer: 12Zweite DarstellungHunderter: 3Zehner: 5Einer: 71 Hunderter wird zu 10 Zehnern: 6 Hunderter, 10 Zehner, 2 Einer.1 Zehner wird zu 10 Einern: 6 Hunderter, 9 Zehner, 12 Einer.Nimm 5 Einer weg. Es bleiben 7.Nimm 4 Zehner weg. Es bleiben 5.Nimm 3 Hunderter weg. Es bleiben 3.Zusammen ergibt das 357.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 604 − 278. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 6Zehner: 0Einer: 4Zweite DarstellungHunderter: 5Zehner: 10Einer: 4Zweite DarstellungHunderter: 5Zehner: 9Einer: 14Zweite DarstellungHunderter: 3Zehner: 2Einer: 61 Hunderter wird zu 10 Zehnern: 5 Hunderter, 10 Zehner, 4 Einer.1 Zehner wird zu 10 Einern: 5 Hunderter, 9 Zehner, 14 Einer.Nimm 8 Einer weg. Es bleiben 6.Nimm 7 Zehner weg. Es bleiben 2.Nimm 2 Hunderter weg. Es bleiben 3.Zusammen ergibt das 326.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe 604 − 278 untereinander. 2. Zeichne Hunderterflächen, Zehnerstangen und Einer. 3. Tausche, bis du die Einer wegnehmen kannst. Zeichne jeden Tausch. 4. Nimm Einer, Zehner und Hunderter weg. 5. Schreibe das Ergebnis und prüfe es durch Zusammenzählen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "columns",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "op": "sub",
+        "a": 604,
+        "b": 278
+      },
+      "prompt": "Rechne 604 − 278. Zeige jeden Tausch in der Tafel oder mit Material.",
+      "hints": [
+        "Schau auf die Einer. Kannst du von 4 Einern 8 Einer wegnehmen?",
+        "Es sind noch keine Zehner zum Tauschen da. Tausche zuerst einen Hunderter in Zehner. Tausche dann einen Zehner in Einer."
+      ],
+      "otherSeed": {
+        "op": "sub",
+        "a": 702,
+        "b": 345
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 702 − 345. Zeige jeden Tausch in der Tafel oder mit Material.702 − 345 = ?Rechne 702 − 345. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 7Zehner: 0Einer: 2Zweite DarstellungHunderter: 6Zehner: 10Einer: 2Zweite DarstellungHunderter: 6Zehner: 9Einer: 12Zweite DarstellungHunderter: 3Zehner: 5Einer: 71 Hunderter wird zu 10 Zehnern: 6 Hunderter, 10 Zehner, 2 Einer.1 Zehner wird zu 10 Einern: 6 Hunderter, 9 Zehner, 12 Einer.Nimm 5 Einer weg. Es bleiben 7.Nimm 4 Zehner weg. Es bleiben 5.Nimm 3 Hunderter weg. Es bleiben 3.Zusammen ergibt das 357.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 604 − 278. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 6Zehner: 0Einer: 4Zweite DarstellungHunderter: 5Zehner: 10Einer: 4Zweite DarstellungHunderter: 5Zehner: 9Einer: 14Zweite DarstellungHunderter: 3Zehner: 2Einer: 61 Hunderter wird zu 10 Zehnern: 5 Hunderter, 10 Zehner, 4 Einer.1 Zehner wird zu 10 Einern: 5 Hunderter, 9 Zehner, 14 Einer.Nimm 8 Einer weg. Es bleiben 6.Nimm 7 Zehner weg. Es bleiben 2.Nimm 2 Hunderter weg. Es bleiben 3.Zusammen ergibt das 326.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe 604 − 278 untereinander. 2. Zeichne Hunderterflächen, Zehnerstangen und Einer. 3. Tausche, bis du die Einer wegnehmen kannst. Zeichne jeden Tausch. 4. Nimm Einer, Zehner und Hunderter weg. 5. Schreibe das Ergebnis und prüfe es durch Zusammenzählen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-OPS-COLUMN-SUB-v0-en-390-tip1.png",
+        "tip2": "G3-OPS-COLUMN-SUB-v0-en-390-tip2.png",
+        "other": "G3-OPS-COLUMN-SUB-v0-en-390-other.png",
+        "solution": "G3-OPS-COLUMN-SUB-v0-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "columns",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "paper",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "op": "sub",
+        "a": 604,
+        "b": 278
+      },
+      "prompt": "Work out 604 − 278. Show each trade on the chart or with materials.",
+      "hints": [
+        "Look at the ones. Can you take 8 ones from 4 ones?",
+        "There are no tens to trade yet. Trade one hundred for tens first. Then trade one ten for ones."
+      ],
+      "otherSeed": {
+        "op": "sub",
+        "a": 702,
+        "b": 345
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.Work out 702 − 345. Show each trade on the chart or with materials.702 − 345 = ?Work out 702 − 345. Show each trade on the chart or with materials.First representationHundreds: 7Tens: 0Ones: 2Second representationHundreds: 6Tens: 10Ones: 2Second representationHundreds: 6Tens: 9Ones: 12Second representationHundreds: 3Tens: 5Ones: 7Trade 1 hundred for 10 tens: 6 hundreds, 10 tens, 2 ones.Trade 1 ten for 10 ones: 6 hundreds, 9 tens, 12 ones.Take away 5 ones. There are 7 left.Take away 4 tens. There are 5 left.Take away 3 hundreds. There are 3 left.Together, that makes 357.The model shows one possible method. Other suitable methods are possible.",
+      "solution": "Work out 604 − 278. Show each trade on the chart or with materials.First representationHundreds: 6Tens: 0Ones: 4Second representationHundreds: 5Tens: 10Ones: 4Second representationHundreds: 5Tens: 9Ones: 14Second representationHundreds: 3Tens: 2Ones: 6Trade 1 hundred for 10 tens: 5 hundreds, 10 tens, 4 ones.Trade 1 ten for 10 ones: 5 hundreds, 9 tens, 14 ones.Take away 8 ones. There are 6 left.Take away 7 tens. There are 2 left.Take away 2 hundreds. There are 3 left.Together, that makes 326.The model shows one possible method. Other suitable methods are possible.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Write 604 − 278 in columns. 2. Draw hundred squares, ten sticks and ones. 3. Trade until you can take away the ones. Draw each trade. 4. Take away ones, tens and hundreds. 5. Write the answer and check it by adding back.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-OPS-COLUMN-SUB-v1-de-1280-tip1.png",
+        "tip2": "G3-OPS-COLUMN-SUB-v1-de-1280-tip2.png",
+        "other": "G3-OPS-COLUMN-SUB-v1-de-1280-other.png",
+        "solution": "G3-OPS-COLUMN-SUB-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "columns",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "op": "sub",
+        "a": 503,
+        "b": 167
+      },
+      "prompt": "Rechne 503 − 167. Zeige jeden Tausch in der Tafel oder mit Material.",
+      "hints": [
+        "Schau auf die Einer. Kannst du von 3 Einern 7 Einer wegnehmen?",
+        "Es sind noch keine Zehner zum Tauschen da. Tausche zuerst einen Hunderter in Zehner. Tausche dann einen Zehner in Einer."
+      ],
+      "otherSeed": {
+        "op": "sub",
+        "a": 601,
+        "b": 245
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 601 − 245. Zeige jeden Tausch in der Tafel oder mit Material.601 − 245 = ?Rechne 601 − 245. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 6Zehner: 0Einer: 1Zweite DarstellungHunderter: 5Zehner: 10Einer: 1Zweite DarstellungHunderter: 5Zehner: 9Einer: 11Zweite DarstellungHunderter: 3Zehner: 5Einer: 61 Hunderter wird zu 10 Zehnern: 5 Hunderter, 10 Zehner, 1 Einer.1 Zehner wird zu 10 Einern: 5 Hunderter, 9 Zehner, 11 Einer.Nimm 5 Einer weg. Es bleiben 6.Nimm 4 Zehner weg. Es bleiben 5.Nimm 2 Hunderter weg. Es bleiben 3.Zusammen ergibt das 356.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 503 − 167. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 5Zehner: 0Einer: 3Zweite DarstellungHunderter: 4Zehner: 10Einer: 3Zweite DarstellungHunderter: 4Zehner: 9Einer: 13Zweite DarstellungHunderter: 3Zehner: 3Einer: 61 Hunderter wird zu 10 Zehnern: 4 Hunderter, 10 Zehner, 3 Einer.1 Zehner wird zu 10 Einern: 4 Hunderter, 9 Zehner, 13 Einer.Nimm 7 Einer weg. Es bleiben 6.Nimm 6 Zehner weg. Es bleiben 3.Nimm 1 Hunderter weg. Es bleiben 3.Zusammen ergibt das 336.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe 503 − 167 untereinander. 2. Zeichne Hunderterflächen, Zehnerstangen und Einer. 3. Tausche, bis du die Einer wegnehmen kannst. Zeichne jeden Tausch. 4. Nimm Einer, Zehner und Hunderter weg. 5. Schreibe das Ergebnis und prüfe es durch Zusammenzählen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "columns",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "op": "sub",
+        "a": 503,
+        "b": 167
+      },
+      "prompt": "Rechne 503 − 167. Zeige jeden Tausch in der Tafel oder mit Material.",
+      "hints": [
+        "Schau auf die Einer. Kannst du von 3 Einern 7 Einer wegnehmen?",
+        "Es sind noch keine Zehner zum Tauschen da. Tausche zuerst einen Hunderter in Zehner. Tausche dann einen Zehner in Einer."
+      ],
+      "otherSeed": {
+        "op": "sub",
+        "a": 601,
+        "b": 245
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 601 − 245. Zeige jeden Tausch in der Tafel oder mit Material.601 − 245 = ?Rechne 601 − 245. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 6Zehner: 0Einer: 1Zweite DarstellungHunderter: 5Zehner: 10Einer: 1Zweite DarstellungHunderter: 5Zehner: 9Einer: 11Zweite DarstellungHunderter: 3Zehner: 5Einer: 61 Hunderter wird zu 10 Zehnern: 5 Hunderter, 10 Zehner, 1 Einer.1 Zehner wird zu 10 Einern: 5 Hunderter, 9 Zehner, 11 Einer.Nimm 5 Einer weg. Es bleiben 6.Nimm 4 Zehner weg. Es bleiben 5.Nimm 2 Hunderter weg. Es bleiben 3.Zusammen ergibt das 356.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 503 − 167. Zeige jeden Tausch in der Tafel oder mit Material.Erste DarstellungHunderter: 5Zehner: 0Einer: 3Zweite DarstellungHunderter: 4Zehner: 10Einer: 3Zweite DarstellungHunderter: 4Zehner: 9Einer: 13Zweite DarstellungHunderter: 3Zehner: 3Einer: 61 Hunderter wird zu 10 Zehnern: 4 Hunderter, 10 Zehner, 3 Einer.1 Zehner wird zu 10 Einern: 4 Hunderter, 9 Zehner, 13 Einer.Nimm 7 Einer weg. Es bleiben 6.Nimm 6 Zehner weg. Es bleiben 3.Nimm 1 Hunderter weg. Es bleiben 3.Zusammen ergibt das 336.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe 503 − 167 untereinander. 2. Zeichne Hunderterflächen, Zehnerstangen und Einer. 3. Tausche, bis du die Einer wegnehmen kannst. Zeichne jeden Tausch. 4. Nimm Einer, Zehner und Hunderter weg. 5. Schreibe das Ergebnis und prüfe es durch Zusammenzählen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-OPS-COLUMN-SUB-v1-en-390-tip1.png",
+        "tip2": "G3-OPS-COLUMN-SUB-v1-en-390-tip2.png",
+        "other": "G3-OPS-COLUMN-SUB-v1-en-390-other.png",
+        "solution": "G3-OPS-COLUMN-SUB-v1-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "columns",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "paper",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "op": "sub",
+        "a": 503,
+        "b": 167
+      },
+      "prompt": "Work out 503 − 167. Show each trade on the chart or with materials.",
+      "hints": [
+        "Look at the ones. Can you take 7 ones from 3 ones?",
+        "There are no tens to trade yet. Trade one hundred for tens first. Then trade one ten for ones."
+      ],
+      "otherSeed": {
+        "op": "sub",
+        "a": 601,
+        "b": 245
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.Work out 601 − 245. Show each trade on the chart or with materials.601 − 245 = ?Work out 601 − 245. Show each trade on the chart or with materials.First representationHundreds: 6Tens: 0Ones: 1Second representationHundreds: 5Tens: 10Ones: 1Second representationHundreds: 5Tens: 9Ones: 11Second representationHundreds: 3Tens: 5Ones: 6Trade 1 hundred for 10 tens: 5 hundreds, 10 tens, 1 ones.Trade 1 ten for 10 ones: 5 hundreds, 9 tens, 11 ones.Take away 5 ones. There are 6 left.Take away 4 tens. There are 5 left.Take away 2 hundreds. There are 3 left.Together, that makes 356.The model shows one possible method. Other suitable methods are possible.",
+      "solution": "Work out 503 − 167. Show each trade on the chart or with materials.First representationHundreds: 5Tens: 0Ones: 3Second representationHundreds: 4Tens: 10Ones: 3Second representationHundreds: 4Tens: 9Ones: 13Second representationHundreds: 3Tens: 3Ones: 6Trade 1 hundred for 10 tens: 4 hundreds, 10 tens, 3 ones.Trade 1 ten for 10 ones: 4 hundreds, 9 tens, 13 ones.Take away 7 ones. There are 6 left.Take away 6 tens. There are 3 left.Take away 1 hundreds. There are 3 left.Together, that makes 336.The model shows one possible method. Other suitable methods are possible.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Write 503 − 167 in columns. 2. Draw hundred squares, ten sticks and ones. 3. Trade until you can take away the ones. Draw each trade. 4. Take away ones, tens and hundreds. 5. Write the answer and check it by adding back.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-FRAC-READ-v0-de-1280-tip1.png",
+        "tip2": "G3-FRAC-READ-v0-de-1280-tip2.png",
+        "other": "G3-FRAC-READ-v0-de-1280-other.png",
+        "solution": "G3-FRAC-READ-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "area",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "n": 4,
+        "d": 10
+      },
+      "prompt": "4 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.",
+      "hints": [
+        "Alle 10 Kreise zusammen sind ein Ganzes. Schau auf die markierten Kreise.",
+        "Zähle alle Kreise und dann die markierten. Welche Anzahl kommt unter den Bruchstrich? Welche darüber?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "n": 6,
+        "d": 10
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.6 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.6 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.6/10: 10 gleich große Teile bilden das Ganze, 6 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "4 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.4/10: 10 gleich große Teile bilden das Ganze, 4 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne 10 Punkte und markiere 4 davon. 2. Zeichne ein Rechteck mit gleich großen Teilen. 3. Markiere denselben Anteil. 4. Schreibe den Bruch auf und erkläre die beiden Zahlen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "area",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "n": 4,
+        "d": 10
+      },
+      "prompt": "4 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.",
+      "hints": [
+        "Alle 10 Kreise zusammen sind ein Ganzes. Schau auf die markierten Kreise.",
+        "Zähle alle Kreise und dann die markierten. Welche Anzahl kommt unter den Bruchstrich? Welche darüber?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "n": 6,
+        "d": 10
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.6 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.6 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.6/10: 10 gleich große Teile bilden das Ganze, 6 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "4 von 10 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.4/10: 10 gleich große Teile bilden das Ganze, 4 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne 10 Punkte und markiere 4 davon. 2. Zeichne ein Rechteck mit gleich großen Teilen. 3. Markiere denselben Anteil. 4. Schreibe den Bruch auf und erkläre die beiden Zahlen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-FRAC-READ-v1-de-1280-tip1.png",
+        "tip2": "G3-FRAC-READ-v1-de-1280-tip2.png",
+        "other": "G3-FRAC-READ-v1-de-1280-other.png",
+        "solution": "G3-FRAC-READ-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "area",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "n": 3,
+        "d": 8
+      },
+      "prompt": "3 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.",
+      "hints": [
+        "Alle 8 Kreise zusammen sind ein Ganzes. Schau auf die markierten Kreise.",
+        "Zähle alle Kreise und dann die markierten. Welche Anzahl kommt unter den Bruchstrich? Welche darüber?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "n": 5,
+        "d": 8
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.5 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.5 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.5/8: 8 gleich große Teile bilden das Ganze, 5 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "3 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.3/8: 8 gleich große Teile bilden das Ganze, 3 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne 8 Punkte und markiere 3 davon. 2. Zeichne ein Rechteck mit gleich großen Teilen. 3. Markiere denselben Anteil. 4. Schreibe den Bruch auf und erkläre die beiden Zahlen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "area",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "n": 3,
+        "d": 8
+      },
+      "prompt": "3 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.",
+      "hints": [
+        "Alle 8 Kreise zusammen sind ein Ganzes. Schau auf die markierten Kreise.",
+        "Zähle alle Kreise und dann die markierten. Welche Anzahl kommt unter den Bruchstrich? Welche darüber?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "n": 5,
+        "d": 8
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.5 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.5 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.5/8: 8 gleich große Teile bilden das Ganze, 5 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "3 von 8 Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.3/8: 8 gleich große Teile bilden das Ganze, 3 sind markiert.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne 8 Punkte und markiere 3 davon. 2. Zeichne ein Rechteck mit gleich großen Teilen. 3. Markiere denselben Anteil. 4. Schreibe den Bruch auf und erkläre die beiden Zahlen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-MONEY-CHANGE-v0-de-1280-tip1.png",
+        "tip2": "G3-MONEY-CHANGE-v0-de-1280-tip2.png",
+        "other": "G3-MONEY-CHANGE-v0-de-1280-other.png",
+        "solution": "G3-MONEY-CHANGE-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "coins",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "checkout",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 65,
+        "paid": 90,
+        "unit": "cent"
+      },
+      "prompt": "Etwas kostet 65 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.",
+      "hints": [
+        "Du gibst 90 Cent für einen Preis von 65 Cent. Suche den Weg vom Preis zum bezahlten Betrag.",
+        "Zähle von 65 bis 90 weiter. Lege die dazugekommenen Cent dann mit anderen Münzen noch einmal."
+      ],
+      "otherSeed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 55,
+        "paid": 90,
+        "unit": "cent"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Etwas kostet 55 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.Nennwerte dieses Beispiel-Münzsatzes: 1, 2, 5, 10, 20, 50 CentEtwas kostet 55 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.2015101010555 + 35 = 90. Zum Beispiel 20 + 15 und 10 + 10 + 10 + 5 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Etwas kostet 65 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.2051010565 + 25 = 90. Zum Beispiel 20 + 5 und 10 + 10 + 5 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe den Preis 65 Cent und den bezahlten Betrag 90 Cent auf. 2. Zeichne oder lege passende Spielmünzen. 3. Lege das Wechselgeld auf zwei verschiedene Arten. 4. Zähle jeweils vom Preis weiter bis zum bezahlten Betrag.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "coins",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "checkout",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 65,
+        "paid": 90,
+        "unit": "cent"
+      },
+      "prompt": "Etwas kostet 65 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.",
+      "hints": [
+        "Du gibst 90 Cent für einen Preis von 65 Cent. Suche den Weg vom Preis zum bezahlten Betrag.",
+        "Zähle von 65 bis 90 weiter. Lege die dazugekommenen Cent dann mit anderen Münzen noch einmal."
+      ],
+      "otherSeed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 55,
+        "paid": 90,
+        "unit": "cent"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Etwas kostet 55 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.Nennwerte dieses Beispiel-Münzsatzes: 1, 2, 5, 10, 20, 50 CentEtwas kostet 55 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.2015101010555 + 35 = 90. Zum Beispiel 20 + 15 und 10 + 10 + 10 + 5 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Etwas kostet 65 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.2051010565 + 25 = 90. Zum Beispiel 20 + 5 und 10 + 10 + 5 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe den Preis 65 Cent und den bezahlten Betrag 90 Cent auf. 2. Zeichne oder lege passende Spielmünzen. 3. Lege das Wechselgeld auf zwei verschiedene Arten. 4. Zähle jeweils vom Preis weiter bis zum bezahlten Betrag.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-MONEY-CHANGE-v1-de-1280-tip1.png",
+        "tip2": "G3-MONEY-CHANGE-v1-de-1280-tip2.png",
+        "other": "G3-MONEY-CHANGE-v1-de-1280-other.png",
+        "solution": "G3-MONEY-CHANGE-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "coins",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "checkout",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 55,
+        "paid": 85,
+        "unit": "cent"
+      },
+      "prompt": "Etwas kostet 55 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.",
+      "hints": [
+        "Du gibst 85 Cent für einen Preis von 55 Cent. Suche den Weg vom Preis zum bezahlten Betrag.",
+        "Zähle von 55 bis 85 weiter. Lege die dazugekommenen Cent dann mit anderen Münzen noch einmal."
+      ],
+      "otherSeed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 45,
+        "paid": 85,
+        "unit": "cent"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Etwas kostet 45 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.Nennwerte dieses Beispiel-Münzsatzes: 1, 2, 5, 10, 20, 50 CentEtwas kostet 45 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.20201010101045 + 40 = 85. Zum Beispiel 20 + 20 und 10 + 10 + 10 + 10 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Etwas kostet 55 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.201010101055 + 30 = 85. Zum Beispiel 20 + 10 und 10 + 10 + 10 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe den Preis 55 Cent und den bezahlten Betrag 85 Cent auf. 2. Zeichne oder lege passende Spielmünzen. 3. Lege das Wechselgeld auf zwei verschiedene Arten. 4. Zähle jeweils vom Preis weiter bis zum bezahlten Betrag.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "coins",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "checkout",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 55,
+        "paid": 85,
+        "unit": "cent"
+      },
+      "prompt": "Etwas kostet 55 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.",
+      "hints": [
+        "Du gibst 85 Cent für einen Preis von 55 Cent. Suche den Weg vom Preis zum bezahlten Betrag.",
+        "Zähle von 55 bis 85 weiter. Lege die dazugekommenen Cent dann mit anderen Münzen noch einmal."
+      ],
+      "otherSeed": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 45,
+        "paid": 85,
+        "unit": "cent"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Etwas kostet 45 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.Nennwerte dieses Beispiel-Münzsatzes: 1, 2, 5, 10, 20, 50 CentEtwas kostet 45 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.20201010101045 + 40 = 85. Zum Beispiel 20 + 20 und 10 + 10 + 10 + 10 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Etwas kostet 55 Cent. Du gibst 85 Cent. Lege das Wechselgeld auf zwei Arten.201010101055 + 30 = 85. Zum Beispiel 20 + 10 und 10 + 10 + 10 Cent.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe den Preis 55 Cent und den bezahlten Betrag 85 Cent auf. 2. Zeichne oder lege passende Spielmünzen. 3. Lege das Wechselgeld auf zwei verschiedene Arten. 4. Zähle jeweils vom Preis weiter bis zum bezahlten Betrag.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-MEASURE-SCALE-v0-de-1280-tip1.png",
+        "tip2": "G3-MEASURE-SCALE-v0-de-1280-tip2.png",
+        "other": "G3-MEASURE-SCALE-v0-de-1280-other.png",
+        "solution": "G3-MEASURE-SCALE-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "scale-dial",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "scale-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "maximum": 100,
+        "divisions": 4,
+        "pointer": 3,
+        "unit": "g"
+      },
+      "prompt": "Lies die Waage ab. Zwischen 0 und 100 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?",
+      "hints": [
+        "Schau auf 0 und 100 g. Dazwischen liegen 4 gleich große Abstände.",
+        "Teile 100 g durch 4. Zähle dann, wie viele Abstände der Zeiger von 0 entfernt ist."
+      ],
+      "otherSeed": {
+        "maximum": 100,
+        "divisions": 4,
+        "pointer": 2,
+        "unit": "g"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Lies die Waage ab. Zwischen 0 und 100 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?Gezeichnetes Modell – keine reale Messung.0100gSuche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0100g1234Verteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.Gezeichnetes Modell – keine reale Messung.0100g25 gZähle von 0 g bis zum Zeiger 2 markierte Abstände. Rechne 0 + 2 × 25 = 50 g. Die Modellwaage zeigt 50 g.Gezeichnetes Modell – keine reale Messung.0100g25 g50 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Suche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0100g1234Verteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.Gezeichnetes Modell – keine reale Messung.0100g25 gZähle von 0 g bis zum Zeiger 3 markierte Abstände. Rechne 0 + 3 × 25 = 75 g. Die Modellwaage zeigt 75 g.Gezeichnetes Modell – keine reale Messung.0100g25 g50 g75 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne die Waage von 0 bis 100 g mit 4 gleichen Abständen. 2. Zeichne den Zeiger aus der Aufgabe ein. 3. Finde den Wert eines Abstands. 4. Zähle vom Nullstrich bis zum Zeiger und schreibe die Grammzahl auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "scale-dial",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "scale-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "maximum": 100,
+        "divisions": 4,
+        "pointer": 3,
+        "unit": "g"
+      },
+      "prompt": "Lies die Waage ab. Zwischen 0 und 100 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?",
+      "hints": [
+        "Schau auf 0 und 100 g. Dazwischen liegen 4 gleich große Abstände.",
+        "Teile 100 g durch 4. Zähle dann, wie viele Abstände der Zeiger von 0 entfernt ist."
+      ],
+      "otherSeed": {
+        "maximum": 100,
+        "divisions": 4,
+        "pointer": 2,
+        "unit": "g"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Lies die Waage ab. Zwischen 0 und 100 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?Gezeichnetes Modell – keine reale Messung.0100gSuche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0100g1234Verteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.Gezeichnetes Modell – keine reale Messung.0100g25 gZähle von 0 g bis zum Zeiger 2 markierte Abstände. Rechne 0 + 2 × 25 = 50 g. Die Modellwaage zeigt 50 g.Gezeichnetes Modell – keine reale Messung.0100g25 g50 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Suche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0100g1234Verteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.Gezeichnetes Modell – keine reale Messung.0100g25 gZähle von 0 g bis zum Zeiger 3 markierte Abstände. Rechne 0 + 3 × 25 = 75 g. Die Modellwaage zeigt 75 g.Gezeichnetes Modell – keine reale Messung.0100g25 g50 g75 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne die Waage von 0 bis 100 g mit 4 gleichen Abständen. 2. Zeichne den Zeiger aus der Aufgabe ein. 3. Finde den Wert eines Abstands. 4. Zähle vom Nullstrich bis zum Zeiger und schreibe die Grammzahl auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-MEASURE-SCALE-v1-de-1280-tip1.png",
+        "tip2": "G3-MEASURE-SCALE-v1-de-1280-tip2.png",
+        "other": "G3-MEASURE-SCALE-v1-de-1280-other.png",
+        "solution": "G3-MEASURE-SCALE-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "scale-dial",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "scale-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "maximum": 200,
+        "divisions": 4,
+        "pointer": 1,
+        "unit": "g"
+      },
+      "prompt": "Lies die Waage ab. Zwischen 0 und 200 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?",
+      "hints": [
+        "Schau auf 0 und 200 g. Dazwischen liegen 4 gleich große Abstände.",
+        "Teile 200 g durch 4. Zähle dann, wie viele Abstände der Zeiger von 0 entfernt ist."
+      ],
+      "otherSeed": {
+        "maximum": 200,
+        "divisions": 4,
+        "pointer": 2,
+        "unit": "g"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Lies die Waage ab. Zwischen 0 und 200 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?Gezeichnetes Modell – keine reale Messung.0200gSuche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0200g1234Verteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.Gezeichnetes Modell – keine reale Messung.0200g50 gZähle von 0 g bis zum Zeiger 2 markierte Abstände. Rechne 0 + 2 × 50 = 100 g. Die Modellwaage zeigt 100 g.Gezeichnetes Modell – keine reale Messung.0200g50 g100 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Suche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0200g1234Verteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.Gezeichnetes Modell – keine reale Messung.0200g50 gZähle von 0 g bis zum Zeiger einen markierten Abstand. Rechne 0 + 1 × 50 = 50 g. Die Modellwaage zeigt 50 g.Gezeichnetes Modell – keine reale Messung.0200g50 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne die Waage von 0 bis 200 g mit 4 gleichen Abständen. 2. Zeichne den Zeiger aus der Aufgabe ein. 3. Finde den Wert eines Abstands. 4. Zähle vom Nullstrich bis zum Zeiger und schreibe die Grammzahl auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "scale-dial",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "scale-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "maximum": 200,
+        "divisions": 4,
+        "pointer": 1,
+        "unit": "g"
+      },
+      "prompt": "Lies die Waage ab. Zwischen 0 und 200 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?",
+      "hints": [
+        "Schau auf 0 und 200 g. Dazwischen liegen 4 gleich große Abstände.",
+        "Teile 200 g durch 4. Zähle dann, wie viele Abstände der Zeiger von 0 entfernt ist."
+      ],
+      "otherSeed": {
+        "maximum": 200,
+        "divisions": 4,
+        "pointer": 2,
+        "unit": "g"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Lies die Waage ab. Zwischen 0 und 200 g liegen 4 gleiche Abstände. Was zeigt der Zeiger?Gezeichnetes Modell – keine reale Messung.0200gSuche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0200g1234Verteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.Gezeichnetes Modell – keine reale Messung.0200g50 gZähle von 0 g bis zum Zeiger 2 markierte Abstände. Rechne 0 + 2 × 50 = 100 g. Die Modellwaage zeigt 100 g.Gezeichnetes Modell – keine reale Messung.0200g50 g100 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Suche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.Gezeichnetes Modell – keine reale Messung.0200g1234Verteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.Gezeichnetes Modell – keine reale Messung.0200g50 gZähle von 0 g bis zum Zeiger einen markierten Abstand. Rechne 0 + 1 × 50 = 50 g. Die Modellwaage zeigt 50 g.Gezeichnetes Modell – keine reale Messung.0200g50 gDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne die Waage von 0 bis 200 g mit 4 gleichen Abständen. 2. Zeichne den Zeiger aus der Aufgabe ein. 3. Finde den Wert eines Abstands. 4. Zähle vom Nullstrich bis zum Zeiger und schreibe die Grammzahl auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-DATA-GRAPH-READ-v0-de-1280-tip1.png",
+        "tip2": "G3-DATA-GRAPH-READ-v0-de-1280-tip2.png",
+        "other": "G3-DATA-GRAPH-READ-v0-de-1280-other.png",
+        "solution": "G3-DATA-GRAPH-READ-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "pictograph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "bar-graph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "name": "mint",
+        "pictures": 3.5,
+        "key": 2
+      },
+      "prompt": "Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.",
+      "hints": [
+        "Ein ganzes Bild steht für 2 Pflanzen. Siehst du auch ein halbes Bild?",
+        "Zähle die Pflanzen der ganzen Bilder. Nimm dann die Pflanzen des halben Bildes dazu."
+      ],
+      "otherSeed": {
+        "name": "mint",
+        "pictures": 4.5,
+        "key": 2
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.Synthetische Modellwerte · keine echte ErhebungDiese Lösung zeigt ein Bilddiagramm.Minze◆◆◆◆◆◆ = 2 · Wert eines ganzen Bildes4,5 × 2 = 9Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 1 Pflanze.",
+      "solution": "Diese Lösung zeigt ein Bilddiagramm.Minze◆◆◆◆◆ = 2 · Wert eines ganzen Bildes3,5 × 2 = 7Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 1 Pflanze.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne das Bilddiagramm aus der Aufgabe ab. 2. Schreibe dazu: Ein ganzes Bild steht für 2 Pflanzen. 3. Erkläre den Wert eines halben Bildes. 4. Zähle die Pflanzen und schreibe deinen Rechenweg auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "pictograph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "bar-graph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "name": "mint",
+        "pictures": 3.5,
+        "key": 2
+      },
+      "prompt": "Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.",
+      "hints": [
+        "Ein ganzes Bild steht für 2 Pflanzen. Siehst du auch ein halbes Bild?",
+        "Zähle die Pflanzen der ganzen Bilder. Nimm dann die Pflanzen des halben Bildes dazu."
+      ],
+      "otherSeed": {
+        "name": "mint",
+        "pictures": 4.5,
+        "key": 2
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.Synthetische Modellwerte · keine echte ErhebungDiese Lösung zeigt ein Bilddiagramm.Minze◆◆◆◆◆◆ = 2 · Wert eines ganzen Bildes4,5 × 2 = 9Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 1 Pflanze.",
+      "solution": "Diese Lösung zeigt ein Bilddiagramm.Minze◆◆◆◆◆ = 2 · Wert eines ganzen Bildes3,5 × 2 = 7Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 1 Pflanze.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne das Bilddiagramm aus der Aufgabe ab. 2. Schreibe dazu: Ein ganzes Bild steht für 2 Pflanzen. 3. Erkläre den Wert eines halben Bildes. 4. Zähle die Pflanzen und schreibe deinen Rechenweg auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-DATA-GRAPH-READ-v0-en-390-tip1.png",
+        "tip2": "G3-DATA-GRAPH-READ-v0-en-390-tip2.png",
+        "other": "G3-DATA-GRAPH-READ-v0-en-390-other.png",
+        "solution": "G3-DATA-GRAPH-READ-v0-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "pictograph",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "bar-graph",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "name": "mint",
+        "pictures": 3.5,
+        "key": 2
+      },
+      "prompt": "How many plants does the graph show? Write the value of one whole picture or one gap on the scale. Also write the number of plants.",
+      "hints": [
+        "One whole picture stands for 2 plants. Can you see half a picture too?",
+        "Count the plants shown by the whole pictures. Then add the plants shown by the half picture."
+      ],
+      "otherSeed": {
+        "name": "mint",
+        "pictures": 4.5,
+        "key": 2
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.How many plants does the graph show? Write the value of one whole picture or one gap on the scale. Also write the number of plants.Synthetic model values · not a real collectionThis solution uses a pictograph.mint◆◆◆◆◆◆ = 2 · Value of one whole picture4.5 × 2 = 9Use the key. Count the whole pictures and the half picture separately, then add their values.In the bar graph, one gap on the scale stands for 1 plant.",
+      "solution": "This solution uses a pictograph.mint◆◆◆◆◆ = 2 · Value of one whole picture3.5 × 2 = 7Use the key. Count the whole pictures and the half picture separately, then add their values.In the bar graph, one gap on the scale stands for 1 plant.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Copy the pictograph from the task. 2. Write: One whole picture stands for 2 plants. 3. Explain the value of half a picture. 4. Count the plants and write how you worked it out.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-DATA-GRAPH-READ-v1-de-1280-tip1.png",
+        "tip2": "G3-DATA-GRAPH-READ-v1-de-1280-tip2.png",
+        "other": "G3-DATA-GRAPH-READ-v1-de-1280-other.png",
+        "solution": "G3-DATA-GRAPH-READ-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "pictograph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "bar-graph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "name": "basil",
+        "pictures": 2.5,
+        "key": 4
+      },
+      "prompt": "Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.",
+      "hints": [
+        "Ein ganzes Bild steht für 4 Pflanzen. Siehst du auch ein halbes Bild?",
+        "Zähle die Pflanzen der ganzen Bilder. Nimm dann die Pflanzen des halben Bildes dazu."
+      ],
+      "otherSeed": {
+        "name": "basil",
+        "pictures": 3.5,
+        "key": 4
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.Synthetische Modellwerte · keine echte ErhebungDiese Lösung zeigt ein Bilddiagramm.Basilikum◆◆◆◆◆ = 4 · Wert eines ganzen Bildes3,5 × 4 = 14Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 2 Pflanzen.",
+      "solution": "Diese Lösung zeigt ein Bilddiagramm.Basilikum◆◆◆◆ = 4 · Wert eines ganzen Bildes2,5 × 4 = 10Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 2 Pflanzen.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne das Bilddiagramm aus der Aufgabe ab. 2. Schreibe dazu: Ein ganzes Bild steht für 4 Pflanzen. 3. Erkläre den Wert eines halben Bildes. 4. Zähle die Pflanzen und schreibe deinen Rechenweg auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "pictograph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "bar-graph",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "name": "basil",
+        "pictures": 2.5,
+        "key": 4
+      },
+      "prompt": "Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.",
+      "hints": [
+        "Ein ganzes Bild steht für 4 Pflanzen. Siehst du auch ein halbes Bild?",
+        "Zähle die Pflanzen der ganzen Bilder. Nimm dann die Pflanzen des halben Bildes dazu."
+      ],
+      "otherSeed": {
+        "name": "basil",
+        "pictures": 3.5,
+        "key": 4
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie viele Pflanzen zeigt das Diagramm? Schreibe den Wert eines ganzen Bildes oder eines Abstands auf der Skala auf. Schreibe auch die Zahl der Pflanzen auf.Synthetische Modellwerte · keine echte ErhebungDiese Lösung zeigt ein Bilddiagramm.Basilikum◆◆◆◆◆ = 4 · Wert eines ganzen Bildes3,5 × 4 = 14Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 2 Pflanzen.",
+      "solution": "Diese Lösung zeigt ein Bilddiagramm.Basilikum◆◆◆◆ = 4 · Wert eines ganzen Bildes2,5 × 4 = 10Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.Im Balkendiagramm steht ein Abstand auf der Skala für 2 Pflanzen.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne das Bilddiagramm aus der Aufgabe ab. 2. Schreibe dazu: Ein ganzes Bild steht für 4 Pflanzen. 3. Erkläre den Wert eines halben Bildes. 4. Zähle die Pflanzen und schreibe deinen Rechenweg auf.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-DATA-GRAPH-READ-v1-en-390-tip1.png",
+        "tip2": "G3-DATA-GRAPH-READ-v1-en-390-tip2.png",
+        "other": "G3-DATA-GRAPH-READ-v1-en-390-other.png",
+        "solution": "G3-DATA-GRAPH-READ-v1-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "pictograph",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "bar-graph",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "name": "basil",
+        "pictures": 2.5,
+        "key": 4
+      },
+      "prompt": "How many plants does the graph show? Write the value of one whole picture or one gap on the scale. Also write the number of plants.",
+      "hints": [
+        "One whole picture stands for 4 plants. Can you see half a picture too?",
+        "Count the plants shown by the whole pictures. Then add the plants shown by the half picture."
+      ],
+      "otherSeed": {
+        "name": "basil",
+        "pictures": 3.5,
+        "key": 4
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.How many plants does the graph show? Write the value of one whole picture or one gap on the scale. Also write the number of plants.Synthetic model values · not a real collectionThis solution uses a pictograph.basil◆◆◆◆◆ = 4 · Value of one whole picture3.5 × 4 = 14Use the key. Count the whole pictures and the half picture separately, then add their values.In the bar graph, one gap on the scale stands for 2 plants.",
+      "solution": "This solution uses a pictograph.basil◆◆◆◆ = 4 · Value of one whole picture2.5 × 4 = 10Use the key. Count the whole pictures and the half picture separately, then add their values.In the bar graph, one gap on the scale stands for 2 plants.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Copy the pictograph from the task. 2. Write: One whole picture stands for 4 plants. 3. Explain the value of half a picture. 4. Count the plants and write how you worked it out.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-DATA-VENN-v0-de-1280-tip1.png",
+        "tip2": "G3-DATA-VENN-v0-de-1280-tip2.png",
+        "other": "G3-DATA-VENN-v0-de-1280-other.png",
+        "solution": "G3-DATA-VENN-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "venn",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "two-way-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "numbers": [
+          6,
+          9,
+          10,
+          15
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "prompt": "Sortiere 6, 9, 10, 15: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?",
+      "hints": [
+        "Schau dir zuerst die Karte 6 an. Prüfe jede der zwei Regeln für sich.",
+        "Für „durch 3 teilbar“ kannst du in 3er-Schritten zählen. Passt eine Zahl zu beiden Regeln, zu einer oder zu keiner?"
+      ],
+      "otherSeed": {
+        "numbers": [
+          12,
+          15,
+          16,
+          21
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Sortiere 12, 15, 16, 21: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?Synthetische Modellwerte · keine echte Erhebung1215162112 → Beide Eigenschaften15 → Nur zweite Eigenschaft16 → Nur erste Eigenschaft21 → Nur zweite EigenschaftPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.",
+      "solution": "6 → Beide Eigenschaften9 → Nur zweite Eigenschaft10 → Nur erste Eigenschaft15 → Nur zweite EigenschaftPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne zwei überlappende Kreise. 2. Beschrifte sie mit „gerade“ und „durch 3 teilbar“. 3. Schreibe 6, 9, 10, 15 auf kleine Karten. 4. Lege jede Karte an den passenden Platz. Erkläre eine Entscheidung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "venn",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "two-way-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "numbers": [
+          6,
+          9,
+          10,
+          15
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "prompt": "Sortiere 6, 9, 10, 15: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?",
+      "hints": [
+        "Schau dir zuerst die Karte 6 an. Prüfe jede der zwei Regeln für sich.",
+        "Für „durch 3 teilbar“ kannst du in 3er-Schritten zählen. Passt eine Zahl zu beiden Regeln, zu einer oder zu keiner?"
+      ],
+      "otherSeed": {
+        "numbers": [
+          12,
+          15,
+          16,
+          21
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Sortiere 12, 15, 16, 21: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?Synthetische Modellwerte · keine echte Erhebung1215162112 → Beide Eigenschaften15 → Nur zweite Eigenschaft16 → Nur erste Eigenschaft21 → Nur zweite EigenschaftPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.",
+      "solution": "6 → Beide Eigenschaften9 → Nur zweite Eigenschaft10 → Nur erste Eigenschaft15 → Nur zweite EigenschaftPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne zwei überlappende Kreise. 2. Beschrifte sie mit „gerade“ und „durch 3 teilbar“. 3. Schreibe 6, 9, 10, 15 auf kleine Karten. 4. Lege jede Karte an den passenden Platz. Erkläre eine Entscheidung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-DATA-VENN-v1-de-1280-tip1.png",
+        "tip2": "G3-DATA-VENN-v1-de-1280-tip2.png",
+        "other": "G3-DATA-VENN-v1-de-1280-other.png",
+        "solution": "G3-DATA-VENN-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "venn",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "two-way-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "numbers": [
+          4,
+          6,
+          7,
+          12
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "prompt": "Sortiere 4, 6, 7, 12: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?",
+      "hints": [
+        "Schau dir zuerst die Karte 4 an. Prüfe jede der zwei Regeln für sich.",
+        "Für „durch 3 teilbar“ kannst du in 3er-Schritten zählen. Passt eine Zahl zu beiden Regeln, zu einer oder zu keiner?"
+      ],
+      "otherSeed": {
+        "numbers": [
+          10,
+          12,
+          13,
+          18
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Sortiere 10, 12, 13, 18: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?Synthetische Modellwerte · keine echte Erhebung1012131810 → Nur erste Eigenschaft12 → Beide Eigenschaften13 → Keine der beiden Eigenschaften18 → Beide EigenschaftenPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.",
+      "solution": "4 → Nur erste Eigenschaft6 → Beide Eigenschaften7 → Keine der beiden Eigenschaften12 → Beide EigenschaftenPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne zwei überlappende Kreise. 2. Beschrifte sie mit „gerade“ und „durch 3 teilbar“. 3. Schreibe 4, 6, 7, 12 auf kleine Karten. 4. Lege jede Karte an den passenden Platz. Erkläre eine Entscheidung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "venn",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "two-way-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "numbers": [
+          4,
+          6,
+          7,
+          12
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "prompt": "Sortiere 4, 6, 7, 12: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?",
+      "hints": [
+        "Schau dir zuerst die Karte 4 an. Prüfe jede der zwei Regeln für sich.",
+        "Für „durch 3 teilbar“ kannst du in 3er-Schritten zählen. Passt eine Zahl zu beiden Regeln, zu einer oder zu keiner?"
+      ],
+      "otherSeed": {
+        "numbers": [
+          10,
+          12,
+          13,
+          18
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Sortiere 10, 12, 13, 18: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?Synthetische Modellwerte · keine echte Erhebung1012131810 → Nur erste Eigenschaft12 → Beide Eigenschaften13 → Keine der beiden Eigenschaften18 → Beide EigenschaftenPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.",
+      "solution": "4 → Nur erste Eigenschaft6 → Beide Eigenschaften7 → Keine der beiden Eigenschaften12 → Beide EigenschaftenPrüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne zwei überlappende Kreise. 2. Beschrifte sie mit „gerade“ und „durch 3 teilbar“. 3. Schreibe 4, 6, 7, 12 auf kleine Karten. 4. Lege jede Karte an den passenden Platz. Erkläre eine Entscheidung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-DATA-POPULATION-v0-de-1280-tip1.png",
+        "tip2": "G3-DATA-POPULATION-v0-de-1280-tip2.png",
+        "other": "G3-DATA-POPULATION-v0-de-1280-other.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "statistics-counters",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "population-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "a": [
+          2,
+          2,
+          4,
+          4
+        ],
+        "b": [
+          1,
+          3,
+          3,
+          5
+        ]
+      },
+      "prompt": "Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 2, 2, 4, 4. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.",
+      "hints": [
+        "Für Gruppe A stehen die Zahlen 2, 2, 4, 4. Stell dir vor, du verteilst die Würfel gleichmäßig. Wie viele bekäme jede Figur?",
+        "Welche Zahl kommt bei A am häufigsten vor? Notiere, was du für B erwartest, mit einem Grund. Decke B erst danach auf."
+      ],
+      "otherSeed": {
+        "a": [
+          4,
+          4,
+          6,
+          6
+        ],
+        "b": [
+          3,
+          5,
+          5,
+          7
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 4, 4, 6, 6. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.Synthetische Modellwerte · keine echte ErhebungWürfel je Modellfigur · je vier Figuren pro GruppeGruppe A · Ursprüngliche Modellwerte: 4, 4, 6, 6B bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.Gruppe A4 + 4 + 6 + 6 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommen die Zahlen 4 und 6 vor.Gruppe B3 + 5 + 5 + 7 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 5 vor.",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#show-solution')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" id=\"show-solution\" data-action=\"solution\" class=\"bq-button bq-button--secondary\" title=\"Halte zuerst beide Vorhersagen und deine Gründe fest.\">Beobachtungen und Weg besprechen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at selectedCases (/workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:119:41)\n    at async file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:183:26"
+    }
+  ],
+  "checks": [
+    {
+      "id": "SCOPE: original PDFs/V12/matrix/BQ and all nonselected initial/model/solution/parallel cases unchanged",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "bytewiseFiles": 13,
+        "nonselectedEntries": 297,
+        "instances": 945,
+        "digest": "c5474a2e3fd85c998517cadf2df4c406b46f6c5530b82cf1b2eee851d194e588",
+        "embeddedBqAndMatrixUnchanged": true
+      }
+    }
+  ],
+  "screenshots": [
+    "G3-TIME-READ-v0-de-1280-tip1.png",
+    "G3-TIME-READ-v0-de-1280-tip2.png",
+    "G3-TIME-READ-v0-de-1280-other.png",
+    "G3-TIME-READ-v0-de-1280-solution.png",
+    "G3-TIME-READ-v1-de-1280-tip1.png",
+    "G3-TIME-READ-v1-de-1280-tip2.png",
+    "G3-TIME-READ-v1-de-1280-other.png",
+    "G3-TIME-READ-v1-de-1280-solution.png",
+    "G3-TIME-SET-v0-de-1280-tip1.png",
+    "G3-TIME-SET-v0-de-1280-tip2.png",
+    "G3-TIME-SET-v0-de-1280-other.png",
+    "G3-TIME-SET-v0-de-1280-solution.png",
+    "G3-TIME-SET-v1-de-1280-tip1.png",
+    "G3-TIME-SET-v1-de-1280-tip2.png",
+    "G3-TIME-SET-v1-de-1280-other.png",
+    "G3-TIME-SET-v1-de-1280-solution.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-tip2.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-other.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-solution.png",
+    "G3-TIME-TRANSLATE-v0-en-390-tip1.png",
+    "G3-TIME-TRANSLATE-v0-en-390-tip2.png",
+    "G3-TIME-TRANSLATE-v0-en-390-other.png",
+    "G3-TIME-TRANSLATE-v0-en-390-solution.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-tip1.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-tip2.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-other.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-solution.png",
+    "G3-TIME-TRANSLATE-v1-en-390-tip1.png",
+    "G3-TIME-TRANSLATE-v1-en-390-tip2.png",
+    "G3-TIME-TRANSLATE-v1-en-390-other.png",
+    "G3-TIME-TRANSLATE-v1-en-390-solution.png",
+    "G3-NUM-READ-v0-de-1280-tip1.png",
+    "G3-NUM-READ-v0-de-1280-tip2.png",
+    "G3-NUM-READ-v0-de-1280-other.png",
+    "G3-NUM-READ-v0-de-1280-solution.png",
+    "G3-NUM-READ-v1-de-1280-tip1.png",
+    "G3-NUM-READ-v1-de-1280-tip2.png",
+    "G3-NUM-READ-v1-de-1280-other.png",
+    "G3-NUM-READ-v1-de-1280-solution.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-tip1.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-tip2.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-other.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-solution.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-tip1.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-tip2.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-other.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-solution.png",
+    "G3-OPS-COLUMN-SUB-v0-de-1280-tip1.png",
+    "G3-OPS-COLUMN-SUB-v0-de-1280-tip2.png",
+    "G3-OPS-COLUMN-SUB-v0-de-1280-other.png",
+    "G3-OPS-COLUMN-SUB-v0-de-1280-solution.png",
+    "G3-OPS-COLUMN-SUB-v0-en-390-tip1.png",
+    "G3-OPS-COLUMN-SUB-v0-en-390-tip2.png",
+    "G3-OPS-COLUMN-SUB-v0-en-390-other.png",
+    "G3-OPS-COLUMN-SUB-v0-en-390-solution.png",
+    "G3-OPS-COLUMN-SUB-v1-de-1280-tip1.png",
+    "G3-OPS-COLUMN-SUB-v1-de-1280-tip2.png",
+    "G3-OPS-COLUMN-SUB-v1-de-1280-other.png",
+    "G3-OPS-COLUMN-SUB-v1-de-1280-solution.png",
+    "G3-OPS-COLUMN-SUB-v1-en-390-tip1.png",
+    "G3-OPS-COLUMN-SUB-v1-en-390-tip2.png",
+    "G3-OPS-COLUMN-SUB-v1-en-390-other.png",
+    "G3-OPS-COLUMN-SUB-v1-en-390-solution.png",
+    "G3-FRAC-READ-v0-de-1280-tip1.png",
+    "G3-FRAC-READ-v0-de-1280-tip2.png",
+    "G3-FRAC-READ-v0-de-1280-other.png",
+    "G3-FRAC-READ-v0-de-1280-solution.png",
+    "G3-FRAC-READ-v1-de-1280-tip1.png",
+    "G3-FRAC-READ-v1-de-1280-tip2.png",
+    "G3-FRAC-READ-v1-de-1280-other.png",
+    "G3-FRAC-READ-v1-de-1280-solution.png",
+    "G3-MONEY-CHANGE-v0-de-1280-tip1.png",
+    "G3-MONEY-CHANGE-v0-de-1280-tip2.png",
+    "G3-MONEY-CHANGE-v0-de-1280-other.png",
+    "G3-MONEY-CHANGE-v0-de-1280-solution.png",
+    "G3-MONEY-CHANGE-v1-de-1280-tip1.png",
+    "G3-MONEY-CHANGE-v1-de-1280-tip2.png",
+    "G3-MONEY-CHANGE-v1-de-1280-other.png",
+    "G3-MONEY-CHANGE-v1-de-1280-solution.png",
+    "G3-MEASURE-SCALE-v0-de-1280-tip1.png",
+    "G3-MEASURE-SCALE-v0-de-1280-tip2.png",
+    "G3-MEASURE-SCALE-v0-de-1280-other.png",
+    "G3-MEASURE-SCALE-v0-de-1280-solution.png",
+    "G3-MEASURE-SCALE-v1-de-1280-tip1.png",
+    "G3-MEASURE-SCALE-v1-de-1280-tip2.png",
+    "G3-MEASURE-SCALE-v1-de-1280-other.png",
+    "G3-MEASURE-SCALE-v1-de-1280-solution.png",
+    "G3-DATA-GRAPH-READ-v0-de-1280-tip1.png",
+    "G3-DATA-GRAPH-READ-v0-de-1280-tip2.png",
+    "G3-DATA-GRAPH-READ-v0-de-1280-other.png",
+    "G3-DATA-GRAPH-READ-v0-de-1280-solution.png",
+    "G3-DATA-GRAPH-READ-v0-en-390-tip1.png",
+    "G3-DATA-GRAPH-READ-v0-en-390-tip2.png",
+    "G3-DATA-GRAPH-READ-v0-en-390-other.png",
+    "G3-DATA-GRAPH-READ-v0-en-390-solution.png",
+    "G3-DATA-GRAPH-READ-v1-de-1280-tip1.png",
+    "G3-DATA-GRAPH-READ-v1-de-1280-tip2.png",
+    "G3-DATA-GRAPH-READ-v1-de-1280-other.png",
+    "G3-DATA-GRAPH-READ-v1-de-1280-solution.png",
+    "G3-DATA-GRAPH-READ-v1-en-390-tip1.png",
+    "G3-DATA-GRAPH-READ-v1-en-390-tip2.png",
+    "G3-DATA-GRAPH-READ-v1-en-390-other.png",
+    "G3-DATA-GRAPH-READ-v1-en-390-solution.png",
+    "G3-DATA-VENN-v0-de-1280-tip1.png",
+    "G3-DATA-VENN-v0-de-1280-tip2.png",
+    "G3-DATA-VENN-v0-de-1280-other.png",
+    "G3-DATA-VENN-v0-de-1280-solution.png",
+    "G3-DATA-VENN-v1-de-1280-tip1.png",
+    "G3-DATA-VENN-v1-de-1280-tip2.png",
+    "G3-DATA-VENN-v1-de-1280-other.png",
+    "G3-DATA-VENN-v1-de-1280-solution.png",
+    "G3-DATA-POPULATION-v0-de-1280-tip1.png",
+    "G3-DATA-POPULATION-v0-de-1280-tip2.png",
+    "G3-DATA-POPULATION-v0-de-1280-other.png"
+  ],
+  "limits": [
+    "No iPad/Safari/physical touch device or child test",
+    "No learning-effect evidence",
+    "Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review",
+    "Nonselected model regression is not a full visual or interaction re-test of all catalog entries",
+    "No CI, merge, publishing, or external Claude review claimed"
+  ],
+  "browser": "156.0.8078.79",
+  "captureMetadata": [
+    {
+      "file": "G3-TIME-READ-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1518,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1462,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 3224,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2807,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1518,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1462,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 3224,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2807,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1628,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1572,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2240,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2172,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1628,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1572,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2240,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2172,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1781,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1725,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2439,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2348,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 2058,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 2002,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 2546,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 2455,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1781,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1725,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2439,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2348,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 2081,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 2025,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 2592,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 2478,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1508,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1475,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 1909,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2270,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1508,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1475,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2077,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2438,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1553,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1497,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2036,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1958,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1553,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1497,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2036,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1958,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1836,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1804,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 4545,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 4214,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 2693,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 2660,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 5723,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 5370,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1836,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1804,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 4293,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 3962,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 2609,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 2576,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 5387,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v1-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 5034,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1492,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1436,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 1742,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1658,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1469,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1436,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 1742,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-FRAC-READ-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1658,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1628,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1572,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2008,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1915,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1628,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1572,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2008,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MONEY-CHANGE-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1915,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1857,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1824,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 3206,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2857,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1857,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1824,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 3206,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-MEASURE-SCALE-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2857,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1385,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1352,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 1692,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1578,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 1725,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 1692,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 2078,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v0-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 1941,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1385,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1352,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 1692,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1578,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 1725,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 1692,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 2078,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-GRAPH-READ-v1-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 1941,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1929,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1896,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2253,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2096,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1929,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1896,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2253,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-VENN-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2096,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1773,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1717,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2246,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    }
+  ],
+  "status": "FAIL",
+  "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#show-solution')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" id=\"show-solution\" data-action=\"solution\" class=\"bq-button bq-button--secondary\" title=\"Halte zuerst beide Vorhersagen und deine Gründe fest.\">Beobachtungen und Weg besprechen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at selectedCases (/workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:119:41)\n    at async file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:183:26",
+  "finishedAt": "2026-12-17T08:43:46.548Z"
+}

@@ -1,0 +1,744 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "executor": "Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad",
+  "runId": "lauf-20261217T084618813Z",
+  "startedAt": "2026-12-17T08:46:18.813Z",
+  "command": "node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs --finish-population",
+  "sourceCommit": "54fbc60b8134d3f4579f0d63f0d58c0927692619",
+  "worktreeChangesAtStart": [
+    "?? docs/prototypen/lernlabor2/belege-auswahl12/"
+  ],
+  "base": "be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3",
+  "htmlSha256": "a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2",
+  "node": "v24.22.1",
+  "cases": [
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-DATA-POPULATION-v0-de-1280-tip1.png",
+        "tip2": "G3-DATA-POPULATION-v0-de-1280-tip2.png",
+        "other": "G3-DATA-POPULATION-v0-de-1280-other.png",
+        "solution": "G3-DATA-POPULATION-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "statistics-counters",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "population-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "a": [
+          2,
+          2,
+          4,
+          4
+        ],
+        "b": [
+          1,
+          3,
+          3,
+          5
+        ]
+      },
+      "prompt": "Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 2, 2, 4, 4. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.",
+      "hints": [
+        "Für Gruppe A stehen die Zahlen 2, 2, 4, 4. Stell dir vor, du verteilst die Würfel gleichmäßig. Wie viele bekäme jede Figur?",
+        "Welche Zahl kommt bei A am häufigsten vor? Notiere, was du für B erwartest, mit einem Grund. Decke B erst danach auf."
+      ],
+      "otherSeed": {
+        "a": [
+          4,
+          4,
+          6,
+          6
+        ],
+        "b": [
+          3,
+          5,
+          5,
+          7
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 4, 4, 6, 6. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.Synthetische Modellwerte · keine echte ErhebungWürfel je Modellfigur · je vier Figuren pro GruppeGruppe A · Ursprüngliche Modellwerte: 4, 4, 6, 6B bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.Gruppe A4 + 4 + 6 + 6 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommen die Zahlen 4 und 6 vor.Gruppe B3 + 5 + 5 + 7 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 5 vor.",
+      "prerequisite": {
+        "twoOwnForecastsAndReasonsBeforeReveal": true,
+        "synthetic": true,
+        "automaticJudgment": false
+      },
+      "solution": "Gruppe A2 + 2 + 4 + 4 = 12.Verteile 12 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 3 Würfel. Das ist der Durchschnitt.Am häufigsten kommen die Zahlen 2 und 4 vor.Gruppe B1 + 3 + 3 + 5 = 12.Verteile 12 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 3 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 3 vor.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe Gruppe A auf: 2, 2, 4, 4. 2. Vermute, ob B denselben Durchschnitt und dieselben häufigsten Zahlen hat. Schreibe je einen Grund. 3. Decke dann Gruppe B im Labor auf und schreibe die Werte ab. 4. Zeichne die Würfel und verteile sie in jeder Gruppe gerecht. 5. Vergleiche mit deinen Vermutungen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "statistics-counters",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "population-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "a": [
+          2,
+          2,
+          4,
+          4
+        ],
+        "b": [
+          1,
+          3,
+          3,
+          5
+        ]
+      },
+      "prompt": "Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 2, 2, 4, 4. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.",
+      "hints": [
+        "Für Gruppe A stehen die Zahlen 2, 2, 4, 4. Stell dir vor, du verteilst die Würfel gleichmäßig. Wie viele bekäme jede Figur?",
+        "Welche Zahl kommt bei A am häufigsten vor? Notiere, was du für B erwartest, mit einem Grund. Decke B erst danach auf."
+      ],
+      "otherSeed": {
+        "a": [
+          4,
+          4,
+          6,
+          6
+        ],
+        "b": [
+          3,
+          5,
+          5,
+          7
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 4, 4, 6, 6. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.Synthetische Modellwerte · keine echte ErhebungWürfel je Modellfigur · je vier Figuren pro GruppeGruppe A · Ursprüngliche Modellwerte: 4, 4, 6, 6B bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.Gruppe A4 + 4 + 6 + 6 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommen die Zahlen 4 und 6 vor.Gruppe B3 + 5 + 5 + 7 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 5 vor.",
+      "prerequisite": {
+        "twoOwnForecastsAndReasonsBeforeReveal": true,
+        "synthetic": true,
+        "automaticJudgment": false
+      },
+      "solution": "Gruppe A2 + 2 + 4 + 4 = 12.Verteile 12 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 3 Würfel. Das ist der Durchschnitt.Am häufigsten kommen die Zahlen 2 und 4 vor.Gruppe B1 + 3 + 3 + 5 = 12.Verteile 12 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 3 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 3 vor.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe Gruppe A auf: 2, 2, 4, 4. 2. Vermute, ob B denselben Durchschnitt und dieselben häufigsten Zahlen hat. Schreibe je einen Grund. 3. Decke dann Gruppe B im Labor auf und schreibe die Werte ab. 4. Zeichne die Würfel und verteile sie in jeder Gruppe gerecht. 5. Vergleiche mit deinen Vermutungen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-DATA-POPULATION-v1-de-1280-tip1.png",
+        "tip2": "G3-DATA-POPULATION-v1-de-1280-tip2.png",
+        "other": "G3-DATA-POPULATION-v1-de-1280-other.png",
+        "solution": "G3-DATA-POPULATION-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "statistics-counters",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "population-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "a": [
+          2,
+          4,
+          4,
+          6
+        ],
+        "b": [
+          1,
+          1,
+          3,
+          7
+        ]
+      },
+      "prompt": "Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 2, 4, 4, 6. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.",
+      "hints": [
+        "Für Gruppe A stehen die Zahlen 2, 4, 4, 6. Stell dir vor, du verteilst die Würfel gleichmäßig. Wie viele bekäme jede Figur?",
+        "Welche Zahl kommt bei A am häufigsten vor? Notiere, was du für B erwartest, mit einem Grund. Decke B erst danach auf."
+      ],
+      "otherSeed": {
+        "a": [
+          4,
+          6,
+          6,
+          8
+        ],
+        "b": [
+          3,
+          3,
+          5,
+          9
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 4, 6, 6, 8. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.Synthetische Modellwerte · keine echte ErhebungWürfel je Modellfigur · je vier Figuren pro GruppeGruppe A · Ursprüngliche Modellwerte: 4, 6, 6, 8B bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.Gruppe A4 + 6 + 6 + 8 = 24.Verteile 24 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 6 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 6 vor.Gruppe B3 + 3 + 5 + 9 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 3 vor.",
+      "prerequisite": {
+        "twoOwnForecastsAndReasonsBeforeReveal": true,
+        "synthetic": true,
+        "automaticJudgment": false
+      },
+      "solution": "Gruppe A2 + 4 + 4 + 6 = 16.Verteile 16 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 4 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 4 vor.Gruppe B1 + 1 + 3 + 7 = 12.Verteile 12 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 3 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 1 vor.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe Gruppe A auf: 2, 4, 4, 6. 2. Vermute, ob B denselben Durchschnitt und dieselben häufigsten Zahlen hat. Schreibe je einen Grund. 3. Decke dann Gruppe B im Labor auf und schreibe die Werte ab. 4. Zeichne die Würfel und verteile sie in jeder Gruppe gerecht. 5. Vergleiche mit deinen Vermutungen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "statistics-counters",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "population-table",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "a": [
+          2,
+          4,
+          4,
+          6
+        ],
+        "b": [
+          1,
+          1,
+          3,
+          7
+        ]
+      },
+      "prompt": "Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 2, 4, 4, 6. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.",
+      "hints": [
+        "Für Gruppe A stehen die Zahlen 2, 4, 4, 6. Stell dir vor, du verteilst die Würfel gleichmäßig. Wie viele bekäme jede Figur?",
+        "Welche Zahl kommt bei A am häufigsten vor? Notiere, was du für B erwartest, mit einem Grund. Decke B erst danach auf."
+      ],
+      "otherSeed": {
+        "a": [
+          4,
+          6,
+          6,
+          8
+        ],
+        "b": [
+          3,
+          3,
+          5,
+          9
+        ]
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Diese Würfelzahlen sind ausgedacht. Für Gruppe A stehen die Zahlen 4, 6, 6, 8. Was vermutest du für Gruppe B: Bleiben der Durchschnitt und die häufigsten Zahlen gleich? Schreibe erst deine Vermutungen mit je einem Grund auf.Synthetische Modellwerte · keine echte ErhebungWürfel je Modellfigur · je vier Figuren pro GruppeGruppe A · Ursprüngliche Modellwerte: 4, 6, 6, 8B bleibt bis nach deiner festgehaltenen Vorhersage geschlossen.Gruppe A4 + 6 + 6 + 8 = 24.Verteile 24 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 6 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 6 vor.Gruppe B3 + 3 + 5 + 9 = 20.Verteile 20 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 5 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 3 vor.",
+      "prerequisite": {
+        "twoOwnForecastsAndReasonsBeforeReveal": true,
+        "synthetic": true,
+        "automaticJudgment": false
+      },
+      "solution": "Gruppe A2 + 4 + 4 + 6 = 16.Verteile 16 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 4 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 4 vor.Gruppe B1 + 1 + 3 + 7 = 12.Verteile 12 Würfel gleichmäßig auf 4 Figuren. Jede Figur bekommt 3 Würfel. Das ist der Durchschnitt.Am häufigsten kommt die Zahl 1 vor.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Schreibe Gruppe A auf: 2, 4, 4, 6. 2. Vermute, ob B denselben Durchschnitt und dieselben häufigsten Zahlen hat. Schreibe je einen Grund. 3. Decke dann Gruppe B im Labor auf und schreibe die Werte ab. 4. Zeichne die Würfel und verteile sie in jeder Gruppe gerecht. 5. Vergleiche mit deinen Vermutungen.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "A/B and acceptance1/2: selected seeds, two data-bound hints, distinct structural example, explicit solution, empty input, unchanged own work",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "cases": 4,
+        "englishTypes": [
+          "G3-TIME-TRANSLATE",
+          "G3-OPS-COLUMN-SUB",
+          "G3-DATA-GRAPH-READ"
+        ],
+        "screenshots": 8
+      }
+    },
+    {
+      "id": "C1-1280",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "feedback": "Schau dir 58 + 30 noch einmal an.",
+        "chart": {
+          "labels": [
+            {
+              "text": "50",
+              "box": {
+                "x": 14.399734497070312,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "55",
+              "box": {
+                "x": 57.599735260009766,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "60",
+              "box": {
+                "x": 100.79974365234375,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "65",
+              "box": {
+                "x": 143.99974060058594,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "70",
+              "box": {
+                "x": 187.19973754882812,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "75",
+              "box": {
+                "x": 230.3997344970703,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "80",
+              "box": {
+                "x": 273.5997314453125,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "85",
+              "box": {
+                "x": 316.79974365234375,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "90",
+              "box": {
+                "x": 359.999755859375,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "95",
+              "box": {
+                "x": 403.1997375488281,
+                "y": 140.88693237304688,
+                "width": 19.200531005859375,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "100",
+              "box": {
+                "x": 441.6029357910156,
+                "y": 140.88693237304688,
+                "width": 28.794170379638672,
+                "height": 22.049470901489258
+              }
+            },
+            {
+              "text": "+30",
+              "box": {
+                "x": 207.42848205566406,
+                "y": 18.038867950439453,
+                "width": 30.583040237426758,
+                "height": 22.89752769470215
+              }
+            },
+            {
+              "text": "−1",
+              "box": {
+                "x": 361.8034362792969,
+                "y": 58.03887176513672,
+                "width": 20.393110275268555,
+                "height": 22.89752769470215
+              }
+            }
+          ],
+          "viewBox": "0 0 480 180"
+        },
+        "enteredLandings": [
+          88,
+          87
+        ],
+        "final": 87,
+        "invalidInputVisible": true,
+        "ownLandingRequired": true
+      }
+    },
+    {
+      "id": "C1-390",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "feedback": "Schau dir 58 + 30 noch einmal an.",
+        "chart": {
+          "labels": [
+            {
+              "text": "50",
+              "box": {
+                "x": 14.393383026123047,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "55",
+              "box": {
+                "x": 57.59337615966797,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "60",
+              "box": {
+                "x": 100.79338073730469,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "65",
+              "box": {
+                "x": 143.99339294433594,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "70",
+              "box": {
+                "x": 187.19337463378906,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "75",
+              "box": {
+                "x": 230.3933868408203,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "80",
+              "box": {
+                "x": 273.5933837890625,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "85",
+              "box": {
+                "x": 316.7933654785156,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "90",
+              "box": {
+                "x": 359.9933776855469,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "95",
+              "box": {
+                "x": 403.1933898925781,
+                "y": 141.4705810546875,
+                "width": 19.47802734375,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "100",
+              "box": {
+                "x": 441.5956115722656,
+                "y": 141.4705810546875,
+                "width": 29.073701858520508,
+                "height": 21.176471710205078
+              }
+            },
+            {
+              "text": "+30",
+              "box": {
+                "x": 207.42221069335938,
+                "y": 18.058822631835938,
+                "width": 30.59558868408203,
+                "height": 22.58823585510254
+              }
+            },
+            {
+              "text": "−1",
+              "box": {
+                "x": 361.79779052734375,
+                "y": 58.0588264465332,
+                "width": 20.4044132232666,
+                "height": 22.58823585510254
+              }
+            }
+          ],
+          "viewBox": "0 0 480 180"
+        },
+        "enteredLandings": [
+          88,
+          87
+        ],
+        "final": 87,
+        "invalidInputVisible": true,
+        "ownLandingRequired": true
+      }
+    },
+    {
+      "id": "C2-1280-touch",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "gesture": "Five +60 controls, actual pointer drag +47; then +15/-15 across 12, +1/-1 fine adjustment",
+        "minutes": 347,
+        "hourHand": {
+          "x": 187.35820889491396,
+          "y": 244.58217061897818
+        },
+        "twelve": {
+          "labelBottom": 68.75000381469727,
+          "minuteEndY": 75
+        },
+        "errors": [],
+        "requests": []
+      }
+    },
+    {
+      "id": "C2-390-touch",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "gesture": "Five +60 controls, actual pointer drag +47; then +15/-15 across 12, +1/-1 fine adjustment",
+        "minutes": 347,
+        "hourHand": {
+          "x": 187.35820889491396,
+          "y": 244.58217061897818
+        },
+        "twelve": {
+          "labelBottom": 68.35294723510742,
+          "minuteEndY": 75
+        },
+        "errors": [],
+        "requests": []
+      }
+    },
+    {
+      "id": "C2-1280-mouse",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "gesture": "Five +60 controls, actual pointer drag +47; then +15/-15 across 12, +1/-1 fine adjustment",
+        "minutes": 347,
+        "hourHand": {
+          "x": 187.35820889491396,
+          "y": 244.58217061897818
+        },
+        "twelve": {
+          "labelBottom": 68.75000381469727,
+          "minuteEndY": 75
+        },
+        "errors": [],
+        "requests": []
+      }
+    }
+  ],
+  "screenshots": [
+    "G3-DATA-POPULATION-v0-de-1280-tip1.png",
+    "G3-DATA-POPULATION-v0-de-1280-tip2.png",
+    "G3-DATA-POPULATION-v0-de-1280-other.png",
+    "G3-DATA-POPULATION-v0-de-1280-solution.png",
+    "G3-DATA-POPULATION-v1-de-1280-tip1.png",
+    "G3-DATA-POPULATION-v1-de-1280-tip2.png",
+    "G3-DATA-POPULATION-v1-de-1280-other.png",
+    "G3-DATA-POPULATION-v1-de-1280-solution.png",
+    "COMPENSATE-erster-falscher-schritt-1280.png",
+    "COMPENSATE-eigene-spruenge-1280.png",
+    "COMPENSATE-erster-falscher-schritt-390.png",
+    "COMPENSATE-eigene-spruenge-390.png",
+    "TIME-SET-start-1280.png",
+    "TIME-SET-touch-5-47-1280.png",
+    "TIME-SET-start-390.png",
+    "TIME-SET-touch-5-47-390.png"
+  ],
+  "limits": [
+    "No iPad/Safari/physical touch device or child test",
+    "No learning-effect evidence",
+    "Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review",
+    "Nonselected model regression is not a full visual or interaction re-test of all catalog entries",
+    "No CI, merge, publishing, or external Claude review claimed"
+  ],
+  "browser": "156.0.8078.79",
+  "reusedEvidence": {
+    "runId": "lauf-20261217T084200003Z",
+    "htmlSha256": "a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2",
+    "passedCases": 50,
+    "previousOverallStatus": "FAIL",
+    "reason": "Own prediction gate was not executed in the previous test procedure; old FAIL is preserved"
+  },
+  "captureMetadata": [
+    {
+      "file": "G3-DATA-POPULATION-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1773,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1717,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2246,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 3637,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1773,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1717,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2246,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-DATA-POPULATION-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 3637,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "COMPENSATE-erster-falscher-schritt-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1206,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "COMPENSATE-eigene-spruenge-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1395,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "COMPENSATE-erster-falscher-schritt-390.png",
+      "width": 390,
+      "captureViewportHeight": 1697,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "COMPENSATE-eigene-spruenge-390.png",
+      "width": 390,
+      "captureViewportHeight": 1729,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "TIME-SET-start-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1369,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "TIME-SET-touch-5-47-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1416,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "TIME-SET-start-390.png",
+      "width": 390,
+      "captureViewportHeight": 1492,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "TIME-SET-touch-5-47-390.png",
+      "width": 390,
+      "captureViewportHeight": 1664,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    }
+  ],
+  "status": "LOCALLY_PASSED: four remaining population contexts and C1/C2; combine with 50 passed contexts of the identical artifact",
+  "finishedAt": "2026-12-17T08:46:34.992Z"
+}

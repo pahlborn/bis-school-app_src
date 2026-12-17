@@ -1,0 +1,16 @@
+{
+  "executor": "Atlas / native Codex",
+  "recordedAt": "2026-12-17T08:50:25.727Z",
+  "command": "node docs/prototypen/lernlabor2/bauen.mjs --require-all",
+  "sourceCommit": "54fbc60b8134d3f4579f0d63f0d58c0927692619",
+  "htmlSha256": "a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2",
+  "rebuildByteIdentical": true,
+  "buildChecks": {
+    "catalogIds": "PASS",
+    "sourceOriginSeparation": "PASS",
+    "protectedDisplayWording": "PASS"
+  },
+  "runtimeUnchangedAfterIndependentQa": true,
+  "clockDrawingUnchangedAfterIndependentQa": true,
+  "scope": "Rebuild/protected-word guard and mechanical carryover comparison only; not a new independent test"
+}

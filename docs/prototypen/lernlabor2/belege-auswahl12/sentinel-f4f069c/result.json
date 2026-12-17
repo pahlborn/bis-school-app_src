@@ -1,0 +1,189 @@
+{
+  "role": "/root/sentinel_ll2_auswahl12_qa",
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "artifact": "fe8a690f5d4b032f488898462485c2764a75b0115a833e1174f1c3c9c48da081",
+  "source": "f4f069c",
+  "baseline": "be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3",
+  "start": "2026-12-17T08:34:39.579Z",
+  "node": "v24.22.1",
+  "beforeStatus": "?? docs/prototypen/lernlabor2/belege-auswahl12/\n",
+  "tests": [
+    {
+      "id": "C1",
+      "status": "passed",
+      "wrongStepMessage": "Schau dir 58 + 30 noch einmal an.",
+      "invalidMessage": "Gib Sprung und Landepunkt als ganze Zahlen ein.",
+      "enteredLandings": [
+        88,
+        87
+      ],
+      "axis": {
+        "min": "50",
+        "max": "100",
+        "texts": [
+          {
+            "text": "50",
+            "x": 14.393383026123047,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "55",
+            "x": 57.59337615966797,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "60",
+            "x": 100.79338073730469,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "65",
+            "x": 143.99339294433594,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "70",
+            "x": 187.19337463378906,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "75",
+            "x": 230.3933868408203,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "80",
+            "x": 273.5933837890625,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "85",
+            "x": 316.7933654785156,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "90",
+            "x": 359.9933776855469,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "95",
+            "x": 403.1933898925781,
+            "y": 141.4705810546875,
+            "w": 19.47802734375,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "100",
+            "x": 441.5956115722656,
+            "y": 141.4705810546875,
+            "w": 29.073701858520508,
+            "h": 21.176471710205078
+          },
+          {
+            "text": "+30",
+            "x": 207.42221069335938,
+            "y": 18.058822631835938,
+            "w": 30.59558868408203,
+            "h": 22.58823585510254
+          },
+          {
+            "text": "−1",
+            "x": 361.79779052734375,
+            "y": 58.0588264465332,
+            "w": 20.4044132232666,
+            "h": 22.58823585510254
+          }
+        ]
+      },
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "id": "C2-touch",
+      "status": "passed",
+      "width": 390,
+      "from": 0,
+      "to": 347,
+      "gesture": "Continuous five full revolutions +47 minutes; physical browser input",
+      "coupledHourHand": {
+        "x": 187.35820889491396,
+        "y": 244.58217061897818
+      },
+      "fineAdjustments": [
+        5,
+        -1,
+        -5,
+        1
+      ],
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "id": "C2-mouse",
+      "status": "passed",
+      "width": 1280,
+      "from": 0,
+      "to": 347,
+      "gesture": "Continuous five full revolutions +47 minutes; physical browser input",
+      "coupledHourHand": {
+        "x": 187.35820889491396,
+        "y": 244.58217061897818
+      },
+      "fineAdjustments": [
+        5,
+        -1,
+        -5,
+        1
+      ],
+      "consoleErrors": [],
+      "externalRequests": []
+    },
+    {
+      "id": "Regression",
+      "status": "passed",
+      "ids": [
+        "G3-OPS-REORDER",
+        "G3-MEASURE-UNIT-INVARIANCE",
+        "G3-CODE-CONCURRENT",
+        "BQ:numbers:generator:mental"
+      ],
+      "modelAndSolutionDigest": "0b5f6c572c887ee1a6612993aaa618a3274dfb6205a50f9c5c66982b659b2408",
+      "variants": [
+        0,
+        1
+      ]
+    }
+  ],
+  "limits": [
+    "Bounded independent C1/C2 plus four regression fixtures, not the full twelve-type image series",
+    "No iPad, Safari, child or learning-effect test"
+  ],
+  "screenshots": [
+    "c1-own-landings-390.png",
+    "c2-touch-five-revolutions-390.png",
+    "c2-mouse-five-revolutions-1280.png"
+  ],
+  "browser": "156.0.8078.79",
+  "status": "PASS for assigned bounded C1/C2/regression focus; full twelve-type acceptance belongs to Atlas",
+  "end": "2026-12-17T08:34:47.340Z",
+  "afterStatus": " M docs/prototypen/lernlabor2/auswahl12-pruefen.mjs\n?? docs/prototypen/lernlabor2/belege-auswahl12/\n"
+}

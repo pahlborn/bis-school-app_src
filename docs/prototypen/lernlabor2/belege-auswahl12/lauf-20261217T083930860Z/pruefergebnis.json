@@ -1,0 +1,1378 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "executor": "Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad",
+  "runId": "lauf-20261217T083930860Z",
+  "startedAt": "2026-12-17T08:39:30.860Z",
+  "command": "node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs",
+  "sourceCommit": "7ed0b5c86f74facea7157bd8b7a3eb346f96a6af",
+  "worktreeChangesAtStart": [
+    "?? docs/prototypen/lernlabor2/belege-auswahl12/"
+  ],
+  "base": "be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3",
+  "htmlSha256": "a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2",
+  "node": "v24.22.1",
+  "cases": [
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-READ-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-READ-v0-de-1280-tip2.png",
+        "other": "G3-TIME-READ-v0-de-1280-other.png",
+        "solution": "G3-TIME-READ-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 398
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 6 und 7. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 458
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 7 vorbei und steht zwischen 7 und 8. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 7:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 6:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 398
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 6 und 7. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 458
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 7 vorbei und steht zwischen 7 und 8. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 7:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 6:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-READ-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-READ-v1-de-1280-tip2.png",
+        "other": "G3-TIME-READ-v1-de-1280-other.png",
+        "solution": "G3-TIME-READ-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 137
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 2 und 3. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 197
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 3 vorbei und steht zwischen 3 und 4. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 3:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 2:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 137
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 2 und 3. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 197
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 3 vorbei und steht zwischen 3 und 4. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 3:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 2:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-SET-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-SET-v0-de-1280-tip2.png",
+        "other": "G3-TIME-SET-v0-de-1280-other.png",
+        "solution": "G3-TIME-SET-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 347
+      },
+      "prompt": "Stelle 5:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 47 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 407
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 6:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 6.Die Zeit heißt 6:47 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 5.Die Zeit heißt 5:47 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 347
+      },
+      "prompt": "Stelle 5:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 47 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 407
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 6:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 6.Die Zeit heißt 6:47 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 5.Die Zeit heißt 5:47 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-SET-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-SET-v1-de-1280-tip2.png",
+        "other": "G3-TIME-SET-v1-de-1280-other.png",
+        "solution": "G3-TIME-SET-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 195
+      },
+      "prompt": "Stelle 3:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 15 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 255
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 4:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 4.Die Zeit heißt 4:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 3.Die Zeit heißt 3:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 195
+      },
+      "prompt": "Stelle 3:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 15 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 255
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 4:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 4.Die Zeit heißt 4:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 3.Die Zeit heißt 3:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v0-de-1280-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v0-de-1280-other.png",
+        "solution": "G3-TIME-TRANSLATE-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "prompt": "„20 vor 8 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„20 vor“ heißt: Die nächste Stunde ist noch nicht erreicht. Gehe von ihr 20 Minuten zurück.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1240,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„20 vor 9 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 8.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 20:40 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:40 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "prompt": "„20 vor 8 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„20 vor“ heißt: Die nächste Stunde ist noch nicht erreicht. Gehe von ihr 20 Minuten zurück.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1240,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„20 vor 9 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 8.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 20:40 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 40 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:40 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v0-en-390-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v0-en-390-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v0-en-390-other.png",
+        "solution": "G3-TIME-TRANSLATE-v0-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "day-line",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "paper",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "prompt": "“20 to 8 in the evening.” Show the time on the clock and write it in 24-hour time.",
+      "hints": [
+        "“20 to” means the next hour has not started yet. Go back 20 minutes from it.",
+        "“In the evening” matters. Add 12 to the hour number to write 24-hour time."
+      ],
+      "otherSeed": {
+        "time": 1240,
+        "word": "generated-from-time"
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.“20 to 9 in the evening.” Show the time on the clock and write it in 24-hour time.Drawn model — not a real measurement.123456789101112The long hand shows 40 minutes.The short hand is past 8.In the evening, add 12 to the hour. The time is 20:40.",
+      "solution": "123456789101112The long hand shows 40 minutes.The short hand is past 7.In the evening, add 12 to the hour. The time is 19:40.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Read the time words in the task. 2. Draw what “to” or “past” means on a clock. 3. Write the time using 12 hours first. 4. Check morning or evening and write 24-hour time.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v1-de-1280-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v1-de-1280-other.png",
+        "solution": "G3-TIME-TRANSLATE-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1095,
+        "word": "quarter-past-six-evening"
+      },
+      "prompt": "„Viertel nach 6 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„15 nach“ heißt: Die Stunde hat schon begonnen. Gehe von ihr 15 Minuten weiter.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1155,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„Viertel nach 7 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 6.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 18:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1095,
+        "word": "quarter-past-six-evening"
+      },
+      "prompt": "„Viertel nach 6 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„15 nach“ heißt: Die Stunde hat schon begonnen. Gehe von ihr 15 Minuten weiter.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "otherSeed": {
+        "time": 1155,
+        "word": "generated-from-time"
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.„Viertel nach 7 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 7.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 19:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 6.Am Abend zählen wir bei der Stunde 12 dazu. Die Zeit heißt 18:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Lies die Zeitwörter aus der Aufgabe. 2. Zeichne, was „vor“ oder „nach“ auf der Uhr bedeutet. 3. Schreibe die Zeit zuerst mit 12 Stunden. 4. Achte auf Vormittag oder Abend und schreibe sie mit 24 Stunden.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v1-en-390-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v1-en-390-tip2.png",
+        "other": "G3-TIME-TRANSLATE-v1-en-390-other.png",
+        "solution": "G3-TIME-TRANSLATE-v1-en-390-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "day-line",
+          "text": "Add your entries or show your first step."
+        },
+        {
+          "route": "paper",
+          "text": "Add your entries or show your first step."
+        }
+      ],
+      "seed": {
+        "time": 1095,
+        "word": "quarter-past-six-evening"
+      },
+      "prompt": "“quarter past 6 in the evening.” Show the time on the clock and write it in 24-hour time.",
+      "hints": [
+        "“15 past” means the hour has started. Move 15 minutes on from it.",
+        "“In the evening” matters. Add 12 to the hour number to write 24-hour time."
+      ],
+      "otherSeed": {
+        "time": 1155,
+        "word": "generated-from-time"
+      },
+      "otherText": "A different example with different starting data. Your own task and responses stay as they are.“quarter past 7 in the evening.” Show the time on the clock and write it in 24-hour time.Drawn model — not a real measurement.123456789101112The long hand shows 15 minutes.The short hand is past 7.In the evening, add 12 to the hour. The time is 19:15.",
+      "solution": "123456789101112The long hand shows 15 minutes.The short hand is past 6.In the evening, add 12 to the hour. The time is 18:15.You explicitly requested this view. Your answer fields stay as they are.",
+      "paper": "1. Read the time words in the task. 2. Draw what “to” or “past” means on a clock. 3. Write the time using 12 hours first. 4. Check morning or evening and write 24-hour time.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-NUM-READ-v0-de-1280-tip1.png",
+        "tip2": "G3-NUM-READ-v0-de-1280-tip2.png",
+        "other": "G3-NUM-READ-v0-de-1280-other.png",
+        "solution": "G3-NUM-READ-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 607
+      },
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 6 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 7 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 101
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 1Zehner: 0Einer: 1101 = 100 + 0 + 1. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 6Zehner: 0Einer: 7607 = 600 + 0 + 7. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 607
+      },
+      "prompt": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 6 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 7 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 101
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „einhunderteins“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 1Zehner: 0Einer: 1101 = 100 + 0 + 1. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „sechshundertsieben“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 6Zehner: 0Einer: 7607 = 600 + 0 + 7. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-NUM-READ-v1-de-1280-tip1.png",
+        "tip2": "G3-NUM-READ-v1-de-1280-tip2.png",
+        "other": "G3-NUM-READ-v1-de-1280-other.png",
+        "solution": "G3-NUM-READ-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 805
+      },
+      "prompt": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 8 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 5 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 308
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 3Zehner: 0Einer: 8308 = 300 + 0 + 8. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 8Zehner: 0Einer: 5805 = 800 + 0 + 5. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "chart",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "read",
+        "number": 805
+      },
+      "prompt": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.",
+      "hints": [
+        "Im Zahlwort stecken 8 Hunderter. Welche Stelle kommt danach?",
+        "Du hörst auch 5 Einer, aber keine Zehner. Welche Ziffer hält die Zehnerstelle frei?"
+      ],
+      "otherSeed": {
+        "mode": "read",
+        "number": 308
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Schreibe „dreihundertacht“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 3Zehner: 0Einer: 8308 = 300 + 0 + 8. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Schreibe „achthundertfünf“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.Darstellung mit StellenwertmaterialHunderter: 8Zehner: 0Einer: 5805 = 800 + 0 + 5. Die Null hält eine freie Stelle.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne drei Spalten: Hunderter, Zehner, Einer. 2. Lies das Zahlwort in der Aufgabe. 3. Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. 4. Schreibe die Zahl darunter. Erkläre die leere Stelle.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-OPS-COMPENSATE-v0-de-1280-tip1.png",
+        "tip2": "G3-OPS-COMPENSATE-v0-de-1280-tip2.png",
+        "other": "G3-OPS-COMPENSATE-v0-de-1280-other.png",
+        "solution": "G3-OPS-COMPENSATE-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 58,
+        "b": 29
+      },
+      "prompt": "Rechne 58 + 29 über 58 + 30. Was kommt danach?",
+      "hints": [
+        "29 ist fast 30. Rechne zuerst 58 + 30.",
+        "Du hast mehr als 29 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 53,
+        "b": 39
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 53 + 39 über 53 + 40. Was kommt danach?53 + 39 = ?Rechne 53 + 39 über 53 + 40. Was kommt danach?5060708090100110+40−1539392Rechne zuerst 53 + 40. Das ergibt 93.Du hast 1 zu viel dazugetan. Nimm das wieder weg.93 − 1 = 92.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 58 + 29 über 58 + 30. Was kommt danach?5060708090100+30−1588887Rechne zuerst 58 + 30. Das ergibt 88.Du hast 1 zu viel dazugetan. Nimm das wieder weg.88 − 1 = 87.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 58. 2. Zeichne einen Sprung für plus 30. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 58,
+        "b": 29
+      },
+      "prompt": "Rechne 58 + 29 über 58 + 30. Was kommt danach?",
+      "hints": [
+        "29 ist fast 30. Rechne zuerst 58 + 30.",
+        "Du hast mehr als 29 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 53,
+        "b": 39
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 53 + 39 über 53 + 40. Was kommt danach?53 + 39 = ?Rechne 53 + 39 über 53 + 40. Was kommt danach?5060708090100110+40−1539392Rechne zuerst 53 + 40. Das ergibt 93.Du hast 1 zu viel dazugetan. Nimm das wieder weg.93 − 1 = 92.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 58 + 29 über 58 + 30. Was kommt danach?5060708090100+30−1588887Rechne zuerst 58 + 30. Das ergibt 88.Du hast 1 zu viel dazugetan. Nimm das wieder weg.88 − 1 = 87.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 58. 2. Zeichne einen Sprung für plus 30. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-OPS-COMPENSATE-v1-de-1280-tip1.png",
+        "tip2": "G3-OPS-COMPENSATE-v1-de-1280-tip2.png",
+        "other": "G3-OPS-COMPENSATE-v1-de-1280-other.png",
+        "solution": "G3-OPS-COMPENSATE-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 47,
+        "b": 19
+      },
+      "prompt": "Rechne 47 + 19 über 47 + 20. Was kommt danach?",
+      "hints": [
+        "19 ist fast 20. Rechne zuerst 47 + 20.",
+        "Du hast mehr als 19 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 42,
+        "b": 29
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 42 + 29 über 42 + 30. Was kommt danach?42 + 29 = ?Rechne 42 + 29 über 42 + 30. Was kommt danach?405060708090+30−1427271Rechne zuerst 42 + 30. Das ergibt 72.Du hast 1 zu viel dazugetan. Nimm das wieder weg.72 − 1 = 71.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 47 + 19 über 47 + 20. Was kommt danach?4050607080+20−1476766Rechne zuerst 47 + 20. Das ergibt 67.Du hast 1 zu viel dazugetan. Nimm das wieder weg.67 − 1 = 66.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 47. 2. Zeichne einen Sprung für plus 20. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "jumps",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "equations",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "mode": "compensate",
+        "a": 47,
+        "b": 19
+      },
+      "prompt": "Rechne 47 + 19 über 47 + 20. Was kommt danach?",
+      "hints": [
+        "19 ist fast 20. Rechne zuerst 47 + 20.",
+        "Du hast mehr als 19 dazugetan. Wie viel musst du wieder wegnehmen?"
+      ],
+      "otherSeed": {
+        "mode": "compensate",
+        "a": 42,
+        "b": 29
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Rechne 42 + 29 über 42 + 30. Was kommt danach?42 + 29 = ?Rechne 42 + 29 über 42 + 30. Was kommt danach?405060708090+30−1427271Rechne zuerst 42 + 30. Das ergibt 72.Du hast 1 zu viel dazugetan. Nimm das wieder weg.72 − 1 = 71.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.",
+      "solution": "Rechne 47 + 19 über 47 + 20. Was kommt danach?4050607080+20−1476766Rechne zuerst 47 + 20. Das ergibt 67.Du hast 1 zu viel dazugetan. Nimm das wieder weg.67 − 1 = 66.Die Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne einen Zahlenstrahl mit Start bei 47. 2. Zeichne einen Sprung für plus 20. 3. Rechne den Landepunkt selbst aus. 4. Zeichne den nötigen Sprung zurück. 5. Schreibe deine Antwort und erkläre den Rücksprung.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-OPS-COLUMN-SUB-v0-de-1280-tip1.png",
+        "tip2": "G3-OPS-COLUMN-SUB-v0-de-1280-tip2.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "material",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "columns",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "paper",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "op": "sub",
+        "a": 604,
+        "b": 278
+      },
+      "prompt": "Rechne 604 − 278. Zeige jeden Tausch in der Tafel oder mit Material.",
+      "hints": [
+        "Schau auf die Einer. Kannst du von 4 Einern 8 Einer wegnehmen?",
+        "Es sind noch keine Zehner zum Tauschen da. Tausche zuerst einen Hunderter in Zehner. Tausche dann einen Zehner in Einer."
+      ],
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: No task-data numeral in tips\n    at selectedCases (file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:113:41)\n    at async file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:180:26"
+    }
+  ],
+  "checks": [
+    {
+      "id": "SCOPE: original PDFs/V12/matrix/BQ and all nonselected initial/model/solution/parallel cases unchanged",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "bytewiseFiles": 13,
+        "nonselectedEntries": 297,
+        "instances": 945,
+        "digest": "c5474a2e3fd85c998517cadf2df4c406b46f6c5530b82cf1b2eee851d194e588",
+        "embeddedBqAndMatrixUnchanged": true
+      }
+    }
+  ],
+  "screenshots": [
+    "G3-TIME-READ-v0-de-1280-tip1.png",
+    "G3-TIME-READ-v0-de-1280-tip2.png",
+    "G3-TIME-READ-v0-de-1280-other.png",
+    "G3-TIME-READ-v0-de-1280-solution.png",
+    "G3-TIME-READ-v1-de-1280-tip1.png",
+    "G3-TIME-READ-v1-de-1280-tip2.png",
+    "G3-TIME-READ-v1-de-1280-other.png",
+    "G3-TIME-READ-v1-de-1280-solution.png",
+    "G3-TIME-SET-v0-de-1280-tip1.png",
+    "G3-TIME-SET-v0-de-1280-tip2.png",
+    "G3-TIME-SET-v0-de-1280-other.png",
+    "G3-TIME-SET-v0-de-1280-solution.png",
+    "G3-TIME-SET-v1-de-1280-tip1.png",
+    "G3-TIME-SET-v1-de-1280-tip2.png",
+    "G3-TIME-SET-v1-de-1280-other.png",
+    "G3-TIME-SET-v1-de-1280-solution.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-tip2.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-other.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-solution.png",
+    "G3-TIME-TRANSLATE-v0-en-390-tip1.png",
+    "G3-TIME-TRANSLATE-v0-en-390-tip2.png",
+    "G3-TIME-TRANSLATE-v0-en-390-other.png",
+    "G3-TIME-TRANSLATE-v0-en-390-solution.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-tip1.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-tip2.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-other.png",
+    "G3-TIME-TRANSLATE-v1-de-1280-solution.png",
+    "G3-TIME-TRANSLATE-v1-en-390-tip1.png",
+    "G3-TIME-TRANSLATE-v1-en-390-tip2.png",
+    "G3-TIME-TRANSLATE-v1-en-390-other.png",
+    "G3-TIME-TRANSLATE-v1-en-390-solution.png",
+    "G3-NUM-READ-v0-de-1280-tip1.png",
+    "G3-NUM-READ-v0-de-1280-tip2.png",
+    "G3-NUM-READ-v0-de-1280-other.png",
+    "G3-NUM-READ-v0-de-1280-solution.png",
+    "G3-NUM-READ-v1-de-1280-tip1.png",
+    "G3-NUM-READ-v1-de-1280-tip2.png",
+    "G3-NUM-READ-v1-de-1280-other.png",
+    "G3-NUM-READ-v1-de-1280-solution.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-tip1.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-tip2.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-other.png",
+    "G3-OPS-COMPENSATE-v0-de-1280-solution.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-tip1.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-tip2.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-other.png",
+    "G3-OPS-COMPENSATE-v1-de-1280-solution.png",
+    "G3-OPS-COLUMN-SUB-v0-de-1280-tip1.png",
+    "G3-OPS-COLUMN-SUB-v0-de-1280-tip2.png"
+  ],
+  "limits": [
+    "No iPad/Safari/physical touch device or child test",
+    "No learning-effect evidence",
+    "Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review",
+    "Nonselected model regression is not a full visual or interaction re-test of all catalog entries",
+    "No CI, merge, publishing, or external Claude review claimed"
+  ],
+  "browser": "156.0.8078.79",
+  "captureMetadata": [
+    {
+      "file": "G3-TIME-READ-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1518,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1462,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 3224,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2807,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1518,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1462,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 3224,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-READ-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2807,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1628,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1572,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2240,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2172,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1628,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1572,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2240,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-SET-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2172,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1781,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1725,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2439,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2348,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 2058,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 2002,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 2546,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v0-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 2455,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1781,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1725,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2439,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2348,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-tip1.png",
+      "width": 390,
+      "captureViewportHeight": 2081,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-tip2.png",
+      "width": 390,
+      "captureViewportHeight": 2025,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-other.png",
+      "width": 390,
+      "captureViewportHeight": 2592,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-TIME-TRANSLATE-v1-en-390-solution.png",
+      "width": 390,
+      "captureViewportHeight": 2478,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1508,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1475,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 1909,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2270,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1508,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1475,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2077,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-NUM-READ-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 2438,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1553,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1497,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2036,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v0-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1958,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1553,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1497,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-other.png",
+      "width": 1280,
+      "captureViewportHeight": 2036,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COMPENSATE-v1-de-1280-solution.png",
+      "width": 1280,
+      "captureViewportHeight": 1958,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-de-1280-tip1.png",
+      "width": 1280,
+      "captureViewportHeight": 1836,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G3-OPS-COLUMN-SUB-v0-de-1280-tip2.png",
+      "width": 1280,
+      "captureViewportHeight": 1804,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    }
+  ],
+  "status": "FAIL",
+  "error": "AssertionError [ERR_ASSERTION]: No task-data numeral in tips\n    at selectedCases (file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:113:41)\n    at async file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:180:26",
+  "finishedAt": "2026-12-17T08:40:11.429Z"
+}
