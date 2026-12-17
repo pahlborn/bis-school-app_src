@@ -285,7 +285,7 @@ Die IDs gelten unabhängig von der Sortierung. [Abgleich R01](https://github.com
 
 | ID | Kapitel | Befund oder Prüffrage | Bezug |
 |---|---|---|---|
-| F-019 | 03.03 Lernverlauf | „Extending seit …“ kann einen früheren Erfolg als aktuellen Stand ausweisen. Historisches Datum und aktuelle Einstufung getrennt darstellen. **App offen**, siehe Prüfvermerk unten. | 03-A · F-018-US01 |
+| F-019 | 03.03 Lernverlauf | „sicher“ und „Extending“ als zusätzliche Wissensbaum-Kennzeichnungen im Elternbereich entfernen. **Freigegeben und [beauftragt](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7819702046), Umsetzung und Abnahme offen.** | 03-A · F-018-US01 |
 | F-020 | 03.03 Übungsstand und Elternhilfe | Prüfen, ob dieselbe Wiederholungsaufgabe doppelt erscheint. Bei Dopplung die Platzierung entscheiden. | 03-B · F-018-US02/US03 · #474 |
 | F-021 | 03.01–03.03 Übersicht bis Lernverlauf | Beispieldaten und Direktlinks im Styleguide angleichen. „Units & Measuring“ fehlt in der gezeigten Fachliste. | 03-C · #457 · F-017 |
 | F-022 | 03.03 Fachansicht | Fokus, wartende Lernziele, Übungsbedarf und Aufgabenmodus im Gesamtbild der Fachansicht prüfen und ergänzen. | 03-D · F-017 |
@@ -295,7 +295,11 @@ Die IDs gelten unabhängig von der Sortierung. [Abgleich R01](https://github.com
 | F-026 | 03.05 Explain it to me | An verschiedenen Tagen prüfen, ob der Einstiegstipp zur Frage passt. Überarbeitung der 365 Fragen bleibt V2. | 03-I · F-016 |
 
 
-### F-019 · Abgleich vom 17.12.2026
+### F-019 · F01 · 17.12.2026
+
+Peter hat die Entfernung der beiden zusätzlichen Wissensbaum-Kennzeichnungen in der Elternansicht mit und ohne Datum freigegeben. [Nachtrag an Atlas1-BQ in #477](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7819702046). Der Kinderbereich samt Erfolgsdaten und der gesamte Lernverlauf bleiben unverändert. Die frühere Beschränkung auf einen redaktionellen Hinweis ist damit aufgehoben.
+
+### F-019 · Abgleich vor F01 vom 17.12.2026
 
 [Gesamtstyleguide R07.21](https://github.com/pahlborn/bis-school-app_src/blob/2e5af3d1442f42890b132bea399b055ca586a355/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.21.html) bereinigt. Die alten Karten entfallen in Fachansicht, Galerie und Bausteinkatalog. Die Suche nach F-019 öffnet den Befund.
 
