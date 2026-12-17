@@ -16,7 +16,7 @@
 
 .pwhere .psubject{display:flex;justify-content:space-between;align-items:center}.pwhere .psubject-status{display:flex;justify-content:flex-end;align-items:center;gap:5px;flex-wrap:wrap}
 .pwhere .psubjects{display:flex;flex-direction:column}.poverview-details{margin-top:12px}.pquest-link{border:0;background:transparent;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px}.pquest-link:hover{color:var(--world)}
-.pquest{margin:12px 0}.pqmilestone{max-width:100%}.pstatus-row.pq2{font-weight:400}.pbasis>summary{display:flex;align-items:center}.pquest .pqchips{max-width:100%;flex-wrap:wrap}.pfchoices{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}.pfaq>summary,.pissue>summary,.pissues>summary{display:flex;align-items:center}.pissue h4{margin:13px 0 4px}
+.pquest{margin:12px 0}.pstatus-row.pq2{font-weight:400}.pbasis>summary{display:flex;align-items:center}.pfchoices{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}.pfaq>summary,.pissue>summary,.pissues>summary{display:flex;align-items:center}.pissue h4{margin:13px 0 4px}
 @media(max-width:420px){.passessment>.pst,.pstatus-row>.pqchips{grid-column:2}.pwhere .psubject-status .focus{display:none}}
 
 
@@ -667,8 +667,6 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #aboutBody .pquest[open] .phead{margin:0 0 22px;padding:0;align-items:center}
 #aboutBody .pquest[open] .phead{display:block}
 #aboutBody .pquest .phelpq{font-weight:400;line-height:1.45}
-#aboutBody .pquest[open] .phead .pqchips:not(:has(> .pqmilestone:is(.secure,.extending))),
-#aboutBody .pquest[open] .phead .pqchips > .focus{display:none}
 #aboutBody .pquest[open] .phead .pqn{font:500 25px/1.15 Fredoka,system-ui,sans-serif;margin:0 0 3px}
 @media(max-width:550px){#aboutBody .pquest[open] .phead .pqn{font-size:22px}}
 #aboutBody .pquest[open] .phead .small{font:450 15px/1.48 Nunito,system-ui,sans-serif}
@@ -781,7 +779,6 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 @container(max-width:19rem){#aboutBody .pquest .pjourney-mini{grid-template-columns:minmax(0,1fr)}}
 @container(max-width:34rem){
   #aboutBody .pquest .phead{display:grid;grid-template-columns:minmax(0,1fr)}
-  #aboutBody .pquest .phead .pqchips{justify-content:flex-start}
 }
 #aboutBody .phelp-heading{display:grid;min-width:0;gap:4px;overflow-wrap:anywhere}
 #aboutBody .phelp-heading>h2{margin:0}
@@ -789,7 +786,6 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #aboutBody .pmanual-links{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 #aboutBody .pmanual-links a{overflow-wrap:anywhere;white-space:normal;min-height:44px}
 .phelp-section:not([open])>summary{margin-bottom:0}.bq details:not([open]):not(:where(.bq-family-list,#pDataExport,[data-about="lizenzen"])){height:auto;min-height:0}
-.pqmilestone{max-width:100%}
 .bq .psw{min-width:44px;min-height:44px}
 
 
@@ -1082,7 +1078,6 @@ const bqRecipes = [
  ['.pst.m','bq-badge--assessment bq-badge--m'],['.pst.e,.pst.mix','bq-badge--extend'],
  ['.pst.na','bq-badge--not-practiced'],['.focus','bq-badge--focus-neutral'],['.ptag.school','bq-badge--focus-area'],
  ['.ptag.need,.ptag.gap','bq-badge--focus-learning'],['.ptag.focus,.ptag.gapwait','bq-badge--focus-neutral'],
- ['.pqmilestone.secure','bq-badge bq-badge--secure'],['.pqmilestone.extending','bq-badge bq-badge--milestone-extending'],
  ['.phow,.note-banner,.parent-preview-note','bq-notice'],['.pbackup-note,.pmigr-note','bq-notice--warning'],['.punlock-confirm','bq-notice--success'],['.note-banner.err','bq-notice--error'],
  ['.test-bar,.phdr-test','bq-notice bq-notice--warning'],
  ['.phelp,.pgap,.story,.parent-guide','bq-soft-card'],['.pgap.on','bq-soft-card--warning'],
@@ -5305,10 +5300,6 @@ function legendHTML(){
     </div>
   </div>`;
 }
-function parentQuestStatus(k,a){
-  const de=PL()==='de',badge=parentQuestBadge(k,knowledgeTree.view(),!!(a.n||a.evidenceN||store.get('tried',[]).includes(k))),date=badge.date?` ${de?'seit':'since'} ${fmtDay(badge.date)}`:'';
-  return `<span class="pqmilestone ${badge.kind}${badge.kind==='new'?' bq-badge bq-badge--new':badge.kind==='growing'?' bq-badge bq-badge--grow':''}">${badge.kind==='extending'?'🍎 Extending'+date:badge.kind==='secure'?'🍃 '+(de?'sicher':'secure')+date:badge.kind==='growing'?'🌱 '+(de?'wächst':'growing'):'🆕 '+(de?'Neuland':'New')}</span>`;
-}
 function parentGoalProof(k){
   const s=mainStd(k),r=stdRating(s);
   if(!r)return null;
@@ -5499,13 +5490,13 @@ function parentSubjectHTML(key){
   if(accountsOn()&&!viewedKid())return parentHomeHTML();
   const grant=viewerGrant(),back=`<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pBack">${PL()==='de'?'‹ Übersicht':'‹ Overview'}</a></div>`;
   if(grant&&!grant.scope.includes('learning'))return back;
-  const T=PT[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||T.child),s=SUBJECTS.find(x=>x.key===key),focus=focusTopics(),list=questsIn(s).map(assessQuest),teacher=isTeacher(),man=focusManualMode();
+  const T=PT[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||T.child),s=SUBJECTS.find(x=>x.key===key),list=questsIn(s).map(assessQuest),teacher=isTeacher(),man=focusManualMode();
   const cards=list.map(a=>{const k=a.k,sch=schoolStandFor(k),std=mainStd(k),proof=parentGoalProof(k),assessment=parentQuestAssessmentHTML(k,std,sch),g=openGaps().find(g=>g.quests.includes(k)),on=g&&g.s===activeGap()?.s;
     const prior=parentPracticeBeforeSchool(a,sch);
     const subtitle=k==='numbers'&&!de?'Time, number lines, and place value up to 9,999':qInfo(k,0).replace(/\.$/,'');
     return `<details class="pquest bq-disclosure bq-quest-disclosure" lang="${de?'de':'en-US'}" data-parent-quest="${k}" id="parent-quest-${k}">
       <summary>${parentMark(a)}<span class="pqn" aria-hidden="true">${esc(WORLDS[k].name)}</span>${parentArrow}</summary>
-      <div class="bq-card bq-detail-card pquest-body"><div class="phead bq-row bq-card-head"><div><div class="small">${esc(subtitle)}</div></div><div class="pqchips bq-actions">${focus.includes(k)?`<span class="ptag focus">🎯 ${T.focus}</span>`:''}${parentQuestStatus(k,a)}</div></div>`
+      <div class="bq-card bq-detail-card pquest-body"><div class="phead bq-row bq-card-head"><div><div class="small">${esc(subtitle)}</div></div></div>`
       +parentQuestHistory(a,sch,proof,prior)+assessment+parentQuestProof(k,a,proof)
       +basisHTML(a,proof,prior)+parentPracticeGuide(a,proof)+helpHTML(a)
       +`<div class="ptags">${classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:''}
