@@ -1,0 +1,663 @@
+{
+  "scriptSHA256": "b0afc7505179a6cb2cde4560c2cd64dca3bb91d4ad657fdf33087780edfbf0f4",
+  "date": "2026-12-17",
+  "modes": [
+    "all",
+    "semantics",
+    "geometry",
+    "arrows"
+  ],
+  "rowsDigest": "SHA-256 of JSON.stringify(qa.rows), UTF-8",
+  "imagesDigest": "SHA-256 of unmodified Playwright PNG",
+  "runs": [
+    {
+      "from": "a2-all",
+      "to": "a3-all",
+      "differences": [],
+      "head": "793b95c5291056023b617595c33992253082731e",
+      "sha": "800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:25:08.445Z",
+      "ms": 38408,
+      "exitBeforeStatusCheck": 1,
+      "processExit": 1,
+      "scope": {
+        "F01": {
+          "passed": 264,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 2
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "e53b6a1912b104c64f69a1bc20fd1a30b747bef8da48d87ab63efb1a0ec17a36",
+      "observed": 266,
+      "beforeRowsSHA256": "c4ca6278601437e8c7acbc06d3339d22ecdfb8ebeca1d423c9092b42e97f2aed",
+      "afterRowsSHA256": "c4ca6278601437e8c7acbc06d3339d22ecdfb8ebeca1d423c9092b42e97f2aed",
+      "screenshots": [
+        {
+          "file": "1280-en-dark-closed.png",
+          "before": "e5aee6be9ecd5f44b90efb75d9d73ac6a76b15c703634d68cfc23273ddd220bc",
+          "after": "e5aee6be9ecd5f44b90efb75d9d73ac6a76b15c703634d68cfc23273ddd220bc"
+        },
+        {
+          "file": "1280-en-dark-expanded.png",
+          "before": "d08bafae4891186c90415a997736d6d5d8814b89d50cc3888b1bafb1a50a399c",
+          "after": "d08bafae4891186c90415a997736d6d5d8814b89d50cc3888b1bafb1a50a399c"
+        },
+        {
+          "file": "1280-en-dark-subjects.png",
+          "before": "9e510c201307d8a499ef7984a5b5ee06bdb2966b685a41835894de7b7eac2cd4",
+          "after": "9e510c201307d8a499ef7984a5b5ee06bdb2966b685a41835894de7b7eac2cd4"
+        },
+        {
+          "file": "390-de-light-closed.png",
+          "before": "90e319fe853cf737c57719c3b0fb9c3d805ee42a05b3d1e96ccc9859de7fb1ec",
+          "after": "90e319fe853cf737c57719c3b0fb9c3d805ee42a05b3d1e96ccc9859de7fb1ec"
+        },
+        {
+          "file": "390-de-light-expanded.png",
+          "before": "e08df6bc5da5242a6e9e9d66a6d718588ef19625169c1969e94d09e70a00b0d0",
+          "after": "e08df6bc5da5242a6e9e9d66a6d718588ef19625169c1969e94d09e70a00b0d0"
+        },
+        {
+          "file": "390-de-light-subjects.png",
+          "before": "c4d7390e9ec9a80ad8cb8fc7147e2cff9f3da936459509a6a761b78149314e1d",
+          "after": "c4d7390e9ec9a80ad8cb8fc7147e2cff9f3da936459509a6a761b78149314e1d"
+        }
+      ]
+    },
+    {
+      "from": "a2-semantics",
+      "to": "a3-semantics",
+      "differences": [],
+      "head": "793b95c5291056023b617595c33992253082731e",
+      "sha": "800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:25:47.211Z",
+      "ms": 13420,
+      "exitBeforeStatusCheck": 0,
+      "processExit": 1,
+      "scope": {
+        "F01": {
+          "passed": 52,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 0
+        }
+      },
+      "gitStatusStable": false,
+      "rawJSON": "4b8df206cc66e2accf696e9c7d383192ca8e7f37eab9f5833e308c6801fe1d6f",
+      "observed": 52,
+      "beforeRowsSHA256": "b04a97eda6be3b4e45be2b318c0fb18dade6dd90ce94be1c961c8d1d29ae0f02",
+      "afterRowsSHA256": "b04a97eda6be3b4e45be2b318c0fb18dade6dd90ce94be1c961c8d1d29ae0f02",
+      "screenshots": []
+    },
+    {
+      "from": "a2-geometry",
+      "to": "a3-geometry",
+      "differences": [
+        {
+          "at": 10,
+          "id": "S01-arrow-10-1280",
+          "config": "390-de-light",
+          "before": [
+            [
+              "maths",
+              182.078125,
+              182.078125
+            ],
+            [
+              "science",
+              182.078125,
+              182.078125
+            ],
+            [
+              "english",
+              305.453125,
+              305.453125
+            ],
+            [
+              "deutsch",
+              305.453125,
+              305.453125
+            ],
+            [
+              "reading",
+              428.828125,
+              428.828125
+            ]
+          ],
+          "after": [
+            [
+              "maths",
+              241.078125,
+              241.078125
+            ],
+            [
+              "science",
+              241.078125,
+              241.078125
+            ],
+            [
+              "english",
+              364.453125,
+              364.453125
+            ],
+            [
+              "deutsch",
+              364.453125,
+              364.453125
+            ],
+            [
+              "reading",
+              487.828125,
+              487.828125
+            ]
+          ]
+        },
+        {
+          "at": 11,
+          "id": "S02-placement-10-1280",
+          "config": "390-de-light",
+          "before": {
+            "k": "maths",
+            "title": 182.078125,
+            "arrow": 182.078125,
+            "marks": [
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS"
+            ],
+            "margin": [
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86
+            ],
+            "clipping": [],
+            "overflow": 0
+          },
+          "after": {
+            "k": "maths",
+            "title": 241.078125,
+            "arrow": 241.078125,
+            "marks": [
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS"
+            ],
+            "margin": [
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86
+            ],
+            "clipping": [],
+            "overflow": 0
+          }
+        },
+        {
+          "at": 12,
+          "id": "S01-arrow-10-1280-150",
+          "config": "390-de-light",
+          "before": [
+            [
+              "maths",
+              191.421875,
+              191.421875
+            ],
+            [
+              "science",
+              191.421875,
+              191.421875
+            ],
+            [
+              "english",
+              314.796875,
+              314.796875
+            ],
+            [
+              "deutsch",
+              314.796875,
+              314.796875
+            ],
+            [
+              "reading",
+              438.171875,
+              438.171875
+            ]
+          ],
+          "after": [
+            [
+              "maths",
+              251.421875,
+              251.421875
+            ],
+            [
+              "science",
+              251.421875,
+              251.421875
+            ],
+            [
+              "english",
+              374.796875,
+              374.796875
+            ],
+            [
+              "deutsch",
+              374.796875,
+              374.796875
+            ],
+            [
+              "reading",
+              498.171875,
+              498.171875
+            ]
+          ]
+        },
+        {
+          "at": 13,
+          "id": "S02-placement-10-1280-150",
+          "config": "390-de-light",
+          "before": {
+            "k": "maths",
+            "title": 191.421875,
+            "arrow": 191.421875,
+            "marks": [
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS"
+            ],
+            "margin": [
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86
+            ],
+            "clipping": [],
+            "overflow": 0
+          },
+          "after": {
+            "k": "maths",
+            "title": 251.421875,
+            "arrow": 251.421875,
+            "marks": [
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS",
+              "RS"
+            ],
+            "margin": [
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86,
+              17.86
+            ],
+            "clipping": [],
+            "overflow": 0
+          }
+        }
+      ],
+      "head": "f89a64c42df6d78e5737adc58d6e224df02268d5",
+      "sha": "800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:26:00.859Z",
+      "ms": 10801,
+      "exitBeforeStatusCheck": 0,
+      "processExit": 0,
+      "scope": {
+        "F01": {
+          "passed": 30,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 0
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "84859c083f72284616eca3f88a61690c529dd181a66d9b06b87722ceacf1badb",
+      "observed": 30,
+      "beforeRowsSHA256": "73d319901aedf0924e5106467926e4954481c38f3e91ce57eb8152f215ff4e1b",
+      "afterRowsSHA256": "2ad9cb4a8161d7c3b8bb5c0cdf4e0ff5d43ced1f55489b3f11ed5778cd10ee0b",
+      "screenshots": [
+        {
+          "file": "1280-en-dark-10-rs-320-150.png",
+          "before": "1c2e4ff8cfacd95020d9aea796c4d42a43afa1abaf4e1a14e761bbeffadb6a53",
+          "after": "1c2e4ff8cfacd95020d9aea796c4d42a43afa1abaf4e1a14e761bbeffadb6a53"
+        },
+        {
+          "file": "390-de-light-10-rs-320-150.png",
+          "before": "e0699a1b6597511bd29f2ee999f4b2ded0d678fb412e84e3548fd34f5f6ba91a",
+          "after": "e0699a1b6597511bd29f2ee999f4b2ded0d678fb412e84e3548fd34f5f6ba91a"
+        }
+      ]
+    },
+    {
+      "from": "a2-arrows",
+      "to": "a3-arrows",
+      "differences": [],
+      "head": "f89a64c42df6d78e5737adc58d6e224df02268d5",
+      "sha": "800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:26:11.940Z",
+      "ms": 12436,
+      "exitBeforeStatusCheck": 0,
+      "processExit": 0,
+      "scope": {
+        "F01": {
+          "passed": 6,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 0
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "243979ab66f898b01e49240752c69be41e6d9c95ed503975bff2cc685cfd4376",
+      "observed": 6,
+      "beforeRowsSHA256": "503dc029e43d4fd1403df27935a571bbaa0fc18be66efd701270b4bfe9989ff2",
+      "afterRowsSHA256": "503dc029e43d4fd1403df27935a571bbaa0fc18be66efd701270b4bfe9989ff2",
+      "screenshots": [
+        {
+          "file": "1280-en-dark-control-closed.png",
+          "before": "576d44e8d37bcb7af7879e700130c7f0867caf7a19482dbfe3fea69d1ef9d3a0",
+          "after": "576d44e8d37bcb7af7879e700130c7f0867caf7a19482dbfe3fea69d1ef9d3a0"
+        },
+        {
+          "file": "1280-en-dark-control-open.png",
+          "before": "9a72651001bd100ebb60740fc362b638da1a61299b7c2a31cd185a9a422a0f05",
+          "after": "9a72651001bd100ebb60740fc362b638da1a61299b7c2a31cd185a9a422a0f05"
+        },
+        {
+          "file": "390-de-light-control-closed.png",
+          "before": "dd5b5aa335c404493589b77aece3c85b598093ccd79bf518fec564d91a9a5830",
+          "after": "dd5b5aa335c404493589b77aece3c85b598093ccd79bf518fec564d91a9a5830"
+        },
+        {
+          "file": "390-de-light-control-open.png",
+          "before": "98b16695f98f3865e3b2fce3c2a2f8a3799ca841a4f187fb9986d70a389c6638",
+          "after": "98b16695f98f3865e3b2fce3c2a2f8a3799ca841a4f187fb9986d70a389c6638"
+        }
+      ]
+    },
+    {
+      "from": "a2-semantics",
+      "to": "a3r-semantics",
+      "differences": [],
+      "head": "f89a64c42df6d78e5737adc58d6e224df02268d5",
+      "sha": "800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:26:12.419Z",
+      "ms": 16924,
+      "exitBeforeStatusCheck": 0,
+      "processExit": 0,
+      "scope": {
+        "F01": {
+          "passed": 52,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 0
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "feaeec10605f81dbc219b1509033313ca9aab4da603ee010e3f276b520e2c7f9",
+      "observed": 52,
+      "beforeRowsSHA256": "b04a97eda6be3b4e45be2b318c0fb18dade6dd90ce94be1c961c8d1d29ae0f02",
+      "afterRowsSHA256": "b04a97eda6be3b4e45be2b318c0fb18dade6dd90ce94be1c961c8d1d29ae0f02",
+      "screenshots": []
+    },
+    {
+      "from": "i2-all",
+      "to": "i3-all",
+      "differences": [],
+      "head": "0424d0ea4ae18db1bcba8e50ac3ef53762384f34",
+      "sha": "16d56549bd15d9752be5426b74ca1a1199ef913a4cdc4804f12399d3a84880d6",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:26:24.604Z",
+      "ms": 44737,
+      "exitBeforeStatusCheck": 1,
+      "processExit": 1,
+      "scope": {
+        "F01": {
+          "passed": 264,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 2
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "61fd4284dd67934522b8fbe3f0e8c7e4c1e98bbc08335713c3273616f60377dd",
+      "observed": 266,
+      "beforeRowsSHA256": "ad840d366f2f0d3bde12a94e88656fda1f5036fbfbf7f76a3944c8a69b3fea57",
+      "afterRowsSHA256": "ad840d366f2f0d3bde12a94e88656fda1f5036fbfbf7f76a3944c8a69b3fea57",
+      "screenshots": [
+        {
+          "file": "1280-en-dark-closed.png",
+          "before": "e5aee6be9ecd5f44b90efb75d9d73ac6a76b15c703634d68cfc23273ddd220bc",
+          "after": "e5aee6be9ecd5f44b90efb75d9d73ac6a76b15c703634d68cfc23273ddd220bc"
+        },
+        {
+          "file": "1280-en-dark-expanded.png",
+          "before": "10c990704edc177a6f96645226d7cc195bf7cd1c24700dc2c3972bfe439a1abd",
+          "after": "10c990704edc177a6f96645226d7cc195bf7cd1c24700dc2c3972bfe439a1abd"
+        },
+        {
+          "file": "1280-en-dark-subjects.png",
+          "before": "9e510c201307d8a499ef7984a5b5ee06bdb2966b685a41835894de7b7eac2cd4",
+          "after": "9e510c201307d8a499ef7984a5b5ee06bdb2966b685a41835894de7b7eac2cd4"
+        },
+        {
+          "file": "390-de-light-closed.png",
+          "before": "90e319fe853cf737c57719c3b0fb9c3d805ee42a05b3d1e96ccc9859de7fb1ec",
+          "after": "90e319fe853cf737c57719c3b0fb9c3d805ee42a05b3d1e96ccc9859de7fb1ec"
+        },
+        {
+          "file": "390-de-light-expanded.png",
+          "before": "5c073fb800100fb16c15d2ed26fd6bc0968f9af21be2e7f54154cd180d44dfd9",
+          "after": "5c073fb800100fb16c15d2ed26fd6bc0968f9af21be2e7f54154cd180d44dfd9"
+        },
+        {
+          "file": "390-de-light-subjects.png",
+          "before": "c4d7390e9ec9a80ad8cb8fc7147e2cff9f3da936459509a6a761b78149314e1d",
+          "after": "c4d7390e9ec9a80ad8cb8fc7147e2cff9f3da936459509a6a761b78149314e1d"
+        }
+      ]
+    },
+    {
+      "from": "i2-semantics",
+      "to": "i3-semantics",
+      "differences": [],
+      "head": "0424d0ea4ae18db1bcba8e50ac3ef53762384f34",
+      "sha": "16d56549bd15d9752be5426b74ca1a1199ef913a4cdc4804f12399d3a84880d6",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:27:09.629Z",
+      "ms": 10346,
+      "exitBeforeStatusCheck": 0,
+      "processExit": 0,
+      "scope": {
+        "F01": {
+          "passed": 52,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 0
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "7a6134e28d982a2e7790cb4f0d3c142e62098824ee7b1839c30b42677280b736",
+      "observed": 52,
+      "beforeRowsSHA256": "b04a97eda6be3b4e45be2b318c0fb18dade6dd90ce94be1c961c8d1d29ae0f02",
+      "afterRowsSHA256": "b04a97eda6be3b4e45be2b318c0fb18dade6dd90ce94be1c961c8d1d29ae0f02",
+      "screenshots": []
+    },
+    {
+      "from": "i2-geometry",
+      "to": "i3-geometry",
+      "differences": [],
+      "head": "0424d0ea4ae18db1bcba8e50ac3ef53762384f34",
+      "sha": "16d56549bd15d9752be5426b74ca1a1199ef913a4cdc4804f12399d3a84880d6",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:27:20.132Z",
+      "ms": 5662,
+      "exitBeforeStatusCheck": 0,
+      "processExit": 0,
+      "scope": {
+        "F01": {
+          "passed": 30,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 0
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "83124e536e3a78e73b6e7525f74b49fd3b2410287cafb17cd12b565a3879b834",
+      "observed": 30,
+      "beforeRowsSHA256": "73d319901aedf0924e5106467926e4954481c38f3e91ce57eb8152f215ff4e1b",
+      "afterRowsSHA256": "73d319901aedf0924e5106467926e4954481c38f3e91ce57eb8152f215ff4e1b",
+      "screenshots": [
+        {
+          "file": "1280-en-dark-10-rs-320-150.png",
+          "before": "1c2e4ff8cfacd95020d9aea796c4d42a43afa1abaf4e1a14e761bbeffadb6a53",
+          "after": "1c2e4ff8cfacd95020d9aea796c4d42a43afa1abaf4e1a14e761bbeffadb6a53"
+        },
+        {
+          "file": "390-de-light-10-rs-320-150.png",
+          "before": "e0699a1b6597511bd29f2ee999f4b2ded0d678fb412e84e3548fd34f5f6ba91a",
+          "after": "e0699a1b6597511bd29f2ee999f4b2ded0d678fb412e84e3548fd34f5f6ba91a"
+        }
+      ]
+    },
+    {
+      "from": "i2-arrows",
+      "to": "i3-arrows",
+      "differences": [],
+      "head": "0424d0ea4ae18db1bcba8e50ac3ef53762384f34",
+      "sha": "16d56549bd15d9752be5426b74ca1a1199ef913a4cdc4804f12399d3a84880d6",
+      "browser": "141.0.7390.37",
+      "node": "v22.24.0",
+      "playwright": "1.56.1",
+      "timeUTC": "2026-12-17T08:27:25.921Z",
+      "ms": 5517,
+      "exitBeforeStatusCheck": 0,
+      "processExit": 0,
+      "scope": {
+        "F01": {
+          "passed": 6,
+          "failed": 0
+        },
+        "external-preview": {
+          "passed": 0,
+          "failed": 0
+        }
+      },
+      "gitStatusStable": true,
+      "rawJSON": "1b81213a0eb5f6e077b8706e919dcb2f49fedefcd54d2e6d1ecfd0b673e3a367",
+      "observed": 6,
+      "beforeRowsSHA256": "503dc029e43d4fd1403df27935a571bbaa0fc18be66efd701270b4bfe9989ff2",
+      "afterRowsSHA256": "503dc029e43d4fd1403df27935a571bbaa0fc18be66efd701270b4bfe9989ff2",
+      "screenshots": [
+        {
+          "file": "1280-en-dark-control-closed.png",
+          "before": "576d44e8d37bcb7af7879e700130c7f0867caf7a19482dbfe3fea69d1ef9d3a0",
+          "after": "576d44e8d37bcb7af7879e700130c7f0867caf7a19482dbfe3fea69d1ef9d3a0"
+        },
+        {
+          "file": "1280-en-dark-control-open.png",
+          "before": "9a72651001bd100ebb60740fc362b638da1a61299b7c2a31cd185a9a422a0f05",
+          "after": "9a72651001bd100ebb60740fc362b638da1a61299b7c2a31cd185a9a422a0f05"
+        },
+        {
+          "file": "390-de-light-control-closed.png",
+          "before": "dd5b5aa335c404493589b77aece3c85b598093ccd79bf518fec564d91a9a5830",
+          "after": "dd5b5aa335c404493589b77aece3c85b598093ccd79bf518fec564d91a9a5830"
+        },
+        {
+          "file": "390-de-light-control-open.png",
+          "before": "98b16695f98f3865e3b2fce3c2a2f8a3799ca841a4f187fb9986d70a389c6638",
+          "after": "98b16695f98f3865e3b2fce3c2a2f8a3799ca841a4f187fb9986d70a389c6638"
+        }
+      ]
+    }
+  ]
+}

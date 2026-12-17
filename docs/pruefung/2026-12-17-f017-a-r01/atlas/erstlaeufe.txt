@@ -1,0 +1,29 @@
+legacy
+not ok 6 - the concept explains how titles, tree, badges and levels are worked out (Peter, 01.11.)
+not ok 7 - overview: same subjects as the child, summary in words, colours explained, fits a phone
+not ok 10 - DE/EN switch changes the whole grown-ups view and is remembered
+not ok 16 - STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks
+not ok 17 - STEP1 all matching real surfaces: 390/1280, both modes, composite text contrast, targets, prose and collapsed cards
+not ok 18 - HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains
+not ok 22 - SG-CR-002 · subject navigation stays on the right, only a disclosure turns
+not ok 47 - UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+not ok 49 - V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+not ok 51 - V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+# pass 45
+# fail 10
+# skipped 0
+guards
+not ok 12 - \#451 · exact settings and help changes, preserving every historical source guard
+# pass 16
+# fail 1
+# skipped 0
+a2hist
+not ok 40 - V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+# pass 42
+# fail 1
+# skipped 0
+a2gate
+not ok 1 - F-017 · a school-only grant exposes neither cached topics nor the subject request shortcut
+# pass 1
+# fail 1
+# skipped 0

@@ -1,0 +1,69 @@
+FAIL Z01 counts {"got":["5 von 10 Quests frei","3 von 3 Quests frei","4 von 4 Quests frei","1 von 1 Quests frei","0 von 2 Quests frei"],"wanted":["5 von 10 Quests zum Üben freigegeben","3 von 3 Quests zum Üben freigegeben","4 von 4 Quests zum Üben freigegeben","1 von 1 Quest zum Üben freigegeben","0 von 2 Quests zum Üben freigegeben"]}
+FAIL Z01 zero has no empty meter {"got":1,"wanted":0}
+FAIL Z01 arrow at title {"got":false,"wanted":true}
+FAIL Z01 legend {"got":false,"wanted":true}
+FAIL Z01 overview {"got":["","","","",""],"wanted":["M","E","RS","C","–"]}
+PASS Z01 from school
+PASS Z01 E-W1
+FAIL Z01 topics {"got":[],"wanted":["Themen"]}
+PASS Z01 order
+FAIL Z01 row marks {"got":[],"wanted":["M","E","RS","C","–"]}
+PASS Z01 row source
+FAIL Z01 normal type {"got":false,"wanted":true}
+PASS Z01 Enter
+PASS Z01 Space
+FAIL Z01 restore overview {"got":[false,true],"wanted":[true,true]}
+FAIL Z01 restored markers {"got":["","","","",""],"wanted":["M","E","RS","C","–"]}
+FAIL Z01 ten RS at 320 {"got":false,"wanted":true}
+PASS Z01 no page errors
+FAIL Z08 counts {"got":["5 von 10 Quests frei","3 von 3 Quests frei","4 von 4 Quests frei","1 von 1 Quests frei","0 von 2 Quests frei"],"wanted":["5 von 10 Quests zum Üben freigegeben","3 von 3 Quests zum Üben freigegeben","4 von 4 Quests zum Üben freigegeben","1 von 1 Quest zum Üben freigegeben","0 von 2 Quests zum Üben freigegeben"]}
+FAIL Z08 zero has no empty meter {"got":1,"wanted":0}
+FAIL Z08 arrow at title {"got":false,"wanted":true}
+FAIL Z08 legend {"got":false,"wanted":true}
+FAIL Z08 overview {"got":["","","","",""],"wanted":["–","E","RS","C","–"]}
+PASS Z08 from school
+PASS Z08 E-W1
+FAIL Z08 topics {"got":[],"wanted":["Themen"]}
+PASS Z08 order
+FAIL Z08 row marks {"got":[],"wanted":["–","E","RS","C","–"]}
+PASS Z08 row source
+FAIL Z08 normal type {"got":false,"wanted":true}
+PASS Z08 Enter
+PASS Z08 Space
+FAIL Z08 restore overview {"got":[false,true],"wanted":[true,true]}
+FAIL Z08 restored markers {"got":["","","","",""],"wanted":["–","E","RS","C","–"]}
+PASS Z08 no page errors
+FAIL Z10 counts {"got":["5 von 10 Quests frei","3 von 3 Quests frei","4 von 4 Quests frei","1 von 1 Quests frei","0 von 2 Quests frei"],"wanted":["5 von 10 Quests zum Üben freigegeben","3 von 3 Quests zum Üben freigegeben","4 von 4 Quests zum Üben freigegeben","1 von 1 Quest zum Üben freigegeben","0 von 2 Quests zum Üben freigegeben"]}
+FAIL Z10 zero has no empty meter {"got":1,"wanted":0}
+FAIL Z10 arrow at title {"got":false,"wanted":true}
+FAIL Z10 legend {"got":false,"wanted":true}
+FAIL Z10 overview {"got":["","","","",""],"wanted":["M","E","RS","C","–"]}
+PASS Z10 from school
+PASS Z10 E-W1
+FAIL Z10 topics {"got":[],"wanted":["Themen"]}
+PASS Z10 order
+FAIL Z10 row marks {"got":[],"wanted":["M","E","RS","C","–"]}
+FAIL Z10 row source {"got":0,"wanted":1}
+FAIL Z10 normal type {"got":false,"wanted":true}
+PASS Z10 Enter
+PASS Z10 Space
+FAIL Z10 restore overview {"got":[false,true],"wanted":[true,true]}
+FAIL Z10 restored markers {"got":["","","","",""],"wanted":["M","E","RS","C","–"]}
+PASS Z10 no page errors
+FAIL Z11 counts {"got":["5 von 10 Quests frei","3 von 3 Quests frei","4 von 4 Quests frei","1 von 1 Quests frei","0 von 2 Quests frei"],"wanted":["5 von 10 Quests zum Üben freigegeben","3 von 3 Quests zum Üben freigegeben","4 von 4 Quests zum Üben freigegeben","1 von 1 Quest zum Üben freigegeben","0 von 2 Quests zum Üben freigegeben"]}
+FAIL Z11 zero has no empty meter {"got":1,"wanted":0}
+FAIL Z11 arrow at title {"got":false,"wanted":true}
+FAIL Z11 legend {"got":false,"wanted":true}
+FAIL Z11 overview {"got":["","","","",""],"wanted":["C","E","RS","C","–"]}
+PASS Z11 from school
+PASS Z11 E-W1
+FAIL Z11 topics {"got":[],"wanted":["Themen"]}
+PASS Z11 order
+FAIL Z11 row marks {"got":[],"wanted":["C","E","RS","C","–"]}
+PASS Z11 row source
+FAIL Z11 normal type {"got":false,"wanted":true}
+PASS Z11 Enter
+PASS Z11 Space
+FAIL Z11 restore overview {"got":[false,true],"wanted":[true,true]}
+FAIL Z11 restored markers {"got":["","","","",""],"wanted":["C","E","RS","C","–"]}
+PASS Z11 no page errors

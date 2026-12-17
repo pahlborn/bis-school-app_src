@@ -1,0 +1,18 @@
+{
+  "started": "2026-12-17T08:25:51.736Z",
+  "node": "v22.24.0",
+  "script": "631333caeda3ab5d53eb8fe4b2eb2d7cb8c6df580c14f8c1b9b0ac7fe57058b8",
+  "fixture": "88148e093576526402542b19f9f7f01228176d6a547d1f9d94aade6cabfa5e30",
+  "head": "0424d0ea4ae18db1bcba8e50ac3ef53762384f34",
+  "files": {
+    "index.html": "16d56549bd15d9752be5426b74ca1a1199ef913a4cdc4804f12399d3a84880d6",
+    "styleguide/bausteine.css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6"
+  },
+  "browser": "141.0.7390.37",
+  "finished": "2026-12-17T08:28:20.886Z",
+  "endFiles": {
+    "index.html": "16d56549bd15d9752be5426b74ca1a1199ef913a4cdc4804f12399d3a84880d6",
+    "styleguide/bausteine.css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6"
+  },
+  "failing": 0
+}

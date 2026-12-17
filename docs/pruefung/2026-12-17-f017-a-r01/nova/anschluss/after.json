@@ -1,0 +1,37 @@
+{
+  "sourceSha256": "800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29",
+  "mode": "after",
+  "case": "Z01",
+  "rows": [
+    {
+      "width": 390,
+      "lang": "de",
+      "theme": "light",
+      "cut": {
+        "x": 33,
+        "y": 333,
+        "width": 324,
+        "height": 500
+      },
+      "gap": 8,
+      "expanded": true,
+      "repeatedHeader": false,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "theme": "dark",
+      "cut": {
+        "x": 247,
+        "y": 311,
+        "width": 786,
+        "height": 500
+      },
+      "gap": 8,
+      "expanded": true,
+      "repeatedHeader": false,
+      "overflow": 0
+    }
+  ]
+}

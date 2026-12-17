@@ -1,0 +1,100 @@
+ok 1 - About \#tabDe: topics as accordions; each opens in place, in view, and closes again
+ok 2 - About \#tabEn: topics as accordions; each opens in place, in view, and closes again
+ok 3 - the info pages have one clear title, not several "About the app"
+ok 4 - "How your child learns" explains the steps after a wrong answer, German and English (F2)
+ok 5 - the language choice is kept (flags) and switching shows the topics in the other language
+ok 6 - the concept explains how titles, tree, badges and levels are worked out (Peter, 01.11.)
+ok 7 - overview: same subjects as the child, summary in words, colours explained, fits a phone
+ok 8 - subject page: status with school term, how sure, basis, trend, recency, tip; careful with little data
+ok 9 - focus: "Automatic" (class topics + where support helps) or "Manual", each explained; a switch starts manual mode
+ok 10 - DE/EN switch changes the whole grown-ups view and is remembered
+ok 11 - without any practice the summary says so and every quest is "not yet possible to judge"
+ok 12 - T13 school facts retain exact Evaluation destinations after removing subject/overview duplicates
+ok 13 - T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+ok 14 - C/G original school terms in both parent languages preserve source data
+ok 15 - T16 every quest card in every subject has the three levels; "How to help" has only the parts of 5.11 in their order
+ok 16 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 17 - SYNC-001 · exact technical changes, preserving every historical source guard
+ok 18 - SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 19 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 20 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 21 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 22 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+ok 23 - F-017 · a school-only grant exposes neither cached topics nor the subject request shortcut
+ok 24 - F-017 · same five counts, topic order and sources from first scores to the sixth scored entry
+ok 25 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 26 - \#446 · exact overview changes, preserving every historical source guard
+ok 27 - first visit counts local days including day six, never day seven, across topics and retries
+ok 28 - 457-US1-Z · first visit without data provides exactly one message and no claims
+ok 29 - 457-US2-Z · a newer C answer cannot displace either practiced M/E topic, even beyond seven days
+ok 30 - 457-US4-Z · real subject totals for secure round, units and numbers drive the Scientist table
+ok 31 - old, invalid, future or missing dates and loading never invent activity or a false zero
+ok 32 - 457-US2-Z · hints, retries, solutions and first correct answers cannot replace secure topics
+ok 33 - a worksheet, isolated score, locked topic, login, visits and school rating are not app activity
+ok 34 - full local log recovers attributable displaced dates, not a seed, sheet or stale trace
+ok 35 - event reader handles 200 rows, multiple devices, a marked answer and a learning restore
+ok 36 - multiple quests name the simulated quest, and one or two correct answers never promise closure
+ok 37 - M reached, parent hold and genuine confirmation are distinct
+ok 38 - rank retention, direct table, actual open criterion and highest title, in both languages
+ok 39 - all rotating home questions are shared, correctly attributed and escaped, including coins
+ok 40 - mixed legacy events, complete local history beyond 60 and overlapping worksheet scores
+ok 41 - 457-US3-Z · a school assessment without practice evidence cannot support a forecast
+ok 42 - 457-US4-Z · retained Legend alone cannot imply an active practice topic or a new target
+ok 43 - out-of-date projections do not support a precise prediction
+ok 44 - progress belongs to the selected child and requires a learning grant
+ok 45 - \#433 · exact correction changes, preserving every historical source guard
+ok 46 - \#436 · exact profile conflict changes, preserving every historical source guard
+ok 47 - \#451 · exact settings and help changes, preserving every historical source guard
+ok 48 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 49 - \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 50 - \#456 · only the seven disclosure selectors and the teacher icon differ from \#454 on main
+ok 51 - \#456 · fixed disclosure arrows turn with native keyboard state and reserve room for wrapped labels
+ok 52 - \#457 · protect the entire source, including neighbours and individual functions
+ok 53 - STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks
+ok 54 - STEP1 all matching real surfaces: 390/1280, both modes, composite text contrast, targets, prose and collapsed cards
+# {"contexts":108,"targets":2164,"texts":5780,"inline":76,"minContrast":4.528354630043138,"synthetic":true,"browser":"Chromium 141.0.7390.37"}
+ok 55 - HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains
+ok 56 - STEP1 actual completed worksheet: Guide4.3 parent rows/badges, all six results, unchanged child markup/data and negative paint/spacing controls
+ok 57 - STEP1 switch labels retain real words, one line, independent disclosure hit areas, keyboard and persisted state at390
+ok 58 - STEP1 real quest help preserves surface backdrop and distinct soft tiles with original text, targets and disclosure state
+ok 59 - SG-CR-002 · subject navigation stays on the right, only a disclosure turns
+ok 60 - SG-CR-003–006 · de · help, chapter links, role context, reading position and keyboard focus
+ok 61 - SG-CR-003–006 · en · help, chapter links, role context, reading position and keyboard focus
+ok 62 - \#438 · 13 actual click sequences, recorded scores and rendered activity
+ok 63 - SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size levels and truthful dates
+ok 64 - SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncertain and unmatched confirmation
+ok 65 - \#438 · repeated ID, sample and trend boundaries, no inferred help, exact review only
+ok 66 - \#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries
+ok 67 - \#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US
+ok 68 - UI composition: grouped focus metadata, contextual confirmation defers writes and supports both cancellations
+ok 69 - UI trajectory: actual evaluation/answers distinguish school source, six-answer handoff and completed/current/future computed appearance
+ok 70 - UI child list, play affordance, help grid and settings values use canonical composition at wide and narrow widths
+ok 71 - UI confirmation belongs to the originating route and parent session; removed question cannot mutate later
+ok 72 - UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+ok 73 - UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance
+ok 74 - UI successive actual visible quest choices keep the newest confirmation and preserve confirm/cancel focus semantics
+ok 75 - UI same-day C then M evaluations retain old grade and explain the actual current M without changing selection
+ok 76 - UI overview More retains child-scoped original routes and full status in the opened subject Quests
+ok 77 - UI seven first-step destinations use canonical standalone links with unchanged routes and return scope
+ok 78 - UI FAQ route references remain inline with punctuation and preserve actual destination/back context
+ok 79 - UI backup overview and export/delete keep separate canonical cards with data notices, export and profile routes
+ok 80 - UI child subject title and Coming-up rows use canonical hierarchy/full width while retaining home back navigation
+ok 81 - UI no-evaluation Automatic retains the full real fallback list on the canonical base surface with the required empty Completed group
+ok 82 - UI help semantic samples, internal issue ids and lists and four manual tiles and the linked privacy concept retain copy/routes in DE and EN
+ok 83 - UI settings hierarchy, inset/toggle rules, compact calendar checks and navigation priorities preserve actual values
+ok 84 - UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+ok 85 - UI FAQ Learn more remains a standalone text link and optional first-step notes retain canonical muted normal emphasis
+ok 86 - V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+ok 87 - V4 R2 catalogue preserves actual parent and granted teacher/admin access, denies learning-only and detects R1 loss
+ok 88 - V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+ok 89 - V4 R2 six exact parent navigation consumers are real child-scoped anchors with single keyboard navigation and retained button roles
+ok 90 - H01–H03 actual initial/return state, hierarchy counts and all three computed primary contexts 390
+ok 91 - H01–H03 actual initial/return state, hierarchy counts and all three computed primary contexts 1280
+ok 92 - H04 actual retained legacy M/E/parent history and help are reachable in both locales without saved-gap writes
+# tests 92
+# pass 92
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 361236.274969

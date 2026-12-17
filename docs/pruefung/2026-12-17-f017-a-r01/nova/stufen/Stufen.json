@@ -1,0 +1,51 @@
+[
+  {
+    "version": "R07.2",
+    "sha": "d359759254f789220e7c543daefd2a3eb869a5c5c4d7bf684b550e9305d1cca2",
+    "cards": [
+      "Maths\n5 von 10 Quests frei\n›",
+      "Science\n3 von 3 Quests frei\n›",
+      "English\n4 von 4 Quests frei\n›",
+      "Deutsch\n2 von 2 Quests frei\n›",
+      "Library & Reading\n2 von 2 Quests frei\n›"
+    ],
+    "focus": "H1",
+    "first": "Time & Numbers\n\nUhrzeit, Zahlenstrahl und Stellenwert bis 9999\n\nLERNVERLAUF\nEvaluation der Schule\n27.10.2026\nConsolidating (C)\nIn Big Quest erreicht\n28.11.2026\nMeeting expectations (M)\nLernziel bestätigt\n04.12.2026\nMeeting expectations (M)\nAktueller Übungsstand\nMeeting expectations (M)\nAufgaben auf Klassenniveau\n92 %\nC",
+    "titleInCard": 1,
+    "returnText": "Maths\n5 von 10 Quests frei\n›"
+  },
+  {
+    "version": "R07.5",
+    "sha": "165a87b52edecb0f4ff7431236874e68bca50dc8534a1a4dbd6f6c2517332aed",
+    "cards": [
+      "Maths\n5 von 10 Quests zum Üben freigegeben\nM\nE\nRS\nC\n–",
+      "Science\n3 von 3 Quests zum Üben freigegeben\n–\nM\n–",
+      "English\n4 von 4 Quests zum Üben freigegeben\nM\n–\n–\n–",
+      "Deutsch\n1 von 1 Quest zum Üben freigegeben\n–",
+      "Library & Reading\n0 von 2 Quests zum Üben freigegeben"
+    ],
+    "closed": null,
+    "open": null,
+    "focus": "caseGroup",
+    "first": "Time & Numbers\n\nUhrzeit, Zahlenstrahl und Stellenwert bis 9999\n\nLERNVERLAUF\nEvaluation der Schule\n27.10.2026\nConsolidating (C)\nIn Big Quest erreicht\n28.11.2026\nMeeting expectations (M)\nLernziel bestätigt\n04.12.2026\nMeeting expectations (M)\nAktueller Übungsstand\nMeeting expectations (M)\nAufgaben auf Klassenniveau\n92 %\nC",
+    "titleInCard": 1,
+    "returnText": "Maths\n5 von 10 Quests zum Üben freigegeben\nM\nE\nRS\nC\n–"
+  },
+  {
+    "version": "R07.10",
+    "sha": "fae861f729e06feab12e1c292bde10e1a24f0bc0a0a56b5f13386fa3e118ce2b",
+    "cards": [
+      "Maths\n5 von 10 Quests zum Üben freigegeben\nM\nE\nRS\nC\n–",
+      "Science\n3 von 3 Quests zum Üben freigegeben\n–\nM\n–",
+      "English\n4 von 4 Quests zum Üben freigegeben\nM\n–\n–\n–",
+      "Deutsch\n1 von 1 Quest zum Üben freigegeben\n–",
+      "Library & Reading\n0 von 2 Quests zum Üben freigegeben"
+    ],
+    "closed": "false",
+    "open": "true",
+    "focus": "BUTTON",
+    "first": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999\n\nLERNVERLAUF\nEvaluation der Schule\n27.10.2026\nConsolidating (C)\nIn Big Quest erreicht\n28.11.2026\nMeeting expectations (M)\nLernziel bestätigt\n04.12.2026\nMeeting expectations (M)\nAktueller Übungsstand\nMeeting expectations (M)\nAufgaben auf Klassenniveau\n92 %\nC 50%\nM 80%\n\nMia ",
+    "titleInCard": 0,
+    "returnText": "Maths\n5 von 10 Quests zum Üben freigegeben\nM\nE\nRS\nC\n–"
+  }
+]

@@ -1,0 +1,8 @@
+school home OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school subject OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school topic OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school locked OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school other OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school extra OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school invalid OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":true}
+Gaps 0
