@@ -35,3 +35,9 @@ Die belegten Zwecke sind hier für die Kapitel ausformuliert. F-015 ist gestalte
 [Zielentwurf R02 mit Belegen und Prüfungen](PI-03-Lerngespraech-R02.md) · Die tägliche Frage soll die Neugier des Kindes wecken und Eltern und Kind miteinander ins Gespräch bringen. Das Kind soll eigene Fragen entwickeln und mit seinen Eltern herausfinden können, wie sich eine Vermutung überprüfen lässt – durch Beobachten, Ausprobieren oder gemeinsames Recherchieren.
 
 Der Entwurf betrifft das Lerngespräch. Das übergeordnete Ziel der PI 03 bleibt freigegeben und unverändert.
+
+### Gemeinsame Tagesfrage · Zielentwurf R03 · 17.12.2026
+
+[Eltern- und Kinderperspektive zur Entscheidung](PI-03-Lerngespraech-R03.md) · Die Tagesfrage soll Kinder neugierig machen und zum Weiterfragen anregen. Sie können selbst oder gemeinsam mit ihren Eltern beobachten, ausprobieren oder recherchieren. Was sie dabei entdecken, können sie ihren Eltern in eigenen Worten erklären. Auch eine offene Frage kann der Anfang eines gemeinsamen Gesprächs sein.
+
+Die Erweiterung auf die Kinderseite ist offen. Der bisherige Elternzugang bleibt bestehen.
