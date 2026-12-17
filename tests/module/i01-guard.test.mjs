@@ -1,3 +1,4 @@
+import {helpPin,invertParentHelpFile,invertParentHelpFunctions} from '../parent-help-inversen.mjs';
 // I01 · Both changes start at the same application bytes and share one renderer.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ test('I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sicht
   assert.equal(pin017.beforeSHA256,pin011.afterSHA256);
   assert.equal(pin018.beforeSHA256,pin011.afterSHA256);
   const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
-  assert.equal(sha(html),joint);
+  assert.equal(sha(invertParentHelpFile('index.html',html)),joint);
   for(const inverse of [invertF017File,invertF018File]){
     assert.equal(sha(inverse('index.html',html)),pin011.afterSHA256);
     assert.ok(inverse('other.html',html)===html);
@@ -45,5 +46,33 @@ test('I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schn
     assert.notEqual(expected[k],actual[k]);
     const changed=actual[k]+' ';
     assert.deepEqual(invertUI011Functions({...actual,[k]:changed}),{...expected,[k]:changed});
+  }
+});
+
+test('#474 · only the approved parent help and its CSS differ from #475',()=>{
+  assert.equal(helpPin.baseline,'3967a661cf022ccc6b5e02f78a620fac4f1bfd63');
+  const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  assert.equal(sha(html),helpPin.afterSHA256);
+  const base=invertParentHelpFile('index.html',html);
+  assert.ok(base!==html);
+  const css=base.indexOf('</style>'),help=base.indexOf('function helpHTML(a){');
+  const end=base.indexOf('/* Keep the limited activity log distinct');
+  assert.ok(html.startsWith(base.slice(0,css)));
+  assert.ok(html.startsWith(base.slice(css,help),html.indexOf('</style>')));
+  assert.ok(html.endsWith(base.slice(end)));
+  assert.ok(invertParentHelpFile('other.html',html)===html);
+  for(const part of ['</style>','function helpHTML(','function parentFirstAnswer(','function stuckHTML(','function basisHTML(']){
+    const mutation=html.replace(part,' '+part);
+    assert.ok(mutation!==html&&invertParentHelpFile('index.html',mutation)===mutation,part);
+  }
+  const app=appSandbox();
+  assert.ok(helpPin.functions.helpHTML);
+  for(const name of Object.keys(helpPin.functions)){
+    const fn=app.holen(name+'.toString()');
+    const old=invertParentHelpFunctions({[name]:fn})[name];
+    if(name==='helpHTML')assert.equal(old,base.slice(help,end).trimEnd());
+    else assert.equal(old,null,name);
+    const changed=fn+' ';
+    assert.equal(invertParentHelpFunctions({[name]:changed})[name],changed,name);
   }
 });

@@ -36,7 +36,7 @@ async function teile(page, fach) {
   await page.$$eval('.pquest, details.phelpq', (d) => d.forEach((x) => { x.open = true; }));
   return helpSnapshot(page);
 }
-async function helpSnapshot(page){return page.$$eval('.pquest', (qs) => qs.filter((q) => q.querySelector('details.phelpq')).map((q) => {
+async function helpSnapshot(page){return page.$$eval('.pquest', (qs) => qs.filter((q) => q.querySelector('details.phelpq .phpart')).map((q) => {
     const p = (c) => q.querySelector(`.phpart.${c}`);
     return {
       k: q.dataset.parentQuest,
@@ -66,7 +66,7 @@ test('E2a maths: shortened "How to help" in the parts of 5.11, German and Englis
   await elternOeffnen(page);
   const de = await teile(page, 'maths');
   assert.deepEqual(de.map((q) => q.k).sort(), ['combos', 'detective', 'numbers', 'round', 'wordprob']);
-  for(const q of de){const r=mathsReference(q,'de');regeln(q,'Besser nicht:',r);assert.deepEqual(historical[q.k].de[2],r.guide.home,'prior DE ideas still match the approved Guide');assert.deepEqual(q.ideen,homeIdeas(q.k,'de'),'rendered DE ideas match #446');assert.equal(q.source,'Quelle: '+r.guide.source,'actual DE source equals primary Guide');if(r.guide.school)assert.equal(q.schule,r.guide.school,'actual DE school method equals primary Guide');}
+  for(const q of de){const r=mathsReference(q,'de');regeln(q,'Besser nicht:',r);assert.deepEqual(historical[q.k].de[2],r.guide.home,'prior DE ideas still match the approved Guide');assert.deepEqual(q.ideen,homeIdeas(q.k,'de'),'rendered DE ideas match #446');assert.equal(current[q.k].de[4],r.guide.source,'DE source equals primary Guide');assert.equal(q.source,'','R06 omits source line');if(r.guide.school)assert.equal(q.schule,r.guide.school,'actual DE school method equals primary Guide');}
   // Real rendered counterexample: restoring a negative stumbling-block line
   // must fail even though section, item count and all other data stay present.
   const item=page.locator('#parent-quest-numbers .phpart.trip li').first(),original=await item.innerHTML();await item.evaluate(e=>e.textContent='Die Null als Platzhalter fehlt.');const changed=(await helpSnapshot(page)).find(q=>q.k==='numbers');assert.throws(()=>regeln(changed,'Besser nicht:',mathsReference(changed,'de')),assert.AssertionError);await item.evaluate((e,html)=>e.innerHTML=html,original);const restored=(await helpSnapshot(page)).find(q=>q.k==='numbers');regeln(restored,'Besser nicht:',mathsReference(restored,'de'));

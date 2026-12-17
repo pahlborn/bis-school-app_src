@@ -1,0 +1,13 @@
+{
+  "baseline": "3967a661cf022ccc6b5e02f78a620fac4f1bfd63",
+  "afterSHA256": "e46e0ea209017035c19130c5d37426ed8f5f7eef6049d2080346a8e02a7777e9",
+  "functions": {
+    "parentMathVariant": "d2f88792015d4d711bf66940a6eabd1aae3a461ad2974eaa2fa817e745597f38",
+    "parentOtherVariant": "e51391369cb851d524ced79b907c0397d7d11be762141a2cc67685a70efa4e39",
+    "parentMathGerman": "93d2be75832adf03f57c23744181d03603f835d547dcd20afcdf6594d03a5abc",
+    "parentMathGermanStory": "baa29423667fe6ea89ec0e840d21e107f8139eedca6e37291d6c99cb80a2c06f",
+    "parentPracticeExample": "e1db6bf5db32d72f43f63e3b050c2ac73014a4384575b9c02d36f2034138525b",
+    "parentPractice": "ed83813a57b8a7c6217d68925ce441c6c0c823f3cda0ad59e80c6b9753b97810",
+    "helpHTML": "46e5d5e3982854f1e5aee3db32be4e02af7136b8b1f09483bcafce476fc59dd6"
+  }
+}

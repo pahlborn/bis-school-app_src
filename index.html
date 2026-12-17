@@ -30,6 +30,32 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-of
 .ptopic{margin:8px 0}
 .ptopic span{display:block}.ptopic small{display:block;margin-top:3px}.pnav-arrow{font-size:1.3rem;flex:none}.ptopic-static{border-color:transparent}
 .pbrand{padding-bottom:10px}.pbrand strong{font-family:var(--display);font-size:1.35rem}.pbrand a{color:inherit;text-decoration:none}.pbrand small{display:block;color:var(--muted);font-size:.78rem}.psec>summary small{display:block;margin-top:3px}.pdiag{overflow-wrap:anywhere}.pdiag dl{}
+.phelpq>summary>span:first-child{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 9px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.phelpq [data-ueh-status]{font:600 13px/1.35 Nunito,system-ui,sans-serif;letter-spacing:normal;color:var(--bq-muted);background:var(--bq-soft);border:1px solid var(--bq-line);border-radius:1em;padding:2px 8px;max-width:100%;text-align:left}
+.phelpq [data-ueh-intro]{margin:0 0 12px;font-size:15px;overflow-wrap:anywhere}
+.phelpq [data-ueh-example]{background:var(--bq-soft);border-radius:12px;margin:0;padding:16px 18px;line-height:1.46;overflow-wrap:anywhere;text-wrap:pretty;min-width:0}
+.phelpq [data-ueh-example]+[data-ueh-example]{margin-top:14px}
+.phelpq [data-ueh-example] p{margin:0;max-width:72ch}
+.phelpq [data-ueh-task]{font:650 16px/1.35 Nunito,system-ui,sans-serif;margin:0 0 6px}
+.phelpq [data-ueh-example] [data-ueh-first]{color:var(--bq-muted);margin-top:4px}
+.phelpq [data-ueh-example] [data-ueh-answer],.phelpq [data-ueh-text] p{margin-top:10px}
+.phelpq [data-ueh-visual]{margin:12px 0 10px;padding:12px 0;border-block:1px solid var(--bq-line);max-width:100%;overflow-wrap:anywhere}
+.phelpq [data-ueh-visual] svg{display:block;max-width:100%;height:auto;margin:auto}
+.phelpq [data-ueh-visual] svg[aria-label="Analogue clock"]{width:184px}
+@media(max-width:600px){.phelpq [data-ueh-example]{padding:13px}}
+.phelpq [data-ueh-intro]{padding-top:8px}
+.phelpq [data-ueh-intro]>strong{font:500 18px/1.3 Fredoka,system-ui,sans-serif}
+.phelpq [data-ueh-text] strong{color:var(--bq-ink);font-weight:750}
+.phelpq [data-ueh-example] [data-ueh-check]{margin-top:10px}
+@media(max-width:550px){
+.phelpq [data-ueh-visual]:has(svg[width="100%"]){margin-inline:-11px;max-width:none}
+.phelpq [data-ueh-visual] svg[aria-label^="Scale from"] text,.phelpq [data-ueh-visual] svg[aria-label="Number line with jumps"] text,.phelpq [data-ueh-visual] svg[aria-label="Metre stick with an arrow"] text{font-size:21px}
+.phelpq [data-ueh-visual] svg[aria-label="Bar graph"] text{font-size:21px}
+.phelpq [data-ueh-visual] svg[aria-label="Bar graph"] text[text-anchor="end"]{font-size:18px}
+.phelpq [data-ueh-visual] svg[aria-label="Bar graph"] text[transform]{font-size:17px}
+.phelpq [data-ueh-visual] svg[aria-label="Metre stick with an arrow"] text{paint-order:stroke;stroke:var(--bq-soft);stroke-width:3px}
+}
+.phelpq [data-ueh-visual] .dt :is(th,td){text-align:center}
 </style>
 <title>Big Quest</title>
 <!-- Fredoka and Nunito are embedded when building (werkzeug/schriften.mjs, SIL Open Font License) - the app loads no fonts from outside -->
@@ -4712,14 +4738,871 @@ const helpPart = (cls, icon, title, body) => `<div class="phpart ${cls} bq-soft-
 /* "💡 How to help" (concept 5.11, E1): always these parts in this order - (where it got stuck) · goal · stumbling
    block (with "better not") · how school shows it · ask instead of explaining · ideas for home; the source as a
    grey footer. The texts are today's (E2 sorts and shortens them per subject). */
+// F-018-US03 · Elterntexte R02 · db52ecb8773917c9c2375d13ec958405bd8c0adb
+const PARENT_COACHING={
+  "01.1":["„Welche Stunde zeigt der kurze Zeiger?“ Steht er zwischen zwei Zahlen, gilt die zuletzt erreichte Zahl. Beim langen Zeiger beginnen Sie auf der 12 mit null Minuten und zählen bis zu jeder nächsten Zahl fünf Minuten, dann für jeden weiteren Strich eine Minute dazu.", "“What hour does the short hand show?” If it’s between two numbers, use the one it just passed. For the long hand, start at zero on the 12 and count five minutes for each number you reach, then one minute for each extra tick."],
+  "01.2":["„Welche Stunde kommt als Nächstes?“ Zeigt der lange Zeiger auf die 9, ist es Viertel vor dieser Stunde.", "“Which hour comes next?” When the long hand points to 9, it’s a quarter to that hour."],
+  "02.1":["„Woran erkennst du die Tageszeit?“ AM beginnt um Mitternacht und PM um zwölf Uhr mittags. Prüfen Sie, ob auch Stunde und Minuten zur Geschichte passen.", "“What tells you what time of day it is?” AM starts at midnight and PM starts at noon. Check that the hour and minutes also match the story."],
+  "03.1":["„Wo landest du nach dem ersten Sprung?“ Bei einem Sprung nach rechts zählen Sie dazu, nach links ziehen Sie ab. Ein weiterer Sprung beginnt dort, wo der vorige endet.", "“Where do you land after the first jump?” Add for a jump to the right and subtract for a jump to the left. If there’s another jump, start where you landed."],
+  "04.1":["„An welcher Stelle steht die Ziffer?“ Zählen Sie von rechts die Einer, Zehner, Hunderter und Tausender ab. Steht zum Beispiel eine 6 an der Hunderterstelle, ist sie 600 wert.", "“What place is that digit in?” Count from the right, starting with ones, then tens, hundreds, and thousands. A 6 in the hundreds place is worth 600."],
+  "05.1":["„Wie viel ist jede Ziffer wert?“ Verwenden Sie je eine Spalte für Hunderter, Zehner und Einer, bei Bedarf auch für Tausender. Aus 300 + 8 wird zum Beispiel 308, mit einer Null für die fehlenden Zehner.", "“What is each digit worth?” Use a column for hundreds, tens, and ones, adding a thousands column if needed. For example, 300 + 8 makes 308, with a zero for the missing tens."],
+  "06.1":["„Wie groß ist der Schritt?“ Geht es vorwärts, rechnen Sie plus, geht es rückwärts, rechnen Sie minus. Zum Beispiel ergibt 9.320 plus 1.000 genau 10.320.", "“How big is the step?” Add that amount to go forward or subtract it to go back. For example, 9,320 plus 1,000 is 10,320."],
+  "07.1":["„Wo unterscheiden sich die Zahlen von links zuerst?“ Schreiben Sie die Zahlen rechtsbündig untereinander und füllen Sie leere Stellen links mit Nullen. Für die größte Zahl suchen Sie die höchste Ziffer, für die kleinste die niedrigste. Bei Gleichstand vergleichen Sie die nächste Ziffer.", "“Where do the numbers first differ from the left?” Line up the ones digits and fill empty places on the left with zeros. Look for the highest digit to find the largest number or the lowest digit to find the smallest number. If there’s a tie, compare the next digit."],
+  "07.2":["„Wohin zeigt die offene Seite des Zeichens?“ Sie zeigt zur größeren Zahl.", "“Which way does the sign open?” The wide end faces the larger number."],
+  "08.1":["„Welche Ziffer steht ganz rechts?“ Zahlen mit 0, 2, 4, 6 oder 8 am Ende sind gerade. Zahlen mit 1, 3, 5, 7 oder 9 am Ende sind ungerade.", "“What’s the last digit?” Numbers ending in 0, 2, 4, 6, or 8 are even. Numbers ending in 1, 3, 5, 7, or 9 are odd."],
+  "08.2":["„Was fällt dir auf, wenn du immer zwei Punkte zusammennimmst?“ Bleibt ein Punkt übrig, ist die Anzahl ungerade. Hat jeder Punkt einen Partner, ist sie gerade.", "“What do you see when you pair up the dots?” If one dot is left over, the number is odd. If every dot has a partner, it’s even."],
+  "09.1":["„Wie könntest du die zweite Zahl aufteilen?“ Aus 230 werden zum Beispiel 200 und 30. Bei Plus zählen Sie beide Teile nacheinander dazu, bei Minus ziehen Sie beide nacheinander ab.", "“How could you split up the second number?” For example, split 230 into 200 and 30. For addition, add both parts in turn, and for subtraction, take each part away."],
+  "10.1":["„Welche vollen Hunderter liegen direkt unter und über der Zahl?“ Suchen Sie den Hunderter direkt darunter und zählen Sie 100 dazu, um den nächsten zu finden. Zum Beispiel liegt 470 zwischen 400 und 500.", "“Which full hundreds are just below and just above this number?” Find the hundred just below it and add 100 to get the next one. For example, 470 falls between 400 and 500."],
+  "11.1":["„Zwischen welchen beiden Zehnern, Hundertern oder Tausendern liegt die Zahl?“ Zählen Sie für die Mitte einen halben Schritt zur kleineren Zahl dazu. Zwischen 300 und 400 liegt zum Beispiel 300 + 50 = 350 genau in der Mitte.", "“Which two tens, hundreds, or thousands does the number fall between?” Add half a step to the lower one to find the midpoint. For example, halfway between 300 and 400 is 300 + 50 = 350."],
+  "11.2":["„Welche der beiden Zahlen liegt näher?“ Vergleichen Sie beide Abstände und runden Sie zur näheren Zahl. Bei gleichem Abstand runden Sie auf.", "“Which end is closer?” Compare the distances to both ends and round to the closer one. If the distances are equal, round up."],
+  "12.1":["„Welche Zahlen ergeben gerundet den gesuchten Hunderter?“ Runden Sie jede Zahl auf den nächsten Hunderter, genau in der Mitte aufwärts. So ergeben zum Beispiel alle ganzen Zahlen von 550 bis 649 gerundet 600.", "“Which choices round to the hundred we want?” Round each number to the nearest hundred, rounding up if it’s halfway. For example, every whole number from 550 through 649 rounds to 600."],
+  "13.1":["„Wie kannst du die Summe schnell überprüfen?“ Runden Sie zum Schätzen jede Zahl einzeln, genau in der Mitte aufwärts, und addieren Sie dann. Der Vergleich mit der Schätzung zeigt, ob das Ergebnis ungefähr stimmt.", "“How could you quickly check the total?” Round each number first, rounding up at the halfway point, then add. Compare your estimate with the exact total to see if the answer makes sense."],
+  "13.2":["„Würdest du bei 48 + 31 auf Zehner oder auf Hunderter runden?“ Auf Zehner gerundet ergibt sich 50 + 30 = 80, nahe an 79. Auf Hunderter gerundet ergibt sich 0 + 0 = 0.", "“For 48 + 31, would you round to tens or hundreds?” Rounding to tens gives 50 + 30 = 80, close to 79. Rounding to hundreds gives 0 + 0 = 0."],
+  "14.1":["„Welche Schätzung liegt näher an der genauen Summe?“ Addieren Sie die ursprünglichen Zahlen und vergleichen Sie die Abstände beider Schätzungen zur Summe. Der kleinere Abstand zeigt die bessere Schätzung.", "“Which estimate is closer to the exact sum?” Add the original numbers and check how far each estimate is from the total. The smaller difference tells you which estimate is closer."],
+  "14.2":["„Wie weit ist die angegebene Antwort von deiner Schätzung entfernt?“ Runden Sie beide Zahlen auf Hunderter und addieren Sie die gerundeten Zahlen. Bestimmen Sie den Abstand zur Antwort und rechnen Sie zur Kontrolle mit den ursprünglichen Zahlen nach.", "“How far is the proposed answer from your estimate?” Round both numbers to the nearest hundred and add the rounded numbers. Find the difference between that estimate and the proposed answer, then check by adding the original numbers."],
+  "15.1":["„Welcher Teil fehlt noch?“ Zählen Sie die bekannten Teile zusammen. Ziehen Sie diese Summe von der Gesamtzahl ab, um den Rest zu finden.", "“What part of the total is missing?” Add up the parts you know. Subtract that sum from the total to find what’s left."],
+  "15.2":["„Wie viele Aufkleber passen in die Schachtel?“ Es ist Platz für 250 Aufkleber. Von ungefähr 254 bleiben also etwa 4 übrig.", "“How many stickers fit in the box?” There’s room for 250 stickers. With about 254 stickers, about 4 are left over."],
+  "16.1":["„Welche Teile ergeben zusammen die gesuchte Summe?“ Addieren Sie zuerst die Teile. Prüfen Sie dann, ob auch die Anzahl der Teile und die Einheit stimmen.", "“Which parts add up to the total?” Add the parts first. Then check that the number of parts and the unit match the question."],
+  "16.2":["„Welche Aufteilungen sind neu?“ Vergleichen Sie die Teile mit denen der bisherigen Aufteilungen. Zählen Sie jede Aufteilung nur einmal und prüfen Sie, wie viele gefragt sind.", "“Which combinations are new?” Compare the parts with the ones already used. Count each different combination only once and check how many the question asks for."],
+  "17.1":["„Welche Zahl sagt dir, wie viele es insgesamt sind?“ Lassen Sie Ihr Kind auf diese Zahl am Bildschirm zeigen. Die einzelnen Gruppen sind darin schon mitgezählt.", "“Which number tells you how many there are in all?” Ask your child to point to that number on the screen. It already includes the smaller groups."],
+  "18.1":["„Wie viele ganze Tausender kannst du zuerst abziehen?“ Bei 3.000 − 2.800 rechnen Sie zum Beispiel zuerst 3.000 − 2.000 = 1.000. Dann ziehen Sie die restlichen 800 ab und erhalten 200.", "“How many full thousands can you subtract first?” For example, to work out 3,000 − 2,800, start with 3,000 − 2,000 = 1,000. Then subtract the remaining 800 to get 200."],
+  "19.1":["„Welche beiden Mengen sollst du zusammenzählen?“ Lassen Sie Ihr Kind auf die beiden Zahlen zeigen und sie addieren. „Was sagt dir die Summe?“", "“Which two amounts does the question ask you to add?” Have your child point to both numbers and add them. “What does the total tell you?”"],
+  "20.1":["„Wie verändert sich die Menge als Nächstes?“ Gehen Sie die Geschichte der Reihe nach durch. Schreiben Sie ein Plus für das, was dazukommt, und ein Minus für das, was weggeht.", "“What happens to the starting amount next?” Follow the story in order. Write a plus sign for what comes in and a minus sign for what goes out."],
+  "21.1":["„Was passiert, wenn du zurücklegst, was du weggenommen hast?“ Zählen Sie die weggenommene Menge zum Rest dazu. Ergibt das die Anfangsmenge, stimmt die Rechnung.", "“What happens if you put back what was taken away?” Add that amount to what’s left. If you get the starting amount, the subtraction checks out."],
+  "22.1":["„Was sollst du herausfinden?“ Lesen Sie zuerst die Frage und suchen Sie die Zahlen, die Sie dafür brauchen.", "“What do you need to find out?” Read the question first and pick out the numbers you need."],
+  "22.2":["„Welche Ziffer hat sich beim Abschreiben verändert?“ Vergleichen Sie 905 und 902 Ziffer für Ziffer. Mit einer anderen Anfangszahl ändert sich das Ergebnis.", "“Which digit changed when you copied the number?” Compare 905 with 902 digit by digit. A different starting number changes the result."],
+  "22.3":["„Was kommt beim ersten Schritt heraus?“ Schreiben Sie das Zwischenergebnis auf, bevor Sie weiterrechnen.", "“What did you get after the first step?” Write that number down before moving on."],
+  "22.4":["„Was hast du mit der Zahl 305 gezählt?“ Schreiben Sie zur Zahl, worum es geht, hier also 305 Aufkleber.", "“What does 305 count?” Write the answer as 305 stickers."],
+  "22.5":["„Wie kannst du deine Arbeit prüfen?“ Prüfen Sie die Rechenschritte, die Einheit und ob das Ergebnis zur Geschichte passt.", "“How can you check your work?” Check the steps, the unit, and whether the answer makes sense."],
+  "23.1":["„Zu welchem Tag gehört diese Strecke?“ Suchen Sie je nach Frage die kleinste oder größte Kilometerzahl. Lesen Sie den Tag in derselben Zeile ab.", "“Which day goes with that distance?” Find the shortest or longest distance in kilometers, as the question asks. Read the day in the same row."],
+  "24.1":["„Wie viele Gruppen siehst du?“ Zählen Sie dann, wie viele Dinge zu einer Gruppe gehören. Bei drei Reihen mit je vier Punkten rechnen Sie zum Beispiel 3 × 4 = 12 Punkte.", "“How many groups do you see?” Count how many items are in one group. For example, three rows of four dots make 3 × 4 = 12 dots."],
+  "25.1":["„Wie viele Gruppen brauchst du?“ Die erste Zahl gibt an, wie viele Gruppen es sind, die zweite, wie viele Dinge in jede Gruppe gehören. Bei 4 × 3 zählen Sie also 3, 6, 9, 12.", "“How many groups do you need?” The first number tells you how many groups to make and the second tells you how many go in each group. For 4 × 3, count 3, 6, 9, 12."],
+  "26.1":["„Wie viel kommt jedes Mal dazu?“ Vergleichen Sie die ersten beiden Zahlen und prüfen Sie, ob der Schritt auch zur dritten Zahl passt. Zählen Sie dann noch einmal genauso viel dazu.", "“How much do you add each time?” Compare the first two numbers and check the same step works for the third. Take one more step of that size."],
+  "27.1":["„Wie viele gleich große Teile sind eingefärbt?“ Unten im Bruch steht die Anzahl aller gleich großen Teile. Oben steht, wie viele davon eingefärbt sind.", "“How many equal parts are shaded?” The bottom number counts all the equal parts. The top number counts just the shaded ones."],
+  "28.1":["„Wie kannst du alles gleichmäßig verteilen?“ Bilden Sie für die Hälfte zwei gleich große Gruppen, für ein Drittel drei und für ein Viertel vier. Die Anzahl in einer Gruppe ist die Antwort.", "“How can you share everything equally?” Make two equal groups for half, three for a third, and four for a quarter. The number of items in one group is the answer."],
+  "29.1":["„Bei welchem Balken sind die Stücke größer?“ Je weniger gleich große Teile ein Balken bei gleicher Länge hat, desto größer ist jeder Teil. Vergleichen Sie alle Antworten mit einer 1 oben und wählen Sie die mit der kleinsten Zahl unten.", "“Which bar has bigger pieces?” For bars of the same length, fewer equal pieces mean bigger pieces. Look at all the choices with 1 on top and pick the one with the smallest number on the bottom."],
+  "30.1":["„Wie viele Kästchen hat eine Reihe?“ Zählen Sie auch die Reihen. Die Anzahl der Reihen mal die Anzahl der Kästchen pro Reihe ergibt die Fläche in Kästchen.", "“How many squares are in one row?” Count the rows, too. Multiply the number of rows by the number of squares in each row to find the area."],
+  "31.1":["„Welche Seiten sind gleich lang?“ Beim Rechteck sind die gegenüberliegenden Seiten gleich lang. Zählen Sie jedes der beiden Maße zweimal, dann erhalten Sie den Umfang in Zentimetern (cm).", "“Which sides are the same length?” Opposite sides of a rectangle are equal. Add each of the two measurements twice to get the perimeter in centimeters (cm)."],
+  "32.1":["„Willst du das Innere bedecken oder einmal außen herumgehen?“ Für Fliesen auf dem Boden brauchen Sie die Fläche. Für einen Zaun um den Garten brauchen Sie den Umfang.", "“Do you need to cover the inside or go around the edge?” To tile a floor, you need its area. To put a fence around a garden, you need its perimeter."],
+  "33.1":["„Wie viele Minuten vergehen vom Start bis zum Ende?“ Von 3:15 Uhr bis 3:40 Uhr sind es 40 − 15 = 25 Minuten. Bei einem Stundenwechsel zählen Sie die Minuten vor und nach der vollen Stunde zusammen.", "“How many minutes pass from start to finish?” From 3:15 to 3:40, it’s 40 − 15 = 25 minutes. If you cross the hour, add the minutes on either side."],
+  "33.2":["„Wie spät ist es dann?“ Zählen Sie ab der Startzeit weiter und denken Sie daran, dass nach der 12 die 1 kommt. 20 Minuten nach 12:45 Uhr ist es zum Beispiel 1:05 Uhr.", "“What time will it be?” Count forward from the start time, remembering that 1 comes after 12 on the clock. For example, 20 minutes after 12:45 it’s 1:05."],
+  "34.1":["„In welcher Einheit soll die Antwort stehen?“ Ein Tag hat 24 Stunden, eine Stunde 60 Minuten und eine Minute 60 Sekunden. Eine halbe Stunde dauert 30 Minuten, eine Viertelstunde 15 Minuten.", "“What unit do you need for the answer?” A day has 24 hours, an hour has 60 minutes, and a minute has 60 seconds. Half an hour is 30 minutes and a quarter of an hour is 15 minutes."],
+  "35.1":["„Wie schwer ist das wohl?“ Vergleichen Sie das Gewicht mit einem Stift von 8 Gramm (g) oder einem Sack Kartoffeln von 2 Kilogramm (kg).", "“How heavy do you think it is?” Compare it with a pencil that weighs 8 grams (g) or a bag of potatoes that weighs 2 kilograms (kg)."],
+  "35.2":["„Wie viel Flüssigkeit passt hinein?“ In eine kleine Flasche passen etwa 250 Milliliter (ml), in eine Badewanne zum Beispiel 150 Liter (l).", "“How much liquid would fit?” A small water bottle holds about 250 milliliters (ml), while a bathtub might hold 150 liters (l)."],
+  "36.1":["„Wie viele Gramm sind ein Kilogramm?“ Jedes Kilogramm (kg) entspricht 1.000 Gramm (g). Bei zwei Gewichten in Gramm addieren Sie zuerst beide Angaben, zum Beispiel 500 g + 500 g = 1.000 g = 1 kg.", "“How many grams are in a kilogram?” Each kilogram (kg) is 1,000 grams (g). If you have two weights in grams, add them first, as in 500 g + 500 g = 1,000 g = 1 kg."],
+  "36.2":["„Wie viele Milliliter sind ein Liter?“ Ein Liter (l) entspricht 1.000 Millilitern (ml), also multiplizieren Sie die Literzahl mit 1.000.", "“How many milliliters are in a liter?” Each liter (l) is 1,000 milliliters (ml), so multiply the number of liters by 1,000."],
+  "37.1":["„Welche Zahlen stehen direkt links und rechts vom Pfeil?“ Teilen Sie den Unterschied in Gramm (g) durch die Zahl der Zwischenräume auf dieser Strecke. Zählen Sie vom kleineren Wert in diesen Schritten bis zum Pfeil weiter.", "“Which two numbers are just to the left and right of the arrow?” Divide the difference in grams (g) by the number of spaces between those numbers. Count up from the lower number to the arrow in steps of that size."],
+  "38.1":["„Wo berührst du den Gegenstand?“ Zeigen Sie die Richtung mit der Hand. Beim Wegdrücken geht die Hand vom Körper weg, beim Heranziehen zum Körper hin.", "“Where do you touch the object?” Show the direction with your hand. Your hand moves away from you when you push something away and toward you when you pull it closer."],
+  "38.2":["„Drückt oder zieht die Hand beim Trommeln?“ Beim Schlag drückt die Hand gegen das Fell der Trommel.", "“Does your hand push or pull when you hit a drum?” Your hand pushes against the drumhead."],
+  "38.3":["„Warum fällt ein Gegenstand nach unten?“ Die Schwerkraft der Erde zieht ihn zum Boden.", "“Why does an object fall down?” Earth’s gravity pulls it toward the ground."],
+  "39.1":["„Wo rollt das Auto wohl weiter?“ Bei gleichem Auto, Gefälle und Startpunkt führt mehr Reibung meist zu einer kürzeren Strecke.", "“Where would the car roll farther?” With the same car, slope, and starting point, more friction usually means a shorter roll."],
+  "39.2":["„Welche Strecke ist am kürzesten?“ Vergleichen Sie die Messwerte oder, falls gefragt, die Durchschnittswerte. Auf der kürzesten Strecke hat die Reibung das Auto in diesem Versuch am stärksten gebremst.", "“Which distance is shortest?” Compare the measurements, using the averages if asked. In this test, the shortest roll shows where friction slowed the car down most."],
+  "40.1":["„Was möchtest du bei diesem Versuch verändern?“ Verändern Sie nur diese eine Sache und lassen Sie alles andere gleich. Die Vorhersage beschreibt, was Sie vorher erwarten, das Ergebnis zeigt, was Sie tatsächlich messen.", "“What one thing will you change in this test?” Keep everything else the same. A prediction is what you expect beforehand, and the result is what you actually measure."],
+  "41.1":["„Wie prüfen wir, ob wir ähnliche Ergebnisse bekommen?“ Falls kein Messpunkt am Auto vorgegeben ist, vereinbaren Sie gemeinsam einen. Messen Sie unter gleichen Bedingungen vom selben Startpunkt bis zu diesem Messpunkt und vergleichen Sie die Strecken in derselben Einheit.", "“How can we check whether we get similar results?” If the task doesn’t specify where on the car to measure, agree on a spot together. Under the same conditions, measure from the same starting point to that spot and compare distances in the same units."],
+  "42.1":["„Was möchtest du herausfinden?“ Beginnen Sie mit dieser Frage und überlegen Sie, was vor dem nächsten Schritt bereit sein muss.", "“What do you want to find out?” Start with that question, then decide what needs to be ready before the next step."],
+  "42.2":["„Was möchtest du messen?“ Für die Strecke eignet sich ein Meterstab, für die Masse eine Waage.", "“What do you want to measure?” Use a meter stick for distance and a scale for mass."],
+  "43.1":["„Was ändert sich, wenn die Rampe steiler wird?“ Die Schwerkraft zieht weiterhin gleich stark am selben Auto. Weil ein größerer Teil der Kraft in Fahrtrichtung wirkt, gewinnt das Auto schneller an Tempo.", "“What changes when the ramp gets steeper?” Gravity pulls just as hard on the same car. More of that pull acts down the slope, so the car picks up speed faster."],
+  "44.1":["„Was hilft gegen Rutschen?“ Reibung gibt Halt. Reifenrillen leiten Wasser ab und Kreide hilft, die Hände trocken zu halten.", "“What keeps things from slipping?” Friction gives you grip. Tire grooves channel water away, and chalk helps keep your hands dry."],
+  "44.2":["„Was bremst das Rad?“ Die Bremsbeläge reiben am Rad und die Reibung verlangsamt es.", "“What slows the wheel down?” The brake pads rub against the wheel, and friction slows it down."],
+  "44.3":["„Warum werden deine Hände beim Reiben warm?“ Durch Reibung wird ein Teil der Bewegungsenergie zu Wärme.", "“Why do your hands get warm when you rub them together?” Friction turns some of the energy of motion into heat."],
+  "44.4":["„Warum gleitest du auf einer glatten Rutsche oder auf Eis so leicht?“ Je geringer die Reibung ist, desto leichter gleitet man.", "“Why is it easy to glide down a smooth slide or across ice?” The less friction there is, the easier it is to glide."],
+  "45.1":["„Welches Blatt fällt wohl schneller?“ Sie können zwei gleiche Blätter aus derselben Höhe fallen lassen, eines flach und eines zerknüllt. Das flache Blatt bietet der Luft mehr Fläche, deshalb bremst der Luftwiderstand es meist stärker.", "“Which sheet do you think will fall faster?” Try dropping two identical sheets from the same height, one flat and one crumpled. The flat sheet exposes more surface to the air, so air resistance usually slows it down more."],
+  "46.1":["„Welche Einheit passt zum Gegenstand?“ Für die Länge eines Stifts passen Zentimeter, für die eines Zimmers Meter. Die Masse einer Büroklammer misst man in Gramm, die eines schweren Pakets in Kilogramm.", "“Which unit makes sense for this object?” Think of a pencil’s length in centimeters and a room’s length in meters, a paper clip’s mass in grams and a heavy package’s in kilograms."],
+  "46.2":["„Was gibt die Zahl an?“ Schreiben Sie die Zahl mit der Einheit auf, zum Beispiel 250 ml für die Wassermenge in einem Glas.", "“What does the number measure?” Write the number with its unit, such as 250 mL for the amount of water in a glass."],
+  "47.1":["„Wie gibst du die Länge in der anderen Einheit an?“ Zählen Sie für jeden Meter 100 Zentimeter und addieren Sie die übrigen Zentimeter. Umgekehrt ergeben je 100 Zentimeter einen Meter und der Rest bleibt in Zentimetern.", "“How would you write the same length in the other unit?” Count 100 centimeters for each meter and add any extra centimeters. Going back, each group of 100 makes one meter and the rest stays in centimeters."],
+  "47.2":["„Welche Strecke ist länger?“ Vergleichen Sie beide in Zentimetern. Das Vergleichszeichen öffnet sich zur längeren Strecke hin.", "“Which length is longer?” Compare both in centimeters. The open side of the comparison sign faces the longer length."],
+  "48.1":["„Kannst du die Zahl am gesuchten Strich direkt ablesen?“ Falls sie fehlt, teilen Sie die Differenz der beschrifteten Werte links und rechts davon durch die Anzahl der Abstände dazwischen. Zählen Sie vom kleineren Wert in diesen Schritten bis zum gesuchten Strich.", "“Can you read the number right at the mark you need?” If it’s missing, divide the difference between the labeled values on either side by the number of spaces between them. Start at the smaller value and count up in steps of that size to the mark."],
+  "49.1":["„Wie viele volle Fünfergruppen findest du?“ Vier Striche mit einem Querstrich zählen zusammen als fünf. Zählen Sie jede Gruppe als fünf und jeden einzelnen Strich als eins.", "“How many full groups of five can you find?” Four marks with a line across them count as five. Count each group as five and each single mark as one."],
+  "50.1":["„Welcher Wert gehört zu dieser Beschriftung?“ Fahren Sie mit dem Finger zum Punkt oder zum Balkenende und lesen Sie an der Skala Wert und Einheit ab.", "“Which value goes with this label?” Trace from the label to the point or the end of the bar, then across to the scale to read the value and unit."],
+  "50.2":["„Wo ist die höchste oder die tiefste Markierung?“ Suchen Sie den passenden Tag oder Untergrund und lesen Sie den Messwert an der Skala ab.", "“Where is the highest or lowest mark?” Find the matching day or surface and read the value on the scale."],
+  "50.3":["„Wo steht die kürzeste Strecke in der Tabelle?“ Suchen Sie den kleinsten Messwert und lesen Sie in derselben Zeile den Untergrund ab. Dort hat die Reibung das Auto in diesem Versuch am stärksten gebremst.", "“Where is the shortest distance in the table?” Find the smallest distance and read the surface listed in the same row. In this test, friction slowed the car down most on that surface."],
+  "51.1":["„Erkennst du, worum es im Diagramm geht und was verglichen wird?“ Prüfen Sie zuerst Titel und Beschriftungen. Schauen Sie dann, ob die Skala verrät, wie groß ein Schritt zwischen zwei benachbarten Strichen ist.", "“Can you tell what this graph is about and what it compares?” Check the title and the labels first. Then see if the scale tells you the difference between neighboring marks."],
+  "52.1":["„Welchen Teil des OREO-Plans suchst du?“ Die ersten drei Buchstaben stehen für die Meinung (Opinion), den Grund (Reason) und das Beispiel (Example). Beim letzten O wird die Meinung noch einmal gesagt (Opinion restated).", "“Which part of the OREO plan do you need?” The letters stand for Opinion, Reason, Example, and Opinion restated. The last O brings you back to the writer’s original point."],
+  "53.1":["„Wen möchtest du überzeugen?“ Planen Sie vor dem Schreiben auf dem OREO-Blatt einen Grund, der für diese Person wichtig ist.", "“Who do you want to convince?” Before writing, use the OREO sheet to plan a reason that matters to that reader."],
+  "53.2":["„Was kündigt dieser Satzanfang an?“ „One reason is …“ leitet einen Grund ein, „For example …“ ein Beispiel.", "“What does this sentence introduce?” “One reason is …” introduces a reason, and “For example …” introduces an example."],
+  "53.3":["„Welcher Grund passt zu dieser Meinung?“ Lesen Sie die Meinung und die Gründe zusammen und prüfen Sie, welcher Grund die Meinung am besten erklärt.", "“Which reason supports this opinion?” Read the opinion with each reason to see which one supports it best."],
+  "54.1":["„Wie könntest du prüfen, ob das stimmt?“ Eine Tatsache lässt sich nachschlagen oder durch eine Messung überprüfen. Was jemand am besten findet, ist eine Meinung, auch wenn andere sie teilen.", "“How could you check that claim?” A fact can be verified by looking it up or measuring it. What someone likes most is an opinion, even if someone else agrees."],
+  "55.1":["„Wo fehlen Großbuchstaben?“ Prüfen Sie den Satzanfang, Namen von Personen und Orten, Titel wie „Mr.“ und „Matilda“, Wochentage, Monate und „I“ für „ich“. Zählen Sie jeden fehlenden Großbuchstaben nur einmal.", "“Where are capital letters missing?” Check the first word, names of people and places, titles such as “Mr.” and “Matilda,” days of the week, months, and the pronoun “I.” Count each missing capital just once."],
+  "55.2":["„Welcher Satz ist vollständig richtig geschrieben?“ Prüfen Sie im ganzen Satz auch, ob ein Wort unnötig großgeschrieben ist und ob alle Satzzeichen stimmen.", "“Which sentence is written correctly from beginning to end?” Check the whole sentence for unnecessary capital letters and make sure all the punctuation is correct."],
+  "56.1":["„Wie würdest du den Satz vorlesen?“ Zu einer Frage passt ein Fragezeichen, zu einer ruhigen Aussage ein Punkt und zu einem Ausruf ein Ausrufezeichen.", "“How would you read this sentence out loud?” A question ends with a question mark, a calm statement with a period, and an exclamation with an exclamation point."],
+  "57.1":["„Woran erkennst du, wer was getan hat?“ Suchen Sie nach Hinweisen, ob etwas einmal oder regelmäßig passiert. Nennt der Text einen Grund, prüfen Sie, welches Beispiel ihn veranschaulicht.", "“Which details help you picture who did what?” Look for clues that show whether it happened once or happens regularly. If the writer gives a reason, check which example illustrates it."],
+  "58.1":["„Welche Bedingungen vergleichst du, zum Beispiel Sonne und Schatten?“ Überlegen Sie, was Sie messen und unter welcher Bedingung Sie einen höheren oder niedrigeren Wert erwarten. Ergänzen Sie einen Grund, wenn die Aufgabe danach fragt.", "“What conditions are you comparing, like sun and shade?” Decide what to measure and which condition you expect to give a higher or lower reading. If the question asks why, add a reason."],
+  "59.1":["„Was muss zuerst passieren?“ Beginnen Sie mit dem ersten nötigen Schritt und prüfen Sie dann, was als Nächstes möglich ist. Wörter wie „zuerst“ und „dann“ helfen beim Sortieren.", "“What needs to happen first?” Start with the first necessary step and see what you can do next. Words like “first” and “then” can help you put the steps in order."],
+  "59.2":["„Wo unterscheiden sich die beiden Reihenfolgen zum ersten Mal?“ Prüfen Sie dort, was für den nächsten Schritt schon bereit sein muss.", "“Where do the two sequences first differ?” Check what needs to be ready at that point for the next step."],
+  "60.1":["„Was ändert sich, wenn ein Wortteil hinzukommt?“ Eine Vorsilbe (prefix) steht vorn, etwa „re-“ für „noch einmal“ in „reread“. Eine Nachsilbe (suffix) steht hinten, etwa „-es“ nach dem x in „box“, um die Mehrzahl „boxes“ zu bilden.", "“What changes when you add a word part?” A prefix comes first, as in reread, where re- means “again.” A suffix comes last, as in boxes, where the x in box is followed by -es to make the plural."],
+  "61.1":["„Welche Stelle im Text hat dich auf diese Idee gebracht?“ Lesen Sie die Stelle gemeinsam. „Welche Antwort passt am besten zu den Hinweisen?“", "“Which part of the text gave you that idea?” Read that part together. “Which answer best fits the clues?”"],
+  "62.1":["„Welcher Teil steht in der Grundform ganz vorn?“ Bei „aufmachen“ steht „auf“ vor „machen“, beides zusammen ergibt ein Wort. Im Beispielsatz „Man macht die Tür auf“ steht „auf“ am Ende.", "“Which part comes first in the whole verb?” In “aufmachen,” “auf” comes before “machen” to form one word. In the example “Man macht die Tür auf,” “auf” comes last."],
+  "63.1":["„Welches Wort entsteht aus den beiden Teilen?“ Schreiben Sie zum Beispiel „Wasser“ und „Flasche“ als ein Wort, „Wasserflasche“. Weil es eine Flasche ist, heißt es „die Wasserflasche“.", "“What do you get when you put these words together?” For example, write “Wasser” and “Flasche” as one word, “Wasserflasche.” It’s a type of bottle, so it takes the same article as “die Flasche.”"],
+  "64.1":["„Was sollst du bei diesem Schritt tun?“ Prüfen Sie, ob klar ist, was man braucht und wie viel davon.", "“What does this step tell you to do?” Check whether you know what to use and how much you need."],
+  "64.2":["„Wer führt die Handlung im Satz aus?“ Bei der Man-Form steht dort „man“ wie in „Man schneidet das Papier aus“.", "“Who does the sentence say should do this?” In “Man schneidet das Papier aus,” the German word “man” means anyone following the instructions."],
+  "65.1":["„Was möchtest du herausfinden?“ Formulieren Sie zuerst eine genaue Frage. Kiddle hilft bei der Suche im Internet, Britannica erklärt Begriffe und BrainPop bietet Videos an.", "“What do you want to find out?” Start with a clear question. Kiddle helps you search the web, Britannica explains terms, and BrainPop offers videos."],
+  "65.2":["„Wo hast du diese Information gefunden?“ Geben Sie die Quelle an, damit andere die Information wiederfinden.", "“Where did you find this fact?” Name the source so someone else can find it too."],
+  "66.1":["„Wo würdest du die Signatur suchen?“ Das Etikett sitzt auf dem Buchrücken. Vergleichen Sie die Signatur mit der Reihenfolge der Bücher im Regal.", "“Where would you look for the call number?” The label is on the spine. Match the call number to the order of the books on the shelf."],
+  "66.2":["„Welcher Teil verrät dir die Sprache?“ Suchen Sie nach dem Sprachkürzel, das für diese Bücherei angegeben ist.", "“Which part tells you the language?” Look for the language code described in this library’s system."],
+  "67.1":["„Wie viele Zeilen hat das Gedicht?“ Zählen Sie jede ursprüngliche Gedichtzeile einmal, ohne die Aufgabenstellung und zusätzliche Bildschirmumbrüche. Eine Gruppe von Versen bildet eine Strophe.", "“How many lines did the poet write?” Count the original lines once each, skipping the directions and any extra breaks caused by the screen. A group of lines forms a stanza."],
+  "67.2":["„Welche Wörter reimen sich?“ Hören Sie auf Wörter, die am Ende gleich klingen.", "“Which words rhyme?” Listen for words with matching end sounds."],
+  "67.3":["„Wie könntest du dieses Gefühl zeigen?“ Verändern Sie beim Vorlesen Stimme und Gesichtsausdruck.", "“How could you show that feeling?” Try changing your voice and facial expression as you read."],
+  "68.1":["„Wie kannst du prüfen, ob du fertig bist?“ Lesen Sie die Aufgabe gemeinsam und haken Sie jeden Teil ab, den Sie in der Lösung finden. Schauen Sie sich dann an, was noch offen ist.", "“How can you tell when you’re done?” Read the directions together and check off each part you can find in the finished work. Any part left unchecked is the next one to look at."],
+  "69.1":["„Welche Aufgabe hat jeder übernommen?“ Tauschen Sie die Rollen und spielen Sie durch, wie jeder seinen Teil beiträgt.", "“What did each person agree to do?” Switch roles and act out how each person does their part."],
+  "69.2":["„Wie könntest du alle Ideen einbeziehen?“ Hören Sie sich verschiedene Vorschläge an und fragen Sie auch diejenigen nach ihrer Idee, die noch nichts gesagt haben.", "“How could you include everyone’s ideas?” Listen to different suggestions and invite anyone who hasn’t spoken yet to join in."],
+  "70.1":["„Was gelingt schon und was möchtest du verbessern?“ Ein Glow beschreibt, was schon gelingt, und ein Grow eine Fähigkeit, die man verbessern möchte. Fragen Sie nach dem Gespräch „Wie möchtest du das üben?“", "“What’s going well, and what would you like to improve?” A Glow is a skill you already use well, and a Grow is one you want to improve. After the conversation, ask “How would you like to practice that skill?”"],
+  "71.1":["„Wie hilft dir das beim Lernen?“ Durch Fragen erfährt man mehr, beim Forschen hält man Beobachtungen fest. Mit einer Begründung erklärt man, wie man auf eine Idee gekommen ist.", "“How does that action help you learn?” Asking questions helps you find out more, and recording observations helps you research a topic. Giving reasons shows how you arrived at an idea."],
+  "72.1":["„Was kannst du klatschen, summen oder sprechen?“ Der Rhythmus besteht aus langen und kurzen Tönen und Pausen, die Melodie lässt sich summen und die gesungenen Wörter sind der Liedtext (Lyrics).", "“What can you clap, hum, or say?” The rhythm is the pattern of long and short sounds and rests, the melody is the tune, and the lyrics are the words you sing."],
+  "72.2":["„Wie erzeugst du mit dem Instrument einen Klang?“ Bei Schlaginstrumenten schlägt man etwa auf eine Trommel oder schüttelt eine Rassel.", "“How do you make a sound on this instrument?” Striking a drum or shaking a rattle makes a percussion sound."],
+  "72.3":["„Wie bleibt ihr beim Spielen zusammen?“ Hören Sie aufeinander und halten Sie gemeinsam den Takt.", "“How can you stay together?” Listen to each other and keep the same beat."],
+  "73.1":["„Erfindest du Musik oder übst du ein Lied?“ Wer komponiert, denkt sich Musik aus, zum Beispiel einen neuen Rhythmus. Zum Einüben eines Liedes wiederholen Sie regelmäßig kurze Abschnitte und fügen sie dann zusammen.", "“Are you making up music or practicing a song?” Composing means inventing music, such as a new rhythm. To learn a song, practice short sections regularly and then put them together."],
+  "74.1":["„Was genau sollst du herausfinden?“ Klären Sie zum Beispiel, ob es um die Person geht, die ein Buch geschrieben hat, oder um eine Figur in der Geschichte. Wenn das Buch oder die Projektanleitung vorliegt, suchen Sie gemeinsam die passende Stelle.", "“What exactly does the question ask you to find?” For example, check whether you’re looking for the writer or a character in the story. If you have the book or the project instructions, look for the detail that answers the question together."]
+};
+function parentMathVariant(q){
+  // Replay no task. Check the stored values against the original mathematical
+  // constraints and compare the entire picture with the pure drawing helper.
+  if(!q||q.htmlOptions||typeof q.prompt!=='string'||typeof q.visual!=='string')return '';
+  const {world:w,prompt:p,visual:v,coach:c,foundationFamily:f,foundationVariant:fv}=q;
+  const opts=q.kind==='mc'?q.options:[],r=q.kind==='mc'?opts?.[q.answer]:q.answer;
+  if(!Array.isArray(opts)||typeof r!=='string'||opts.some(x=>typeof x!=='string')||new Set(opts).size!==opts.length)return '';
+  const num=x=>Number(x.replaceAll(',',''));
+  const nums=x=>(x.match(/\d{1,3}(?:,\d{3})+|\d+/g)||[]).map(num);
+  const [a,b,d,e]=nums(p),sum=xs=>xs.reduce((s,n)=>s+n,0);
+  const type=(id,n,pic='')=>q.kind==='type'&&r===String(n)&&v===pic?id:'';
+  const mc=(id,answer,all,pic='',count=all.length)=>q.kind==='mc'&&r===String(answer)&&v===pic&&
+    opts.length===count&&opts.every(x=>all.includes(x))?id:'';
+  const numeric=(id,n,wrong,pic='')=>mc(id,fmt(n),[n,...wrong].map(fmt),pic);
+  const bank=(rows,ids)=>{
+    for(const [prompt,right,wrong] of rows)if(p===prompt)return mc(ids[right],right,[right,...wrong]);
+    return '';
+  };
+  const time=(h,m)=>h+':'+pad(m);
+  const part=(n,x)=>partWholeSVG(n,[x,n-x],n,[x,'?']);
+  const cpart=(total,...xs)=>c?.family==='missing-part'&&c.total===total&&Array.isArray(c.parts)&&
+    c.parts.length===xs.length&&xs.every((x,i)=>x===c.parts[i])&&sum(xs)<total;
+  const table=n=>tableHTML(PV3,[digits3(n)]);
+  // EP02 entries use the bank's own prompt, correct option and picture parameters.
+  if(['times','fractions','area','elapsed','mass'].includes(w)&&Number.isInteger(f)){
+    const row=NEULAND_GRUNDLAGE[w]?.[f];
+    if(!row||p!==row[0])return '';
+    const [,answer,wrong,,,drawing]=row;
+    const [,x,y]=drawing||[];
+    const pic=w==='times'?arraySVG(x,y):w==='fractions'?fracSVG(x,y):
+      w==='area'?rectSVG(x,y,true):w==='elapsed'?clockSVG(x,y):'';
+    const id={times:'24.1',fractions:'27.1',area:'30.1',elapsed:'33.1',mass:answer==='ml'?'35.2':'35.1'}[w];
+    return mc(id,answer,[answer,...wrong],pic);
+  }
+  if(w==='numbers'){
+    if(p==='What time does the clock show?'){
+      const base=f===1,word=base||!r.includes(':');
+      const [h,m]=base?[nums(r)[0],fv?.minute]:nums(String(q.explain));
+      if(!(h>=1&&h<=12&&m>=0&&m<60&&m%5===0)||base&&![0,30].includes(m))return '';
+      const show=word?timeWords:time,right=show(h,m);
+      const pool=base?[show(h,(m+30)%60),show(h%12+1,m),show((h+5)%12+1,m)]:
+        [show(m/5||12,(h%12)*5),show(h,(m+5)%60),show(h,(m+55)%60),show(h%12+1,m),show((h+10)%12+1,m),show(h,(60-m)%60),show(h,(m+30)%60)];
+      return mc(m===45?'01.2':'01.1',right,[right,...pool],clockSVG(h,m,base?190:210),base?3:4);
+    }
+    for(const [story,period] of AMPM)if(p===story+' Is that <b>AM</b> or <b>PM</b>? Choose the <b>whole time</b>.'){
+      return mc('02.1',time(a,b)+' '+period,[b,b?0:30].flatMap(m=>[' AM',' PM'].map(x=>time(a,m)+x)));
+    }
+    if(p==='Start at <b>'+a+'</b> and follow the jumps. Where do you land?'&&a<=94){
+      const jumps=[...String(q.explain).matchAll(/([+−]) (\d{1,2})/g)].map(m=>(m[1]==='+'?1:-1)*Number(m[2]));
+      if(!['10,10,5','10,10,10','20,5','10,5,1','-10,-10','-10,-5','-20,-3','30,2','10,10,-5','-10,-10,-5','20,20,1'].includes(jumps.join()))return '';
+      const n=a+sum(jumps);
+      return numeric('03.1',n,numberMistakes(n,[n+10,n-10,n+5,n-5,n+1,n-1,a+jumps[0],a-sum(jumps)]),numberLineSVG(a,jumps));
+    }
+    if(f===2&&[10,5,-10].includes(fv?.jump)&&a<=79&&p==='Start at <b>'+a+'</b> and jump <b>'+(fv.jump<0?'− ':'+ ')+Math.abs(fv.jump)+'</b>. Where do you land?'){
+      const n=a+fv.jump;
+      return mc('03.1',n,[n,n+1,n-1,a-fv.jump,n+10,n-10].map(String),numberLineSVG(a,[fv.jump]),3);
+    }
+    if(c?.family==='place-value'&&c.n===b&&b>=1000&&b<=9999&&String(b)[c.pos]===String(a)&&String(b).split(a).length===2&&p==='What is the value of the <b>'+a+'</b> in <b>'+fmt(b)+'</b>?'){
+      const mul=10**(3-c.pos),n=a*mul;
+      if([1234,5678,6789].includes(b)&&q.explain==='Match the digit to the column.'){
+        const pic=q.level===1?tableHTML(['Thousands','Hundreds','Tens','Ones'],[String(b).split('')]):'';
+        return mc('04.1',fmt(n),[n,10,100,1000,2000].map(fmt),pic,4);
+      }
+      return numeric('04.1',n,numberMistakes(n,[a,n*10,n/10,mul,a*1000,a*100,a*10]));
+    }
+    if(f===0&&p==='The table shows a number. What number is it?'&&/^\d{3}$/.test(r)){
+      const [h,t,o]=digits3(+r).map(Number);
+      return mc('05.1',r,[r,...uniq([o*100+t*10+h,h*100+o*10+t,h*10+o,+r+100].map(String)).filter(x=>x!==r).slice(0,2)],table(+r));
+    }
+    if(/^\d thousands, \d hundreds, \d tens and \d ones\. What number is that\?$/.test(p)){
+      const n=1000*a+100*b+10*d+e;
+      return numeric('05.1',n,numberMistakes(n,[1000*a+100*d+10*b+e,100*a+10*b+e,1000*a+100*b+10*e+d,n+100,n-10,n+1000]));
+    }
+    if(/^What number is <b>\d,000 \+ \d00? \+ \d<\/b>\? Type your answer\.$/.test(p))return type('05.1',a+b+d);
+    if(p==='Which shows <b>'+fmt(a)+'</b> in expanded form?'&&a>=1000&&a<10000){
+      const parts=String(a).split('').map((x,i)=>x*10**(3-i)).filter(Boolean).map(fmt).join(' + ');
+      return opts.every(x=>/^\d[\d,]*(?: \+ \d[\d,]*)+$/.test(x))&&opts.filter(x=>sum(nums(x))===a).length===1?mc('05.1',parts,opts):'';
+    }
+    const more=p.includes(' more'),step=more?a:-a;
+    if(f===3&&fv?.step===a&&fv.more===more&&p==='What is <b>'+a+' '+(more?'more':'less')+'</b> than <b>'+b+'</b>?')
+      return mc('06.1',b+step,[b+step,b+(more?1:-1),b-step,b+step*10,b+step+1].map(String),table(b),3);
+    if([10,100,1000].includes(a)&&p==='What is <b>'+fmt(a)+' '+(more?'more':'less')+' than '+fmt(b)+'</b>?')
+      return numeric('06.1',b+step,numberMistakes(b+step,[b+step*10,b-step,b+step/10,b+1,b-1,b+step*2]));
+    if(f===5&&p==='Which number is <b>bigger</b>?'&&opts.length===2&&opts.every(x=>/^\d{3}$/.test(x)))
+      return mc('07.1',Math.max(...opts.map(Number)),opts,tableHTML(PV3,opts.map(x=>digits3(+x))));
+    if(/^Which number is the <b>(largest|smallest)<\/b>\?$/.test(p)&&opts.length===4&&opts.every(x=>/^\d,\d{3}$|^\d{3}$/.test(x)))
+      return mc('07.1',fmt((p.includes('largest')?Math.max:Math.min)(...opts.map(num))),opts);
+    const n=num(r);
+    if(Number.isInteger(n)&&n>=10&&n<=9999&&p==='Think about odd or even. Which number is <b>'+(n%2?'odd':'even')+'</b>?'){
+      const offsets=n%4<2?[-1,1,3,-3,5,-5]:[-3,-1,1,3,-5,5];
+      return numeric('08.1',n,offsets.map(x=>n+x).filter(x=>x>=10&&x<=9999).slice(0,3));
+    }
+    if(f===4&&a>=3&&a<=16&&p==='Make pairs. Is <b>'+a+'</b> odd or even?')
+      return mc('08.2',a%2?'Odd':'Even',['Odd','Even'],itemCard(Array.from({length:Math.ceil(a/2)},(_,i)=>2*i+2<=a?'●●':'●').join('  ')));
+    if(/^<b>\d{3} [−+] \d{3}<\/b> = \?$/.test(p)){
+      const ans=p.includes('+')?a+b:a-b;
+      return numeric('09.1',ans,numberMistakes(ans,[ans+10,ans-10,ans+100,ans-100,ans+20,ans-1]));
+    }
+  }
+  if(w==='round'||w==='detective'){
+    if(c&&[10,100,1000].includes(c.step)&&Number.isInteger(c.n)&&c.n>0&&c.n<10000){
+      const {n,step}=c,base=Math.floor(n/step)*step,top=base+step,nearest=Math.round(n/step)*step;
+      const pic=q.level===1?roundingModel(n,step,false):'';
+      if(c.family==='round'&&p==='Round <b>'+fmt(n)+'</b> to the nearest <b>'+({10:'ten',100:'hundred',1000:'thousand'})[step]+'</b>.'){
+        const variant=mc('11.2',nearest,[base,top,base-step,top+step].map(String),pic);
+        if(variant)return variant;
+      }
+      if(c.family==='benchmark'&&step===100&&p==='Which neighbouring multiple of 100 is just <b>'+(c.less?'below':'above')+' '+n+'</b>?')
+        return mc('10.1',c.less?base:top,[base,top,base-step,top+step].map(String),pic);
+      if(c.family==='round-explain'&&q.level>1&&p==='Which reason explains how to round <b>'+n+'</b> to the nearest '+step+'?'){
+        const {right,wrongs}=roundingReasonChoices(n,step);
+        return mc('11.2',right,[right,...wrongs]);
+      }
+    }
+    const lo=Math.floor(a/100)*100,hi=lo+100;
+    if(c?.family==='round'&&c.n===a&&c.step===100&&p==='Which hundred is <b>closest</b> to <b>'+a+'</b>?')
+      return mc('11.2',round100(a),[String(lo),String(hi)],benchLineSVG(a,lo,hi));
+    if(w==='round'){
+      if(c?.family==='benchmark'&&c.n===a&&c.step===100&&p==='Which benchmark hundred is just <b>'+(c.less?'less than':'greater than')+'</b> <b>'+a+'</b>?')
+        return mc('10.1',c.less?lo:hi,[lo,hi,lo-100,hi+100,round10(a),lo+1,hi+1].map(String),'',4);
+      if(c?.family==='round'&&c.n===a&&[10,100,1000].includes(c.step)&&p==='Round <b>'+fmt(a)+'</b> to the nearest '+({10:'<b>ten</b>',100:'hundred',1000:'thousand'})[c.step]+'.')
+        return mc('11.2',(c.step===1000?fmt:String)(Math.round(a/c.step)*c.step),[Math.round(a/c.step)*c.step,...roundingWrongs(a,c.step)].map(c.step===1000?fmt:String));
+      if(c?.family==='round-explain'&&c.n===a&&c.step===100&&p==='Which explanation shows <b>how you know</b> which hundred is closest to '+a+'?'){
+        const {right,wrongs}=roundingReasonChoices(a,100);
+        return mc('11.2',right,[right,...wrongs],benchLineSVG(a,lo,hi));
+      }
+      if(p==='What is the <b>halfway point</b> between '+a+' and '+b+'?'&&a%100===0&&b===a+100)
+        return mc('11.1',a+50,[a+50,a+40,a+60,a+5,b+50].map(String),'',4);
+      if(p===a+' is between '+lo+' and '+hi+'. The halfway point is '+(lo+50)+'. Round '+a+' to the nearest hundred.')
+        return mc('11.2',round100(a),[a,lo,hi,lo+50].map(String),benchLineSVG(a,lo,hi));
+      if(p==='Round each number to the nearest hundred, then add. About how much is <b>'+a+' + '+b+'</b>?'||
+         p==='Travel for Work: estimate <b>'+a+' + '+b+' + '+d+'</b> by rounding each number to the nearest hundred.')
+        return numeric('13.1',sum(nums(p).map(round100)),estimateWrongs(nums(p)));
+      if(p==='Which estimate is <b>closer</b> to the exact answer of <b>'+a+' + '+b+'</b>?'){
+        const lines=[round10,round100].map((fn,i)=>'Nearest '+(i?'hundred':'ten')+': '+fn(a)+' + '+fn(b)+' = '+fmt(fn(a)+fn(b)));
+        const diff=fn=>Math.abs(a+b-fn(a)-fn(b));
+        return diff(round10)===diff(round100)?'':mc('14.1',lines[Number(diff(round10)>diff(round100))],lines);
+      }
+      return bank(ROUND_MC,{'To estimate quickly and check the real answer':'13.1','Find the halfway point 350: 347 is before it, so 300':'11.2','400 and 500':'10.1','582':'12.1','350':'11.1'});
+    }
+    if(p==='Which symbol makes this true? <b>'+fmt(a)+' ___ '+fmt(b)+'</b>')return mc('07.2',a>b?'>':a<b?'<':'=',['>','<','=']);
+    if(p==='Between which two hundreds does <b>'+a+'</b> sit on the number line? Choose <b>neighbouring</b> hundreds.')
+      return mc('10.1',lo+' and '+hi,[[lo,hi],[lo-100,lo],[hi,hi+100],[lo,hi+100]].map(x=>x.join(' and ')));
+    if(/^Which equation correctly splits <b>(900 km over three days|600 stickers in two packs|1,000 metres in four laps)<\/b>\?$/.test(p)){
+      const correct=opts.filter(x=>/^(?:\d+ \+ )+\d+ = [\d,]+$/.test(x)&&nums(x).at(-1)===a&&sum(nums(x))===2*a);
+      if(opts.every(x=>/^[\d, +−=]+$/.test(x))&&correct.length===1)return mc('16.1',correct[0],opts,'',4);
+    }
+    const km=[...v.matchAll(/>(\d{3}) km</g)].map(x=>+x[1]);
+    if([3,5].includes(km.length)&&new Set(km).size===km.length&&km.every(x=>[120,160,210,250,290,330,370,410,460].includes(x))){
+      const pic=tableHTML(['Day','Kilometres'],km.map((x,i)=>[DAYS[i],x+' km']));
+      if(km.length===3&&p==='About how many kilometres in these three days? Round each to the nearest hundred first.'){
+        const n=sum(km.map(round100));
+        return numeric('13.1',n,numberMistakes(n,[n+100,n-100,n+200,n-200]),pic);
+      }
+      if(km.length===5&&/^Travel for Work: on which day did the driver travel the <b>(least|most)<\/b>\?$/.test(p)){
+        const i=km.indexOf((p.includes('least')?Math.min:Math.max)(...km));
+        return mc('23.1',DAYS[i],DAYS,pic,4);
+      }
+    }
+  }
+  if(w==='combos'){
+    if(f===2&&p==='<b>'+a+' + '+b+'</b> = ?')return mc('09.1',a+b,[a+b,a+b+100,a+b-100,a+b+10].map(String),partWholeSVG(a+b,[a,b],'?',[a,b]),3);
+    if(f===4&&p==='<b>'+a+' − '+b+'</b> = ? Type your answer.')return type('09.1',a-b,part(a,b));
+    if(f===1&&p==='<b>'+a+' + ? = '+b+'</b>. Type the missing part.')return type('15.1',b-a,part(b,a));
+    if(f===3&&p==='Which number goes with <b>'+a+'</b> to make <b>100</b>?'&&opts.every(x=>/^\d{1,3}$/.test(x)))return mc('15.1',100-a,opts,part(100,a),3);
+    if(f===0&&p==='Which two numbers make <b>'+a+'</b>?'&&opts.every(x=>/^\d00 \+ \d00$/.test(x))&&opts.filter(x=>sum(nums(x))===a).length===1&&sum(nums(r))===a)
+      return mc('16.1',r,opts,partWholeSVG(a,nums(r),a,['?','?']),3);
+    if(p==='Leo says <b>'+a+' + '+b+' = '+fmt(d)+'</b>. Is that reasonable? Choose the correct check.'){
+      const est=round100(a)+round100(b),gap=Math.abs(est-d),line=(yes,x)=>(yes?'Yes':'No')+': estimate '+fmt(est)+', distance '+fmt(x)+'.';
+      return mc('14.2',line(a+b===d,gap),[true,false].flatMap(y=>[line(y,gap),line(y,gap+100)]));
+    }
+    if(/^Mia split (900|600|1,000) km into \d+ \+ \d+( \+ \d+)?\. Which is <b>another<\/b> way to make (900|600|1,000)\?$/.test(p)){
+      const first=p.split(' into ')[1].split('.')[0];
+      const valid=opts.filter(x=>sum(nums(x))===a&&x!==first);
+      if(nums(p).at(-1)===a&&sum(nums(first))===a&&opts.every(x=>/^\d+ \+ \d+( \+ \d+)?$/.test(x))&&valid.length===1)return mc('16.2',valid[0],opts,'',4);
+    }
+  }
+  if(['numbers','combos','wordprob'].includes(w)&&c?.family==='missing-part'){
+    const t=c.total,x=c.parts;
+    if(!Array.isArray(x)||!x.length||x.length>3||!x.every(n=>Number.isInteger(n)&&n>0)||!Number.isInteger(t)||t>9999||sum(x)>=t)return '';
+    const expr=itemCard(x.join(' + ')+' + ? = '+t);
+    if(p==='There are <b>'+t+'</b> stickers altogether. <b>'+x.join(' and ')+'</b> are already counted. How many are left?')
+      return type('15.1',t-sum(x),expr);
+    if(x.length===1&&w!=='numbers'&&p==='<b>'+x[0]+' + ? = '+t+'</b>. Type the missing addend.')return type('15.1',t-x[0],expr);
+    if(w==='wordprob'&&x.length===1){
+      if(p==='Nadia has <b>'+t+'</b> stickers. <b>'+x[0]+'</b> of them are stars. How many are NOT stars? Type your answer.')return type('15.1',t-x[0],expr);
+      if(p==='There are <b>'+t+'</b> stickers. <b>'+x[0]+'</b> are hearts, the rest are funny faces. How many funny faces? Type your answer.')return type('15.1',t-x[0],itemCard(t+' − '+x[0]+' = ?'));
+    }
+  }
+  if(w==='wordprob'){
+    if(p==='Round each number to the nearest <b>ten</b>, then add: <b>'+a+' + '+b+' + '+d+'</b> ≈ ?'){
+      const n=round10(a)+round10(b)+round10(d);
+      return numeric('13.1',n,numberMistakes(n,[n+10,n-10,n+20,n-20,n+100]));
+    }
+    const [total,x,y]=nums(v);
+    if(p==='Which sticker combination adds up to <b>905</b>?'&&/^\d+ \+ \d+$/.test(r)){
+      const [m,n]=nums(r);
+      if(m+n===905)return mc('16.1',r,[r,m+' + '+(n-5),(m+50)+' + '+n,m+' + '+(n+100)]);
+    }
+    for(const [start,unit,removed,ask] of BIG_STORIES){
+      if(p===ask+' Type your answer.'&&total>x)return type('18.1',total-x,quote([start,fmt(total),unit,fmt(x),removed].join(' ')));
+    }
+    for(const name of NAMES){
+      if(p==='Which calculation finds how many stickers '+name+' has now?'&&total+y>x&&y>0)
+        return mc('20.1',total+' + '+x+' − '+y,[total+' + '+x+' − '+y,total+' − '+x+' − '+y,total+' + '+x+' + '+y,x+' − '+y],
+          quote(name+' had '+total+' stickers. Then '+name+' got '+x+' more and gave '+y+' away.'));
+      for(const [things,one,two,rest] of THINGS){
+        if(f===0&&p===name+' has <b>'+a+'</b> '+things+'. '+name+' gets <b>'+b+'</b> more. How many '+things+' does '+name+' have now? Type your answer.')
+          return type('19.1',a+b,partWholeSVG(a+b,[a,b],'?',[a,b]));
+        if(f===1&&p==='There are <b>'+a+'</b> '+things+'. <b>'+b+'</b> are on the table. The rest are in a box. How many are in the box? Type your answer.')
+          return type('15.1',a-b,part(a,b));
+        if(f===2&&p===name+' has <b>'+a+'</b> '+things+': <b>'+b+'</b> are big and the rest are small. Which number is <b>all</b> the '+things+'?')
+          return mc('17.1',a,uniq([a,b,a-b].map(String)));
+        if(f===3&&p===name+' has <b>'+a+'</b> '+things+' and gives <b>'+b+'</b> away. Which calculation finds how many are left?')
+          return mc('20.1',a+' − '+b,[a+' − '+b,a+' + '+b],part(a,b));
+        if(total>x+y&&v===quote(name+' has '+total+' '+things+'. '+x+' are '+one+' and '+y+' are '+two+'. The rest are '+rest+'.')){
+          if(p==='How many '+rest+' are there? Type your answer.'&&cpart(total,x,y))return type('15.1',total-x-y,v);
+          if(p==='How many '+things+' are '+one+' or '+two+' together? Type your answer.')return type('19.1',x+y,v);
+          if(p==='Read carefully. Which number is the <b>total</b> number of '+things+'?')return mc('17.1',total,uniq([total,x,y,x+y].map(String)),v);
+        }
+      }
+    }
+    if(a-b===d&&p==='You worked out <b>'+fmt(a)+' − '+fmt(b)+' = '+fmt(d)+'</b>. Which calculator keys check your answer?')
+      return mc('21.1',d+' + '+b+' =',[d+' + '+b+' =',d+' − '+b+' =',a+' + '+b+' =',b+' − '+d+' =']);
+    if(p==='You wrote <b>'+fmt(a)+' − '+fmt(b)+' = '+fmt(d)+'</b>. To check, you type <b>'+d+' + '+b+' =</b> and the calculator shows <b>'+fmt(d+b)+'</b>. What does that tell you?'){
+      const right='The check matches the starting total; the answer is right.',wrong='The check differs from the starting total; the answer is wrong.';
+      return mc('21.1',a===b+d?right:wrong,[right,a===b+d?'The check matches the starting total; the answer is wrong.':wrong,
+        'The check differs from the starting total; the answer is right.','A close estimate alone proves that this exact answer is right.']);
+    }
+    return bank([...STK_MC,...WPR_MC],{
+      'Add 305 + 600 and check for 905':'21.1','305 stickers':'22.4','250 fit and about 4 stay out':'15.2',
+      'Tens keep the estimate close':'13.2','600 + 300 + 5':'16.2','Work, labels and a reasonable answer':'22.5',
+      'Read what is asked and find the needed numbers':'22.1','Later calculations use the wrong starting value':'22.2',
+      'Write each step’s result before continuing':'22.3'
+    })||'';
+  }
+  if(w==='times'){
+    for(const [group,unit] of GROUP_THINGS)if(p==='There are <b>'+a+' '+group+'</b> with <b>'+b+' '+unit+'</b> in each. How many '+unit+' are there? Type your answer.')
+      return type('24.1',a*b);
+    if(p==='Which multiplication fits the dots?'&&/^\d × \d$/.test(r)){
+      const [rows,cols]=nums(r);
+      return mc('24.1',r,[r,rows+' + '+cols,rows+' × '+(cols+1),(rows+1)+' × '+cols],arraySVG(rows,cols));
+    }
+    if(p==='<b>'+a+' × '+b+'</b> = ? Type your answer.')return type('25.1',a*b);
+    if(p==='Count in '+a+'s: <b>'+b+', '+(b+a)+', '+(b+2*a)+', …</b> What comes next? Type your answer.')return type('26.1',b+3*a);
+  }
+  if(w==='fractions'){
+    if(p==='What fraction of the bar is coloured?'&&/^\d\/[23468]$/.test(r)){
+      const [k,n]=nums(r),seen=new Set([k/n]),all=[r];
+      if(!(k>0&&k<n))return '';
+      for(const [x,y] of [[n-k,n],[n,k],[k,n-k],[1,n],[k+1,n],[k,n+1]]){
+        if(!seen.has(x/y)){seen.add(x/y);all.push(x+'/'+y);}
+      }
+      return mc('27.1',r,all.slice(0,4),fracSVG(n,k));
+    }
+    for(const [i,name] of ['half','one third','one quarter'].entries())if(p==='What is <b>'+name+' of '+a+'</b>? Type your answer.'&&a%(i+2)===0)return type('28.1',a/(i+2));
+    if(p==='Which is bigger? Choose the <b>largest unit fraction</b>. All fractions use the same whole.'){
+      const [x,y]=[...v.matchAll(/A bar in ([2348]) equal parts, 1 coloured/g)].map(m=>+m[1]);
+      if(x&&y&&x!==y)return mc('29.1','1/'+Math.min(x,y),[x,y,x+y,x+y+1].map(n=>'1/'+n),fracSVG(x,1)+fracSVG(y,1));
+    }
+  }
+  if(w==='area'){
+    const dims=v.match(/Rectangle ([2-9]) by ([2-6])/);
+    if(dims){
+      const x=+dims[1],y=+dims[2];
+      if(p==='How many squares cover the rectangle? (That is its <b>area</b>.) Type your answer.')return type('30.1',x*y,rectSVG(x,y,true));
+      if(p==='How far is it all the way around the rectangle? (That is its <b>perimeter</b>, in cm.) Type your answer.')return type('31.1',2*(x+y),rectSVG(x,y,false));
+    }
+    for(const [story,measure] of AREA_WHICH)if(p===story+' Which measure do you need?')
+      return mc('32.1',measure==='Area'?'Area in square units':'Perimeter in units',['Area in square units','Perimeter in units','Volume in cubic units','Length of one side']);
+  }
+  if(w==='elapsed'){
+    for(const [story,n] of TIME_FACTS)if(p===story+' Type your answer.')return type('34.1',n);
+    if(!(a>=1&&a<=12&&b<60&&b%5===0))return '';
+    if(a===d&&e>b&&e<60&&p==='How many minutes from <b>'+time(a,b)+'</b> to <b>'+time(d,e)+'</b>? Type your answer.')
+      return type('33.1',e-b,clockSVG(a,b,170));
+    if(p==='It is <b>'+time(a,b)+'</b>. What time is it <b>'+d+' minutes later</b>?'&&[10,15,20,30,45].includes(d)){
+      const h=(a+Math.floor((b+d)/60)-1)%12+1,m=(b+d)%60;
+      return mc('33.2',time(h,m),uniq([time(h,m),time(a,m),time(h,(m+5)%60),time(a%12+1,b),time(a,d)]).slice(0,4),clockSVG(a,b,170));
+    }
+  }
+  if(w==='mass'){
+    for(const [story,unit] of MASS_UNITS)if(p===story+' Which unit is right?')return mc(unit.endsWith('g')?'35.1':'35.2',unit,['g','kg','ml','l']);
+    if(p==='<b>500 g + 500 g</b> = how many kg? Type your answer.')return type('36.1',1);
+    if(p==='<b>'+a+' kg</b> = how many g? Type your answer.')return type('36.1',a*1000);
+    if(p==='<b>'+a+' l</b> = how many ml? Type your answer.')return type('36.2',a*1000);
+    if(p==='The kitchen scale counts in grams. Only every second mark has a number. How heavy is the flour?'&&/^[13579]00 g$/.test(r)){
+      const n=parseInt(r,10);
+      return mc('37.1',r,[n,n-99,n-100,n+100].map(x=>x+' g'),scaleSVG(100,n));
+    }
+  }
+  return '';
+}
+// #474, R02 cases 38–74. Match the stored task, never draw a replacement.
+// Option order may differ. The exact set, correct choice and visual must agree.
+function parentOtherVariant(q){
+  if(!q||typeof q.prompt!=='string'||typeof q.visual!=='string'||q.htmlOptions)return '';
+  const {world:w,prompt:p,kind,visual:v,options:opts,answer:a}=q;
+  if(kind==='order'){
+    if(v||!Array.isArray(q.items)||!Array.isArray(q.correct)||q.correct.length!==q.items.length)return '';
+    const bank=w==='forces'?SCI_ORDER:w==='examples'?SEQ_SETS:w==='anleitung'?ANL_ORDER:
+      w==='opinion'?OREO_SETS.map(x=>['Tap the sentences in OREO order to build the paragraph.',x]):[];
+    if(!bank.some(([prompt,items])=>prompt===p&&items.length===q.items.length&&
+        items.every((s,i)=>s===q.items[q.correct[i]])))return '';
+    if(JSON.stringify(q.slots)!==JSON.stringify(w==='opinion'?OREO_PARTS:null))return '';
+    return w==='forces'?'42.1':w==='examples'?'59.1':w==='anleitung'?'59.2':'52.1';
+  }
+  if(kind==='type'){
+    if(w==='graphs'&&p==='Count the tally marks. How many are there? Type the number.'&&
+       /^(?:[3-9]|1[0-4])$/.test(a)&&v===tallySVG(+a))return '49.1';
+    if(w==='sentences'&&p==='How many capital letters are missing in this sentence? Type the number.'&&
+       SENTS.some(([s,names])=>v===quote(s.toLowerCase())&&
+         String(s.split(' ').filter((x,i)=>!i||names.includes(stripP(x))).length)===a))return '55.1';
+    return '';
+  }
+  if(kind!=='mc'||!Array.isArray(opts)||!Number.isInteger(a)||a<0||a>=opts.length||
+     new Set(opts).size!==opts.length)return '';
+  const right=opts[a];
+  const choices=(answer,allowed,visual='',count=allowed.length)=>right===answer&&v===visual&&
+    opts.length===count&&opts.every(x=>allowed.includes(x));
+  const matches=(prompt,answer,wrong,visual='')=>p===prompt&&choices(answer,[...new Set([answer,...wrong])],visual);
+  // Ordinals within each approved bank, in source order. No default for new rows.
+  function bank(rows,keys,foundation=false){
+    const ids=keys.split(' ');
+    const i=rows.findIndex(r=>matches(r[0],r[1],r[2],foundation&&r[6]?quote(r[6]):''));
+    return ids[i]||'';
+  }
+  const base={
+    forces:'38.1 38.1 39.1 39.1 39.1 39.1 40.1 38.3',
+    sentences:'55.1 55.1 56.1 56.1 56.1 55.1 55.1 55.1',
+    words:'60.1 60.1 60.1 60.1 60.1 60.1 60.1 60.1',
+    anleitung:'59.1 64.2 59.1 62.1 62.1 64.1 63.1 59.1',
+    library:'66.1 65.1 65.1 65.1 65.1 65.2 66.1 65.1'
+  };
+  if(Object.hasOwn(base,w)){
+    const id=bank(GRUNDLAGE[w],base[w],true);
+    if(id)return id;
+  }
+  const entry={poetry:'67.1 67.1 67.1',finish:'68.1 68.1 68.1',school:'70.1 70.1 70.1',
+    music:'72.1 72.1 72.1',team:'69.2 69.2 69.1'};
+  if(Object.hasOwn(entry,w)){
+    const id=bank(NEULAND_GRUNDLAGE[w],entry[w]);
+    if(id)return id;
+  }
+  if(w==='graphs'||w==='finish'){
+    const id=bank(COMPLETE_MC,'68.1 51.1 46.2 46.2 41.1 58.1');
+    if(id)return id;
+  }
+  if(w==='finish')return bank(RESP_MC,'68.1 74.1 46.2 68.1 68.1 69.1');
+  if(w==='school')return bank(SCH_MC,'74.1 74.1 74.1 70.1 70.1 71.1 74.1 70.1 71.1 71.1');
+  if(w==='team')return bank(TEAM_MC,'69.1 41.1 69.2 69.2 72.3')||bank(COOP_MC,'69.2 69.2 69.2 69.2');
+  if(w==='poetry')return bank(POE_MC,'74.1 67.3 74.1 74.1 67.2 67.1 69.1 74.1');
+  if(w==='music')return bank(MUS_MC,'72.2 72.1 73.1 72.3 38.2 74.1 74.1 74.1 74.1 74.1 74.1 74.1 73.1 74.1');
+  if(w==='anleitung'){
+    if(TRENNBAR.some(([verb,r,d])=>matches('Welcher Satz verwendet das trennbare Verb <b>'+verb+'</b> richtig?',r,d)))return '62.1';
+    if(ZUSAMMEN.some(([x,y,r])=>matches('<b>'+x+'</b> + <b>'+y+'</b> = ? Bilde das zusammengesetzte Wort.',r,
+       [y+x.toLowerCase(),x+' '+y,x+'-'+y.toLowerCase()+'e'])))return '63.1';
+    return bank(ANL_MC,'64.2 59.1 59.1 59.1 64.1 64.1 68.1 63.1 62.1 74.1');
+  }
+  if(w==='library'){
+    if(p==='Which research source fits best?'&&SOURCES.some(([s,r])=>choices(r,['Britannica','Kiddle','BrainPop'],quote(s))))return '65.1';
+    return bank(LIB_MC,'65.1 65.1 65.1 65.1 66.1 66.2 65.1 74.1 74.1 74.1 65.2 65.1 74.1 65.1 74.1');
+  }
+  if(w==='words'){
+    if(INFER.some(([s,t,r,d])=>matches(t,r,d,quote(s))))return '61.1';
+    return [...PREFIX,...SUFFIX].some(([t,r,d])=>matches(t,r,d))?'60.1':'';
+  }
+  if(w==='opinion'){
+    if(p==='Which part of the OREO plan is this sentence?'&&SENT.some(([s,i])=>choices(OREO_PARTS[i],OREO_PARTS,quote(s))))return '52.1';
+    if(OPFACT.some(({fact,op})=>op.some(r=>matches('Which sentence is an <b>opinion</b>?',r,fact))||
+      fact.some(r=>matches('Which sentence is a <b>fact</b>?',r,op))))return '54.1';
+    return bank(OPINION_MC,'52.1 52.1 53.3 53.3 53.3 52.1 52.1 53.3 53.3 53.3 52.1 53.3')||
+      bank(OREO_MC,'52.1 52.1 52.1 52.1 74.1 53.1 53.2 53.2 52.1 53.1 74.1 53.3 53.1 52.1 52.1 52.1');
+  }
+  if(w==='examples'){
+    if(SPECIFIC.some(([reason,r,d,level],i)=>{
+      const suffix=level===1?'':level===3?' Choose one particular event.':' Look for a person, an activity and concrete details.';
+      return matches('Which example is more <b>specific and personal</b>?'+suffix,r,
+        [d,...(SPECIFIC_NEAR[i]||[])],quote('Reason: '+reason));
+    }))return '57.1';
+    return HYPO.some(([t,r,d])=>matches(t,r,d))?'58.1':'';
+  }
+  if(w==='sentences'){
+    for(const [s,mark] of ENDS){
+      const intent=mark==='?'?'a question':mark==='!'?'a strong warning or celebration':'a calm statement or request';
+      if(p==='Which end mark does this sentence need? Read it as '+intent+'.'&&choices(mark,['.','?','!'],quote(s+' ___')))return '56.1';
+    }
+    const row=SENTS.find(([s])=>s===right);
+    if(!row)return '';
+    const [s,names]=row,ws=s.split(' '),low=s.toLowerCase();
+    const upper=i=>ws.map((x,j)=>i===j?x[0].toUpperCase()+x.slice(1):x).join(' ');
+    const lower=(name,start)=>ws.map((x,j)=>j>=start&&stripP(x)===name?x.toLowerCase():x).join(' ');
+    const common=ws.map((x,i)=>i&&/^[a-z]/.test(x)?i:-1).filter(i=>i>0);
+    if(p==='Which sentence correctly shows the words that MUST have a capital letter, even in the middle of a sentence?'){
+      const middle=names.filter(x=>ws.map(stripP).indexOf(x)>0);
+      if((middle.length?middle:names.slice(0,1)).some(n=>matches(p,s,[lower(n,0),low,upper(common[0])],quote(low))))return '55.1';
+    }
+    if(p==='Which sentence is written <b>correctly</b>?'){
+      const variants=names.map(n=>lower(n,1));
+      if(!variants.length||variants.includes(s))variants.push(...common.map(upper));
+      if(variants.some(x=>x!==s&&matches(p,s,[low[0]+s.slice(1),s.slice(0,-1),x])))return '55.2';
+    }
+    return '';
+  }
+  if(w==='forces'){
+    const id=bank(SCI,'39.1 39.1 39.1 43.1 38.3 38.1 38.1 38.1 40.1 40.1 42.2 74.1 40.1 41.1 42.2 41.1 40.1 39.1 44.3 39.1 44.2 40.1 42.1 39.1 69.1 38.3')||
+      bank(CHAMP_MC,'39.1 44.1 44.4 44.1 44.1 44.4 45.1 41.1 40.1 39.1 40.1 44.1 44.4');
+    if(id)return id;
+    const i=SCI_READ.findIndex(([s,t,r,d])=>matches(t,r,d,quote(s)));
+    if(i>=0)return ['39.1','41.1','43.1','40.1'][i]||'';
+    if(p==='In the Friction Roll experiment, is this a variable or a control, a measured result or a prediction?'&&
+      VARCTRL.some(([s,r])=>choices(r,['Variable','Control','Result','Prediction'],itemCard(s))))return '40.1';
+  }
+  // Numeric distractors are deterministic. For foundations the original
+  // builder shuffles candidates, so check membership and cardinality.
+  const numbers=(n,near,unit='',image='')=>matches(p,n+unit,numberMistakes(n,near).map(x=>x+unit),image);
+  const foundation=(n,near,image)=>choices(n+' cm',[n,...near.filter(x=>x>0)].map(x=>x+' cm'),image,3);
+  const n=parseInt(right,10);
+  if(w==='units'){
+    for(const [text,u] of [...UNIT_BASE.len,...UNIT_BASE.mass]){
+      if(p===text+' <b>___</b>. Which unit fits?'&&choices(u,['m','cm'].includes(u)?['m','cm']:['g','kg']))return '46.1';
+    }
+    const units=[['The toy car rolled','cm',40,180],['The toy car weighs','g',60,160],['The ramp is','m',1,2],
+      ['The classroom door is about','m',2,2],['A pencil is about','cm',12,19],['A bag of flour weighs','kg',1,2],
+      ['The water bottle holds','ml',300,750]];
+    const x=Number(p.match(/<b>(\d+) ___<\/b>/)?.[1]);
+    for(const [t,u,lo,hi] of units){
+      if(x>=lo&&x<=hi&&p===t+' <b>'+x+' ___</b>. Which unit is right?'&&
+        choices(u,['cm','kg','ml',({cm:'m',m:'m',g:'g',kg:'g',ml:'l'})[u]]))return u==='ml'?'46.2':'46.1';
+    }
+    if(n>=55&&n<=164&&matches('The scale shows the car’s mass: <b>'+n+' g</b>. What do you write in the mass column of your table?',
+       n+' g',[String(n),n+' cm',n+' kg']))return '46.2';
+    if(matches('How many centimetres are in <b>1 metre</b>?','100',['10','1,000','50']))return '47.1';
+    if([200,300,400,500].includes(n)&&p==='<b>'+n/100+' m</b> = how many cm?'&&numbers(n,[n/10,n*10,n+10,n-10]))return '47.1';
+    const cm=Number(p.match(/^The car rolled <b>(\d+) cm<\/b>\. How much is that in metres and centimetres\?$/)?.[1]);
+    if(cm>=105&&cm<=290&&cm%5===0&&cm%100){
+      const m=Math.floor(cm/100),r=cm%100,str=(a,b)=>a+' m '+b+' cm',ans=str(m,r);
+      if(matches(p,ans,uniq([str(m,r+10),str(m+1,r),str(m,100-r),str(m+1,r+5)]).filter(x=>x!==ans).slice(0,3)))return '47.1';
+    }
+    for(const code of [70,75,80,85,90,95]){
+      if(matches('Compare lengths: <b>1 m ___ '+code+' cm</b>. Which sign is correct?','>',['=','<'])||
+         matches('Compare lengths: <b>'+code+' cm ___ 1 m</b>. Which sign is correct?','<',['=','>']))return '47.2';
+    }
+    for(const cm of [1,5,10,20,50]){
+      const lengths=['1 m',cm+' cm'];
+      for(const cmp of ['shorter','longer']){
+        if(p==='Which is <b>'+cmp+'</b>: <b>1 m</b> or <b>'+cm+' cm</b>?'&&
+           choices(lengths[cmp==='shorter'?1:0],lengths,lengthBarsSVG([['1 m',100],[cm+' cm',cm]])))return '47.2';
+      }
+    }
+    if(p==='The arrow points at a big number. How far did the car roll?'&&n>=10&&n<=90&&n%10===0&&
+       foundation(n,[n+10,n-10,n+5],rulerSVG(n)))return '48.1';
+    if(p==='The back of the car stopped at the arrow. How far did it roll?'&&n>=15&&n<=95&&n%5===0&&
+       numbers(n,[n+5,n-5,n+10,n-10,100-n],' cm',rulerSVG(n)))return '48.1';
+    return '';
+  }
+  if(w!=='graphs'&&w!=='forces')return '';
+  // Parse only known labels and values. Re-render solely for byte comparison,
+  // never display a reconstructed visual or accept unaccounted-for markup.
+  const distance=x=>x>=30&&x<=165&&x%15===0;
+  if(v.startsWith('<div class="tablewrap">')){
+    const rows=[...v.matchAll(/<td>([A-Za-z]+)<\/td><td class="num">(\d+) cm<\/td>/g)].map(([,label,x])=>({label,v:+x}));
+    const avg=w==='forces';
+    if(rows.length!==(avg?4:3)||new Set(rows.map(x=>x.label)).size!==rows.length||
+      new Set(rows.map(x=>x.v)).size!==rows.length||rows.some(x=>!SURF.includes(x.label)||!distance(x.v))||
+      v!==tableHTML(['Surface',avg?'Average distance':'Distance'],rows.map(x=>[x.label,x.v+' cm'])))return '';
+    const [min,mid,max]=rows.slice().sort((x,y)=>x.v-y.v);
+    if(avg)return p==='Three trials gave these average distances. Which surface had the <b>most friction</b>?'&&
+      choices(min.label,rows.map(x=>x.label),v)?'39.2':'';
+    const claim=(r,amount='most',length='smallest')=>r.label+' has '+amount+' friction because its distance is the '+length+'.';
+    return matches('Look at the data. Which conclusion fits?',claim(min),[claim(max,'most','greatest'),claim(min,'least'),claim(mid)],v)?'50.3':'';
+  }
+  if(w!=='graphs')return '';
+  if(p==='Only every second mark has a number. What number does the arrow show?'){
+    for(const step of [2,5,10]){
+      const b=n-step;
+      if([1,3,5,7,9].includes(n/step)&&numbers(n,[b+1,n+1,b,n+step,n-1],'',scaleSVG(step,n)))return '48.1';
+    }
+  }
+  if(v.includes('aria-label="Line graph"')){
+    const points=[...v.matchAll(/<circle cx="[\d.]+" cy="([\d.]+)"/g)].map((m,i)=>({label:DAYS5[i],v:(260-Number(m[1]))/7}));
+    if(points.length!==5||points.some(x=>![10,15,20,25,30].includes(x.v))||v!==lineSVG(points,{title:'Temperature at noon (°C)'}))return '';
+    const values=points.map(x=>x.v);
+    for(const [key,val] of [['warmest',Math.max(...values)],['coldest',Math.min(...values)]]){
+      const targets=points.filter(x=>x.v===val);
+      if(targets.length!==1)return '';
+      if(p==='Read the line graph. On which day was it <b>'+key+'</b>?'&&choices(targets[0].label,DAYS5,v,4))return '50.2';
+    }
+    if(points.some(x=>x.v===n&&p==='Read the line graph. How warm was it on <b>'+x.label+'</b>?')&&
+       numbers(n,[n+5,n-5,n+10,n-10].filter(x=>x>0),' °C',v))return '50.1';
+  }
+  if(v.includes('aria-label="Bar graph"')){
+    const bars=[...v.matchAll(/<rect [^>]*height="([\d.]+)"/g)].map(m=>Number(m[1]));
+    if(![3,4].includes(bars.length))return '';
+    const labels=[...v.matchAll(/<text [^>]*y="276"[^>]*>([A-Za-z]+)<\/text>/g)].map(m=>m[1]);
+    if(labels.length&&(labels.length!==bars.length||new Set(labels).size!==bars.length||labels.some(x=>!SURF.includes(x))))return '';
+    const missing=!labels.length?'labels':!v.includes('How far the car rolled (cm)')?'title':!v.includes('Distance (cm)')?'scale':'none';
+    const audit=p==='This bar graph is finished. What is missing?'||p==='This bar graph is not finished. What is <b>missing</b>?';
+    if(audit?bars.length!==4:missing!=='none')return '';
+    const settings=audit?{title:missing!=='title',labels:missing!=='labels',scale:missing!=='scale',values:missing==='none'}:{};
+    for(const top of [40,80,120,160,200]){
+      const data=bars.map((h,i)=>({label:labels[i]||'',v:Math.round(h*top/200)}));
+      const basic=bars.length===3;
+      if(new Set(data.map(x=>x.v)).size!==bars.length||data.some(x=>basic?![10,20,30,40].includes(x.v):!distance(x.v))||
+        basic&&!data.some(x=>x.v===40)||v!==barChartSVG(data,settings))continue;
+      if(audit){
+        const names={title:'The title',labels:'The surface names under the bars',scale:'The numbers on the side (the scale)',none:'Nothing, it is complete'};
+        return p.includes('not finished')===(missing!=='none')&&choices(names[missing],Object.values(names),v)?'51.1':'';
+      }
+      const sorted=data.slice().sort((x,y)=>x.v-y.v);
+      const far=basic?'Read the graph. Which surface has the <b>tallest</b> bar?':'Read the graph. On which surface did the car roll the <b>farthest</b>?';
+      if(p===far&&choices(sorted.at(-1).label,labels,v))return '50.2';
+      if(!basic&&p==='Read the graph. Which surface had the <b>most friction</b>?'&&choices(sorted[0].label,labels,v))return '39.2';
+      if(data.some(x=>x.v===n&&p==='Read the graph. How far did the car roll on <b>'+x.label+'</b>?')&&
+        (basic?foundation(n,[n+10,n-10,n+5],v):numbers(n,[n+15,n-15,n+30,n-30],' cm',v)))return '50.1';
+    }
+  }
+  return '';
+}
+function parentMathGerman(q,id){
+  // Only for the already validated stored variant. Never interpolate arbitrary prose.
+  if(!id||parentMathVariant(q)!==id)return '';
+  const p=q.prompt,values=(p.match(/\d{1,3}(?:,\d{3})+|\d+/g)||[]).map(x=>x.replaceAll(',','.').replace(/^(\d)(\d{3})$/,'$1.$2'));
+  const [a,b,c,d]=values,who=NAMES.find(n=>p.startsWith(n+' ')||p.includes(' '+n+' has now?'));
+  const nouns=[
+    ['stickers','Aufkleber','Sterne','Herzen','lustige Gesichter'],
+    ['marbles','Murmeln','rote Murmeln','blaue Murmeln','grüne Murmeln'],
+    ['books','Bücher','Comics','Bilderbücher','Kapitelbücher'],
+    ['beads','Perlen','goldene Perlen','silberne Perlen','Glasperlen']
+  ];
+  const [,things,x,y,z]=nouns.find(([en])=>p.includes(en)||q.visual.includes(' '+en+'.'))||[];
+  const times=p.match(/\d+:\d\d/g)||[];
+  const join=xs=>xs.join(' + ');
+  switch(id){
+    case '01.1':case '01.2':return 'Welche Uhrzeit zeigt die Uhr?';
+    case '02.1':{
+      const events={'Amir eats':'Amir frühstückt','Lena goes':'Lena geht ins Bett','School starts':'Die Schule beginnt','Dinner is':'Es gibt Abendessen',
+        'The sun':'Die Sonne geht auf','Football practice':'Am Nachmittag ist Fußballtraining','Lunch break':'Es ist Mittagspause',
+        'Noah wakes':'Noah wacht auf','The stars':'In der Nacht kommen die Sterne heraus','Morning assembly':'Die Morgenversammlung beginnt',
+        'The school':'Der Schulbus fährt von zu Hause los','Bedtime story':'Am Abend gibt es eine Gute-Nacht-Geschichte'};
+      return Object.entries(events).find(([key])=>p.startsWith(key))[1]+'. Es ist '+times[0]+' Uhr. AM oder PM? Wähle die vollständige Uhrzeit.';
+    }
+    case '03.1':return 'Starte bei '+a+(p.includes('follow')?' und folge den Sprüngen.':' und springe '+b+(p.includes('−')?' nach links.':' nach rechts.'))+' Wo landest du?';
+    case '04.1':return 'Wie viel ist die '+a+' in '+b+' wert?';
+    case '05.1':
+      if(p.startsWith('The table'))return 'Welche Zahl zeigt die Tabelle?';
+      if(p.startsWith('Which shows'))return 'Welche Zerlegung nach Stellenwerten passt zu '+a+'?';
+      if(p.includes('thousands'))return a+' Tausender, '+b+' Hunderter, '+c+' Zehner und '+d+' Einer. Welche Zahl ist das?';
+      return 'Welche Zahl ergibt '+join(values)+'?';
+    case '06.1':return 'Welche Zahl ist um '+a+(p.includes('more')?' größer':' kleiner')+' als '+b+'?';
+    case '07.1':return p.includes('bigger')?'Welche Zahl ist größer?':'Welche Zahl ist die '+(p.includes('largest')?'größte':'kleinste')+'?';
+    case '07.2':return 'Mit welchem Zeichen stimmt der Vergleich '+a+' ___ '+b+'?';
+    case '08.1':return 'Welche dieser Zahlen ist '+(p.includes('>odd<')?'ungerade':'gerade')+'?';
+    case '08.2':return 'Bilde Paare. Ist '+a+' gerade oder ungerade?';
+    case '09.1':return a+(p.includes('−')?' − ':' + ')+b+' = ?';
+    case '10.1':
+      if(p.includes('two benchmark')||p.includes('Between which'))return 'Zwischen welchen beiden benachbarten Hundertern liegt '+a+'?';
+      return 'Welcher volle Hunderter liegt direkt '+(q.coach.less?'unter ':'über ')+q.coach.n+'?';
+    case '11.1':return 'Welche Zahl liegt genau in der Mitte zwischen '+a+' und '+b+'?';
+    case '11.2':
+      if(p.includes('How do you decide'))return 'Runde '+a+' auf Hunderter. Wie entscheidest du?';
+      if(p.includes('Which explanation'))return 'Welche Erklärung zeigt, welcher Hunderter '+a+' am nächsten liegt?';
+      if(p.includes('Which reason'))return 'Wie begründest du die Rundung von '+a+' auf das nächste Vielfache von '+b+'?';
+      if(p.includes('Which hundred'))return 'Welcher Hunderter liegt '+a+' am nächsten?';
+      if(p.includes('is between'))return a+' liegt zwischen '+b+' und '+c+'. Die Mitte ist '+d+'. Runde '+a+' auf Hunderter.';
+      return 'Runde '+a+' auf '+({10:'Zehner',100:'Hunderter',1000:'Tausender'})[q.coach.step]+'.';
+    case '12.1':return 'Welche Zahl ergibt auf Hunderter gerundet '+a+'?';
+    case '13.1':
+      if(p.startsWith('Why'))return 'Warum runden wir Zahlen vor dem Addieren?';
+      if(p.startsWith('About'))return 'Wie viele Kilometer waren es insgesamt an den drei Tagen ungefähr? Runde zuerst jede Strecke auf Hunderter.';
+      return 'Wie viel ist '+join(values)+' ungefähr? Runde zuerst jede Zahl auf '+(p.includes('>ten<')?'Zehner':'Hunderter')+' und addiere dann.';
+    case '13.2':return 'Warum rundest du für den Überschlag von '+a+' + '+b+' auf Zehner und nicht auf Hunderter?';
+    case '14.1':return 'Welche Schätzung liegt näher am genauen Ergebnis von '+a+' + '+b+'?';
+    case '14.2':return 'Leo sagt, '+a+' + '+b+' = '+c+'. Kann das stimmen? Wähle die richtige Überprüfung.';
+    case '15.1':
+      if(p.includes('stickers altogether'))return 'Es sind insgesamt '+a+' Aufkleber. '+values.slice(1).join(' und ')+' sind schon gezählt. Wie viele bleiben übrig?';
+      if(p.includes('goes with'))return 'Welche Zahl ergibt zusammen mit '+a+' die Zahl '+b+'?';
+      if(p.includes(' + ?'))return a+' + ? = '+b+'. Welche Zahl fehlt?';
+      if(p.includes('on the table'))return 'Es gibt '+a+' '+things+'. '+b+' liegen auf dem Tisch. Wie viele sind noch in der Schachtel?';
+      if(p.includes('NOT stars'))return 'Nadia hat '+a+' Aufkleber. '+b+' davon sind Sterne. Wie viele sind keine Sterne?';
+      if(p.includes('are hearts'))return 'Von '+a+' Aufklebern sind '+b+' Herzen und der Rest lustige Gesichter. Wie viele lustige Gesichter sind es?';
+      return 'Wie viele '+z+' gibt es?';
+    case '15.2':return 'In eine Schachtel passen '+a+' Aufkleber. Du hast ungefähr '+b+'. Welche Aussage stimmt?';
+    case '16.1':
+      if(p.includes('splits'))return 'Welche Gleichung passt zur Aufteilung von '+a+(p.includes('laps')?' Metern auf vier Runden':p.includes('packs')?' Aufklebern auf zwei Packungen':' Kilometern auf drei Tage')+'?';
+      if(p.includes('sticker'))return 'Welche Kombination ergibt '+a+' Aufkleber?';
+      return 'Welche zwei Zahlen ergeben zusammen '+a+'?';
+    case '16.2':return (p.includes('Mia')?'Mia hat '+a+' km in '+join(values.slice(1,-1))+' km aufgeteilt.':'Du hast '+a+' in '+join(values.slice(1))+' zerlegt.')+' Welche andere Zerlegung ergibt ebenfalls '+a+'?';
+    case '17.1':return (who?who+' hat '+a+' '+things+'. Davon sind '+b+' groß und der Rest ist klein. ':'')+'Welche Zahl gibt an, wie viele '+things+' es insgesamt sind?';
+    case '18.1':return p.includes('books')?'Wie viele Bücher stehen noch in den Regalen?':p.includes('seats')?'Wie viele Plätze sind noch frei?':p.includes('kilometres')?'Wie viele Kilometer sind es noch?':'Wie viele Flaschendeckel sind noch übrig?';
+    case '19.1':return who?who+' hat '+a+' '+things+' und bekommt '+b+' dazu. Wie viele '+things+' hat '+who+' jetzt?':'Wie viele '+x+' und '+y+' sind es zusammen?';
+    case '20.1':return p.includes('gives')?who+' hat '+a+' '+things+' und gibt '+b+' ab. Mit welcher Rechnung findest du heraus, wie viele übrig sind?':'Welche Rechnung zeigt, wie viele Aufkleber '+who+' jetzt hat?';
+    case '21.1':
+      if(p.includes('calculator shows'))return 'Du hast '+a+' − '+b+' = '+c+' aufgeschrieben. Zur Probe rechnest du '+d+' + '+values[4]+'. Der Taschenrechner zeigt '+values[5]+'. Was bedeutet das?';
+      return 'Wie prüfst du '+a+' − '+b+' = '+c+(p.includes('calculator')?' mit dem Taschenrechner':'')+'?';
+    case '22.1':return 'Eine Sachaufgabe ist eine kurze Geschichte mit Zahlen. Was ist ein guter erster Schritt?';
+    case '22.2':return 'In der Aufgabe geht es um '+a+' Aufkleber. Du schreibst aber '+b+'. Was passiert dadurch?';
+    case '22.3':return 'Eine Aufgabe hat zwei Schritte. Wie gehst du am besten vor?';
+    case '22.4':return 'Bei welcher Antwort steht, was gezählt wurde?';
+    case '22.5':return 'Was solltest du vor der Abgabe einer Mathematikaufgabe prüfen?';
+    case '23.1':return 'An welchem Tag hat der Fahrer die '+(p.includes('least')?'kürzeste':'längste')+' Strecke zurückgelegt?';
+    case '24.1':{
+      if(p.includes('dots'))return 'Welche Malaufgabe passt zu den Punkten?';
+      if(p.includes('plates each'))return 'Auf '+['zwei','drei','vier'][q.foundationFamily]+' Tellern liegen je zwei Äpfel. Wie viele Äpfel sind es insgesamt?';
+      const [group,item]=[['Tüten','Äpfel'],['Schachteln','Bleistifte'],['Teller','Kekse'],['Vasen','Blumen'],['Nester','Eier'],['Autos','Räder']][GROUP_THINGS.findIndex(([word])=>p.includes(word))];
+      return 'Es gibt '+a+' '+group+' mit je '+b+' '+(item.endsWith('n')?item:item+'n')+'. Wie viele '+item+' sind es insgesamt?';
+    }
+    case '25.1':return a+' × '+b+' = ?';
+    case '26.1':return 'Zähle in '+a+'er-Schritten. Welche Zahl kommt nach '+b+', '+c+', '+d+', …?';
+    case '27.1':return (p.includes('equal parts')?'Der Balken hat '+['zwei','drei','vier'][q.foundationFamily]+' gleich große Teile. Einer ist gefärbt. ':'')+'Welcher Bruchteil des Balkens ist gefärbt?';
+    case '28.1':return 'Wie viel ist '+(p.includes('half')?'die Hälfte':p.includes('third')?'ein Drittel':'ein Viertel')+' von '+a+'?';
+    case '29.1':return 'Welcher Bruch mit einer Eins oben ist am größten? Das Ganze ist bei allen gleich groß.';
+    case '30.1':return (p.includes('two rows')?'Das Rechteck hat zwei Reihen mit je '+['zwei','drei','vier'][q.foundationFamily]+' Kästchen. ':'')+'Wie viele Kästchen bedecken das Rechteck? Das ist sein Flächeninhalt.';
+    case '31.1':return 'Wie lang ist der Weg einmal um das Rechteck herum? Gib den Umfang in cm an.';
+    case '32.1':{
+      const actions=['Du zäunst einen Garten ein.','Du bedeckst den Boden mit einem Teppich.','Du legst ein Band um den Rand einer Karte.','Du streichst eine ganze Wand.','Du verlegst Fliesen auf dem Badezimmerboden.','Du gehst einmal um den Spielplatz herum.'];
+      return actions[AREA_WHICH.findIndex(([text])=>p.startsWith(text))]+' Welches Maß brauchst du?';
+    }
+    case '33.1':return 'Wie viele Minuten vergehen von '+times[0]+' Uhr bis '+times[1]+' Uhr?';
+    case '33.2':return 'Es ist '+times[0]+' Uhr. Wie spät ist es '+c+' Minuten später?';
+    case '34.1':return p.includes('seconds')?'Wie viele Sekunden hat eine Minute?':p.includes('day')?'Wie viele Stunden hat ein Tag?':'Wie viele Minuten hat '+(p.includes('half')?'eine halbe Stunde':p.includes('quarter')?'eine Viertelstunde':'eine Stunde')+'?';
+    case '35.1':case '35.2':{
+      const item=p.includes('pencil')?'Ein Bleistift wiegt':p.includes('dog')?'Ein Hund wiegt':p.includes('apple')?'Ein Apfel wiegt':p.includes('potatoes')?'Ein Sack Kartoffeln wiegt':p.includes('bathtub')?'In eine Badewanne passen':p.includes('spoon')?'Auf einen Löffel passen':p.includes('tea')?'In eine Tasse Tee passen':'In eine '+(p.includes('small')?'kleine':'große')+' Flasche '+(a==='1'?'passt':'passen');
+      return item+(p.includes('about')?' ungefähr ':' ')+a+' ___'+(p.includes('spoon')?' Medizin':p.includes('water')?' Wasser':'')+'. Welche Einheit passt?';
+    }
+    case '36.1':return b?a+' g + '+b+' g sind wie viele kg?':a+' kg sind wie viele g?';
+    case '36.2':return a+' l sind wie viele ml?';
+    case '37.1':return 'Die Küchenwaage zeigt Gramm an. Nur an jedem zweiten Strich steht eine Zahl. Wie schwer ist das Mehl?';
+    default:return '';
+  }
+}
+function parentMathGermanStory(q,id){
+  // Return text only for a complete, verified original quote. The caller escapes it.
+  if(!id||q?.world!=='wordprob'||!q.visual?.startsWith('<div class="quote">')||parentMathVariant(q)!==id)return '';
+  const [whole,a,b]=(q.visual.match(/\d{1,3}(?:,\d{3})+|\d+/g)||[]).map(x=>x.replaceAll(',','.'));
+  if(id==='18.1'){
+    if(q.prompt.includes('books'))return 'Eine Bibliothek hat '+whole+' Bücher. Davon sind '+a+' ausgeliehen.';
+    if(q.prompt.includes('seats'))return 'Ein Stadion hat '+whole+' Plätze. Davon sind '+a+' belegt.';
+    if(q.prompt.includes('kilometres'))return 'Ein Fahrer muss '+whole+' Kilometer zurücklegen. Davon hat er schon '+a+' geschafft.';
+    return 'Eine Schule hat '+whole+' Flaschendeckel gesammelt. Für ein Kunstprojekt wurden '+a+' davon verwendet.';
+  }
+  const who=NAMES.find(n=>q.visual.startsWith('<div class="quote">'+n+' '));
+  if(!who)return '';
+  if(id==='20.1')return who+' hatte '+whole+' Aufkleber. Dann bekam '+who+' noch '+a+' dazu und gab '+b+' ab.';
+  if(!['15.1','17.1','19.1'].includes(id))return '';
+  const groups=[
+    ['stickers','Aufkleber','Sterne','Herzen','lustige Gesichter'],
+    ['marbles','Murmeln','rot','blau','grün'],
+    ['books','Bücher','Comics','Bilderbücher','Kapitelbücher'],
+    ['beads','Perlen','golden','silbern','aus Glas']
+  ];
+  const row=groups.find(([unit])=>q.visual.includes(' '+unit+'.'));
+  if(!row)return '';
+  const [,unit,one,two,rest]=row;
+  return who+' hat '+whole+' '+unit+'. Davon sind '+a+' '+one+' und '+b+' '+two+'. Die übrigen sind '+rest+'.';
+}
+function parentPracticeExample(d,rows,de){
+  const q=d.q;
+  if(!d.id||q.dueId!=null&&q.dueId!==d.id||isPrivate(q)||q.htmlOptions)return '';
+  const row=rows.find(x=>x&&x.skill===q.world&&x.qid===d.id&&parentFirstAnswer(x));
+  if(!row||row.ok!==false||row.sheet||row.family!=null&&row.family!==(q.coach?.family||q.label)||
+     row.level!=null&&row.level!==levelOf(q))return '';
+  const first=row.response;
+  const distinct=xs=>Array.isArray(xs)&&xs.every(x=>typeof x==='string'&&x.trim())&&new Set(xs).size===xs.length;
+  let right,choices;
+  if(q.kind==='mc'){
+    choices=q.options;
+    if(!distinct(choices)||!Number.isInteger(q.answer)||!choices.includes(first))return '';
+    right=choices[q.answer];
+    if(!right||right===first)return '';
+  }else if(q.kind==='type'){
+    right=q.answer;
+    if(![right,first].every(x=>typeof x==='string'&&/^\d{1,4}$/.test(x))||+first===+right)return '';
+  }else if(q.kind==='order'){
+    choices=q.items;
+    if(!distinct(choices)||!distinct(first)||choices.length!==first.length||!first.every(x=>choices.includes(x))||
+       !Array.isArray(q.correct)||!q.correct.every(Number.isInteger))return '';
+    right=q.correct.map(i=>choices[i]);
+    if(!distinct(right)||right.length!==choices.length||right.every((x,i)=>x===first[i]))return '';
+  }else return '';
+  if(qId(q)!==d.id)return '';
+  const math=parentMathVariant(q),key=math||parentOtherVariant(q);
+  if(!key||!PARENT_COACHING[key])return '';
+  // Only render visuals matched in full against the original drawing or text bank.
+  const language=de&&math||q.world==='anleitung'?'de':'en-US';
+  const display=x=>esc(de&&math?x.replace(/(\d),(?=\d{3}\b)/g,'$1.'):x);
+  const answer=x=>Array.isArray(x)?x.map(display).join(' → '):display(x);
+  const task=de&&math?esc(parentMathGerman(q,math)):q.prompt.split(/<br\s*\/?>/i).map(x=>esc(strip(x))).join('<br>');
+  const slots=q.kind==='order'&&q.slots?`<p>${answer(q.slots)}</p>`:'';
+  const options=choices?`<p>${choices.map(display).join(' · ')}</p>`:'';
+  const copy=PARENT_COACHING[key][de?0:1],end=copy.indexOf(de?'“':'”')+1;
+  const question=`<strong>${esc(copy.slice(0,end))}</strong>${esc(copy.slice(end))}`;
+  const story=de&&math?parentMathGermanStory(q,key):'';
+  let picture=story?quote(story):q.visual,check='';
+  // R07.13 transfer questions only where the stored values support them.
+  if(key==='01.1'||key==='01.2'){
+    check=de?'Kann Ihr Kind zeigen, wo der lange Zeiger fünf Minuten später steht?':'Can your child show where the long hand would point five minutes later?';
+    const minutes=x=>x.split(':').reduce((h,m)=>60*h+Number(m),0);
+    const delta=(minutes(right)-minutes(first)+720)%720;
+    if(delta===5)picture+=`<p>${display(first)} + 5 min = ${display(right)}</p>`;
+  }
+  if(key==='04.1'){
+    const {n,pos}=q.coach,digit=String(n)[pos];
+    if(!picture)picture=tableHTML([de?'1.000':'1,000','100','10','1'],[String(n).split('')]);
+    if(pos===1&&digit!=='0')check=de?`Kann Ihr Kind zeigen, wo die ${digit} stehen müsste, damit sie ${digit}0 wert ist?`:
+      `Can your child show where the ${digit} would go to make it worth ${digit}0?`;
+  }
+  if(key==='08.1'){
+    const even=choices.find(x=>+x.at(-1)%2===0&&x!==right&&x!==first);
+    if(even)check=de?`Kann Ihr Kind erklären, warum ${display(even)} gerade ist?`:`Can your child explain why ${display(even)} is even?`;
+  }
+  const visual=picture?`<div data-ueh-visual>${picture}</div>`:'';
+  const transfer=check?`<p data-ueh-check><b>${de?'Woran Sie es erkennen':'What to look for'}</b><br>${check}</p>`:'';
+  return `<aside data-ueh-example>
+    <div lang="${language}"><h4 data-ueh-task>${task}</h4>${slots}${options}</div>
+    <p data-ueh-first>${de?'Erste Antwort':'First answer'}: <span lang="${language}">${answer(first)}</span></p>
+    ${visual}<div data-ueh-text><p>${question}</p></div>
+    <p data-ueh-answer><b>${de?'Lösung':'Solution'}:</b> <span lang="${language}">${answer(right)}</span></p>${transfer}
+  </aside>`;
+}
+function parentPractice(k,de){
+  const due=store.get('due',[]),attempts=store.get('attempts',[]);
+  if(!Array.isArray(due)||!Array.isArray(attempts))return '';
+  const rows=attempts.slice(-200).reverse(),examples=[];
+  for(const d of due.slice(-DUE_MAX)){
+    if(d?.q?.world!==k||due.filter(x=>x?.id===d.id).length!==1)continue;
+    // A damaged legacy record must not prevent the remaining cards from opening.
+    try{
+      const block=parentPracticeExample(d,rows,de);
+      if(block)examples.push(block);
+    }catch{continue;}
+  }
+  if(!examples.length)return '';
+  const title=examples.length===1?(de?'Ein Beispiel zum gemeinsamen Üben':'A question to try together'):
+    (de?'Zwei Beispiele zum gemeinsamen Üben':'Two questions to try together');
+  const intro=de?'Big Quest zeigt bei bis zu zwei Aufgaben die erste Antwort und die Lösung. Vorrang haben die zuletzt zur Wiederholung vorgemerkten Aufgaben.':
+    'Big Quest shows the first answer and the solution for up to two questions. It gives priority to questions most recently marked for review.';
+  return `<p data-ueh-intro><strong>${title}</strong><br>${intro}</p>${examples.slice(-2).join('')}`;
+}
 function helpHTML(a){
   const k=a.k,h=HELP_Q[k],L=HQ_T[PL()],de=PL()==='de',nm=esc(playerName()||PT[PL()].child),need=a.level==='rs'||a.level==='c';
-  if(!h){const tip=qInfo(k,1);return tip&&tip!=='–'?`<p class="phelp">${esc(tip)}</p>`:'';}
-  const [exp,trip,home,avoid,src]=h[PL()],w=SCHOOL_WAY[k]?.[de?'de':'en'],weak=parentWeakestFamily(store.get('attempts',[]).filter(parentFirstAnswer),k);
-  const familyNames={'missing-part':de?'Fehlende Teile':'Missing parts','place-value':de?'Stellenwert':'Place value',benchmark:de?'Nachbarzahlen':'Benchmark numbers',round:de?'Runden':'Rounding','round-explain':de?'Runden erklären':'Explain rounding'};
-  const measured=weak?helpPart('stuck','🔎',de?`Hier übt ${nm} noch`:`What ${nm} is practicing`, `<p>${esc(familyNames[weak.family]||weak.family)} · ${weak.right} ${de?'von':'of'} ${weak.n} ${de?'beim ersten Versuch ohne protokollierte Hilfe richtig':'correct on the first try without recorded help'}</p>`):'';
-  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),measured,helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul class="bq-bullets">${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x).replaceAll('[Name]',()=>nm)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul class="bq-bullets">${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p><p class="small">${esc(w.source)}</p>`):'',helpPart('home','💡',L.home,`<ul class="bq-bullets">${home.map(x=>`<li>${parentHomeIdea(x)}</li>`).join('')}</ul>`)].join('');
-  return `<details class="phelpq${need?' need':''}"><summary>${de?`So können Sie ${playerName()?nm:'Ihrem Kind'} helfen`:`How you can help ${nm}`}</summary><div class="phelpq-body"><div class="bq-advice-grid">${parts}</div><p class="small pfoot">${de?'Quelle':L.src}: ${esc(src)}</p></div></details>`;
+  if(!WORLDS[k]||isLocked(k)||isArchived(WORLDS[k]))return '';
+  const title=de?`So können Sie ${playerName()?nm:'Ihrem Kind'} helfen`:`How you can help ${nm}`;
+  const wrap=body=>`<details class="phelpq${need?' need':''}"${h?'':' data-ueh-short'}><summary><span><span>${title}</span> <span data-ueh-status>${de?'In Entwicklung':'In development'}</span></span></summary><div class="phelpq-body">${body}</div></details>`;
+  const practice=parentPractice(k,de);
+  if(practice)return wrap(practice);
+  if(!h)return wrap(`<p class="phelp">${esc(qInfo(k,1))}</p>`);
+  const [exp,trip,home,avoid]=h[PL()],w=SCHOOL_WAY[k]?.[de?'de':'en'];
+  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul class="bq-bullets">${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x).replaceAll('[Name]',()=>nm)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul class="bq-bullets">${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p>`):'',helpPart('home','💡',L.home,`<ul class="bq-bullets">${home.map(x=>`<li>${parentHomeIdea(x)}</li>`).join('')}</ul>`)].join('');
+  return wrap(`<div class="bq-advice-grid">${parts}</div>`);
 }
 /* Keep the limited activity log distinct from the scored grade-level window. */
 function basisHTML(a,goal,prior=parentPracticeBeforeSchool(a,schoolStandFor(a.k))){

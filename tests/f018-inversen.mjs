@@ -1,3 +1,4 @@
+import {invertParentHelpFile,invertParentHelpFunctions} from './parent-help-inversen.mjs';
 // #440 F-018 · pass only the exact reviewed card through the historical source guards.
 // A changed byte in or outside the card must still reach those guards unmodified.
 import {createHash} from 'node:crypto';
@@ -19,10 +20,12 @@ function original(){
 }
 
 export function invertF018File(file,source){
+  source=invertParentHelpFile(file,source);
   return file==='index.html'&&sha(source)===pin018.afterSHA256?original():source;
 }
 
 export function invertF018Functions(actual){
+  actual=invertParentHelpFunctions(actual);
   const result={...actual};
   for(const [name,{afterSHA256,start,length}] of Object.entries(pin018.functions)){
     const value=actual[name];

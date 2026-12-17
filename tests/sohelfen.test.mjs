@@ -54,13 +54,17 @@ test('help sits inside each initially closed quest: closed by default, highlight
   assert.ok(await karte('units').locator('.phelpq-body').isVisible());
   const text = await karte('units').locator('.phelpq-body').textContent();
   // E1: fixed parts in a fixed order (concept 5.11)
-  for (const w of ['🎯 Ziel', '👀 Hilfreich ist oft', '💡 Ideen für zu Hause', 'Besser nicht', 'Quelle']) assert.ok(text.includes(w), w);
+  for (const w of ['🎯 Ziel', '👀 Hilfreich ist oft', '💡 Ideen für zu Hause', 'Besser nicht']) assert.ok(text.includes(w), w);
+  assert.ok(!text.includes('Quelle'));
+  assert.equal(await karte('units').locator('.phelpq summary [data-ueh-status]').textContent(),'In Entwicklung');
   assert.ok(text.indexOf('Ziel') < text.indexOf('Hilfreich ist oft') && text.indexOf('Hilfreich ist oft') < text.indexOf('Ideen für zu Hause'), 'order of the parts');
   assert.ok(await karte('units').locator('.phelpq-body').isVisible());
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'fits a phone');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const en = await karte('units').locator('.phelpq-body').textContent();
-  for (const w of ['🎯 Goal', '👀 What often helps', '💡 Ideas for home', 'Better not', 'Based on']) assert.ok(en.includes(w), w);
+  for (const w of ['🎯 Goal', '👀 What often helps', '💡 Ideas for home', 'Better not']) assert.ok(en.includes(w), w);
+  assert.ok(!en.includes('Based on'));
+  assert.equal(await karte('units').locator('.phelpq summary [data-ueh-status]').textContent(),'In development');
   assert.ok(!/[äöüß]/.test(en.replace(/Als Erstes|Als Nächstes|Danach|Zum Schluss/g, '')), 'English text');
   const mini=karte('units').locator('.phpart > strong.bq-mini-title');assert.ok(await mini.count()>0);assert.deepEqual(await mini.evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await mini.count()).fill('uppercase'),'canonical mini-label paint is uppercase while exact source words remain');
   await karte('forces').locator(':scope > summary').click();
