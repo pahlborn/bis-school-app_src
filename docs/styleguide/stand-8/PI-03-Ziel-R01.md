@@ -28,3 +28,10 @@ Klärung für die spätere redaktionelle Prüfung · „sechs eigene Antworten�
 - **BQ-PI03-E05 · Lerngespräch** · Eltern finden jeden Tag eine Frage, über die sie mit ihrem Kind ins Gespräch kommen können. Beide können gemeinsam überlegen, ohne dass eine richtige Antwort vorgegeben ist.
 
 Die belegten Zwecke sind hier für die Kapitel ausformuliert. F-015 ist gestalterisch freigegeben. Für F-016 steht der Einführungstext noch aus.
+
+
+### BQ-PI03-E05 · Ergänzung zur Entscheidung · 17.12.2026
+
+[Zielentwurf R02 mit Belegen und Prüfungen](PI-03-Lerngespraech-R02.md) · Die tägliche Frage soll die Neugier des Kindes wecken und Eltern und Kind miteinander ins Gespräch bringen. Das Kind soll eigene Fragen entwickeln und mit seinen Eltern herausfinden können, wie sich eine Vermutung überprüfen lässt – durch Beobachten, Ausprobieren oder gemeinsames Recherchieren.
+
+Der Entwurf betrifft das Lerngespräch. Das übergeordnete Ziel der PI 03 bleibt freigegeben und unverändert.
