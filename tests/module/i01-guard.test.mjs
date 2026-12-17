@@ -10,7 +10,7 @@ import {pin018,invertF018File,invertF018Functions} from '../f018-inversen.mjs';
 import {pin011,invertUI011File,invertUI011Functions} from '../ui-011-inversen.mjs';
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
-test('I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg',()=>{
+test('I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019',()=>{
   const joint='8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d';
   assert.equal(pin017.afterSHA256,joint);
   assert.equal(pin018.afterSHA256,joint);
@@ -23,7 +23,7 @@ test('I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sicht
     assert.ok(inverse('other.html',html)===html);
   }
   assert.equal(sha(invertUI011File('index.html',html)),pin011.beforeSHA256);
-  for(const target of ['#pWhere .pname','.pqmilestone:is(.secure,.extending)','.qh-before','function parentSubjectHTML(','function standOf(']){
+  for(const target of ['#pWhere .pname','#aboutBody .pquest[open] .phead .small','.qh-before','function parentSubjectHTML(','function standOf(']){
     const changed=html.replace(target,target+' ');
     assert.ok(changed!==html,target);
     for(const inverse of [invertF017File,invertF018File,invertUI011File])

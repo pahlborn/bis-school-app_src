@@ -51,24 +51,42 @@ test('native-only help question and Toddle clause appear only with the actual wr
  }finally{await ctx.close();}
 });
 
-test('retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN',async()=>{
+// F-019 applies to the header only. A legitimate Extending (E) in the history must survive.
+async function assertTopicHeader(topic,width){
+ const header=topic.locator('.phead'),subtitle=header.locator('.small');
+ const title=await subtitle.innerText();
+ assert.ok(title.trim());
+ assert.equal(await header.textContent(),title);
+ assert.equal(await header.locator(':scope > *').count(),1);
+ assert.equal(await header.locator('.pqchips,.pqmilestone,.focus,[aria-label],[title]').count(),0);
+ assert.doesNotMatch(await header.ariaSnapshot(),/🍎|🍃|🌱|🆕|🎯|Extending|sicher|secure|Neuland|wächst|growing/i);
+ const box=await header.boundingBox(),history=await topic.locator('.qh-history').boundingBox();
+ assert.ok(box.x>=0&&box.x+box.width<=width);
+ assert.ok(Math.abs(history.y-box.y-box.height-22)<1,'22 px from subtitle to history');
+}
+
+test('F-019 · retained E stays in storage, with no extra line at 320/768 px in DE/US',async()=>{
  const server=await appServer();servers.push(server);
+ const ledger={version:1,secure:['round','combos'],extending:['round','combos'],
+  secureSince:{round:'2026-11-29'},extendingSince:{round:'2026-11-30'}};
  for(const width of[320,768]){const{ctx,page,fehler}=await appOeffnen(browser,server.url,{viewport:{width,height:900}});try{
-  await page.evaluate(()=>localStorage.setItem('bq2_treeLedger',JSON.stringify({version:1,secure:['round'],extending:['round'],secureSince:{round:'2026-11-29'},extendingSince:{round:'2026-11-30'}})));await elternOeffnen(page);
+  await page.evaluate(data=>localStorage.setItem('bq2_treeLedger',JSON.stringify(data)),ledger);
+  await elternOeffnen(page);
   for(const lang of['de','en']){
    await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');
    await page.locator('[data-psubj="maths"]').click();
-   const topic=page.locator('[data-parent-quest="round"]'),badge=topic.locator('.pqmilestone');
-   assert.equal(await badge.isVisible(),false,'the topic row only shows the current rating');
-   await topic.locator(':scope > summary').press('Enter');
-   assert.equal(await badge.isVisible(),true,'opening the journey reveals its milestone');
-   const label=await badge.innerText();
-   assert.match(label,/Extending/);
-   assert.ok(label.includes(lang==='de'?'30.11.2026':'Nov 30, 2026'),label);
-   const geometry=await page.evaluate(()=>({document:document.documentElement.scrollWidth,inner:innerWidth}));
-   assert.ok(geometry.document<=width,lang+' retained date within requested '+width+': '+JSON.stringify(geometry));
+   for(const key of ['round','combos']){
+    const topic=page.locator('#parent-quest-'+key),toggle=topic.locator(':scope > summary');
+    assert.equal(await topic.locator('.pqmilestone').count(),0);
+    await toggle.press('Enter');
+    await assertTopicHeader(topic,width);
+    const geometry=await page.evaluate(()=>({document:document.documentElement.scrollWidth,inner:innerWidth}));
+    assert.ok(geometry.document<=width,lang+' retained E within '+width+': '+JSON.stringify(geometry));
+    await toggle.press('Enter');
+   }
    await page.locator('#pBack').click();
   }
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq2_treeLedger'))),ledger);
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}}
 });
@@ -77,34 +95,25 @@ test('BQ-2001 is reachable in the real logged-out Help, with the actual modern o
   assert.equal(await page.locator('#parentClose').count(),0,'no parent login needed');await page.locator('.login-help > summary').click();const text=await page.locator('[data-login-issue="BQ-2001"]').innerText();assert.match(text,/Lost access/);assert.match(text,/Your child can keep practicing/);assert.match(text,/admin/);assert.match(text,modern?/recovery code in your password manager or files/:/Try your start code/);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}}
 });
-test('I01 · retained secure date stays readable above the history, with no milestone on an untouched topic',async()=>{
+test('F-019 · history remains accessible with retained M, missing date or no evidence',async()=>{
  const server=await appServer();servers.push(server);
  const {ctx,page,fehler}=await appOeffnen(browser,server.url,{viewport:{width:320,height:900}});
  try{
   await page.evaluate(()=>localStorage.setItem('bq2_treeLedger',JSON.stringify({
-   version:1,secure:['round'],extending:[],secureSince:{round:'2026-11-29'}
+   version:1,secure:['round','combos'],extending:[],secureSince:{round:'2026-11-29'}
   })));
   await elternOeffnen(page);
   for(const lang of ['de','en']){
    await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');
    await page.locator('[data-psubj="maths"]').click();
-   for(const key of ['round','numbers']){
+   for(const key of ['round','combos','numbers']){
     const topic=page.locator('[data-parent-quest="'+key+'"]');
     const toggle=topic.locator(':scope > summary');
     assert.equal(await topic.locator('.pqmilestone:visible').count(),0);
     await toggle.press('Enter');
     const history=topic.locator('.qh-history');
     assert.ok(await history.isVisible());
-    if(key==='round'){
-     const badge=topic.locator('.phead .pqmilestone.secure');
-     assert.ok(await badge.isVisible());
-     assert.match(await badge.innerText(),lang==='de'?/sicher seit 29\.11\.2026/:/secure since Nov 29, 2026/);
-     const box=await badge.boundingBox();
-     assert.ok(box.x>=0&&box.x+box.width<=320&&box.y+box.height<=(await history.boundingBox()).y);
-    }else{
-     assert.equal(await topic.locator('.pqmilestone').count(),1);
-     assert.equal(await topic.locator('.pqmilestone:visible').count(),0);
-    }
+    await assertTopicHeader(topic,320);
     await toggle.press('Enter');
     assert.equal(await history.isVisible(),false);
    }

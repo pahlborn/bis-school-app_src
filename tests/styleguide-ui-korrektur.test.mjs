@@ -45,7 +45,26 @@ test('UI trajectory: actual evaluation/answers distinguish school source, six-an
     assert.deepEqual(await cardStats(p).evaluateAll(xs=>xs.map(e=>e.dataset.practiceCount)),['right','wrong','hint','example','solution','answered','firstRight']);
     assert.equal(await cardStats(p).nth(5).locator('td').evaluate(e=>e.firstChild.textContent.trim()),String(n));
   }
-  if([0,1,2,5,6].includes(n)){for(const width of[390,1280])for(const colorScheme of['light','dark']){await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,colorScheme);const paint=await p.evaluate(()=>{const card=document.querySelector('#parent-quest-numbers'),badge=card.querySelector('.pqmilestone'),a=window.__uiFix.assessQuest('numbers'),probe=document.createElement('span');probe.className='bq-badge bq-badge--'+(badge.classList.contains('new')?'new':'grow');document.body.append(probe);const out={badge:getComputedStyle(badge).backgroundColor,expected:getComputedStyle(probe).backgroundColor};probe.remove();const bar=card.querySelector('.paccuracy');if(bar){bar.append(probe);probe.style.color='var(--bq-meter-fill)';out.bar=getComputedStyle(probe).color;document.body.append(probe);probe.style.color='var(--bq-marker-'+a.level+')';out.expectedBar=getComputedStyle(probe).color;probe.remove();}return out;});if(n<6)assert.equal(paint.badge,paint.expected,'actual New/growing marker follows canonical shared paint');if(n===6)assert.equal(paint.bar,paint.expectedBar,'actual M practice bar follows the displayed practice grade in every media');}}
+  if([0,1,2,5,6].includes(n)){
+   for(const width of [390,1280])for(const colorScheme of ['light','dark']){
+    await p.setViewportSize({width,height:900});
+    await p.emulateMedia({colorScheme});
+    await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,colorScheme);
+    const card=p.locator('#parent-quest-numbers');
+    assert.equal(await card.locator('.pqmilestone,.phead .pqchips').count(),0,'F-019 also excludes New/growing');
+    if(n===6){
+     const paint=await card.locator('.qh-bar > i').evaluate(fill=>{
+      const probe=document.createElement('span');
+      probe.style.color='var(--bq-marker-m)';
+      document.body.append(probe);
+      const expected=getComputedStyle(probe).color;
+      probe.remove();
+      return {actual:getComputedStyle(fill).backgroundColor,expected};
+     });
+     assert.equal(paint.actual,paint.expected,'actual M practice bar follows the displayed practice grade in every media');
+    }
+   }
+  }
 
   assert.equal(await p.locator('#parent-quest-numbers .bq-rating-outline').count(),1);
   if(n<6){for(const width of[390,1280])for(const colorScheme of['light','dark']){await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,colorScheme);const geometry=await p.locator('#parent-quest-numbers .qh-history .bq-rating-outline').evaluate(e=>{

@@ -36,7 +36,9 @@ test('#477 · real child context, six ratings, grade vs help, return paths and r
     await login('student',k);
     const rows=Array.from({length:6},(_,i)=>[day,2,+(k===a||i<4),k===a||i<4]);
     const attempts=rows.map(([,level,ok],i)=>({day,level,ok:!!ok,skill:'numbers',attempt:1,qid:'synthetic-'+i,help:false}));
-    await write(k,{name:k===a?'Alpha':'Beta',grants:[grant(k)],ev:{numbers:rows},attempts,contentFeedback});
+    const treeLedger={version:1,secure:['numbers'],extending:k===b?['numbers']:[],
+      secureSince:{numbers:'2026-11-26'},extendingSince:k===b?{numbers:'2026-11-28'}:{}};
+    await write(k,{name:k===a?'Alpha':'Beta',grants:[grant(k)],ev:{numbers:rows},attempts,contentFeedback,treeLedger});
     if(k===b)await page.locator('#logoutBtn').click();
   }
   const route=hash=>page.evaluate(hash=>{location.hash=hash},hash);
@@ -58,11 +60,28 @@ test('#477 · real child context, six ratings, grade vs help, return paths and r
   await route('#eltern?kind='+encodeURIComponent(id(a)));
   const link='#pGlance [data-pquest=numbers]',card='#parent-quest-numbers[open]';
   const preview='[data-ppreview=numbers]',sheet='[data-psheetq=numbers]';
+  // F-019 · deep link after a child switch. The older E belongs to the tree only.
+  const checkCard=async(name,grade)=>{
+    const topic=page.locator(card);
+    await topic.locator('.qh-history').waitFor();
+    assert.equal(await topic.locator('.phead .pqchips,.pqmilestone,.phead .focus').count(),0);
+    assert.doesNotMatch(await topic.locator('.phead').ariaSnapshot(),/🍎|🍃|Extending|sicher|secure/i);
+    assert.ok((await topic.locator('[data-grade-score]').innerText()).includes(name));
+    assert.ok((await topic.locator('[data-milestone=current]').innerText()).includes(grade));
+  };
+  await page.locator(link).first().waitFor();
+  await route('#eltern?kind='+encodeURIComponent(id(b)));
+  await page.locator('[data-selected-child="'+b+'"]').waitFor();
+  await route('#eltern/fach/maths/numbers');
+  await checkCard('Beta','Consolidating (C)');
+  await route('#eltern?kind='+encodeURIComponent(id(a)));
+  await page.locator('[data-selected-child="'+a+'"]').waitFor();
   await page.locator(link).first().waitFor();
   const gaps=await page.locator('#pContentFeedback .bq-interest').evaluateAll(rows=>
     rows.map(el=>el.getBoundingClientRect().top-el.previousElementSibling.getBoundingClientRect().bottom));
   assert.deepEqual(gaps,[12,12,12,12,12,12]);
   const homeY=await enter(link);
+  await checkCard('Alpha','Meeting expectations (M)');
   const details=page.locator(card+' [data-part=data]');
   await details.locator('summary').first().click();
   assert.deepEqual(await details.locator('[data-practice-count] td').allTextContents(),
@@ -90,7 +109,7 @@ test('#477 · real child context, six ratings, grade vs help, return paths and r
   await route('#eltern/fach/maths/numbers');
   await page.locator(card+' '+preview).waitFor();
   assert.equal(await page.locator(sheet).count(),0);
-  assert.match(await page.locator(card+' [data-grade-score]').innerText(),/Alpha/);
+  await checkCard('Alpha','Meeting expectations (M)');
   await write(a,{grants:[{...grant(a),revokedAt:'2026-12-16T12:00:00Z'}]});
   await enter(preview);
   await page.locator('#pRouteUnavailable').waitFor();

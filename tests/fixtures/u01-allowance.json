@@ -3,7 +3,7 @@
   "files": {
     "index.html": {
       "beforeSHA256": "8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d",
-      "afterSHA256": "5d913f83240d31babc95ab702b05d13bca06257f357578d3e20543960052f18a"
+      "afterSHA256": "482ee861d67f70a0cec7b7ac699a5ce2937200d8656dc6cf33f3f0f70daa37d7"
     },
     "src/module/tagesinhalte.mjs": {
       "beforeSHA256": "b07b802f5c2e8df5b21619fedf233a6dffdb94f2e5a0a9ee9768d13d802eedfd",
@@ -52,7 +52,7 @@
       "length": 3005
     },
     "parentSubjectHTML": {
-      "afterSHA256": "11afeb807c2fa1999e9930221554a3dd48fa7cc34b5b2c418c0e3192583f2e78",
+      "afterSHA256": "b665d8d42e171e77689d5b98c81982cc72c36008e7f4a1f851fca754885b565f",
       "start": 474170,
       "length": 5240
     },
