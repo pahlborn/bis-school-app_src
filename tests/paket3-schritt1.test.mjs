@@ -77,3 +77,39 @@ test('BQ-2001 is reachable in the real logged-out Help, with the actual modern o
   assert.equal(await page.locator('#parentClose').count(),0,'no parent login needed');await page.locator('.login-help > summary').click();const text=await page.locator('[data-login-issue="BQ-2001"]').innerText();assert.match(text,/Lost access/);assert.match(text,/Your child can keep practicing/);assert.match(text,/admin/);assert.match(text,modern?/recovery code in your password manager or files/:/Try your start code/);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}}
 });
+test('I01 · retained secure date stays readable above the history, with no milestone on an untouched topic',async()=>{
+ const server=await appServer();servers.push(server);
+ const {ctx,page,fehler}=await appOeffnen(browser,server.url,{viewport:{width:320,height:900}});
+ try{
+  await page.evaluate(()=>localStorage.setItem('bq2_treeLedger',JSON.stringify({
+   version:1,secure:['round'],extending:[],secureSince:{round:'2026-11-29'}
+  })));
+  await elternOeffnen(page);
+  for(const lang of ['de','en']){
+   await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');
+   await page.locator('[data-psubj="maths"]').click();
+   for(const key of ['round','numbers']){
+    const topic=page.locator('[data-parent-quest="'+key+'"]');
+    const toggle=topic.locator(':scope > summary');
+    assert.equal(await topic.locator('.pqmilestone:visible').count(),0);
+    await toggle.press('Enter');
+    const history=topic.locator('.qh-history');
+    assert.ok(await history.isVisible());
+    if(key==='round'){
+     const badge=topic.locator('.phead .pqmilestone.secure');
+     assert.ok(await badge.isVisible());
+     assert.match(await badge.innerText(),lang==='de'?/sicher seit 29\.11\.2026/:/secure since Nov 29, 2026/);
+     const box=await badge.boundingBox();
+     assert.ok(box.x>=0&&box.x+box.width<=320&&box.y+box.height<=(await history.boundingBox()).y);
+    }else{
+     assert.equal(await topic.locator('.pqmilestone').count(),1);
+     assert.equal(await topic.locator('.pqmilestone:visible').count(),0);
+    }
+    await toggle.press('Enter');
+    assert.equal(await history.isVisible(),false);
+   }
+   await page.locator('#pBack').click();
+  }
+  assert.deepEqual(fehler,[]);
+ }finally{await ctx.close();}
+});
