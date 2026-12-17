@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: available quests use actual subject membership, not duplicate or unknown unlock entries
+ok 1 - available quests use actual subject membership, not duplicate or unknown unlock entries
+  ---
+  duration_ms: 546.355744
+  type: 'test'
+  ...
+# Subtest: notice priorities keep mandatory notices and at most two optional notices
+ok 2 - notice priorities keep mandatory notices and at most two optional notices
+  ---
+  duration_ms: 0.545186
+  type: 'test'
+  ...
+# Subtest: retained E wins over M; legacy dates stay unknown and played/new are separate
+ok 3 - retained E wins over M; legacy dates stay unknown and played/new are separate
+  ---
+  duration_ms: 1.168442
+  type: 'test'
+  ...
+# Subtest: live: actual first M/E dates survive real events and replay; viewing never dates legacy
+ok 4 - live: actual first M/E dates survive real events and replay; viewing never dates legacy
+  ---
+  duration_ms: 456.351839
+  type: 'test'
+  ...
+# Subtest: test: actual first M/E dates survive real events and replay; viewing never dates legacy
+ok 5 - test: actual first M/E dates survive real events and replay; viewing never dates legacy
+  ---
+  duration_ms: 501.465002
+  type: 'test'
+  ...
+# Subtest: weakest task type requires three first tries and less than 50 percent, not second attempts
+ok 6 - weakest task type requires three first tries and less than 50 percent, not second attempts
+  ---
+  duration_ms: 0.676563
+  type: 'test'
+  ...
+# Subtest: optional support mail is hidden by default and includes metadata only
+ok 7 - optional support mail is hidden by default and includes metadata only
+  ---
+  duration_ms: 0.382868
+  type: 'test'
+  ...
+# Subtest: one renamed parent practice-name constant reaches help, concept and evaluation practice labels
+ok 8 - one renamed parent practice-name constant reaches help, concept and evaluation practice labels
+  ---
+  duration_ms: 158.672604
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 9 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 242.147182
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 10 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 373.560045
+  type: 'test'
+  ...
+# Subtest: \#477 F-019 · live · goal confirmation survives an empty subject
+ok 11 - \#477 F-019 · live · goal confirmation survives an empty subject
+  ---
+  duration_ms: 763.937659
+  type: 'test'
+  ...
+# Subtest: \#477 F-019 · test · goal confirmation survives an empty subject
+ok 12 - \#477 F-019 · test · goal confirmation survives an empty subject
+  ---
+  duration_ms: 743.964339
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+ok 13 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+  ---
+  duration_ms: 223.724933
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 14 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 202.002535
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 15 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 404.886342
+  type: 'test'
+  ...
+# Subtest: live: real firstM, furtherM, E; no growth from opening, repeat, failure or 31-day pause
+ok 16 - live: real firstM, furtherM, E; no growth from opening, repeat, failure or 31-day pause
+  ---
+  duration_ms: 764.086685
+  type: 'test'
+  ...
+# Subtest: test: real firstM, furtherM, E; no growth from opening, repeat, failure or 31-day pause
+ok 17 - test: real firstM, furtherM, E; no growth from opening, repeat, failure or 31-day pause
+  ---
+  duration_ms: 738.468476
+  type: 'test'
+  ...
+# Subtest: baseline retains only proven current/history M/E and solved-discovery bonus, no retrospective gifts; old size is separately retained
+ok 18 - baseline retains only proven current/history M/E and solved-discovery bonus, no retrospective gifts; old size is separately retained
+  ---
+  duration_ms: 505.731993
+  type: 'test'
+  ...
+# Subtest: real Practise Today solved discovery grows a distinct flower with hint and exactly one surprise; reload/result/replay/snapshot stay idempotent
+ok 19 - real Practise Today solved discovery grows a distinct flower with hint and exactly one surprise; reload/result/replay/snapshot stay idempotent
+  ---
+  duration_ms: 945.558627
+  type: 'test'
+  ...
+# Subtest: offline same/different growth unions entitlements and numbered opens once across full replay, continuation and backup merge
+ok 20 - offline same/different growth unions entitlements and numbered opens once across full replay, continuation and backup merge
+  ---
+  duration_ms: 1.092693
+  type: 'test'
+  ...
+# Subtest: strict new event fields and child-only writes; catalogue sequence excludes every permanently rejected joke
+ok 21 - strict new event fields and child-only writes; catalogue sequence excludes every permanently rejected joke
+  ---
+  duration_ms: 0.418663
+  type: 'test'
+  ...
+# Subtest: adult login with missing tree markers projects existing child knowledge read-only, including reload/navigation
+ok 22 - adult login with missing tree markers projects existing child knowledge read-only, including reload/navigation
+  ---
+  duration_ms: 364.798223
+  type: 'test'
+  ...
+# Subtest: two actual offline first-M answers in the same subject reconcile one new leaf and exactly one surprise after merge
+ok 23 - two actual offline first-M answers in the same subject reconcile one new leaf and exactly one surprise after merge
+  ---
+  duration_ms: 1277.566141
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10051.761535

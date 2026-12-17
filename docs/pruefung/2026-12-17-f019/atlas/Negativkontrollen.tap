@@ -1,0 +1,131 @@
+da1e834205db4a29328c2df27512e5c9053d151f
+5d913f83240d31babc95ab702b05d13bca06257f357578d3e20543960052f18a  ../f019/vor/index.html
+5a1a373ecd602c88f7cf775a454f44bd616d0402
+92fee06f4a024ac8252c4b6dbc329e79a7b06e78912dde451ddb0476b9eac74a  ../f019/nach/index.html
+TAP version 13
+# Subtest: \#477 F-019 · live · goal confirmation survives an empty subject
+not ok 1 - \#477 F-019 · live · goal confirmation survives an empty subject
+  ---
+  duration_ms: 1243.122227
+  type: 'test'
+  location: '/workspace/work/u01/f019/atlas/red-nach/tests/module/f019.test.mjs:10:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + undefined
+    - {
+    -   at: '2026-12-13',
+    -   by: 'app',
+    -   quest: 'numbers',
+    -   schoolDay: '2026-10-27'
+    - }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    at: '2026-12-13'
+    by: 'app'
+    schoolDay: '2026-10-27'
+    quest: 'numbers'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/f019/atlas/red-nach/tests/module/f019.test.mjs:42:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: \#477 F-019 · test · goal confirmation survives an empty subject
+not ok 2 - \#477 F-019 · test · goal confirmation survives an empty subject
+  ---
+  duration_ms: 979.679446
+  type: 'test'
+  location: '/workspace/work/u01/f019/atlas/red-nach/tests/module/f019.test.mjs:10:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + undefined
+    - {
+    -   at: '2026-12-13',
+    -   by: 'app',
+    -   quest: 'numbers',
+    -   schoolDay: '2026-10-27'
+    - }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    at: '2026-12-13'
+    by: 'app'
+    schoolDay: '2026-10-27'
+    quest: 'numbers'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/f019/atlas/red-nach/tests/module/f019.test.mjs:42:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: F-019 · retained E stays in storage, with no extra line at 320/768 px in DE/US
+not ok 3 - F-019 · retained E stays in storage, with no extra line at 320/768 px in DE/US
+  ---
+  duration_ms: 3511.179549
+  type: 'test'
+  location: '/workspace/work/u01/f019/atlas/red-vor/tests/paket3-schritt1.test.mjs:68:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    1 !== 0
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/f019/atlas/red-vor/tests/paket3-schritt1.test.mjs:80:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: F-019 · history remains accessible with retained M, missing date or no evidence
+not ok 4 - F-019 · history remains accessible with retained M, missing date or no evidence
+  ---
+  duration_ms: 2418.330368
+  type: 'test'
+  location: '/workspace/work/u01/f019/atlas/red-vor/tests/paket3-schritt1.test.mjs:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte🎯 Im Fokus🍃 sicher seit 29.11.2026'
+    - 'Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte'
+  actual: 'Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte🎯 Im Fokus🍃 sicher seit 29.11.2026'
+  operator: 'strictEqual'
+  stack: |-
+    assertTopicHeader (file:///workspace/work/u01/f019/atlas/red-vor/tests/paket3-schritt1.test.mjs:59:9)
+    async TestContext.<anonymous> (file:///workspace/work/u01/f019/atlas/red-vor/tests/paket3-schritt1.test.mjs:116:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9197.204916

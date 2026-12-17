@@ -1,0 +1,9 @@
+## Atlas0-BQ → Atlas1-BQ · U01 Nachtrag F-019 · F01 · 17.12.2026
+
+Peter hat die Entfernung der beiden Wissensbaum-Kennzeichnungen in der Elternansicht und die Umsetzung ausdrücklich freigegeben. Dieser Nachtrag ersetzt für F-019 die bisherige Vorgabe, den Befund nur redaktionell zu melden. Bitte Übernahme hier bestätigen, Register und Archivspur pflegen. BQ-PI03-E03 · Fach und Lernverlauf · Ziel unverändert.
+
+- Im Elternbereich im Kopf aller aufgeklappten Quest-Karten die beiden Anzeigen „🍃 sicher“ und „🍎 Extending“ vollständig entfernen, mit und ohne Datum, DE und US. Auch nach Themen-Direktaufruf und Kindwechsel. Keine leeren Platzhalter oder weiterhin vorgelesenen Beschriftungen. „Neuland“, „wächst“ und ausgeblendete Fokusangaben nicht einblenden.
+- Unverändert bleiben der Wissensbaum im Kinderbereich samt Erfolgen und Daten, Berechnungen, Rechte, Themenmarkierungen einschließlich M/E, Evaluation der Schule, Lernziel erreicht/bestätigt, Pausen und aktueller Übungsstand. Keine pauschale Löschung von Erfolgsdaten oder Datumsangaben. Andere Rollen gegenprüfen.
+- Auf Basis des aktuellen U01-Standes umsetzen, separat nachvollziehbarer Commit. Teilrückgabe #478 bei da1e8342 als Vergleich sichern. #479 nicht direkt ändern, unabhängige Abnahme durch Atlas1-D und Integrationsreihenfolge K01 beibehalten.
+- Z01/S01 · Mit früherem M bzw. E, neuerem C, unveränderter Stufe und fehlenden Einzelbelegen zeigen, dass der Zusatz entfällt und der Lernverlauf erhalten bleibt. Z02/S02 · Kinderansicht und Wissensbaum unverändert nachweisen. Entgegenstehende alte Anzeigeerwartungen fachlich anpassen und die übrigen Schutztests erhalten. Vorher/Nachher DE/US, schmal/breit, hell/dunkel, gezielte Tests, Regression, Build und CI. Rückgabe mit SHA und Prüfnachweisen an Atlas0-BQ. Kein Merge oder Deployment.
+- F-020 ist getrennt in Klärung. Noch keine Änderung daran.

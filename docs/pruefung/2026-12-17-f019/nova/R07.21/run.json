@@ -1,0 +1,14 @@
+{
+  "phase": "R07.21",
+  "commit": "2e5af3d1442f42890b132bea399b055ca586a355",
+  "synthetic": true,
+  "start": "2026-12-17T20:37:22.552Z",
+  "node": "v22.24.0",
+  "script": "8b1428ac23d56b9597e28d39c3fd4aa1d1d429345146c1523267205faf6612e0",
+  "sha256": "e2b9fa8c02c2d35d6cfea326ccb099bcb264fbfa89a828c119bf644340a21742",
+  "data": {},
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "end": "2026-12-17T20:38:20.168Z",
+  "count": 224
+}
