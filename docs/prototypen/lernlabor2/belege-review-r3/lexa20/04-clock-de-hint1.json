@@ -1,0 +1,109 @@
+{
+  "language": "de",
+  "typeId": "G3-TIME-READ",
+  "taskId": "G3-TIME-READ:0",
+  "variant": 0,
+  "route": "clock-read",
+  "title": "Eine Zeigeruhr ablesen",
+  "prompt": "Welche Uhrzeit zeigt die Uhr? Notiere Stunde und Minuten.",
+  "taskText": "Analoge und digitale Zeit mit Stunden, Minuten und Sekunden ablesen.\n\nEine Zeigeruhr ablesen\nWelche Uhrzeit zeigt die Uhr? Notiere Stunde und Minuten.\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\nUhrzeit notieren\nZeigerlage selbst nachstellen\nMit Papier oder Material\nWege vergleichen\nMeine Antwort\n\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie\nZeig mir ein Beispiel\nZeig mir die Lösung\nDein nächster Schritt\nWelche Stunde hat der kurze Zeiger zuletzt passiert?\nNächster Schritt\nZurück zu meiner Aufgabe",
+  "support": "Dein nächster Schritt\nWelche Stunde hat der kurze Zeiger zuletzt passiert?\nNächster Schritt\nZurück zu meiner Aufgabe",
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "rmm-clock-read-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "clock-read",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "hint",
+    "hintIndex": 0,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Uhrzeit notieren",
+      "id": "route-switch-clock-read",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Zeigerlage selbst nachstellen",
+      "id": "route-switch-clock-copy",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Mit Papier oder Material",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Wege vergleichen",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Schritt zurück",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir ein Beispiel",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir die Lösung",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Nächster Schritt",
+      "id": "next-hint",
+      "action": "next-hint",
+      "disabled": false
+    },
+    {
+      "text": "Zurück zu meiner Aufgabe",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

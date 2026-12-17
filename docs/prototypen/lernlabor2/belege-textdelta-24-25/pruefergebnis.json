@@ -1,0 +1,162 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04 text delta 24/25",
+  "reviewer": "Actual technical Codex owner; own bounded checks",
+  "base": "d8fcb7c49c937e2c9625c8feb6fa5a819a0cf105",
+  "baseHtmlSha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b",
+  "htmlSha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28",
+  "unchanged": [
+    {
+      "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+      "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+      "sha256": "e661414611b16c7f26614d078f58c0de431899d793f02ff85001364d67c314c0"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+      "sha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+      "sha256": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+      "sha256": "1169c245b1a530a0f22e7f38792804d04fa2156110619393082cadf700a287a9"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/runtime.mjs",
+      "sha256": "b3adf8ca81dcd0ed1ea0fca7ef2786b062aa117900ee9fd024dea9286c69e3b9"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/dispatcher.mjs",
+      "sha256": "063ece09e80993e205c94af23daf4cf4f9e6c4c5babc793d4564f75f88c9b2e8"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/oberflaeche.css",
+      "sha256": "5cb5ec35180045708df02f2bf831e4b7c628981fe7ea26a7629b913f3cfd6d15"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/bq-module.mjs",
+      "sha256": "3d64042b66b3052f051dfa1109d63cd4948277683f877170021fe61d2a73d385"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/bq-hinweisbindung.mjs",
+      "sha256": "79a57cb5a73c51448b5856e1d3328effc196ad1b4cd4060407a455f38b840e18"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/bq-bestand-main793b95c.json",
+      "sha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61"
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/bq-hinweis-freigaben.json",
+      "sha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219"
+    }
+  ],
+  "cases": [
+    {
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "status": "LOCALLY_PASSED",
+      "prompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "paperIntroMatches": true,
+      "jsonPromptMatches": true,
+      "userNotationUnchanged": true,
+      "taskWaysAndChecksUnchanged": true,
+      "f02PaperTermCorrect": true,
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    {
+      "variant": 0,
+      "language": "en",
+      "width": 1280,
+      "status": "LOCALLY_PASSED",
+      "prompt": "A moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "paperIntroMatches": true,
+      "jsonPromptMatches": true,
+      "userNotationUnchanged": true,
+      "taskWaysAndChecksUnchanged": true,
+      "f02PaperTermCorrect": true,
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    {
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "status": "LOCALLY_PASSED",
+      "prompt": "A geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "paperIntroMatches": true,
+      "jsonPromptMatches": true,
+      "userNotationUnchanged": true,
+      "taskWaysAndChecksUnchanged": true,
+      "f02PaperTermCorrect": true,
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    {
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "status": "LOCALLY_PASSED",
+      "prompt": "A moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "paperIntroMatches": true,
+      "jsonPromptMatches": true,
+      "userNotationUnchanged": true,
+      "taskWaysAndChecksUnchanged": true,
+      "f02PaperTermCorrect": true,
+      "pageErrors": [],
+      "externalRequests": []
+    }
+  ],
+  "screenshots": [
+    "f01-main-v0-de-390.png",
+    "f01-paper-v0-de-390.png",
+    "f01-main-v0-en-1280.png",
+    "f01-paper-v0-en-1280.png",
+    "f01-main-v1-de-1280.png",
+    "f01-paper-v1-de-1280.png",
+    "f01-main-v1-en-390.png",
+    "f01-paper-v1-en-390.png"
+  ],
+  "ci": "NOT_RUN",
+  "limits": [
+    "Four text/layout contexts, not the previous 25 functional cases or 708 hint/response series",
+    "R3 reviews retain their old commit/hash",
+    "No partner, device, file-opening or learning-effect result"
+  ],
+  "browserVersion": "156.0.8078.79",
+  "nodeVersion": "v24.22.1",
+  "status": "LOCALLY_PASSED: four integrated text/layout/parameter contexts; existing R3 evidence separately scoped"
+}

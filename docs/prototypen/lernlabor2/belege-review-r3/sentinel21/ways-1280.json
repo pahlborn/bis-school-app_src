@@ -1,0 +1,898 @@
+{
+  "format": "lernlabor2-way-evidence-r3",
+  "context": "Authorized synthetic mock; no BQ account or learning assessment",
+  "selected": "G3-NUM-READ",
+  "language": "de",
+  "records": {
+    "G3-NUM-READ@0": {
+      "task": {
+        "id": "G3-NUM-READ:0",
+        "typeId": "G3-NUM-READ",
+        "variant": 0,
+        "goalId": "G3-NUM-READ",
+        "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+        "givenHtml": ""
+      },
+      "selectedRoute": "material",
+      "lastUsedRoute": "chart",
+      "ways": {
+        "material": {
+          "answer": "607",
+          "notes": "",
+          "error": null,
+          "history": [
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  3,
+                  0,
+                  0
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  4,
+                  0,
+                  0
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  5,
+                  0,
+                  0
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  6,
+                  0,
+                  0
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  6,
+                  0,
+                  1
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  6,
+                  0,
+                  2
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  6,
+                  0,
+                  3
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  6,
+                  0,
+                  4
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  6,
+                  0,
+                  5
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            },
+            {
+              "answer": "",
+              "notes": "",
+              "error": null,
+              "fields": {
+                "h": "",
+                "z": "",
+                "e": "",
+                "h2": "",
+                "z2": "",
+                "e2": ""
+              },
+              "counts": [
+                [
+                  6,
+                  0,
+                  6
+                ]
+              ],
+              "removed": [
+                0,
+                0,
+                0
+              ],
+              "exchanges": []
+            }
+          ],
+          "fields": {
+            "h": "",
+            "z": "",
+            "e": "",
+            "h2": "",
+            "z2": "",
+            "e2": ""
+          },
+          "counts": [
+            [
+              6,
+              0,
+              7
+            ]
+          ],
+          "removed": [
+            0,
+            0,
+            0
+          ],
+          "exchanges": []
+        },
+        "chart": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {
+            "h": "",
+            "z": "",
+            "e": "",
+            "h2": "",
+            "z2": "",
+            "e2": ""
+          },
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "removed": [
+            0,
+            0,
+            0
+          ],
+          "exchanges": []
+        },
+        "paper": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {}
+        }
+      },
+      "checks": {
+        "material": {
+          "status": "match",
+          "code": "nmg-match",
+          "evidence": "model-and-entered-answer",
+          "support": {
+            "hintUsed": false,
+            "exampleShown": false,
+            "solutionShown": false,
+            "discussionShown": false
+          }
+        }
+      },
+      "support": {
+        "kind": null,
+        "hintIndex": 0,
+        "hintUsed": true,
+        "exampleShown": true,
+        "solutionShown": true,
+        "discussionShown": false
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "check",
+          "result": {
+            "status": "incomplete",
+            "code": "nmg-answer",
+            "evidence": "model-and-entered-answer",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false,
+              "discussionShown": false
+            }
+          }
+        },
+        {
+          "sequence": 2,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 0,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 3,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 0,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 4,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 0,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 5,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 0,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 6,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 0,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 7,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 0,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 8,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 2,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 9,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 2,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 2,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 11,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 2,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 12,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 2,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 13,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 2,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 14,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "piece",
+            "board": 0,
+            "index": 2,
+            "delta": 1
+          }
+        },
+        {
+          "sequence": 15,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "6"
+          }
+        },
+        {
+          "sequence": 16,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "60"
+          }
+        },
+        {
+          "sequence": 17,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "608"
+          }
+        },
+        {
+          "sequence": 18,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "check",
+          "result": {
+            "status": "revise",
+            "code": "nmg-revise",
+            "evidence": "model-and-entered-answer",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false,
+              "discussionShown": false
+            }
+          }
+        },
+        {
+          "sequence": 19,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "60"
+          }
+        },
+        {
+          "sequence": 20,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "607"
+          }
+        },
+        {
+          "sequence": 21,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "check",
+          "result": {
+            "status": "match",
+            "code": "nmg-match",
+            "evidence": "model-and-entered-answer",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false,
+              "discussionShown": false
+            }
+          }
+        },
+        {
+          "sequence": 22,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "chart",
+          "kind": "route-selected"
+        },
+        {
+          "sequence": 23,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "chart",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "9"
+          }
+        },
+        {
+          "sequence": 24,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "chart",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "99"
+          }
+        },
+        {
+          "sequence": 25,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "chart",
+          "kind": "model-action",
+          "action": {
+            "type": "answer",
+            "value": "999"
+          }
+        },
+        {
+          "sequence": 26,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "chart",
+          "kind": "model-action",
+          "action": {
+            "type": "reset"
+          }
+        },
+        {
+          "sequence": 27,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "route-selected"
+        },
+        {
+          "sequence": 28,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "comparison",
+          "open": true
+        },
+        {
+          "sequence": 29,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "hint-shown"
+        },
+        {
+          "sequence": 30,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "parallel-shown"
+        },
+        {
+          "sequence": 31,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "solution-shown"
+        },
+        {
+          "sequence": 32,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "paper-view",
+          "open": true
+        },
+        {
+          "sequence": 33,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "paper-view",
+          "open": true
+        },
+        {
+          "sequence": 34,
+          "taskId": "G3-NUM-READ:0",
+          "routeId": "material",
+          "kind": "paper-self-report",
+          "done": true
+        }
+      ],
+      "paper": {
+        "open": true,
+        "note": "SENTINEL_R3_PAPER_NOTE",
+        "done": true,
+        "instruction": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel. Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch."
+      },
+      "adultNote": "SENTINEL_R3_ADULT_NOTE"
+    },
+    "G3-NUM-READ@1": {
+      "task": {
+        "id": "G3-NUM-READ:1",
+        "typeId": "G3-NUM-READ",
+        "variant": 1,
+        "goalId": "G3-NUM-READ",
+        "prompt": "Schreibe „achthundertfünf“ als Zahl und baue sie mit Material.",
+        "givenHtml": ""
+      },
+      "selectedRoute": "material",
+      "lastUsedRoute": null,
+      "ways": {
+        "material": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {
+            "h": "",
+            "z": "",
+            "e": "",
+            "h2": "",
+            "z2": "",
+            "e2": ""
+          },
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "removed": [
+            0,
+            0,
+            0
+          ],
+          "exchanges": []
+        },
+        "chart": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {
+            "h": "",
+            "z": "",
+            "e": "",
+            "h2": "",
+            "z2": "",
+            "e2": ""
+          },
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "removed": [
+            0,
+            0,
+            0
+          ],
+          "exchanges": []
+        },
+        "paper": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {}
+        }
+      },
+      "checks": {},
+      "support": {
+        "kind": null,
+        "hintIndex": 0,
+        "hintUsed": false,
+        "exampleShown": false,
+        "solutionShown": false,
+        "discussionShown": false
+      },
+      "events": [],
+      "paper": {
+        "open": false,
+        "note": "",
+        "done": false,
+        "instruction": "Schreibe „achthundertfünf“ als Zahl und baue sie mit Material. Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch."
+      },
+      "adultNote": ""
+    }
+  }
+}

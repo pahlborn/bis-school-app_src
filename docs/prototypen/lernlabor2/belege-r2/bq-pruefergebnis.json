@@ -1,0 +1,4357 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04-R2",
+  "reviewer": "Technical Codex owner, own checks",
+  "surface": "Actual Chromium, exact HTML bytes via setContent, offline context",
+  "htmlSha256": "0426e0714ad625b8c5c3024e539ad8108e1c21f88c02af4f35aba9fcb21c254c",
+  "bqModuleSha256": "7bad311f10a29c34c7c563b3e8072b3959d28f28d889ad4069f22459f8d9507d",
+  "bqSource": "793b95c5291056023b617595c33992253082731e",
+  "scope": "177 technical BQ groups / 708 original response examples / 3 activities. Does not test the 129 curriculum modules or independently validate source answers.",
+  "checks": [
+    {
+      "id": "CATALOG-ORIGINS",
+      "status": "PASS",
+      "observed": {
+        "sourceTaskTypes": 129,
+        "bqGroups": 177,
+        "studios": 3,
+        "sourceTypesInBqFilter": 0
+      }
+    },
+    {
+      "id": "REAL-SELECTION",
+      "status": "PASS",
+      "observed": {
+        "scienceBqGroups": 31,
+        "sourceIdSearch": "G3-GEO-NET"
+      }
+    },
+    {
+      "id": "STUDIO-grow",
+      "status": "PASS",
+      "observed": {
+        "sameTask": "BQ-STUDIO:grow",
+        "activityTick": true,
+        "separatePlan": true,
+        "keptOnPaperReturn": true,
+        "noAutomaticCorrectness": true
+      }
+    },
+    {
+      "id": "STUDIO-read",
+      "status": "PASS",
+      "observed": {
+        "sameTask": "BQ-STUDIO:read",
+        "activityTick": true,
+        "separatePlan": true,
+        "keptOnPaperReturn": true,
+        "noAutomaticCorrectness": true
+      }
+    },
+    {
+      "id": "STUDIO-stage",
+      "status": "PASS",
+      "observed": {
+        "sameTask": "BQ-STUDIO:stage",
+        "activityTick": true,
+        "separatePlan": true,
+        "keptOnPaperReturn": true,
+        "noAutomaticCorrectness": true
+      }
+    },
+    {
+      "id": "BQ-VIEW",
+      "viewport": 390,
+      "status": "PASS",
+      "observed": {
+        "viewport": 390,
+        "document": 390
+      }
+    },
+    {
+      "id": "BQ-VIEW",
+      "viewport": 820,
+      "status": "PASS",
+      "observed": {
+        "viewport": 820,
+        "document": 820
+      }
+    },
+    {
+      "id": "BQ-VIEW",
+      "viewport": 1280,
+      "status": "PASS",
+      "observed": {
+        "viewport": 1280,
+        "document": 1280
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "BQ:numbers:generator:clockRead",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:clockRead",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:clockRead",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:clockRead",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:clockPick",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:clockPick",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:clockPick",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:clockPick",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:ampm",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:ampm",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:ampm",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:ampm",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberLine",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberLine",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberLine",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberLine",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:placeValue",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:placeValue",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:placeValue",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:placeValue",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:expandedZeroQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:expandedZeroQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:expandedZeroQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:expandedZeroQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:oddEven",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:oddEven",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:oddEven",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:oddEven",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:mental",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:mental",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:mental",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:generator:mental",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:estimateQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:estimateQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:estimateQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:estimateQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:threeAddendsQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:threeAddendsQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:threeAddendsQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:threeAddendsQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:halfwayQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:halfwayQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:halfwayQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:halfwayQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:tenVsHundredQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:tenVsHundredQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:tenVsHundredQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:generator:tenVsHundredQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:combosQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:combosQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:combosQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:combosQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:anotherWayQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:anotherWayQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:anotherWayQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:anotherWayQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:reasonableQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:reasonableQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:reasonableQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:generator:reasonableQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:findTotalQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:findTotalQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:findTotalQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:findTotalQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:subtract4Q",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:subtract4Q",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:subtract4Q",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:subtract4Q",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:operationQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:operationQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:operationQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:operationQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:calcCheckQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:calcCheckQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:calcCheckQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:calcCheckQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:partQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:partQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:partQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:partQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerComboQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerComboQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerComboQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerComboQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:roundTenAddQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:roundTenAddQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:roundTenAddQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:roundTenAddQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:travelTableQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:travelTableQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:travelTableQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:travelTableQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:estimateTotalQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:estimateTotalQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:estimateTotalQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:estimateTotalQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:betweenHundredsQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:betweenHundredsQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:betweenHundredsQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:betweenHundredsQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:splitQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:splitQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:splitQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:splitQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:compareQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:compareQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:compareQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:compareQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:frictionTableQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:frictionTableQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:frictionTableQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:frictionTableQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:unitPickQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:unitPickQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:unitPickQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:unitPickQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:convertQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:convertQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:convertQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:convertQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:rulerQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:rulerQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:rulerQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:rulerQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:massRecordQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:massRecordQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:massRecordQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:generator:massRecordQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barReadQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barReadQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barReadQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barReadQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:scaleStepQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:scaleStepQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:scaleStepQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:scaleStepQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:lineGraphQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:lineGraphQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:lineGraphQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:lineGraphQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barMissingQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barMissingQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barMissingQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:barMissingQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:tableConclusionQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:tableConclusionQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:tableConclusionQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:generator:tableConclusionQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:groupsQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:groupsQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:groupsQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:arrayQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:arrayQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:arrayQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:arrayQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:factQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:factQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:factQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:skipQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:skipQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:skipQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:generator:skipQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:shadedQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:shadedQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:shadedQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:shadedQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:ofSetQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:ofSetQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:ofSetQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:unitCompareQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:unitCompareQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:unitCompareQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:generator:unitCompareQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:areaQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:areaQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:areaQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:areaQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:perimQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:perimQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:perimQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:perimQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:areaWhichQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:areaWhichQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:generator:areaWhichQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:elapsedQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:elapsedQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:elapsedQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:elapsedQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:laterQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:laterQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:laterQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:laterQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:timeFactQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:timeFactQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:generator:timeFactQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:massUnitQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:massUnitQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:massUnitQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:massUnitQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kgQ",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kgQ",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kgQ",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kgQ",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kitchenScaleQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kitchenScaleQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kitchenScaleQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:generator:kitchenScaleQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:bank:ROUND_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:bank:ROUND_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:bank:ROUND_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:bank:ROUND_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:round:bank:ROUND_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:WPR_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:WPR_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:WPR_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:WPR_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:STK_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:STK_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:STK_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:STK_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:STK_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:bank:STK_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 12,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 13,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 14,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 15,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 16,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 17,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 18,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 19,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 20,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 21,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 22,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 23,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 24,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI",
+      "variant": 25,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:CHAMP_MC",
+      "variant": 12,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:bank:COMPLETE_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:bank:COMPLETE_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:bank:COMPLETE_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:bank:COMPLETE_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:bank:COMPLETE_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:bank:COMPLETE_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:bank:HYPO",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 12,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 13,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:bank:LIB_MC",
+      "variant": 14,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:bank:POE_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:COMPLETE_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:COMPLETE_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:COMPLETE_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:COMPLETE_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:COMPLETE_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:COMPLETE_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:RESP_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:RESP_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:RESP_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:RESP_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:RESP_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:bank:RESP_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:COOP_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:COOP_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:COOP_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:COOP_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:TEAM_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:TEAM_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:TEAM_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:TEAM_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:bank:TEAM_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:bank:SCH_MC",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 12,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:bank:MUS_MC",
+      "variant": 13,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:bank:TRIP_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:bank:TRIP_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:bank:TRIP_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:bank:TRIP_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:bank:TRIP_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:bank:TRIP_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI_READ",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI_READ",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI_READ",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:bank:SCI_READ",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:order:SCI_ORDER",
+      "variant": 0,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:order:SCI_ORDER",
+      "variant": 1,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:order:SCI_ORDER",
+      "variant": 2,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:order:OREO_SETS",
+      "variant": 0,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:order:OREO_SETS",
+      "variant": 1,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:order:OREO_SETS",
+      "variant": 2,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:order:OREO_SETS",
+      "variant": 3,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:order:OREO_SETS",
+      "variant": 4,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:order:OREO_SETS",
+      "variant": 5,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:order:SEQ_SETS",
+      "variant": 0,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:order:SEQ_SETS",
+      "variant": 1,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:order:SEQ_SETS",
+      "variant": 2,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:order:SEQ_SETS",
+      "variant": 3,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:order:ANL_ORDER",
+      "variant": 0,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:order:ANL_ORDER",
+      "variant": 1,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:order:ANL_ORDER",
+      "variant": 2,
+      "kind": "order",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:sentenceType:SENT",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 12,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 13,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 14,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:oreoMC:OREO_MC",
+      "variant": 15,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:opinionFact:OPFACT",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:opinionFact:OPFACT",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:opinionFact:OPFACT",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:opinionFact:OPFACT",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:opinion:generator:opinionFact:OPFACT",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:capitalFixQ:SENTS",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:properNounQ:SENTS",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:endMarkQ:ENDS",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 2,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 3,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 4,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 5,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 6,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 7,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 8,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 9,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 10,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:generator:countCapsQ:SENTS",
+      "variant": 11,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:examples:generator:specificExampleQ:SPECIFIC",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:PREFIX",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:PREFIX",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:PREFIX",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:PREFIX",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:PREFIX",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:PREFIX",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:PREFIX",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:SUFFIX",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:SUFFIX",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:SUFFIX",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:SUFFIX",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:SUFFIX",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:SUFFIX",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:generator:affixQ:SUFFIX",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:trennbarQ:TRENNBAR",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:trennbarQ:TRENNBAR",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:trennbarQ:TRENNBAR",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:trennbarQ:TRENNBAR",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:trennbarQ:TRENNBAR",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:trennbarQ:TRENNBAR",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:generator:sourceQ:SOURCES",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:generator:sourceQ:SOURCES",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:generator:sourceQ:SOURCES",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:generator:sourceQ:SOURCES",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:generator:sourceQ:SOURCES",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:generator:sourceQ:SOURCES",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 3,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 4,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 5,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 6,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 7,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 8,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 9,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 10,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:trip:generator:packQ:PACK",
+      "variant": 11,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:0",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:1",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:2",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:3",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:4",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:4",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:5",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:numbers:foundation:numbersBaseQ:5",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:0",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:1",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:1",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:2",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:3",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:4",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:combos:foundation:combosBaseQ:4",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:0",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:0",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:1",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:1",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:2",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:wordprob:foundation:wordprobBaseQ:3",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:0",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:1",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:2",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:units:foundation:unitsBaseQ:3",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:foundation:graphsBaseQ:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:foundation:graphsBaseQ:0",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:foundation:graphsBaseQ:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:foundation:graphsBaseQ:1",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:foundation:graphsBaseQ:2",
+      "variant": 0,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:graphs:foundation:graphsBaseQ:2",
+      "variant": 1,
+      "kind": "type",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:4",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:5",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:forces:foundation:GRUNDLAGE:7",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:4",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:5",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:sentences:foundation:GRUNDLAGE:7",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:4",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:5",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:words:foundation:GRUNDLAGE:7",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:4",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:5",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:anleitung:foundation:GRUNDLAGE:7",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:0",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:1",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:2",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:3",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:4",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:5",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:6",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:library:foundation:GRUNDLAGE:7",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:poetry:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:finish:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:team:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:school:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:music:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:times:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:fractions:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:area:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:elapsed:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:foundation:neuland",
+      "variant": 0,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:foundation:neuland",
+      "variant": 1,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    },
+    {
+      "id": "BQ:mass:foundation:neuland",
+      "variant": 2,
+      "kind": "mc",
+      "status": "PASS: DOM controls -> reducer -> visible match"
+    }
+  ],
+  "screenshots": [
+    "bq-graph-390.png",
+    "bq-graph-820.png",
+    "bq-graph-1280.png"
+  ],
+  "fileOpening": "BLOCKED by managed file: policy",
+  "ci": "NOT_RUN",
+  "sourceHelp": {
+    "textReference": "main793b95c index.html:2205–2244, text only, exact-answer guard; no new mental method claimed",
+    "singleFixtureGroups": 40,
+    "groupsWithoutDifferentFixture": 40,
+    "examplesWithOpenSourceHint": 674,
+    "totalExamples": 708,
+    "boundary": "Exact-answer guard is not complete independent semantic validation. No fabricated alternative fixtures."
+  },
+  "pageErrors": [],
+  "externalRequests": [],
+  "status": "LOCALLY_PASSED for current BQ surface; curriculum package verification separate"
+}

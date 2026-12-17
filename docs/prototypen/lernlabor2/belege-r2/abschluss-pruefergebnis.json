@@ -1,0 +1,107 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04-R2",
+  "reviewer": "Actual technical Codex owner, own final checks",
+  "htmlSha256": "ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441",
+  "checks": [
+    {
+      "id": "EXPLICIT-VARIANT-COUNTS",
+      "status": "PASS",
+      "observed": {
+        "sourceTypes": 129,
+        "examplesPerSourceType": 2,
+        "derivedFromModuleMetadata": true
+      }
+    },
+    {
+      "id": "INSTANCE-PROMPT-G3-NUM-READ",
+      "status": "PASS",
+      "observed": {
+        "differentSeed": true,
+        "taskPromptMatchesVariant": true,
+        "paperMatchesVariant": true,
+        "returnKeepsOriginalInstance": true
+      }
+    },
+    {
+      "id": "INSTANCE-PROMPT-G3-TIME-SET",
+      "status": "PASS",
+      "observed": {
+        "differentSeed": true,
+        "taskPromptMatchesVariant": true,
+        "paperMatchesVariant": true,
+        "returnKeepsOriginalInstance": true
+      }
+    },
+    {
+      "id": "INSTANCE-PROMPT-G3-DATA-POPULATION",
+      "status": "PASS",
+      "observed": {
+        "differentSeed": true,
+        "taskPromptMatchesVariant": true,
+        "paperMatchesVariant": true,
+        "returnKeepsOriginalInstance": true
+      }
+    },
+    {
+      "id": "FINAL-BQ-mc",
+      "status": "PASS",
+      "observed": {
+        "id": "BQ:numbers:generator:clockRead",
+        "variant": 0,
+        "responseKind": "mc"
+      }
+    },
+    {
+      "id": "FINAL-BQ-type",
+      "status": "PASS",
+      "observed": {
+        "id": "BQ:numbers:generator:numberParts",
+        "variant": 0,
+        "responseKind": "type"
+      }
+    },
+    {
+      "id": "FINAL-BQ-order",
+      "status": "PASS",
+      "observed": {
+        "id": "BQ:forces:order:SCI_ORDER",
+        "variant": 0,
+        "responseKind": "order"
+      }
+    },
+    {
+      "id": "FINAL-STUDIO",
+      "status": "PASS",
+      "observed": {
+        "discuss": true,
+        "noRecordingOrUploadClaim": true
+      }
+    },
+    {
+      "id": "HTML-BROWSER-DOWNLOAD",
+      "status": "PASS",
+      "observed": {
+        "bytes": 3329868,
+        "sha256": "a3004c500056db61da1d81aec68a200334b0640e83e26b34197b7919cb63c759",
+        "renderedWith": "Same saved bytes via setContent in actual offline Chromium",
+        "catalogEntries": 309,
+        "freshApp": true,
+        "fileOpening": "NOT_PASSED: managed file: policy blocks opening"
+      }
+    }
+  ],
+  "screenshots": [
+    "integrated-material-390-de.png",
+    "integrated-material-820-de.png",
+    "integrated-material-1280-de.png"
+  ],
+  "limits": [
+    "Browser download is not proof of file: opening; managed policy still blocks file:",
+    "No independent or learner review",
+    "No Safari/iPad/screen-reader result"
+  ],
+  "ci": "NOT_RUN",
+  "pageErrors": [],
+  "externalRequests": [],
+  "status": "LOCALLY_PASSED for declared final artifact checks"
+}

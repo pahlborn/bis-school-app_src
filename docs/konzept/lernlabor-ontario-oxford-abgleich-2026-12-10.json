@@ -1,0 +1,4346 @@
+{
+  "schema": "lernlabor.quellenabgleich.v1",
+  "date": "2026-12-10",
+  "scope": {
+    "taskId": "BQ-LL-MATERIAL-QUELLEN-20261210-02",
+    "sourceLabCommit": "d2e96d84c1fe82cfdb7dd284976ac23efe0b4e19",
+    "placeMaterialIntegratedCommit": "6c91c723391a96e30dcaac8d5334fcd4ef1649d8",
+    "role": "Actual native Codex Scout /root/scout_lernlabor_ontario_oxford_20261210",
+    "purpose": [
+      "Fachliche Prinzipien vorhandener Laborwege stützen, Optimierungsmöglichkeiten benennen und Quellenabdeckung ehrlich abgrenzen.",
+      "Support the learning principles of existing lab methods, identify improvement opportunities and state source-coverage limits honestly."
+    ],
+    "statusMeaning": {
+      "supported": [
+        "Fachlicher Lernansatz gestützt; konkrete UI-Wirkung nicht geprüft.",
+        "Learning principle supported; effectiveness of the specific interface untested."
+      ],
+      "partial": [
+        "Nur ein Teilaspekt oder eine begründete Erweiterung wird gestützt.",
+        "Only a component or reasoned extension is supported."
+      ],
+      "outside": [
+        "Dieses Fachziel wird von den geprüften Mathematikstellen nicht abgedeckt.",
+        "This subject-specific goal is outside the reviewed mathematics passages."
+      ]
+    },
+    "potentialIsImplemented": false,
+    "potentialMeaning": [
+      "Optimierungsvorschläge sind Schlussfolgerungen der Analyse, keine automatisch umgesetzten Funktionen oder von Peter beschlossenen Regeln.",
+      "Improvement suggestions are analysis inferences, not automatically implemented features or rules decided by Peter."
+    ],
+    "globalLimit": [
+      "Eine Quellenaussage oder ein gleicher Lerngegenstand ist kein Wirksamkeitsnachweis für die konkrete Oberfläche oder jedes Kind. Die eigenen Rückmeldungen zu A/B bleiben davon getrennt.",
+      "A source statement or matching topic is not effectiveness evidence for the interface or every child. Personal A/B reviews remain separate."
+    ],
+    "exclusions": [
+      "No new task families or annual curriculum estimate.",
+      "No product/app/assessment/adaptive-control changes.",
+      "No claim that all451 source pages were deeply read.",
+      "No validation of grammar, music, library rules, scientific causes or experimental method from mathematics sources."
+    ]
+  },
+  "sources": {
+    "ontario1": {
+      "title": "The Ontario Curriculum, Grades1–8: Mathematics,2020 — supplied Grade3 extract, part1",
+      "type": "Curriculum expectations and teacher examples; not an interface-effectiveness study",
+      "version": "Curriculum2020; supplied history lists B-strand examples added February2024",
+      "providedFile": "Mathematics-Grade3-Teil1-S1-148.pdf",
+      "pdfPageCount": 148,
+      "pdfPageConvention": "One-based page in this split PDF; EXTRACT footer is one less.",
+      "notes": [
+        "The file contains general framework, Grade3 expectations and teacher supports. Exact inspected sections are listed below.",
+        "The source includes a verified numerical typo in one B2.3 example; see sourceErrata."
+      ],
+      "sha256": "9e6cd34e2bb447f6a713f628a4d75660953cca2272455fe16cad69a0374254fa"
+    },
+    "ontario2": {
+      "title": "The Ontario Curriculum, Grades1–8: Mathematics,2020 — supplied Grade3 extract, part2",
+      "type": "Curriculum expectations, teacher examples and glossary; not a learning-effect study",
+      "version": "Same supplied extract as part1",
+      "providedFile": "Mathematics-Grade3-Teil2-S149-291.pdf",
+      "pdfPageCount": 143,
+      "combinedPdfPageOffset": 148,
+      "pdfPageConvention": "One-based page in part2; combined PDF page=part2page+148; EXTRACT footer=part2page+147.",
+      "notes": [
+        "The glossary includes terms beyond Grade3; a glossary definition alone does not prove a Grade3 expectation."
+      ],
+      "sha256": "70bf32e9bc7a2b16715d52b41ddda71f2739fa1025cff3a984ef0d152082f456"
+    },
+    "oxford": {
+      "title": "Oxford Mathematics Primary Years Programme3, Annie Facchinetti, Oxford University Press2019",
+      "type": "Student textbook and worked/independent practice; not a digital-interface study",
+      "version": "2019; ISBN9780190312220",
+      "providedFile": "790286689-Mathematics-PYP-3-Annie-Facchinetti-Oxford-2019.pdf",
+      "pdfPageCount": 160,
+      "pdfPageConvention": "Printed page+3=one-based PDF page.",
+      "notes": [
+        "Selected task pages and diagrams were inspected. No book graphics or long passages are reproduced.",
+        "Oxford and Ontario have different number ranges and curriculum emphases; neither is treated as the current school evaluation."
+      ],
+      "sha256": "7356fc8d6e5fba0c24161e60f1b8a5b7239e69265079106e5a57e01be411e1b1"
+    }
+  },
+  "profiles": {
+    "place-material": {
+      "status": "supported",
+      "topic": [
+        "Stellenwerte tauschen",
+        "Exchange place values"
+      ],
+      "summary": [
+        "Proportionale Flächen, Stangen und Einer sowie der wertgleiche Tausch sind ausdrücklich gestützt.",
+        "Proportional flats, rods, units and equal-value exchanges are explicitly supported."
+      ],
+      "supported": [
+        "Ontario verbindet 1, 10 und 100 mit Mengenbildern und lässt Zahlen durch Tauschen anders darstellen. Das neue D1-Material setzt dieses Prinzip um.",
+        "Ontario connects 1, 10 and 100 to quantity models and represents the same number through exchanges. The new D1 materials apply that principle."
+      ],
+      "potential": [
+        "Vor dem Tausch vorhersagen lassen, welche Stückzahlen sich ändern und welcher Gesamtwert bleibt. Große Restmengen ausdrücklich zählen lassen.",
+        "Ask for a prediction of which piece counts change and which total stays fixed. Explicitly account for any large remaining quantity."
+      ],
+      "limit": [
+        "Ein Materialbild bestätigt noch keine sichere Übertragung auf andere Zahlen; die konkrete Oberfläche ist nicht auf Lernwirkung geprüft.",
+        "A material model does not establish transfer to other numbers; the interface has not been tested for learning effects."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.1: compose/decompose; conservation and non-standard decompositions",
+          "pdfPages": [
+            75,
+            77,
+            78,
+            79
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Place value",
+          "pdfPages": [
+            5,
+            6
+          ],
+          "printedPages": [
+            2,
+            3
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B1.5: 10×10 grids and place-value magnitude",
+          "pdfPages": [
+            83,
+            84,
+            86
+          ]
+        },
+        {
+          "source": "ontario2",
+          "section": "Glossary: base ten materials",
+          "pdfPages": [
+            55
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "place-build": {
+      "status": "supported",
+      "topic": [
+        "Zahl aufbauen und Null",
+        "Build a number and use zero"
+      ],
+      "summary": [
+        "Stellenwerttafel, Material und ausgeschriebene Zerlegung passen zum beschriebenen Lernziel.",
+        "A place-value chart, materials and expanded notation fit the stated goal."
+      ],
+      "supported": [
+        "Die Quellen verbinden Zahlzeichen mit Mengen und behandeln die Null als Platzhalter. Unterschiedliche Zerlegungen dürfen denselben Wert zeigen.",
+        "The sources connect numerals to quantities and treat zero as a placeholder. Different decompositions may represent the same value."
+      ],
+      "potential": [
+        "Die leere Stelle sichtbar lassen und zwischen Material, Zahlwort und Zahlzeichen wechseln; nicht nur passende Ziffern abfragen.",
+        "Keep an empty place visible and connect materials, number words and numerals rather than only asking for digits."
+      ],
+      "limit": [
+        "Ontario verlangt in B1.1 zunächst Zahlen bis 1000; vierstellige Darstellungen sind dort Erweiterung und werden in Oxford ausdrücklich geübt.",
+        "Ontario B1.1 initially requires numbers to 1000; four-digit representations are an extension there and are explicitly practiced in Oxford."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.1: compose/decompose; conservation and non-standard decompositions",
+          "pdfPages": [
+            75,
+            77,
+            78,
+            79
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Place value",
+          "pdfPages": [
+            5,
+            6
+          ],
+          "printedPages": [
+            2,
+            3
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B1.5: zero and expanded notation",
+          "pdfPages": [
+            83,
+            84
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "place-digit": {
+      "status": "supported",
+      "topic": [
+        "Ziffer und Stellenwert",
+        "Digit and place value"
+      ],
+      "summary": [
+        "Den Wert einer Ziffer über ihre Stelle zu zeigen, wird ausdrücklich empfohlen.",
+        "Showing the value of a digit through its position is explicitly recommended."
+      ],
+      "supported": [
+        "Ontario unterscheidet Ziffer, Zahl und Ziffernwert und veranschaulicht dieselbe Ziffer als Einer, Zehner und Hunderter.",
+        "Ontario distinguishes digit, number and digit value, illustrating one digit as ones, tens and hundreds."
+      ],
+      "potential": [
+        "Dieselbe Ziffer in verschiedenen Stellen mit gleich skalierten Mengenbildern vergleichen und die Null als Platzhalter mitführen.",
+        "Compare the same digit in different places using quantity models at one scale, including zero as a placeholder."
+      ],
+      "limit": [
+        "Eine richtige Auswahl belegt noch nicht, dass die Mengenbeziehung oder eine neue Zahl erklärt werden kann.",
+        "A correct choice does not establish that the quantity relationship or a new number can be explained."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.5: digit, number, value; Number Wipe Out",
+          "pdfPages": [
+            83,
+            84,
+            85
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Place value",
+          "pdfPages": [
+            5,
+            6,
+            8
+          ],
+          "printedPages": [
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "place-step": {
+      "status": "supported",
+      "topic": [
+        "Zehner oder Hunderter verändern",
+        "Change tens or hundreds"
+      ],
+      "summary": [
+        "Veränderungen um Zehner/Hunderter an der Menge nachzuvollziehen, passt zu Stellenwert und Zerlegen.",
+        "Following changes of tens/hundreds in the quantity fits place value and decomposition."
+      ],
+      "supported": [
+        "Ontario verbindet die Zehnerbeziehung mit Material; Oxford lässt bei mehrstelligen Zahlen10/100/1000 hinzufügen und wegnehmen.",
+        "Ontario connects the times-ten relationship to materials; Oxford adds and removes10/100/1000 from multi-digit numbers."
+      ],
+      "potential": [
+        "Bei einem Stellenübergang den nötigen Tausch sichtbar machen und vorher schätzen, welche Stellen sich ändern.",
+        "Make any required exchange visible at a place boundary and predict which places change."
+      ],
+      "limit": [
+        "Eine Regel wie „ändere die Zehnerziffer“ reicht bei Übergängen nicht; Zahlenraum und Vorwissen müssen passen.",
+        "A rule such as “change the tens digit” is insufficient across boundaries; the number range and prior knowledge must fit."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.1/B1.5: quantity, decomposition and times-ten relationship",
+          "pdfPages": [
+            77,
+            78,
+            83,
+            84,
+            86
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Place value: more/less",
+          "pdfPages": [
+            7
+          ],
+          "printedPages": [
+            4
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "compare": {
+      "status": "supported",
+      "topic": [
+        "Zahlen vergleichen",
+        "Compare numbers"
+      ],
+      "summary": [
+        "Der Vergleich von der größten unterschiedlichen Stelle her ist fachlich gestützt.",
+        "Comparing from the greatest differing place is supported."
+      ],
+      "supported": [
+        "Ontario erläutert den Vergleich über Stellenwerte und Bezugszahlen; Oxford ordnet auch vierstellige Zahlen.",
+        "Ontario explains comparison through place values and benchmarks; Oxford also orders four-digit numbers."
+      ],
+      "potential": [
+        "Bei gleichen Hundertern oder Zehnern ausdrücklich zur nächsten Stelle gehen und bei mehreren Kandidaten bis zur eindeutigen Entscheidung vergleichen.",
+        "When hundreds or tens tie, explicitly move to the next place and keep comparing candidates until the result is determined."
+      ],
+      "limit": [
+        "Die Auswahl der kleinsten Zahl erklärt den Weg nicht. Ontarios Grundanforderung endet bei1000; größere Zahlen brauchen passende Vorkenntnisse.",
+        "Selecting the smallest number does not explain the method. Ontario’s core expectation ends at1000; larger numbers require appropriate prior knowledge."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.2: comparison by differing place and benchmark",
+          "pdfPages": [
+            79,
+            80
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Place value: ordering",
+          "pdfPages": [
+            7,
+            8
+          ],
+          "printedPages": [
+            4,
+            5
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "parity": {
+      "status": "supported",
+      "topic": [
+        "Gerade und ungerade",
+        "Even and odd"
+      ],
+      "summary": [
+        "Paare bilden und einen möglichen einzelnen Rest sichtbar lassen, ist in Oxford direkt angelegt.",
+        "Making pairs and showing a possible single remainder is directly used in Oxford."
+      ],
+      "supported": [
+        "Oxford verbindet Zweiergruppen, Zehnerfelder, Zahlenmuster und die letzte Ziffer.",
+        "Oxford connects pairs, ten frames, number patterns and the final digit."
+      ],
+      "potential": [
+        "Zwischen einer Paarmenge und ihrer Zahl wechseln und bei größeren Zahlen begründen, warum vollständige Zehner gerade bleiben.",
+        "Connect a paired quantity to its numeral and explain why complete tens remain even for larger numbers."
+      ],
+      "limit": [
+        "Das Sortieren oder Erkennen der Endziffer allein belegt noch keine Erklärung der Eigenschaft.",
+        "Sorting or recognizing the final digit alone does not establish an explanation of the property."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Odd and even",
+          "pdfPages": [
+            9,
+            10,
+            11
+          ],
+          "printedPages": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "jumps": {
+      "status": "supported",
+      "topic": [
+        "Zahlenstrahlsprünge",
+        "Number-line jumps"
+      ],
+      "summary": [
+        "Startpunkt, Richtung und Schrittweite sichtbar zu verbinden, wird durch die Quellen gestützt.",
+        "Visibly connecting start, direction and step size is supported by the sources."
+      ],
+      "supported": [
+        "Ontario nutzt Zahlenstrahlen für Zerlegungen und Rechenstrategien und verbindet Sprünge mit Gleichungen.",
+        "Ontario uses number lines for decomposition and calculation strategies and connects jumps to equations."
+      ],
+      "potential": [
+        "Neben dem Endpunkt auch einen eigenen Sprung oder eine Vorhersage verlangen; gleiche Abstände und beschriftete Größen erhalten.",
+        "Ask for a self-chosen jump or prediction as well as an endpoint; retain equal spacing and labeled quantities."
+      ],
+      "limit": [
+        "Das Ablesen vorgegebener Sprünge und das selbstständige Konstruieren eines Wegs sind unterschiedliche Anforderungen.",
+        "Reading supplied jumps and independently constructing a method are different demands."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.1: open number lines and equal totals",
+          "pdfPages": [
+            78
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B2.3: number-line strategies",
+          "pdfPages": [
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Addition/subtraction strategies",
+          "pdfPages": [
+            15,
+            23,
+            24
+          ],
+          "printedPages": [
+            12,
+            20,
+            21
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "parts-whole": {
+      "status": "supported",
+      "topic": [
+        "Ganzes und fehlender Teil",
+        "Whole and missing part"
+      ],
+      "summary": [
+        "Ganzes, bekannte Teile und fehlenden Teil getrennt darzustellen, ist fachlich gestützt.",
+        "Separating the whole, known parts and missing part is supported."
+      ],
+      "supported": [
+        "Ontario nennt Teil-Ganzes-Modelle und zeigt verschiedene Gleichungen zu derselben fehlenden Teilmenge; Oxford verwendet Aufgabenfamilien und Umkehraufgaben.",
+        "Ontario names part-whole models and shows different equations for the same missing part; Oxford uses fact families and inverse operations."
+      ],
+      "potential": [
+        "Die unbekannte Menge vor dem Rechnen markieren und zwischen Ergänzen und Wegnehmen eine zu den Zahlen passende Strategie wählen.",
+        "Mark the unknown before calculating and choose counting on or subtraction to suit the numbers."
+      ],
+      "limit": [
+        "Die bekannte Gesamtmenge darf nicht als neue Rechenaufgabe mit bereits vorweggenommenem Ergebnis erscheinen.",
+        "The known total should not become a new calculation that already assumes the missing result."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.3: part-whole models",
+          "pdfPages": [
+            102
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B2.5: missing-part situation and equations",
+          "pdfPages": [
+            112
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Inverse operations",
+          "pdfPages": [
+            31,
+            32,
+            33
+          ],
+          "printedPages": [
+            28,
+            29,
+            30
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "parts-compose": {
+      "status": "supported",
+      "topic": [
+        "Gleichwertig zerlegen",
+        "Equivalent decompositions"
+      ],
+      "summary": [
+        "Mehrere Zerlegungen mit gleichbleibendem Ganzen werden ausdrücklich gefordert.",
+        "Different decompositions preserving the same whole are explicitly required."
+      ],
+      "supported": [
+        "Ontario beschreibt nichtstandardisierte Stellenwertzerlegungen und Werterhaltung; Oxford verbindet Zerlegen, Umordnen und günstige Teilrechnungen.",
+        "Ontario describes nonstandard place-value decompositions and conservation; Oxford connects decomposition, rearrangement and useful subcalculations."
+      ],
+      "potential": [
+        "Nach einer Auswahl eine eigene andere Zerlegung legen oder notieren und die Gleichheit der Gesamtmengen begründen lassen.",
+        "After choosing, build or write another decomposition and explain why the totals are equal."
+      ],
+      "limit": [
+        "Eine andere Reihenfolge allein ist nicht immer ein anderer gedanklicher Lösungsweg.",
+        "A different order alone is not always a different reasoning strategy."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.1: compose/decompose; conservation and non-standard decompositions",
+          "pdfPages": [
+            75,
+            77,
+            78,
+            79
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Place value",
+          "pdfPages": [
+            5,
+            6
+          ],
+          "printedPages": [
+            2,
+            3
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Addition mental strategies; number relationships",
+          "pdfPages": [
+            15,
+            47,
+            48
+          ],
+          "printedPages": [
+            12,
+            44,
+            45
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "calculate": {
+      "status": "supported",
+      "topic": [
+        "Passende Kopfrechenstrategie",
+        "Choose a mental strategy"
+      ],
+      "summary": [
+        "Zerlegen, Ergänzen, Zehnerübergang und Ausgleichen werden ausdrücklich als wählbare Strategien beschrieben.",
+        "Decomposition, counting on, bridging tens and compensation are explicitly described as selectable strategies."
+      ],
+      "supported": [
+        "Ontario macht die Strategiewahl von den konkreten Zahlen abhängig und erlaubt Notizen und Diagramme; Schnelligkeit ist nicht das Ziel.",
+        "Ontario makes strategy choice depend on the actual numbers and allows jottings and diagrams; speed is not the goal."
+      ],
+      "potential": [
+        "Bei kleinem Abstand Ergänzen, bei fast runden Zahlen Ausgleichen und bei Stellenanteilen Zerlegen begründet anbieten; jeweils einen überschaubaren Schritt zeigen.",
+        "Use counting on for small differences, compensation near round numbers and decomposition for place-value parts, with one manageable step at a time."
+      ],
+      "limit": [
+        "Ontario B2.3 fokussiert Ergebnisse bis 1000. Größere Laborzahlen erweitern diesen Rahmen; ein einziges Familienmuster ist kein Eignungsnachweis für jede Aufgabe.",
+        "Ontario B2.3 focuses on totals to 1000. Larger lab values extend that range; one family pattern does not establish suitability for every task."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.3: mental strategies, number lines, part-whole models, strategy choice",
+          "pdfPages": [
+            100,
+            101,
+            102,
+            103
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Addition/subtraction mental strategies",
+          "pdfPages": [
+            13,
+            14,
+            15,
+            22,
+            23,
+            24,
+            25
+          ],
+          "printedPages": [
+            10,
+            11,
+            12,
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "round": {
+      "status": "supported",
+      "topic": [
+        "Runden mit Nachbarwerten",
+        "Round using neighboring values"
+      ],
+      "summary": [
+        "Nachbarzehner/-hunderter, Mitte und Abstand sichtbar zu machen, passt direkt zu Ontario.",
+        "Showing neighboring tens/hundreds, midpoint and distance directly fits Ontario."
+      ],
+      "supported": [
+        "B1.3 lässt Zahlen relativ zur Mitte auf dem Zahlenstrahl einordnen und die Entscheidung erklären.",
+        "B1.3 places numbers relative to the midpoint on a number line and asks for an explanation."
+      ],
+      "potential": [
+        "Den ursprünglichen Wert, beide Nachbarn und die Mitte gleichzeitig zeigen; bei genau halber Entfernung die vereinbarte Rundungsregel nennen.",
+        "Show the original value, both neighbors and the midpoint together; state the rounding convention at an exact midpoint."
+      ],
+      "limit": [
+        "Runden ist kontextabhängig. Eine passende Auswahl zeigt noch keine Begründung; die Unterrichtsquellen prüfen keine konkrete digitale Maske.",
+        "Rounding depends on context. A matching choice does not explain the decision; the sources do not test a particular digital interface."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.3: nearest ten/hundred, midpoint and context",
+          "pdfPages": [
+            80,
+            81
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "round-thousand": {
+      "status": "partial",
+      "topic": [
+        "Auf Tausender runden",
+        "Round to thousands"
+      ],
+      "summary": [
+        "Das Nachbarwert-Prinzip ist gestützt; Runden auf Tausender erweitert die hier geprüfte Ontario-Anforderung.",
+        "The neighboring-value principle is supported; rounding to thousands extends the reviewed Ontario expectation."
+      ],
+      "supported": [
+        "Ontario B1.3 behandelt Zehner und Hunderter. Oxford behandelt größere Stellenwerte, liefert in den geprüften Stellen jedoch keinen direkten Tausenderrundungsauftrag.",
+        "Ontario B1.3 addresses tens and hundreds. Oxford treats larger place values, but the reviewed passages do not directly set rounding-to-thousands tasks."
+      ],
+      "potential": [
+        "Den größeren Zahlenraum als Erweiterung kennzeichnen und zuerst den Abstand zu beiden Nachbartausendern prüfen lassen.",
+        "Label the larger number range as an extension and first compare distances to the neighboring thousands."
+      ],
+      "limit": [
+        "Dies ist eine begründete Übertragung des Prinzips, keine Bestätigung der Klassenstufenpassung dieser konkreten Aufgabe.",
+        "This is a reasoned extension of the principle, not confirmation of the grade-level fit of this specific task."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.3: nearest ten/hundred, midpoint and context",
+          "pdfPages": [
+            80,
+            81
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Place value of larger numbers",
+          "pdfPages": [
+            5,
+            7,
+            8
+          ],
+          "printedPages": [
+            2,
+            4,
+            5
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "estimate": {
+      "status": "supported",
+      "topic": [
+        "Schätzen und Plausibilität",
+        "Estimate and check reasonableness"
+      ],
+      "summary": [
+        "Runden für eine passende Größenordnung und zur Plausibilitätskontrolle wird ausdrücklich gestützt.",
+        "Rounding for an appropriate approximation and reasonableness check is explicitly supported."
+      ],
+      "supported": [
+        "Ontario verbindet die Rundungsgenauigkeit mit dem Zweck und fordert fortlaufende Plausibilitätsprüfungen.",
+        "Ontario connects rounding precision to purpose and encourages ongoing reasonableness checks."
+      ],
+      "potential": [
+        "Schätzung und genaue Rechnung getrennt beschriften und fragen, ob die Genauigkeit für die Situation ausreicht.",
+        "Label estimate and exact calculation separately and ask whether the precision is adequate for the situation."
+      ],
+      "limit": [
+        "Grob runden ist nicht automatisch falsch; die Fragestellung bestimmt die nötige Genauigkeit. Größere Summen können Ontarios Zahlenraum erweitern.",
+        "Coarse rounding is not automatically wrong; the question determines the required precision. Larger totals may extend Ontario’s number range."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.3: nearest ten/hundred, midpoint and context",
+          "pdfPages": [
+            80,
+            81
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B2.3: estimation and reasonableness",
+          "pdfPages": [
+            100,
+            102
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "estimate-compare": {
+      "status": "supported",
+      "topic": [
+        "Genauigkeit zweier Schätzungen",
+        "Compare estimate accuracy"
+      ],
+      "summary": [
+        "Schätzungen mit dem genauen Wert und ihrem Abstand zu vergleichen, passt zum Genauigkeitsprinzip.",
+        "Comparing estimates to the exact value and their distances fits the precision principle."
+      ],
+      "supported": [
+        "Ontario erläutert die unterschiedliche Genauigkeit von Zehner- und Hunderterrundung und den Bezug zum Verwendungszweck.",
+        "Ontario explains differing precision of rounding to tens and hundreds and its relation to purpose."
+      ],
+      "potential": [
+        "Erst beide Schätzungen erzeugen, dann den Abstand zum tatsächlichen Ergebnis sichtbar vergleichen.",
+        "Generate both estimates first, then visibly compare their distances from the actual result."
+      ],
+      "limit": [
+        "Die feinere Rundung jedes Summanden garantiert bei Summen nicht in jedem Zahlenfall den kleinsten Gesamtfehler; der konkrete Vergleich muss gerechnet werden.",
+        "Finer rounding of each addend does not guarantee the smallest total error for every sum; the actual comparison must be calculated."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.3: nearest ten/hundred, midpoint and context",
+          "pdfPages": [
+            80,
+            81
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B2.3: reasonableness",
+          "pdfPages": [
+            102
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "inverse-check": {
+      "status": "supported",
+      "topic": [
+        "Mit Umkehraufgabe prüfen",
+        "Check using an inverse operation"
+      ],
+      "summary": [
+        "Die eigene Rechnung durch eine passende Umkehraufgabe zu kontrollieren, wird ausdrücklich gestützt.",
+        "Checking a calculation using a suitable inverse operation is explicitly supported."
+      ],
+      "supported": [
+        "Oxford verbindet Addition und Subtraktion in Aufgabenfamilien und verwendet Umkehraufgaben zum Prüfen.",
+        "Oxford connects addition and subtraction in fact families and uses inverse operations for checking."
+      ],
+      "potential": [
+        "Die ursprüngliche unbekannte Größe und die Kontrollgleichung unterscheiden; erst lösen, anschließend unabhängig zurückprüfen.",
+        "Distinguish the original unknown from the checking equation; solve first and then check back independently."
+      ],
+      "limit": [
+        "Eine vorgegebene Kontrollrechnung zu erkennen ist weniger als selbst eine passende Gegenprobe zu bilden.",
+        "Recognizing a supplied check is less demanding than generating a suitable check independently."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Inverse operations; check by undoing",
+          "pdfPages": [
+            31,
+            32,
+            33,
+            49
+          ],
+          "printedPages": [
+            28,
+            29,
+            30,
+            46
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B2.1: inverse relationships",
+          "pdfPages": [
+            95,
+            96
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "story": {
+      "status": "supported",
+      "topic": [
+        "Sachaufgabe modellieren",
+        "Model a word problem"
+      ],
+      "summary": [
+        "Text, bekannte Größen, Unbekannte und Rechnung miteinander zu verbinden, wird fachlich gestützt.",
+        "Connecting text, known quantities, unknown and calculation is supported."
+      ],
+      "supported": [
+        "Ontario lässt verschiedene Problemstrukturen zeichnen oder handelnd darstellen und zugehörige Gleichungen formulieren.",
+        "Ontario draws or acts out different problem structures and formulates related equations."
+      ],
+      "potential": [
+        "Die gesuchte Menge markieren, passende Einheiten mitführen und bei zwei Schritten das Zwischenergebnis mit seiner Bedeutung festhalten.",
+        "Mark the requested quantity, retain units and record the meaning of intermediate results in two-step problems."
+      ],
+      "limit": [
+        "Schlüsselwörter allein bestimmen die Rechenart nicht. Vierstellige Aufgaben gehen über Ontarios Kernzahlenraum bis 1000 hinaus.",
+        "Keywords alone do not determine the operation. Four-digit tasks exceed Ontario’s core range to 1000."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.5: drawing situations and unknowns",
+          "pdfPages": [
+            107,
+            110,
+            111,
+            112
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Subtraction word problems and inverse operations",
+          "pdfPages": [
+            25,
+            31,
+            33,
+            34
+          ],
+          "printedPages": [
+            22,
+            28,
+            30,
+            31
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "story-total": {
+      "status": "supported",
+      "topic": [
+        "Ganzes im Text erkennen",
+        "Identify the whole in a story"
+      ],
+      "summary": [
+        "Bekannte Gesamtmenge und Teilmengen im Text zu unterscheiden, passt zum Modellieren von Sachaufgaben.",
+        "Distinguishing the known total from parts in a text fits modeling word problems."
+      ],
+      "supported": [
+        "Ontario variiert, ob ein Ganzes oder ein Teil unbekannt ist; die Struktur der Situation bestimmt die Gleichung.",
+        "Ontario varies whether a whole or part is unknown; the structure determines the equation."
+      ],
+      "potential": [
+        "Das Ganze im Text markieren und erst danach entscheiden, ob überhaupt gerechnet werden muss.",
+        "Mark the whole in the text, then decide whether any calculation is needed."
+      ],
+      "limit": [
+        "Eine bereits angegebene Gesamtmenge soll nicht durch eine überflüssige Rechnung verdeckt werden.",
+        "An already stated total should not be obscured by an unnecessary calculation."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.5: unknown whole or part",
+          "pdfPages": [
+            111,
+            112
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Inverse-operation fact families",
+          "pdfPages": [
+            32
+          ],
+          "printedPages": [
+            29
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "story-operation": {
+      "status": "supported",
+      "topic": [
+        "Rechenart begründen",
+        "Explain the operation"
+      ],
+      "summary": [
+        "Die Rechenart aus der Handlung und der unbekannten Menge zu begründen, ist gestützt.",
+        "Explaining the operation from the action and unknown quantity is supported."
+      ],
+      "supported": [
+        "Ontario unterscheidet mehrere Additions-/Subtraktionssituationen und verbindet dieselbe Situation mit unterschiedlichen Gleichungen.",
+        "Ontario distinguishes several addition/subtraction situations and connects one situation to different equations."
+      ],
+      "potential": [
+        "Zuerst erzählen oder skizzieren lassen, was mit der Menge geschieht; danach eine Rechnung zuordnen.",
+        "First describe or sketch what happens to the quantity, then match a calculation."
+      ],
+      "limit": [
+        "Ein einzelnes Signalwort wie „mehr“ oder „übrig“ ist keine verlässliche Rechenregel.",
+        "A single signal word such as “more” or “left” is not a reliable operation rule."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.5: situation and equation",
+          "pdfPages": [
+            110,
+            111,
+            112
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Inverse operations",
+          "pdfPages": [
+            31,
+            32
+          ],
+          "printedPages": [
+            28,
+            29
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "story-method": {
+      "status": "partial",
+      "topic": [
+        "Sachaufgabe erklären und kontrollieren",
+        "Explain and check a word problem"
+      ],
+      "summary": [
+        "Modellieren, Einheiten und Plausibilität sind gestützt; eine Auswahl über gute Arbeitsweisen zeigt diese Handlungen nur indirekt.",
+        "Modeling, units and reasonableness are supported; a choice about good work habits only indirectly shows these actions."
+      ],
+      "supported": [
+        "Ontario verlangt das Darstellen und Erklären konkreter Rechenwege, nicht nur das Erkennen einer Beschreibung.",
+        "Ontario asks for representing and explaining actual methods, not only recognizing descriptions."
+      ],
+      "potential": [
+        "Den gewählten Ratschlag an einer kurzen eigenen Rechnung oder Skizze umsetzen lassen.",
+        "Apply the chosen advice in a short calculation or sketch."
+      ],
+      "limit": [
+        "Eine richtige Metaauswahl belegt nicht, dass eine Sachaufgabe selbstständig gelöst oder vollständig beschriftet wird.",
+        "A correct meta-level choice does not establish independent solving or complete labeling."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.3/B2.5: explaining and modeling",
+          "pdfPages": [
+            100,
+            102,
+            110,
+            111,
+            112
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Explain mental methods; check answers",
+          "pdfPages": [
+            33,
+            49
+          ],
+          "printedPages": [
+            30,
+            46
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "groups": {
+      "status": "supported",
+      "topic": [
+        "Gleiche Gruppen und Punktefelder",
+        "Equal groups and arrays"
+      ],
+      "summary": [
+        "Gleich große Gruppen, Reihen/Spalten und passende Malaufgaben werden ausdrücklich verbunden.",
+        "Equal groups, rows/columns and corresponding multiplication are explicitly connected."
+      ],
+      "supported": [
+        "Ontario verwendet Gruppen und Arrays und verbindet sie mit wiederholtem Addieren, Zählen und Division; Oxford zeigt passende Punktefelder.",
+        "Ontario uses groups and arrays and connects them to repeated addition, skip counting and division; Oxford shows corresponding arrays."
+      ],
+      "potential": [
+        "Sichtbar unterscheiden, wie viele Gruppen es gibt und wie viele Dinge jede enthält; dieselbe Menge als Array und Rechnung zeigen.",
+        "Distinguish the number of groups from the amount in each, and show the same quantity as an array and equation."
+      ],
+      "limit": [
+        "Die Darstellung muss zu den konkreten Faktoren passen. Gleiches Ergebnis allein belegt noch keine passende Gruppierung.",
+        "The representation must match the actual factors. An equal result alone does not establish an appropriate grouping."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.6/B2.7: arrays, equal groups, known/unknown quantities",
+          "pdfPages": [
+            112,
+            113,
+            116,
+            117,
+            118
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Multiplication facts and mental strategies",
+          "pdfPages": [
+            35,
+            36,
+            37,
+            39,
+            40,
+            41
+          ],
+          "printedPages": [
+            32,
+            33,
+            34,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "groups-fact": {
+      "status": "supported",
+      "topic": [
+        "Malfakten ableiten",
+        "Derive multiplication facts"
+      ],
+      "summary": [
+        "Bekannte Malfakten zum Ableiten weiterer Aufgaben zu verwenden, wird gestützt.",
+        "Using known multiplication facts to derive others is supported."
+      ],
+      "supported": [
+        "Ontario beginnt bei 2, 5 und 10 und verbindet weitere Fakten damit; Oxford nutzt Verdoppeln, Halbieren und Umkehraufgaben.",
+        "Ontario starts with 2, 5 and 10 and connects other facts to them; Oxford uses doubling, halving and inverse operations."
+      ],
+      "potential": [
+        "Bei einem unsicheren Fakt ein passendes Punktefeld oder eine nahe bekannte Aufgabe anbieten und den Zusammenhang erklären lassen.",
+        "For an uncertain fact, offer a matching array or nearby known fact and ask for the connection."
+      ],
+      "limit": [
+        "Das schnelle richtige Zahlenergebnis allein zeigt keine abgeleitete Strategie; zusätzliche Reihen sind nicht automatisch dieselbe Ontario-Abrufanforderung.",
+        "A quick correct result alone does not show a derived strategy; additional tables are not automatically the same Ontario recall expectation."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.2/B2.6: recall of2,5,10 and extension through representations",
+          "pdfPages": [
+            96,
+            97,
+            100,
+            112,
+            113,
+            116
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Multiplication/division mental strategies",
+          "pdfPages": [
+            37,
+            39,
+            40,
+            41
+          ],
+          "printedPages": [
+            34,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "groups-sequence": {
+      "status": "supported",
+      "topic": [
+        "In gleichen Schritten zählen",
+        "Skip-count by equal steps"
+      ],
+      "summary": [
+        "Gleich große Schritte mit Gruppen und Malfakten zu verbinden, ist direkt gestützt.",
+        "Connecting equal steps to groups and multiplication facts is directly supported."
+      ],
+      "supported": [
+        "Ontario und Oxford führen Zählfolgen auf wiederholte Gruppen zurück.",
+        "Ontario and Oxford connect counting sequences to repeated groups."
+      ],
+      "potential": [
+        "Nicht nur die nächste Zahl wählen lassen: Schrittweite markieren und eine Stelle als Anzahl gleicher Gruppen erklären.",
+        "Ask for more than the next number: mark the step size and explain one position as a number of equal groups."
+      ],
+      "limit": [
+        "Eine Folge fortzusetzen ist keine vollständige Prüfung des Multiplikationsverständnisses.",
+        "Continuing a sequence does not fully assess understanding of multiplication."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B2.2/B2.7: skip counting and jumps",
+          "pdfPages": [
+            97,
+            100,
+            116,
+            117
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Multiplication mental strategies",
+          "pdfPages": [
+            39
+          ],
+          "printedPages": [
+            36
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "fraction": {
+      "status": "supported",
+      "topic": [
+        "Bruch als gleich große Teile",
+        "Fractions as equal parts"
+      ],
+      "summary": [
+        "Gleich große Teile eines klar bestimmten Ganzen und die Verbindung zur Bruchschreibweise sind direkt gestützt.",
+        "Equal parts of a clearly specified whole and their connection to fraction notation are directly supported."
+      ],
+      "supported": [
+        "Ontario nutzt gleiches Teilen und gleichwertige Brüche; Oxford lässt Flächen markieren, zuordnen und selbst teilen.",
+        "Ontario uses equal sharing and equivalent fractions; Oxford shades, matches and partitions areas."
+      ],
+      "potential": [
+        "Das Ganze und die gleich großen Teile zuerst benennen; anschließend eine eigene Darstellung derselben Menge ermöglichen.",
+        "Identify the whole and equal parts first, then allow an original representation of the same quantity."
+      ],
+      "limit": [
+        "Eine Bildauswahl prüft Erkennen; sie zeigt nicht automatisch, ob das Kind ein Ganzes selbst gleichmäßig teilen kann.",
+        "Picture choice assesses recognition; it does not automatically show independent equal partitioning."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.6/B1.7: equal sharing and equivalent fractions",
+          "pdfPages": [
+            86,
+            88,
+            91,
+            92,
+            93
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Fractions",
+          "pdfPages": [
+            51,
+            52,
+            53,
+            54
+          ],
+          "printedPages": [
+            48,
+            49,
+            50,
+            51
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "fraction-set": {
+      "status": "supported",
+      "topic": [
+        "Bruchteil einer Menge",
+        "Fraction of a set"
+      ],
+      "summary": [
+        "Eine Menge in gleich große Gruppen zu teilen, verbindet Brüche sinnvoll mit Division.",
+        "Partitioning a set into equal groups meaningfully connects fractions to division."
+      ],
+      "supported": [
+        "Ontario behandelt gleiche Teilmengen beim Teilen und beschreibt den Zusammenhang zwischen Bruchteilen und gleich großen Gruppen.",
+        "Ontario treats equal shares and describes the link between fractional parts and equal groups."
+      ],
+      "potential": [
+        "Alle Gegenstände und die Anzahl gleich großer Gruppen sichtbar halten und eine ausgewählte Teilmenge zur Schreibweise verbinden.",
+        "Keep all objects and the number of equal groups visible, connecting a selected share to its notation."
+      ],
+      "limit": [
+        "Eine Bruchfläche und ein Bruchteil einer Gegenstandsmenge sind verschiedene Darstellungen; das jeweilige Ganze muss ausdrücklich feststehen.",
+        "A fraction area and a fraction of a set are different representations; the whole must be explicit in each."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "B1.6: equal sharing; B2.7 connection to division",
+          "pdfPages": [
+            86,
+            88,
+            118
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "fraction-compare": {
+      "status": "supported",
+      "topic": [
+        "Brüche am selben Ganzen vergleichen",
+        "Compare fractions of one whole"
+      ],
+      "summary": [
+        "Gleich lange Ganze und gleichmäßige Teilungen als Vergleichsbasis sind fachlich gestützt.",
+        "Equal-sized wholes and equal partitions as a comparison basis are supported."
+      ],
+      "supported": [
+        "Oxford legt Brüche auf gleich lange Zahlenstrahlen und vergleicht Teilgrößen; Ontario erklärt gleichwertige Brüche.",
+        "Oxford places fractions on equal-length number lines and compares part sizes; Ontario explains equivalence."
+      ],
+      "potential": [
+        "Ganze gleich groß halten und nicht aus der Nennerzahl allein auf die Größe eines beliebigen Bruchs schließen.",
+        "Keep the wholes the same size and do not infer an arbitrary fraction’s size from its denominator alone."
+      ],
+      "limit": [
+        "Die Regel „größerer Nenner, kleinerer Teil“ passt hier zu Stammbrüchen am selben Ganzen, nicht zu jedem Bruchvergleich.",
+        "“Larger denominator, smaller part” applies here to unit fractions of one whole, not every fraction comparison."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Fractions: equal parts; comparing number lines",
+          "pdfPages": [
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "printedPages": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B1.7: equivalent quantities",
+          "pdfPages": [
+            91,
+            92,
+            93
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "fraction-line": {
+      "status": "supported",
+      "topic": [
+        "Bruch auf dem Zahlenstrahl",
+        "Locate a fraction on a number line"
+      ],
+      "summary": [
+        "Brüche als Position und Abstand auf einem gleichmäßig geteilten Zahlenstrahl zu zeigen, ist in Oxford ausdrücklich vorgesehen.",
+        "Showing fractions as positions and distances on an equally partitioned number line is explicit in Oxford."
+      ],
+      "supported": [
+        "Oxford verbindet Viertel und Achtel mit derselben Strecke und verlangt Zuordnung und Begründung gleichwertiger Brüche.",
+        "Oxford connects fourths and eighths to the same segment and asks for matching and explanations of equivalence."
+      ],
+      "potential": [
+        "Drei Viertel und sechs Achtel gemeinsam markieren; später eine Teilung selbst herstellen lassen.",
+        "Mark three fourths and six eighths together; later construct a partition independently."
+      ],
+      "limit": [
+        "Vorgegebene Achtelmarken helfen bei der Eingabe, prüfen aber nicht, ob gleiche Abstände selbst konstruiert werden.",
+        "Supplied eighth marks support input but do not assess independent construction of equal intervals."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Fractions on number lines",
+          "pdfPages": [
+            55,
+            56,
+            57
+          ],
+          "printedPages": [
+            52,
+            53,
+            54
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B1.7: fourths/eighths equivalence",
+          "pdfPages": [
+            91,
+            92,
+            93
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "fraction-build": {
+      "status": "supported",
+      "topic": [
+        "Bruch selbst darstellen",
+        "Create a fraction representation"
+      ],
+      "summary": [
+        "Eine vorgegebene Bruchmenge selbst zu markieren, passt direkt zu den Oxford-Aufgaben.",
+        "Shading a specified fraction directly fits Oxford tasks."
+      ],
+      "supported": [
+        "Oxford verlangt sowohl das Markieren vorgegebener Teile als auch eigenes gleichmäßiges Teilen.",
+        "Oxford asks both for shading given parts and for independent equal partitioning."
+      ],
+      "potential": [
+        "Verschiedene gültige Anordnungen vergleichen und zusätzlich begründen lassen, warum die Teile zusammen dasselbe Ganze bilden.",
+        "Compare different valid arrangements and explain why the parts form the same whole."
+      ],
+      "limit": [
+        "Das feste 2×4-Raster prüft das Markieren von 3/8, nicht das selbstständige Erzeugen einer Achtelteilung.",
+        "The fixed 2×4 grid assesses shading 3/8, not independently creating eighths."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Fractions: shading and partitioning",
+          "pdfPages": [
+            51,
+            53,
+            54
+          ],
+          "printedPages": [
+            48,
+            50,
+            51
+          ]
+        },
+        {
+          "source": "ontario1",
+          "section": "B1.6/B1.7: equal sharing",
+          "pdfPages": [
+            88,
+            91,
+            92
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "area": {
+      "status": "supported",
+      "topic": [
+        "Fläche mit Einheiten bedecken",
+        "Cover area with units"
+      ],
+      "summary": [
+        "Fläche als Bedeckung mit gleich großen Einheitsflächen ohne Lücken oder Überlappungen ist ausdrücklich gestützt.",
+        "Area as coverage by equal units without gaps or overlaps is explicitly supported."
+      ],
+      "supported": [
+        "Ontario und Oxford zählen Einheitsquadrate und vergleichen unterschiedliche Formen mit gleichem Flächeninhalt.",
+        "Ontario and Oxford count unit squares and compare different shapes with equal area."
+      ],
+      "potential": [
+        "Einheitsflächen selbst legen, gleiche Fläche anders anordnen und den Bezug von Reihen/Spalten zur Multiplikation erklären lassen.",
+        "Place units independently, rearrange the same area and explain the connection between rows/columns and multiplication."
+      ],
+      "limit": [
+        "Ein Ergebnisfeld oder eine Formel allein zeigt weder lückenloses Bedecken noch den Unterschied zur Randlänge.",
+        "An answer box or formula alone shows neither complete coverage nor the difference from boundary length."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.7/E2.8/E2.9: covering, conservation, gaps and area units",
+          "pdfPages": [
+            42,
+            43,
+            46,
+            47,
+            48
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Length and area: square units",
+          "pdfPages": [
+            73,
+            74,
+            75
+          ],
+          "printedPages": [
+            70,
+            71,
+            72
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "perimeter": {
+      "status": "supported",
+      "topic": [
+        "Umfang als Randlänge",
+        "Perimeter as boundary length"
+      ],
+      "summary": [
+        "Den vollständigen Rand zu verfolgen und seine Längen zu addieren, ist direkt in Ontario verankert.",
+        "Following the complete boundary and adding its lengths is explicit in Ontario."
+      ],
+      "supported": [
+        "E2.1 unterscheidet Umfang als Längenmessung und lässt Formen mit vorgegebenem Umfang konstruieren.",
+        "E2.1 identifies perimeter as a length measurement and constructs shapes with a given perimeter."
+      ],
+      "potential": [
+        "Rand und Innenfläche unterschiedlich markieren und zwei verschieden geformte Figuren mit gleichem Umfang vergleichen.",
+        "Mark boundary and interior differently and compare differently shaped figures with equal perimeter."
+      ],
+      "limit": [
+        "Eine Rechteckregel genügt nicht zum Umfangsverständnis bei anderen Formen; cm und cm² bleiben getrennt.",
+        "A rectangle rule is insufficient for perimeter understanding on other shapes; keep cm and cm² distinct."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.1: perimeter and construction",
+          "pdfPages": [
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "area-or-perimeter": {
+      "status": "supported",
+      "topic": [
+        "Fläche oder Umfang wählen",
+        "Choose area or perimeter"
+      ],
+      "summary": [
+        "Bedecken und Umranden als unterschiedliche Messhandlungen zu unterscheiden, ist fachlich gestützt.",
+        "Distinguishing covering from tracing a boundary as different measurements is supported."
+      ],
+      "supported": [
+        "Ontario beschreibt Fläche und Umfang als unterschiedliche Größen mit unterschiedlichen Einheiten.",
+        "Ontario describes area and perimeter as different attributes with different units."
+      ],
+      "potential": [
+        "Zur Sachsituation eine kleine Skizze ergänzen: Was wird bedeckt, welcher Rand wird gemessen?",
+        "Add a small sketch to the context: what is covered, and which boundary is measured?"
+      ],
+      "limit": [
+        "Einzelne Wörter wie „Wand“ legen die Größe nicht fest; die konkrete Handlung entscheidet.",
+        "A word such as “wall” does not determine the measure; the actual action does."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.1 and E2.7/E2.9: boundary versus surface",
+          "pdfPages": [
+            30,
+            31,
+            43,
+            47
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Area as square units",
+          "pdfPages": [
+            73
+          ],
+          "printedPages": [
+            70
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "clock": {
+      "status": "supported",
+      "topic": [
+        "Uhrzeit und Zeigerbeziehung",
+        "Clock time and hand relationships"
+      ],
+      "summary": [
+        "Analoges Ablesen und gekoppeltes Zeigerstellen sind fachlich gestützt.",
+        "Analog reading and setting linked clock hands are supported."
+      ],
+      "supported": [
+        "Ontario unterscheidet Stunden- und Minutenskala und fordert Verbindungen zwischen Zeigerstellung und digitaler Zeit; Oxford lässt beide Zeiger zeichnen.",
+        "Ontario distinguishes hour and minute scales and connects hand positions to digital time; Oxford draws both hands."
+      ],
+      "potential": [
+        "Bei Bedarf zuerst nur den Stundenzeiger lesen und die Minutenstellung vorhersagen; dann beide Zeiger und die 60er-Skala verbinden.",
+        "When useful, first read only the hour hand and predict the minute position, then connect both hands and the 60-based scale."
+      ],
+      "limit": [
+        "Ablesen, ein Zielbild wählen und eine Zeit selbst einstellen sind verschiedene Anforderungen. Der Stundenzeiger bewegt sich auch zwischen den Stunden.",
+        "Reading, choosing a target clock and setting time independently are different demands. The hour hand also moves between hours."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.6: analog/digital clocks; distinct hour/minute scales",
+          "pdfPages": [
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Time",
+          "pdfPages": [
+            85,
+            86,
+            87,
+            88
+          ],
+          "printedPages": [
+            82,
+            83,
+            84,
+            85
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "clock-day": {
+      "status": "supported",
+      "topic": [
+        "Tageszeit, AM und PM",
+        "Time of day, AM and PM"
+      ],
+      "summary": [
+        "Uhrzeiten im Tagesablauf und den Wechsel zwischen12- und24-Stunden-Darstellung zu verbinden, ist gestützt.",
+        "Connecting clock times to the day and12-/24-hour notation is supported."
+      ],
+      "supported": [
+        "Ontario zeigt den Zusammenhang mit einer doppelten Zahlenlinie von 0–24 und AM/PM.",
+        "Ontario shows the relationship using a double number line from 0–24 with AM/PM."
+      ],
+      "potential": [
+        "Eindeutigen Tageskontext und die ganze Uhrzeit zusammen zeigen; Mittag und Mitternacht ausdrücklich unterscheiden.",
+        "Show an unambiguous day context with the full time, explicitly distinguishing noon and midnight."
+      ],
+      "limit": [
+        "Eine Uhr ohne Tageskontext unterscheidet morgens und abends nicht; eine12-Stunden-Demo bestätigt allein keine AM/PM-Anwendung.",
+        "A clock without day context cannot distinguish morning and evening; a12-hour demo alone does not establish AM/PM use."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.6: 12-/24-hour double number line and AM/PM",
+          "pdfPages": [
+            41,
+            42
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "elapsed": {
+      "status": "supported",
+      "topic": [
+        "Zeitdauer und spätere Uhrzeit",
+        "Elapsed time and later time"
+      ],
+      "summary": [
+        "Minutenbewegungen und Start-/Endzeit zu verbinden, wird besonders durch Oxford gestützt.",
+        "Connecting minute movement with start/end time is particularly supported by Oxford."
+      ],
+      "supported": [
+        "Oxford verlangt Minutenstrecken und Endzeiten über eine Stundengrenze hinweg; Ontario erklärt die 60er-Struktur der Uhr.",
+        "Oxford asks for minute intervals and finish times crossing an hour; Ontario explains the clock’s60-based structure."
+      ],
+      "potential": [
+        "Start, Sprünge bis zur vollen Stunde und Restminuten sichtbar halten; Uhrzeit und Dauer mit unterschiedlichen Einheiten beschriften.",
+        "Keep the start, jumps to the hour and remaining minutes visible; label clock time and duration distinctly."
+      ],
+      "limit": [
+        "Ontario E2.6 legt den Grade-3-Schwerpunkt auf das Ablesen der Uhrzeit. Eine Uhrzeitdifferenz ist keine Rechnung im Zehnersystem.",
+        "Ontario E2.6 puts the Grade 3 emphasis on reading time. A difference between times is not a base-ten subtraction."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Time: duration and finish times",
+          "pdfPages": [
+            87,
+            88
+          ],
+          "printedPages": [
+            84,
+            85
+          ]
+        },
+        {
+          "source": "ontario2",
+          "section": "E2.6: two questions and60-minute structure",
+          "pdfPages": [
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "timeunits": {
+      "status": "supported",
+      "topic": [
+        "Zeiteinheiten verbinden",
+        "Connect time units"
+      ],
+      "summary": [
+        "Stunden, Minuten und Sekunden in konkreten Zeitbezügen zu verbinden, ist fachlich gestützt.",
+        "Connecting hours, minutes and seconds in meaningful time contexts is supported."
+      ],
+      "supported": [
+        "Oxford fragt Beziehungen zwischen Stunden, Minuten und Sekunden ab; Ontario verbindet sie mit analogen und digitalen Uhren.",
+        "Oxford asks about relationships among hours, minutes and seconds; Ontario connects them to analog and digital clocks."
+      ],
+      "potential": [
+        "Eine reale kurze Tätigkeit schätzen und messen und die Zahl mit ihrer Einheit verbinden.",
+        "Estimate and time a real short activity, connecting the number to its unit."
+      ],
+      "limit": [
+        "Ein auswendig gewusster Umrechnungswert zeigt noch nicht, ob eine Zeitdauer geschätzt oder gemessen werden kann.",
+        "A memorized conversion does not establish estimation or measurement of a duration."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Time units",
+          "pdfPages": [
+            87
+          ],
+          "printedPages": [
+            84
+          ]
+        },
+        {
+          "source": "ontario2",
+          "section": "E2.6: hours, minutes, seconds and24-hour clock",
+          "pdfPages": [
+            37,
+            38,
+            39,
+            41
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "length-units": {
+      "status": "supported",
+      "topic": [
+        "Längeneinheit begründen",
+        "Justify a length unit"
+      ],
+      "summary": [
+        "Einheiten mit bekannten Gegenständen und passender Genauigkeit zu verbinden, wird direkt gestützt.",
+        "Connecting units to familiar objects and appropriate precision is directly supported."
+      ],
+      "supported": [
+        "Ontario nennt Bezugsgrößen für mm/cm/m/km; Oxford schätzt und misst wirkliche Gegenstände.",
+        "Ontario gives benchmarks for mm/cm/m/km; Oxford estimates and measures actual objects."
+      ],
+      "potential": [
+        "Eine persönliche Referenz nennen lassen und eine Schätzung anschließend mit einem echten Messwerkzeug überprüfen.",
+        "Name a personal benchmark and verify an estimate using a real measuring tool."
+      ],
+      "limit": [
+        "Eine passende Einheit auszuwählen ersetzt das tatsächliche Anlegen und Ablesen nicht.",
+        "Choosing a suitable unit does not replace actual alignment and reading."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.1/E2.2: measuring length/perimeter; metric relationships and benchmarks",
+          "pdfPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Length and area",
+          "pdfPages": [
+            71,
+            72,
+            75
+          ],
+          "printedPages": [
+            68,
+            69,
+            72
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "length-convert": {
+      "status": "supported",
+      "topic": [
+        "Dieselbe Länge, andere Einheit",
+        "Same length, different unit"
+      ],
+      "summary": [
+        "Eine unveränderte Länge in verschiedenen Einheiten zu beschreiben, ist ausdrücklich gestützt.",
+        "Describing an unchanged length in different units is explicitly supported."
+      ],
+      "supported": [
+        "Ontario erklärt1 m = 100 cm und die Werterhaltung bei wechselnder Einheit; Oxford verbindet cm/m und mm/cm mit realen Längen.",
+        "Ontario explains1 m = 100 cm and conservation across units; Oxford connects cm/m and mm/cm to actual lengths."
+      ],
+      "potential": [
+        "Eine gemeinsame Strecke oder ein doppelt beschriftetes Lineal zeigen, damit die Zahländerung auf die Einheit bezogen bleibt.",
+        "Show one common segment or a double-labeled ruler so the changed number remains connected to the unit."
+      ],
+      "limit": [
+        "Größere Zahl bedeutet bei verschiedenen Einheiten nicht automatisch größere Länge; Bildschirmzentimeter sind ohne Kalibrierung keine realen Zentimeter.",
+        "A larger number in a different unit does not necessarily mean greater length; screen centimeters are not physical centimeters without calibration."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.2/E2.5: metric relationships and conservation",
+          "pdfPages": [
+            31,
+            32,
+            36,
+            37
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Length and area: metric relationships",
+          "pdfPages": [
+            71,
+            72,
+            75
+          ],
+          "printedPages": [
+            68,
+            69,
+            72
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "scale-read": {
+      "status": "supported",
+      "topic": [
+        "Skala mit Einheit lesen",
+        "Read a scale with its unit"
+      ],
+      "summary": [
+        "Gleichmäßige Teilstriche, Einheiten und Bezugsmarken gemeinsam zu lesen, passt zu den Messaufgaben.",
+        "Reading equal intervals, units and reference marks together fits the measurement tasks."
+      ],
+      "supported": [
+        "Ontario verbindet Messwerkzeuge mit Einheiten; Oxford zeigt Lineale und unterschiedlich eingeteilte Waagenskalen.",
+        "Ontario connects tools to units; Oxford shows rulers and differently divided weighing scales."
+      ],
+      "potential": [
+        "Erst die Größe eines Zwischenraums bestimmen, dann zur Zielmarke zählen und die Einheit nennen.",
+        "Determine the size of one interval first, then count to the target mark and state the unit."
+      ],
+      "limit": [
+        "Teilstriche und Zwischenräume sind verschieden. Eine Bildablesung prüft keine selbst ausgeführte reale Messung.",
+        "Marks and intervals are different. Reading a picture does not assess an independently performed physical measurement."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.1/E2.2: measuring length/perimeter; metric relationships and benchmarks",
+          "pdfPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Length and area",
+          "pdfPages": [
+            71,
+            72,
+            75
+          ],
+          "printedPages": [
+            68,
+            69,
+            72
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Mass: scales",
+          "pdfPages": [
+            84
+          ],
+          "printedPages": [
+            81
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "measure-real": {
+      "status": "supported",
+      "topic": [
+        "Wirklich messen und erklären",
+        "Measure physically and explain"
+      ],
+      "summary": [
+        "Der analoge Messweg mit Gegenstand, Werkzeug, Schätzung und Kontrolle ist direkt gestützt.",
+        "A physical measuring process with object, tool, estimate and check is directly supported."
+      ],
+      "supported": [
+        "Oxford lässt reale Gegenstände auswählen, schätzen und nachmessen; Ontario fordert angemessene Einheiten und Messverfahren.",
+        "Oxford selects, estimates and measures actual objects; Ontario requires appropriate units and methods."
+      ],
+      "potential": [
+        "Nullpunkt, gleiches Bezugssystem und die Entscheidung über die Genauigkeit besprechen; den Messweg beobachten statt nur die Zahl zu bewerten.",
+        "Discuss zero alignment, a common reference and precision; observe the method rather than grading only the number."
+      ],
+      "limit": [
+        "Ohne bekannte Blattmaße und beobachtetes Anlegen ist die reale Messung nicht automatisch prüfbar. Der Papierweg bleibt fachlich sinnvoll.",
+        "Without known sheet dimensions and observed alignment, the real measurement cannot be automatically assessed. The paper route remains meaningful."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.1/E2.2: measuring length/perimeter; metric relationships and benchmarks",
+          "pdfPages": [
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Length and area",
+          "pdfPages": [
+            71,
+            72,
+            75
+          ],
+          "printedPages": [
+            68,
+            69,
+            72
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "mass-capacity": {
+      "status": "partial",
+      "topic": [
+        "Masse und Fassungsvermögen",
+        "Mass and capacity"
+      ],
+      "summary": [
+        "Das Verbinden von Einheiten und Größen ist gestützt; die Quellen setzen unterschiedliche Grade-3-Schwerpunkte.",
+        "Connecting units to quantities is supported; the sources emphasize different Grade 3 content."
+      ],
+      "supported": [
+        "Ontario arbeitet hier mit nichtstandardisierten Masse-/Fassungsvermögenseinheiten. Oxford führt g/kg und mL/L sowie reale Vergleiche ausdrücklich ein.",
+        "Ontario uses nonstandard mass/capacity units here. Oxford explicitly introduces g/kg and mL/L and physical comparisons."
+      ],
+      "potential": [
+        "Nicht nur Einheiten wählen lassen: mit einem bekannten Gewicht oder Gefäß schätzen, vergleichen und nachprüfen.",
+        "Go beyond unit choices: estimate, compare and check using a known weight or container."
+      ],
+      "limit": [
+        "Eine Textauswahl belegt keine reale Masse- oder Volumenvorstellung. Masse, Volumen und Fassungsvermögen sollen getrennt bleiben.",
+        "A text choice does not establish a physical sense of mass or volume. Keep mass, volume and capacity distinct."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.3/E2.4/E2.5: nonstandard units and conservation",
+          "pdfPages": [
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Capacity and mass",
+          "pdfPages": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84
+          ],
+          "printedPages": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "mass-convert": {
+      "status": "partial",
+      "topic": [
+        "Gramm und Kilogramm umrechnen",
+        "Convert grams and kilograms"
+      ],
+      "summary": [
+        "Die Beziehung1000 g = 1 kg ist in Oxford ausdrücklich gegeben; Ontario Grade 3 fokussiert hier andere Messhandlungen.",
+        "The relationship1000 g = 1 kg is explicit in Oxford; Ontario Grade 3 emphasizes other measurement actions here."
+      ],
+      "supported": [
+        "Oxford verwendet bekannte Gewichte und mehrere500g-Mengen, um Massebeziehungen aufzubauen.",
+        "Oxford uses reference weights and multiple500g amounts to build mass relationships."
+      ],
+      "potential": [
+        "Die unveränderte Masse als Bündel gleich großer Gewichte zeigen und erst danach mit den Zahlzeichen umrechnen.",
+        "Show unchanged mass as equal reference weights before converting numerals."
+      ],
+      "limit": [
+        "Eine richtige Umrechnung allein belegt keine sichere Wahl oder Benutzung einer Waage; keine pauschale Ontario-Klassenstufenbestätigung.",
+        "A correct conversion alone does not establish appropriate selection or use of a scale; no blanket Ontario grade-level confirmation is claimed."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Mass:1000g=1kg and reference weights",
+          "pdfPages": [
+            81,
+            82,
+            83
+          ],
+          "printedPages": [
+            78,
+            79,
+            80
+          ]
+        },
+        {
+          "source": "ontario2",
+          "section": "E2.4/E2.5: measurement actions and conservation",
+          "pdfPages": [
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "record-measurement": {
+      "status": "supported",
+      "topic": [
+        "Messwert vollständig festhalten",
+        "Record a complete measurement"
+      ],
+      "summary": [
+        "Zahl, Einheit und eindeutigen Messbezug zusammen festzuhalten, passt zu den Mess- und Datenanforderungen.",
+        "Recording a number, unit and clear measurement reference together fits measurement and data requirements."
+      ],
+      "supported": [
+        "Ontario verbindet Einheiten mit vergleichbaren Messungen und eindeutigen Beschriftungen; Oxford dokumentiert gemessene Längen und Massen.",
+        "Ontario connects units to comparable measurements and clear labels; Oxford records measured lengths and masses."
+      ],
+      "potential": [
+        "Am gleichen Messbeispiel zeigen, was ohne Einheit oder mit unterschiedlichem Startpunkt unklar bleibt.",
+        "Use one measurement example to show what becomes unclear without a unit or with different starting points."
+      ],
+      "limit": [
+        "Das richtige Tabellenfeld zu erkennen ist nicht gleichbedeutend mit einer korrekt ausgeführten Messung.",
+        "Recognizing the correct table entry is not equivalent to performing a correct measurement."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "E2.1/E2.2 and D1.3: units, comparison and labels",
+          "pdfPages": [
+            9,
+            30,
+            31,
+            32
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Recording measurements",
+          "pdfPages": [
+            72,
+            80,
+            84
+          ],
+          "printedPages": [
+            69,
+            77,
+            81
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "data-read": {
+      "status": "supported",
+      "topic": [
+        "Daten gezielt lesen und vergleichen",
+        "Read and compare data"
+      ],
+      "summary": [
+        "Werte ablesen, vergleichen und Aussagen am dargestellten Datensatz prüfen, wird direkt gestützt.",
+        "Reading and comparing values and checking statements against the displayed data is directly supported."
+      ],
+      "supported": [
+        "Ontario unterscheidet direktes Ablesen, Vergleichen/Rechnen und weitergehendes Folgern; Oxford übt diese Anforderungen an Tabellen und Diagrammen.",
+        "Ontario distinguishes direct reading, comparing/calculating and further inference; Oxford practices these demands with tables and charts."
+      ],
+      "potential": [
+        "Den benutzten Datenbeleg markieren und anschließend eine eigene durch dieselben Daten gestützte Aussage formulieren lassen.",
+        "Mark the data evidence used, then formulate an original statement supported by the same data."
+      ],
+      "limit": [
+        "Eine Auswahl aus gegebenen Daten beweist keine Datenerhebung oder eigene Diagrammkonstruktion. Ein Datenvergleich allein erklärt keine physikalische Ursache.",
+        "Choosing from given data does not establish data collection or independent chart construction. A data comparison alone does not explain a physical cause."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "D1.3/D1.5: graphs, scales, labels, reading/comparing/inference",
+          "pdfPages": [
+            7,
+            8,
+            9,
+            13,
+            14
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Graphs and interpreting data",
+          "pdfPages": [
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124
+          ],
+          "printedPages": [
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "data-inference": {
+      "status": "partial",
+      "topic": [
+        "Datenbeleg und Ursache trennen",
+        "Distinguish data evidence from cause"
+      ],
+      "summary": [
+        "Der Größenvergleich ist mathematisch gestützt; die Schlussfolgerung über Reibung benötigt zusätzlich Fachwissen.",
+        "The magnitude comparison is mathematically supported; the friction conclusion additionally requires subject knowledge."
+      ],
+      "supported": [
+        "Ontario unterscheidet direktes Ablesen von Schlussfolgerungen mit Hintergrundwissen. Die Mathematikquellen bestätigen keine Reibungsursache.",
+        "Ontario distinguishes direct reading from inferences using background knowledge. These mathematics sources do not confirm a friction cause."
+      ],
+      "potential": [
+        "Zuerst nur formulieren, welcher Messwert kleiner/größer ist; die Erklärung durch Reibung anschließend als zusätzliche begründete Deutung kennzeichnen.",
+        "First state only which measured value is smaller/larger, then label the friction explanation as an additional reasoned interpretation."
+      ],
+      "limit": [
+        "Die Behauptung „kürzerer Rollweg bedeutet mehr Reibung“ gilt nicht allein aus einem Diagramm ohne vergleichbare Bedingungen.",
+        "“A shorter rolling distance means more friction” does not follow from a graph alone without comparable conditions."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "D1.5: reading, comparison and inference requiring background knowledge",
+          "pdfPages": [
+            13,
+            14
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Interpreting data",
+          "pdfPages": [
+            121,
+            122,
+            123
+          ],
+          "printedPages": [
+            118,
+            119,
+            120
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "data-line": {
+      "status": "partial",
+      "topic": [
+        "Zeitreihe als Liniendiagramm",
+        "Time series as a line graph"
+      ],
+      "summary": [
+        "Das Lesen von Achsen, Skalen und Extremwerten ist gestützt; der spezielle Zeitreihenaufbau ist hier nur teilweise abgeglichen.",
+        "Reading axes, scales and extreme values is supported; the specific time-series construction is only partly matched here."
+      ],
+      "supported": [
+        "Die geprüften Grade-3-Stellen behandeln vor allem Tabellen, Balken und Bilder; ihre Skalierungs- und Belegprinzipien sind übertragbar.",
+        "The reviewed Grade 3 passages mainly address tables, bars and pictures; their scale and evidence principles transfer."
+      ],
+      "potential": [
+        "Messpunkte und ihre Zeitfolge sichtbar unterscheiden und erklären lassen, was eine Verbindungslinie bedeutet.",
+        "Distinguish measured points from their time order and explain what a connecting line means."
+      ],
+      "limit": [
+        "Aus einer Linie zwischen Messpunkten entstehen keine zusätzlichen beobachteten Messungen. Kein direkter Wirksamkeitsbeleg für dieses digitale Liniendiagramm.",
+        "A line between points does not create additional observed measurements. No direct effectiveness evidence is claimed for this digital line graph."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "D1.5: graph reading and limits of inference",
+          "pdfPages": [
+            13,
+            14
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Graph labels and interpreting data",
+          "pdfPages": [
+            117,
+            121,
+            122
+          ],
+          "printedPages": [
+            114,
+            118,
+            119
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "data-build": {
+      "status": "supported",
+      "topic": [
+        "Daten in Balken übertragen",
+        "Translate data into bars"
+      ],
+      "summary": [
+        "Dieselben Daten zwischen Tabelle und Diagramm zu übersetzen, ist direkt gestützt.",
+        "Translating the same data between a table and chart is directly supported."
+      ],
+      "supported": [
+        "Ontario und Oxford verbinden unterschiedliche Darstellungen desselben Datensatzes und verlangen passende Skalen und Beschriftungen.",
+        "Ontario and Oxford connect different representations of one data set and require suitable scales and labels."
+      ],
+      "potential": [
+        "Als Erweiterung eigene Achsen, Skala und Beschriftungen wählen lassen; hierfür bleibt leeres/kariertes Papier sinnvoll.",
+        "As an extension, choose axes, scale and labels independently; blank or graph paper remains useful."
+      ],
+      "limit": [
+        "Plus/Minus an vorgegebenen Balken prüft Datenübertragung, nicht alle Entscheidungen einer eigenständigen Diagrammkonstruktion.",
+        "Plus/minus controls on supplied bars assess data transfer, not all decisions in independent chart construction."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "D1.3/D1.5: graphs, scales, labels, reading/comparing/inference",
+          "pdfPages": [
+            7,
+            8,
+            9,
+            13,
+            14
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Graphs and interpreting data",
+          "pdfPages": [
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124
+          ],
+          "printedPages": [
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "data-scale": {
+      "status": "supported",
+      "topic": [
+        "Unveränderte Daten, andere Skala",
+        "Same data, different scale"
+      ],
+      "summary": [
+        "Unveränderte Häufigkeiten unter verschiedenen gleichmäßigen Skalen zu vergleichen, ist direkt gestützt.",
+        "Comparing unchanged frequencies under different equal-interval scales is directly supported."
+      ],
+      "supported": [
+        "Ontario verlangt Datenanalyse mit unterschiedlichen Skalen und achtet auf die Bedeutung eines Skalenintervalls; Oxford verlangt Achsen und Beschriftungen.",
+        "Ontario requires analysis of differently scaled graphs and attention to interval meaning; Oxford requires axes and labels."
+      ],
+      "potential": [
+        "Vor dem Skalenwechsel vorhersagen lassen, welche Balkenhöhe sich optisch ändert und welche Häufigkeit gleich bleibt.",
+        "Before changing scale, predict which visual bar height changes and which frequency remains the same."
+      ],
+      "limit": [
+        "Eine andere Höhe im Bild ist keine andere Datenmenge. Größte Kategorie und Gesamtsumme sind getrennte Fragen.",
+        "A different pictured height is not a different data quantity. The largest category and total are separate questions."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "D1.3/D1.5: graphs, scales, labels, reading/comparing/inference",
+          "pdfPages": [
+            7,
+            8,
+            9,
+            13,
+            14
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Graphs and interpreting data",
+          "pdfPages": [
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124
+          ],
+          "printedPages": [
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "data-document": {
+      "status": "supported",
+      "topic": [
+        "Diagramm vollständig beschriften",
+        "Label a graph completely"
+      ],
+      "summary": [
+        "Titel, Achsen-/Kategoriebezeichnungen, Einheit und Skala als Information zu behandeln, ist direkt gestützt.",
+        "Treating title, axis/category labels, unit and scale as information is directly supported."
+      ],
+      "supported": [
+        "Ontario nennt Quelle, Titel, Beschriftungen und passende Skalen ausdrücklich; Oxford lässt Diagramme vervollständigen und beschriften.",
+        "Ontario explicitly names source, title, labels and appropriate scales; Oxford completes and labels charts."
+      ],
+      "potential": [
+        "Nicht nur einen fehlenden Bestandteil wählen lassen, sondern das Diagramm selbst passend ergänzen oder die Wirkung des Fehlens erklären.",
+        "Go beyond choosing a missing component: add it appropriately or explain the consequence of its absence."
+      ],
+      "limit": [
+        "Eine Vollständigkeitsauswahl ist keine vollständige Prüfung einer selbst erzeugten Darstellung.",
+        "A completeness choice does not fully assess an independently created representation."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "D1.3: source, title, labels and scale",
+          "pdfPages": [
+            7,
+            9
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Graph construction and labels",
+          "pdfPages": [
+            117,
+            118,
+            120
+          ],
+          "printedPages": [
+            114,
+            115,
+            117
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "tally": {
+      "status": "supported",
+      "topic": [
+        "Strichliste und Häufigkeit",
+        "Tally and frequency"
+      ],
+      "summary": [
+        "Häufigkeiten strukturiert zu erfassen und zwischen Strichliste und Diagramm zu wechseln, wird gestützt.",
+        "Recording frequencies in a structured way and moving between tallies and charts is supported."
+      ],
+      "supported": [
+        "Oxford lässt eine Strichliste aus Balkendaten erzeugen; Ontario verbindet Häufigkeitstabellen mit grafischen Darstellungen.",
+        "Oxford creates tallies from bar data; Ontario connects frequency tables to graph representations."
+      ],
+      "potential": [
+        "Fünfergruppen sichtbar nutzen und anschließend dieselbe Anzahl als Zahl und Balken darstellen.",
+        "Use groups of five visibly, then represent the same count as a numeral and bar."
+      ],
+      "limit": [
+        "Das Abzählen gegebener Striche ist nicht dasselbe wie Daten selbst zu sammeln und zuverlässig zu erfassen.",
+        "Counting supplied tally marks is not equivalent to collecting and recording data reliably."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "Graphs: tally table from bars",
+          "pdfPages": [
+            118,
+            119
+          ],
+          "printedPages": [
+            115,
+            116
+          ]
+        },
+        {
+          "source": "ontario2",
+          "section": "D1.2/D1.3: collection, frequencies and graphs",
+          "pdfPages": [
+            5,
+            7,
+            9
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "repeat-data": {
+      "status": "partial",
+      "topic": [
+        "Mehrere Messungen vergleichen",
+        "Compare repeated measurements"
+      ],
+      "summary": [
+        "Das Erheben und Ordnen mehrerer Beobachtungen ist mathematisch gestützt; die wissenschaftliche Versuchsgüte bleibt gesondert.",
+        "Collecting and organizing multiple observations is mathematically supported; scientific experimental quality remains separate."
+      ],
+      "supported": [
+        "Ontario verwendet Beobachtungen und mehrere Versuchsdurchgänge als Datenquellen. Daraus folgt keine Forderung, nur übereinstimmende Ergebnisse gelten zu lassen.",
+        "Ontario uses observations and multiple trials as data sources. This does not require accepting only matching results."
+      ],
+      "potential": [
+        "Alle Messwerte samt Einheiten festhalten und Abweichungen besprechen, statt bis zur Übereinstimmung zu wiederholen.",
+        "Record all measurements with units and discuss variation rather than repeat until they agree."
+      ],
+      "limit": [
+        "Eine Mathematikquelle bestätigt keine konkrete Reibungshypothese oder automatische Zuverlässigkeitsbewertung eines Versuchs.",
+        "A mathematics source does not confirm a particular friction hypothesis or automatic reliability judgment."
+      ],
+      "refs": [
+        {
+          "source": "ontario2",
+          "section": "D1.2/D1.5: observations, trials and data interpretation",
+          "pdfPages": [
+            5,
+            13,
+            14
+          ]
+        },
+        {
+          "source": "oxford",
+          "section": "Collecting data",
+          "pdfPages": [
+            113,
+            114
+          ],
+          "printedPages": [
+            110,
+            111
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "draw-rectangle": {
+      "status": "supported",
+      "topic": [
+        "Rechteck zeichnen und beschreiben",
+        "Draw and describe a rectangle"
+      ],
+      "summary": [
+        "Formeigenschaften selbst darzustellen und zu beschreiben, passt zu den Oxford-Aufgaben.",
+        "Representing and describing shape properties independently fits Oxford tasks."
+      ],
+      "supported": [
+        "Oxford benennt vier rechte Winkel und parallele Seiten und lässt Figuren zeichnen und beschreiben.",
+        "Oxford names four right angles and parallel sides and asks for drawing and description."
+      ],
+      "potential": [
+        "Neben vier Ecken auch rechte Winkel und gegenüberliegende Seiten besprechen; für genaues Konstruieren Papier, Lineal oder Raster ergänzen.",
+        "Discuss right angles and opposite sides as well as four corners; add paper, ruler or a grid for accurate construction."
+      ],
+      "limit": [
+        "Eine freie Strichspur oder vier markierte Punkte beweisen kein Rechteck. Die bestehende menschliche Besprechung bleibt nötig.",
+        "A freehand trace or four marked points does not establish a rectangle. Human discussion remains necessary."
+      ],
+      "refs": [
+        {
+          "source": "oxford",
+          "section": "2D shapes: rectangle, corners and construction",
+          "pdfPages": [
+            89,
+            90,
+            91,
+            92
+          ],
+          "printedPages": [
+            86,
+            87,
+            88,
+            89
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "outside-language": {
+      "status": "outside",
+      "topic": [
+        "Sprache und Textaufbau",
+        "Language and text structure"
+      ],
+      "summary": [
+        "Ontario und Oxford bestätigen dieses fachliche Lernziel in den geprüften Mathematikstellen nicht.",
+        "The reviewed Ontario and Oxford mathematics passages do not confirm this subject-specific learning goal."
+      ],
+      "supported": [
+        "Die bisherigen fachbezogenen Quellen bleiben maßgeblich; eine allgemeine Ähnlichkeit der Bedienung ist kein Fachbeleg.",
+        "The existing subject-specific sources remain relevant; a general similarity of interaction is not subject evidence."
+      ],
+      "potential": [
+        "Die bestehende fachbezogene Begründung und die tatsächliche Lernhandlung prüfen; aus diesen zwei Mathematikquellen keine neue Bestätigung ableiten.",
+        "Review the existing subject-specific rationale and actual learning action; do not infer new confirmation from these two mathematics sources."
+      ],
+      "limit": [
+        "Der Quellenumfang dieser Prüfung deckt Sprachdidaktik nicht ab. Das ist keine negative Bewertung des vorhandenen Wegs.",
+        "The source scope of this review does not cover this subject-specific teaching goal. This is not a negative judgment of the existing approach."
+      ],
+      "refs": [],
+      "evidenceStates": {
+        "supportedPrinciple": "not evidenced",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "outside-science": {
+      "status": "outside",
+      "topic": [
+        "Naturwissenschaftliche Erklärung",
+        "Scientific explanation"
+      ],
+      "summary": [
+        "Ontario und Oxford bestätigen dieses fachliche Lernziel in den geprüften Mathematikstellen nicht.",
+        "The reviewed Ontario and Oxford mathematics passages do not confirm this subject-specific learning goal."
+      ],
+      "supported": [
+        "Die bisherigen fachbezogenen Quellen bleiben maßgeblich; eine allgemeine Ähnlichkeit der Bedienung ist kein Fachbeleg.",
+        "The existing subject-specific sources remain relevant; a general similarity of interaction is not subject evidence."
+      ],
+      "potential": [
+        "Die bestehende fachbezogene Begründung und die tatsächliche Lernhandlung prüfen; aus diesen zwei Mathematikquellen keine neue Bestätigung ableiten.",
+        "Review the existing subject-specific rationale and actual learning action; do not infer new confirmation from these two mathematics sources."
+      ],
+      "limit": [
+        "Der Quellenumfang dieser Prüfung deckt naturwissenschaftliche Fach- und Versuchsdidaktik nicht ab. Das ist keine negative Bewertung des vorhandenen Wegs.",
+        "The source scope of this review does not cover this subject-specific teaching goal. This is not a negative judgment of the existing approach."
+      ],
+      "refs": [],
+      "evidenceStates": {
+        "supportedPrinciple": "not evidenced",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "outside-research": {
+      "status": "outside",
+      "topic": [
+        "Bücher und Recherche",
+        "Books and research"
+      ],
+      "summary": [
+        "Ontario und Oxford bestätigen dieses fachliche Lernziel in den geprüften Mathematikstellen nicht.",
+        "The reviewed Ontario and Oxford mathematics passages do not confirm this subject-specific learning goal."
+      ],
+      "supported": [
+        "Die bisherigen fachbezogenen Quellen bleiben maßgeblich; eine allgemeine Ähnlichkeit der Bedienung ist kein Fachbeleg.",
+        "The existing subject-specific sources remain relevant; a general similarity of interaction is not subject evidence."
+      ],
+      "potential": [
+        "Die bestehende fachbezogene Begründung und die tatsächliche Lernhandlung prüfen; aus diesen zwei Mathematikquellen keine neue Bestätigung ableiten.",
+        "Review the existing subject-specific rationale and actual learning action; do not infer new confirmation from these two mathematics sources."
+      ],
+      "limit": [
+        "Der Quellenumfang dieser Prüfung deckt Bibliotheks- und Recherchedidaktik nicht ab. Das ist keine negative Bewertung des vorhandenen Wegs.",
+        "The source scope of this review does not cover this subject-specific teaching goal. This is not a negative judgment of the existing approach."
+      ],
+      "refs": [],
+      "evidenceStates": {
+        "supportedPrinciple": "not evidenced",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "outside-learning": {
+      "status": "outside",
+      "topic": [
+        "Zusammenarbeit und Lernverhalten",
+        "Cooperation and learning behavior"
+      ],
+      "summary": [
+        "Ontario und Oxford bestätigen dieses fachliche Lernziel in den geprüften Mathematikstellen nicht.",
+        "The reviewed Ontario and Oxford mathematics passages do not confirm this subject-specific learning goal."
+      ],
+      "supported": [
+        "Die bisherigen fachbezogenen Quellen bleiben maßgeblich; eine allgemeine Ähnlichkeit der Bedienung ist kein Fachbeleg.",
+        "The existing subject-specific sources remain relevant; a general similarity of interaction is not subject evidence."
+      ],
+      "potential": [
+        "Die bestehende fachbezogene Begründung und die tatsächliche Lernhandlung prüfen; aus diesen zwei Mathematikquellen keine neue Bestätigung ableiten.",
+        "Review the existing subject-specific rationale and actual learning action; do not infer new confirmation from these two mathematics sources."
+      ],
+      "limit": [
+        "Der Quellenumfang dieser Prüfung deckt eigenständige Beurteilung von Lernverhalten und Zusammenarbeit nicht ab. Das ist keine negative Bewertung des vorhandenen Wegs.",
+        "The source scope of this review does not cover this subject-specific teaching goal. This is not a negative judgment of the existing approach."
+      ],
+      "refs": [],
+      "evidenceStates": {
+        "supportedPrinciple": "not evidenced",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "outside-music": {
+      "status": "outside",
+      "topic": [
+        "Musik und Aufführung",
+        "Music and performance"
+      ],
+      "summary": [
+        "Ontario und Oxford bestätigen dieses fachliche Lernziel in den geprüften Mathematikstellen nicht.",
+        "The reviewed Ontario and Oxford mathematics passages do not confirm this subject-specific learning goal."
+      ],
+      "supported": [
+        "Die bisherigen fachbezogenen Quellen bleiben maßgeblich; eine allgemeine Ähnlichkeit der Bedienung ist kein Fachbeleg.",
+        "The existing subject-specific sources remain relevant; a general similarity of interaction is not subject evidence."
+      ],
+      "potential": [
+        "Die bestehende fachbezogene Begründung und die tatsächliche Lernhandlung prüfen; aus diesen zwei Mathematikquellen keine neue Bestätigung ableiten.",
+        "Review the existing subject-specific rationale and actual learning action; do not infer new confirmation from these two mathematics sources."
+      ],
+      "limit": [
+        "Der Quellenumfang dieser Prüfung deckt Musikdidaktik nicht ab. Das ist keine negative Bewertung des vorhandenen Wegs.",
+        "The source scope of this review does not cover this subject-specific teaching goal. This is not a negative judgment of the existing approach."
+      ],
+      "refs": [],
+      "evidenceStates": {
+        "supportedPrinciple": "not evidenced",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "outside-context": {
+      "status": "outside",
+      "topic": [
+        "Kontextgebundene Regel",
+        "Context-specific rule"
+      ],
+      "summary": [
+        "Ontario und Oxford bestätigen dieses fachliche Lernziel in den geprüften Mathematikstellen nicht.",
+        "The reviewed Ontario and Oxford mathematics passages do not confirm this subject-specific learning goal."
+      ],
+      "supported": [
+        "Die bisherigen fachbezogenen Quellen bleiben maßgeblich; eine allgemeine Ähnlichkeit der Bedienung ist kein Fachbeleg.",
+        "The existing subject-specific sources remain relevant; a general similarity of interaction is not subject evidence."
+      ],
+      "potential": [
+        "Die bestehende fachbezogene Begründung und die tatsächliche Lernhandlung prüfen; aus diesen zwei Mathematikquellen keine neue Bestätigung ableiten.",
+        "Review the existing subject-specific rationale and actual learning action; do not infer new confirmation from these two mathematics sources."
+      ],
+      "limit": [
+        "Der Quellenumfang dieser Prüfung deckt die konkrete Ausflugs-/Kontextregel nicht ab. Das ist keine negative Bewertung des vorhandenen Wegs.",
+        "The source scope of this review does not cover this subject-specific teaching goal. This is not a negative judgment of the existing approach."
+      ],
+      "refs": [],
+      "evidenceStates": {
+        "supportedPrinciple": "not evidenced",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "outside-procedure": {
+      "status": "outside",
+      "topic": [
+        "Anleitung und Reihenfolge",
+        "Instructions and sequence"
+      ],
+      "summary": [
+        "Ontario und Oxford bestätigen dieses fachliche Lernziel in den geprüften Mathematikstellen nicht.",
+        "The reviewed Ontario and Oxford mathematics passages do not confirm this subject-specific learning goal."
+      ],
+      "supported": [
+        "Die bisherigen fachbezogenen Quellen bleiben maßgeblich; eine allgemeine Ähnlichkeit der Bedienung ist kein Fachbeleg.",
+        "The existing subject-specific sources remain relevant; a general similarity of interaction is not subject evidence."
+      ],
+      "potential": [
+        "Die bestehende fachbezogene Begründung und die tatsächliche Lernhandlung prüfen; aus diesen zwei Mathematikquellen keine neue Bestätigung ableiten.",
+        "Review the existing subject-specific rationale and actual learning action; do not infer new confirmation from these two mathematics sources."
+      ],
+      "limit": [
+        "Der Quellenumfang dieser Prüfung deckt die konkrete nichtmathematische Anleitung nicht ab. Das ist keine negative Bewertung des vorhandenen Wegs.",
+        "The source scope of this review does not cover this subject-specific teaching goal. This is not a negative judgment of the existing approach."
+      ],
+      "refs": [],
+      "evidenceStates": {
+        "supportedPrinciple": "not evidenced",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    },
+    "learning-process": {
+      "status": "partial",
+      "topic": [
+        "Erklären, zuhören und reflektieren",
+        "Explain, listen and reflect"
+      ],
+      "summary": [
+        "Allgemeine Lernprozesse werden in Ontario gestützt; die konkrete Verhaltens- oder Selbsteinschätzungsfrage ist dadurch nicht validiert.",
+        "Ontario supports general learning processes; this does not validate the specific behavior or self-rating question."
+      ],
+      "supported": [
+        "Ontario verbindet gemeinsames Erklären, Zuhören, Abwechseln und das Reflektieren von Strategien mit mathematischem Lernen.",
+        "Ontario connects explaining together, listening, taking turns and reflecting on strategies to mathematical learning."
+      ],
+      "potential": [
+        "Eine echte gemeinsame Handlung oder Arbeitsprobe besprechen, statt aus der richtigen Quizantwort auf tatsächliches Verhalten zu schließen.",
+        "Discuss an actual shared activity or work sample rather than infer behavior from a correct quiz answer."
+      ],
+      "limit": [
+        "Schulische Begriffe wie Glow/Grow und ihre Bewertung werden hier nicht fachlich bestätigt; der Bezug gilt nur für den allgemeinen Lernprozess.",
+        "School terms such as Glow/Grow and their rating are not confirmed here; support applies only to the general learning process."
+      ],
+      "refs": [
+        {
+          "source": "ontario1",
+          "section": "Mathematical/SEL processes: communicating, turn-taking, strategy reflection",
+          "pdfPages": [
+            67,
+            70,
+            71
+          ]
+        }
+      ],
+      "evidenceStates": {
+        "supportedPrinciple": "confirmed",
+        "potential": "derived",
+        "specificInterfaceEffectiveness": "not evidenced"
+      }
+    }
+  },
+  "bindings": {
+    "compare": {
+      "place-value": "place-material",
+      "clock": "clock",
+      "calculation": "calculate",
+      "word-builder": "outside-language",
+      "evidence": "outside-language",
+      "chart-scale": "data-scale",
+      "fair-test": "outside-science"
+    },
+    "stock": {
+      "numbers:generator:clockRead": [
+        "clock",
+        "clock",
+        "clock",
+        "clock"
+      ],
+      "numbers:generator:clockPick": [
+        "clock",
+        "clock",
+        "clock",
+        "clock"
+      ],
+      "numbers:generator:ampm": [
+        "clock-day",
+        "clock-day",
+        "clock-day",
+        "clock-day"
+      ],
+      "numbers:generator:numberLine": [
+        "jumps",
+        "jumps",
+        "jumps",
+        "jumps"
+      ],
+      "numbers:generator:placeValue": [
+        "place-step",
+        "place-build",
+        "place-digit",
+        "compare"
+      ],
+      "numbers:generator:expandedZeroQ": [
+        "place-build",
+        "place-build",
+        "place-build",
+        "place-build"
+      ],
+      "numbers:generator:oddEven": [
+        "parity",
+        "parity",
+        "parity",
+        "parity"
+      ],
+      "numbers:generator:numberParts": [
+        "parts-whole",
+        "parts-whole",
+        "parts-whole",
+        "parts-whole"
+      ],
+      "numbers:generator:mental": [
+        "calculate",
+        "calculate",
+        "calculate",
+        "calculate"
+      ],
+      "round:generator:roundThousandQ": [
+        "round-thousand",
+        "round-thousand",
+        "round-thousand",
+        "round-thousand"
+      ],
+      "round:generator:nearestHundredQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "round:generator:benchmarkQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "round:generator:roundWordQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "round:generator:roundTenQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "round:generator:estimateQ": [
+        "estimate",
+        "estimate",
+        "estimate",
+        "estimate"
+      ],
+      "round:generator:threeAddendsQ": [
+        "estimate",
+        "estimate",
+        "estimate",
+        "estimate"
+      ],
+      "round:generator:distanceExplainQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "round:generator:halfwayQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "round:generator:tenVsHundredQ": [
+        "estimate-compare",
+        "estimate-compare",
+        "estimate-compare",
+        "estimate-compare"
+      ],
+      "combos:generator:combosQ": [
+        "parts-compose",
+        "parts-compose",
+        "parts-compose",
+        "parts-compose"
+      ],
+      "combos:generator:missingAddendQ": [
+        "parts-whole",
+        "parts-whole",
+        "parts-whole",
+        "parts-whole"
+      ],
+      "combos:generator:anotherWayQ": [
+        "parts-compose",
+        "parts-compose",
+        "parts-compose",
+        "parts-compose"
+      ],
+      "combos:generator:reasonableQ": [
+        "estimate",
+        "estimate",
+        "estimate",
+        "estimate"
+      ],
+      "wordprob:generator:findTotalQ": [
+        "story-total",
+        "story-total",
+        "story-total",
+        "story-total"
+      ],
+      "wordprob:generator:subtract4Q": [
+        "story",
+        "story",
+        "story",
+        "story"
+      ],
+      "wordprob:generator:twoStepQ": [
+        "parts-whole",
+        "parts-whole",
+        "parts-whole",
+        "parts-whole"
+      ],
+      "wordprob:generator:operationQ": [
+        "story-operation",
+        "story-operation",
+        "story-operation",
+        "story-operation"
+      ],
+      "wordprob:generator:calcCheckQ": [
+        "calculate",
+        "calculate",
+        "calculate",
+        "calculate"
+      ],
+      "wordprob:generator:partQ": [
+        "story",
+        "story",
+        "story",
+        "story"
+      ],
+      "wordprob:generator:stickerMissingQ": [
+        "parts-whole",
+        "parts-whole",
+        "parts-whole",
+        "parts-whole"
+      ],
+      "wordprob:generator:stickerComboQ": [
+        "parts-compose",
+        "parts-compose",
+        "parts-compose",
+        "parts-compose"
+      ],
+      "wordprob:generator:funnyFaceQ": [
+        "parts-whole",
+        "parts-whole",
+        "parts-whole",
+        "parts-whole"
+      ],
+      "wordprob:generator:roundTenAddQ": [
+        "estimate",
+        "estimate",
+        "estimate",
+        "estimate"
+      ],
+      "wordprob:generator:missingAddendQ": [
+        "parts-whole",
+        "parts-whole",
+        "parts-whole",
+        "parts-whole"
+      ],
+      "detective:generator:travelTableQ": [
+        "data-read",
+        "data-read",
+        "data-read",
+        "data-read"
+      ],
+      "detective:generator:estimateTotalQ": [
+        "estimate",
+        "estimate",
+        "estimate",
+        "estimate"
+      ],
+      "detective:generator:betweenHundredsQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "detective:generator:splitQ": [
+        "parts-compose",
+        "parts-compose",
+        "parts-compose",
+        "parts-compose"
+      ],
+      "detective:generator:compareQ": [
+        "compare",
+        "compare",
+        "compare",
+        "compare"
+      ],
+      "forces:generator:frictionTableQ": [
+        "data-inference",
+        "data-inference",
+        "data-inference",
+        "data-inference"
+      ],
+      "units:generator:unitPickQ": [
+        "length-units",
+        "mass-capacity",
+        "mass-capacity",
+        "length-units"
+      ],
+      "units:generator:convertQ": [
+        "length-convert",
+        "length-convert",
+        "length-convert",
+        "length-convert"
+      ],
+      "units:generator:rulerQ": [
+        "scale-read",
+        "scale-read",
+        "scale-read",
+        "scale-read"
+      ],
+      "units:generator:massRecordQ": [
+        "record-measurement",
+        "record-measurement",
+        "record-measurement",
+        "record-measurement"
+      ],
+      "graphs:generator:barReadQ": [
+        "data-inference",
+        "data-read",
+        "data-read",
+        "data-inference"
+      ],
+      "graphs:generator:scaleStepQ": [
+        "scale-read",
+        "scale-read",
+        "scale-read",
+        "scale-read"
+      ],
+      "graphs:generator:lineGraphQ": [
+        "data-line",
+        "data-line",
+        "data-line",
+        "data-line"
+      ],
+      "graphs:generator:barMissingQ": [
+        "data-document",
+        "data-document",
+        "data-document",
+        "data-document"
+      ],
+      "graphs:generator:tableConclusionQ": [
+        "data-read",
+        "data-read",
+        "data-read",
+        "data-read"
+      ],
+      "times:generator:groupsQ": [
+        "groups",
+        "groups",
+        "groups",
+        "groups"
+      ],
+      "times:generator:arrayQ": [
+        "groups",
+        "groups",
+        "groups",
+        "groups"
+      ],
+      "times:generator:factQ": [
+        "groups-fact",
+        "groups-fact",
+        "groups-fact",
+        "groups-fact"
+      ],
+      "times:generator:skipQ": [
+        "groups-sequence",
+        "groups-sequence",
+        "groups-sequence",
+        "groups-sequence"
+      ],
+      "fractions:generator:shadedQ": [
+        "fraction",
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "fractions:generator:ofSetQ": [
+        "fraction-set",
+        "fraction-set"
+      ],
+      "fractions:generator:unitCompareQ": [
+        "fraction-compare",
+        "fraction-compare",
+        "fraction-compare",
+        "fraction-compare"
+      ],
+      "area:generator:areaQ": [
+        "area",
+        "area",
+        "area",
+        "area"
+      ],
+      "area:generator:perimQ": [
+        "perimeter",
+        "perimeter",
+        "perimeter",
+        "perimeter"
+      ],
+      "area:generator:areaWhichQ": [
+        "area-or-perimeter",
+        "area-or-perimeter",
+        "area-or-perimeter",
+        "area-or-perimeter"
+      ],
+      "elapsed:generator:elapsedQ": [
+        "elapsed",
+        "elapsed",
+        "elapsed",
+        "elapsed"
+      ],
+      "elapsed:generator:laterQ": [
+        "elapsed",
+        "elapsed",
+        "elapsed",
+        "elapsed"
+      ],
+      "elapsed:generator:timeFactQ": [
+        "timeunits",
+        "timeunits"
+      ],
+      "mass:generator:massUnitQ": [
+        "mass-capacity",
+        "mass-capacity",
+        "mass-capacity",
+        "mass-capacity"
+      ],
+      "mass:generator:kgQ": [
+        "mass-convert",
+        "mass-convert",
+        "mass-convert"
+      ],
+      "mass:generator:kitchenScaleQ": [
+        "scale-read",
+        "scale-read",
+        "scale-read",
+        "scale-read"
+      ],
+      "detective:generator:nearestHundredQ": [
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "forces:generator:varCtrlQ:VARCTRL": [
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science"
+      ],
+      "round:bank:ROUND_MC": [
+        "estimate",
+        "round",
+        "round",
+        "round",
+        "round"
+      ],
+      "wordprob:bank:WPR_MC": [
+        "story-method",
+        "story-method",
+        "story-method",
+        "inverse-check"
+      ],
+      "wordprob:bank:STK_MC": [
+        "inverse-check",
+        "story-method",
+        "parts-whole",
+        "estimate",
+        "parts-compose",
+        "story-method"
+      ],
+      "forces:bank:SCI": [
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "scale-read",
+        "outside-science",
+        "outside-science",
+        "scale-read",
+        "length-units",
+        "repeat-data",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "learning-process",
+        "outside-science"
+      ],
+      "forces:bank:CHAMP_MC": [
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "repeat-data",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science"
+      ],
+      "graphs:bank:COMPLETE_MC": [
+        "outside-learning",
+        "data-document",
+        "record-measurement",
+        "record-measurement",
+        "measure-real",
+        "outside-science"
+      ],
+      "opinion:bank:OPINION_MC": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "examples:bank:HYPO": [
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science",
+        "outside-science"
+      ],
+      "anleitung:bank:ANL_MC": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "library:bank:LIB_MC": [
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research"
+      ],
+      "poetry:bank:POE_MC": [
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "learning-process",
+        "outside-research"
+      ],
+      "finish:bank:COMPLETE_MC": [
+        "outside-learning",
+        "outside-learning",
+        "outside-learning",
+        "outside-learning",
+        "outside-learning",
+        "outside-learning"
+      ],
+      "finish:bank:RESP_MC": [
+        "outside-learning",
+        "outside-learning",
+        "outside-learning",
+        "outside-learning",
+        "outside-learning",
+        "outside-learning"
+      ],
+      "team:bank:COOP_MC": [
+        "learning-process",
+        "learning-process",
+        "learning-process",
+        "learning-process"
+      ],
+      "team:bank:TEAM_MC": [
+        "learning-process",
+        "learning-process",
+        "learning-process",
+        "learning-process",
+        "learning-process"
+      ],
+      "school:bank:SCH_MC": [
+        "outside-learning",
+        "outside-learning",
+        "outside-learning",
+        "learning-process",
+        "learning-process",
+        "learning-process",
+        "outside-learning",
+        "learning-process",
+        "outside-learning",
+        "learning-process"
+      ],
+      "music:bank:MUS_MC": [
+        "outside-music",
+        "outside-music",
+        "outside-music",
+        "learning-process",
+        "outside-science",
+        "outside-music",
+        "outside-music",
+        "outside-music",
+        "outside-music",
+        "outside-music",
+        "outside-music",
+        "outside-music",
+        "outside-music",
+        "outside-music"
+      ],
+      "trip:bank:TRIP_MC": [
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "learning-process"
+      ],
+      "forces:bank:SCI_READ": [
+        "outside-science",
+        "repeat-data",
+        "outside-science",
+        "outside-science"
+      ],
+      "words:bank:INFER": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "forces:order:SCI_ORDER": [
+        "outside-science",
+        "outside-science",
+        "outside-science"
+      ],
+      "opinion:order:OREO_SETS": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "examples:order:SEQ_SETS": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "anleitung:order:ANL_ORDER": [
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "opinion:generator:sentenceType:SENT": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "opinion:generator:oreoMC:OREO_MC": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "opinion:generator:opinionFact:OPFACT": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "sentences:generator:capitalFixQ:SENTS": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "sentences:generator:properNounQ:SENTS": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "sentences:generator:endMarkQ:ENDS": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "sentences:generator:countCapsQ:SENTS": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "examples:generator:specificExampleQ:SPECIFIC": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "words:generator:affixQ:PREFIX": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "words:generator:affixQ:SUFFIX": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "anleitung:generator:trennbarQ:TRENNBAR": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "anleitung:generator:zusammenQ:ZUSAMMEN": [
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language",
+        "outside-language"
+      ],
+      "library:generator:sourceQ:SOURCES": [
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research",
+        "outside-research"
+      ],
+      "trip:generator:packQ:PACK": [
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context",
+        "outside-context"
+      ],
+      "numbers:foundation:numbersBaseQ:0": [
+        "place-build",
+        "place-build"
+      ],
+      "numbers:foundation:numbersBaseQ:1": [
+        "clock",
+        "clock"
+      ],
+      "numbers:foundation:numbersBaseQ:2": [
+        "jumps",
+        "jumps"
+      ],
+      "numbers:foundation:numbersBaseQ:3": [
+        "place-step",
+        "place-step"
+      ],
+      "numbers:foundation:numbersBaseQ:4": [
+        "parity",
+        "parity"
+      ],
+      "numbers:foundation:numbersBaseQ:5": [
+        "compare",
+        "compare"
+      ],
+      "combos:foundation:combosBaseQ:0": [
+        "parts-compose",
+        "parts-compose"
+      ],
+      "combos:foundation:combosBaseQ:1": [
+        "parts-whole",
+        "parts-whole"
+      ],
+      "combos:foundation:combosBaseQ:2": [
+        "calculate",
+        "calculate"
+      ],
+      "combos:foundation:combosBaseQ:3": [
+        "parts-whole",
+        "parts-whole"
+      ],
+      "combos:foundation:combosBaseQ:4": [
+        "calculate",
+        "calculate"
+      ],
+      "wordprob:foundation:wordprobBaseQ:0": [
+        "story",
+        "story"
+      ],
+      "wordprob:foundation:wordprobBaseQ:1": [
+        "parts-whole",
+        "parts-whole"
+      ],
+      "wordprob:foundation:wordprobBaseQ:2": [
+        "story-total",
+        "story-total"
+      ],
+      "wordprob:foundation:wordprobBaseQ:3": [
+        "story-operation",
+        "story-operation"
+      ],
+      "units:foundation:unitsBaseQ:0": [
+        "scale-read",
+        "scale-read"
+      ],
+      "units:foundation:unitsBaseQ:1": [
+        "length-units",
+        "length-units"
+      ],
+      "units:foundation:unitsBaseQ:2": [
+        "mass-capacity",
+        "mass-capacity"
+      ],
+      "units:foundation:unitsBaseQ:3": [
+        "length-convert",
+        "length-convert"
+      ],
+      "graphs:foundation:graphsBaseQ:0": [
+        "data-read",
+        "data-read"
+      ],
+      "graphs:foundation:graphsBaseQ:1": [
+        "data-read",
+        "data-read"
+      ],
+      "graphs:foundation:graphsBaseQ:2": [
+        "tally",
+        "tally"
+      ],
+      "forces:foundation:GRUNDLAGE:0": [
+        "outside-science"
+      ],
+      "forces:foundation:GRUNDLAGE:1": [
+        "outside-science"
+      ],
+      "forces:foundation:GRUNDLAGE:2": [
+        "outside-science"
+      ],
+      "forces:foundation:GRUNDLAGE:3": [
+        "outside-science"
+      ],
+      "forces:foundation:GRUNDLAGE:4": [
+        "outside-science"
+      ],
+      "forces:foundation:GRUNDLAGE:5": [
+        "data-read"
+      ],
+      "forces:foundation:GRUNDLAGE:6": [
+        "outside-science"
+      ],
+      "forces:foundation:GRUNDLAGE:7": [
+        "outside-science"
+      ],
+      "sentences:foundation:GRUNDLAGE:0": [
+        "outside-language"
+      ],
+      "sentences:foundation:GRUNDLAGE:1": [
+        "outside-language"
+      ],
+      "sentences:foundation:GRUNDLAGE:2": [
+        "outside-language"
+      ],
+      "sentences:foundation:GRUNDLAGE:3": [
+        "outside-language"
+      ],
+      "sentences:foundation:GRUNDLAGE:4": [
+        "outside-language"
+      ],
+      "sentences:foundation:GRUNDLAGE:5": [
+        "outside-language"
+      ],
+      "sentences:foundation:GRUNDLAGE:6": [
+        "outside-language"
+      ],
+      "sentences:foundation:GRUNDLAGE:7": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:0": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:1": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:2": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:3": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:4": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:5": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:6": [
+        "outside-language"
+      ],
+      "words:foundation:GRUNDLAGE:7": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:0": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:1": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:2": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:3": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:4": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:5": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:6": [
+        "outside-language"
+      ],
+      "anleitung:foundation:GRUNDLAGE:7": [
+        "outside-language"
+      ],
+      "library:foundation:GRUNDLAGE:0": [
+        "outside-research"
+      ],
+      "library:foundation:GRUNDLAGE:1": [
+        "outside-research"
+      ],
+      "library:foundation:GRUNDLAGE:2": [
+        "outside-research"
+      ],
+      "library:foundation:GRUNDLAGE:3": [
+        "outside-research"
+      ],
+      "library:foundation:GRUNDLAGE:4": [
+        "outside-research"
+      ],
+      "library:foundation:GRUNDLAGE:5": [
+        "outside-research"
+      ],
+      "library:foundation:GRUNDLAGE:6": [
+        "outside-research"
+      ],
+      "library:foundation:GRUNDLAGE:7": [
+        "outside-research"
+      ],
+      "poetry:foundation:neuland": [
+        "outside-research",
+        "outside-research",
+        "outside-research"
+      ],
+      "finish:foundation:neuland": [
+        "outside-learning",
+        "outside-learning",
+        "outside-learning"
+      ],
+      "team:foundation:neuland": [
+        "learning-process",
+        "learning-process",
+        "learning-process"
+      ],
+      "school:foundation:neuland": [
+        "learning-process",
+        "learning-process",
+        "learning-process"
+      ],
+      "music:foundation:neuland": [
+        "outside-music",
+        "outside-music",
+        "outside-music"
+      ],
+      "times:foundation:neuland": [
+        "groups",
+        "groups",
+        "groups"
+      ],
+      "fractions:foundation:neuland": [
+        "fraction",
+        "fraction",
+        "fraction"
+      ],
+      "area:foundation:neuland": [
+        "area",
+        "area",
+        "area"
+      ],
+      "elapsed:foundation:neuland": [
+        "elapsed",
+        "elapsed",
+        "elapsed"
+      ],
+      "mass:foundation:neuland": [
+        "mass-capacity",
+        "mass-capacity",
+        "mass-capacity"
+      ]
+    },
+    "legacy": [
+      "fraction",
+      "calculate",
+      "fraction-line",
+      "parity",
+      "fraction-build",
+      "data-build",
+      "draw-rectangle",
+      "measure-real",
+      "round",
+      "outside-procedure"
+    ]
+  },
+  "coverage": {
+    "contexts": 725,
+    "stockGroups": 177,
+    "stockSamples": 708,
+    "comparisons": 7,
+    "legacyTools": 10,
+    "mathGroups": 79,
+    "statusCounts": {
+      "supported": 321,
+      "partial": 60,
+      "outside": 344
+    },
+    "noteProfiles": 58,
+    "bindingReview": "Each supplied question prompt, answer kind and current help demand was indexed; mixed finite banks were inspected and overrides applied. This is source-method matching, not another full correctness audit of708answers.",
+    "mixedBankOverrides": [
+      "numbers:generator:placeValue splits place-step/build/digit/compare demands.",
+      "wordprob:bank:STK_MC splits inverse check, estimation, decomposition and method/meta questions.",
+      "graphs:bank:COMPLETE_MC splits graph labels, measurement records, real-measurement method and outside-subject items.",
+      "Data questions asking for friction causality are partial; numeric comparisons alone use data-read.",
+      "Science profiles using force/friction/prediction are outside mathematics subject confirmation."
+    ],
+    "sourceCoverage": [
+      {
+        "source": "ontario1",
+        "checkedPdfPages": [
+          3,
+          67,
+          70,
+          71,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          91,
+          92,
+          93,
+          95,
+          96,
+          97,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          110,
+          111,
+          112,
+          113,
+          116,
+          117,
+          118
+        ],
+        "scope": "Relevant passages in number representation, rounding, mental math, fractions, arrays, word problems and material-to-algorithm connections; not a complete reading of all general framework or coding pages."
+      },
+      {
+        "source": "ontario2",
+        "checkedPdfPages": [
+          5,
+          7,
+          8,
+          9,
+          13,
+          14,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          46,
+          47,
+          48,
+          55,
+          56,
+          122,
+          124,
+          136
+        ],
+        "scope": "Relevant data, measurement, time, area and glossary passages. Most probability, finance and other glossary entries were not deeply reviewed."
+      },
+      {
+        "source": "oxford",
+        "checkedPrintedPages": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          19,
+          20,
+          21,
+          22,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          110,
+          111,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "scope": "Selected task/strategy passages and examples relevant to the frozen lab. Chance, money, many geometric transformations and answers were not comprehensively reviewed."
+      }
+    ],
+    "visualInspection": [
+      {
+        "source": "ontario1",
+        "pdfPages": [
+          101
+        ],
+        "reason": "Verified worked-example arithmetic typo in the rendered page, not merely OCR."
+      },
+      {
+        "source": "ontario2",
+        "pdfPages": [
+          8
+        ],
+        "reason": "Bar graph and pictograph for identical data, scale interval2."
+      },
+      {
+        "source": "oxford",
+        "pdfPages": [
+          57,
+          86
+        ],
+        "printedPages": [
+          54,
+          83
+        ],
+        "reason": "Equal-length fraction number lines and drawing clock hands."
+      }
+    ],
+    "unsearchedOrOpen": [
+      "No controlled study of this lab or child-understanding test.",
+      "No fresh full mapping of every book topic to future BQ families.",
+      "Other subjects retain their earlier specialist references; no new Ontario/Oxford subject confirmation.",
+      "Source correctness is checked only where consequential to these notes; no exhaustive textbook errata audit."
+    ],
+    "derivedChecks": [
+      {
+        "profile": "estimate-compare",
+        "claim": "Rounding each addend more finely need not yield the closest total estimate.",
+        "calculation": "145+155=300; nearest tens give150+160=310 (error10); nearest hundreds give100+200=300 (error0).",
+        "evidenceState": "derived"
+      }
+    ]
+  },
+  "sourceErrata": [
+    {
+      "source": "ontario1",
+      "section": "B2.3 mental subtraction; counting back by ones",
+      "pdfPages": [
+        101
+      ],
+      "printedPages": [
+        100
+      ],
+      "evidenceState": "confirmed",
+      "finding": [
+        "Das Beispiel692−687 überspringt688 und nennt4; die korrekte Differenz ist5. Die gerenderte Seite wurde geprüft.",
+        "The692−687 example skips688 and states4; the correct difference is5. The rendered page was checked."
+      ],
+      "handling": [
+        "Das fehlerhafte Zahlenbeispiel wird nicht als Lehrmuster übernommen. Die Strategieaussagen in den benachbarten Abschnitten bleiben getrennt davon belegt.",
+        "The faulty numerical example is not used as a teaching template. Neighboring strategy principles retain separate support."
+      ]
+    }
+  ],
+  "decisionBoundary": [
+    "Die Analyse liefert Belege und Vorschläge. Atlas integriert die Vermerke; eine spätere Änderung weiterer Bedienwege benötigt den entsprechenden Auftrag.",
+    "The analysis supplies evidence and suggestions. Atlas integrates notes; later changes to other interactions need their own authorization."
+  ]
+}

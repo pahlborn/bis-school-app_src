@@ -1,0 +1,51 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-22",
+  "runs": [
+    {
+      "id": "adapter-1",
+      "status": "aborted",
+      "startedAt": "2026-12-16T22:23:09.189Z",
+      "finishedAt": null,
+      "recordedCases": [
+        {
+          "id": "F01-v0-de-390",
+          "status": "adapter_aborted",
+          "error": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#example-choice')\u001b[22m\n\u001b[2m    - locator resolved to <select class=\"bq-select\" id=\"example-choice\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    59 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        },
+        {
+          "id": "F01-v0-de-1280",
+          "status": "adapter_aborted",
+          "error": "TypeError: Cannot read properties of undefined (reading 'paper')"
+        },
+        {
+          "id": "F01-v0-en-390",
+          "status": "adapter_aborted",
+          "error": "Error: locator.selectOption: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('#example-choice')\u001b[22m\n\u001b[2m    - locator resolved to <select class=\"bq-select\" id=\"example-choice\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    44 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+        }
+      ],
+      "reason": "Mobile example select was collapsed; export record used wrong key. Own adapter stopped; no product fix. Not a passed run."
+    },
+    {
+      "id": "focused-2",
+      "status": "completed",
+      "startedAt": "2026-12-16T22:24:37.404Z",
+      "finishedAt": "2026-12-16T22:24:59.503Z",
+      "observedCases": 18,
+      "r3Cases": 16,
+      "effectiveOldControls": 2,
+      "pageRequests": 0,
+      "pageErrors": 0
+    }
+  ],
+  "adapterCorrections": 1,
+  "productFixes": 0,
+  "imagesPersonallyViewed": [
+    "F01-v0-de-390-step1.png",
+    "F01-v0-de-390-step4.png",
+    "F01-v1-en-390-step1.png",
+    "F01-v1-en-390-step4.png",
+    "F02-v0-en-function-table-initial.png",
+    "F02-v1-de-equations-solution.png"
+  ],
+  "limits": "Real partner work, all129 UI paths, general navigation, other roles, devices and learning effectiveness not tested."
+}

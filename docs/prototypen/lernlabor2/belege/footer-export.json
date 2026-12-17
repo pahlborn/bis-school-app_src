@@ -1,0 +1,27 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04-R1",
+  "version": "R1b-probe",
+  "reviewer": "Actual technical Codex owner, resumed own check",
+  "scope": "Only explicit footer JSON export, no universal shell or full retest",
+  "htmlSha256": "ee83f12f5ddf1b1f2a6dc15288e94c49278c19cd1cb90fc33e135212aea6d67a",
+  "expected": "Explicit JSON control saves separate model and answer states; HTML download remains a fresh app",
+  "observed": {
+    "label": "Meine Wege als JSON speichern",
+    "filename": "lernlabor2-meine-wege.json",
+    "model": [
+      2,
+      4,
+      3
+    ],
+    "answer": "243",
+    "lastUsedRoute": "material",
+    "otherRouteEmpty": true,
+    "closingWarningRemoved": true,
+    "pageErrors": []
+  },
+  "status": "LOCALLY_PASSED",
+  "priorFunctionalReport": "pruefergebnis.json",
+  "priorLayoutAndSemanticReport": "nachpruefung.json",
+  "fileOpen": "Still BLOCKED by managed file: URL policy",
+  "ci": "NOT_RUN"
+}

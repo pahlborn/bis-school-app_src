@@ -1,0 +1,48 @@
+{
+  "recordedAt": "2026-12-16 23:00:41 UTC",
+  "artifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+  "htmlBytes": 3393919,
+  "htmlSha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28",
+  "earlierReadOnlyInputCheck": {
+    "reviewer": "Atlas, actual native Codex root",
+    "artifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+    "htmlBytes": 3393919,
+    "htmlSha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28",
+    "boundModuleFilesChecked": 12,
+    "criticalFilesByteEqualToR3": [
+      "familie-numerik-geld.mjs",
+      "familie-daten-logik.mjs",
+      "familie-raum-messen.mjs",
+      "renderer-raum-messen.mjs",
+      "texte-raum-messen.mjs",
+      "arten-raum-messen.mjs",
+      "runtime.mjs",
+      "oberflaeche.css",
+      "dispatcher.mjs",
+      "html-helfer.mjs",
+      "bq-module.mjs",
+      "bq-hinweisbindung.mjs",
+      "bauen.mjs",
+      "bq-bestand-main793b95c.json",
+      "bq-hinweis-freigaben.json"
+    ],
+    "sourceMatrixSha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+    "allInitiativeChangesUnderDocs": true,
+    "unchangedOriginalFiles": [
+      "docs/prototypen/lernaufgaben-ui-agnostisch.html",
+      "docs/quellen/lernlabor/790286689-Mathematics-PYP-3-Annie-Facchinetti-Oxford-2019.pdf",
+      "docs/quellen/lernlabor/Mathematics-Grade3-Teil1-S1-148.pdf",
+      "docs/quellen/lernlabor/Mathematics-Grade3-Teil2-S149-291.pdf"
+    ],
+    "protectedTermsChecked": 13,
+    "protectedMatches": 0,
+    "protectedWordListSource": "793b95c5291056023b617595c33992253082731e",
+    "protectedWordListSha256": "91f69e59864cc53b966637a2e2c0e8d21a6949a4f4ea679783c5f9a423ae3b73",
+    "scope": "Read-only final artifact/input/privacy checks; independent small text/display reviews pending. No new broad UI or device claim."
+  },
+  "finalIndependentResults": {
+    "lexa26": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7788515573",
+    "sentinel27": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7788517407"
+  },
+  "scope": "Earlier read-only input snapshot is preserved verbatim, including its then-pending review wording. The two independent final text/display reviews are now separately completed. No new broad UI/device/learning-effect claim."
+}

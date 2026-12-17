@@ -1,0 +1,3599 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04-R3",
+  "reviewer": "Actual technical Codex owner; technical editorial-binding checks",
+  "htmlSha256": "7e1f9ae64d6598e4b83c6573eef4d30bf0db97abb9704ccda5882361d949b01d",
+  "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+  "reviewSha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219",
+  "checks": [
+    {
+      "id": "EXACT-307-401",
+      "status": "PASS"
+    },
+    {
+      "id": "MISSING-REVIEW-CLOSED",
+      "status": "PASS"
+    },
+    {
+      "id": "MISSING-CASE-CLOSED",
+      "status": "PASS"
+    },
+    {
+      "id": "MISSING-questionSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-questionSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "MISSING-hintSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-hintSha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-sourceCommit",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "STALE-inventorySha256",
+      "status": "PASS: rejected"
+    },
+    {
+      "id": "NULL-CANDIDATE-REJECTED",
+      "status": "PASS"
+    }
+  ],
+  "cases": [
+    {
+      "caseId": "BQ:numbers:generator:clockRead@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:clockRead@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:clockRead@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:clockRead@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:clockPick@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:clockPick@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:clockPick@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:clockPick@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:ampm@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:ampm@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:ampm@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:ampm@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberLine@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberLine@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberLine@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberLine@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:generator:placeValue@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:placeValue@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:placeValue@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:placeValue@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:expandedZeroQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:oddEven@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:oddEven@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:oddEven@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:oddEven@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberParts@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberParts@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberParts@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:numberParts@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:mental@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:mental@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:mental@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:generator:mental@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:roundThousandQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundThousandQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundThousandQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundThousandQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:nearestHundredQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:nearestHundredQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:nearestHundredQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:nearestHundredQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:benchmarkQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:benchmarkQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:benchmarkQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:benchmarkQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:roundWordQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundWordQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundWordQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundWordQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundTenQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundTenQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundTenQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:roundTenQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:estimateQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:estimateQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:estimateQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:estimateQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:threeAddendsQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:threeAddendsQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:threeAddendsQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:threeAddendsQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:distanceExplainQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:distanceExplainQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:distanceExplainQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:distanceExplainQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:halfwayQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:halfwayQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:generator:halfwayQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:halfwayQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:tenVsHundredQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:tenVsHundredQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:tenVsHundredQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:generator:tenVsHundredQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:combos:generator:combosQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:combosQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:combosQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:combosQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:missingAddendQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:missingAddendQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:missingAddendQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:missingAddendQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:anotherWayQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:anotherWayQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:anotherWayQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:anotherWayQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:generator:reasonableQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:combos:generator:reasonableQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:combos:generator:reasonableQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:combos:generator:reasonableQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:findTotalQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:findTotalQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:findTotalQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:findTotalQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:subtract4Q@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:subtract4Q@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:subtract4Q@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:subtract4Q@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:twoStepQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:twoStepQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:twoStepQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:twoStepQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:operationQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:operationQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:operationQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:operationQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:calcCheckQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:calcCheckQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:calcCheckQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:calcCheckQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:partQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:partQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:partQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:partQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerMissingQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerMissingQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerMissingQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerMissingQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerComboQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerComboQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerComboQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:stickerComboQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:funnyFaceQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:funnyFaceQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:funnyFaceQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:funnyFaceQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:roundTenAddQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:roundTenAddQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:roundTenAddQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:roundTenAddQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:missingAddendQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:missingAddendQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:missingAddendQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:generator:missingAddendQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:travelTableQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:travelTableQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:travelTableQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:travelTableQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:estimateTotalQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:estimateTotalQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:estimateTotalQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:estimateTotalQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:detective:generator:betweenHundredsQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:betweenHundredsQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:betweenHundredsQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:betweenHundredsQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:splitQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:splitQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:splitQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:splitQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:compareQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:compareQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:compareQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:compareQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:generator:frictionTableQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:generator:frictionTableQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:generator:frictionTableQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:generator:frictionTableQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:units:generator:unitPickQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:unitPickQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:unitPickQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:unitPickQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:convertQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:convertQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:convertQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:convertQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:rulerQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:rulerQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:rulerQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:rulerQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:massRecordQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:massRecordQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:massRecordQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:generator:massRecordQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barReadQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barReadQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barReadQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barReadQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:scaleStepQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:scaleStepQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:scaleStepQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:scaleStepQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:lineGraphQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:lineGraphQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:lineGraphQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:lineGraphQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barMissingQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barMissingQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barMissingQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:barMissingQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:tableConclusionQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:tableConclusionQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:tableConclusionQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:generator:tableConclusionQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:times:generator:groupsQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:groupsQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:groupsQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:arrayQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:times:generator:arrayQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:times:generator:arrayQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:times:generator:arrayQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:times:generator:factQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:factQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:factQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:skipQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:skipQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:skipQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:generator:skipQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:generator:shadedQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:fractions:generator:shadedQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:fractions:generator:shadedQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:fractions:generator:shadedQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:fractions:generator:ofSetQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:fractions:generator:ofSetQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:generator:ofSetQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:fractions:generator:unitCompareQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:generator:unitCompareQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:generator:unitCompareQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:generator:unitCompareQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:area:generator:areaQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:areaQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:areaQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:areaQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:perimQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:perimQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:perimQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:perimQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:areaWhichQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:areaWhichQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:area:generator:areaWhichQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:elapsedQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:elapsedQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:elapsedQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:elapsedQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:laterQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:laterQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:laterQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:laterQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:timeFactQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:timeFactQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:generator:timeFactQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:mass:generator:massUnitQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:generator:massUnitQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:generator:massUnitQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:generator:massUnitQ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:generator:kgQ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:generator:kgQ@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:generator:kgQ@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:generator:kgQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:mass:generator:kitchenScaleQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:mass:generator:kitchenScaleQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:mass:generator:kitchenScaleQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:mass:generator:kitchenScaleQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:nearestHundredQ@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:nearestHundredQ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:nearestHundredQ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:detective:generator:nearestHundredQ@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:generator:varCtrlQ:VARCTRL@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:generator:varCtrlQ:VARCTRL@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:generator:varCtrlQ:VARCTRL@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:generator:varCtrlQ:VARCTRL@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:generator:varCtrlQ:VARCTRL@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:generator:varCtrlQ:VARCTRL@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:bank:ROUND_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:round:bank:ROUND_MC@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:bank:ROUND_MC@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:bank:ROUND_MC@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:round:bank:ROUND_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:WPR_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:WPR_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:WPR_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:WPR_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:STK_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:STK_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:STK_MC@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:STK_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:STK_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:bank:STK_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@10",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@11",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@12",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@13",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@14",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@15",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@16",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@17",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@18",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@19",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@20",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@21",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@22",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@23",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@24",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI@25",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@9",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@10",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@11",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:CHAMP_MC@12",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:bank:COMPLETE_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:bank:COMPLETE_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:bank:COMPLETE_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:bank:COMPLETE_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:bank:COMPLETE_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:bank:COMPLETE_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@9",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@10",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:bank:OPINION_MC@11",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@10",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:bank:HYPO@11",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:bank:ANL_MC@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@10",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@11",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@12",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@13",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:bank:LIB_MC@14",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:bank:POE_MC@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:COMPLETE_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:COMPLETE_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:COMPLETE_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:COMPLETE_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:COMPLETE_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:COMPLETE_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:RESP_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:RESP_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:RESP_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:RESP_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:RESP_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:finish:bank:RESP_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:COOP_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:COOP_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:COOP_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:COOP_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:TEAM_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:TEAM_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:TEAM_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:TEAM_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:bank:TEAM_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:bank:SCH_MC@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@10",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@11",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@12",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:bank:MUS_MC@13",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:bank:TRIP_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:bank:TRIP_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:bank:TRIP_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:bank:TRIP_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:bank:TRIP_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:bank:TRIP_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI_READ@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI_READ@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI_READ@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:bank:SCI_READ@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:bank:INFER@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:bank:INFER@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:bank:INFER@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:bank:INFER@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:bank:INFER@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:bank:INFER@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:bank:INFER@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:order:SCI_ORDER@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:order:SCI_ORDER@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:order:SCI_ORDER@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:order:OREO_SETS@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:order:OREO_SETS@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:order:OREO_SETS@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:order:OREO_SETS@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:order:OREO_SETS@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:order:OREO_SETS@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:order:SEQ_SETS@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:order:SEQ_SETS@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:order:SEQ_SETS@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:examples:order:SEQ_SETS@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:order:ANL_ORDER@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:order:ANL_ORDER@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:order:ANL_ORDER@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@10",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:sentenceType:SENT@11",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@10",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@11",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@12",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@13",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@14",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:opinion:generator:oreoMC:OREO_MC@15",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:opinionFact:OPFACT@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:opinionFact:OPFACT@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:opinionFact:OPFACT@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:opinionFact:OPFACT@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:opinion:generator:opinionFact:OPFACT@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@9",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@10",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:capitalFixQ:SENTS@11",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@9",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@10",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:properNounQ:SENTS@11",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:endMarkQ:ENDS@9",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@9",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@10",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:generator:countCapsQ:SENTS@11",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@7",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:examples:generator:specificExampleQ:SPECIFIC@8",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:PREFIX@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:PREFIX@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:PREFIX@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:PREFIX@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:PREFIX@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:PREFIX@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:PREFIX@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:SUFFIX@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:SUFFIX@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:SUFFIX@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:SUFFIX@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:SUFFIX@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:SUFFIX@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:generator:affixQ:SUFFIX@6",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:trennbarQ:TRENNBAR@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:trennbarQ:TRENNBAR@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:trennbarQ:TRENNBAR@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:trennbarQ:TRENNBAR@3",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:trennbarQ:TRENNBAR@4",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:trennbarQ:TRENNBAR@5",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:generator:zusammenQ:ZUSAMMEN@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:generator:sourceQ:SOURCES@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:generator:sourceQ:SOURCES@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:generator:sourceQ:SOURCES@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:generator:sourceQ:SOURCES@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:generator:sourceQ:SOURCES@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:generator:sourceQ:SOURCES@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@3",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@4",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@5",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@6",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@7",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@8",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@9",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@10",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:trip:generator:packQ:PACK@11",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:0@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:0@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:1@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:1@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:2@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:2@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:3@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:3@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:4@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:4@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:5@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:numbers:foundation:numbersBaseQ:5@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:0@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:0@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:1@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:1@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:2@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:2@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:3@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:3@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:4@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:combos:foundation:combosBaseQ:4@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:0@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:0@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:1@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:1@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:2@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:2@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:3@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:wordprob:foundation:wordprobBaseQ:3@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:0@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:0@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:1@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:1@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:2@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:2@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:3@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:units:foundation:unitsBaseQ:3@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:foundation:graphsBaseQ:0@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:foundation:graphsBaseQ:0@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:foundation:graphsBaseQ:1@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:foundation:graphsBaseQ:1@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:foundation:graphsBaseQ:2@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:graphs:foundation:graphsBaseQ:2@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:0@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:1@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:2@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:3@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:4@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:5@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:6@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:forces:foundation:GRUNDLAGE:7@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:0@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:1@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:2@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:3@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:4@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:5@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:6@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:sentences:foundation:GRUNDLAGE:7@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:0@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:1@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:2@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:3@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:4@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:5@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:6@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:words:foundation:GRUNDLAGE:7@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:0@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:1@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:2@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:3@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:4@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:5@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:6@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:anleitung:foundation:GRUNDLAGE:7@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:0@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:1@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:2@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:3@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:4@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:5@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:6@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:library:foundation:GRUNDLAGE:7@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:poetry:foundation:neuland@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:poetry:foundation:neuland@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:poetry:foundation:neuland@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:finish:foundation:neuland@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:finish:foundation:neuland@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:finish:foundation:neuland@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:team:foundation:neuland@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:foundation:neuland@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:team:foundation:neuland@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:foundation:neuland@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:foundation:neuland@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:school:foundation:neuland@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:foundation:neuland@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:foundation:neuland@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:music:foundation:neuland@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:times:foundation:neuland@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:foundation:neuland@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:times:foundation:neuland@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:foundation:neuland@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:foundation:neuland@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:fractions:foundation:neuland@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:area:foundation:neuland@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:area:foundation:neuland@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:area:foundation:neuland@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:foundation:neuland@0",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:foundation:neuland@1",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:elapsed:foundation:neuland@2",
+      "decision": "open-safe",
+      "status": "PASS: exact approved hint displayed"
+    },
+    {
+      "caseId": "BQ:mass:foundation:neuland@0",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:mass:foundation:neuland@1",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    },
+    {
+      "caseId": "BQ:mass:foundation:neuland@2",
+      "decision": "withhold",
+      "status": "PASS: open hint disabled"
+    }
+  ],
+  "limits": [
+    "Editorial semantics remain the separate LEXA decision",
+    "No repeated original response or learning-effect checks"
+  ],
+  "ci": "NOT_RUN",
+  "pageErrors": [],
+  "externalRequests": [],
+  "status": "LOCALLY_PASSED: 307 displayed exact approvals, 401 withheld, missing/stale bindings rejected"
+}

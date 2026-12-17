@@ -1,0 +1,259 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-26",
+  "ref": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+  "before": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "html": {
+    "bytes": 3393919,
+    "sha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28"
+  },
+  "started": "2026-12-16T22:50:02.446Z",
+  "files": [
+    {
+      "file": "renderer-daten-logik.mjs",
+      "beforeSha256": "fb585aa724932b8782f017f0715708839353ba6051de56c7140bfe45cc53bffa",
+      "afterSha256": "ede1c9376b66a571ebf802a910d14aea64e20e906e4ea7c7431ef7c8f72b4ab6"
+    },
+    {
+      "file": "arten-numerik-geld.mjs",
+      "beforeSha256": "8b7d90ee537d0704fd7edcbf10370f2722f0f52e6d1751e5c01fb0658f3ea180",
+      "afterSha256": "246f47095e49d1e021f737e251d2101e8b0306b255f578ed8449520e2123f6dc"
+    },
+    {
+      "file": "texte-numerik-geld.mjs",
+      "beforeSha256": "2b31d3fd03cbdd4d28323314193d38dcc4e883fc2b0666703f14e71aceb53c7b",
+      "afterSha256": "bee2991fa2c3a94c9f68180d4fbfed4f226aa86352e478773a5bfd82103c4f2c"
+    }
+  ],
+  "cases": [
+    {
+      "label": "F01-v0-de",
+      "taskId": "G3-CODE-CONCURRENT:0",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "rates": [
+        1,
+        2
+      ],
+      "beats": 3,
+      "prompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "language": "de",
+      "taskText": "Gleichzeitige Abläufe von nacheinander ausgeführten Ereignissen unterscheiden.\n\nGleichzeitig oder nacheinander\nA geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nGemeinsamer Takt\nTakttabelle\nWege vergleichen\nAuf Papier / mit echtem Material\n\nHier verfolgst du die vorgegebenen Folgen. Eigene Befehlsfolgen schreibst und änderst du im Papier-/Partnerauftrag.\n\nTakt\nA\nB\n1\nEigene Vorhersage für den Zwischenwert 1, A\nEigene Vorhersage für den Zwischenwert 1, B\n2\nEigene Vorhersage für den Zwischenwert 2, A\nEigene Vorhersage für den Zwischenwert 2, B\n3\nEigene Vorhersage für den Zwischenwert 3, A\nEigene Vorhersage für den Zwischenwert 3, B\nEinen gemeinsamen Takt ausführen\n\nGleichzeitig · Takt 0: A 0, B 0\n\nEinen Takt nacheinander ausführen\n\nNacheinander: erst A, dann B · Takt 0: A 0, B 0\n\nMeine Erklärung · gemeinsam besprechen\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+      "paper": "Dieselbe Aufgabe auf Papier\n\nA geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nMaterial und Auftrag\n\nMaterial: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.\n\nMeine Notiz zur tatsächlichen Tätigkeit\nMit Papier oder echtem Material bearbeitet\n\nDeine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.\n\nPapierauftrag herunterladen\nZur Bearbeitung zurück",
+      "exported": {
+        "format": "lernlabor2-way-evidence-r3",
+        "taskId": "G3-CODE-CONCURRENT:0",
+        "typeId": "G3-CODE-CONCURRENT",
+        "variant": 0,
+        "prompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+        "paperInstruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+        "paperDone": false,
+        "adultBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil."
+      },
+      "expectations": [
+        "A geht je Takt 1 Feld, B geht 2 Felder.",
+        "gleichzeitig bei 0",
+        "3 gemeinsamen Takten"
+      ],
+      "checks": {
+        "exportPromptMatches": true,
+        "visiblePaperContainsPrompt": true,
+        "correctParameters": true,
+        "noBracketPlural": true,
+        "noDoubleSpaces": true,
+        "paperTaskMatches": true
+      },
+      "image": "F01-v0-de-paper.png"
+    },
+    {
+      "label": "F01-v0-en",
+      "taskId": "G3-CODE-CONCURRENT:0",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "rates": [
+        1,
+        2
+      ],
+      "beats": 3,
+      "prompt": "A moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+      "language": "en",
+      "taskText": "Distinguish concurrent processes from sequential events.\n\nTogether or in sequence\nA moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.\n\nSynthetic model values · not a real collection\n\nA shared beat\nBeat table\nCompare ways\nUse paper / real materials\n\nHere you trace the given sequences. Write and change your own instruction sequences in the paper/partner activity.\n\nBeat\nA\nB\n1\nMy predicted intermediate value 1, A\nMy predicted intermediate value 1, B\n2\nMy predicted intermediate value 2, A\nMy predicted intermediate value 2, B\n3\nMy predicted intermediate value 3, A\nMy predicted intermediate value 3, B\nRun one shared beat\n\nTogether · Beat 0: A 0, B 0\n\nRun one sequential beat\n\nIn sequence: A first, then B · Beat 0: A 0, B 0\n\nMy explanation · discuss together\nUndo my last action\nRestart this way\nCheck my answer\nShow me how",
+      "paper": "The same task on paper\n\nA moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.\n\nSynthetic model values · not a real collection\n\nMaterials and activity\n\nMaterials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 1 cell forward per signal and B moves 2 cells. There are 3 shared signals.\n\n1. Write: Label one strip A and the other B. Write 3 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 1 cell forward; each B instruction should move 2 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 3 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.\n\nMy note about the actual activity\nWorked with paper or real materials\n\nYour observations are kept for discussion. This is not an automatic correctness judgment.\n\nDownload the paper task\nBack to my work",
+      "exported": {
+        "format": "lernlabor2-way-evidence-r3",
+        "taskId": "G3-CODE-CONCURRENT:0",
+        "typeId": "G3-CODE-CONCURRENT",
+        "variant": 0,
+        "prompt": "A moves 1 cell per beat and B moves 2 cells. Both start together at 0. Predict both positions after each of 3 shared beats. Then compare with taking turns.",
+        "paperInstruction": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 1 cell forward per signal and B moves 2 cells. There are 3 shared signals.\n\n1. Write: Label one strip A and the other B. Write 3 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 1 cell forward; each B instruction should move 2 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 3 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.",
+        "paperDone": false,
+        "adultBoundary": "Your observations are kept for discussion. This is not an automatic correctness judgment."
+      },
+      "expectations": [
+        "A moves 1 cell per beat and B moves 2 cells.",
+        "together at 0",
+        "3 shared beats"
+      ],
+      "checks": {
+        "exportPromptMatches": true,
+        "visiblePaperContainsPrompt": true,
+        "correctParameters": true,
+        "noBracketPlural": true,
+        "noDoubleSpaces": true,
+        "paperTaskMatches": true
+      },
+      "image": "F01-v0-en-paper.png"
+    },
+    {
+      "label": "F01-v1-de",
+      "taskId": "G3-CODE-CONCURRENT:1",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "rates": [
+        2,
+        3
+      ],
+      "beats": 2,
+      "prompt": "A geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+      "language": "de",
+      "taskText": "Gleichzeitige Abläufe von nacheinander ausgeführten Ereignissen unterscheiden.\n\nGleichzeitig oder nacheinander\nA geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nGemeinsamer Takt\nTakttabelle\nWege vergleichen\nAuf Papier / mit echtem Material\n\nHier verfolgst du die vorgegebenen Folgen. Eigene Befehlsfolgen schreibst und änderst du im Papier-/Partnerauftrag.\n\nTakt\nA\nB\n1\nEigene Vorhersage für den Zwischenwert 1, A\nEigene Vorhersage für den Zwischenwert 1, B\n2\nEigene Vorhersage für den Zwischenwert 2, A\nEigene Vorhersage für den Zwischenwert 2, B\nEinen gemeinsamen Takt ausführen\n\nGleichzeitig · Takt 0: A 0, B 0\n\nEinen Takt nacheinander ausführen\n\nNacheinander: erst A, dann B · Takt 0: A 0, B 0\n\nMeine Erklärung · gemeinsam besprechen\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+      "paper": "Dieselbe Aufgabe auf Papier\n\nA geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nMaterial und Auftrag\n\nMaterial: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 2 Felder vorwärts, B 3 Felder. Es gibt 2 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 2 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 2 Felder vorwärtsführen, jeder B-Befehl 3 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 2 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.\n\nMeine Notiz zur tatsächlichen Tätigkeit\nMit Papier oder echtem Material bearbeitet\n\nDeine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.\n\nPapierauftrag herunterladen\nZur Bearbeitung zurück",
+      "exported": {
+        "format": "lernlabor2-way-evidence-r3",
+        "taskId": "G3-CODE-CONCURRENT:1",
+        "typeId": "G3-CODE-CONCURRENT",
+        "variant": 1,
+        "prompt": "A geht je Takt 2 Felder, B geht 3 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+        "paperInstruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 2 Felder vorwärts, B 3 Felder. Es gibt 2 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 2 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 2 Felder vorwärtsführen, jeder B-Befehl 3 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 2 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+        "paperDone": false,
+        "adultBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil."
+      },
+      "expectations": [
+        "A geht je Takt 2 Felder, B geht 3 Felder.",
+        "gleichzeitig bei 0",
+        "2 gemeinsamen Takten"
+      ],
+      "checks": {
+        "exportPromptMatches": true,
+        "visiblePaperContainsPrompt": true,
+        "correctParameters": true,
+        "noBracketPlural": true,
+        "noDoubleSpaces": true,
+        "paperTaskMatches": true
+      },
+      "image": "F01-v1-de-paper.png"
+    },
+    {
+      "label": "F01-v1-en",
+      "taskId": "G3-CODE-CONCURRENT:1",
+      "typeId": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "rates": [
+        2,
+        3
+      ],
+      "beats": 2,
+      "prompt": "A moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+      "language": "en",
+      "taskText": "Distinguish concurrent processes from sequential events.\n\nTogether or in sequence\nA moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.\n\nSynthetic model values · not a real collection\n\nA shared beat\nBeat table\nCompare ways\nUse paper / real materials\n\nHere you trace the given sequences. Write and change your own instruction sequences in the paper/partner activity.\n\nBeat\nA\nB\n1\nMy predicted intermediate value 1, A\nMy predicted intermediate value 1, B\n2\nMy predicted intermediate value 2, A\nMy predicted intermediate value 2, B\nRun one shared beat\n\nTogether · Beat 0: A 0, B 0\n\nRun one sequential beat\n\nIn sequence: A first, then B · Beat 0: A 0, B 0\n\nMy explanation · discuss together\nUndo my last action\nRestart this way\nCheck my answer\nShow me how",
+      "paper": "The same task on paper\n\nA moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.\n\nSynthetic model values · not a real collection\n\nMaterials and activity\n\nMaterials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.\n\n1. Write: Label one strip A and the other B. Write 2 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 2 cells forward; each B instruction should move 3 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 2 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.\n\nMy note about the actual activity\nWorked with paper or real materials\n\nYour observations are kept for discussion. This is not an automatic correctness judgment.\n\nDownload the paper task\nBack to my work",
+      "exported": {
+        "format": "lernlabor2-way-evidence-r3",
+        "taskId": "G3-CODE-CONCURRENT:1",
+        "typeId": "G3-CODE-CONCURRENT",
+        "variant": 1,
+        "prompt": "A moves 2 cells per beat and B moves 3 cells. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+        "paperInstruction": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.\n\n1. Write: Label one strip A and the other B. Write 2 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 2 cells forward; each B instruction should move 3 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 2 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.",
+        "paperDone": false,
+        "adultBoundary": "Your observations are kept for discussion. This is not an automatic correctness judgment."
+      },
+      "expectations": [
+        "A moves 2 cells per beat and B moves 3 cells.",
+        "together at 0",
+        "2 shared beats"
+      ],
+      "checks": {
+        "exportPromptMatches": true,
+        "visiblePaperContainsPrompt": true,
+        "correctParameters": true,
+        "noBracketPlural": true,
+        "noDoubleSpaces": true,
+        "paperTaskMatches": true
+      },
+      "image": "F01-v1-en-paper.png"
+    },
+    {
+      "label": "F02-v0-de",
+      "taskId": "G3-PAT-FUNCTION:0",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "rates": null,
+      "beats": null,
+      "prompt": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
+      "language": "de",
+      "taskText": "Eingabe-Ausgabe-Beziehungen in Tabellen und Maschinen darstellen.\n\nZahlenmaschine\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\nWertetabelle\nZahlensätze bauen\nAuf Papier / mit Material\nWege vergleichen\nEingabe\t→\tAusgabe\n12\t→\t19\n20\t→\t27\nMeine passende Additionszahl\nWarum passt dein Regelvorschlag zu beiden Paaren?\n\nDie Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen.\n\nTrage zuerst eine passende Additionszahl ein und begründe deinen Vorschlag. Danach kannst du die fehlenden Werte eintragen.\n\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+      "paper": "Dieselbe Aufgabe auf Papier\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\n\nMaterial und Auftrag\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.\n\nMeine Notiz zur tatsächlichen Tätigkeit\nMit Papier oder echtem Material bearbeitet\n\nDeine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.\n\nPapierauftrag herunterladen\nZur Bearbeitung zurück",
+      "exported": {
+        "format": "lernlabor2-way-evidence-r3",
+        "taskId": "G3-PAT-FUNCTION:0",
+        "typeId": "G3-PAT-FUNCTION",
+        "variant": 0,
+        "prompt": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
+        "paperInstruction": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+        "paperDone": false,
+        "adultBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil."
+      },
+      "expectations": [
+        "Eingabe-Ausgabe-Tabelle"
+      ],
+      "checks": {
+        "exportPromptMatches": true,
+        "visiblePaperContainsPrompt": true,
+        "correctParameters": true,
+        "noBracketPlural": true,
+        "noDoubleSpaces": true,
+        "paperTaskMatches": true
+      },
+      "image": "F02-v0-de-paper.png"
+    },
+    {
+      "label": "F02-v0-en",
+      "taskId": "G3-PAT-FUNCTION:0",
+      "typeId": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "rates": null,
+      "beats": null,
+      "prompt": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.",
+      "language": "en",
+      "taskText": "Represent input–output relationships in tables and function machines.\n\nFunction machine\nA machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.\nValue table\nBuild number sentences\nOn paper / with real materials\nCompare ways\nInput\t→\tOutput\n12\t→\t19\n20\t→\t27\nMy proposed addition number\nWhy does your proposed rule fit both pairs?\n\nThe addition number and your calculation values can be checked. Discuss your written explanation together.\n\nFirst enter a matching addition number and explain your proposal. Then you can enter the missing values.\n\nUndo a step\nRestart this way\nCheck my answer\nShow me how",
+      "paper": "The same task on paper\n\nA machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.\n\nMaterials and activity\n\nA machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48. Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.\n\nMy note about the actual activity\nWorked with paper or real materials\n\nYour observations are kept for discussion. This is not an automatic correctness judgment.\n\nDownload the paper task\nBack to my work",
+      "exported": {
+        "format": "lernlabor2-way-evidence-r3",
+        "taskId": "G3-PAT-FUNCTION:0",
+        "typeId": "G3-PAT-FUNCTION",
+        "variant": 0,
+        "prompt": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48.",
+        "paperInstruction": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48. Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up.",
+        "paperDone": false,
+        "adultBoundary": "Your observations are kept for discussion. This is not an automatic correctness judgment."
+      },
+      "expectations": [
+        "input–output table"
+      ],
+      "checks": {
+        "exportPromptMatches": true,
+        "visiblePaperContainsPrompt": true,
+        "correctParameters": true,
+        "noBracketPlural": true,
+        "noDoubleSpaces": true,
+        "paperTaskMatches": true
+      },
+      "image": "F02-v0-en-paper.png"
+    }
+  ],
+  "requests": [],
+  "pageErrors": [],
+  "actions": [],
+  "ended": "2026-12-16T22:50:07.134Z",
+  "allChecksPass": true,
+  "browserClosed": true
+}

@@ -1,0 +1,143 @@
+{
+  "language": "en",
+  "typeId": "G3-OPS-COLUMN-ADD",
+  "taskId": "G3-OPS-COLUMN-ADD:1",
+  "variant": 1,
+  "route": "material",
+  "title": "Column addition",
+  "prompt": "Calculate 176+248 using a place-value chart. Show every exchange.",
+  "taskText": "Connect column addition and regrouping to place value.\n\nColumn addition\nCalculate 176+248 using a place-value chart. Show every exchange.\n\n176 + 248 = ?\n\nPlace-value materials\nColumns and exchange notes\nOn paper / with real materials\nCompare ways\nPlace-value model\n\nHundreds: 1\n\nExchange 1 for 10\n\nTens: 7\n\nExchange 10 for 1\nExchange 1 for 10\n\nOnes: 6\n\nExchange 10 for 1\nAdd the second quantity\nMy answer\nExplain your thinking\n\nThe number and model can be checked. Discuss your explanation together.\n\nUndo a step\nRestart this way\nCheck my answer\nShow me how\nShow me an example\nShow me the answer\nYour next step\n\nAdd the quantities in the same column. Can you exchange ten pieces for one in the next place?\n\nBack to my task",
+  "support": "Your next step\n\nAdd the quantities in the same column. Can you exchange ten pieces for one in the next place?\n\nBack to my task",
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-OPS-COLUMN-ADD-1-material-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "material",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "nmg-G3-OPS-COLUMN-ADD-1-material-notes",
+      "type": "textarea",
+      "value": "",
+      "input": "notes",
+      "route": "material",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "hint",
+    "hintIndex": 1,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Place-value materials",
+      "id": "route-switch-material",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Columns and exchange notes",
+      "id": "route-switch-columns",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "On paper / with real materials",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Exchange 1 for 10",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Exchange 10 for 1",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Exchange 1 for 10",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Exchange 10 for 1",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Add the second quantity",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Undo a step",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Show me an example",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Back to my task",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

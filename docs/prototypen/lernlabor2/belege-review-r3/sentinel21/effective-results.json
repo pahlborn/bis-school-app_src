@@ -1,0 +1,133 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-21",
+  "ref": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "html": {
+    "bytes": 3393554,
+    "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b"
+  },
+  "scopeVerdict": "PASS",
+  "effectiveBrowserTests": [
+    {
+      "id": "R31-cards-real-selection-390",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R31-cards-real-selection-820",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R31-cards-real-selection-1280",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R32-keyboard-search-caret-390",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R32-keyboard-search-caret-1280",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R33-state-panels-export-390",
+      "status": "PASS",
+      "evidence": "focused-result.json"
+    },
+    {
+      "id": "R33-state-panels-export-1280",
+      "status": "PASS",
+      "evidence": "focused-result.json"
+    },
+    {
+      "id": "R34-F02-rule-phase-0",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R34-F02-rule-phase-1",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R35-F01-five-visible-steps-0",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R35-F01-five-visible-steps-1",
+      "status": "PASS",
+      "evidence": "focused-result.json"
+    },
+    {
+      "id": "R36-BQ-known-leaks-and-safe-exact-hint",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R37-three-BQ-answer-forms-regression",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    },
+    {
+      "id": "R38-caret-countermutation-detected",
+      "status": "PASS",
+      "evidence": "browser-result.json"
+    }
+  ],
+  "workedRegressionTests": [
+    {
+      "id": "G3-TIME-SET",
+      "status": "PASS"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "status": "PASS"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "status": "PASS"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "status": "PASS"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "status": "PASS"
+    }
+  ],
+  "invalidFirstHarnessAssertions": [
+    {
+      "id": "R33-state-panels-export-390",
+      "status": "INVALID",
+      "rawResult": "FAIL",
+      "explanation": "Correction key started at caret0 after check rerender"
+    },
+    {
+      "id": "R33-state-panels-export-1280",
+      "status": "INVALID",
+      "rawResult": "FAIL",
+      "explanation": "Correction key started at caret0 after check rerender"
+    },
+    {
+      "id": "R35-F01-five-visible-steps-1",
+      "status": "INVALID",
+      "rawResult": "FAIL",
+      "explanation": "JSON lookup chose first type record (variant0) instead of current exact task ID (variant1)"
+    }
+  ],
+  "bindingNegativeControls": 15,
+  "bindingAllDetected": true,
+  "requests": 0,
+  "pageErrors": 0,
+  "oldBroadRuns": "Qualified carry-over only; no new708-answer or1376-initial-state run",
+  "checkedAt": "2026-12-16T22:27:44.756466+00:00",
+  "negativeAssertionSelfTest": {
+    "acceptingBinderMutantRejected": true,
+    "boundary": "Reject expectation must observe the binder exception, not catch its own downstream assertion."
+  }
+}

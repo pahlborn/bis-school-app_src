@@ -1,0 +1,34 @@
+{
+  "label": "F02-v0-de",
+  "taskId": "G3-PAT-FUNCTION:0",
+  "typeId": "G3-PAT-FUNCTION",
+  "variant": 0,
+  "rates": null,
+  "beats": null,
+  "prompt": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
+  "language": "de",
+  "taskText": "Eingabe-Ausgabe-Beziehungen in Tabellen und Maschinen darstellen.\n\nZahlenmaschine\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\nWertetabelle\nZahlensätze bauen\nAuf Papier / mit Material\nWege vergleichen\nEingabe\t→\tAusgabe\n12\t→\t19\n20\t→\t27\nMeine passende Additionszahl\nWarum passt dein Regelvorschlag zu beiden Paaren?\n\nDie Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen.\n\nTrage zuerst eine passende Additionszahl ein und begründe deinen Vorschlag. Danach kannst du die fehlenden Werte eintragen.\n\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+  "paper": "Dieselbe Aufgabe auf Papier\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\n\nMaterial und Auftrag\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.\n\nMeine Notiz zur tatsächlichen Tätigkeit\nMit Papier oder echtem Material bearbeitet\n\nDeine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.\n\nPapierauftrag herunterladen\nZur Bearbeitung zurück",
+  "exported": {
+    "format": "lernlabor2-way-evidence-r3",
+    "taskId": "G3-PAT-FUNCTION:0",
+    "typeId": "G3-PAT-FUNCTION",
+    "variant": 0,
+    "prompt": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
+    "paperInstruction": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+    "paperDone": false,
+    "adultBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil."
+  },
+  "expectations": [
+    "Eingabe-Ausgabe-Tabelle"
+  ],
+  "checks": {
+    "exportPromptMatches": true,
+    "visiblePaperContainsPrompt": true,
+    "correctParameters": true,
+    "noBracketPlural": true,
+    "noDoubleSpaces": true,
+    "paperTaskMatches": true
+  },
+  "image": "F02-v0-de-paper.png"
+}

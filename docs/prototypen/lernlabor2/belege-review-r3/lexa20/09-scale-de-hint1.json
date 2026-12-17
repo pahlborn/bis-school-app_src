@@ -1,0 +1,149 @@
+{
+  "language": "de",
+  "typeId": "G3-MEASURE-SCALE",
+  "taskId": "G3-MEASURE-SCALE:0",
+  "variant": 0,
+  "route": "scale-dial",
+  "title": "Eine Waagenskala lesen",
+  "prompt": "Welche Masse zeigt die Modellskala? Bestimme auch den Wert eines Abstands zwischen Teilstrichen.",
+  "taskText": "Eine Waagenskala lesen und aus Gesamtmasse Teilmassen bestimmen.\n\nEine Waagenskala lesen\nWelche Masse zeigt die Modellskala? Bestimme auch den Wert eines Abstands zwischen Teilstrichen.\n0\n100\ng\nKreisskala untersuchen\nSkala als Strecke\nMit Papier oder Material\nWege vergleichen\n0\n100\ng\n1\n2\n3\n4\n5\nWert eines Skalenabstands\nMeine Antwort (g)\n\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie\nZeig mir ein Beispiel\nZeig mir die Lösung\nDein nächster Schritt\nSuche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?\nNächster Schritt\nZurück zu meiner Aufgabe",
+  "support": "Dein nächster Schritt\nSuche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?\nNächster Schritt\nZurück zu meiner Aufgabe",
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "rmm-scale-dial-gap",
+      "type": "text",
+      "value": "",
+      "input": "gap",
+      "route": "scale-dial",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "rmm-scale-dial-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "scale-dial",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "hint",
+    "hintIndex": 0,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Kreisskala untersuchen",
+      "id": "route-switch-scale-dial",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Skala als Strecke",
+      "id": "route-switch-scale-line",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Mit Papier oder Material",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Wege vergleichen",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "1",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "2",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "3",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "4",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "5",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Schritt zurück",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir ein Beispiel",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir die Lösung",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Nächster Schritt",
+      "id": "next-hint",
+      "action": "next-hint",
+      "disabled": false
+    },
+    {
+      "text": "Zurück zu meiner Aufgabe",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-07",
+  "target": "V2 unchanged",
+  "epic": "BQ-LL-G3-E1",
+  "commit": "324c48e",
+  "files": {
+    "arten-raum-messen.mjs": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894",
+    "familie-raum-messen.mjs": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd",
+    "renderer-raum-messen.mjs": "42c56250c5cc9fb42b47053bdf44a879b81302ab31a81c0449a3d92877948174",
+    "texte-raum-messen.mjs": "b820e6fad0352369fa5b2c27ca82e36750ac9a0b5c996b3bae47641da14cd543"
+  },
+  "source": "R2 d4929a2b561efdb13ba15e55bbe304e671d98049 / unit-invariance source record read via git show",
+  "model": {
+    "cases": 208,
+    "transitions": 1193,
+    "renders": 416,
+    "coverage": [
+      {
+        "id": "G3-MEASURE-LENGTH-ESTIMATE:0",
+        "variant": 0,
+        "routes": [
+          "estimate",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-LENGTH-ESTIMATE:1",
+        "variant": 1,
+        "routes": [
+          "estimate",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-LENGTH:0",
+        "variant": 0,
+        "routes": [
+          "ruler",
+          "distance",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-LENGTH:1",
+        "variant": 1,
+        "routes": [
+          "ruler",
+          "distance",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-LENGTH-UNITS:0",
+        "variant": 0,
+        "routes": [
+          "bundle",
+          "dual-scale",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-LENGTH-UNITS:1",
+        "variant": 1,
+        "routes": [
+          "bundle",
+          "dual-scale",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-PERIMETER:0",
+        "variant": 0,
+        "routes": [
+          "boundary",
+          "unroll",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-PERIMETER:1",
+        "variant": 1,
+        "routes": [
+          "boundary",
+          "unroll",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-PERIMETER-BUILD:0",
+        "variant": 0,
+        "routes": [
+          "rectangle-grid",
+          "length-sticks",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-PERIMETER-BUILD:1",
+        "variant": 1,
+        "routes": [
+          "rectangle-grid",
+          "length-sticks",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-COMPARE:0",
+        "variant": 0,
+        "routes": [
+          "rearrange",
+          "count-both",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-COMPARE:1",
+        "variant": 1,
+        "routes": [
+          "rearrange",
+          "count-both",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-TILE:0",
+        "variant": 0,
+        "routes": [
+          "tiles",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-TILE:1",
+        "variant": 1,
+        "routes": [
+          "tiles",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-GRID:0",
+        "variant": 0,
+        "routes": [
+          "count-cells",
+          "pair-halves",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-GRID:1",
+        "variant": 1,
+        "routes": [
+          "count-cells",
+          "pair-halves",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-BUILD:0",
+        "variant": 0,
+        "routes": [
+          "draw-area",
+          "area-rectangles",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-AREA-BUILD:1",
+        "variant": 1,
+        "routes": [
+          "draw-area",
+          "area-rectangles",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-VOLUME:0",
+        "variant": 0,
+        "routes": [
+          "layers",
+          "layer-groups",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-VOLUME:1",
+        "variant": 1,
+        "routes": [
+          "layers",
+          "layer-groups",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-VOLUME-BUILD:0",
+        "variant": 0,
+        "routes": [
+          "build-cubes",
+          "box-dimensions",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-VOLUME-BUILD:1",
+        "variant": 1,
+        "routes": [
+          "build-cubes",
+          "box-dimensions",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-CAPACITY:0",
+        "variant": 0,
+        "routes": [
+          "pour-model",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-CAPACITY:1",
+        "variant": 1,
+        "routes": [
+          "pour-model",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-CAPACITY-METRIC:0",
+        "variant": 0,
+        "routes": [
+          "combine-capacity",
+          "capacity-line",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-CAPACITY-METRIC:1",
+        "variant": 1,
+        "routes": [
+          "combine-capacity",
+          "capacity-line",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-MASS-BALANCE:0",
+        "variant": 0,
+        "routes": [
+          "balance",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-MASS-BALANCE:1",
+        "variant": 1,
+        "routes": [
+          "balance",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-MASS-METRIC:0",
+        "variant": 0,
+        "routes": [
+          "mass-order",
+          "mass-reference",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-MASS-METRIC:1",
+        "variant": 1,
+        "routes": [
+          "mass-order",
+          "mass-reference",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-SCALE:0",
+        "variant": 0,
+        "routes": [
+          "scale-dial",
+          "scale-line",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-SCALE:1",
+        "variant": 1,
+        "routes": [
+          "scale-dial",
+          "scale-line",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-UNIT-INVARIANCE:0",
+        "variant": 0,
+        "routes": [
+          "repeat-unit",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-MEASURE-UNIT-INVARIANCE:1",
+        "variant": 1,
+        "routes": [
+          "repeat-unit",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-HOUR:0",
+        "variant": 0,
+        "routes": [
+          "hour-predict",
+          "clock-copy",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-HOUR:1",
+        "variant": 1,
+        "routes": [
+          "hour-predict",
+          "clock-copy",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-READ:0",
+        "variant": 0,
+        "routes": [
+          "clock-read",
+          "clock-copy",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-READ:1",
+        "variant": 1,
+        "routes": [
+          "clock-read",
+          "clock-copy",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-SET:0",
+        "variant": 0,
+        "routes": [
+          "clock-set",
+          "time-fields",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-SET:1",
+        "variant": 1,
+        "routes": [
+          "clock-set",
+          "time-fields",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-TRANSLATE:0",
+        "variant": 0,
+        "routes": [
+          "translate-clock",
+          "day-line",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-TRANSLATE:1",
+        "variant": 1,
+        "routes": [
+          "translate-clock",
+          "day-line",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-UNITS:0",
+        "variant": 0,
+        "routes": [
+          "time-parts",
+          "time-jumps",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-UNITS:1",
+        "variant": 1,
+        "routes": [
+          "time-parts",
+          "time-jumps",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-ELAPSED:0",
+        "variant": 0,
+        "routes": [
+          "time-jumps",
+          "elapsed-clock",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-ELAPSED:1",
+        "variant": 1,
+        "routes": [
+          "time-jumps",
+          "elapsed-clock",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-TIMER:0",
+        "variant": 0,
+        "routes": [
+          "timer",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-TIME-TIMER:1",
+        "variant": 1,
+        "routes": [
+          "timer",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-POLYGON:0",
+        "variant": 0,
+        "routes": [
+          "properties",
+          "construct-polygon",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-POLYGON:1",
+        "variant": 1,
+        "routes": [
+          "properties",
+          "construct-polygon",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-COMPOSE-2D:0",
+        "variant": 0,
+        "routes": [
+          "compose",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-COMPOSE-2D:1",
+        "variant": 1,
+        "routes": [
+          "compose",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-SOLID:0",
+        "variant": 0,
+        "routes": [
+          "solid-faces",
+          "solid-cards",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-SOLID:1",
+        "variant": 1,
+        "routes": [
+          "solid-faces",
+          "solid-cards",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-NET:0",
+        "variant": 0,
+        "routes": [
+          "net",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-NET:1",
+        "variant": 1,
+        "routes": [
+          "net",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-STRUCTURE:0",
+        "variant": 0,
+        "routes": [
+          "structure",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-STRUCTURE:1",
+        "variant": 1,
+        "routes": [
+          "structure",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-CONGRUENCE:0",
+        "variant": 0,
+        "routes": [
+          "congruence",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-CONGRUENCE:1",
+        "variant": 1,
+        "routes": [
+          "congruence",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-ANGLE:0",
+        "variant": 0,
+        "routes": [
+          "angle-benchmark",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-ANGLE:1",
+        "variant": 1,
+        "routes": [
+          "angle-benchmark",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-ANGLE-MATCH:0",
+        "variant": 0,
+        "routes": [
+          "angle-match",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-ANGLE-MATCH:1",
+        "variant": 1,
+        "routes": [
+          "angle-match",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-SYMMETRY:0",
+        "variant": 0,
+        "routes": [
+          "axes",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-SYMMETRY:1",
+        "variant": 1,
+        "routes": [
+          "axes",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-REFLECT-BUILD:0",
+        "variant": 0,
+        "routes": [
+          "mirror-grid",
+          "mirror-pairs",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-REFLECT-BUILD:1",
+        "variant": 1,
+        "routes": [
+          "mirror-grid",
+          "mirror-pairs",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-TRANSFORM-READ:0",
+        "variant": 0,
+        "routes": [
+          "transform",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-TRANSFORM-READ:1",
+        "variant": 1,
+        "routes": [
+          "transform",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-TRANSFORM-BUILD:0",
+        "variant": 0,
+        "routes": [
+          "transform",
+          "transform-program",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-TRANSFORM-BUILD:1",
+        "variant": 1,
+        "routes": [
+          "transform",
+          "transform-program",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-GRID:0",
+        "variant": 0,
+        "routes": [
+          "grid-place",
+          "cell-references",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-GRID:1",
+        "variant": 1,
+        "routes": [
+          "grid-place",
+          "cell-references",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-MAP-READ:0",
+        "variant": 0,
+        "routes": [
+          "roads",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-MAP-READ:1",
+        "variant": 1,
+        "routes": [
+          "roads",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-ROUTE:0",
+        "variant": 0,
+        "routes": [
+          "navigator",
+          "route-program",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-ROUTE:1",
+        "variant": 1,
+        "routes": [
+          "navigator",
+          "route-program",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-MAP-CREATE:0",
+        "variant": 0,
+        "routes": [
+          "map-create",
+          "paper"
+        ]
+      },
+      {
+        "id": "G3-GEO-MAP-CREATE:1",
+        "variant": 1,
+        "routes": [
+          "map-create",
+          "paper"
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "browser": "156.0.8078.79",
+    "layouts": 624,
+    "actionButtons": 5214,
+    "sizes": [
+      390,
+      820,
+      1280
+    ],
+    "errors": [],
+    "timerObservedMilliseconds": 31.600000001490116,
+    "scope": "Actual page.setContent component UI with network blocked; no complete shell, file opening, device, child, screen-reader or real activity evidence"
+  },
+  "netFocused": {
+    "cases": 12,
+    "widths": [
+      390,
+      820,
+      1280
+    ],
+    "languages": [
+      "de",
+      "en"
+    ],
+    "variants": [
+      0,
+      1
+    ],
+    "scope": "Only changed visible net labels, attachment actions, 3 actual fold geometries and overflow rechecked",
+    "errors": []
+  },
+  "polygonFocused": {
+    "normal": 4,
+    "negative": 4,
+    "scope": "Only connected polygon edge drawing, actual vertex order, crossed-edge rejection, DE/EN both variants at 390px",
+    "errors": []
+  },
+  "limits": [
+    "Own developer checks, independent review open",
+    "Broad model/browser checks before final visible net-label and polygon-edge refinements; focused actual browser checks cover these final refinements",
+    "No complete shell or delivery HTML check",
+    "No file opening, iPad, Safari, screen-reader, child or learning-effect evidence",
+    "No physical measurement or activity demonstrated"
+  ]
+}

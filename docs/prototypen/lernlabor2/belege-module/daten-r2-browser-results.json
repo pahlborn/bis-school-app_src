@@ -1,0 +1,173 @@
+{
+  "scope": "Author focused component check, not integrated ROOT/owner-shell QA",
+  "baseline": "d489266ff53fcc4019d50911361eb12d44687067",
+  "htmlSha256": "5c01df54c3ea3ba948786a4f5d7a16d22c2630725e6f048a098413831536532f",
+  "environment": "Installed Chromium via Playwright page.setContent, all network requests blocked",
+  "workedScenarios": 16,
+  "populationGateScenarios": 4,
+  "reports": [
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 0,
+      "language": "en",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MEAN",
+      "variant": 1,
+      "language": "en",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 0,
+      "language": "en",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    },
+    {
+      "type": "G3-DATA-MODE",
+      "variant": 1,
+      "language": "en",
+      "width": 1280,
+      "explicitWorkedOnly": true,
+      "parallelUsesOtherVariant": true,
+      "ownInput111Unchanged": true,
+      "overflow": false
+    }
+  ],
+  "pageErrors": [],
+  "automaticRequests": [],
+  "limits": "Only Mean/Mode solutions, their alternate examples and unchanged Population gate; no broad repeat, device/Safari/screen-reader/child comprehension or integrated R3 proof"
+}

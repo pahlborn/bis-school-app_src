@@ -1,0 +1,176 @@
+{
+  "ref": "13f900b1e0d36d622b03c1b2accce6d821ca7516",
+  "sourceR2": "d4929a2b561efdb13ba15e55bbe304e671d98049",
+  "inputs": [
+    {
+      "path": "docs/prototypen/lernlabor2/abschluss-pruefen.mjs",
+      "bytes": 6635,
+      "sha256": "932f573a46ecb8698e4f0ff5313dbee76b1064465c83132a24ea8db5a85c33d9"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+      "bytes": 50130,
+      "sha256": "157818f15a399b8415f727013b423af1d96f8e1b5a730198f5a97210d9d5d4f0"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+      "bytes": 72705,
+      "sha256": "54586628fa9a1b6faead64170afe9e0e7450ca0501b23e6905c84868d1435a02"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/arten-raum-messen.mjs",
+      "bytes": 26093,
+      "sha256": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bauen.mjs",
+      "bytes": 7633,
+      "sha256": "3eee720f6f919533f49c1c5a0fcc8c1022bae82195fed22f9dc5db2275f56dd2"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bq-gruppen-katalog.mjs",
+      "bytes": 16675,
+      "sha256": "9927bd28fb0b0bb34950c98a25d9be190933be2b37141e7c3fd1ef38c99a52da"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bq-inventar.mjs",
+      "bytes": 5469,
+      "sha256": "cf8f94b727b2e510d0e14ae122ecb8819ffeb54714fdec1f732977a336d538e6"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bq-module.mjs",
+      "bytes": 13820,
+      "sha256": "fd5cc6200bdc79a8e38be472520b0a07d396de193311084b80eea7f6fd68ad4c"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bq-pruefen.mjs",
+      "bytes": 7771,
+      "sha256": "81acfe6124a5278ed8150f69d2d68df255f4c90b55fee9164326098fac5f2e23"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/daten.mjs",
+      "bytes": 2206,
+      "sha256": "0eb91fcef8b68f22a9001fd84e9a1c6896324904568f804cb0fa8d81f31155af"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/dispatcher.mjs",
+      "bytes": 2605,
+      "sha256": "063ece09e80993e205c94af23daf4cf4f9e6c4c5babc793d4564f75f88c9b2e8"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+      "bytes": 60497,
+      "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+      "bytes": 59672,
+      "sha256": "c4338e2c7db152f0d3df81c6d6d671b7a9203c10d2e0a43492fe9fc7d78c802b"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
+      "bytes": 40655,
+      "sha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/html-helfer.mjs",
+      "bytes": 920,
+      "sha256": "d652fd278e8752e58e6b1466ca5e8918c31bc5bd014b95a26bac70fc0a5fc5de"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/integration-pruefen.mjs",
+      "bytes": 15600,
+      "sha256": "77541bfeab6cf860e4cf7591777e18995a4e6dcdba01edfd312fcdd8e60c2ff7"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/katalog.mjs",
+      "bytes": 4647,
+      "sha256": "c816b2898f45cca8921cf13006490c3081e65cb84499601ea30f4393fd6d343e"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/nachpruefen.mjs",
+      "bytes": 5599,
+      "sha256": "305a14f98a4f9df2089972a255ce26be7fbb19c9f8512647cfb8b27913384b0c"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/numerik.mjs",
+      "bytes": 5082,
+      "sha256": "b13ea5518348602cc67a4dded469933a34193e9794d50b9125fa4915f7af936c"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/pruefen.mjs",
+      "bytes": 11544,
+      "sha256": "06aac71c5059324d3ad313d2dbd01819968488400928d1c9c5d2bd048e9976da"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/render-numerik.mjs",
+      "bytes": 7156,
+      "sha256": "d7f8549879f553ab79f9f31693afd3f5c12bb308d39a419e7226f76b13d0a8d7"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+      "bytes": 41866,
+      "sha256": "acebf6a54eff09ae881a41c7aeee6cd6bdfe9dda4673fe63ea5008fc545b6ea8"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+      "bytes": 44600,
+      "sha256": "73a806f3254c2099f7394e1fdd7fdf441a461d6187b0e23214246c77dc8d0cfc"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
+      "bytes": 47981,
+      "sha256": "e0f66a7f030ea1306039433943ecb0dbdc5fe487c1f6adf24498f3385beed3ed"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/runtime.mjs",
+      "bytes": 22703,
+      "sha256": "c95b0fd813d5788d7d2c58ace9985a0269f83b33d472e5e8efed7b5d29d98710"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+      "bytes": 97807,
+      "sha256": "42615d7698bb016d015aad5b51cb3f4565b26095253676a042a298cde95663c9"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+      "bytes": 94331,
+      "sha256": "4a7395b93b2cc96ac5421e99e1e0431f8485485f419096fdcd19d10b110eb29f"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
+      "bytes": 61382,
+      "sha256": "b820e6fad0352369fa5b2c27ca82e36750ac9a0b5c996b3bae47641da14cd543"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/texte-shell.mjs",
+      "bytes": 9758,
+      "sha256": "b319ad68c5fe7960327a054ef1234339fa6c23af99ee2d86a12ac3d6a9c60408"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/texte.mjs",
+      "bytes": 19707,
+      "sha256": "bda1965500cdf75377d437293ec09c56809a0bc8a54538b0761ecfa0ec64dfb9"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/vertrag.md",
+      "bytes": 16289,
+      "sha256": "015d7bf87f807313a5fe140ec958dafc5fd349aa4c2c68999ceb7186f376eaca"
+    },
+    {
+      "path": "docs/konzept/lernlabor2-grade3-quellenmatrix.json",
+      "bytes": 1096928,
+      "sha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2.html",
+      "bytes": 3329868,
+      "sha256": "ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441"
+    },
+    {
+      "path": "docs/prototypen/lernlabor-stellenwertmaterial.mjs",
+      "bytes": 7369,
+      "sha256": "b16438608002baa9b06880aebd2231be502bc087ae8d40d804dac50815b90906"
+    }
+  ]
+}

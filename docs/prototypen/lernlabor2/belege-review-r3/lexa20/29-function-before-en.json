@@ -1,0 +1,95 @@
+{
+  "language": "en",
+  "typeId": "G3-PAT-FUNCTION",
+  "taskId": "G3-PAT-FUNCTION:1",
+  "variant": 1,
+  "route": "equations",
+  "title": "Function machine",
+  "prompt": "A machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47.",
+  "taskText": "Represent input–output relationships in tables and function machines.\n\nFunction machine\nA machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47.\nValue table\nBuild number sentences\nOn paper / with real materials\nCompare ways\nInput\t→\tOutput\n10\t→\t16\n20\t→\t26\nMy proposed addition number\nWhy does your proposed rule fit both pairs?\n\nThe addition number and your calculation values can be checked. Discuss your written explanation together.\n\nFirst enter a matching addition number and explain your proposal. Then you can enter the missing values.\n\nUndo a step\nRestart this way\nCheck my answer\nShow me how",
+  "support": null,
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-rule",
+      "type": "text",
+      "value": "",
+      "input": "field",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "nmg-G3-PAT-FUNCTION-1-equations-notes",
+      "type": "textarea",
+      "value": "",
+      "input": "notes",
+      "route": "equations",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "route-switch-equations",
+  "buttons": [
+    {
+      "text": "Value table",
+      "id": "route-switch-function-table",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Build number sentences",
+      "id": "route-switch-equations",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "On paper / with real materials",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Undo a step",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    }
+  ]
+}

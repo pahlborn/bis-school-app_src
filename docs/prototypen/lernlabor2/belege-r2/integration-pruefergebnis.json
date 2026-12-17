@@ -1,0 +1,7449 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04-R2",
+  "reviewer": "Actual technical Codex owner, own integration checks",
+  "htmlSha256": "64818b4a4b4cb58df5556400805472bd9a01f58a207c9195eb1f4426f6bce2ae",
+  "manifest": {
+    "version": "R2-integration",
+    "goal": "V2",
+    "sourceMatrix": {
+      "file": "docs/konzept/lernlabor2-grade3-quellenmatrix.json",
+      "sha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+      "originalR1": "67839f6e88d696050d56482d8cf29f525782607d",
+      "correctionR2": "d4929a2b561efdb13ba15e55bbe304e671d98049"
+    },
+    "bqSource": "793b95c5291056023b617595c33992253082731e",
+    "catalog": {
+      "sourceTaskTypes": 129,
+      "bqTechnicalGroups": 177,
+      "bqExamples": 708,
+      "studios": 3
+    },
+    "loadedPackages": [
+      "numerik-geld",
+      "raum-messen",
+      "daten-logik"
+    ],
+    "pendingPackages": [],
+    "moduleSourceHashes": [
+      {
+        "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+        "sha256": "c4338e2c7db152f0d3df81c6d6d671b7a9203c10d2e0a43492fe9fc7d78c802b"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+        "sha256": "73a806f3254c2099f7394e1fdd7fdf441a461d6187b0e23214246c77dc8d0cfc"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+        "sha256": "4a7395b93b2cc96ac5421e99e1e0431f8485485f419096fdcd19d10b110eb29f"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+        "sha256": "54586628fa9a1b6faead64170afe9e0e7450ca0501b23e6905c84868d1435a02"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
+        "sha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
+        "sha256": "42c56250c5cc9fb42b47053bdf44a879b81302ab31a81c0449a3d92877948174"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
+        "sha256": "b820e6fad0352369fa5b2c27ca82e36750ac9a0b5c996b3bae47641da14cd543"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/arten-raum-messen.mjs",
+        "sha256": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+        "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+        "sha256": "acebf6a54eff09ae881a41c7aeee6cd6bdfe9dda4673fe63ea5008fc545b6ea8"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+        "sha256": "42615d7698bb016d015aad5b51cb3f4565b26095253676a042a298cde95663c9"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+        "sha256": "157818f15a399b8415f727013b423af1d96f8e1b5a730198f5a97210d9d5d4f0"
+      }
+    ],
+    "boundary": "Module presence is not independent approval or proof of learning.",
+    "html": {
+      "file": "docs/prototypen/lernlabor2.html",
+      "bytes": 3329701,
+      "sha256": "64818b4a4b4cb58df5556400805472bd9a01f58a207c9195eb1f4426f6bce2ae"
+    },
+    "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+    "checks": {
+      "catalogIds": "PASS",
+      "sourceOriginSeparation": "PASS",
+      "protectedDisplayWording": "PASS"
+    },
+    "functionalVerification": "NOT_YET_RUN for this generated artifact"
+  },
+  "initialViews": [
+    {
+      "id": "G3-NUM-READ",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "chart",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "chart",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "digit-cards",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "number-cards",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "positions",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "digit-cards",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "chart",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "sequence",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "round-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "round-material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "pairing",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "pair-grid",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "pairing",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "pair-grid",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "ten-frame",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "number-cards",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "count-up",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "columns",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "columns",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "part-whole",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "array",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "array",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "array",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "array",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "array",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "product-grid",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "ratio-lines",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "part-whole",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "part-whole",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "part-whole",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "area",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "set",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "area",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "fraction-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "fraction-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "fraction-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "fraction-groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "ratio-lines",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "fraction-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "fraction-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "fraction-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "coins",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "coins",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "coin-counts",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "round-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "coins",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "coins",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "checkout",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "coins",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "tiles",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "actions",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "tiles",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "actions",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "sequence",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "function-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "tiles",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "function-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "tiles",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "function-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "part-whole",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "equations",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "number-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "function-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "code-cards",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "route": "code-trace",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "route": "trace-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "route": "code-blocks",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "route": "grid-route",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "route": "code-blocks",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "route": "unfold",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "route": "parallel-tracks",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "route": "beat-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "route": "code-blocks",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "route": "unfold",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "route": "model-board",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "route": "real-material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "route": "estimate",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "ruler",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "distance",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "bundle",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "dual-scale",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "boundary",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "unroll",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "rectangle-grid",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "length-sticks",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "rearrange",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "count-both",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "route": "tiles",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "count-cells",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "pair-halves",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "draw-area",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "area-rectangles",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "layers",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "layer-groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "build-cubes",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "box-dimensions",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "route": "pour-model",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "combine-capacity",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "capacity-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "route": "balance",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "mass-order",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "mass-reference",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "scale-dial",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "scale-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "route": "repeat-unit",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "hour-predict",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "clock-copy",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "clock-read",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "clock-copy",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "clock-set",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "time-fields",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "translate-clock",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "day-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "time-parts",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "time-jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "time-jumps",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "elapsed-clock",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "route": "timer",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "properties",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "construct-polygon",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "route": "compose",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "solid-faces",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "solid-cards",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "route": "net",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "route": "structure",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "route": "congruence",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "route": "angle-benchmark",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "route": "angle-match",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "route": "axes",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "mirror-grid",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "mirror-pairs",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "route": "transform",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "transform",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "transform-program",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "grid-place",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "cell-references",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "route": "roads",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "navigator",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "route-program",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "route": "map-create",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "route": "data-plan",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "route": "table-plan",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "route": "data-collector",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "route": "real-material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "route": "tally-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "route": "data-strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "route": "two-way-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "route": "classification-tree",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "route": "venn",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "route": "two-way-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "route": "carroll",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "route": "venn",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "route": "classification-tree",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "route": "combination-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "route": "pictograph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "route": "bar-graph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "route": "bar-graph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "route": "data-strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "route": "pictograph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "route": "data-strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "route": "bar-graph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "route": "pictograph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "route": "bar-graph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "route": "frequency-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "route": "evidence-board",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "route": "bar-graph",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "route": "statistics-counters",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "route": "pool",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "route": "tally-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "route": "data-strips",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "route": "statistics-counters",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "route": "population-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "route": "likelihood-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "route": "chance-experiment",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "route": "outcome-tree",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "route": "combination-table",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "route": "outcome-tree",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "route": "outcome-list",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "route": "outcome-list",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "route": "outcome-tree",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "route": "spinner-builder",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "route": "bag-builder",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "route": "chance-experiment",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "route": "real-material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-USES",
+      "route": "context-cards",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-USES",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "round-line",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "material",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "paper",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "route": "outcome-tree",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "route": "expected-groups",
+      "width": 390,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "chart",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "chart",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "digit-cards",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "number-cards",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "positions",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "digit-cards",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "chart",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "sequence",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "round-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "round-material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "pairing",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "pair-grid",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "pairing",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "pair-grid",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "ten-frame",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "number-cards",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "count-up",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "columns",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "columns",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "part-whole",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "array",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "array",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "array",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "array",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "array",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "product-grid",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "ratio-lines",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "part-whole",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "part-whole",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "part-whole",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "area",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "set",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "area",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "fraction-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "fraction-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "fraction-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "fraction-groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "ratio-lines",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "fraction-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "fraction-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "fraction-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "coins",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "coins",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "coin-counts",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "round-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "coins",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "coins",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "checkout",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "coins",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "tiles",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "actions",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "tiles",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "actions",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "sequence",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "function-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "tiles",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "function-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "tiles",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "function-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "part-whole",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "equations",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "number-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "function-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "code-cards",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "route": "code-trace",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "route": "trace-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "route": "code-blocks",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "route": "grid-route",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "route": "code-blocks",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "route": "unfold",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "route": "parallel-tracks",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "route": "beat-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "route": "code-blocks",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "route": "unfold",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "route": "model-board",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "route": "real-material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "route": "estimate",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "ruler",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "distance",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "bundle",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "dual-scale",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "boundary",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "unroll",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "rectangle-grid",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "length-sticks",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "rearrange",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "count-both",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "route": "tiles",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "count-cells",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "pair-halves",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "draw-area",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "area-rectangles",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "layers",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "layer-groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "build-cubes",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "box-dimensions",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "route": "pour-model",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "combine-capacity",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "capacity-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "route": "balance",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "mass-order",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "mass-reference",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "scale-dial",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "scale-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "route": "repeat-unit",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "hour-predict",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "clock-copy",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "clock-read",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "clock-copy",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "clock-set",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "time-fields",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "translate-clock",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "day-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "time-parts",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "time-jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "time-jumps",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "elapsed-clock",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "route": "timer",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "properties",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "construct-polygon",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "route": "compose",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "solid-faces",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "solid-cards",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "route": "net",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "route": "structure",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "route": "congruence",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "route": "angle-benchmark",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "route": "angle-match",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "route": "axes",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "mirror-grid",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "mirror-pairs",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "route": "transform",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "transform",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "transform-program",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "grid-place",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "cell-references",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "route": "roads",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "navigator",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "route-program",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "route": "map-create",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "route": "data-plan",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "route": "table-plan",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "route": "data-collector",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "route": "real-material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "route": "tally-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "route": "data-strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "route": "two-way-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "route": "classification-tree",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "route": "venn",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "route": "two-way-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "route": "carroll",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "route": "venn",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "route": "classification-tree",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "route": "combination-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "route": "pictograph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "route": "bar-graph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "route": "bar-graph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "route": "data-strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "route": "pictograph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "route": "data-strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "route": "bar-graph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "route": "pictograph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "route": "bar-graph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "route": "frequency-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "route": "evidence-board",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "route": "bar-graph",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "route": "statistics-counters",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "route": "pool",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "route": "tally-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "route": "data-strips",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "route": "statistics-counters",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "route": "population-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "route": "likelihood-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "route": "chance-experiment",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "route": "outcome-tree",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "route": "combination-table",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "route": "outcome-tree",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "route": "outcome-list",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "route": "outcome-list",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "route": "outcome-tree",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "route": "spinner-builder",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "route": "bag-builder",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "route": "chance-experiment",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "route": "real-material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-USES",
+      "route": "context-cards",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-USES",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "round-line",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "material",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "paper",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "route": "outcome-tree",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "route": "expected-groups",
+      "width": 820,
+      "language": "de",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "chart",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "chart",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "digit-cards",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "number-cards",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "positions",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "digit-cards",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "chart",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "sequence",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "round-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "round-material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "pairing",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "pair-grid",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "pairing",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "pair-grid",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "ten-frame",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "number-cards",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "count-up",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "columns",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "columns",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "part-whole",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "array",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "array",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "array",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "array",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "array",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "product-grid",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "ratio-lines",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "part-whole",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "part-whole",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "part-whole",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "area",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "set",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "area",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "fraction-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "fraction-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "fraction-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "fraction-groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "ratio-lines",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "fraction-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "fraction-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "fraction-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "coins",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "coins",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "coin-counts",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "round-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "coins",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "coins",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "checkout",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "coins",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "tiles",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "actions",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "tiles",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "actions",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "sequence",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "function-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "tiles",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "function-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "tiles",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "function-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "part-whole",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "equations",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "number-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "function-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "code-cards",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "route": "code-trace",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "route": "trace-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "route": "code-blocks",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "route": "grid-route",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "route": "code-blocks",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "route": "unfold",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "route": "parallel-tracks",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "route": "beat-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "route": "code-blocks",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "route": "unfold",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "route": "model-board",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "route": "real-material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "route": "estimate",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "ruler",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "distance",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "bundle",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "dual-scale",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "boundary",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "unroll",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "rectangle-grid",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "length-sticks",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "rearrange",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "count-both",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "route": "tiles",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "count-cells",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "pair-halves",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "draw-area",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "area-rectangles",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "layers",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "layer-groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "build-cubes",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "box-dimensions",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "route": "pour-model",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "combine-capacity",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "capacity-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "route": "balance",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "mass-order",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "mass-reference",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "scale-dial",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "scale-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "route": "repeat-unit",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "hour-predict",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "clock-copy",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "clock-read",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "clock-copy",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "clock-set",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "time-fields",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "translate-clock",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "day-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "time-parts",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "time-jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "time-jumps",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "elapsed-clock",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "route": "timer",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "properties",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "construct-polygon",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "route": "compose",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "solid-faces",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "solid-cards",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "route": "net",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "route": "structure",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "route": "congruence",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "route": "angle-benchmark",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "route": "angle-match",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "route": "axes",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "mirror-grid",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "mirror-pairs",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "route": "transform",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "transform",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "transform-program",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "grid-place",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "cell-references",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "route": "roads",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "navigator",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "route-program",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "route": "map-create",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "route": "data-plan",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "route": "table-plan",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "route": "data-collector",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "route": "real-material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "route": "tally-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "route": "data-strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "route": "two-way-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "route": "classification-tree",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "route": "venn",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "route": "two-way-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "route": "carroll",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "route": "venn",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "route": "classification-tree",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "route": "combination-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "route": "pictograph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "route": "bar-graph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "route": "bar-graph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "route": "data-strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "route": "pictograph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "route": "data-strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "route": "bar-graph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "route": "pictograph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "route": "bar-graph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "route": "frequency-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "route": "evidence-board",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "route": "bar-graph",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "route": "statistics-counters",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "route": "pool",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "route": "tally-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "route": "data-strips",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "route": "statistics-counters",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "route": "population-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "route": "likelihood-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "route": "chance-experiment",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "route": "outcome-tree",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "route": "combination-table",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "route": "outcome-tree",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "route": "outcome-list",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "route": "outcome-list",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "route": "outcome-tree",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "route": "spinner-builder",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "route": "bag-builder",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "route": "chance-experiment",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "route": "real-material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-USES",
+      "route": "context-cards",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-NUM-USES",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "round-line",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "material",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "route": "paper",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "route": "outcome-tree",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "route": "expected-groups",
+      "width": 1280,
+      "language": "en",
+      "status": "PASS: real initial DOM/layout; same task"
+    }
+  ],
+  "cases": [
+    {
+      "id": "NUM-READ",
+      "status": "PASS",
+      "observed": {
+        "number": 607,
+        "digits": [
+          6,
+          0,
+          7
+        ],
+        "boardZeroPreserved": true,
+        "separateChart": true,
+        "sameTask": true,
+        "boardBorder": "1px"
+      }
+    },
+    {
+      "id": "NUM-COMPENSATE",
+      "status": "PASS",
+      "observed": {
+        "a": 58,
+        "b": 29,
+        "path": [
+          30,
+          -1
+        ],
+        "invalidZeroRejected": true,
+        "solutionExplicit": true,
+        "parallelNoAnswerTransfer": true
+      }
+    },
+    {
+      "id": "CODE-TRACE",
+      "status": "PASS",
+      "observed": {
+        "recordedIntermediateValues": true,
+        "executedSteps": true,
+        "explanationUnassessed": true
+      }
+    },
+    {
+      "id": "VENN-STATE-PAPER",
+      "status": "PASS",
+      "observed": {
+        "placements": [
+          3,
+          1,
+          2,
+          1
+        ],
+        "discussion": true,
+        "separateOtherRoute": true,
+        "retainedOnPaperReturn": true
+      }
+    },
+    {
+      "id": "POPULATION-GATES",
+      "status": "PASS",
+      "observed": {
+        "partialPredictionRejected": true,
+        "workedBlockedBeforePredictions": true,
+        "privateSeedNotExported": true,
+        "completePredictionsUnlock": true,
+        "b": [
+          1,
+          3,
+          3,
+          5
+        ],
+        "predictionsLocked": true
+      }
+    },
+    {
+      "id": "CLOCK-INPUT-RETURN",
+      "status": "PASS",
+      "observed": {
+        "target": 347,
+        "invalidMinuteRejected": true,
+        "statePreserved": true
+      }
+    },
+    {
+      "id": "TIMER-REAL-CLOCK",
+      "status": "PASS",
+      "observed": {
+        "elapsedMs": 33.29999999701977,
+        "discussionShown": true,
+        "noModelAnswerClaim": true
+      }
+    },
+    {
+      "id": "NET-NORMAL-UNDO",
+      "status": "PASS",
+      "observed": {
+        "allPiecesAndEdges": true,
+        "threeFolds": true,
+        "undoRejectedThenCorrected": true
+      }
+    },
+    {
+      "id": "GLOBAL-CATALOG",
+      "status": "PASS",
+      "observed": {
+        "entries": 309,
+        "allSubjectsVisible": true,
+        "brandRetainedOnLanguageChange": true
+      }
+    }
+  ],
+  "screenshots": [
+    "integrated-net-390-de.png",
+    "integrated-net-820-de.png",
+    "integrated-net-1280-en.png",
+    "integrated-number-read-1280.png",
+    "integrated-compensation-support-1280.png",
+    "integrated-population-revealed-1280.png",
+    "integrated-number-read-1280.png",
+    "integrated-compensation-support-1280.png",
+    "integrated-population-revealed-1280.png",
+    "integrated-net-worked-1280.png"
+  ],
+  "fileOpen": "BLOCKED by managed file: policy",
+  "ci": "NOT_RUN",
+  "limits": [
+    "Initial views do not prove semantic completeness or solve every route",
+    "No independent approval",
+    "No child/Safari/iPad/screen-reader test"
+  ],
+  "initialViewsFrom": "integration-initialansichten.json: completed layouts; later action run stopped on test-adapter field lookup",
+  "pageErrors": [],
+  "status": "LOCALLY_PASSED for declared integration cases; independent semantic/UI/text/E2E reviews pending"
+}

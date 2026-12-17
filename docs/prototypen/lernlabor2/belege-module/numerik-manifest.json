@@ -1,0 +1,57 @@
+{
+  "recordedBy": "Atlas integration; exact file hashes observed, developer tests reported in own handback",
+  "task": "BQ-LL-G3-MOCK-20261216-06",
+  "commit": "55d92174ff6cf34360963cff3aea65fcfda0d589",
+  "files": [
+    {
+      "path": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+      "sha256": "c4338e2c7db152f0d3df81c6d6d671b7a9203c10d2e0a43492fe9fc7d78c802b"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+      "sha256": "b4a4ea44613ab48f581c2be636dac03a2d50ac6b133bbb6eb610f41391ce4862"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+      "sha256": "4a7395b93b2cc96ac5421e99e1e0431f8485485f419096fdcd19d10b110eb29f"
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+      "sha256": "54586628fa9a1b6faead64170afe9e0e7450ca0501b23e6905c84868d1435a02"
+    }
+  ],
+  "unchangedDeveloperSummaries": [
+    {
+      "source": "/tmp/nmg-audit-summary.json",
+      "path": "docs/prototypen/lernlabor2/belege-module/numerik-audit.json",
+      "sha256": "fea5ef6950e68dcaf14ba5c21934984384594496399377be6a49598d42e666f4"
+    },
+    {
+      "source": "/tmp/nmg-normal-summary.json",
+      "path": "docs/prototypen/lernlabor2/belege-module/numerik-normal.json",
+      "sha256": "4f5732aa4f8b83a4d52ac5e3fccbbb1f24ab8cc827daae96b9f1ccc3cf83ad28"
+    },
+    {
+      "source": "/tmp/nmg-error-summary.json",
+      "path": "docs/prototypen/lernlabor2/belege-module/numerik-error.json",
+      "sha256": "804e4428bfe3a88dbe7c828b5caaeaf1825f050749586ea8461a13b5a9a3ab2d"
+    },
+    {
+      "source": "/tmp/nmg-browser-summary.json",
+      "path": "docs/prototypen/lernlabor2/belege-module/numerik-browser.json",
+      "sha256": "b5af96dd21cdf33c20c17c8477c1e5d863d18858ff5b9f05b536051a334921ef"
+    },
+    {
+      "source": "/tmp/nmg-focused-summary.json",
+      "path": "docs/prototypen/lernlabor2/belege-module/numerik-focused.json",
+      "sha256": "bc04d1c6b4b08d7f9bdbf95bb937b7d730c0a6900427568839aae8438fb7e99e"
+    }
+  ],
+  "ownReturn": "https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7784135174",
+  "limits": [
+    "These JSONs are original summaries, not complete raw action logs",
+    "Earlier two browser adapter runs aborted; completed run is separate",
+    "Focused late checks cover final API/fact-family/parity changes; no broad retest on final bytes claimed",
+    "No integrated HTML or independent/device/child validation"
+  ]
+}

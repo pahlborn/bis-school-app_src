@@ -1,0 +1,104 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04",
+  "version": "R1a-probe",
+  "reviewer": "Technical Codex owner, own checks",
+  "htmlSha256": "ed2020ef9ac0b69fd6f8586bcd4630076bf1894862541cb90e97151ca602c4e4",
+  "priorFunctionalReport": "pruefergebnis.json",
+  "priorFunctionalHtmlSha256": "193b9942b527b5902a33f5ea334475ad362b5d78635dedc04d6700cc73b9bdaf",
+  "change": "Only desktop chooser open state and prevention of its hidden toggle. All task models, help, copy, renderer and assessment bytes unchanged.",
+  "checks": [
+    {
+      "id": "LAYOUT-FIX",
+      "viewport": 390,
+      "expected": "Chooser open on desktop, collapsed on narrow screens; primary material action in first viewport; adults closed; no answer giveaway",
+      "observed": {
+        "open": false,
+        "materialActionY": 702.59375,
+        "adultsClosed": true,
+        "initialAnswerHidden": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "LAYOUT-FIX",
+      "viewport": 820,
+      "expected": "Chooser open on desktop, collapsed on narrow screens; primary material action in first viewport; adults closed; no answer giveaway",
+      "observed": {
+        "open": false,
+        "materialActionY": 720.78125,
+        "adultsClosed": true,
+        "initialAnswerHidden": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "LAYOUT-FIX",
+      "viewport": 1280,
+      "expected": "Chooser open on desktop, collapsed on narrow screens; primary material action in first viewport; adults closed; no answer giveaway",
+      "observed": {
+        "open": true,
+        "materialActionY": 634.78125,
+        "adultsClosed": true,
+        "initialAnswerHidden": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "D3-NO-GIVEAWAY",
+      "viewport": 1280,
+      "expected": "Initial empty line highlights only start 24 and normal tens; no 42 marker or special endpoint; room for 44",
+      "observed": {
+        "texts": [
+          "10",
+          "20",
+          "30",
+          "40",
+          "50",
+          "60",
+          "70",
+          "24"
+        ],
+        "circles": 1,
+        "label": "Start 24"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "DESKTOP-SELECTION-RETURN",
+      "viewport": 1280,
+      "expected": "Open chooser survives selection and model actions; self-set 44/42 allowed; other way stays blank",
+      "observed": {
+        "model": {
+          "path": [
+            20,
+            -2
+          ],
+          "draft": "",
+          "answer": "42",
+          "error": null
+        },
+        "chooserOpen": true,
+        "otherWayBlank": true
+      },
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    "material-start-390-r1a.png",
+    "material-start-820-r1a.png",
+    "material-start-1280-r1a.png",
+    "jumps-start-1280-r1a.png",
+    "ways-compare-1280-r1a.png"
+  ],
+  "fileOpen": "BLOCKED by existing managed file: URL policy",
+  "independentApproval": "NOT_RUN",
+  "ci": "NOT_RUN: bounded documentation mock",
+  "nativeDownload": {
+    "status": "PASS for browser generation/save only",
+    "name": "lernlabor2.html",
+    "bytes": 284637,
+    "sha256": "d317d3b76164a6b34ffafac2f836b841155f169b0ab85ddb0d74d480ff0233a0",
+    "reopen": "BLOCKED"
+  },
+  "status": "LOCALLY_PASSED bounded display fix and semantic countercheck; file reopening BLOCKED"
+}

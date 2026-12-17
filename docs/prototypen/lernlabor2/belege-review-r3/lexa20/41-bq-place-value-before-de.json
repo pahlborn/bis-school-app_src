@@ -1,0 +1,74 @@
+{
+  "language": "de",
+  "typeId": "BQ:numbers:generator:placeValue",
+  "taskId": "BQ:numbers:generator:placeValue@1",
+  "variant": 1,
+  "route": "bq-answer",
+  "title": "Stellenwert bestimmen",
+  "prompt": "What is the value of the 2 in 8,266?",
+  "taskText": "Stellenwert bestimmen\nWhat is the value of the 2 in 8,266?\nAuf Papier / mit echtem Material\n2\n2,000\n20\n200\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+  "support": null,
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "",
+  "buttons": [
+    {
+      "text": "Auf Papier / mit echtem Material",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "2",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "2,000",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "20",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "200",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    }
+  ]
+}

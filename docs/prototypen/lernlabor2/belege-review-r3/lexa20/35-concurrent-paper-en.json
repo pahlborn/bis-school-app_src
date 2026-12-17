@@ -1,0 +1,165 @@
+{
+  "language": "en",
+  "typeId": "G3-CODE-CONCURRENT",
+  "taskId": "G3-CODE-CONCURRENT:1",
+  "variant": 1,
+  "route": "parallel-tracks",
+  "title": "Together or in sequence",
+  "prompt": "A moves 2 cell(s) per beat and B moves 3. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.",
+  "taskText": "Distinguish concurrent processes from sequential events.\n\nTogether or in sequence\nA moves 2 cell(s) per beat and B moves 3. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.\n\nSynthetic model values · not a real collection\n\nA shared beat\nBeat table\nCompare ways\nUse paper / real materials\n\nHere you trace the given sequences. Write and change your own instruction sequences in the paper/partner activity.\n\nBeat\nA\nB\n1\nMy predicted intermediate value 1, A\nMy predicted intermediate value 1, B\n2\nMy predicted intermediate value 2, A\nMy predicted intermediate value 2, B\nRun one shared beat\n\nTogether · Beat 0: A 0, B 0\n\nRun one sequential beat\n\nIn sequence: A first, then B · Beat 0: A 0, B 0\n\nMy explanation · discuss together\nUndo my last action\nRestart this way\nCheck my answer\nShow me how\nThe same task on paper\n\nA moves 2 cell(s) per beat and B moves 3. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.\n\nSynthetic model values · not a real collection\n\nMaterials and activity\n\nMaterials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.\n\n1. Write: Label one strip A and the other B. Write 2 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 2 cells forward; each B instruction should move 3 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 2 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.\n\nMy note about the actual activity\nWorked with paper or real materials\n\nYour observations are kept for discussion. This is not an automatic correctness judgment.\n\nDownload the paper task\nBack to my work",
+  "support": null,
+  "paper": "The same task on paper\n\nA moves 2 cell(s) per beat and B moves 3. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns.\n\nSynthetic model values · not a real collection\n\nMaterials and activity\n\nMaterials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.\n\n1. Write: Label one strip A and the other B. Write 2 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 2 cells forward; each B instruction should move 3 cells. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 2 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.\n\nMy note about the actual activity\nWorked with paper or real materials\n\nYour observations are kept for discussion. This is not an automatic correctness judgment.\n\nDownload the paper task\nBack to my work",
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-1-parallel-tracks-beat-0-0",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-1-parallel-tracks-beat-0-1",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-1-parallel-tracks-beat-1-0",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-CODE-CONCURRENT-1-parallel-tracks-beat-1-1",
+      "type": "text",
+      "value": "",
+      "input": "beat-value",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "dlc-G3-CODE-CONCURRENT-1-parallel-tracks-note",
+      "type": "textarea",
+      "value": "",
+      "input": "note",
+      "route": "parallel-tracks",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "paper-note",
+      "type": "textarea",
+      "value": "",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "paper-done",
+      "type": "checkbox",
+      "value": "on",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "paper-title",
+  "buttons": [
+    {
+      "text": "A shared beat",
+      "id": "route-switch-parallel-tracks",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Beat table",
+      "id": "route-switch-beat-table",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Use paper / real materials",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "Run one shared beat",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Run one sequential beat",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Undo my last action",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Download the paper task",
+      "id": "",
+      "action": "download-paper",
+      "disabled": false
+    },
+    {
+      "text": "Back to my work",
+      "id": "",
+      "action": "close-paper",
+      "disabled": false
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "language": "en",
+  "typeId": "BQ:poetry:foundation:neuland",
+  "taskId": "BQ:poetry:foundation:neuland@1",
+  "variant": 1,
+  "route": "bq-answer",
+  "title": "Discovery entry: Roald Dahl Poetry",
+  "prompt": "Read this short poem:\nA small seed.\nA green shoot.\nA tall tree.\nHow many poem lines are there?",
+  "taskText": "Discovery entry: Roald Dahl Poetry\nRead this short poem:\nA small seed.\nA green shoot.\nA tall tree.\nHow many poem lines are there?\nUse paper / real materials\n3\n4\n2\nRestart this way\nCheck my answer\nNo hint in this example",
+  "support": null,
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "",
+  "buttons": [
+    {
+      "text": "Use paper / real materials",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "3",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "4",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "2",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "No hint in this example",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": true
+    }
+  ]
+}

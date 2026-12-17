@@ -1,0 +1,187 @@
+{
+  "language": "en",
+  "typeId": "G3-DATA-MODE",
+  "taskId": "G3-DATA-MODE:1",
+  "variant": 1,
+  "route": "tally-table",
+  "title": "Find the modes",
+  "prompt": "Sort the model list by value, record frequencies and mark every mode. Explain the difference between a value and its frequency.",
+  "taskText": "Identify most frequent values or categories, including cases with no unique mode.\n\nFind the modes\nSort the model list by value, record frequencies and mark every mode. Explain the difference between a value and its frequency.\n\nSynthetic model values · not a real collection\n\n1, 1, 3, 3, 3, 5\n\nTallies and numbers\nCards and stacks\nCompare ways\nUse paper / real materials\n1\nAdd one tally: 1\nRemove one tally: 1\nMy frequency: 1\nMark as a mode: 1\n3\nAdd one tally: 3\nRemove one tally: 3\nMy frequency: 3\nMark as a mode: 3\n5\nAdd one tally: 5\nRemove one tally: 5\nMy frequency: 5\nMark as a mode: 5\nMy explanation · discuss together\nUndo my last action\nRestart this way\nCheck my answer\nShow me how\nShow me an example\nShow me the answer\nYour next step\n\nMore than one value can share the highest frequency. The frequency itself is not the mode.\n\nBack to my task",
+  "support": "Your next step\n\nMore than one value can share the highest frequency. The frequency itself is not the mode.\n\nBack to my task",
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-DATA-MODE-1-tally-table-frequency-0",
+      "type": "text",
+      "value": "",
+      "input": "frequency",
+      "route": "tally-table",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-DATA-MODE-1-tally-table-frequency-1",
+      "type": "text",
+      "value": "",
+      "input": "frequency",
+      "route": "tally-table",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-DATA-MODE-1-tally-table-frequency-2",
+      "type": "text",
+      "value": "",
+      "input": "frequency",
+      "route": "tally-table",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "dlc-G3-DATA-MODE-1-tally-table-note",
+      "type": "textarea",
+      "value": "",
+      "input": "note",
+      "route": "tally-table",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "hint",
+    "hintIndex": 1,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Tallies and numbers",
+      "id": "route-switch-tally-table",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Cards and stacks",
+      "id": "route-switch-data-strips",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Use paper / real materials",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "Add one tally: 1",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Remove one tally: 1",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Mark as a mode: 1",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Add one tally: 3",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Remove one tally: 3",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Mark as a mode: 3",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Add one tally: 5",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Remove one tally: 5",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Mark as a mode: 5",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Undo my last action",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Show me an example",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Back to my task",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

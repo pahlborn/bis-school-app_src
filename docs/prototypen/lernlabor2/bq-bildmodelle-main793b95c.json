@@ -1,0 +1,2920 @@
+{
+  "numbers:generator:clockRead": [
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          9,
+          35,
+          210
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          6,
+          20,
+          210
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          12,
+          35,
+          210
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          3,
+          35,
+          210
+        ]
+      }
+    ]
+  ],
+  "numbers:generator:clockPick": [
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          9,
+          0,
+          130
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          2,
+          15,
+          130
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          4,
+          15,
+          130
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          4,
+          10,
+          130
+        ]
+      }
+    ]
+  ],
+  "numbers:generator:ampm": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "numbers:generator:numberLine": [
+    [
+      {
+        "kind": "numberLineSVG",
+        "args": [
+          15,
+          [
+            10,
+            10,
+            10
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "numberLineSVG",
+        "args": [
+          60,
+          [
+            10,
+            5,
+            1
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "numberLineSVG",
+        "args": [
+          28,
+          [
+            10,
+            5,
+            1
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "numberLineSVG",
+        "args": [
+          24,
+          [
+            20,
+            5
+          ]
+        ]
+      }
+    ]
+  ],
+  "numbers:generator:placeValue": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "numbers:generator:expandedZeroQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "numbers:generator:oddEven": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "numbers:generator:numberParts": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "numbers:generator:mental": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:roundThousandQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:nearestHundredQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:benchmarkQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:roundWordQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:roundTenQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:estimateQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:threeAddendsQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:distanceExplainQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:halfwayQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:generator:tenVsHundredQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "combos:generator:combosQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "combos:generator:missingAddendQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "combos:generator:anotherWayQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "combos:generator:reasonableQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:findTotalQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:subtract4Q": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:twoStepQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:operationQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:calcCheckQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:partQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:stickerMissingQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:stickerComboQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:funnyFaceQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:roundTenAddQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:generator:missingAddendQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "detective:generator:travelTableQ": [
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "410 km"
+            ],
+            [
+              "Tuesday",
+              "290 km"
+            ],
+            [
+              "Wednesday",
+              "120 km"
+            ],
+            [
+              "Thursday",
+              "160 km"
+            ],
+            [
+              "Friday",
+              "370 km"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "460 km"
+            ],
+            [
+              "Tuesday",
+              "160 km"
+            ],
+            [
+              "Wednesday",
+              "250 km"
+            ],
+            [
+              "Thursday",
+              "330 km"
+            ],
+            [
+              "Friday",
+              "210 km"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "210 km"
+            ],
+            [
+              "Tuesday",
+              "460 km"
+            ],
+            [
+              "Wednesday",
+              "120 km"
+            ],
+            [
+              "Thursday",
+              "410 km"
+            ],
+            [
+              "Friday",
+              "250 km"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "460 km"
+            ],
+            [
+              "Tuesday",
+              "120 km"
+            ],
+            [
+              "Wednesday",
+              "210 km"
+            ],
+            [
+              "Thursday",
+              "290 km"
+            ],
+            [
+              "Friday",
+              "370 km"
+            ]
+          ]
+        ]
+      }
+    ]
+  ],
+  "detective:generator:estimateTotalQ": [
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "290 km"
+            ],
+            [
+              "Tuesday",
+              "460 km"
+            ],
+            [
+              "Wednesday",
+              "210 km"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "160 km"
+            ],
+            [
+              "Tuesday",
+              "330 km"
+            ],
+            [
+              "Wednesday",
+              "410 km"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "330 km"
+            ],
+            [
+              "Tuesday",
+              "290 km"
+            ],
+            [
+              "Wednesday",
+              "160 km"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Day",
+            "Kilometres"
+          ],
+          [
+            [
+              "Monday",
+              "160 km"
+            ],
+            [
+              "Tuesday",
+              "460 km"
+            ],
+            [
+              "Wednesday",
+              "290 km"
+            ]
+          ]
+        ]
+      }
+    ]
+  ],
+  "detective:generator:betweenHundredsQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "detective:generator:splitQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "detective:generator:compareQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "forces:generator:frictionTableQ": [
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Average distance"
+          ],
+          [
+            [
+              "Wood",
+              "90 cm"
+            ],
+            [
+              "Foil",
+              "120 cm"
+            ],
+            [
+              "Grass",
+              "30 cm"
+            ],
+            [
+              "Sandpaper",
+              "75 cm"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Average distance"
+          ],
+          [
+            [
+              "Wood",
+              "60 cm"
+            ],
+            [
+              "Tiles",
+              "75 cm"
+            ],
+            [
+              "Carpet",
+              "90 cm"
+            ],
+            [
+              "Sandpaper",
+              "165 cm"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Average distance"
+          ],
+          [
+            [
+              "Foil",
+              "120 cm"
+            ],
+            [
+              "Grass",
+              "150 cm"
+            ],
+            [
+              "Carpet",
+              "60 cm"
+            ],
+            [
+              "Wood",
+              "105 cm"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Average distance"
+          ],
+          [
+            [
+              "Grass",
+              "45 cm"
+            ],
+            [
+              "Carpet",
+              "120 cm"
+            ],
+            [
+              "Sandpaper",
+              "60 cm"
+            ],
+            [
+              "Tiles",
+              "135 cm"
+            ]
+          ]
+        ]
+      }
+    ]
+  ],
+  "units:generator:unitPickQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "units:generator:convertQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "units:generator:rulerQ": [
+    [
+      {
+        "kind": "rulerSVG",
+        "args": [
+          75
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rulerSVG",
+        "args": [
+          55
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rulerSVG",
+        "args": [
+          40
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rulerSVG",
+        "args": [
+          95
+        ]
+      }
+    ]
+  ],
+  "units:generator:massRecordQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "graphs:generator:barReadQ": [
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Wood",
+              "v": 135
+            },
+            {
+              "label": "Foil",
+              "v": 45
+            },
+            {
+              "label": "Tiles",
+              "v": 60
+            },
+            {
+              "label": "Sandpaper",
+              "v": 165
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Foil",
+              "v": 150
+            },
+            {
+              "label": "Wood",
+              "v": 105
+            },
+            {
+              "label": "Sandpaper",
+              "v": 45
+            },
+            {
+              "label": "Grass",
+              "v": 60
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Foil",
+              "v": 60
+            },
+            {
+              "label": "Sandpaper",
+              "v": 165
+            },
+            {
+              "label": "Carpet",
+              "v": 45
+            },
+            {
+              "label": "Wood",
+              "v": 30
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Tiles",
+              "v": 30
+            },
+            {
+              "label": "Sandpaper",
+              "v": 45
+            },
+            {
+              "label": "Grass",
+              "v": 90
+            },
+            {
+              "label": "Foil",
+              "v": 135
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "graphs:generator:scaleStepQ": [
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          5,
+          45
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          5,
+          25
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          5,
+          35
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          2,
+          2
+        ]
+      }
+    ]
+  ],
+  "graphs:generator:lineGraphQ": [
+    [
+      {
+        "kind": "lineSVG",
+        "args": [
+          [
+            {
+              "label": "Mon",
+              "v": 20
+            },
+            {
+              "label": "Tue",
+              "v": 15
+            },
+            {
+              "label": "Wed",
+              "v": 25
+            },
+            {
+              "label": "Thu",
+              "v": 20
+            },
+            {
+              "label": "Fri",
+              "v": 30
+            }
+          ],
+          {
+            "title": "Temperature at noon (°C)"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "lineSVG",
+        "args": [
+          [
+            {
+              "label": "Mon",
+              "v": 15
+            },
+            {
+              "label": "Tue",
+              "v": 20
+            },
+            {
+              "label": "Wed",
+              "v": 30
+            },
+            {
+              "label": "Thu",
+              "v": 20
+            },
+            {
+              "label": "Fri",
+              "v": 10
+            }
+          ],
+          {
+            "title": "Temperature at noon (°C)"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "lineSVG",
+        "args": [
+          [
+            {
+              "label": "Mon",
+              "v": 30
+            },
+            {
+              "label": "Tue",
+              "v": 20
+            },
+            {
+              "label": "Wed",
+              "v": 10
+            },
+            {
+              "label": "Thu",
+              "v": 25
+            },
+            {
+              "label": "Fri",
+              "v": 15
+            }
+          ],
+          {
+            "title": "Temperature at noon (°C)"
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "lineSVG",
+        "args": [
+          [
+            {
+              "label": "Mon",
+              "v": 30
+            },
+            {
+              "label": "Tue",
+              "v": 25
+            },
+            {
+              "label": "Wed",
+              "v": 20
+            },
+            {
+              "label": "Thu",
+              "v": 15
+            },
+            {
+              "label": "Fri",
+              "v": 25
+            }
+          ],
+          {
+            "title": "Temperature at noon (°C)"
+          }
+        ]
+      }
+    ]
+  ],
+  "graphs:generator:barMissingQ": [
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Sandpaper",
+              "v": 105
+            },
+            {
+              "label": "Tiles",
+              "v": 150
+            },
+            {
+              "label": "Wood",
+              "v": 90
+            },
+            {
+              "label": "Carpet",
+              "v": 120
+            }
+          ],
+          {
+            "title": true,
+            "labels": true,
+            "scale": false,
+            "values": false
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Sandpaper",
+              "v": 75
+            },
+            {
+              "label": "Tiles",
+              "v": 135
+            },
+            {
+              "label": "Grass",
+              "v": 165
+            },
+            {
+              "label": "Carpet",
+              "v": 45
+            }
+          ],
+          {
+            "title": true,
+            "labels": true,
+            "scale": false,
+            "values": false
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Carpet",
+              "v": 60
+            },
+            {
+              "label": "Sandpaper",
+              "v": 105
+            },
+            {
+              "label": "Grass",
+              "v": 165
+            },
+            {
+              "label": "Tiles",
+              "v": 75
+            }
+          ],
+          {
+            "title": true,
+            "labels": true,
+            "scale": false,
+            "values": false
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Carpet",
+              "v": 45
+            },
+            {
+              "label": "Grass",
+              "v": 105
+            },
+            {
+              "label": "Wood",
+              "v": 90
+            },
+            {
+              "label": "Tiles",
+              "v": 60
+            }
+          ],
+          {
+            "title": true,
+            "labels": true,
+            "scale": true,
+            "values": true
+          }
+        ]
+      }
+    ]
+  ],
+  "graphs:generator:tableConclusionQ": [
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Distance"
+          ],
+          [
+            [
+              "Wood",
+              "105 cm"
+            ],
+            [
+              "Grass",
+              "60 cm"
+            ],
+            [
+              "Sandpaper",
+              "30 cm"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Distance"
+          ],
+          [
+            [
+              "Carpet",
+              "75 cm"
+            ],
+            [
+              "Wood",
+              "60 cm"
+            ],
+            [
+              "Foil",
+              "135 cm"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Distance"
+          ],
+          [
+            [
+              "Wood",
+              "150 cm"
+            ],
+            [
+              "Tiles",
+              "120 cm"
+            ],
+            [
+              "Carpet",
+              "165 cm"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Surface",
+            "Distance"
+          ],
+          [
+            [
+              "Foil",
+              "30 cm"
+            ],
+            [
+              "Wood",
+              "150 cm"
+            ],
+            [
+              "Carpet",
+              "45 cm"
+            ]
+          ]
+        ]
+      }
+    ]
+  ],
+  "times:generator:groupsQ": [
+    [],
+    [],
+    []
+  ],
+  "times:generator:arrayQ": [
+    [
+      {
+        "kind": "arraySVG",
+        "args": [
+          3,
+          6
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "arraySVG",
+        "args": [
+          3,
+          4
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "arraySVG",
+        "args": [
+          3,
+          5
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "arraySVG",
+        "args": [
+          4,
+          6
+        ]
+      }
+    ]
+  ],
+  "times:generator:factQ": [
+    [],
+    [],
+    []
+  ],
+  "times:generator:skipQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "fractions:generator:shadedQ": [
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          8,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          3,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          8,
+          4
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          2,
+          1
+        ]
+      }
+    ]
+  ],
+  "fractions:generator:ofSetQ": [
+    [],
+    [],
+    []
+  ],
+  "fractions:generator:unitCompareQ": [
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "kind": "fracSVG",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          2,
+          1
+        ]
+      },
+      {
+        "kind": "fracSVG",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "kind": "fracSVG",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          4,
+          1
+        ]
+      },
+      {
+        "kind": "fracSVG",
+        "args": [
+          2,
+          1
+        ]
+      }
+    ]
+  ],
+  "area:generator:areaQ": [
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          2,
+          5,
+          true
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          5,
+          4,
+          true
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          6,
+          4,
+          true
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          3,
+          5,
+          true
+        ]
+      }
+    ]
+  ],
+  "area:generator:perimQ": [
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          3,
+          6,
+          false
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          6,
+          5,
+          false
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          6,
+          3,
+          false
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          9,
+          4,
+          false
+        ]
+      }
+    ]
+  ],
+  "area:generator:areaWhichQ": [
+    [],
+    [],
+    []
+  ],
+  "elapsed:generator:elapsedQ": [
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          8,
+          25,
+          170
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          5,
+          10,
+          170
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          2,
+          0,
+          170
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          6,
+          10,
+          170
+        ]
+      }
+    ]
+  ],
+  "elapsed:generator:laterQ": [
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          11,
+          15,
+          170
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          9,
+          10,
+          170
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          4,
+          10,
+          170
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          4,
+          15,
+          170
+        ]
+      }
+    ]
+  ],
+  "elapsed:generator:timeFactQ": [
+    [],
+    [],
+    []
+  ],
+  "mass:generator:massUnitQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "mass:generator:kgQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "mass:generator:kitchenScaleQ": [
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          100,
+          100
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          100,
+          900
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          100,
+          900
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "scaleSVG",
+        "args": [
+          100,
+          900
+        ]
+      }
+    ]
+  ],
+  "detective:generator:nearestHundredQ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "forces:generator:varCtrlQ:VARCTRL": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "round:bank:ROUND_MC": [
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:bank:WPR_MC": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "wordprob:bank:STK_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "forces:bank:SCI": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "forces:bank:CHAMP_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "graphs:bank:COMPLETE_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "opinion:bank:OPINION_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "examples:bank:HYPO": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "anleitung:bank:ANL_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "library:bank:LIB_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "poetry:bank:POE_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "finish:bank:COMPLETE_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "finish:bank:RESP_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "team:bank:COOP_MC": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "team:bank:TEAM_MC": [
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "school:bank:SCH_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "music:bank:MUS_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "trip:bank:TRIP_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "forces:bank:SCI_READ": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "words:bank:INFER": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "forces:order:SCI_ORDER": [
+    [],
+    [],
+    []
+  ],
+  "opinion:order:OREO_SETS": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "examples:order:SEQ_SETS": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "anleitung:order:ANL_ORDER": [
+    [],
+    [],
+    []
+  ],
+  "opinion:generator:sentenceType:SENT": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "opinion:generator:oreoMC:OREO_MC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "opinion:generator:opinionFact:OPFACT": [
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "sentences:generator:capitalFixQ:SENTS": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "sentences:generator:properNounQ:SENTS": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "sentences:generator:endMarkQ:ENDS": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "sentences:generator:countCapsQ:SENTS": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "examples:generator:specificExampleQ:SPECIFIC": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "words:generator:affixQ:PREFIX": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "words:generator:affixQ:SUFFIX": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "anleitung:generator:trennbarQ:TRENNBAR": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "anleitung:generator:zusammenQ:ZUSAMMEN": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "library:generator:sourceQ:SOURCES": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "trip:generator:packQ:PACK": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "numbers:foundation:numbersBaseQ:0": [
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Hundreds",
+            "Tens",
+            "Ones"
+          ],
+          [
+            [
+              "8",
+              "0",
+              "4"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Hundreds",
+            "Tens",
+            "Ones"
+          ],
+          [
+            [
+              "1",
+              "0",
+              "5"
+            ]
+          ]
+        ]
+      }
+    ]
+  ],
+  "numbers:foundation:numbersBaseQ:1": [
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          11,
+          30,
+          190
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          3,
+          0,
+          190
+        ]
+      }
+    ]
+  ],
+  "numbers:foundation:numbersBaseQ:2": [
+    [
+      {
+        "kind": "numberLineSVG",
+        "args": [
+          37,
+          [
+            10
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "numberLineSVG",
+        "args": [
+          38,
+          [
+            10
+          ]
+        ]
+      }
+    ]
+  ],
+  "numbers:foundation:numbersBaseQ:3": [
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Hundreds",
+            "Tens",
+            "Ones"
+          ],
+          [
+            [
+              "2",
+              "1",
+              "9"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Hundreds",
+            "Tens",
+            "Ones"
+          ],
+          [
+            [
+              "5",
+              "4",
+              "0"
+            ]
+          ]
+        ]
+      }
+    ]
+  ],
+  "numbers:foundation:numbersBaseQ:4": [
+    [],
+    []
+  ],
+  "numbers:foundation:numbersBaseQ:5": [
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Hundreds",
+            "Tens",
+            "Ones"
+          ],
+          [
+            [
+              "1",
+              "6",
+              "9"
+            ],
+            [
+              "3",
+              "6",
+              "8"
+            ]
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "tableHTML",
+        "args": [
+          [
+            "Hundreds",
+            "Tens",
+            "Ones"
+          ],
+          [
+            [
+              "3",
+              "5",
+              "7"
+            ],
+            [
+              "8",
+              "9",
+              "0"
+            ]
+          ]
+        ]
+      }
+    ]
+  ],
+  "combos:foundation:combosBaseQ:0": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          700,
+          [
+            600,
+            100
+          ],
+          700,
+          [
+            "?",
+            "?"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          500,
+          [
+            200,
+            300
+          ],
+          500,
+          [
+            "?",
+            "?"
+          ]
+        ]
+      }
+    ]
+  ],
+  "combos:foundation:combosBaseQ:1": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          400,
+          [
+            100,
+            300
+          ],
+          400,
+          [
+            100,
+            "?"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          800,
+          [
+            600,
+            200
+          ],
+          800,
+          [
+            600,
+            "?"
+          ]
+        ]
+      }
+    ]
+  ],
+  "combos:foundation:combosBaseQ:2": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          200,
+          [
+            100,
+            100
+          ],
+          "?",
+          [
+            100,
+            100
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          300,
+          [
+            100,
+            200
+          ],
+          "?",
+          [
+            100,
+            200
+          ]
+        ]
+      }
+    ]
+  ],
+  "combos:foundation:combosBaseQ:3": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          100,
+          [
+            20,
+            80
+          ],
+          100,
+          [
+            20,
+            "?"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          100,
+          [
+            30,
+            70
+          ],
+          100,
+          [
+            30,
+            "?"
+          ]
+        ]
+      }
+    ]
+  ],
+  "combos:foundation:combosBaseQ:4": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          800,
+          [
+            300,
+            500
+          ],
+          800,
+          [
+            300,
+            "?"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          800,
+          [
+            600,
+            200
+          ],
+          800,
+          [
+            600,
+            "?"
+          ]
+        ]
+      }
+    ]
+  ],
+  "wordprob:foundation:wordprobBaseQ:0": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          40,
+          [
+            20,
+            20
+          ],
+          "?",
+          [
+            20,
+            20
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          80,
+          [
+            60,
+            20
+          ],
+          "?",
+          [
+            60,
+            20
+          ]
+        ]
+      }
+    ]
+  ],
+  "wordprob:foundation:wordprobBaseQ:1": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          70,
+          [
+            20,
+            50
+          ],
+          70,
+          [
+            20,
+            "?"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          70,
+          [
+            50,
+            20
+          ],
+          70,
+          [
+            50,
+            "?"
+          ]
+        ]
+      }
+    ]
+  ],
+  "wordprob:foundation:wordprobBaseQ:2": [
+    [],
+    []
+  ],
+  "wordprob:foundation:wordprobBaseQ:3": [
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          40,
+          [
+            10,
+            30
+          ],
+          40,
+          [
+            10,
+            "?"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "partWholeSVG",
+        "args": [
+          40,
+          [
+            30,
+            10
+          ],
+          40,
+          [
+            30,
+            "?"
+          ]
+        ]
+      }
+    ]
+  ],
+  "units:foundation:unitsBaseQ:0": [
+    [
+      {
+        "kind": "rulerSVG",
+        "args": [
+          90
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rulerSVG",
+        "args": [
+          80
+        ]
+      }
+    ]
+  ],
+  "units:foundation:unitsBaseQ:1": [
+    [],
+    []
+  ],
+  "units:foundation:unitsBaseQ:2": [
+    [],
+    []
+  ],
+  "units:foundation:unitsBaseQ:3": [
+    [],
+    []
+  ],
+  "graphs:foundation:graphsBaseQ:0": [
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Tiles",
+              "v": 40
+            },
+            {
+              "label": "Sandpaper",
+              "v": 10
+            },
+            {
+              "label": "Carpet",
+              "v": 20
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Wood",
+              "v": 30
+            },
+            {
+              "label": "Grass",
+              "v": 40
+            },
+            {
+              "label": "Foil",
+              "v": 10
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "graphs:foundation:graphsBaseQ:1": [
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Foil",
+              "v": 40
+            },
+            {
+              "label": "Tiles",
+              "v": 30
+            },
+            {
+              "label": "Sandpaper",
+              "v": 20
+            }
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "barChartSVG",
+        "args": [
+          [
+            {
+              "label": "Grass",
+              "v": 10
+            },
+            {
+              "label": "Sandpaper",
+              "v": 30
+            },
+            {
+              "label": "Wood",
+              "v": 40
+            }
+          ]
+        ]
+      }
+    ]
+  ],
+  "graphs:foundation:graphsBaseQ:2": [
+    [],
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:0": [
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:1": [
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:2": [
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:3": [
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:4": [
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:5": [
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:6": [
+    []
+  ],
+  "forces:foundation:GRUNDLAGE:7": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:0": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:1": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:2": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:3": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:4": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:5": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:6": [
+    []
+  ],
+  "sentences:foundation:GRUNDLAGE:7": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:0": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:1": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:2": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:3": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:4": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:5": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:6": [
+    []
+  ],
+  "words:foundation:GRUNDLAGE:7": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:0": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:1": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:2": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:3": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:4": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:5": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:6": [
+    []
+  ],
+  "anleitung:foundation:GRUNDLAGE:7": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:0": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:1": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:2": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:3": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:4": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:5": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:6": [
+    []
+  ],
+  "library:foundation:GRUNDLAGE:7": [
+    []
+  ],
+  "poetry:foundation:neuland": [
+    [],
+    [],
+    []
+  ],
+  "finish:foundation:neuland": [
+    [],
+    [],
+    []
+  ],
+  "team:foundation:neuland": [
+    [],
+    [],
+    []
+  ],
+  "school:foundation:neuland": [
+    [],
+    [],
+    []
+  ],
+  "music:foundation:neuland": [
+    [],
+    [],
+    []
+  ],
+  "times:foundation:neuland": [
+    [
+      {
+        "kind": "arraySVG",
+        "args": [
+          2,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "arraySVG",
+        "args": [
+          3,
+          2
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "arraySVG",
+        "args": [
+          4,
+          2
+        ]
+      }
+    ]
+  ],
+  "fractions:foundation:neuland": [
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          2,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          3,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "fracSVG",
+        "args": [
+          4,
+          1
+        ]
+      }
+    ]
+  ],
+  "area:foundation:neuland": [
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          2,
+          2,
+          true
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          3,
+          2,
+          true
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "rectSVG",
+        "args": [
+          4,
+          2,
+          true
+        ]
+      }
+    ]
+  ],
+  "elapsed:foundation:neuland": [
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          2,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          3,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "kind": "clockSVG",
+        "args": [
+          4,
+          0
+        ]
+      }
+    ]
+  ],
+  "mass:foundation:neuland": [
+    [],
+    [],
+    []
+  ]
+}

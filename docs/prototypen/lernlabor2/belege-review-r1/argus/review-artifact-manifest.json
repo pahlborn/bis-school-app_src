@@ -1,0 +1,56 @@
+{
+  "reviewedFreeze": "13f900b1e0d36d622b03c1b2accce6d821ca7516",
+  "checkedAtUtc": "2026-12-16 21:32:47 UTC",
+  "artifacts": [
+    {
+      "file": "ARGUS-REVIEW-14.md",
+      "bytes": 16729,
+      "sha256": "4fa499a9dc472c788732391a22a500c4835ab0c6f95986a45d392599e708f418"
+    },
+    {
+      "file": "129-actions-audit.md",
+      "bytes": 158096,
+      "sha256": "7a83a40c5ad6367d8ad33620be6926ffc241555f20f930b96253802f209c64c6"
+    },
+    {
+      "file": "129-actions-audit.json",
+      "bytes": 820635,
+      "sha256": "8d312ac059bf799dbd19fb36e8b9b6127612af80a5dc3f5e2bb0b973bb86ae34"
+    },
+    {
+      "file": "input-manifest.json",
+      "bytes": 6248,
+      "sha256": "a460dfe225193d979ff8036bd2e6d881353bdac33d04709d900008c9c1f9be1b"
+    },
+    {
+      "file": "r1-r2-delta.json",
+      "bytes": 1006,
+      "sha256": "935163f13a23d05a3daa0f83c7b9e8934eb5dbd6013da4d8e5de00b96dfa93f5"
+    },
+    {
+      "file": "review-data.json",
+      "bytes": 4015562,
+      "sha256": "e7b3f81fc47232426ab30372f4bee8d7254b47f77ceb5a7c6584fe90f0e29b3c"
+    },
+    {
+      "file": "ui-probes.mjs",
+      "bytes": 11356,
+      "sha256": "a30a1731822a1d97ceed9097264ae8b716dea488f5a8b720b4ae605f17a8b312"
+    },
+    {
+      "file": "ui-probes.json",
+      "bytes": 205323,
+      "sha256": "470062b767237ef06b554f2a135bfab74efd4694a20aa4de7fc69e0169c6d9b5"
+    },
+    {
+      "file": "ui-population-negative.mjs",
+      "bytes": 3739,
+      "sha256": "e0fe6ac14c348fabb2b5997f442d450c5a3a297b4f917f48f24b5e4305c1dd66"
+    },
+    {
+      "file": "ui-population-negative.json",
+      "bytes": 16823,
+      "sha256": "b15a73306c241b341aa58b165e118ac0e0a6d8d42596c1bbef9f765f15f4c12b"
+    }
+  ]
+}

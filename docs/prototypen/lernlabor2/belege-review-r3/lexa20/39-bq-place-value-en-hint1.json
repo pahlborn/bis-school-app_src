@@ -1,0 +1,92 @@
+{
+  "language": "en",
+  "typeId": "BQ:numbers:generator:placeValue",
+  "taskId": "BQ:numbers:generator:placeValue@0",
+  "variant": 0,
+  "route": "bq-answer",
+  "title": "Identify place value",
+  "prompt": "What is 1,000 more than 5,008?",
+  "taskText": "Identify place value\nWhat is 1,000 more than 5,008?\nUse paper / real materials\n6,008\n5,108\n4,008\n15,008\nRestart this way\nCheck my answer\nShow me how\nShow me an example\nShow me the answer\nYour next step\n\nCheck the place values and the direction of each jump. Work one step at a time.\n\nBack to my task",
+  "support": "Your next step\n\nCheck the place values and the direction of each jump. Work one step at a time.\n\nBack to my task",
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [],
+  "supportState": {
+    "kind": "hint",
+    "hintIndex": 0,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Use paper / real materials",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "6,008",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "5,108",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "4,008",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "15,008",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Show me an example",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Back to my task",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

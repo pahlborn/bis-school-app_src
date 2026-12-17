@@ -1,0 +1,3501 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-22",
+  "ref": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "old": "13f900b1e0d36d622b03c1b2accce6d821ca7516",
+  "checkedAt": "2026-12-16T22:21:06.954Z",
+  "html": {
+    "bytes": 3393554,
+    "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b"
+  },
+  "sourceMatrix": {
+    "bytes": 1096928,
+    "sha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+    "unchanged": true
+  },
+  "modules": [
+    {
+      "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+      "sha256": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+      "sha256": "1169c245b1a530a0f22e7f38792804d04fa2156110619393082cadf700a287a9",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+      "sha256": "2b31d3fd03cbdd4d28323314193d38dcc4e883fc2b0666703f14e71aceb53c7b",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+      "sha256": "8b7d90ee537d0704fd7edcbf10370f2722f0f52e6d1751e5c01fb0658f3ea180",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
+      "sha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd",
+      "unchangedFromOld": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
+      "sha256": "411bb585e299bd13b5f9a80b72749cb093c40e50129e7f98a0ee0e99f09ee7e2",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
+      "sha256": "e636547577cf03f3007a41d200f371bdba245b7b024a39516df6843aa8a4bcde",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-raum-messen.mjs",
+      "sha256": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894",
+      "unchangedFromOld": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+      "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d",
+      "unchangedFromOld": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+      "sha256": "fb585aa724932b8782f017f0715708839353ba6051de56c7140bfe45cc53bffa",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+      "sha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3",
+      "unchangedFromOld": false
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+      "sha256": "e661414611b16c7f26614d078f58c0de431899d793f02ff85001364d67c314c0",
+      "unchangedFromOld": false
+    }
+  ],
+  "typeChanges": [
+    {
+      "id": "G3-NUM-ROUND",
+      "sameExamplesNumbers": true,
+      "beforeExamples": [
+        {
+          "seed": {
+            "number": 364,
+            "units": [
+              10,
+              100
+            ]
+          },
+          "prompt": {
+            "de": "Runde 364 auf Zehner und Hunderter. Zeige beide Nachbarn und den Mittelpunkt.",
+            "en": "Round 364 to the nearest ten and hundred. Show the neighbours and midpoint for each."
+          }
+        },
+        {
+          "seed": {
+            "number": 627,
+            "units": [
+              10,
+              100
+            ]
+          },
+          "prompt": {
+            "de": "Runde 627 auf Zehner und Hunderter. Zeige jeweils beide Nachbarn und die Mitte. Bei gleicher Nähe runde auf.",
+            "en": "Round 627 to the nearest ten and hundred. Show each pair of neighbours and its midpoint. At a tie, round up."
+          }
+        }
+      ],
+      "afterExamples": [
+        {
+          "seed": {
+            "number": 364,
+            "units": [
+              10,
+              100
+            ]
+          },
+          "prompt": {
+            "de": "Runde 364 auf Zehner und Hunderter. Zeige beide Nachbarn und den Mittelpunkt.",
+            "en": "Round 364 to the nearest ten and hundred. Show the neighbors and midpoint for each."
+          }
+        },
+        {
+          "seed": {
+            "number": 627,
+            "units": [
+              10,
+              100
+            ]
+          },
+          "prompt": {
+            "de": "Runde 627 auf Zehner und Hunderter. Zeige jeweils beide Nachbarn und die Mitte. Bei gleicher Nähe runde auf.",
+            "en": "Round 627 to the nearest ten and hundred. Show each pair of neighbors and its midpoint. At a tie, round up."
+          }
+        }
+      ],
+      "changedKeys": [
+        "examples"
+      ]
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "sameExamplesNumbers": true,
+      "beforeExamples": [
+        {
+          "seed": {
+            "rule": 7,
+            "given": [
+              [
+                12,
+                19
+              ],
+              [
+                20,
+                27
+              ]
+            ],
+            "input": 35,
+            "output": 48
+          },
+          "prompt": {
+            "de": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Nutze die Regel +7 für Eingabe 35 und Ausgabe 48.",
+            "en": "A machine maps 12 to 19 and 20 to 27. Use the rule +7 for input 35 and output 48."
+          }
+        },
+        {
+          "seed": {
+            "rule": 6,
+            "given": [
+              [
+                10,
+                16
+              ],
+              [
+                20,
+                26
+              ]
+            ],
+            "input": 32,
+            "output": 47
+          },
+          "prompt": {
+            "de": "Eine Maschine macht aus 10 die 16 und aus 20 die 26. Nutze +6 für Eingabe 32 und Ausgabe 47.",
+            "en": "A machine maps 10 to 16 and 20 to 26. Use +6 for input 32 and output 47."
+          }
+        }
+      ],
+      "afterExamples": [
+        {
+          "seed": {
+            "rule": 7,
+            "given": [
+              [
+                12,
+                19
+              ],
+              [
+                20,
+                27
+              ]
+            ],
+            "input": 35,
+            "output": 48
+          },
+          "prompt": {
+            "de": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
+            "en": "A machine maps 12 to 19 and 20 to 27. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 35 and the input for output 48."
+          }
+        },
+        {
+          "seed": {
+            "rule": 6,
+            "given": [
+              [
+                10,
+                16
+              ],
+              [
+                20,
+                26
+              ]
+            ],
+            "input": 32,
+            "output": 47
+          },
+          "prompt": {
+            "de": "Eine Maschine macht aus 10 die 16 und aus 20 die 26. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 32 und die Eingabe zu Ausgabe 47.",
+            "en": "A machine maps 10 to 16 and 20 to 26. Find a matching addition rule and explain why it fits both pairs. Then find the output for input 32 and the input for output 47."
+          }
+        }
+      ],
+      "changedKeys": [
+        "examples",
+        "paper"
+      ]
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "sameExamplesNumbers": null,
+      "changedKeys": [
+        "paper"
+      ]
+    }
+  ],
+  "other127": [
+    {
+      "id": "G3-NUM-READ",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "family": "numerik-geld",
+      "sameTypeObject": false,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-NUM-USES",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "family": "numerik-geld",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-TIME-READ",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-TIME-SET",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-NET",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "family": "raum-messen",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "family": "daten-logik",
+      "sameTypeObject": true,
+      "parameterObjectsUnchanged": true
+    }
+  ],
+  "historicalPreservation": [
+    {
+      "file": "ARGUS-REVIEW-14.md",
+      "bytes": 16729,
+      "sha256": "4fa499a9dc472c788732391a22a500c4835ab0c6f95986a45d392599e708f418",
+      "byteIdenticalToOwnOriginal": true
+    },
+    {
+      "file": "129-actions-audit.md",
+      "bytes": 158096,
+      "sha256": "7a83a40c5ad6367d8ad33620be6926ffc241555f20f930b96253802f209c64c6",
+      "byteIdenticalToOwnOriginal": true
+    },
+    {
+      "file": "129-actions-audit.json",
+      "bytes": 820635,
+      "sha256": "8d312ac059bf799dbd19fb36e8b9b6127612af80a5dc3f5e2bb0b973bb86ae34",
+      "byteIdenticalToOwnOriginal": true
+    }
+  ],
+  "originalFixes": [
+    {
+      "commit": "7c73ab7468ec29bee507ef0aa30edd83ac5e0538",
+      "ancestor": true,
+      "metadata": "7c73ab7468ec29bee507ef0aa30edd83ac5e0538\n2026-12-16T23:00:31+01:00\nLernlabor 2: Parallele Partnerprogramme schreiben und ändern",
+      "files": [
+        "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+        "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+        "docs/prototypen/lernlabor2/texte-daten-logik.mjs"
+      ]
+    },
+    {
+      "commit": "b93a288c14fe28af936a4c9f345e9f709aa8dd89",
+      "ancestor": true,
+      "metadata": "b93a288c14fe28af936a4c9f345e9f709aa8dd89\n2026-12-16T22:58:25+01:00\nfix(mock): Additionsregel der Zahlenmaschine zuerst erschließen",
+      "files": [
+        "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+        "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+        "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+        "docs/prototypen/lernlabor2/texte-numerik-geld.mjs"
+      ]
+    }
+  ],
+  "changedPaths": [
+    "docs/konzept/lernlabor2-grade3.md",
+    "docs/prototypen/lernlabor2.html",
+    "docs/prototypen/lernlabor2/README.md",
+    "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+    "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+    "docs/prototypen/lernlabor2/bauen.mjs",
+    "docs/prototypen/lernlabor2/belege-module/README.md",
+    "docs/prototypen/lernlabor2/belege-module/daten-f01-browser-failure.json",
+    "docs/prototypen/lernlabor2/belege-module/daten-f01-browser-results.json",
+    "docs/prototypen/lernlabor2/belege-module/daten-f01-results.json",
+    "docs/prototypen/lernlabor2/belege-module/daten-r2-browser-results.json",
+    "docs/prototypen/lernlabor2/belege-module/daten-r2-results.json",
+    "docs/prototypen/lernlabor2/belege-module/numerik-f02-results.json",
+    "docs/prototypen/lernlabor2/belege-module/raum-r3-results.json",
+    "docs/prototypen/lernlabor2/belege-r3/bq-blocked-fair-test-1280.png",
+    "docs/prototypen/lernlabor2/belege-r3/bq-blocked-poem-lines-1280.png",
+    "docs/prototypen/lernlabor2/belege-r3/bq-hinweisbindung-pruefergebnis.json",
+    "docs/prototypen/lernlabor2/belege-r3/clock-context-after-step-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/concurrent-paper-all-steps-1280-en.png",
+    "docs/prototypen/lernlabor2/belege-r3/concurrent-paper-all-steps-390-de.png",
+    "docs/prototypen/lernlabor2/belege-r3/finaler-hinweisabgleich.json",
+    "docs/prototypen/lernlabor2/belege-r3/g3-measure-scale-worked-de-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/g3-measure-scale-worked-en-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/g3-time-read-worked-de-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/g3-time-read-worked-en-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/initial-1280.png",
+    "docs/prototypen/lernlabor2/belege-r3/initial-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/initial-820.png",
+    "docs/prototypen/lernlabor2/belege-r3/nachpruefergebnis.json",
+    "docs/prototypen/lernlabor2/belege-r3/paper-focused-1280.png",
+    "docs/prototypen/lernlabor2/belege-r3/paper-focused-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/paper-return-1280.png",
+    "docs/prototypen/lernlabor2/belege-r3/paper-return-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/search-keyboard-1280.png",
+    "docs/prototypen/lernlabor2/belege-r3/subject-cards-1280.png",
+    "docs/prototypen/lernlabor2/belege-r3/subject-cards-390.png",
+    "docs/prototypen/lernlabor2/belege-r3/subject-cards-820.png",
+    "docs/prototypen/lernlabor2/belege-review-r1/README.md",
+    "docs/prototypen/lernlabor2/belege-review-r1/argus/129-actions-audit.json",
+    "docs/prototypen/lernlabor2/belege-review-r1/argus/129-actions-audit.md",
+    "docs/prototypen/lernlabor2/belege-review-r1/argus/ARGUS-REVIEW-14.md",
+    "docs/prototypen/lernlabor2/belege-review-r1/argus/input-manifest.json",
+    "docs/prototypen/lernlabor2/belege-review-r1/argus/review-artifact-manifest.json",
+    "docs/prototypen/lernlabor2/belege-review-r1/argus/ui-population-negative.json",
+    "docs/prototypen/lernlabor2/belege-review-r1/argus/ui-probes.json",
+    "docs/prototypen/lernlabor2/bq-hinweis-freigaben.json",
+    "docs/prototypen/lernlabor2/bq-hinweis-redaktion.md",
+    "docs/prototypen/lernlabor2/bq-hinweisbindung.mjs",
+    "docs/prototypen/lernlabor2/bq-hinweise-pruefen.mjs",
+    "docs/prototypen/lernlabor2/bq-module.mjs",
+    "docs/prototypen/lernlabor2/build-manifest.json",
+    "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+    "docs/prototypen/lernlabor2/oberflaeche.css",
+    "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+    "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+    "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
+    "docs/prototypen/lernlabor2/review-nacharbeit-pruefen.mjs",
+    "docs/prototypen/lernlabor2/rueckgabe-r3.md",
+    "docs/prototypen/lernlabor2/runtime.mjs",
+    "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+    "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+    "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
+    "docs/prototypen/lernlabor2/texte-shell.mjs",
+    "docs/prototypen/lernlabor2/vertrag.md",
+    "docs/pruefung/2026-12-16-lernlabor2-grade3.md"
+  ],
+  "generatedTaskCarryover": [
+    {
+      "id": "G3-NUM-READ",
+      "variant": 0,
+      "seedSha256": "1af3fd2a33b15be794e64f9b98b91c28c6764516f8b2b078989a04626f714f8c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 1,
+      "seedSha256": "b7ccb10728ac3e8cbdf189f80ab621a442e10195f1a28ba7061a515c3e1a4192",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "variant": 0,
+      "seedSha256": "9d3168b0be1923f093c9983488906b3c8cb1cc0acd008548b0752f86572b31a3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-RENAME",
+      "variant": 1,
+      "seedSha256": "0e4e1dd0969365bd08c019e67e7b683dbf309a4c4161bde8f0fb84ce4acac0c7",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "variant": 0,
+      "seedSha256": "3e0add7c7e4277d6ae6bb6b11461c3da0695387f41b181c4f2581c5c15aa95db",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-DIGIT",
+      "variant": 1,
+      "seedSha256": "6507dec07762b8526f72a8ddee20c8d684cf141b85edb2f95af9e6d8cb90a708",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "variant": 0,
+      "seedSha256": "b15d9302c40dc0a2a1ba78e7623034dcfbb97ed10e05d882dad1cef86c47e7e4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-ORDER",
+      "variant": 1,
+      "seedSha256": "02757a2bbc04afac19c71cc1b32eccc3f50a24efb217d3b7ad8d134bc05e8c58",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "variant": 0,
+      "seedSha256": "8676bec201cb868b8153693316631c22911f2627199830c94c03629df6c55b5b",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-CONSTRAIN",
+      "variant": 1,
+      "seedSha256": "285be50261123bc6c26c2b1816aa87f74b969a96f75a60893747fb3d2233d5b7",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "variant": 0,
+      "seedSha256": "fdc04221edd84d069ded96ba7bd950daf324c4b7f6024f1dda04ec80573b2e38",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-CHANGE",
+      "variant": 1,
+      "seedSha256": "250f8569248c38626ed8908739b8361f444b8fafeb78d1f4b0475a5fa36f423e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "variant": 0,
+      "seedSha256": "20ba7355d30bccba4d6cb6812c713cc2d2b6692892f2e89742bfc7f393984a8a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-COUNT",
+      "variant": 1,
+      "seedSha256": "f4902fd343231ed382e398e1e87e432c0747b0715336fcbca932c532329a1d0d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "variant": 0,
+      "seedSha256": "a54c4ffb698dcbfe8b8eb845e1bef7a43a7b475543b73c83b1bd3b86276f825e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": false
+    },
+    {
+      "id": "G3-NUM-ROUND",
+      "variant": 1,
+      "seedSha256": "5cec740d59fe986a0dcbecd45ae8aa414d077d1757fef249476f1b843688c1e1",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": false
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "variant": 0,
+      "seedSha256": "30f49bfa405427c199b5fdf536a0f12831a3f5f1baa9b0f545a2173b07b027f6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-PARITY",
+      "variant": 1,
+      "seedSha256": "0001a8213a1f07e08328d350efde72fcd54c5bcfbf83ab2b882d02b922014713",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "variant": 0,
+      "seedSha256": "86a8171f38a5e02036c0e3f8285eefa0fa92de5bca716001c1717ddbc92e1f44",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-PARITY-RULE",
+      "variant": 1,
+      "seedSha256": "b87016395cf224d61c08d7a6111709432f9036af0cf35e21b519b4a61a6b000d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "variant": 0,
+      "seedSha256": "61d39de63f57ec30c7b0f0dc8d6e9c5b00a098f8f73c1e7ee4d4399574bc7b20",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-FACT-EXTEND",
+      "variant": 1,
+      "seedSha256": "3432ee71ae2830096f892f15bc7d78612c00cbb36d51104ba61917858a9c43c7",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "variant": 0,
+      "seedSha256": "51edf7dd5f2e30cac18a2e579d2034ee0a85d0e81171346c3bdcedcadce52aa2",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-PARTITION",
+      "variant": 1,
+      "seedSha256": "51f0b3f7ec4873ae0b3191b377a4e9d17b100d72fdbcfd9a57e27174685b9c6e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "variant": 0,
+      "seedSha256": "52b2c2be5fe25ebbd60e80638c0d5f50c6631a5fa3440a8b996cd8147121f8f3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-BRIDGE",
+      "variant": 1,
+      "seedSha256": "477284cd61d051cab546d9d4363b4ffe22a65925590af9a46d1d094e441ad878",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 0,
+      "seedSha256": "b5a210a5576afd1a6c521dfc43e1c7b2b4788ce5f772c5a865354187f84a73fd",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 1,
+      "seedSha256": "b861f3cf38e171cc6bc2c2418aef9a3e0b28efa8d302d0eda93db499a82a9091",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "variant": 0,
+      "seedSha256": "cc6db61ac21d0e17b3d2db5f3c9c2554aeb2c7fe5c685f8bbcb76231c0982fc4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-REORDER",
+      "variant": 1,
+      "seedSha256": "91474edd8d5b20da6df536340a91a4d4c458a5cb5521d13e9f42633b823182bb",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "variant": 0,
+      "seedSha256": "57fc9e409efbd730125169405ccacaa12d129ac251d506d12f828994398aa61d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-STRATEGY",
+      "variant": 1,
+      "seedSha256": "83b70ad4cb54532fa2adff0b07756ce7d650634a4dbbfb9181dd045bc1e24eda",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "variant": 0,
+      "seedSha256": "9114ecd53c1cd921b9ce7b415e2c10e77e754672172f7605ff2344440717a13f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-LINE-ADD",
+      "variant": 1,
+      "seedSha256": "22099dcc5d9ad152094e66f2e5b69b85b21c69fc889fc096ab7cf10526679dd6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "variant": 0,
+      "seedSha256": "57edb16db01d1c89584eeae05f240b8c6aa337fc2c2b13211e97d7feae513306",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-LINE-SUB",
+      "variant": 1,
+      "seedSha256": "be4634228aa369a60504fa455cd511b707cfd7936e0949ef7f989968406abf45",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "variant": 0,
+      "seedSha256": "7685bac35e29240bc4843ab1f9b07bba47ee462d62a93e675003b418b89b1c81",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COLUMN-ADD",
+      "variant": 1,
+      "seedSha256": "f2da67b784074d9373fc6c3cb3847488febcc687535581c0995c3f4d16f4620e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "seedSha256": "62a0664005a3ef0e40d2b5750c0b1b329fc925135a9020cb02a8e432ce89bdf6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 1,
+      "seedSha256": "8e72a7a9f3f71cb503bf8297789082f251b6ae9d7da812df0844c2a36e6197fd",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "variant": 0,
+      "seedSha256": "803168ae08e3ea219e966b1c33fc53251fbb60eb47e1d372ff72788f1d7e71a4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-INVERSE-ADD",
+      "variant": 1,
+      "seedSha256": "62f5e8f98b882d7e0a6e465208695309063a6d6fac13b3c9ce456a07e0bd47e4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "variant": 0,
+      "seedSha256": "d1b63f79190a5ae9fabf6b8d7cd4add91ab9d259f7226c138d93975071494ab4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-INVERSE-MULT",
+      "variant": 1,
+      "seedSha256": "fcc2d07eee3061e92717306021e7fe5e065b5ade61c4926ad8a129bf28f58385",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "variant": 0,
+      "seedSha256": "ae36b78c733a5d9b9e67c11e81263d2459871b035a9f5a7865844f0ad8d15bca",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-FACT-MULT",
+      "variant": 1,
+      "seedSha256": "62589f605b08d3d064e33b4315b9192c917b857795775db4c01773a44bf50fb0",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "variant": 0,
+      "seedSha256": "66107fa03ef3b0f1537e2b33da2fe77aa69befc6f5d6949777e8b10c9a381600",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-GROUP-MULT",
+      "variant": 1,
+      "seedSha256": "f2e6d8f02981ea57b8ef8dd822bb64393fd1e667271ecb9267c0cc7e22274f63",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "variant": 0,
+      "seedSha256": "c152c6ce25f49d67fb49eef9dd05be2aacdbc3007a59770944603bf5caa7ecff",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DIV-SHARE",
+      "variant": 1,
+      "seedSha256": "97d3e8d316dde28b6ca5e1a242339772545e51118cec03b48278d33c0a17a5a8",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "variant": 0,
+      "seedSha256": "fb9bb75bee769d73ef6f491da4973997be903ec14d9a54820b73164e387fdbcd",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DIV-GROUP",
+      "variant": 1,
+      "seedSha256": "6a398c45380fa2cfd5752901ad7a03a5d1b093d44f6b99dfdb8a5b318013b970",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "variant": 0,
+      "seedSha256": "fc2ad9e600c062d7535e69a0bd22cf1e5043c50058d2679878619f0be6c74104",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-DOUBLE-HALVE",
+      "variant": 1,
+      "seedSha256": "21da9131d3d35c616b32be070672f2dbf9c60e2d3ace5933be0c829630b4f3d3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "variant": 0,
+      "seedSha256": "c6997df618ed287bdba099a9927329030a81b62da94fa79f3e57992eb0007d1a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-SPLIT-MULT",
+      "variant": 1,
+      "seedSha256": "300cf60da402de556d27d154384887b06ce71ab940f125da7a3176722a0dad3b",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "variant": 0,
+      "seedSha256": "3656acac9b5e8bea517b821050f91bcd4c4a27d84f62660fc19df2354d5f042d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-RATIO",
+      "variant": 1,
+      "seedSha256": "d275a6524ac155203b2c02b69547dcc208051825300ac24690bd98ba57b0eb28",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "variant": 0,
+      "seedSha256": "125d82d1d579c5ded746278a8e58b306abe3317d1117a691dc3e8fa97b75ea9c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-CHANGE",
+      "variant": 1,
+      "seedSha256": "b691251119373b969c77ad84a023023a329e590c4ece12db069b11da4d54c82e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "variant": 0,
+      "seedSha256": "05dbae4504a4e5e5464f589fbeb4f2a4dd7f772622374836f2dd6e437a92c420",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-COMBINE",
+      "variant": 1,
+      "seedSha256": "99ddbc62e185633c3e50a1e701ad6bb7517b517a38c7641de32007e34975ba01",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "variant": 0,
+      "seedSha256": "437e3ba108adb1586800b344e84f5579fd744547bc2c0eaaf88bede6fba238d3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-WORD-COMPARE",
+      "variant": 1,
+      "seedSha256": "eefcf7e562a299113592910108c30aebf331a2e62d7d66e3d6b0074529192d29",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "variant": 0,
+      "seedSha256": "014e562eeeecb4a3cf3a8d3692bf2ca31bc9043eb2bd551e9c2debf6352b7d71",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-MULTISTEP",
+      "variant": 1,
+      "seedSha256": "eb4d9316f104667d0bda65043bf6d6edd40e6b698b20671e10db2ff687f17c0e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "variant": 0,
+      "seedSha256": "8e7a07382b22bc8f3dbc3c4c39acb534f48cacc4207b98516e7448bdb9804220",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-PARTITION",
+      "variant": 1,
+      "seedSha256": "b2fcbe4390b17fbe64d66b565b66212c9496230f653e8d413afd1bb084aeb02b",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 0,
+      "seedSha256": "3eb30a1a027dadc361278e9ae5e3a907fe6b079c9b0825c1954324e782db4797",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 1,
+      "seedSha256": "3903ff505b71fb3b5e92fa8420bdab183009cbfa21768d85fd3454e9947fdf8f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "variant": 0,
+      "seedSha256": "a57b341e86522e4680d4d8d10d140ee8847c915e5bc1c6b7e5e2d233cd0096e2",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-COMPARE",
+      "variant": 1,
+      "seedSha256": "7efe10b983817be7267724956e82db6aa25cb885db5aeb352c09b0ab1dd58bc6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "variant": 0,
+      "seedSha256": "0f895b80c7bfc555a9c1b5c9eaa1c09a1c02d81f01c7ed3f72855aae748da484",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-LINE",
+      "variant": 1,
+      "seedSha256": "9fa37abe057bbdf265001f4dab4abce73dad1076618b15ddce5171dea32d6b94",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "variant": 0,
+      "seedSha256": "4850ec41a8db813c087102b032f48318a2446f5f1a605c41e037ceb99e96fdd4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-EQUIV",
+      "variant": 1,
+      "seedSha256": "a3e4ea4976f77442da6893e7591f355c6b30c3ea32a2c05bb2aa5b7c5e1f7520",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "variant": 0,
+      "seedSha256": "bb50d2f9925ab176b295bbe7c910f2c60bba26fac0c551d3dbf3c48496ad089c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-FAIRSHARE",
+      "variant": 1,
+      "seedSha256": "91670a23b24d9abccf103a4f5303c3c4e4f4131baec7cd737507d626998e0416",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "variant": 0,
+      "seedSha256": "054539ed7f490e2fd1e4ceaf95bb5d84d1855a29d651515d0fba664b18f40bf1",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-SHARE-COMPARE",
+      "variant": 1,
+      "seedSha256": "1281e4912d5affe8fc7a45b8daa0a6fc549e6a7198b179ca5493c831a86e57a7",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "variant": 0,
+      "seedSha256": "2fd2116ca52f5026686d972dd7886f12d0e2cfdcdf87a2cbbcf74dddfcf086e2",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-UNIT-SUM",
+      "variant": 1,
+      "seedSha256": "6d9c73f24a20b147289092286a977eb18f4158753d8331e11bd56572d57f152b",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "variant": 0,
+      "seedSha256": "5cde28795fd5e19ff28331cf8d5cb35425fd4402560e37cbd4f3cfc0dcf8c94c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-GROUP-MULT",
+      "variant": 1,
+      "seedSha256": "f6a49d3f0921eec4f4e810e9aebe288d99ab0296b4fa91877124b870202b25de",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "variant": 0,
+      "seedSha256": "29f90046fc6707aae633fdf95bc0b71c799d78b992402a21014d7e936282ba1d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-FRAC-GROUP-DIV",
+      "variant": 1,
+      "seedSha256": "e5f3077e595cc4e51bd65c42df04699002c1806c169dfd6f6ebfbaf4678dd017",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "variant": 0,
+      "seedSha256": "c39cd7841c400bf7f174f0563c0ba8489f402b68f2f838bdaa04e308cfa4225e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-COUNT",
+      "variant": 1,
+      "seedSha256": "ad94e8f84dd35871b35ea502f1580581c1321bebb85b494976816d3bd6169449",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "variant": 0,
+      "seedSha256": "129d82f0046de93d75ac55ec631d02754c3909d3b8013cae384102bbf98abbb1",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-MAKE",
+      "variant": 1,
+      "seedSha256": "25f3e19e7e995cc948e08fd63970219c668cafd7203336122471d5e6d6360634",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "variant": 0,
+      "seedSha256": "63e35d96651d4e146341a3786ec19275c958d59536665ef1c1dd05a4926111ef",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-ROUND",
+      "variant": 1,
+      "seedSha256": "80b244353826cb2d1bdd85b2dc1c84a03b70576487427a8feb23f55ff39e6e67",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 0,
+      "seedSha256": "a2c95fcfe1055b347b6ff694c0670f489525cc37ed19e4abfd336c36b19db703",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 1,
+      "seedSha256": "01399e14ea18636fea2bf1bbe65d73e02b1059de29c364e987488886be67d2d5",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "variant": 0,
+      "seedSha256": "c5a0c532e43a47541edce889acee548d2f722804ad645254d7579042b215ce46",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MONEY-BASKET",
+      "variant": 1,
+      "seedSha256": "5644671cb081fae7e0a99e21a8cb3c38ba4d4d5c736e981676f44abc46ff2377",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "variant": 0,
+      "seedSha256": "f1b72cd0fd04ff9c5146c1dbb3f663b60120992f92fb379b412da44618ae3bfb",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-CORE",
+      "variant": 1,
+      "seedSha256": "b61cb3b7ffba27ad4de1f61037b0ed8ee791c5d4b4cdcfc1f75ed03c77fca571",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "variant": 0,
+      "seedSha256": "39bdfc97f6d5bb273af80ad35614082ddbac6889548460c565da223220dde3a5",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-TRANSLATE",
+      "variant": 1,
+      "seedSha256": "55ad8344a6add03f4246f966a572e85798f2acb432f37abd274b0839596235db",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "variant": 0,
+      "seedSha256": "9e33775b3ec5210699f6b8a07ba5138d4de3a4efa624bb06d748d0205263aa3a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-OPERATE",
+      "variant": 1,
+      "seedSha256": "7e495eb101ede7552e4e6983921cebf9f21fedb40e5274c3d23434e77a07d18c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "variant": 0,
+      "seedSha256": "08c397e05d1572ecb80168f06bd57a5015f34ba4c95c5546066762d68f34ee81",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": false
+    },
+    {
+      "id": "G3-PAT-FUNCTION",
+      "variant": 1,
+      "seedSha256": "d1ed8dbfbeb3c159c193f77e9b2a5244159c0304d755f754f201d7730f0864c6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": false
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "variant": 0,
+      "seedSha256": "704f157e52a06d9567aa9880606d55ea9b10a825890fc9ba60228826f33a62f2",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-GROW",
+      "variant": 1,
+      "seedSha256": "1e717b7eb276ac1c18eed691af27f2cc9d25fe57069c18f7a7054db11b4ec42c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "variant": 0,
+      "seedSha256": "6cff7254a5472eef8d67d24c933d3702fd895d669364f031af4cef5ad534588d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-PREDICT",
+      "variant": 1,
+      "seedSha256": "be8390b09c2dfac4472bb973d9a95fba414fab5f168a27cf761d279444c921f2",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "variant": 0,
+      "seedSha256": "0786200f0bc36e51cafb1e63c2d05421be1f0f08768f32258bf72a528c088d68",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-PAT-RELATIONS",
+      "variant": 1,
+      "seedSha256": "903a364a815d40601d0c56410541791c6d4393730ed87309f9d0c65f28684aaa",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "variant": 0,
+      "seedSha256": "756503b9e6d032eacd8ffed41d0f2572d8e219d8f100931ae3f9ab17d8a8db1d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-ALG-UNKNOWN",
+      "variant": 1,
+      "seedSha256": "e991be25f4df33f9e717ba597e5d35f18fc2165845ef5005017424b702ed147d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "variant": 0,
+      "seedSha256": "573e550bf5f019de152b945bdbbb3428bbc6ca3072d118efb7871c2c77ceb42e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-ALG-BALANCE",
+      "variant": 1,
+      "seedSha256": "ada93c68469d25d581e93d8283c6b97f2c2ef926ff3e82d8358ac4471f0b7e3d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "variant": 0,
+      "seedSha256": "da9502b731c85d3a3682c45988685c15cb85a94e0b76dd695d054e743f381935",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-ALG-VARIABLE",
+      "variant": 1,
+      "seedSha256": "55cb593a175707f59416bb744a3e7515298c0bee76739a7371796ca69ec3eee7",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-USES",
+      "variant": 0,
+      "seedSha256": "d550742df8769425c74eddff47fbc3bbf15852fbb3285b1c2d2ff2cc301e6206",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-NUM-USES",
+      "variant": 1,
+      "seedSha256": "ba5db0395fa63675a820752fcdd2c3ec00bb7f0a1a75b99f77169bb46851a6f8",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "variant": 0,
+      "seedSha256": "1649ddaae8cb7317bcab96577d6b64297b2ec2e89e0e88f0270d3e445c2dbaaf",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-OPS-ESTIMATE",
+      "variant": 1,
+      "seedSha256": "1bb2b0008132e4b5680a6f47efbc334aae38b0a646925615161ffb005cb3a4ba",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "variant": 0,
+      "seedSha256": "b83617744abaf3e13ae2bf32efe0f6c81430b0fcd38897e063769519abfa3fb6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-ESTIMATE",
+      "variant": 1,
+      "seedSha256": "66889348ae35e5b5fbee74d46a0121f2e1a6527257043f17455d513b9662c85f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "variant": 0,
+      "seedSha256": "fb315e388dea15a928af40be09dccdcab00bfd74adc887cc4daba7f5a4263db3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH",
+      "variant": 1,
+      "seedSha256": "77c4c28cb3921ebcfb19ce1e8c8ce8d55401377e22fe5b64ff27fd42a2aaf0cf",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "variant": 0,
+      "seedSha256": "d742fbdfd1ecd35d642fa04efa4f189c5b2d19c0e3d4a63759be1d764ecd0e0e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-LENGTH-UNITS",
+      "variant": 1,
+      "seedSha256": "524a61858e8685a8b62c3eab381f40c5048500cff679cf89f433b849859d03fb",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "variant": 0,
+      "seedSha256": "8ce5b015ede0a6926c0c8b8e28b1e08c1d7413c56a3eaf54a4a4683b3ba68e22",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER",
+      "variant": 1,
+      "seedSha256": "dec68f1f376ac6b01d3f1e6308c579ab5fae32a2c101401f7f6377552b7fadbf",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "variant": 0,
+      "seedSha256": "32dc7fc152f48af53437b2cf676b127a2b6b429632376c633030bb844885e879",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-PERIMETER-BUILD",
+      "variant": 1,
+      "seedSha256": "dcfe6bdf2382fe7417886bdcf16b37b2e92a817c1f484412737ebb75daf080c0",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "variant": 0,
+      "seedSha256": "1830f522c712f6376a9b6fc61c1d7e74d6e3a4b522f807de92b5b385efcc228b",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-COMPARE",
+      "variant": 1,
+      "seedSha256": "28b6b6a676c8a36f6ef672cb47031b8bcdfef462c5348bdbb7b4164b568e0f5e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "variant": 0,
+      "seedSha256": "743997e5b8bb69ded374d2b3441a836c91901fd0c8ec67eee891476a178ea7fa",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-TILE",
+      "variant": 1,
+      "seedSha256": "07cc15d69a45188fce0ee38d8032940bb467be401c7de966d99115fd9cde8ad0",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "variant": 0,
+      "seedSha256": "ef49ffb1a4e83b0ae699199d919e9c5f258415d393cd63d2aecbcb01864a5f68",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-GRID",
+      "variant": 1,
+      "seedSha256": "bb2ff3866685fe9ff0a988c6274de0644398cd15843e5ca5f30cae134353bd1a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "variant": 0,
+      "seedSha256": "993287f79b1c95d48d411a2b5bd8387ae005e25980262319117ee255710546f0",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-AREA-BUILD",
+      "variant": 1,
+      "seedSha256": "d66aa62cb98ee54a909b387e3fd49bd28670b4e7689c5d7225c5de4b8052f646",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "variant": 0,
+      "seedSha256": "003e600df59053a403cb487549c1dfd23a7a0e8a9319a75ba4a8d24d6d4f6f96",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-VOLUME",
+      "variant": 1,
+      "seedSha256": "bd2d41045a589b07b2fbf6a8b1fd28933b9b3f20c662e2f2798304f4ff3b43b9",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "variant": 0,
+      "seedSha256": "cfb2182f1129729909ed5fd8f49b640bda01c666abd58288f2270ca509151fd9",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-VOLUME-BUILD",
+      "variant": 1,
+      "seedSha256": "993287f79b1c95d48d411a2b5bd8387ae005e25980262319117ee255710546f0",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "variant": 0,
+      "seedSha256": "7bfbc9986c8348f1b3331b6eb19b71b7aba079a094fb09fc438ce4d04736b06a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY",
+      "variant": 1,
+      "seedSha256": "479062ed9fe13818214d47d9fca93824f891fb9aeb62eb57cb4151df10dd6759",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "variant": 0,
+      "seedSha256": "672df10312513b2215230b4108007f4308cde774695c73fac06b655034179577",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-CAPACITY-METRIC",
+      "variant": 1,
+      "seedSha256": "ec283b75e5a2f271e96564abc01ba7489b14e1f4a8385d9ba25be6454a766941",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "variant": 0,
+      "seedSha256": "2d5e8dcaa32ee169446b9b3e7f8a01b9a818274fc7c0b3ba4c18030969c85c92",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-MASS-BALANCE",
+      "variant": 1,
+      "seedSha256": "71b32c28df648352bfd7e103ce4c011acf00571bfe0f73a63629f40a6e2816c8",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "variant": 0,
+      "seedSha256": "39bd51cfb378b40b455fde34fc23a49285ae46c6c54c627c47e2b49143ee6316",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-MASS-METRIC",
+      "variant": 1,
+      "seedSha256": "a3eba18a6bc6ee1493d482a432c6c170a2cfa8cea622633b88969572e0cd376d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "seedSha256": "3dce00d0c2782930972b095cb788fccbe2d0db48e5bd7c7c3609823b55c1056f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "seedSha256": "13464efe90b250eef2f740b2c5471b683543e21901685a76b8f9b6a61ceac4f9",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "variant": 0,
+      "seedSha256": "3aaa29bb44bcd6ff6bb49b7c731eff99abde870ed8aa13cc08c8efcd64260559",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MEASURE-UNIT-INVARIANCE",
+      "variant": 1,
+      "seedSha256": "b1afcc29e2ede3629e71f4b7b605e310c3cd8fb7a5c763c67f95511a34a66a72",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "variant": 0,
+      "seedSha256": "1a14c78b0103bfe7df2cf6370cc5937d175a53b7d571427850a61a15a7483f86",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-HOUR",
+      "variant": 1,
+      "seedSha256": "02bdaadcc6095a027decd0447ff8030347f90ded04437a8b5a2648174bf4fdca",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "seedSha256": "85de4813d8bec9317450552ee1b2ab4931f417fd8a6378f3f018e2b2fdf01a15",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "seedSha256": "444c73b0f45144648aaf9c3a73a05430024277fca3ae931ba4816569600ffaa8",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "seedSha256": "5ea95f0934683bb5dd2b1caa9460b5cddf0470643d896b8a6972e8f22e1ebced",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "seedSha256": "e9d4ddec7e122a48cb0eb29b22d09bbd3ff593746348c620dbe98f7f021b4ab3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "seedSha256": "ddfddc0d69768cffb8fe20e418a12b402cae6d165c7fad5f471ccf80bbdea99a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "seedSha256": "d54dbf51eb7ec7e1472137495a04b5d075d620afe638b8c0f33d20319feca14c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "variant": 0,
+      "seedSha256": "1d786a3b22306618be1e522fbe88e8fc42f1b1d877a9e67ceed0d679278a40ab",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-UNITS",
+      "variant": 1,
+      "seedSha256": "94cc8fcab91b6b15bc06607f58dc33ee32e65351562737d9bd84dfe99f154496",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "variant": 0,
+      "seedSha256": "fcc6cc3361ceaf896a9f0be7c9c259b596c2def3226f2e764c912e48b5cdb7cf",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-ELAPSED",
+      "variant": 1,
+      "seedSha256": "e6d6451e919999b85bac8fa3f01694c78beaa192d40d7fba21c9d9ddb1d4604e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "variant": 0,
+      "seedSha256": "8977b5852a52665da21cc0a030429e581990d81ef3c9645adb6745de79ea0d4f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-TIME-TIMER",
+      "variant": 1,
+      "seedSha256": "c5a8a6cb26e82c8d50494c1f97afdfbbf95a553b6e8c27083421f1eb8320dc08",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "variant": 0,
+      "seedSha256": "d87b86e387c25b140986017bea6f395f63aa9dc1f68bffd8e9d56da5cd420fec",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-POLYGON",
+      "variant": 1,
+      "seedSha256": "743997e5b8bb69ded374d2b3441a836c91901fd0c8ec67eee891476a178ea7fa",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "variant": 0,
+      "seedSha256": "d27ce8ce6716f6a7d4087d70fb3cb6683790aa7877ce50ee43a69ec41e451eef",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-COMPOSE-2D",
+      "variant": 1,
+      "seedSha256": "5cde1506cf8a2e22fd691bcb4d878eb4ad58d5bd8cdb4ce5f3a859df4be86a05",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "variant": 0,
+      "seedSha256": "e69ec1de9a303d558d2262c28e4e4c02aea732df88e175bd18bd3b3fb65b921a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-SOLID",
+      "variant": 1,
+      "seedSha256": "3218a65ee634301a2d221a3dec1c0d0136aa24c245e70e00126a780207148d08",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "seedSha256": "57e1afdcc63473cb79cec23818cf5c464fb1bc6dae35f87e61a050e07e663a6a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "seedSha256": "7e118cb4e91965273366b6b9b7561a2131a1358215541b83678122ff3d54c1fd",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "variant": 0,
+      "seedSha256": "71265883835d2d1354dc51e5eb42a7c7045efbecbf0683b946d8a4a2a6e0d776",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-STRUCTURE",
+      "variant": 1,
+      "seedSha256": "db7f079929e85c138df1804c1325d111f3cea19019f8c2da29359ec64ce65a61",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "variant": 0,
+      "seedSha256": "7d5e5fcccaee001508149a5d24eaa45af1140227ebd7bd0dda29dea2e3b61e94",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-CONGRUENCE",
+      "variant": 1,
+      "seedSha256": "2b064f0adac4a5e49024aa3bc7509dc96d08b1bc18d5d5c41746be8f112f7658",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "variant": 0,
+      "seedSha256": "a35c860c4cecc61b95321ddd20e6b283095d9f2e4fdb1754a4fae3eec6d0ad07",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ANGLE",
+      "variant": 1,
+      "seedSha256": "fd0449c1dfd653ac2e5e658d33d6ac3849a571009a4d0bb3f5b887df13cd4d76",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "variant": 0,
+      "seedSha256": "725626c7146f5d8564ece2f7df531e1794e57e92fb42aa94a0732b79a9e68ee5",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ANGLE-MATCH",
+      "variant": 1,
+      "seedSha256": "1401caf273f4490ce698f818a93313bb946de3dd03a374043f527cfcc0edf942",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "variant": 0,
+      "seedSha256": "d87b86e387c25b140986017bea6f395f63aa9dc1f68bffd8e9d56da5cd420fec",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-SYMMETRY",
+      "variant": 1,
+      "seedSha256": "743997e5b8bb69ded374d2b3441a836c91901fd0c8ec67eee891476a178ea7fa",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "variant": 0,
+      "seedSha256": "4c8d1e8d839b641ca3b82cdac7df4ca70cccbfee72946538b789fac69ac48360",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-REFLECT-BUILD",
+      "variant": 1,
+      "seedSha256": "4e6e96c0a3e5ba26f0c12e6ea4306ed3ef111f5f362a586ddef890ebf67ea58e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "variant": 0,
+      "seedSha256": "32b03e33a7a088077518311d88943bfa4efa8bd3fa8d2292ec2501bd569b7616",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-READ",
+      "variant": 1,
+      "seedSha256": "a7a48040b06e221f3c3473d2706d466863d8331dd6713a5401be8866b7857c1e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "variant": 0,
+      "seedSha256": "fcd8c9d24067c06863d7676d75a785586c741430d052e7a6ec684da3565493c3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-TRANSFORM-BUILD",
+      "variant": 1,
+      "seedSha256": "932162ec5776d4b168dffc4224bdc6b9401bda66731a185808627ac369b9fb8f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "variant": 0,
+      "seedSha256": "6520fd28a6828ebd08951a08739c46fbfa80299661b1d98f8cfb5c2c43663a61",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-GRID",
+      "variant": 1,
+      "seedSha256": "2411bb4767847704a0ace1e5ef7992887125ca9264fd583f17ddf01ba6d19026",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "variant": 0,
+      "seedSha256": "ddec6de4e5599527d05cb57b936226cb6f70358edc71b6c9a31028028e3fc24d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-MAP-READ",
+      "variant": 1,
+      "seedSha256": "c8201582f72b8680900c8f9201524b7a44f0945c099f2c3f4eb43536dc3439cd",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "variant": 0,
+      "seedSha256": "914d94e859858c15a8529b4b43284a3522d9891fa08c2a841df84ad06123fdb4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-ROUTE",
+      "variant": 1,
+      "seedSha256": "4d15d251e9ac542dc350ba75c593cc6e99c5d9f5007b459534ae7027d6534ab5",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "variant": 0,
+      "seedSha256": "92f004cbe1d3a28bf562e2124126c7480a2dcd85d5d4bca17ab4c1e92235784a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-GEO-MAP-CREATE",
+      "variant": 1,
+      "seedSha256": "ea5268da46886b5daf82a9fc2a0da42e2be87f94ac1862420b905f5c9ba43748",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "variant": 0,
+      "seedSha256": "cefb3db03fd1682b3babdbee74abd47dfc532d1fc9f967ee81b6128459de8d79",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "variant": 1,
+      "seedSha256": "1037efe7cb1ddd39a2932257cfdaddbcb1e824a53288358e351e8cbd881e5f8d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "variant": 0,
+      "seedSha256": "68728027984d162c0c9e6768402ef21529f25547935589b88ad0ea88309c8101",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "variant": 1,
+      "seedSha256": "20ff2ab913a7ce6fe2871cf494d16674f97dcaafd1f98fc7bc0bdb59e1c60ff9",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "variant": 0,
+      "seedSha256": "47f3bbb39d5c2a6b93f19fdaa897de8b9c01e27d64b8b163b9c4968b79e73e84",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "variant": 1,
+      "seedSha256": "efa583559c09a04be0e2bd02b1303007b6032d6fd4b047e6445b99f7d1ac305a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "seedSha256": "9d7e076d66a497af379b661c8e941a7004abb083a40c95b67f6d8e6904ca5c47",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "seedSha256": "f4db86fb63294ba74839a2a8345bec7e5a1f170543e84e8a6c2236621a71c518",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "variant": 0,
+      "seedSha256": "65b2327da6871033571993f2bd390422b6c5c21598602e6c0dabce837b5c4efc",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "variant": 1,
+      "seedSha256": "9325d50f8bb98c89e9948619ac32bf9a9a1e154b6a4c1dec16de2f2ea7fc4aac",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "variant": 0,
+      "seedSha256": "9db3c48addafecf5686f47d16e75a28a2d4d3a1d8b03566a56bb22ba1dc5a96a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "variant": 1,
+      "seedSha256": "29936ef8486a9fae5e385d31ea6fd879132aaea096c5dc696e5c72e755a8c861",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "variant": 0,
+      "seedSha256": "dca950ef1ae8af288208a9980566b07d52f5d15c1b8b1d46966bb969a8747c4d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "variant": 1,
+      "seedSha256": "8334e4e43cbc1fccb738b99d5d13d688e6246b547b70b4708b3ecbbc5d8f76a6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "variant": 0,
+      "seedSha256": "2e6cd6ff5c445ca11769bdce2dd9d6b8787aaa7a499097953f790345f4f392a3",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "variant": 1,
+      "seedSha256": "bf8c8b662b5f5178e54340e34753cbbf2dd39f5f19c4a38c06a08c96170bb3dd",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "variant": 0,
+      "seedSha256": "d49348c86ae39c5246b8395adc8855c85f52478b5762ef867f6ac906c485dae9",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "variant": 1,
+      "seedSha256": "83b0bd023d7d03a8ab2e0f5a6d1c216cda4933e3c26d591ac56112b84faa6c50",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "variant": 0,
+      "seedSha256": "7e428c116aa34f175a500075f3a531c957bfc59664aa8a7d4a52393d574ebae6",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "variant": 1,
+      "seedSha256": "d4845b79185d7158938846b5cb102b845518432ccfc98d37d9549edc1076909f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "seedSha256": "b1be0e3e8487cfc334425a16eed99478a8436972c13c4bc8a0ff71a4dac4f81a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "seedSha256": "d24099078a7a0f9bd651ae2af78cec98a23864f4e7fb76c817d4472937f3ad4c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "variant": 0,
+      "seedSha256": "439e85df526c7a942d8887d7e63cc62e70d0fd3c73717830436fb9480c3f9ba7",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "variant": 1,
+      "seedSha256": "9d4bf73a4db009fd59bd030698ca49e977615e2de144909808930ddb9bdcda83",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "variant": 0,
+      "seedSha256": "43f5135db691e0e03c92ba79ae96d2831f0b205403adb171f54fa138c346d73f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "variant": 1,
+      "seedSha256": "e923221a6ecdb71a0e07503750acd9aaac58ff551dae2117b7f5e87a197f0a4c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "seedSha256": "287c4bb7b8ddb4bfde10bb18d3db9393028fd18ed5509230c2b3c3f7126c78e8",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "seedSha256": "ea92b54ef0cc27c37c6e259754e2ac9da8c3ef8c8c6d5bda5815c6a3fbf2078d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 0,
+      "seedSha256": "f7ea37647b641e5852850073c047fd19968387ce24bfe24461ee0f4c550f97b0",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 1,
+      "seedSha256": "688831e6513abede30e707c2e9117e6828f73c9683942ea37dff9bdc83e77a0e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 0,
+      "seedSha256": "06b0a93694c62f1479a9f1a761090819c083035d912934a10859f102a33e3a42",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 1,
+      "seedSha256": "67415cdbe4737a86df0a8bda3169cd0b89b3bea05c31ba9d86f0820daade8796",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 0,
+      "seedSha256": "4c9f2035f4d24ff63d01cba96fd8bd4fd2a27e5cc003df7dac50adf20f823632",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 1,
+      "seedSha256": "e373054bc725cc786ef493ee3845311fa17f88a25707c9680cf2c03f9f4a0e2e",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "variant": 0,
+      "seedSha256": "73d46aa79203d9f363cc059b0ab66328b762a16d389542e4039c20f127a3c9e1",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "variant": 1,
+      "seedSha256": "aaef3161013c2af8009ca9c2f28520e73fe068eef74842d2de4d7bae8c4d149f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 0,
+      "seedSha256": "7e011b514776d17b6950b1a00fb9655385cf8735f1a513b27292bc13209c7b3a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 1,
+      "seedSha256": "b93d02a6085c52c9fb86a900f433b7f1d3d4fb425d41376e0e49a2edb15bcc0d",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "variant": 0,
+      "seedSha256": "4c4528853fdbb6bfc34343268d7740c96e4de78bbd604ebce83217ab71cda7ab",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "variant": 1,
+      "seedSha256": "db95abdbd7e810fd1804b2a5722fefe1eb93c5b987457e69b2001adddcbdb6aa",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "variant": 0,
+      "seedSha256": "e70be50180604840797fb01db7903f9d1bb4ca3099258f180f1cb9511c31c609",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "variant": 1,
+      "seedSha256": "40a60f213ecfbe7b809e1543d90c3e72d5e07e04b855f00909c40e7577172279",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "seedSha256": "128cab922a476a12a6c6931e4fe7fdc038b3baaad0c7b6e581a52d7e497868c1",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "seedSha256": "b385ac53d316100b1f9a6004cc83b2b16bd17e87bd97ca091feeff376781cc9c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 0,
+      "seedSha256": "b2d6977e5ae0372229040fc17e033b90d826c473ded356a848db1e6ca47b15e9",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 1,
+      "seedSha256": "64482c7602766b2d18a00aee7b0f81e5d53771e81dbe5aa28b4fb84e733367c8",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 0,
+      "seedSha256": "888ad56fb7539c7ad1829dc8f451d99e1f2b0446c4eb1a1faf57249a46831713",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 1,
+      "seedSha256": "bebe269e6fc807c7c9efb46f14395617424be5be822910ffd4b976f0e7974734",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 0,
+      "seedSha256": "9e362939922e5ed1cc118131a35081917160e05d64fe1c9b6bd08173b3450c8c",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 1,
+      "seedSha256": "8938ce37708f94dce57b51f0c1fe89e607b51f11ae7983a9a2662288cfd9bf70",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 0,
+      "seedSha256": "50267d2d305bdb1c64651431835e47c039b5bca297b65616bcad62209b8a9af4",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 1,
+      "seedSha256": "2d97ab6a6d25f9fe138c9ab4919f5592be768dbb5d33f041b75ee408fdac05a5",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 0,
+      "seedSha256": "146bc573f2dcc004212ef9b25d60e101435f34d7036727c18705966fee2439f1",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 1,
+      "seedSha256": "afa946125aea04cfb6e023cdeebabde5489311451c6442f7d4ff81c36b607f64",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 0,
+      "seedSha256": "d7e9b3dd635ab5918f7b6dc9eb350d6c2f7db37886e4ce888fd74daea1d34cee",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 1,
+      "seedSha256": "c0506f16f74cbe1335cc999f5b63e907ef1710a62f3811955428e16262955cd1",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 0,
+      "seedSha256": "36caa06fd8a68bea5898ca8b3982e784c354f05641bf719d0a7dd79f5d71705f",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 1,
+      "seedSha256": "fd750b51245c4a2c8996698037e08c5842c99b0cae294c3b04f31d4321c87f9a",
+      "seedUnchanged": true,
+      "routesUnchanged": true,
+      "goalIdUnchanged": true,
+      "promptUnchanged": true
+    }
+  ],
+  "allChangedPathsWithinMockAndDocs": true,
+  "outsideLernlabor2OrRelatedDocs": [],
+  "moduleEmbedding": [
+    {
+      "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+      "functionName": "createNumerikGeldModule",
+      "includedVerbatim": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+      "functionName": "createNumerikGeldRenderer",
+      "includedVerbatim": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+      "dataModule": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+      "dataModule": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
+      "functionName": "createRaumMessenModule",
+      "includedVerbatim": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
+      "functionName": "createRaumMessenRenderer",
+      "includedVerbatim": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
+      "dataModule": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-raum-messen.mjs",
+      "dataModule": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+      "functionName": "createDatenLogikModule",
+      "includedVerbatim": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+      "functionName": "createDatenLogikRenderer",
+      "includedVerbatim": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+      "dataModule": true
+    },
+    {
+      "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+      "dataModule": true
+    }
+  ]
+}

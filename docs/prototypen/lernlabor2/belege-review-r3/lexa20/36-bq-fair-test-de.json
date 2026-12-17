@@ -1,0 +1,68 @@
+{
+  "language": "de",
+  "typeId": "BQ:forces:foundation:GRUNDLAGE:6",
+  "taskId": "BQ:forces:foundation:GRUNDLAGE:6@0",
+  "variant": 0,
+  "route": "bq-answer",
+  "title": "Grundlage 7: In a fair test you change…",
+  "prompt": "In a fair test you change…",
+  "taskText": "Grundlage 7: In a fair test you change…\nIn a fair test you change…\nAuf Papier / mit echtem Material\nnothing at all, ever\nonly one thing\neverything at once\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nKein Tipp zu diesem Beispiel",
+  "support": null,
+  "paper": null,
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "",
+  "buttons": [
+    {
+      "text": "Auf Papier / mit echtem Material",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "nothing at all, ever",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "only one thing",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "everything at once",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Kein Tipp zu diesem Beispiel",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": true
+    }
+  ]
+}

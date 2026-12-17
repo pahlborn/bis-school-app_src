@@ -1,0 +1,2262 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-04",
+  "version": "R1-probe",
+  "reviewer": "Technical Codex owner, own checks; no independent approval",
+  "base": "15a18394e37d24d6adcecf6ec0d1e30b6d5cecf2",
+  "bqSource": "793b95c5291056023b617595c33992253082731e",
+  "htmlSha256": "193b9942b527b5902a33f5ea334475ad362b5d78635dedc04d6700cc73b9bdaf",
+  "surface": "Exact generated HTML bytes via page.setContent in /usr/bin/chromium, fresh offline contexts",
+  "fileOpen": "BLOCKED: managed Chromium URLBlocklist[*] does not allow file:; actual ERR_BLOCKED_BY_ADMINISTRATOR observed during preflight. No policy changes.",
+  "checks": [
+    {
+      "id": "START-01",
+      "viewport": 390,
+      "expected": "Immediate task, no requested result, adults closed, first material control visible",
+      "observed": {
+        "noResultLeak": true,
+        "adultsClosed": true,
+        "firstActionY": 702.59375
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "MATERIAL-NORMAL",
+      "viewport": 390,
+      "expected": "Value-preserving exchange; same instance on table route; independent answers",
+      "observed": {
+        "task": {
+          "id": "place-exchange:0",
+          "typeId": "place-exchange",
+          "variant": 0,
+          "goalId": "place-value-and-regrouping",
+          "seed": {
+            "counts": [
+              2,
+              3,
+              13
+            ]
+          },
+          "routes": [
+            "material",
+            "table"
+          ],
+          "defaultRoute": "material"
+        },
+        "route": "material",
+        "ways": {
+          "material": {
+            "model": {
+              "counts": [
+                2,
+                4,
+                3
+              ],
+              "touched": true,
+              "last": {
+                "action": "group",
+                "before": 243,
+                "after": 243,
+                "index": 2,
+                "fromCounts": [
+                  2,
+                  3,
+                  13
+                ],
+                "toCounts": [
+                  2,
+                  4,
+                  3
+                ]
+              }
+            },
+            "answer": "243",
+            "history": [
+              {
+                "counts": [
+                  2,
+                  3,
+                  13
+                ],
+                "touched": false,
+                "last": null
+              }
+            ]
+          },
+          "table": {
+            "counts": [
+              "2",
+              "4",
+              "3"
+            ],
+            "answer": "243"
+          }
+        },
+        "checks": {
+          "table": {
+            "status": "match",
+            "code": "place-match",
+            "evidence": "table-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          },
+          "material": {
+            "status": "match",
+            "code": "place-match",
+            "evidence": "exchange-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "exchange",
+              "operation": "group",
+              "index": 2
+            }
+          },
+          {
+            "sequence": 2,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 3,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 4,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 5,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 6,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 7,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "place-match",
+              "evidence": "table-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 8,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 9,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 10,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "place-match",
+              "evidence": "exchange-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "material"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "MATERIAL-RETURN",
+      "viewport": 390,
+      "expected": "Undo restores 13 ones; concrete regroup feedback",
+      "observed": {
+        "counts": [
+          2,
+          3,
+          13
+        ],
+        "feedback": "Tausche zehn Einer gegen einen Zehner. Zähle dann die übrigen Einer."
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "JUMPS-RETURN",
+      "viewport": 390,
+      "expected": "Reject zero and single +18, undo and accept +20 −2",
+      "observed": {
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "route": "jumps",
+        "ways": {
+          "jumps": {
+            "path": [
+              20,
+              -2
+            ],
+            "draft": "",
+            "answer": "42",
+            "error": null
+          },
+          "write": {
+            "answer": "",
+            "method": ""
+          }
+        },
+        "checks": {
+          "jumps": {
+            "status": "match",
+            "code": "jumps-match",
+            "evidence": "path-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 13,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 14,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 16,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 18,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "two-jumps-18",
+              "evidence": "result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "undo"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 21,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 22,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 23,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 24,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "jumps-match",
+              "evidence": "path-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "jumps"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "WAYS-01",
+      "viewport": 390,
+      "expected": "Same task, retained models, two visible own ways, written method not auto-assessed",
+      "observed": {
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "route": "jumps",
+        "ways": {
+          "jumps": {
+            "path": [
+              20,
+              -2
+            ],
+            "draft": "",
+            "answer": "42",
+            "error": null
+          },
+          "write": {
+            "answer": "42",
+            "method": "24 + 20 − 2"
+          }
+        },
+        "checks": {
+          "jumps": {
+            "status": "match",
+            "code": "jumps-match",
+            "evidence": "path-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          },
+          "write": {
+            "status": "discuss",
+            "code": "write-discuss",
+            "evidence": "result-checked-method-unassessed",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": true,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 13,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 14,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 16,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 18,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "two-jumps-18",
+              "evidence": "result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "undo"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 21,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 22,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 23,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 24,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "jumps-match",
+              "evidence": "path-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 25,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 26,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 27,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "response-edited",
+            "field": "method"
+          },
+          {
+            "sequence": 28,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "check",
+            "result": {
+              "status": "discuss",
+              "code": "write-discuss",
+              "evidence": "result-checked-method-unassessed",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 29,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 30,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "comparison",
+            "open": true
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "write"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "VIEW-01",
+      "viewport": 390,
+      "expected": "No horizontal overflow; buttons at least 44 px",
+      "observed": {
+        "viewport": 390,
+        "document": 390,
+        "smallButtons": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "BROWSER-01",
+      "viewport": 390,
+      "expected": "No JS errors or external requests",
+      "observed": {
+        "errors": [],
+        "externalRequests": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "START-01",
+      "viewport": 820,
+      "expected": "Immediate task, no requested result, adults closed, first material control visible",
+      "observed": {
+        "noResultLeak": true,
+        "adultsClosed": true,
+        "firstActionY": 720.78125
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "MATERIAL-NORMAL",
+      "viewport": 820,
+      "expected": "Value-preserving exchange; same instance on table route; independent answers",
+      "observed": {
+        "task": {
+          "id": "place-exchange:0",
+          "typeId": "place-exchange",
+          "variant": 0,
+          "goalId": "place-value-and-regrouping",
+          "seed": {
+            "counts": [
+              2,
+              3,
+              13
+            ]
+          },
+          "routes": [
+            "material",
+            "table"
+          ],
+          "defaultRoute": "material"
+        },
+        "route": "material",
+        "ways": {
+          "material": {
+            "model": {
+              "counts": [
+                2,
+                4,
+                3
+              ],
+              "touched": true,
+              "last": {
+                "action": "group",
+                "before": 243,
+                "after": 243,
+                "index": 2,
+                "fromCounts": [
+                  2,
+                  3,
+                  13
+                ],
+                "toCounts": [
+                  2,
+                  4,
+                  3
+                ]
+              }
+            },
+            "answer": "243",
+            "history": [
+              {
+                "counts": [
+                  2,
+                  3,
+                  13
+                ],
+                "touched": false,
+                "last": null
+              }
+            ]
+          },
+          "table": {
+            "counts": [
+              "2",
+              "4",
+              "3"
+            ],
+            "answer": "243"
+          }
+        },
+        "checks": {
+          "table": {
+            "status": "match",
+            "code": "place-match",
+            "evidence": "table-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          },
+          "material": {
+            "status": "match",
+            "code": "place-match",
+            "evidence": "exchange-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "exchange",
+              "operation": "group",
+              "index": 2
+            }
+          },
+          {
+            "sequence": 2,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 3,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 4,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 5,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 6,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 7,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "place-match",
+              "evidence": "table-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 8,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 9,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 10,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "place-match",
+              "evidence": "exchange-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "material"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "MATERIAL-RETURN",
+      "viewport": 820,
+      "expected": "Undo restores 13 ones; concrete regroup feedback",
+      "observed": {
+        "counts": [
+          2,
+          3,
+          13
+        ],
+        "feedback": "Tausche zehn Einer gegen einen Zehner. Zähle dann die übrigen Einer."
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "JUMPS-RETURN",
+      "viewport": 820,
+      "expected": "Reject zero and single +18, undo and accept +20 −2",
+      "observed": {
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "route": "jumps",
+        "ways": {
+          "jumps": {
+            "path": [
+              20,
+              -2
+            ],
+            "draft": "",
+            "answer": "42",
+            "error": null
+          },
+          "write": {
+            "answer": "",
+            "method": ""
+          }
+        },
+        "checks": {
+          "jumps": {
+            "status": "match",
+            "code": "jumps-match",
+            "evidence": "path-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 13,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 14,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 16,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 18,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "two-jumps-18",
+              "evidence": "result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "undo"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 21,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 22,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 23,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 24,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "jumps-match",
+              "evidence": "path-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "jumps"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "WAYS-01",
+      "viewport": 820,
+      "expected": "Same task, retained models, two visible own ways, written method not auto-assessed",
+      "observed": {
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "route": "jumps",
+        "ways": {
+          "jumps": {
+            "path": [
+              20,
+              -2
+            ],
+            "draft": "",
+            "answer": "42",
+            "error": null
+          },
+          "write": {
+            "answer": "42",
+            "method": "24 + 20 − 2"
+          }
+        },
+        "checks": {
+          "jumps": {
+            "status": "match",
+            "code": "jumps-match",
+            "evidence": "path-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          },
+          "write": {
+            "status": "discuss",
+            "code": "write-discuss",
+            "evidence": "result-checked-method-unassessed",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": true,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 13,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 14,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 16,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 18,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "two-jumps-18",
+              "evidence": "result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "undo"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 21,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 22,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 23,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 24,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "jumps-match",
+              "evidence": "path-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 25,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 26,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 27,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "response-edited",
+            "field": "method"
+          },
+          {
+            "sequence": 28,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "check",
+            "result": {
+              "status": "discuss",
+              "code": "write-discuss",
+              "evidence": "result-checked-method-unassessed",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 29,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 30,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "comparison",
+            "open": true
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "write"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "VIEW-01",
+      "viewport": 820,
+      "expected": "No horizontal overflow; buttons at least 44 px",
+      "observed": {
+        "viewport": 820,
+        "document": 820,
+        "smallButtons": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "BROWSER-01",
+      "viewport": 820,
+      "expected": "No JS errors or external requests",
+      "observed": {
+        "errors": [],
+        "externalRequests": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "START-01",
+      "viewport": 1280,
+      "expected": "Immediate task, no requested result, adults closed, first material control visible",
+      "observed": {
+        "noResultLeak": true,
+        "adultsClosed": true,
+        "firstActionY": 634.78125
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "MATERIAL-NORMAL",
+      "viewport": 1280,
+      "expected": "Value-preserving exchange; same instance on table route; independent answers",
+      "observed": {
+        "task": {
+          "id": "place-exchange:0",
+          "typeId": "place-exchange",
+          "variant": 0,
+          "goalId": "place-value-and-regrouping",
+          "seed": {
+            "counts": [
+              2,
+              3,
+              13
+            ]
+          },
+          "routes": [
+            "material",
+            "table"
+          ],
+          "defaultRoute": "material"
+        },
+        "route": "material",
+        "ways": {
+          "material": {
+            "model": {
+              "counts": [
+                2,
+                4,
+                3
+              ],
+              "touched": true,
+              "last": {
+                "action": "group",
+                "before": 243,
+                "after": 243,
+                "index": 2,
+                "fromCounts": [
+                  2,
+                  3,
+                  13
+                ],
+                "toCounts": [
+                  2,
+                  4,
+                  3
+                ]
+              }
+            },
+            "answer": "243",
+            "history": [
+              {
+                "counts": [
+                  2,
+                  3,
+                  13
+                ],
+                "touched": false,
+                "last": null
+              }
+            ]
+          },
+          "table": {
+            "counts": [
+              "2",
+              "4",
+              "3"
+            ],
+            "answer": "243"
+          }
+        },
+        "checks": {
+          "table": {
+            "status": "match",
+            "code": "place-match",
+            "evidence": "table-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          },
+          "material": {
+            "status": "match",
+            "code": "place-match",
+            "evidence": "exchange-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "exchange",
+              "operation": "group",
+              "index": 2
+            }
+          },
+          {
+            "sequence": 2,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 3,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 4,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 5,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "count"
+          },
+          {
+            "sequence": 6,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 7,
+            "taskId": "place-exchange:0",
+            "routeId": "table",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "place-match",
+              "evidence": "table-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 8,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 9,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 10,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "place-match",
+              "evidence": "exchange-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "material"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "MATERIAL-RETURN",
+      "viewport": 1280,
+      "expected": "Undo restores 13 ones; concrete regroup feedback",
+      "observed": {
+        "counts": [
+          2,
+          3,
+          13
+        ],
+        "feedback": "Tausche zehn Einer gegen einen Zehner. Zähle dann die übrigen Einer."
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "JUMPS-RETURN",
+      "viewport": 1280,
+      "expected": "Reject zero and single +18, undo and accept +20 −2",
+      "observed": {
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "route": "jumps",
+        "ways": {
+          "jumps": {
+            "path": [
+              20,
+              -2
+            ],
+            "draft": "",
+            "answer": "42",
+            "error": null
+          },
+          "write": {
+            "answer": "",
+            "method": ""
+          }
+        },
+        "checks": {
+          "jumps": {
+            "status": "match",
+            "code": "jumps-match",
+            "evidence": "path-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 13,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 14,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 16,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 18,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "two-jumps-18",
+              "evidence": "result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "undo"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 21,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 22,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 23,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 24,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "jumps-match",
+              "evidence": "path-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "jumps"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "WAYS-01",
+      "viewport": 1280,
+      "expected": "Same task, retained models, two visible own ways, written method not auto-assessed",
+      "observed": {
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "route": "jumps",
+        "ways": {
+          "jumps": {
+            "path": [
+              20,
+              -2
+            ],
+            "draft": "",
+            "answer": "42",
+            "error": null
+          },
+          "write": {
+            "answer": "42",
+            "method": "24 + 20 − 2"
+          }
+        },
+        "checks": {
+          "jumps": {
+            "status": "match",
+            "code": "jumps-match",
+            "evidence": "path-and-result",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          },
+          "write": {
+            "status": "discuss",
+            "code": "write-discuss",
+            "evidence": "result-checked-method-unassessed",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false
+            }
+          }
+        },
+        "compare": true,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false
+        },
+        "events": [
+          {
+            "sequence": 13,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 14,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 16,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 18,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "two-jumps-18",
+              "evidence": "result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "undo"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 21,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 22,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "response-edited",
+            "field": "draft"
+          },
+          {
+            "sequence": 23,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "model-action",
+            "action": {
+              "type": "append"
+            }
+          },
+          {
+            "sequence": 24,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "check",
+            "result": {
+              "status": "match",
+              "code": "jumps-match",
+              "evidence": "path-and-result",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 25,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 26,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "response-edited",
+            "field": "answer"
+          },
+          {
+            "sequence": 27,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "response-edited",
+            "field": "method"
+          },
+          {
+            "sequence": 28,
+            "taskId": "own-jumps:0",
+            "routeId": "write",
+            "kind": "check",
+            "result": {
+              "status": "discuss",
+              "code": "write-discuss",
+              "evidence": "result-checked-method-unassessed",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 29,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "route-selected"
+          },
+          {
+            "sequence": 30,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "comparison",
+            "open": true
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "write"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "VIEW-01",
+      "viewport": 1280,
+      "expected": "No horizontal overflow; buttons at least 44 px",
+      "observed": {
+        "viewport": 1280,
+        "document": 1280,
+        "smallButtons": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "BROWSER-01",
+      "viewport": 1280,
+      "expected": "No JS errors or external requests",
+      "observed": {
+        "errors": [],
+        "externalRequests": []
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "SUPPORT-01",
+      "viewport": 1280,
+      "expected": "place-exchange: two open hints, other seed, explicit solution, no answer transfer",
+      "observed": {
+        "task": {
+          "id": "place-exchange:0",
+          "typeId": "place-exchange",
+          "variant": 0,
+          "goalId": "place-value-and-regrouping",
+          "seed": {
+            "counts": [
+              2,
+              3,
+              13
+            ]
+          },
+          "routes": [
+            "material",
+            "table"
+          ],
+          "defaultRoute": "material"
+        },
+        "route": "material",
+        "ways": {
+          "material": {
+            "model": {
+              "counts": [
+                2,
+                3,
+                13
+              ],
+              "touched": false,
+              "last": null
+            },
+            "answer": "",
+            "history": []
+          },
+          "table": {
+            "counts": [
+              "",
+              "",
+              ""
+            ],
+            "answer": ""
+          }
+        },
+        "checks": {},
+        "compare": false,
+        "support": {
+          "kind": "solution",
+          "hintIndex": 1,
+          "hintUsed": true,
+          "exampleShown": true,
+          "solutionShown": true
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "hint-shown"
+          },
+          {
+            "sequence": 2,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "parallel-shown"
+          },
+          {
+            "sequence": 3,
+            "taskId": "place-exchange:0",
+            "routeId": "material",
+            "kind": "solution-shown"
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "LANGUAGE-01",
+      "viewport": 1280,
+      "expected": "Brand retained; task, ways and blank responses survive EN switch",
+      "observed": {
+        "id": "place-exchange",
+        "task": {
+          "id": "place-exchange:0",
+          "typeId": "place-exchange",
+          "variant": 0,
+          "goalId": "place-value-and-regrouping",
+          "seed": {
+            "counts": [
+              2,
+              3,
+              13
+            ]
+          },
+          "routes": [
+            "material",
+            "table"
+          ],
+          "defaultRoute": "material"
+        },
+        "title": "Lernlabor 2"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "SUPPORT-01",
+      "viewport": 1280,
+      "expected": "own-jumps: two open hints, other seed, explicit solution, no answer transfer",
+      "observed": {
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "route": "jumps",
+        "ways": {
+          "jumps": {
+            "path": [],
+            "draft": "",
+            "answer": "",
+            "error": null
+          },
+          "write": {
+            "answer": "",
+            "method": ""
+          }
+        },
+        "checks": {},
+        "compare": false,
+        "support": {
+          "kind": "solution",
+          "hintIndex": 1,
+          "hintUsed": true,
+          "exampleShown": true,
+          "solutionShown": true
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "hint-shown"
+          },
+          {
+            "sequence": 2,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "parallel-shown"
+          },
+          {
+            "sequence": 3,
+            "taskId": "own-jumps:0",
+            "routeId": "jumps",
+            "kind": "solution-shown"
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "LANGUAGE-01",
+      "viewport": 1280,
+      "expected": "Brand retained; task, ways and blank responses survive EN switch",
+      "observed": {
+        "id": "own-jumps",
+        "task": {
+          "id": "own-jumps:0",
+          "typeId": "own-jumps",
+          "variant": 0,
+          "goalId": "addition-and-decomposition",
+          "seed": {
+            "start": 24,
+            "change": 18,
+            "axis": [
+              0,
+              80
+            ]
+          },
+          "routes": [
+            "jumps",
+            "write"
+          ],
+          "defaultRoute": "jumps"
+        },
+        "title": "Lernlabor 2"
+      },
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    "material-start-390.png",
+    "material-return-390.png",
+    "jumps-one-step-390.png",
+    "ways-compare-390.png",
+    "material-start-820.png",
+    "material-return-820.png",
+    "jumps-one-step-820.png",
+    "ways-compare-820.png",
+    "material-start-1280.png",
+    "material-return-1280.png",
+    "jumps-one-step-1280.png",
+    "ways-compare-1280.png",
+    "place-exchange-support-1280.png",
+    "place-exchange-adults-1280.png",
+    "own-jumps-support-1280.png",
+    "own-jumps-adults-1280.png"
+  ],
+  "limits": [
+    "No child test",
+    "Safari/iPad not tested",
+    "Screen reader not tested",
+    "No curriculum or product integration claim",
+    "No independent copy/design/QA approval"
+  ],
+  "nativeDownload": {
+    "status": "PASS: browser generated and saved HTML",
+    "filename": "lernlabor2.html",
+    "bytes": 284463,
+    "sha256": "23200edf2a5a4193b88eb9489cddbf5fc99728081d92851414c2380bbf0de737",
+    "reopen": "BLOCKED by file: policy; not claimed as passed"
+  },
+  "status": "PASS for bounded Chromium display/interaction probe; file reopening BLOCKED"
+}

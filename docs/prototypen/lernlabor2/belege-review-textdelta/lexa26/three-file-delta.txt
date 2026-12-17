@@ -1,0 +1,51 @@
+diff --git a/docs/prototypen/lernlabor2/arten-numerik-geld.mjs b/docs/prototypen/lernlabor2/arten-numerik-geld.mjs
+index 513ea52..79e1779 100644
+--- a/docs/prototypen/lernlabor2/arten-numerik-geld.mjs
++++ b/docs/prototypen/lernlabor2/arten-numerik-geld.mjs
+@@ -2416,9 +2416,9 @@ export const NUMERIK_GELD_TYPES = [
+    "de": "Zahlenmaschine",
+    "en": "Function machine"
+   },
+   "paper": {
+-   "de": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
++   "de": "Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+    "en": "Draw an input–output table with the two given pairs. Write a matching addition number and explain why it fits both pairs. Then find the missing output and input using the forward and inverse calculations. Discuss your explanation with a grown-up."
+   },
+   "solutionMode": "worked"
+  },
+diff --git a/docs/prototypen/lernlabor2/renderer-daten-logik.mjs b/docs/prototypen/lernlabor2/renderer-daten-logik.mjs
+index ceb147d..0887f90 100644
+--- a/docs/prototypen/lernlabor2/renderer-daten-logik.mjs
++++ b/docs/prototypen/lernlabor2/renderer-daten-logik.mjs
+@@ -235,9 +235,15 @@ export function createDatenLogikRenderer(M,H,C){
+   if(task.typeId!=='G3-CODE-CONCURRENT')return task.paper?.[lang]||'';
+   const [a,b]=task.seed.rates,unit=n=>lang==='de'?(n===1?'Feld':'Felder'):(n===1?'cell':'cells');
+   return format(C.types[task.typeId].paper,{a,b,beats:task.seed.beats,unitA:unit(a),unitB:unit(b)});
+  }
+- const prompt=task=>lang==='de'&&task.typeId==='G3-CHANCE-NOREPLACE'?task.prompt.de.replace(`zwei ${w(task.seed.target)} Karten`,`zwei ${L.cardAdjective[task.seed.target]} Karten`):task.prompt[lang];
++ function prompt(task){
++  if(task.typeId==='G3-CODE-CONCURRENT'){
++   const [a,b]=task.seed.rates,unit=n=>lang==='de'?(n===1?'Feld':'Felder'):(n===1?'cell':'cells');
++   return task.prompt[lang].replace(lang==='de'?'Feld(er)':'cell(s)',unit(a)).replace(lang==='de'?`B geht ${b}.`:`B moves ${b}.`,lang==='de'?`B geht ${b} ${unit(b)}.`:`B moves ${b} ${unit(b)}.`);
++  }
++  return lang==='de'&&task.typeId==='G3-CHANCE-NOREPLACE'?task.prompt.de.replace(`zwei ${w(task.seed.target)} Karten`,`zwei ${L.cardAdjective[task.seed.target]} Karten`):task.prompt[lang];
++ }
+  return {given,route,worked,hint,hintCount,prompt,paper};
+ }
+ export const DATEN_LOGIK_STYLE = `
+ .dlc-mean-pool{border:1px solid #b8a98d;border-radius:10px;padding:10px;margin-block:10px}.dlc-worked-share{border:2px solid #946a0b;background:#fff8e4}.dlc-worked-frequency{width:100%;border-collapse:collapse;table-layout:fixed;margin-block:12px}.dlc-worked-frequency caption{text-align:left;font-weight:700;margin-block:6px}.dlc-worked-frequency th,.dlc-worked-frequency td{padding:8px 4px;border-bottom:1px solid #c8bba5;text-align:left;vertical-align:middle;font-size:.9em;overflow-wrap:normal;hyphens:auto}.dlc-worked-frequency th:first-child{width:22%}.dlc-worked-frequency th:nth-child(2){width:43%}.dlc-worked-mode{background:#fff0be}.dlc-worked-mode th[scope=row]{border-inline-start:4px solid #946a0b}.dlc-mode-badge{display:block;font-size:.85em;font-weight:700}
+diff --git a/docs/prototypen/lernlabor2/texte-numerik-geld.mjs b/docs/prototypen/lernlabor2/texte-numerik-geld.mjs
+index bbf4de3..b33ca1a 100644
+--- a/docs/prototypen/lernlabor2/texte-numerik-geld.mjs
++++ b/docs/prototypen/lernlabor2/texte-numerik-geld.mjs
+@@ -608,9 +608,9 @@ export const NUMERIK_GELD_TEXTS = {
+     "hints": [
+      "Vergleiche bei beiden Paaren Eingabe und Ausgabe. Welche Additionszahl könnte zu beiden passen?",
+      "Prüfe deinen Vorschlag zuerst an beiden gegebenen Paaren. Für eine gesuchte Eingabe kannst du deine Additionsregel rückgängig machen."
+     ],
+-    "paper": "Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
++    "paper": "Zeichne eine Eingabe-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.",
+     "assessmentBoundary": "Die Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen."
+    },
+    "G3-PAT-GROW": {
+     "title": "Wachsende Figuren",

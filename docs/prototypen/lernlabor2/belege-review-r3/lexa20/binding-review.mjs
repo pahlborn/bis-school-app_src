@@ -1,0 +1,19 @@
+import {execFileSync} from 'node:child_process';import {createHash} from 'node:crypto';import {writeFileSync} from 'node:fs';
+const repo='/workspace/work/bq-ui-mock-20261128',ref='61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9',base='docs/prototypen/lernlabor2/',root='/tmp/lexa-ll2-r3-61bb39d';
+const read=p=>execFileSync('git',['-C',repo,'show',ref+':'+p],{maxBuffer:6000000});const sha=b=>createHash('sha256').update(b).digest('hex');const uri=b=>'data:text/javascript;base64,'+Buffer.from(b).toString('base64');
+const modBytes=read(base+'bq-module.mjs'), moduleURI=uri(modBytes),module=await import(moduleURI);
+const bindingBytes=read(base+'bq-hinweisbindung.mjs');const {bindBqOpenHints:bind}=await import(uri(bindingBytes.toString().replace("'./bq-module.mjs'",JSON.stringify(moduleURI))));
+const bytes=read(base+'bq-bestand-main793b95c.json'),stock=JSON.parse(bytes),reviewBytes=read(base+'bq-hinweis-freigaben.json'),review=JSON.parse(reviewBytes);
+console.log('keys',Object.keys(review));console.log('exampleDecision',JSON.stringify(review.decisions?.[0]||review.entries?.[0]||review.cases?.[0]));
+const valid=bind(bytes,review,stock.source),closed=bind(bytes,null,stock.source);
+const result={ref,source:stock.source,inventorySha256:sha(bytes),reviewSha256:sha(reviewBytes),moduleSha256:sha(modBytes),bindingSha256:sha(bindingBytes),validAudit:valid.audit,missingReviewAudit:closed.audit};
+const ds=review.decisions||review.entries||review.cases; if(!Array.isArray(ds))throw Error('Unknown decisions array');
+result.harnessCorrection='Initial own probe used id instead of caseId for selection; empty countercases and zero-open missing-decision result were harness artifacts. Corrected before interpretation.';
+result.decisions=ds.length;result.approvedExamples=ds.filter(d=>d.decision==='open-safe').slice(0,8);result.countercases=ds.filter(d=>['BQ:forces:foundation:GRUNDLAGE:6@0','BQ:poetry:foundation:neuland@1'].includes(d.caseId));
+const approved=ds.find(d=>d.decision==='open-safe');const filtered=structuredClone(review); const name=['decisions','entries','cases'].find(k=>Array.isArray(filtered[k]));filtered[name]=filtered[name].filter(d=>d.caseId!==approved.caseId);result.missingDecisionAudit=bind(bytes,filtered,stock.source).audit;
+result.probes=[];for(const [name,mutation]of [['sourceCommit',r=>r.sourceCommit='stale'],['inventorySha256',r=>r.inventorySha256='stale'],['questionSha256',r=>r[nameKey(r)][0].questionSha256='stale'],['hintSha256',r=>r[nameKey(r)].find(d=>d.decision==='open-safe').hintSha256='stale']]){const r=structuredClone(review);mutation(r);try{bind(bytes,r,stock.source);result.probes.push({name,rejected:false});}catch(e){result.probes.push({name,rejected:true,error:e.message.split('\n')[0]});}}
+function nameKey(r){return ['decisions','entries','cases'].find(k=>Array.isArray(r[k]));}
+result.noFallback={rawTip:module.currentBqHint({tip:'Unapproved candidate'}),rawCandidate:module.currentBqHint({tip:'This remains unapproved',mockOpenHint:undefined}),approvedAnnotation:module.currentBqHint({mockOpenHint:'Finite approved annotation'})};
+const html=read('docs/prototypen/lernlabor2.html').toString();const match=html.match(/<script type="application\/json" id="ll2-data">([\s\S]*?)<\/script>/);if(!match)throw Error('Missing embedded data');const embedded=JSON.parse(match[1]);
+const flatten=x=>x.families.flatMap(f=>f.samples.map((q,i)=>({caseId:'BQ:'+f.id+'@'+i,hint:q.mockOpenHint??null})));const expected=flatten(valid.inventory),actual=flatten(embedded.inventory);result.embedded={count:actual.length,open:actual.filter(q=>q.hint!==null).length,allExact:JSON.stringify(actual)===JSON.stringify(expected),reviewSha256:embedded.integration.bqOpenHints.reviewSha256,countercases:actual.filter(q=>result.countercases.some(d=>d.caseId===q.caseId))};
+writeFileSync(root+'/binding-review.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));

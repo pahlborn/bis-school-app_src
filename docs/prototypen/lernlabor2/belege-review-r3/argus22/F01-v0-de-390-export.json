@@ -1,0 +1,192 @@
+{
+  "format": "lernlabor2-way-evidence-r3",
+  "context": "Authorized synthetic mock; no BQ account or learning assessment",
+  "selected": "G3-CODE-CONCURRENT",
+  "language": "de",
+  "records": {
+    "G3-NUM-READ@0": {
+      "task": {
+        "id": "G3-NUM-READ:0",
+        "typeId": "G3-NUM-READ",
+        "variant": 0,
+        "goalId": "G3-NUM-READ",
+        "prompt": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+        "givenHtml": ""
+      },
+      "selectedRoute": "material",
+      "lastUsedRoute": null,
+      "ways": {
+        "material": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {
+            "h": "",
+            "z": "",
+            "e": "",
+            "h2": "",
+            "z2": "",
+            "e2": ""
+          },
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "removed": [
+            0,
+            0,
+            0
+          ],
+          "exchanges": []
+        },
+        "chart": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {
+            "h": "",
+            "z": "",
+            "e": "",
+            "h2": "",
+            "z2": "",
+            "e2": ""
+          },
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "removed": [
+            0,
+            0,
+            0
+          ],
+          "exchanges": []
+        },
+        "paper": {
+          "answer": "",
+          "notes": "",
+          "error": null,
+          "history": [],
+          "fields": {}
+        }
+      },
+      "checks": {},
+      "support": {
+        "kind": null,
+        "hintIndex": 0,
+        "hintUsed": false,
+        "exampleShown": false,
+        "solutionShown": false,
+        "discussionShown": false
+      },
+      "events": [],
+      "paper": {
+        "open": false,
+        "note": "",
+        "done": false,
+        "instruction": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel. Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch."
+      },
+      "adultNote": ""
+    },
+    "G3-CODE-CONCURRENT@0": {
+      "task": {
+        "id": "G3-CODE-CONCURRENT:0",
+        "typeId": "G3-CODE-CONCURRENT",
+        "variant": 0,
+        "goalId": "G3-CODE-CONCURRENT",
+        "prompt": "A geht je Takt 1 Feld(er), B geht 2. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+        "givenHtml": "<div class=\"dlc-given\"><p class=\"bq-muted\">Synthetische Modellwerte · keine echte Erhebung</p></div>"
+      },
+      "selectedRoute": "parallel-tracks",
+      "lastUsedRoute": null,
+      "ways": {
+        "parallel-tracks": {
+          "answer": "",
+          "note": "",
+          "fields": {},
+          "history": [],
+          "error": null,
+          "table": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "tick": 0,
+          "sequential": 0
+        },
+        "beat-table": {
+          "answer": "",
+          "note": "",
+          "fields": {},
+          "history": [],
+          "error": null,
+          "table": [
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ],
+            [
+              "",
+              ""
+            ]
+          ],
+          "tick": 0,
+          "sequential": 0
+        }
+      },
+      "checks": {},
+      "support": {
+        "kind": null,
+        "hintIndex": 0,
+        "hintUsed": false,
+        "exampleShown": false,
+        "solutionShown": false,
+        "discussionShown": false
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "taskId": "G3-CODE-CONCURRENT:0",
+          "routeId": "parallel-tracks",
+          "kind": "paper-view",
+          "open": true
+        },
+        {
+          "sequence": 2,
+          "taskId": "G3-CODE-CONCURRENT:0",
+          "routeId": "parallel-tracks",
+          "kind": "paper-self-report",
+          "done": true
+        }
+      ],
+      "paper": {
+        "open": true,
+        "note": "SYNTHETISCHER ARGUS-PRUEFEINTRAG: keine reale Partnerdurchfuehrung.",
+        "done": true,
+        "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme."
+      },
+      "adultNote": ""
+    }
+  }
+}

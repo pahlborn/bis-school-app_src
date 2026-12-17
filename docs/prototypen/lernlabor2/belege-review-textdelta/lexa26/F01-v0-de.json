@@ -1,0 +1,39 @@
+{
+  "label": "F01-v0-de",
+  "taskId": "G3-CODE-CONCURRENT:0",
+  "typeId": "G3-CODE-CONCURRENT",
+  "variant": 0,
+  "rates": [
+    1,
+    2
+  ],
+  "beats": 3,
+  "prompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+  "language": "de",
+  "taskText": "Gleichzeitige Abläufe von nacheinander ausgeführten Ereignissen unterscheiden.\n\nGleichzeitig oder nacheinander\nA geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nGemeinsamer Takt\nTakttabelle\nWege vergleichen\nAuf Papier / mit echtem Material\n\nHier verfolgst du die vorgegebenen Folgen. Eigene Befehlsfolgen schreibst und änderst du im Papier-/Partnerauftrag.\n\nTakt\nA\nB\n1\nEigene Vorhersage für den Zwischenwert 1, A\nEigene Vorhersage für den Zwischenwert 1, B\n2\nEigene Vorhersage für den Zwischenwert 2, A\nEigene Vorhersage für den Zwischenwert 2, B\n3\nEigene Vorhersage für den Zwischenwert 3, A\nEigene Vorhersage für den Zwischenwert 3, B\nEinen gemeinsamen Takt ausführen\n\nGleichzeitig · Takt 0: A 0, B 0\n\nEinen Takt nacheinander ausführen\n\nNacheinander: erst A, dann B · Takt 0: A 0, B 0\n\nMeine Erklärung · gemeinsam besprechen\nLetzte eigene Aktion zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie",
+  "paper": "Dieselbe Aufgabe auf Papier\n\nA geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.\n\nSynthetische Modellwerte · keine echte Erhebung\n\nMaterial und Auftrag\n\nMaterial: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.\n\nMeine Notiz zur tatsächlichen Tätigkeit\nMit Papier oder echtem Material bearbeitet\n\nDeine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.\n\nPapierauftrag herunterladen\nZur Bearbeitung zurück",
+  "exported": {
+    "format": "lernlabor2-way-evidence-r3",
+    "taskId": "G3-CODE-CONCURRENT:0",
+    "typeId": "G3-CODE-CONCURRENT",
+    "variant": 0,
+    "prompt": "A geht je Takt 1 Feld, B geht 2 Felder. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 3 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+    "paperInstruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+    "paperDone": false,
+    "adultBoundary": "Deine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil."
+  },
+  "expectations": [
+    "A geht je Takt 1 Feld, B geht 2 Felder.",
+    "gleichzeitig bei 0",
+    "3 gemeinsamen Takten"
+  ],
+  "checks": {
+    "exportPromptMatches": true,
+    "visiblePaperContainsPrompt": true,
+    "correctParameters": true,
+    "noBracketPlural": true,
+    "noDoubleSpaces": true,
+    "paperTaskMatches": true
+  },
+  "image": "F01-v0-de-paper.png"
+}

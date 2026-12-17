@@ -1,0 +1,316 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-21",
+  "ref": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "baseline": "13f900b1e0d36d622b03c1b2accce6d821ca7516",
+  "startedAt": "2026-12-16T22:30:20.742Z",
+  "inputs": [
+    {
+      "path": "docs/konzept/lernlabor2-grade3-quellenmatrix.json",
+      "oldSha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+      "newSha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+      "unchanged": true
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bq-bestand-main793b95c.json",
+      "oldSha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+      "newSha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+      "unchanged": true
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bq-studios-main793b95c.json",
+      "oldSha256": "3cd6314cd5a038a285d5cf7e3f8799efa5caa9fcc8fd663e5a0e10390883328f",
+      "newSha256": "3cd6314cd5a038a285d5cf7e3f8799efa5caa9fcc8fd663e5a0e10390883328f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+      "oldSha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d",
+      "newSha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d",
+      "unchanged": true
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
+      "oldSha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd",
+      "newSha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd",
+      "unchanged": true
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+      "oldSha256": "c4338e2c7db152f0d3df81c6d6d671b7a9203c10d2e0a43492fe9fc7d78c802b",
+      "newSha256": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be",
+      "unchanged": false
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/dispatcher.mjs",
+      "oldSha256": "063ece09e80993e205c94af23daf4cf4f9e6c4c5babc793d4564f75f88c9b2e8",
+      "newSha256": "063ece09e80993e205c94af23daf4cf4f9e6c4c5babc793d4564f75f88c9b2e8",
+      "unchanged": true
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/html-helfer.mjs",
+      "oldSha256": "d652fd278e8752e58e6b1466ca5e8918c31bc5bd014b95a26bac70fc0a5fc5de",
+      "newSha256": "d652fd278e8752e58e6b1466ca5e8918c31bc5bd014b95a26bac70fc0a5fc5de",
+      "unchanged": true
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/runtime.mjs",
+      "oldSha256": "c95b0fd813d5788d7d2c58ace9985a0269f83b33d472e5e8efed7b5d29d98710",
+      "newSha256": "b3adf8ca81dcd0ed1ea0fca7ef2786b062aa117900ee9fd024dea9286c69e3b9",
+      "unchanged": false
+    },
+    {
+      "path": "docs/prototypen/lernlabor2/bq-module.mjs",
+      "oldSha256": "fd5cc6200bdc79a8e38be472520b0a07d396de193311084b80eea7f6fd68ad4c",
+      "newSha256": "3d64042b66b3052f051dfa1109d63cd4948277683f877170021fe61d2a73d385",
+      "unchanged": false
+    }
+  ],
+  "binding": [
+    {
+      "id": "exact-approved-review",
+      "status": "PASS",
+      "audit": {
+        "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+        "openSafe": 307,
+        "withheldOrMissing": 401,
+        "boundary": "Only finite exact editorial open-safe decisions are displayed. Missing decisions stay closed."
+      }
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "missing-review",
+      "detected": true,
+      "mode": "returned-closed",
+      "open": 0
+    },
+    {
+      "id": "missing-approved-case",
+      "detected": true,
+      "mode": "returned-closed",
+      "open": 306
+    },
+    {
+      "id": "missing-questionSha256",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: BQ:numbers:generator:placeValue@0 changed or missing question fingerprint\n+ actual - expected\n\n+ undefined\n- 'baa82fbf8a1921bc82b2582c367cfb80598304637baa15543df9f17945f43fec'\n"
+    },
+    {
+      "id": "stale-questionSha256",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: BQ:numbers:generator:placeValue@0 changed or missing question fingerprint\n+ actual - expected\n\n+ 'stale'\n- 'baa82fbf8a1921bc82b2582c367cfb80598304637baa15543df9f17945f43fec'\n"
+    },
+    {
+      "id": "missing-hintSha256",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: BQ:numbers:generator:placeValue@0 changed or missing candidate fingerprint\n+ actual - expected\n\n+ undefined\n- 'b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0'\n"
+    },
+    {
+      "id": "stale-hintSha256",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: BQ:numbers:generator:placeValue@0 changed or missing candidate fingerprint\n+ actual - expected\n\n+ 'stale'\n- 'b55a39fddc7a6f2233139bb4f5b9e6ec92d24e961d3406e65ec884918ef8dfd0'\n"
+    },
+    {
+      "id": "wrong-or-missing-sourceCommit",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'stale'\n- '793b95c5291056023b617595c33992253082731e'\n"
+    },
+    {
+      "id": "wrong-or-missing-inventorySha256",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'stale'\n- '2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61'\n"
+    },
+    {
+      "id": "wrong-or-missing-reviewRef",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Editorial evidence reference required"
+    },
+    {
+      "id": "wrong-inventory-source",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'wrong'\n- '793b95c5291056023b617595c33992253082731e'\n"
+    },
+    {
+      "id": "null-candidate-cannot-be-approved",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Previously withheld candidate cannot be approved implicitly"
+    },
+    {
+      "id": "duplicate-editorial-case",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Duplicate editorial case"
+    },
+    {
+      "id": "missing-inventory-fingerprint",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61'\n"
+    },
+    {
+      "id": "missing-review-source",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '793b95c5291056023b617595c33992253082731e'\n"
+    },
+    {
+      "id": "missing-required-source-reference",
+      "detected": true,
+      "mode": "rejected",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '793b95c5291056023b617595c33992253082731e'\n- undefined\n"
+    }
+  ],
+  "carryover": [
+    {
+      "id": "all-708-question-fields-before-runtime-annotations",
+      "pass": true,
+      "samples": 708
+    },
+    {
+      "id": "all-129-kind-IDs-and-example-counts",
+      "pass": true
+    },
+    {
+      "id": "BQ-initial-function",
+      "pass": true,
+      "oldSha256": "ea3713e1bf50c48d79a848bc8cdbc48f042ad4fde14f8ab8b82cf02a4ad27b48",
+      "newSha256": "ea3713e1bf50c48d79a848bc8cdbc48f042ad4fde14f8ab8b82cf02a4ad27b48"
+    },
+    {
+      "id": "BQ-reduce-function",
+      "pass": true,
+      "oldSha256": "f5eabd71dd4633fe09bd37faa2530c1100d35820157b29e0eb9921f46f930be8",
+      "newSha256": "f5eabd71dd4633fe09bd37faa2530c1100d35820157b29e0eb9921f46f930be8"
+    },
+    {
+      "id": "BQ-evaluate-function",
+      "pass": true,
+      "oldSha256": "74642500fa798a6b2ca3039c7f9cfbaf9ff609b4325c8bd9f9ec43792e442c7c",
+      "newSha256": "74642500fa798a6b2ca3039c7f9cfbaf9ff609b4325c8bd9f9ec43792e442c7c"
+    },
+    {
+      "id": "BQ-solution-function",
+      "pass": true,
+      "oldSha256": "f4f1f07f13848ca7c1bf955f8473d92b7aaf706922a5521f2ea59afdfe6529fa",
+      "newSha256": "f4f1f07f13848ca7c1bf955f8473d92b7aaf706922a5521f2ea59afdfe6529fa"
+    },
+    {
+      "id": "BQ-parallel-function",
+      "pass": true,
+      "oldSha256": "7553024806e14bda35d3bd69612c9f0c91f9a446b1c42074030417928cf20c56",
+      "newSha256": "7553024806e14bda35d3bd69612c9f0c91f9a446b1c42074030417928cf20c56"
+    }
+  ],
+  "html": {
+    "bytes": 3393554,
+    "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b"
+  },
+  "negativeAssertionSelfTest": {
+    "acceptingBinderMutantRejected": true,
+    "boundary": "Reject expectation must observe the binder exception, not catch its own downstream assertion."
+  },
+  "bindingFacts": {
+    "openCaseId": "BQ:numbers:generator:placeValue@0",
+    "safeHint": "Check the place values and the direction of each jump. Work one step at a time.",
+    "blocked": [
+      {
+        "id": "BQ:forces:generator:varCtrlQ:VARCTRL@0",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:generator:varCtrlQ:VARCTRL@1",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:generator:varCtrlQ:VARCTRL@2",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:generator:varCtrlQ:VARCTRL@3",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:generator:varCtrlQ:VARCTRL@4",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:generator:varCtrlQ:VARCTRL@5",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@0",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@1",
+        "decision": "open-safe"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@2",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@3",
+        "decision": "open-safe"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@4",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@5",
+        "decision": "open-safe"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@6",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@7",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@8",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@9",
+        "decision": "open-safe"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@10",
+        "decision": "open-safe"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@11",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:forces:bank:CHAMP_MC@12",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:poetry:foundation:neuland@0",
+        "decision": "open-safe"
+      },
+      {
+        "id": "BQ:poetry:foundation:neuland@1",
+        "decision": "withhold"
+      },
+      {
+        "id": "BQ:poetry:foundation:neuland@2",
+        "decision": "open-safe"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-16T22:30:21.265Z"
+}

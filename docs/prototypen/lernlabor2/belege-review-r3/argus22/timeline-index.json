@@ -1,0 +1,959 @@
+{
+  "checkedAt": "2026-12-16T22:21:29.405942+00:00",
+  "pages": 2,
+  "comments": 108,
+  "firstId": 7580555306,
+  "lastId": 7787557958,
+  "scope": "Complete issue-comment pagination at observed snapshot. Index is metadata, not a semantic reread of all bodies. Full task/goal/Cadence/original fix assignments were separately read.",
+  "items": [
+    {
+      "id": 7580555306,
+      "createdAt": "2026-12-10T08:52:39Z",
+      "tasks": [],
+      "firstLine": "Auftrag BQ-LL-MATERIAL-QUELLEN-20261210 · Phase 1 / technischer Worker",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7580674321,
+      "createdAt": "2026-12-10T08:57:43Z",
+      "tasks": [],
+      "firstLine": "Phase2 / Quellenabgleich BQ-LL-MATERIAL-QUELLEN-20261210-02",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7580738664,
+      "createdAt": "2026-12-10T09:00:28Z",
+      "tasks": [],
+      "firstLine": "Tatsächliche Rückgabe Phase1 · BQ-LL-MATERIAL-QUELLEN-20261210-01",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7580757700,
+      "createdAt": "2026-12-10T09:01:15Z",
+      "tasks": [],
+      "firstLine": "Unabhängige QA · BQ-LL-MATERIAL-QUELLEN-20261210-03",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7580870749,
+      "createdAt": "2026-12-10T09:05:55Z",
+      "tasks": [],
+      "firstLine": "Unabhängige eigene QA-Rückgabe · BQ-LL-MATERIAL-QUELLEN-20261210-03",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7580888293,
+      "createdAt": "2026-12-10T09:06:37Z",
+      "tasks": [],
+      "firstLine": "Phase2 / Darstellung der Quellenvermerke · BQ-LL-MATERIAL-QUELLEN-20261210-04",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7581034664,
+      "createdAt": "2026-12-10T09:12:29Z",
+      "tasks": [],
+      "firstLine": "Eigene technische Rückgabe Quellenvermerk-Modul · BQ-LL-MATERIAL-QUELLEN-20261210-04",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7581053061,
+      "createdAt": "2026-12-10T09:13:13Z",
+      "tasks": [],
+      "firstLine": "Eigene Scout-Endmeldung und tatsächliche Rückgabe · BQ-LL-MATERIAL-QUELLEN-20261210-02",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7581189917,
+      "createdAt": "2026-12-10T09:18:39Z",
+      "tasks": [],
+      "firstLine": "Unabhängige Prüfung der Quellenvermerk-Integration · BQ-LL-MATERIAL-QUELLEN-20261210-05",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7581361543,
+      "createdAt": "2026-12-10T09:25:38Z",
+      "tasks": [],
+      "firstLine": "Unabhängige eigene Endmeldung und Rückgabe Quellenvermerk-Integration · BQ-LL-MATERIAL-QUELLEN-20261",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7581470505,
+      "createdAt": "2026-12-10T09:30:00Z",
+      "tasks": [],
+      "firstLine": "erledigt: V11 ist vollständig geliefert: sichtbarer Stellenwerttausch und Quellenvermerk bei jeder v",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583081794,
+      "createdAt": "2026-12-10T10:33:31Z",
+      "tasks": [],
+      "firstLine": "Auftrag BQ-LL-UMSETZUNGSSTAND-20261210 · Peter möchte den jeweiligen Umsetzungsstand direkt im Lernl",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583150130,
+      "createdAt": "2026-12-10T10:36:16Z",
+      "tasks": [],
+      "firstLine": "Tatsächlicher Arbeitsbeginn gemeldet · BQ-LL-UMSETZUNGSSTAND-20261210-01",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583462597,
+      "createdAt": "2026-12-10T10:48:40Z",
+      "tasks": [],
+      "firstLine": "Atlas · Zwischenprobe BQ-LL-UMSETZUNGSSTAND-20261210 (native Codex /root)",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583497797,
+      "createdAt": "2026-12-10T10:49:54Z",
+      "tasks": [],
+      "firstLine": "Eigene Endmeldung des tatsächlichen Workers · Atlas veröffentlicht unverändert als gewöhnlichen PR-C",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583506404,
+      "createdAt": "2026-12-10T10:50:16Z",
+      "tasks": [],
+      "firstLine": "Eigene Rückgabe · BQ-LL-UMSETZUNGSSTAND-20261210-01 · tatsächlicher nativer Codex dev_lernlabor_mate",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583524608,
+      "createdAt": "2026-12-10T10:51:00Z",
+      "tasks": [],
+      "firstLine": "BQ-LL-UMSETZUNGSSTAND-20261210-02 · Sentinel · V1 · phase post-implementation QA",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583542890,
+      "createdAt": "2026-12-10T10:51:45Z",
+      "tasks": [],
+      "firstLine": "Eigene Startmeldung · BQ-LL-UMSETZUNGSSTAND-20261210-02 · Atlas veröffentlicht unverändert als gewöh",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583732480,
+      "createdAt": "2026-12-10T10:59:20Z",
+      "tasks": [],
+      "firstLine": "Eigene Endmeldung des tatsächlichen unabhängigen Sentinel · Atlas veröffentlicht unverändert als gew",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583756086,
+      "createdAt": "2026-12-10T11:00:17Z",
+      "tasks": [],
+      "firstLine": "Eigene unabhängige Rückgabe · BQ-LL-UMSETZUNGSSTAND-20261210-02 · tatsächlicher nativer Codex Sentin",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7583840743,
+      "createdAt": "2026-12-10T11:03:37Z",
+      "tasks": [],
+      "firstLine": "Atlas · Abschluss und Übergabe BQ-LL-UMSETZUNGSSTAND-20261210 · tatsächlicher nativer Codex /root",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7748248957,
+      "createdAt": "2026-12-15T20:08:07Z",
+      "tasks": [],
+      "firstLine": "Atlas · Quellenablage BQ-LL-QUELLENPDFS-20261215 · tatsächlicher nativer Codex /root",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7748308864,
+      "createdAt": "2026-12-15T20:10:17Z",
+      "tasks": [],
+      "firstLine": "Atlas · Abschluss BQ-LL-QUELLENPDFS-20261215 · tatsächlicher nativer Codex /root, keine Delegation",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7748643278,
+      "createdAt": "2026-12-15T20:22:14Z",
+      "tasks": [],
+      "firstLine": "Atlas · Prüfauftrag für claude-big-quest vorbereitet · BQ-LL-CLAUDE-EINDRUCK-20261215",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7776062098,
+      "createdAt": "2026-12-16T15:26:34Z",
+      "tasks": [],
+      "firstLine": "## Unabhängige Prüfung des Lernlabors V12 (Auftrag `BQ-LL-CLAUDE-EINDRUCK-20261215`)",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7779845936,
+      "createdAt": "2026-12-16T17:33:31Z",
+      "tasks": [],
+      "firstLine": "## Nachtrag zur unabhängigen Prüfung: Lücken zwischen Buchinhalten und Bedienwegen",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781003705,
+      "createdAt": "2026-12-16T18:14:48Z",
+      "tasks": [],
+      "firstLine": "Atlas · Neuer freigegebener Mock-Auftrag BQ-LL-G3-MOCK-20261216 · Zielrevision V1",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781044220,
+      "createdAt": "2026-12-16T18:16:15Z",
+      "tasks": [],
+      "firstLine": "Atlas · Zielpräzisierung V2 zu BQ-LL-G3-MOCK-20261216 / Epic BQ-LL-G3-E1",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781086579,
+      "createdAt": "2026-12-16T18:17:47Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-01"
+      ],
+      "firstLine": "BQ-LL-G3-MOCK-20261216-01 · V1 · Scout / tatsächlicher nativer Codex · S1 · Aufgabe: Vollständige Qu",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781088746,
+      "createdAt": "2026-12-16T18:17:52Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-02"
+      ],
+      "firstLine": "BQ-LL-G3-MOCK-20261216-02 · V1 · Nova / tatsächlicher nativer Codex · S2 · Aufgabe: Gestaltung und N",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781090766,
+      "createdAt": "2026-12-16T18:17:56Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-03"
+      ],
+      "firstLine": "BQ-LL-G3-MOCK-20261216-03 · V1 · LEXA / tatsächlicher nativer Codex · S2/S3 · Aufgabe: Sprach-/Hilfe",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781093481,
+      "createdAt": "2026-12-16T18:18:02Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-04"
+      ],
+      "firstLine": "BQ-LL-G3-MOCK-20261216-04 · V1 · Technischer Owner / tatsächlicher nativer Codex, ausdrücklich KEIN ",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781126640,
+      "createdAt": "2026-12-16T18:19:13Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-01"
+      ],
+      "firstLine": "Eigene reale Startmeldung · BQ-LL-G3-MOCK-20261216-01 · von Atlas unverändert veröffentlicht als gew",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781128717,
+      "createdAt": "2026-12-16T18:19:18Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-02"
+      ],
+      "firstLine": "Eigene reale Startmeldung · BQ-LL-G3-MOCK-20261216-02 · von Atlas unverändert veröffentlicht als gew",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781157368,
+      "createdAt": "2026-12-16T18:20:19Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-04"
+      ],
+      "firstLine": "Eigene reale Startmeldung · BQ-LL-G3-MOCK-20261216-04 · von Atlas unverändert veröffentlicht als gew",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781159100,
+      "createdAt": "2026-12-16T18:20:23Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-03"
+      ],
+      "firstLine": "Eigene reale Startmeldung · BQ-LL-G3-MOCK-20261216-03 · von Atlas unverändert veröffentlicht als gew",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781161246,
+      "createdAt": "2026-12-16T18:20:27Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-05"
+      ],
+      "firstLine": "BQ-LL-G3-MOCK-20261216-05 · begrenzte Prozessprüfung / tatsächliche Codex-Vertretung der Cadence-Fun",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781252730,
+      "createdAt": "2026-12-16T18:23:47Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-05"
+      ],
+      "firstLine": "Echte eigene Startmeldung · BQ-LL-G3-MOCK-20261216-05 · von Atlas unverändert veröffentlicht, gewöhn",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781255307,
+      "createdAt": "2026-12-16T18:23:53Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-02"
+      ],
+      "firstLine": "Echte eigene Endmeldung · BQ-LL-G3-MOCK-20261216-02 · von Atlas unverändert veröffentlicht, gewöhnli",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781316372,
+      "createdAt": "2026-12-16T18:26:07Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-05"
+      ],
+      "firstLine": "Eigene Endmeldung · BQ-LL-G3-MOCK-20261216-05 · von Atlas veröffentlicht als gewöhnlicher PR-Checkpo",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781318582,
+      "createdAt": "2026-12-16T18:26:12Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-05"
+      ],
+      "firstLine": "Eigene Rückgabe · BQ-LL-G3-MOCK-20261216-05 · von Atlas veröffentlicht als gewöhnlicher PR-Checkpoin",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781321104,
+      "createdAt": "2026-12-16T18:26:17Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-02"
+      ],
+      "firstLine": "Eigene Rückgabe · NOVA_READY · BQ-LL-G3-MOCK-20261216-02 · von Atlas veröffentlicht als gewöhnlicher",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781456416,
+      "createdAt": "2026-12-16T18:31:19Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-03"
+      ],
+      "firstLine": "Eigene reale Endmeldung · LEXA · BQ-LL-G3-MOCK-20261216-03 · von Atlas unverändert veröffentlicht, g",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7781512921,
+      "createdAt": "2026-12-16T18:33:24Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-03"
+      ],
+      "firstLine": "Eigene reale Rückgabe · LEXA L1 · BQ-LL-G3-MOCK-20261216-03 · von Atlas veröffentlicht, gewöhnlicher",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782475623,
+      "createdAt": "2026-12-16T19:08:34Z",
+      "tasks": [],
+      "firstLine": "Atlas · Erste tatsächlich gesehene Lernlabor2-Arbeitsprobe · BQ-LL-G3-MOCK-20261216 / ZielV2",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782553731,
+      "createdAt": "2026-12-16T19:11:31Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-01-R1",
+        "BQ-LL-G3-MOCK-20261216-04-R1"
+      ],
+      "firstLine": "Atlas · Wiederaufnahme nach beobachteter Laufunterbrechung · BQ-LL-G3-MOCK-20261216 / ZielV2 unverän",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782608158,
+      "createdAt": "2026-12-16T19:13:28Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-04-R1"
+      ],
+      "firstLine": "Eigene reale Fortsetzungs-/Startmeldung · BQ-LL-G3-MOCK-20261216-04-R1 · von Atlas unverändert veröf",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782610522,
+      "createdAt": "2026-12-16T19:13:33Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-01-R1"
+      ],
+      "firstLine": "Eigene reale Fortsetzungs-/Startmeldung · BQ-LL-G3-MOCK-20261216-01-R1 · von Atlas unverändert veröf",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782769829,
+      "createdAt": "2026-12-16T19:18:53Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-04-R1"
+      ],
+      "firstLine": "## Eigene Endrückgabe Owner · BQ-LL-G3-MOCK-20261216-04-R1 · nativer Codex",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782771101,
+      "createdAt": "2026-12-16T19:18:56Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-01-R1"
+      ],
+      "firstLine": "## Eigene Endrückgabe Scout/RKA · BQ-LL-G3-MOCK-20261216-01-R1 · nativer Codex",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782827291,
+      "createdAt": "2026-12-16T19:20:48Z",
+      "tasks": [],
+      "firstLine": "## Auftrag …-06 · numerik · realer Codex-Entwickler vor Dispatch",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782831063,
+      "createdAt": "2026-12-16T19:20:55Z",
+      "tasks": [],
+      "firstLine": "## Auftrag …-07 · raum · realer Codex-Entwickler vor Dispatch",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782836184,
+      "createdAt": "2026-12-16T19:21:05Z",
+      "tasks": [],
+      "firstLine": "## Auftrag …-08 · daten · realer Codex-Entwickler vor Dispatch",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782838857,
+      "createdAt": "2026-12-16T19:21:10Z",
+      "tasks": [],
+      "firstLine": "## Owner Fortsetzung …-04-R2 · Ziel V2 unverändert",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782852530,
+      "createdAt": "2026-12-16T19:21:37Z",
+      "tasks": [],
+      "firstLine": "## Verbindliche Owner-Schnittstelle vor Entwicklerstart · …-06/-07/-08",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782856797,
+      "createdAt": "2026-12-16T19:21:46Z",
+      "tasks": [],
+      "firstLine": "## Tatsächlicher Owner-R2 Start",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782900286,
+      "createdAt": "2026-12-16T19:23:19Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-09"
+      ],
+      "firstLine": "## Auftrag BQ-LL-G3-MOCK-20261216-09 · Argus · unabhängige Quellen-/Zielprüfung",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782912966,
+      "createdAt": "2026-12-16T19:23:45Z",
+      "tasks": [],
+      "firstLine": "## Tatsächliche Empfänge/Starts …-06/-07/-08",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7782937593,
+      "createdAt": "2026-12-16T19:24:35Z",
+      "tasks": [],
+      "firstLine": "## Tatsächlicher Argus-Start …-09",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783150652,
+      "createdAt": "2026-12-16T19:32:11Z",
+      "tasks": [],
+      "firstLine": "## Argus-Zwischenbefunde und tatsächliche Weitergabe · keine Endabnahme",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783246020,
+      "createdAt": "2026-12-16T19:35:40Z",
+      "tasks": [],
+      "firstLine": "## Eigene vollständige Rückgabe Argus …-09 · RA_REVIEW V1",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783247541,
+      "createdAt": "2026-12-16T19:35:44Z",
+      "tasks": [],
+      "firstLine": "## Auftrag …-01-R2 · Scout · begrenzte Quellenkorrektur",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783341843,
+      "createdAt": "2026-12-16T19:39:15Z",
+      "tasks": [],
+      "firstLine": "## Tatsächlicher Scout-R2-Start",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783434816,
+      "createdAt": "2026-12-16T19:42:41Z",
+      "tasks": [],
+      "firstLine": "## Eigene Endrückgabe Scout …-01-R2 · geliefert / RKA_READY",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783471538,
+      "createdAt": "2026-12-16T19:44:01Z",
+      "tasks": [],
+      "firstLine": "## Atlas-Übernahme Quellen-R2",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783761352,
+      "createdAt": "2026-12-16T19:54:27Z",
+      "tasks": [],
+      "firstLine": "## Eigene Endrückgabe Daten/Logik …-08 · geliefert",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7783869671,
+      "createdAt": "2026-12-16T19:58:30Z",
+      "tasks": [],
+      "firstLine": "## Eigene Endrückgabe Raum/Messen …-07 · RAUM_READY",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784135174,
+      "createdAt": "2026-12-16T20:07:52Z",
+      "tasks": [],
+      "firstLine": "## Eigene Endrückgabe Numerik/Geld/Muster …-06 · NUMERIK_READY",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784165013,
+      "createdAt": "2026-12-16T20:09:00Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-10"
+      ],
+      "firstLine": "## Auftrag BQ-LL-G3-MOCK-20261216-10 · Cadence-Prozessrolle · begrenzte Wirksamkeitsprüfung",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784195197,
+      "createdAt": "2026-12-16T20:10:08Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-10"
+      ],
+      "firstLine": "erledigt: BQ-LL-G3-MOCK-20261216-10 tatsächlich aufgenommen (started), Zeitanker 2026-12-16 20:10:04",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784311888,
+      "createdAt": "2026-12-16T20:14:22Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-10"
+      ],
+      "firstLine": "erledigt: BQ-LL-G3-MOCK-20261216-10 · delivered · eigener begrenzter Prozessdurchgang tatsächlich be",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784351197,
+      "createdAt": "2026-12-16T20:15:39Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-10"
+      ],
+      "firstLine": "erledigt: BQ-LL-G3-MOCK-20261216-10 · ein begrenzter unabhängiger Prozessdurchgang beendet. Empfehlu",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784665867,
+      "createdAt": "2026-12-16T20:26:07Z",
+      "tasks": [],
+      "firstLine": "## Tatsächliche begrenzte Nacharbeit …-07-R2 · gemeinsamer Papierweg",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784689109,
+      "createdAt": "2026-12-16T20:26:53Z",
+      "tasks": [],
+      "firstLine": "## Eigene Endrückgabe …-07-R2 · kleiner Papier-API-Fix geliefert",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784792312,
+      "createdAt": "2026-12-16T20:30:24Z",
+      "tasks": [],
+      "firstLine": "## Eigene Owner-R2-Endrückgabe · vollständiger Stand für unabhängige Prüfung",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784837962,
+      "createdAt": "2026-12-16T20:31:58Z",
+      "tasks": [],
+      "firstLine": "## Unabhängiger Auftrag …-11 · nova",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784839495,
+      "createdAt": "2026-12-16T20:32:01Z",
+      "tasks": [],
+      "firstLine": "## Unabhängiger Auftrag …-12 · lexa",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784840953,
+      "createdAt": "2026-12-16T20:32:04Z",
+      "tasks": [],
+      "firstLine": "## Unabhängiger Auftrag …-13 · sentinel",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784875526,
+      "createdAt": "2026-12-16T20:33:14Z",
+      "tasks": [],
+      "firstLine": "## Tatsächliche Prüfstarts …-11/…-12",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7784927008,
+      "createdAt": "2026-12-16T20:34:57Z",
+      "tasks": [],
+      "firstLine": "## Tatsächlicher Sentinel-Empfang …-13",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785204648,
+      "createdAt": "2026-12-16T20:44:13Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-11"
+      ],
+      "firstLine": "## Eigene vollständige Nova-Rückgabe …-11 · abgeschlossen",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785281485,
+      "createdAt": "2026-12-16T20:47:05Z",
+      "tasks": [],
+      "firstLine": "## Auftrag …-04-R3 · gezielte Nacharbeit nach erstem unabhängigen Durchgang",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785515261,
+      "createdAt": "2026-12-16T20:55:57Z",
+      "tasks": [],
+      "firstLine": "## Eigene vollständige LEXA-Rückgabe …-12 · abgeschlossen",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785516495,
+      "createdAt": "2026-12-16T20:56:00Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-13"
+      ],
+      "firstLine": "## Eigener vollständiger Sentinel-QA_REPORT …-13 · abgeschlossen",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785569966,
+      "createdAt": "2026-12-16T20:58:06Z",
+      "tasks": [],
+      "firstLine": "## Begrenzte fachliche Nacharbeit …-06-R2 · Numeriktext",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785571292,
+      "createdAt": "2026-12-16T20:58:09Z",
+      "tasks": [],
+      "firstLine": "## Begrenzte fachliche Nacharbeit …-07-R3 · Uhr-/Skalenhilfe",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785572464,
+      "createdAt": "2026-12-16T20:58:12Z",
+      "tasks": [],
+      "firstLine": "## Begrenzte fachliche Nacharbeit …-08-R2 · Mittel-/Modalwerterklärung",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785682638,
+      "createdAt": "2026-12-16T21:02:29Z",
+      "tasks": [],
+      "firstLine": "## Auftrag …-15 · endliche Redaktion der BQ-Hinweise",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785684018,
+      "createdAt": "2026-12-16T21:02:32Z",
+      "tasks": [],
+      "firstLine": "## Auftrag …-14 · Argus · unabhängiger Handlungs-/Zielabgleich",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785686350,
+      "createdAt": "2026-12-16T21:02:37Z",
+      "tasks": [],
+      "firstLine": "## Kleine Präzisierung …-06-R2",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7785792023,
+      "createdAt": "2026-12-16T21:06:28Z",
+      "tasks": [],
+      "firstLine": "## Eigene Endrückgabe …-06-R2 · NUMERIK_TEXT_R2_READY",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7786263005,
+      "createdAt": "2026-12-16T21:24:30Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-15"
+      ],
+      "firstLine": "## Eigene vollständige Endrückgabe …-15 · endliche Hinweisredaktion geliefert",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7786568439,
+      "createdAt": "2026-12-16T21:36:35Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-14"
+      ],
+      "firstLine": "## Eigene vollständige Argus-Rückgabe …-14 · RA_REVIEW V1 abgeschlossen",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7786783481,
+      "createdAt": "2026-12-16T21:45:13Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-16"
+      ],
+      "firstLine": "erledigt: Fünf weitere verschiedene Teilaufträge sind tatsächlich zurückgegeben.",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7786807569,
+      "createdAt": "2026-12-16T21:46:11Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-16"
+      ],
+      "firstLine": "erledigt: BQ-LL-G3-MOCK-20261216-16 · started · Auftrag jetzt tatsächlich aufgenommen, Zeitanker 202",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7786812503,
+      "createdAt": "2026-12-16T21:46:23Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-17"
+      ],
+      "firstLine": "erledigt: Argus F01 und der technische Owner belegen dieselbe konkrete Handlungslücke.",
+      "hasF01": true,
+      "hasF02": false
+    },
+    {
+      "id": 7786813692,
+      "createdAt": "2026-12-16T21:46:26Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-18"
+      ],
+      "firstLine": "erledigt: Argus F02 zeigt, dass beim Regelfinden die gesuchte Additionsregel schon sichtbar ist.",
+      "hasF01": false,
+      "hasF02": true
+    },
+    {
+      "id": 7786888447,
+      "createdAt": "2026-12-16T21:49:26Z",
+      "tasks": [],
+      "firstLine": "erledigt: Der Datenautor hat seinen begrenzten Hilfefix geliefert.",
+      "hasF01": true,
+      "hasF02": false
+    },
+    {
+      "id": 7786930550,
+      "createdAt": "2026-12-16T21:51:07Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-16"
+      ],
+      "firstLine": "erledigt: BQ-LL-G3-MOCK-20261216-16 · delivered · eigener begrenzter Prozessdurchgang tatsächlich be",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7786951629,
+      "createdAt": "2026-12-16T21:51:58Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-16"
+      ],
+      "firstLine": "erledigt: BQ-LL-G3-MOCK-20261216-16 · ein begrenzter unabhängiger Prozessdurchgang beendet. Empfehlu",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7786965392,
+      "createdAt": "2026-12-16T21:52:32Z",
+      "tasks": [],
+      "firstLine": "erledigt: Der Raum-/Uhrautor hat seinen begrenzten Hilfefix geliefert.",
+      "hasF01": false,
+      "hasF02": false
+    },
+    {
+      "id": 7787167021,
+      "createdAt": "2026-12-16T22:00:44Z",
+      "tasks": [],
+      "firstLine": "erledigt: Die Korrektur zum Regelfinden ist geliefert.",
+      "hasF01": false,
+      "hasF02": true
+    },
+    {
+      "id": 7787211707,
+      "createdAt": "2026-12-16T22:02:31Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-17"
+      ],
+      "firstLine": "erledigt: Der konkrete Partnerweg für gleichzeitige Programme ist geliefert.",
+      "hasF01": true,
+      "hasF02": false
+    },
+    {
+      "id": 7787491506,
+      "createdAt": "2026-12-16T22:13:48Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-04-R3"
+      ],
+      "firstLine": "erledigt: Der gleiche technische Owner hat R3 abgeschlossen und lokal geprüft.",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7787553663,
+      "createdAt": "2026-12-16T22:16:19Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-19"
+      ],
+      "firstLine": "erledigt: Der korrigierte Lernlabor-2-Stand ist eindeutig eingefroren.",
+      "hasF01": true,
+      "hasF02": false
+    },
+    {
+      "id": 7787554851,
+      "createdAt": "2026-12-16T22:16:22Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-20"
+      ],
+      "firstLine": "erledigt: Der korrigierte Lernlabor-2-Stand ist eindeutig eingefroren.",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7787556510,
+      "createdAt": "2026-12-16T22:16:26Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-21"
+      ],
+      "firstLine": "erledigt: Der korrigierte Lernlabor-2-Stand ist eindeutig eingefroren.",
+      "hasF01": true,
+      "hasF02": true
+    },
+    {
+      "id": 7787557958,
+      "createdAt": "2026-12-16T22:16:29Z",
+      "tasks": [
+        "BQ-LL-G3-MOCK-20261216-22"
+      ],
+      "firstLine": "erledigt: Der korrigierte Lernlabor-2-Stand ist eindeutig eingefroren.",
+      "hasF01": true,
+      "hasF02": true
+    }
+  ]
+}

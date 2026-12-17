@@ -1,0 +1,143 @@
+{
+  "language": "de",
+  "typeId": "G3-PAT-FUNCTION",
+  "taskId": "G3-PAT-FUNCTION:0",
+  "variant": 0,
+  "route": "paper",
+  "title": "Zahlenmaschine",
+  "prompt": "Eine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.",
+  "taskText": "Eingabe-Ausgabe-Beziehungen in Tabellen und Maschinen darstellen.\n\nZahlenmaschine\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\nWertetabelle\nZahlensätze bauen\nAuf Papier / mit Material\nWege vergleichen\nAuf Papier / mit echtem Material\n\nBearbeite denselben Auftrag mit denselben Ausgangsdaten.\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\n\nZeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.\n\nZeige Material, Zeichnung und Begründung einer erwachsenen Person. Die reale Tätigkeit wird hier nicht automatisch bewertet.\n\nMeine Notizen oder Skizzenbeschreibung\n\nZahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen.\n\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen\nZeig mir, wie\nZeig mir ein Beispiel\nZeig mir die Lösung\nDieselbe Aufgabe auf Papier\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\n\nMaterial und Auftrag\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.\n\nMeine Notiz zur tatsächlichen Tätigkeit\nMit Papier oder echtem Material bearbeitet\n\nDeine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.\n\nPapierauftrag herunterladen\nZur Bearbeitung zurück",
+  "support": null,
+  "paper": "Dieselbe Aufgabe auf Papier\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\n\nMaterial und Auftrag\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48. Zeichne eine Ein-Ausgabe-Tabelle mit den beiden gegebenen Paaren. Notiere eine passende Additionszahl und begründe an beiden Paaren, warum sie passt. Bestimme danach die fehlende Ausgabe und Eingabe mit Vorwärts- und Umkehrrechnung. Besprich deine Begründung mit einer erwachsenen Person.\n\nMeine Notiz zur tatsächlichen Tätigkeit\nMit Papier oder echtem Material bearbeitet\n\nDeine Angaben werden zur Besprechung festgehalten. Das ist kein automatisches Richtigurteil.\n\nPapierauftrag herunterladen\nZur Bearbeitung zurück",
+  "footer": "Deine Wege bleiben nur in diesem offenen Fenster.\nMeine Antworten und Schritte speichern (JSON)\nLernlabor 2 herunterladen\nEine frische Kopie von Lernlabor 2. Deine bisherigen Einträge sind nicht enthalten.",
+  "inputs": [
+    {
+      "tag": "TEXTAREA",
+      "id": "nmg-G3-PAT-FUNCTION-0-paper-notes",
+      "type": "textarea",
+      "value": "",
+      "input": "notes",
+      "route": "paper",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "paper-note",
+      "type": "textarea",
+      "value": "",
+      "disabled": false,
+      "aria": null
+    },
+    {
+      "tag": "INPUT",
+      "id": "paper-done",
+      "type": "checkbox",
+      "value": "on",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 1,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {
+    "function-table": {
+      "status": "discuss",
+      "code": "nmg-function-discuss",
+      "evidence": "addition-rule-and-values-checked-explanation-unassessed",
+      "support": {
+        "hintUsed": true,
+        "exampleShown": false,
+        "solutionShown": false,
+        "discussionShown": false
+      }
+    }
+  },
+  "activeElement": "paper-title",
+  "buttons": [
+    {
+      "text": "Wertetabelle",
+      "id": "route-switch-function-table",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Zahlensätze bauen",
+      "id": "route-switch-equations",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Auf Papier / mit Material",
+      "id": "route-switch-paper",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Wege vergleichen",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Auf Papier / mit echtem Material",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "Schritt zurück",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Diesen Weg neu beginnen",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Meine Antwort prüfen",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir, wie",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir ein Beispiel",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Zeig mir die Lösung",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Papierauftrag herunterladen",
+      "id": "",
+      "action": "download-paper",
+      "disabled": false
+    },
+    {
+      "text": "Zur Bearbeitung zurück",
+      "id": "",
+      "action": "close-paper",
+      "disabled": false
+    }
+  ]
+}

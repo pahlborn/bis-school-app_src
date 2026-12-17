@@ -1,0 +1,296 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-07-R3",
+  "previous": "d1c0e0d2969ade3adc26e46e1ff14c56fadd37b2",
+  "staticCases": 8,
+  "unchangedControls": 24,
+  "grammarCases": 8,
+  "browser": "156.0.8078.79",
+  "browserCases": 16,
+  "errors": [],
+  "automaticRequests": 0,
+  "hashes": {
+    "renderer-raum-messen.mjs": "411bb585e299bd13b5f9a80b72749cb093c40e50129e7f98a0ee0e99f09ee7e2",
+    "texte-raum-messen.mjs": "e636547577cf03f3007a41d200f371bdba245b7b024a39516df6843aa8a4bcde",
+    "familie-raum-messen.mjs": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd",
+    "arten-raum-messen.mjs": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894"
+  },
+  "observations": [
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "hintText": "Welche Stunde hat der kurze Zeiger zuletzt passiert?\n\nZähle beim langen Zeiger die Minuten in Fünferschritten und dann die übrigen Minutenstriche.",
+      "steps": [
+        "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.",
+        "Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.",
+        "Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten."
+      ],
+      "solutionText": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nVerfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n20\n25\n30\n35\n\nZähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n35\n38\n\nVerbinde Stunde und Minuten: Die Uhr zeigt 6:38.\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v0-de-390.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "hintText": "Welche Stunde hat der kurze Zeiger zuletzt passiert?\n\nZähle beim langen Zeiger die Minuten in Fünferschritten und dann die übrigen Minutenstriche.",
+      "steps": [
+        "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.",
+        "Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.",
+        "Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten."
+      ],
+      "solutionText": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nVerfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n\nZähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n15\n17\n\nVerbinde Stunde und Minuten: Die Uhr zeigt 2:17.\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v1-de-390.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "hintText": "Suche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?\n\nVerteile den Unterschied der beiden Zahlen gleichmäßig auf die Abstände. Welchen Wert hat ein Abstand?",
+      "steps": [
+        "Suche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.",
+        "Verteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.",
+        "Zähle von 0 g bis zum Zeiger 3 markierte Abstände. Rechne 0 + 3 × 25 = 75 g. Die Modellwaage zeigt 75 g."
+      ],
+      "solutionText": "Suche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.\n\n0\n100\ng\n1\n2\n3\n4\n\nVerteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.\n\n0\n100\ng\n25 g\n\nZähle von 0 g bis zum Zeiger 3 markierte Abstände. Rechne 0 + 3 × 25 = 75 g. Die Modellwaage zeigt 75 g.\n\n0\n100\ng\n25 g\n50 g\n75 g\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v0-de-390.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "hintText": "Suche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?\n\nVerteile den Unterschied der beiden Zahlen gleichmäßig auf die Abstände. Welchen Wert hat ein Abstand?",
+      "steps": [
+        "Suche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.",
+        "Verteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.",
+        "Zähle von 0 g bis zum Zeiger einen markierten Abstand. Rechne 0 + 1 × 50 = 50 g. Die Modellwaage zeigt 50 g."
+      ],
+      "solutionText": "Suche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.\n\n0\n200\ng\n1\n2\n3\n4\n\nVerteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.\n\n0\n200\ng\n50 g\n\nZähle von 0 g bis zum Zeiger einen markierten Abstand. Rechne 0 + 1 × 50 = 50 g. Die Modellwaage zeigt 50 g.\n\n0\n200\ng\n50 g\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v1-de-390.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "hintText": "Find the last hour the short hand passed.\n\nCount the long hand’s minutes in fives, then count any extra minute marks.",
+      "steps": [
+        "The short hand has passed 6 and lies between 6 and 7. The highlighted hour is the last hour it passed.",
+        "Follow the long hand from 12 in groups of five minutes. The 7 marked groups make 35 minutes.",
+        "Then count the 3 individual minute marks highlighted in red: 35 + 3 = 38 minutes."
+      ],
+      "solutionText": "The short hand has passed 6 and lies between 6 and 7. The highlighted hour is the last hour it passed.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nFollow the long hand from 12 in groups of five minutes. The 7 marked groups make 35 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n20\n25\n30\n35\n\nThen count the 3 individual minute marks highlighted in red: 35 + 3 = 38 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n35\n38\n\nCombine the hour and minutes: the clock shows 6:38.\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v0-en-390.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "hintText": "Find the last hour the short hand passed.\n\nCount the long hand’s minutes in fives, then count any extra minute marks.",
+      "steps": [
+        "The short hand has passed 2 and lies between 2 and 3. The highlighted hour is the last hour it passed.",
+        "Follow the long hand from 12 in groups of five minutes. The 3 marked groups make 15 minutes.",
+        "Then count the 2 individual minute marks highlighted in red: 15 + 2 = 17 minutes."
+      ],
+      "solutionText": "The short hand has passed 2 and lies between 2 and 3. The highlighted hour is the last hour it passed.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nFollow the long hand from 12 in groups of five minutes. The 3 marked groups make 15 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n\nThen count the 2 individual minute marks highlighted in red: 15 + 2 = 17 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n15\n17\n\nCombine the hour and minutes: the clock shows 2:17.\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v1-en-390.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "hintText": "Find two numbered marks. How many equal gaps are between them?\n\nShare the difference between those numbers equally across the gaps. What is one gap worth?",
+      "steps": [
+        "Find the numbered marks 0 g and 100 g. Count the marked equal gaps between them: there are 4.",
+        "Share the difference 100 − 0 = 100 g equally across 4 gaps: 100 ÷ 4 = 25. Each gap therefore represents 25 g.",
+        "Count 3 marked gaps from 0 g to the pointer. Work out 0 + 3 × 25 = 75 g. The model scale shows 75 g."
+      ],
+      "solutionText": "Find the numbered marks 0 g and 100 g. Count the marked equal gaps between them: there are 4.\n\n0\n100\ng\n1\n2\n3\n4\n\nShare the difference 100 − 0 = 100 g equally across 4 gaps: 100 ÷ 4 = 25. Each gap therefore represents 25 g.\n\n0\n100\ng\n25 g\n\nCount 3 marked gaps from 0 g to the pointer. Work out 0 + 3 × 25 = 75 g. The model scale shows 75 g.\n\n0\n100\ng\n25 g\n50 g\n75 g\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v0-en-390.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "hintText": "Find two numbered marks. How many equal gaps are between them?\n\nShare the difference between those numbers equally across the gaps. What is one gap worth?",
+      "steps": [
+        "Find the numbered marks 0 g and 200 g. Count the marked equal gaps between them: there are 4.",
+        "Share the difference 200 − 0 = 200 g equally across 4 gaps: 200 ÷ 4 = 50. Each gap therefore represents 50 g.",
+        "Count one marked gap from 0 g to the pointer. Work out 0 + 1 × 50 = 50 g. The model scale shows 50 g."
+      ],
+      "solutionText": "Find the numbered marks 0 g and 200 g. Count the marked equal gaps between them: there are 4.\n\n0\n200\ng\n1\n2\n3\n4\n\nShare the difference 200 − 0 = 200 g equally across 4 gaps: 200 ÷ 4 = 50. Each gap therefore represents 50 g.\n\n0\n200\ng\n50 g\n\nCount one marked gap from 0 g to the pointer. Work out 0 + 1 × 50 = 50 g. The model scale shows 50 g.\n\n0\n200\ng\n50 g\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v1-en-390.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "hintText": "Welche Stunde hat der kurze Zeiger zuletzt passiert?\n\nZähle beim langen Zeiger die Minuten in Fünferschritten und dann die übrigen Minutenstriche.",
+      "steps": [
+        "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.",
+        "Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.",
+        "Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten."
+      ],
+      "solutionText": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nVerfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n20\n25\n30\n35\n\nZähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n35\n38\n\nVerbinde Stunde und Minuten: Die Uhr zeigt 6:38.\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v0-de-1280.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "hintText": "Welche Stunde hat der kurze Zeiger zuletzt passiert?\n\nZähle beim langen Zeiger die Minuten in Fünferschritten und dann die übrigen Minutenstriche.",
+      "steps": [
+        "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.",
+        "Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.",
+        "Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten."
+      ],
+      "solutionText": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nVerfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n\nZähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n15\n17\n\nVerbinde Stunde und Minuten: Die Uhr zeigt 2:17.\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v1-de-1280.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "hintText": "Suche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?\n\nVerteile den Unterschied der beiden Zahlen gleichmäßig auf die Abstände. Welchen Wert hat ein Abstand?",
+      "steps": [
+        "Suche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.",
+        "Verteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.",
+        "Zähle von 0 g bis zum Zeiger 3 markierte Abstände. Rechne 0 + 3 × 25 = 75 g. Die Modellwaage zeigt 75 g."
+      ],
+      "solutionText": "Suche die beschrifteten Marken 0 g und 100 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.\n\n0\n100\ng\n1\n2\n3\n4\n\nVerteile den Unterschied 100 − 0 = 100 g gleichmäßig auf 4 Abstände: 100 ÷ 4 = 25. Jeder Abstand steht deshalb für 25 g.\n\n0\n100\ng\n25 g\n\nZähle von 0 g bis zum Zeiger 3 markierte Abstände. Rechne 0 + 3 × 25 = 75 g. Die Modellwaage zeigt 75 g.\n\n0\n100\ng\n25 g\n50 g\n75 g\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v0-de-1280.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "hintText": "Suche zwei beschriftete Marken. Wie viele gleich große Abstände liegen dazwischen?\n\nVerteile den Unterschied der beiden Zahlen gleichmäßig auf die Abstände. Welchen Wert hat ein Abstand?",
+      "steps": [
+        "Suche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.",
+        "Verteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.",
+        "Zähle von 0 g bis zum Zeiger einen markierten Abstand. Rechne 0 + 1 × 50 = 50 g. Die Modellwaage zeigt 50 g."
+      ],
+      "solutionText": "Suche die beschrifteten Marken 0 g und 200 g. Zähle die markierten gleich großen Abstände dazwischen: Es sind 4.\n\n0\n200\ng\n1\n2\n3\n4\n\nVerteile den Unterschied 200 − 0 = 200 g gleichmäßig auf 4 Abstände: 200 ÷ 4 = 50. Jeder Abstand steht deshalb für 50 g.\n\n0\n200\ng\n50 g\n\nZähle von 0 g bis zum Zeiger einen markierten Abstand. Rechne 0 + 1 × 50 = 50 g. Die Modellwaage zeigt 50 g.\n\n0\n200\ng\n50 g\n\nDies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v1-de-1280.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "en",
+      "width": 1280,
+      "hintText": "Find the last hour the short hand passed.\n\nCount the long hand’s minutes in fives, then count any extra minute marks.",
+      "steps": [
+        "The short hand has passed 6 and lies between 6 and 7. The highlighted hour is the last hour it passed.",
+        "Follow the long hand from 12 in groups of five minutes. The 7 marked groups make 35 minutes.",
+        "Then count the 3 individual minute marks highlighted in red: 35 + 3 = 38 minutes."
+      ],
+      "solutionText": "The short hand has passed 6 and lies between 6 and 7. The highlighted hour is the last hour it passed.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nFollow the long hand from 12 in groups of five minutes. The 7 marked groups make 35 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n20\n25\n30\n35\n\nThen count the 3 individual minute marks highlighted in red: 35 + 3 = 38 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n35\n38\n\nCombine the hour and minutes: the clock shows 6:38.\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v0-en-1280.png"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "en",
+      "width": 1280,
+      "hintText": "Find the last hour the short hand passed.\n\nCount the long hand’s minutes in fives, then count any extra minute marks.",
+      "steps": [
+        "The short hand has passed 2 and lies between 2 and 3. The highlighted hour is the last hour it passed.",
+        "Follow the long hand from 12 in groups of five minutes. The 3 marked groups make 15 minutes.",
+        "Then count the 2 individual minute marks highlighted in red: 15 + 2 = 17 minutes."
+      ],
+      "solutionText": "The short hand has passed 2 and lies between 2 and 3. The highlighted hour is the last hour it passed.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n\nFollow the long hand from 12 in groups of five minutes. The 3 marked groups make 15 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n5\n10\n15\n\nThen count the 2 individual minute marks highlighted in red: 15 + 2 = 17 minutes.\n\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n15\n17\n\nCombine the hour and minutes: the clock shows 2:17.\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "4:40",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-read-v1-en-1280.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "en",
+      "width": 1280,
+      "hintText": "Find two numbered marks. How many equal gaps are between them?\n\nShare the difference between those numbers equally across the gaps. What is one gap worth?",
+      "steps": [
+        "Find the numbered marks 0 g and 100 g. Count the marked equal gaps between them: there are 4.",
+        "Share the difference 100 − 0 = 100 g equally across 4 gaps: 100 ÷ 4 = 25. Each gap therefore represents 25 g.",
+        "Count 3 marked gaps from 0 g to the pointer. Work out 0 + 3 × 25 = 75 g. The model scale shows 75 g."
+      ],
+      "solutionText": "Find the numbered marks 0 g and 100 g. Count the marked equal gaps between them: there are 4.\n\n0\n100\ng\n1\n2\n3\n4\n\nShare the difference 100 − 0 = 100 g equally across 4 gaps: 100 ÷ 4 = 25. Each gap therefore represents 25 g.\n\n0\n100\ng\n25 g\n\nCount 3 marked gaps from 0 g to the pointer. Work out 0 + 3 × 25 = 75 g. The model scale shows 75 g.\n\n0\n100\ng\n25 g\n50 g\n75 g\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v0-en-1280.png"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "en",
+      "width": 1280,
+      "hintText": "Find two numbered marks. How many equal gaps are between them?\n\nShare the difference between those numbers equally across the gaps. What is one gap worth?",
+      "steps": [
+        "Find the numbered marks 0 g and 200 g. Count the marked equal gaps between them: there are 4.",
+        "Share the difference 200 − 0 = 200 g equally across 4 gaps: 200 ÷ 4 = 50. Each gap therefore represents 50 g.",
+        "Count one marked gap from 0 g to the pointer. Work out 0 + 1 × 50 = 50 g. The model scale shows 50 g."
+      ],
+      "solutionText": "Find the numbered marks 0 g and 200 g. Count the marked equal gaps between them: there are 4.\n\n0\n200\ng\n1\n2\n3\n4\n\nShare the difference 200 − 0 = 200 g equally across 4 gaps: 200 ÷ 4 = 50. Each gap therefore represents 50 g.\n\n0\n200\ng\n50 g\n\nCount one marked gap from 0 g to the pointer. Work out 0 + 1 × 50 = 50 g. The model scale shows 50 g.\n\n0\n200\ng\n50 g\n\nThis is one possible complete method. It does not enter an answer in your work.",
+      "inputRetained": "111",
+      "givenAndAriaUnchanged": true,
+      "screenshot": "/tmp/raum-messen-r3-scale-v1-en-1280.png"
+    }
+  ],
+  "limits": [
+    "Own component checks, no independent approval",
+    "Only READ/SCALE shown in real Chromium using page.setContent; no integrated HTML or file opening checked",
+    "No iPad/Safari, screen-reader, child-understanding, learning-effect or real-measurement evidence"
+  ],
+  "commit": "e544e355ddf58098234150d4b076a5e4446222c7",
+  "target": "V2 unchanged",
+  "epic": "BQ-LL-G3-E1",
+  "guide": "ATLAS-EL R03@6b321cdfbfd12bd53513593101fe8397f84bbdff",
+  "reviewedFinalImages": [
+    "/tmp/raum-messen-r3-read-v0-en-390.png",
+    "/tmp/raum-messen-r3-read-v1-de-390.png",
+    "/tmp/raum-messen-r3-scale-v0-de-390.png",
+    "/tmp/raum-messen-r3-scale-v1-en-390.png"
+  ],
+  "executionNotes": [
+    "First focused run completed; own image review found new annotation stroke and new singular wording details.",
+    "One patch call failed before file access because exec-server transport closed; readback proved patch not applied. This was not a passed check.",
+    "After reconnection only the two new details were corrected; the same limited READ/SCALE cases and targeted comparison/grammar checks completed.",
+    "Final screenshot images were actually inspected; no further changes after their recorded hashes."
+  ]
+}

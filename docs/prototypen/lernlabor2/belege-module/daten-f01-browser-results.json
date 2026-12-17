@@ -1,0 +1,141 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-17",
+  "scope": "Actual current owner paper-panel/dispatcher/runtime in an isolated assembly with this module; not the final integrated R3 build",
+  "htmlSha256": "e23e8b04e67fb0082df186d269979e5e71b062bab2f979fd06ff9db390664894",
+  "sourceMatrixSha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+  "ownerFunctionHashes": {
+    "runtime": "65970cb78f62b18f1dcf752997233036563910321d3980e93190ab49f03da1eb",
+    "dispatcher": "a9222f68f506fed29ce998d2c62027123c58d3e6e808d6ce305226745ab2f16c",
+    "helpers": "5c5c889a5732c4a31ab83518f3ddee333f65adda8f3d7946429b607b3784ad19"
+  },
+  "environment": "Installed Chromium / Playwright page.setContent, network blocked",
+  "flows": [
+    {
+      "width": 390,
+      "variant": 0,
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "taskId": "G3-CODE-CONCURRENT:0",
+      "goalId": "G3-CODE-CONCURRENT",
+      "paperTextHashes": {
+        "de": "931d0aa9f3712a27292a3b3850ecdf6d0a8d0a48b8f4a64c4f1529e52728fc0d",
+        "en": "45b7d8b6ec4ad72b8f4a27440d21829d03440d89f17ca600286a2301e2c29ff6"
+      },
+      "routeAndLanguagePreserved": true,
+      "returnAndOtherTaskPreserved": true,
+      "digitalEntry77Preserved": true,
+      "ownNoteAndUngradedFlagPreserved": true,
+      "noAutomaticAssessment": true,
+      "paperEvidence": {
+        "open": true,
+        "note": "Autorprobe 17 Variante 0: Gesprächsnotiz, keine tatsächliche Durchführung.",
+        "done": true,
+        "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme."
+      }
+    },
+    {
+      "width": 390,
+      "variant": 1,
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "taskId": "G3-CODE-CONCURRENT:1",
+      "goalId": "G3-CODE-CONCURRENT",
+      "paperTextHashes": {
+        "de": "125247377cc4c095e7f1d188b343de732ce56843b2f6982e0ac889b56442956a",
+        "en": "19e8357e6b8cce7b84d5ed14ede620ca90e9ded94b85a5e912c12f9ae068068a"
+      },
+      "routeAndLanguagePreserved": true,
+      "returnAndOtherTaskPreserved": true,
+      "digitalEntry77Preserved": true,
+      "ownNoteAndUngradedFlagPreserved": true,
+      "noAutomaticAssessment": true,
+      "paperEvidence": {
+        "open": true,
+        "note": "Autorprobe 17 Variante 1: Gesprächsnotiz, keine tatsächliche Durchführung.",
+        "done": true,
+        "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 2 Felder vorwärts, B 3 Felder. Es gibt 2 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 2 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 2 Felder vorwärtsführen, jeder B-Befehl 3 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 2 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme."
+      }
+    },
+    {
+      "width": 1280,
+      "variant": 0,
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "taskId": "G3-CODE-CONCURRENT:0",
+      "goalId": "G3-CODE-CONCURRENT",
+      "paperTextHashes": {
+        "de": "931d0aa9f3712a27292a3b3850ecdf6d0a8d0a48b8f4a64c4f1529e52728fc0d",
+        "en": "45b7d8b6ec4ad72b8f4a27440d21829d03440d89f17ca600286a2301e2c29ff6"
+      },
+      "routeAndLanguagePreserved": true,
+      "returnAndOtherTaskPreserved": true,
+      "digitalEntry77Preserved": true,
+      "ownNoteAndUngradedFlagPreserved": true,
+      "noAutomaticAssessment": true,
+      "paperEvidence": {
+        "open": true,
+        "note": "Autorprobe 17 Variante 0: Gesprächsnotiz, keine tatsächliche Durchführung.",
+        "done": true,
+        "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme."
+      }
+    },
+    {
+      "width": 1280,
+      "variant": 1,
+      "seed": {
+        "rates": [
+          2,
+          3
+        ],
+        "beats": 2
+      },
+      "taskId": "G3-CODE-CONCURRENT:1",
+      "goalId": "G3-CODE-CONCURRENT",
+      "paperTextHashes": {
+        "de": "125247377cc4c095e7f1d188b343de732ce56843b2f6982e0ac889b56442956a",
+        "en": "19e8357e6b8cce7b84d5ed14ede620ca90e9ded94b85a5e912c12f9ae068068a"
+      },
+      "routeAndLanguagePreserved": true,
+      "returnAndOtherTaskPreserved": true,
+      "digitalEntry77Preserved": true,
+      "ownNoteAndUngradedFlagPreserved": true,
+      "noAutomaticAssessment": true,
+      "paperEvidence": {
+        "open": true,
+        "note": "Autorprobe 17 Variante 1: Gesprächsnotiz, keine tatsächliche Durchführung.",
+        "done": true,
+        "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 2 Felder vorwärts, B 3 Felder. Es gibt 2 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 2 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 2 Felder vorwärtsführen, jeder B-Befehl 3 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 2 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme."
+      }
+    }
+  ],
+  "pageErrors": [],
+  "automaticRequests": [],
+  "physicalActivity": "NOT_TESTED; the checked flag is deliberately synthetic UI self-report test data, not evidence of real execution",
+  "limitations": "No digital concurrent editor added. No global catalog/other-family regression, device/Safari/screen reader/learning outcome or independent approval.",
+  "firstFailedProbe": "/tmp/dlc-17-browser-failure.json",
+  "visualObservation": {
+    "reviewer": "Author, actual image inspection after the functional probe",
+    "status": "Open shell visibility finding; not a module text/reducer change",
+    "observation": "At 390px the inherited sticky main task prompt overlays part of paper step 1 in the captured panel images. The complete instruction remains present in panel text and JSON export.",
+    "images": [
+      "/tmp/dlc-17-paper-v0-de-390.png",
+      "/tmp/dlc-17-paper-v1-en-390.png"
+    ],
+    "owner": "Technical shell owner and Atlas directly informed; no shell/CSS edit in task 17"
+  }
+}

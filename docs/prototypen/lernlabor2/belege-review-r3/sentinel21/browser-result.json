@@ -1,0 +1,1953 @@
+{
+  "task": "BQ-LL-G3-MOCK-20261216-21",
+  "startedAt": "2026-12-16T22:22:59.900Z",
+  "ref": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "html": {
+    "bytes": 3393554,
+    "sha256": "214904b0f3f389a762f468db8df24a5635c5ccfdc257841219c856b4eef0a71b"
+  },
+  "node": "v24.22.1",
+  "browser": "156.0.8078.79",
+  "tests": [
+    {
+      "id": "R31-cards-real-selection-390",
+      "width": 390,
+      "status": "PASS",
+      "englishTypes": 5,
+      "selected": "G3-NUM-READ:0",
+      "screenshot": "/tmp/sentinel-ll2-21-r3/selected-task-390.png",
+      "durationMs": 1217
+    },
+    {
+      "id": "R31-cards-real-selection-820",
+      "width": 820,
+      "status": "PASS",
+      "englishTypes": 5,
+      "selected": "G3-NUM-READ:0",
+      "screenshot": "/tmp/sentinel-ll2-21-r3/selected-task-820.png",
+      "durationMs": 952
+    },
+    {
+      "id": "R31-cards-real-selection-1280",
+      "width": 1280,
+      "status": "PASS",
+      "englishTypes": 5,
+      "selected": "G3-NUM-READ:0",
+      "screenshot": "/tmp/sentinel-ll2-21-r3/selected-task-1280.png",
+      "durationMs": 933
+    },
+    {
+      "id": "R32-keyboard-search-caret-390",
+      "width": 390,
+      "status": "PASS",
+      "trace": [
+        {
+          "value": "G",
+          "start": 1,
+          "end": 1
+        },
+        {
+          "value": "G3",
+          "start": 2,
+          "end": 2
+        },
+        {
+          "value": "G3-",
+          "start": 3,
+          "end": 3
+        },
+        {
+          "value": "G3-T",
+          "start": 4,
+          "end": 4
+        },
+        {
+          "value": "G3-TI",
+          "start": 5,
+          "end": 5
+        },
+        {
+          "value": "G3-TIM",
+          "start": 6,
+          "end": 6
+        },
+        {
+          "value": "G3-TIME",
+          "start": 7,
+          "end": 7
+        },
+        {
+          "value": "G3-TIME-",
+          "start": 8,
+          "end": 8
+        },
+        {
+          "value": "G3-TIME-S",
+          "start": 9,
+          "end": 9
+        },
+        {
+          "value": "G3-TIME-SE",
+          "start": 10,
+          "end": 10
+        },
+        {
+          "value": "G3-TIME-SET",
+          "start": 11,
+          "end": 11
+        }
+      ],
+      "screenshot": "/tmp/sentinel-ll2-21-r3/search-return-390.png",
+      "durationMs": 1057
+    },
+    {
+      "id": "R32-keyboard-search-caret-1280",
+      "width": 1280,
+      "status": "PASS",
+      "trace": [
+        {
+          "value": "G",
+          "start": 1,
+          "end": 1
+        },
+        {
+          "value": "G3",
+          "start": 2,
+          "end": 2
+        },
+        {
+          "value": "G3-",
+          "start": 3,
+          "end": 3
+        },
+        {
+          "value": "G3-T",
+          "start": 4,
+          "end": 4
+        },
+        {
+          "value": "G3-TI",
+          "start": 5,
+          "end": 5
+        },
+        {
+          "value": "G3-TIM",
+          "start": 6,
+          "end": 6
+        },
+        {
+          "value": "G3-TIME",
+          "start": 7,
+          "end": 7
+        },
+        {
+          "value": "G3-TIME-",
+          "start": 8,
+          "end": 8
+        },
+        {
+          "value": "G3-TIME-S",
+          "start": 9,
+          "end": 9
+        },
+        {
+          "value": "G3-TIME-SE",
+          "start": 10,
+          "end": 10
+        },
+        {
+          "value": "G3-TIME-SET",
+          "start": 11,
+          "end": 11
+        }
+      ],
+      "screenshot": "/tmp/sentinel-ll2-21-r3/search-return-1280.png",
+      "durationMs": 1101
+    },
+    {
+      "id": "R33-state-panels-export-390",
+      "width": 390,
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: {\"status\":\"revise\",\"code\":\"nmg-revise\",\"evidence\":\"model-and-entered-answer\",\"support\":{\"hintUsed\":false,\"exampleShown\":false,\"solutionShown\":false,\"discussionShown\":false}}\n\n'revise' !== 'match'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"status\":\"revise\",\"code\":\"nmg-revise\",\"evidence\":\"model-and-entered-answer\",\"support\":{\"hintUsed\":false,\"exampleShown\":false,\"solutionShown\":false,\"discussionShown\":false}}\n\n'revise' !== 'match'\n\n    at check (file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:12:182)\n    at async file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:27:361\n    at async run (file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:15:520)\n    at async file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:26:30",
+      "current": {
+        "task": {
+          "id": "G3-NUM-READ:0",
+          "typeId": "G3-NUM-READ",
+          "variant": 0,
+          "goalId": "G3-NUM-READ",
+          "family": "numerik-geld",
+          "solutionMode": "worked",
+          "modelKind": "place",
+          "seed": {
+            "mode": "read",
+            "number": 607
+          },
+          "prompt": {
+            "de": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+            "en": "Write “six hundred seven” as a numeral and show it on a place-value chart."
+          },
+          "paper": {
+            "de": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel. Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+            "en": "Write “six hundred seven” as a numeral and show it on a place-value chart. Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange."
+          },
+          "routes": [
+            "material",
+            "chart",
+            "paper"
+          ],
+          "defaultRoute": "material",
+          "exampleIndex": 0
+        },
+        "route": "material",
+        "ways": {
+          "material": {
+            "answer": "7608",
+            "notes": "",
+            "error": null,
+            "history": [
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    3,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    4,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    5,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    1
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    2
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    3
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    4
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    5
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    6
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              }
+            ],
+            "fields": {
+              "h": "",
+              "z": "",
+              "e": "",
+              "h2": "",
+              "z2": "",
+              "e2": ""
+            },
+            "counts": [
+              [
+                6,
+                0,
+                7
+              ]
+            ],
+            "removed": [
+              0,
+              0,
+              0
+            ],
+            "exchanges": []
+          },
+          "chart": {
+            "answer": "",
+            "notes": "",
+            "error": null,
+            "history": [],
+            "fields": {
+              "h": "",
+              "z": "",
+              "e": "",
+              "h2": "",
+              "z2": "",
+              "e2": ""
+            },
+            "counts": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "removed": [
+              0,
+              0,
+              0
+            ],
+            "exchanges": []
+          },
+          "paper": {
+            "answer": "",
+            "notes": "",
+            "error": null,
+            "history": [],
+            "fields": {}
+          }
+        },
+        "checks": {
+          "material": {
+            "status": "revise",
+            "code": "nmg-revise",
+            "evidence": "model-and-entered-answer",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false,
+              "discussionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false,
+          "discussionShown": false
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "incomplete",
+              "code": "nmg-answer",
+              "evidence": "model-and-entered-answer",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false,
+                "discussionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 2,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 3,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 5,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 6,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 7,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 8,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 9,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 10,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 11,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 12,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 13,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 14,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "6"
+            }
+          },
+          {
+            "sequence": 16,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "60"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "608"
+            }
+          },
+          {
+            "sequence": 18,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "nmg-revise",
+              "evidence": "model-and-entered-answer",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false,
+                "discussionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "7608"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "nmg-revise",
+              "evidence": "model-and-entered-answer",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false,
+                "discussionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "material",
+        "paper": {
+          "open": false,
+          "note": "",
+          "done": false
+        }
+      },
+      "durationMs": 1040,
+      "screenshot": "/tmp/sentinel-ll2-21-r3/failed-R33-state-panels-export-390.png"
+    },
+    {
+      "id": "R33-state-panels-export-1280",
+      "width": 1280,
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: {\"status\":\"revise\",\"code\":\"nmg-revise\",\"evidence\":\"model-and-entered-answer\",\"support\":{\"hintUsed\":false,\"exampleShown\":false,\"solutionShown\":false,\"discussionShown\":false}}\n\n'revise' !== 'match'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: {\"status\":\"revise\",\"code\":\"nmg-revise\",\"evidence\":\"model-and-entered-answer\",\"support\":{\"hintUsed\":false,\"exampleShown\":false,\"solutionShown\":false,\"discussionShown\":false}}\n\n'revise' !== 'match'\n\n    at check (file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:12:182)\n    at async file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:27:361\n    at async run (file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:15:520)\n    at async file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:26:30",
+      "current": {
+        "task": {
+          "id": "G3-NUM-READ:0",
+          "typeId": "G3-NUM-READ",
+          "variant": 0,
+          "goalId": "G3-NUM-READ",
+          "family": "numerik-geld",
+          "solutionMode": "worked",
+          "modelKind": "place",
+          "seed": {
+            "mode": "read",
+            "number": 607
+          },
+          "prompt": {
+            "de": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel.",
+            "en": "Write “six hundred seven” as a numeral and show it on a place-value chart."
+          },
+          "paper": {
+            "de": "Schreibe „sechshundertsieben“ als Zahl und zeige sie in einer Stellenwerttafel. Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+            "en": "Write “six hundred seven” as a numeral and show it on a place-value chart. Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange."
+          },
+          "routes": [
+            "material",
+            "chart",
+            "paper"
+          ],
+          "defaultRoute": "material",
+          "exampleIndex": 0
+        },
+        "route": "material",
+        "ways": {
+          "material": {
+            "answer": "7608",
+            "notes": "",
+            "error": null,
+            "history": [
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    3,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    4,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    5,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    0
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    1
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    2
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    3
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    4
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    5
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              },
+              {
+                "answer": "",
+                "notes": "",
+                "error": null,
+                "fields": {
+                  "h": "",
+                  "z": "",
+                  "e": "",
+                  "h2": "",
+                  "z2": "",
+                  "e2": ""
+                },
+                "counts": [
+                  [
+                    6,
+                    0,
+                    6
+                  ]
+                ],
+                "removed": [
+                  0,
+                  0,
+                  0
+                ],
+                "exchanges": []
+              }
+            ],
+            "fields": {
+              "h": "",
+              "z": "",
+              "e": "",
+              "h2": "",
+              "z2": "",
+              "e2": ""
+            },
+            "counts": [
+              [
+                6,
+                0,
+                7
+              ]
+            ],
+            "removed": [
+              0,
+              0,
+              0
+            ],
+            "exchanges": []
+          },
+          "chart": {
+            "answer": "",
+            "notes": "",
+            "error": null,
+            "history": [],
+            "fields": {
+              "h": "",
+              "z": "",
+              "e": "",
+              "h2": "",
+              "z2": "",
+              "e2": ""
+            },
+            "counts": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "removed": [
+              0,
+              0,
+              0
+            ],
+            "exchanges": []
+          },
+          "paper": {
+            "answer": "",
+            "notes": "",
+            "error": null,
+            "history": [],
+            "fields": {}
+          }
+        },
+        "checks": {
+          "material": {
+            "status": "revise",
+            "code": "nmg-revise",
+            "evidence": "model-and-entered-answer",
+            "support": {
+              "hintUsed": false,
+              "exampleShown": false,
+              "solutionShown": false,
+              "discussionShown": false
+            }
+          }
+        },
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false,
+          "discussionShown": false
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "incomplete",
+              "code": "nmg-answer",
+              "evidence": "model-and-entered-answer",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false,
+                "discussionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 2,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 3,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 4,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 5,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 6,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 7,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 0,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 8,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 9,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 10,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 11,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 12,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 13,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 14,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "piece",
+              "board": 0,
+              "index": 2,
+              "delta": 1
+            }
+          },
+          {
+            "sequence": 15,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "6"
+            }
+          },
+          {
+            "sequence": 16,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "60"
+            }
+          },
+          {
+            "sequence": 17,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "608"
+            }
+          },
+          {
+            "sequence": 18,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "nmg-revise",
+              "evidence": "model-and-entered-answer",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false,
+                "discussionShown": false
+              }
+            }
+          },
+          {
+            "sequence": 19,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "model-action",
+            "action": {
+              "type": "answer",
+              "value": "7608"
+            }
+          },
+          {
+            "sequence": 20,
+            "taskId": "G3-NUM-READ:0",
+            "routeId": "material",
+            "kind": "check",
+            "result": {
+              "status": "revise",
+              "code": "nmg-revise",
+              "evidence": "model-and-entered-answer",
+              "support": {
+                "hintUsed": false,
+                "exampleShown": false,
+                "solutionShown": false,
+                "discussionShown": false
+              }
+            }
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": "material",
+        "paper": {
+          "open": false,
+          "note": "",
+          "done": false
+        }
+      },
+      "durationMs": 1182,
+      "screenshot": "/tmp/sentinel-ll2-21-r3/failed-R33-state-panels-export-1280.png"
+    },
+    {
+      "id": "R34-F02-rule-phase-0",
+      "width": 390,
+      "status": "PASS",
+      "variant": 0,
+      "route": "function-table",
+      "seed": {
+        "rule": 7,
+        "given": [
+          [
+            12,
+            19
+          ],
+          [
+            20,
+            27
+          ]
+        ],
+        "input": 35,
+        "output": 48
+      },
+      "independentExpected": {
+        "rule": 7,
+        "out": 42,
+        "in": 41
+      },
+      "wrongProposalOpenedApplication": true,
+      "wrongVisible": "Eingabe\t→\tAusgabe\n12\t→\t19\n20\t→\t27\nMeine passende Additionszahl\nWarum passt dein Regelvorschlag zu beiden Paaren?\n\nDie Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen.\n\nEingabe\t→\tAusgabe\n35\t→\t\nAusgabe\n\n\nEingabe\n\t→\t48\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen",
+      "finalCheck": {
+        "status": "discuss",
+        "code": "nmg-function-discuss",
+        "evidence": "addition-rule-and-values-checked-explanation-unassessed",
+        "support": {
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false,
+          "discussionShown": false
+        }
+      },
+      "solution": "Lösung angezeigt\n\nEine Maschine macht aus 12 die 19 und aus 20 die 27. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 35 und die Eingabe zu Ausgabe 48.\n\n19 − 12 = 7; also 12 + 7 = 19.\n27 − 20 = 7; also 20 + 7 = 27.\nBei beiden Paaren wird dieselbe Zahl addiert. Eine passende Additionsregel ist +7.\n35 + 7 = 42. Das ist die fehlende Ausgabe.\n48 − 7 = 41. Die Umkehrung nimmt die addierte Zahl zurück und findet die Eingabe.\nProbe: 41 + 7 = 48.\n\nDie Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+      "durationMs": 2081
+    },
+    {
+      "id": "R34-F02-rule-phase-1",
+      "width": 1280,
+      "status": "PASS",
+      "variant": 1,
+      "route": "equations",
+      "seed": {
+        "rule": 6,
+        "given": [
+          [
+            10,
+            16
+          ],
+          [
+            20,
+            26
+          ]
+        ],
+        "input": 32,
+        "output": 47
+      },
+      "independentExpected": {
+        "rule": 6,
+        "out": 38,
+        "in": 41
+      },
+      "wrongProposalOpenedApplication": true,
+      "wrongVisible": "Eingabe\t→\tAusgabe\n10\t→\t16\n20\t→\t26\nMeine passende Additionszahl\nWarum passt dein Regelvorschlag zu beiden Paaren?\n\nDie Additionszahl und deine Rechenwerte werden geprüft. Deine freie Begründung wird gemeinsam besprochen.\n\nEingabe\t→\tAusgabe\n32\t→\t\nAusgabe\n\n\nEingabe\n\t→\t47\n\n32 + 7 = ?; 47 − 7 = ?\n\nVorwärtskette\nRückwärtskette\nSchritt zurück\nDiesen Weg neu beginnen\nMeine Antwort prüfen",
+      "finalCheck": {
+        "status": "discuss",
+        "code": "nmg-function-discuss",
+        "evidence": "addition-rule-and-values-checked-explanation-unassessed",
+        "support": {
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false,
+          "discussionShown": false
+        }
+      },
+      "solution": "Lösung angezeigt\n\nEine Maschine macht aus 10 die 16 und aus 20 die 26. Finde eine passende Additionsregel und begründe sie an beiden Paaren. Bestimme danach die Ausgabe zu Eingabe 32 und die Eingabe zu Ausgabe 47.\n\n16 − 10 = 6; also 10 + 6 = 16.\n26 − 20 = 6; also 20 + 6 = 26.\nBei beiden Paaren wird dieselbe Zahl addiert. Eine passende Additionsregel ist +6.\n32 + 6 = 38. Das ist die fehlende Ausgabe.\n47 − 6 = 41. Die Umkehrung nimmt die addierte Zahl zurück und findet die Eingabe.\nProbe: 41 + 6 = 47.\n\nDie Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+      "durationMs": 1867
+    },
+    {
+      "id": "R35-F01-five-visible-steps-0",
+      "width": 390,
+      "status": "PASS",
+      "variant": 0,
+      "language": "de",
+      "seed": {
+        "rates": [
+          1,
+          2
+        ],
+        "beats": 3
+      },
+      "instruction": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal 1 Feld vorwärts, B 2 Felder. Es gibt 3 gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen 3 einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll 1 Feld vorwärtsführen, jeder B-Befehl 2 Felder. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit 3 gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+      "positions": [
+        {
+          "step": 1,
+          "top": 129.78125,
+          "bottom": 151.78125,
+          "hitWithinPanel": true,
+          "promptPosition": "static"
+        },
+        {
+          "step": 2,
+          "top": 130.09375,
+          "bottom": 152.09375,
+          "hitWithinPanel": true,
+          "promptPosition": "static"
+        },
+        {
+          "step": 3,
+          "top": 130.40625,
+          "bottom": 152.40625,
+          "hitWithinPanel": true,
+          "promptPosition": "static"
+        },
+        {
+          "step": 4,
+          "top": 130.09375,
+          "bottom": 152.09375,
+          "hitWithinPanel": true,
+          "promptPosition": "static"
+        },
+        {
+          "step": 5,
+          "top": 130.40625,
+          "bottom": 152.40625,
+          "hitWithinPanel": true,
+          "promptPosition": "static"
+        }
+      ],
+      "realActivityAutomaticallyAssessed": false,
+      "exportPath": "/tmp/sentinel-ll2-21-r3/F01-paper-export-0.json",
+      "durationMs": 783
+    },
+    {
+      "id": "R35-F01-five-visible-steps-1",
+      "width": 1280,
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n  'Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\\n' +\n    '\\n' +\n+   'Starting task: Both figures start at 0. A moves 1 cell forward per signal and B moves 2 cells. There are 3 shared signals.\\n' +\n-   'Starting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.\\n' +\n    '\\n' +\n+   '1. Write: Label one strip A and the other B. Write 3 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 1 cell forward; each B instruction should move 2 cells. Read both sequences together.\\n' +\n-   '1. Write: Label one strip A and the other B. Write 2 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 2 cells forward; each B instruction should move 3 cells. Read both sequences together.\\n' +\n    '\\n' +\n    '2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\\n' +\n    '\\n' +\n    '3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\\n' +\n    '\\n' +\n    '4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\\n' +\n    '\\n' +\n+   '5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 3 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\\n' +\n-   '5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 2 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\\n' +\n    '\\n' +\n    'Acting together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.'\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n  'Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\\n' +\n    '\\n' +\n+   'Starting task: Both figures start at 0. A moves 1 cell forward per signal and B moves 2 cells. There are 3 shared signals.\\n' +\n-   'Starting task: Both figures start at 0. A moves 2 cells forward per signal and B moves 3 cells. There are 2 shared signals.\\n' +\n    '\\n' +\n+   '1. Write: Label one strip A and the other B. Write 3 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 1 cell forward; each B instruction should move 2 cells. Read both sequences together.\\n' +\n-   '1. Write: Label one strip A and the other B. Write 2 separate, numbered movement instructions on each strip yourselves. Each A instruction should move 2 cells forward; each B instruction should move 3 cells. Read both sequences together.\\n' +\n    '\\n' +\n    '2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\\n' +\n    '\\n' +\n    '3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\\n' +\n    '\\n' +\n    '4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\\n' +\n    '\\n' +\n+   '5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 3 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\\n' +\n-   '5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with 2 shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\\n' +\n    '\\n' +\n    'Acting together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs.'\n\n    at file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:41:2176\n    at async run (file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:15:520)\n    at async file:///tmp/sentinel-ll2-21-r3/browser-delta.mjs:40:59",
+      "current": {
+        "task": {
+          "id": "G3-CODE-CONCURRENT:1",
+          "typeId": "G3-CODE-CONCURRENT",
+          "variant": 1,
+          "goalId": "G3-CODE-CONCURRENT",
+          "kind": "code-concurrent",
+          "seed": {
+            "rates": [
+              2,
+              3
+            ],
+            "beats": 2
+          },
+          "routes": [
+            "parallel-tracks",
+            "beat-table"
+          ],
+          "defaultRoute": "parallel-tracks",
+          "prompt": {
+            "de": "A geht je Takt 2 Feld(er), B geht 3. Beide starten gleichzeitig bei 0. Sage ihre Positionen nach jedem von 2 gemeinsamen Takten voraus. Vergleiche anschließend mit nacheinander.",
+            "en": "A moves 2 cell(s) per beat and B moves 3. Both start together at 0. Predict both positions after each of 2 shared beats. Then compare with taking turns."
+          },
+          "synthetic": true,
+          "paper": {
+            "de": "Material: zwei Figuren, zwei Papierstreifen, Stift, zwei Feldreihen mit je einem Startfeld 0 und eine eigene Tabelle „Signal | Position A | Position B“.\n\nAusgangsauftrag: Beide Figuren starten bei 0. A bewegt sich je Signal {a} {unitA} vorwärts, B {b} {unitB}. Es gibt {beats} gemeinsame Signale.\n\n1. Schreiben: Beschriftet einen Streifen mit A und einen mit B. Schreibt selbst auf jeden Streifen {beats} einzelne, nummerierte Bewegungsbefehle. Jeder A-Befehl soll {a} {unitA} vorwärtsführen, jeder B-Befehl {b} {unitB}. Lest beide Folgen gemeinsam.\n\n2. Gemeinsam ausführen: Vereinbart ein gemeinsames Signal. Bei jedem Signal führt jede Figur genau die nächste Anweisung ihres Streifens aus. Notiert nach jedem Signal beide Positionen in eurer Tabelle.\n\n3. Seriell vergleichen: Setzt beide Figuren auf 0 zurück. Führt dieselben Streifen nacheinander aus: zuerst A vollständig, dann B vollständig. Notiert nach jeder Anweisung beide Positionen. Vergleicht mit dem gemeinsamen Ablauf: Wann bewegt sich welche Figur, wann wartet sie?\n\n4. Ändern und vorher vorhersagen: Ändert genau einen Befehl in nur einem Streifen, etwa seine Schrittweite oder Richtung. Markiert alten und neuen Befehl. Notiert VOR dem erneuten Ausführen eure erwartete Wirkung auf beide Folgen.\n\n5. Erneut ausführen und besprechen: Setzt beide Figuren auf 0 zurück und führt die geänderte und die unveränderte Folge wieder mit {beats} gemeinsamen Signalen aus. Notiert die Positionen. Vergleicht eure Vorhersage mit der Beobachtung und erklärt Unterschiede einem Menschen. Bewahrt beide Streifen, Tabellen, Vorhersage und Beobachtung als Besprechungsbelege auf.\n\nBeim gemeinsamen Handeln werden zwei gleichzeitige Folgen sichtbar. Eine Bildschirmnotiz oder Tätigkeitsangabe beweist weder die reale Durchführung noch die Richtigkeit eurer Programme.",
+            "en": "Materials: two figures, two paper strips, a pencil, two rows of cells each with a starting cell 0, and your own table headed “Signal | Position A | Position B”.\n\nStarting task: Both figures start at 0. A moves {a} {unitA} forward per signal and B moves {b} {unitB}. There are {beats} shared signals.\n\n1. Write: Label one strip A and the other B. Write {beats} separate, numbered movement instructions on each strip yourselves. Each A instruction should move {a} {unitA} forward; each B instruction should move {b} {unitB}. Read both sequences together.\n\n2. Run together: Agree on a shared signal. On each signal, each figure carries out exactly the next instruction on its strip. Record both positions in your table after every signal.\n\n3. Compare in sequence: Reset both figures to 0. Run the same strips one after the other: all of A first, then all of B. Record both positions after every instruction. Compare with the shared run: When does each figure move, and when does it wait?\n\n4. Change and predict first: Change exactly one instruction on just one strip, such as its distance or direction. Mark the old and new instructions. BEFORE running again, record your predicted effect on both sequences.\n\n5. Run again and discuss: Reset both figures to 0 and run the changed and unchanged sequences again with {beats} shared signals. Record the positions. Compare your prediction with the observation and explain differences to a person. Keep both strips, tables, prediction and observation for discussion.\n\nActing together makes the two concurrent sequences visible. A screen note or activity report cannot verify a real activity or the correctness of your programs."
+          }
+        },
+        "route": "parallel-tracks",
+        "ways": {
+          "parallel-tracks": {
+            "answer": "",
+            "note": "",
+            "fields": {},
+            "history": [],
+            "error": null,
+            "table": [
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "tick": 0,
+            "sequential": 0
+          },
+          "beat-table": {
+            "answer": "",
+            "note": "",
+            "fields": {},
+            "history": [],
+            "error": null,
+            "table": [
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ]
+            ],
+            "tick": 0,
+            "sequential": 0
+          }
+        },
+        "checks": {},
+        "compare": false,
+        "support": {
+          "kind": null,
+          "hintIndex": 0,
+          "hintUsed": false,
+          "exampleShown": false,
+          "solutionShown": false,
+          "discussionShown": false
+        },
+        "events": [
+          {
+            "sequence": 1,
+            "taskId": "G3-CODE-CONCURRENT:1",
+            "routeId": "parallel-tracks",
+            "kind": "paper-view",
+            "open": true
+          },
+          {
+            "sequence": 2,
+            "taskId": "G3-CODE-CONCURRENT:1",
+            "routeId": "parallel-tracks",
+            "kind": "paper-self-report",
+            "done": true
+          }
+        ],
+        "note": "",
+        "judgment": "",
+        "adultOpen": false,
+        "lastUsedRoute": null,
+        "paper": {
+          "open": true,
+          "note": "Synthetic QA note; no real partner activity observed.",
+          "done": true
+        }
+      },
+      "durationMs": 778,
+      "screenshot": "/tmp/sentinel-ll2-21-r3/failed-R35-F01-five-visible-steps-1.png"
+    },
+    {
+      "id": "R36-BQ-known-leaks-and-safe-exact-hint",
+      "width": 1280,
+      "status": "PASS",
+      "blocked": [
+        {
+          "id": "BQ:poetry:foundation:neuland",
+          "variant": 1,
+          "hintDisabled": true
+        },
+        {
+          "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+          "variant": 0,
+          "hintDisabled": true
+        },
+        {
+          "id": "BQ:forces:bank:CHAMP_MC",
+          "variant": 0,
+          "hintDisabled": true
+        }
+      ],
+      "approvedCase": "BQ:numbers:generator:placeValue@0",
+      "exactText": "Check the place values and the direction of each jump. Work one step at a time.",
+      "durationMs": 581
+    },
+    {
+      "id": "R37-three-BQ-answer-forms-regression",
+      "width": 1280,
+      "status": "PASS",
+      "cases": [
+        {
+          "kind": "mc",
+          "id": "numbers:generator:clockRead",
+          "variant": 0,
+          "visual": {
+            "x": 487,
+            "y": 97.875,
+            "width": 566,
+            "height": 217.1875
+          }
+        },
+        {
+          "kind": "type",
+          "id": "numbers:generator:expandedZeroQ",
+          "variant": 1,
+          "visual": null
+        },
+        {
+          "kind": "order",
+          "id": "forces:order:SCI_ORDER",
+          "variant": 0,
+          "visual": null
+        }
+      ],
+      "durationMs": 1496
+    },
+    {
+      "id": "R38-caret-countermutation-detected",
+      "width": 1280,
+      "status": "PASS",
+      "baseline": "G3",
+      "mutation": "Ignore input selection restoration in isolated page prototype",
+      "mutant": "3G",
+      "detected": true,
+      "durationMs": 489
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "screens": [
+    "/tmp/sentinel-ll2-21-r3/subject-cards-390.png",
+    "/tmp/sentinel-ll2-21-r3/selected-task-390.png",
+    "/tmp/sentinel-ll2-21-r3/subject-cards-820.png",
+    "/tmp/sentinel-ll2-21-r3/selected-task-820.png",
+    "/tmp/sentinel-ll2-21-r3/subject-cards-1280.png",
+    "/tmp/sentinel-ll2-21-r3/selected-task-1280.png",
+    "/tmp/sentinel-ll2-21-r3/search-return-390.png",
+    "/tmp/sentinel-ll2-21-r3/search-return-1280.png",
+    "/tmp/sentinel-ll2-21-r3/failed-R33-state-panels-export-390.png",
+    "/tmp/sentinel-ll2-21-r3/failed-R33-state-panels-export-1280.png",
+    "/tmp/sentinel-ll2-21-r3/F02-solution-0.png",
+    "/tmp/sentinel-ll2-21-r3/F02-solution-1.png",
+    "/tmp/sentinel-ll2-21-r3/F01-paper-0-390.png",
+    "/tmp/sentinel-ll2-21-r3/F01-paper-1-1280.png",
+    "/tmp/sentinel-ll2-21-r3/failed-R35-F01-five-visible-steps-1.png",
+    "/tmp/sentinel-ll2-21-r3/BQ-approved-hint.png"
+  ],
+  "finishedAt": "2026-12-16T22:23:17.423Z"
+}

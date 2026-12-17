@@ -1,0 +1,74 @@
+{
+  "scope": "Only six owned completed clean product worktrees whose exact HEADs are already reachable from the actual remote artifact reference, and the owned clean detached governance reader. No force, branches retained, main untouched. Temporary full HTML test copies removed; primary deliverable remains.",
+  "preflightCorrection": {
+    "firstAttempt": "Aborted before any removal: local remote-tracking ref did not exist.",
+    "secondAttempt": "Read-only git ls-remote confirmed actual branch head; no Git configuration or tool changes."
+  },
+  "remoteBranchHeadVerified": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+  "productWorktrees": [
+    {
+      "path": "/workspace/work/bq-grade3-daten-20261216",
+      "head": "663c0f3d5f466f909c7a0af7bedc132262068cc8",
+      "clean": true,
+      "reachableFromPushedArtifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c"
+    },
+    {
+      "path": "/workspace/work/bq-grade3-hint-review-20261216",
+      "head": "e0af27fc34a122dd6432ec7ad01e9e686a107505",
+      "clean": true,
+      "reachableFromPushedArtifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c"
+    },
+    {
+      "path": "/workspace/work/bq-grade3-numerik-20261216",
+      "head": "1ef7d6ca3bb2bb5c3ca91ab0e2be1c0b55ee2d00",
+      "clean": true,
+      "reachableFromPushedArtifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c"
+    },
+    {
+      "path": "/workspace/work/bq-grade3-owner-20261216",
+      "head": "c4cc5bde468a50476b8f3719decc62981ba89eff",
+      "clean": true,
+      "reachableFromPushedArtifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c"
+    },
+    {
+      "path": "/workspace/work/bq-grade3-raum-20261216",
+      "head": "e544e355ddf58098234150d4b076a5e4446222c7",
+      "clean": true,
+      "reachableFromPushedArtifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c"
+    },
+    {
+      "path": "/workspace/work/bq-grade3-research-20261216",
+      "head": "d4929a2b561efdb13ba15e55bbe304e671d98049",
+      "clean": true,
+      "reachableFromPushedArtifactRef": "411533255ea4ae2c1c93da5d4ff53181321e0c7c"
+    }
+  ],
+  "governanceReadWorktree": {
+    "path": "/workspace/work/agentarium-grade3-governance-20261216",
+    "head": "6b321cdfbfd12bd53513593101fe8397f84bbdff",
+    "removed": true
+  },
+  "temporaryFullHtmlCopiesRemoved": [
+    {
+      "path": "/tmp/sentinel-ll2-13-20261216/app-downloaded.html",
+      "bytes": 3329868,
+      "sha256": "25064c3e95d3c022feeb58a23611d31b0bd210ec769cd1cda1d1c6b773268768"
+    },
+    {
+      "path": "/tmp/sentinel-ll2-13-20261216/paper-downloaded.html",
+      "bytes": 177359,
+      "sha256": "71c6ba8e6d5a57262b46c0127611adcbe8d210df6a79b657e6e87046a26574ac"
+    },
+    {
+      "path": "/tmp/sentinel-ll2-13-20261216/snapshot/docs/prototypen/lernlabor2.html",
+      "bytes": 3329868,
+      "sha256": "ce7f97785516f90113d1875944fffe0ef939d1420051d3abcc74db3d1c224441"
+    },
+    {
+      "path": "/tmp/sentinel-ll2-21-r3/downloaded-app-r3.html",
+      "bytes": 3393554,
+      "sha256": "9da6695fcb8db75d2a64af77d3f768fb2f357df5f5c0a42cde17534dacd92a28"
+    }
+  ],
+  "rootDeliveryWorktreePreserved": "/workspace/work/bq-ui-mock-20261128"
+}

@@ -1,0 +1,92 @@
+{
+  "language": "en",
+  "typeId": "BQ:forces:foundation:GRUNDLAGE:6",
+  "taskId": "BQ:forces:foundation:GRUNDLAGE:6@0",
+  "variant": 0,
+  "route": "bq-answer",
+  "title": "Foundation 7: In a fair test you change…",
+  "prompt": "In a fair test you change…",
+  "taskText": "Foundation 7: In a fair test you change…\nIn a fair test you change…\nUse paper / real materials\nnothing at all, ever\nonly one thing\neverything at once\nRestart this way\nCheck my answer\nAdd your answer or complete the order.\nNo hint in this example\nNo other example here\nShow me the answer",
+  "support": null,
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [],
+  "supportState": {
+    "kind": null,
+    "hintIndex": 0,
+    "hintUsed": false,
+    "exampleShown": false,
+    "solutionShown": false,
+    "discussionShown": false
+  },
+  "checks": {
+    "bq-answer": {
+      "status": "incomplete",
+      "code": "bq-empty",
+      "evidence": "none",
+      "support": {
+        "hintUsed": false,
+        "exampleShown": false,
+        "solutionShown": false,
+        "discussionShown": false
+      }
+    }
+  },
+  "activeElement": "",
+  "buttons": [
+    {
+      "text": "Use paper / real materials",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "nothing at all, ever",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "only one thing",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "everything at once",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "No hint in this example",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": true
+    },
+    {
+      "text": "No other example here",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": true
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    }
+  ]
+}

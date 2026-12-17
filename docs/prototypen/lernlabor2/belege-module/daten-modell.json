@@ -1,0 +1,830 @@
+{
+  "scope": "Author module checks; no app/device/learning outcome claim",
+  "canonicalTypes": 29,
+  "instances": 58,
+  "routeNormalFailureRecoveryCases": 116,
+  "transitions": 2182,
+  "serialization": "factory source re-instantiated without external closures",
+  "counterexamples": [
+    "Population B closed with zero/partial predictions; opens after both likelihoods and reasons; prediction remains locked after undo",
+    "Mean: correct number with unequal groups rejected; blank and decimal syntax rejected",
+    "No replacement: duplicate card rejected; mirror pair duplicate rejected",
+    "Experiment: step before prediction rejected",
+    "Graph reading: empty answer, no bar value label, wrong interval value rejected",
+    "HTML injection escaped"
+  ],
+  "records": [
+    {
+      "id": "G3-CODE-TRACE",
+      "variant": 0,
+      "route": "code-trace",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "variant": 0,
+      "route": "trace-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "variant": 1,
+      "route": "code-trace",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-TRACE",
+      "variant": 1,
+      "route": "trace-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "variant": 0,
+      "route": "code-blocks",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "variant": 0,
+      "route": "grid-route",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "variant": 1,
+      "route": "code-blocks",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CODE-CREATE",
+      "variant": 1,
+      "route": "grid-route",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "variant": 0,
+      "route": "code-blocks",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "variant": 0,
+      "route": "unfold",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "variant": 1,
+      "route": "code-blocks",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-LOOP",
+      "variant": 1,
+      "route": "unfold",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "route": "parallel-tracks",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "route": "beat-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "route": "parallel-tracks",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "route": "beat-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "variant": 0,
+      "route": "code-blocks",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "variant": 0,
+      "route": "unfold",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "variant": 1,
+      "route": "code-blocks",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CODE-ALTER",
+      "variant": 1,
+      "route": "unfold",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "variant": 0,
+      "route": "model-board",
+      "status": "discuss",
+      "code": "dlc-model-discuss"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "variant": 0,
+      "route": "real-material",
+      "status": "discuss",
+      "code": "dlc-real-discuss"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "variant": 1,
+      "route": "model-board",
+      "status": "discuss",
+      "code": "dlc-model-discuss"
+    },
+    {
+      "id": "G3-MODEL-CYCLE",
+      "variant": 1,
+      "route": "real-material",
+      "status": "discuss",
+      "code": "dlc-real-discuss"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "variant": 0,
+      "route": "data-plan",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "variant": 0,
+      "route": "table-plan",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "variant": 1,
+      "route": "data-plan",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-QUESTION",
+      "variant": 1,
+      "route": "table-plan",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "variant": 0,
+      "route": "data-collector",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "variant": 0,
+      "route": "real-material",
+      "status": "discuss",
+      "code": "dlc-real-discuss"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "variant": 1,
+      "route": "data-collector",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-COLLECT",
+      "variant": 1,
+      "route": "real-material",
+      "status": "discuss",
+      "code": "dlc-real-discuss"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "variant": 0,
+      "route": "tally-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "variant": 0,
+      "route": "data-strips",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "variant": 1,
+      "route": "tally-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-TALLY",
+      "variant": 1,
+      "route": "data-strips",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "variant": 0,
+      "route": "two-way-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "variant": 0,
+      "route": "classification-tree",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "variant": 1,
+      "route": "two-way-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-TWOWAY",
+      "variant": 1,
+      "route": "classification-tree",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "route": "venn",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "route": "two-way-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "route": "venn",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "route": "two-way-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "variant": 0,
+      "route": "carroll",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "variant": 0,
+      "route": "venn",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "variant": 1,
+      "route": "carroll",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-CARROLL",
+      "variant": 1,
+      "route": "venn",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "variant": 0,
+      "route": "classification-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "variant": 0,
+      "route": "combination-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "variant": 1,
+      "route": "classification-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-TREE",
+      "variant": 1,
+      "route": "combination-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "route": "pictograph",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "route": "bar-graph",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "route": "pictograph",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "route": "bar-graph",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 0,
+      "route": "bar-graph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 0,
+      "route": "data-strips",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 1,
+      "route": "bar-graph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-BAR-BUILD",
+      "variant": 1,
+      "route": "data-strips",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 0,
+      "route": "pictograph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 0,
+      "route": "data-strips",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 1,
+      "route": "pictograph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-PICTO-BUILD",
+      "variant": 1,
+      "route": "data-strips",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 0,
+      "route": "bar-graph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 0,
+      "route": "pictograph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 1,
+      "route": "bar-graph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-TRANSLATE",
+      "variant": 1,
+      "route": "pictograph",
+      "status": "discuss",
+      "code": "dlc-graph-discuss"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "variant": 0,
+      "route": "bar-graph",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "variant": 0,
+      "route": "frequency-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "variant": 1,
+      "route": "bar-graph",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-COMPARE",
+      "variant": 1,
+      "route": "frequency-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 0,
+      "route": "evidence-board",
+      "status": "discuss",
+      "code": "dlc-argument-discuss"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 0,
+      "route": "bar-graph",
+      "status": "discuss",
+      "code": "dlc-argument-discuss"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 1,
+      "route": "evidence-board",
+      "status": "discuss",
+      "code": "dlc-argument-discuss"
+    },
+    {
+      "id": "G3-DATA-ARGUMENT",
+      "variant": 1,
+      "route": "bar-graph",
+      "status": "discuss",
+      "code": "dlc-argument-discuss"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "variant": 0,
+      "route": "statistics-counters",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "variant": 0,
+      "route": "pool",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "variant": 1,
+      "route": "statistics-counters",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-MEAN",
+      "variant": 1,
+      "route": "pool",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "variant": 0,
+      "route": "tally-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "variant": 0,
+      "route": "data-strips",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "variant": 1,
+      "route": "tally-table",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-MODE",
+      "variant": 1,
+      "route": "data-strips",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "route": "statistics-counters",
+      "status": "discuss",
+      "code": "dlc-population-discuss"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "route": "population-table",
+      "status": "discuss",
+      "code": "dlc-population-discuss"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "route": "statistics-counters",
+      "status": "discuss",
+      "code": "dlc-population-discuss"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "route": "population-table",
+      "status": "discuss",
+      "code": "dlc-population-discuss"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 0,
+      "route": "likelihood-line",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 0,
+      "route": "chance-experiment",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 1,
+      "route": "likelihood-line",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CHANCE-LIKELIHOOD",
+      "variant": 1,
+      "route": "chance-experiment",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 0,
+      "route": "combination-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-COMBINE",
+      "variant": 1,
+      "route": "combination-table",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 0,
+      "route": "outcome-list",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-SEQUENCE",
+      "variant": 1,
+      "route": "outcome-list",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 0,
+      "route": "outcome-list",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 0,
+      "route": "outcome-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 1,
+      "route": "outcome-list",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-NOREPLACE",
+      "variant": 1,
+      "route": "outcome-tree",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 0,
+      "route": "spinner-builder",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 0,
+      "route": "bag-builder",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 1,
+      "route": "spinner-builder",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-DESIGN",
+      "variant": 1,
+      "route": "bag-builder",
+      "status": "match",
+      "code": "dlc-closed-match"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 0,
+      "route": "chance-experiment",
+      "status": "discuss",
+      "code": "dlc-experiment-discuss"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 0,
+      "route": "real-material",
+      "status": "discuss",
+      "code": "dlc-real-discuss"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 1,
+      "route": "chance-experiment",
+      "status": "discuss",
+      "code": "dlc-experiment-discuss"
+    },
+    {
+      "id": "G3-CHANCE-EXPERIMENT",
+      "variant": 1,
+      "route": "real-material",
+      "status": "discuss",
+      "code": "dlc-real-discuss"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 0,
+      "route": "outcome-tree",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 0,
+      "route": "expected-groups",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 1,
+      "route": "outcome-tree",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    },
+    {
+      "id": "G3-CHANCE-EXPECTED",
+      "variant": 1,
+      "route": "expected-groups",
+      "status": "discuss",
+      "code": "dlc-discuss"
+    }
+  ]
+}

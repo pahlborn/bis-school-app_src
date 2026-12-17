@@ -1,0 +1,139 @@
+{
+  "language": "en",
+  "typeId": "G3-DATA-MEAN",
+  "taskId": "G3-DATA-MEAN:1",
+  "variant": 1,
+  "route": "statistics-counters",
+  "title": "Redistribute to find the mean",
+  "prompt": "Redistribute the model cubes from groups 1, 5, 6 until all groups have the same amount. Keep the total unchanged. Then record the mean.",
+  "taskText": "Understand the mean as equal redistribution.\n\nRedistribute to find the mean\nRedistribute the model cubes from groups 1, 5, 6 until all groups have the same amount. Keep the total unchanged. Then record the mean.\n\nSynthetic model values · not a real collection\n\nOriginal model values: 1, 5, 6\n\nRedistribute cubes\nShare through a pool\nCompare ways\nUse paper / real materials\nA: 1\nChoose this group as the source A\nPut a cube here A\nB: 5\nChoose this group as the source B\nPut a cube here B\nC: 6\nChoose this group as the source C\nPut a cube here C\nMy mean\nUndo my last action\nRestart this way\nCheck my answer\nShow me how\nShow me an example\nShow me the answer\nAnswer shown\n\nThe original groups contain 1 + 5 + 6 cubes: 12 in all.\n\nCollect all 12 cubes before sharing them.\n\nGroup A: 4 cubes, an equal share\nGroup B: 4 cubes, an equal share\nGroup C: 4 cubes, an equal share\n\nShare all 12 cubes equally among the 3 groups. Each group then has 4 cubes. That amount is the mean.\n\n12 ÷ 3 = 4\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+  "support": "Answer shown\n\nThe original groups contain 1 + 5 + 6 cubes: 12 in all.\n\nCollect all 12 cubes before sharing them.\n\nGroup A: 4 cubes, an equal share\nGroup B: 4 cubes, an equal share\nGroup C: 4 cubes, an equal share\n\nShare all 12 cubes equally among the 3 groups. Each group then has 4 cubes. That amount is the mean.\n\n12 ÷ 3 = 4\n\nYou explicitly requested this view. Your answer fields stay as they are.\n\nBack to my task",
+  "paper": null,
+  "footer": "Your ways stay only in this open window.\nSave my answers and steps (JSON)\nDownload Lernlabor 2\nA fresh copy of Lernlabor 2. Your current entries are not included.",
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "id": "dlc-G3-DATA-MEAN-1-statistics-counters-answer",
+      "type": "text",
+      "value": "",
+      "input": "answer",
+      "route": "statistics-counters",
+      "disabled": false,
+      "aria": null
+    }
+  ],
+  "supportState": {
+    "kind": "solution",
+    "hintIndex": 1,
+    "hintUsed": true,
+    "exampleShown": false,
+    "solutionShown": true,
+    "discussionShown": false
+  },
+  "checks": {},
+  "activeElement": "support-title",
+  "buttons": [
+    {
+      "text": "Redistribute cubes",
+      "id": "route-switch-statistics-counters",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Share through a pool",
+      "id": "route-switch-pool",
+      "action": "route",
+      "disabled": false
+    },
+    {
+      "text": "Compare ways",
+      "id": "compare-ways",
+      "action": "compare",
+      "disabled": false
+    },
+    {
+      "text": "Use paper / real materials",
+      "id": "open-paper",
+      "action": "paper",
+      "disabled": false
+    },
+    {
+      "text": "Choose this group as the source A",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Put a cube here A",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Choose this group as the source B",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Put a cube here B",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Choose this group as the source C",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Put a cube here C",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Undo my last action",
+      "id": "",
+      "action": "model",
+      "disabled": true
+    },
+    {
+      "text": "Restart this way",
+      "id": "",
+      "action": "model",
+      "disabled": false
+    },
+    {
+      "text": "Check my answer",
+      "id": "",
+      "action": "check",
+      "disabled": false
+    },
+    {
+      "text": "Show me how",
+      "id": "show-hint",
+      "action": "hint",
+      "disabled": false
+    },
+    {
+      "text": "Show me an example",
+      "id": "show-parallel",
+      "action": "parallel",
+      "disabled": false
+    },
+    {
+      "text": "Show me the answer",
+      "id": "show-solution",
+      "action": "solution",
+      "disabled": false
+    },
+    {
+      "text": "Back to my task",
+      "id": "",
+      "action": "close-support",
+      "disabled": false
+    }
+  ]
+}

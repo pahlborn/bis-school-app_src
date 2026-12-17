@@ -1,0 +1,14 @@
+{
+  "old": "61bb39d21b6ea1923443b5c0d174aee6dc1b2ce9",
+  "now": "411533255ea4ae2c1c93da5d4ff53181321e0c7c",
+  "checkedAt": "2026-12-16T22:53:16.093Z",
+  "status": "PASS",
+  "executableScriptOnlyChangesRendererFactory": true,
+  "dataOnlyChangesTwoGermanPaperValuesAndThreeSourceFingerprints": true,
+  "exactChangedInputs": [
+    "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+    "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+    "docs/prototypen/lernlabor2/texte-numerik-geld.mjs"
+  ],
+  "finalHtmlSha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28"
+}
