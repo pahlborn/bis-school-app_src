@@ -56,6 +56,7 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-of
 .phelpq [data-ueh-visual] svg[aria-label="Metre stick with an arrow"] text{paint-order:stroke;stroke:var(--bq-soft);stroke-width:3px}
 }
 .phelpq [data-ueh-visual] .dt :is(th,td){text-align:center}
+.phelpq [data-ueh-visual] svg[aria-label^="Rectangle "]{overflow:visible}
 </style>
 <title>Big Quest</title>
 <!-- Fredoka and Nunito are embedded when building (werkzeug/schriften.mjs, SIL Open Font License) - the app loads no fonts from outside -->
@@ -5537,7 +5538,9 @@ function parentPracticeExample(d,rows,de){
   const math=parentMathVariant(q),key=math||parentOtherVariant(q);
   if(!key||!PARENT_COACHING[key])return '';
   // Only render visuals matched in full against the original drawing or text bank.
-  const language=de&&math||q.world==='anleitung'?'de':'en-US';
+  const originalLanguage=q.world==='anleitung'?'de':'en-US';
+  const taskLanguage=de&&math?'de':originalLanguage;
+  const language=de&&math&&!choices?.some(x=>/[a-z]{3}/i.test(x))?'de':originalLanguage;
   const display=x=>esc(de&&math?x.replace(/(\d),(?=\d{3}\b)/g,'$1.'):x);
   const answer=x=>Array.isArray(x)?x.map(display).join(' → '):display(x);
   const task=de&&math?esc(parentMathGerman(q,math)):q.prompt.split(/<br\s*\/?>/i).map(x=>esc(strip(x))).join('<br>');
@@ -5564,10 +5567,10 @@ function parentPracticeExample(d,rows,de){
     const even=choices.find(x=>+x.at(-1)%2===0&&x!==right&&x!==first);
     if(even)check=de?`Kann Ihr Kind erklären, warum ${display(even)} gerade ist?`:`Can your child explain why ${display(even)} is even?`;
   }
-  const visual=picture?`<div data-ueh-visual>${picture}</div>`:'';
+  const visual=picture?`<div data-ueh-visual lang="${story?taskLanguage:originalLanguage}">${picture}</div>`:'';
   const transfer=check?`<p data-ueh-check><b>${de?'Woran Sie es erkennen':'What to look for'}</b><br>${check}</p>`:'';
   return `<aside data-ueh-example>
-    <div lang="${language}"><h4 data-ueh-task>${task}</h4>${slots}${options}</div>
+    <div lang="${language}"><h4 data-ueh-task lang="${taskLanguage}">${task}</h4>${slots}${options}</div>
     <p data-ueh-first>${de?'Erste Antwort':'First answer'}: <span lang="${language}">${answer(first)}</span></p>
     ${visual}<div data-ueh-text><p>${question}</p></div>
     <p data-ueh-answer><b>${de?'Lösung':'Solution'}:</b> <span lang="${language}">${answer(right)}</span></p>${transfer}
