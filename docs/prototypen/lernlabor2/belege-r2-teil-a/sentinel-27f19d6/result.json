@@ -1,0 +1,380 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-R2-20261217 V1 Part A",
+  "role": "/root/sentinel_ll2_auswahl12_qa",
+  "artifact": "d0c926fe9930f10d6a50b457c0eef9979adace6a3d5133a6da506536c7ce2cb6",
+  "source": "27f19d66a6cedeece39bbf4d4a9e8d0b22169df6",
+  "start": "2026-12-17T11:50:40.914Z",
+  "node": "v24.22.1",
+  "beforeStatus": "?? docs/prototypen/lernlabor2/belege-r2-teil-a/\n",
+  "models": [
+    {
+      "id": "G3-TIME-READ",
+      "v": 0,
+      "own": {
+        "time": 398
+      },
+      "other": {
+        "time": 553
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "v": 1,
+      "own": {
+        "time": 137
+      },
+      "other": {
+        "time": 352
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "v": 0,
+      "own": {
+        "time": 347
+      },
+      "other": {
+        "time": 502
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "v": 1,
+      "own": {
+        "time": 195
+      },
+      "other": {
+        "time": 390
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "v": 0,
+      "own": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "other": {
+        "time": 1245,
+        "word": "generated-from-time"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "v": 1,
+      "own": {
+        "time": 1095,
+        "word": "quarter-past-six-evening"
+      },
+      "other": {
+        "time": 1165,
+        "word": "generated-from-time"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "v": 0,
+      "own": {
+        "maximum": 100,
+        "divisions": 4,
+        "pointer": 3,
+        "unit": "g"
+      },
+      "other": {
+        "maximum": 300,
+        "divisions": 4,
+        "pointer": 2,
+        "unit": "g"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "v": 1,
+      "own": {
+        "maximum": 200,
+        "divisions": 4,
+        "pointer": 1,
+        "unit": "g"
+      },
+      "other": {
+        "maximum": 400,
+        "divisions": 4,
+        "pointer": 2,
+        "unit": "g"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "v": 0,
+      "own": {
+        "numbers": [
+          6,
+          9,
+          10,
+          15
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "other": {
+        "numbers": [
+          17,
+          16,
+          18,
+          24
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "ownRegions": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "otherRegions": [
+        0,
+        2,
+        3,
+        3
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "v": 1,
+      "own": {
+        "numbers": [
+          4,
+          6,
+          7,
+          12
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "other": {
+        "numbers": [
+          21,
+          16,
+          18,
+          17
+        ],
+        "rules": [
+          "even",
+          "multiple3"
+        ]
+      },
+      "ownRegions": [
+        2,
+        3,
+        0,
+        3
+      ],
+      "otherRegions": [
+        1,
+        2,
+        3,
+        0
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "v": 0,
+      "own": {
+        "name": "mint",
+        "pictures": 3.5,
+        "key": 2
+      },
+      "other": {
+        "name": "mint",
+        "pictures": 4.5,
+        "key": 6
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "v": 1,
+      "own": {
+        "name": "basil",
+        "pictures": 2.5,
+        "key": 4
+      },
+      "other": {
+        "name": "basil",
+        "pictures": 3.5,
+        "key": 8
+      },
+      "status": "passed"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "v": 0,
+      "own": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 65,
+        "paid": 90,
+        "unit": "cent"
+      },
+      "other": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 55,
+        "paid": 90,
+        "unit": "cent"
+      },
+      "coins": [
+        [
+          20,
+          5
+        ],
+        [
+          10,
+          10,
+          5
+        ]
+      ],
+      "otherCoins": [
+        [
+          20,
+          10,
+          5
+        ],
+        [
+          10,
+          10,
+          10,
+          5
+        ]
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "v": 1,
+      "own": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 55,
+        "paid": 85,
+        "unit": "cent"
+      },
+      "other": {
+        "mode": "change",
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          50
+        ],
+        "price": 45,
+        "paid": 85,
+        "unit": "cent"
+      },
+      "coins": [
+        [
+          20,
+          10
+        ],
+        [
+          10,
+          10,
+          10
+        ]
+      ],
+      "otherCoins": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          10,
+          10
+        ]
+      ],
+      "status": "passed"
+    }
+  ],
+  "ui": [
+    {
+      "id": "MONEY-CHANGE 35c",
+      "status": "passed",
+      "rows": [
+        [
+          20,
+          10,
+          5
+        ],
+        [
+          10,
+          10,
+          10,
+          5
+        ]
+      ],
+      "text": "Ein anderes Beispiel\n\nEin anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.\n\nEtwas kostet 55 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.\n\nNennwerte dieses Beispiel-Münzsatzes: 1, 2, 5, 10, 20, 50 Cent\n\nEtwas kostet 55 Cent. Du gibst 90 Cent. Lege das Wechselgeld auf zwei Arten.\n\n20105\n1010105\nDas sind 35 Cent Wechselgeld.\nErste Münzreihe: 20 Cent, 10 Cent und 5 Cent.\nZweite Münzreihe: 10 Cent, 10 Cent, 10 Cent und 5 Cent.\n\nDie Darstellung zeigt einen möglichen Weg. Andere passende Wege sind möglich.\n\nZurück zu meiner Aufgabe",
+      "consoleErrors": []
+    },
+    {
+      "id": "GRAPH-READ A3/A4",
+      "status": "passed",
+      "picHint": "Dein nächster Schritt\n\nSchau in die Legende: Wie viele Pflanzen zeigt ein ganzes Bild?\n\nNächster Schritt\nZurück zu meiner Aufgabe",
+      "barHint": "Dein nächster Schritt\n\nSchau an die Skala: Wie viel zählt ein Abstand?\n\nNächster Schritt\nZurück zu meiner Aufgabe",
+      "pictureSolution": "Lösung angezeigt\n\nDiese Lösung zeigt ein Bilddiagramm.\n\nMinze\n◆\n◆\n◆\n◆\n\n◆ = 2 · Wert eines ganzen Bildes\n\n3,5 × 2 = 7\n\nNutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+      "barSolution": "Lösung angezeigt\n\nHier siehst du dieselbe Pflanzenzahl als Bilddiagramm.\n\nMinze\n◆\n◆\n◆\n◆\n\n◆ = 2 · Wert eines ganzen Bildes\n\n3,5 × 2 = 7\n\nNutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.\n\nIm Balkendiagramm steht ein Abstand auf der Skala für 1 Pflanze.\n\nDiese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.\n\nZurück zu meiner Aufgabe",
+      "consoleErrors": []
+    }
+  ],
+  "limits": [
+    "Bounded independent risk checks, not all 54 image contexts",
+    "No new touch emulation or touch verdict",
+    "iPad, Safari, child and learning effect not tested",
+    "Part B excluded"
+  ],
+  "browser": "156.0.8078.79",
+  "status": "FAIL",
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(/nur durch 3 teilbar/i.test(otherText))\n\n    at file:///workspace/scratch/sentinel-ll2-r2a/probe.mjs:29:257",
+  "end": "2026-12-17T11:50:44.931Z",
+  "afterStatus": "?? docs/prototypen/lernlabor2/belege-r2-teil-a/\n"
+}

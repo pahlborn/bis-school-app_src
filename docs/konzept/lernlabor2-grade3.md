@@ -11,6 +11,10 @@ Initiative **BQ-LL-G3** · führendes Epic **BQ-LL-G3-E1** · Zielrevision **V2*
 [Cadence23](https://github.com/pahlborn/bis-school-app_src/pull/252#issuecomment-7788151843) bestätigte die tatsächliche Aufnahme, frühere Statuskorrektur und R3-Fortschritte und empfiehlt ausschließlich den kleinen Textabschluss. Kein Gate, keine neue Regel. Aktuelle Details im [Lieferbericht](../pruefung/2026-12-16-lernlabor2-grade3.md).
 
 
+## Freigegebene Nacharbeit R2 · Teil A vor B
+
+[Originalauftrag R2V1](auftrag-lernlabor2-nacharbeit-r2.md) konkretisiert das unveränderte ZielV2 und genehmigt die Erweiterung nach A-Lieferung. [Teil-A-Bericht](../pruefung/2026-12-17-lernlabor2-r2-teil-a.md); Teil B bekommt einen eigenen Zweig/PR. Keine Produktintegration oder Mergefreigabe.
+
 ## Gezielte Nacharbeit Auswahl12 · 17.12.2026
 
 [Auftrag BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1](auftrag-lernlabor2-auswahl12.md) konkretisiert das unveränderte ZielV2 für genau zwölf Arten im bestehenden Epic BQ-LL-G3-E1: A/B→LL2-S3, C→LL2-S2, Nachweis→LL2-S4. [PR468](https://github.com/pahlborn/bis-school-app_src/pull/468), [Abnahmebericht und offene Prüfungen](../pruefung/2026-12-17-lernlabor2-auswahl12.md). Keine neue Initiative, keine Produktintegration; Claude-Nachprüfung und Peters Entscheidung bleiben offen.
