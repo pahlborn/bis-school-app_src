@@ -1,6 +1,6 @@
 # Nachprüfung: Lernlabor 2, Auswahl von 12 Aufgabenarten
 
-Auftrag **BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1** ([`docs/konzept/auftrag-lernlabor2-auswahl12.md` @ `b81f544`](https://github.com/pahlborn/bis-school-app_src/blob/b81f54470b8524997279c826b732a806adc5225e/docs/konzept/auftrag-lernlabor2-auswahl12.md)), Lieferung [PR 468](https://github.com/pahlborn/bis-school-app_src/pull/468) · Prüfdatum 17.12.2026.
+Auftrag **BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1** ([`docs/konzept/auftrag-lernlabor2-auswahl12.md` @ `b81f544`](https://github.com/pahlborn/bis-school-app_src/blob/b81f54470b8524997279c826b732a806adc5225e/docs/konzept/auftrag-lernlabor2-auswahl12.md)), Lieferung [PR 468](https://github.com/pahlborn/bis-school-app_src/pull/468), Stand `753acd3` · Prüfdatum 17.12.2026.
 
 Ich prüfe gegen die Befunde 1–5 aus meinem Bericht in [PR 465](https://github.com/pahlborn/bis-school-app_src/pull/465). An BQ, am Labor, an Tests und an Quellen habe ich nichts geändert.
 
@@ -33,6 +33,7 @@ Ich prüfe gegen die Befunde 1–5 aus meinem Bericht in [PR 465](https://github
 | Gegenstand | Stand |
 |---|---|
 | Liefercommit | `b81f54470b8524997279c826b732a806adc5225e` (Umsetzung `7ed0b5c`) |
+| Gilt auch für | Lieferstand `753acd3d41e353ade79b0a581b51c56a3e524cc1` (Kopf von PR 468). Gegenüber `b81f544` ändert er nur 3 Zeilen im Atlas-Bericht `docs/pruefung/2026-12-17-lernlabor2-auswahl12.md`. Die Labor-HTML ist byte-gleich, SHA256 `a55d5559…` am Stand `753acd3` selbst nachgerechnet. Meine Bedienergebnisse gelten deshalb unverändert. |
 | `docs/prototypen/lernlabor2.html` | 3.437.371 Byte, SHA256 `a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2` (selbst berechnet, stimmt mit der Angabe überein) |
 | Werkzeuge | Playwright 1.63.0, Chromium 158.0.8127.36. Die HTML-Datei ist über `file://` geöffnet, jeder Netzwerkzugriff war gesperrt. In keinem Lauf gab es Konsolenfehler. |
 | Breiten | 1280 × 900 und 390 × 844. Bei 390 px gab es kein seitliches Überlaufen (TIME-SET, COMPENSATE, GRAPH-READ, MONEY). |
