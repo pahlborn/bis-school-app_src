@@ -1,0 +1,14 @@
+main 793b95c5291056023b617595c33992253082731e c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8
+07d78aa20f405febb91826bbf759e8f0414bdedb 800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29
+ec79f318096b6606a1bce6aa76fc8ce038987fbe 41157b3ee2311e964b467ea693c3ed79174ef81fa688a98f6097c4de4167d598
+J = I01 = 4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d
+Joint paths
+index.html
+tests/elternansicht.test.mjs
+tests/lieferung6-nachtrag.test.mjs
+tests/styleguide-ui-korrektur.test.mjs
+tests/styleguide-v4.test.mjs
+tests/ui-011-inversen.mjs
+Changed files 390
+CSS correction 9f56311de0e483deb58e1a099d4ea473fff83745 8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d only one replacement, 100 extra bytes
+All checks passed

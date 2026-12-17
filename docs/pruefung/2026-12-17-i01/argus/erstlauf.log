@@ -1,0 +1,7 @@
+HEAD ec79f318096b6606a1bce6aa76fc8ce038987fbe index 41157b3ee2311e964b467ea693c3ed79174ef81fa688a98f6097c4de4167d598 Chromium 141.0.7390.37 v22.24.0
+de 390 learning-switch GAP {"kid":"lernen-zwei","subjects":7,"links":0,"glance":true,"cards":0,"open":"-","raw":false,"source":false,"score":"-","denied":false,"exposed":true,"buttons":1,"accessible":"- 'button \"Maths 5 von 10 Quests frei Time & Numbers: Consolidating (C); Rounding Road: Noch nicht einschätzbar; Number Combinations: Noch nicht einschätzbar; Word Problems: Noch nicht einschätzbar; Data Detective: Noch nicht einschätzbar\"':"}
+de 390 learning-direct GAP {"kid":"lernen-zwei","subjects":0,"links":0,"glance":false,"cards":5,"open":"numbers","raw":true,"source":false,"score":"67 %","denied":false,"exposed":true,"buttons":0,"accessible":""}
+en 1280 learning-switch GAP {"kid":"lernen-zwei","subjects":7,"links":0,"glance":true,"cards":0,"open":"-","raw":false,"source":false,"score":"-","denied":false,"exposed":true,"buttons":1,"accessible":"- 'button \"Maths 5 of 10 quests available Time & Numbers: Consolidating (C); Rounding Road: Not yet possible to judge; Number Combinations: Not yet possible to judge; Word Problems: Not yet possible to judge; Data Detective: Not yet possible to judge\"':"}
+en 1280 learning-direct GAP {"kid":"lernen-zwei","subjects":0,"links":0,"glance":false,"cards":5,"open":"numbers","raw":true,"source":false,"score":"67%","denied":false,"exposed":true,"buttons":0,"accessible":""}
+checks 20 gaps 8 page errors 0
+  '- listitem "Meeting expectations (M)"'

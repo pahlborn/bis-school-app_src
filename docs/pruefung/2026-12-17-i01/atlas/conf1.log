@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: overview: same subjects as the child, summary in words, colours explained, fits a phone
+ok 1 - overview: same subjects as the child, summary in words, colours explained, fits a phone
+  ---
+  duration_ms: 1899.563064
+  type: 'test'
+  ...
+# Subtest: subject page: status with school term, how sure, basis, trend, recency, tip; careful with little data
+ok 2 - subject page: status with school term, how sure, basis, trend, recency, tip; careful with little data
+  ---
+  duration_ms: 1647.643929
+  type: 'test'
+  ...
+# Subtest: focus: "Automatic" (class topics + where support helps) or "Manual", each explained; a switch starts manual mode
+ok 3 - focus: "Automatic" (class topics + where support helps) or "Manual", each explained; a switch starts manual mode
+  ---
+  duration_ms: 2558.67648
+  type: 'test'
+  ...
+# Subtest: DE/EN switch changes the whole grown-ups view and is remembered
+ok 4 - DE/EN switch changes the whole grown-ups view and is remembered
+  ---
+  duration_ms: 1535.170999
+  type: 'test'
+  ...
+# Subtest: without any practice the summary says so and every quest is "not yet possible to judge"
+ok 5 - without any practice the summary says so and every quest is "not yet possible to judge"
+  ---
+  duration_ms: 1286.986469
+  type: 'test'
+  ...
+# Subtest: L6 addendum exact approved inverses and no-container transforms retain fault sensitivity
+ok 6 - L6 addendum exact approved inverses and no-container transforms retain fault sensitivity
+  ---
+  duration_ms: 560.13708
+  type: 'test'
+  ...
+# Subtest: L6 addendum visible parent/child/login fields and actual unchecked native paint pass3:1; low border mutant fails
+ok 7 - L6 addendum visible parent/child/login fields and actual unchecked native paint pass3:1; low border mutant fails
+  ---
+  duration_ms: 12787.885269
+  type: 'test'
+  ...
+# Subtest: L6 addendum real five scenes without container support at390/820 light/dark; real content/overflow/button counterexamples
+ok 8 - L6 addendum real five scenes without container support at390/820 light/dark; real content/overflow/button counterexamples
+  ---
+  duration_ms: 28892.710746
+  type: 'test'
+  ...
+# Subtest: historical L6 school-table fallback still detects original narrow-table fault with unchanged semantics
+ok 9 - historical L6 school-table fallback still detects original narrow-table fault with unchanged semantics
+  ---
+  duration_ms: 12493.536588
+  type: 'test'
+  ...
+# Subtest: UI composition: grouped focus metadata, contextual confirmation defers writes and supports both cancellations
+ok 10 - UI composition: grouped focus metadata, contextual confirmation defers writes and supports both cancellations
+  ---
+  duration_ms: 14823.355958
+  type: 'test'
+  ...
+# Manual chosen reason {"width":390,"colorScheme":"light","paint":{"actual":[{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"},"neutral":{"background":"rgb(239, 229, 207)","color":"rgb(74, 63, 42)","border":"rgb(232, 219, 179)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":390,"colorScheme":"dark","paint":{"actual":[{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"},"neutral":{"background":"rgb(42, 57, 90)","color":"rgb(213, 224, 255)","border":"rgb(82, 98, 122)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":1280,"colorScheme":"light","paint":{"actual":[{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"},"neutral":{"background":"rgb(239, 229, 207)","color":"rgb(74, 63, 42)","border":"rgb(232, 219, 179)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":1280,"colorScheme":"dark","paint":{"actual":[{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"},"neutral":{"background":"rgb(42, 57, 90)","color":"rgb(213, 224, 255)","border":"rgb(82, 98, 122)","borderWidth":"1px"}}}
+# Subtest: UI trajectory: actual evaluation/answers distinguish school source, six-answer handoff and completed/current/future computed appearance
+ok 11 - UI trajectory: actual evaluation/answers distinguish school source, six-answer handoff and completed/current/future computed appearance
+  ---
+  duration_ms: 31357.609148
+  type: 'test'
+  ...
+# Subtest: UI child list, play affordance, help grid and settings values use canonical composition at wide and narrow widths
+ok 12 - UI child list, play affordance, help grid and settings values use canonical composition at wide and narrow widths
+  ---
+  duration_ms: 27283.258752
+  type: 'test'
+  ...
+# Subtest: UI confirmation belongs to the originating route and parent session; removed question cannot mutate later
+ok 13 - UI confirmation belongs to the originating route and parent session; removed question cannot mutate later
+  ---
+  duration_ms: 17706.760264
+  type: 'test'
+  ...
+# Subtest: UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+ok 14 - UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+  ---
+  duration_ms: 16571.053941
+  type: 'test'
+  ...
+# Subtest: UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance
+ok 15 - UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance
+  ---
+  duration_ms: 22299.701961
+  type: 'test'
+  ...
+# Subtest: UI successive actual visible quest choices keep the newest confirmation and preserve confirm/cancel focus semantics
+ok 16 - UI successive actual visible quest choices keep the newest confirmation and preserve confirm/cancel focus semantics
+  ---
+  duration_ms: 19539.208128
+  type: 'test'
+  ...
+# Subtest: UI same-day C then M evaluations retain old grade and explain the actual current M without changing selection
+ok 17 - UI same-day C then M evaluations retain old grade and explain the actual current M without changing selection
+  ---
+  duration_ms: 18394.822675
+  type: 'test'
+  ...
+# Subtest: UI overview More retains child-scoped original routes and full status in the opened subject Quests
+ok 18 - UI overview More retains child-scoped original routes and full status in the opened subject Quests
+  ---
+  duration_ms: 34215.950341
+  type: 'test'
+  ...
+# Subtest: UI seven first-step destinations use canonical standalone links with unchanged routes and return scope
+ok 19 - UI seven first-step destinations use canonical standalone links with unchanged routes and return scope
+  ---
+  duration_ms: 18880.175924
+  type: 'test'
+  ...
+# Subtest: UI FAQ route references remain inline with punctuation and preserve actual destination/back context
+ok 20 - UI FAQ route references remain inline with punctuation and preserve actual destination/back context
+  ---
+  duration_ms: 22154.967035
+  type: 'test'
+  ...
+# Subtest: UI backup overview and export/delete keep separate canonical cards with data notices, export and profile routes
+ok 21 - UI backup overview and export/delete keep separate canonical cards with data notices, export and profile routes
+  ---
+  duration_ms: 16897.483071
+  type: 'test'
+  ...
+# Subtest: UI child subject title and Coming-up rows use canonical hierarchy/full width while retaining home back navigation
+ok 22 - UI child subject title and Coming-up rows use canonical hierarchy/full width while retaining home back navigation
+  ---
+  duration_ms: 25591.43794
+  type: 'test'
+  ...
+# Subtest: UI no-evaluation Automatic retains the full real fallback list on the canonical base surface with the required empty Completed group
+ok 23 - UI no-evaluation Automatic retains the full real fallback list on the canonical base surface with the required empty Completed group
+  ---
+  duration_ms: 10938.762057
+  type: 'test'
+  ...
+# Actual fallback rows retained: 19
+# Subtest: UI help semantic samples, internal issue ids and lists and four manual tiles and the linked privacy concept retain copy/routes in DE and EN
+ok 24 - UI help semantic samples, internal issue ids and lists and four manual tiles and the linked privacy concept retain copy/routes in DE and EN
+  ---
+  duration_ms: 11796.795147
+  type: 'test'
+  ...
+# Subtest: UI settings hierarchy, inset/toggle rules, compact calendar checks and navigation priorities preserve actual values
+ok 25 - UI settings hierarchy, inset/toggle rules, compact calendar checks and navigation priorities preserve actual values
+  ---
+  duration_ms: 10392.200577
+  type: 'test'
+  ...
+# Subtest: UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+ok 26 - UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+  ---
+  duration_ms: 13471.561539
+  type: 'test'
+  ...
+# Subtest: UI FAQ Learn more remains a standalone text link and optional first-step notes retain canonical muted normal emphasis
+ok 27 - UI FAQ Learn more remains a standalone text link and optional first-step notes retain canonical muted normal emphasis
+  ---
+  duration_ms: 8292.446498
+  type: 'test'
+  ...
+# Subtest: V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+ok 28 - V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+  ---
+  duration_ms: 32814.603242
+  type: 'test'
+  ...
+# Subtest: V4 R2 catalogue preserves actual parent and granted teacher/admin access, denies learning-only and detects R1 loss
+ok 29 - V4 R2 catalogue preserves actual parent and granted teacher/admin access, denies learning-only and detects R1 loss
+  ---
+  duration_ms: 37415.85356
+  type: 'test'
+  ...
+# Subtest: V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+not ok 30 - V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+  ---
+  duration_ms: 22108.307835
+  type: 'test'
+  location: '/workspace/work/i01/app/tests/styleguide-v4.test.mjs:202:1'
+  failureType: 'testCodeFailure'
+  error: '390/light footer width 292/324'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    r2CloseGeometry (file:///workspace/work/i01/app/tests/styleguide-v4.test.mjs:201:224)
+    TestContext.<anonymous> (file:///workspace/work/i01/app/tests/styleguide-v4.test.mjs:241:741)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: V4 R2 six exact parent navigation consumers are real child-scoped anchors with single keyboard navigation and retained button roles
+ok 31 - V4 R2 six exact parent navigation consumers are real child-scoped anchors with single keyboard navigation and retained button roles
+  ---
+  duration_ms: 37961.118367
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 30
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 350847.985388

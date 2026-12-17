@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+ok 1 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+  ---
+  duration_ms: 158.367171
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 2 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 408.336049
+  type: 'test'
+  ...
+# Subtest: live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 3 - live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 4378.94184
+  type: 'test'
+  ...
+# Subtest: test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 4 - test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 3730.989714
+  type: 'test'
+  ...
+# Subtest: parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+ok 5 - parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+  ---
+  duration_ms: 2525.177859
+  type: 'test'
+  ...
+# Subtest: native-only help question and Toddle clause appear only with the actual wrapper capability
+ok 6 - native-only help question and Toddle clause appear only with the actual wrapper capability
+  ---
+  duration_ms: 838.869349
+  type: 'test'
+  ...
+# Subtest: retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN
+ok 7 - retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN
+  ---
+  duration_ms: 1729.647
+  type: 'test'
+  ...
+# Subtest: BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+ok 8 - BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+  ---
+  duration_ms: 1223.169766
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14968.49821

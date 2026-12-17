@@ -1,0 +1,9 @@
+index 4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d
+390 light {"container":"inline-size","query":324,"body":324,"padding":30,"borders":2,"footer":292,"buttons":2}
+390 dark {"container":"inline-size","query":324,"body":324,"padding":30,"borders":2,"footer":292,"buttons":2}
+768 light {"container":"inline-size","query":486,"body":486,"padding":38.88,"borders":2,"footer":445.125,"buttons":2}
+768 dark {"container":"inline-size","query":486,"body":486,"padding":38.88,"borders":2,"footer":445.125,"buttons":2}
+864 light {"container":"inline-size","query":486,"body":486,"padding":38.88,"borders":2,"footer":445.125,"buttons":2}
+864 dark {"container":"inline-size","query":486,"body":486,"padding":38.88,"borders":2,"footer":445.125,"buttons":2}
+1280 light {"container":"inline-size","query":786,"body":786,"padding":62.88,"borders":2,"footer":721.125,"buttons":2}
+1280 dark {"container":"inline-size","query":786,"body":786,"padding":62.88,"borders":2,"footer":721.125,"buttons":2}

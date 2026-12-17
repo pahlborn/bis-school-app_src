@@ -1,0 +1,20 @@
+{
+  "started": "2026-12-17T11:38:10.477Z",
+  "node": "v22.24.0",
+  "script": "f1706844a89a488cfe502d57c09af2314dd1b0e97a6b21f410d826d34c88d9ae",
+  "fixture": "88148e093576526402542b19f9f7f01228176d6a547d1f9d94aade6cabfa5e30",
+  "head": "fa5f8f27f87241895167e1f6fc5e2426779c1b32",
+  "files": {
+    "index.html": "4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d",
+    "styleguide/bausteine.css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6"
+  },
+  "browser": "141.0.7390.37",
+  "finished": "2026-12-17T11:38:37.626Z",
+  "endFiles": {
+    "index.html": "4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d",
+    "styleguide/bausteine.css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6"
+  },
+  "failing": 0,
+  "sha256": "ba97aaedb916d6e416719dd97e150161079d4e24a16925ca99bb532fc192309c",
+  "cases": 18
+}

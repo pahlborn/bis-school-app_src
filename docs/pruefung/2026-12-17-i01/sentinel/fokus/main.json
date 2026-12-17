@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "timeUTC": "2026-12-17T11:41:44.870Z",
+    "head": "793b95c5291056023b617595c33992253082731e",
+    "sha": "c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8",
+    "mode": "glance",
+    "pre": "",
+    "node": "v22.24.0",
+    "browser": "141.0.7390.37",
+    "playwright": "1.56.1",
+    "ms": 4727,
+    "post": "",
+    "endSha": "c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8",
+    "endHead": "793b95c5291056023b617595c33992253082731e",
+    "script": "185e5705885b7db3d4d26a912465fddf475980a90368e4900c0d2f19de059e57",
+    "exit": 1
+  },
+  "rows": [
+    {
+      "conf": "390-de-light",
+      "k": "numbers",
+      "s": "maths",
+      "before": {
+        "focused": true,
+        "active": "A",
+        "top": 414.359375,
+        "y": 208,
+        "height": 22,
+        "open": false,
+        "left": 63.390625,
+        "right": 194.390625,
+        "width": 390,
+        "header": 67.453125
+      },
+      "after": {
+        "focused": false,
+        "active": "BODY",
+        "top": 414.359375,
+        "y": 208,
+        "height": 22,
+        "open": false,
+        "left": 63.390625,
+        "right": 194.390625,
+        "width": 390,
+        "header": 67.453125
+      },
+      "settled": {
+        "focused": false,
+        "active": "BODY",
+        "top": 414.359375,
+        "y": 208,
+        "height": 22,
+        "open": false,
+        "left": 63.390625,
+        "right": 194.390625,
+        "width": 390,
+        "header": 67.453125
+      },
+      "position": true,
+      "focus": false,
+      "errors": 0
+    },
+    {
+      "conf": "1280-en-dark",
+      "k": "numbers",
+      "s": "maths",
+      "before": {
+        "focused": true,
+        "active": "A",
+        "top": 443.625,
+        "y": 77,
+        "height": 22,
+        "open": false,
+        "left": 277.390625,
+        "right": 408.390625,
+        "width": 1280,
+        "header": 180.859375
+      },
+      "after": {
+        "focused": false,
+        "active": "BODY",
+        "top": 443.625,
+        "y": 77,
+        "height": 22,
+        "open": false,
+        "left": 277.390625,
+        "right": 408.390625,
+        "width": 1280,
+        "header": 180.859375
+      },
+      "settled": {
+        "focused": false,
+        "active": "BODY",
+        "top": 443.625,
+        "y": 77,
+        "height": 22,
+        "open": false,
+        "left": 277.390625,
+        "right": 408.390625,
+        "width": 1280,
+        "header": 180.859375
+      },
+      "position": true,
+      "focus": false,
+      "errors": 0
+    }
+  ]
+}

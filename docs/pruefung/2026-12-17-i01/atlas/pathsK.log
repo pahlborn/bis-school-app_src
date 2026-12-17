@@ -1,0 +1,218 @@
+PASS Z01 counts
+PASS Z01 zero has no empty meter
+PASS Z01 arrow at title
+PASS Z01 legend
+PASS Z01 overview
+PASS Z01 from school
+PASS Z01 E-W1
+PASS Z01 topics
+PASS Z01 order
+PASS Z01 row marks
+PASS Z01 row source
+PASS Z01 normal type
+PASS Z01 Enter
+PASS Z01 Space
+PASS Z01 restore overview
+PASS Z01 restored markers
+PASS Z01 ten RS at 320
+PASS Z01 no page errors
+PASS Z02 counts
+PASS Z02 zero has no empty meter
+PASS Z02 arrow at title
+PASS Z02 legend
+PASS Z02 overview
+PASS Z02 from school
+PASS Z02 E-W1
+PASS Z02 topics
+PASS Z02 order
+PASS Z02 row marks
+PASS Z02 row source
+PASS Z02 normal type
+PASS Z02 Enter
+PASS Z02 Space
+PASS Z02 restore overview
+PASS Z02 restored markers
+PASS Z02 no page errors
+PASS Z03 counts
+PASS Z03 zero has no empty meter
+PASS Z03 arrow at title
+PASS Z03 legend
+PASS Z03 overview
+PASS Z03 from school
+PASS Z03 E-W1
+PASS Z03 topics
+PASS Z03 order
+PASS Z03 row marks
+PASS Z03 row source
+PASS Z03 normal type
+PASS Z03 Enter
+PASS Z03 Space
+PASS Z03 restore overview
+PASS Z03 restored markers
+PASS Z03 no page errors
+PASS Z04 counts
+PASS Z04 zero has no empty meter
+PASS Z04 arrow at title
+PASS Z04 legend
+PASS Z04 overview
+PASS Z04 from school
+PASS Z04 E-W1
+PASS Z04 topics
+PASS Z04 order
+PASS Z04 row marks
+PASS Z04 row source
+PASS Z04 normal type
+PASS Z04 Enter
+PASS Z04 Space
+PASS Z04 restore overview
+PASS Z04 restored markers
+PASS Z04 no page errors
+PASS Z05 counts
+PASS Z05 zero has no empty meter
+PASS Z05 arrow at title
+PASS Z05 legend
+PASS Z05 overview
+PASS Z05 from school
+PASS Z05 E-W1
+PASS Z05 topics
+PASS Z05 order
+PASS Z05 row marks
+PASS Z05 row source
+PASS Z05 normal type
+PASS Z05 Enter
+PASS Z05 Space
+PASS Z05 restore overview
+PASS Z05 restored markers
+PASS Z05 no page errors
+PASS Z07 counts
+PASS Z07 zero has no empty meter
+PASS Z07 arrow at title
+PASS Z07 legend
+PASS Z07 overview
+PASS Z07 from school
+PASS Z07 E-W1
+PASS Z07 topics
+PASS Z07 order
+PASS Z07 row marks
+PASS Z07 row source
+PASS Z07 normal type
+PASS Z07 Enter
+PASS Z07 Space
+PASS Z07 restore overview
+PASS Z07 restored markers
+PASS Z07 no page errors
+PASS Z08 counts
+PASS Z08 zero has no empty meter
+PASS Z08 arrow at title
+PASS Z08 legend
+PASS Z08 overview
+PASS Z08 from school
+PASS Z08 E-W1
+PASS Z08 topics
+PASS Z08 order
+PASS Z08 row marks
+PASS Z08 row source
+PASS Z08 normal type
+PASS Z08 Enter
+PASS Z08 Space
+PASS Z08 restore overview
+PASS Z08 restored markers
+PASS Z08 no page errors
+PASS Z09 counts
+PASS Z09 zero has no empty meter
+PASS Z09 arrow at title
+PASS Z09 legend
+PASS Z09 overview
+PASS Z09 from school
+PASS Z09 E-W1
+PASS Z09 topics
+PASS Z09 order
+PASS Z09 row marks
+PASS Z09 row source
+PASS Z09 normal type
+PASS Z09 Enter
+PASS Z09 Space
+PASS Z09 restore overview
+PASS Z09 restored markers
+PASS Z09 no page errors
+PASS Z10 counts
+PASS Z10 zero has no empty meter
+PASS Z10 arrow at title
+PASS Z10 legend
+PASS Z10 overview
+PASS Z10 from school
+PASS Z10 E-W1
+PASS Z10 topics
+PASS Z10 order
+PASS Z10 row marks
+PASS Z10 row source
+PASS Z10 normal type
+PASS Z10 Enter
+PASS Z10 Space
+PASS Z10 restore overview
+PASS Z10 restored markers
+PASS Z10 no page errors
+PASS Z11 counts
+PASS Z11 zero has no empty meter
+PASS Z11 arrow at title
+PASS Z11 legend
+PASS Z11 overview
+PASS Z11 from school
+PASS Z11 E-W1
+PASS Z11 topics
+PASS Z11 order
+PASS Z11 row marks
+PASS Z11 row source
+PASS Z11 normal type
+PASS Z11 Enter
+PASS Z11 Space
+PASS Z11 restore overview
+PASS Z11 restored markers
+PASS Z11 no page errors
+PASS Z12 counts
+PASS Z12 zero has no empty meter
+PASS Z12 arrow at title
+PASS Z12 legend
+PASS Z12 overview
+PASS Z12 from school
+PASS Z12 E-W1
+PASS Z12 topics
+PASS Z12 order
+PASS Z12 row marks
+PASS Z12 row source
+PASS Z12 normal type
+PASS Z12 Enter
+PASS Z12 Space
+PASS Z12 restore overview
+PASS Z12 restored markers
+PASS Z12 no page errors
+Word Problems 6/8 C OK
+Word Problems 7/9 C OK
+Word Problems 8/10 M OK
+events music OK
+deutsch anleitung OK
+learner finish,team,school OK
+reading 0/2 OK
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d'
+- '4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d'
+
+    at file:///workspace/work/i01/app/docs/pruefung/2026-12-17-f018-n01/weg.mjs:7:8
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d',
+  expected: '4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
