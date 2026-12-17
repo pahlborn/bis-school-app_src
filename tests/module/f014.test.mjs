@@ -117,6 +117,7 @@ for(const [lang,copy] of Object.entries(labels))test('F-014-Z02/S02 · '+lang+' 
   await notice.locator('[data-parent-load-help]').click();
   const help=await p.locator('[data-issue="BQ-3001"][open]').innerText();
   for(const key of ['failed','last','session','retry'])assert.ok(help.includes(copy[key]),copy[key]);
+  assert.ok(help.includes(lang==='de'?'Der lokale Speicher kann ältere Daten enthalten.':'Local storage may contain older progress.'));
   await p.locator('#pHelpBack').click();
   const at=time(14,24,45);
   await p.clock.install({time:new Date(+at-1000)});

@@ -11,9 +11,10 @@ export const root=new URL('../',import.meta.url).pathname;
 import {historicalModuleRoot} from './ui-korrektur-erhalt-hilfen.mjs';
 import {pinU01} from './u01-inversen.mjs';
 export async function styledFixture(t,{source,moduleRoot,contextOptions={},onParentReady,onRecoveryReady}={}){
- // #477 added child and per-child opt-in callbacks. Frozen, pre-U01 pages
- // require the matching module API. Respect any more specific historical pin.
- if(source&&!moduleRoot&&!source.includes('canChildRead:contentCanVote'))
+ // Only the exact #475 call uses the legacy API. A future change to the
+ // controller must never switch current tests to the historical modules.
+ const legacyDailyCall="const dailyUI=createDailyContentUI({day:dayKey,language:contentLanguage,parentLanguage:()=>PL(),canParentRead:()=>contentParentCanRead()&&(!adultUser||adultUser.role==='parent'&&!adultUser.admin),feedbackHTML:contentFeedbackHTML,bindFeedback:bindContentFeedback,escape:esc});";
+ if(source&&!moduleRoot&&source.includes(legacyDailyCall))
    moduleRoot=await historicalModuleRoot(t,pinU01.baseline,root);
  return modern(t,{raw:true,contextOptions,onParentReady,onRecoveryReady,decorate:h=>String(appZusammensetzen(
    source?moduleEinsetzen(source,{bauart:'test',...(moduleRoot?{ordner:moduleRoot}:{})}):h,
