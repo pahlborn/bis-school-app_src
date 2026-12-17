@@ -309,3 +309,11 @@ Paket 3, Schritt 2 und die Nussknacker-Erweiterung sind gemeinsam auf **https://
 - Die gemeinsame Tagesfrage ersetzt die frühere Beschränkung auf den Elternbereich. Kinder finden sie bei den Tagesinhalten mit 🧭 und dem aufklappbaren Tipp „Eine Idee zum Start“. Auf der Elternübersicht führt „Was fällt dir dazu ein?“ ins Gespräch. Beide Karten zeigen „In Entwicklung“ und dieselbe englische Originalfrage für den jeweiligen Kalendertag.
 - Unter Einstellungen › Extras schalten Eltern „Explain it to me“ für das ausgewählte Kind in beiden Ansichten ein oder aus. Das Gespräch ist freiwillig. Big Quest erfasst keine Antwort und vergibt dafür keine Bewertung oder Sterne.
 - Unter Hilfe › 🧭 Explain it to me und im gleichnamigen Handbuchkapitel steht das Beispiel mit zwei Stücken Altpapier. Bei eingeschaltetem Extra führt „Zur Tagesfrage“ aus dem Handbuch zur Karte auf der Elternübersicht.
+
+## Elternübersicht · U01 · 17.12.2026
+
+- Im Kopf zeigt „Zuletzt synchronisiert um …“ den letzten bestätigten Abgleich der laufenden Sitzung. „Daten werden synchronisiert …“ heißt, dass der Abgleich noch läuft. Bei „Synchronisierung fehlgeschlagen“ öffnen Sie die Information neben der Meldung. Dort finden Sie den Grund und können den Abgleich erneut versuchen.
+- Von „Auf einen Blick“ gelangen Sie über ein Thema zur passenden Karte im Fach. In den Details sehen Sie, wie oft die erste Antwort auf Klassenniveau richtig war. Auch nach einer falschen ersten Antwort kann Ihr Kind die Aufgabe noch lösen.
+- Die Tabelle nennt die Schaltflächen, die Ihr Kind bei den Aufgaben sehen kann. Die verfügbaren Hilfen hängen von der Aufgabe ab. Big Quest kann die Lösung nach einer falschen Antwort von selbst einblenden. Bei „Keine Angabe“ lässt sich aus dem Protokoll nicht entnehmen, ob die Hilfe verfügbar war. Automatische Tipps zählen nicht mit.
+- Mit „Aufgaben ansehen“ probieren Sie das Thema aus. Ihre Antworten beeinflussen den Lernstand Ihres Kindes nicht. Mit „Beenden“ oder der Zurückfunktion gelangen Sie wieder zur geöffneten Themenkarte. Eltern können auch ein Übungsblatt erstellen. Lehrkräfte benötigen für die Vorschau eine Freigabe für den Lernstand. Nach einem Widerruf wählen Sie ein Kind, für das noch eine Freigabe besteht.
+- Die dritte Karte zeigt bis zu sechs der letzten Bewertungen zu Witzen, Geschichten und Wörtern. Die jüngste steht oben.
