@@ -285,7 +285,7 @@ Die IDs gelten unabhängig von der Sortierung. [Abgleich R01](https://github.com
 
 | ID | Kapitel | Befund oder Prüffrage | Bezug |
 |---|---|---|---|
-| F-019 | 03.03 Lernverlauf | „Extending seit …“ kann einen früheren Erfolg als aktuellen Stand ausweisen. Historisches Datum und aktuelle Einstufung getrennt darstellen. | 03-A · F-018-US01 |
+| F-019 | 03.03 Lernverlauf | „Extending seit …“ kann einen früheren Erfolg als aktuellen Stand ausweisen. Historisches Datum und aktuelle Einstufung getrennt darstellen. **App offen**, siehe Prüfvermerk unten. | 03-A · F-018-US01 |
 | F-020 | 03.03 Übungsstand und Elternhilfe | Prüfen, ob dieselbe Wiederholungsaufgabe doppelt erscheint. Bei Dopplung die Platzierung entscheiden. | 03-B · F-018-US02/US03 · #474 |
 | F-021 | 03.01–03.03 Übersicht bis Lernverlauf | Beispieldaten und Direktlinks im Styleguide angleichen. „Units & Measuring“ fehlt in der gezeigten Fachliste. | 03-C · #457 · F-017 |
 | F-022 | 03.03 Fachansicht | Fokus, wartende Lernziele, Übungsbedarf und Aufgabenmodus im Gesamtbild der Fachansicht prüfen und ergänzen. | 03-D · F-017 |
@@ -293,3 +293,10 @@ Die IDs gelten unabhängig von der Sortierung. [Abgleich R01](https://github.com
 | F-024 | 03.02–03.03 Weitere Fachansichten | Library & Reading ohne freigegebene Quest, Me as a Learner und Events mit passenden Inhalten und Rückwegen prüfen. | 03-E · F-017 |
 | F-025 | 03.04 Interessen des Kindes | Abgeleitetes Kapitelziel bestätigen. Leere Liste, wenige Bewertungen, deaktivierte Angebote und Wirkung einer negativen Witzbewertung prüfen. | 03-H · F-015 · F-001 |
 | F-026 | 03.05 Explain it to me | An verschiedenen Tagen prüfen, ob der Einstiegstipp zur Frage passt. Überarbeitung der 365 Fragen bleibt V2. | 03-I · F-016 |
+
+
+### F-019 · Abgleich vom 17.12.2026
+
+[Gesamtstyleguide R07.21](https://github.com/pahlborn/bis-school-app_src/blob/2e5af3d1442f42890b132bea399b055ca586a355/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.21.html) bereinigt. Die alten Karten entfallen in Fachansicht, Galerie und Bausteinkatalog. Die Suche nach F-019 öffnet den Befund.
+
+**App weiterhin offen.** [#477](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7807003300) verlangt einen gesonderten Hinweis. Im [Prüfstand #478](https://github.com/pahlborn/bis-school-app_src/blob/0f5a63f2d78fa2a97436c8852087804ce111b954/index.html#L5308-L5311) und im [separaten Stand #479](https://github.com/pahlborn/bis-school-app_src/blob/fefc1bd91a9e16e0b349851e5d2b5b6c13454237/index.html#L6089-L6092) gibt parentQuestStatus weiterhin „seit“ aus. Chromium mit synthetischen Erfolgen im Wissensbaum, jeweils DE/US, hell und dunkel, 320 bis 1280 px. Unter Maths bei geöffneter Quest erscheinen „sicher seit“ und „Extending seit“. Erster Lauf #478 mit unvollständiger lokaler Modulbasis lief in einen Timeout. Wiederholung mit zugehörigem Tagesinhalte-Modul erfolgreich. Die beiden Zweige wurden einzeln geprüft. Keine Freigabe zur Änderung der App oder des Wissensbaums.
