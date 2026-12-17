@@ -239,6 +239,18 @@ Leitbild Grundsätze 1–12, Textleitlinie Regeln 1–8, Fahrplan, Beta-Regel �
 - **Britisches Englisch (Peter 30.11., Textleitlinie Regel 10):** kurze Liste der Abweichungen vom amerikanischen Englisch (z. B. color → colour, favorite → favourite; im Britischen „practice“ Hauptwort, „practise“ Verb), automatisch nach Region des Geräts, kein zweiter Schalter. Voraussetzung: Texte im Code sauber getrennt (Paket 6). Umstellung der heutigen britischen Schreibweisen im Code auf amerikanisch (practise, colour, favourite, metre …) in Paket 5; Begriffe der Schule (z. B. „Maths“) bleiben.
 - **Kalender-Erinnerung neu (Peter 29.11.):** bis dahin bleibt die heutige Kalenderdatei (nur F-005 beheben). Neuentwurf mit Apple zuerst: Kinder nutzen iPad, iPhone, Watch; die Erinnerung muss auf dem Gerät des Kindes ankommen (gemeinsamer Familienkalender der Apple-Familienfreigabe oder Kalenderdatei auf dem Gerät des Kindes in Safari öffnen). „Von Hand eintragen“ (Angaben zum Abschreiben) als Weg, der immer funktioniert; Google-Link nur als Zusatz für Eltern. Vorher auf echten Geräten prüfen: Kalenderdatei aus der App vom Home-Bildschirm und aus der Playgrounds-Hülle (Herunterladen dort laut WebKit-Fehlermeldungen unzuverlässig). Fertige Bausteine geprüft: „Add to Calendar Button“ eingeschränkte Lizenz, „calendar-link“ (MIT) ohne Mehrwert.
 
+### F-018-V2-US01 · Hilfen im Verhältnis zum Angebot · R01
+
+16.12.2026 · Peter · PI 03 · BQ-PI03-E03 · [Ziel R01](https://github.com/pahlborn/bis-school-app_src/blob/1a7bb27080eebc00d695cd6ead9f6378835421e5/docs/konzept/entscheidungen/440/F-018-Ziel-R01.md) · Für V2 vorgesehen. Umsetzung offen.
+
+Als Elternteil möchte ich je Thema sehen, bei wie vielen Aufgaben mein Kind einen Tipp, ein Beispiel oder eine Lösung aufgerufen hat und bei wie vielen Aufgaben diese Hilfe tatsächlich angeboten wurde. Anzeige je Hilfe „n von n“ mit derselben Datengrundlage für beide Zahlen.
+
+- Pro Aufgabendurchlauf und Hilfe Angebot und Aufruf getrennt erfassen. Mehrere Aufrufe derselben Hilfe im selben Durchlauf zählen einmal. Ein erst nach dem Tipp sichtbares Beispiel zählt erst ab seinem Angebot.
+- Automatische Anzeigen von bewussten Aufrufen unterscheiden. Keine eigene Zeile für automatische Lösungen. Die Einstufung bleibt unverändert.
+- Abgleich zwischen Geräten ohne Doppelzählung prüfen. Unvollständige Altdaten, verdrängte Protokolleinträge und unbekannte Angebote nicht als null werten. Umfang der auswertbaren Daten kenntlich machen. Das Fenster der Erstversuche auf Klassenniveau ist kein Nenner für Hilfen.
+- F-018-V2-Z01 · Von zwölf Aufgaben boten acht ein Beispiel an. Zwei Aufrufe bei derselben Aufgabe ergeben „1 von 8“. Eine automatisch eingeblendete Lösung ist kein gezielter Aufruf.
+- F-018-V2-S01 · Vor Umsetzung die Darstellung für vollständige, fehlende und gemischte Daten sowie den Fall ohne Angebot im versionierten Styleguide abstimmen. Danach DE und US mit denselben Fällen vergleichen. R07.4 zeigt weiterhin absolute Protokollwerte.
+
 ## Funktionsabgleich Paket 3, Schritt 2 · Quellkandidat 0.162.0-beta
 
 Umsetzung A–E im eigenen PR; unabhängige Abnahme, finale vollständige Tests und Merge bleiben getrennte Nachweise. Keine Veröffentlichung und kein Schritt-3-/Paket-4-/Paket-5-/V2-Umfang.
