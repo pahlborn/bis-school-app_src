@@ -741,11 +741,25 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 }
 
 #aboutBody .pquest .pjourney-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
-#aboutBody .pquest .pcounts{border-collapse:collapse;table-layout:fixed;width:100%;font-size:.94rem;font-variant-numeric:tabular-nums}
-#aboutBody .pcounts :is(th,td){padding:8px;text-align:start;vertical-align:top;border-bottom:1px solid var(--bq-line);font-weight:500}
-#aboutBody .pquest .pcounts td{text-align:end}
-#aboutBody .pquest .pcounts small{display:block;color:var(--bq-muted);font-weight:400}
-#aboutBody .pquest .pcounts .pcount-title{background:var(--bq-soft);font-weight:650}
+#aboutBody .pquest .pcounts{font-size:15px;line-height:1.55;font-weight:450}
+#aboutBody .pquest .pcounts table{border-collapse:collapse;width:100%}
+#aboutBody .pcounts :is(th,td){padding:7px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--bq-line);font-weight:475}
+#aboutBody .pcounts tr:last-child>*{border-bottom:0}
+#aboutBody .pcounts td{font-variant-numeric:tabular-nums;font-weight:650;width:4rem;text-align:end}
+#aboutBody .pcounts small{display:block;color:var(--bq-muted);font-size:.84rem;margin-top:1px}
+#aboutBody .pcounts .pcount-title{background:var(--bq-soft);color:var(--bq-muted);font-weight:650;font-size:14px}
+#aboutBody .pcounts .pcount-help :is(th,td){padding-block:8px}
+#aboutBody .pcounts .pcount-help .pcount-title{border-top:1px solid var(--bq-line)}
+#aboutBody .pcounts .pcount-help td{width:3.75rem;white-space:nowrap}
+#aboutBody .pcounts td.unknown{color:var(--bq-muted);font-size:.875rem;line-height:1.3;white-space:normal;width:auto;max-width:8rem;font-weight:475}
+#aboutBody .pcounts .bq-muted{font-size:14px}
+@container(max-width:375px){
+  #aboutBody .pcounts .pcount-help :is(th,td){padding-inline:10px}
+  #aboutBody .pcounts td.unknown{max-width:6.5rem}
+}
+#aboutBody .pquest .pq3{margin-top:4px;padding-top:9px}
+#aboutBody .pquest .pq3>.bq-actions{gap:2px 20px}
+#aboutBody .pquest .pq3 button{padding:5px 3px;font-size:15px;font-weight:650}
 #aboutBody .pquest .pstuck{padding-inline-start:1.2em}
 @container(max-width:19rem){#aboutBody .pquest .pjourney-mini{grid-template-columns:minmax(0,1fr)}}
 @container(max-width:34rem){
@@ -4723,24 +4737,29 @@ function helpHTML(a){
 function basisHTML(a,goal,prior=parentPracticeBeforeSchool(a,schoolStandFor(a.k))){
   const T=PT[PL()],de=PL()==='de',rows=yearLevelEv(a.k),right=rows.filter(r=>r[2]===1).length;
   const controls=helpLabels({world:a.k});
-  const line=(key,label,value,control='')=>`<tr data-practice-count="${key}"><th scope="row">${label}${control?`<small lang="${a.k==='anleitung'?'de':'en'}">${control}</small>`:''}</th><td>${value}</td></tr>`;
-  const usage=(key,label,count,control)=>line(key,label,count?count+'×':de?'Keine Angabe':'Unknown',control);
-  const group=text=>`<tr><th class="pcount-title" colspan="2" scope="rowgroup">${text}</th></tr>`;
-  const grade=rows.length?`<tbody>${group(de?'Erster Versuch · Klassenniveau':'First try · Grade level')}
-    ${line('right',de?'Richtig':'Correct',right)}${line('wrong',de?'Falsch':'Incorrect',rows.length-right)}</tbody>`:'';
-  const days=a.days?(de?`an ${a.days} ${a.days===1?'Tag':'Tagen'}`:`on ${a.days} ${a.days===1?'day':'days'}`):'';
   const unknown=de?'Keine Angabe':'Unknown';
+  const line=(key,label,value,control='')=>`<tr data-practice-count="${key}"><th scope="row">${label}${control?`<small lang="${a.k==='anleitung'?'de':'en'}">${control}</small>`:''}</th><td${value===unknown?' class="unknown"':''}>${value}</td></tr>`;
+  const usage=(key,label,count,control)=>line(key,label,count?count+'×':unknown,control);
+  const group=text=>`<tr><th class="pcount-title" colspan="2" scope="rowgroup">${text}</th></tr>`;
+  const table=body=>body?`<div class="qh-sheet"><table>${body}</table></div>`:'';
+  const grade=rows.length?`<tbody>${group(de?'Aufgaben auf Klassenniveau':'Grade-level questions')}
+    ${line('right',de?'Beim ersten Versuch richtig beantwortet':'Correct on the first try',right)}
+    ${line('wrong',de?'Beim ersten Versuch nicht richtig beantwortet':'Incorrect on the first try',rows.length-right)}</tbody>`:'';
+  const help=a.logged?`<tbody class="pcount-help">${group(de?'Hilfen in diesem Thema':'Help in this topic')}
+    ${usage('hint',de?'Tipp aufgerufen':'Hint requested',a.hint,controls[0])}
+    ${usage('example',de?'Beispiel aufgerufen':'Worked example requested',a.ex,controls[2])}
+    ${usage('solution',de?'Lösung angezeigt':'Answer shown',a.seen,controls[1])}</tbody>`:'';
+  const days=a.days?(de?`an ${a.days} ${a.days===1?'Tag':'Tagen'}`:`on ${a.days} ${a.days===1?'day':'days'}`):'';
   const activity=a.logged?`<tbody>${group(de?'Im Protokoll · dieses Thema':'In the activity log · this topic')}
     ${line('answered',de?'Aufgaben beantwortet':'Questions answered',a.answersKnown?a.n+(days?' <small>'+days+'</small>':''):unknown)}
     ${line('firstRight',de?'Beim ersten Versuch richtig':'Correct on the first try',a.answersKnown?a.firstRight:unknown)}
-    </tbody><tbody>${group(de?'Protokollierte Hilfen im gesamten Thema':'Help recorded across this topic')}
-    ${usage('hint',de?'Tipp':'Hint',a.hint,controls[0])}
-    ${usage('example',de?'Beispiel':'Worked example',a.ex,controls[2])}
-    ${usage('solution',de?'Lösung angezeigt':'Answer shown',a.seen,controls[1])}</tbody>`:'';
+    </tbody>`:'';
   const scope=a.partial?(de?'Das Protokoll enthält höchstens 200 Einträge aus allen Themen. Frühere Antworten und Hilfen können fehlen.':'The activity log holds up to 200 entries across all topics. Earlier answers and help may be missing.'):'';
   const note=a.logged
-    ?(de?'Welche Hilfen verfügbar sind, hängt von der Aufgabe ab. Automatische Tipps zählen hier nicht. Big Quest zeigt die Lösung manchmal automatisch an. Ohne Aufruf bleibt offen, ob die Hilfe verfügbar war.':'Available help varies by question. Automatic hints are not counted here. Big Quest sometimes shows the answer automatically. If no use was recorded, we don’t know whether help was available.')
+    ?(de?'Welche Hilfen verfügbar sind, hängt von der Aufgabe ab. Big Quest zeigt die Lösung auf Wunsch oder nach einer falschen Antwort automatisch an. Automatische Tipps zählen nicht mit.':'Available help varies by question. Big Quest shows the answer on request or automatically after an incorrect answer. Automatic hints don’t count.')
     :(de?'Für dieses Thema liegen im Protokoll keine Angaben zu Antworten oder Hilfen vor.':'The activity log has no details about answers or help for this topic.');
+  const unknownHelp=a.logged&&(!a.hint||!a.ex||!a.seen)
+    ?(de?' „Keine Angabe“ bedeutet, dass kein Aufruf verzeichnet ist. Ob die Hilfe verfügbar war, bleibt offen.':' “Unknown” means no use was recorded. We can’t tell whether the help was available.'):'';
   const trend=a.trend==='none'?'':`<p>${T.trend} · ${T.tr[a.trend]}<br><small>${de?'Für die Tendenz zählen richtige Erstversuche ohne protokollierte Hilfe.':'The trend uses first tries answered correctly without recorded help.'}</small></p>`;
   if(!a.logged&&!a.evidenceN&&!a.due&&!a.partial)return '';
   const name=esc(playerName()),n=rows.length;
@@ -4757,9 +4776,8 @@ function basisHTML(a,goal,prior=parentPracticeBeforeSchool(a,schoolStandFor(a.k)
   const pause=a.old?`<p>${de?'Mehr als 21 Tage Übungspause in diesem Thema. Die Pause ändert die Einstufung nicht.':'More than 21 days since the last practice in this topic. The break does not change the level.'}</p>`:'';
   if(missing&&!a.last&&intro&&!a.due)return parentQuestDetail('data',title,`<p>${intro}</p>`,'pbasis');
   return parentQuestDetail('data',title,`${intro?`<p>${intro}</p>`:''}
-    ${grade||activity?`<div class="qh-sheet"><table class="pcounts"><colgroup><col style="width:60%"><col></colgroup>${grade}${activity}</table></div>`:''}
+    ${grade||activity?`<div class="pcounts">${table(grade+help)}<p class="bq-muted">${note}${unknownHelp}</p>${table(activity)}</div>`:`<p class="bq-muted">${note}</p>`}
     ${pause}${scope?`<p class="small">${scope}</p>`:''}
-    <p class="small">${note}</p>
     ${trend}${a.due?`<p>${de?'Wiederholungen':'Reviews'} · ${T.due(a.due)}</p>`:''}${stuckHTML(a.k)}`,'pbasis');
 }
 function parentPracticeGuide(a,goal){
