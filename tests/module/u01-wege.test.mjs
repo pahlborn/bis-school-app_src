@@ -70,6 +70,7 @@ test('#477 · real child context, six ratings, grade vs help, return paths and r
   for(const action of ['back','quit']){
     const y=await enter(preview);
     await page.locator('#play [data-parent-task-preview]').waitFor();
+    assert.equal(await page.getByRole('button',{name:'Vorschau beenden',exact:true}).isVisible(),true);
     if(action==='back')await page.goBack();
     else await page.locator('#quitBtn').click();
     await returned(preview,y);
@@ -83,6 +84,7 @@ test('#477 · real child context, six ratings, grade vs help, return paths and r
   await elternMenueAktion(page,'#parentClose');
   await page.locator('#adultBtn').click();
   await login('adult',teacher);
+  await elternMenueAktion(page,'[data-plang="en"]');
   await route('#eltern?kind='+encodeURIComponent(id(a)));
   await page.locator('[data-selected-child="'+a+'"]').waitFor();
   await route('#eltern/fach/maths/numbers');
@@ -101,6 +103,7 @@ test('#477 · real child context, six ratings, grade vs help, return paths and r
     await page.locator(card+' '+preview).waitFor();
     await enter(preview);
     await page.locator('#play [data-parent-task-preview]').waitFor();
+    assert.equal(await page.getByRole('button',{name:'Exit preview',exact:true}).isVisible(),true);
     await write(a,{grants:[{...grant(a),revokedAt:'2026-12-16T12:00:00Z'}]});
     if(action==='quit')await page.locator('#quitBtn').click();
     else await page.goBack();
