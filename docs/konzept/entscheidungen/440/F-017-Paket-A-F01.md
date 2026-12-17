@@ -1,0 +1,9 @@
+# F-017 · Paket A · F01 · 17.12.2026
+
+PI 03 · BQ-PI03-E02 · [Ziel R01](https://github.com/pahlborn/bis-school-app_src/blob/b069ca9286cc5ff9671b45d80a51c1681441fc46/docs/konzept/entscheidungen/440/F-017-Ziel-R01.md) unverändert. Freigegeben sind [US01 R02](https://github.com/pahlborn/bis-school-app_src/blob/b069ca9286cc5ff9671b45d80a51c1681441fc46/docs/konzept/entscheidungen/440/F-017-US01-R02.md) und [US02 R01](https://github.com/pahlborn/bis-school-app_src/blob/b069ca9286cc5ff9671b45d80a51c1681441fc46/docs/konzept/entscheidungen/440/F-017-US02-R01.md) für die Fächerübersicht und die Themennavigation gemäß [Gesamtstyleguide R07.10](https://github.com/pahlborn/bis-school-app_src/blob/9d7c28d8e40eb424845af89dca4e8e158395da13/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.10.html). SHA-256 `fae861f729e06feab12e1c292bde10e1a24f0bc0a0a56b5f13386fa3e118ce2b`.
+
+Peter fragte nach Änderungen gegenüber der vorliegenden Fassung. Atlas0-BQ bestätigte, dass der vorgelegte Umfang unverändert ist und die Vorlage der Umsetzungsfreigabe dient. Peter daraufhin „ok, dann weiter.“ F01 betrifft ausschließlich diesen Umfang. [Prüfung und Abgrenzung](https://github.com/pahlborn/bis-school-app_src/blob/b069ca9286cc5ff9671b45d80a51c1681441fc46/docs/konzept/entscheidungen/440/F-018-R02-A01.md).
+
+Freigegeben sind Fachkarten, Freigabezahlen, Einstufungsmarkierungen, Legende, Themenzeile, direktes Aufklappen und Rückweg. Der dazugehörige Abgleich der betroffenen Hilfe- und Handbuchstellen ist Teil der Umsetzung. Keine pauschale Freigabe fremder Kapitel oder ungeprüfter US-Hilfetexte. Das Beispiel Maths ist auf alle regulären Fachwege mit deren tatsächlichen Daten und Rechten anzuwenden. Teststeuerung und Musterdaten bleiben im Styleguide.
+
+Nicht erfasst sind die Inhalte der Lernverlaufskarte einschließlich Z06-A, Details zum Übungsstand, Elternhilfe #466 sowie Änderungen an Regeln und Berechtigungen. Keine Merge- oder Auslieferungsfreigabe.
