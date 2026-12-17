@@ -19,3 +19,12 @@ Quellprüfung am Stand 3719513e4ff30ac4062f14164d1aa67fd6212b36. Keine Änderung
 | Lerngespräch | [Unterstützung](https://github.com/big-quest-test/big-quest-test.github.io/blob/3719513e4ff30ac4062f14164d1aa67fd6212b36/index.html#L29670-L29675) bietet Gesprächsimpulse. Die Verbindung zur Funktion „Explain it to me“ fehlt dort. |
 
 Klärung für die spätere redaktionelle Prüfung · „sechs eigene Antworten“ im Infotext ist enger als „sechs gewertete Einträge“ im Handbuch, das auch eine aufgerufene Lösung ohne eigene Antwort berücksichtigt. Kein Nachweis einer fehlerhaften Berechnung.
+
+## Kapitelziele · Nachtrag vom 17.12.2026
+
+[Interessen des Kindes und Lerngespräch · R01](PI-03-Kapitelziele-R01.md) · Elternübersicht Seite 1 · Gesamtstyleguide R07.15. Das freigegebene Ziel der PI 03 bleibt unverändert.
+
+- **BQ-PI03-E04 · Interessen des Kindes** · Eltern können an den letzten sechs freiwilligen Bewertungen erkennen, welche Inhalte ihrem Kind gefallen haben und welche nicht.
+- **BQ-PI03-E05 · Lerngespräch** · Eltern finden jeden Tag eine Frage, über die sie mit ihrem Kind ins Gespräch kommen können. Beide können gemeinsam überlegen, ohne dass eine richtige Antwort vorgegeben ist.
+
+Die belegten Zwecke sind hier für die Kapitel ausformuliert. F-015 ist gestalterisch freigegeben. Für F-016 steht der Einführungstext noch aus.
