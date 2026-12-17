@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1860" viewBox="0 0 1400 1860" font-family="Arial,sans-serif"><title>Big Quest · Einrichtung · SOLL R01</title><defs>
+<marker id="m3_0" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#174b69"/></marker>
+<marker id="m3_1" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#08705b"/></marker>
+<marker id="m3_2" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#9c420e"/></marker>
+<marker id="m3_3" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#674496"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="1860" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<rect x="0" y="0" width="1400" height="158" rx="0" fill="#123650" stroke="none" stroke-width="2.5"/>
+<text x="44" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="start">BIG QUEST    /    APP STORE     •     SOLL-ENTWURF   R01</text>
+<text x="1356" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="end">ABLAUF    03    /    06</text>
+<text x="44" y="94" font-size="41" fill="#ffffff" font-weight="700" text-anchor="start">Erstes Gerät, Einladung oder Neuinstallation</text>
+<text x="44" y="134" font-size="23" fill="#d9e8f4" font-weight="400" text-anchor="start">Dieser Weg gilt für Erwachsene. Eine Einladung führt erst nach der Zugangsprüfung zu persönlichen Daten.</text>
+<rect x="220.0" y="202.0" width="960" height="122" rx="18" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<text x="700" y="254" font-size="24" fill="#674496" font-weight="700" text-anchor="middle">Familienbereich öffnen</text>
+<text x="700" y="291" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Eltern bestätigen ihren Zugang. Die App prüft die iCloud-Zuordnung.</text>
+<path d="M700 324 V368" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_0)" stroke-dasharray="none"/>
+<path d="M700 368l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="455" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Zuordnung sicher</text>
+<text x="700" y="484" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">festgestellt?</text>
+<path d="M490 460 H442" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="none"/>
+<rect x="437.0" y="396" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="474" y="420" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<rect x="38.0" y="384.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<text x="240" y="419" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Einrichtung pausiert</text>
+<text x="240" y="456" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Kein Familienzugriff. Zugang</text>
+<text x="240" y="486" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">oder Einladung klären. Keine</text>
+<text x="240" y="516" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">neue Familie anlegen.</text>
+<path d="M240 384 V350 H389 V324" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="none"/>
+<rect x="93.0" y="326" width="182" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="184" y="350" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Erneut prüfen</text>
+<path d="M700 552 V604" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_1)" stroke-dasharray="none"/>
+<rect x="675.0" y="559" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="700" y="583" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<path d="M700 604l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="691" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Welche Zuordnung</text>
+<text x="700" y="720" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">liegt vor?</text>
+<rect x="38.0" y="620.0" width="404" height="152" rx="18" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<text x="240" y="655" font-size="24" fill="#674496" font-weight="700" text-anchor="middle">Einladung prüfen</text>
+<text x="240" y="692" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Annehmen oder ablehnen.</text>
+<text x="240" y="722" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Bei ungültiger Einladung eine</text>
+<text x="240" y="752" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">neue anfordern.</text>
+<path d="M490 696 H442" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_3)" stroke-dasharray="none"/>
+<rect x="365.0" y="569" width="134" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="432" y="593" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">Einladung</text>
+<rect x="958.0" y="620.0" width="404" height="152" rx="18" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<text x="1160" y="655" font-size="24" fill="#674496" font-weight="700" text-anchor="middle">Familie anlegen</text>
+<text x="1160" y="692" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Nur nach der Bestätigung, dass</text>
+<text x="1160" y="722" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">keine Familie vorliegt. Eltern</text>
+<text x="1160" y="752" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">wählen „Familie anlegen“.</text>
+<path d="M910 696 H958" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_3)" stroke-dasharray="none"/>
+<rect x="887.0" y="569" width="182" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="978" y="593" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">Keine Familie</text>
+<rect x="498.0" y="851.0" width="404" height="152" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="700" y="886" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Familie wiederfinden</text>
+<text x="700" y="923" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Berechtigung und Schlüssel zur</text>
+<text x="700" y="953" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">bestehenden Familie prüfen.</text>
+<text x="700" y="983" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Kein zweites Profil erzeugen.</text>
+<path d="M700 788 V851" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_0)" stroke-dasharray="none"/>
+<rect x="579.0" y="802" width="242" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="700" y="826" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">bestehende Familie</text>
+<path d="M38 696 H15 V460 H38" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="10 8"/>
+<rect x="31.0" y="568" width="266" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="164" y="592" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">abgelehnt / ungültig</text>
+<path d="M240 772 V927 H498" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_1)" stroke-dasharray="none"/>
+<rect x="166.0" y="836" width="146" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="239" y="860" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">angenommen</text>
+<path d="M1160 772 V927 H902" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_1)" stroke-dasharray="none"/>
+<rect x="1099.0" y="836" width="122" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="1160" y="860" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">angelegt</text>
+<path d="M700 1003 V1060" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_0)" stroke-dasharray="none"/>
+<path d="M700 1060l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="1147" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Zugriff und Schlüssel</text>
+<text x="700" y="1176" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">verfügbar?</text>
+<rect x="38.0" y="1076.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<a href="index.html#seite10" aria-label="Zugang wiederherstellen · Seite 10"><text x="240" y="1111" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Zugang wiederherstellen</text></a>
+<text x="240" y="1148" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Bitte bestätigen Sie Ihren</text>
+<text x="240" y="1178" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Zugang erneut.“ Gesperrte Daten</text>
+<text x="240" y="1208" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">bleiben geschützt.</text>
+<path d="M490 1152 H442" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="none"/>
+<rect x="426.0" y="1089" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="463" y="1113" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<path d="M240 1076 V1008 H498 V980" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="10 8"/>
+<rect x="124.0" y="1008" width="218" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="233" y="1032" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">erneut bestätigt</text>
+<rect x="958.0" y="1076.0" width="404" height="152" rx="18" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<text x="1160" y="1111" font-size="24" fill="#08705b" font-weight="700" text-anchor="middle">Bestand übernehmen</text>
+<text x="1160" y="1148" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Nur zugängliche Daten laden.</text>
+<text x="1160" y="1178" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Bei neuer Familie erstes Profil</text>
+<text x="1160" y="1208" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">einrichten.</text>
+<path d="M910 1152 H958" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_1)" stroke-dasharray="none"/>
+<rect x="908.0" y="1089" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="933" y="1113" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<path d="M1160 1228 V1270 H700 V1300" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_0)" stroke-dasharray="none"/>
+<path d="M700 1300l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="1387" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Zuordnung lokal</text>
+<text x="700" y="1416" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">gesichert?</text>
+<rect x="38.0" y="1316.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<text x="240" y="1351" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Speichern fehlgeschlagen</text>
+<text x="240" y="1388" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Auf dem Gerät Platz schaffen</text>
+<text x="240" y="1418" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">oder erneut versuchen. Kein</text>
+<text x="240" y="1448" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Erfolgshinweis vor dem Speichern.</text>
+<path d="M490 1392 H442" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="none"/>
+<rect x="429.0" y="1333" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="466" y="1357" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<rect x="958.0" y="1316.0" width="404" height="152" rx="18" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<a href="index.html#seite2" aria-label="Weiter zum Profil · Seite 2"><text x="1160" y="1351" font-size="24" fill="#08705b" font-weight="700" text-anchor="middle">Weiter zum Profil</text></a>
+<text x="1160" y="1388" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Den geschützten Einstieg auf</text>
+<text x="1160" y="1418" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Seite 2 fortsetzen. Daten je</text>
+<text x="1160" y="1448" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Kind prüfen wie auf Seite 4.</text>
+<path d="M910 1392 H958" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_1)" stroke-dasharray="none"/>
+<rect x="908.0" y="1333" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="933" y="1357" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="70.0" y="1528.0" width="1260" height="128" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="700" y="1583" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Wenn die Wiederherstellung nicht gelingt</text>
+<text x="700" y="1620" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Über „Problem melden“ können Eltern Hilfe anfordern. Die App sendet keine privaten Daten automatisch.</text>
+<path d="M240 1468 V1528" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="10 8"/>
+<path d="M240 1316 V1260 H700 V1300" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m3_2)" stroke-dasharray="10 8"/>
+<rect x="241.0" y="1242" width="218" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="350" y="1266" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">erneut speichern</text>
+<rect x="35" y="1690" width="1330" height="136" rx="17" fill="#e1ebf3" stroke="none" stroke-width="2.5"/>
+<text x="65" y="1742" font-size="25" fill="#174b69" font-weight="700" text-anchor="start">Nach einer Neuinstallation sind nur bereits übertragene und entschlüsselbare Daten wiederherstellbar.</text>
+<text x="65" y="1788" font-size="23" fill="#1c4056" font-weight="400" text-anchor="start">Ein endgültig gelöschtes Konto bleibt gelöscht. Der Weg für Familien ohne nutzbare iCloud ist offen.</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1860" viewBox="0 0 1400 1860" font-family="Arial,sans-serif"><title>Big Quest · Antwort sichern · SOLL R01</title><defs>
+<marker id="m6_0" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#174b69"/></marker>
+<marker id="m6_1" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#08705b"/></marker>
+<marker id="m6_2" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#9c420e"/></marker>
+<marker id="m6_3" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#674496"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="1860" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<rect x="0" y="0" width="1400" height="158" rx="0" fill="#123650" stroke="none" stroke-width="2.5"/>
+<text x="44" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="start">BIG QUEST    /    APP STORE     •     SOLL-ENTWURF   R01</text>
+<text x="1356" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="end">ABLAUF    06    /    06</text>
+<text x="44" y="94" font-size="41" fill="#ffffff" font-weight="700" text-anchor="start">Was passiert, wenn der Abgleich stockt?</text>
+<text x="44" y="134" font-size="23" fill="#d9e8f4" font-weight="400" text-anchor="start">Das Kind kann mit lokal erlaubten Aufgaben weiterüben. Die App zeigt getrennt, was gespeichert und was übertragen ist.</text>
+<rect x="275.0" y="208.0" width="850" height="112" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="700" y="255" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Eine Antwort entsteht</text>
+<text x="700" y="292" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Die App speichert die Antwort zuerst auf diesem Gerät.</text>
+<path d="M700 320 V371" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="none"/>
+<path d="M700 371l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="458" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Lokal sicher</text>
+<text x="700" y="487" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">gespeichert?</text>
+<path d="M490 463 H442" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_2)" stroke-dasharray="none"/>
+<rect x="428.0" y="405" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="465" y="429" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<rect x="38.0" y="387.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<text x="240" y="422" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Eingabe erhalten</text>
+<text x="240" y="459" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Deine Antwort ist noch nicht</text>
+<text x="240" y="489" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">gespeichert.“ Eingabe behalten,</text>
+<text x="240" y="519" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Hilfe oder erneut speichern.</text>
+<path d="M240 387 V264 H275" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_2)" stroke-dasharray="none"/>
+<rect x="39.0" y="316" width="218" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="148" y="340" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Erneut speichern</text>
+<path d="M700 555 V617" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_1)" stroke-dasharray="none"/>
+<rect x="675.0" y="567" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="700" y="591" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="498.0" y="617.0" width="404" height="152" rx="18" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<text x="700" y="652" font-size="24" fill="#08705b" font-weight="700" text-anchor="middle">Weiterüben</text>
+<text x="700" y="689" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Deine Antwort ist auf diesem</text>
+<text x="700" y="719" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Gerät gespeichert.“ Sie bleibt</text>
+<text x="700" y="749" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">bis zur Bestätigung vorgemerkt.</text>
+<path d="M902 693 H958" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="none"/>
+<rect x="958.0" y="617.0" width="404" height="152" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<a href="index.html#seite7" aria-label="Senden und empfangen · Seite 7"><text x="1160" y="652" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Senden und empfangen</text></a>
+<text x="1160" y="689" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Bei gültigem Zugriff Änderungen</text>
+<text x="1160" y="719" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">abgleichen. Laufende Prüfungen</text>
+<text x="1160" y="749" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">werden nicht neu gestartet.</text>
+<path d="M1160 769 V832 H700 V855" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="none"/>
+<path d="M700 855l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="942" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Bestätigung passt</text>
+<text x="700" y="971" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">zum Versuch?</text>
+<path d="M910 947 H958" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_1)" stroke-dasharray="none"/>
+<rect x="909.0" y="883" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="934" y="907" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="958.0" y="871.0" width="404" height="152" rx="18" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<text x="1160" y="906" font-size="24" fill="#08705b" font-weight="700" text-anchor="middle">Empfang nachgewiesen</text>
+<text x="1160" y="943" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Nur bei passendem Konto,</text>
+<text x="1160" y="973" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Zugriff und Antwort-ID werten.</text>
+<text x="1160" y="1003" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Doppelte Antworten ignorieren.</text>
+<path d="M490 947 H442" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_2)" stroke-dasharray="none"/>
+<rect x="413.0" y="884" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="450" y="908" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<path d="M790 999 V1058 H1160 V1120" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_2)" stroke-dasharray="10 8"/>
+<rect x="895.0" y="1040" width="230" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="1010" y="1064" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Profil gewechselt</text>
+<rect x="38.0" y="871.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<text x="240" y="906" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Bestätigung fehlt</text>
+<text x="240" y="943" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Deine Antwort ist gespeichert.</text>
+<text x="240" y="973" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Wir warten noch auf die</text>
+<text x="240" y="1003" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Bestätigung.“</text>
+<path d="M240 1023 V1080 H700 V1104" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="none"/>
+<path d="M700 1104l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="1191" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Zugriff weiter</text>
+<text x="700" y="1220" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">erlaubt?</text>
+<path d="M910 1196 H958" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_2)" stroke-dasharray="none"/>
+<rect x="899.0" y="1136" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="936" y="1160" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<rect x="958.0" y="1120.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<a href="index.html#seite2" aria-label="Schützen · Seite 2"><text x="1160" y="1155" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Schützen</text></a>
+<text x="1160" y="1192" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Bei Wechsel, Entzug oder</text>
+<text x="1160" y="1222" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">unklarem Zugriff sperren.</text>
+<text x="1160" y="1252" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Keine fremden Daten zeigen.</text>
+<path d="M490 1196 H442" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="none"/>
+<rect x="440.0" y="1136" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="465" y="1160" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="38.0" y="1120.0" width="404" height="152" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="240" y="1155" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Verbindung oder Dienst</text>
+<text x="240" y="1192" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Offline auf Netz warten.</text>
+<text x="240" y="1222" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Bei einer Dienstpause deren</text>
+<text x="240" y="1252" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Ende abwarten.</text>
+<path d="M240 1272 V1350" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="none"/>
+<rect x="38.0" y="1350.0" width="404" height="152" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="240" y="1385" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Automatisch</text>
+<text x="240" y="1422" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Bei Rückkehr oder neuer</text>
+<text x="240" y="1452" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Verbindung prüfen, sobald</text>
+<text x="240" y="1482" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">das System es erlaubt.</text>
+<rect x="958.0" y="1350.0" width="404" height="152" rx="18" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<a href="index.html#seite5" aria-label="Von Hand · Seite 5"><text x="1160" y="1385" font-size="24" fill="#674496" font-weight="700" text-anchor="middle">Von Hand</text></a>
+<text x="1160" y="1422" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Jetzt prüfen“ im Elternbereich.</text>
+<text x="1160" y="1452" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Während der Prüfung nur den</text>
+<text x="1160" y="1482" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">laufenden Status anzeigen.</text>
+<path d="M700 1288 V1320 H1160 V1350" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_3)" stroke-dasharray="10 8"/>
+<rect x="739.0" y="1301" width="290" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="884" y="1325" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">Ja, wenn Dienst bereit</text>
+<path d="M240 1502 V1602 H402" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="none"/>
+<path d="M1160 1502 V1602 H998" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_3)" stroke-dasharray="none"/>
+<rect x="402.0" y="1536.0" width="596" height="132" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="700" y="1577" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Vor dem erneuten Senden</text>
+<text x="700" y="1614" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Zugriff, Wartezeit und Empfang prüfen. Nur fehlende</text>
+<text x="700" y="1644" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Antworten erneut senden. Bestätigung abwarten.</text>
+<path d="M998 1556 H1382 V693 H1362" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m6_0)" stroke-dasharray="10 8"/>
+<rect x="1105.0" y="1537" width="230" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="1220" y="1561" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">erneut abgleichen</text>
+<rect x="35" y="1690" width="1330" height="136" rx="17" fill="#e1ebf3" stroke="none" stroke-width="2.5"/>
+<text x="65" y="1742" font-size="25" fill="#174b69" font-weight="700" text-anchor="start">Beim Wechsel in den Hintergrund schützt die App die Anzeige.</text>
+<text x="65" y="1788" font-size="23" fill="#1c4056" font-weight="400" text-anchor="start">Nach der Rückkehr stellt sie die Aufgabe erst nach erneuter Zuordnung wieder her. Der Zeitpunkt hängt vom System ab.</text>
+</svg>
