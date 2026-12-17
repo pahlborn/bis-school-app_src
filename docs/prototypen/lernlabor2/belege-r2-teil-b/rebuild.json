@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-17T12:38:49.415511+00:00",
+  "command": "node docs/prototypen/lernlabor2/bauen.mjs --require-all",
+  "exitCode": 0,
+  "before": {
+    "docs/prototypen/lernlabor2.html": {
+      "bytes": 3670167,
+      "sha256": "3ad3b246d948ab0661115ae86cbb69f87244cdb434fdc4fb08884dc5b95c80f7"
+    },
+    "docs/prototypen/lernlabor2/build-manifest.json": {
+      "bytes": 4676,
+      "sha256": "6668accb9d4b4717f8064ea4ed5c1772c43ce3d66f0697a50ef5f15810736e78"
+    }
+  },
+  "after": {
+    "docs/prototypen/lernlabor2.html": {
+      "bytes": 3670167,
+      "sha256": "3ad3b246d948ab0661115ae86cbb69f87244cdb434fdc4fb08884dc5b95c80f7"
+    },
+    "docs/prototypen/lernlabor2/build-manifest.json": {
+      "bytes": 4676,
+      "sha256": "6668accb9d4b4717f8064ea4ed5c1772c43ce3d66f0697a50ef5f15810736e78"
+    }
+  },
+  "byteIdentical": true,
+  "build": {
+    "partB": {
+      "task": "BQ-LL2-NACHARBEIT-R2-20261217",
+      "source": {
+        "file": "docs/prototypen/lernlabor2/r2-teil-b.mjs",
+        "sha256": "04724c0e1e5d52a157f5d91d82394d1b05c011718ea5857f5c8b9d4d07bdd380"
+      }
+    },
+    "version": "R3-review-fixes",
+    "goal": "V2",
+    "sourceMatrix": {
+      "file": "docs/konzept/lernlabor2-grade3-quellenmatrix.json",
+      "sha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+      "originalR1": "67839f6e88d696050d56482d8cf29f525782607d",
+      "correctionR2": "d4929a2b561efdb13ba15e55bbe304e671d98049"
+    },
+    "bqSource": "793b95c5291056023b617595c33992253082731e",
+    "catalog": {
+      "sourceTaskTypes": 129,
+      "bqTechnicalGroups": 177,
+      "bqExamples": 708,
+      "studios": 3
+    },
+    "loadedPackages": [
+      "numerik-geld",
+      "raum-messen",
+      "daten-logik"
+    ],
+    "pendingPackages": [],
+    "moduleSourceHashes": [
+      {
+        "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
+        "sha256": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
+        "sha256": "1169c245b1a530a0f22e7f38792804d04fa2156110619393082cadf700a287a9"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
+        "sha256": "bee2991fa2c3a94c9f68180d4fbfed4f226aa86352e478773a5bfd82103c4f2c"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
+        "sha256": "246f47095e49d1e021f737e251d2101e8b0306b255f578ed8449520e2123f6dc"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
+        "sha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
+        "sha256": "411bb585e299bd13b5f9a80b72749cb093c40e50129e7f98a0ee0e99f09ee7e2"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
+        "sha256": "e636547577cf03f3007a41d200f371bdba245b7b024a39516df6843aa8a4bcde"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/arten-raum-messen.mjs",
+        "sha256": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
+        "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
+        "sha256": "ede1c9376b66a571ebf802a910d14aea64e20e906e4ea7c7431ef7c8f72b4ab6"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
+        "sha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3"
+      },
+      {
+        "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
+        "sha256": "e661414611b16c7f26614d078f58c0de431899d793f02ff85001364d67c314c0"
+      }
+    ],
+    "boundary": "Module presence is not independent approval or proof of learning.",
+    "bqOpenHints": {
+      "bindingFile": "docs/prototypen/lernlabor2/bq-originaltipps-main793b95c.json",
+      "bindingSha256": "5c06b75da180c329c175e968994f2c38222faa3ce7d377c44494b0e41b251eb4",
+      "previousEditorialRecord": {
+        "file": "docs/prototypen/lernlabor2/bq-hinweis-freigaben.json",
+        "sha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219"
+      },
+      "mode": "original-product-text",
+      "sourceCommit": "793b95c5291056023b617595c33992253082731e",
+      "sourceGuidanceSha256": "dbefcb31897326b3ed326b933b7f1931320b5776b508763da61b5754e44be36f",
+      "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+      "cases": 708,
+      "withHint": 708,
+      "withoutHint": 0,
+      "boundary": "Exact main guidance(q,null,false).text for the finite source fixtures; visual help components not mirrored or verified."
+    },
+    "bqG3Links": {
+      "file": "docs/prototypen/lernlabor2/bq-g3-verweise-r2b.json",
+      "sha256": "873a54862167bb128c5ede952e5242e67619ed92bbf7a0a6705258d7a57eeec8",
+      "decisions": 177,
+      "linkedGroups": 97,
+      "unlinkedGroups": 80,
+      "boundary": "Manually reviewed learning-action links open different lab data; partial relations do not claim identical difficulty or non-mathematics curriculum coverage."
+    },
+    "html": {
+      "file": "docs/prototypen/lernlabor2.html",
+      "bytes": 3670167,
+      "sha256": "3ad3b246d948ab0661115ae86cbb69f87244cdb434fdc4fb08884dc5b95c80f7"
+    },
+    "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+    "checks": {
+      "catalogIds": "PASS",
+      "sourceOriginSeparation": "PASS",
+      "protectedDisplayWording": "PASS"
+    },
+    "functionalVerification": "NOT_YET_RUN for this generated artifact"
+  },
+  "stderr": "",
+  "status": "LOCALLY_PASSED",
+  "boundary": "Reproducible build and protected-display-word guard only; functional evidence is the linked mouse run, not the build manifest."
+}

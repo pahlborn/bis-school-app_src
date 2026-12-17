@@ -25,3 +25,7 @@ Keine neue Infrastruktur, keine CI-Umbauten, keine Relay-/Monitor-/Werkzeugarbei
 ATLAS-EL R03@6b321cdf wurde bei R2-Wiederaufnahme vollständig gelesen; Rollen lesen/bestätigen ihn und den Originalauftrag. Vollständiges Regelpaket steht ausschließlich am permanent verlinkten Originalauftrag. Status bei Anlage: B-Implementierung/Rollen noch nicht gestartet, technische Ausgangsaufnahme folgt.
 
 Angelegt: 2026-12-17T11:59:59.810757+00:00 (tatsächlicher Schreibzeitpunkt, kein Rollenstart).
+
+## Teil-B-Rückgabe
+
+Implementierung `c1a56febeb370bc47dca3cb57028447488b0d127`, eigenes PR476 gegen den Laborzweig. [Bericht mit Vorher/Nachher und Nicht-geprüft-Liste](../pruefung/2026-12-17-lernlabor2-r2-teil-b.md), [Originalbelege samt erhaltenen FAILs](../prototypen/lernlabor2/belege-r2-teil-b/README.md). Lokaler B-Umfang: 12 Prüfungen, 28 Bearbeitungen, 46 Bilder; Sentinel prüfte reale Netzgeometrie, einen anderen EN-Programmablauf und acht Zuordnungen unabhängig. Sechs konkret bestätigte SVG-Diagnosen im unveränderten BQ-Spiegelbestand bleiben offen und werden nicht als fehlerfreie Gesamtkonsole ausgegeben. Externe Claude-Rückgabe, Geräte-/Kindabnahme und Peters Mergeentscheidung fehlen noch. Teil A wurde weder eingebaut noch verändert.
