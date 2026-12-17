@@ -44,8 +44,9 @@ test('overview: same subjects as the child, summary in words, colours explained,
   await page.locator('[data-psubj="science"]').click();await page.locator('[data-parent-quest="units"] > summary').click();assert.match(await page.locator('[data-parent-quest="units"]').innerText(),/Requires support \(RS\)|Consolidating \(C\)/);assert.ok((await page.locator('[data-parent-quest="units"]').textContent()).includes('Wie viel wiegen beide zusammen in Kilogramm?'));await page.locator('#pBack').click();
   await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('[data-parent-quest="combos"] .pbasis').textContent());assert.equal(await page.locator('[data-parent-quest="graphs"] .pstatus-row').count(),0,'Bar Graphs belongs to Science, not Maths');assert.match(await page.locator('[data-parent-quest="combos"] .pbasis').textContent(),/Details zum letzten Übungsstand/);await page.locator('#pBack').click();
   assert.doesNotMatch(await page.textContent('#aboutBody'), /So lesen Sie diese Seite/, 'no self-explanation (B4)');
-  assert.deepEqual(await page.$$eval('#aboutBody .bq-legend-items > .bq-legend-item', (l) => l.map((x) => x.textContent.trim())),
-    ['Extending (E)', 'Meeting expectations (M)', 'Consolidating (C)', 'Requires support (RS)', 'noch nicht geübt'], 'colours explained in one line');
+  assert.deepEqual(await page.$$eval('#aboutBody .bq-legend-items > .bq-legend-item > span', (l) => l.map((x) => x.textContent.trim())),
+    ['Requires support (RS)', 'Consolidating (C)', 'Meeting expectations (M)', 'Extending (E)',
+     'Umrandet · Einstufung der Schule', 'Farbig ausgefüllt · Übungsstand in Big Quest', 'Grau · Noch keine Einstufung'], 'levels and all three sources are explained');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no horizontal overflow');
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -126,7 +127,7 @@ test('DE/EN switch changes the whole grown-ups view and is remembered', async ()
   await elternOeffnen(page);
   await elternMenueAktion(page,'[data-plang="en"]');
   const s = await page.textContent('#aboutBody');
-  assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Most recently practiced topics rated secureRounding Road › · Rounding to the nearest ten or hundred/); assert.equal(await page.locator('#pSummary').count(),0);assert.match(s,/Practice status in Big Quest/);
+  assert.match(s, /Grown-ups area/); assert.match(s, /Requires support \(RS\)/); assert.match(s, /Most recently practiced topics rated secureRounding Road › · Rounding to the nearest ten or hundred/); assert.equal(await page.locator('#pSummary').count(),0);assert.match(s,/Solid color · Big Quest practice level/);
   await page.locator('[data-psubj="science"]').click();
   assert.match(await page.textContent('#aboutBody'), /Practice status in Big Quest.*Requires support \(RS\).*Current practice details/s);
   await page.reload();await page.waitForSelector('#parentForm');await page.fill('#parentPin','4826');await page.locator('#parentForm button[type="submit"]').click();await page.waitForSelector('#pMenu');

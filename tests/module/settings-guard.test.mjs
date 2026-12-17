@@ -1,3 +1,4 @@
+import {invertF017File} from '../f017-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -20,8 +21,10 @@ test('#451 · exact settings and help changes, preserving every historical sourc
       assert.ok(invertSettingsFile(file,mutated.join(''))!==base,file+' hunk '+start);
     }
     if(file==='index.html')for(const [name,info] of Object.entries(settingsPin.functions)){
-      const match=source.match(new RegExp('^(?:async )?function '+name+'\\(.*','m'));
-      const fn=source.slice(match.index,match.index+info.length);
+      // Slice the length-pinned #451 function on its actual prior bytes.
+      const prior=invertF017File(file,source);
+      const match=prior.match(new RegExp('^(?:async )?function '+name+'\\(.*','m'));
+      const fn=prior.slice(match.index,match.index+info.length);
       assert.equal(fn.length,info.length);
       assert.ok(invertSettingsFunctions({[name]:fn})[name]===info.before,name);
       assert.ok(invertSettingsFunctions({[name]:fn+' '})[name]!==info.before,name+' mutated');

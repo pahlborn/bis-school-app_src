@@ -86,8 +86,8 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  await p.locator('[data-psubj=maths]').first().click();
  for(const [standard,quest]of[['M-N1','numbers'],['M-N3','round']]){await expand(p,'#parent-quest-'+quest);await expand(p,'#parent-quest-'+quest+' [data-quest-journey]');assert.ok(await p.locator('#parent-quest-'+quest+' [data-journey="'+standard+'"]').isVisible(),'complete evidence in correct Quest '+standard);}
  await expand(p,'#parent-quest-numbers');
- assert.equal(await p.locator('#parent-quest-numbers > .passessment > *').count(),2);
- assert.equal(await p.locator('#parent-quest-numbers > .passessment > .bq-detail-content > .bq-row .bq-rating-outline').count(),1);
+ assert.equal(await p.locator('#parent-quest-numbers > .pquest-body > .passessment > *').count(),2);
+ assert.equal(await p.locator('#parent-quest-numbers > .pquest-body > .passessment > .bq-detail-content > .bq-row .bq-rating-outline').count(),1);
  assert.equal(await p.locator('#parent-quest-numbers .pstatus-row > *').count(),2);
  assert.equal(await p.locator('[data-ppreview=numbers]').evaluate(e=>getComputedStyle(e).fontSize),'16px');
  const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.equal((await quietStatus.innerText()).match(/🎯/g)?.length,1);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
@@ -211,14 +211,22 @@ test('V4 R2 exact original footer nesting and compact arrow paint match equal co
   // The R2 tiles preset forces display:flex. Scope the Stand 7 rules to
   // that preset so their explicit grid wins just as it does under #pWhere.
   const style7=await ref.addStyleTag({content:css7.map(rule=>':root[data-subjects="tiles"] '+rule).join('\n')});
-  const a=await arrow(tile),b=await arrow(tileRef);await style7.evaluate(e=>e.remove());assert.equal(a.tag,'BUTTON');assert.equal(b.tag,'BUTTON');assert.ok(Math.abs(a.tileWidth-b.tileWidth)<.15);assert.ok(Math.abs(a.containers[0].width-b.containers[0].width)<.15,'same relevant arrow query width');assert.equal(a.arrowSize,b.arrowSize);assert.equal(a.alignSelf,b.alignSelf);assert.ok(Math.abs(a.left-b.left)<.15,JSON.stringify({a,b}));assert.equal(a.text,b.text);
+  const b=await arrow(tileRef);await style7.evaluate(e=>e.remove());assert.equal(b.tag,'BUTTON');
+  // F01 supersedes the older full-height arrow column. Compare its alignment
+  // with the actual title and keep the original R2 / Stand 7 negative control.
+  const titleArrow=()=>tile.evaluate(e=>{
+   const icon=e.querySelector('strong svg.pnav-arrow'),a=icon.getBoundingClientRect(),t=e.querySelector('strong').getBoundingClientRect();
+   return [e.tagName,a.width,a.height,Math.abs(a.right-t.right)<.15,Math.abs(a.top+a.height/2-t.top-t.height/2)<.15,getComputedStyle(icon).transform];
+  });
+  const a=await titleArrow();
+  assert.deepEqual(a,['BUTTON',16,16,true,true,'none']);
   if(width===1280&&theme==='light'){
-   const fault=await p.addStyleTag({content:'.psubject>.pnav-arrow{font-size:1.3rem!important;align-self:flex-end!important}'});
-   const bad=await arrow(tile);assert.notEqual(bad.arrowSize,b.arrowSize,'legacy size detected');assert.notEqual(bad.alignSelf,b.alignSelf,'legacy alignment detected');await fault.evaluate(e=>e.remove());
-   assert.notEqual(a.arrowSize,old.arrowSize,'Stand 6 uses a different size');
+   const fault=await p.addStyleTag({content:'.psubject .pnav-arrow{width:24px!important;position:relative;top:12px}'});
+   const bad=await titleArrow();assert.notEqual(bad[1],a[1],'wrong size detected');assert.equal(bad[4],false,'wrong alignment detected');await fault.evaluate(e=>e.remove());
+   assert.notEqual(b.arrowSize,old.arrowSize,'Stand 6 uses a different size');
   }
   await p.locator('[data-psubj="maths"]').click();await expand(p,'[data-parent-quest="numbers"]');
-  const card=p.locator('[data-parent-quest="numbers"]'),footer=card.locator(':scope > .bq-detail-footer'),sourceCard=ref.locator('[data-bq-page="2"] .bq-detail-card').first(),actualWidth=await card.evaluate(e=>e.getBoundingClientRect().width);if(!await sourceCard.evaluate(e=>e.open))await sourceCard.locator(':scope > summary').click();
+  const card=p.locator('[data-parent-quest="numbers"] > .pquest-body'),footer=card.locator(':scope > .bq-detail-footer'),sourceCard=ref.locator('[data-bq-page="2"] .bq-detail-card').first(),actualWidth=await card.evaluate(e=>e.getBoundingClientRect().width);if(!await sourceCard.evaluate(e=>e.open))await sourceCard.locator(':scope > summary').click();
   await ref.evaluate(({width,actualWidth})=>{const gallery=document.querySelector('.sg-gallery');gallery.style.maxWidth='none';gallery.style.width=(width+36)+'px';const page=document.querySelector('[data-bq-page="2"]');page.style.maxWidth='none';page.querySelector('.bq-detail-card').style.width=actualWidth+'px';},{width:await p.locator('#aboutBody').evaluate(e=>e.getBoundingClientRect().width),actualWidth});
   const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);assert.ok(Math.abs(actual.containers[0].width-expected.containers[0].width)<.15,'same relevant footer query width');r2CloseGeometry(actual,expected,width+'/'+theme);
   assert.deepEqual(await footer.locator('[data-ppreview],[data-psheetq]').evaluateAll(es=>es.map(e=>[e.tagName,e.dataset.ppreview||e.dataset.psheetq])),[['BUTTON','numbers'],['BUTTON','numbers']],'original actions/hooks remain native buttons');
