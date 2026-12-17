@@ -1,4 +1,4 @@
-import {pinU01} from '../u01-inversen.mjs';
+import {appSandbox} from '../app-sandbox.mjs';
 import {invertF017File} from '../f017-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,7 +43,8 @@ test('#451 + #453 · removing the menu preserves the confirmed forecast until th
   // Both changes touch renderSheets. The first inverse must keep the visit binding.
   const start=source.indexOf('function renderSheets(){');
   assert.ok(start>=0);
-  const renderSheets=source.slice(start,start+pinU01.functions.renderSheets.length);
+  const renderSheets=appSandbox().holen('renderSheets.toString()');
+  assert.ok(source.startsWith(renderSheets,start));
   const binding='pendingGlances.set(pending,glanceVisit.base[glanceId()])';
   const withoutMenu=invertSettingsFunctions({renderSheets}).renderSheets;
   assert.ok(renderSheets.includes(binding)&&withoutMenu.includes(binding));

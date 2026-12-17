@@ -770,6 +770,10 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
   #aboutBody .pcounts .pcount-help :is(th,td){padding-inline:10px}
   #aboutBody .pcounts td.unknown{max-width:6.5rem}
 }
+@container(max-width:300px){
+  #aboutBody .pcounts .pcount-help th[scope=row]{padding-inline:6px 2px}
+  #aboutBody .pcounts .pcount-help td{padding-inline:2px 6px}
+}
 #aboutBody .pquest .pq3{margin-top:4px;padding-top:9px}
 #aboutBody .pquest .pq3>.bq-actions{gap:2px 20px}
 #aboutBody .pquest .pq3 button{padding:5px 3px;font-size:15px;font-weight:650}
@@ -3197,11 +3201,14 @@ function goBack(){
 
 // A button can still be on screen after a grant has expired. Check the
 // actual displayed child again, including on a direct preview URL.
-function parentTaskAccess(){
-  if(!parentAccess)return false;
-  if(!accountsOn())return true;
-  const child=parentKidAccess(parentLinkKid());
+function parentTaskAccess(kid){
+  if(!parentAccess||state.routeKidUnavailable)return false;
+  if(!accountsOn())return !kid;
+  // A legacy URL may omit ?kind. After revocation viewedKid() can fall
+  // back to a sibling while the visible card and the store still refer to A.
+  const child=parentKidAccess(kid);
   return !!(child&&parentKidContentAvailable(child)&&child.user===viewedKid()&&
+    child.user===(viewUser||studentSession()?.user)&&childNs()===(ID_STORAGE?kid:legacyNs(child.acc))&&
     (child.owner||child.acc.test||child.grant?.scope.includes('learning')));
 }
 function unavailableParentTask(){
@@ -3209,27 +3216,27 @@ function unavailableParentTask(){
   renderSheets();
   $('#pRouteUnavailable')?.focus({preventScroll:true});
 }
-function startParentPreview(k,push=true){
+function startParentPreview(k,push=true,kid=parentLinkKid()){
   if(!parentAccess||!WORLDS[k])return;
-  if(!parentTaskAccess())return unavailableParentTask();
+  if(!parentTaskAccess(kid))return unavailableParentTask();
   if(isLocked(k))return;
   if(parentEntry)parentEntry.returnFocus='pPreview-'+k;
   const nm=playerName()||viewedKid()||(PL()==='de'?'Ihr Kind':'your child');
   rememberParent();const reading=readingState($('#aboutBody'),window);
-  parentPreview={reading,saved:JSON.parse(JSON.stringify(state)),childWorld:$('#worldChip').textContent,childStars:$('#roundStars').textContent,childStyle:play.getAttribute('style'),notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
+  parentPreview={kid,reading,saved:JSON.parse(JSON.stringify(state)),childWorld:$('#worldChip').textContent,childStars:$('#roundStars').textContent,childStyle:play.getAttribute('style'),notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
   if(push)history.pushState({bqPreview:true,bqPreviewReturn:true,bqOrigin:parentEntry?.id},'',parentHref('#eltern/vorschau/'+k));
   else if(!history.state?.bqPreview)history.replaceState({bqPreview:true,bqPreviewReturn:false,bqOrigin:parentEntry?.id},'',location.href);
   startRound(k);
 }
 function endParentPreview(){
   if(!parentPreview)return;
-  const saved=parentPreview.saved,reading=parentPreview.reading;restoreParentPreviewSurface();parentPreview=null;
+  const {kid,saved,reading}=parentPreview;restoreParentPreviewSurface();parentPreview=null;
   for(const key of Object.keys(state))if(!Object.hasOwn(saved,key))delete state[key];
   // Do not replace the origin with the reading position of the hidden card.
   Object.assign(state,saved);
   parentRestoring=true;
   try{
-    if(!parentTaskAccess())state.routeKidUnavailable=true;
+    if(!parentTaskAccess(kid))state.routeKidUnavailable=true;
     renderSheets();
     show('about');
     if(!state.routeKidUnavailable){
@@ -6794,7 +6801,8 @@ function renderSheets(){
   bindParentTopicLinks(body);
   const back=$('#pBack'); if(back) back.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();returnToParentOverview();});
   body.querySelectorAll('[data-pfocus]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; if(await toggleFocus(b.dataset.pfocus)){renderHome();renderSheets();} }));
-  body.querySelectorAll('[data-ppreview]').forEach(b=>b.addEventListener('click',()=>startParentPreview(b.dataset.ppreview)));
+  const taskKid=parentLinkKid();
+  body.querySelectorAll('[data-ppreview]').forEach(b=>b.addEventListener('click',()=>startParentPreview(b.dataset.ppreview,true,taskKid)));
   body.querySelectorAll('[data-pevaluation]').forEach(b=>b.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
     e.preventDefault();if(!parentAccess)return;
@@ -6807,13 +6815,13 @@ function renderSheets(){
   body.querySelectorAll('[data-fmode]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; if(await setFocusMode(b.dataset.fmode)){renderHome();renderSheets();} }));
   body.querySelectorAll('[data-psheetq]').forEach(b=>b.addEventListener('click',()=>{
     if(!parentAccess||isTeacher())return;
-    if(!parentTaskAccess())return unavailableParentTask();
-    const entry=parentEntry,kid=parentLinkKid();
+    if(!parentTaskAccess(taskKid))return unavailableParentTask();
+    const entry=parentEntry;
     printSheet([b.dataset.psheetq]);
     renderSheets();
     // Rendering the new sheet notice replaces the button the dialog remembers.
     $('#sheetDlg').addEventListener('close',()=>{
-      if(entry===parentEntry&&kid===parentLinkKid()&&parentTaskAccess())
+      if(entry===parentEntry&&parentTaskAccess(taskKid))
         document.getElementById(b.id)?.focus({preventScroll:true});
     },{once:true});
   }));
