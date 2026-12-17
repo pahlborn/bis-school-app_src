@@ -94,7 +94,10 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  const school=body.locator(':scope > .qh-history [data-milestone=school]');
  assert.equal(await school.locator('.bq-rating-outline').count(),1);
  assert.equal(await school.locator(':scope > *').count(),2);
- assert.equal(await p.locator('[data-ppreview=numbers]').evaluate(e=>getComputedStyle(e).fontSize),'16px');
+ assert.deepEqual(await p.locator('[data-ppreview=numbers]').evaluate(e=>{
+  const style=getComputedStyle(e);
+  return [style.fontSize,style.fontWeight,style.padding];
+ }),['15px','650','5px 3px'],'#477 · R07.18 topic actions');
  const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.equal((await quietStatus.innerText()).match(/🎯/g)?.length,1);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
  await elternSeite(p,'school');const summary=p.locator('[data-psdet]').first();
  assert.equal(await summary.evaluate(e=>e.tagName),'SUMMARY');await summary.focus();await summary.press('Enter');

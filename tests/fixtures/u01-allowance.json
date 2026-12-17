@@ -3,7 +3,7 @@
   "files": {
     "index.html": {
       "beforeSHA256": "8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d",
-      "afterSHA256": "c1ec040b771def7b41b2b44d5a5435e0dd7f85ee736c6b6e21e5efadd9ce1342"
+      "afterSHA256": "944271e66c86bbedd570a79dbd8ccaffc707d0c6f7cf940ea91c534e1cc50f81"
     },
     "src/module/tagesinhalte.mjs": {
       "beforeSHA256": "b07b802f5c2e8df5b21619fedf233a6dffdb94f2e5a0a9ee9768d13d802eedfd",
@@ -22,7 +22,7 @@
       "length": 1265
     },
     "startParentPreview": {
-      "afterSHA256": "689a6daad70ea17f0bac4c5848470d2400f9203460c22e4e9ba65499e65e4d01",
+      "afterSHA256": "f5f6c8556241f8cfcd2b344bc97fa37bc7df438bdf2bd276b7e5339eab6a70c6",
       "start": 253503,
       "length": 877
     },
@@ -55,6 +55,11 @@
       "afterSHA256": "fd8d6324cf5b183930badd87137a6023ba5e0cf40798174637afc998684d33e6",
       "start": 518932,
       "length": 1590
+    },
+    "applyParentRoute": {
+      "afterSHA256": "965db11a48f1e429dc78f9dd542c63c33e9f5e4c1719b3d1d86a7dd815fa67f5",
+      "start": 555500,
+      "length": 2581
     },
     "parentManualTopics": {
       "afterSHA256": "8617ad53b313286706c71003bf07d1e981141fa2a1fe55fe1b426a0ee3edde93",

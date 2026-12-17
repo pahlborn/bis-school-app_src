@@ -3220,7 +3220,10 @@ function startParentPreview(k,push=true,kid=parentLinkKid()){
   if(!parentAccess||!WORLDS[k])return;
   if(!parentTaskAccess(kid))return unavailableParentTask();
   if(isLocked(k))return;
-  if(parentEntry)parentEntry.returnFocus='pPreview-'+k;
+  if(parentEntry){
+    parentEntry.returnFocus='pPreview-'+k;
+    if(push&&kid)parentEntry.previewKid=kid;
+  }
   const nm=playerName()||viewedKid()||(PL()==='de'?'Ihr Kind':'your child');
   rememberParent();const reading=readingState($('#aboutBody'),window);
   parentPreview={kid,reading,saved:JSON.parse(JSON.stringify(state)),childWorld:$('#worldChip').textContent,childStars:$('#roundStars').textContent,childStyle:play.getAttribute('style'),notice:PL()==='de'?`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`:`This is how ${nm} sees these tasks. Your answers are not saved.`};
@@ -6229,6 +6232,11 @@ function applyParentRoute(){
   const r=parentRoute();if(!r)return false;
   if(history.state?.bqReading!==parentEntry?.id||parentEntry?.hash!==location.hash)rememberParent();
   if(!parentAccess){pendingRoute={...r,hash:location.hash};if(!(accountsOn()&&!adultUser&&adultResume()))openAbout('sheets');return true;}
+  // The return target of a preview opened from a legacy topic link keeps
+  // its child binding, even when the grant expires during the preview.
+  const originEntry=parentReadings.get(history.state?.bqReading);
+  if(!r.preview&&r.kid===null&&originEntry?.hash===location.hash&&originEntry.previewKid)
+    r.kid=originEntry.previewKid;
   if(!resolveParentRouteKid(r)){
     parentRestoring=true;if(!parentEntry||parentEntry.hash!==location.hash)startParentEntry();
     if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();
