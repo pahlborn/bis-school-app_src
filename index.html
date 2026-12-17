@@ -4865,11 +4865,11 @@ function parentMathVariant(q){
   const nums=x=>(x.match(/\d{1,3}(?:,\d{3})+|\d+/g)||[]).map(num);
   const [a,b,d,e]=nums(p),sum=xs=>xs.reduce((s,n)=>s+n,0);
   const type=(id,n,pic='')=>q.kind==='type'&&r===String(n)&&v===pic?id:'';
-  const mc=(id,answer,all,pic='',count=all.length)=>q.kind==='mc'&&r===String(answer)&&v===pic&&
+  const matchChoice=(id,answer,all,pic='',count=all.length)=>q.kind==='mc'&&r===String(answer)&&v===pic&&
     opts.length===count&&opts.every(x=>all.includes(x))?id:'';
-  const numeric=(id,n,wrong,pic='')=>mc(id,fmt(n),[n,...wrong].map(fmt),pic);
+  const numeric=(id,n,wrong,pic='')=>matchChoice(id,fmt(n),[n,...wrong].map(fmt),pic);
   const bank=(rows,ids)=>{
-    for(const [prompt,right,wrong] of rows)if(p===prompt)return mc(ids[right],right,[right,...wrong]);
+    for(const [prompt,right,wrong] of rows)if(p===prompt)return matchChoice(ids[right],right,[right,...wrong]);
     return '';
   };
   const time=(h,m)=>h+':'+pad(m);
@@ -4886,7 +4886,7 @@ function parentMathVariant(q){
     const pic=w==='times'?arraySVG(x,y):w==='fractions'?fracSVG(x,y):
       w==='area'?rectSVG(x,y,true):w==='elapsed'?clockSVG(x,y):'';
     const id={times:'24.1',fractions:'27.1',area:'30.1',elapsed:'33.1',mass:answer==='ml'?'35.2':'35.1'}[w];
-    return mc(id,answer,[answer,...wrong],pic);
+    return matchChoice(id,answer,[answer,...wrong],pic);
   }
   if(w==='numbers'){
     if(p==='What time does the clock show?'){
@@ -4896,10 +4896,10 @@ function parentMathVariant(q){
       const show=word?timeWords:time,right=show(h,m);
       const pool=base?[show(h,(m+30)%60),show(h%12+1,m),show((h+5)%12+1,m)]:
         [show(m/5||12,(h%12)*5),show(h,(m+5)%60),show(h,(m+55)%60),show(h%12+1,m),show((h+10)%12+1,m),show(h,(60-m)%60),show(h,(m+30)%60)];
-      return mc(m===45?'01.2':'01.1',right,[right,...pool],clockSVG(h,m,base?190:210),base?3:4);
+      return matchChoice(m===45?'01.2':'01.1',right,[right,...pool],clockSVG(h,m,base?190:210),base?3:4);
     }
     for(const [story,period] of AMPM)if(p===story+' Is that <b>AM</b> or <b>PM</b>? Choose the <b>whole time</b>.'){
-      return mc('02.1',time(a,b)+' '+period,[b,b?0:30].flatMap(m=>[' AM',' PM'].map(x=>time(a,m)+x)));
+      return matchChoice('02.1',time(a,b)+' '+period,[b,b?0:30].flatMap(m=>[' AM',' PM'].map(x=>time(a,m)+x)));
     }
     if(p==='Start at <b>'+a+'</b> and follow the jumps. Where do you land?'&&a<=94){
       const jumps=[...String(q.explain).matchAll(/([+−]) (\d{1,2})/g)].map(m=>(m[1]==='+'?1:-1)*Number(m[2]));
@@ -4909,19 +4909,19 @@ function parentMathVariant(q){
     }
     if(f===2&&[10,5,-10].includes(fv?.jump)&&a<=79&&p==='Start at <b>'+a+'</b> and jump <b>'+(fv.jump<0?'− ':'+ ')+Math.abs(fv.jump)+'</b>. Where do you land?'){
       const n=a+fv.jump;
-      return mc('03.1',n,[n,n+1,n-1,a-fv.jump,n+10,n-10].map(String),numberLineSVG(a,[fv.jump]),3);
+      return matchChoice('03.1',n,[n,n+1,n-1,a-fv.jump,n+10,n-10].map(String),numberLineSVG(a,[fv.jump]),3);
     }
     if(c?.family==='place-value'&&c.n===b&&b>=1000&&b<=9999&&String(b)[c.pos]===String(a)&&String(b).split(a).length===2&&p==='What is the value of the <b>'+a+'</b> in <b>'+fmt(b)+'</b>?'){
       const mul=10**(3-c.pos),n=a*mul;
       if([1234,5678,6789].includes(b)&&q.explain==='Match the digit to the column.'){
         const pic=q.level===1?tableHTML(['Thousands','Hundreds','Tens','Ones'],[String(b).split('')]):'';
-        return mc('04.1',fmt(n),[n,10,100,1000,2000].map(fmt),pic,4);
+        return matchChoice('04.1',fmt(n),[n,10,100,1000,2000].map(fmt),pic,4);
       }
       return numeric('04.1',n,numberMistakes(n,[a,n*10,n/10,mul,a*1000,a*100,a*10]));
     }
     if(f===0&&p==='The table shows a number. What number is it?'&&/^\d{3}$/.test(r)){
       const [h,t,o]=digits3(+r).map(Number);
-      return mc('05.1',r,[r,...uniq([o*100+t*10+h,h*100+o*10+t,h*10+o,+r+100].map(String)).filter(x=>x!==r).slice(0,2)],table(+r));
+      return matchChoice('05.1',r,[r,...uniq([o*100+t*10+h,h*100+o*10+t,h*10+o,+r+100].map(String)).filter(x=>x!==r).slice(0,2)],table(+r));
     }
     if(/^\d thousands, \d hundreds, \d tens and \d ones\. What number is that\?$/.test(p)){
       const n=1000*a+100*b+10*d+e;
@@ -4930,24 +4930,24 @@ function parentMathVariant(q){
     if(/^What number is <b>\d,000 \+ \d00? \+ \d<\/b>\? Type your answer\.$/.test(p))return type('05.1',a+b+d);
     if(p==='Which shows <b>'+fmt(a)+'</b> in expanded form?'&&a>=1000&&a<10000){
       const parts=String(a).split('').map((x,i)=>x*10**(3-i)).filter(Boolean).map(fmt).join(' + ');
-      return opts.every(x=>/^\d[\d,]*(?: \+ \d[\d,]*)+$/.test(x))&&opts.filter(x=>sum(nums(x))===a).length===1?mc('05.1',parts,opts):'';
+      return opts.every(x=>/^\d[\d,]*(?: \+ \d[\d,]*)+$/.test(x))&&opts.filter(x=>sum(nums(x))===a).length===1?matchChoice('05.1',parts,opts):'';
     }
     const more=p.includes(' more'),step=more?a:-a;
     if(f===3&&fv?.step===a&&fv.more===more&&p==='What is <b>'+a+' '+(more?'more':'less')+'</b> than <b>'+b+'</b>?')
-      return mc('06.1',b+step,[b+step,b+(more?1:-1),b-step,b+step*10,b+step+1].map(String),table(b),3);
+      return matchChoice('06.1',b+step,[b+step,b+(more?1:-1),b-step,b+step*10,b+step+1].map(String),table(b),3);
     if([10,100,1000].includes(a)&&p==='What is <b>'+fmt(a)+' '+(more?'more':'less')+' than '+fmt(b)+'</b>?')
       return numeric('06.1',b+step,numberMistakes(b+step,[b+step*10,b-step,b+step/10,b+1,b-1,b+step*2]));
     if(f===5&&p==='Which number is <b>bigger</b>?'&&opts.length===2&&opts.every(x=>/^\d{3}$/.test(x)))
-      return mc('07.1',Math.max(...opts.map(Number)),opts,tableHTML(PV3,opts.map(x=>digits3(+x))));
+      return matchChoice('07.1',Math.max(...opts.map(Number)),opts,tableHTML(PV3,opts.map(x=>digits3(+x))));
     if(/^Which number is the <b>(largest|smallest)<\/b>\?$/.test(p)&&opts.length===4&&opts.every(x=>/^\d,\d{3}$|^\d{3}$/.test(x)))
-      return mc('07.1',fmt((p.includes('largest')?Math.max:Math.min)(...opts.map(num))),opts);
+      return matchChoice('07.1',fmt((p.includes('largest')?Math.max:Math.min)(...opts.map(num))),opts);
     const n=num(r);
     if(Number.isInteger(n)&&n>=10&&n<=9999&&p==='Think about odd or even. Which number is <b>'+(n%2?'odd':'even')+'</b>?'){
       const offsets=n%4<2?[-1,1,3,-3,5,-5]:[-3,-1,1,3,-5,5];
       return numeric('08.1',n,offsets.map(x=>n+x).filter(x=>x>=10&&x<=9999).slice(0,3));
     }
     if(f===4&&a>=3&&a<=16&&p==='Make pairs. Is <b>'+a+'</b> odd or even?')
-      return mc('08.2',a%2?'Odd':'Even',['Odd','Even'],itemCard(Array.from({length:Math.ceil(a/2)},(_,i)=>2*i+2<=a?'●●':'●').join('  ')));
+      return matchChoice('08.2',a%2?'Odd':'Even',['Odd','Even'],itemCard(Array.from({length:Math.ceil(a/2)},(_,i)=>2*i+2<=a?'●●':'●').join('  ')));
     if(/^<b>\d{3} [−+] \d{3}<\/b> = \?$/.test(p)){
       const ans=p.includes('+')?a+b:a-b;
       return numeric('09.1',ans,numberMistakes(ans,[ans+10,ans-10,ans+100,ans-100,ans+20,ans-1]));
@@ -4958,48 +4958,48 @@ function parentMathVariant(q){
       const {n,step}=c,base=Math.floor(n/step)*step,top=base+step,nearest=Math.round(n/step)*step;
       const pic=q.level===1?roundingModel(n,step,false):'';
       if(c.family==='round'&&p==='Round <b>'+fmt(n)+'</b> to the nearest <b>'+({10:'ten',100:'hundred',1000:'thousand'})[step]+'</b>.'){
-        const variant=mc('11.2',nearest,[base,top,base-step,top+step].map(String),pic);
+        const variant=matchChoice('11.2',nearest,[base,top,base-step,top+step].map(String),pic);
         if(variant)return variant;
       }
       if(c.family==='benchmark'&&step===100&&p==='Which neighbouring multiple of 100 is just <b>'+(c.less?'below':'above')+' '+n+'</b>?')
-        return mc('10.1',c.less?base:top,[base,top,base-step,top+step].map(String),pic);
+        return matchChoice('10.1',c.less?base:top,[base,top,base-step,top+step].map(String),pic);
       if(c.family==='round-explain'&&q.level>1&&p==='Which reason explains how to round <b>'+n+'</b> to the nearest '+step+'?'){
         const {right,wrongs}=roundingReasonChoices(n,step);
-        return mc('11.2',right,[right,...wrongs]);
+        return matchChoice('11.2',right,[right,...wrongs]);
       }
     }
     const lo=Math.floor(a/100)*100,hi=lo+100;
     if(c?.family==='round'&&c.n===a&&c.step===100&&p==='Which hundred is <b>closest</b> to <b>'+a+'</b>?')
-      return mc('11.2',round100(a),[String(lo),String(hi)],benchLineSVG(a,lo,hi));
+      return matchChoice('11.2',round100(a),[String(lo),String(hi)],benchLineSVG(a,lo,hi));
     if(w==='round'){
       if(c?.family==='benchmark'&&c.n===a&&c.step===100&&p==='Which benchmark hundred is just <b>'+(c.less?'less than':'greater than')+'</b> <b>'+a+'</b>?')
-        return mc('10.1',c.less?lo:hi,[lo,hi,lo-100,hi+100,round10(a),lo+1,hi+1].map(String),'',4);
+        return matchChoice('10.1',c.less?lo:hi,[lo,hi,lo-100,hi+100,round10(a),lo+1,hi+1].map(String),'',4);
       if(c?.family==='round'&&c.n===a&&[10,100,1000].includes(c.step)&&p==='Round <b>'+fmt(a)+'</b> to the nearest '+({10:'<b>ten</b>',100:'hundred',1000:'thousand'})[c.step]+'.')
-        return mc('11.2',(c.step===1000?fmt:String)(Math.round(a/c.step)*c.step),[Math.round(a/c.step)*c.step,...roundingWrongs(a,c.step)].map(c.step===1000?fmt:String));
+        return matchChoice('11.2',(c.step===1000?fmt:String)(Math.round(a/c.step)*c.step),[Math.round(a/c.step)*c.step,...roundingWrongs(a,c.step)].map(c.step===1000?fmt:String));
       if(c?.family==='round-explain'&&c.n===a&&c.step===100&&p==='Which explanation shows <b>how you know</b> which hundred is closest to '+a+'?'){
         const {right,wrongs}=roundingReasonChoices(a,100);
-        return mc('11.2',right,[right,...wrongs],benchLineSVG(a,lo,hi));
+        return matchChoice('11.2',right,[right,...wrongs],benchLineSVG(a,lo,hi));
       }
       if(p==='What is the <b>halfway point</b> between '+a+' and '+b+'?'&&a%100===0&&b===a+100)
-        return mc('11.1',a+50,[a+50,a+40,a+60,a+5,b+50].map(String),'',4);
+        return matchChoice('11.1',a+50,[a+50,a+40,a+60,a+5,b+50].map(String),'',4);
       if(p===a+' is between '+lo+' and '+hi+'. The halfway point is '+(lo+50)+'. Round '+a+' to the nearest hundred.')
-        return mc('11.2',round100(a),[a,lo,hi,lo+50].map(String),benchLineSVG(a,lo,hi));
+        return matchChoice('11.2',round100(a),[a,lo,hi,lo+50].map(String),benchLineSVG(a,lo,hi));
       if(p==='Round each number to the nearest hundred, then add. About how much is <b>'+a+' + '+b+'</b>?'||
          p==='Travel for Work: estimate <b>'+a+' + '+b+' + '+d+'</b> by rounding each number to the nearest hundred.')
         return numeric('13.1',sum(nums(p).map(round100)),estimateWrongs(nums(p)));
       if(p==='Which estimate is <b>closer</b> to the exact answer of <b>'+a+' + '+b+'</b>?'){
         const lines=[round10,round100].map((fn,i)=>'Nearest '+(i?'hundred':'ten')+': '+fn(a)+' + '+fn(b)+' = '+fmt(fn(a)+fn(b)));
         const diff=fn=>Math.abs(a+b-fn(a)-fn(b));
-        return diff(round10)===diff(round100)?'':mc('14.1',lines[Number(diff(round10)>diff(round100))],lines);
+        return diff(round10)===diff(round100)?'':matchChoice('14.1',lines[Number(diff(round10)>diff(round100))],lines);
       }
       return bank(ROUND_MC,{'To estimate quickly and check the real answer':'13.1','Find the halfway point 350: 347 is before it, so 300':'11.2','400 and 500':'10.1','582':'12.1','350':'11.1'});
     }
-    if(p==='Which symbol makes this true? <b>'+fmt(a)+' ___ '+fmt(b)+'</b>')return mc('07.2',a>b?'>':a<b?'<':'=',['>','<','=']);
+    if(p==='Which symbol makes this true? <b>'+fmt(a)+' ___ '+fmt(b)+'</b>')return matchChoice('07.2',a>b?'>':a<b?'<':'=',['>','<','=']);
     if(p==='Between which two hundreds does <b>'+a+'</b> sit on the number line? Choose <b>neighbouring</b> hundreds.')
-      return mc('10.1',lo+' and '+hi,[[lo,hi],[lo-100,lo],[hi,hi+100],[lo,hi+100]].map(x=>x.join(' and ')));
+      return matchChoice('10.1',lo+' and '+hi,[[lo,hi],[lo-100,lo],[hi,hi+100],[lo,hi+100]].map(x=>x.join(' and ')));
     if(/^Which equation correctly splits <b>(900 km over three days|600 stickers in two packs|1,000 metres in four laps)<\/b>\?$/.test(p)){
       const correct=opts.filter(x=>/^(?:\d+ \+ )+\d+ = [\d,]+$/.test(x)&&nums(x).at(-1)===a&&sum(nums(x))===2*a);
-      if(opts.every(x=>/^[\d, +−=]+$/.test(x))&&correct.length===1)return mc('16.1',correct[0],opts,'',4);
+      if(opts.every(x=>/^[\d, +−=]+$/.test(x))&&correct.length===1)return matchChoice('16.1',correct[0],opts,'',4);
     }
     const km=[...v.matchAll(/>(\d{3}) km</g)].map(x=>+x[1]);
     if([3,5].includes(km.length)&&new Set(km).size===km.length&&km.every(x=>[120,160,210,250,290,330,370,410,460].includes(x))){
@@ -5010,25 +5010,25 @@ function parentMathVariant(q){
       }
       if(km.length===5&&/^Travel for Work: on which day did the driver travel the <b>(least|most)<\/b>\?$/.test(p)){
         const i=km.indexOf((p.includes('least')?Math.min:Math.max)(...km));
-        return mc('23.1',DAYS[i],DAYS,pic,4);
+        return matchChoice('23.1',DAYS[i],DAYS,pic,4);
       }
     }
   }
   if(w==='combos'){
-    if(f===2&&p==='<b>'+a+' + '+b+'</b> = ?')return mc('09.1',a+b,[a+b,a+b+100,a+b-100,a+b+10].map(String),partWholeSVG(a+b,[a,b],'?',[a,b]),3);
+    if(f===2&&p==='<b>'+a+' + '+b+'</b> = ?')return matchChoice('09.1',a+b,[a+b,a+b+100,a+b-100,a+b+10].map(String),partWholeSVG(a+b,[a,b],'?',[a,b]),3);
     if(f===4&&p==='<b>'+a+' − '+b+'</b> = ? Type your answer.')return type('09.1',a-b,part(a,b));
     if(f===1&&p==='<b>'+a+' + ? = '+b+'</b>. Type the missing part.')return type('15.1',b-a,part(b,a));
-    if(f===3&&p==='Which number goes with <b>'+a+'</b> to make <b>100</b>?'&&opts.every(x=>/^\d{1,3}$/.test(x)))return mc('15.1',100-a,opts,part(100,a),3);
+    if(f===3&&p==='Which number goes with <b>'+a+'</b> to make <b>100</b>?'&&opts.every(x=>/^\d{1,3}$/.test(x)))return matchChoice('15.1',100-a,opts,part(100,a),3);
     if(f===0&&p==='Which two numbers make <b>'+a+'</b>?'&&opts.every(x=>/^\d00 \+ \d00$/.test(x))&&opts.filter(x=>sum(nums(x))===a).length===1&&sum(nums(r))===a)
-      return mc('16.1',r,opts,partWholeSVG(a,nums(r),a,['?','?']),3);
+      return matchChoice('16.1',r,opts,partWholeSVG(a,nums(r),a,['?','?']),3);
     if(p==='Leo says <b>'+a+' + '+b+' = '+fmt(d)+'</b>. Is that reasonable? Choose the correct check.'){
       const est=round100(a)+round100(b),gap=Math.abs(est-d),line=(yes,x)=>(yes?'Yes':'No')+': estimate '+fmt(est)+', distance '+fmt(x)+'.';
-      return mc('14.2',line(a+b===d,gap),[true,false].flatMap(y=>[line(y,gap),line(y,gap+100)]));
+      return matchChoice('14.2',line(a+b===d,gap),[true,false].flatMap(y=>[line(y,gap),line(y,gap+100)]));
     }
     if(/^Mia split (900|600|1,000) km into \d+ \+ \d+( \+ \d+)?\. Which is <b>another<\/b> way to make (900|600|1,000)\?$/.test(p)){
       const first=p.split(' into ')[1].split('.')[0];
       const valid=opts.filter(x=>sum(nums(x))===a&&x!==first);
-      if(nums(p).at(-1)===a&&sum(nums(first))===a&&opts.every(x=>/^\d+ \+ \d+( \+ \d+)?$/.test(x))&&valid.length===1)return mc('16.2',valid[0],opts,'',4);
+      if(nums(p).at(-1)===a&&sum(nums(first))===a&&opts.every(x=>/^\d+ \+ \d+( \+ \d+)?$/.test(x))&&valid.length===1)return matchChoice('16.2',valid[0],opts,'',4);
     }
   }
   if(['numbers','combos','wordprob'].includes(w)&&c?.family==='missing-part'){
@@ -5051,14 +5051,14 @@ function parentMathVariant(q){
     const [total,x,y]=nums(v);
     if(p==='Which sticker combination adds up to <b>905</b>?'&&/^\d+ \+ \d+$/.test(r)){
       const [m,n]=nums(r);
-      if(m+n===905)return mc('16.1',r,[r,m+' + '+(n-5),(m+50)+' + '+n,m+' + '+(n+100)]);
+      if(m+n===905)return matchChoice('16.1',r,[r,m+' + '+(n-5),(m+50)+' + '+n,m+' + '+(n+100)]);
     }
     for(const [start,unit,removed,ask] of BIG_STORIES){
       if(p===ask+' Type your answer.'&&total>x)return type('18.1',total-x,quote([start,fmt(total),unit,fmt(x),removed].join(' ')));
     }
     for(const name of NAMES){
       if(p==='Which calculation finds how many stickers '+name+' has now?'&&total+y>x&&y>0)
-        return mc('20.1',total+' + '+x+' − '+y,[total+' + '+x+' − '+y,total+' − '+x+' − '+y,total+' + '+x+' + '+y,x+' − '+y],
+        return matchChoice('20.1',total+' + '+x+' − '+y,[total+' + '+x+' − '+y,total+' − '+x+' − '+y,total+' + '+x+' + '+y,x+' − '+y],
           quote(name+' had '+total+' stickers. Then '+name+' got '+x+' more and gave '+y+' away.'));
       for(const [things,one,two,rest] of THINGS){
         if(f===0&&p===name+' has <b>'+a+'</b> '+things+'. '+name+' gets <b>'+b+'</b> more. How many '+things+' does '+name+' have now? Type your answer.')
@@ -5066,21 +5066,21 @@ function parentMathVariant(q){
         if(f===1&&p==='There are <b>'+a+'</b> '+things+'. <b>'+b+'</b> are on the table. The rest are in a box. How many are in the box? Type your answer.')
           return type('15.1',a-b,part(a,b));
         if(f===2&&p===name+' has <b>'+a+'</b> '+things+': <b>'+b+'</b> are big and the rest are small. Which number is <b>all</b> the '+things+'?')
-          return mc('17.1',a,uniq([a,b,a-b].map(String)));
+          return matchChoice('17.1',a,uniq([a,b,a-b].map(String)));
         if(f===3&&p===name+' has <b>'+a+'</b> '+things+' and gives <b>'+b+'</b> away. Which calculation finds how many are left?')
-          return mc('20.1',a+' − '+b,[a+' − '+b,a+' + '+b],part(a,b));
+          return matchChoice('20.1',a+' − '+b,[a+' − '+b,a+' + '+b],part(a,b));
         if(total>x+y&&v===quote(name+' has '+total+' '+things+'. '+x+' are '+one+' and '+y+' are '+two+'. The rest are '+rest+'.')){
           if(p==='How many '+rest+' are there? Type your answer.'&&cpart(total,x,y))return type('15.1',total-x-y,v);
           if(p==='How many '+things+' are '+one+' or '+two+' together? Type your answer.')return type('19.1',x+y,v);
-          if(p==='Read carefully. Which number is the <b>total</b> number of '+things+'?')return mc('17.1',total,uniq([total,x,y,x+y].map(String)),v);
+          if(p==='Read carefully. Which number is the <b>total</b> number of '+things+'?')return matchChoice('17.1',total,uniq([total,x,y,x+y].map(String)),v);
         }
       }
     }
     if(a-b===d&&p==='You worked out <b>'+fmt(a)+' − '+fmt(b)+' = '+fmt(d)+'</b>. Which calculator keys check your answer?')
-      return mc('21.1',d+' + '+b+' =',[d+' + '+b+' =',d+' − '+b+' =',a+' + '+b+' =',b+' − '+d+' =']);
+      return matchChoice('21.1',d+' + '+b+' =',[d+' + '+b+' =',d+' − '+b+' =',a+' + '+b+' =',b+' − '+d+' =']);
     if(p==='You wrote <b>'+fmt(a)+' − '+fmt(b)+' = '+fmt(d)+'</b>. To check, you type <b>'+d+' + '+b+' =</b> and the calculator shows <b>'+fmt(d+b)+'</b>. What does that tell you?'){
       const right='The check matches the starting total; the answer is right.',wrong='The check differs from the starting total; the answer is wrong.';
-      return mc('21.1',a===b+d?right:wrong,[right,a===b+d?'The check matches the starting total; the answer is wrong.':wrong,
+      return matchChoice('21.1',a===b+d?right:wrong,[right,a===b+d?'The check matches the starting total; the answer is wrong.':wrong,
         'The check differs from the starting total; the answer is right.','A close estimate alone proves that this exact answer is right.']);
     }
     return bank([...STK_MC,...WPR_MC],{
@@ -5095,7 +5095,7 @@ function parentMathVariant(q){
       return type('24.1',a*b);
     if(p==='Which multiplication fits the dots?'&&/^\d × \d$/.test(r)){
       const [rows,cols]=nums(r);
-      return mc('24.1',r,[r,rows+' + '+cols,rows+' × '+(cols+1),(rows+1)+' × '+cols],arraySVG(rows,cols));
+      return matchChoice('24.1',r,[r,rows+' + '+cols,rows+' × '+(cols+1),(rows+1)+' × '+cols],arraySVG(rows,cols));
     }
     if(p==='<b>'+a+' × '+b+'</b> = ? Type your answer.')return type('25.1',a*b);
     if(p==='Count in '+a+'s: <b>'+b+', '+(b+a)+', '+(b+2*a)+', …</b> What comes next? Type your answer.')return type('26.1',b+3*a);
@@ -5107,12 +5107,12 @@ function parentMathVariant(q){
       for(const [x,y] of [[n-k,n],[n,k],[k,n-k],[1,n],[k+1,n],[k,n+1]]){
         if(!seen.has(x/y)){seen.add(x/y);all.push(x+'/'+y);}
       }
-      return mc('27.1',r,all.slice(0,4),fracSVG(n,k));
+      return matchChoice('27.1',r,all.slice(0,4),fracSVG(n,k));
     }
     for(const [i,name] of ['half','one third','one quarter'].entries())if(p==='What is <b>'+name+' of '+a+'</b>? Type your answer.'&&a%(i+2)===0)return type('28.1',a/(i+2));
     if(p==='Which is bigger? Choose the <b>largest unit fraction</b>. All fractions use the same whole.'){
       const [x,y]=[...v.matchAll(/A bar in ([2348]) equal parts, 1 coloured/g)].map(m=>+m[1]);
-      if(x&&y&&x!==y)return mc('29.1','1/'+Math.min(x,y),[x,y,x+y,x+y+1].map(n=>'1/'+n),fracSVG(x,1)+fracSVG(y,1));
+      if(x&&y&&x!==y)return matchChoice('29.1','1/'+Math.min(x,y),[x,y,x+y,x+y+1].map(n=>'1/'+n),fracSVG(x,1)+fracSVG(y,1));
     }
   }
   if(w==='area'){
@@ -5123,7 +5123,7 @@ function parentMathVariant(q){
       if(p==='How far is it all the way around the rectangle? (That is its <b>perimeter</b>, in cm.) Type your answer.')return type('31.1',2*(x+y),rectSVG(x,y,false));
     }
     for(const [story,measure] of AREA_WHICH)if(p===story+' Which measure do you need?')
-      return mc('32.1',measure==='Area'?'Area in square units':'Perimeter in units',['Area in square units','Perimeter in units','Volume in cubic units','Length of one side']);
+      return matchChoice('32.1',measure==='Area'?'Area in square units':'Perimeter in units',['Area in square units','Perimeter in units','Volume in cubic units','Length of one side']);
   }
   if(w==='elapsed'){
     for(const [story,n] of TIME_FACTS)if(p===story+' Type your answer.')return type('34.1',n);
@@ -5132,17 +5132,17 @@ function parentMathVariant(q){
       return type('33.1',e-b,clockSVG(a,b,170));
     if(p==='It is <b>'+time(a,b)+'</b>. What time is it <b>'+d+' minutes later</b>?'&&[10,15,20,30,45].includes(d)){
       const h=(a+Math.floor((b+d)/60)-1)%12+1,m=(b+d)%60;
-      return mc('33.2',time(h,m),uniq([time(h,m),time(a,m),time(h,(m+5)%60),time(a%12+1,b),time(a,d)]).slice(0,4),clockSVG(a,b,170));
+      return matchChoice('33.2',time(h,m),uniq([time(h,m),time(a,m),time(h,(m+5)%60),time(a%12+1,b),time(a,d)]).slice(0,4),clockSVG(a,b,170));
     }
   }
   if(w==='mass'){
-    for(const [story,unit] of MASS_UNITS)if(p===story+' Which unit is right?')return mc(unit.endsWith('g')?'35.1':'35.2',unit,['g','kg','ml','l']);
+    for(const [story,unit] of MASS_UNITS)if(p===story+' Which unit is right?')return matchChoice(unit.endsWith('g')?'35.1':'35.2',unit,['g','kg','ml','l']);
     if(p==='<b>500 g + 500 g</b> = how many kg? Type your answer.')return type('36.1',1);
     if(p==='<b>'+a+' kg</b> = how many g? Type your answer.')return type('36.1',a*1000);
     if(p==='<b>'+a+' l</b> = how many ml? Type your answer.')return type('36.2',a*1000);
     if(p==='The kitchen scale counts in grams. Only every second mark has a number. How heavy is the flour?'&&/^[13579]00 g$/.test(r)){
       const n=parseInt(r,10);
-      return mc('37.1',r,[n,n-99,n-100,n+100].map(x=>x+' g'),scaleSVG(100,n));
+      return matchChoice('37.1',r,[n,n-99,n-100,n+100].map(x=>x+' g'),scaleSVG(100,n));
     }
   }
   return '';
@@ -5573,7 +5573,7 @@ function parentPracticeExample(d,rows,de){
   if(key==='40.1'&&q.prompt==='In the Friction Roll experiment, is this a variable or a control, a measured result or a prediction?'){
     const fact=VARCTRL.find(([card,result])=>itemCard(card)===q.visual&&right===result)?.[2];
     if(!fact||q.explain!==fact+' A variable is the thing you change. Controls stay exactly the same.')return '';
-    context=` <span lang="en-US">${esc(fact)}</span>`;
+    context=`<br><span lang="en-US">${esc(fact)}</span>`;
   }
   const visual=picture?`<div data-ueh-visual lang="${story?taskLanguage:originalLanguage}">${picture}</div>`:'';
   const transfer=check?`<p data-ueh-check><b>${de?'Woran Sie es erkennen':'What to look for'}</b><br>${check}</p>`:'';
@@ -5612,7 +5612,10 @@ function helpHTML(a){
   if(practice)return wrap(practice);
   if(!h)return wrap(`<p class="phelp">${esc(qInfo(k,1))}</p>`);
   const [exp,trip,home,avoid]=h[PL()],w=SCHOOL_WAY[k]?.[de?'de':'en'];
-  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul class="bq-bullets">${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x).replaceAll('[Name]',()=>nm)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul class="bq-bullets">${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p>`):'',helpPart('home','💡',L.home,`<ul class="bq-bullets">${home.map(x=>`<li>${parentHomeIdea(x)}</li>`).join('')}</ul>`)].join('');
+  // The method caveat is part of the advice, not a source citation.
+  const caveat=w&&SCHOOL_WAY[k]===SCHOOL_WAY.wordprob?
+    `<p class="small">${esc(w.source.slice(w.source.indexOf('. ')+2))}</p>`:'';
+  const parts=[helpPart('goal','🎯',de?'Ziel':'Goal',`<p>${esc(exp)}</p>`),helpPart('trip','👀',de?'Hilfreich ist oft':'What often helps',`<ul class="bq-bullets">${(Array.isArray(trip)?trip:[trip]).map(x=>`<li>${esc(x).replaceAll('[Name]',()=>nm)}</li>`).join('')}<li><b>${L.avoid}:</b> ${esc(avoid)}</li></ul>`),w?helpPart('ask','💬',de?'Fragen, die weiterhelfen':'Questions that help',`<ul class="bq-bullets">${w.questions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'',w?helpPart('way','🏫',L.way,`<p>${esc(w.text)}</p>${caveat}`):'',helpPart('home','💡',L.home,`<ul class="bq-bullets">${home.map(x=>`<li>${parentHomeIdea(x)}</li>`).join('')}</ul>`)].join('');
   return wrap(`<div class="bq-advice-grid">${parts}</div>`);
 }
 /* Keep the limited activity log distinct from the scored grade-level window. */
