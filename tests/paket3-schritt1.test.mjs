@@ -55,7 +55,21 @@ test('retained E with its first date wraps inside the requested 320/768 px viewp
  const server=await appServer();servers.push(server);
  for(const width of[320,768]){const{ctx,page,fehler}=await appOeffnen(browser,server.url,{viewport:{width,height:900}});try{
   await page.evaluate(()=>localStorage.setItem('bq2_treeLedger',JSON.stringify({version:1,secure:['round'],extending:['round'],secureSince:{round:'2026-11-29'},extendingSince:{round:'2026-11-30'}})));await elternOeffnen(page);
-  for(const lang of['de','en']){await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');await page.locator('[data-psubj="maths"]').click();assert.match(await page.locator('[data-parent-quest="round"] .pqmilestone').innerText(),/Extending/);const geometry=await page.evaluate(()=>({document:document.documentElement.scrollWidth,inner:innerWidth}));assert.ok(geometry.document<=width,lang+' retained date within requested '+width+': '+JSON.stringify(geometry));await page.locator('#pBack').click();}assert.deepEqual(fehler,[]);
+  for(const lang of['de','en']){
+   await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');
+   await page.locator('[data-psubj="maths"]').click();
+   const topic=page.locator('[data-parent-quest="round"]'),badge=topic.locator('.pqmilestone');
+   assert.equal(await badge.isVisible(),false,'the topic row only shows the current rating');
+   await topic.locator(':scope > summary').press('Enter');
+   assert.equal(await badge.isVisible(),true,'opening the journey reveals its milestone');
+   const label=await badge.innerText();
+   assert.match(label,/Extending/);
+   assert.ok(label.includes(lang==='de'?'30.11.2026':'Nov 30, 2026'),label);
+   const geometry=await page.evaluate(()=>({document:document.documentElement.scrollWidth,inner:innerWidth}));
+   assert.ok(geometry.document<=width,lang+' retained date within requested '+width+': '+JSON.stringify(geometry));
+   await page.locator('#pBack').click();
+  }
+  assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}}
 });
 test('BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route',async()=>{
