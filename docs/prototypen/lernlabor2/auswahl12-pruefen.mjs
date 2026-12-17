@@ -34,7 +34,11 @@ async function choose(page,id,variant=0,language='de'){
 }
 const current=page=>page.evaluate(()=>LERNLABOR2.current());
 async function picture(page,name,selector='#support-panel'){
- const file=name+'.png';await page.locator(selector).screenshot({path:path.join(out,file)});run.screenshots.push(file);return file;
+ // Capture the complete element at the tested width without a sticky prompt
+ // covering its first lines. Interaction/overflow checks retain 900 px height.
+ const original=page.viewportSize(),height=await page.evaluate(()=>document.documentElement.scrollHeight);
+ await page.setViewportSize({width:original.width,height:Math.max(original.height,height+16)});await page.evaluate(()=>scrollTo(0,0));
+ const file=name+'.png';try{await page.locator(selector).screenshot({path:path.join(out,file)});run.screenshots.push(file);(run.captureMetadata??=[]).push({file,width:original.width,captureViewportHeight:Math.max(original.height,height+16),method:'Unmodified browser element; temporary tall viewport, no CSS or image edits'});}finally{await page.setViewportSize(original);await page.evaluate(()=>scrollTo(0,0));}return file;
 }
 async function fits(page){const size=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}));assert(size.document<=size.viewport,JSON.stringify(size));return size;}
 async function supportText(page){return page.locator('#support-panel').evaluate(e=>{const x=e.cloneNode(true);x.querySelectorAll('h3,button').forEach(n=>n.remove());return x.textContent.trim();});}
@@ -42,6 +46,9 @@ function numericTokens(s){return String(s).replace(/(\d),(\d)/g,'$1.$2').match(/
 function dataNumbers(task){
  const values=[];function walk(x){if(typeof x==='number')values.push(x);else if(Array.isArray(x))x.forEach(walk);else if(x&&typeof x==='object')Object.values(x).forEach(walk);}walk(task.seed);
  const s=task.seed;if(Number.isFinite(s.time))values.push(Math.floor(s.time/60),Math.floor(s.time/60)%12,s.time%60);
+ // The word-time seed encodes e.g. 19:40 as "twenty to eight".
+ // Its given data are 20 and 8, not just the already translated 19 and 40.
+ if(task.typeId==='G3-TIME-TRANSLATE'){const minute=s.time%60,hour=Math.floor(s.time/60);values.push(minute>30?60-minute:minute,((hour+(minute>30?1:0))%12)||12);}
  if(task.typeId==='G3-NUM-READ')values.push(Math.floor(s.number/100),Math.floor(s.number/10)%10,s.number%10);
  return values;
 }
@@ -96,7 +103,7 @@ async function selectedCases(){
   const shot=async label=>{if(width===1280||language==='en')entry.images[label]=await picture(page,`${id}-v${variant}-${language}-${width}-${label}`);};
   try{
    await choose(page,id,variant,language);const before=await current(page);entry.seed=before.task.seed;entry.prompt=await page.locator('#task-prompt').innerText();
-   for(const route of before.task.routes.filter(r=>r!=='paper')){
+   for(const route of before.task.routes){
     await page.locator(`#route-switch-${route}`).click();const check=page.locator(`[data-way="${route}"] [data-action=check]`);if(await check.count()===0)throw Error('Missing check button for '+route);
     await check.click();const text=await page.locator(`#feedback-${route}`).innerText();assert(language==='de'?/^Ergänze\b/.test(text):/^(?:Add|Enter|Complete|Fill)\b/.test(text),`Empty ${route}: ${text}`);entry.emptyChecks.push({route,text});
    }
