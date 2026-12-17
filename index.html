@@ -5490,7 +5490,10 @@ function parentSubjectHTML(key){
   if(accountsOn()&&!viewedKid())return parentHomeHTML();
   const grant=viewerGrant(),back=`<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pBack">${PL()==='de'?'‹ Übersicht':'‹ Overview'}</a></div>`;
   if(grant&&!grant.scope.includes('learning'))return back;
-  const T=PT[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||T.child),s=SUBJECTS.find(x=>x.key===key),list=questsIn(s).map(assessQuest),teacher=isTeacher(),man=focusManualMode();
+  const T=PT[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||T.child),s=SUBJECTS.find(x=>x.key===key);
+  // Automatic focus also reconciles completed goals, even in a subject with no open quests.
+  focusTopics();
+  const list=questsIn(s).map(assessQuest),teacher=isTeacher(),man=focusManualMode();
   const cards=list.map(a=>{const k=a.k,sch=schoolStandFor(k),std=mainStd(k),proof=parentGoalProof(k),assessment=parentQuestAssessmentHTML(k,std,sch),g=openGaps().find(g=>g.quests.includes(k)),on=g&&g.s===activeGap()?.s;
     const prior=parentPracticeBeforeSchool(a,sch);
     const subtitle=k==='numbers'&&!de?'Time, number lines, and place value up to 9,999':qInfo(k,0).replace(/\.$/,'');
