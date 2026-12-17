@@ -1,12 +1,12 @@
 {
   "baseline": "3967a661cf022ccc6b5e02f78a620fac4f1bfd63",
-  "afterSHA256": "847965a2b4d1c14e00b6d18da8ffabd19f4b88952c55e616cc14c9768dc79eb1",
+  "afterSHA256": "0897855e3adf033c3a462806b1751e293ef874ce2526260bd4b6c2a16dd88031",
   "functions": {
     "parentMathVariant": "d2f88792015d4d711bf66940a6eabd1aae3a461ad2974eaa2fa817e745597f38",
     "parentOtherVariant": "e51391369cb851d524ced79b907c0397d7d11be762141a2cc67685a70efa4e39",
     "parentMathGerman": "93d2be75832adf03f57c23744181d03603f835d547dcd20afcdf6594d03a5abc",
     "parentMathGermanStory": "baa29423667fe6ea89ec0e840d21e107f8139eedca6e37291d6c99cb80a2c06f",
-    "parentPracticeExample": "2d2376c206615687c67e7de5708213a5cca754afa5548e1289c476642a4e653b",
+    "parentPracticeExample": "a253623df40369cc7ca8462530349c0eec8732f2bc04bde14ee39194faca39c8",
     "parentPractice": "ed83813a57b8a7c6217d68925ce441c6c0c823f3cda0ad59e80c6b9753b97810",
     "helpHTML": "46e5d5e3982854f1e5aee3db32be4e02af7136b8b1f09483bcafce476fc59dd6"
   }

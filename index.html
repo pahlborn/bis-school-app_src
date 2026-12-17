@@ -5567,13 +5567,21 @@ function parentPracticeExample(d,rows,de){
     const even=choices.find(x=>+x.at(-1)%2===0&&x!==right&&x!==first);
     if(even)check=de?`Kann Ihr Kind erklären, warum ${display(even)} gerade ist?`:`Can your child explain why ${display(even)} is even?`;
   }
+  // The card alone does not say which factor changed. Include only the
+  // verified experimental fact from this exact original solution, never free text.
+  let context='';
+  if(key==='40.1'&&q.prompt==='In the Friction Roll experiment, is this a variable or a control, a measured result or a prediction?'){
+    const fact=VARCTRL.find(([card,result])=>itemCard(card)===q.visual&&right===result)?.[2];
+    if(!fact||q.explain!==fact+' A variable is the thing you change. Controls stay exactly the same.')return '';
+    context=` <span lang="en-US">${esc(fact)}</span>`;
+  }
   const visual=picture?`<div data-ueh-visual lang="${story?taskLanguage:originalLanguage}">${picture}</div>`:'';
   const transfer=check?`<p data-ueh-check><b>${de?'Woran Sie es erkennen':'What to look for'}</b><br>${check}</p>`:'';
   return `<aside data-ueh-example>
     <div lang="${language}"><h4 data-ueh-task lang="${taskLanguage}">${task}</h4>${slots}${options}</div>
     <p data-ueh-first>${de?'Erste Antwort':'First answer'}: <span lang="${language}">${answer(first)}</span></p>
     ${visual}<div data-ueh-text><p>${question}</p></div>
-    <p data-ueh-answer><b>${de?'Lösung':'Solution'}:</b> <span lang="${language}">${answer(right)}</span></p>${transfer}
+    <p data-ueh-answer><b>${de?'Lösung':'Solution'}:</b> <span lang="${language}">${answer(right)}</span>${context}</p>${transfer}
   </aside>`;
 }
 function parentPractice(k,de){

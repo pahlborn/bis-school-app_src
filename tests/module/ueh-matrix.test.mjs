@@ -108,3 +108,22 @@ for(const {q,id} of data)test('U01-'+id+' · missing, contradictory, stale and a
   assert.equal(get('qId')(q),d.id);
 });
 const shared=harness();
+
+test('U01-40.1 · keep the observed experimental condition with its original solution',()=>{
+  const {set,sample,render,get}=shared;
+  const {q}=data.find(x=>x.id==='40.1');
+  for(const [card,expected,fact] of get('VARCTRL')){
+    const exercise={...q,visual:get('itemCard')(card),answer:q.options.indexOf(expected),
+      explain:fact+' A variable is the thing you change. Controls stay exactly the same.'};
+    for(const lang of ['en','de']){
+      set(get('langKey')(),lang);
+      const {d,row}=sample(exercise);
+      set('attempts',[row]);set('due',[d]);
+      assert.ok(render('forces').includes(fact));
+      for(const explain of [null,'PRIVATE_SENTINEL',exercise.explain+' PRIVATE_SENTINEL']){
+        set('due',[{...d,q:{...d.q,explain}}]);
+        assert.doesNotMatch(render('forces'),/data-ueh-example|PRIVATE_SENTINEL/);
+      }
+    }
+  }
+});
