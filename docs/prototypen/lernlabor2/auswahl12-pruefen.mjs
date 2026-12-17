@@ -50,6 +50,9 @@ function dataNumbers(task){
  // Its given data are 20 and 8, not just the already translated 19 and 40.
  if(task.typeId==='G3-TIME-TRANSLATE'){const minute=s.time%60,hour=Math.floor(s.time/60);values.push(minute>30?60-minute:minute,((hour+(minute>30?1:0))%12)||12);}
  if(task.typeId==='G3-NUM-READ')values.push(Math.floor(s.number/100),Math.floor(s.number/10)%10,s.number%10);
+ // A subtraction hint refers to the given ones/tens/hundreds, not necessarily
+ // to the full written operands (4 ones and 8 ones in 604 minus 278).
+ if(task.typeId==='G3-OPS-COLUMN-SUB')for(const n of [s.a,s.b])values.push(Math.floor(n/100),Math.floor(n/10)%10,n%10);
  return values;
 }
 function assertNoCompleteAnswer(task,text){
