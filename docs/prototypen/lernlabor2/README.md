@@ -18,7 +18,23 @@
 |177 technische BQ-Gruppen /708 Beispiele|BQ-Bestand aus sieben Fächern, getrennt nach regulär/Vorschau/Archiv. Das sind keine177 pädagogischen Aufgabenarten.|
 |Drei Studios|Eigene Planung/Tätigkeit mit menschlicher Besprechung, keine Aufnahme-/Uploadintegration.|
 
-## Stand und Nachweise
+## Aktueller Auswahl12-Stand und Nachweise
+
+**Gezielte Nacharbeit vom 17.12.2026, PR468, noch ungemergt:** [Originalauftrag V1](../../konzept/auftrag-lernlabor2-auswahl12.md), [Bericht mit Vorher/Nachher je Art](../../pruefung/2026-12-17-lernlabor2-auswahl12.md), [Bilder und tatsächliche Läufe](belege-auswahl12/README.md). Nur die zwölf genannten Arten erhalten aufgabengerechte Tipps, ein drittes Hilfsbeispiel und gezielte Rückmeldungen; nur Ausgleichen und Uhrstellen erhalten die beauftragten Bedienänderungen. Die übrigen117 Arten und der BQ-Spiegel bleiben erhalten, abgesehen von ausdrücklich erlaubten gemeinsamen B1-Textkorrekturen.
+
+HTML **3437371 Byte**, SHA256 **a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2**; Implementierung **7ed0b5c86f74facea7157bd8b7a3eb346f96a6af**. [Abnahmeindex](belege-auswahl12/abnahme-index.json):54 abgeschlossene Breiten-/Sprachkontexte,152 leere UI-Prüfungen,120 Hilfebilder plus C1/C2-Belege. Sie stammen aus zwei Läufen am identischen HTML; die drei vorherigen Gesamt-FAIL-Berichte bleiben unverändert. Kein einzelner durchgehend bestandener Gesamtlauf wird behauptet.
+
+Der [unveränderte Sentinel-Bericht](belege-auswahl12/sentinel-f4f069c/QA_REPORT.md) betrifft die C1/C2-Mechanik und vier Modellfälle vor den letzten vier Textkorrekturen. Die aktuelle Nachprüfung durch den externen Claude-Agenten gegen Befunde1–5 ist noch offen. Das [Buildmanifest](build-manifest.json) dokumentiert den Bauzeitpunkt, keinen späteren unabhängigen Teststatus. [Wiederholbarer bytegleicher Bau und mechanischer Vergleich](belege-auswahl12/rebuild-und-abgleich.json).
+
+[ZielV2](../../konzept/lernlabor2-grade3.md) und [Quellenmatrix](../../konzept/lernlabor2-grade3-quellenmatrix.md) bleiben unverändert. Kein iPad-/Safari-/Kindtest, kein Wirkungsnachweis und keine vollständige erneute UI-Prüfung aller übrigen Aufgabenarten. Original-PDFs und [V12](../lernaufgaben-ui-agnostisch.html) sind bytegleich. Kein Main-Merge und keine App-Veröffentlichung.
+
+<details>
+<summary>Frühere technische Checkpoints und vollständige Provenienz</summary>
+
+Die folgenden Originaltexte bleiben als historische Dokumentation erhalten. Ihre früheren Status-/Hashaussagen werden durch den aktuellen Stand oben fortgeschrieben. Relative Links auf die Labor-HTML oder das Manifest können inzwischen die aktuelle Datei zeigen; historische Urteile gelten nur für ihre ausdrücklich genannten Gitrefs und Hashes.
+
+## Lieferung7c52599 vor der Auswahl12-Nacharbeit (historisch)
+
 
 HTML **3393919 Byte**, SHA256 **b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28**; Quellenartefakt ROOT **411533255ea4ae2c1c93da5d4ff53181321e0c7c**. [Ziel V2](../../konzept/lernlabor2-grade3.md), [Lieferbericht](../../pruefung/2026-12-16-lernlabor2-grade3.md), [Quellenmatrix](../../konzept/lernlabor2-grade3-quellenmatrix.md), [Buildmanifest](build-manifest.json).
 
@@ -26,10 +42,6 @@ Vier unabhängige [R3-Nachprüfungen](belege-review-r3/README.md) schließen die
 
 Geprüft wurde im echten installierten Chromium mit eingefrorenen HTML-Bytes und gesperrtem Netzwerk. Safari/iPad, Screenreader, tatsächliche Kinder-/Partnerhandlungen und Lernwirkung sind ungeprüft. Die Cloudpolicy blockiert file:-Öffnung; setContent ist kein bestandener Dateiöffnungsnachweis. [Das frühere LernlaborV12](../lernaufgaben-ui-agnostisch.html) und die Original-PDFs bleiben unverändert. Kein Main-Merge und keine App-Veröffentlichung.
 
-<details>
-<summary>Frühere technische Checkpoints und vollständige Provenienz</summary>
-
-Die folgenden Originaltexte bleiben als historische Dokumentation erhalten. Ihre früheren Status-/Hashaussagen werden durch den aktuellen Stand oben fortgeschrieben. Relative Links auf die Labor-HTML oder das Manifest können inzwischen die aktuelle Datei zeigen; historische Urteile gelten nur für ihre ausdrücklich genannten Gitrefs und Hashes.
 
 # Lernlabor 2 · Textabschluss 24/25 auf R3
 

@@ -1,0 +1,432 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "status": "LOCALLY_PASSED for the stated Chromium acceptance, assembled from two runs of identical HTML; no full single-run PASS claimed",
+  "htmlSha256": "a55d5559bed097d30dccbeeb8f6d92c5fe656f68535256ab32bc7b3618c30bb2",
+  "htmlBytes": 3437371,
+  "implementation": "7ed0b5c86f74facea7157bd8b7a3eb346f96a6af",
+  "runs": [
+    {
+      "id": "lauf-20261217T084200003Z",
+      "overallStatus": "FAIL",
+      "usedPassedCases": 50,
+      "unexecutedGate": "Own population forecasts/reasons were missing from the test procedure"
+    },
+    {
+      "id": "lauf-20261217T084618813Z",
+      "overallStatus": "LOCALLY_PASSED: four remaining population contexts and C1/C2; combine with 50 passed contexts of the identical artifact",
+      "usedPassedCases": 4,
+      "specialChecks": 5
+    }
+  ],
+  "uniqueCompletedContexts": 54,
+  "emptyUiChecks": 152,
+  "supportScreenshots": 120,
+  "types": [
+    "G3-TIME-READ",
+    "G3-TIME-SET",
+    "G3-TIME-TRANSLATE",
+    "G3-NUM-READ",
+    "G3-OPS-COMPENSATE",
+    "G3-OPS-COLUMN-SUB",
+    "G3-FRAC-READ",
+    "G3-MONEY-CHANGE",
+    "G3-MEASURE-SCALE",
+    "G3-DATA-GRAPH-READ",
+    "G3-DATA-VENN",
+    "G3-DATA-POPULATION"
+  ],
+  "caseReferences": [
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-NUM-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COMPENSATE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-OPS-COLUMN-SUB",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-FRAC-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MONEY-CHANGE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-MEASURE-SCALE",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 0,
+      "language": "en",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-GRAPH-READ",
+      "variant": 1,
+      "language": "en",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084200003Z"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084618813Z"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084618813Z"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "run": "lauf-20261217T084618813Z"
+    },
+    {
+      "id": "G3-DATA-POPULATION",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "run": "lauf-20261217T084618813Z"
+    }
+  ],
+  "independentQa": {
+    "reference": "sentinel-f4f069c/QA_REPORT.md",
+    "artifactSha256": "fe8a690f5d4b032f488898462485c2764a75b0115a833e1174f1c3c9c48da081",
+    "scope": "Independent C1/C2 plus four nonselected model cases before four copy-only corrections; no current all-twelve PASS"
+  },
+  "limits": [
+    "No iPad/Safari/physical touch device or child test",
+    "No learning-effect evidence",
+    "Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review",
+    "Nonselected model regression is not a full visual or interaction re-test of all catalog entries",
+    "No CI, merge, publishing, or external Claude review claimed",
+    "External Claude follow-up against findings1–5 not started by this record",
+    "Three earlier overall FAIL reports remain unchanged; do not relabel them green"
+  ]
+}

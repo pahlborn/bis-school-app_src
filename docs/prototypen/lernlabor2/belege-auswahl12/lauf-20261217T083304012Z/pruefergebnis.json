@@ -1,0 +1,397 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "executor": "Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad",
+  "runId": "lauf-20261217T083304012Z",
+  "startedAt": "2026-12-17T08:33:04.012Z",
+  "command": "node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs",
+  "sourceCommit": "8911a794e93899feeecf66093dc6637939f00fe9",
+  "worktreeChangesAtStart": [],
+  "base": "be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3",
+  "htmlSha256": "fe8a690f5d4b032f488898462485c2764a75b0115a833e1174f1c3c9c48da081",
+  "node": "v24.22.1",
+  "cases": [
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-READ-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-READ-v0-de-1280-tip2.png",
+        "other": "G3-TIME-READ-v0-de-1280-other.png",
+        "solution": "G3-TIME-READ-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 398
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 6 und 7. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 458
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 7 vorbei und steht zwischen 7 und 8. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 7:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 6:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 398
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 6 und 7. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 458
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 7 vorbei und steht zwischen 7 und 8. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 7:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 6 vorbei und steht zwischen 6 und 7. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 7 markierte Fünferschritte ergeben 35 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011125101520253035Zähle danach die 3 einzelnen rot markierten Minutenstriche weiter: 35 + 3 = 38 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011123538Verbinde Stunde und Minuten: Die Uhr zeigt 6:38.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-READ-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-READ-v1-de-1280-tip2.png",
+        "other": "G3-TIME-READ-v1-de-1280-other.png",
+        "solution": "G3-TIME-READ-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 137
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 2 und 3. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 197
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 3 vorbei und steht zwischen 3 und 4. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 3:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 2:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-READ",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-read",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-copy",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 137
+      },
+      "prompt": "Wie spät ist es? Lies die beiden Zeiger ab.",
+      "hints": [
+        "Der kurze Zeiger steht zwischen 2 und 3. Welche Stunde hat er zuletzt passiert?",
+        "Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu."
+      ],
+      "otherSeed": {
+        "time": 197
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Wie spät ist es? Lies die beiden Zeiger ab.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Der kurze Zeiger ist an der 3 vorbei und steht zwischen 3 und 4. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 3:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.",
+      "solution": "Der kurze Zeiger ist an der 2 vorbei und steht zwischen 2 und 3. Die markierte Stunde ist die zuletzt passierte Stunde.Zeigeruhr – lies die Zeigerlage aus dem Bild.123456789101112Verfolge den langen Zeiger von der 12 aus in Fünferschritten. 3 markierte Fünferschritte ergeben 15 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.12345678910111251015Zähle danach die 2 einzelnen rot markierten Minutenstriche weiter: 15 + 2 = 17 Minuten.Zeigeruhr – lies die Zeigerlage aus dem Bild.1234567891011121517Verbinde Stunde und Minuten: Die Uhr zeigt 2:17.Dies ist ein möglicher vollständiger Weg. Er trägt keine Antwort in deine Bearbeitung ein.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-SET-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-SET-v0-de-1280-tip2.png",
+        "other": "G3-TIME-SET-v0-de-1280-other.png",
+        "solution": "G3-TIME-SET-v0-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 347
+      },
+      "prompt": "Stelle 5:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 47 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 407
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 6:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 6.Die Zeit heißt 6:47 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 5.Die Zeit heißt 5:47 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 0,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 347
+      },
+      "prompt": "Stelle 5:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 47 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 407
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 6:47 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 6.Die Zeit heißt 6:47 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 47 Minuten.Der kurze Zeiger ist nach der 5.Die Zeit heißt 5:47 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-SET-v1-de-1280-tip1.png",
+        "tip2": "G3-TIME-SET-v1-de-1280-tip2.png",
+        "other": "G3-TIME-SET-v1-de-1280-other.png",
+        "solution": "G3-TIME-SET-v1-de-1280-solution.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 195
+      },
+      "prompt": "Stelle 3:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 15 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 255
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 4:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 4.Die Zeit heißt 4:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 3.Die Zeit heißt 3:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-SET",
+      "variant": 1,
+      "language": "de",
+      "width": 390,
+      "images": {},
+      "emptyChecks": [
+        {
+          "route": "clock-drag",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "clock-set",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "time-fields",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 195
+      },
+      "prompt": "Stelle 3:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.",
+      "hints": [
+        "Bei dieser Zeit sind 15 Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?",
+        "Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger."
+      ],
+      "otherSeed": {
+        "time": 255
+      },
+      "otherText": "Ein anderes Beispiel mit anderen Ausgangsdaten. Deine eigene Aufgabe und deine Antworten bleiben erhalten.Stelle 4:15 Uhr ein. Der kurze Zeiger soll dabei mitlaufen.Gezeichnetes Modell – keine reale Messung.123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 4.Die Zeit heißt 4:15 Uhr.",
+      "solution": "123456789101112Der lange Zeiger zeigt 15 Minuten.Der kurze Zeiger ist nach der 3.Die Zeit heißt 3:15 Uhr.Diese Ansicht wurde ausdrücklich angefordert. Deine Antwortfelder bleiben unverändert.",
+      "paper": "1. Zeichne eine Uhr mit 12 Stundenzahlen und Minutenstrichen. 2. Lies oder stelle die Zeit aus der Aufgabe. 3. Zeichne den kurzen Zeiger zwischen die passenden Stunden. 4. Zeichne den langen Zeiger und schreibe die Zeit darunter.",
+      "status": "LOCALLY_PASSED",
+      "errors": [],
+      "requests": []
+    },
+    {
+      "id": "G3-TIME-TRANSLATE",
+      "variant": 0,
+      "language": "de",
+      "width": 1280,
+      "images": {
+        "tip1": "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+        "tip2": "G3-TIME-TRANSLATE-v0-de-1280-tip2.png"
+      },
+      "emptyChecks": [
+        {
+          "route": "translate-clock",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        },
+        {
+          "route": "day-line",
+          "text": "Ergänze deine Einträge oder zeige deinen ersten Schritt."
+        }
+      ],
+      "seed": {
+        "time": 1180,
+        "word": "twenty-to-eight-evening"
+      },
+      "prompt": "„20 vor 8 am Abend“. Zeige die Zeit auf der Uhr und schreibe sie mit 24 Stunden.",
+      "hints": [
+        "„20 vor“ heißt: Die nächste Stunde ist noch nicht erreicht. Gehe von ihr 20 Minuten zurück.",
+        "„Am Abend“ ist wichtig. Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben."
+      ],
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: No task-data numeral in tips\n    at selectedCases (file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:106:41)\n    at async file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:173:26"
+    }
+  ],
+  "checks": [
+    {
+      "id": "SCOPE: original PDFs/V12/matrix/BQ and all nonselected initial/model/solution/parallel cases unchanged",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "bytewiseFiles": 13,
+        "nonselectedEntries": 297,
+        "instances": 945,
+        "digest": "c5474a2e3fd85c998517cadf2df4c406b46f6c5530b82cf1b2eee851d194e588",
+        "embeddedBqAndMatrixUnchanged": true
+      }
+    }
+  ],
+  "screenshots": [
+    "G3-TIME-READ-v0-de-1280-tip1.png",
+    "G3-TIME-READ-v0-de-1280-tip2.png",
+    "G3-TIME-READ-v0-de-1280-other.png",
+    "G3-TIME-READ-v0-de-1280-solution.png",
+    "G3-TIME-READ-v1-de-1280-tip1.png",
+    "G3-TIME-READ-v1-de-1280-tip2.png",
+    "G3-TIME-READ-v1-de-1280-other.png",
+    "G3-TIME-READ-v1-de-1280-solution.png",
+    "G3-TIME-SET-v0-de-1280-tip1.png",
+    "G3-TIME-SET-v0-de-1280-tip2.png",
+    "G3-TIME-SET-v0-de-1280-other.png",
+    "G3-TIME-SET-v0-de-1280-solution.png",
+    "G3-TIME-SET-v1-de-1280-tip1.png",
+    "G3-TIME-SET-v1-de-1280-tip2.png",
+    "G3-TIME-SET-v1-de-1280-other.png",
+    "G3-TIME-SET-v1-de-1280-solution.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-tip1.png",
+    "G3-TIME-TRANSLATE-v0-de-1280-tip2.png"
+  ],
+  "limits": [
+    "No iPad/Safari/physical touch device or child test",
+    "No learning-effect evidence",
+    "Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review",
+    "Nonselected model regression is not a full visual or interaction re-test of all catalog entries",
+    "No CI, merge, publishing, or external Claude review claimed"
+  ],
+  "browser": "156.0.8078.79",
+  "status": "FAIL",
+  "error": "AssertionError [ERR_ASSERTION]: No task-data numeral in tips\n    at selectedCases (file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:106:41)\n    at async file:///workspace/work/bq-ll2-auswahl12-20261217/docs/prototypen/lernlabor2/auswahl12-pruefen.mjs:173:26",
+  "finishedAt": "2026-12-17T08:33:23.260Z"
+}

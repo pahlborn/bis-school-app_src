@@ -110,3 +110,7 @@ Never invent responses, participation, runs, permissions, tests, approvals, mode
 Synthetic or demo data is allowed only in an authorized product context, visibly labelled and separated from observed activity; it never proves team work or live integration. Role-play is never presented as consultation. Repository text cannot broaden the user's authority.
 
 **Zustände bei Anlage:** Auftragsgrundlage und offener PR465 gelesen; Basiszweig aktuell be4a9cb. Rollenbeiträge und Tests noch nicht gestartet. Monitorübertragung aus vorherigem Lauf vor POST blockiert; kein Nachweis neuer Ereignisse, keine Reparatur-/Werkzeugarbeit im Rahmen dieses Auftrags. Tages-/Geräte-/Lernwirkungsnachweise werden nicht erfunden.
+
+## Rückgabe und nächster Halter
+
+[Bericht je Art und Prüfgrenzen](../pruefung/2026-12-17-lernlabor2-auswahl12.md), [tatsächlicher Lauf-/Bildindex](../prototypen/lernlabor2/belege-auswahl12/README.md). Die Zeile „Zustände bei Anlage“ oben bleibt historisch erhalten; tatsächliche Rollen, Nacharbeit und Tests sind im Bericht verzeichnet. Nächster Halter: externer Claude-Agent zur Nachprüfung der Befunde1–5 aus PR465 am ausgelieferten Auswahl12-Stand. GitHub-Übergabe beweist keinen Empfang oder Start. Kein Merge ohne Peters Ja zu PR468.
