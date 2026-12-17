@@ -1,7 +1,7 @@
 {
   "baseline": "793b95c5291056023b617595c33992253082731e",
   "beforeSHA256": "c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8",
-  "afterSHA256": "800f314845bde9ca2223313f48ec832d7b55f056f5e9a82248737e243cd1ce29",
+  "afterSHA256": "4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d",
   "functions": {
     "bindParentTopicLinks": {
       "afterSHA256": "6ded9ace7cb8196b5e1a5a3befea27af1ae687d93cb3a4ed133eac2c1f9efe8e",
@@ -24,7 +24,7 @@
       "length": 908
     },
     "parentSubjectHTML": {
-      "afterSHA256": "041f5662f462ba336bad972cf97c69a6d541f91b5e9e30bc3d203244a13dfa29",
+      "afterSHA256": "127ff9b69991b61154e9ff0e9f1a8fadcfa87dc5cb07bca96d551720eaa833ed",
       "start": 454225,
       "length": 4957
     },

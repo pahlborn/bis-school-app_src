@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+not ok 1 - F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+  ---
+  duration_ms: 2605.425595
+  type: 'test'
+  location: '/workspace/work/f018/sentinel/module/f018-verlauf.test.mjs:85:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Unterbrochene Stationsfolge: {"shared":false,"contents":["school","P Standard · Stellenwert, Zahlenschreibweise und N","P Stärken · Synthetische Rückmeldung.","reached","held","DETAILS Lernverlauf zum ThemaEvaluationÜbtM erreichtGeha"]}
+    + actual - expected
+
+      {
+        contents: [
+          'school',
+    +     'P Standard · Stellenwert, Zahlenschreibweise und N',
+    +     'P Stärken · Synthetische Rückmeldung.',
+          'reached',
+          'held',
+    +     'DETAILS Lernverlauf zum ThemaEvaluationÜbtM erreichtGeha'
+    -     'current'
+        ],
+    +   shared: false
+    -   shared: true
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    shared: true
+    contents:
+      0: 'school'
+      1: 'reached'
+      2: 'held'
+      3: 'current'
+  actual:
+    shared: false
+    contents:
+      0: 'school'
+      1: 'P Standard · Stellenwert, Zahlenschreibweise und N'
+      2: 'P Stärken · Synthetische Rückmeldung.'
+      3: 'reached'
+      4: 'held'
+      5: 'DETAILS Lernverlauf zum ThemaEvaluationÜbtM erreichtGeha'
+  operator: 'deepStrictEqual'
+  stack: |-
+    sequence (file:///workspace/work/f018/sentinel/module/f018-verlauf.test.mjs:39:10)
+    async TestContext.<anonymous> (file:///workspace/work/f018/sentinel/module/f018-verlauf.test.mjs:92:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3159.64978

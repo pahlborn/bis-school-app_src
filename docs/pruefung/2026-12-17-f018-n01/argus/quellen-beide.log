@@ -1,0 +1,16 @@
+basis 0424d0ea4ae18db1bcba8e50ac3ef53762384f34 11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3 index 4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d
+unverändert 35 assessQuest standOf yearLevelEv schoolStandFor schoolData schoolRatings parentKidAccess parentKidContentAvailable viewerGrant myGrantFor syncViewUser resolveParentRouteKid parentCounts questsIn isArchived isLocked parentQuestLink parentQuestStatus parentGoalProof parentQuestAssessmentHTML parentQuestProof parentPracticeGuide helpHTML setQuestAvailable parentTopicRequestNotice glanceHTML refreshPendingGlance applyParentRoute returnToParentOverview gapVisibleClosures gapJourneyHTML parentPauseMoon parentRecordedDay parentFirstAnswer daysBetween
+geänderte Funktionsdeklarationen 10 von 678 basisHTML bindParentTopicLinks parentCountsText parentHomeHTML legendHTML parentQuestResult parentQuestHistory parentSubjectHTML scrollToRouteSec parentHelpBody
+src styleguide werkzeug fixture unverändert (versionierte Dateien)
+Z01 school,reached,held,current m 92 % -
+Z02 school,reached,held,current c 79 % -
+Z03 school,reached,held,current m 80 % -
+Z04 school,reached,held,last m 92 % moon-star
+Z05 school,last c 69 % moon
+Z07 - na - -
+Z08 first na - -
+Z09 current m 83 % -
+Z10 school m - -
+Z11 school,current c 67 % -
+Z12 undated m 83 % -
+Kartenfragmente 22 005618565e774862f53c528595ad51983671dde2954ea2f8071ecd39ac6ccdca

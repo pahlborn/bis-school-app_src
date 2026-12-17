@@ -35,7 +35,7 @@ const lies = (page) => page.evaluate((id) => JSON.parse(localStorage.getItem('bq
 // V4 compact fields and their preserved, actually reachable source history are checked together.
 async function retainedHistory(page,standard){
  await elternSeite(page,'home');await page.locator('[data-psubj="maths"]').click();
- await detailsOeffnen(page,'.pquest');await detailsOeffnen(page,'[data-quest-journey]');const destination=standard?page.locator('.pquest').filter({has:page.locator('[data-journey="'+standard+'"]')}).first():page.locator('.pquests');
+ await detailsOeffnen(page,'.pquest');await detailsOeffnen(page,'[data-quest-journey]');await detailsOeffnen(page,'[data-part=school]');const destination=standard?page.locator('.pquest').filter({has:page.locator('[data-journey="'+standard+'"]')}).first():page.locator('.pquests');
  assert.ok(await destination.isVisible(),'existing subject history stays visibly reachable');const text=await destination.innerText();
  await focusOeffnen(page);return text;
 }
@@ -103,7 +103,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   }
   await mathe(page);await focusOeffnen(page);
   t = await liste(page);
-  assert.match(await goalText(page,'M-N1'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/Gehalten[\s\S]*6 von 6 selbst im ersten Versuch richtig/,'exact six independent answers stay visible at the new location');assert.equal((await lies(page)).closed['M-N1'].by,'app','automatic provenance remains persisted');
+  assert.match(await goalText(page,'M-N1'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N1'),/Stellenwert/);assert.match(await goalText(page,'M-N1'),/Gehalten[\s\S]*6 von 6 beim ersten Versuch ohne erfasste Hilfe richtig/,'exact six independent answers stay visible at the new location');assert.equal((await lies(page)).closed['M-N1'].by,'app','automatic provenance remains persisted');
   await page.locator('[data-gapact="hold"][data-gapstd="M-N1"]').click();
   await liste(page);assert.match(await goalText(page,'M-N1'),/von Ihnen offen gehalten/);
   let g = await lies(page);
@@ -147,7 +147,7 @@ for(const viewer of['frau','admin'])test(`T19 ${viewer} with a grant reads the j
   await anmelden(page, 'adult', viewer, C[viewer]); await passwortSetzen(page, 'Moon-Glass-Paper-8812');
   await page.waitForSelector('#pMenu');
   await page.locator('[data-psubj="maths"]').tap(); await page.waitForSelector('.pquests');
-  await detailsOeffnen(page,'#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers [data-quest-journey]');assert.match(await page.locator('#parent-quest-numbers .passessment').innerText(), /Stellenwert/);assert.equal(await page.locator('[data-gapact]').count(), 0, 'no gap buttons through grant');
+  await detailsOeffnen(page,'#parent-quest-numbers');await detailsOeffnen(page,'#parent-quest-numbers [data-quest-journey]');await detailsOeffnen(page,'#parent-quest-numbers [data-part=school]');assert.match(await page.locator('#parent-quest-numbers [data-part=school]').innerText(), /Stellenwert/);assert.equal(await page.locator('[data-gapact]').count(), 0, 'no gap buttons through grant');
   assert.equal(await page.locator('#parent-quest-numbers [data-milestone="held"]').count(),1);
   assert.match(await page.locator('#parent-quest-numbers .gjstate').innerText(),/Learning goal geschlossen/);
   assert.ok(!(await lies(page)).closed['M-N1'],'no stored closure created by a viewer');

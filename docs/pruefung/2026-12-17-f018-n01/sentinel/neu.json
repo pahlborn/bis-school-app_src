@@ -1,0 +1,124 @@
+{
+  "start": "2026-12-17T09:24:46.419Z",
+  "node": "v22.24.0",
+  "script": "da28fdfdec76b07a1135e4c3d005dc660b3043b2e8a9becbe8422220262608ca",
+  "before": {
+    "head": "b9c5f6baf592b42b143f3e4af06000c5109712d9",
+    "sha": "41157b3ee2311e964b467ea693c3ed79174ef81fa688a98f6097c4de4167d598",
+    "tracked": ""
+  },
+  "rows": [
+    {
+      "id": "A1-de",
+      "day": "2026-12-10",
+      "checks": {
+        "datedOrder": true,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 LERNVERLAUF Übungsstand in Big Quest 10.12.2026 Meeting expectations (M) Evaluation der Schule 12.12.2026 Consolidating (C) Aufgaben auf Klassenniveau 100 % C 50% M 80% Vor der Evaluation hat Nola alle 6 Aufgaben beim ersten Versuch richtig beantwortet. Evaluation der Schule Wie ist der Stand des Lernziels? Details zum Übungsstand vom 10.12.2026 Wie entsteht der Übungsstand? So können Sie Nola helfen 🎯 Learning goal · wird extra geübt 👀 Aufgaben ansehen 📄 Übungsblatt",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "A2-de",
+      "day": "2026-11-25",
+      "checks": {
+        "datedOrder": true,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 LERNVERLAUF Übungsstand in Big Quest 25.11.2026 Meeting expectations (M) Evaluation der Schule 12.12.2026 Consolidating (C) Aufgaben auf Klassenniveau 100 % C 50% M 80% Vor der Evaluation hat Nola alle 6 Aufgaben beim ersten Versuch richtig beantwortet. Evaluation der Schule Wie ist der Stand des Lernziels? Details zum Übungsstand vom 25.11.2026 Wie entsteht der Übungsstand? So können Sie Nola helfen 🎯 Learning goal · wird extra geübt 👀 Aufgaben ansehen 📄 Übungsblatt",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "A3-de",
+      "day": "2026-11-24",
+      "checks": {
+        "datedOrder": true,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 LERNVERLAUF Letzter Übungsstand in Big Quest 24.11.2026 Meeting expectations (M) Evaluation der Schule 12.12.2026 Consolidating (C) Aufgaben auf Klassenniveau 100 % C 50% M 80% Vor der Evaluation hat Nola alle 6 Aufgaben beim ersten Versuch richtig beantwortet. Evaluation der Schule Wie ist der Stand des Lernziels? Details zum Übungsstand vom 24.11.2026 Wie entsteht der Übungsstand? So können Sie Nola helfen 🎯 Learning goal · wird extra geübt 👀 Aufgaben ansehen 📄 Übungsblatt",
+        "moons": 1,
+        "expanded": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "A1-en",
+      "day": "2026-12-10",
+      "checks": {
+        "datedOrder": true,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Time, number lines, and place value up to 9,999 LEARNING JOURNEY Big Quest practice level Dec 10, 2026 Meeting expectations (M) School evaluation Dec 12, 2026 Consolidating (C) Grade-level questions 100% C 50% M 80% Before the evaluation, Nola answered all 6 questions correctly on the first try. School evaluation What is the status of the goal? Practice details for Dec 10, 2026 How is the practice level determined? How you can help Nola 🎯 Learning goal · extra practice 👀 View tasks 📄 Practice sheet",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "A2-en",
+      "day": "2026-11-25",
+      "checks": {
+        "datedOrder": true,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Time, number lines, and place value up to 9,999 LEARNING JOURNEY Big Quest practice level Nov 25, 2026 Meeting expectations (M) School evaluation Dec 12, 2026 Consolidating (C) Grade-level questions 100% C 50% M 80% Before the evaluation, Nola answered all 6 questions correctly on the first try. School evaluation What is the status of the goal? Practice details for Nov 25, 2026 How is the practice level determined? How you can help Nola 🎯 Learning goal · extra practice 👀 View tasks 📄 Practice sheet",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "A3-en",
+      "day": "2026-11-24",
+      "checks": {
+        "datedOrder": true,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Time, number lines, and place value up to 9,999 LEARNING JOURNEY Last recorded practice level in Big Quest Nov 24, 2026 Meeting expectations (M) School evaluation Dec 12, 2026 Consolidating (C) Grade-level questions 100% C 50% M 80% Before the evaluation, Nola answered all 6 questions correctly on the first try. School evaluation What is the status of the goal? Practice details for Nov 24, 2026 How is the practice level determined? How you can help Nola 🎯 Learning goal · extra practice 👀 View tasks 📄 Practice sheet",
+        "moons": 1,
+        "expanded": 0
+      },
+      "pass": true
+    }
+  ],
+  "playwright": "1.56.1",
+  "browser": "141.0.7390.37",
+  "errors": 0,
+  "after": {
+    "head": "b9c5f6baf592b42b143f3e4af06000c5109712d9",
+    "sha": "41157b3ee2311e964b467ea693c3ed79174ef81fa688a98f6097c4de4167d598",
+    "tracked": ""
+  },
+  "durationMs": 13226,
+  "exit": 0
+}

@@ -38,15 +38,16 @@ test('school M/E applies through five observations, then six wrong own answers o
   for(const lang of['de','en']){
    S.holen('store').set(S.holen('langKey')(),lang);
    const schoolRow=S.holen('parentQuestAssessmentHTML')('numbers','M-N1',S.holen('schoolStandFor')('numbers'));
-   assert.match(schoolRow,lang==='de'?/Evaluation 18\.11\.2026/:/Evaluation Nov 18, 2026/);
-   const status=S.holen('parentPracticeStatus')(a);
-   const start=lang==='de'?/Ausgangspunkt aus der Evaluation der Schule/:/Starting point from the school evaluation/;
+   assert.match(schoolRow,lang==='de'?/Evaluation vom 18\.11\.2026/:/evaluation dated Nov 18, 2026/);
+   const status=S.holen('parentQuestHistory')(a,S.holen('schoolStandFor')('numbers'),S.holen('parentGoalProof')('numbers'));
+   const start=lang==='de'?/Ausgangspunkt für Big Quest/:/Starting point for Big Quest/;
    if(n<6){
     assert.match(status,start);
-    assert.ok(status.includes(n+(lang==='de'?' von 6 gewerteten Einträgen':' of 6 scored entries')));
+    if(!n)assert.doesNotMatch(status,/qh-segments|data-grade-/);
+    else assert.ok(status.includes(n+(lang==='de'?' von 6 gewerteten Einträgen':' of 6 scored entries')));
    }else{
     assert.doesNotMatch(status,start);
-    assert.doesNotMatch(status,/bq-answer-meter/);
+    assert.doesNotMatch(status,/qh-segments/);
    }
   }
  }}
@@ -60,7 +61,7 @@ test('parent/gap shares M at six even with few detail records; quantity labels n
  set(S,rows(6,2));const a=S.holen('assessQuest')('numbers');assert.equal(a.level,'m');assert.equal(a.sure,'few');assert.equal(a.evidenceN,6);
  // Six year-level observations survive even when none of their attempts remain in the log.
  const details=S.holen('basisHTML')(a);
- assert.match(S.holen('parentPracticeStatus')(a),/6 of 6|6 von 6/);
+ assert.match(S.holen('parentQuestHistory')(a,S.holen('schoolStandFor')('numbers'),S.holen('parentGoalProof')('numbers')),/6 of 6|6 von 6/);
  assert.match(details,/data-practice-count="right".*?<td>6<\/td>/);
  assert.doesNotMatch(details,/data-practice-count="(?:answered|firstRight)"/);
  assert.match(details,/keine Angaben zu Antworten|no details about answers/);

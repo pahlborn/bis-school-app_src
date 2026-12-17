@@ -1,0 +1,32 @@
+[
+  {
+    "key": "original",
+    "sha256": "6800f75b806f6cc487283e15c6e769fd7a406e2a3077cd952e38d2acbf48b08a",
+    "failure": null
+  },
+  {
+    "key": "text",
+    "sha256": "5962492c48e1bd5bb30e68f34db4d6e743c8dc76316177d81a746f90faf3cdd7",
+    "failure": "Unterbrochene Stationsfolge: {\"shared\":true,\"contents\":[\"school\",\"reached\",\"held\",\"#text Eingeschobener Schultext\",\"current\"]}"
+  },
+  {
+    "key": "paragraph",
+    "sha256": "8abbb899b7771c954af3a353aa4a9c6f51ca7b703470df35003b3bd24df08d74",
+    "failure": "Unterbrochene Stationsfolge: {\"shared\":true,\"contents\":[\"school\",\"reached\",\"held\",\"P Eingeschobener Schulabsatz\",\"current\"]}"
+  },
+  {
+    "key": "line",
+    "sha256": "9f7a46ba71b253378c65765aa387f6b34543c27987bd80731914dfaf2c429a38",
+    "failure": "Unterbrochene sichtbare Verbindung: [[3,394]]"
+  },
+  {
+    "key": "gap",
+    "sha256": "04370c35b6899ad8b6b071d4d190e2d571790fcd667f8a516dbfba3e3eee7322",
+    "failure": "Unterbrochene sichtbare Verbindung: [[3,406]]"
+  },
+  {
+    "key": "restored",
+    "sha256": "6800f75b806f6cc487283e15c6e769fd7a406e2a3077cd952e38d2acbf48b08a",
+    "failure": null
+  }
+]

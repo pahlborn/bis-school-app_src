@@ -1,0 +1,46 @@
+ok 1 - F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+ok 2 - F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+ok 3 - F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+ok 4 - F-018 Z01 · 011111111111 → M · 11/12
+ok 5 - F-018 Z02 · 01111111111100 → C · 11/14
+ok 6 - F-018 Z03 · 011111111111001 → M · 12/15
+ok 7 - F-018 Z04 · 011111111111 → M · 11/12
+ok 8 - F-018 Z05 · 0011110011111 → C · 9/13
+ok 9 - F-018 Z07 · leer → NA · ohne Quote
+ok 10 - F-018 Z08 · 110 → NA · 2/3
+ok 11 - F-018 Z09 · 111110 → M · 5/6
+ok 12 - F-018 Z10 · 11110 → M · 4/5
+ok 13 - F-018 Z11 · 111100 → C · 4/6
+ok 14 - F-018 Z12 · 111110 → M · 5/6
+ok 15 - F-018 Z06.1 · 11111s → C · 5/5
+ok 16 - F-018 Z06.2 · 11111h → C · 5/5
+ok 17 - F-018 Z06.3 · 11111e → C · 5/5
+ok 18 - F-018 Z06.4 · 11111 → NA · 5/5
+ok 19 - F-018 Z06.5 · 111111 → M · 6/6
+ok 20 - F-018 Z06.6 · 111111111100 → M · 10/12
+ok 21 - F-018 Z06.7 · 111111111110 → M · 11/12
+ok 22 - F-018 Z06.8 · 11111111111h → M · 11/11
+ok 23 - F-018 Z06.9 · 1111111111hh → M · 10/10
+ok 24 - F-018 Z06.10 · 111111111000111111 → M · 15/18
+ok 25 - F-018 Z06.11 · 111111111000111110 → C · 14/18
+ok 26 - F-018 Z06.12 · 1111111110001111hh → M · 13/16
+ok 27 - F-018 Z06.13 · 11111111100011111h → M · 14/17
+ok 28 - F-018 Z06.14 · 111111111111eeee → E · 12/12
+ok 29 - F-018 Z06.15 · 111111100000000000000000 → RS · 3/20
+ok 30 - F-018 Z06.16 · 111111111111 → M · 12/12
+ok 31 - F-018 Z06.17 · 111111111111 → M · 12/12
+ok 32 - F-018 · Nur die tatsächlich bearbeiteten Folgeaufgaben bilden den Nenner
+ok 33 - F-018 Z06-A1 · Beide Quellen bereits im Verlauf datiert
+ok 34 - F-018 Z06-A2 · Beide Quellen bereits im Verlauf datiert
+ok 35 - F-018 Z06-A3 · Beide Quellen bereits im Verlauf datiert
+ok 36 - F-018 Z06-A4 · Datum und Wertung trennen, Tipp am Folgetag ohne neuen Stand
+ok 37 - F-018 Z06-A4 · Keine Chronologie bei unklarem Tag, Gleichstand, späterer Übung oder ohne eigene Stufe
+ok 38 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66756.811835

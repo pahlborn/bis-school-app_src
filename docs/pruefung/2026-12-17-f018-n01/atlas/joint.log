@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+ok 1 - F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+  ---
+  duration_ms: 1243.935116
+  type: 'test'
+  ...
+# Subtest: F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+ok 2 - F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+  ---
+  duration_ms: 517.491369
+  type: 'test'
+  ...
+# Subtest: F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+ok 3 - F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+  ---
+  duration_ms: 317.217744
+  type: 'test'
+  ...
+# Subtest: F-018 Z01 · 011111111111 → M · 11/12
+ok 4 - F-018 Z01 · 011111111111 → M · 11/12
+  ---
+  duration_ms: 400.914758
+  type: 'test'
+  ...
+# Subtest: F-018 Z02 · 01111111111100 → C · 11/14
+ok 5 - F-018 Z02 · 01111111111100 → C · 11/14
+  ---
+  duration_ms: 340.094075
+  type: 'test'
+  ...
+# Subtest: F-018 Z03 · 011111111111001 → M · 12/15
+ok 6 - F-018 Z03 · 011111111111001 → M · 12/15
+  ---
+  duration_ms: 551.92081
+  type: 'test'
+  ...
+# Subtest: F-018 Z04 · 011111111111 → M · 11/12
+ok 7 - F-018 Z04 · 011111111111 → M · 11/12
+  ---
+  duration_ms: 336.834835
+  type: 'test'
+  ...
+# Subtest: F-018 Z05 · 0011110011111 → C · 9/13
+ok 8 - F-018 Z05 · 0011110011111 → C · 9/13
+  ---
+  duration_ms: 309.936632
+  type: 'test'
+  ...
+# Subtest: F-018 Z07 · leer → NA · ohne Quote
+ok 9 - F-018 Z07 · leer → NA · ohne Quote
+  ---
+  duration_ms: 274.6244
+  type: 'test'
+  ...
+# Subtest: F-018 Z08 · 110 → NA · 2/3
+ok 10 - F-018 Z08 · 110 → NA · 2/3
+  ---
+  duration_ms: 249.163319
+  type: 'test'
+  ...
+# Subtest: F-018 Z09 · 111110 → M · 5/6
+ok 11 - F-018 Z09 · 111110 → M · 5/6
+  ---
+  duration_ms: 319.305341
+  type: 'test'
+  ...
+# Subtest: F-018 Z10 · 11110 → M · 4/5
+ok 12 - F-018 Z10 · 11110 → M · 4/5
+  ---
+  duration_ms: 468.775851
+  type: 'test'
+  ...
+# Subtest: F-018 Z11 · 111100 → C · 4/6
+ok 13 - F-018 Z11 · 111100 → C · 4/6
+  ---
+  duration_ms: 350.160198
+  type: 'test'
+  ...
+# Subtest: F-018 Z12 · 111110 → M · 5/6
+ok 14 - F-018 Z12 · 111110 → M · 5/6
+  ---
+  duration_ms: 237.120564
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.1 · 11111s → C · 5/5
+ok 15 - F-018 Z06.1 · 11111s → C · 5/5
+  ---
+  duration_ms: 268.359651
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.2 · 11111h → C · 5/5
+ok 16 - F-018 Z06.2 · 11111h → C · 5/5
+  ---
+  duration_ms: 386.415883
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.3 · 11111e → C · 5/5
+ok 17 - F-018 Z06.3 · 11111e → C · 5/5
+  ---
+  duration_ms: 513.496667
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.4 · 11111 → NA · 5/5
+ok 18 - F-018 Z06.4 · 11111 → NA · 5/5
+  ---
+  duration_ms: 532.454806
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.5 · 111111 → M · 6/6
+ok 19 - F-018 Z06.5 · 111111 → M · 6/6
+  ---
+  duration_ms: 320.165095
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.6 · 111111111100 → M · 10/12
+ok 20 - F-018 Z06.6 · 111111111100 → M · 10/12
+  ---
+  duration_ms: 286.521109
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.7 · 111111111110 → M · 11/12
+ok 21 - F-018 Z06.7 · 111111111110 → M · 11/12
+  ---
+  duration_ms: 540.688323
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.8 · 11111111111h → M · 11/11
+ok 22 - F-018 Z06.8 · 11111111111h → M · 11/11
+  ---
+  duration_ms: 308.924288
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.9 · 1111111111hh → M · 10/10
+ok 23 - F-018 Z06.9 · 1111111111hh → M · 10/10
+  ---
+  duration_ms: 273.353386
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.10 · 111111111000111111 → M · 15/18
+ok 24 - F-018 Z06.10 · 111111111000111111 → M · 15/18
+  ---
+  duration_ms: 285.096096
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.11 · 111111111000111110 → C · 14/18
+ok 25 - F-018 Z06.11 · 111111111000111110 → C · 14/18
+  ---
+  duration_ms: 440.373703
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.12 · 1111111110001111hh → M · 13/16
+ok 26 - F-018 Z06.12 · 1111111110001111hh → M · 13/16
+  ---
+  duration_ms: 401.407939
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.13 · 11111111100011111h → M · 14/17
+ok 27 - F-018 Z06.13 · 11111111100011111h → M · 14/17
+  ---
+  duration_ms: 360.997044
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.14 · 111111111111eeee → E · 12/12
+ok 28 - F-018 Z06.14 · 111111111111eeee → E · 12/12
+  ---
+  duration_ms: 530.568761
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.15 · 111111100000000000000000 → RS · 3/20
+ok 29 - F-018 Z06.15 · 111111100000000000000000 → RS · 3/20
+  ---
+  duration_ms: 572.700443
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.16 · 111111111111 → M · 12/12
+ok 30 - F-018 Z06.16 · 111111111111 → M · 12/12
+  ---
+  duration_ms: 268.768969
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.17 · 111111111111 → M · 12/12
+ok 31 - F-018 Z06.17 · 111111111111 → M · 12/12
+  ---
+  duration_ms: 367.944603
+  type: 'test'
+  ...
+# Subtest: F-018 · Nur die tatsächlich bearbeiteten Folgeaufgaben bilden den Nenner
+ok 32 - F-018 · Nur die tatsächlich bearbeiteten Folgeaufgaben bilden den Nenner
+  ---
+  duration_ms: 599.201929
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A1 · Beide Quellen bereits im Verlauf datiert
+ok 33 - F-018 Z06-A1 · Beide Quellen bereits im Verlauf datiert
+  ---
+  duration_ms: 408.998322
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A2 · Beide Quellen bereits im Verlauf datiert
+ok 34 - F-018 Z06-A2 · Beide Quellen bereits im Verlauf datiert
+  ---
+  duration_ms: 253.222791
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A3 · Beide Quellen bereits im Verlauf datiert
+ok 35 - F-018 Z06-A3 · Beide Quellen bereits im Verlauf datiert
+  ---
+  duration_ms: 382.105916
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A4 · Datum und Wertung trennen, Tipp am Folgetag ohne neuen Stand
+ok 36 - F-018 Z06-A4 · Datum und Wertung trennen, Tipp am Folgetag ohne neuen Stand
+  ---
+  duration_ms: 552.876623
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A4 · Keine Chronologie bei unklarem Tag, Gleichstand, späterer Übung oder ohne eigene Stufe
+ok 37 - F-018 Z06-A4 · Keine Chronologie bei unklarem Tag, Gleichstand, späterer Übung oder ohne eigene Stufe
+  ---
+  duration_ms: 7134.286658
+  type: 'test'
+  ...
+# Subtest: F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px
+ok 38 - F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px
+  ---
+  duration_ms: 9174.239651
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A4 · Reine Schulfreigabe gibt auch über den Themenlink keinen Übungsstand frei
+ok 39 - F-018 Z06-A4 · Reine Schulfreigabe gibt auch über den Themenlink keinen Übungsstand frei
+  ---
+  duration_ms: 5129.896459
+  type: 'test'
+  ...
+# Subtest: F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+ok 40 - F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+  ---
+  duration_ms: 13102.595102
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30381.245732

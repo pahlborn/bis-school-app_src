@@ -38,7 +38,7 @@ test('every quest with an assessment has help in German and English (4 parts and
   }
 });
 
-test('help sits inside each initially closed quest: open by default, highlighted where support helps; German and English', async () => {
+test('help sits inside each initially closed quest: closed by default, highlighted where support helps; German and English', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await mitDaten(page, {
     units: serie('units', Array.from({ length: 10 }, (_, i) => [[5, 3, 1][i % 3], i % 5 === 0])),
@@ -47,8 +47,11 @@ test('help sits inside each initially closed quest: open by default, highlighted
   await elternOeffnen(page);
   await page.locator('[data-psubj="science"]').click();
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
-  assert.equal(await karte('units').evaluate(d=>d.open),false,'H01 whole card closed');assert.equal(await karte('units').locator('details.phelpq.need').evaluate(d=>d.open),true,'Guide advice default open inside closed card');assert.equal(await karte('units').locator('.phelpq-body').isVisible(),false);await karte('units').locator(':scope > summary').click();
-  assert.equal(await karte('forces').locator('details.phelpq').evaluate((d) => d.open), true, 'Guide secure advice also open inside the closed card');
+  assert.equal(await karte('units').evaluate(d=>d.open),false,'H01 whole card closed');assert.equal(await karte('units').locator('details.phelpq.need').evaluate(d=>d.open),false,'F-018 support advice initially closed');assert.equal(await karte('units').locator('.phelpq-body').isVisible(),false);await karte('units').locator(':scope > summary').click();
+  assert.equal(await karte('forces').locator('details.phelpq').evaluate((d) => d.open), false, 'F-018 advice for a secure topic also starts closed');
+  assert.equal(await karte('units').locator('.phelpq-body').isVisible(),false);
+  await karte('units').locator('.phelpq > summary').click();
+  assert.ok(await karte('units').locator('.phelpq-body').isVisible());
   const text = await karte('units').locator('.phelpq-body').textContent();
   // E1: fixed parts in a fixed order (concept 5.11)
   for (const w of ['🎯 Ziel', '👀 Hilfreich ist oft', '💡 Ideen für zu Hause', 'Besser nicht', 'Quelle']) assert.ok(text.includes(w), w);
@@ -61,6 +64,8 @@ test('help sits inside each initially closed quest: open by default, highlighted
   assert.ok(!/[äöüß]/.test(en.replace(/Als Erstes|Als Nächstes|Danach|Zum Schluss/g, '')), 'English text');
   const mini=karte('units').locator('.phpart > strong.bq-mini-title');assert.ok(await mini.count()>0);assert.deepEqual(await mini.evaluateAll(xs=>xs.map(e=>getComputedStyle(e).textTransform)),Array(await mini.count()).fill('uppercase'),'canonical mini-label paint is uppercase while exact source words remain');
   await karte('forces').locator(':scope > summary').click();
+  assert.equal(await karte('forces').locator('.phelpq-body').isVisible(),false);
+  await karte('forces').locator('.phelpq > summary').click();
   const slots=[];for(const lang of['de','en']){await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');for(const width of[390,1280])for(const mode of['light','dark']){await page.setViewportSize({width,height:844});await page.emulateMedia({colorScheme:mode});await page.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);const paint=await helpRecipePaint(page);assert.equal(paint.length,2,'actual support and secure help are both open');assert.deepEqual(paint.filter(x=>!x.valid),[],mode+' retains surface outer and separate soft tiles, including need state');const recipe=await helpRecipeSlots(page);assert.equal(recipe.rows.length,2);assert.deepEqual(recipe.differences,[]);assert.ok(recipe.valid);assert.ok(recipe.rows.some(r=>r.need)&&recipe.rows.some(r=>!r.need));assert.deepEqual(failures(await inspectPresentation(page)),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});slots.push({lang,width,mode,recipe});}}if(process.env.BQ_S1_RESULTS){await fs.mkdir(process.env.BQ_S1_RESULTS,{recursive:true});await fs.writeFile(process.env.BQ_S1_RESULTS+'/help-normal-need-slots.json',JSON.stringify(slots,null,2));}
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -122,7 +127,8 @@ test('activity counts only first answers and never infers requests from later at
   // E1: level 2 is one line, the details are in "ⓘ Worauf beruht das?"
   const k = page.locator('[data-parent-quest="round"]');
   await k.locator(':scope > summary').click();
-  assert.match(await k.locator('.pq2').textContent(),/Noch keine gewerteten Antworten auf Klassenniveau/);
+  assert.match(await k.locator('.qh-history').innerText(),/Für das Klassenniveau liegen noch keine Ergebnisse vor/);
+  assert.equal(await k.locator('[data-grade-score],[data-grade-percent]').count(),0);
   assert.equal(await k.locator('details.pbasis').evaluate(d=>d.open),false,'Stand 7 practice details start closed');
   await k.locator('.pbasis > summary').click();assert.equal(await k.locator('.pcounts').isVisible(),true);
   const stat=key=>k.locator('details.pbasis [data-practice-count="'+key+'"] td').textContent();

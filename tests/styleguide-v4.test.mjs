@@ -86,9 +86,14 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  await p.locator('[data-psubj=maths]').first().click();
  for(const [standard,quest]of[['M-N1','numbers'],['M-N3','round']]){await expand(p,'#parent-quest-'+quest);await expand(p,'#parent-quest-'+quest+' [data-quest-journey]');assert.ok(await p.locator('#parent-quest-'+quest+' [data-journey="'+standard+'"]').isVisible(),'complete evidence in correct Quest '+standard);}
  await expand(p,'#parent-quest-numbers');
- assert.equal(await p.locator('#parent-quest-numbers > .pquest-body > .passessment > *').count(),2);
- assert.equal(await p.locator('#parent-quest-numbers > .pquest-body > .passessment > .bq-detail-content > .bq-row .bq-rating-outline').count(),1);
- assert.equal(await p.locator('#parent-quest-numbers .pstatus-row > *').count(),2);
+ const numbers=p.locator('#parent-quest-numbers[open]');
+ assert.equal(await numbers.locator(':scope > summary .bq-quest-mark').count(),1);
+ const body=numbers.locator(':scope > .pquest-body');
+ assert.ok(await body.isVisible());
+ assert.equal(await body.locator(':scope > [data-part=school] > *').count(),2);
+ const school=body.locator(':scope > .qh-history [data-milestone=school]');
+ assert.equal(await school.locator('.bq-rating-outline').count(),1);
+ assert.equal(await school.locator(':scope > *').count(),2);
  assert.equal(await p.locator('[data-ppreview=numbers]').evaluate(e=>getComputedStyle(e).fontSize),'16px');
  const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.equal((await quietStatus.innerText()).match(/🎯/g)?.length,1);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
  await elternSeite(p,'school');const summary=p.locator('[data-psdet]').first();
@@ -190,7 +195,7 @@ async function r2OriginalGuide(t,browser){
 }
 const r2Containers=e=>{const out=[];for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(s.containerType!=='normal')out.push({tag:p.tagName,classes:p.className,width:p.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),type:s.containerType});}return out;};
 async function r2FooterMeasure(locator){return locator.evaluate(e=>{
- const r=e.getBoundingClientRect(),s=getComputedStyle(e),actions=[...e.querySelectorAll('button,a')].filter(a=>a.checkVisibility()).map(a=>{const q=a.getBoundingClientRect();return{text:a.textContent.replace(/\s+/g,' ').trim(),tag:a.tagName,x:q.x-r.x,y:q.y-r.y,width:q.width,height:q.height};}),containers=[];for(let p=e.parentElement;p;p=p.parentElement){const st=getComputedStyle(p);if(st.containerType!=='normal')containers.push({width:p.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight),classes:p.className});}
+ const r=e.getBoundingClientRect(),s=getComputedStyle(e),actions=[...e.querySelectorAll('button,a')].filter(a=>a.checkVisibility()).map(a=>{const q=a.getBoundingClientRect();return{text:a.textContent.replace(/\s+/g,' ').trim(),tag:a.tagName,x:q.x-r.x,y:q.y-r.y,width:q.width,height:q.height};}),containers=[];for(let p=e.parentElement;p;p=p.parentElement){const st=getComputedStyle(p);if(st.containerType!=='normal')containers.push({width:p.getBoundingClientRect().width-parseFloat(st.borderLeftWidth)-parseFloat(st.borderRightWidth)-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight),classes:p.className});}
  return{width:r.width,height:r.height,display:s.display,actions,containers};
 });}
 function r2CloseGeometry(actual,expected,label){assert.equal(actual.actions.length,expected.actions.length,label+' action count '+actual.actions.length+'/'+expected.actions.length);for(const key of['width','height'])assert.ok(Math.abs(actual[key]-expected[key])<.15,label+' footer '+key+' '+actual[key]+'/'+expected[key]);for(let i=0;i<actual.actions.length;i++){assert.equal(actual.actions[i].text,expected.actions[i].text);for(const key of['x','y','width','height'])assert.ok(Math.abs(actual.actions[i][key]-expected.actions[i][key])<.15,label+' action '+i+' '+key+' '+actual.actions[i][key]+'/'+expected.actions[i][key]);}}
@@ -228,6 +233,11 @@ test('V4 R2 exact original footer nesting and compact arrow paint match equal co
   await p.locator('[data-psubj="maths"]').click();await expand(p,'[data-parent-quest="numbers"]');
   const card=p.locator('[data-parent-quest="numbers"] > .pquest-body'),footer=card.locator(':scope > .bq-detail-footer'),sourceCard=ref.locator('[data-bq-page="2"] .bq-detail-card').first(),actualWidth=await card.evaluate(e=>e.getBoundingClientRect().width);if(!await sourceCard.evaluate(e=>e.open))await sourceCard.locator(':scope > summary').click();
   await ref.evaluate(({width,actualWidth})=>{const gallery=document.querySelector('.sg-gallery');gallery.style.maxWidth='none';gallery.style.width=(width+36)+'px';const page=document.querySelector('[data-bq-page="2"]');page.style.maxWidth='none';page.querySelector('.bq-detail-card').style.width=actualWidth+'px';},{width:await p.locator('#aboutBody').evaluate(e=>e.getBoundingClientRect().width),actualWidth});
+  // R07.2 changes card padding and makes each open Quest its own query
+  // container. Give the original footer the same available content width.
+  await sourceCard.evaluate((el,size)=>{
+    el.style.boxSizing='content-box';el.style.width=size+'px';el.style.containerType='inline-size';
+  },(await r2FooterMeasure(footer)).containers[0].width);
   const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);assert.ok(Math.abs(actual.containers[0].width-expected.containers[0].width)<.15,'same relevant footer query width');r2CloseGeometry(actual,expected,width+'/'+theme);
   assert.deepEqual(await footer.locator('[data-ppreview],[data-psheetq]').evaluateAll(es=>es.map(e=>[e.tagName,e.dataset.ppreview||e.dataset.psheetq])),[['BUTTON','numbers'],['BUTTON','numbers']],'original actions/hooks remain native buttons');
   if(width===1280&&theme==='light'){

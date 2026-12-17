@@ -55,16 +55,16 @@ test('SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size l
       assert.equal(await card.locator('[data-grade-percent]').textContent(),percent+(lang==='de'?' %':'%'));
       const events=await card.locator('[data-milestone]').evaluateAll(xs=>xs.map(x=>x.dataset.milestone));
       assert.deepEqual(events,['school',...(held?['reached','held']:[]),moon?'last':'current']);
-      assert.equal(await card.locator('.pstatus-row .pst.'+level).count(),1);
+      assert.equal(await card.locator('[data-milestone]:last-child .pst.'+level).count(),1);
       assert.deepEqual(await card.locator('[data-moon]').evaluateAll(xs=>xs.map(e=>e.dataset.moon)),moon?[moon]:[]);
       if(moon){
         assert.deepEqual(await card.locator('[data-moon]').evaluate(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height]),[16,16]);
-        assert.match(await card.locator('[data-milestone="last"] small').innerText(),/\d{4}/);
-        assert.match(await card.locator('.pq2').innerText(),held?/bestätigt|confirmed/:/offen|open/);
+        assert.match(await card.locator('[data-milestone="last"] small:first-of-type').innerText(),/\d{4}/);
+        assert.match(await card.locator('.qh-history').innerText(),held?/bestätigt|confirmed/:/offen|open/);
       }
       for(const width of [390,820]){
         await p.setViewportSize({width,height:1050});
-        const dims=await card.locator('.plevel-row .pqchips > span').evaluateAll(xs=>xs.map(x=>[x.offsetWidth,x.offsetHeight]));
+        const dims=await card.locator('.qh-level').evaluateAll(xs=>xs.map(x=>[x.offsetWidth,x.offsetHeight]));
         assert.equal(new Set(dims.map(String)).size,1,JSON.stringify({width,dims}));
       }
       if(process.env.BQ_STAND7_IMAGES){
@@ -79,23 +79,25 @@ test('SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncer
   const {card,set,page:p,errors}=await fixture(t,[task(52,'Area','RS',['numbers'],'Separate source'),task(60,'Rating','C')].map((x,i)=>i?x:{...x,std:{'M-N2':'RS'}}));
   await set({n:3,right:2,age:null,held:false,name:''});
   assert.equal(await card.locator('[data-pevaluation]').count(),2);
-  assert.match(await card.locator('.passessment').innerText(),/Rating DE[\s\S]*Areas of Development[\s\S]*Separate source/);
-  assert.doesNotMatch(await card.locator('.passessment').innerText(),/Area DE/);
+  await expand(p,'#parent-quest-numbers [data-part=school]');
+  assert.match(await card.locator('[data-part=school]').innerText(),/Rating DE[\s\S]*Areas of Development[\s\S]*Separate source/);
+  assert.doesNotMatch(await card.locator('[data-part=school]').innerText(),/Area DE/);
   assert.equal(await card.locator('[data-moon]').count(),0);
-  assert.equal(await card.locator('.pstatus-row .bq-rating-outline--c').count(),1);
+  assert.equal(await card.locator('[data-milestone=school] .bq-rating-outline--c').count(),1);
   assert.match(await card.locator('[data-grade-score]').innerText(),/^2 von 3/);
   await set({n:0,right:0,held:false});assert.equal(await card.locator('[data-grade-percent]').count(),0);
   await set({n:24,right:7,held:false});
-  assert.equal(await card.locator('.pstatus-row .pst.rs').count(),1);
+  assert.equal(await card.locator('[data-milestone]:last-child .pst.rs').count(),1);
   assert.match(await card.locator('[data-grade-score]').innerText(),/3 von 20/);
   assert.equal(await card.locator('[data-grade-percent]').innerText(),'15 %');
   await set({extra:Array.from({length:4},()=>[day(1),3,1,true]),observed:true});
-  assert.equal(await card.locator('.pstatus-row .pst.e').count(),1);
+  assert.equal(await card.locator('[data-milestone]:last-child .pst.e').count(),1);
   assert.match(await card.locator('[data-milestone="reached"]').innerText(),/Datum nicht belegt/);
   for(const props of [{uncertain:true},{other:true}]){
     await set(props);assert.equal(await card.locator('[data-milestone="held"]').count(),0);
     if(props.other)assert.equal(await card.locator('[data-milestone="reached"]').count(),0);
   }
+  await expand(p,'#parent-quest-numbers [data-part=school]');
   const link=card.locator('[data-pevaluation]').last();await link.focus();await p.keyboard.press('Enter');await p.locator('[data-psdetrow]:not([hidden])').waitFor();
   assert.match(await p.locator('[data-psdetrow]:not([hidden])').innerText(),/Separate source/);
   await p.goBack();await card.locator('a[data-pevaluation]:focus').waitFor();
@@ -154,7 +156,7 @@ test('#440 C1 · dated Quest scores survive 199/200 other answers, without inven
         assert.equal(await card.locator('[data-moon]').getAttribute('data-moon'),held?'moon-star':'moon');
         assert.equal(await card.locator('[data-grade-percent]').innerText(),(held?'92':'75')+(de?' %':'%'));
         const stamp=de?day(26).split('-').reverse().join('.'):new Date(day(26)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-        assert.equal(await card.locator('[data-milestone="last"] small').innerText(),stamp);
+        assert.equal(await card.locator('[data-milestone="last"] small:first-of-type').innerText(),stamp);
         await expand(p,'#parent-quest-numbers .pbasis');
         const answers=card.locator('[data-practice-count="answered"] td');
         if(count>0)assert.match(await card.locator('.pbasis').innerText(),/200/);
@@ -187,8 +189,8 @@ test('#440 C1 · dated Quest scores survive 199/200 other answers, without inven
     await set({age:null,held:false,attempts:[],extra:[['2026-02-31',2,1,true],[day(-2),2,1,true]]});
     assert.equal(await card.locator('[data-milestone="undated"]').count(),1);
     assert.equal(await card.locator('[data-moon]').count(),0);
-    assert.doesNotMatch(await card.innerText(),/Aktueller Übungsstand|Current practice level|Letzter Übungsstand|Last recorded practice level/i);
-    assert.match(await card.locator('.pstatus-row').innerText(),de?/Übungsdatum unbekannt/:/Practice date unknown/);
+    assert.doesNotMatch(await card.innerText(),/Aktueller Übungsstand|Current practice level|Letzter Übungsstand/i);
+    assert.match(await card.locator('[data-milestone=undated]').innerText(),de?/Letzter belegter Übungsstand[\s\S]*Datum der letzten Übung ist nicht bekannt/:/Last recorded practice level[\s\S]*date of the last practice session is unavailable/);
   }
   assert.deepEqual(errors,[]);
 });

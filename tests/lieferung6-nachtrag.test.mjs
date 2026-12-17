@@ -42,15 +42,23 @@ test('L6 addendum real five scenes without container support at390/820 light/dar
    if(scene==='first-steps')await firstSteps(p);if(scene==='subject')await subject(p);if(scene==='forms')await profileForms(p);if(scene==='locked'){await subject(p);await expand(p,'.ppreview');}
    if(scene==='forms'){await expand(p,'.pschool-edit');const school=await geometry(p,'forms');assert.ok(school.columns.length>0,'separate actual school form columns');assert.deepEqual(geometryFailures(school),{columns:[],buttons:[],overflow:false},'separate school form');await expand(p,'.pprofile-edit');}const page=scene==='child-practice'?k:p,g=await geometry(page,scene);assert.ok(g.columns.length>0,scene);assert.deepEqual(geometryFailures(g),{columns:[],buttons:[],overflow:false},scene+' '+width+' '+theme);
    if(scene==='subject'){
-    assert.equal(await p.locator('#parent-quest-round .pjourney-mini > span:visible').count(),4);assert.equal(await p.locator('#parent-quest-round [data-pevaluation]:visible').count(),1);
-    // The L6 fixture disables queries in bausteine.css. The inline Stand 7
-    // rule still applies to the actual inner width of the F01 journey card.
-    const layout=await p.locator('#parent-quest-round .pjourney-mini').evaluate(e=>{
-     const panel=e.closest('.passessment'),rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
-     return {narrow:panel.clientWidth<=19*rem,columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,
-      fits:e.scrollWidth<=e.clientWidth+1};
+    const round=p.locator('#parent-quest-round');
+    const track=round.locator(':scope > .pquest-body > [data-part=proof][open] .pjourney-mini');
+    assert.equal(await track.locator(':scope > span:visible').count(),4);
+    assert.equal(await round.locator(':scope > .pquest-body > [data-part=school][open] [data-pevaluation]:visible').count(),1);
+    // L6 disables queries in bausteine.css. The inline 19rem query now uses
+    // the outer Quest. At 390px that container is 324px wide, at 320px only 254px.
+    const layout=()=>track.evaluate(e=>{
+     const panel=e.closest('.pquest'),rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+     return {container:getComputedStyle(panel).containerType,narrow:panel.clientWidth<=19*rem,
+      columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,fits:e.scrollWidth<=e.clientWidth+1};
     });
-    assert.deepEqual(layout,{narrow:width===390,columns:width===390?1:2,fits:true});
+    assert.deepEqual(await layout(),{container:'inline-size',narrow:false,columns:2,fits:true});
+    if(width===390){
+     await p.setViewportSize({width:320,height:1100});
+     assert.deepEqual(await layout(),{container:'inline-size',narrow:true,columns:1,fits:true});
+     await p.setViewportSize({width,height:1100});
+    }
     assert.equal(await p.locator('#pSchool').count(),0,'Teil1 removes the duplicate school table after migration; actual Evaluation reachability is tested separately');
     await p.locator('[data-ppreview="round"]').click();await p.locator('#play:not([hidden])').waitFor();
     const preview=await geometry(p,'subject-preview');assert.ok(preview.columns.length===2);assert.deepEqual(geometryFailures(preview),{columns:[],buttons:[],overflow:false});
