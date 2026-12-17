@@ -231,14 +231,37 @@ test('V4 R2 exact original footer nesting and compact arrow paint match equal co
    assert.notEqual(b.arrowSize,old.arrowSize,'Stand 6 uses a different size');
   }
   await p.locator('[data-psubj="maths"]').click();await expand(p,'[data-parent-quest="numbers"]');
-  const card=p.locator('[data-parent-quest="numbers"] > .pquest-body'),footer=card.locator(':scope > .bq-detail-footer'),sourceCard=ref.locator('[data-bq-page="2"] .bq-detail-card').first(),actualWidth=await card.evaluate(e=>e.getBoundingClientRect().width);if(!await sourceCard.evaluate(e=>e.open))await sourceCard.locator(':scope > summary').click();
-  await ref.evaluate(({width,actualWidth})=>{const gallery=document.querySelector('.sg-gallery');gallery.style.maxWidth='none';gallery.style.width=(width+36)+'px';const page=document.querySelector('[data-bq-page="2"]');page.style.maxWidth='none';page.querySelector('.bq-detail-card').style.width=actualWidth+'px';},{width:await p.locator('#aboutBody').evaluate(e=>e.getBoundingClientRect().width),actualWidth});
-  // R07.2 changes card padding and makes each open Quest its own query
-  // container. Give the original footer the same available content width.
-  await sourceCard.evaluate((el,size)=>{
-    el.style.boxSizing='content-box';el.style.width=size+'px';el.style.containerType='inline-size';
-  },(await r2FooterMeasure(footer)).containers[0].width);
-  const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);assert.ok(Math.abs(actual.containers[0].width-expected.containers[0].width)<.15,'same relevant footer query width');r2CloseGeometry(actual,expected,width+'/'+theme);
+  const card=p.locator('[data-parent-quest="numbers"] > .pquest-body'),footer=card.locator(':scope > .bq-detail-footer');
+  const sourceCard=ref.locator('[data-bq-page="2"] .bq-detail-card').first();
+  if(!await sourceCard.evaluate(e=>e.open))await sourceCard.locator(':scope > summary').click();
+  await ref.evaluate(width=>{
+    const gallery=document.querySelector('.sg-gallery');gallery.style.maxWidth='none';gallery.style.width=(width+36)+'px';
+    document.querySelector('[data-bq-page="2"]').style.maxWidth='none';
+  },await p.locator('#aboutBody').evaluate(e=>e.getBoundingClientRect().width));
+  // I01: queries use the outer Quest. Its nested card reserves horizontal
+  // padding and borders. Derive both constraints independently of the footer.
+  const sizes=await card.evaluate(e=>{
+    const content=el=>{
+      const s=getComputedStyle(el);
+      return el.getBoundingClientRect().width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)
+        -parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth);
+    };
+    return {query:content(e.parentElement),inner:content(e)};
+  });
+  assert.ok(sizes.query>sizes.inner);
+  await sourceCard.evaluate((el,{query,inner})=>{
+    if(!el.parentElement.hasAttribute('data-quest-query')){
+      const outer=document.createElement('div');
+      outer.setAttribute('data-quest-query','');outer.style.containerType='inline-size';
+      el.before(outer);outer.append(el);
+    }
+    el.parentElement.style.width=query+'px';
+    el.style.containerType='normal';el.style.boxSizing='content-box';el.style.width=inner+'px';
+  },sizes);
+  const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);
+  assert.ok(Math.abs(actual.width-sizes.inner)<.15,'footer fills the inner card');
+  assert.ok(Math.abs(actual.containers[0].width-sizes.query)<.15,'query uses the outer Quest');
+  assert.ok(Math.abs(actual.containers[0].width-expected.containers[0].width)<.15,'same relevant footer query width');r2CloseGeometry(actual,expected,width+'/'+theme);
   assert.deepEqual(await footer.locator('[data-ppreview],[data-psheetq]').evaluateAll(es=>es.map(e=>[e.tagName,e.dataset.ppreview||e.dataset.psheetq])),[['BUTTON','numbers'],['BUTTON','numbers']],'original actions/hooks remain native buttons');
   if(width===1280&&theme==='light'){
    const inner=await footer.evaluateHandle(e=>e.firstElementChild);
