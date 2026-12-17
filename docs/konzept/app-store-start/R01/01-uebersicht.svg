@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1860" viewBox="0 0 1400 1860" font-family="Arial,sans-serif"><title>Big Quest · Übersicht · SOLL R01</title><defs>
+<marker id="m1_0" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#174b69"/></marker>
+<marker id="m1_1" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#08705b"/></marker>
+<marker id="m1_2" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#9c420e"/></marker>
+<marker id="m1_3" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#674496"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="1860" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<rect x="0" y="0" width="1400" height="158" rx="0" fill="#123650" stroke="none" stroke-width="2.5"/>
+<text x="44" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="start">BIG QUEST    /    APP STORE     •     SOLL-ENTWURF   R01</text>
+<text x="1356" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="end">ABLAUF    01    /    06</text>
+<text x="44" y="94" font-size="41" fill="#ffffff" font-weight="700" text-anchor="start">Wie startet Big Quest auf dem iPhone und iPad?</text>
+<text x="44" y="134" font-size="23" fill="#d9e8f4" font-weight="400" text-anchor="start">Die App öffnet sich aus dem installierten Paket. Der Zugriff auf persönliche Daten wird für jede Person getrennt geprüft.</text>
+<rect x="10" y="180" width="273" height="1484" rx="9" fill="#e7eff5" stroke="none" stroke-width="2.5"/>
+<rect x="10" y="180" width="273" height="54" rx="9" fill="#174b69" stroke="none" stroke-width="2.5"/>
+<text x="146" y="215" font-size="23" fill="white" font-weight="700" text-anchor="middle">Person</text>
+<rect x="286" y="180" width="273" height="1484" rx="9" fill="#eef4f7" stroke="none" stroke-width="2.5"/>
+<rect x="286" y="180" width="273" height="54" rx="9" fill="#174b69" stroke="none" stroke-width="2.5"/>
+<text x="422" y="215" font-size="23" fill="white" font-weight="700" text-anchor="middle">Anzeige</text>
+<rect x="562" y="180" width="273" height="1484" rx="9" fill="#e7eff5" stroke="none" stroke-width="2.5"/>
+<rect x="562" y="180" width="273" height="54" rx="9" fill="#174b69" stroke="none" stroke-width="2.5"/>
+<text x="698" y="215" font-size="23" fill="white" font-weight="700" text-anchor="middle">App</text>
+<rect x="838" y="180" width="273" height="1484" rx="9" fill="#eef4f7" stroke="none" stroke-width="2.5"/>
+<rect x="838" y="180" width="273" height="54" rx="9" fill="#174b69" stroke="none" stroke-width="2.5"/>
+<text x="974" y="215" font-size="23" fill="white" font-weight="700" text-anchor="middle">Gerät</text>
+<rect x="1114" y="180" width="273" height="1484" rx="9" fill="#e7eff5" stroke="none" stroke-width="2.5"/>
+<rect x="1114" y="180" width="273" height="54" rx="9" fill="#174b69" stroke="none" stroke-width="2.5"/>
+<text x="1250" y="215" font-size="23" fill="white" font-weight="700" text-anchor="middle">iCloud</text>
+<rect x="23" y="271" width="246" height="144" rx="14" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<text x="146" y="305" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">Öffnen</text>
+<text x="146" y="339" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">App antippen,</text>
+<text x="146" y="366" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Link öffnen oder</text>
+<text x="146" y="393" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">zurückkehren.</text>
+<rect x="299" y="271" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<a href="index.html#seite8" aria-label="Erste Ansicht · Seite 8"><text x="422" y="305" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Erste Ansicht</text></a>
+<text x="422" y="339" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Big Quest macht</text>
+<text x="422" y="366" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">sich bereit.“ Noch</text>
+<text x="422" y="393" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">keine Namen.</text>
+<rect x="575" y="271" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="698" y="305" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Start vorbereiten</text>
+<text x="698" y="339" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App prüft Profil,</text>
+<text x="698" y="366" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Gerät und das Ziel</text>
+<text x="698" y="393" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">des Links.</text>
+<rect x="851" y="271" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="974" y="305" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Lokale Daten</text>
+<text x="974" y="339" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App liest ihre</text>
+<text x="974" y="366" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Einstellungen und</text>
+<text x="974" y="393" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">gesicherten Zugänge.</text>
+<path d="M269 343 H299" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_3)" stroke-dasharray="none"/>
+<path d="M545 343 H575" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<path d="M821 343 H851" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<path d="M698 467l132 86 -132 86 -132 -86Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="698" y="549" font-size="20" fill="#174b69" font-weight="700" text-anchor="middle">Zugang</text>
+<text x="698" y="574" font-size="20" fill="#174b69" font-weight="700" text-anchor="middle">gültig?</text>
+<path d="M974 415 V451 H698 V467" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<rect x="299" y="481" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="422" y="515" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Profil klären</text>
+<text x="422" y="549" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Auf gemeinsamem</text>
+<text x="422" y="576" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Gerät auswählen</text>
+<text x="422" y="603" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">und entsperren.</text>
+<path d="M566 553 H545" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_2)" stroke-dasharray="none"/>
+<rect x="393.0" y="486" width="182" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="484" y="510" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein / unklar</text>
+<rect x="23" y="481" width="246" height="144" rx="14" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<a href="index.html#seite3" aria-label="Einrichten · 02/03 · Seite 3"><text x="146" y="515" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">Einrichten · 02/03</text></a>
+<text x="146" y="549" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Anmelden, Familie</text>
+<text x="146" y="576" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">wiederherstellen oder</text>
+<text x="146" y="603" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Aufgabe ausprobieren.</text>
+<path d="M299 553 H269" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_3)" stroke-dasharray="none"/>
+<path d="M146 481 V438 H640 V415" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_3)" stroke-dasharray="none"/>
+<rect x="267.0" y="421" width="194" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="364" y="445" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">nach Anmeldung</text>
+<rect x="23" y="681" width="246" height="144" rx="14" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<text x="146" y="715" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">Proberunde</text>
+<text x="146" y="749" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Ohne Profil spielen.</text>
+<text x="146" y="776" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die Probe ändert</text>
+<text x="146" y="803" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">keinen Lernstand.</text>
+<path d="M146 625 V681" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_3)" stroke-dasharray="none"/>
+<rect x="67.0" y="633" width="158" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="146" y="657" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">ohne Profil</text>
+<path d="M698 667l132 86 -132 86 -132 -86Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="698" y="749" font-size="20" fill="#174b69" font-weight="700" text-anchor="middle">Wer ist</text>
+<text x="698" y="774" font-size="20" fill="#174b69" font-weight="700" text-anchor="middle">angemeldet?</text>
+<path d="M698 639 V667" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_1)" stroke-dasharray="none"/>
+<rect x="731.0" y="631" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="756" y="655" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="299" y="873" width="246" height="144" rx="14" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<a href="index.html#seite2" aria-label="Kind · 02 · Seite 2"><text x="422" y="907" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Kind · 02</text></a>
+<text x="422" y="941" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Fortsetzen oder</text>
+<text x="422" y="968" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">ein Thema wählen.</text>
+<text x="422" y="995" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Offline, falls erlaubt.</text>
+<path d="M566 753 H422 V873" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_1)" stroke-dasharray="none"/>
+<rect x="385.0" y="789" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="422" y="813" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Kind</text>
+<rect x="23" y="873" width="246" height="144" rx="14" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<a href="index.html#seite6" aria-label="Üben · 06 · Seite 6"><text x="146" y="907" font-size="21" fill="#674496" font-weight="700" text-anchor="middle">Üben · 06</text></a>
+<text x="146" y="941" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Antwort geben.</text>
+<text x="146" y="968" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Die App speichert</text>
+<text x="146" y="995" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">sie zuerst lokal.</text>
+<path d="M299 945 H269" fill="none" stroke="#674496" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_3)" stroke-dasharray="none"/>
+<rect x="851" y="681" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<a href="index.html#seite4" aria-label="Erwachsene · 04 · Seite 4"><text x="974" y="715" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Erwachsene · 04</text></a>
+<text x="974" y="749" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Rolle prüfen. Welche</text>
+<text x="974" y="776" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kinder und Bereiche</text>
+<text x="974" y="803" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">sind freigegeben?</text>
+<path d="M830 753 H851" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<rect x="848.0" y="632" width="146" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="921" y="656" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Erwachsene</text>
+<rect x="1127" y="681" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<a href="index.html#seite4" aria-label="Freigabe prüfen · Seite 4"><text x="1250" y="715" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Freigabe prüfen</text></a>
+<text x="1250" y="749" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Wenn nötig, aktuelle</text>
+<text x="1250" y="776" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Berechtigung beim</text>
+<text x="1250" y="803" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Dienst prüfen.</text>
+<path d="M1097 753 H1127" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="10 8"/>
+<rect x="851" y="873" width="246" height="144" rx="14" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<text x="974" y="907" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Zugriff erlaubt</text>
+<text x="974" y="941" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Gespeicherte Daten</text>
+<text x="974" y="968" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">je Kind bereitstellen.</text>
+<text x="974" y="995" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Fehlendes markieren.</text>
+<path d="M974 825 V873" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_1)" stroke-dasharray="none"/>
+<rect x="817.0" y="829" width="182" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="908" y="853" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">lokal erlaubt</text>
+<path d="M1250 825 V945 H1097" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_1)" stroke-dasharray="none"/>
+<rect x="1175.0" y="881" width="134" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="1242" y="905" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">bestätigt</text>
+<rect x="1127" y="481" width="246" height="144" rx="14" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<text x="1250" y="515" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Zugriff unklar</text>
+<text x="1250" y="549" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Daten sperren.</text>
+<text x="1250" y="576" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Erneut prüfen oder</text>
+<text x="1250" y="603" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Freigabe klären.</text>
+<path d="M1250 681 V625" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_2)" stroke-dasharray="none"/>
+<rect x="1135.0" y="635" width="230" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="1250" y="659" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">unklar / entzogen</text>
+<rect x="575" y="873" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="698" y="907" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Elternansicht · 04</text>
+<text x="698" y="941" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Gespeicherten Stand</text>
+<text x="698" y="968" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">anzeigen oder erste</text>
+<text x="698" y="995" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Daten laden.</text>
+<path d="M851 945 H821" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<rect x="851" y="1078" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="974" y="1112" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Änderungen</text>
+<text x="974" y="1146" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Neue Antworten erst</text>
+<text x="974" y="1173" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">nach Bestätigung als</text>
+<text x="974" y="1200" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">übertragen markieren.</text>
+<rect x="1127" y="1078" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<a href="index.html#seite6" aria-label="Abgleich · Seite 6"><text x="1250" y="1112" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Abgleich</text></a>
+<text x="1250" y="1146" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Änderungen abrufen</text>
+<text x="1250" y="1173" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">und vorgemerkte</text>
+<text x="1250" y="1200" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Antworten senden.</text>
+<path d="M146 1017 V1054 H974 V1078" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="10 8"/>
+<rect x="284.0" y="1034" width="230" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="399" y="1058" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">parallel zum Üben</text>
+<path d="M974 1017 V1078" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="10 8"/>
+<path d="M1097 1150 H1127" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<rect x="575" y="1078" width="246" height="144" rx="14" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<a href="index.html#seite7" aria-label="Je Kind prüfen · Seite 7"><text x="698" y="1112" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Je Kind prüfen</text></a>
+<text x="698" y="1146" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Sind die erlaubten</text>
+<text x="698" y="1173" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Daten vollständig und</text>
+<text x="698" y="1200" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">lokal gespeichert?</text>
+<path d="M1250 1222 V1254 H780 V1222" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<path d="M698 1310l132 86 -132 86 -132 -86Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="698" y="1392" font-size="20" fill="#174b69" font-weight="700" text-anchor="middle">Prüfung</text>
+<text x="698" y="1417" font-size="20" fill="#174b69" font-weight="700" text-anchor="middle">erfolgreich?</text>
+<path d="M698 1222 V1310" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_0)" stroke-dasharray="none"/>
+<rect x="299" y="1324" width="246" height="144" rx="14" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<text x="422" y="1358" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Geprüft</text>
+<text x="422" y="1392" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">„Zuletzt geprüft um</text>
+<text x="422" y="1419" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">16:42 Uhr.“ Offene</text>
+<text x="422" y="1446" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Sendungen extra.</text>
+<path d="M566 1396 H545" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_1)" stroke-dasharray="none"/>
+<rect x="525.0" y="1323" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="550" y="1347" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="851" y="1324" width="246" height="144" rx="14" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<a href="index.html#seite5" aria-label="Teilstand · 05 · Seite 5"><text x="974" y="1358" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Teilstand · 05</text></a>
+<text x="974" y="1392" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Nur das Fehlende</text>
+<text x="974" y="1419" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">erneut prüfen. Andere</text>
+<text x="974" y="1446" font-size="20" fill="#17354b" font-weight="400" text-anchor="middle">Kinder bleiben nutzbar.</text>
+<path d="M830 1396 H851" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_2)" stroke-dasharray="none"/>
+<rect x="815.0" y="1323" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="852" y="1347" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<path d="M1097 1396 H1390 V1150 H1373" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m1_2)" stroke-dasharray="10 8"/>
+<rect x="1129.0" y="1342" width="182" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="1220" y="1366" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">erneut prüfen</text>
+<rect x="53.0" y="1521.0" width="1290" height="118" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="698" y="1571" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Bei Kontowechsel oder Abmeldung</text>
+<text x="698" y="1608" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Daten ausblenden, alte Übertragungen stoppen und die Berechtigung vor dem nächsten Öffnen neu prüfen.</text>
+<rect x="35" y="1690" width="1330" height="136" rx="17" fill="#e1ebf3" stroke="none" stroke-width="2.5"/>
+<text x="65" y="1742" font-size="25" fill="#174b69" font-weight="700" text-anchor="start">Die Raute zeigt eine Entscheidung. Gestrichelte Pfeile markieren Nebenwege.</text>
+<text x="65" y="1788" font-size="23" fill="#1c4056" font-weight="400" text-anchor="start">Violett steht für Eingaben, Grün für nutzbare Ergebnisse und Orange für offene Schritte. Die Nummern führen zum Detail.</text>
+</svg>

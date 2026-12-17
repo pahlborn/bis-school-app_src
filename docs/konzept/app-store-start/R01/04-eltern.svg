@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1860" viewBox="0 0 1400 1860" font-family="Arial,sans-serif"><title>Big Quest · Elternbereich · SOLL R01</title><defs>
+<marker id="m4_0" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#174b69"/></marker>
+<marker id="m4_1" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#08705b"/></marker>
+<marker id="m4_2" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#9c420e"/></marker>
+<marker id="m4_3" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path d="M0 0 L8 4 0 8Z" fill="#674496"/></marker>
+</defs>
+<rect x="0" y="0" width="1400" height="1860" rx="0" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<rect x="0" y="0" width="1400" height="158" rx="0" fill="#123650" stroke="none" stroke-width="2.5"/>
+<text x="44" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="start">BIG QUEST    /    APP STORE     •     SOLL-ENTWURF   R01</text>
+<text x="1356" y="40" font-size="21" fill="#96e2cf" font-weight="700" text-anchor="end">ABLAUF    04    /    06</text>
+<text x="44" y="94" font-size="41" fill="#ffffff" font-weight="700" text-anchor="start">Was sehen Eltern beim Öffnen?</text>
+<text x="44" y="134" font-size="23" fill="#d9e8f4" font-weight="400" text-anchor="start">Vier Kinder können vier verschiedene Datenstände haben. Der Status gehört zu dem Kind, das er beschreibt.</text>
+<rect x="195.0" y="205.0" width="1010" height="118" rx="18" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<text x="700" y="255" font-size="24" fill="#674496" font-weight="700" text-anchor="middle">Elternbereich öffnen</text>
+<text x="700" y="292" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Eltern bestätigen ihren Zugang. Die App prüft die Freigabe je Kind.</text>
+<path d="M700 323 V365" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_0)" stroke-dasharray="none"/>
+<path d="M700 365l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="452" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Ist der Zugriff</text>
+<text x="700" y="481" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">geklärt?</text>
+<path d="M490 457 H442" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_2)" stroke-dasharray="none"/>
+<rect x="454.0" y="378" width="98" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="503" y="402" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Unklar</text>
+<rect x="38.0" y="381.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<a href="index.html#seite8" aria-label="Freigabe prüfen · Seite 8"><text x="240" y="416" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Freigabe prüfen</text></a>
+<text x="240" y="453" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Wir können den Zugriff gerade</text>
+<text x="240" y="483" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">nicht prüfen.“ Geschützte</text>
+<text x="240" y="513" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Daten bleiben verborgen.</text>
+<path d="M910 457 H958" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_2)" stroke-dasharray="none"/>
+<rect x="825.0" y="378" width="122" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="886" y="402" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Entzogen</text>
+<rect x="958.0" y="381.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<text x="1160" y="416" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Zugang beendet</text>
+<text x="1160" y="453" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Die Freigabe für dieses Kind</text>
+<text x="1160" y="483" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">wurde aufgehoben.“ Daten sperren,</text>
+<text x="1160" y="513" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Übertragung stoppen.</text>
+<path d="M700 549 V622" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_1)" stroke-dasharray="none"/>
+<rect x="645.0" y="563" width="110" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="700" y="587" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Erlaubt</text>
+<path d="M700 622l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="709" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Stand auf diesem</text>
+<text x="700" y="738" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Gerät vorhanden?</text>
+<path d="M490 714 H442" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_1)" stroke-dasharray="none"/>
+<rect x="445.0" y="644" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="470" y="668" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="38.0" y="638.0" width="404" height="152" rx="18" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<text x="240" y="673" font-size="24" fill="#08705b" font-weight="700" text-anchor="middle">Direkt ansehen</text>
+<text x="240" y="710" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Zuletzt geprüft gestern um</text>
+<text x="240" y="740" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">18:20 Uhr. Wir prüfen erneut.“</text>
+<text x="240" y="770" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Ein Kindwechsel ist möglich.</text>
+<path d="M910 714 H958" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_0)" stroke-dasharray="none"/>
+<rect x="895.0" y="644" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="932" y="668" font-size="21" fill="#174b69" font-weight="700" text-anchor="middle">Nein</text>
+<rect x="958.0" y="638.0" width="404" height="152" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="1160" y="673" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Erste Daten laden</text>
+<text x="1160" y="710" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Wir laden den Lernstand.“</text>
+<text x="1160" y="740" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Noch keine Werte anzeigen.</text>
+<text x="1160" y="770" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Zurück bleibt möglich.</text>
+<path d="M240 790 V850 H700 V884" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_0)" stroke-dasharray="none"/>
+<path d="M1160 790 V850 H700 V884" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_0)" stroke-dasharray="none"/>
+<rect x="180.0" y="884.0" width="1040" height="140" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="700" y="929" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Änderungen je Kind prüfen und speichern</text>
+<text x="700" y="966" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Lernstand, Profil, Schule und erlaubte Elterninformationen prüfen.</text>
+<text x="700" y="996" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Fehlende Bereiche einzeln nachladen. Leere Bereiche bestätigen lassen.</text>
+<path d="M700 1024 V1080" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_0)" stroke-dasharray="none"/>
+<path d="M700 1080l210 92 -210 92 -210 -92Z" fill="#fff9dc" stroke="#997025" stroke-width="2.5"/>
+<text x="700" y="1167" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">Alle nötigen Daten</text>
+<text x="700" y="1196" font-size="23" fill="#17354b" font-weight="700" text-anchor="middle">geprüft?</text>
+<path d="M490 1172 H442" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_2)" stroke-dasharray="none"/>
+<rect x="429.0" y="1111" width="74" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="466" y="1135" font-size="21" fill="#9c420e" font-weight="700" text-anchor="middle">Nein</text>
+<rect x="38.0" y="1096.0" width="404" height="152" rx="18" fill="#ffefd9" stroke="#9c420e" stroke-width="2.5"/>
+<text x="240" y="1131" font-size="24" fill="#9c420e" font-weight="700" text-anchor="middle">Beispiel für einen Teilstand</text>
+<text x="240" y="1168" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Ein Teil der Daten fehlt noch.“</text>
+<text x="240" y="1198" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Ohne lesbaren Stand weiter</text>
+<text x="240" y="1228" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">warten oder zurückgehen.</text>
+<path d="M910 1172 H958" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_1)" stroke-dasharray="none"/>
+<rect x="909.0" y="1111" width="50" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="934" y="1135" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">Ja</text>
+<rect x="958.0" y="1096.0" width="404" height="152" rx="18" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<a href="index.html#seite7" aria-label="Prüfung abgeschlossen · Seite 7"><text x="1160" y="1131" font-size="24" fill="#08705b" font-weight="700" text-anchor="middle">Prüfung abgeschlossen</text></a>
+<text x="1160" y="1168" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Zuletzt geprüft um 16:42 Uhr.“</text>
+<text x="1160" y="1198" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Nur für dieses Kind und die</text>
+<text x="1160" y="1228" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">geprüften Bereiche.</text>
+<path d="M240 1248 V1319" fill="none" stroke="#9c420e" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_2)" stroke-dasharray="none"/>
+<rect x="38.0" y="1319.0" width="404" height="152" rx="18" fill="#f4eefe" stroke="#674496" stroke-width="2.5"/>
+<a href="index.html#seite5" aria-label="Nur Fehlendes prüfen · Seite 5"><text x="240" y="1354" font-size="24" fill="#674496" font-weight="700" text-anchor="middle">Nur Fehlendes prüfen</text></a>
+<text x="240" y="1391" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">„Jetzt prüfen“ oder warten.</text>
+<text x="240" y="1421" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Ein laufender Abruf bleibt</text>
+<text x="240" y="1451" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">erhalten. Weiter auf 5.</text>
+<path d="M1160 1248 V1319" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_1)" stroke-dasharray="none"/>
+<rect x="958.0" y="1319.0" width="404" height="152" rx="18" fill="#e0f6ed" stroke="#08705b" stroke-width="2.5"/>
+<text x="1160" y="1354" font-size="24" fill="#08705b" font-weight="700" text-anchor="middle">Neue Änderungen</text>
+<text x="1160" y="1391" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Treffen später weitere Daten</text>
+<text x="1160" y="1421" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">ein, aktualisiert die App nur</text>
+<text x="1160" y="1451" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">die betroffenen Ansichten.</text>
+<path d="M135 1471 V1618 H480" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_0)" stroke-dasharray="10 8"/>
+<path d="M1160 1471 V1618 H920" fill="none" stroke="#174b69" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_0)" stroke-dasharray="10 8"/>
+<rect x="480.0" y="1564.0" width="440" height="108" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="700" y="1609" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Nächste Prüfung</text>
+<text x="700" y="1646" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Zurück zur Freigabeprüfung.</text>
+<rect x="498.0" y="1319.0" width="404" height="152" rx="18" fill="#fff" stroke="#174b69" stroke-width="2.5"/>
+<text x="700" y="1354" font-size="24" fill="#174b69" font-weight="700" text-anchor="middle">Noch keine Übungen</text>
+<text x="700" y="1391" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Die Anzeige erscheint erst,</text>
+<text x="700" y="1421" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">wenn die Quelle den leeren</text>
+<text x="700" y="1451" font-size="22" fill="#17354b" font-weight="400" text-anchor="middle">Stand bestätigt hat.</text>
+<path d="M1160 1248 V1281 H700 V1319" fill="none" stroke="#08705b" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m4_1)" stroke-dasharray="10 8"/>
+<rect x="771.0" y="1262" width="170" height="34" rx="8" fill="#f5f8fa" stroke="none" stroke-width="2.5"/>
+<text x="856" y="1286" font-size="21" fill="#08705b" font-weight="700" text-anchor="middle">leerer Stand</text>
+<rect x="35" y="1690" width="1330" height="136" rx="17" fill="#e1ebf3" stroke="none" stroke-width="2.5"/>
+<text x="65" y="1742" font-size="25" fill="#174b69" font-weight="700" text-anchor="start">Eine Uhrzeit sagt, wann die App geprüft hat.</text>
+<text x="65" y="1788" font-size="23" fill="#1c4056" font-weight="400" text-anchor="start">Sie garantiert nicht, dass andere Geräte schon alles gesendet haben. Eigene offene Änderungen bleiben sichtbar.</text>
+</svg>
