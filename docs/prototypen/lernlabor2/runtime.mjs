@@ -99,6 +99,23 @@ export function mountLernlabor2(DATA,registry){
   if(['timer-start','timer-stop'].includes(action.type))action={...action,at:performance.now()};
   r.ways[route]=N.reduce(r.task,route,r.ways[route],action);delete r.checks[route];event(r,'model-action',route,{action});
  }
+ // The selected TIME-SET route uses Pointer Events for both mouse and touch.
+ // Capture stays on the persistent root while the clock is redrawn during a drag.
+ let clockDrag=null;
+ const clockAngle=(e,rect)=>{const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;return ((Math.atan2(x,-y)/(2*Math.PI)*60)%60+60)%60;};
+ root.addEventListener('pointerdown',e=>{
+  const handle=e.target.closest('[data-clock-handle]'),svg=handle?.closest('[data-clock-drag]'),r=record();
+  if(!svg||!r||r.task.typeId!=='G3-TIME-SET'||svg.dataset.route!=='clock-drag'||e.button!==0)return;
+  e.preventDefault();const rect=svg.getBoundingClientRect();clockDrag={id:e.pointerId,record:r,rect,last:clockAngle(e,rect),total:r.ways['clock-drag'].model.minutes};root.setPointerCapture(e.pointerId);
+ });
+ root.addEventListener('pointermove',e=>{
+  if(!clockDrag||clockDrag.id!==e.pointerId)return;
+  e.preventDefault();const d=clockDrag,angle=clockAngle(e,d.rect);let delta=angle-d.last;
+  if(delta>30)delta-=60;if(delta< -30)delta+=60;d.last=angle;d.total+=delta;
+  const minutes=((Math.round(d.total)%720)+720)%720;applyModel(d.record,'clock-drag',{type:'clock-drag',minutes});render();
+ });
+ const endClockDrag=e=>{if(!clockDrag||clockDrag.id!==e.pointerId)return;clockDrag=null;if(root.hasPointerCapture(e.pointerId))root.releasePointerCapture(e.pointerId);};
+ root.addEventListener('pointerup',endClockDrag);root.addEventListener('pointercancel',endClockDrag);
  root.addEventListener('click',e=>{
   if(e.target.closest('#task-chooser>summary')&&matchMedia('(min-width:1000px)').matches){e.preventDefault();return;}
   const el=e.target.closest('[data-action]');if(!el)return;

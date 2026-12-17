@@ -1,0 +1,22 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1",
+  "executor": "native Codex technical author",
+  "observedAt": "2026-12-17T08:31:45.850396+00:00",
+  "command": "node docs/prototypen/lernlabor2/auswahl12-modell-pruefen.mjs",
+  "sourceSha256": "6e12ecb3efbebf72c9be2827c132f721320098a4b35daf61fd352ef4003a79fb",
+  "result": {
+    "status": "PASS",
+    "parallelCases": 24,
+    "blankCases": 68,
+    "focusedChecks": [
+      "first wrong equation",
+      "child landing retained",
+      "invalid jump",
+      "undo",
+      "valid exchanged place-value material",
+      "clock drag model and undo",
+      "unordered modes"
+    ],
+    "limits": "Author model checks only; no pointer/browser/iPad/child proof."
+  }
+}

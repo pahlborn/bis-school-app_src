@@ -1,7 +1,9 @@
+import {createAuswahl12Support} from './auswahl12.mjs';
 // Pure type -> family dispatch; no second product task controller.
 export function createFamilyDispatcher(DATA,specs,makeHelpers,materials){
+ const auswahl12=createAuswahl12Support();
  const meta=new Map(DATA.types.map(t=>[t.id,t]));
- const families=new Map(specs.map(spec=>[spec.id,{...spec,model:spec.createModel(DATA.types.filter(t=>t.family===spec.id))}]));
+ const families=new Map(specs.map(spec=>[spec.id,{...spec,model:auswahl12.wrapModel(spec.createModel(DATA.types.filter(t=>t.family===spec.id)))}]));
  const family=id=>{const f=families.get(meta.get(id)?.family);if(!f)throw new Error('Module not integrated: '+id);return f;};
  const model={};
  model.generate=(id,variant=0)=>family(id).model.generate(id,variant);
@@ -13,8 +15,8 @@ export function createFamilyDispatcher(DATA,specs,makeHelpers,materials){
  function view(typeId,language){
   const f=family(typeId),key=f.id+':'+language;
   if(!cache.has(key)){
-   const C=merge(DATA.texts[language],f.texts?.[language]||{}),H=makeHelpers(materials,language);
-   cache.set(key,{renderer:f.createRenderer(f.model,H,C),C,H});
+   const C=auswahl12.texts(merge(DATA.texts[language],f.texts?.[language]||{}),language),H=makeHelpers(materials,language);
+   cache.set(key,{renderer:auswahl12.wrapRenderer(f.createRenderer(f.model,H,C),f.model,H,C),C,H});
   }
   return cache.get(key);
  }

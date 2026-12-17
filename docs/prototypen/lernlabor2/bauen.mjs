@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {placeValueMaterials} from '../lernlabor-stellenwertmaterial.mjs';
 import {createHtmlHelpers} from './html-helfer.mjs';
+import {createAuswahl12Support} from './auswahl12.mjs';
 import {createFamilyDispatcher} from './dispatcher.mjs';
 import {createBqModule,createBqRenderer,currentBqHint,BQ_TEXTS,BQ_STYLE} from './bq-module.mjs';
 import {bindBqOpenHints} from './bq-hinweisbindung.mjs';
@@ -40,7 +41,8 @@ for(const spec of requested){
 if(process.argv.includes('--require-all'))assert.deepEqual(pending,[],'Module deliveries are incomplete');
 const types=composeCatalog(matrix,stock,studioData,packages.map(p=>p.definitions));
 assert.equal(types.length,309);assert.equal(new Set(types.map(t=>t.id)).size,309);assert(types.filter(t=>t.kind==='curriculum').every(t=>!t.origins.includes('BQ')),'Only actual BQ fixtures have BQ origin');
-const integration={version:'R3-review-fixes',goal:'V2',sourceMatrix:{file:matrixFile,sha256:hash(matrixBytes),originalR1:'67839f6e88d696050d56482d8cf29f525782607d',correctionR2:'d4929a2b561efdb13ba15e55bbe304e671d98049'},bqSource:ref,catalog:{sourceTaskTypes:129,bqTechnicalGroups:177,bqExamples:708,studios:3},loadedPackages:packages.map(p=>p.id),pendingPackages:pending,moduleSourceHashes:packages.flatMap(p=>p.fileHashes),boundary:'Module presence is not independent approval or proof of learning.'};
+const selectionFile='docs/prototypen/lernlabor2/auswahl12.mjs';
+const integration={selectedRework:{task:'BQ-LL2-NACHARBEIT-AUSWAHL12-20261217',source:{file:selectionFile,sha256:hash(await read(selectionFile))}},version:'R3-auswahl12',goal:'V2',sourceMatrix:{file:matrixFile,sha256:hash(matrixBytes),originalR1:'67839f6e88d696050d56482d8cf29f525782607d',correctionR2:'d4929a2b561efdb13ba15e55bbe304e671d98049'},bqSource:ref,catalog:{sourceTaskTypes:129,bqTechnicalGroups:177,bqExamples:708,studios:3},loadedPackages:packages.map(p=>p.id),pendingPackages:pending,moduleSourceHashes:packages.flatMap(p=>p.fileHashes),boundary:'Module presence is not independent approval or proof of learning.'};
 const reviewFile='docs/prototypen/lernlabor2/bq-hinweis-freigaben.json';
 const reviewBytes=await read(reviewFile).catch(e=>{if(e.code==='ENOENT')return null;throw e;}),review=reviewBytes?JSON.parse(reviewBytes):null;
 const boundHints=bindBqOpenHints(stockBytes,review,ref),embeddedStock=boundHints.inventory;
@@ -52,7 +54,7 @@ const css=source('styleguide/bausteine.css')+'\n'+await fs.readFile(path.join(he
 const json=JSON.stringify(data).replace(/</g,'\\u003c');
 const bqSpec=`{id:'bq-stock',texts:DATA.familyTexts['bq-stock'],createModel:()=>(${createBqModule.toString()})(DATA.inventory,DATA.studioData),createRenderer:(M,H,C)=>(${createBqRenderer.toString()})(M,H,C,(${currentBqHint.toString()}))}`;
 const specs=[bqSpec,...packages.map(p=>`{id:${JSON.stringify(p.id)},texts:DATA.familyTexts[${JSON.stringify(p.id)}],createModel:(${p.createModel.toString()}),createRenderer:(${p.createRenderer.toString()})}`)].join(',');
-const script=`'use strict';const DATA=JSON.parse(document.getElementById('ll2-data').textContent);const materials=(${placeValueMaterials.toString()})();const registry=(${createFamilyDispatcher.toString()})(DATA,[${specs}],(${createHtmlHelpers.toString()}),materials);(${mountLernlabor2.toString()})(DATA,registry);`.replace(/<\/script/gi,'<\\/script');
+const script=`'use strict';const createAuswahl12Support=(${createAuswahl12Support.toString()});const DATA=JSON.parse(document.getElementById('ll2-data').textContent);const materials=(${placeValueMaterials.toString()})();const registry=(${createFamilyDispatcher.toString()})(DATA,[${specs}],(${createHtmlHelpers.toString()}),materials);(${mountLernlabor2.toString()})(DATA,registry);`.replace(/<\/script/gi,'<\\/script');
 const html=`<!doctype html>\n<html lang="de" data-preset="peter" data-palette="honig" data-shadow="subtle" data-button="shadow" data-subjects="tiles" data-notice="strip"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Lernlabor 2 · Mock R3</title><style>${css}</style></head><body class="bq"><noscript>Das Lernlabor braucht JavaScript. Lernlabor requires JavaScript.</noscript><div id="ll2-root"></div><script type="application/json" id="ll2-data">${json}</script><script>${script}</script></body></html>\n`;
 const protectedTerms=source('werkzeug/verbotene-woerter.txt').split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));
 const withoutFonts=html.replace(/url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g,'url(data:font/woff2;base64,)');

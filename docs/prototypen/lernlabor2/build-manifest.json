@@ -1,5 +1,12 @@
 {
-  "version": "R3-review-fixes",
+  "selectedRework": {
+    "task": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217",
+    "source": {
+      "file": "docs/prototypen/lernlabor2/auswahl12.mjs",
+      "sha256": "6e12ecb3efbebf72c9be2827c132f721320098a4b35daf61fd352ef4003a79fb"
+    }
+  },
+  "version": "R3-auswahl12",
   "goal": "V2",
   "sourceMatrix": {
     "file": "docs/konzept/lernlabor2-grade3-quellenmatrix.json",
@@ -59,11 +66,11 @@
     },
     {
       "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
-      "sha256": "ede1c9376b66a571ebf802a910d14aea64e20e906e4ea7c7431ef7c8f72b4ab6"
+      "sha256": "7deba472d5af6152d13c2f43736fe1141d1b7380fba1a8e5b9072e38fe5a1017"
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
-      "sha256": "43faaf1e7ccf165dadcbb6dbffa44baa89ecd2b93d8e3fc3369e46ffe5a850f3"
+      "sha256": "e1aeabe2b25c8a5e4e98697714794a7018487c737389546c208aa6eecb3ff632"
     },
     {
       "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
@@ -82,8 +89,8 @@
   },
   "html": {
     "file": "docs/prototypen/lernlabor2.html",
-    "bytes": 3393919,
-    "sha256": "b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28"
+    "bytes": 3435781,
+    "sha256": "fe8a690f5d4b032f488898462485c2764a75b0115a833e1174f1c3c9c48da081"
   },
   "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "checks": {
