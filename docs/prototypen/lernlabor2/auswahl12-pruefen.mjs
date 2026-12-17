@@ -11,12 +11,13 @@ const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'
 const base='be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3';
 const selected=['G3-TIME-READ','G3-TIME-SET','G3-TIME-TRANSLATE','G3-NUM-READ','G3-OPS-COMPENSATE','G3-OPS-COLUMN-SUB','G3-FRAC-READ','G3-MONEY-CHANGE','G3-MEASURE-SCALE','G3-DATA-GRAPH-READ','G3-DATA-VENN','G3-DATA-POPULATION'];
 const english=new Set(['G3-TIME-TRANSLATE','G3-OPS-COLUMN-SUB','G3-DATA-GRAPH-READ']);
+const finishPopulation=process.argv.includes('--finish-population');
 const startedAt=new Date().toISOString(),runId='lauf-'+startedAt.replace(/[-:.]/g,'');
 const out=path.join(here,'belege-auswahl12',runId);await fs.mkdir(out,{recursive:true});
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const old=p=>execFileSync('git',['show',base+':'+p],{cwd:root,encoding:'utf8',maxBuffer:12e6});
 const html=await fs.readFile(path.join(here,'../lernlabor2.html'),'utf8');
-const run={task:'BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1',executor:'Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad',runId,startedAt,command:'node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),worktreeChangesAtStart:execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),base,htmlSha256:hash(html),node:process.version,cases:[],checks:[],screenshots:[],limits:['No iPad/Safari/physical touch device or child test','No learning-effect evidence','Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review','Nonselected model regression is not a full visual or interaction re-test of all catalog entries','No CI, merge, publishing, or external Claude review claimed']};
+const run={task:'BQ-LL2-NACHARBEIT-AUSWAHL12-20261217 V1',executor:'Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad',runId,startedAt,command:'node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs'+(finishPopulation?' --finish-population':''),sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),worktreeChangesAtStart:execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),base,htmlSha256:hash(html),node:process.version,cases:[],checks:[],screenshots:[],limits:['No iPad/Safari/physical touch device or child test','No learning-effect evidence','Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review','Nonselected model regression is not a full visual or interaction re-test of all catalog entries','No CI, merge, publishing, or external Claude review claimed']};
 const record=(id,observed)=>run.checks.push({id,status:'LOCALLY_PASSED',observed});
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});run.browser=browser.version();
 async function pageAt(width=1280,touch=false,source=html){
@@ -101,7 +102,7 @@ async function scopeRegression(){
  assert.deepEqual(oldPage.errors,[]);assert.deepEqual(newPage.errors,[]);await oldPage.context.close();await newPage.context.close();
 }
 async function selectedCases(){
- for(const id of selected)for(const variant of [0,1])for(const language of (english.has(id)?['de','en']:['de']))for(const width of (language==='de'?[1280,390]:[390])){
+ for(const id of (finishPopulation?['G3-DATA-POPULATION']:selected))for(const variant of [0,1])for(const language of (english.has(id)?['de','en']:['de']))for(const width of (language==='de'?[1280,390]:[390])){
   const {page,context,errors,requests}=await pageAt(width);const entry={id,variant,language,width,images:{},emptyChecks:[]};
   const shot=async label=>{if(width===1280||language==='en')entry.images[label]=await picture(page,`${id}-v${variant}-${language}-${width}-${label}`);};
   try{
@@ -116,10 +117,21 @@ async function selectedCases(){
    const given=dataNumbers(before.task);assert(numericTokens(one+' '+two).some(n=>given.includes(n)),'No task-data numeral in tips');
    const other=await page.evaluate(()=>{const r=LERNLABOR2.current(),M=LERNLABOR2.model;return {a:M.generate(r.task.typeId,0),b:M.generate(r.task.typeId,1),other:M.parallel(r.task)};});entry.otherSeed=other.other.seed;assert.notDeepEqual(other.other.seed,other.a.seed);assert.notDeepEqual(other.other.seed,other.b.seed);assertSameStructure(before.task,other.other);
    await page.locator('#show-parallel').click();entry.otherText=await supportText(page);await shot('other');await fits(page);
+   assert.deepEqual((await current(page)).ways,before.ways,'Hints/example altered own work');
+   let ownBeforeSolution=before.ways;
+   if(id==='G3-DATA-POPULATION'){
+    assert(await page.locator('#show-solution').isDisabled(),'Prediction gate absent before own forecasts');const route=before.task.defaultRoute||before.task.routes[0];
+    for(const [key,value]of [['meanLikelihood','unknown'],['meanReason','Synthetische Prüfvorhersage: B ist noch verdeckt.'],['modeLikelihood','unknown'],['modeReason','Synthetische Prüfvorhersage: Ich kenne bisher nur A.']]){
+     const fields=page.locator(`[data-way="${route}"] [data-input=prediction-value]`),i=await fields.evaluateAll((ns,key)=>ns.findIndex(n=>JSON.parse(n.dataset.extra||'{}').key===key),key);assert(i>=0,'Missing prediction field '+key);
+     if(await fields.nth(i).evaluate(e=>e.tagName)==='SELECT')await fields.nth(i).selectOption(value);else await fields.nth(i).fill(value);
+    }
+    await page.locator(`[data-way="${route}"] [data-model='{"type":"lock-prediction"}']`).click();await page.locator(`[data-way="${route}"] [data-model='{"type":"reveal"}']`).click();
+    const r=await current(page);assert(r.ways[route].locked&&r.ways[route].revealed);entry.prerequisite={twoOwnForecastsAndReasonsBeforeReveal:true,synthetic:true,automaticJudgment:false};ownBeforeSolution=r.ways;
+   }
    await page.locator('#show-solution').click();entry.solution=await supportText(page);await shot('solution');await fits(page);
    assert(!/Nicht rot umfasst auch andere Farben|Not red includes|Am Balken liest|5\s*\/\s*9\s*\/\s*14/i.test(entry.solution),'Old B1/B2 defect remains');
    if(id==='G3-DATA-GRAPH-READ'&&variant===0)assert(language==='de'?entry.solution.includes('3,5')&&!entry.solution.includes('3.5'):entry.solution.includes('3.5'),'Graph number not formatted for language');
-   assert.deepEqual((await current(page)).ways,before.ways,'Support altered own work');
+   assert.deepEqual((await current(page)).ways,ownBeforeSolution,'Solution altered own work');
    if(before.task.routes.includes('paper'))await page.locator('#route-switch-paper').click();await page.locator('#open-paper').click();entry.paper=await page.evaluate(({id,variant})=>LERNLABOR2.evidence().records[id+'@'+variant].paper.instruction,{id,variant});assert((await page.locator('#paper-panel').innerText()).includes(entry.paper),'Paper display/export mismatch');assert(!/Bündel\w*|gleichwertige Plättchen|Flächendarstellung|Modellfiguren|equivalent counters|area representation|model figures/i.test(entry.hints.join(' ')+' '+entry.solution+' '+entry.paper),'Adult jargon in selected help');const steps=entry.paper.match(/(?:^|\s)[1-9][.)]\s/g)||[];assert(steps.length>0&&steps.length<=5,'Expected up to five short numbered paper steps');await fits(page);
    assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);entry.status='LOCALLY_PASSED';entry.errors=errors;entry.requests=requests;run.cases.push(entry);
   }catch(e){entry.status='FAIL';entry.error=e.stack;run.cases.push(entry);throw e;}finally{await context.close();}
@@ -180,7 +192,8 @@ async function specialInteractions(){
 }
 
 try{
- await scopeRegression();await selectedCases();await specialInteractions();
- run.status='LOCALLY_PASSED: requested bounded Chromium acceptance; external Claude and iPad not tested';
+ if(finishPopulation){const prior=JSON.parse(await fs.readFile(path.join(here,'belege-auswahl12/lauf-20261217T084200003Z/pruefergebnis.json'),'utf8'));assert.equal(prior.htmlSha256,run.htmlSha256,'Cannot carry over another artifact');assert.equal(prior.cases.filter(c=>c.status==='LOCALLY_PASSED').length,50);run.reusedEvidence={runId:prior.runId,htmlSha256:prior.htmlSha256,passedCases:50,previousOverallStatus:prior.status,reason:'Own prediction gate was not executed in the previous test procedure; old FAIL is preserved'};}else await scopeRegression();
+ await selectedCases();await specialInteractions();
+ run.status=finishPopulation?'LOCALLY_PASSED: four remaining population contexts and C1/C2; combine with 50 passed contexts of the identical artifact':'LOCALLY_PASSED: requested bounded Chromium acceptance; external Claude and iPad not tested';
 }catch(error){run.status='FAIL';run.error=error.stack;process.exitCode=1;}
 finally{run.finishedAt=new Date().toISOString();await fs.writeFile(path.join(out,'pruefergebnis.json'),JSON.stringify(run,null,2)+'\n');await browser.close();console.log(JSON.stringify({status:run.status,runDirectory:path.relative(root,out),checks:run.checks.length,cases:run.cases.length,screenshots:run.screenshots.length,htmlSha256:run.htmlSha256,error:run.error},null,2));}
