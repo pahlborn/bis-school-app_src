@@ -1,0 +1,188 @@
+{
+  "recordedAt": "2026-12-17T12:32:16.945577+00:00",
+  "role": "Native Codex implementation author",
+  "task": "BQ-LL2-NACHARBEIT-R2-20261217, Teil B only",
+  "implementationBase": "be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3",
+  "assignmentCommit": "b537920b83f32915a5f4161ab8edfe6d6cb6206d",
+  "canonicalBqSource": "793b95c5291056023b617595c33992253082731e",
+  "governance": "ATLAS-EL R03, 6b321cdfbfd12bd53513593101fe8397f84bbdff",
+  "artifact": {
+    "file": "docs/prototypen/lernlabor2.html",
+    "bytes": 3670167,
+    "sha256": "3ad3b246d948ab0661115ae86cbb69f87244cdb434fdc4fb08884dc5b95c80f7"
+  },
+  "commands": {
+    "build": "node docs/prototypen/lernlabor2/bauen.mjs",
+    "model": "node docs/prototypen/lernlabor2/R2B-modell-pruefen.mjs",
+    "mouse": "node docs/prototypen/lernlabor2/R2B-autoren-bedienung-pruefen.mjs"
+  },
+  "buildChecks": {
+    "catalogIds": "PASS",
+    "sourceOriginSeparation": "PASS",
+    "protectedDisplayWording": "PASS"
+  },
+  "model": {
+    "status": "PASS",
+    "observations": [
+      {
+        "type": "G3-GEO-NET",
+        "variant": 0,
+        "valid": 1,
+        "wrongReasons": [
+          [
+            "same-end"
+          ],
+          [
+            "side-edges"
+          ]
+        ],
+        "validCapPlanes": [
+          0,
+          4
+        ],
+        "otherValid": 0,
+        "otherSides": [
+          6,
+          8,
+          10
+        ]
+      },
+      {
+        "type": "G3-GEO-NET",
+        "variant": 1,
+        "valid": 2,
+        "wrongReasons": [
+          [
+            "same-end"
+          ],
+          [
+            "side-edges"
+          ]
+        ],
+        "validCapPlanes": [
+          0,
+          3
+        ],
+        "otherValid": 0,
+        "otherSides": [
+          6,
+          8,
+          10
+        ]
+      },
+      {
+        "type": "G3-CODE-CONCURRENT",
+        "variant": 0,
+        "cards": 3,
+        "togetherBeats": 3,
+        "serialBeats": 6,
+        "oldFinal": [
+          3,
+          6
+        ],
+        "changedFinal": [
+          4,
+          6
+        ],
+        "otherPrograms": {
+          "A": [
+            3,
+            2,
+            2
+          ],
+          "B": [
+            1,
+            3,
+            3
+          ]
+        },
+        "legacyAndPaperPreserved": true
+      },
+      {
+        "type": "G3-CODE-CONCURRENT",
+        "variant": 1,
+        "cards": 4,
+        "togetherBeats": 4,
+        "serialBeats": 8,
+        "oldFinal": [
+          4,
+          8
+        ],
+        "changedFinal": [
+          5,
+          8
+        ],
+        "otherPrograms": {
+          "A": [
+            3,
+            2,
+            2,
+            2
+          ],
+          "B": [
+            0,
+            3,
+            3,
+            3
+          ]
+        },
+        "legacyAndPaperPreserved": true
+      }
+    ],
+    "limits": "Bounded author model checks only; no universal net solver, UI acceptance, touch, iPad, child or learning-effect proof."
+  },
+  "mouse": {
+    "status": "PASS",
+    "proofs": [
+      "net empty/wrong/right",
+      "own code strips and both timing modes",
+      "invalid prediction rejected",
+      "wrong/right changed prediction",
+      "solution/example gate",
+      "route-specific prompt and evidence",
+      "source clock hint and G3 link preserve response",
+      "three narrow views"
+    ],
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "mouseOnly": true,
+    "limits": "Focused author variant-0 readback; not the independent acceptance. No touch emulation, iPad, child or learning-effect proof."
+  },
+  "originalBqHints": {
+    "bindingFile": "docs/prototypen/lernlabor2/bq-originaltipps-main793b95c.json",
+    "bindingSha256": "5c06b75da180c329c175e968994f2c38222faa3ce7d377c44494b0e41b251eb4",
+    "previousEditorialRecord": {
+      "file": "docs/prototypen/lernlabor2/bq-hinweis-freigaben.json",
+      "sha256": "416ab03ce093e5bed2974328d7f7149f76a1efc65030858fee3b397891f3f219"
+    },
+    "mode": "original-product-text",
+    "sourceCommit": "793b95c5291056023b617595c33992253082731e",
+    "sourceGuidanceSha256": "dbefcb31897326b3ed326b933b7f1931320b5776b508763da61b5754e44be36f",
+    "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+    "cases": 708,
+    "withHint": 708,
+    "withoutHint": 0,
+    "boundary": "Exact main guidance(q,null,false).text for the finite source fixtures; visual help components not mirrored or verified."
+  },
+  "bqG3Links": {
+    "file": "docs/prototypen/lernlabor2/bq-g3-verweise-r2b.json",
+    "sha256": "873a54862167bb128c5ede952e5242e67619ed92bbf7a0a6705258d7a57eeec8",
+    "decisions": 177,
+    "linkedGroups": 97,
+    "unlinkedGroups": 80,
+    "boundary": "Manually reviewed learning-action links open different lab data; partial relations do not claim identical difficulty or non-mathematics curriculum coverage."
+  },
+  "retainedFailedAttempt": "R2B-autoren-fehlversuch-01.json",
+  "visualAuthorReadback": [
+    "NET and code full-page mouse screenshots inspected after final author run; three net cards and labels are separate; code route prompt now matches 3-card editor.",
+    "Earlier author screenshot showed legacy code prompt despite new editor. Dispatcher prompt route forwarding was corrected before this frozen artifact. This visual finding was not a failed automated assertion."
+  ],
+  "limits": [
+    "Author checks only; independent acceptance belongs to the root reviewer.",
+    "NET proof covers the stated three-rectangle strip and two congruent end-triangle construction, not arbitrary 3D nets.",
+    "Both model variants checked; author UI readback is variant 0 in German only. Root checks both variants and English independently.",
+    "BQ binding verifies raw guidance(q,null,false).text for the finite 708 source examples. It does not mirror or verify visual hint components.",
+    "All 177 group mapping decisions are explicit. 97 have links and 80 have a stated non-link decision. A partial relation does not claim matching difficulty or non-mathematics curriculum coverage.",
+    "No touch emulation, iPad/device, child or learning-effect test. No push, merge or publication."
+  ]
+}
