@@ -1,6 +1,8 @@
-# Big Quest · Kompetenzregister R01
+# Big Quest · Kompetenzregister R02
 
 17.12.2026 · [#466](https://github.com/pahlborn/bis-school-app_src/issues/466) · Erstausgabe für den Pilot Elternhilfe Mathematik. Ergänzt die jeweilige Basisrolle nur in Big Quest. Die allgemeine LEXA bleibt unverändert. Die Profile sind Arbeitsanweisungen für Erstellung und Prüfung, keine Funktionen der App.
+
+**Änderung R02.** In der ersten Probe führte der direkte Weg über die letzte Ziffer wieder zu einer Erklärung über Paare. S11 R02 trennt deshalb den ersten Schritt und die Vertiefung. Erneut prüfen bei allen Elterntexten und ihrer Abnahme. S01 und S02 bleiben R01.
 
 ## Auswahl vor Arbeitsbeginn
 
@@ -11,12 +13,12 @@
 | Zweck | Bearbeitung | Aktive Pflichtprofile | Stand |
 |---|---|---|---|
 | Mathematik erklären, Lösungsweg fachlich vorbereiten | Fachbearbeitung | BQ-S01 R01 + BQ-S02 R01 | aktiv |
-| Mathematik für Eltern, auch mit wörtlichen Fragen an das Kind | LEXA | BQ-S01 R01 + BQ-S02 R01 + BQ-S11 R01 | aktiv |
-| Diese Elternhilfe unabhängig prüfen | Argus | BQ-S01 R01 + BQ-S02 R01 + BQ-S11 R01 und Prüfablauf unten | aktiv |
+| Mathematik für Eltern, auch mit wörtlichen Fragen an das Kind | LEXA | BQ-S01 R01 + BQ-S02 R01 + BQ-S11 R02 | aktiv |
+| Diese Elternhilfe unabhängig prüfen | Argus | BQ-S01 R01 + BQ-S02 R01 + BQ-S11 R02 und Prüfablauf unten | aktiv |
 | Bedienung, Navigation, technische Meldung ohne Lerninhalt | LEXA | Basisrolle und Textleitlinie | aktiv |
 | Mathematik für Kinder, Tipp oder Show me how | LEXA | BQ-S01 R01 + BQ-S02 R01 | BQ-S10 offen |
-| Lesen oder Sprache für Eltern bzw. Kinder | LEXA | BQ-S01 R01 und bei Eltern BQ-S11 R01 | BQ-S03 offen, bei Kindern auch BQ-S10 |
-| Naturwissenschaften für Eltern bzw. Kinder | LEXA | BQ-S01 R01 und bei Eltern BQ-S11 R01 | BQ-S04 offen, bei Kindern auch BQ-S10 |
+| Lesen oder Sprache für Eltern bzw. Kinder | LEXA | BQ-S01 R01 und bei Eltern BQ-S11 R02 | BQ-S03 offen, bei Kindern auch BQ-S10 |
+| Naturwissenschaften für Eltern bzw. Kinder | LEXA | BQ-S01 R01 und bei Eltern BQ-S11 R02 | BQ-S04 offen, bei Kindern auch BQ-S10 |
 
 Reserviert sind S03 Sprachdidaktik, S04 Naturwissenschaften, S10 Kinderkommunikation und S20 vertiefte Fachprüfung. Sie haben keine Revision und dürfen nicht als gelesen gemeldet werden. Bei offenen Zeilen, fehlender Zuordnung oder widersprüchlichen Vorgaben den ungeklärten Teil mit Grund an den zuständigen Atlas geben. Vorhandene Aufträge bleiben bestehen. Die unabhängige Prüfung der aktiven Fälle erfolgt bereits mit dem Prüfablauf unten.
 
@@ -36,10 +38,11 @@ Reserviert sind S03 Sprachdidaktik, S04 Naturwissenschaften, S10 Kinderkommunika
 - Mit einem geänderten Wert und einer Gegenprobe prüfen, ob der Weg verallgemeinert werden kann. Dezimal- und Tausenderzeichen sprachgerecht setzen. Bei einer Bildaufgabe ohne erforderliches Bild keine Bilddetails behaupten.
 - Ontario Curriculum und Oxford sind Primärquellen. Im [Quellenregister](https://github.com/pahlborn/bis-school-app_src/blob/15a18394e37d24d6adcecf6ec0d1e30b6d5cecf2/docs/konzept/lernlabor-ontario-oxford-abgleich-2026-12-10.json) konkrete Zuordnung, Reichweite und Errata prüfen. Titel, Ausgabe, Abschnitt oder Seite und Zugriffsart festhalten. Registerbeleg, selbst gelesene Originalstelle und eigene Übertragung unterscheiden. Keine schulische Zuschreibung ohne Beleg. Quellen bleiben intern.
 
-## BQ-S11 R01 · Eltern-Coaching
+## BQ-S11 R02 · Eltern-Coaching
 
 - Für Eltern ohne Fachvorwissen schreiben. US-Englisch zuerst, natürliches Deutsch in Sie-Form. Beim direkten Gespräch mit dem Kind „du“. [Textleitlinie](../konzept/textleitlinie.md) beachten.
 - Den Eltern in höchstens drei kurzen Sätzen Sicherheit geben. Was war gefragt? Wie findet man die Lösung? Weshalb gilt das hier? Bereits sichtbare Angaben nicht doppeln. Die Lösung darf im Elternbereich stehen.
+- Prüfen Sie die kurze Erklärung für sich allein. Kann man damit direkt zwischen allen ursprünglichen Antworten entscheiden? Für diesen ersten Weg keine zweite Methode oder zusätzliche Aufgabe verlangen. Eine Begründung, die ein neues Verfahren einführt, getrennt als optionale Vertiefung anbieten. Beispiel für ungerade Zahlen: Die möglichen Endziffern ausdrücklich nennen und an der Auswahl zeigen. Die Aufteilung in Paare bleibt optional.
 - Eine bis drei direkt verwendbare Fragen anbieten. Das Kind soll den nächsten Schritt selbst finden. Eine Frage pro Schritt. Keine Antwort zum Nachsprechen vorgeben. Hilfen zum Weiterfragen nur bei Bedarf.
 - Wenn es hilft, ein oder zwei verfügbare Gegenstände oder das vorhandene Bild nutzen. Sagen, was die Familie konkret damit tut und woran sie den Zusammenhang sieht. Bei einer einfachen Regel darf diese Ergänzung entfallen.
 - Hinweise zu möglichen Schwierigkeiten positiv als Handlung formulieren. Keine Vermutung über das Kind. Lob nur passend zu tatsächlich beobachteten Schritten. Keine Pflichtbegrüßung und kein starres Schema.
