@@ -303,3 +303,9 @@ Paket 3, Schritt 2 und die Nussknacker-Erweiterung sind gemeinsam auf **https://
 - Kalender: sieben Wochentage, Uhrzeit und Erinnerungstext; die vorhandene Rückfrage öffnet die Kalenderdatei erst nach „Weiter“. Geräte, Profil/Schule und Sicherung behalten ihre vorhandenen Funktionen auf gemeinsamen Karten. Geburtstag bleibt ausschließlich Tag und Monat.
 - BQ-5001/5002/5003 bleiben am Dateifeld; eine gültige Vorschau bietet Zurückspielen und Abbrechen. Nach erfolgreichem Zurückspielen bleibt einmaliges Rückgängig möglich. Aktuelle Freigaben und Erreichtes werden nach den vorhandenen Regeln geschützt.
 - BQ-3002 folgt weiterhin Peters Entscheidungen vom 08./10.12.: Eltern sehen aktuelle ungelesene Zurückweisungen des zuletzt beobachteten Abgleichs; ältere technische Diagnose bleibt für berechtigte Admins. „Ausblenden“ bestätigt nur das Lesen auf diesem Gerät. Die ältere Guide-Beschreibung wird nicht als neues Datenmodell übernommen.
+
+## Explain it to me · F-016 · R04, R05 und F01 · 17.12.2026
+
+- Die gemeinsame Tagesfrage ersetzt die frühere Beschränkung auf den Elternbereich. Kinder finden sie bei den Tagesinhalten mit 🧭 und dem aufklappbaren Tipp „Eine Idee zum Start“. Auf der Elternübersicht führt „Was fällt dir dazu ein?“ ins Gespräch. Beide Karten zeigen „In Entwicklung“ und dieselbe englische Originalfrage für den jeweiligen Kalendertag.
+- Unter Einstellungen › Extras schalten Eltern „Explain it to me“ für das ausgewählte Kind in beiden Ansichten ein oder aus. Das Gespräch ist freiwillig. Big Quest erfasst keine Antwort und vergibt dafür keine Bewertung oder Sterne.
+- Unter Hilfe › 🧭 Explain it to me und im gleichnamigen Handbuchkapitel steht das Beispiel mit zwei Stücken Altpapier. Bei eingeschaltetem Extra führt „Zur Tagesfrage“ aus dem Handbuch zur Karte auf der Elternübersicht.
