@@ -21,7 +21,7 @@ const october='2026-10-27', august='2026-08-19';
 
 // 1/0 richtig/falsch auf Stufe 2, h mit Hilfe richtig, e auf Stufe 3 richtig,
 // s Lösung vor eigenem Versuch. Ereignisse durchlaufen die App-Validierung.
-function inspect(rating,pattern,dayAt,schoolDay=october,missing=false){
+function inspect(rating,pattern,dayAt,schoolDay=october,missing=false,{name='',hint,alter}={}){
   const task={day:schoolDay,area:'math',title:'Synthetic example',std:{[standard]:rating},
     quests:[skill],focusNext:[],good:{de:'',en:''},next:{de:'',en:''}};
   const data={asOf:schoolDay,tasks:rating?[task]:[]},events=[];
@@ -40,13 +40,16 @@ function inspect(rating,pattern,dayAt,schoolDay=october,missing=false){
       ok:!['s','0'].includes(symbol),qid:'syn-'+i,help:['s','h'].includes(symbol),
       ...(symbol==='s'?{beforeTry:true,solutionShown:true}:{})},day);
   });
+  if(hint)add('answer',{day:hint,skill,level:2,attempt:0,ok:false,qid:'tip',help:true,hintShown:true},hint);
   const state=derive(events,{now});
+  if(alter)alter(state);
   // Z12 ist eine bewusst unvollständige Altprojektion.
   if(missing){state.attempts=[];state.ev.numbers.forEach(row=>row[0]=null);}
   const app=appSandbox({seed:18,uhr:stellbareUhr(now),bauart:'live',
     anpassen:h=>schuleEinsetzen(kontenEinsetzen(h,users),{version:1,kinder:{kind:data}},users).toString('utf8')});
   const get=app.holen,store=get('store');
   store.set('session',{user:'kind',id:users.users.find(u=>u.user==='kind').id});
+  store.set('name',name);
   const keys=['ev','attempts','gaps','due'];
   for(const key of keys)if(state[key])store.set(key,state[key]);
   const snapshot=()=>JSON.stringify(keys.map(k=>store.get(k,null))),before=snapshot();
@@ -84,7 +87,7 @@ test('F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach',()=
   assert.equal(a.level,'m');
   assert.ok(!proof.v?.reached);
   for(const {detail,rows} of views){
-    assert.deepEqual(rows,['school','last']);
+    assert.deepEqual(rows,['last','school']);
     assert.doesNotMatch(detail,/class="[^"]*\bdone\b[^"]*" data-stage="3"|M erreicht|Reached M/);
   }
 });
@@ -173,4 +176,49 @@ test('F-018 · Nur die tatsächlich bearbeiteten Folgeaufgaben bilden den Nenner
       else assert.doesNotMatch(detail,/0 von 6 bearbeitet · 0|0 of 6 completed · 0/);
     }
   }
+});
+
+// #462 N01 · der frühere Stand ist keine Entwicklung seit der Schulevaluation.
+const evaluation='2026-12-12';
+for(const [id,day] of [['A1','2026-12-10'],['A2','2026-11-25'],['A3','2026-11-24']]){
+  test('F-018 Z06-'+id+' · Beide Quellen bereits im Verlauf datiert',()=>{
+    const {a,views}=inspect('C','111111',()=>day,evaluation);
+    assert.equal(a.old,id==='A3');
+    for(const {lang,history,rows,card} of views){
+      const de=lang==='de',date=de?day.split('-').reverse().join('.')
+        :new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+      assert.deepEqual(rows,[a.old?'last':'prior','school']);
+      assert.deepEqual([...history.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)].map(m=>m.slice(1)),
+        [[day,date],[evaluation,de?'12.12.2026':'Dec 12, 2026']]);
+      assert.match(history,/pst m[\s\S]*bq-rating-outline--c/);
+      assert.equal(history.includes('data-moon="moon"'),a.old);
+      assert.doesNotMatch(history,/aria-current|data-milestone="(reached|held)"|moon-star/);
+      assert.ok(history.includes(de?'Vor der Evaluation waren alle 6 ersten Antworten richtig.'
+        :'Before the evaluation, all 6 first answers were correct.'));
+      assert.ok(card.includes((de?'Details zum Übungsstand vom ':'Practice details for ')+date));
+    }
+  });
+}
+test('F-018 Z06-A4 · Datum und Wertung trennen, Tipp am Folgetag ohne neuen Stand',()=>{
+  const {a,views}=inspect('M','111100',()=>'2026-12-10',evaluation,false,{name:'A & B',hint:'2026-12-11'});
+  assert.equal(a.last,'2026-12-10');
+  for(const {lang,rows,history} of views){
+    assert.deepEqual(rows,['prior','school']);
+    assert.match(history,/pst c[\s\S]*bq-rating-outline--m/);
+    assert.match(history,/data-grade-percent>67/);
+    assert.match(history,lang==='de'?/Vor der Evaluation hat A &amp; B 4 von 6 Aufgaben/:/Before the evaluation, A &amp; B answered 4 of 6 questions/);
+  }
+});
+test('F-018 Z06-A4 · Keine Chronologie bei unklarem Tag, Gleichstand, späterer Übung oder ohne eigene Stufe',()=>{
+  const early=()=>'2026-12-10';
+  for(const {views} of [
+    inspect('C','111111',()=>evaluation,evaluation),
+    inspect('C','111111',()=>'2026-12-13',evaluation),
+    inspect('C','11111',early,evaluation),
+    inspect(null,'111111',early),
+    inspect('C','111111',early,evaluation,true),
+    inspect('C','111111',early,evaluation,false,{alter:s=>s.ev.numbers.at(-1)[0]=null}),
+    inspect('C','111111',early,evaluation,false,{alter:s=>s.attempts.at(-1).day='2026-12-17'}),
+    inspect('C','111111',early,'2026-12-17')
+  ])for(const {card} of views)assert.doesNotMatch(card,/qh-before|Vor der Evaluation|Before the evaluation|Practice details for |Übungsstand vom /);
 });

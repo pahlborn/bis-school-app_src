@@ -1,7 +1,7 @@
 {
   "baseline": "227c78e954d4f44bb9a4774f4573ce4f2c462e39",
   "beforeSHA256": "c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8",
-  "afterSHA256": "11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3",
+  "afterSHA256": "41157b3ee2311e964b467ea693c3ed79174ef81fa688a98f6097c4de4167d598",
   "functions": {
     "gapJourneyHTML": {
       "afterSHA256": "cc461679ca71b5f92cd40d8efa9f45681c56fbad42d0bbdb8d9381d64a7651e2",
@@ -14,7 +14,7 @@
       "length": 1970
     },
     "basisHTML": {
-      "afterSHA256": "13c3975fb1fe4ac0015f6a19deeb776ac4adc21ae504aecb9af71777579a421b",
+      "afterSHA256": "a30ebdd2efa0757bf8efd31ab35edf8a0135fa17ac57a8df7c93859305877a9a",
       "start": 412756,
       "length": 3175
     },
@@ -54,7 +54,7 @@
       "length": 3262
     },
     "parentSubjectHTML": {
-      "afterSHA256": "f0ef00ad07146a17835716f36a9d71c42c9504e46b199807eca963ca5e530a2c",
+      "afterSHA256": "1dbed1abd81fdb1433332dbe4426977ebcca9360ef444a2f86a2e7419095db53",
       "start": 454225,
       "length": 4957
     },
@@ -63,13 +63,28 @@
       "start": 0,
       "length": 0
     },
+    "parentPracticeBeforeSchool": {
+      "afterSHA256": "de4170a377551b71a158e4ab00dab45c38968a1ee323bc4548a256486ac5e991",
+      "start": 0,
+      "length": 0
+    },
+    "parentHasFirstAnswers": {
+      "afterSHA256": "c54ea72cd1f7c6b4e0f687d9a0fd3c0df91fe00d58c663cb164f0d9f15f0e2be",
+      "start": 0,
+      "length": 0
+    },
+    "parentPriorResult": {
+      "afterSHA256": "2a3c1985bae3d890dc32a2c14d6837f37367c6274dd7213dc70ac82191c4bf17",
+      "start": 0,
+      "length": 0
+    },
     "parentQuestResult": {
-      "afterSHA256": "af5d5532db1a16bbe13878607039b1f56f19e5798534df423ef9ccb7a2527e36",
+      "afterSHA256": "cb5fdfd5c0a787f93c0e47c22de535fcae47d9b4104f0596467c820176639898",
       "start": 0,
       "length": 0
     },
     "parentQuestHistory": {
-      "afterSHA256": "9cbad7caa5ec869353ec9dccf4bd19776c39f4a598a80dd07bdd62299b68a2ac",
+      "afterSHA256": "b675cfbacbbbe54049aba3e63564257323972f287e96f404e6e802e071f48fee",
       "start": 0,
       "length": 0
     },

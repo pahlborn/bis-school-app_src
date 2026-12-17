@@ -10,7 +10,7 @@ const evidence='Synthetic teacher comment';
 const cardId='#parent-quest-numbers';
 const record='M-N1';
 
-async function fixture(t){
+async function fixture(t,scope=['learning']){
   const [a,b,parent,teacher]=['kid-one','kid-two','adult-one','adult-two'];
   const secret=()=>randomBytes(16).toString('hex');
   const codes=Object.fromEntries([a,b,parent,teacher].map(id=>[id,secret()]));
@@ -44,7 +44,7 @@ async function fixture(t){
   const gaps={closed:{[record]:{by:'app',at:held,schoolDay}},hold:{},active:null,
     journey:{[record]:{schoolDay,usedAfter:'',quests:{numbers:trace}}}};
   await store(a,{name:'Alpha',ev:{numbers:rows},gaps,
-    grants:[{id:'g-one',by:id(parent),grantee:id(teacher),scope:['learning'],from:day(-1),until:day(5)}]});
+    grants:[{id:'g-one',by:id(parent),grantee:id(teacher),scope,from:day(-1),until:day(5)}]});
   const adult=async user=>{
     await page.locator('#adultBtn').click();
     await firstLogin('adult',user);
@@ -55,7 +55,7 @@ async function fixture(t){
     await page.locator(cardId+'[open]').waitFor();
     assert.equal(await page.locator('[data-selected-child]').getAttribute('data-selected-child'),user);
   };
-  return {page,card:page.locator(cardId),a,b,parent,teacher,adult,direct,fehler};
+  return {page,card:page.locator(cardId),a,b,parent,teacher,adult,direct,fehler,id,store};
 }
 
 test('F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px',async t=>{
@@ -109,5 +109,16 @@ test('F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px
   await page.locator('#pEvaluations').waitFor();
   assert.equal(await page.locator('[data-psdetrow]').count(),0);
   assert.ok(!(await page.locator('#aboutBody').textContent()).includes(evidence));
+  assert.deepEqual(fehler,[]);
+});
+
+test('F-018 Z06-A4 · Reine Schulfreigabe gibt auch über den Themenlink keinen Übungsstand frei',async t=>{
+  const {page,a,teacher,adult,fehler,id,store}=await fixture(t,['school']);
+  await store(a,{ev:{numbers:Array.from({length:6},()=>[day(-62),2,1,true])},gaps:{hold:{},active:null,closed:{},journey:{}}});
+  await adult(teacher);
+  await page.evaluate(key=>{location.hash='#eltern/fach/maths/numbers?kind='+encodeURIComponent(key)},id(a));
+  await page.locator('#pBack').waitFor();
+  assert.equal(await page.locator('[data-selected-child]').getAttribute('data-selected-child'),a);
+  assert.equal(await page.locator('[data-parent-quest],.qh-history,[data-grade-score]').count(),0);
   assert.deepEqual(fehler,[]);
 });

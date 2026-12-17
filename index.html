@@ -684,6 +684,14 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #aboutBody .qh-initial .qh-score{padding-bottom:0}
 #aboutBody .qh-initial li>div{flex:1;min-width:min(100%,175px)}
 #aboutBody .qh-initial li small{line-height:1.4;margin-top:3px}
+/* Two dated sources, not steps in one progression. */
+#aboutBody .qh-before li:not(:last-child)::after{display:none}
+#aboutBody .qh-before li[data-milestone] b{font-size:1rem;font-weight:600}
+#aboutBody .qh-before li[data-milestone=prior]::before{background:var(--mark);border-color:var(--mark)}
+#aboutBody .qh-before li[data-milestone=school]::before{border-color:var(--mark)}
+#aboutBody .qh-before .qh-level.bq-rating-outline--c{border-color:var(--bq-c)}
+#aboutBody .qh-before .qh-score{border-top:1px solid var(--bq-line);margin-top:16px;padding-top:14px}
+#aboutBody .qh-before time{font-variant-numeric:tabular-nums}
 #aboutBody .qh-initial .qh-startblock{margin:14px 0 0 31px}
 #aboutBody .qh-startblock .qh-segments{display:flex;gap:4px;width:min(100%,224px);margin:7px 0}
 #aboutBody .qh-segments i{flex:1;height:7px;border-radius:4px}
@@ -4685,7 +4693,7 @@ function helpHTML(a){
   return `<details class="phelpq${need?' need':''}"><summary>${de?`So können Sie ${playerName()?nm:'Ihrem Kind'} helfen`:`How you can help ${nm}`}</summary><div class="phelpq-body"><div class="bq-advice-grid">${parts}</div><p class="small pfoot">${de?'Quelle':L.src}: ${esc(src)}</p></div></details>`;
 }
 /* Keep the limited activity log distinct from the scored grade-level window. */
-function basisHTML(a,goal){
+function basisHTML(a,goal,prior=parentPracticeBeforeSchool(a,schoolStandFor(a.k))){
   const T=PT[PL()],de=PL()==='de',rows=yearLevelEv(a.k),right=rows.filter(r=>r[2]===1).length;
   const controls=helpLabels({world:a.k});
   const line=(key,label,value,control='')=>`<tr data-practice-count="${key}"><th scope="row">${label}${control?`<small lang="${a.k==='anleitung'?'de':'en'}">${control}</small>`:''}</th><td>${value}</td></tr>`;
@@ -4709,12 +4717,13 @@ function basisHTML(a,goal){
   const trend=a.trend==='none'?'':`<p>${T.trend} · ${T.tr[a.trend]}<br><small>${de?'Für die Tendenz zählen richtige Erstversuche ohne protokollierte Hilfe.':'The trend uses first tries answered correctly without recorded help.'}</small></p>`;
   if(!a.logged&&!a.evidenceN&&!a.due&&!a.partial)return '';
   const name=esc(playerName()),n=rows.length;
-  const title=(!goal&&!a.old)||!a.last?(de?'Details zum Übungsstand':'Practice details'):a.old?(de?'Details zum letzten Übungsstand':'Last recorded practice details'):(de?'Details zum aktuellen Übungsstand':'Current practice details');
+  const title=prior?(de?'Details zum Übungsstand vom ':'Practice details for ')+fmtDay(a.last)
+    :(!goal&&!a.old)||!a.last?(de?'Details zum Übungsstand':'Practice details'):a.old?(de?'Details zum letzten Übungsstand':'Last recorded practice details'):(de?'Details zum aktuellen Übungsstand':'Current practice details');
   const missing=!a.logged&&a.evidenceN>0;
   let intro='';
   if(missing&&a.evidenceN>=KEY.minAnswers)intro=de?'Der Übungsstand liegt vor. Angaben zu den einzelnen Aufgaben fehlen.':'The practice level is available, but details for individual tasks are missing.';
-  else if(goal&&n>=KEY.minAnswers&&n===a.evidenceN&&a.last){
-    intro=a.old?(de?`Die damalige Einstufung beruhte auf den ersten Antworten zu ${n} Aufgaben auf Klassenniveau.`:`This level was based on the first answers to ${n} grade-level questions.`)
+  else if(goal&&n>=KEY.minAnswers&&n===a.evidenceN&&a.last&&(!prior||parentHasFirstAnswers(a))){
+    intro=prior||a.old?(de?`Die damalige Einstufung beruhte auf den ersten Antworten zu ${n} Aufgaben auf Klassenniveau.`:`This level was based on the first answers to ${n} grade-level questions.`)
       :de?(name?`Die Einstufung berücksichtigt die letzten ${n} Aufgaben auf Klassenniveau. Maßgeblich ist jeweils die erste Antwort von ${name}.`:`Für die aktuelle Einstufung zählen die ersten Antworten auf die letzten ${n} Aufgaben auf Klassenniveau.`)
         :(name?`The current level reflects how ${name} answered the last ${n} grade-level questions on the first try.`:`The current level is based on the first answers to the last ${n} grade-level questions.`);
   }
@@ -5149,15 +5158,48 @@ function parentGoalProof(k){
   const closed=visible?.schoolDay===r.day?visible:null;
   return {s,r,v,held,closed};
 }
+// Only order two known dates. assessQuest ignores invalid days when finding
+// the last recorded practice, so a partially dated history needs a separate check.
+function parentPracticeBeforeSchool(a,sch){
+  if(a.evidenceN<KEY.minAnswers||!parentRecordedDay(a.last)||!parentRecordedDay(sch?.day)
+    ||a.last>=sch.day||sch.day>dayKey())return false;
+  const dated=day=>parentRecordedDay(day)&&day<=a.last;
+  // A hint, example or retry on its own does not date a new level.
+  const scored=r=>parentFirstAnswer(r)||(r.solutionShown&&r.beforeTry);
+  return (store.get('ev',{})[a.k]||[]).every(row=>dated(row[0]))
+    &&store.get('attempts',[]).every(r=>r.skill!==a.k||!scored(r)||dated(r.day));
+}
+function parentHasFirstAnswers(a){
+  // Showing the solution before trying can count towards a level without an answer.
+  return a.n>=a.evidenceN&&!store.get('attempts',[]).some(r=>r.skill===a.k&&r.beforeTry&&r.solutionShown);
+}
+function parentPriorResult(a,name,right,n,number,question){
+  const de=PL()==='de';
+  if(!parentHasFirstAnswers(a)){
+    if(n===1)return de?`Vor der Evaluation wurde die Aufgabe auf Klassenniveau ${right?'':'nicht '}als richtig gewertet.`
+      :`Before the evaluation, the grade-level question was ${right?'':'not '}scored as correct.`;
+    return de
+      ?`Vor der Evaluation ${right===1?'wurde':'wurden'} ${number} ${question} auf Klassenniveau als richtig gewertet.`
+      :`Before the evaluation, ${number} grade-level ${question} ${right===1?'was':'were'} scored as correct.`;
+  }
+  const count=right===n&&n>1?(de?'alle ':'all ')+n:number;
+  if(de)return name?`Vor der Evaluation hat ${name} ${count} ${question} beim ersten Versuch richtig beantwortet.`
+    :n===1?`Vor der Evaluation war die erste Antwort ${right?'':'nicht '}richtig.`
+    :`Vor der Evaluation ${right===1?'war':'waren'} ${count} ersten Antworten richtig.`;
+  return name?`Before the evaluation, ${name} answered ${count} ${question} correctly on the first try.`
+    :n===1?`Before the evaluation, the first answer was ${right?'':'not '}correct.`
+    :`Before the evaluation, ${count} first answers ${right===1?'was':'were'} correct.`;
+}
 // The evidence and the grade-level window are different populations.
-function parentQuestResult(a,proof){
+function parentQuestResult(a,proof,prior=false){
   const rows=yearLevelEv(a.k),n=rows.length,right=rows.filter(r=>r[2]===1).length;
   const de=PL()==='de',name=esc(playerName()),early=a.evidenceN<KEY.minAnswers;
   const goal=!!proof&&GAP_WEAK.includes(proof.r.st);
   const number=de?`${right} von ${n}`:`${right} of ${n}`;
   const question=de?(n===1?'Aufgabe':'Aufgaben')+(early?' auf Klassenniveau':'')
     :(early?'grade-level ':'')+(n===1?'question':'questions');
-  const sentence=de?(name?`${a.old?'Damals hat '+name:name+' hat'} ${number} ${question} beim ersten Versuch richtig beantwortet.`:`${number}${early?' auf Klassenniveau':''} beim ersten Versuch richtig.`)
+  const sentence=prior&&n?parentPriorResult(a,name,right,n,number,question)
+    :de?(name?`${a.old?'Damals hat '+name:name+' hat'} ${number} ${question} beim ersten Versuch richtig beantwortet.`:`${number}${early?' auf Klassenniveau':''} beim ersten Versuch richtig.`)
     :(name?`${name} answered ${number} ${question} correctly on the first try.`:`${number}${early?' '+question:''} correct on the first try.`);
   const none=de?'Für das Klassenniveau liegen noch keine Ergebnisse vor.':'No grade-level results are available yet.';
   if(!a.evidenceN&&!a.logged)return a.partial?
@@ -5175,7 +5217,7 @@ function parentQuestResult(a,proof){
   if(!n)return `<p>${none}</p>`;
   const exact=right/n*100,pct=Math.round(exact);
   const threshold=n<6?(de?'Für M sind mindestens 6 gewertete Antworten auf Klassenniveau nötig.':'M requires at least 6 scored grade-level answers.')
-    :goal&&a.last&&!a.old&&a.level==='c'?(de?'Für M sind mindestens 80&nbsp;% nötig.':'M requires at least 80%.'):'';
+    :!prior&&goal&&a.last&&!a.old&&a.level==='c'?(de?'Für M sind mindestens 80&nbsp;% nötig.':'M requires at least 80%.'):'';
   return `<section class="qh-score"><div class="qh-row"><b>${de?'Aufgaben auf Klassenniveau':'Grade-level questions'}</b>
     <span data-grade-percent>${pct}${de?' %':'%'}</span></div>
     <div class="qh-bar" aria-hidden="true"><i style="width:${goal?exact:pct}%;background:var(--bq-marker-${a.level})"></i><span style="left:50%">C 50%</span><span style="left:80%">M 80%</span></div>
@@ -5189,22 +5231,28 @@ function parentJourneyRow(kind,label,note,level,moon=''){
     <div><b>${label}</b>${note?`<small>${note}</small>`:''}</div>
     <span class="qh-level ${badge}"${waiting?'':` lang="en" data-size-label="${PSTAND[PL()].m}"`}><span>${text}</span></span></li>`;
 }
-function parentQuestHistory(a,sch,proof){
+function parentQuestHistory(a,sch,proof,prior=parentPracticeBeforeSchool(a,sch)){
   const de=PL()==='de',goal=!!proof&&GAP_WEAK.includes(proof.r.st),v=proof?.v;
   const stamp=day=>parentRecordedDay(day)&&day<=dayKey()?fmtDay(day):'';
   const unknown=de?'Das Datum der letzten Übung ist nicht bekannt.':'The date of the last practice session is unavailable.';
   const rows=[];
+  const time=day=>`<time datetime="${day}">${stamp(day)}</time>`;
+  if(prior){
+    const label=a.old?(de?'Letzter Übungsstand in Big Quest':'Last recorded practice level in Big Quest')
+      :(de?'Übungsstand in Big Quest':'Big Quest practice level');
+    rows.push(parentJourneyRow(a.old?'last':'prior',label,time(a.last),a.level,a.old?parentPauseMoon(false):''));
+  }
   if(sch){
     const start=a.schoolBase?(de?'Ausgangspunkt für Big Quest':'Starting point for Big Quest'):'';
     rows.push(parentJourneyRow('school',de?'Evaluation der Schule':'School evaluation',
-      [stamp(sch.day),start].filter(Boolean).join('</small><small>'),SL[sch.st]));
+      [prior?time(sch.day):stamp(sch.day),start].filter(Boolean).join('</small><small>'),SL[sch.st]));
   }
-  if(goal&&v?.reached){
+  if(!prior&&goal&&v?.reached){
     const date=v.reached.kind==='reached'&&stamp(v.reached.day);
     rows.push(parentJourneyRow('reached',de?'In Big Quest erreicht':'Reached in Big Quest',date||(de?'Genaues Datum nicht belegt':'Exact date unknown'),'m'));
   }
-  if(proof?.held)rows.push(parentJourneyRow('held',de?'Lernziel bestätigt':'Learning goal confirmed',stamp(v.held.day),'m'));
-  if(a.evidenceN>=KEY.minAnswers){
+  if(!prior&&proof?.held)rows.push(parentJourneyRow('held',de?'Lernziel bestätigt':'Learning goal confirmed',stamp(v.held.day),'m'));
+  if(!prior&&a.evidenceN>=KEY.minAnswers){
     const name=playerName(),genitive=name+(/[sßxz]$/i.test(name)?'’':'s');
     const origin=de?(name?/\p{L}$/u.test(name)?`Aus ${esc(genitive)} Übungen in Big Quest`:`Aus Übungen von ${esc(name)} in Big Quest`:'Aus Übungen in Big Quest')
       :(name?`Based on ${esc(name)}’s practice in Big Quest`:'Based on practice in Big Quest');
@@ -5217,8 +5265,8 @@ function parentQuestHistory(a,sch,proof){
   }else if(!sch&&a.evidenceN){
     rows.push(parentJourneyRow('first',de?'Erste Ergebnisse':'First results',stamp(a.last)||unknown,'na'));
   }
-  return `<section class="qh-history${goal?'':' qh-initial'}"><div class="qh-kicker">${de?'Lernverlauf':'Learning journey'}</div>
-    ${rows.length?`<ol role="list">${rows.join('')}</ol>`:''}${parentQuestResult(a,proof)}</section>`;
+  return `<section class="qh-history${prior?' qh-initial qh-before':goal?'':' qh-initial'}"><div class="qh-kicker">${de?'Lernverlauf':'Learning journey'}</div>
+    ${rows.length?`<ol role="list">${rows.join('')}</ol>`:''}${parentQuestResult(a,proof,prior)}</section>`;
 }
 function parentQuestDetail(part,title,body,style=''){
   return `<details class="bq-inline-disclosure ${style}" data-part="${part}"><summary>${title}</summary><div class="bq-inline-body">${body}</div></details>`;
@@ -5284,12 +5332,15 @@ function parentPauseMoon(held){
 let parentUnlockUndo=null;
 function parentSubjectHTML(key){
   if(accountsOn()&&!viewedKid())return parentHomeHTML();
+  const grant=viewerGrant();
+  if(grant&&!grant.scope.includes('learning'))return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pBack">${PL()==='de'?'‹ Übersicht':'‹ Overview'}</a></div>`;
   const T=PT[PL()],de=PL()==='de',nm=esc(playerName()||viewedKid()||T.child),s=SUBJECTS.find(x=>x.key===key),focus=focusTopics(),list=questsIn(s).map(assessQuest),teacher=isTeacher(),man=focusManualMode();
   const cards=list.map(a=>{const k=a.k,sch=schoolStandFor(k),std=mainStd(k),proof=parentGoalProof(k),assessment=parentQuestAssessmentHTML(k,std,sch),g=openGaps().find(g=>g.quests.includes(k)),on=g&&g.s===activeGap()?.s;
+    const prior=parentPracticeBeforeSchool(a,sch);
     const subtitle=k==='numbers'&&!de?'Time, number lines, and place value up to 9,999':qInfo(k,0).replace(/\.$/,'');
     return `<details class="pquest bq-card bq-detail-card bq-card-disclosure bq-quest-disclosure" lang="${de?'de':'en-US'}" data-parent-quest="${k}" id="parent-quest-${k}"><summary><div class="phead bq-row bq-card-head"><div><h2 class="pqn">${esc(WORLDS[k].name)}</h2><div class="small">${esc(subtitle)}</div></div><div class="pqchips bq-actions">${focus.includes(k)?`<span class="ptag focus">🎯 ${T.focus}</span>`:''}${parentQuestStatus(k,a)}</div></div></summary>`
-      +parentQuestHistory(a,sch,proof)+assessment+parentQuestProof(k,a,proof)
-      +basisHTML(a,proof)+parentPracticeGuide(a,proof)+helpHTML(a)
+      +parentQuestHistory(a,sch,proof,prior)+assessment+parentQuestProof(k,a,proof)
+      +basisHTML(a,proof,prior)+parentPracticeGuide(a,proof)+helpHTML(a)
       +`<div class="ptags">${classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:''}
         ${g?`<span class="ptag ${on?'gap':'gapwait'}">${on?'🎯 ':''}Learning goal · ${on?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')}</span>`:''}
         ${a.level==='rs'||a.level==='c'?`<span class="ptag need">${T.need}</span>`:''}</div>
