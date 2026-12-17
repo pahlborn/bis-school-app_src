@@ -1,0 +1,48 @@
+{
+  "recordedAt": "2026-12-17T12:40:46.668805+00:00",
+  "source": "Actual Sentinel scratch handback; original files copied without editing",
+  "sourceDirectory": "/workspace/scratch/sentinel-ll2-r2b",
+  "files": [
+    {
+      "file": "QA_REPORT.md",
+      "sha256": "5283e20252e1d92fee851a96cd04c0f5ab66677ff4ef5bbc9b84c5995b994f1a",
+      "bytes": 3991
+    },
+    {
+      "file": "bq-clock-original-tip-1280.png",
+      "sha256": "18c0b33b47494658e8143e1d2648de327edc9ce491ddd5eb6a4b5fced1c0c2a8",
+      "bytes": 147677
+    },
+    {
+      "file": "code-changed-wait-prediction-en-390.png",
+      "sha256": "a942a1c7ee93d023a38dd6bfd966e494f565abef3f200859b699b5215f2142cd",
+      "bytes": 169354
+    },
+    {
+      "file": "code-mixed-wait-comparison-en-390.png",
+      "sha256": "70bd4a6fc1dcd59686702fdee74d77ec43dba46dbd77db3041ad9ed9e28243ec",
+      "bytes": 155326
+    },
+    {
+      "file": "mapping-notes.json",
+      "sha256": "d250785e0ece0834ce5acac4bcf23a115249211af5be4c6ef80f1f7503e39758",
+      "bytes": 3857
+    },
+    {
+      "file": "net-geometry-v1-1280.png",
+      "sha256": "4297ad23c3a850b1774145e1961985bf7c9981be328f2876a982b36d3873d027",
+      "bytes": 134424
+    },
+    {
+      "file": "probe.mjs",
+      "sha256": "d2a887f1158d8d032c35b949e4a653f5bb2f92a70ac6d3668cfd179f11fc73ba",
+      "bytes": 11255
+    },
+    {
+      "file": "result.json",
+      "sha256": "3ac0e6bbd61695ff52f0b12e25e2e5b370a7ade10a81f9c3f83f386f09046910",
+      "bytes": 17058
+    }
+  ],
+  "boundary": "This is the repository filing time, not an invented test or agent-start time. QA_REPORT.md and result.json remain the original independent return."
+}

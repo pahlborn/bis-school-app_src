@@ -1,0 +1,767 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-R2-20261217 V1 Part B",
+  "role": "/root/sentinel_ll2_auswahl12_qa",
+  "source": "c1a56febeb370bc47dca3cb57028447488b0d127",
+  "artifact": "3ad3b246d948ab0661115ae86cbb69f87244cdb434fdc4fb08884dc5b95c80f7",
+  "start": "2026-12-17T12:37:40.759Z",
+  "node": "v24.22.1",
+  "beforeStatus": "?? docs/prototypen/lernlabor2/belege-r2-teil-b/\n",
+  "purpose": "Actual folding choices; own concurrent/sequential instructions with prediction before execution; fair BQ comparison.",
+  "geometry": [
+    {
+      "variant": 0,
+      "seed": {
+        "length": 4,
+        "widths": [
+          3,
+          4,
+          5
+        ],
+        "candidates": [
+          {
+            "rectangles": [
+              {
+                "width": 3,
+                "length": 4
+              },
+              {
+                "width": 4,
+                "length": 4
+              },
+              {
+                "width": 5,
+                "length": 4
+              }
+            ],
+            "triangles": [
+              {
+                "strip": 0,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "strip": 1,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "rectangles": [
+              {
+                "width": 3,
+                "length": 4
+              },
+              {
+                "width": 4,
+                "length": 4
+              },
+              {
+                "width": 5,
+                "length": 4
+              }
+            ],
+            "triangles": [
+              {
+                "strip": 0,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "strip": 1,
+                "end": "bottom",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "rectangles": [
+              {
+                "width": 3,
+                "length": 4
+              },
+              {
+                "width": 4,
+                "length": 4
+              },
+              {
+                "width": 4,
+                "length": 4
+              }
+            ],
+            "triangles": [
+              {
+                "strip": 0,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "strip": 1,
+                "end": "bottom",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "triangleAreaFromHeron": 6,
+      "expectedSurfaceArea": 60,
+      "observations": [
+        {
+          "choice": 0,
+          "widths": [
+            3,
+            4,
+            5
+          ],
+          "lengths": [
+            4,
+            4,
+            4
+          ],
+          "triangleSides": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "capEnds": [
+            "top",
+            "top"
+          ],
+          "matchingTriangles": true,
+          "matchingRectangles": true,
+          "valid": false
+        },
+        {
+          "choice": 1,
+          "widths": [
+            3,
+            4,
+            5
+          ],
+          "lengths": [
+            4,
+            4,
+            4
+          ],
+          "triangleSides": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "capEnds": [
+            "top",
+            "bottom"
+          ],
+          "matchingTriangles": true,
+          "matchingRectangles": true,
+          "valid": true
+        },
+        {
+          "choice": 2,
+          "widths": [
+            3,
+            4,
+            4
+          ],
+          "lengths": [
+            4,
+            4,
+            4
+          ],
+          "triangleSides": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "capEnds": [
+            "top",
+            "bottom"
+          ],
+          "matchingTriangles": true,
+          "matchingRectangles": false,
+          "valid": false
+        }
+      ],
+      "forgedFlagsIgnored": true
+    },
+    {
+      "variant": 1,
+      "seed": {
+        "length": 3,
+        "widths": [
+          3,
+          4,
+          5
+        ],
+        "candidates": [
+          {
+            "rectangles": [
+              {
+                "width": 3,
+                "length": 3
+              },
+              {
+                "width": 4,
+                "length": 3
+              },
+              {
+                "width": 5,
+                "length": 3
+              }
+            ],
+            "triangles": [
+              {
+                "strip": 0,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "strip": 1,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "rectangles": [
+              {
+                "width": 3,
+                "length": 3
+              },
+              {
+                "width": 4,
+                "length": 3
+              },
+              {
+                "width": 4,
+                "length": 3
+              }
+            ],
+            "triangles": [
+              {
+                "strip": 0,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "strip": 1,
+                "end": "bottom",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "rectangles": [
+              {
+                "width": 3,
+                "length": 3
+              },
+              {
+                "width": 4,
+                "length": 3
+              },
+              {
+                "width": 5,
+                "length": 3
+              }
+            ],
+            "triangles": [
+              {
+                "strip": 0,
+                "end": "top",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "strip": 1,
+                "end": "bottom",
+                "sides": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "triangleAreaFromHeron": 6,
+      "expectedSurfaceArea": 48,
+      "observations": [
+        {
+          "choice": 0,
+          "widths": [
+            3,
+            4,
+            5
+          ],
+          "lengths": [
+            3,
+            3,
+            3
+          ],
+          "triangleSides": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "capEnds": [
+            "top",
+            "top"
+          ],
+          "matchingTriangles": true,
+          "matchingRectangles": true,
+          "valid": false
+        },
+        {
+          "choice": 1,
+          "widths": [
+            3,
+            4,
+            4
+          ],
+          "lengths": [
+            3,
+            3,
+            3
+          ],
+          "triangleSides": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "capEnds": [
+            "top",
+            "bottom"
+          ],
+          "matchingTriangles": true,
+          "matchingRectangles": false,
+          "valid": false
+        },
+        {
+          "choice": 2,
+          "widths": [
+            3,
+            4,
+            5
+          ],
+          "lengths": [
+            3,
+            3,
+            3
+          ],
+          "triangleSides": [
+            [
+              3,
+              4,
+              5
+            ],
+            [
+              3,
+              4,
+              5
+            ]
+          ],
+          "capEnds": [
+            "top",
+            "bottom"
+          ],
+          "matchingTriangles": true,
+          "matchingRectangles": true,
+          "valid": true
+        }
+      ],
+      "forgedFlagsIgnored": true
+    }
+  ],
+  "code": {
+    "status": "passed",
+    "programs": {
+      "A": [
+        2,
+        0,
+        1
+      ],
+      "B": [
+        1,
+        2,
+        0
+      ]
+    },
+    "expectedRows": {
+      "together": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "serial": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "modifiedPrograms": {
+      "A": [
+        2,
+        0,
+        1
+      ],
+      "B": [
+        0,
+        2,
+        0
+      ]
+    },
+    "revisionRows": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "prediction": {
+      "A": 3,
+      "B": 2
+    },
+    "predictionGateObserved": true,
+    "consoleErrors": [],
+    "externalRequests": []
+  },
+  "bq": {
+    "status": "passed",
+    "case": "BQ:numbers:generator:clockRead@0",
+    "tip": "Look at the short hand for the hour. Then count the long hand’s minutes in steps of five.",
+    "linkedType": "G3-TIME-READ",
+    "source": "main793b95c index.html:2230",
+    "originalTaskAndWaysPreserved": true
+  },
+  "limits": [
+    "Independent restricted net-geometry check plus one mixed-card EN mouse flow; not a repeat of all DE acceptance cases",
+    "Mapping is an eight-group learning-action sample, not all177 decisions",
+    "No Touch/iPad/Safari/child/folding-with-paper or learning-effect result",
+    "No external Claude execution claimed"
+  ],
+  "screenshots": [
+    "net-geometry-v1-1280.png",
+    "code-mixed-wait-comparison-en-390.png",
+    "code-changed-wait-prediction-en-390.png",
+    "bq-clock-original-tip-1280.png"
+  ],
+  "browser": "156.0.8078.79",
+  "mappingCounts": {
+    "linked": 97,
+    "notLinked": 80
+  },
+  "mappingSample": [
+    {
+      "groupId": "numbers:generator:clockRead",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-READ"
+      ],
+      "rationale": "Uhrbild in Stunden/Minuten lesen.",
+      "limits": "BQ nutzt Auswahl und meist Fünferminuten; G3 hat eigene Eingabe und andere Zeiten.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 32,
+          "symbol": "clockRead"
+        }
+      ],
+      "sourceGroupName": [
+        "Uhrzeit ablesen",
+        "Read a clock"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "graphs:generator:lineGraphQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-GRAPH-READ"
+      ],
+      "rationale": "Achsen, Skala und höchste/niedrigste Datenwerte lesen.",
+      "limits": "Nur Teilziel: BQ hat ein Liniendiagramm, G3 derzeit Bild-/Balkendiagramm; kein digitaler Linienweg behauptet.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 209,
+          "symbol": "lineGraphQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Liniendiagramm lesen",
+        "Read a line graph"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "units:generator:unitPickQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH-ESTIMATE",
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-CAPACITY-METRIC"
+      ],
+      "rationale": "Quelle unterscheidet Länge, Masse und Fassungsvermögen mit passenden Einheiten.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 138,
+          "symbol": "unitPickQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Eine passende Einheit wählen",
+        "Choose a suitable unit"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "units:generator:convertQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH-UNITS"
+      ],
+      "rationale": "cm/m umrechnen und Längen in gemeinsamen Einheiten vergleichen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 152,
+          "symbol": "convertQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Einheiten umrechnen",
+        "Convert units"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:bank:ROUND_MC",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND",
+        "G3-OPS-ESTIMATE"
+      ],
+      "rationale": "Rundungsentscheidungen und Nutzen des Überschlagens begründen.",
+      "limits": "Gemischte Strategiefragen; verlinkte Arten üben benannte Teilziele.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 88,
+          "symbol": "ROUND_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Rundungsstrategien auswählen",
+        "Choose rounding strategies"
+      ],
+      "inspectedFiniteSamples": 5
+    },
+    {
+      "groupId": "wordprob:bank:WPR_MC",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-COMBINE",
+        "G3-OPS-WORD-CHANGE",
+        "G3-OPS-MULTISTEP"
+      ],
+      "rationale": "Teile/Ganzes, Veränderung und mehrschrittigen Lösungsplan verstehen.",
+      "limits": "Gemischte Bank; kein Eins-zu-eins-Ersatz jeder Lesefrage.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 172,
+          "symbol": "WPR_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Sachaufgaben verstehen",
+        "Understand word problems"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "opinion:generator:opinionFact:OPFACT",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 90,
+          "symbol": "opinionFact"
+        },
+        {
+          "path": "src/module/textfragen.mjs",
+          "line": 105,
+          "symbol": "OPFACT"
+        }
+      ],
+      "sourceGroupName": [
+        "Meinung und Tatsache unterscheiden",
+        "Distinguish opinion and fact"
+      ],
+      "inspectedFiniteSamples": 5
+    },
+    {
+      "groupId": "forces:generator:varCtrlQ:VARCTRL",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 82,
+          "symbol": "varCtrlQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 3,
+          "symbol": "VARCTRL"
+        }
+      ],
+      "sourceGroupName": [
+        "Variable und Kontrolle unterscheiden",
+        "Distinguish variables and controls"
+      ],
+      "inspectedFiniteSamples": 6
+    }
+  ],
+  "status": "PASS for assigned independent B geometry/EN-program/original-hint focus; mapping judgments separately qualified",
+  "end": "2026-12-17T12:37:46.615Z",
+  "afterStatus": "?? docs/prototypen/lernlabor2/belege-r2-teil-b/\n"
+}

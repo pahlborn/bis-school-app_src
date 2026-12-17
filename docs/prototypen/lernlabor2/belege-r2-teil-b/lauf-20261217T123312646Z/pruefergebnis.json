@@ -1,0 +1,765 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-R2-20261217 V1 / Teil B",
+  "executor": "Atlas / native Codex; own real Chromium mouse checks",
+  "runId": "lauf-20261217T123312646Z",
+  "startedAt": "2026-12-17T12:33:12.646Z",
+  "sourceCommit": "e74b306f34313452b79cd0f78ff633dceb2b50fd",
+  "base": "be4a9cb7640a7f1e4fab470b281cbdb7ad94c0b3",
+  "bqSource": "793b95c5291056023b617595c33992253082731e",
+  "htmlSha256": "3ad3b246d948ab0661115ae86cbb69f87244cdb434fdc4fb08884dc5b95c80f7",
+  "checks": [
+    {
+      "id": "127 curriculum types + studios unchanged",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "variants": 257,
+        "sha256": "57262fcd9ce2b96be2940f43f414bab7a755a8f917226c7bfa9622900ce41e8c",
+        "bytewiseFiles": 9
+      }
+    },
+    {
+      "id": "NET variant0 width1280",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          true,
+          false
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "1",
+              "x": 523.4892578125,
+              "y": 625.2132568359375,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "2",
+              "x": 563.486328125,
+              "y": 625.2132568359375,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "3",
+              "x": 614.9111328125,
+              "y": 625.2132568359375,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "4",
+              "x": 529.203125,
+              "y": 587.1207885742188,
+              "width": 7,
+              "height": 14
+            },
+            {
+              "text": "5",
+              "x": 555.8678588867188,
+              "y": 590.9300537109375,
+              "width": 6.171875,
+              "height": 14
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 715.4892578125,
+              "y": 625.2132568359375,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "2",
+              "x": 755.486328125,
+              "y": 625.2132568359375,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "3",
+              "x": 806.9111328125,
+              "y": 625.2132568359375,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "4",
+              "x": 721.203125,
+              "y": 587.1207885742188,
+              "width": 7,
+              "height": 14
+            },
+            {
+              "text": "5",
+              "x": 747.8678588867188,
+              "y": 659.4964599609375,
+              "width": 6.171875,
+              "height": 14
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 909.44921875,
+              "y": 631.4107055664062,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "2",
+              "x": 952.52587890625,
+              "y": 631.4107055664062,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "3",
+              "x": 1001.75634765625,
+              "y": 631.4107055664062,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "4",
+              "x": 915.60302734375,
+              "y": 590.3853149414062,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "5",
+              "x": 944.32080078125,
+              "y": 668.3335571289062,
+              "width": 7,
+              "height": 15
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v0-1280-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "NET variant0 width390",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          true,
+          false
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "1",
+              "x": 117.4921875,
+              "y": 730.2687377929688,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "2",
+              "x": 174.3671875,
+              "y": 730.2687377929688,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "3",
+              "x": 247.4921875,
+              "y": 730.2687377929688,
+              "width": 8.765625,
+              "height": 20
+            },
+            {
+              "text": "4",
+              "x": 125.6171875,
+              "y": 676.1021118164062,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "5",
+              "x": 163.5338592529297,
+              "y": 681.5187377929688,
+              "width": 9,
+              "height": 20
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 117.4921875,
+              "y": 1101.112548828125,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "2",
+              "x": 174.3671875,
+              "y": 1101.112548828125,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "3",
+              "x": 247.4921875,
+              "y": 1101.112548828125,
+              "width": 8.765625,
+              "height": 20
+            },
+            {
+              "text": "4",
+              "x": 125.6171875,
+              "y": 1046.94580078125,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "5",
+              "x": 163.5338592529297,
+              "y": 1149.862548828125,
+              "width": 9,
+              "height": 20
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 125.6171875,
+              "y": 1471.956298828125,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "2",
+              "x": 182.4921875,
+              "y": 1471.956298828125,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "3",
+              "x": 247.4921875,
+              "y": 1471.956298828125,
+              "width": 8.765625,
+              "height": 20
+            },
+            {
+              "text": "4",
+              "x": 133.7421875,
+              "y": 1417.78955078125,
+              "width": 9,
+              "height": 20
+            },
+            {
+              "text": "5",
+              "x": 171.6588592529297,
+              "y": 1520.706298828125,
+              "width": 9,
+              "height": 20
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v0-390-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 390,
+          "scrollWidth": 390
+        }
+      }
+    },
+    {
+      "id": "NET variant1 width1280",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          false,
+          true
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "1",
+              "x": 523.4854736328125,
+              "y": 623.79150390625,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "2",
+              "x": 563.4854736328125,
+              "y": 623.79150390625,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "3",
+              "x": 614.9140625,
+              "y": 623.79150390625,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "4",
+              "x": 529.1997680664062,
+              "y": 591.4105834960938,
+              "width": 7,
+              "height": 14
+            },
+            {
+              "text": "5",
+              "x": 555.866455078125,
+              "y": 595.2200927734375,
+              "width": 6.171875,
+              "height": 14
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 717.4505004882812,
+              "y": 625.25439453125,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "2",
+              "x": 760.5260620117188,
+              "y": 625.25439453125,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "3",
+              "x": 809.7551879882812,
+              "y": 625.25439453125,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "4",
+              "x": 723.6041870117188,
+              "y": 590.3837280273438,
+              "width": 7,
+              "height": 15
+            },
+            {
+              "text": "5",
+              "x": 752.3211669921875,
+              "y": 656.0225830078125,
+              "width": 7,
+              "height": 15
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 907.4854736328125,
+              "y": 623.79150390625,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "2",
+              "x": 947.4854736328125,
+              "y": 623.79150390625,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "3",
+              "x": 998.9140625,
+              "y": 623.79150390625,
+              "width": 6.171875,
+              "height": 14
+            },
+            {
+              "text": "4",
+              "x": 913.1997680664062,
+              "y": 591.4105834960938,
+              "width": 7,
+              "height": 14
+            },
+            {
+              "text": "5",
+              "x": 939.866455078125,
+              "y": 652.3629760742188,
+              "width": 6.171875,
+              "height": 14
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v1-1280-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "NET variant1 width390",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          false,
+          true
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "1",
+              "x": 112.3203125,
+              "y": 729.4637451171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "2",
+              "x": 172.98696899414062,
+              "y": 729.4637451171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "3",
+              "x": 250.98696899414062,
+              "y": 729.4637451171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "4",
+              "x": 120.98697662353516,
+              "y": 680.3526611328125,
+              "width": 9.999992370605469,
+              "height": 22
+            },
+            {
+              "text": "5",
+              "x": 161.43142700195312,
+              "y": 686.1304321289062,
+              "width": 9.359375,
+              "height": 22
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 120.98698425292969,
+              "y": 1100.3074951171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "2",
+              "x": 181.6536407470703,
+              "y": 1100.3074951171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "3",
+              "x": 250.98696899414062,
+              "y": 1100.3074951171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "4",
+              "x": 129.6536407470703,
+              "y": 1051.1964111328125,
+              "width": 10,
+              "height": 22
+            },
+            {
+              "text": "5",
+              "x": 170.0980987548828,
+              "y": 1143.640869140625,
+              "width": 9.359359741210938,
+              "height": 22
+            }
+          ],
+          [
+            {
+              "text": "1",
+              "x": 112.3203125,
+              "y": 1471.1512451171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "2",
+              "x": 172.98696899414062,
+              "y": 1471.1512451171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "3",
+              "x": 250.98696899414062,
+              "y": 1471.1512451171875,
+              "width": 9.359375,
+              "height": 22
+            },
+            {
+              "text": "4",
+              "x": 120.98697662353516,
+              "y": 1422.0401611328125,
+              "width": 9.999992370605469,
+              "height": 22
+            },
+            {
+              "text": "5",
+              "x": 161.43142700195312,
+              "y": 1514.484619140625,
+              "width": 9.359375,
+              "height": 22
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v1-390-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 390,
+          "scrollWidth": 390
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 1280,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v0-1280-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 1280,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v0-1280-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 1280,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v0-1280-right.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 390,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v0-390-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 390,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v0-390-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 390,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v0-390-right.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 1280,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v1-1280-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 1280,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v1-1280-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 1280,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v1-1280-right.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 390,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v1-390-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 390,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v1-390-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 390,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v1-390-right.png"
+    }
+  ],
+  "images": [
+    {
+      "file": "NET-v0-1280-invalid-empty.png",
+      "width": 1280,
+      "captureViewportHeight": 1356,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-1280-wrong-same-end.png",
+      "width": 1280,
+      "captureViewportHeight": 1356,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-1280-right.png",
+      "width": 1280,
+      "captureViewportHeight": 1414,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-1280-other-example.png",
+      "width": 1280,
+      "captureViewportHeight": 2348,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-invalid-empty.png",
+      "width": 390,
+      "captureViewportHeight": 2400,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-wrong-same-end.png",
+      "width": 390,
+      "captureViewportHeight": 2423,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-right.png",
+      "width": 390,
+      "captureViewportHeight": 2458,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-other-example.png",
+      "width": 390,
+      "captureViewportHeight": 3417,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-invalid-empty.png",
+      "width": 1280,
+      "captureViewportHeight": 1343,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-wrong-same-end.png",
+      "width": 1280,
+      "captureViewportHeight": 1343,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-right.png",
+      "width": 1280,
+      "captureViewportHeight": 1402,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-other-example.png",
+      "width": 1280,
+      "captureViewportHeight": 2336,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-invalid-empty.png",
+      "width": 390,
+      "captureViewportHeight": 2400,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-wrong-same-end.png",
+      "width": 390,
+      "captureViewportHeight": 2423,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-right.png",
+      "width": 390,
+      "captureViewportHeight": 2458,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-other-example.png",
+      "width": 390,
+      "captureViewportHeight": 3417,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    }
+  ],
+  "limits": [
+    "Touch and iPad NOT_TESTED; only Peter feedback may establish them",
+    "No child, physical printing/folding/partner activity, or learning-effect result",
+    "No product publication, merge, or external Claude review",
+    "Independent review remains separately scoped; no full UI re-test of all127 unchanged curriculum types"
+  ],
+  "browser": "156.0.8078.79",
+  "node": "v24.22.1",
+  "mainGuidanceSourceSha256": "dbefcb31897326b3ed326b933b7f1931320b5776b508763da61b5754e44be36f",
+  "status": "FAIL",
+  "error": "AssertionError [ERR_ASSERTION]: Legacy prediction route lost\n    at programCases (file:///workspace/work/bq-ll2-r2b-20261217/docs/prototypen/lernlabor2/r2-teil-b-pruefen.mjs:80:182)\n    at async file:///workspace/work/bq-ll2-r2b-20261217/docs/prototypen/lernlabor2/r2-teil-b-pruefen.mjs:114:36",
+  "finishedAt": "2026-12-17T12:33:24.965Z"
+}
