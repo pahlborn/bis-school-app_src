@@ -753,7 +753,7 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #aboutBody .pquest .pjourney-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
 #aboutBody .pquest .pcounts{font-size:15px;line-height:1.55;font-weight:450}
 #aboutBody .pquest .pcounts table{border-collapse:collapse;width:100%}
-#aboutBody .pcounts :is(th,td){padding:7px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--bq-line);font-weight:475}
+#aboutBody .pcounts :is(th,td){padding:7px 14px;text-align:start;vertical-align:middle;border-bottom:1px solid var(--bq-line);font-weight:475}
 #aboutBody .pcounts tr:last-child>*{border-bottom:0}
 #aboutBody .pcounts td{font-variant-numeric:tabular-nums;font-weight:650;width:4rem;text-align:end}
 #aboutBody .pcounts small{display:block;color:var(--bq-muted);font-size:.84rem;margin-top:1px}
@@ -761,9 +761,12 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #aboutBody .pcounts .pcount-help :is(th,td){padding-block:8px}
 #aboutBody .pcounts .pcount-help .pcount-title{border-top:1px solid var(--bq-line)}
 #aboutBody .pcounts .pcount-help td{width:3.75rem;white-space:nowrap}
-#aboutBody .pcounts td.unknown{color:var(--bq-muted);font-size:.875rem;line-height:1.3;white-space:normal;width:auto;max-width:8rem;font-weight:475}
+#aboutBody .pcounts td.unknown{overflow-wrap:normal;word-break:normal;color:var(--bq-muted);font-size:.875rem;line-height:1.3;white-space:normal;width:auto;max-width:8rem;font-weight:475}
 #aboutBody .pcounts .bq-muted{font-size:14px}
+#aboutBody .pcounts .bq-muted+.qh-sheet td{width:40%}
+#aboutBody .pcounts td small{overflow-wrap:normal}
 @container(max-width:375px){
+  #aboutBody .pcounts :is(th,td){padding-inline:8px}
   #aboutBody .pcounts .pcount-help :is(th,td){padding-inline:10px}
   #aboutBody .pcounts td.unknown{max-width:6.5rem}
 }
@@ -3117,7 +3120,7 @@ function show(name,{waitingForParent=false}={}){
   window.scrollTo(0,0);
   if(pendingUpdate && ['home','login','subject'].includes(name)) applyUpdate();
   if(name==='home') maybeGreet();
-  else $('#dailyContent #dailyExplain')?.remove();
+  refreshDailyQuestion();
   childShown(name);
 }
 function playerName(){ return String(store.get('name','')||'').trim(); }
@@ -3160,8 +3163,7 @@ function renderHome(){
   $('#soundBtn').textContent='Sound: '+(isMuted()?'off':'on');
   $('#todayStarRule').textContent=STAR_TEXT[contentLanguage()].today;
   renderFun(); renderMySheets();
-  $('#dailyContent').innerHTML=(extraOn('word')?dailyUI.wordHTML():'')+dailyUI.explainHTML(true);
-  dailyUI.bindWord($('#dailyContent'));
+  $('#dailyContent').innerHTML=(extraOn('word')?dailyUI.wordHTML():'');dailyUI.bindWord($('#dailyContent'));
   refreshDailyQuestion();
 }
 function openSubject(key){
@@ -3921,12 +3923,20 @@ const dailyUI=createDailyContentUI({
 let dailyQuestionTimer;
 function refreshDailyQuestion(){
   clearTimeout(dailyQuestionTimer);
-  const card=$('.daily-explain');
+  dailyQuestionTimer=null;
+  const child=state.screen==='home'&&contentCanVote(),daily=$('#dailyContent');
+  let card=daily.querySelector('#dailyExplain');
+  if(!child){
+    card?.remove();
+    card=state.screen==='about'&&$('#aboutBody #pDailyExplain');
+  }else if(!card){
+    daily.insertAdjacentHTML('beforeend',dailyUI.explainHTML(true));
+    card=daily.querySelector('#dailyExplain');
+  }
   if(!card||document.hidden)return;
-  const now=nowDate(),date=dayKey(now);
+  const now=nowDate(),date=dayKey(now),question=dailyUI.explainQuestion(child,date);
+  if(!question){card.remove();return;}
   if(card.dataset.day!==date){
-    const question=dailyUI.explainQuestion(card.id==='dailyExplain',date);
-    if(!question){card.remove();return;}
     card.querySelector('strong').textContent=question;
     card.querySelector('details')?.removeAttribute('open');
     card.dataset.day=date;
@@ -7245,7 +7255,7 @@ const HELP={
     sheets:{title:'Übungsblätter',text:'<p>Ihr Kind trägt seine Antworten vom Papier selbst ein: Startseite → „My sheets“. Big Quest prüft wie gewohnt, mit Tipp und zweitem Versuch.</p><p>Hier sehen Sie je Aufgabe „Richtig“, „Mit Hilfe“ oder „Noch nicht“. „Mit Hilfe“ und „Noch nicht“ sind gut so: Big Quest bietet dann leichtere Schritte an und wiederholt die Aufgabe später. Ein Blatt, das nicht eingetragen wird, zählt einfach nicht.</p>'},
   testday:{noGuide:true,title:'Testkonto: +1 Tag',text:'<p><b>+1 Tag</b> stellt die Uhr von Big Quest nur für dieses Testkonto einen Tag vor. So sehen Sie sofort, was sonst erst morgen passiert:</p><ul><li>Fehler kommen als Wiederholung zurück.</li><li>Im Elternbereich bleibt sichtbar, wann geübt wurde.</li></ul><p>Die Daten des Kindes bleiben unberührt. <b>Testdaten löschen</b> setzt das Testkonto ganz zurück (auch den Tag).</p>'},
   guidance:{title:'So unterstützen Sie Ihr Kind',text:'<p>Ein Vorschlag, wie oft geübt wird, und die wichtigsten Regeln. Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.</p>'},
-  abgleich:{noGuide:true,title:'Abgleich',text:'<p>„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Ihr Kind kann zu einer anderen Zeit geübt haben. Änderungen von einem anderen Gerät können später erscheinen.</p><p>Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund.</p><p>Big Quest gleicht die Daten beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund ab. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p>'}
+  abgleich:{noGuide:true,title:'Abgleich',text:'<div class="bq-stack" lang="de"><p tabindex="-1" autofocus>„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Ihr Kind kann zu einer anderen Zeit geübt haben. Änderungen von einem anderen Gerät können später erscheinen.</p><p>Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund.</p><p>Big Quest gleicht die Daten beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund ab. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p></div>'}
 };
 /* Grown-ups help in English: meaning-based, American English (Peter, 31.10.). */
 const HELP_EN={
@@ -7261,7 +7271,7 @@ const HELP_EN={
     sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. Big Quest checks them as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
   testday:{title:'Test account: +1 day',text:'<p><b>+1 day</b> moves Big Quest’s clock one day ahead, for this test account only. You see right away what would otherwise happen tomorrow:</p><ul><li>Mistakes come back as reviews.</li><li>The grown-ups area still shows when practice took place.</li></ul><p>Your child’s data is not touched. <b>Delete test data</b> resets the test account completely (including the day).</p>'},
   guidance:{title:'How to support your child',text:'<p>A suggestion for how often to practice, and the key rules. Concrete help for each topic is at every quest under “💡 How you can help”.</p>'},
-  abgleich:{title:'Sync',text:'<p>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p>'}
+  abgleich:{title:'Sync',text:'<div class="bq-stack" lang="en-US"><p tabindex="-1" autofocus>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p></div>'}
 };
 const ADULT_H2=[['Evaluations','school'],['Evaluations','school'],['Einschätzung','overview'],['Summary','overview'],['Pisolala','storycap'],['Freiwillige Kalender','calendar'],['Optional calendar','calendar'],['Profil','profile'],['Profile','profile'],['Big Quest-Version','version'],['Big Quest version','version'],['Übungsblätter','sheets'],['Practice sheets','sheets'],['So unterstützen','guidance'],['How to support','guidance']];
 function addAdultInfo(root){ root.querySelectorAll('h1,h2:not([data-bq-card-title])').forEach(h=>{ const m=ADULT_H2.find(([t])=>h.textContent.trim().startsWith(t)); if(m && !h.querySelector('.info-btn')) h.insertAdjacentHTML('beforeend',` <button type="button" class="info-btn" data-help="${m[1]}" aria-label="Info">ⓘ</button>`); }); }

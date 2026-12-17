@@ -70,10 +70,19 @@ test('F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbo
       }),lang+' '+width+'px');
       await zoom.evaluate(e=>e.remove());
     }
+    await p.setViewportSize({width:320,height:740});
+    const zoom=await p.addStyleTag({content:':root {font-size:24px!important;--bq-font-size:24px!important}'});
     await info.tap();
-    const help=await p.locator('#helpDlg[open] #helpText').innerText();
+    const dialog=p.locator('#helpDlg[open]');
+    assert.equal(await dialog.evaluate(e=>e.scrollTop),0,'read from the beginning with large text');
+    assert.equal(await dialog.evaluate(e=>document.activeElement.closest('[lang]').lang),lang==='de'?'de':'en-US');
+    const help=await dialog.locator('#helpText').innerText();
     assert.ok(help.includes(copy.practice));
-    await p.locator('#helpClose').tap();
+    await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'helpClose');
+    await p.keyboard.press('Enter');
+    assert.ok(await info.evaluate(e=>e===document.activeElement));
+    await zoom.evaluate(e=>e.remove());
     await p.locator('#pHelp').tap();
     await p.locator('#pTopic-data').tap();
     const manual=await p.locator('[data-manual-chapter="data"]').innerText();

@@ -6,6 +6,8 @@ import {readFileSync} from 'node:fs';
 import {createHash,randomBytes} from 'node:crypto';
 import {appServer,appOeffnen,browserStarten,elternOeffnen,elternMenueAktion,elternSeite,elternKindWaehlen} from './app-hilfen.mjs';
 import {konto,kontenServer,oeffnen,anmelden,passwortSetzen} from './konten-hilfen.mjs';
+import {stellbareUhr} from './app-sandbox.mjs';
+import {titleApp} from './module/titel-fixtures.mjs';
 
 const questions=JSON.parse(readFileSync(new URL('../docs/inhalte/explain-it-daily-365.json',import.meta.url))).items;
 const pageOptions={timezoneId:'Europe/Berlin',viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'};
@@ -193,4 +195,42 @@ for(const bauart of ['live','test'])test(`F-016 · ${bauart} · per-child switch
   await p.locator('[data-parent-manual-contents]').waitFor();
   assert.equal(await p.locator(manual+', [data-parent-manual=entdecken]').count(),0);
   assert.deepEqual(fehler,[]);
+});
+
+
+test('F-016 · midnight timer follows the foreground role and stops outside the daily views',async ()=>{
+  const midnight=new Date(2027,0,1).getTime(),uhr=stellbareUhr(midnight-2000);
+  const app=titleApp({},{uhr,seite:true});
+  const timers=()=>uhr.timer.filter(t=>t.at===midnight);
+  const childCard=()=>app.$('#dailyContent #dailyExplain');
+  const parentCard=()=>app.$('#aboutBody #pDailyExplain');
+  const staleChild=childCard().outerHTML;
+  assert.equal(timers().length,1);
+  app.sichtbarkeit(false);
+  assert.equal(timers().length,0);
+  app.sichtbarkeit(true);
+  assert.equal(timers().length,1);
+  app.holen('show')('login');
+  assert.equal(timers().length,0);
+  assert.equal(childCard(),null);
+  app.holen('loginDone')(app.holen('APP_ACCOUNTS').users.find(u=>u.role==='parent'));
+  assert.equal(parentCard().querySelector('strong').textContent,questions[364].question);
+  assert.equal(timers().length,1);
+  // Inject an old hidden home to stress the selection of the active view.
+  app.$('#dailyContent').insertAdjacentHTML('beforeend',staleChild);
+  assert.ok(childCard()&&parentCard());
+  await uhr.vor(2100);
+  assert.equal(parentCard().querySelector('strong').textContent,questions[0].question);
+  assert.equal(childCard(),null);
+  const staleParent=parentCard().outerHTML;
+  app.holen('show')('home'); // no renderHome() before returning
+  assert.equal(childCard().querySelector('strong').textContent,questions[0].question);
+  assert.equal(parentCard(),null);
+  app.$('#aboutBody').insertAdjacentHTML('beforeend',staleParent);
+  app.sichtbarkeit(false);
+  await uhr.vor(86400000);
+  app.sichtbarkeit(true);
+  assert.equal(childCard().querySelector('strong').textContent,questions[1].question);
+  app.holen('show')('login');
+  assert.equal(uhr.timer.filter(t=>t.at===new Date(2027,0,3).getTime()).length,0);
 });
