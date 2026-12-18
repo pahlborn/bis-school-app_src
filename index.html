@@ -629,6 +629,18 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 @media (prefers-reduced-motion:reduce){[data-bq-spin]::before{display:none}}
 #kSync{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 #kSync>.info-btn{margin-inline-end:0}
+/* Extras only. Keep the existing inline metrics and symbol. The transparent
+   target clears the following text and stays still during the pressed state. */
+#aboutBody .bq-setting-toggle .info-btn[data-help="storycap"]{position:relative;pointer-events:none}
+#aboutBody .bq-setting-toggle .info-btn[data-help="storycap"]::before{
+  content:"";position:absolute;left:-3px;top:50%;width:44px;height:46px;transform:translateY(-50%);pointer-events:auto
+}
+#aboutBody .bq-setting-toggle .info-btn[data-help="storycap"]:active::before{margin-top:-2px}
+#aboutBody .bq-setting-toggle .info-btn[data-help="storycap"]:focus-visible{outline:none}
+#aboutBody .bq-setting-toggle .info-btn[data-help="storycap"]:focus-visible::after{
+  content:"";position:absolute;left:50%;top:50%;width:calc(1em + 4px);height:calc(1em + 4px);
+  transform:translate(-50%,-50%);border-radius:inherit;outline:3px solid var(--bq-focus);outline-offset:2px;pointer-events:none
+}
 #parentLoadProgress,[data-parent-load-notice],#kSync,[data-bq-spin]{overflow-wrap:anywhere;white-space:normal;line-height:1.55;min-width:0}
 #parentLoadProgress{max-width:34em;margin:1em auto}
 [data-parent-load-notice] [role=status]{flex:1 1 16rem;min-width:0}
