@@ -7117,8 +7117,8 @@ function d06Cause(r){
     if(acc?.role==='student'&&!acc.test){
       const grants=kidRead(acc,'grants',[]);
       const validDay=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
-      const revoked=value=>typeof value==='string'&&validDay(value.slice(0,10))&&value[10]==='T'&&Number.isFinite(Date.parse(value));
-      if(Array.isArray(grants)&&grants.some(g=>g?.grantee===me.id&&g.id&&
+      const revoked=value=>typeof value==='string'&&validDay(value.slice(0,10))&&value[10]==='T'&&Date.parse(value)<=Date.now();
+      if(Array.isArray(grants)&&grants.some(g=>g?.grantee===me.id&&typeof g.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(g.id)&&
         (revoked(g.revokedAt)||(validDay(g.until)&&g.until<dayKey()))))return 'BQ-2003';
     }
     if(KONTO_UI&&kontoIch()?.art==='parent'&&parentEntry?.removedChild===id&&parentEntry.removedBy===kontoIch().kennung)return 'BQ-2005';
@@ -8429,7 +8429,8 @@ function bindParentHeader(body,keptMenu){
   body.querySelectorAll('[data-parent-trigger]').forEach(b=>b.addEventListener('click',()=>toggleParentPopup(b)));
   body.querySelectorAll('[data-parent-child]').forEach(b=>b.addEventListener('click',()=>{
     const k=b.dataset.parentChild;if(!parentAccess||!kidChoices().includes(k))return;
-    if(schoolEvaluationDraft&&accByRef({user:k})?.id!==schoolEvaluationDraft.child&&!confirm(PL()==='de'?'Ungespeicherte Eingaben zur Evaluation verwerfen und die Ansicht wechseln?':'Discard unsaved evaluation changes and switch views?'))return;
+    if(schoolEvaluationDraft&&accByRef({user:k})?.id===schoolEvaluationDraft.child&&viewedKid()===k){closeParentPopup(true);return;}
+    if(schoolEvaluationDraft&&!confirm(PL()==='de'?'Ungespeicherte Eingaben zur Evaluation verwerfen und die Ansicht wechseln?':'Discard unsaved evaluation changes and switch views?'))return;
     if(!parentAccess||!body.contains(b)||!kidChoices().includes(k)||!parentKidAccess(accByRef({user:k})?.id))return;
     closeParentPopup(false);rememberParent();const session=studentSession();viewUser=(session&&session.user===k)?null:k;state.routeKidUnavailable=false;state.routeKidId=null;state.psubj=null;state.sopen=[];schoolEvaluationCancel();const r=parentRoute(),hash=KONTO_UI&&kontoBlatt?VIEW_HASH.settings:KONTO_UI&&state.pview==='settings'?location.hash.split('?')[0]:state.pview?(VIEW_HASH[state.pview]+(r?.sec?'/'+r.sec:'')):'#eltern';navigateParent(parentHref(hash,accByRef({user:k})?.id),false);$('#pKidTrigger')?.focus({preventScroll:true});
   }));
