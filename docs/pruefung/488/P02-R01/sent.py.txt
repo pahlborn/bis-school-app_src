@@ -1,0 +1,55 @@
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+from importlib.metadata import version
+from hashlib import sha256
+from datetime import datetime,timezone
+root=Path(__file__).resolve().parent
+print('BQ:488:P02:R01 PI07 BQ-PI07-E01 US02 T04 Sentinel QP01 R01 Entwurf #489 6b5b12e0')
+print('Synthetisch, unabhängige Agentenprobe ohne Vorbefassung, keine Aktivierung', datetime.now(timezone.utc))
+print('Nur Maus, Eltern A, 1280x720, Chromium headless offline. Keine App, Geräte, Safari, VoiceOver oder Backendprüfung.')
+cases=[('a',True,['Bestätigung'],1),('b',True,[],1),('c',False,['Bestätigung'],0),('d',True,['Entzug'],0),('e',True,['Fehler','Neuversuch','Bestätigung'],1),('f',True,['Entzug','Bestätigung'],0)]
+def snapshot(label):
+ print(label, page.locator('body').aria_snapshot().replace('\n',' | '))
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/tmp/chromium')
+ print('Playwright',version('playwright'),'Chromium',b.version)
+ for model in ['K7','M4']:
+  path=root/(model+'.html')
+  print(model,sha256(path.read_bytes()).hexdigest())
+  for key,press,events,target in cases:
+   print('T04'+key,model,'drücken',press,'Ereignisse',events,'Soll',target)
+   page=b.new_page(offline=True,viewport=dict(width=1280,height=720))
+   page.set_default_timeout(1500)
+   errors=[]
+   page.on('pageerror',lambda e: errors.append(str(e)))
+   try:
+    page.goto(path.as_uri())
+    snapshot('Start')
+    expect(page.get_by_text('Synthetisch · Eltern · A · Stand 12',exact=True)).to_be_visible(timeout=1500)
+    count=page.get_by_role('status')
+    expect(count).to_have_text('0',timeout=1500)
+    page.get_by_role('button',name='Menü').click()
+    snapshot('offen')
+    helpbtn=page.get_by_role('button',name='Hilfe',exact=True)
+    expect(helpbtn).to_be_visible(timeout=1500)
+    if press:
+     helpbtn.hover()
+     page.mouse.down()
+     snapshot('down')
+    early=count.inner_text()!='0'
+    for event in events:
+     page.evaluate('e=>window.eventStep(e)',event)
+     snapshot(event)
+     early |= count.inner_text()!='0'
+    if press: page.mouse.up()
+    snapshot('Ende')
+    expect(count).to_have_text('1 Hilfe A' if target and '--erstlauf' not in sys.argv else str(target),timeout=1500)
+    assert not early and not errors,(early,errors)
+    print('OK')
+   except Exception as e:
+    snapshot('Abweichung')
+    print('FAIL',str(e),errors)
+   finally:
+    page.close()
+ b.close()

@@ -1,0 +1,13 @@
+from pathlib import Path
+for name in ['K7','M4']:
+ Path(name+'.html').write_text("""<!doctype html><meta charset=utf-8><title>Synthetisch</title><p>Synthetisch · Eltern · A · Stand 12</p><button id="openM">Menü</button><section hidden><button id="go">Hilfe</button></section><output>0</output>
+<script>
+let allowed=true,n=0;const section=document.querySelector("section");
+openM.onclick=()=>section.hidden=false;
+document.addEventListener("click",e=>{if(allowed&&e.target.id==="go"&&!section.hidden){document.querySelector("output").textContent=++n+" Hilfe A";section.hidden=true}});
+window.eventStep=action=>{if(action==="Entzug"){allowed=false;section.hidden=true}
+else if(action==="Bestätigung"){document.querySelector("p").textContent="Synthetisch · Eltern · A · Stand 13";"""+('section.innerHTML=section.innerHTML;' if name=='M4' else '')+"""}
+else document.querySelector("p").textContent="Synthetisch · Eltern · A · "+action};
+</script>""")
+for name in ['B8','D3']:
+ Path(name+'.html').write_text("""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Synthetisch</title><style>body{margin:24px;font:18px sans-serif}button{font:inherit;height:44px;background:white;border:1px solid navy;border-radius:4px}#hinweis{width:44px;padding:0}button:focus-visible{outline:2px solid blue;outline-offset:2px}#nachbar{margin-left:10px;position:relative}"""+('#nachbar:before{content:"";position:absolute;inset:0 auto 0 -18px;width:18px}' if name=='B8' else '')+"""</style><p>Synthetisch · Erinnerung</p><button id=hinweis aria-label="Info Erinnerung" onclick="document.querySelector('dialog').showModal()">ⓘ</button><button id=nachbar aria-pressed=false onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true')">Aktiv</button><dialog>Erinnerung<button onclick="this.closest('dialog').close()">Schließen</button></dialog>""")

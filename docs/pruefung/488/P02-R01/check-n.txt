@@ -1,0 +1,34 @@
+BQ:488:P02:R01 PI07 BQ-PI07-E01 US02 T06 Nova QP02 R01 · synthetisch · Chromium 143.0.7499.0
+Relativ ab Rahmen links oben in CSS-px, + Dialog, - verfehlt [(22, 22), (0, 22), (43, 22), (22, 0), (22, 43), (2, 2), (41, 2), (2, 41), (41, 41), (5, 22), (38, 22)]
+D3 360 light Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 68cc2f1b2058
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Maus +++++++++++ Rückfokus 11 / 11 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK
+Touch +++++++++++ Rückfokus 11 / 11 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK
+B8 360 light Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 68cc2f1b2058
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Maus 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus ++-+++++-+- Rückfokus 8 / 8 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK
+Touch 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch ++-+++++-+- Rückfokus 8 / 8 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK
+D3 960 dark Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 056b4c2a40ad
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Maus +++++++++++ Rückfokus 11 / 11 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK
+Touch +++++++++++ Rückfokus 11 / 11 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK
+B8 960 dark Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 056b4c2a40ad
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Maus 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus ++-+++++-+- Rückfokus 8 / 8 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK
+Touch 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch ++-+++++-+- Rückfokus 8 / 8 Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK

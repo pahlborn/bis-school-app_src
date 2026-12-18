@@ -1,0 +1,81 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright,TimeoutError
+from hashlib import sha256
+import os
+os.chdir(Path(__file__).resolve().parent)
+points=[(22,22),(0,22),(43,22),(22,0),(22,43),(2,2),(41,2),(2,41),(41,41),(5,22),(38,22)]
+def center(el):
+ r=el.bounding_box()
+ return (r['x']+r['width']/2,r['y']+r['height']/2)
+def focused(el):return el.evaluate('e=>e===document.activeElement')
+def snap(label):
+ data=p.screenshot(path='nova'+f+str(width)+label+'.png')
+ return sha256(data).hexdigest()[:12]
+def opened():
+ try: dlg.wait_for(state='visible',timeout=300)
+ except TimeoutError:return False
+ return True
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/tmp/chromium')
+ print('BQ:488:P02:R01 PI07 BQ-PI07-E01 US02 T06 Nova QP02 R01 · synthetisch · Chromium',b.version)
+ print('Relativ ab Rahmen links oben in CSS-px, + Dialog, - verfehlt',points)
+ for width,theme in [(360,'light'),(960,'dark')]:
+  for f in ['D3','B8']:
+   p=b.new_page(viewport=dict(width=width,height=420),has_touch=True,color_scheme=theme,locale='de-DE',offline=True)
+   p.set_default_timeout(1000)
+   url=Path(f+'.html').resolve().as_uri()
+   p.goto(url)
+   btn=lambda s:p.get_by_role('button',name=s)
+   info,active,close=map(btn,['Info Erinnerung','Aktiv','Schließen'])
+   dlg=p.get_by_role('dialog')
+   state=lambda: (p.locator('body').aria_snapshot(),info.bounding_box(),active.bounding_box(),p.evaluate('scrollY'))
+   base=state()
+   r=info.bounding_box()
+   print(f,width,theme,'Rahmen',r,'Bild-SHA256/12',snap('Start'))
+   for key,end in [('Enter','Escape'),('Space','Enter')]:
+    p.goto(url+'?'+key)
+    p.keyboard.press('Tab')
+    assert focused(info)
+    pre=snap(key+'Vor')
+    p.keyboard.press(key)
+    assert opened() and focused(close)
+    during=snap(key+'Dialog')
+    p.keyboard.press(end)
+    dlg.wait_for(state='hidden')
+    print(key,end,'Fokus Schließen → Info',focused(info),'Stand gleich',base==state(),'Bilder',pre,during,snap(key+'Nach'))
+    p.keyboard.press('Tab')
+    assert focused(active)
+    p.keyboard.press('Space')
+    assert active.get_attribute('aria-pressed')=='true' and not dlg.is_visible()
+    p.keyboard.press('Space')
+    assert state()==base
+   for name,hit in [('Maus',p.mouse.click),('Touch',p.touchscreen.tap)]:
+    p.goto(url)
+    result=''
+    returns=0
+    for x,y in points:
+     hit(r['x']+x,r['y']+y)
+     if opened():
+      result+='+'
+      assert focused(close)
+      hit(*center(close))
+      dlg.wait_for(state='hidden')
+      returns+=int(focused(info))
+     else:result+='-'
+     if state()!=base:
+      print(name,x,y,"Abweichung",state()[0].replace("\n"," "))
+      snap(name+str(x)+"-"+str(y))
+      p.reload()
+      assert state()==base
+    hit(*center(active))
+    assert active.get_attribute('aria-pressed')=='true' and not dlg.is_visible()
+    on=state()
+    hit(*center(info))
+    assert opened()
+    hit(*center(close))
+    dlg.wait_for(state='hidden')
+    assert state()==on
+    hit(*center(active))
+    assert state()==base
+    print(name,result,'Rückfokus',returns,'/',result.count('+'),'Stand nach separater Gegenprobe gleich, Aktiv separat an → Info → aus OK')
+   p.close()

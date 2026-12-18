@@ -1,0 +1,112 @@
+BQ:488:P02:R01 PI07 BQ-PI07-E01 US02 T04 Sentinel QP01 R01 Entwurf #489 6b5b12e0
+Synthetisch, unabhängige Agentenprobe ohne Vorbefassung, keine Aktivierung 2026-12-18 12:42:32.660281+00:00
+Nur Maus, Eltern A, 1280x720, Chromium headless offline. Keine App, Geräte, Safari, VoiceOver oder Backendprüfung.
+Playwright 1.62.0 Chromium 143.0.7499.0
+K7 72dea4305f1f1a5873d35a8fba442206b576bc61b30b3cc75a6fda36a821ea16
+T04a K7 drücken True Ereignisse ['Bestätigung'] Soll 1
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - status: 1 Hilfe A
+OK
+T04b K7 drücken True Ereignisse [] Soll 1
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: 1 Hilfe A
+OK
+T04c K7 drücken False Ereignisse ['Bestätigung'] Soll 0
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+OK
+T04d K7 drücken True Ereignisse ['Entzug'] Soll 0
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Entzug - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+OK
+T04e K7 drücken True Ereignisse ['Fehler', 'Neuversuch', 'Bestätigung'] Soll 1
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Fehler - paragraph: Synthetisch · Eltern · A · Fehler | - button "Menü" | - button "Hilfe" | - status: "0"
+Neuversuch - paragraph: Synthetisch · Eltern · A · Neuversuch | - button "Menü" | - button "Hilfe" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - status: 1 Hilfe A
+OK
+T04f K7 drücken True Ereignisse ['Entzug', 'Bestätigung'] Soll 0
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Entzug - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - status: "0"
+OK
+M4 836dea6f79c517371499fbe9e7b8faae07729dbf6741ceec04faa48bd2ae732c
+T04a M4 drücken True Ereignisse ['Bestätigung'] Soll 1
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Abweichung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+FAIL Locator expected to have text '1 Hilfe A'
+Actual value: 0 
+Call log:
+  - Expect "to_have_text" with timeout 1500ms
+  - waiting for get_by_role("status")
+    15 × locator resolved to <output>0</output>
+       - unexpected value "0"
+
+Aria snapshot:
+- status: "0" []
+T04b M4 drücken True Ereignisse [] Soll 1
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: 1 Hilfe A
+OK
+T04c M4 drücken False Ereignisse ['Bestätigung'] Soll 0
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+OK
+T04d M4 drücken True Ereignisse ['Entzug'] Soll 0
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Entzug - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+OK
+T04e M4 drücken True Ereignisse ['Fehler', 'Neuversuch', 'Bestätigung'] Soll 1
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Fehler - paragraph: Synthetisch · Eltern · A · Fehler | - button "Menü" | - button "Hilfe" | - status: "0"
+Neuversuch - paragraph: Synthetisch · Eltern · A · Neuversuch | - button "Menü" | - button "Hilfe" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+Abweichung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - button "Hilfe" | - status: "0"
+FAIL Locator expected to have text '1 Hilfe A'
+Actual value: 0 
+Call log:
+  - Expect "to_have_text" with timeout 1500ms
+  - waiting for get_by_role("status")
+    15 × locator resolved to <output>0</output>
+       - unexpected value "0"
+
+Aria snapshot:
+- status: "0" []
+T04f M4 drücken True Ereignisse ['Entzug', 'Bestätigung'] Soll 0
+Start - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+offen - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+down - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - button "Hilfe" | - status: "0"
+Entzug - paragraph: Synthetisch · Eltern · A · Stand 12 | - button "Menü" | - status: "0"
+Bestätigung - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - status: "0"
+Ende - paragraph: Synthetisch · Eltern · A · Stand 13 | - button "Menü" | - status: "0"
+OK

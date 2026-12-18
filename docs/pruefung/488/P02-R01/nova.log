@@ -1,0 +1,50 @@
+BQ:488:P02:R01 PI07 BQ-PI07-E01 US02 T06 Nova QP02 R01 · synthetisch · Chromium 143.0.7499.0
+Relativ ab Rahmen links oben in CSS-px, + Dialog, - verfehlt [(22, 22), (0, 22), (43, 22), (22, 0), (22, 43), (2, 2), (41, 2), (2, 41), (41, 41), (5, 22), (38, 22)]
+D3 360 light Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 68cc2f1b2058
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Maus +++++++++++ Rückfokus 11 / 11 Stand gleich, Aktiv separat an → Info → aus OK
+Touch +++++++++++ Rückfokus 11 / 11 Stand gleich, Aktiv separat an → Info → aus OK
+B8 360 light Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 68cc2f1b2058
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Erstlauf Abbruch B8 Maus Zeile 65 AssertionError Stand ungleich. Nachlauf erfasst Abweichungen einzeln und setzt vor nächstem Versuch durch Neuladen zurück.
+BQ:488:P02:R01 PI07 BQ-PI07-E01 US02 T06 Nova QP02 R01 · synthetisch · Chromium 143.0.7499.0
+Relativ ab Rahmen links oben in CSS-px, + Dialog, - verfehlt [(22, 22), (0, 22), (43, 22), (22, 0), (22, 43), (2, 2), (41, 2), (2, 41), (41, 41), (5, 22), (38, 22)]
+D3 360 light Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 68cc2f1b2058
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Maus +++++++++++ Rückfokus 11 / 11 Stand gleich, Aktiv separat an → Info → aus OK
+Touch +++++++++++ Rückfokus 11 / 11 Stand gleich, Aktiv separat an → Info → aus OK
+B8 360 light Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 68cc2f1b2058
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder 12d84d939bed 0084c1caefb6 af3b0018cb83
+Maus 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus ++-+++++-+- Rückfokus 8 / 8 Stand gleich, Aktiv separat an → Info → aus OK
+Touch 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch ++-+++++-+- Rückfokus 8 / 8 Stand gleich, Aktiv separat an → Info → aus OK
+D3 960 dark Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 056b4c2a40ad
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Maus +++++++++++ Rückfokus 11 / 11 Stand gleich, Aktiv separat an → Info → aus OK
+Touch +++++++++++ Rückfokus 11 / 11 Stand gleich, Aktiv separat an → Info → aus OK
+B8 960 dark Rahmen {'x': 24, 'y': 63, 'width': 44, 'height': 44} Bild-SHA256/12 056b4c2a40ad
+Enter Escape Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Space Enter Fokus Schließen → Info True Stand gleich True Bilder b539ab54d093 9d0d11e55f22 89d1c259ea5b
+Maus 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Maus ++-+++++-+- Rückfokus 8 / 8 Stand gleich, Aktiv separat an → Info → aus OK
+Touch 43 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 41 41 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch 38 22 Abweichung - paragraph: Synthetisch · Erinnerung - button "Info Erinnerung": ⓘ - button "Aktiv" [pressed]
+Touch ++-+++++-+- Rückfokus 8 / 8 Stand gleich, Aktiv separat an → Info → aus OK
+Nova ohne Vorbefassung · Regeln.md vollständig · ATLAS-EL R03 6b321cdf · #489 6b5b12e0 QP02 R01 Entwurf · Register R02 236c22d5 Bedienung · Vorlage a53a8797.
+T06 Soll: Info öffnet auf 44×44 ohne Umschalten. Gegenprobe gleicher Start Erinnerung, Aktiv aus, 0 Scroll, Info ab (24,63), Aktiv ab (78,65.5). „Stand gleich“ in den Maus-/Touch-Summen gilt für die separate Gegenprobe nach Rücksetzen, keine Entwarnung für Fehlpunkte.
+2/2 synthetische Varianten. D3 bestanden 44/44 Öffnungen. B8 fehlgeschlagen 32/44. BQ-P02-T06-F01 hoch: (43,22), (41,41), (38,22) innerhalb Info schalten Aktiv ungewollt, kein Dialog binnen 300 ms. Reproduziert bei beiden Breiten und Eingaben. Technische Ursache offen. Tastatur 8/8 und alle geöffneten Dialoge mit Rückfokus. 
+Bildvergleich: Start je Breite identisch. Fokus gut sichtbar, nach Rückkehr gleiche Lage und Inhalt, D3 360 Enter ein Rasterpixel Unterschied am Fokus. Schließen-Rahmen berührt Textende. Aktiv im Fehlerbild visuell kaum unterscheidbar, Pixelabweichung am Nachbarschalter, [pressed] eindeutig.
+Nur lokale DE-Simulation, 360×420 hell und 960×420 dunkle Präferenz (Darstellung bleibt hell). Stichproben, keine Vollrasterprüfung. US, große Schrift, echte Geräte, Safari, VoiceOver, Synchronisation und App ungeprüft. Keine Aktivierung.
