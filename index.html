@@ -3308,13 +3308,39 @@ function startRound(k){
    the worked answer). Only the sheet result is written (sheetResult): first try right = ok, right after a
    tip, an example or a second try = help, otherwise = no. No normal answers, reviews of their own, bridges
    or badges on top - otherwise the task would count twice. Stars count like in every round. */
+// A stale button, a restored backup or a sync can introduce ambiguity even
+// after a round has started. Never turn a display label into an identifier.
+function selectedSheet(all,id){
+  if(typeof id!=='string'||!id)return;
+  const matches=all.filter(sh=>sh?.id===id);
+  if(matches.length!==1)return;
+  const sh=matches[0],code=sheetCode(sh);
+  if(code&&all.some(other=>other!==sh&&other.day===sh.day&&other.no===sh.no&&sheetCode(other)===code))return;
+  return sh;
+}
+function sheetTaskKey(q){
+  return q&&JSON.stringify([q.world,q.dueId,qId(q),levelOf(q)]);
+}
+function activeSheet(){
+  const round=state.sheet;
+  if(!round||round.child!==childNs())return;
+  const sh=selectedSheet(store.get('sheets',[]),round.id);
+  if(sh&&sh.items.length===round.n&&sh.items.every((it,i)=>sheetTaskKey(it.q)===round.keys[i]))return sh;
+}
+function sheetUnavailable(){
+  if(!state.sheet)return false;
+  const item=activeSheet()?.items[state.round[state.idx]?.sheetIndex];
+  if(item?.q&&!item.res)return false;
+  goBack();
+  return true;
+}
 function startSheetRound(id){
-  const sh=store.get('sheets',[]).find(s=>s.id===id); if(!sh) return;
+  const sh=selectedSheet(store.get('sheets',[]),id); if(!sh) return;
   const open=[];
   sh.items.forEach((it,i)=>{ if(it.res || !it.q) return; const q=neutralQ(it.q); if(!q) return;   // a stored copy that cannot be shown without private names stays open
     const c=JSON.parse(JSON.stringify(q)); ['challenge','accepted','warmup','bridge','bridgePart','bridgeSource','retry'].forEach(k=>delete c[k]); c.sheetIndex=i; open.push(c); });
   if(!open.length) return;
-  state.world='sheet'; state.sheet={id:sh.id, no:sh.no||0, n:sh.items.length};
+  state.world='sheet'; state.sheet={id:sh.id, no:sh.no||0, n:sh.items.length, child:childNs(), keys:sh.items.map(it=>sheetTaskKey(it.q))};
   state.round=open; state.idx=0; state.stars=0; state.streak=0;beginStarRound(); state.results=open.map(()=>null);
   state.noteShown=false; state.noteNow=null; state.pendingNote=null; state.back='home';
   $('#worldChip').textContent=kidSheetName(sh);
@@ -3323,7 +3349,7 @@ function startSheetRound(id){
 }
 /* the result of the current sheet task, once (a task already entered stays as it is) */
 function sheetDecide(ok){
-  const q=state.round[state.idx]; if(!state.sheet || !q || q.sheetDone) return;
+  const q=state.round[state.idx]; if(!state.sheet || !q || q.sheetDone || !activeSheet()) return;
   q.sheetDone=true;
   sheetResult(state.sheet.id, q.sheetIndex, !ok ? 'no' : (state.attempts===1 && !state.hinted && !state.exampled && !q.assisted) ? 'ok' : 'help');
 }
@@ -3733,7 +3759,7 @@ function showHint(){
   snapshot();
 }
 function showWorked(){
-  if(state.answered) return;
+  if(state.answered||sheetUnavailable()) return;
   const q=state.round[state.idx], beforeTry=state.attempts===0, de=q.world==='anleitung';
   if(state.sheet){ state.evidenceRecorded=true; sheetDecide(false); }   // a sheet task: "not yet", nothing else is written
   else {
@@ -3761,7 +3787,7 @@ function showWorked(){
   snapshot();
 }
 function answerMC(i){
-  if(state.answered) return;
+  if(state.answered||sheetUnavailable()) return;
   if(state.rejected.includes(i)) return;
   const q=state.round[state.idx], ok=i===q.answer;
   observeAttempt(q,ok,q.options[i]);
@@ -3786,7 +3812,7 @@ function answerMC(i){
   snapshot();
 }
 function answerTyped(){
-  if(state.answered) return;
+  if(state.answered||sheetUnavailable()) return;
   const q=state.round[state.idx], ok=String(+state.typed)===q.answer;
   observeAttempt(q,ok,state.typed);
   if(!ok && state.attempts===1 && !state.hinted){ hintFeedback(q,state.typed); return; }
@@ -3809,7 +3835,7 @@ function toggleOrder(i){
   $('#checkOrder').disabled=state.picked.length!==state.round[state.idx].items.length;
 }
 function checkOrder(){
-  if(state.answered) return;
+  if(state.answered||sheetUnavailable()) return;
   const q=state.round[state.idx];
   const ok=state.picked.every((v,k)=>v===q.correct[k]);
   observeAttempt(q,ok,state.picked.map(i=>q.items[i]));
@@ -3836,6 +3862,7 @@ function checkOrder(){
 }
 function next(){
   if(!state.answered) return;
+  if(state.sheet&&!activeSheet()){goBack();return;}
   if(state.idx<state.round.length-1){ state.idx++; renderQuestion(); } else if(parentPreview)endParentPreview(); else showResults();
 }
 function showResults(){
@@ -3852,7 +3879,7 @@ function showResults(){
   const T=PRAISE_TEXT[contentLanguage()];
   const head=T.heading+(name?', '+name:'')+'!';
   let msg=T.correct(s,n)+' '+T.continue;
-  if(state.sheet){ const left=((store.get('sheets',[]).find(x=>x.id===state.sheet.id)||{items:[]}).items).filter(i=>!i.res).length;
+  if(state.sheet){ const left=((activeSheet()||{items:[]}).items).filter(i=>!i.res).length;
     msg=left?T.sheetMore:T.sheetDone; }
   else if(s>best && best>0) msg+=T.best;
   $('#resHead').textContent=head; $('#resMsg').textContent=msg;
@@ -4459,7 +4486,10 @@ function buildSheet(only){
   // a running number makes paper and app match, also for two sheets on the same day
   const no=(+store.get('sheetNo',0)||0)+1; store.set('sheetNo',no);
   const sheet={id:'s-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''), day:dayKey(), no, items:items.map(q=>({q:q, res:null})), writing:german?'de':'en'};
-  const all=store.get('sheets',[]); all.push(sheet); store.set('sheets', all.slice(-8));
+  const all=store.get('sheets',[]); all.push(sheet);
+  // Never leave one half of a known collision looking unique after eviction.
+  const expired=new Set(all.slice(0,-8).map(sh=>sh.id));
+  store.set('sheets',all.slice(-8).filter(sh=>!expired.has(sh.id)));
   eventHook('sheet_created', {sheet:sheet.id, day:sheet.day, no, writing:sheet.writing, items:sheet.items});
   return sheet;
 }
@@ -4667,7 +4697,7 @@ async function sheetPdf(sheet){
 const RES_T={de:{ok:'✓ Richtig', help:'🤝 Mit Hilfe', no:'↻ Noch nicht'}, en:{ok:'✓ Correct', help:'🤝 With help', no:'↻ Not yet'}};
 function sheetResult(sheetId, idx, res){
   if(!RES_T.en[res]) return;
-  const all=store.get('sheets',[]), sh=all.find(s=>s.id===sheetId), it=sh && sh.items[idx]; if(!it || !it.q || it.res) return;
+  const all=store.get('sheets',[]), sh=selectedSheet(all,sheetId), it=sh && sh.items[idx]; if(!it || !it.q || it.res) return;
   const q=it.q, key=sheetId+':'+idx;
   if(res==='ok') recordAnswer(q,true,key);
   else if(res==='help') recordAnswer(Object.assign({},q,{assisted:true}),true,key);
@@ -4682,7 +4712,7 @@ function sheetResult(sheetId, idx, res){
 }
 function discardSheet(sheetId){
   if(!parentAccess) return;
-  const all=store.get('sheets',[]), sh=all.find(s=>s.id===sheetId); if(!sh || sh.items.some(i=>i.res)) return;
+  const all=store.get('sheets',[]), sh=selectedSheet(all,sheetId); if(!sh || sh.items.some(i=>i.res)) return;
   if(!confirm(PL()==='de'?'Dieses Blatt verwerfen? Es zählt dann einfach nicht.':'Discard this sheet? It simply won’t count.')) return;
   store.set('sheets', all.filter(s=>s!==sh)); eventHook('sheet_discarded', {sheet:sheetId}); renderSheets();
 }
@@ -6234,7 +6264,7 @@ function parentHomeHTML(){
       ${list.length?`<span class="pdots">${list.map(parentMark).join('')}</span>`:''}</button>`;
   };
   const wait=isTeacher()?[]:waitingSheets(),w=wait[wait.length-1];
-  const note=w?`<p class="phow psheet-note">📄 ${wait.length===1?(de?`${sheetName(w)} ist noch offen.`:`${sheetName(w)} is still open.`):(de?`${wait.length} Übungsblätter sind noch offen.`:`${wait.length} practice sheets are still open.`)} ${de?'Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“.':'Your child enters the answers: start page → “My sheets”.'} <button type="button" class="bq-button btn small" data-opensheet="${w.id}">${de?'Stand ansehen':'See progress'}</button></p>`:'';
+  const note=w?`<p class="phow psheet-note">📄 ${wait.length===1?(de?`${sheetName(w)} ist noch offen.`:`${sheetName(w)} is still open.`):(de?`${wait.length} Übungsblätter sind noch offen.`:`${wait.length} practice sheets are still open.`)} ${de?'Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“.':'Your child enters the answers: start page → “My sheets”.'} <button type="button" class="bq-button btn small" data-opensheet="${esc(w.id)}">${de?'Stand ansehen':'See progress'}</button></p>`:'';
   const noKid=accountsOn()&&!viewedKid()?myKidsNote():'';if(noKid)return noKid;
   // The same scope as glanceHTML gates all learning shortcuts, even with cached data.
   const grant=viewerGrant(),canReadLearning=!grant||grant.scope.includes('learning');
@@ -6478,16 +6508,20 @@ function sheetState(sh){
   if(n) return 'part';
   return daysBetween(sh.day, dayKey())>14 ? 'stale' : 'open';
 }
-const waitingSheets = () => store.get('sheets',[]).filter(sh=>['open','part'].includes(sheetState(sh)));
+const waitingSheets = () => store.get('sheets',[]).filter((sh,i,all)=>selectedSheet(all,sh.id)&&['open','part'].includes(sheetState(sh)));
 function sheetsPageHTML(){
   const T=PT[PL()], de=PL()==='de', R=RES_T[PL()], rank={open:0,part:0,stale:1,done:2};
   const all=store.get('sheets',[]).slice().reverse().sort((a,b)=>rank[sheetState(a)]-rank[sheetState(b)]);
   if(!all.length) return `<h2>${de?'Übungsblätter':'Practice sheets'} <button type="button" class="info-btn" data-help="sheets" aria-label="Info">ⓘ</button></h2><p>${de?'Noch kein Übungsblatt. Auf der Startseite „📄 Practice sheet (PDF / print)“ antippen.':'No practice sheet yet. Tap “📄 Practice sheet (PDF / print)” on the start page.'}</p>`;
+  const readable=all.filter(sh=>selectedSheet(all,sh.id));
+  const notice=readable.length===all.length?'':'<p class="phow" data-sheet-conflict>'+(de?
+    'Big Quest kann die Antworten diesen Blättern nicht eindeutig zuordnen. Sie können ein neues Übungsblatt erstellen.':
+    'Big Quest can’t match the answers to these sheets. You can create a new practice sheet.')+'</p>';
   // A10 (02.11.): grown-ups only see the state - the child enters the answers itself (startSheetRound)
   const label={de:{open:'noch nicht angefangen',part:'in Arbeit',done:'fertig ✓',stale:'nicht eingetragen – zählt nicht, ist in Ordnung'},en:{open:'not started yet',part:'In progress',done:'done ✓',stale:'not entered – doesn’t count, and that’s fine'}}[de?'de':'en'];
-  return `<h2>${de?'Übungsblätter':'Practice sheets'} <button type="button" class="info-btn" data-help="sheets" aria-label="Info">ⓘ</button></h2><p class="bq-muted" data-parent-sheet-intro>${de?`gleicher Fokus, gleiche Learning goals · ${esc(playerName()||viewedKid()||'')} trägt die Antworten unter „My sheets“ ein`:`same focus, same Learning goals · ${esc(playerName()||viewedKid()||'')} enters the answers under “My sheets”`}</p><p class="phow">${T.howSheets}</p>`+all.map(sh=>{
+  return `<h2>${de?'Übungsblätter':'Practice sheets'} <button type="button" class="info-btn" data-help="sheets" aria-label="Info">ⓘ</button></h2><p class="bq-muted" data-parent-sheet-intro>${de?`gleicher Fokus, gleiche Learning goals · ${esc(playerName()||viewedKid()||'')} trägt die Antworten unter „My sheets“ ein`:`same focus, same Learning goals · ${esc(playerName()||viewedKid()||'')} enters the answers under “My sheets”`}</p><p class="phow">${T.howSheets}</p>`+notice+readable.map(sh=>{
     const st=sheetState(sh), n=sh.items.filter(i=>i.res).length;
-    return `<details class="psheet ${st==='done'?'bq-disclosure':'bq-inline-disclosure'} ${st}" data-sheetid="${sh.id}"${state.psheetOpen===sh.id?' open':''}><summary><div class="bq-sheet-row"><div><strong>${sheetName(sh)}</strong><p class="bq-muted">${esc(practiceSubjects(uniq(sh.items.map(it=>it.q.world).filter(Boolean))))}</p></div><div class="bq-sheet-progress"><progress value="${n}" max="${sh.items.length}" aria-label="${n} ${de?'von':'of'} ${sh.items.length}"></progress><span class="bq-muted">${n} ${de?'von':'of'} ${sh.items.length}</span></div><div class="bq-sheet-status"><span class="psheet-st">${label[st]}</span>${n?'':`<button type="button" class="bq-button bq-button--secondary bq-button--small" data-discard="${sh.id}">${de?'Verwerfen':'Discard sheet'}</button>`}</div></div></summary>${st==='done'?'<div class="bq-disclosure__body"><div class="bq-stack">':''}`
+    return `<details class="psheet ${st==='done'?'bq-disclosure':'bq-inline-disclosure'} ${st}" data-sheetid="${esc(sh.id)}"${state.psheetOpen===sh.id?' open':''}><summary><div class="bq-sheet-row"><div><strong>${sheetName(sh)}</strong><p class="bq-muted">${esc(practiceSubjects(uniq(sh.items.map(it=>it.q.world).filter(Boolean))))}</p></div><div class="bq-sheet-progress"><progress value="${n}" max="${sh.items.length}" aria-label="${n} ${de?'von':'of'} ${sh.items.length}"></progress><span class="bq-muted">${n} ${de?'von':'of'} ${sh.items.length}</span></div><div class="bq-sheet-status"><span class="psheet-st">${label[st]}</span>${n?'':`<button type="button" class="bq-button bq-button--secondary bq-button--small" data-discard="${esc(sh.id)}">${de?'Verwerfen':'Discard sheet'}</button>`}</div></div></summary>${st==='done'?'<div class="bq-disclosure__body"><div class="bq-stack">':''}`
       +sh.items.map((it,i)=>`<div class="bq-table-row" data-parent-sheet-result-row><span class="q" data-parent-sheet-question>${i+1}. ${esc(strip(sheetPrompt(it.q)).slice(0,140))}</span><span class="sres${it.res?' '+it.res:''} bq-badge bq-badge--${it.res==='ok'?'success':it.res==='help'?'info':it.res==='no'?'warning':'info'}" data-parent-sheet-result>${it.res&&R[it.res]?R[it.res]:(de?'○ noch offen':'○ still open')}</span></div>`).join('')
       +(st==='done'?'</div></div>':'')+'</details>';
   }).join('');
@@ -6500,7 +6534,10 @@ function renderMySheets(){
   box.hidden=!list.length;
   box.innerHTML=list.length?`<div class="eyebrow">📝 My sheets</div>`+list.map(sh=>{ const n=sh.items.filter(i=>i.res).length;
     return `<button type="button" class="bq-button btn" data-mysheet="${esc(sh.id)}">📝 ${esc(kidSheetName(sh))} – ${n?`${n} of ${sh.items.length} done, go on`:'enter my answers'}</button>`; }).join(''):'';
-  box.querySelectorAll('[data-mysheet]').forEach(b=>b.addEventListener('click',()=>startSheetRound(b.dataset.mysheet)));
+  const child=childNs();
+  box.querySelectorAll('[data-mysheet]').forEach(b=>b.addEventListener('click',()=>{
+    if(child===childNs())startSheetRound(b.dataset.mysheet);
+  }));
 }
 /* The move to IDs failed on this device: grown-ups see it calmly, with a way to try again. */
 function migrCanRetry(){ const m=migrState(); return parentAccess && !isTeacher() && (!accountsOn()||canBackup()) && !!m && (!m.ok || m.audio==='fehler'); }
@@ -7784,9 +7821,10 @@ function renderSheets(){
         document.getElementById(b.id)?.focus({preventScroll:true});
     },{once:true});
   }));
-  body.querySelectorAll('[data-discard]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();discardSheet(b.dataset.discard);}));
+  const sheetChild=childNs();
+  body.querySelectorAll('[data-discard]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(sheetChild===childNs())discardSheet(b.dataset.discard);}));
   body.querySelectorAll('details.psheet').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) state.psheetOpen=d.dataset.sheetid; else if(state.psheetOpen===d.dataset.sheetid) state.psheetOpen=null; }));
-  body.querySelectorAll('[data-opensheet]').forEach(b=>b.addEventListener('click',()=>{ state.psheetOpen=b.dataset.opensheet;navigateParent('#eltern/steuerung'); const d=$('#aboutBody details.psheet[data-sheetid="'+b.dataset.opensheet+'"]');openReadingTarget(d); }));
+  body.querySelectorAll('[data-opensheet]').forEach(b=>b.addEventListener('click',()=>{ if(sheetChild!==childNs()||!selectedSheet(store.get('sheets',[]),b.dataset.opensheet))return; state.psheetOpen=b.dataset.opensheet;navigateParent('#eltern/steuerung'); const d=$('#aboutBody details.psheet[data-sheetid="'+b.dataset.opensheet+'"]');openReadingTarget(d); }));
   body.querySelectorAll('[data-backup]').forEach(b=>b.addEventListener('click',makeBackup));
   body.querySelectorAll('[data-pyear]').forEach(b=>b.addEventListener('click',()=>answerSchoolYear(b.dataset.pyear)));
   const rf=$('#pRestoreFile');
