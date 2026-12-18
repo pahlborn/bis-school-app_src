@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors
+not ok 1 - C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors
+  ---
+  duration_ms: 1280.155341
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/eltern-styleguide-c20.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/d06r02/app/docs/styleguide/lieferung1-bilder/kopf-1-child-1280-dark.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20.test.mjs:14:177)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors
+not ok 2 - Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors
+  ---
+  duration_ms: 3044.289993
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/eltern-styleguide-teil3.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/d06r02/app/docs/styleguide/lieferung1-bilder/kopf-1-child-1280-dark.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/eltern-styleguide-teil3.test.mjs:83:2)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 3 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 3462.166039
+  type: 'test'
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+ok 4 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 5202.662795
+  type: 'test'
+  ...
+# Subtest: HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+ok 5 - HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+  ---
+  duration_ms: 38169.564111
+  type: 'test'
+  ...
+# Exact function bytes protected: 534; enumerated UI changes: bqPresent, setFocusMode, toggleFocus, renderFun, profileAdminHTML, mySchoolAdminHTML, bindStoryCap, basisHTML, glanceHTML, parentHomeHTML, legendHTML, parentQuestStatus, parentQuestJourney, parentPracticeStatus, parentSubjectHTML, sheetsPageHTML, grantsHTML, backupDataHTML, backupHTML, extrasHTML, settingDialogButton, personal
+# D-US05 QA-T01 UTC 2026-12-18T19:32:41.271Z
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 52719.90967

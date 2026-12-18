@@ -1,0 +1,114 @@
+TAP version 13
+# Subtest: \#456 · D-06 exact D-U01 inverse and single-mutation controls
+ok 1 - \#456 · D-06 exact D-U01 inverse and single-mutation controls
+  ---
+  duration_ms: 953.044879
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 de · recovery, cancel and confirm header Help
+ok 2 - D-06 A01-01 de · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 1391.407766
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+ok 3 - D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 586.68769
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+ok 4 - D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 622.050999
+  type: 'test'
+  ...
+# Subtest: D-06 R02 de · legacy evaluation URL also closes immediately after removal
+ok 5 - D-06 R02 de · legacy evaluation URL also closes immediately after removal
+  ---
+  duration_ms: 530.003155
+  type: 'test'
+  ...
+# Subtest: D-06 R02 de · distinguish a valid initialization from cached or invalid names
+ok 6 - D-06 R02 de · distinguish a valid initialization from cached or invalid names
+  ---
+  duration_ms: 770.843723
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 de · 320 × 650 keyboard ring including offset
+ok 7 - D-06 A01-04 de · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 504.934213
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 de · instructions match actual Back and retry controls
+ok 8 - D-06 A01-05 de · instructions match actual Back and retry controls
+  ---
+  duration_ms: 543.990941
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 en · recovery, cancel and confirm header Help
+ok 9 - D-06 A01-01 en · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 785.438145
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+ok 10 - D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 610.564398
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+ok 11 - D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 556.415837
+  type: 'test'
+  ...
+# Subtest: D-06 R02 en · legacy evaluation URL also closes immediately after removal
+ok 12 - D-06 R02 en · legacy evaluation URL also closes immediately after removal
+  ---
+  duration_ms: 690.306357
+  type: 'test'
+  ...
+# Subtest: D-06 R02 en · distinguish a valid initialization from cached or invalid names
+ok 13 - D-06 R02 en · distinguish a valid initialization from cached or invalid names
+  ---
+  duration_ms: 593.235297
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 en · 320 × 650 keyboard ring including offset
+ok 14 - D-06 A01-04 en · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 438.831005
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 en · instructions match actual Back and retry controls
+ok 15 - D-06 A01-05 en · instructions match actual Back and retry controls
+  ---
+  duration_ms: 523.141476
+  type: 'test'
+  ...
+# Subtest: D06: reliable cause, unknown if ambiguous or unrelated
+ok 16 - D06: reliable cause, unknown if ambiguous or unrelated
+  ---
+  duration_ms: 7.523092
+  type: 'test'
+  ...
+# Subtest: D06: only authorized first names and localized messages
+ok 17 - D06: only authorized first names and localized messages
+  ---
+  duration_ms: 2.130493
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10818.787139

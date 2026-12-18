@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
+import {withoutD06,invertD06Functions} from './d06-inversen.mjs';
 import pin from './fixtures/d-u01-allowance.json' with {type:'json'};
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
@@ -18,10 +19,12 @@ export function reviewedN01(){
 }
 
 export function withoutDU01(file,source){
+  source=withoutD06(file,source);
   return file==='index.html'&&sha(source)===pin.after?reviewedN01():source;
 }
 
 export function invertDU01Functions(actual){
+  actual=invertD06Functions(actual);
   const before={...actual};
   for(const [name,{after,range}] of Object.entries(pin.functions)){
     if(typeof actual[name]==='string'&&sha(actual[name])===after)
