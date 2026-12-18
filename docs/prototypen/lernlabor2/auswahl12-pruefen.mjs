@@ -8,15 +8,15 @@ import {createHash} from 'node:crypto';
 import {chromium} from '/workspace/work/node_modules/playwright/index.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url)),root=path.resolve(here,'../../..');
-const base='753acd3d41e353ade79b0a581b51c56a3e524cc1';
+const base='bb8966e24d5ae9968b39987077d81ed8b4dd8abb';
 const selected=['G3-TIME-READ','G3-TIME-SET','G3-TIME-TRANSLATE','G3-NUM-READ','G3-OPS-COMPENSATE','G3-OPS-COLUMN-SUB','G3-FRAC-READ','G3-MONEY-CHANGE','G3-MEASURE-SCALE','G3-DATA-GRAPH-READ','G3-DATA-VENN','G3-DATA-POPULATION'];
-const english=new Set(['G3-TIME-TRANSLATE','G3-OPS-COLUMN-SUB','G3-DATA-GRAPH-READ']);
+const english=new Set(['G3-TIME-TRANSLATE','G3-OPS-COLUMN-SUB','G3-DATA-GRAPH-READ','G3-DATA-VENN']);
 const startedAt=new Date().toISOString(),runId='lauf-'+startedAt.replace(/[-:.]/g,'');
 const out=path.join(here,'belege-r2-teil-a',runId);await fs.mkdir(out,{recursive:true});
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const old=p=>execFileSync('git',['show',base+':'+p],{cwd:root,encoding:'utf8',maxBuffer:12e6});
 const html=await fs.readFile(path.join(here,'../lernlabor2.html'),'utf8');
-const run={task:'BQ-LL2-NACHARBEIT-R2-20261217 V1 / Teil A',executor:'Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad',runId,startedAt,command:'node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),worktreeChangesAtStart:execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),base,htmlSha256:hash(html),node:process.version,cases:[],checks:[],screenshots:[],limits:['iPad, Touch and Safari NOT_TESTED: R2 requires Peter feedback; this run uses mouse only','No learning-effect evidence','Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review','Nonselected model regression is not a full visual or interaction re-test of all catalog entries','No CI, merge, publishing, or external Claude review claimed']};
+const run={task:'Gemeinsam 18.12.2026 / A gegenüber PR 476',executor:'Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad',runId,startedAt,command:'node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs',sourceCommit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),worktreeChangesAtStart:execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),base,htmlSha256:hash(html),node:process.version,cases:[],checks:[],screenshots:[],limits:['iPad, Touch and Safari NOT_TESTED: R2 requires Peter feedback; this run uses mouse only','No learning-effect evidence','Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review','Nonselected model regression is not a full visual or interaction re-test of all catalog entries','No CI, merge, publishing, or external Claude review claimed']};
 const record=(id,observed)=>run.checks.push({id,status:'LOCALLY_PASSED',observed});
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox']});run.browser=browser.version();
 async function pageAt(width=1280,touch=false,source=html){
@@ -87,8 +87,13 @@ function assertSameStructure(a,b){
 }
 async function scopeRegression(){
  const p='docs/prototypen/lernlabor2/';
- const unchanged=[...execFileSync('git',['ls-tree','-r','--name-only',base,'docs/quellen/lernlabor'],{cwd:root,encoding:'utf8'}).trim().split('\n'),p+'bq-module.mjs',p+'bq-inventar.mjs',p+'bq-hinweisbindung.mjs',p+'bq-bestand-main793b95c.json',p+'bq-hinweis-freigaben.json',p+'bq-studios-main793b95c.json','docs/konzept/lernlabor2-grade3-quellenmatrix.json','docs/konzept/lernlabor2-grade3-quellenmatrix.md','docs/prototypen/lernaufgaben-ui-agnostisch.html'];
+ const unchanged=[...execFileSync('git',['ls-tree','-r','--name-only',base,'docs/quellen/lernlabor'],{cwd:root,encoding:'utf8'}).trim().split('\n'),p+'bq-inventar.mjs',p+'bq-bestand-main793b95c.json',p+'bq-hinweis-freigaben.json',p+'bq-studios-main793b95c.json','docs/konzept/lernlabor2-grade3-quellenmatrix.json','docs/konzept/lernlabor2-grade3-quellenmatrix.md','docs/prototypen/lernaufgaben-ui-agnostisch.html'];
  for(const f of unchanged){const bytes=await fs.readFile(path.join(root,f)),before=execFileSync('git',['show',base+':'+f],{cwd:root,maxBuffer:40e6});assert.equal(hash(bytes),hash(before),'Out-of-scope file changed: '+f);}
+ // The BQ renderer and audit note changed. Preserve every byte outside the hint and audit text.
+ for(const [file,start,end] of [['bq-module.mjs',' function hint(task)',' const hintCount='],['bq-hinweisbindung.mjs','boundary:',null]]){
+  const keep=x=>{assert(x.includes(start)&&(!end||x.includes(end)));return x.slice(0,x.indexOf(start))+(end?x.slice(x.indexOf(end)):'');};
+  assert.equal(keep(await fs.readFile(path.join(here,file),'utf8')),keep(old(p+file)));
+ }
  const parse=h=>JSON.parse(h.match(/<script type="application\/json" id="ll2-data">([\s\S]*?)<\/script>/)[1]);
  const oldHtml=old('docs/prototypen/lernlabor2.html'),before=parse(oldHtml),after=parse(html);assert.deepEqual(after.inventory,before.inventory);assert.deepEqual(after.matrix,before.matrix);assert.deepEqual(after.studioData,before.studioData);
  const oldPage=await pageAt(1280,false,oldHtml),newPage=await pageAt();
@@ -97,18 +102,32 @@ async function scopeRegression(){
    const task=M.generate(c.id,v),result={id:c.id,v,task,solution:M.solution(task),routes:[]};for(const route of task.routes){const state=M.initial(task,route);result.routes.push({route,state,evaluation:M.evaluate(task,route,state)});}result.parallel=M.parallel(task);cases.push(result);
   }return cases;
  },selected);
- const a=await capture(oldPage.page),b=await capture(newPage.page);assert.deepEqual(b,a,'Nonselected generated/model behavior changed');
- record('SCOPE: original PDFs/V12/matrix/BQ and all nonselected initial/model/solution/parallel cases unchanged',{bytewiseFiles:unchanged.length,nonselectedEntries:297,instances:a.length,digest:hash(JSON.stringify(a)),embeddedBqAndMatrixUnchanged:true});
+ const a=await capture(oldPage.page),b=await capture(newPage.page);
+ // The sole new initial field outside the 12 types is an empty retry history in B.
+ for(const item of a.filter(x=>x.id==='G3-CODE-CONCURRENT'))item.routes.find(x=>x.route==='code-build').state.attempts=[];
+ assert.equal(new Set(a.map(x=>x.id)).size,297);assert.deepEqual(b,a,'Nonselected generated/model behavior changed');
+ record('SCOPE: PDFs/V12/matrix/BQ inventory unchanged. 297 initial/model/solution/parallel entries vs #476 including expected new empty retry history',{bytewiseFiles:unchanged.length,nonselectedEntries:297,instances:a.length,digest:hash(JSON.stringify(a)),embeddedBqAndMatrixUnchanged:true});
  assert.deepEqual(oldPage.errors,[]);assert.deepEqual(newPage.errors,[]);await oldPage.context.close();await newPage.context.close();
 }
 async function selectedCases(){
  for(const id of selected)for(const variant of [0,1])for(const language of (english.has(id)?['de','en']:['de']))for(const width of (language==='de'?[1280,390]:[390])){
   const {page,context,errors,requests}=await pageAt(width);const entry={id,variant,language,width,images:{},emptyChecks:[]};
-  const shot=async label=>{if(width===1280||language==='en')entry.images[label]=await picture(page,`${id}-v${variant}-${language}-${width}-${label}`);};
+  const shot=async label=>{if(id==='G3-DATA-VENN'||width===1280||language==='en')entry.images[label]=await picture(page,`${id}-v${variant}-${language}-${width}-${label}`);};
   try{
    await choose(page,id,variant,language);const before=await current(page);entry.seed=before.task.seed;entry.prompt=await page.locator('#task-prompt').innerText();
    for(const route of before.task.routes){
     await page.locator(`#route-switch-${route}`).click();const check=page.locator(`[data-way="${route}"] [data-action=check]`);if(await check.count()===0)throw Error('Missing check button for '+route);
+    if(id==='G3-DATA-VENN'){
+     const de=language==='de',rule=de?'durch 3 teilbar':'divisible by 3',first=de?'gerade':'even';
+     const active=page.locator(`[data-way="${route}"]`);
+     const visible=(await active.innerText()).replace(/\s+/g,' ');assert(visible.includes(rule));assert(!/∩|Vielfache|multiple of 3/i.test(visible));
+     assert.deepEqual((await active.locator('.dlc-region strong').allTextContents()).sort(),(de?['weder gerade noch durch 3 teilbar','nur durch 3 teilbar','nur gerade','gerade und durch 3 teilbar']:['neither even nor divisible by 3','divisible by 3 only','even only','even and divisible by 3']).sort());
+     if(route==='venn'){
+      const svg=active.locator('.dlc-venn svg');assert.equal(await svg.locator('circle').count(),2);
+      assert.deepEqual((await svg.locator('text').allTextContents()).map(t=>t.trim().replace(/\s+/g,' ')),[first,rule]);
+      assert((await svg.getAttribute('aria-label')).includes(rule));await shot('kreise');
+     }
+    }
     await check.click();const text=await page.locator(`#feedback-${route}`).innerText();assert(language==='de'?/^Ergänze\b/.test(text):/^(?:Add|Enter|Complete|Fill)\b/.test(text),`Empty ${route}: ${text}`);entry.emptyChecks.push({route,text});
    }
    await page.locator(`#route-switch-${before.task.defaultRoute||before.task.routes[0]}`).click();
@@ -132,6 +151,10 @@ async function selectedCases(){
    }
    await page.locator('#show-solution').click();entry.solution=await supportText(page);await shot('solution');await fits(page);
    if(id==='G3-MONEY-CHANGE'){const coins=await page.locator('#support-panel .nmg-coin').allTextContents();assert(coins.length>0);assert(coins.every(n=>before.task.seed.denoms.includes(Number(n.trim()))),'Rendered own-solution coin outside set');}
+   if(id==='G3-DATA-VENN'){
+    const rule=language==='de'?'durch 3 teilbar':'divisible by 3';
+    for(const text of [entry.prompt,two,before.task.paper[language],entry.otherText,entry.solution]){assert(text.includes(rule),text);assert(!/∩|Vielfache|multiple of 3/i.test(text),text);}
+   }
    assert(!/Nicht rot umfasst auch andere Farben|Not red includes|Am Balken liest|5\s*\/\s*9\s*\/\s*14/i.test(entry.solution),'Old B1/B2 defect remains');
    if(id==='G3-DATA-GRAPH-READ'&&variant===0)assert(language==='de'?entry.solution.includes('3,5')&&!entry.solution.includes('3.5'):entry.solution.includes('3.5'),'Graph number not formatted for language');
    assert.deepEqual((await current(page)).ways,ownBeforeSolution,'Solution altered own work');
