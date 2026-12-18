@@ -18,8 +18,16 @@ import {birthdayOnly} from './sicherung.mjs';
 //
 // Names: helpers start with "le"/"LE" because all modules and index.html share one scope in the app.
 
-import { derive } from './ableitung.mjs';
+import { derive, abSheetConflicts } from './ableitung.mjs';
 import { effectiveTime,mergeLog,lastWins } from './ereignisse.mjs';
+
+// Keep V1 ordering and restore checks inside the event-enabled build.
+// Read the legacy base only when a restore can have replaced a paper.
+export function leSheetEvents(events, now, initial) {
+  const ordered = mergeLog([events], now).events;
+  const restored = ordered.some(e => e.type === 'restore_state' && e.payload.field === 'learning');
+  return {ordered, blocked: restored ? abSheetConflicts(ordered, initial()).blocked : new Set()};
+}
 
 /* the child's values that come from its log (werkzeug/speicherstellen.json: bereich kind/eltern, abgleich protokoll,
    abgeleitet or letzte-gilt; tests/module/lesen.test.mjs compares both lists). Not here: treeStage (a device note:

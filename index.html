@@ -5805,9 +5805,8 @@ function sheetHistory(){
   const latest=new Map(),events=log.liste();
   const view={version,latest,blocked:new Set()};
   if(events.some(e=>e?.type==='sheet_result'&&e.payload?.res==='no'||e?.type==='restore_state'&&e.payload?.field==='learning')){
-    const ordered=mergeLog([events],Date.now()).events;
-    if(ordered.some(e=>e.type==='restore_state'&&e.payload.field==='learning'))
-      view.blocked=abSheetConflicts(ordered,evKindBasis(evPre())?.sheets).blocked;
+    const {ordered,blocked}=leSheetEvents(events,Date.now(),()=>evKindBasis(evPre())?.sheets);
+    view.blocked=blocked;
     for(const {type,payload:p} of ordered){
       if(type==='restore_state'&&p.field==='learning')latest.clear();
       if(type==='sheet_result'&&p.res==='no')latest.set(p.qid,'sheet');

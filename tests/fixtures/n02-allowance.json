@@ -3,7 +3,7 @@
   "files": {
     "index.html": {
       "before": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
-      "after": "9b48a0e215a3d645e0dc1dcfa2f12b1b300fa41b51dda3d47a896a155d4555ce"
+      "after": "f39ef55ef1fd461fe569b427b780e99ebd1a6fb3ee8cf58462f8d1627cd9b774"
     },
     "src/module/ableitung.mjs": {
       "before": "ecf0f56f532454f1f17c0e92c4bba286f1f6d0fedb4e799fcebd8aadf3d70947",
@@ -11,7 +11,7 @@
     },
     "src/module/lesen.mjs": {
       "before": "b5b2d32ffae2fd9d5993210ee44be07e480bff32c427f6670a4f17e7c3f33d5f",
-      "after": "9eb0656e9270e1566d6b517dc64d3ceed0586482b8f69dffcec6ec65a7eb07a4"
+      "after": "f986f23597f43cf5c635c86f2ac015181614ec79189df9e903bb58318f2961b6"
     }
   },
   "functions": {
@@ -142,7 +142,7 @@
       ]
     },
     "sheetHistory": {
-      "after": "7eba53085318c1e7f5eace2a664d1141c35dca29728bcd9aa0dcd250c24e63e1"
+      "after": "a64cbbd5b55b66509df807cb6ae928b4fe7a26eb72b0279f30701bb954cc1f5c"
     },
     "parentPractice": {
       "after": "2464c5c0a1e2b201ad726c8f5a82c89acf844ff98fa472e7d4a06ee2af966516",
