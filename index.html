@@ -7680,6 +7680,17 @@ function parentUpdateKey(){
     location.hash,parentContextKey(parentContext()),state.routeKidUnavailable,kontoNeuAnmelden(),
     id,!!access,access?.owner,g?.id,g?.scope,g?.until,!!settingChild(),canBackup()]);
 }
+// A grant can lapse on the same child URL. Discard that page through the
+// existing route guard so a new, permitted profile action is still possible.
+function refreshUnavailableRoute(){
+  const id=state.routeKidId;
+  if(KONTO_UI&&parentAccess&&state.screen==='about'&&state.aboutTab==='sheets'&&
+     id&&!state.routeKidUnavailable&&parentRoute()?.kid===id&&!parentKidAccess(id)){
+    closeParentPopup(false);
+    return applyParentRoute();
+  }
+  return false;
+}
 function parentPosition(body,el){
   const attributes=[...el.attributes].filter(a=>a.name==='href'||a.name==='id'||a.name.startsWith('data-')&&!a.name.startsWith('data-bq-'));
   const path=readingPath(el,body);
@@ -7741,6 +7752,7 @@ function parentUpdate(update){
   const key=parentUpdateKey();
   if(!key||key!==parentDisplayKey){
     if(activeParentPopup?.popup.id==='pMenuPopup')closeParentPopup(false);
+    if(refreshUnavailableRoute())return;
     return update();
   }
   const body=$('#aboutBody'),active=document.activeElement;
@@ -8238,7 +8250,10 @@ function bindParentHeader(body,keptMenu){
     if(KONTO_UI&&menu)menu.addEventListener('click',event=>{
       if(state.screen!=='about'||!body.contains(menu)||menu.hidden||!key||key!==parentUpdateKey()){
         event.preventDefault();event.stopImmediatePropagation();
-        if(activeParentPopup?.popup===menu)closeParentPopup(false);
+        if(activeParentPopup?.popup===menu){
+          closeParentPopup(false);
+          refreshUnavailableRoute();
+        }
       }
     },true);
   }
@@ -9314,6 +9329,7 @@ function kontoKontenAuffrischen(){
 function kontoNeuZeichnen(geaendert){
   if(state.screen==='about' && state.aboutTab==='sheets' && parentAccess){
     if(activeParentPopup?.popup.id==='pMenuPopup'&&parentDisplayKey!==parentUpdateKey())closeParentPopup(false);
+    if(refreshUnavailableRoute())return;
     if(state.routeKidUnavailable&&parentRoute()?.kid){applyParentRoute();return;}
     if(kontoBlatt && kontoBlatt.art==='qr') return void kontoQrStatus();
     if(kontoBlatt) return;
