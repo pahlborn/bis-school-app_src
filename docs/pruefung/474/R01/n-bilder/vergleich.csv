@@ -1,0 +1,41 @@
+Sprache,Breite,Fall,Alt px,Neu px,Erstantwort vorher,Erstantwort nachher,Variante vorher,Variante nachher,Status,Vergleich,Bild vorher,Bild nachher
+de,390,08-before,292×475,292×698,Erste Antwort: 89,–,08.1,allgemein,In Entwicklung,geändert,de-390-08-before-alt.png,de-390-08-before-neu.png
+de,390,08-after,292×475,292×475,Erste Antwort: 89,Erste Antwort: 89,08.1,08.1,In Entwicklung,bytegleich,de-390-08-before-alt.png,de-390-08-before-alt.png
+de,390,08-new,292×475,292×475,Erste Antwort: 87,Erste Antwort: 87,08.1,08.1,In Entwicklung,bytegleich,de-390-08-new-alt.png,de-390-08-new-alt.png
+de,390,08-right,292×698,292×698,–,–,allgemein,allgemein,In Entwicklung,bytegleich,de-390-08-before-neu.png,de-390-08-before-neu.png
+de,390,02-noah,292×565,292×698,Erste Antwort: 6:50 PM,–,02.1,allgemein,In Entwicklung,geändert,de-390-02-noah-alt.png,de-390-08-before-neu.png
+de,390,02-am,292×565,292×565,Erste Antwort: 7:30 PM,Erste Antwort: 7:30 PM,02.1,02.1,In Entwicklung,bytegleich,de-390-02-am-alt.png,de-390-02-am-alt.png
+de,390,02-pm,292×565,292×565,Erste Antwort: 6:30 AM,Erste Antwort: 6:30 AM,02.1,02.1,In Entwicklung,bytegleich,de-390-02-pm-alt.png,de-390-02-pm-alt.png
+de,390,22-label,292×520,292×1099,Erste Antwort: 305 minutes,–,22.4,allgemein,In Entwicklung,geändert,de-390-22-label-alt.png,de-390-22-label-neu.png
+de,390,16-1000,292×565,292×565,Erste Antwort: 450 + 450,Erste Antwort: 450 + 450,16.2,16.1,In Entwicklung,geändert,de-390-16-1000-alt.png,de-390-16-1000-neu.png
+de,390,16-600,292×589,292×589,Erste Antwort: 400 + 200 + 200,Erste Antwort: 400 + 200 + 200,16.2,16.1,In Entwicklung,geändert,de-390-16-600-alt.png,de-390-16-600-neu.png
+en,390,08-before,292×472,292×698,First answer: 89,–,08.1,allgemein,In development,geändert,en-390-08-before-alt.png,en-390-08-before-neu.png
+en,390,08-after,292×472,292×472,First answer: 89,First answer: 89,08.1,08.1,In development,bytegleich,en-390-08-before-alt.png,en-390-08-before-alt.png
+en,390,08-new,292×472,292×472,First answer: 87,First answer: 87,08.1,08.1,In development,bytegleich,en-390-08-new-alt.png,en-390-08-new-alt.png
+en,390,08-right,292×698,292×698,–,–,allgemein,allgemein,In development,bytegleich,en-390-08-before-neu.png,en-390-08-before-neu.png
+en,390,02-noah,292×496,292×698,First answer: 6:50 PM,–,02.1,allgemein,In development,geändert,en-390-02-noah-alt.png,en-390-08-before-neu.png
+en,390,02-am,292×496,292×496,First answer: 7:30 PM,First answer: 7:30 PM,02.1,02.1,In development,bytegleich,en-390-02-am-alt.png,en-390-02-am-alt.png
+en,390,02-pm,292×496,292×496,First answer: 6:30 AM,First answer: 6:30 AM,02.1,02.1,In development,bytegleich,en-390-02-pm-alt.png,en-390-02-pm-alt.png
+en,390,22-label,292×427,292×1033,First answer: 305 minutes,–,22.4,allgemein,In development,geändert,en-390-22-label-alt.png,en-390-22-label-neu.png
+en,390,16-1000,292×541,292×517,First answer: 450 + 450,First answer: 450 + 450,16.2,16.1,In development,geändert,en-390-16-1000-alt.png,en-390-16-1000-neu.png
+en,390,16-600,292×564,292×541,First answer: 400 + 200 + 200,First answer: 400 + 200 + 200,16.2,16.1,In development,geändert,en-390-16-600-alt.png,en-390-16-600-neu.png
+de,1280,08-before,721×346,721×391,Erste Antwort: 89,–,08.1,allgemein,In Entwicklung,geändert,de-1280-08-before-alt.png,de-1280-08-before-neu.png
+de,1280,08-after,721×346,721×346,Erste Antwort: 89,Erste Antwort: 89,08.1,08.1,In Entwicklung,bytegleich,de-1280-08-before-alt.png,de-1280-08-before-alt.png
+de,1280,08-new,721×346,721×346,Erste Antwort: 87,Erste Antwort: 87,08.1,08.1,In Entwicklung,bytegleich,de-1280-08-new-alt.png,de-1280-08-new-alt.png
+de,1280,08-right,721×391,721×391,–,–,allgemein,allgemein,In Entwicklung,bytegleich,de-1280-08-before-neu.png,de-1280-08-before-neu.png
+de,1280,02-noah,721×346,721×391,Erste Antwort: 6:50 PM,–,02.1,allgemein,In Entwicklung,geändert,de-1280-02-noah-alt.png,de-1280-08-before-neu.png
+de,1280,02-am,721×346,721×346,Erste Antwort: 7:30 PM,Erste Antwort: 7:30 PM,02.1,02.1,In Entwicklung,bytegleich,de-1280-02-am-alt.png,de-1280-02-am-alt.png
+de,1280,02-pm,721×346,721×346,Erste Antwort: 6:30 AM,Erste Antwort: 6:30 AM,02.1,02.1,In Entwicklung,bytegleich,de-1280-02-pm-alt.png,de-1280-02-pm-alt.png
+de,1280,22-label,721×346,721×621,Erste Antwort: 305 minutes,–,22.4,allgemein,In Entwicklung,geändert,de-1280-22-label-alt.png,de-1280-22-label-neu.png
+de,1280,16-1000,721×367,721×367,Erste Antwort: 450 + 450,Erste Antwort: 450 + 450,16.2,16.1,In Entwicklung,geändert,de-1280-16-1000-alt.png,de-1280-16-1000-neu.png
+de,1280,16-600,721×367,721×367,Erste Antwort: 400 + 200 + 200,Erste Antwort: 400 + 200 + 200,16.2,16.1,In Entwicklung,geändert,de-1280-16-600-alt.png,de-1280-16-600-neu.png
+en,1280,08-before,721×346,721×367,First answer: 89,–,08.1,allgemein,In development,geändert,en-1280-08-before-alt.png,en-1280-08-before-neu.png
+en,1280,08-after,721×346,721×346,First answer: 89,First answer: 89,08.1,08.1,In development,bytegleich,en-1280-08-before-alt.png,en-1280-08-before-alt.png
+en,1280,08-new,721×346,721×346,First answer: 87,First answer: 87,08.1,08.1,In development,bytegleich,en-1280-08-new-alt.png,en-1280-08-new-alt.png
+en,1280,08-right,721×367,721×367,–,–,allgemein,allgemein,In development,bytegleich,en-1280-08-before-neu.png,en-1280-08-before-neu.png
+en,1280,02-noah,721×346,721×367,First answer: 6:50 PM,–,02.1,allgemein,In development,geändert,en-1280-02-noah-alt.png,en-1280-08-before-neu.png
+en,1280,02-am,721×346,721×346,First answer: 7:30 PM,First answer: 7:30 PM,02.1,02.1,In development,bytegleich,en-1280-02-am-alt.png,en-1280-02-am-alt.png
+en,1280,02-pm,721×346,721×346,First answer: 6:30 AM,First answer: 6:30 AM,02.1,02.1,In development,bytegleich,en-1280-02-pm-alt.png,en-1280-02-pm-alt.png
+en,1280,22-label,721×322,721×578,First answer: 305 minutes,–,22.4,allgemein,In development,geändert,en-1280-22-label-alt.png,en-1280-22-label-neu.png
+en,1280,16-1000,721×346,721×346,First answer: 450 + 450,First answer: 450 + 450,16.2,16.1,In development,geändert,en-1280-16-1000-alt.png,en-1280-16-1000-neu.png
+en,1280,16-600,721×346,721×346,First answer: 400 + 200 + 200,First answer: 400 + 200 + 200,16.2,16.1,In development,geändert,en-1280-16-600-alt.png,en-1280-16-600-neu.png

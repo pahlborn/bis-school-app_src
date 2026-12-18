@@ -121,7 +121,11 @@ test('STEP1 real quest help preserves surface backdrop and distinct soft tiles w
  assert.deepEqual(await help.locator('.phpart.home li').allTextContents(),currentIdeas);
  assert.deepEqual(await oldHelp.locator('.phpart.home li').allTextContents(),priorIdeas);
  assert.equal(currentIdeas.length,2);assert.equal(priorIdeas.length,2);
- const previous=original.replace('Quelle:','Grundlage:').replace(currentIdeas.join(''),()=>priorIdeas.join(''));
+ // #474 R06 keeps source attribution in HELP_Q and adds the visible development status.
+ assert.equal(await help.locator('[data-ueh-status]').textContent(),'In Entwicklung');
+ assert.equal(await help.locator('.pfoot').count(),0);
+ const src=runInNewContext('('+(await readFile(root+'index.html','utf8')).match(/const HELP_Q=(\{[\s\S]*?\n\});/)[1]+')').forces.de[4];
+ const previous=original.replace(' In Entwicklung','').replace(currentIdeas.join(''),()=>priorIdeas.join(''))+'Grundlage: '+src;
  assert.equal(previous,await oldHelp.textContent(),'every other Science word still matches 8b26');
  assert.ok((await helpRecipePaint(before.page)).some(x=>!x.valid),'the exact old source fails the canonical surface/soft separation');assert.equal((await helpRecipeSlots(before.page)).valid,false,'the actual old source also fails canonical help slot spacing');
  for(const width of[390,1280])for(const mode of['light','dark']){await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme:mode});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,mode);await p.evaluate(()=>document.fonts.ready);const paint=await helpRecipePaint(p);assert.ok(paint.length>0);assert.deepEqual(paint.filter(x=>!x.valid),[]);const slots=await helpRecipeSlots(p);assert.deepEqual(slots.differences,[]);assert.ok(slots.valid);assert.ok(slots.rows.every(r=>r.actualVerticalTileGap===r.canonicalVerticalTileGap));rows.push({width,mode,paint,slots});clean(await inspectPresentation(p));assert.equal(await help.textContent(),original);assert.equal(await help.evaluate(e=>e.open),true);}

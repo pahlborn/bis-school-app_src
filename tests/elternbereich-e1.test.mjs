@@ -38,7 +38,8 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
       zeile: q.querySelector('.qh-history')?.textContent.trim() || '',
       hilfe: !!q.querySelector('details.phelpq, .phelp'),
       teile: [...q.querySelectorAll('details.phelpq .phpart')].map((p) => [...p.classList].find((c) => c !== 'phpart')),
-      fuss: !!q.querySelector('details.phelpq .pfoot') || !q.querySelector('details.phelpq'),
+      status: q.querySelector('details.phelpq summary [data-ueh-status]')?.textContent,
+      fuss: !!q.querySelector('details.phelpq .pfoot'),
       basis: !!q.querySelector('details[data-part=guide] > summary') && !q.querySelector('details.pbasis'),
       blatt: !!q.querySelector('.pq3 [data-psheetq]'),
       fokus: !q.querySelector('.pq3 [data-pfocus]') && !!document.querySelector('[data-practice-go]'),
@@ -53,7 +54,8 @@ test('T16 every quest card in every subject has the three levels; "How to help" 
       assert.ok(q.name && q.stand, 'level 1: ' + JSON.stringify(q));
       assert.match(q.zeile, /Lernverlauf[\s\S]*Für dieses Thema liegen noch keine Übungsergebnisse vor/, 'level 2: ' + q.name);
       assert.ok(q.hilfe && q.basis && q.blatt && q.fokus && q.preview, 'level 3: ' + JSON.stringify(q));
-      assert.ok(q.fuss, 'source as a footer: ' + q.name);
+      assert.equal(q.status, 'In Entwicklung', q.name);
+      assert.equal(q.fuss, false, 'R06 keeps sources in documentation: ' + q.name);
       assert.ok(q.teile.every((x) => TEILE.includes(x)), 'only the parts of 5.11: ' + q.teile.join(','));
       assert.deepEqual(q.teile, TEILE.filter((x) => q.teile.includes(x)), 'fixed order: ' + q.name + ' ' + q.teile.join(','));
       if (q.teile.length) assert.ok(['goal', 'trip', 'home'].every((x) => q.teile.includes(x)), 'goal, stumbling block, ideas always: ' + q.name);

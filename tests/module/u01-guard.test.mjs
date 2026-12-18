@@ -1,3 +1,4 @@
+import {withoutK01Help} from '../k01-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,7 +13,7 @@ test('#477 · only exact U01 sources and methods project to the reviewed I01 inp
     'index.html':'8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d',
     'src/module/tagesinhalte.mjs':'b07b802f5c2e8df5b21619fedf233a6dffdb94f2e5a0a9ee9768d13d802eedfd'
   })){
-    const text=readFileSync(new URL('../../'+file,import.meta.url),'utf8');
+    const text=withoutK01Help(file,readFileSync(new URL('../../'+file,import.meta.url),'utf8'));
     assert.equal(hash(text),pinU01.files[file].afterSHA256);
     assert.equal(hash(invertU01File(file,text)),before);
     assert.ok(invertU01File('other',text)===text);
