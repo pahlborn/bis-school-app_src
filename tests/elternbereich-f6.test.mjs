@@ -2,7 +2,7 @@ import {elternSeite,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 // Paket F6 (Konzept Elternbereich 7.0, 7.6, 7.9): Schlussdurchgang. Erfundene Schuldaten, keine echten.
 //  Gesammelt wird der sichtbare Text aller Elternseiten (Übersicht, alle Fächer, alle Kapitel, ⚙ mit allen Abschnitten,
 //  ? Hilfe) und aller ⓘ-Texte, je Sprache.
-//  T5:  jeder Ortsname in „…“ mit Symbol (📖 ⚙️ 💡 🎯 🔐 💾 🤝 🏫 👧 🛠 ℹ️ 📄) in Hilfe- und ⓘ-Texten gibt es auf den Seiten.
+//  T5:  jeder Ortsname in „…“ mit Symbol (📖 ⚙️ 💡 🎯 🔐 💾 🤝 🏫 👧 🛠 ℹ️ 📄) in Hilfe- und ⓘ-Texten sowie der symbolfreie Hilfetitel sind auf den Seiten sichtbar.
 //  T12: die Sätze der Streichliste kommen nicht vor (Kennungen und Prüfwerte nur im Datenschutz).
 //  T17: keine Zeitwörter; Lücken-Fortschritt in Aufgaben. Dazu: Konkrete Aktivität in der Übersicht; „?“ gedrückt lesbar.
 //   node --test tests/elternbereich-f6.test.mjs
@@ -35,7 +35,7 @@ const ID = (n) => server.konten.users.find((u) => u.user === n).id;
 
 /** visible text of every grown-ups page and every ⓘ, in the current language */
 async function allesSammeln(page) {
-  const seiten = [], infos = [];
+  const seiten = [], infos = [], hilfetitel = new Set();
   const auf = () => page.evaluate(() => document.querySelectorAll('#aboutBody details').forEach((d) => { d.open = true; }));
   const infosLesen = async () => {
     for (const k of await page.locator('#aboutBody .info-btn').evaluateAll((b) => [...new Set(b.map((x) => x.dataset.help))])) {
@@ -49,6 +49,9 @@ async function allesSammeln(page) {
   for (const f of await page.locator('[data-psubj]').evaluateAll((b) => b.map((x) => x.dataset.psubj))) {
     await page.locator(`[data-psubj="${f}"]`).click(); await page.waitForSelector('#pBack');
     await auf(); seiten.push(await page.locator('#aboutBody').innerText()); await infosLesen();
+    for (const title of await page.locator('.phelpq > summary > span > span:first-child').allInnerTexts()) {
+      hilfetitel.add(title.trim());
+    }
     await page.locator('#pBack').click(); await page.waitForSelector('#pBack', { state: 'detached' });
   }
   await elternSeite(page,'concept');await auf();const conceptPrivacy=await page.locator('[data-parent-concept] > details').filter({has:page.locator(':scope > summary h2',{hasText:/^(Datenschutz|Privacy)$/})}).innerText();seiten.push((await page.locator('#aboutBody').innerText()).replace(conceptPrivacy,''));await infosLesen();await elternSeite(page,'home');
@@ -62,7 +65,7 @@ async function allesSammeln(page) {
   await auf();seiten.push(await page.locator('#aboutBody').innerText());
   const hilfe = await page.locator('.phelp-view').innerText();
   await elternSeite(page,'home'); await page.waitForSelector('#pHelpBack', { state: 'detached' });
-  return { seiten: seiten.join('\n'), infos, hilfe, datenschutz };
+  return { seiten: seiten.join('\n'), infos, hilfe, hilfetitel, datenschutz };
 }
 
 test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary once; pressed ? readable', async () => {
@@ -77,7 +80,7 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
   await page.waitForSelector('#pMenu');
   for (const lang of ['de', 'en']) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
-    const { seiten, infos, hilfe, datenschutz } = await allesSammeln(page);
+    const { seiten, infos, hilfe, hilfetitel, datenschutz } = await allesSammeln(page);
     const alles = seiten + '\n' + infos.join('\n');
     assert.ok(infos.length >= 8, `${lang}: ⓘ texts collected (${infos.length})`);
     // T17
@@ -87,8 +90,14 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
     for (const w of STREICHEN) assert.ok(!alles.includes(w), `${lang}: struck out: ${w}`);
     for (const w of NUR_DATENSCHUTZ) assert.ok(!alles.includes(w), `${lang}: only in privacy: ${w}`);
     assert.ok(NUR_DATENSCHUTZ.some((w) => datenschutz.includes(w)), `${lang}: … and there it is`);
-    // T5: every place name with a symbol, quoted in help and ⓘ texts, exists on the pages
-    const orte = [...(hilfe + '\n' + infos.join('\n')).matchAll(/[„“]((?:📖|⚙️|💡|🎯|🔐|💾|🤝|🏫|👧|🛠|ℹ️|📄)[^“”„]*?)(?:\s→[^“”]*)?[“”]/g)].map((m) => m[1].trim());
+    // T5: find the quoted destinations, including the quest help heading without an icon.
+    const orte = [...(hilfe + '\n' + infos.join('\n')).matchAll(/[„“]((?:📖|⚙️|💡|🎯|🔐|💾|🤝|🏫|👧|🛠|ℹ️|📄|So können Sie |How you can help )[^“”„]*?)(?:\s→[^“”]*)?[“”]/g)].map((m) => m[1].trim());
+    // #477 N01-04: require a real title from a quest, not just another match in the help page itself.
+    const expected = lang === 'de' ? 'So können Sie Ihrem Kind helfen' : 'How you can help your child';
+    assert.deepEqual([...hilfetitel], [expected]);
+    assert.ok(hilfe.includes(lang === 'de' ? '„' + expected + '“' : '“' + expected + '”'));
+    assert.doesNotMatch(hilfe, /💡 (So helfen Sie|How you can help)/);
+    assert.ok(orte.includes(expected));
     assert.ok(orte.length >= 3, `${lang}: places found in help/ⓘ: ${orte.join(' | ')}`);
     for (const o of new Set(orte)) assert.ok(seiten.includes(o), `${lang}: place named in help/ⓘ exists: „${o}“; actual start: ${seiten.slice(0,800)}`);
   }
