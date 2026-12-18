@@ -277,7 +277,7 @@ export function createAuswahl12Support(){
    }
    return R.worked(t);
   }
-  return {...R,prompt:t=>selected(t)?prompt(t,l):R.prompt(t),paper:t=>selected(t)?paper(t,l):R.paper?.(t),hint:(t,i,...args)=>selected(t)?`<p>${esc(hints(t,l,args[0])[i===1?1:0])}</p>`:R.hint(t,i,...args),hintCount:t=>selected(t)?2:R.hintCount(t),route,worked};
+  return {...R,prompt:t=>selected(t)?prompt(t,l):R.prompt?.(t),paper:t=>selected(t)?paper(t,l):R.paper?.(t),hint:(t,i,...args)=>selected(t)?`<p>${esc(hints(t,l,args[0])[i===1?1:0])}</p>`:R.hint(t,i,...args),hintCount:t=>selected(t)?2:R.hintCount(t),route,worked};
  }
  const texts=(C,l)=>({...C,routes:{...C.routes,'clock-drag':l==='de'?'Minutenzeiger ziehen':'Drag the minute hand'}});
  return {selected,wrapModel,wrapRenderer,texts,hints,prompt,paper,parallel};
