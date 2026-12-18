@@ -7698,6 +7698,24 @@ function showParentTarget(el){
   const top=rect.top-pad,bottom=rect.bottom+pad-window.innerHeight;
   if(top<0||bottom>0)window.scrollBy(0,top<0||rect.height+2*pad>window.innerHeight?Math.floor(top):Math.ceil(bottom));
 }
+// Measure content immediately around the DOM change, never around a network
+// request. The browser may have anchored a different card lower on the page.
+function parentReadingAnchor(body){
+  if(window.scrollY<=0)return null;
+  const nodes=body.querySelectorAll('h2,h3,h4,summary,p,li,[data-pquest],[data-reading],.e8row');
+  for(const node of nodes){
+    if(node.closest('.bq-parent-head,[data-parent-load-notice]'))continue;
+    const rect=node.getBoundingClientRect();
+    if(!rect.height||rect.bottom<=0||rect.top>=window.innerHeight)continue;
+    if(node.closest('details:not([open])')&&!node.matches('details:not([open])>summary'))continue;
+    const locate=parentPosition(body,node);
+    return ()=>{
+      const next=locate()?.getBoundingClientRect();
+      if(next?.height)window.scrollBy(0,Math.round(next.top-rect.top));
+    };
+  }
+  return null;
+}
 function parentUpdate(update){
   if(parentUpdating||parentRestoring||state.screen!=='about')return update();
   const key=parentUpdateKey();
@@ -7708,9 +7726,14 @@ function parentUpdate(update){
   const body=$('#aboutBody'),active=document.activeElement;
   const focus=body.contains(active)&&active!==body?parentFocusTarget(body,active):null;
   const rect=focus&&active.getBoundingClientRect(),visible=rect&&rect.bottom>0&&rect.top<window.innerHeight;
+  const y=window.scrollY,reading=!visible&&!activeParentPopup&&parentReadingAnchor(body);
   parentUpdating=true;
   try{update();}finally{parentUpdating=false;}
   if(key!==parentUpdateKey())return;
+  // Read layout first to account for native scroll anchoring. Scroll limits
+  // are applied by the viewport. A visible control takes priority over reading.
+  if(reading)reading();
+  else if(window.scrollY!==y)window.scrollTo(0,y);
   const target=focus?.();
   if(target&&body.contains(target)){
     if(target!==document.activeElement){
