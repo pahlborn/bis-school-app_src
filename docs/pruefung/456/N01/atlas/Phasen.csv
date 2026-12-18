@@ -1,0 +1,153 @@
+Messreihe,Rohzeile,Fall,Phase,Folge,Status,Prognose,ScrollY,Maximum,KarteY,LinkY,Link ganz,Ziel,Fokus sichtbar,Ziel ganz
+S02,3,de-light-390-16-lesen,A-B-A,14,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+S02,4,de-light-390-16-lesen,tab-4,14,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+S02,5,de-light-390-16-lesen,vor,14,Daten werden synchronisiert …,False,200,1736,356.125,510.671875,True,BODY,False,False
+S02,6,de-light-390-16-lesen,nach,15,Zuletzt synchronisiert um 22:00 Uhr,True,200,1824,356.125,490.65625,True,BODY,False,False
+S02,8,de-light-390-16-anfang,A-B-A,18,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1798,597.1875,751.734375,True,pKidTrigger,False,True
+S02,9,de-light-390-16-anfang,tab-4,18,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,pGlance-round-0,True,True
+S02,10,de-light-390-16-anfang,vor,18,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,BODY,False,False
+S02,11,de-light-390-16-anfang,nach,19,Zuletzt synchronisiert um 22:00 Uhr,True,0,1846,556.125,690.65625,True,BODY,False,False
+S02,13,de-light-390-16-ende,A-B-A,22,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+S02,14,de-light-390-16-ende,tab-4,22,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+S02,15,de-light-390-16-ende,vor,22,Daten werden synchronisiert …,False,1736,1736,-1179.875,-1025.328125,False,BODY,False,False
+S02,16,de-light-390-16-ende,nach,23,Zuletzt synchronisiert um 22:00 Uhr,True,1824,1824,-1267.875,-1133.34375,False,BODY,False,False
+S02,18,de-light-390-16-wechsel,A-B-A,26,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1798,597.1875,751.734375,True,pKidTrigger,False,True
+S02,19,de-light-390-16-wechsel,tab-4,26,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,pGlance-round-0,True,True
+S02,20,de-light-390-16-wechsel,vor-wechsel,26,Daten werden synchronisiert …,False,200,1757,356.125,510.671875,True,BODY,False,False
+S02,21,de-light-390-16-wechsel,vor,26,Daten werden synchronisiert …,False,350,1757,206.125,360.671875,True,BODY,False,False
+S02,22,de-light-390-16-wechsel,nach,27,Zuletzt synchronisiert um 22:00 Uhr,True,350,1846,206.125,340.65625,True,BODY,False,False
+S02,24,de-light-390-16-tab,A-B-A,30,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+S02,25,de-light-390-16-tab,tab-4,30,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+S02,26,de-light-390-16-tab,vor,30,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+S02,27,de-light-390-16-tab,nach,31,Zuletzt synchronisiert um 22:00 Uhr,True,0,1824,556.125,690.65625,True,pGlance-round-0,True,True
+S02,29,en-dark-1280-16-lesen,A-B-A,34,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+S02,30,en-dark-1280-16-lesen,tab-4,34,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+S02,31,en-dark-1280-16-lesen,vor,34,Syncing data…,False,512,1059,-19.84375,76.921875,True,BODY,False,False
+S02,32,en-dark-1280-16-lesen,nach,35,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,BODY,False,False
+S02,34,en-dark-1280-16-anfang,A-B-A,38,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1037,492.15625,588.921875,True,pKidTrigger,False,True
+S02,35,en-dark-1280-16-anfang,tab-4,38,Syncing data…,False,0,1037,492.15625,588.921875,True,pGlance-round-0,True,True
+S02,36,en-dark-1280-16-anfang,vor,38,Syncing data…,False,0,1037,492.15625,588.921875,True,BODY,False,False
+S02,37,en-dark-1280-16-anfang,nach,39,Last synced at 10:00 PM,True,0,1081,492.15625,588.921875,True,BODY,False,False
+S02,39,en-dark-1280-16-ende,A-B-A,42,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+S02,40,en-dark-1280-16-ende,tab-4,42,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+S02,41,en-dark-1280-16-ende,vor,42,Syncing data…,False,1059,1059,-566.84375,-470.078125,False,BODY,False,False
+S02,42,en-dark-1280-16-ende,nach,43,Last synced at 10:00 PM,True,1102,1102,-609.84375,-513.078125,False,BODY,False,False
+S02,44,en-dark-1280-16-wechsel,A-B-A,46,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1037,492.15625,588.921875,True,pKidTrigger,False,True
+S02,45,en-dark-1280-16-wechsel,tab-4,46,Syncing data…,False,0,1037,492.15625,588.921875,True,pGlance-round-0,True,True
+S02,46,en-dark-1280-16-wechsel,vor-wechsel,46,Syncing data…,False,512,1037,-19.84375,76.921875,True,BODY,False,False
+S02,47,en-dark-1280-16-wechsel,vor,46,Syncing data…,False,662,1037,-169.84375,-73.078125,False,BODY,False,False
+S02,48,en-dark-1280-16-wechsel,nach,47,Last synced at 10:00 PM,True,662,1081,-169.84375,-73.078125,False,BODY,False,False
+S02,50,en-dark-1280-16-tab,A-B-A,50,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+S02,51,en-dark-1280-16-tab,tab-4,50,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+S02,52,en-dark-1280-16-tab,vor,50,Syncing data…,False,512,1059,-19.84375,76.921875,True,pGlance-round-0,True,True
+S02,53,en-dark-1280-16-tab,nach,51,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,pGlance-round-0,True,True
+Nova,3,de-light-390-16-lesen,A-B-A,13,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Nova,4,de-light-390-16-lesen,tab-4,13,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Nova,5,de-light-390-16-lesen,vor,13,Daten werden synchronisiert …,False,200,1736,356.125,510.671875,True,BODY,False,False
+Nova,6,de-light-390-16-lesen,nach,14,Zuletzt synchronisiert um 22:00 Uhr,True,200,1824,356.125,490.65625,True,BODY,False,False
+Nova,8,de-light-390-16-anfang,A-B-A,17,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1798,597.1875,751.734375,True,pKidTrigger,False,True
+Nova,9,de-light-390-16-anfang,tab-4,17,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,pGlance-round-0,True,True
+Nova,10,de-light-390-16-anfang,vor,17,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,BODY,False,False
+Nova,11,de-light-390-16-anfang,nach,18,Zuletzt synchronisiert um 22:00 Uhr,True,0,1846,556.125,690.65625,True,BODY,False,False
+Nova,13,de-light-390-16-ende,A-B-A,21,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Nova,14,de-light-390-16-ende,tab-4,21,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Nova,15,de-light-390-16-ende,vor,21,Daten werden synchronisiert …,False,1736,1736,-1179.875,-1025.328125,False,BODY,False,False
+Nova,16,de-light-390-16-ende,nach,22,Zuletzt synchronisiert um 22:00 Uhr,True,1824,1824,-1267.875,-1133.34375,False,BODY,False,False
+Nova,18,de-light-390-16-wechsel,A-B-A,25,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1798,597.1875,751.734375,True,pKidTrigger,False,True
+Nova,19,de-light-390-16-wechsel,tab-4,25,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,pGlance-round-0,True,True
+Nova,20,de-light-390-16-wechsel,vor-wechsel,25,Daten werden synchronisiert …,False,200,1757,356.125,510.671875,True,BODY,False,False
+Nova,21,de-light-390-16-wechsel,vor,25,Daten werden synchronisiert …,False,350,1757,206.125,360.671875,True,BODY,False,False
+Nova,22,de-light-390-16-wechsel,nach,26,Zuletzt synchronisiert um 22:00 Uhr,True,350,1846,206.125,340.65625,True,BODY,False,False
+Nova,24,de-light-390-16-tab,A-B-A,29,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Nova,25,de-light-390-16-tab,tab-4,29,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Nova,26,de-light-390-16-tab,vor,29,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Nova,27,de-light-390-16-tab,nach,30,Zuletzt synchronisiert um 22:00 Uhr,True,0,1824,556.125,690.65625,True,pGlance-round-0,True,True
+Nova,29,en-dark-1280-16-lesen,A-B-A,33,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Nova,30,en-dark-1280-16-lesen,tab-4,33,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Nova,31,en-dark-1280-16-lesen,vor,33,Syncing data…,False,512,1059,-19.84375,76.921875,True,BODY,False,False
+Nova,32,en-dark-1280-16-lesen,nach,34,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,BODY,False,False
+Nova,34,en-dark-1280-16-anfang,A-B-A,37,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1037,492.15625,588.921875,True,pKidTrigger,False,True
+Nova,35,en-dark-1280-16-anfang,tab-4,37,Syncing data…,False,0,1037,492.15625,588.921875,True,pGlance-round-0,True,True
+Nova,36,en-dark-1280-16-anfang,vor,37,Syncing data…,False,0,1037,492.15625,588.921875,True,BODY,False,False
+Nova,37,en-dark-1280-16-anfang,nach,38,Last synced at 10:00 PM,True,0,1081,492.15625,588.921875,True,BODY,False,False
+Nova,39,en-dark-1280-16-ende,A-B-A,41,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Nova,40,en-dark-1280-16-ende,tab-4,41,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Nova,41,en-dark-1280-16-ende,vor,41,Syncing data…,False,1059,1059,-566.84375,-470.078125,False,BODY,False,False
+Nova,42,en-dark-1280-16-ende,nach,42,Last synced at 10:00 PM,True,1102,1102,-609.84375,-513.078125,False,BODY,False,False
+Nova,44,en-dark-1280-16-wechsel,A-B-A,45,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1037,492.15625,588.921875,True,pKidTrigger,False,True
+Nova,45,en-dark-1280-16-wechsel,tab-4,45,Syncing data…,False,0,1037,492.15625,588.921875,True,pGlance-round-0,True,True
+Nova,46,en-dark-1280-16-wechsel,vor-wechsel,45,Syncing data…,False,512,1037,-19.84375,76.921875,True,BODY,False,False
+Nova,47,en-dark-1280-16-wechsel,vor,45,Syncing data…,False,662,1037,-169.84375,-73.078125,False,BODY,False,False
+Nova,48,en-dark-1280-16-wechsel,nach,46,Last synced at 10:00 PM,True,662,1081,-169.84375,-73.078125,False,BODY,False,False
+Nova,50,en-dark-1280-16-tab,A-B-A,49,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Nova,51,en-dark-1280-16-tab,tab-4,49,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Nova,52,en-dark-1280-16-tab,vor,49,Syncing data…,False,512,1059,-19.84375,76.921875,True,pGlance-round-0,True,True
+Nova,53,en-dark-1280-16-tab,nach,50,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,pGlance-round-0,True,True
+Sentinel,3,de-light-390-16-lesen,A-B-A,13,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Sentinel,4,de-light-390-16-lesen,tab-4,13,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Sentinel,5,de-light-390-16-lesen,vor,13,Daten werden synchronisiert …,False,200,1736,356.125,510.671875,True,BODY,False,False
+Sentinel,6,de-light-390-16-lesen,nach,14,Zuletzt synchronisiert um 22:00 Uhr,True,200,1824,356.125,490.65625,True,BODY,False,False
+Sentinel,8,de-light-390-16-wechsel,A-B-A,17,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1798,597.1875,751.734375,True,pKidTrigger,False,True
+Sentinel,9,de-light-390-16-wechsel,tab-4,17,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,pGlance-round-0,True,True
+Sentinel,10,de-light-390-16-wechsel,vor-wechsel,17,Daten werden synchronisiert …,False,200,1757,356.125,510.671875,True,BODY,False,False
+Sentinel,11,de-light-390-16-wechsel,vor,17,Daten werden synchronisiert …,False,350,1757,206.125,360.671875,True,BODY,False,False
+Sentinel,12,de-light-390-16-wechsel,nach,18,Zuletzt synchronisiert um 22:00 Uhr,True,350,1846,206.125,340.65625,True,BODY,False,False
+Sentinel,14,de-light-390-16-tab,A-B-A,21,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Sentinel,15,de-light-390-16-tab,tab-4,21,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Sentinel,16,de-light-390-16-tab,vor,21,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Sentinel,17,de-light-390-16-tab,nach,22,Zuletzt synchronisiert um 22:00 Uhr,True,0,1824,556.125,690.65625,True,pGlance-round-0,True,True
+Sentinel,19,en-dark-1280-16-lesen,A-B-A,25,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Sentinel,20,en-dark-1280-16-lesen,tab-4,25,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Sentinel,21,en-dark-1280-16-lesen,vor,25,Syncing data…,False,512,1059,-19.84375,76.921875,True,BODY,False,False
+Sentinel,22,en-dark-1280-16-lesen,nach,26,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,BODY,False,False
+Sentinel,24,en-dark-1280-16-wechsel,A-B-A,29,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1037,492.15625,588.921875,True,pKidTrigger,False,True
+Sentinel,25,en-dark-1280-16-wechsel,tab-4,29,Syncing data…,False,0,1037,492.15625,588.921875,True,pGlance-round-0,True,True
+Sentinel,26,en-dark-1280-16-wechsel,vor-wechsel,29,Syncing data…,False,512,1037,-19.84375,76.921875,True,BODY,False,False
+Sentinel,27,en-dark-1280-16-wechsel,vor,29,Syncing data…,False,662,1037,-169.84375,-73.078125,False,BODY,False,False
+Sentinel,28,en-dark-1280-16-wechsel,nach,30,Last synced at 10:00 PM,True,662,1081,-169.84375,-73.078125,False,BODY,False,False
+Sentinel,30,en-dark-1280-16-tab,A-B-A,33,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Sentinel,31,en-dark-1280-16-tab,tab-4,33,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Sentinel,32,en-dark-1280-16-tab,vor,33,Syncing data…,False,512,1059,-19.84375,76.921875,True,pGlance-round-0,True,True
+Sentinel,33,en-dark-1280-16-tab,nach,34,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,pGlance-round-0,True,True
+Atlas1,3,de-light-390-16-lesen,A-B-A,13,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Atlas1,4,de-light-390-16-lesen,tab-4,13,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Atlas1,5,de-light-390-16-lesen,vor,13,Daten werden synchronisiert …,False,200,1736,356.125,510.671875,True,BODY,False,False
+Atlas1,6,de-light-390-16-lesen,nach,14,Zuletzt synchronisiert um 22:00 Uhr,True,200,1824,356.125,490.65625,True,BODY,False,False
+Atlas1,8,de-light-390-16-anfang,A-B-A,17,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1798,597.1875,751.734375,True,pKidTrigger,False,True
+Atlas1,9,de-light-390-16-anfang,tab-4,17,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,pGlance-round-0,True,True
+Atlas1,10,de-light-390-16-anfang,vor,17,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,BODY,False,False
+Atlas1,11,de-light-390-16-anfang,nach,18,Zuletzt synchronisiert um 22:00 Uhr,True,0,1846,556.125,690.65625,True,BODY,False,False
+Atlas1,13,de-light-390-16-ende,A-B-A,21,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Atlas1,14,de-light-390-16-ende,tab-4,21,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Atlas1,15,de-light-390-16-ende,vor,21,Daten werden synchronisiert …,False,1736,1736,-1179.875,-1025.328125,False,BODY,False,False
+Atlas1,16,de-light-390-16-ende,nach,22,Zuletzt synchronisiert um 22:00 Uhr,True,1824,1824,-1267.875,-1133.34375,False,BODY,False,False
+Atlas1,18,de-light-390-16-wechsel,A-B-A,25,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1798,597.1875,751.734375,True,pKidTrigger,False,True
+Atlas1,19,de-light-390-16-wechsel,tab-4,25,Daten werden synchronisiert …,False,0,1757,556.125,710.671875,True,pGlance-round-0,True,True
+Atlas1,20,de-light-390-16-wechsel,vor-wechsel,25,Daten werden synchronisiert …,False,200,1757,356.125,510.671875,True,BODY,False,False
+Atlas1,21,de-light-390-16-wechsel,vor,25,Daten werden synchronisiert …,False,350,1757,206.125,360.671875,True,BODY,False,False
+Atlas1,22,de-light-390-16-wechsel,nach,26,Zuletzt synchronisiert um 22:00 Uhr,True,350,1846,206.125,340.65625,True,BODY,False,False
+Atlas1,24,de-light-390-16-tab,A-B-A,29,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,False,0,1777,597.1875,751.734375,True,pKidTrigger,False,True
+Atlas1,25,de-light-390-16-tab,tab-4,29,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Atlas1,26,de-light-390-16-tab,vor,29,Daten werden synchronisiert …,False,0,1736,556.125,710.671875,True,pGlance-round-0,True,True
+Atlas1,27,de-light-390-16-tab,nach,30,Zuletzt synchronisiert um 22:00 Uhr,True,0,1824,556.125,690.65625,True,pGlance-round-0,True,True
+Atlas1,29,en-dark-1280-16-lesen,A-B-A,33,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Atlas1,30,en-dark-1280-16-lesen,tab-4,33,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Atlas1,31,en-dark-1280-16-lesen,vor,33,Syncing data…,False,512,1059,-19.84375,76.921875,True,BODY,False,False
+Atlas1,32,en-dark-1280-16-lesen,nach,34,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,BODY,False,False
+Atlas1,34,en-dark-1280-16-anfang,A-B-A,37,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1037,492.15625,588.921875,True,pKidTrigger,False,True
+Atlas1,35,en-dark-1280-16-anfang,tab-4,37,Syncing data…,False,0,1037,492.15625,588.921875,True,pGlance-round-0,True,True
+Atlas1,36,en-dark-1280-16-anfang,vor,37,Syncing data…,False,0,1037,492.15625,588.921875,True,BODY,False,False
+Atlas1,37,en-dark-1280-16-anfang,nach,38,Last synced at 10:00 PM,True,0,1081,492.15625,588.921875,True,BODY,False,False
+Atlas1,39,en-dark-1280-16-ende,A-B-A,41,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Atlas1,40,en-dark-1280-16-ende,tab-4,41,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Atlas1,41,en-dark-1280-16-ende,vor,41,Syncing data…,False,1059,1059,-566.84375,-470.078125,False,BODY,False,False
+Atlas1,42,en-dark-1280-16-ende,nach,42,Last synced at 10:00 PM,True,1102,1102,-609.84375,-513.078125,False,BODY,False,False
+Atlas1,44,en-dark-1280-16-wechsel,A-B-A,45,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1037,492.15625,588.921875,True,pKidTrigger,False,True
+Atlas1,45,en-dark-1280-16-wechsel,tab-4,45,Syncing data…,False,0,1037,492.15625,588.921875,True,pGlance-round-0,True,True
+Atlas1,46,en-dark-1280-16-wechsel,vor-wechsel,45,Syncing data…,False,512,1037,-19.84375,76.921875,True,BODY,False,False
+Atlas1,47,en-dark-1280-16-wechsel,vor,45,Syncing data…,False,662,1037,-169.84375,-73.078125,False,BODY,False,False
+Atlas1,48,en-dark-1280-16-wechsel,nach,46,Last synced at 10:00 PM,True,662,1081,-169.84375,-73.078125,False,BODY,False,False
+Atlas1,50,en-dark-1280-16-tab,A-B-A,49,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,False,0,1059,492.15625,588.921875,True,pKidTrigger,False,True
+Atlas1,51,en-dark-1280-16-tab,tab-4,49,Syncing data…,False,0,1059,492.15625,588.921875,True,pGlance-round-0,True,True
+Atlas1,52,en-dark-1280-16-tab,vor,49,Syncing data…,False,512,1059,-19.84375,76.921875,True,pGlance-round-0,True,True
+Atlas1,53,en-dark-1280-16-tab,nach,50,Last synced at 10:00 PM,True,512,1102,-19.84375,76.921875,True,pGlance-round-0,True,True

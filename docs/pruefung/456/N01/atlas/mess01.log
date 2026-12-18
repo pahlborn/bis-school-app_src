@@ -1,0 +1,9 @@
+file:///workspace/work/d06r02/n01/atlas/sichtbar.mjs:24
+   save({stage,id,data,view,text,targets,waiting});
+                                         ^
+
+ReferenceError: Cannot access 'waiting' before initialization
+    at note (file:///workspace/work/d06r02/n01/atlas/sichtbar.mjs:24:42)
+    at async file:///workspace/work/d06r02/n01/atlas/sichtbar.mjs:37:24
+
+Node.js v22.24.0

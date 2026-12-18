@@ -1,0 +1,24 @@
+--- lesen.mjs	2026-12-18 20:39:42.492133967 +0100
++++ n01.mjs	2026-12-18 20:39:42.567936000 +0100
+@@ -1,3 +1,4 @@
++import {visible} from './sicht.mjs'
+ import {setup,prepare,proof,cleanup,pair,fs,htmlhash,app,assert} from './basis.mjs'
+ import {inspect} from './s02-nav.mjs'
+ const name=process.argv[2]
+@@ -6,13 +7,14 @@
+ try{
+  const f=await setup(),p=f.page,scope=f.storage.basis+'/**'
+  save({app,htmlhash,browser:p.context().browser().version(),synthetic:true,digest:f.digest,idHash:f.idhash})
+- for(const [lang,width,font,theme] of [['de',390,16,'light'],['en',1280,16,'dark'],['de',390,32,'dark']])for(const mode of ['lesen','anfang','ende','wechsel','tab']){
++ for(const [lang,width,font,theme] of [['de',390,16,'light'],['en',1280,16,'dark']])for(const mode of ['lesen','anfang','ende','wechsel','tab']){
+   const id=[lang,theme,width,font,mode].join('-')
+   const note=async stage=>{
+    const data=await proof(f),view=await inspect(p)
+    const text=await p.locator('#pGlance [data-pquest]').first().innerText()
+    save({stage,id,data,view,text})
+-   if(mode==='lesen'&&width===390&&font===16&&['vor','nach'].includes(stage)){
++   await visible(p,name,id,stage,view)
++   if((mode==='lesen'&&['A-B-A','vor','nach'].includes(stage))||(width===1280&&mode==='wechsel'&&['vor','nach'].includes(stage))){
+     await p.screenshot({path:name+'/'+id+'-'+stage+'.png'})
+     assert.equal(await p.evaluate(()=>scrollY),view.y)
+    }

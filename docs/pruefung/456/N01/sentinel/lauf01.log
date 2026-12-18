@@ -1,0 +1,11 @@
+de-light-390-16-lesen BODY BODY y 200 200 max 1736 1824 first 510.671875 490.65625 delta -20.015625
+de-light-390-16-wechsel BODY BODY y 350 350 max 1757 1846 first 360.671875 340.65625 delta -20.015625
+de-light-390-16-tab pGlance-round-0 pGlance-round-0 y 0 0 max 1736 1824 first 710.671875 690.65625 delta -20.015625
+en-dark-1280-16-lesen BODY BODY y 512 512 max 1059 1102 first 76.921875 76.921875 delta 0
+en-dark-1280-16-wechsel BODY BODY y 662 662 max 1037 1081 first -73.078125 -73.078125 delta 0
+en-dark-1280-16-tab pGlance-round-0 pGlance-round-0 y 512 512 max 1059 1102 first 76.921875 76.921875 delta 0
+exit=0
+Fri Dec 18 19:40:07 UTC 2026
+## atlas1-bq/d-u01-elternnavigation
+f12f53c5f8c950f94196edbdff2444e2b3e5b872
+9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5  /workspace/work/du01/app/index.html
