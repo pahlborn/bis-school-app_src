@@ -7660,7 +7660,7 @@ function helpViewHTML(){
 // Do not use the history key alone: the same URL can survive a revocation.
 let parentDisplayKey=null,parentUpdating=false;
 function parentUpdateKey(){
-  if(!KONTO_UI||!parentAccess||state.screen!=='about'||state.aboutTab!=='sheets')return null;
+  if(!KONTO_UI||!parentAccess||state.aboutTab!=='sheets')return null;
   const k=kontoIch(),id=state.routeKidId||parentLinkKid(),access=id&&parentKidAccess(id);
   if(!k||!adultUser||state.routeKidUnavailable||id&&!access||kontoNeuAnmelden())return null;
   const g=access?.grant;
@@ -7699,7 +7699,7 @@ function showParentTarget(el){
   if(top<0||bottom>0)window.scrollBy(0,top<0||rect.height+2*pad>window.innerHeight?Math.floor(top):Math.ceil(bottom));
 }
 function parentUpdate(update){
-  if(parentUpdating||parentRestoring)return update();
+  if(parentUpdating||parentRestoring||state.screen!=='about')return update();
   const key=parentUpdateKey();
   if(!key||key!==parentDisplayKey){
     if(activeParentPopup?.popup.id==='pMenuPopup')closeParentPopup(false);
@@ -8187,7 +8187,7 @@ function bindParentHeader(body,keptMenu){
     const menu=body.querySelector('#pMenuPopup'),key=parentDisplayKey;
     // A grant can lapse during a gesture, even if a form prevents a redraw.
     if(KONTO_UI&&menu)menu.addEventListener('click',event=>{
-      if(!body.contains(menu)||menu.hidden||!key||key!==parentUpdateKey()){
+      if(state.screen!=='about'||!body.contains(menu)||menu.hidden||!key||key!==parentUpdateKey()){
         event.preventDefault();event.stopImmediatePropagation();
         if(activeParentPopup?.popup===menu)closeParentPopup(false);
       }
