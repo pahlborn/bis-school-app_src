@@ -88,7 +88,7 @@ function abUndoSheetResult(st, it) {
 // creation events even if the two papers happen to have identical contents.
 // Keep conflicts in memory only. Do not rewrite V1 or restore deleted content.
 export function abSheetConflicts(events, initial = []) {
-  const papers = new Map(), created = new Set(), blocked = new Set(), rejected = new Set();
+  const papers = new Map(), blocked = new Set(), rejected = new Set();
   function remember(id, sheet) {
     if (!Array.isArray(sheet?.items)) return;
     const paper = JSON.stringify([sheet.day, sheet.no, sheet.writing, sheet.items.map(it => it?.q)]);
@@ -100,8 +100,9 @@ export function abSheetConflicts(events, initial = []) {
     if (type === 'restore_state' && p.field === 'learning')
       for (const sh of p.state.sheets || []) remember(sh.id, sh);
     if (type === 'sheet_created') {
-      if (created.has(p.sheet)) blocked.add(p.sheet);
-      created.add(p.sheet);
+      // Unlike restoring a copy, creating a new sheet is a separate act
+      // even if an old paper had exactly the same questions and number.
+      if (papers.has(p.sheet)) blocked.add(p.sheet);
       remember(p.sheet, p);
     }
     if ((type === 'sheet_discarded' || type === 'sheet_result') && blocked.has(p.sheet)) rejected.add(id);
@@ -567,7 +568,10 @@ export function derive(events, options = {}) {
  if(base&&Number.isNaN(effectiveTime(base.upTo,now)))throw Error('derive: base.upTo is not a UTC time');
  const known=mergeLog([Array.isArray(events)?events:[]],now).events,knownSchoolEvents=known.filter(e=>e.type==='school_import'||e.type==='school_evaluation');
  const track=known.some(e=>e.type==='sheet_created'||e.type==='restore_state'&&e.payload.field==='learning');
- const conflicts=track?abSheetConflicts(known,base?.state?.sheets):null;
+ // A snapshot plus its complete input describes the same papers twice.
+ // Seed from the stored sheets only when the older log is absent.
+ const hasHistory=base&&known.some(e=>effectiveTime(e.at,now)<=effectiveTime(base.upTo,now));
+ const conflicts=track?abSheetConflicts(known,hasHistory?[]:base?.state?.sheets):null;
  const list=known.filter(e=>!conflicts?.rejected.has(e.id)&&(!base||effectiveTime(e.at,now)>effectiveTime(base.upTo,now)));
  let state=base?abClone(base.state):null,pending=[];
  const project=()=>deriveCore(pending,{...options,knownSchoolEvents,base:state?{upTo:'1970-01-01T00:00:00.000Z',state}:undefined});

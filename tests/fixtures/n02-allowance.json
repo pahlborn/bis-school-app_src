@@ -7,7 +7,7 @@
     },
     "src/module/ableitung.mjs": {
       "before": "ecf0f56f532454f1f17c0e92c4bba286f1f6d0fedb4e799fcebd8aadf3d70947",
-      "after": "2b708d6242a733f5a0a0a8390cad69c99f84c74b8aa44b17e7b7e58cfbeb234a"
+      "after": "03fa87ffc7bfb6c78bbb30c2a890d1ef26d96e19f5c1ade5bdff9d0e001debeb"
     },
     "src/module/lesen.mjs": {
       "before": "b5b2d32ffae2fd9d5993210ee44be07e480bff32c427f6670a4f17e7c3f33d5f",
