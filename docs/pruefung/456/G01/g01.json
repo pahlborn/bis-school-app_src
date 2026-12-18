@@ -1,0 +1,368 @@
+[
+  {
+    "job": "build",
+    "id": 155371052522,
+    "status": "success",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {},
+    "errors": []
+  },
+  {
+    "job": "verify (2)",
+    "id": 155371053201,
+    "status": "failure",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {
+      "tests": 268,
+      "suites": 0,
+      "pass": 260,
+      "fail": 8,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 238495.718772
+    },
+    "errors": [
+      {
+        "test": "78 - T5/T7/T12 help per role: short, links into ⚙ that exist and open, no struck-out sentences",
+        "line": 1040,
+        "source": "tests/elternbereich-f1.test.mjs:67:1",
+        "reason": " error: |- The input was expected to not match the regular expression /BQ-2001/. Input: '👋 Erste Schritte\\n' + 'Kompakter Einstieg\\n' + '1\\n' + 'Kind anlegen\\n' + '\\n' + 'Erstellen Sie ein Profil für Ihr Kind. Auf einem eigenen Gerät scannen Si"
+      },
+      {
+        "test": "113 - L6 Hinweisfarben exact approved source/CSS inverses reject paint and behavior counterexamples",
+        "line": 1823,
+        "source": "tests/lieferung6-hinweisfarben.test.mjs:10:1",
+        "reason": " error: |- index.html exact authorized F011 source + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd' code: 'ERR_ASSERTION' name: 'Asserti"
+      },
+      {
+        "test": "134 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor",
+        "line": 1970,
+        "source": "tests/module/eltern-styleguide-teil2-guard.test.mjs:11:1",
+        "reason": " error: |- Expected values to be strictly equal: + actual - expected ... Skipped lines '<!doctype html>\\n' + '<html lang=\"en\" data-preset=\"peter\" data-palette=\"honig\" data-shadow=\"subtle\" data-button=\"shadow\" data-subjects=\"tiles\" data-quest-dis"
+      },
+      {
+        "test": "155 - \\#467 F-017 · protect the entire source, including neighbours and individual functions",
+        "line": 23220,
+        "source": "tests/module/f017-guard.test.mjs:7:1",
+        "reason": " error: |- The expression evaluated to a falsy value: assert.ok(base!==source) code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false"
+      },
+      {
+        "test": "157 - \\#446 · exact overview changes, preserving every historical source guard",
+        "line": 23250,
+        "source": "tests/module/glance-guard.test.mjs:8:1",
+        "reason": " error: 'index.html' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/glance-guard.test.mjs:14"
+      },
+      {
+        "test": "168 - E1 exact inverse rejects role/count/completion counterfaults; admission and validation sources stay byte-identical",
+        "line": 23330,
+        "source": "tests/module/lieferung6-e1.test.mjs:33:1",
+        "reason": " error: |- index.html exact authorized F011 source + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd' code: 'ERR_ASSERTION' name: 'Asserti"
+      },
+      {
+        "test": "203 - \\#440 · exact Stand 7 changes, preserving every historical source guard",
+        "line": 23560,
+        "source": "tests/module/stand7-guard.test.mjs:8:1",
+        "reason": " error: 'index.html' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/stand7-guard.test.mjs:14"
+      },
+      {
+        "test": "218 - HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains",
+        "line": 23665,
+        "source": "tests/paket-s-teil3-schritt1.test.mjs:77:1",
+        "reason": " error: 'the moved export/delete content or behaviour changed' code: 'ERR_TEST_FAILURE' stack: |- approvedStep2Projection (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/paket-s-teil3-schritt2-hilfen.mjs:73:158) async file:"
+      }
+    ]
+  },
+  {
+    "job": "verify (4)",
+    "id": 155371053214,
+    "status": "failure",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {
+      "tests": 286,
+      "suites": 0,
+      "pass": 284,
+      "fail": 2,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 317814.106729
+    },
+    "errors": [
+      {
+        "test": "71 - \\#456 · D-U01 exact N01 inverse, including negative controls",
+        "line": 1021,
+        "source": "tests/module/d-u01.test.mjs:14:1",
+        "reason": " error: |- Expected values to be strictly equal: + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - '9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5' code: 'ERR_ASSERTION' name: 'Assertion"
+      },
+      {
+        "test": "81 - \\#440 F-018 · protect the entire source, including neighbours and individual functions",
+        "line": 1170,
+        "source": "tests/module/f018-guard.test.mjs:7:1",
+        "reason": " error: |- The expression evaluated to a falsy value: assert.ok(base!==source) code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false"
+      }
+    ]
+  },
+  {
+    "job": "verify (1)",
+    "id": 155371053303,
+    "status": "failure",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {
+      "tests": 294,
+      "suites": 0,
+      "pass": 287,
+      "fail": 7,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 245813.87775
+    },
+    "errors": [
+      {
+        "test": "41 - Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations",
+        "line": 842,
+        "source": "tests/eltern-styleguide-teil1.test.mjs:177:1",
+        "reason": " |-     complete source before the original F011/E1/L6 chain     + actual - expected     ... Skipped lines            '<!doctype html>\\n' +         '<html lang=\"en\" data-"
+      },
+      {
+        "test": "47 - 11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations",
+        "line": 21942,
+        "source": "tests/eltern-styleguide-teil1.test.mjs:220:1",
+        "reason": " |-     all a072 bytes, including removed renderer, restored before all historical pins     + actual - expected     ... Skipped lines            '<!doctype html>\\n' +    "
+      },
+      {
+        "test": "93 - SYNC-001 · exact technical changes, preserving every historical source guard",
+        "line": 43359,
+        "source": "tests/module/bq-sync-001-guard.test.mjs:8:1",
+        "reason": " 'index.html'   code: 'ERR_ASSERTION'   name: 'AssertionError'   expected: true   actual: false   operator: '=='   stack: |-     TestContext.<anonymous> (file:///home/run"
+      },
+      {
+        "test": "94 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail",
+        "line": 43379,
+        "source": "tests/module/eltern-styleguide-teil1-guard.test.mjs:6:1",
+        "reason": " |-     every original index byte restored, not just a replaced hash     + actual - expected     ... Skipped lines            '<!doctype html>\\n' +         '<html lang=\"e"
+      },
+      {
+        "test": "161 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019",
+        "line": 64849,
+        "source": "tests/module/i01-guard.test.mjs:16:1",
+        "reason": " |-     Expected values to be strictly equal:     + actual - expected          + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c'     - '8f7c77199b5854e"
+      },
+      {
+        "test": "164 - K01 · \\#478 plus exactly the two approved \\#479 regions, in both directions",
+        "line": 64887,
+        "source": "tests/module/i01-guard.test.mjs:86:1",
+        "reason": " |-     Expected values to be strictly equal:     + actual - expected          + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c'     - '4cae3f4dc16bec8"
+      },
+      {
+        "test": "175 - \\#433 · exact correction changes, preserving every historical source guard",
+        "line": 64976,
+        "source": "tests/module/nacharbeit-433-guard.test.mjs:8:1",
+        "reason": " 'index.html'   code: 'ERR_ASSERTION'   name: 'AssertionError'   expected: true   actual: false   operator: '=='   stack: |-     TestContext.<anonymous> (file:///home/run"
+      }
+    ]
+  },
+  {
+    "job": "verify (5)",
+    "id": 155371053334,
+    "status": "failure",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {
+      "tests": 285,
+      "suites": 0,
+      "pass": 278,
+      "fail": 7,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 496446.78875
+    },
+    "errors": [
+      {
+        "test": "41 - EV4 child guard: changing the actual child selection invalidates capture and a pending native reply",
+        "line": 821,
+        "source": "tests/evaluation-eltern-browser.test.mjs:941:1",
+        "reason": " error: |- Expected values to be strictly equal: + actual - expected + { + assessment: { + area: '', + criteria: [ + {"
+      },
+      {
+        "test": "50 - EV6 child switch: notice and remap preview of the first child do not carry over to the second child",
+        "line": 973,
+        "source": "tests/evaluation-eltern-browser.test.mjs:1309:1",
+        "reason": " error: |- child switch discards the preview + actual - expected + { + assessment: { + area: 'maths', + criteria: [ + {"
+      },
+      {
+        "test": "81 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded",
+        "line": 1261,
+        "source": "tests/module/anzeigenamen-guard.test.mjs:8:1",
+        "reason": " error: |- the full prior source is restored false !== true code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false"
+      },
+      {
+        "test": "103 - F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",
+        "line": 1436,
+        "source": "tests/module/f011.test.mjs:43:1",
+        "reason": " error: |- index.html exact authorized F011 source + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd' code: 'ERR_ASSERTION' name: 'Asserti"
+      },
+      {
+        "test": "177 - \\#451 · exact settings and help changes, preserving every historical source guard",
+        "line": 1900,
+        "source": "tests/module/settings-guard.test.mjs:10:1",
+        "reason": " error: 'index.html' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/settings-guard.test.mjs:"
+      },
+      {
+        "test": "178 - \\#451 + \\#453 · removing the menu preserves the confirmed forecast until the overview is reversed",
+        "line": 1920,
+        "source": "tests/module/settings-guard.test.mjs:36:1",
+        "reason": " error: 'both inverses on the combined file' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/"
+      },
+      {
+        "test": "206 - \\#456 · only the seven disclosure selectors and the teacher icon differ from \\#454 on main",
+        "line": 2104,
+        "source": "tests/module/ui-010.test.mjs:11:1",
+        "reason": " error: |- The expression evaluated to a falsy value: assert.ok(invertUI010File('index.html',source)===base) code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false"
+      }
+    ]
+  },
+  {
+    "job": "verify (3)",
+    "id": 155371053408,
+    "status": "failure",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {
+      "tests": 410,
+      "suites": 0,
+      "pass": 404,
+      "fail": 6,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 395863.77315
+    },
+    "errors": [
+      {
+        "test": "21 - Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors",
+        "line": 695,
+        "source": "tests/eltern-styleguide-teil3.test.mjs:76:1",
+        "reason": " error: |- Expected values to be strictly equal: + actual - expected ... Skipped lines '<!doctype html>\\n' + '<html lang=\"en\" data-preset=\"peter\" data-palette=\"honig\" data-shadow=\"subtle\" data-button=\"shadow\" data-subjects=\"tiles\" data-quest-dis"
+      },
+      {
+        "test": "50 - L6 addendum exact approved inverses and no-container transforms retain fault sensitivity",
+        "line": 22038,
+        "source": "tests/lieferung6-nachtrag.test.mjs:9:1",
+        "reason": " error: |- index.html exact authorized F011 source + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd' code: 'ERR_ASSERTION' name: 'Asserti"
+      },
+      {
+        "test": "72 - SYNC-002 · exact presentation changes, preserving every historical source guard",
+        "line": 22312,
+        "source": "tests/module/bq-sync-002-guard.test.mjs:8:1",
+        "reason": " error: 'index.html' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/bq-sync-002-guard.test.m"
+      },
+      {
+        "test": "329 - STEP2 restored full selected-child name and original version explanation retain canonical roles, content and fault sensitivity",
+        "line": 23869,
+        "source": "tests/paket-s-teil3-schritt2.test.mjs:97:1",
+        "reason": " error: 'the moved export/delete content or behaviour changed' code: 'ERR_TEST_FAILURE' stack: |- approvedStep2Projection (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/paket-s-teil3-schritt2-hilfen.mjs:73:158) async onPar"
+      },
+      {
+        "test": "333 - STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion",
+        "line": 23904,
+        "source": "tests/paket-s-teil3-schritt2.test.mjs:146:1",
+        "reason": " error: 'the moved export/delete content or behaviour changed' code: 'ERR_TEST_FAILURE' stack: |- approvedStep2Projection (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/paket-s-teil3-schritt2-hilfen.mjs:73:158) async TestC"
+      },
+      {
+        "test": "390 - HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections",
+        "line": 24268,
+        "source": "tests/ui-korrektur-erhalt.test.mjs:16:1",
+        "reason": " error: 'exact pre-#440 source' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/ui-korrektur-erhalt."
+      }
+    ]
+  },
+  {
+    "job": "verify (6)",
+    "id": 155371053480,
+    "status": "failure",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {
+      "tests": 320,
+      "suites": 0,
+      "pass": 311,
+      "fail": 9,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 428097.871064
+    },
+    "errors": [
+      {
+        "test": "1 - original question objects and approved artwork retain their exact provenance",
+        "line": 571,
+        "source": "tests/advent.test.mjs:62:1",
+        "reason": " error: |- index.html exact authorized F011 source + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd' code: 'ERR_ASSERTION' name: 'Asserti"
+      },
+      {
+        "test": "2 - STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance",
+        "line": 599,
+        "source": "tests/advent.test.mjs:78:1",
+        "reason": " error: |- index.html exact authorized F011 source + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'faa34c7f073dfc4e04140ee0e8a600606866fc73d087feb8f3c45bc4513760bd' code: 'ERR_ASSERTION' name: 'Asserti"
+      },
+      {
+        "test": "16 - C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors",
+        "line": 715,
+        "source": "tests/eltern-styleguide-c20.test.mjs:13:1",
+        "reason": " error: |- Expected values to be strictly equal: + actual - expected ... Skipped lines '<!doctype html>\\n' + '<html lang=\"en\" data-preset=\"peter\" data-palette=\"honig\" data-shadow=\"subtle\" data-button=\"shadow\" data-subjects=\"tiles\" data-quest-dis"
+      },
+      {
+        "test": "24 - E2a maths: shortened \"How to help\" in the parts of 5.11, German and English",
+        "line": 21957,
+        "source": "tests/elternbereich-e2.test.mjs:64:1",
+        "reason": " error: |- prior DE ideas still match the approved Guide + actual - expected [ + 'Schreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“', + 'Lesen Sie gemeinsam die Uhrzeit ab. Frag"
+      },
+      {
+        "test": "166 - \\#477 N01 · only the pinned presentation bytes and functions project to K01",
+        "line": 22837,
+        "source": "tests/module/n01.test.mjs:13:1",
+        "reason": " error: |- Expected values to be strictly equal: + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206' code: 'ERR_ASSERTION' name: 'Assertion"
+      },
+      {
+        "test": "169 - \\#436 · exact profile conflict changes, preserving every historical source guard",
+        "line": 22875,
+        "source": "tests/module/profilkonflikt-436-guard.test.mjs:8:1",
+        "reason": " error: 'index.html' code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false operator: '==' stack: |- TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/profilkonflikt-436-guard"
+      },
+      {
+        "test": "200 - \\#477 · only exact U01 sources and methods project to the reviewed I01 input",
+        "line": 23088,
+        "source": "tests/module/u01-guard.test.mjs:10:1",
+        "reason": " error: |- Expected values to be strictly equal: + actual - expected + '31df56faf593d2d4440c3b7846f8271f8cf7633cf229a16043e94641b37eca0c' - 'fb081b205599162858c15acf9af311bbd153369b28156c5302588640398a6ca8' code: 'ERR_ASSERTION' name: 'Assertion"
+      },
+      {
+        "test": "201 - \\#457 · protect the entire source, including neighbours and individual functions",
+        "line": 23114,
+        "source": "tests/module/ui-011-guard.test.mjs:7:1",
+        "reason": " error: |- The expression evaluated to a falsy value: assert.ok(base!==source) code: 'ERR_ASSERTION' name: 'AssertionError' expected: true actual: false"
+      },
+      {
+        "test": "206 - parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations",
+        "line": 23162,
+        "source": "tests/paket3-schritt1.test.mjs:35:1",
+        "reason": " error: |- Expected values to be strictly equal: 13 !== 7 code: 'ERR_ASSERTION' name: 'AssertionError' expected: 7 actual: 13"
+      }
+    ]
+  },
+  {
+    "job": "screenshot-matrix (c20)",
+    "id": 155371053175,
+    "status": "success",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {},
+    "errors": []
+  },
+  {
+    "job": "screenshot-matrix (teil3)",
+    "id": 155371053761,
+    "status": "success",
+    "sha": "f472468c36d8c74da803605ded60cfc5d11d6b3c",
+    "stats": {},
+    "errors": []
+  }
+]
