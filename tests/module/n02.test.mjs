@@ -164,6 +164,18 @@ test('#477 N02 T04/T05 · a reused ID stays ambiguous after the older paper left
       assert.deepEqual(cache.stand(),before);
     }
   }
+  // An old local paper may predate the first event in the available log.
+  const initial={sheets:[paper(id,parity)]};
+  for(const removed of [[discard(1)],shifts]){
+    const cache=evProtokoll({laden:()=>[],speichern:()=>{},basis:()=>initial,now:()=>now});
+    for(const step of [...removed,identical]){cache.stand();cache.schreiben(cache.liste().concat(step));}
+    const before=structuredClone(cache.stand());
+    assert.equal(before.sheets.filter(sh=>sh.id===id).length,1);
+    for(const late of [result,discard(12)]){
+      cache.schreiben(cache.liste().concat(late));
+      assert.deepEqual(cache.stand(),before);
+    }
+  }
   // A retransmission of one creation must not block a legitimate operation.
   assert.equal(derive([b,structuredClone(b),discard(11)],{now}).sheets.length,0);
   assert.equal(derive([b,structuredClone(b),result],{now}).attempts.length,1);
