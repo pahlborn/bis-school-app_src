@@ -4725,8 +4725,14 @@ function sheetResult(sheetId, idx, res){
 function discardSheet(sheetId){
   if(!parentAccess) return;
   const all=store.get('sheets',[]), sh=selectedSheet(all,sheetId); if(!sh || sh.items.some(i=>i.res)) return;
+  const binding=sheetBinding(sh);
   if(!confirm(PL()==='de'?'Dieses Blatt verwerfen? Es zählt dann einfach nicht.':'Discard this sheet? It simply won’t count.')) return;
-  store.set('sheets', all.filter(s=>s!==sh)); eventHook('sheet_discarded', {sheet:sheetId}); renderSheets();
+  // Another tab or a sync can change the store while the dialog is open.
+  const current=store.get('sheets',[]),target=selectedSheet(current,sheetId);
+  if(!parentAccess||!target||sheetBinding(target)!==binding||target.items.some(i=>i.res))return;
+  store.set('sheets',current.filter(s=>s!==target));
+  eventHook('sheet_discarded',{sheet:sheetId});
+  renderSheets();
 }
 const EXCITE_DE={1:'🌙 gemütlich', 2:'⭐ ein bisschen spannend', 3:'⚡ abenteuerlich'};
 const storyCapHTML = () => { const de=PL()==='de',X=de?EXCITE_DE:EXCITE,cap=store.get('storyCap',2);
