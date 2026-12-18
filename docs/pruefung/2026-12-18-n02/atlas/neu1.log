@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: \#477 N02 · all file and function inverses reject unreviewed changes
+ok 1 - \#477 N02 · all file and function inverses reject unreviewed changes
+  ---
+  duration_ms: 1025.331184
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T01/T02 · same millisecond, selected sheet only, live
+not ok 2 - \#477 N02 T01/T02 · same millisecond, selected sheet only, live
+  ---
+  duration_ms: 533.130081
+  type: 'test'
+  location: '/workspace/work/u01/n02/app/tests/module/n02.test.mjs:65:35'
+  failureType: 'testCodeFailure'
+  error: "Cannot set properties of null (setting 'hidden')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    aboutChrome (index.html (App-Skript):13414:31)
+    renderSheets (index.html (App-Skript):9435:3)
+    Knoten.<anonymous> (index.html (App-Skript):6405:5)
+    Knoten.dispatchEvent (file:///workspace/work/u01/n02/app/tests/app-sandbox.mjs:220:73)
+    Knoten.click (file:///workspace/work/u01/n02/app/tests/app-sandbox.mjs:221:142)
+    TestContext.<anonymous> (file:///workspace/work/u01/n02/app/tests/module/n02.test.mjs:81:62)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: \#477 N02 T01/T02 · same millisecond, selected sheet only, test
+not ok 3 - \#477 N02 T01/T02 · same millisecond, selected sheet only, test
+  ---
+  duration_ms: 1313.417346
+  type: 'test'
+  location: '/workspace/work/u01/n02/app/tests/module/n02.test.mjs:65:35'
+  failureType: 'testCodeFailure'
+  error: "Cannot set properties of null (setting 'hidden')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    aboutChrome (index.html (App-Skript):29853:31)
+    renderSheets (index.html (App-Skript):25874:3)
+    Knoten.<anonymous> (index.html (App-Skript):22844:5)
+    Knoten.dispatchEvent (file:///workspace/work/u01/n02/app/tests/app-sandbox.mjs:220:73)
+    Knoten.click (file:///workspace/work/u01/n02/app/tests/app-sandbox.mjs:221:142)
+    TestContext.<anonymous> (file:///workspace/work/u01/n02/app/tests/module/n02.test.mjs:81:62)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+  ...
+# Subtest: \#477 N02 T03 · two offline V1 logs, repeated delivery, both orders, no earlier 346
+ok 4 - \#477 N02 T03 · two offline V1 logs, repeated delivery, both orders, no earlier 346
+  ---
+  duration_ms: 4119.831194
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T04 · ambiguous restorations, corrections and discards never select the first paper
+ok 5 - \#477 N02 T04 · ambiguous restorations, corrections and discards never select the first paper
+  ---
+  duration_ms: 589.026793
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T05 · late result after eviction or collision, later 87 is independently evidenced
+ok 6 - \#477 N02 T05 · late result after eviction or collision, later 87 is independently evidenced
+  ---
+  duration_ms: 3530.090743
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 7 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 1204.773163
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13262.44167

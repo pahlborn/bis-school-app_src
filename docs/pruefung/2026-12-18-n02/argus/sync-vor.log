@@ -1,0 +1,14 @@
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:11:31.504Z v22.24.0 before
+projected {"kind":"same","ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0"],"events":14,"due":2,"sheets":[["346","no",false]],"attempts":1,"first":["346","346"],"distinctTitles":1,"oldReader":[["346","no",false]]}
+synced {"kind":"same","firstSource":"A","incoming":14,"answers":["346","346"]}
+synced {"kind":"same","firstSource":"B","incoming":14,"answers":["346","346"]}
+continuation {"kind":"same","fullSheets":[["346","no",false]],"rows":1,"incremental":11,"snapshotDiff":[]}
+projected {"kind":"delta","ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc1"],"events":14,"due":2,"sheets":[["843","no",true],["346","no",true]],"attempts":2,"first":["-","-"],"distinctTitles":1,"oldReader":[["843","no",true],["346","no",true]]}
+synced {"kind":"delta","firstSource":"A","incoming":14,"answers":["-","-"]}
+synced {"kind":"delta","firstSource":"B","incoming":14,"answers":["-","-"]}
+continuation {"kind":"delta","fullSheets":[["843","no",true],["346","no",true]],"rows":2,"incremental":12,"snapshotDiff":[]}
+end 2026-12-18T12:11:35.086Z
+late {"n":7,"sheets":8,"attempts":1,"due":1,"shown":"-","synced":{"incoming":16,"answers":["-","-"]},"fresh":"344"}
+late {"n":8,"sheets":8,"attempts":0,"due":1,"shown":"346","synced":{"incoming":17,"answers":["346","346"]},"fresh":"344"}
+end-late 2026-12-18T12:11:37.127Z

@@ -1,0 +1,818 @@
+TAP version 13
+#   Ereignisse: {"tree_record":4,"rank_seen":1,"badge":6,"answer":66,"reward_seen":2,"review":15,"round_reward":6,"sheet_created":2,"sheet_result":6,"sheet_discarded":1,"discovery_bonus":3} | Wiederholungen: hoechstens 8 wartend, hoechste Stufe 2 | attempts 72
+# Subtest: Testbau = Live-Bau (3b-2a): derselbe Verlauf; was der Live-Bau speichert, liest der Testbau aus den Ereignissen - und derive rechnet es nach
+ok 1 - Testbau = Live-Bau (3b-2a): derselbe Verlauf; was der Live-Bau speichert, liest der Testbau aus den Ereignissen - und derive rechnet es nach
+  ---
+  duration_ms: 7497.919045
+  type: 'test'
+  ...
+# Subtest: Live-Bau (3b-1): dieselben Klicks schreiben keine Ereignisse und keine Geraete-Kennung; Stand wie gewohnt
+ok 2 - Live-Bau (3b-1): dieselben Klicks schreiben keine Ereignisse und keine Geraete-Kennung; Stand wie gewohnt
+  ---
+  duration_ms: 1361.603479
+  type: 'test'
+  ...
+# Subtest: Uebungsblatt: 6 Aufgaben aus den Fokus-Themen, Schreibaufgabe, Loesungsseite, Druck ausgeloest
+ok 3 - Uebungsblatt: 6 Aufgaben aus den Fokus-Themen, Schreibaufgabe, Loesungsseite, Druck ausgeloest
+  ---
+  duration_ms: 1650.075265
+  type: 'test'
+  ...
+# Subtest: beim Drucken erscheint nur das Blatt, hell
+ok 4 - beim Drucken erscheint nur das Blatt, hell
+  ---
+  duration_ms: 566.713058
+  type: 'test'
+  ...
+# Subtest: A9: Kind traegt sein Blatt selbst ein – Ansicht wie Practise Today, Nummer vom Blatt, nur das Blatt-Ergebnis
+ok 5 - A9: Kind traegt sein Blatt selbst ein – Ansicht wie Practise Today, Nummer vom Blatt, nur das Blatt-Ergebnis
+  ---
+  duration_ms: 1209.599089
+  type: 'test'
+  ...
+# Subtest: A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blatt verwerfen; Hinweis in der Uebersicht
+ok 6 - A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blatt verwerfen; Hinweis in der Uebersicht
+  ---
+  duration_ms: 2190.178019
+  type: 'test'
+  ...
+# Subtest: nicht eingetragen nach 14 Tagen: zaehlt nicht, ruhiger Vermerk, kein Hinweis mehr
+ok 7 - nicht eingetragen nach 14 Tagen: zaehlt nicht, ruhiger Vermerk, kein Hinweis mehr
+  ---
+  duration_ms: 1369.696939
+  type: 'test'
+  ...
+# Subtest: Blatt-Nummer steht auf dem Papier und in der PDF-Datei
+ok 8 - Blatt-Nummer steht auf dem Papier und in der PDF-Datei
+  ---
+  duration_ms: 555.832671
+  type: 'test'
+  ...
+# Subtest: About: Hinweis, Leitgedanken, Lernlogik, Herkunft, Datenschutz und Quellen, deutsch und englisch
+ok 9 - About: Hinweis, Leitgedanken, Lernlogik, Herkunft, Datenschutz und Quellen, deutsch und englisch
+  ---
+  duration_ms: 789.469449
+  type: 'test'
+  ...
+# Subtest: full automatic starter and explicit non-Maths sheets retain task/answer/print contracts without inventing a Maths task
+ok 10 - full automatic starter and explicit non-Maths sheets retain task/answer/print contracts without inventing a Maths task
+  ---
+  duration_ms: 1106.446239
+  type: 'test'
+  ...
+#   3b-0 Test 5: {"appZu":581,"elternZu":823,"halten":822,"wahl":761,"alteMarke":89,"gespeichert":300}
+# Subtest: Leere Liste: die Werte eines neuen Kindes; "now" ist Pflicht
+ok 11 - Leere Liste: die Werte eines neuen Kindes; "now" ist Pflicht
+  ---
+  duration_ms: 2.770721
+  type: 'test'
+  ...
+# Subtest: attempts: jede Antwort steht so da, wie die App sie heute speichert, in Zeitfolge; ev: erste Antwort zaehlt, Hilfe = Stuetzstufe
+ok 12 - attempts: jede Antwort steht so da, wie die App sie heute speichert, in Zeitfolge; ev: erste Antwort zaehlt, Hilfe = Stuetzstufe
+  ---
+  duration_ms: 4.060772
+  type: 'test'
+  ...
+# Subtest: Kuerzungen: attempts auf 200, ev auf 60 je Quest (die juengsten bleiben)
+ok 13 - Kuerzungen: attempts auf 200, ev auf 60 je Quest (die juengsten bleiben)
+  ---
+  duration_ms: 13.214886
+  type: 'test'
+  ...
+# Subtest: due: Wiederholungen aus den "review"-Ereignissen (Stufe 0 -> 1 -> 2 -> erledigt), Ersetzen rueckt ans Ende
+ok 14 - due: Wiederholungen aus den "review"-Ereignissen (Stufe 0 -> 1 -> 2 -> erledigt), Ersetzen rueckt ans Ende
+  ---
+  duration_ms: 1.947215
+  type: 'test'
+  ...
+# Subtest: due: Datumsrechnung ueber Monats- und Jahresgrenze; hoechstens 40, aelteste fallen weg, Weiterschieben eines gefallenen geht ins Leere
+ok 15 - due: Datumsrechnung ueber Monats- und Jahresgrenze; hoechstens 40, aelteste fallen weg, Weiterschieben eines gefallenen geht ins Leere
+  ---
+  duration_ms: 1.793663
+  type: 'test'
+  ...
+# Subtest: total = Summe der Sterne, best_<quest> = Maximum (nur wenn mindestens 1 Stern), auch fuer "today"
+ok 16 - total = Summe der Sterne, best_<quest> = Maximum (nur wenn mindestens 1 Stern), auch fuer "today"
+  ---
+  duration_ms: 0.373465
+  type: 'test'
+  ...
+# Subtest: badges zaehlen je Art; tried nur durch "inquirer" mit Quest, in der Reihenfolge des ersten Mals, ohne Doppelte
+ok 17 - badges zaehlen je Art; tried nur durch "inquirer" mit Quest, in der Reihenfolge des ersten Mals, ohne Doppelte
+  ---
+  duration_ms: 0.457341
+  type: 'test'
+  ...
+# Subtest: rankSeen: der hoechste Titel; nie niedriger; unbekannte Titel zaehlen nicht; ohne Ereignis kein Schluessel
+ok 18 - rankSeen: der hoechste Titel; nie niedriger; unbekannte Titel zaehlen nicht; ohne Ereignis kein Schluessel
+  ---
+  duration_ms: 0.734812
+  type: 'test'
+  ...
+# Subtest: treeStage: Stufe aus den Uebungstagen (1, 3, 6, 10, 15, 25), jeder Tag einmal, steigt nur
+ok 19 - treeStage: Stufe aus den Uebungstagen (1, 3, 6, 10, 15, 25), jeder Tag einmal, steigt nur
+  ---
+  duration_ms: 13.586518
+  type: 'test'
+  ...
+# Subtest: sheets: Ergebnisse eintragen wie die App (Eintrag in ev und attempts, Merkzettel rec), Korrektur nimmt den alten Eintrag genau zurueck, principled einmal
+ok 20 - sheets: Ergebnisse eintragen wie die App (Eintrag in ev und attempts, Merkzettel rec), Korrektur nimmt den alten Eintrag genau zurueck, principled einmal
+  ---
+  duration_ms: 2.904523
+  type: 'test'
+  ...
+# Subtest: sheets: Blatt ohne Ergebnis verwerfen; hoechstens 8 Blaetter; sheetNo = hoechste Nummer; Ergebnisse fuer unbekannte Blaetter oder Aufgaben zaehlen nicht
+ok 21 - sheets: Blatt ohne Ergebnis verwerfen; hoechstens 8 Blaetter; sheetNo = hoechste Nummer; Ergebnisse fuer unbekannte Blaetter oder Aufgaben zaehlen nicht
+  ---
+  duration_ms: 2.69775
+  type: 'test'
+  ...
+# Subtest: "Letzte gilt": Profil, Einstellungen, Tageshinweise und Haken der Checkliste in den bisherigen Schluesseln
+ok 22 - "Letzte gilt": Profil, Einstellungen, Tageshinweise und Haken der Checkliste in den bisherigen Schluesseln
+  ---
+  duration_ms: 2.446921
+  type: 'test'
+  ...
+# Subtest: "Letzte gilt": bei gleichem Zeitpunkt entscheidet die groessere Geraete-Kennung, auf beiden Geraeten gleich
+ok 23 - "Letzte gilt": bei gleichem Zeitpunkt entscheidet die groessere Geraete-Kennung, auf beiden Geraeten gleich
+  ---
+  duration_ms: 0.419255
+  type: 'test'
+  ...
+# Subtest: Reihenfolge und Wiederholung: gemischt, in Teilen und doppelt geliefert ergibt denselben Stand (100 Laeufe)
+ok 24 - Reihenfolge und Wiederholung: gemischt, in Teilen und doppelt geliefert ergibt denselben Stand (100 Laeufe)
+  ---
+  duration_ms: 609.853337
+  type: 'test'
+  ...
+# Subtest: Basisstand: Stand der fruehen Ereignisse + spaetere Ereignisse = alle Ereignisse zusammen (zufaellige Schnitte, auch genau auf einem Ereignis)
+ok 25 - Basisstand: Stand der fruehen Ereignisse + spaetere Ereignisse = alle Ereignisse zusammen (zufaellige Schnitte, auch genau auf einem Ereignis)
+  ---
+  duration_ms: 698.268722
+  type: 'test'
+  ...
+# Subtest: Basisstand aus einer aelteren Quelle (nur Speicherformat, ohne _days): treeStage sinkt nie, Listen werden fortgefuehrt
+ok 26 - Basisstand aus einer aelteren Quelle (nur Speicherformat, ohne _days): treeStage sinkt nie, Listen werden fortgefuehrt
+  ---
+  duration_ms: 0.622902
+  type: 'test'
+  ...
+# Subtest: Ungueltiges und Boeses: ungueltige Ereignisse zaehlen nicht, Namen aus Ereignissen sind keine Objekt-Eigenschaften
+ok 27 - Ungueltiges und Boeses: ungueltige Ereignisse zaehlen nicht, Namen aus Ereignissen sind keine Objekt-Eigenschaften
+  ---
+  duration_ms: 0.644365
+  type: 'test'
+  ...
+# Subtest: 3b-0 gaps: jedes Ereignis tut, was index.html heute tut (von Hand gerechnet); ohne Luecken-Ereignis kein Schluessel
+ok 28 - 3b-0 gaps: jedes Ereignis tut, was index.html heute tut (von Hand gerechnet); ohne Luecken-Ereignis kein Schluessel
+  ---
+  duration_ms: 1.535222
+  type: 'test'
+  ...
+# Subtest: 3b-0 gaps: eine aeltere "Weiter ueben"-Markierung bleibt beim automatischen Schliessen stehen (wie index.html); "closed" mit neuerer Einstufung
+ok 29 - 3b-0 gaps: eine aeltere "Weiter ueben"-Markierung bleibt beim automatischen Schliessen stehen (wie index.html); "closed" mit neuerer Einstufung
+  ---
+  duration_ms: 0.305481
+  type: 'test'
+  ...
+# Subtest: 3b-0 Zusammenfuehren (Test 3): Kindergeraet schliesst X, ein Eltern-Handy waehlt Y, das andere haelt Z -> alles da, in jeder Reihenfolge
+ok 30 - 3b-0 Zusammenfuehren (Test 3): Kindergeraet schliesst X, ein Eltern-Handy waehlt Y, das andere haelt Z -> alles da, in jeder Reihenfolge
+  ---
+  duration_ms: 8.472073
+  type: 'test'
+  ...
+# Subtest: 3b-0 Zusammenfuehren: Schliessen auf Handy 1 nimmt die Wahl von Handy 2 nicht weg (kein eigenes "active = null"-Ereignis)
+ok 31 - 3b-0 Zusammenfuehren: Schliessen auf Handy 1 nimmt die Wahl von Handy 2 nicht weg (kein eigenes "active = null"-Ereignis)
+  ---
+  duration_ms: 0.438153
+  type: 'test'
+  ...
+# Subtest: 3b-0 Zusammenfuehren: ein spaeteres automatisches Schliessen vom Kindergeraet hebt "Weiter ueben" fuer dieselbe Einstufung nicht auf
+ok 32 - 3b-0 Zusammenfuehren: ein spaeteres automatisches Schliessen vom Kindergeraet hebt "Weiter ueben" fuer dieselbe Einstufung nicht auf
+  ---
+  duration_ms: 0.950578
+  type: 'test'
+  ...
+# Subtest: 3b-0 gleicher Standard auf zwei Geraeten (Test 4): die juengste Aenderung gilt; Gleichstand -> groessere Geraete-Kennung
+ok 33 - 3b-0 gleicher Standard auf zwei Geraeten (Test 4): die juengste Aenderung gilt; Gleichstand -> groessere Geraete-Kennung
+  ---
+  duration_ms: 0.847972
+  type: 'test'
+  ...
+# Subtest: 3b-0 gaps: Reihenfolge, Doppeltes und Basisstand (Stand frueh + spaetere Ereignisse = alles zusammen)
+ok 34 - 3b-0 gaps: Reihenfolge, Doppeltes und Basisstand (Stand frueh + spaetere Ereignisse = alles zusammen)
+  ---
+  duration_ms: 287.024235
+  type: 'test'
+  ...
+# Subtest: 3b-0 gaps: Namen aus Ereignissen sind keine Objekt-Eigenschaften; ungueltige Ereignisse zaehlen nicht
+ok 35 - 3b-0 gaps: Namen aus Ereignissen sind keine Objekt-Eigenschaften; ungueltige Ereignisse zaehlen nicht
+  ---
+  duration_ms: 0.507718
+  type: 'test'
+  ...
+# Subtest: 3b-0 gaps (Test 5): derive ergibt genau das gaps-Objekt, das der echte Code aus index.html speichert (300 zufaellige Ablaeufe)
+ok 36 - 3b-0 gaps (Test 5): derive ergibt genau das gaps-Objekt, das der echte Code aus index.html speichert (300 zufaellige Ablaeufe)
+  ---
+  duration_ms: 1539.644028
+  type: 'test'
+  ...
+# Subtest: Nur uebergebene Uhr, kein Zufall, kein Speicher, kein Netz im Modul
+ok 37 - Nur uebergebene Uhr, kein Zufall, kein Speicher, kein Netz im Modul
+  ---
+  duration_ms: 0.639116
+  type: 'test'
+  ...
+# Subtest: 3b-1b Checkliste: size fuellt die Liste mit false auf, wie die App sie speichert; ohne size wie bisher
+ok 38 - 3b-1b Checkliste: size fuellt die Liste mit false auf, wie die App sie speichert; ohne size wie bisher
+  ---
+  duration_ms: 0.874743
+  type: 'test'
+  ...
+# Subtest: 3b-1b-2 Listen: an = hinten anfuegen, aus = entfernen (wie index.html); Fokus-Liste nur bei focusMode manual; Advent je Jahr
+ok 39 - 3b-1b-2 Listen: an = hinten anfuegen, aus = entfernen (wie index.html); Fokus-Liste nur bei focusMode manual; Advent je Jahr
+  ---
+  duration_ms: 2.774576
+  type: 'test'
+  ...
+# Subtest: 3b-1b-4 Witze und Geschichten: mit den echten Modulen witze/geschichten (2 000 Schritte, Neustart der Runden, Mottozeiten) ergibt derive genau jokeSeen/storyRead; Ton letzte gilt
+ok 40 - 3b-1b-4 Witze und Geschichten: mit den echten Modulen witze/geschichten (2 000 Schritte, Neustart der Runden, Mottozeiten) ergibt derive genau jokeSeen/storyRead; Ton letzte gilt
+  ---
+  duration_ms: 198.172681
+  type: 'test'
+  ...
+# Subtest: Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 41 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+  ---
+  duration_ms: 815.77749
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · exact technical changes, preserving every historical source guard
+ok 42 - SYNC-001 · exact technical changes, preserving every historical source guard
+  ---
+  duration_ms: 994.697264
+  type: 'test'
+  ...
+# Subtest: SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 43 - SYNC-002 · exact presentation changes, preserving every historical source guard
+  ---
+  duration_ms: 4507.430606
+  type: 'test'
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 44 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 3550.205904
+  type: 'test'
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 45 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 393.097757
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 46 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 1.03808
+  type: 'test'
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+ok 47 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 5333.017079
+  type: 'test'
+  ...
+# Subtest: CI repairs preserve tree/star/knowledge modules and exact focus/generator behavior outside the approved causes
+ok 48 - CI repairs preserve tree/star/knowledge modules and exact focus/generator behavior outside the approved causes
+  ---
+  duration_ms: 678.544337
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 49 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 330.941226
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 50 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 305.632189
+  type: 'test'
+  ...
+# Subtest: \#446 · exact overview changes, preserving every historical source guard
+ok 51 - \#446 · exact overview changes, preserving every historical source guard
+  ---
+  duration_ms: 448.068946
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+ok 52 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+  ---
+  duration_ms: 466.287023
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 53 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 178.666085
+  type: 'test'
+  ...
+# Subtest: \#474 · only the approved parent help and its CSS differ from \#475
+ok 54 - \#474 · only the approved parent help and its CSS differ from \#475
+  ---
+  duration_ms: 148.817162
+  type: 'test'
+  ...
+# Subtest: K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+ok 55 - K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+  ---
+  duration_ms: 851.968039
+  type: 'test'
+  ...
+# Subtest: K01 · mutations to either feature survive the combined function guards
+ok 56 - K01 · mutations to either feature survive the combined function guards
+  ---
+  duration_ms: 139.55309
+  type: 'test'
+  ...
+# Subtest: Weiche: genau die abzugleichenden Schluessel aus speicherstellen.json kommen aus Ereignissen - Kind, Person, sonst der alte Speicher
+ok 57 - Weiche: genau die abzugleichenden Schluessel aus speicherstellen.json kommen aus Ereignissen - Kind, Person, sonst der alte Speicher
+  ---
+  duration_ms: 1.329531
+  type: 'test'
+  ...
+# Subtest: Zwischenstand: 600 neue Ereignisse nacheinander - nach jedem gleich dem vollen derive; die Liste wird nur einmal gelesen
+ok 58 - Zwischenstand: 600 neue Ereignisse nacheinander - nach jedem gleich dem vollen derive; die Liste wird nur einmal gelesen
+  ---
+  duration_ms: 502.284397
+  type: 'test'
+  ...
+# Subtest: Zwischenstand: was nicht einfach "spaeter" ist (fruehere Zeit, ersetzte Liste, mehrere auf einmal), wird beim Lesen ganz neu gerechnet
+ok 59 - Zwischenstand: was nicht einfach "spaeter" ist (fruehere Zeit, ersetzte Liste, mehrere auf einmal), wird beim Lesen ganz neu gerechnet
+  ---
+  duration_ms: 5.855726
+  type: 'test'
+  ...
+# Subtest: Abgleich: neue Ereignisse eines anderen Geraets im Speicher - erst neuLaden liest sie, einmal; danach geht es weiter fort
+ok 60 - Abgleich: neue Ereignisse eines anderen Geraets im Speicher - erst neuLaden liest sie, einmal; danach geht es weiter fort
+  ---
+  duration_ms: 6.671169
+  type: 'test'
+  ...
+# Subtest: wert(): da/nicht da wie ein gespeicherter Schluessel; die Liste aus dem Speicher wird nie veraendert
+ok 61 - wert(): da/nicht da wie ein gespeicherter Schluessel; die Liste aus dem Speicher wird nie veraendert
+  ---
+  duration_ms: 5.867383
+  type: 'test'
+  ...
+# Subtest: Alter Speicher als fester Ausgangsstand: alte Werte + neue Ereignisse; Uebungstage wie die App (Baum waechst weiter)
+ok 62 - Alter Speicher als fester Ausgangsstand: alte Werte + neue Ereignisse; Uebungstage wie die App (Baum waechst weiter)
+  ---
+  duration_ms: 1.252585
+  type: 'test'
+  ...
+# Subtest: Freigaben: "abgelaufen" folgt aus dem Enddatum - einmal, am ersten Tag danach, in Zeitfolge im Protokoll; beendete laufen nicht ab
+ok 63 - Freigaben: "abgelaufen" folgt aus dem Enddatum - einmal, am ersten Tag danach, in Zeitfolge im Protokoll; beendete laufen nicht ab
+  ---
+  duration_ms: 3.500174
+  type: 'test'
+  ...
+# Subtest: Messwert: 5 000 Ereignisse - ein neues Ereignis fortschreiben dauert Millisekunden, nicht ein ganzes Durchrechnen
+ok 64 - Messwert: 5 000 Ereignisse - ein neues Ereignis fortschreiben dauert Millisekunden, nicht ein ganzes Durchrechnen
+  ---
+  duration_ms: 1162.485023
+  type: 'test'
+  ...
+# 5000 Ereignisse: ganz durchrechnen 188 ms; eine Antwort (2 Ereignisse schreiben + 5 Werte lesen) Median 13.6 ms, hoechstens 22.4 ms
+# Subtest: Reinheit: kein Netz, kein Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen mit le/LE
+ok 65 - Reinheit: kein Netz, kein Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen mit le/LE
+  ---
+  duration_ms: 1.203549
+  type: 'test'
+  ...
+# Subtest: \#477 N01 · only the pinned presentation bytes and functions project to K01
+ok 66 - \#477 N01 · only the pinned presentation bytes and functions project to K01
+  ---
+  duration_ms: 311.899662
+  type: 'test'
+  ...
+# Subtest: \#477 N01 T03 · use verified hands only, including elapsed time and the 12 to 1 boundary
+ok 67 - \#477 N01 T03 · use verified hands only, including elapsed time and the 12 to 1 boundary
+  ---
+  duration_ms: 174.537558
+  type: 'test'
+  ...
+# Subtest: \#477 N01 T04 · no stale name, account fallback or markup in quest links
+ok 68 - \#477 N01 T04 · no stale name, account fallback or markup in quest links
+  ---
+  duration_ms: 267.350882
+  type: 'test'
+  ...
+# Subtest: \#477 N02 · all file and function inverses reject unreviewed changes
+ok 69 - \#477 N02 · all file and function inverses reject unreviewed changes
+  ---
+  duration_ms: 255.172791
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T01/T02 · same millisecond, selected sheet only, live
+ok 70 - \#477 N02 T01/T02 · same millisecond, selected sheet only, live
+  ---
+  duration_ms: 227.197925
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T01/T02 · same millisecond, selected sheet only, test
+ok 71 - \#477 N02 T01/T02 · same millisecond, selected sheet only, test
+  ---
+  duration_ms: 702.449506
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T03 · two offline V1 logs, repeated delivery, both orders, no earlier 346
+ok 72 - \#477 N02 T03 · two offline V1 logs, repeated delivery, both orders, no earlier 346
+  ---
+  duration_ms: 4192.447654
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T04 · ambiguous restorations, corrections and discards never select the first paper
+ok 73 - \#477 N02 T04 · ambiguous restorations, corrections and discards never select the first paper
+  ---
+  duration_ms: 430.818415
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T05 · late result after eviction or collision, later 87 is independently evidenced
+ok 74 - \#477 N02 T05 · late result after eviction or collision, later 87 is independently evidenced
+  ---
+  duration_ms: 1499.053888
+  type: 'test'
+  ...
+# Subtest: \#433 · exact correction changes, preserving every historical source guard
+ok 75 - \#433 · exact correction changes, preserving every historical source guard
+  ---
+  duration_ms: 930.8599
+  type: 'test'
+  ...
+# Subtest: \#436 · exact profile conflict changes, preserving every historical source guard
+ok 76 - \#436 · exact profile conflict changes, preserving every historical source guard
+  ---
+  duration_ms: 747.625934
+  type: 'test'
+  ...
+# Subtest: die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+ok 77 - die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+  ---
+  duration_ms: 1051.753524
+  type: 'test'
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+ok 78 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 371.000304
+  type: 'test'
+  ...
+# Subtest: Testbau-Module fehlen im Live-Bau
+ok 79 - Testbau-Module fehlen im Live-Bau
+  ---
+  duration_ms: 1.278674
+  type: 'test'
+  ...
+# Subtest: Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+ok 80 - Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+  ---
+  duration_ms: 0.532515
+  type: 'test'
+  ...
+# Subtest: Regelverstoesse brechen ab
+ok 81 - Regelverstoesse brechen ab
+  ---
+  duration_ms: 2.890941
+  type: 'test'
+  ...
+# Subtest: US7.6: 6 000 Ereignisse - Schnappschuss + Rest = alle ohne Schnappschuss, auf dem alten und auf einem neuen Geraet
+ok 82 - US7.6: 6 000 Ereignisse - Schnappschuss + Rest = alle ohne Schnappschuss, auf dem alten und auf einem neuen Geraet
+  ---
+  duration_ms: 1356.348594
+  type: 'test'
+  ...
+# Subtest: Verspaetet: Ereignis mit frueherem Zeitpunkt nach dem Schnappschuss -> "voll" mit allen Ereignissen; neues Geraet -> erst nachladen
+ok 83 - Verspaetet: Ereignis mit frueherem Zeitpunkt nach dem Schnappschuss -> "voll" mit allen Ereignissen; neues Geraet -> erst nachladen
+  ---
+  duration_ms: 2388.834971
+  type: 'test'
+  ...
+# Subtest: Gleiche Anzahl, andere Ereignisse: eines fehlt, ein verspaetetes ist da -> nicht der Schnappschuss, sondern "voll"
+ok 84 - Gleiche Anzahl, andere Ereignisse: eines fehlt, ein verspaetetes ist da -> nicht der Schnappschuss, sondern "voll"
+  ---
+  duration_ms: 679.888877
+  type: 'test'
+  ...
+# Subtest: Gleiche Kennung, anderer Inhalt (zweite Fassung eines Ereignisses) -> Pruefsumme passt nicht, "voll"
+ok 85 - Gleiche Kennung, anderer Inhalt (zweite Fassung eines Ereignisses) -> Pruefsumme passt nicht, "voll"
+  ---
+  duration_ms: 505.329826
+  type: 'test'
+  ...
+# Subtest: Fehlen nur alte Ereignisse (Geraet war offline, nichts verspaetet) -> nachladen; danach passt der Schnappschuss
+ok 86 - Fehlen nur alte Ereignisse (Geraet war offline, nichts verspaetet) -> nachladen; danach passt der Schnappschuss
+  ---
+  duration_ms: 260.169655
+  type: 'test'
+  ...
+# Subtest: Doppelt und gemischt: Reihenfolge und Wiederholungen aendern weder den Schnappschuss noch den Stand (10 Laeufe)
+ok 87 - Doppelt und gemischt: Reihenfolge und Wiederholungen aendern weder den Schnappschuss noch den Stand (10 Laeufe)
+  ---
+  duration_ms: 3213.945384
+  type: 'test'
+  ...
+# Subtest: Schwelle: 4 999 -> kein Schnappschuss, 5 000 -> ja; nach einem Schnappschuss zaehlt neu; Doppelte, Ungueltige und Schnappschuesse zaehlen nicht
+ok 88 - Schwelle: 4 999 -> kein Schnappschuss, 5 000 -> ja; nach einem Schnappschuss zaehlt neu; Doppelte, Ungueltige und Schnappschuesse zaehlen nicht
+  ---
+  duration_ms: 660.335392
+  type: 'test'
+  ...
+# Subtest: Kuerzungen: attempts 200, ev 60, due 40 (und Blaetter 8) sind ueber den Schnappschuss hinweg gleich
+ok 89 - Kuerzungen: attempts 200, ev 60, due 40 (und Blaetter 8) sind ueber den Schnappschuss hinweg gleich
+  ---
+  duration_ms: 366.998182
+  type: 'test'
+  ...
+# Subtest: Uhr: Ereignis mehr als 24 h in der Zukunft verhaelt sich wie in effectiveTime (zaehlt als "jetzt")
+ok 90 - Uhr: Ereignis mehr als 24 h in der Zukunft verhaelt sich wie in effectiveTime (zaehlt als "jetzt")
+  ---
+  duration_ms: 1924.595232
+  type: 'test'
+  ...
+# Subtest: Schnappschuss: nur ein Elternteil darf ihn schreiben (Modul annahme); ohne Ereignisse vor "jetzt" gibt es keinen
+ok 91 - Schnappschuss: nur ein Elternteil darf ihn schreiben (Modul annahme); ohne Ereignisse vor "jetzt" gibt es keinen
+  ---
+  duration_ms: 33.989369
+  type: 'test'
+  ...
+# Subtest: Eingaben: "now" ist Pflicht; ungueltiger Schnappschuss oder ungueltiger Autor bricht ab
+ok 92 - Eingaben: "now" ist Pflicht; ungueltiger Schnappschuss oder ungueltiger Autor bricht ab
+  ---
+  duration_ms: 251.243278
+  type: 'test'
+  ...
+# Subtest: Reinheit: kein Netz, kein Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen mit sn/SN_
+ok 93 - Reinheit: kein Netz, kein Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen mit sn/SN_
+  ---
+  duration_ms: 1.20431
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 94 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 2992.029577
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 95 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 577.808181
+  type: 'test'
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 96 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 1191.232642
+  type: 'test'
+  ...
+# Subtest: fixed title boundaries, subject breadth and E counts are all required
+ok 97 - fixed title boundaries, subject breadth and E counts are all required
+  ---
+  duration_ms: 1.442862
+  type: 'test'
+  ...
+# Subtest: Me/Events count secure quests, never breadth; studios, unknown/duplicate quests and overlapping school standards are not extra quests
+ok 98 - Me/Events count secure quests, never breadth; studios, unknown/duplicate quests and overlapping school standards are not extra quests
+  ---
+  duration_ms: 299.628423
+  type: 'test'
+  ...
+# Subtest: actual standOf drives titles: school M/E fallback, <M exclusion and same-session own evidence
+ok 99 - actual standOf drives titles: school M/E fallback, <M exclusion and same-session own evidence
+  ---
+  duration_ms: 810.214511
+  type: 'test'
+  ...
+# Subtest: one-time legacy conversion: 0 stars / null -> Explorer
+ok 100 - one-time legacy conversion: 0 stars / null -> Explorer
+  ---
+  duration_ms: 564.781078
+  type: 'test'
+  ...
+# Subtest: one-time legacy conversion: 130 stars / null -> Professor
+ok 101 - one-time legacy conversion: 130 stars / null -> Professor
+  ---
+  duration_ms: 512.446308
+  type: 'test'
+  ...
+# Subtest: one-time legacy conversion: 130 stars / Explorer -> Professor
+ok 102 - one-time legacy conversion: 130 stars / Explorer -> Professor
+  ---
+  duration_ms: 501.546354
+  type: 'test'
+  ...
+# Subtest: one-time legacy conversion: 13 stars / Professor -> Professor
+ok 103 - one-time legacy conversion: 13 stars / Professor -> Professor
+  ---
+  duration_ms: 728.848331
+  type: 'test'
+  ...
+# Subtest: one-time legacy conversion: 250 stars / Investigator -> Legend
+ok 104 - one-time legacy conversion: 250 stars / Investigator -> Legend
+  ---
+  duration_ms: 489.332534
+  type: 'test'
+  ...
+# Subtest: one-time legacy conversion: 0 stars / Legend -> Legend
+ok 105 - one-time legacy conversion: 0 stars / Legend -> Legend
+  ---
+  duration_ms: 516.543917
+  type: 'test'
+  ...
+# Subtest: real child writer: knowledge promotes at zero stars, only once; future stars and late old-client titles cannot promote
+ok 106 - real child writer: knowledge promotes at zero stars, only once; future stars and late old-client titles cannot promote
+  ---
+  duration_ms: 864.48266
+  type: 'test'
+  ...
+# Subtest: converted profile with a missing/lower seen value never reopens the legacy star ladder
+ok 107 - converted profile with a missing/lower seen value never reopens the legacy star ladder
+  ---
+  duration_ms: 1116.473708
+  type: 'test'
+  ...
+# Subtest: base/full replay/snapshot/late second-device migration retain cutoff and highest earned knowledge title
+ok 108 - base/full replay/snapshot/late second-device migration retain cutoff and highest earned knowledge title
+  ---
+  duration_ms: 16.818085
+  type: 'test'
+  ...
+# Subtest: already received conversion ignores future stars and old-client promotions with a slower second-device clock
+ok 109 - already received conversion ignores future stars and old-client promotions with a slower second-device clock
+  ---
+  duration_ms: 6.329032
+  type: 'test'
+  ...
+# Subtest: earned title survives falling knowledge, a month pause and next-goal deficits stay nonnegative
+ok 110 - earned title survives falling knowledge, a month pause and next-goal deficits stay nonnegative
+  ---
+  duration_ms: 580.371633
+  type: 'test'
+  ...
+# Subtest: rank policy extends only the existing title payload; old validator rejects this entry selectively (encrypted transport proof retained separately)
+ok 111 - rank policy extends only the existing title payload; old validator rejects this entry selectively (encrypted transport proof retained separately)
+  ---
+  duration_ms: 35.942488
+  type: 'test'
+  ...
+# Subtest: W1 questions, guidance, Today, held/R2 and tree stay exact; approved EP04 reward/joke deltas preserve common status
+ok 112 - W1 questions, guidance, Today, held/R2 and tree stay exact; approved EP04 reward/joke deltas preserve common status
+  ---
+  duration_ms: 1660.168453
+  type: 'test'
+  ...
+# Subtest: actual common statuses reach Legend at zero stars across five subjects; one highest-title write and no repeated celebration
+ok 113 - actual common statuses reach Legend at zero stars across five subjects; one highest-title write and no repeated celebration
+  ---
+  duration_ms: 1586.300198
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 114 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 273.091474
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · same task, solution before any new response
+ok 115 - U01 R01 08.1 de · same task, solution before any new response
+  ---
+  duration_ms: 212.005973
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+ok 116 - U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 141.94922
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+ok 117 - U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 152.897935
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · same task, solution before any new response
+ok 118 - U01 R01 08.1 en · same task, solution before any new response
+  ---
+  duration_ms: 118.091628
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+ok 119 - U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 152.81175
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+ok 120 - U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 178.32736
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on the same task, then a fresh response
+ok 121 - U01 R01 08.1 de · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 309.311716
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on another task, then a fresh response
+ok 122 - U01 R01 08.1 de · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 200.460465
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on the same task, then a fresh response
+ok 123 - U01 R01 08.1 en · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 176.005179
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on another task, then a fresh response
+ok 124 - U01 R01 08.1 en · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 232.850166
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in the same quest
+ok 125 - U01 R01 08.1 de · expired sheet in the same quest
+  ---
+  duration_ms: 168.697193
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in another quest
+ok 126 - U01 R01 08.1 de · expired sheet in another quest
+  ---
+  duration_ms: 177.511666
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in the same quest
+ok 127 - U01 R01 08.1 en · expired sheet in the same quest
+  ---
+  duration_ms: 196.913365
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in another quest
+ok 128 - U01 R01 08.1 en · expired sheet in another quest
+  ---
+  duration_ms: 149.955845
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 129 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1012.740689
+  type: 'test'
+  ...
+# Subtest: practice sheet: dialog with PDF first; PDF has tasks, writing task and the answer page; nothing sent
+ok 130 - practice sheet: dialog with PDF first; PDF has tasks, writing task and the answer page; nothing sent
+  ---
+  duration_ms: 3077.717481
+  type: 'test'
+  ...
+# Subtest: pictures of maths tasks (number lines, graphs) are embedded as images
+ok 131 - pictures of maths tasks (number lines, graphs) are embedded as images
+  ---
+  duration_ms: 2481.10443
+  type: 'test'
+  ...
+# Subtest: umlauts and German writing task come out as WinAnsi text
+ok 132 - umlauts and German writing task come out as WinAnsi text
+  ---
+  duration_ms: 2133.922231
+  type: 'test'
+  ...
+# Subtest: home-screen app: Print is hidden (iPad ignores printing there), PDF stays
+ok 133 - home-screen app: Print is hidden (iPad ignores printing there), PDF stays
+  ---
+  duration_ms: 1566.614073
+  type: 'test'
+  ...
+# Subtest: HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+ok 134 - HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+  ---
+  duration_ms: 69861.390452
+  type: 'test'
+  ...
+# Exact function bytes protected: 534; enumerated UI changes: bqPresent, setFocusMode, toggleFocus, renderFun, profileAdminHTML, mySchoolAdminHTML, bindStoryCap, basisHTML, glanceHTML, parentHomeHTML, legendHTML, parentQuestStatus, parentQuestJourney, parentPracticeStatus, parentSubjectHTML, sheetsPageHTML, grantsHTML, backupDataHTML, backupHTML, extrasHTML, settingDialogButton, personalSettingsSummary, backupSettingsSummary, grantsSettingsSummary, familySettingsSummary, settingsSecs, settingsViewHTML, parentRouteCore, scrollToRouteSec, helpGoHash, parentLearnMore, syncRejectionsHTML, parentHelpBody, helpViewHTML, renderSheets, appendChildComingUp, practiceGoalHTML, practiceClosedGoalsHTML, practiceSettingsHTML, evaluationsViewHTML, bindPracticeSettings, askParentExit, parentHeaderHTML, kontoElternStart, parentLoadingHTML, parentLoadingHelpHTML, kontoFamilieHTML, kontoBlattHTML, schoolDetailHTML, schoolTaskEffectHTML, schoolListHTML, schoolNativeImportControl, schoolSourceHTML, schoolDocumentHTML, schoolEvaluationHTML, bindSchoolEvaluation, schoolStandardCatalogHTML, schoolHTML, bindSchoolList, reminderHTML, focusModeQuestion, canonicalCheck, issueSummary, practiceGoalActions, parentExitFocusState, restoreParentExitFocus, schoolStandardEffectHTML, schoolPlainReview
+1..134
+# tests 134
+# suites 0
+# pass 134
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115802.553642

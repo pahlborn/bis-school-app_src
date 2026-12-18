@@ -1,0 +1,13 @@
+dialog Wartezeit nach discardSheet +1ms
+pin 492a1801f14191a1ca708602b54a31200a5239c8 4eb4c51f2d784a30b25f08fae96edfc626c0c23910b48a4701fd195a7256cdda
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:21:30.299Z v22.24.0 after
+confirm {"bauart":"live","kind":"normal","after":[],"expected":[],"ok":true}
+confirm {"bauart":"live","kind":"added","after":["round"],"expected":["round"],"ok":true}
+confirm {"bauart":"live","kind":"duplicate","after":["numbers","round"],"expected":["numbers","round"],"ok":true}
+confirm {"bauart":"live","kind":"replacement","after":["round"],"expected":["round"],"ok":true}
+confirm {"bauart":"test","kind":"normal","after":[],"expected":[],"ok":true}
+confirm {"bauart":"test","kind":"added","after":["round"],"expected":["round"],"ok":true}
+confirm {"bauart":"test","kind":"duplicate","after":["numbers","round"],"expected":["numbers","round"],"ok":true}
+confirm {"bauart":"test","kind":"replacement","after":["round"],"expected":["round"],"ok":true}
+end 2026-12-18T12:21:40.764Z

@@ -1,0 +1,39 @@
+Fri Dec 18 12:35:51 UTC 2026
+b189a8e51f0d7e352d37032bd6920dbaf105e973
+bf1045e5d05bd4014cc9e7f9e1c30b5dd38ef559f31ac90099b8647b0c88700a  ax/tests/module/rahmen.test.mjs
+TAP version 13
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+not ok 1 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 693.630257
+  type: 'test'
+  location: '/workspace/work/u01/n02/sentinel/ax/tests/module/rahmen.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    live: mergeLog
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/n02/sentinel/ax/tests/module/rahmen.test.mjs:44:108)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 883.807742
+exit 1
+Fri Dec 18 12:35:52 UTC 2026

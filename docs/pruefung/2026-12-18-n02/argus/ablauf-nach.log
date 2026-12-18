@@ -1,0 +1,42 @@
+pin 4443df5bba30edada457e6c7917edb157ef836ac cf501ea6ccd63ef16e130b5a1c2d98cde5c20c3da15f90c1ec782ed95a279780
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:15:04.194Z v22.24.0 after
+select {"bauart":"live","delay":0,"ids":2,"opened":"round","sheets":2,"items":["numbers:-","round:no"],"due":["round"],"attempts":1,"ok":true}
+discard {"bauart":"live","delay":0,"sheets":1,"items":["numbers:-"],"due":[],"attempts":0,"ok":true}
+select {"bauart":"live","delay":1,"ids":2,"opened":"round","sheets":2,"items":["numbers:-","round:no"],"due":["round"],"attempts":1,"ok":true}
+discard {"bauart":"live","delay":1,"sheets":1,"items":["numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"unique","action":"open","n":1,"opened":"numbers","sheets":1,"items":["numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"unique","action":"write","n":1,"sheets":1,"items":["numbers:no"],"due":["numbers"],"attempts":1,"ok":true}
+legacy {"bauart":"live","kind":"unique","action":"discard","n":1,"sheets":0,"items":[],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"duplicate-other","action":"open","n":2,"opened":"-","sheets":2,"items":["numbers:-","round:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"duplicate-other","action":"write","n":2,"sheets":2,"items":["numbers:-","round:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"duplicate-other","action":"discard","n":2,"sheets":2,"items":["numbers:-","round:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"duplicate-same","action":"open","n":2,"opened":"-","sheets":2,"items":["numbers:-","numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"duplicate-same","action":"write","n":2,"sheets":2,"items":["numbers:-","numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"live","kind":"duplicate-same","action":"discard","n":2,"sheets":2,"items":["numbers:-","numbers:-"],"due":[],"attempts":0,"ok":true}
+eviction {"bauart":"live","task":"08.1","delay":0,"trace":[[0,1,1,"-"],[7,8,1,"-"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"live","task":"08.1","delay":1,"trace":[[0,1,1,"-"],[7,8,1,"-"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"live","task":"04.1","delay":0,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"live","task":"04.1","delay":1,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"live","task":"round","delay":0,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"89"]],"fresh":"87","ok":true}
+eviction {"bauart":"live","task":"round","delay":1,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"89"]],"fresh":"87","ok":true}
+select {"bauart":"test","delay":0,"ids":2,"opened":"round","sheets":2,"items":["numbers:-","round:no"],"due":["round"],"attempts":1,"ok":true}
+discard {"bauart":"test","delay":0,"sheets":1,"items":["numbers:-"],"due":[],"attempts":0,"ok":true}
+select {"bauart":"test","delay":1,"ids":2,"opened":"round","sheets":2,"items":["numbers:-","round:no"],"due":["round"],"attempts":1,"ok":true}
+discard {"bauart":"test","delay":1,"sheets":1,"items":["numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"unique","action":"open","n":1,"opened":"numbers","sheets":1,"items":["numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"unique","action":"write","n":1,"sheets":1,"items":["numbers:no"],"due":["numbers"],"attempts":1,"ok":true}
+legacy {"bauart":"test","kind":"unique","action":"discard","n":1,"sheets":0,"items":[],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"duplicate-other","action":"open","n":2,"opened":"-","sheets":2,"items":["numbers:-","round:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"duplicate-other","action":"write","n":2,"sheets":2,"items":["numbers:-","round:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"duplicate-other","action":"discard","n":2,"sheets":2,"items":["numbers:-","round:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"duplicate-same","action":"open","n":2,"opened":"-","sheets":2,"items":["numbers:-","numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"duplicate-same","action":"write","n":2,"sheets":2,"items":["numbers:-","numbers:-"],"due":[],"attempts":0,"ok":true}
+legacy {"bauart":"test","kind":"duplicate-same","action":"discard","n":2,"sheets":2,"items":["numbers:-","numbers:-"],"due":[],"attempts":0,"ok":true}
+eviction {"bauart":"test","task":"08.1","delay":0,"trace":[[0,1,1,"-"],[7,8,1,"-"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"test","task":"08.1","delay":1,"trace":[[0,1,1,"-"],[7,8,1,"-"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"test","task":"04.1","delay":0,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"test","task":"04.1","delay":1,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"-"]],"fresh":"87","ok":true}
+eviction {"bauart":"test","task":"round","delay":0,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"89"]],"fresh":"87","ok":true}
+eviction {"bauart":"test","task":"round","delay":1,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"89"]],"fresh":"87","ok":true}
+end 2026-12-18T12:15:19.251Z observed deviations 0

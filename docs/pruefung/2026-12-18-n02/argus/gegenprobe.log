@@ -1,0 +1,6 @@
+pin 9e87bf941ae062e52b125d6fff3aebe2728bb8ae 9b48a0e215a3d645e0dc1dcfa2f12b1b300fa41b51dda3d47a896a155d4555ce
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:31:23.032Z v22.24.0 after
+actor {"adult":false,"acting":null,"sheet":"2026-12-18-mxsxrpc0","at":"2026-12-18T12:00:00.000Z","created":"e_a14e45e7661f322231891496","left":1,"discards":0}
+actor {"adult":true,"acting":"parent","sheet":"2026-12-18-mxsxrpc0","at":"2026-12-18T12:00:00.000Z","created":"e_a14e45e7661f322231891496","left":0,"discards":1}
+end 2026-12-18T12:31:23.735Z

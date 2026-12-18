@@ -1,0 +1,23 @@
+pin 153e918ff99ae3b8e1a2752ac1da6b0c8be80a8e acb5ab9cb12e8907bc99bda196785f09fa0fcab62ac2d5a1854114b96ca6bb97
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:23:15.815Z v22.24.0 after
+projected {"kind":"same","ids":["s-834e3c53a8cbd276417a2d195bed505c","s-2062684dc2dcc44e3c23c04aa88162d2"],"events":14,"due":2,"sheets":[["843","no",true],["346","no",true]],"attempts":2,"first":["-","-"],"distinctTitles":2,"oldReader":[["843","no",true],["346","no",true]]}
+synced {"kind":"same","firstSource":"A","incoming":14,"answers":["-","-"]}
+synced {"kind":"same","firstSource":"B","incoming":14,"answers":["-","-"]}
+continuation {"kind":"same","fullSheets":[["843","no",true],["346","no",true]],"rows":2,"incremental":11,"snapshotDiff":[]}
+projected {"kind":"delta","ids":["s-834e3c53a8cbd276417a2d195bed505c","s-70c020d40efb9e87a350d6d15669ae65"],"events":14,"due":2,"sheets":[["843","no",true],["346","no",true]],"attempts":2,"first":["-","-"],"distinctTitles":2,"oldReader":[["843","no",true],["346","no",true]]}
+synced {"kind":"delta","firstSource":"A","incoming":14,"answers":["-","-"]}
+synced {"kind":"delta","firstSource":"B","incoming":14,"answers":["-","-"]}
+continuation {"kind":"delta","fullSheets":[["843","no",true],["346","no",true]],"rows":2,"incremental":12,"snapshotDiff":[]}
+projected {"kind":"mixed","ids":["s-834e3c53a8cbd276417a2d195bed505c","2026-12-18-mxsxrpc0"],"events":14,"due":2,"sheets":[["843","no",true],["346","no",true]],"attempts":2,"first":["-","-"],"distinctTitles":2,"oldReader":[["843","no",true],["346","no",true]]}
+synced {"kind":"mixed","firstSource":"A","incoming":14,"answers":["-","-"]}
+synced {"kind":"mixed","firstSource":"B","incoming":14,"answers":["-","-"]}
+continuation {"kind":"mixed","fullSheets":[["843","no",true],["346","no",true]],"rows":2,"incremental":11,"snapshotDiff":[]}
+projected {"kind":"legacy","ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0"],"events":14,"due":2,"sheets":[["843",null,false],["346",null,false]],"attempts":0,"first":["-","-"],"distinctTitles":1,"oldReader":[["843","no",true]]}
+synced {"kind":"legacy","firstSource":"A","incoming":14,"answers":["-","-"]}
+synced {"kind":"legacy","firstSource":"B","incoming":14,"answers":["-","-"]}
+continuation {"kind":"legacy","fullSheets":[["843",null,false],["346",null,false]],"rows":0,"incremental":11,"snapshotDiff":[]}
+end 2026-12-18T12:24:19.716Z
+late {"n":7,"sheets":8,"attempts":1,"due":1,"shown":"-","synced":{"incoming":16,"answers":["-","-"]},"fresh":"344"}
+late {"n":8,"sheets":8,"attempts":0,"due":1,"shown":"-","synced":{"incoming":17,"answers":["-","-"]},"fresh":"344"}
+end-late 2026-12-18T12:24:30.932Z

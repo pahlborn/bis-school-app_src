@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '9e87bf941ae062e52b125d6fff3aebe2728bb8ae'
+- 'b189a8e51f0d7e352d37032bd6920dbaf105e973'
+
+    at file:///workspace/work/u01/n02/lexa/abgabe/Datenstand.mjs:43:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '9e87bf941ae062e52b125d6fff3aebe2728bb8ae',
+  expected: 'b189a8e51f0d7e352d37032bd6920dbaf105e973',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

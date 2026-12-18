@@ -1,0 +1,21 @@
+Fri Dec 18 12:35:52 UTC 2026
+8ceb8e0747b58b23d9ce3e508ae632ff5c196e34
+bf1045e5d05bd4014cc9e7f9e1c30b5dd38ef559f31ac90099b8647b0c88700a  s03/tests/module/rahmen.test.mjs
+TAP version 13
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+ok 1 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 502.987972
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 665.023684
+exit 0
+Fri Dec 18 12:35:53 UTC 2026
