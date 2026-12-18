@@ -4730,12 +4730,14 @@ function discardSheet(sheetId){
   // reaching this window. Keep delivery running while the parent decides.
   const de=PL()==='de',dialog=document.createElement('dialog');
   dialog.id='discardSheetDlg';
+  dialog.lang=de?'de':'en-US';
+  dialog.setAttribute('aria-describedby','discardPaper discardConsequence');
   dialog.className='profile-dlg bq-question';
   dialog.setAttribute('aria-labelledby','discardSheetTitle');
   dialog.innerHTML=`<div class="bq-stack">
     <h2 id="discardSheetTitle">${de?'Dieses Blatt verwerfen?':'Discard this sheet?'}</h2>
-    <p>${esc(sheetName(sh))}</p>
-    <p>${de?'Es zählt dann einfach nicht.':'It simply won’t count.'}</p>
+    <p id="discardPaper">${esc(sheetName(sh))}</p>
+    <p id="discardConsequence">${de?'Es zählt dann einfach nicht.':'It simply won’t count.'}</p>
     <div class="bq-actions">
       <button type="button" class="bq-button bq-button--secondary" data-cancel-discard autofocus>${de?'Abbrechen':'Cancel'}</button>
       <button type="button" class="bq-button bq-button--primary" data-confirm-discard>${de?'Verwerfen':'Discard sheet'}</button>
