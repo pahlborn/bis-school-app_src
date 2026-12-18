@@ -7132,7 +7132,8 @@ function d06Cause(r){
 }
 function d06FirstName(c){
   if(!c?.acc||c.acc.test||c.acc.id!==c.id||!parentKidAccess(c.id))return '';
-  return String(kidRead(c.acc,'name','')||'').trim().split(/\s+/)[0];
+  const name=kidRead(c.acc,'name','');
+  return typeof name==='string'?name.trim().split(/\s+/)[0]:'';
 }
 function d06Choices(){
   return myKids().filter(a=>!a.test&&a.id&&a.id!==state.routeKidId).map(a=>parentKidAccess(a.id))
@@ -7898,13 +7899,16 @@ function parentUpdateKey(){
 // A grant can lapse on the same child URL. Discard that page through the
 // existing route guard so a new, permitted profile action is still possible.
 function refreshUnavailableRoute(){
-  const id=state.routeKidId;
-  if(KONTO_UI&&parentAccess&&state.screen==='about'&&state.aboutTab==='sheets'&&
-     id&&!state.routeKidUnavailable&&parentRoute()?.kid===id&&!parentKidAccess(id)){
-    closeParentPopup(false);
-    return applyParentRoute();
-  }
-  return false;
+  if(!KONTO_UI||!parentAccess||state.screen!=='about'||state.aboutTab!=='sheets'||state.routeKidUnavailable)return false;
+  const r=parentRoute();
+  // On legacy Evaluation URLs, the draft still identifies the original profile.
+  // After removal viewedKid() may already refer to a different profile.
+  const legacy=!state.routeKidId&&r?.view==='evaluations'&&!r.invalid&&r.kid===null;
+  const id=legacy?schoolEvaluationDraft?.child:state.routeKidId;
+  if(!id||(!legacy&&r?.kid!==id)||parentKidAccess(id))return false;
+  closeParentPopup(false);
+  if(legacy)history.replaceState(history.state,'',parentHref(location.hash,id));
+  return applyParentRoute();
 }
 function parentPosition(body,el){
   const attributes=[...el.attributes].filter(a=>a.name==='href'||a.name==='id'||a.name.startsWith('data-')&&!a.name.startsWith('data-bq-'));
@@ -8328,7 +8332,7 @@ function kidHasData(u){
   if(!ID_STORAGE||!u?.id)return false;
   // Read only this child's current projection. An empty grant, a pending write,
   // credentials or a previously cached projection are not a learning record.
-  const stored=k=>localStorage.getItem(kidKey(u,k))!==null;
+  const stored=k=>evRaw(kidKey(u,k))!==undefined;
   const logged=EV_LESEN&&stored('events');
   const read=k=>logged||stored(k)?kidRead(u,k,null):null;
   const has=(rows,valid)=>Array.isArray(rows)&&rows.some(valid);
@@ -8339,10 +8343,12 @@ function kidHasData(u){
   if(has(read('sheets'),s=>s?.id&&parentRecordedDay(s.day)&&has(s.items,i=>known(i?.q?.world))))return true;
   // Invitations initialise the child's kind:lern record with profile_set/name.
   // Keep the first evaluation reachable before the first practice session.
-  if(logged&&String(read('name')||'').trim())return true;
+  const name=logged&&read('name');
+  if(typeof name==='string'&&name.trim()&&has(evKindLog('bq2_'+u.id+'__').liste(),
+      e=>e.type==='profile_set'&&e.payload.field==='name'&&e.payload.value===name))return true;
   if(KONTO_UI?!logged:!SCHOOL_DATA[u.id])return false;
   const me=adultUser&&accByRef({user:adultUser.user});
-  if(!me||!isParentOf(me,u)&&!myGrantFor(u)?.scope?.includes('school'))return false;
+  if(!me||!isParentOf(me,u)&&!activeGrantFor(read('grants')||[],me.id,dayKey())?.scope?.includes('school'))return false;
   const school=KONTO_UI?schoolFromAccount(u.id):SCHOOL_DATA[u.id];
   return has(school?.tasks,t=>t&&!t.pending&&!t.manual?.withdrawn&&parentRecordedDay(t.day));
 }
