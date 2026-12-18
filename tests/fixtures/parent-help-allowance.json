@@ -1,12 +1,12 @@
 {
   "baseline": "3967a661cf022ccc6b5e02f78a620fac4f1bfd63",
-  "afterSHA256": "766e4a941f89371254d65b1daef1cdfa71fe9ec0a71d5725211e1701471bc930",
+  "afterSHA256": "6743bb2b07f7d0d6f7809efdf405416b5b64af609e748df56b4dbcc1198db7e0",
   "functions": {
-    "parentMathVariant": "436a61e929bd9d0c50edadb7bcf0ec5b8f8cc66e7ae16144aef0f1b39a9d7461",
+    "parentMathVariant": "205a0e094789141353f9facc8ecdd9e96fd2e9c2291df453060e4b946718ca29",
     "parentOtherVariant": "e51391369cb851d524ced79b907c0397d7d11be762141a2cc67685a70efa4e39",
-    "parentMathGerman": "93d2be75832adf03f57c23744181d03603f835d547dcd20afcdf6594d03a5abc",
+    "parentMathGerman": "f2f5ecbc0f7b3b675c440b1612b6cdb419687d09b92115af3f562ee3a3284950",
     "parentMathGermanStory": "baa29423667fe6ea89ec0e840d21e107f8139eedca6e37291d6c99cb80a2c06f",
-    "parentPracticeExample": "580681b00ffad07629e9d29cfceaf933796841e9843d77143e12306dd0efe895",
+    "parentPracticeExample": "30c5c6e624369be89d83655f336f5f33b30fb92f778b3404ad8a018ff088f3be",
     "parentPractice": "ed83813a57b8a7c6217d68925ce441c6c0c823f3cda0ad59e80c6b9753b97810",
     "helpHTML": "2efab7f65c7e2edd32fbd4a366bdb2aa3a04e587dc52a9053bd26cb953c3d9f6"
   }

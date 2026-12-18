@@ -4898,7 +4898,14 @@ function parentMathVariant(q){
         [show(m/5||12,(h%12)*5),show(h,(m+5)%60),show(h,(m+55)%60),show(h%12+1,m),show((h+10)%12+1,m),show(h,(60-m)%60),show(h,(m+30)%60)];
       return matchChoice(m===45?'01.2':'01.1',right,[right,...pool],clockSVG(h,m,base?190:210),base?3:4);
     }
-    for(const [story,period] of AMPM)if(p===story+' Is that <b>AM</b> or <b>PM</b>? Choose the <b>whole time</b>.'){
+    // A routine alone (waking, sleeping, school or bus) does not fix AM/PM.
+    const periods=new Map([
+      ['Amir eats breakfast at 7:30.','AM'],['Dinner is at 6:30.','PM'],
+      ['The sun rises at 6:45.','AM'],['Football practice is at 4:00 in the afternoon.','PM'],
+      ['Lunch break is at 12:30.','PM'],['The stars come out at 9:00 at night.','PM'],
+      ['Morning assembly is at 9:10.','AM'],['Bedtime story at 7:45 in the evening.','PM']
+    ]);
+    for(const [story,period] of AMPM)if(periods.get(story)===period&&p===story+' Is that <b>AM</b> or <b>PM</b>? Choose the <b>whole time</b>.'){
       return matchChoice('02.1',time(a,b)+' '+period,[b,b?0:30].flatMap(m=>[' AM',' PM'].map(x=>time(a,m)+x)));
     }
     if(p==='Start at <b>'+a+'</b> and follow the jumps. Where do you land?'&&a<=94){
@@ -5025,10 +5032,19 @@ function parentMathVariant(q){
       const est=round100(a)+round100(b),gap=Math.abs(est-d),line=(yes,x)=>(yes?'Yes':'No')+': estimate '+fmt(est)+', distance '+fmt(x)+'.';
       return matchChoice('14.2',line(a+b===d,gap),[true,false].flatMap(y=>[line(y,gap),line(y,gap+100)]));
     }
-    if(/^Mia split (900|600|1,000) km into \d+ \+ \d+( \+ \d+)?\. Which is <b>another<\/b> way to make (900|600|1,000)\?$/.test(p)){
-      const first=p.split(' into ')[1].split('.')[0];
-      const valid=opts.filter(x=>sum(nums(x))===a&&x!==first);
-      if(nums(p).at(-1)===a&&sum(nums(first))===a&&opts.every(x=>/^\d+ \+ \d+( \+ \d+)?$/.test(x))&&valid.length===1)return matchChoice('16.2',valid[0],opts,'',4);
+    // All the new alternatives have the same number of parts. Check sums
+    // and exclude the original split. Only accept the three actual option sets.
+    if(p.startsWith('Mia split ')){
+      const splits=[
+        [900,'300 + 300 + 300','450 + 250 + 200','400 + 400 + 200','500 + 500 + 100'],
+        [600,'200 + 200 + 200','350 + 150 + 100','300 + 300 + 300','400 + 200 + 200'],
+        [1000,'500 + 500','650 + 350','600 + 500','450 + 450']
+      ];
+      for(const [total,first,...choices] of splits){
+        if(p!=='Mia split '+fmt(total)+' km into '+first+'. Which is <b>another</b> way to make '+fmt(total)+'?')continue;
+        const valid=choices.filter(x=>x!==first&&sum(nums(x))===total);
+        if(valid.length===1)return matchChoice('16.1',valid[0],[first,...choices]);
+      }
     }
   }
   if(['numbers','combos','wordprob'].includes(w)&&c?.family==='missing-part'){
@@ -5083,9 +5099,11 @@ function parentMathVariant(q){
       return matchChoice('21.1',a===b+d?right:wrong,[right,a===b+d?'The check matches the starting total; the answer is wrong.':wrong,
         'The check differs from the starting total; the answer is right.','A close estimate alone proves that this exact answer is right.']);
     }
+    // The label-only row lacks a referent. The 905 alternatives are all
+    // different from the original split, so the sum decides here as well.
     return bank([...STK_MC,...WPR_MC],{
-      'Add 305 + 600 and check for 905':'21.1','305 stickers':'22.4','250 fit and about 4 stay out':'15.2',
-      'Tens keep the estimate close':'13.2','600 + 300 + 5':'16.2','Work, labels and a reasonable answer':'22.5',
+      'Add 305 + 600 and check for 905':'21.1','250 fit and about 4 stay out':'15.2',
+      'Tens keep the estimate close':'13.2','600 + 300 + 5':'16.1','Work, labels and a reasonable answer':'22.5',
       'Read what is asked and find the needed numbers':'22.1','Later calculations use the wrong starting value':'22.2',
       'Write each step’s result before continuing':'22.3'
     })||'';
@@ -5390,10 +5408,10 @@ function parentMathGerman(q,id){
   switch(id){
     case '01.1':case '01.2':return 'Welche Uhrzeit zeigt die Uhr?';
     case '02.1':{
-      const events={'Amir eats':'Amir frühstückt','Lena goes':'Lena geht ins Bett','School starts':'Die Schule beginnt','Dinner is':'Es gibt Abendessen',
+      const events={'Amir eats':'Amir frühstückt','Dinner is':'Es gibt Abendessen',
         'The sun':'Die Sonne geht auf','Football practice':'Am Nachmittag ist Fußballtraining','Lunch break':'Es ist Mittagspause',
-        'Noah wakes':'Noah wacht auf','The stars':'In der Nacht kommen die Sterne heraus','Morning assembly':'Die Morgenversammlung beginnt',
-        'The school':'Der Schulbus fährt von zu Hause los','Bedtime story':'Am Abend gibt es eine Gute-Nacht-Geschichte'};
+        'The stars':'In der Nacht kommen die Sterne heraus','Morning assembly':'Die Morgenversammlung beginnt',
+        'Bedtime story':'Am Abend gibt es eine Gute-Nacht-Geschichte'};
       return Object.entries(events).find(([key])=>p.startsWith(key))[1]+'. Es ist '+times[0]+' Uhr. AM oder PM? Wähle die vollständige Uhrzeit.';
     }
     case '03.1':return 'Starte bei '+a+(p.includes('follow')?' und folge den Sprüngen.':' und springe '+b+(p.includes('−')?' nach links.':' nach rechts.'))+' Wo landest du?';
@@ -5438,10 +5456,10 @@ function parentMathGerman(q,id){
       return 'Wie viele '+z+' gibt es?';
     case '15.2':return 'In eine Schachtel passen '+a+' Aufkleber. Du hast ungefähr '+b+'. Welche Aussage stimmt?';
     case '16.1':
+      if(p.startsWith('Mia split ')||p.startsWith('You made '))return (p.includes('Mia')?'Mia hat '+a+' km in '+join(values.slice(1,-1))+' km aufgeteilt.':'Du hast '+a+' in '+join(values.slice(1))+' zerlegt.')+' Welche andere Zerlegung ergibt ebenfalls '+a+'?';
       if(p.includes('splits'))return 'Welche Gleichung passt zur Aufteilung von '+a+(p.includes('laps')?' Metern auf vier Runden':p.includes('packs')?' Aufklebern auf zwei Packungen':' Kilometern auf drei Tage')+'?';
       if(p.includes('sticker'))return 'Welche Kombination ergibt '+a+' Aufkleber?';
       return 'Welche zwei Zahlen ergeben zusammen '+a+'?';
-    case '16.2':return (p.includes('Mia')?'Mia hat '+a+' km in '+join(values.slice(1,-1))+' km aufgeteilt.':'Du hast '+a+' in '+join(values.slice(1))+' zerlegt.')+' Welche andere Zerlegung ergibt ebenfalls '+a+'?';
     case '17.1':return (who?who+' hat '+a+' '+things+'. Davon sind '+b+' groß und der Rest ist klein. ':'')+'Welche Zahl gibt an, wie viele '+things+' es insgesamt sind?';
     case '18.1':return p.includes('books')?'Wie viele Bücher stehen noch in den Regalen?':p.includes('seats')?'Wie viele Plätze sind noch frei?':p.includes('kilometres')?'Wie viele Kilometer sind es noch?':'Wie viele Flaschendeckel sind noch übrig?';
     case '19.1':return who?who+' hat '+a+' '+things+' und bekommt '+b+' dazu. Wie viele '+things+' hat '+who+' jetzt?':'Wie viele '+x+' und '+y+' sind es zusammen?';
@@ -5452,7 +5470,6 @@ function parentMathGerman(q,id){
     case '22.1':return 'Eine Sachaufgabe ist eine kurze Geschichte mit Zahlen. Was ist ein guter erster Schritt?';
     case '22.2':return 'In der Aufgabe geht es um '+a+' Aufkleber. Du schreibst aber '+b+'. Was passiert dadurch?';
     case '22.3':return 'Eine Aufgabe hat zwei Schritte. Wie gehst du am besten vor?';
-    case '22.4':return 'Bei welcher Antwort steht, was gezählt wurde?';
     case '22.5':return 'Was solltest du vor der Abgabe einer Mathematikaufgabe prüfen?';
     case '23.1':return 'An welchem Tag hat der Fahrer die '+(p.includes('least')?'kürzeste':'längste')+' Strecke zurückgelegt?';
     case '24.1':{
@@ -5513,7 +5530,11 @@ function parentMathGermanStory(q,id){
 function parentPracticeExample(d,rows,de){
   const q=d.q;
   if(!d.id||q.dueId!=null&&q.dueId!==d.id||isPrivate(q)||q.htmlOptions)return '';
-  const row=rows.find(x=>x&&x.skill===q.world&&x.qid===d.id&&parentFirstAnswer(x));
+  // Newest first. Showing the solution before trying renews the review
+  // without an answer. Never attribute a previous round's answer to it.
+  const row=rows.find(x=>x&&x.skill===q.world&&x.qid===d.id&&
+    (parentFirstAnswer(x)||(x.solutionShown&&(x.beforeTry||x.attempt===0))));
+  if(row?.solutionShown)return '';
   if(!row||row.ok!==false||row.sheet||row.family!=null&&row.family!==(q.coach?.family||q.label)||
      row.level!=null&&row.level!==levelOf(q))return '';
   const first=row.response;

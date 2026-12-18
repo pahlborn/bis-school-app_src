@@ -10,6 +10,7 @@ import {ausV1} from '../werkzeug/konten.mjs';
 import {appSandbox} from './app-sandbox.mjs';
 import {konto,anmelden,passwortSetzen} from './konten-hilfen.mjs';
 import {elternMenueAktion} from './app-hilfen.mjs';
+import {expectedCopy} from './ueh-expectations.mjs';
 import data from './fixtures/ueh-r02.json' with {type:'json'};
 
 const [cases='08.1,04.1',lang='de',width='1280']=process.argv.slice(2);
@@ -55,7 +56,7 @@ try{
   await card.locator(':scope > summary').click();
   await card.locator('.phelpq > summary').click();
   const shown=await card.locator('[data-ueh-text]').allInnerTexts();
-  assert.deepEqual(shown,chosen.slice(-2).map(x=>x[lang]));
+  assert.deepEqual(shown,chosen.map(x=>expectedCopy(x,'q')).filter(Boolean).slice(-2).map(x=>x[lang]));
   await card.locator('.phelpq > summary').evaluate(e=>e.scrollIntoView());
   console.log('OK',k,cases,lang,width);
   if(!check)await p.waitForEvent('close',{timeout:0});
