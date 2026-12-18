@@ -79,6 +79,26 @@ async function heute(page, { falschDue = true } = {}) {
 /* ---------- der Vergleich ---------- */
 const STANDARD = { attempts: [], ev: {}, due: [], total: 0, badges: {}, tried: [], treeStage: 0, sheets: [], sheetNo: 0 };
 
+// N02: the clock and the question seed no longer control sheet identity.
+// Feed the same two 128-bit inputs to both click histories. Keep every
+// persisted ID, link, and comparison intact. Other crypto calls stay real.
+const sheetInputs = ['0123456789abcdef0123456789abcdef', 'fedcba9876543210fedcba9876543210'];
+async function neuesBlatt(page, hex) {
+  await page.evaluate(input => {
+    const original = crypto.getRandomValues;
+    crypto.getRandomValues = function (bytes) {
+      if (!(bytes instanceof Uint8Array) || bytes.length !== 16) return original.call(this, bytes);
+      delete crypto.getRandomValues;
+      bytes.set(input.match(/../g).map(pair => parseInt(pair,16)));
+      return bytes;
+    };
+  }, hex);
+  await klick(page, '#sheetBtn');
+  await page.locator('#sheetClose').click();
+  await zurStart(page);
+  assert.equal((await lies(page, 'sheets')).at(-1).id, 's-' + hex);
+}
+
 /** der Verlauf mit echten Klicks (in beiden Bauarten derselbe) */
 async function verlauf(url) {
   const { ctx, page, fehler } = await appOeffnen(browser, url, { zeit: '2026-11-02T09:00:00' });
@@ -95,10 +115,11 @@ async function verlauf(url) {
   await zurStart(page);
 
   // zwei Uebungsblaetter; eines wird bearbeitet, eines verworfen
-  await klick(page, '#sheetBtn'); await page.locator('#sheetClose').click(); await zurStart(page);
+  await neuesBlatt(page, sheetInputs[0]);
   await page.clock.setFixedTime(new Date('2026-11-02T09:05:00'));                    // also cover a later sheet in the V1 replay
-  await klick(page, '#sheetBtn'); await page.locator('#sheetClose').click(); await zurStart(page);
+  await neuesBlatt(page, sheetInputs[1]);
   const [b1, b2] = await lies(page, 'sheets');
+  assert.deepEqual([b1.id,b2.id], sheetInputs.map(hex => 's-' + hex));
   // A9: das Kind traegt Blatt 1 selbst ein (Runde wie Practise Today), unterbrochen und spaeter fertig: Principled
   await klick(page, `#mySheets [data-mysheet="${b1.id}"]`);
   await runde(page, ['richtig', 'tipp+richtig', 'falsch']);
