@@ -1,5 +1,5 @@
-// "How you can help" per quest (Peter, 01.11.): concrete help at the assessment, "where it got stuck"
-// with the child's first answer, and a practice sheet on one topic. Real clicks.
+// "How you can help" per quest (Peter, 01.11.): help at the assessment, open reviews
+// with the original first answer retained, and a practice sheet on one topic. Real clicks.
 //   node --test tests/sohelfen.test.mjs
 
 import { test, before, after } from 'node:test';
@@ -71,7 +71,7 @@ test('help sits inside each initially closed quest: closed by default, highlight
   await ctx.close();
 });
 
-test('"where it got stuck" shows an open review with the right answer and the child’s first answer', async () => {
+test('F-020 · a real wrong choice leaves its first answer and solution in storage, only the count in practice details', async () => {
   const { ctx, page, fehler } = await appOeffnen(browser, server.url);
   let q;
   for (let i = 0; i < 10; i++) {
@@ -84,19 +84,24 @@ test('"where it got stuck" shows an open review with the right answer and the ch
   const falsch = q.options.findIndex((_, i) => i !== q.answer);
   await page.locator(`#qAnswers .opt[data-i="${falsch}"]`).click();
   await page.locator('#quitBtn').click(); await zurStart(page);
+  const snapshot=()=>page.evaluate(()=>['attempts','due'].map(k=>JSON.parse(localStorage.getItem('bq2_'+k))));
+  const [attempts,due]=await snapshot();
+  const first=attempts.find(row=>row.skill==='round'&&row.attempt===1&&row.ok===false);
+  assert.equal(first.response,q.options[falsch]);
+  assert.equal(due.length,1);
+  assert.equal(due[0].id,first.qid);
+  assert.equal(due[0].q.options[due[0].q.answer],q.options[q.answer]);
   await elternOeffnen(page);
   await page.locator('[data-psubj="maths"]').click();
   await page.locator('[data-parent-quest="round"] > summary').click();
   const details = page.locator('[data-parent-quest="round"] .pbasis');
-  const stuck = details.locator('.pstuck li');
-  assert.equal(await stuck.count(), 1);
-  assert.equal(await stuck.isVisible(), false);
+  const count=details.getByText('Wiederholungen · 1 Wiederholung offen',{exact:true});
+  assert.equal(await count.isVisible(),false);
   await details.locator(':scope > summary').click();
-  assert.ok(await stuck.isVisible(), 'review appears when the parent opens practice details');
-  const t = await stuck.innerText();
-  assert.match(t, /Richtig ist /);
-  assert.match(t, /erste Antwort (?:von .* )?war /);
-  assert.ok(t.includes(String(q.options[falsch]).replace(/<[^>]+>/g, '').trim().slice(0, 10)), 'first answer shown');
+  assert.ok(await count.isVisible());
+  assert.equal(await details.locator('.pstuck,[data-ueh-example]').count(),0);
+  assert.doesNotMatch(await details.textContent(),/Beispiel zur Wiederholung|Richtig ist |erste Antwort (?:von .* )?war /);
+  assert.deepEqual(await snapshot(),[attempts,due]);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

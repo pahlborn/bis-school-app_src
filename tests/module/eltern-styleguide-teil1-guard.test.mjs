@@ -18,7 +18,7 @@ test('Teil1 previously protected helpers allow only exact presentation edits; ch
  const basis=pin.functions.basisHTML;assert.equal(basis.after.replaceAll('class="pbasis" open','class="pbasis"').replace('Noch keine Aufgaben in dieser Quest.','Noch nicht geübt.'),basis.before,'only two Guide open defaults and the Guide DE empty-state words');
  const sheet=pin.functions.printSheet;assert.equal(sheet.after.replace('  parentSheetPresentation();\n',''),sheet.before,'original worksheet generation, output, storage, standalone and open behavior unchanged');
  const dialog=s=>s.slice(s.indexOf('<dialog id="sheetDlg"'),s.indexOf('</dialog>',s.indexOf('<dialog id="sheetDlg"'))+9);assert.equal(dialog(raw),dialog(baseline),'every original shared child worksheet markup byte unchanged');
- for(const point of['const helpPart =','function assessQuest','function stuckHTML','function buildSheet','function renderSheet','function sheetResult']){
+ for(const point of['const helpPart =','function assessQuest','function parentFirstAnswer','function parentRecordedDay','T.due(a.due)','function helpHTML','function buildSheet','function renderSheet','function sheetResult']){
   assert.ok(raw.includes(point));assert.throws(()=>invertF011File('index.html',raw.replace(point,point+'FORBIDDEN')),assert.AssertionError,'adjacent/protected mutation rejected: '+point);
  }
 });

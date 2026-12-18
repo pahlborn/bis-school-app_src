@@ -15,7 +15,7 @@ const task=(ago,title,st,focusNext=[],text='')=>({day:day(ago),area:'math',title
   quests:['numbers'],focusNext,next:{de:text,en:text},good:{de:title+' DE',en:title+' EN'}});
 async function fixture(t,tasks=[task(60,'Synthetic rating','C',['numbers'],'Synthetic feedback')]){
   const f=await evidenceFixture(t,820,{tasks,anpassen:html=>html.replace('function assessQuest(k){',
-    'window.__seven={assessQuest,renderSheets,parentReviewExample,qId,stuckHTML};function assessQuest(k){')});
+    'window.__seven={assessQuest,renderSheets,qId};function assessQuest(k){')});
   const p=f.page,card=p.locator('#parent-quest-numbers'),prefix=f.gapsKey.slice(0,-4);
   await p.locator('[data-psubj=maths]').click();
   async function set({n=12,right=11,age=1,held=true,name='Demo',extra=[],uncertain=false,observed=false,other=false,attempts,scored,due=[]}={}){
@@ -104,7 +104,7 @@ test('SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncer
   assert.ok(await link.evaluate(e=>document.activeElement===e&&e.closest('details').open));
   assert.deepEqual(errors,[]);
 });
-test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact review only',async t=>{
+test('#438 · repeated ID, sample and trend boundaries, no inferred help',async t=>{
   const {card,set,page:p,errors}=await fixture(t,[]);
   const q={world:'numbers',kind:'mc',prompt:'Which number is <b>odd</b>?',options:['8,150','8,149'],answer:1};
   const id=await p.evaluate(q=>window.__seven.qId(q),q);
@@ -118,16 +118,45 @@ test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact 
     assert.equal(await card.locator('[data-practice-count="solution"] td').innerText(),'4×');
     assert.equal(await card.locator('[data-pevaluation],[data-milestone="held"]').count(),0);
   }
-  const attempt={...attempts[0],response:'8,150'};
-  for(const [copy,log,visible] of [[q,[attempt],true],[q,[attempts[0]],false],[{...q,prompt:'Different task'},[attempt],false]]){
-    await set({attempts:log,due:[{id,q:copy,box:0,at:day(1)}],held:false});
-    await expand(p,'#parent-quest-numbers .pbasis');
-    assert.equal(await card.locator('.pstuck li').count(),+visible);
-    if(visible){
-      assert.match(await card.locator('.pstuck').innerText(),/ungerade Zahl.*8\.150.*8\.149.*ungerade/);
-      await elternMenueAktion(p,'[data-plang="en"]');
-      assert.match(await card.locator('.pstuck').innerText(),/odd number.*8,150.*8,149.*odd/);
-      await elternMenueAktion(p,'[data-plang="de"]');
+  assert.deepEqual(errors,[]);
+});
+
+test('#477 F-020 · practice details count every open review for the selected topic without disclosing examples',async t=>{
+  const {card,set,page:p,errors}=await fixture(t,[]);
+  const q={world:'numbers',kind:'mc',prompt:'Which number is <b>odd</b>?',options:['8,150','8,149'],answer:1};
+  const entry=async q=>({id:await p.evaluate(q=>window.__seven.qId(q),q),q,box:0,at:day(1)});
+  const one=await entry(q);
+  const two=await entry({...q,options:['2,140','2,139']});
+  const three=await entry({...q,options:['3,132','3,131']});
+  const elsewhere=await entry({...q,world:'round',prompt:'Different subject'});
+  const attempt=({id,q})=>({skill:q.world,day:day(1),attempt:1,ok:false,help:false,qid:id,response:q.options[0]});
+  const missing={...attempt(one)};
+  delete missing.response;
+  const changed={...one,q:{...q,prompt:'Different task'}};
+  const details=card.locator('.pbasis');
+  for(const lang of ['de','en']){
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    for(const [entries,log] of [
+      [[one],[attempt(one)]],[[one],[missing]],[[changed],[attempt(one)]],[[one],[]],
+      [[one,two],[one,two].map(attempt)],[[one,two,three],[one,two,three].map(attempt)]
+    ]){
+      // An unrelated review must not affect the count or any other detail.
+      const show=async entries=>{
+        const a=await set({attempts:log,due:[elsewhere,...entries],held:false});
+        assert.equal(a.due,entries.length);
+        await expand(p,'#parent-quest-numbers .pbasis');
+      };
+      await show([]);
+      const unchanged=await details.innerHTML();
+      assert.doesNotMatch(unchanged,/Wiederholungen ·|Reviews ·/);
+      await show(entries);
+      const n=entries.length;
+      const label=lang==='de'?'Wiederholungen · '+n+' Wiederholung'+(n===1?'':'en')+' offen'
+        :'Reviews · '+n+' review'+(n===1?'':'s')+' open';
+      assert.ok(await details.getByText(label,{exact:true}).isVisible());
+      assert.equal((await details.innerHTML()).replace('<p>'+label+'</p>',''),unchanged);
+      assert.doesNotMatch(await details.ariaSnapshot(),/8[.,]1(?:49|50)|odd number|ungerade Zahl|Different task/);
+      assert.equal(await details.locator('.pstuck,[data-ueh-example]').count(),0);
     }
   }
   assert.deepEqual(errors,[]);
