@@ -83,6 +83,27 @@ function abUndoSheetResult(st, it) {
   return true;                                                                  // (the caller sets the new result and record)
 }
 
+// An old offline discard names only a sheet. After a restore that reused
+// the ID for a different paper, even a legitimate discard looks identical.
+// Compare immutable contents across the restore boundary. Keep conflicts in
+// memory only; do not extend V1, rewrite events or restore deleted content.
+export function abSheetConflicts(events, initial = []) {
+  const papers = new Map(), blocked = new Set(), rejected = new Set();
+  function remember(id, sheet) {
+    const paper = JSON.stringify([sheet.day, sheet.no, sheet.writing, sheet.items.map(it => it?.q)]);
+    if (papers.has(id) && papers.get(id) !== paper) blocked.add(id);
+    papers.set(id, paper);
+  }
+  for (const sh of initial || []) remember(sh.id, sh);
+  for (const {id, type, payload: p} of events) {
+    if (type === 'restore_state' && p.field === 'learning')
+      for (const sh of p.state.sheets || []) remember(sh.id, sh);
+    if (type === 'sheet_created') remember(p.sheet, p);
+    if ((type === 'sheet_discarded' || type === 'sheet_result') && blocked.has(p.sheet)) rejected.add(id);
+  }
+  return {blocked, rejected};
+}
+
 // V1 also accepts opaque legacy keys. When a result carries the full
 // five-part identity from index.html qId, check the stored question before
 // touching evidence (in particular after a restore replaced a sheet).
@@ -540,7 +561,9 @@ export function derive(events, options = {}) {
  const {now,base}=options;if(now===undefined||now===null)throw Error('derive: "now" is missing');
  if(base&&Number.isNaN(effectiveTime(base.upTo,now)))throw Error('derive: base.upTo is not a UTC time');
  const known=mergeLog([Array.isArray(events)?events:[]],now).events,knownSchoolEvents=known.filter(e=>e.type==='school_import'||e.type==='school_evaluation');
- const list=known.filter(e=>!base||effectiveTime(e.at,now)>effectiveTime(base.upTo,now));
+ const restore=known.some(e=>e.type==='restore_state'&&e.payload.field==='learning');
+ const conflicts=restore?abSheetConflicts(known,base?.state?.sheets):null;
+ const list=known.filter(e=>!conflicts?.rejected.has(e.id)&&(!base||effectiveTime(e.at,now)>effectiveTime(base.upTo,now)));
  let state=base?abClone(base.state):null,pending=[];
  const project=()=>deriveCore(pending,{...options,knownSchoolEvents,base:state?{upTo:'1970-01-01T00:00:00.000Z',state}:undefined});
  for(const e of list){if(e.type!=='restore_state'){pending.push(e);continue;}state=project();pending=[];state=restoreProjection(state,e.payload.state,e.payload.field);}

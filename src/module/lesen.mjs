@@ -89,6 +89,13 @@ export function evProtokoll({ laden, speichern, basis = () => null, now } = {}) 
       const e = angehaengt ? l[l.length - 1] : null, t = now();
       const et = e && typeof e.at === 'string' ? effectiveTime(e.at, t) : NaN;
       if (!(et > upTo)) { stand = null; return; }                              // not simply "later": compute anew when read
+      // A V1 snapshot does not contain superseded sheet identities. Compare
+      // the available log before applying a late operation across a restore.
+      if ((e.type === 'sheet_result' || e.type === 'sheet_discarded') &&
+          alt.some(x => x?.type === 'restore_state' && x.payload?.field === 'learning')) {
+        stand = null;
+        return;
+      }
       stand = derive([e], { now: t, base: { upTo: new Date(upTo).toISOString(), state: stand } });
       upTo = et;
       zaehler.weiter++;

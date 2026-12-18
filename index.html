@@ -3317,7 +3317,7 @@ function startRound(k){
 // A stale button, a restored backup or a sync can introduce ambiguity even
 // after a round has started. Never turn a display label into an identifier.
 function selectedSheet(all,id){
-  if(typeof id!=='string'||!id)return;
+  if(typeof id!=='string'||!id||sheetHistory()?.blocked.has(id))return;
   const matches=all.filter(sh=>sh?.id===id);
   if(matches.length!==1)return;
   const sh=matches[0],code=sheetCode(sh);
@@ -5768,21 +5768,25 @@ function parentPracticeExample(d,rows,de){
 // Compare the actual merged event order, not device clocks or the delivery
 // order. Never edit the attempts, review queue or their persisted schema.
 const parentSheetCache=new WeakMap();
-function parentSheetHistory(){
+function sheetHistory(){
   const log=evQuelle('attempts')?.log;
   if(!log)return null;
   const version=log.version(),cached=parentSheetCache.get(log);
-  if(cached?.version===version)return cached.latest;
+  if(cached?.version===version)return cached;
   const latest=new Map(),events=log.liste();
-  if(events.some(e=>e?.type==='sheet_result'&&e.payload?.res==='no')){
-    for(const {type,payload:p} of mergeLog([events],Date.now()).events){
+  const view={version,latest,blocked:new Set()};
+  if(events.some(e=>e?.type==='sheet_result'&&e.payload?.res==='no'||e?.type==='restore_state'&&e.payload?.field==='learning')){
+    const ordered=mergeLog([events],Date.now()).events;
+    if(ordered.some(e=>e.type==='restore_state'&&e.payload.field==='learning'))
+      view.blocked=abSheetConflicts(ordered,evKindBasis(evPre())?.sheets).blocked;
+    for(const {type,payload:p} of ordered){
       if(type==='restore_state'&&p.field==='learning')latest.clear();
       if(type==='sheet_result'&&p.res==='no')latest.set(p.qid,'sheet');
       if(type==='answer'&&!p.sheet&&parentFirstAnswer(p))latest.set(p.qid,'answer');
     }
   }
-  parentSheetCache.set(log,{version,latest});
-  return latest;
+  parentSheetCache.set(log,view);
+  return view;
 }
 function parentPractice(k,de){
   const due=store.get('due',[]),attempts=store.get('attempts',[]);
@@ -5791,7 +5795,7 @@ function parentPractice(k,de){
   // An unsuccessful sheet entry also renews a review. Its attempt only
   // stores the sheet key. Resolve that key locally to block stale evidence
   // for this question alone. Never infer an answer from a sheet.
-  const history=parentSheetHistory();
+  const history=sheetHistory()?.latest;
   if(rows.some(x=>x?.sheet&&x.skill===k&&x.ok===false)){
     const sheets=store.get('sheets',[]),renewals=new Map();
     for(const sheet of Array.isArray(sheets)?sheets:[]){
