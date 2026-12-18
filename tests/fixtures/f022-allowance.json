@@ -1,7 +1,7 @@
 {
   "baseline": "0950d3b49ab1875939fa012a6770863e1f69c7dc",
   "beforeSHA256": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
-  "afterSHA256": "37c393581e0f4b674f7cfa94dcf970aa7415b2ebed8ea6c4beddfd5c2f06620d",
+  "afterSHA256": "4b15be1f2cb733eecec9fad40375e1f72ff261547c576be2fd505df0249de9c0",
   "functions": {
     "gapJourneyHTML": {
       "afterSHA256": "f6c1ebd5af4381b56fe2e8fda7c4b26833fadc14cae6012a5e5e2f2100f08448",
@@ -59,7 +59,7 @@
       "length": 1234
     },
     "parentHelpBody": {
-      "afterSHA256": "e881db40c4ad80c8b69bcc5e768e907a1d3bc4ee250601592fc485f0b0182a17",
+      "afterSHA256": "6250d124a6a56a7fa7ae76c4f180882593395aa0677c70a6ede778bb1cd3a443",
       "start": 687618,
       "length": 21454
     },
